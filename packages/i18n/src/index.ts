@@ -1,0 +1,48 @@
+import { createInstance } from 'i18next'
+import ICU from 'i18next-icu'
+import { locales, fallbackLocale } from './locales.js'
+import type { Locale } from './locales.js'
+import frCommon from './messages/fr/common.json'
+import frNavigation from './messages/fr/navigation.json'
+import frDashboard from './messages/fr/dashboard.json'
+import frErrors from './messages/fr/errors.json'
+import enCommon from './messages/en/common.json'
+import enNavigation from './messages/en/navigation.json'
+import enDashboard from './messages/en/dashboard.json'
+import enErrors from './messages/en/errors.json'
+
+import frAuth from './messages/fr/auth.json'
+import enAuth from './messages/en/auth.json'
+
+export * from './locales.js'
+
+export const resources = {
+  fr: {
+    common: frCommon,
+    navigation: frNavigation,
+    dashboard: frDashboard,
+    errors: frErrors,
+    auth: frAuth,
+  },
+  en: {
+    common: enCommon,
+    navigation: enNavigation,
+    dashboard: enDashboard,
+    errors: enErrors,
+    auth: enAuth,
+  },
+}
+
+export async function createI18n(locale: Locale = fallbackLocale) {
+  const instance = createInstance()
+  await instance.use(ICU).init({
+    resources,
+    lng: locale,
+    fallbackLng: fallbackLocale,
+    supportedLngs: locales,
+    ns: Object.keys(resources.fr),
+    defaultNS: 'common',
+    interpolation: { escapeValue: false },
+  })
+  return instance
+}

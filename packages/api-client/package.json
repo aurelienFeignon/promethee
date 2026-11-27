@@ -1,0 +1,12 @@
+{
+  "name": "@promethee/api-client",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@promethee/contracts": "workspace:*"
+  }
+}

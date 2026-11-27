@@ -1,0 +1,37 @@
+services:
+  promethee-web:
+    build:
+      context: .
+      target: web
+    ports:
+      - '127.0.0.1:8080:8080'
+    depends_on:
+      promethee-api:
+        condition: service_started
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', '-o', '/dev/null', 'http://127.0.0.1:8080/']
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  promethee-api:
+    build:
+      context: .
+      target: api
+    environment:
+      DATABASE_URL: file:/data/promethee.db
+      AUTH_ORIGINS:
+    volumes:
+      - promethee-data:/data
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          'fetch("http://127.0.0.1:3001/health/ready").then(r=>{if(!r.ok)process.exitCode=1}).catch(()=>{process.exitCode=1})',
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+volumes:
+  promethee-data:

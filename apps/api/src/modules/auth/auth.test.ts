@@ -1,0 +1,113 @@
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { expect, it } from 'vitest'
+import { createDatabase } from '@promethee/database'
+import { createApp } from '../../app'
+import { hashPassword } from './password'
+
+it('protects private profiles with an expiring and revocable session, origin checks and rate limits', async () => {
+  const folder = await mkdtemp(join(tmpdir(), 'promethee-auth-'))
+  const url = pathToFileURL(join(folder, 'test.db')).href
+  const origin = 'https://workshop.example'
+  const password = 'test-only-password'
+  try {
+    execFileSync('pnpm', ['db:migrate'], {
+      cwd: fileURLToPath(new URL('../../../../../', import.meta.url)),
+      env: { ...process.env, DATABASE_URL: url },
+    })
+    const db = await createDatabase(url)
+    const app = await createApp({
+      checkDatabase: db.check,
+      auth: { repository: db.auth, origins: new Set([origin]) },
+    })
+    try {
+      const passwordHash = await hashPassword(password)
+      const admin = await db.auth.createAccount({
+        username: 'admin',
+        displayName: 'Test Admin',
+        role: 'ADMIN',
+        passwordHash,
+      })
+      const learner = await db.auth.createAccount({
+        username: 'learner',
+        displayName: 'Test Learner',
+        role: 'LEARNER',
+        passwordHash,
+      })
+      const login = (
+        username: string,
+        suppliedPassword: string,
+        source = origin,
+      ) =>
+        app.inject({
+          method: 'POST',
+          url: '/api/v1/auth/login',
+          headers: { origin: source },
+          payload: { username, password: suppliedPassword },
+        })
+      expect(
+        (await login('learner', password, 'https://elsewhere.example'))
+          .statusCode,
+      ).toBe(403)
+      expect((await app.inject('/api/v1/me')).statusCode).toBe(401)
+      const missing = await login('missing', password)
+      expect(missing.statusCode).toBe(401)
+      expect((await login('learner', 'incorrect')).json()).toEqual(
+        missing.json(),
+      )
+      const signedIn = await login('Learner', password)
+      expect(signedIn.statusCode).toBe(200)
+      expect(signedIn.json()).toEqual(learner)
+      const setCookie = String(signedIn.headers['set-cookie'])
+      expect(setCookie).toMatch(
+        /HttpOnly; SameSite=Strict; Max-Age=43200; Secure/,
+      )
+      const learnerCookie = setCookie.split(';')[0]!
+      const get = (path: string, cookie: string) =>
+        app.inject({ url: '/api/v1/' + path, headers: { cookie } })
+      expect((await get('me', learnerCookie)).json()).toEqual(learner)
+      expect((await get('users', learnerCookie)).statusCode).toBe(403)
+      const signedInAdmin = await login('admin', password)
+      const adminCookie = String(signedInAdmin.headers['set-cookie']).split(
+        ';',
+      )[0]!
+      expect((await get('me', adminCookie)).json()).toEqual(admin)
+      expect((await get('users', adminCookie)).json()).toEqual([admin, learner])
+      const logout = (source: string) =>
+        app.inject({
+          method: 'POST',
+          url: '/api/v1/auth/logout',
+          headers: { origin: source, cookie: learnerCookie },
+        })
+      expect((await logout('https://elsewhere.example')).statusCode).toBe(403)
+      expect((await get('me', learnerCookie)).statusCode).toBe(200)
+      expect((await logout(origin)).statusCode).toBe(204)
+      expect((await get('me', learnerCookie)).statusCode).toBe(401)
+      expect((await get('me', adminCookie)).statusCode).toBe(200)
+      const expiredToken = 'a'.repeat(64)
+      await db.auth.createSession(
+        learner.id,
+        createHash('sha256').update(expiredToken).digest('hex'),
+        new Date(0),
+        new Date(),
+      )
+      expect(
+        (await get('me', 'promethee_session=' + expiredToken)).statusCode,
+      ).toBe(401)
+      for (let index = 0; index < 8; index++)
+        expect((await login('learner', 'incorrect')).statusCode).toBe(401)
+      const blocked = await login('learner', password)
+      expect(blocked.statusCode).toBe(429)
+      expect(Number(blocked.headers['retry-after'])).toBeGreaterThan(0)
+    } finally {
+      await app.close()
+      await db.close()
+    }
+  } finally {
+    await rm(folder, { recursive: true, force: true })
+  }
+}, 20_000)

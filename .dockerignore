@@ -1,0 +1,12 @@
+.git
+**/node_modules
+**/dist
+**/.turbo
+**/generated
+**/test-results
+**/playwright-report
+**/.env
+**/.env.*
+data
+*.db*
+backups

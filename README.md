@@ -1,0 +1,89 @@
+# Prométhée
+
+**Apprendre. Concevoir. Fabriquer.**
+
+Atelier pédagogique familial privé. L’atelier dispose d’un écran de connexion bilingue et de profils privés, avec une API Fastify adossée à SQLite. Les contenus pédagogiques et la progression sont prévus dans les prochaines phases.
+
+## Démarrage local
+
+Prérequis indiqués dans `.nvmrc` et `package.json` (Node 24 LTS, pnpm 12). Docker Compose est utile pour le mode conteneur. Pour les opérations de sauvegarde ci-dessous, prévoir le client `sqlite3`.
+
+```sh
+npm install --global pnpm@12.23.0
+pnpm install --frozen-lockfile
+pnpm db:generate
+pnpm db:migrate
+pnpm dev
+```
+
+L’interface écoute sur `http://127.0.0.1:5173` et l’API sur `http://127.0.0.1:3101`. Swagger UI se trouve sous `/api/docs` et OpenAPI sous `/api/docs/json`. Vite relaie les préfixes `/api` et `/health`. Les endpoints de santé sont `/health/live` et `/health/ready`.
+
+`.env.example` décrit les variables à exporter dans le shell. Par défaut, la base se trouve sous `data/promethee.db` et les services écoutent en loopback. Pour une base externe au dépôt, définir un `DATABASE_URL=file:/chemin/absolu/promethee.db` commun à l’API et à Prisma. Créer le répertoire parent avant la migration. Le volume Docker utilise `/data`.
+
+## Premiers comptes
+
+Après `pnpm db:generate` et `pnpm db:migrate`, créer les deux comptes depuis Bash. Choisir deux mots de passe distincts de 12 à 256 caractères. Les saisies ci-dessous sont masquées et transmises sur l’entrée standard.
+
+```bash
+read -rsp 'Mot de passe admin : ' promethee_password
+printf '\n'
+printf '%s' "$promethee_password" | pnpm user:create ADMIN papa "Papa"
+unset promethee_password
+
+read -rsp 'Mot de passe de Louve : ' promethee_password
+printf '\n'
+printf '%s' "$promethee_password" | pnpm user:create LEARNER louve "Louve"
+unset promethee_password
+```
+
+Pour une base Compose, remplacer `pnpm user:create` dans les deux pipelines par `docker compose run --rm --no-deps -T promethee-api pnpm user:create` après avoir migré le volume. Après démarrage, se connecter sur l’interface web. L’écran public affiche le formulaire et les préférences de thème et de langue.
+
+Les sessions durent 12 heures. La déconnexion révoque la session courante côté SQLite. L’API fournit son propre profil à chaque utilisateur via `GET /api/v1/me`. Le répertoire `GET /api/v1/users` exige le rôle ADMIN. Le rôle ADMIN conserve l’accès destiné aux apprenants.
+
+La connexion et la déconnexion exigent une origine autorisée exacte. `AUTH_ORIGINS` accepte une liste d’origines séparées par des virgules, sans chemin ni barre finale. Les valeurs par défaut couvrent localhost et 127.0.0.1 pour les ports web 5173 et 8080. Sur tout autre hôte, configurer l’origine HTTPS exacte pour que le cookie soit `Secure`. Les échecs de connexion sont limités par adresse source dans le processus API. Derrière le proxy Compose, les utilisateurs partagent le quota du proxy. Après dix tentatives en quinze minutes, la réponse indique le délai de reprise.
+
+## Contrôles
+
+```sh
+pnpm lint
+pnpm format:check
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm exec playwright install chromium
+pnpm test:e2e
+docker compose config --quiet
+```
+
+Playwright démarre les deux services sur des ports dédiés avec une base jetable. En CI Linux, installer Chromium avec `--with-deps`. Le contrôle des catalogues est inclus dans Vitest. Les packages partagés fournissent les sources TypeScript, compilées dans les deux applications.
+
+## Conteneurs locaux
+
+```sh
+docker compose build
+docker compose run --rm --no-deps promethee-api pnpm db:migrate
+docker compose up -d --wait
+```
+
+Le serveur statique Nginx assure le repli SPA et relaie l’API sur le même domaine. Le seul port publié est `127.0.0.1:8080`. Pour Traefik, le routage cible est `/` vers le web et `/api` vers l’API. Garder la phase 0 sur une interface locale. La migration `deploy` est une opération explicite, à exécuter après sauvegarde lors d’une mise à jour. Créer les nouvelles migrations avec `pnpm db:migrate:dev --name nom` sur une base de développement.
+
+## Sauvegarde et restauration
+
+La commande SQLite `.backup` produit une copie cohérente pendant que l’API écrit en mode WAL. Utiliser un nouveau chemin de sauvegarde, sur un support local protégé. Les fichiers futurs de l’atelier devront être sauvegardés séparément avec un point de cohérence documenté.
+
+```sh
+mkdir -p backups
+backup="backups/promethee-$(date +%Y%m%d-%H%M%S).db"
+sqlite3 -readonly data/promethee.db ".backup '$backup'"
+sqlite3 -readonly "$backup" 'PRAGMA integrity_check;'
+```
+
+Pour restaurer, vérifier que `integrity_check` renvoie `ok`. Arrêter l’API. Restaurer vers un **nouveau chemin**, avec les droits de l’utilisateur de l’API, puis pointer `DATABASE_URL` dessus. Exécuter `pnpm db:migrate`, redémarrer et contrôler `/health/ready`. Garder l’ancienne base et ses fichiers annexes pour un retour arrière. Avec Compose, réaliser l’opération depuis l’hôte sur le stockage du volume, et sélectionner le nouveau fichier dans `compose.yaml` ou une surcharge locale. Ne pas copier un fichier SQLite actif seul.
+
+## Références
+
+- [Conventions](convention.md)
+- [Design et inventaire Stitch](design.md)
+- [Décisions d’architecture](docs/adr/0001-phase-0.md)
+- [Feuille de route](ROADMAP.md)
+- [Reprise par les agents](AGENTS.md)

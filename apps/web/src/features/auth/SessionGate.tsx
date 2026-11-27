@@ -1,0 +1,183 @@
+import { useState } from 'react'
+import {
+  Alert,
+  Button,
+  Container,
+  Paper,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import { ApiError, createApiClient } from '@promethee/api-client'
+import { designTokens } from '@promethee/design-tokens'
+import { resolveLocale } from '@promethee/i18n'
+import App, { Preferences } from '../../App'
+
+const sessionKey = ['session'] as const
+
+function errorCode(error: unknown) {
+  return error instanceof ApiError ? error.code : 'INTERNAL_ERROR'
+}
+
+export function SessionGate() {
+  const { t, i18n } = useTranslation(['auth', 'common', 'errors'])
+  const queryClient = useQueryClient()
+  const [hadSession, setHadSession] = useState(false)
+  const [loginError, setLoginError] = useState<string | null>(null)
+  const client = createApiClient({
+    getLanguage: () => resolveLocale(i18n.resolvedLanguage),
+  })
+  const form = useForm<{ username: string; password: string }>()
+  const { ref: usernameRef, ...usernameInput } = form.register('username')
+  const { ref: passwordRef, ...passwordInput } = form.register('password')
+  const session = useQuery({
+    queryKey: sessionKey,
+    retry: false,
+    refetchInterval: 60_000,
+    queryFn: async ({ signal }) => {
+      try {
+        const profile = await client.getProfile(signal)
+        if (!signal.aborted) setHadSession(true)
+        return profile
+      } catch (error) {
+        if (error instanceof ApiError && error.code === 'UNAUTHENTICATED')
+          return null
+        throw error
+      }
+    },
+  })
+  const submit = form.handleSubmit(async (values) => {
+    setLoginError(null)
+    try {
+      const profile = await client.login(values)
+      await queryClient.cancelQueries({ queryKey: sessionKey })
+      form.reset()
+      setHadSession(true)
+      queryClient.setQueryData(sessionKey, profile)
+    } catch (error) {
+      form.resetField('password')
+      setLoginError(errorCode(error))
+    }
+  })
+  const logout = useMutation({
+    mutationFn: client.logout,
+    onSuccess: async () => {
+      await queryClient.cancelQueries()
+      queryClient.removeQueries({
+        predicate: (query) => query.queryKey[0] !== sessionKey[0],
+      })
+      setHadSession(false)
+      setLoginError(null)
+      queryClient.setQueryData(sessionKey, null)
+    },
+  })
+
+  if (session.isSuccess && session.data) {
+    return (
+      <App
+        profile={
+          <Stack spacing={2}>
+            <Typography component="h2" variant="h5">
+              {t('welcome', { name: session.data.displayName })}
+            </Typography>
+            <Typography color="text.secondary">
+              {t(session.data.role)}
+            </Typography>
+            {logout.isError && (
+              <Alert severity="error">
+                {t(`errors:${errorCode(logout.error)}`)}
+              </Alert>
+            )}
+            <Button
+              variant="outlined"
+              disabled={logout.isPending}
+              onClick={() => logout.mutate()}
+            >
+              {t(logout.isPending ? 'signingOut' : 'signOut')}
+            </Button>
+          </Stack>
+        }
+      />
+    )
+  }
+
+  return (
+    <Container component="main" maxWidth="sm" sx={{ py: { xs: 8, md: 16 } }}>
+      <Stack spacing={5}>
+        <Typography component="h1" variant="h1">
+          {t('common:brand')}
+        </Typography>
+        <Preferences />
+        {session.isPending && (
+          <Typography role="status">{t('sessionLoading')}</Typography>
+        )}
+        {session.isError && (
+          <>
+            <Alert severity="error">
+              {t(`errors:${errorCode(session.error)}`)}
+            </Alert>
+            <Button
+              disabled={session.isFetching}
+              onClick={() => void session.refetch()}
+            >
+              {t('common:retry')}
+            </Button>
+          </>
+        )}
+        {session.isSuccess && (
+          <Paper
+            variant="outlined"
+            sx={{
+              p: { xs: 4, sm: 6 },
+              borderRadius: `${designTokens.radius.card}px`,
+            }}
+          >
+            <Stack component="form" spacing={4} onSubmit={submit}>
+              <Typography component="h2" variant="h5">
+                {t('title')}
+              </Typography>
+              {hadSession && (
+                <Alert severity="info">{t('sessionExpired')}</Alert>
+              )}
+              {loginError && (
+                <Alert severity="error">{t(`errors:${loginError}`)}</Alert>
+              )}
+              <TextField
+                {...usernameInput}
+                inputRef={usernameRef}
+                id="username"
+                label={t('username')}
+                autoComplete="username"
+                required
+                slotProps={{
+                  htmlInput: { maxLength: 32, autoCapitalize: 'none' },
+                }}
+              />
+              <TextField
+                {...passwordInput}
+                inputRef={passwordRef}
+                id="password"
+                label={t('password')}
+                type="password"
+                autoComplete="current-password"
+                required
+                slotProps={{ htmlInput: { maxLength: 256 } }}
+              />
+              <Button
+                type="submit"
+                variant="contained"
+                disabled={form.formState.isSubmitting}
+                sx={{ minHeight: designTokens.touchSize }}
+              >
+                {t(form.formState.isSubmitting ? 'signingIn' : 'signIn')}
+              </Button>
+            </Stack>
+          </Paper>
+        )}
+      </Stack>
+    </Container>
+  )
+}

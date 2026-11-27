@@ -1,0 +1,9 @@
+# Prométhée
+
+Atelier pédagogique privé et auto-hébergé. Les phases 0 et 1 couvrent la chaîne web/API/SQLite et l’accès privé. La phase active et les limites sont dans `ROADMAP.md`.
+
+- Communiquer et documenter en français. Noms et code en anglais. Inspecter Git avant les modifications et préserver les travaux en cours.
+- Suivre `convention.md` pour le développement, `design.md` pour l’UI et `docs/adr/0001-phase-0.md` pour les décisions structurantes. Consulter les sections liées au changement. Signaler tout conflit structurant entre références.
+- Suivre `README.md` pour l’exploitation et la configuration. Utiliser les générateurs officiels lorsque pertinents et les maquettes Stitch en lecture seule.
+- Préparer avec `pnpm install --frozen-lockfile`, `pnpm db:generate`, `pnpm db:migrate` et `pnpm dev`. Vérifier avec `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`, `pnpm build` et `pnpm test:e2e`.
+- Reprendre en lisant `ROADMAP.md`, le statut Git et les contrôles pertinents. Les opérations destructives, publications et mises en production nécessitent une autorisation.

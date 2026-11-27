@@ -1,0 +1,16 @@
+{
+  "name": "@promethee/i18n",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./locales": "./src/locales.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "i18next": "^27.2.9",
+    "i18next-icu": "^2.7.1"
+  }
+}

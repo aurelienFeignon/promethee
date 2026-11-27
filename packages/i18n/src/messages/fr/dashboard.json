@@ -1,0 +1,5 @@
+{
+  "status": "État de l’API",
+  "loading": "Connexion à l’API…",
+  "connected": "Connecté à {name} · API v{version, number}"
+}

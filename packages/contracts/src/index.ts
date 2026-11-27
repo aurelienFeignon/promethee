@@ -1,0 +1,54 @@
+import { z } from 'zod'
+
+export const liveSchema = z.object({ status: z.literal('ok') })
+export const readySchema = z.object({ status: z.literal('ready') })
+export const infoSchema = z.object({
+  name: z.literal('Prométhée'),
+  apiVersion: z.literal(1),
+})
+export const errorCodeSchema = z.enum([
+  'INVALID_REQUEST',
+  'INVALID_CREDENTIALS',
+  'UNAUTHENTICATED',
+  'FORBIDDEN',
+  'TOO_MANY_ATTEMPTS',
+  'NOT_FOUND',
+  'DATABASE_UNAVAILABLE',
+  'INTERNAL_ERROR',
+  'NETWORK_ERROR',
+  'INVALID_RESPONSE',
+])
+export const errorSchema = z.object({
+  error: z.object({
+    code: errorCodeSchema,
+    params: z
+      .record(z.string(), z.union([z.string(), z.number(), z.boolean()]))
+      .optional(),
+  }),
+})
+
+export type Info = z.infer<typeof infoSchema>
+export type ApiErrorCode = z.infer<typeof errorCodeSchema>
+export type ApiErrorBody = z.infer<typeof errorSchema>
+
+export const roleSchema = z.enum(['ADMIN', 'LEARNER'])
+export const usernameSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .regex(/^[a-z0-9][a-z0-9_-]{2,31}$/)
+export const loginSchema = z
+  .object({
+    username: usernameSchema,
+    password: z.string().min(1).max(256),
+  })
+  .strict()
+export const profileSchema = z.object({
+  id: z.uuid(),
+  username: usernameSchema,
+  displayName: z.string(),
+  role: roleSchema,
+})
+export const profilesSchema = z.array(profileSchema)
+export type Login = z.input<typeof loginSchema>
+export type Profile = z.infer<typeof profileSchema>

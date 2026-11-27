@@ -1,0 +1,9 @@
+node_modules
+dist
+.turbo
+packages/database/generated
+pnpm-lock.yaml
+test-results
+playwright-report
+data
+backups

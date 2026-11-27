@@ -1,0 +1,59 @@
+import { expect, test } from '@playwright/test'
+
+test('validates the real API, local preferences and network recovery', async ({
+  page,
+  request,
+}) => {
+  const ready = await request.get('/health/ready')
+  expect(await ready.json()).toEqual({ status: 'ready' })
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/')
+  await expect(
+    page.getByRole('heading', { name: 'Connexion à l’atelier' }),
+  ).toBeVisible()
+  await expect(page.getByText('État de l’API')).toHaveCount(0)
+  await page.getByLabel('Identifiant').fill('tester')
+  await page.getByLabel('Mot de passe').fill('test-only-password')
+  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await expect(page.getByText('Bonjour Test Learner !')).toBeVisible()
+  await expect(page.getByText('Connecté à Prométhée · API v1')).toBeVisible()
+  await expect(page.locator('html')).toHaveClass(/dark/)
+
+  const apiResponse = page.waitForResponse(
+    (response) =>
+      response.url().endsWith('/api/v1/info') &&
+      response.request().headers()['accept-language'] === 'en',
+  )
+  await page.getByLabel('Langue').selectOption('en')
+  expect((await apiResponse).headers()['content-language']).toBe('en')
+  await expect(page.getByText('Connected to Prométhée · API v1')).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr')
+
+  await page.getByLabel('Theme').selectOption('light')
+  await expect(page.locator('html')).toHaveClass(/light/)
+  await page.reload()
+  await expect(page.getByLabel('Language')).toHaveValue('en')
+  await expect(page.getByLabel('Theme')).toHaveValue('light')
+  await expect(page.locator('html')).toHaveClass(/light/)
+  await page.getByLabel('Theme').selectOption('dark')
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await page.getByLabel('Theme').selectOption('system')
+  await page.emulateMedia({ colorScheme: 'light' })
+  await expect(page.locator('html')).toHaveClass(/light/)
+
+  await page.route('**/api/v1/info', (route) => route.abort())
+  await page.reload()
+  await expect(page.getByRole('alert')).toHaveText('Could not reach the API.')
+  await page.unroute('**/api/v1/info')
+  await page.getByRole('button', { name: 'Try again' }).click()
+  await expect(page.getByText('Connected to Prométhée · API v1')).toBeVisible()
+  await page.getByRole('button', { name: 'Sign out' }).click()
+  await expect(
+    page.getByRole('heading', { name: 'Sign in to the workshop' }),
+  ).toBeVisible()
+  await page.reload()
+  await expect(
+    page.getByRole('heading', { name: 'Sign in to the workshop' }),
+  ).toBeVisible()
+})

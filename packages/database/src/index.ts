@@ -1,0 +1,46 @@
+import { mkdir } from 'node:fs/promises'
+import { dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
+import { PrismaClient } from '../generated/prisma/client.js'
+import { createAuthRepository } from './auth.js'
+export type { AuthRepository } from './auth.js'
+
+export async function createDatabase(url: string) {
+  const filename = fileURLToPath(url)
+  await mkdir(dirname(filename), { recursive: true })
+  const client = new PrismaClient({
+    adapter: new PrismaBetterSqlite3({ url: filename }),
+  })
+
+  try {
+    const journal = await client.$queryRawUnsafe<{ journal_mode: string }[]>(
+      'PRAGMA journal_mode = WAL',
+    )
+    await client.$executeRawUnsafe('PRAGMA foreign_keys = ON')
+    await client.$queryRawUnsafe('PRAGMA busy_timeout = 5000')
+    await client.$executeRawUnsafe('PRAGMA synchronous = FULL')
+    const [foreignKeys, timeout, durability] = await Promise.all([
+      client.$queryRawUnsafe<{ foreign_keys: bigint }[]>('PRAGMA foreign_keys'),
+      client.$queryRawUnsafe<{ timeout: bigint }[]>('PRAGMA busy_timeout'),
+      client.$queryRawUnsafe<{ synchronous: bigint }[]>('PRAGMA synchronous'),
+    ])
+    if (
+      journal[0]?.journal_mode !== 'wal' ||
+      Number(foreignKeys[0]?.foreign_keys) !== 1 ||
+      Number(timeout[0]?.timeout) !== 5000 ||
+      Number(durability[0]?.synchronous) !== 2
+    ) {
+      throw new Error('SQLite settings could not be applied')
+    }
+  } catch (error) {
+    await client.$disconnect()
+    throw error
+  }
+
+  return {
+    check: () => client.installation.count(),
+    auth: createAuthRepository(client),
+    close: () => client.$disconnect(),
+  }
+}

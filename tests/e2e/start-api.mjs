@@ -1,0 +1,33 @@
+import { spawn, spawnSync } from 'node:child_process'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+
+const directory = mkdtempSync(join(tmpdir(), 'promethee-e2e-'))
+const env = {
+  ...process.env,
+  DATABASE_URL: pathToFileURL(join(directory, 'test.db')).href,
+}
+process.on('exit', () => rmSync(directory, { recursive: true, force: true }))
+const result = spawnSync('pnpm', ['db:migrate'], { env, stdio: 'inherit' })
+if (result.status !== 0) process.exit(result.status ?? 1)
+
+const seed = spawnSync(
+  'pnpm',
+  ['user:create', 'LEARNER', 'tester', 'Test Learner'],
+  { env, input: 'test-only-password', stdio: ['pipe', 'inherit', 'inherit'] },
+)
+if (seed.status !== 0) process.exit(seed.status ?? 1)
+
+const server = spawn(process.execPath, ['--import', 'tsx', 'src/server.ts'], {
+  cwd: 'apps/api',
+  env,
+  stdio: 'inherit',
+})
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.once(signal, () => server.kill(signal))
+}
+server.on('exit', (code) => {
+  process.exitCode = code ?? 1
+})
