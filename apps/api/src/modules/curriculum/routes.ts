@@ -14,6 +14,7 @@ import {
   historySchema,
   historyQuerySchema,
   completionSchema,
+  rewardsSchema,
   bookmarkSchema,
   bookmarkInputSchema,
   courseSchema,
@@ -31,6 +32,7 @@ import type {
 } from '@promethee/contracts'
 import type { CurriculumRepository } from '@promethee/database'
 import { resolveLocale } from '@promethee/i18n/locales'
+import { learningRewards } from './rewards.js'
 
 interface Options {
   repository: CurriculumRepository
@@ -217,6 +219,19 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
           evidence: { ...firstSketch, title, locale },
         },
       ])
+    },
+  )
+
+  app.get(
+    '/me/rewards',
+    { schema: { response: { 200: rewardsSchema, 401: errorSchema } } },
+    async (request, reply) => {
+      const profile = profiles.get(request)
+      if (!profile)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      return learningRewards(
+        await repository.listRewardCompletions(profile.id, new Date()),
+      )
     },
   )
 

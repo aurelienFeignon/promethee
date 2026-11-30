@@ -15,6 +15,7 @@ import {
   exerciseResultSchema,
   historySchema,
   completionSchema,
+  rewardsSchema,
   bookmarkSchema,
   courseSchema,
   lessonSchema,
@@ -181,6 +182,8 @@ export function createApiClient(options: ClientOptions) {
     },
     artifactDownloadUrl: (id: string) =>
       `${prefix}/artifacts/${encodeURIComponent(id)}/download`,
+    getRewards: (signal?: AbortSignal) =>
+      parse(request('/me/rewards', { signal }), rewardsSchema),
     getSkills: (signal?: AbortSignal) =>
       parse(request('/me/skills', { signal }), skillsSchema),
     getLearningHistory: (page: number, signal?: AbortSignal) =>

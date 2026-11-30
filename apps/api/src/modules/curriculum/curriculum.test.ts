@@ -108,6 +108,12 @@ it('publishes immutable bilingual content and requires a session to read it', as
       ).toBe('en, fr')
       expect((await get(catalog + '/missing' + lessonUrl)).statusCode).toBe(404)
       expect(list.headers['cache-control']).toBe('no-store')
+      const rewardsUrl = '/api/v1/me/rewards'
+      expect((await app.inject(rewardsUrl)).statusCode).toBe(401)
+      expect((await get(rewardsUrl)).json()).toMatchObject({
+        lessons: 0,
+        points: 0,
+      })
       const skillsUrl = '/api/v1/me/skills'
       expect((await app.inject(skillsUrl)).statusCode).toBe(401)
       const pendingSkills = await get(skillsUrl)
@@ -138,6 +144,21 @@ it('publishes immutable bilingual content and requires a session to read it', as
       expect(repeated.statusCode).toBe(200)
       expect(repeated.json()).toEqual(saved.json())
       expect(saved.json().completedAt).toEqual(expect.any(String))
+      const rewards = await get(rewardsUrl)
+      expect(rewards.headers['cache-control']).toBe('no-store')
+      expect(rewards.json()).toMatchObject({
+        lessons: 1,
+        points: 10,
+        badges: expect.arrayContaining([
+          {
+            id: 'first-lesson',
+            goal: 1,
+            current: 1,
+            earnedAt: saved.json().completedAt,
+          },
+          { id: 'freecad-discovery', goal: 2, current: 1, earnedAt: null },
+        ]),
+      })
       expect((await get(completionUrl)).json()).toEqual(saved.json())
       const other = await db.auth.createAccount({
         email: 'other-curriculum-test@example.com',
@@ -152,6 +173,11 @@ it('publishes immutable bilingual content and requires a session to read it', as
         new Date(Date.now() + 60_000),
         new Date(),
       )
+      const otherRewards = await app.inject({
+        url: rewardsUrl,
+        headers: { cookie: 'promethee_session=' + otherToken },
+      })
+      expect(otherRewards.json()).toMatchObject({ lessons: 0, points: 0 })
       const reviewsUrl = '/api/v1/skills/first-sketch/practical-reviews'
       const getCandidates = (reviewerToken: string) =>
         app.inject({
@@ -406,6 +432,30 @@ it('publishes immutable bilingual content and requires a session to read it', as
       expect(() =>
         run(['content:publish', reordered, '--revise-from', revisionPath]),
       ).toThrow(/changes lesson structure/)
+      const secondLesson = await app.inject({
+        method: 'POST',
+        url:
+          catalog +
+          '/freecad/modules/discovery/lessons/check-constraints/completion',
+        headers: {
+          cookie: 'promethee_session=' + token,
+          origin: 'http://localhost:5173',
+        },
+      })
+      expect(secondLesson.statusCode).toBe(200)
+      expect((await get(rewardsUrl)).json()).toMatchObject({
+        lessons: 2,
+        points: 20,
+        badges: expect.arrayContaining([
+          {
+            id: 'freecad-discovery',
+            goal: 2,
+            current: 2,
+            earnedAt: secondLesson.json().completedAt,
+          },
+          { id: 'freecad-course', goal: 12, current: 2, earnedAt: null },
+        ]),
+      })
     } finally {
       await app.close()
       await db.close()

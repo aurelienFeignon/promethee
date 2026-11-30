@@ -1,5 +1,6 @@
-import { Alert, Button, Stack } from '@mui/material'
+import { Alert, Button, Stack, Typography } from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
@@ -19,7 +20,7 @@ export function LessonCompletion({
   moduleSlug,
   lessonSlug,
 }: Props) {
-  const { t, i18n } = useTranslation('curriculum')
+  const { t, i18n } = useTranslation(['curriculum', 'skills'])
   const queryClient = useQueryClient()
   const client = createApiClient({
     getLanguage: () => resolveLocale(i18n.resolvedLanguage),
@@ -44,10 +45,25 @@ export function LessonCompletion({
       queryClient.setQueryData(queryKey, data)
       void queryClient.invalidateQueries({ queryKey: ['skills', userId] })
       void queryClient.invalidateQueries({
+        queryKey: ['learning-rewards', userId],
+      })
+      void queryClient.invalidateQueries({
         queryKey: ['learning-history', userId],
       })
     },
   })
+
+  const rewards = useQuery({
+    queryKey: ['learning-rewards', userId],
+    queryFn: ({ signal }) => client.getRewards(signal),
+    enabled: completion.isSuccess,
+    retry: false,
+  })
+  const unlocked = completion.data?.completedAt
+    ? (rewards.data?.badges.filter(
+        ({ earnedAt }) => earnedAt === completion.data.completedAt,
+      ) ?? [])
+    : []
 
   return (
     <Stack spacing={3}>
@@ -59,9 +75,29 @@ export function LessonCompletion({
         retry={() => void status.refetch()}
       />
       {status.data?.completedAt ? (
-        <Alert severity="success" role="status">
-          {t('finished')}
-        </Alert>
+        <>
+          <Alert severity="success" role="status">
+            {t('finished')}
+          </Alert>
+          {unlocked.length > 0 && (
+            <Alert severity="success" role="status">
+              {unlocked.map(({ id }) => (
+                <Typography key={id}>
+                  {t('skills:badgeUnlocked', {
+                    badge: t(`skills:rewards.${id}.title`),
+                  })}
+                </Typography>
+              ))}
+            </Alert>
+          )}
+          <Button
+            component={Link}
+            to="/skills"
+            sx={{ alignSelf: 'flex-start' }}
+          >
+            {t('skills:viewRewards')}
+          </Button>
+        </>
       ) : (
         status.isSuccess && (
           <>

@@ -129,6 +129,23 @@ export function createCurriculumRepository(client: PrismaClient) {
           },
         },
       }),
+    listRewardCompletions: (userId: string, now: Date) =>
+      client.lessonCompletion.findMany({
+        where: {
+          userId,
+          lesson: { module: { course: { publishedAt: { lte: now } } } },
+        },
+        select: {
+          completedAt: true,
+          lesson: {
+            select: {
+              module: {
+                select: { slug: true, course: { select: { slug: true } } },
+              },
+            },
+          },
+        },
+      }),
     getCompletion: (userId: string, lessonId: string) =>
       client.lessonCompletion.findUnique({
         where: { userId_lessonId: { userId, lessonId } },

@@ -27,5 +27,60 @@
   "masteryCriterion": "Create a fully constrained 60 × 35 mm rectangle centred on the origin in a new FreeCAD sketch. Then change its width to 50 mm. Check that the centre and height remain unchanged and explain which constraints preserve them.",
   "masteryAttestation": "I observed the centred, fully constrained rectangle. The learner changed the width from 60 to 50 mm, preserved the 35 mm height and centring, and explained the constraints.",
   "approveMastery": "Approve mastery",
-  "masteredOn": "Mastery approved on {date}"
+  "masteredOn": "Mastery approved on {date}",
+  "rewardsTitle": "My badges and points",
+  "rewardsLoading": "Loading rewards…",
+  "points": "{count, plural, one {# point} other {# points}}",
+  "completedLessons": "{count, plural, one {# lesson completed} other {# lessons completed}}",
+  "badgeCount": "{earned} of {total} badges",
+  "pointsRule": "Completing each lesson for the first time earns 10 points.",
+  "badgeProgress": "{current} / {goal} lessons",
+  "badgeUnlocked": "New badge earned — {badge}",
+  "viewRewards": "View my badges",
+  "rewards": {
+    "first-lesson": {
+      "title": "First step",
+      "criterion": "Complete your first lesson."
+    },
+    "five-lessons": {
+      "title": "Making progress",
+      "criterion": "Complete 5 lessons."
+    },
+    "ten-lessons": {
+      "title": "Ten lessons",
+      "criterion": "Complete 10 lessons."
+    },
+    "freecad-discovery": {
+      "title": "First drawings",
+      "criterion": "Complete 2 lessons in Discover the Sketcher workbench."
+    },
+    "freecad-solids": {
+      "title": "Moving into 3D",
+      "criterion": "Complete 2 lessons in From sketch to part."
+    },
+    "freecad-precision": {
+      "title": "Precisely placed holes",
+      "criterion": "Complete 3 lessons in Cut and position."
+    },
+    "freecad-parametric": {
+      "title": "Editable part",
+      "criterion": "Complete 2 lessons in Edit a part without redrawing."
+    },
+    "freecad-capstone": {
+      "title": "Two-hole plate",
+      "criterion": "Complete all 3 lessons in the FreeCAD final project."
+    },
+    "freecad-course": {
+      "title": "FreeCAD course",
+      "criterion": "Complete 12 lessons in the FreeCAD course."
+    },
+    "printing-course": {
+      "title": "First prints",
+      "criterion": "Complete 3 lessons in the 3D Printing course."
+    },
+    "electronics-course": {
+      "title": "First circuits",
+      "criterion": "Complete 3 lessons in the Electronics course."
+    }
+  }
 }

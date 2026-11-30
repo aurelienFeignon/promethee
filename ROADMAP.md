@@ -65,6 +65,8 @@ Le niveau Autonomie exige une esquisse réalisée seul et observée par un admin
 
 Le niveau Maîtrise demande un autre exercice. Créer un rectangle entièrement contraint et centré, modifier sa largeur, puis expliquer les contraintes qui préservent le centrage et la hauteur. L’administrateur atteste ce second exercice après la validation de l’autonomie. La preuve et la date de maîtrise sont indépendantes de la date d’autonomie. Le test API ciblé vérifie les droits, l’ordre des niveaux et le rejeu. Le scénario Playwright valide le passage d’Autonomie à Maîtrise entre les deux comptes. Les huit tests Vitest, le typage, le lint et le contrôle de format passent.
 
+Compétences affiche aussi les récompenses personnelles. Chaque leçon terminée vaut dix points une seule fois. La collection réunit les jalons de progression, les modules FreeCAD, le projet final et les trois parcours. Les critères et les dates sont calculés à partir de l’historique, ce qui réutilise les acquis existants. Les seuils demeurent fixes quand le catalogue s’enrichit.
+
 ## Phase 6 en cours
 
 La bibliothèque privée permet aux deux comptes de déposer et télécharger des fichiers STL binaires jusqu’à 5 Mio. SQLite stocke les métadonnées et les fichiers résident hors base. Le test API confirme la limite, le refus des fichiers invalides et l’accès aux téléchargements entre les deux rôles. Le typage passe. Playwright confirme le dépôt et le téléchargement avec le nom attendu. Les neuf tests Vitest, le typage, le lint et le contrôle de format passent. La prévisualisation 3D est la prochaine tranche.

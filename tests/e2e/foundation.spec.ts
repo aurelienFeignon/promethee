@@ -211,9 +211,16 @@ test('validates the real API, local preferences and network recovery', async ({
     .getByRole('button', { name: 'Marquer la leçon comme terminée' })
     .click()
   await expect(page.getByText('Leçon terminée', { exact: true })).toBeVisible()
+  await expect(
+    page.getByText('Nouveau badge obtenu — Premier pas'),
+  ).toBeVisible()
   await page.reload()
   await expect(page.getByText('Leçon terminée', { exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Compétences' }).click()
+  await expect(
+    page.getByRole('heading', { name: 'Mes badges et mes points' }),
+  ).toBeVisible()
+  await expect(page.getByText('10 points', { exact: true })).toBeVisible()
   await expect(
     page.getByRole('heading', { name: 'Premiers pas dans Sketcher' }),
   ).toBeVisible()
@@ -224,7 +231,11 @@ test('validates the real API, local preferences and network recovery', async ({
     page.getByText('Pratique accompagnée', { exact: true }),
   ).toBeVisible()
   await expect(page.getByText(/QCM réussi le/)).toBeVisible()
-  await expect(page.getByText(/Obtenu le/)).toBeVisible()
+  await expect(
+    page
+      .getByRole('region', { name: 'Premiers pas dans Sketcher' })
+      .getByText(/Obtenu le/),
+  ).toBeVisible()
   await page.getByRole('link', { name: 'Historique' }).click()
   await expect(page.getByRole('heading', { name: 'Historique' })).toBeVisible()
   await expect(page.locator('time')).toHaveAttribute('datetime', /T/)

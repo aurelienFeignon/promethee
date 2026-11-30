@@ -8,6 +8,7 @@ import { designTokens } from '@promethee/design-tokens'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
+import { RewardsPanel } from './RewardsPanel'
 import { PracticalReviewPanel } from './PracticalReviewPanel'
 import { lessonPath } from './lessonPath'
 
@@ -30,6 +31,7 @@ export function SkillsPage({
   return (
     <Stack component="main" spacing={4} sx={{ py: 2 }}>
       <PageHeading title={t('title')} />
+      <RewardsPanel userId={userId} />
       <QueryState
         loading={skills.isPending}
         loadingText={t('loading')}

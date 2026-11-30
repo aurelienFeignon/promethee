@@ -27,5 +27,60 @@
   "masteryCriterion": "Dans une nouvelle esquisse FreeCAD, crée un rectangle de 60 × 35 mm centré sur l’origine et entièrement contraint. Modifie ensuite la largeur à 50 mm. Vérifie que le centre et la hauteur restent inchangés, puis explique quelles contraintes les maintiennent.",
   "masteryAttestation": "J’ai observé le rectangle centré et entièrement contraint. La personne a changé la largeur de 60 à 50 mm, conservé la hauteur de 35 mm et le centrage, puis expliqué ses contraintes.",
   "approveMastery": "Valider la maîtrise",
-  "masteredOn": "Maîtrise validée le {date}"
+  "masteredOn": "Maîtrise validée le {date}",
+  "rewardsTitle": "Mes badges et mes points",
+  "rewardsLoading": "Chargement des récompenses…",
+  "points": "{count, plural, one {# point} other {# points}}",
+  "completedLessons": "{count, plural, one {# leçon terminée} other {# leçons terminées}}",
+  "badgeCount": "{earned} badges sur {total}",
+  "pointsRule": "Chaque leçon terminée rapporte 10 points la première fois.",
+  "badgeProgress": "{current} / {goal} leçons",
+  "badgeUnlocked": "Nouveau badge obtenu — {badge}",
+  "viewRewards": "Voir mes badges",
+  "rewards": {
+    "first-lesson": {
+      "title": "Premier pas",
+      "criterion": "Termine une première leçon."
+    },
+    "five-lessons": {
+      "title": "Sur ta lancée",
+      "criterion": "Termine 5 leçons."
+    },
+    "ten-lessons": {
+      "title": "Dix leçons",
+      "criterion": "Termine 10 leçons."
+    },
+    "freecad-discovery": {
+      "title": "Premiers tracés",
+      "criterion": "Termine 2 leçons du module Découvrir l’atelier Sketcher."
+    },
+    "freecad-solids": {
+      "title": "Passage en 3D",
+      "criterion": "Termine 2 leçons du module De l’esquisse à la pièce."
+    },
+    "freecad-precision": {
+      "title": "Trous bien placés",
+      "criterion": "Termine 3 leçons du module Percer et positionner."
+    },
+    "freecad-parametric": {
+      "title": "Pièce modifiable",
+      "criterion": "Termine 2 leçons du module Modifier une pièce sans la redessiner."
+    },
+    "freecad-capstone": {
+      "title": "Plaque à deux trous",
+      "criterion": "Termine les 3 leçons du projet final FreeCAD."
+    },
+    "freecad-course": {
+      "title": "Cursus FreeCAD",
+      "criterion": "Termine 12 leçons du cursus FreeCAD."
+    },
+    "printing-course": {
+      "title": "Premières impressions",
+      "criterion": "Termine 3 leçons du parcours Impression 3D."
+    },
+    "electronics-course": {
+      "title": "Premiers circuits",
+      "criterion": "Termine 3 leçons du parcours Électronique."
+    }
+  }
 }

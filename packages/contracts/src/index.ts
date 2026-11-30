@@ -80,3 +80,5 @@ export * from './projects.js'
 export * from './skills.js'
 
 export * from './artifacts.js'
+
+export * from './rewards.js'
