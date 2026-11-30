@@ -14,8 +14,12 @@
     {
       "slug": "discovery",
       "translations": {
-        "fr": { "title": "Découvrir l’atelier Sketcher" },
-        "en": { "title": "Discover the Sketcher workbench" }
+        "fr": {
+          "title": "Découvrir l’atelier Sketcher"
+        },
+        "en": {
+          "title": "Discover the Sketcher workbench"
+        }
       },
       "lessons": [
         {
@@ -28,19 +32,19 @@
               "steps": [
                 {
                   "title": "Choisir le plan",
-                  "instruction": "Dans un nouveau document FreeCAD, ouvre l’atelier Part Design. Lance la création d’une esquisse et sélectionne le plan XY. Repère où les deux axes se croisent."
+                  "instruction": "Une esquisse est un dessin en deux dimensions. Le plan XY est la feuille virtuelle sur laquelle tu dessines. Prépare FreeCAD et une souris. Faites cette leçon à deux en alternant la souris et la lecture à voix haute.\n\nDans FreeCAD, clique sur Fichier → Nouveau. En haut, choisis l’atelier Part Design. Dans le menu Esquisse, clique sur Créer une esquisse. Dans le panneau Tâches, choisis Plan XY puis OK. Tu dois voir les axes se croiser au centre."
                 },
                 {
                   "title": "Dessiner le rectangle",
-                  "instruction": "Dans Sketcher, choisis l’outil Rectangle. Clique sur l’origine pour le premier coin, puis place le coin opposé en haut à droite. Quitte l’outil avant de sélectionner les lignes."
+                  "instruction": "Dans l’atelier Sketcher, choisis Créer un rectangle dans Esquisse → Géométries de l’esquisse. Tu peux aussi appuyer sur G puis R, l’une après l’autre. Clique d’abord au croisement des axes, puis plus haut et à droite. La taille est approximative. Si l’outil attend un autre rectangle, appuie une fois sur Échap pour quitter l’outil.\n\nCommence par un rectangle approximatif. Le sens d’ouverture peut être inversé si tu as cliqué à gauche du centre. Tu peux continuer avec ce rectangle si un de ses coins est attaché au croisement des axes."
                 },
                 {
                   "title": "Donner les dimensions",
-                  "instruction": "Sélectionne un côté horizontal et applique une contrainte de longueur horizontale de 40 mm. Fais de même sur un côté vertical avec une longueur de 25 mm. Vérifie que les deux cotes sont visibles."
+                  "instruction": "Clique sur le milieu d’un côté horizontal, sans sélectionner de coin. Dans Esquisse → Contraintes de l’esquisse, choisis Contrainte de distance horizontale (raccourci L), saisis 40 mm et valide. Clique ensuite sur le milieu d’un côté vertical et utilise Contrainte de distance verticale (raccourci I) pour saisir 25 mm. Si un côté est déjà coté, double-clique sur la cote affichée pour la modifier.\n\nSi une cote de 25 mm est déjà affichée au-dessus du rectangle, c’est la largeur. Double-clique dessus pour la mettre à 40 mm, puis ajoute 25 mm sur un côté vertical. Le symbole vertical garde le côté droit. Il faut la cote de distance verticale pour fixer sa hauteur."
                 },
                 {
                   "title": "Vérifier et enregistrer",
-                  "instruction": "Contrôle que le contour reste fermé et que le premier coin est à l’origine. Ferme l’édition de l’esquisse et enregistre ton fichier FreeCAD."
+                  "instruction": "Vérifie que les valeurs 40 et 25 s’affichent et que le premier coin est au croisement des axes. Clique sur Fermer dans le panneau Tâches, puis Fichier → Enregistrer sous et nomme le fichier première-esquisse.FCStd. Reviens dans Prométhée pour répondre au QCM.\n\nVérification. Tu dois voir 40 mm sur une cote horizontale et 25 mm sur une cote verticale. Si le panneau indiquait un degré de liberté juste avant la dernière cote, la forme pouvait encore changer de hauteur. Une fois les valeurs vérifiées, sauvegarde le fichier qui servira aux prochaines leçons."
                 }
               ]
             },
@@ -50,19 +54,621 @@
               "steps": [
                 {
                   "title": "Choose the plane",
-                  "instruction": "In a new FreeCAD document, open the Part Design workbench. Create a sketch and choose the XY plane. Find the point where the two axes meet."
+                  "instruction": "A sketch is a two-dimensional drawing. The XY plane is the virtual sheet you draw on. Have FreeCAD and a mouse ready. Take turns operating the mouse and reading the steps aloud.\n\nIn FreeCAD, choose File → New. Select the Part Design workbench at the top. In the Sketch menu, choose Create sketch. In the Tasks panel, select the XY plane, then choose OK. You should see the axes crossing at the centre."
                 },
                 {
                   "title": "Draw the rectangle",
-                  "instruction": "In Sketcher, choose the Rectangle tool. Click the origin for the first corner, then place the opposite corner above and to the right. Leave the tool before selecting lines."
+                  "instruction": "In Sketcher, select Create rectangle under Sketch → Sketcher geometries. You can also press G then R, one after the other. Click where the axes cross, then click above and to the right. Estimate the size for now. If the tool is waiting for another rectangle, press Esc once to leave the tool.\n\nStart with a rough rectangle. It may appear on the other side if your second click was left of the origin. You can still use it if one corner is attached to where the axes meet."
                 },
                 {
                   "title": "Set the dimensions",
-                  "instruction": "Select a horizontal edge and constrain its horizontal length to 40 mm. Do the same for a vertical edge with a length of 25 mm. Check that both dimensions are visible."
+                  "instruction": "Click the middle of one horizontal edge, away from its endpoints. In Sketch → Sketcher constraints, choose Constrain horizontal distance (shortcut L), enter 40 mm and confirm. Click the middle of one vertical edge and use Constrain vertical distance (shortcut I) to enter 25 mm. If an edge already has a dimension, double-click the displayed value to edit it.\n\nIf you already see 25 mm above the rectangle, that is its width. Double-click it and enter 40 mm, then add 25 mm to a vertical edge. The vertical symbol keeps the edge upright. The vertical distance dimension sets its height."
                 },
                 {
                   "title": "Check and save",
-                  "instruction": "Check that the outline is closed and that the first corner is at the origin. Close the sketch editor and save your FreeCAD file."
+                  "instruction": "Check that you can see 40 and 25 and that the first corner is where the axes cross. Choose Close in the Tasks panel, then File → Save As and name the file first-sketch.FCStd. Return to Prométhée for the quiz.\n\nCheck your work. You should see 40 mm on a horizontal dimension and 25 mm on a vertical one. If the panel showed one degree of freedom before the last dimension, the height could still vary. Save the file for the next lessons."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "check-constraints",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Vérifier les contraintes d’une esquisse",
+              "summary": "Vérifie que seule la cote voulue change quand tu modifies un rectangle.",
+              "steps": [
+                {
+                  "title": "Reprendre une copie",
+                  "instruction": "Prépare ton fichier première-esquisse.FCStd. Dans FreeCAD, fais Fichier → Enregistrer sous avec le nom essai-contraintes.FCStd. Dans l’arbre à gauche, déplie le corps si nécessaire et double-clique sur l’esquisse.\n\nDuplique ton document de la première leçon et ouvre son esquisse en édition. Garde l’original pour pouvoir comparer les deux versions."
+                },
+                {
+                  "title": "Observer les déplacements",
+                  "instruction": "Essaie de déplacer doucement un sommet. Note ce qui bouge. Vérifie la coïncidence du premier coin avec l’origine et repère les contraintes horizontales et verticales.\n\nDans le panneau Tâches, lis le nombre de degrés de liberté. Un degré de liberté désigne un mouvement encore possible. Si le rectangle est déjà entièrement contraint, le sommet ne doit pas bouger."
+                },
+                {
+                  "title": "Modifier une cote",
+                  "instruction": "Passe la largeur de 40 à 50 mm sans toucher à la hauteur. Vérifie que la hauteur reste à 25 mm et que le premier coin reste attaché à l’origine.\n\nDouble-clique sur le nombre 40 mm affiché au-dessus ou au-dessous du rectangle. Si tu modifies la valeur 25 mm à la place, annule et repère la cote dont les flèches sont horizontales."
+                },
+                {
+                  "title": "Faire le point",
+                  "instruction": "Explique quelle contrainte maintient chaque dimension et laquelle empêche le rectangle de glisser. Enregistre la copie, puis rouvre l’original et retrouve la largeur de 40 mm.\n\nRésultat attendu. La copie affiche 50 × 25 mm, et l’original 40 × 25 mm. Pour l’expliquer à l’autre personne, montre la cote qui a changé, puis le coin qui doit rester attaché à l’origine."
+                }
+              ]
+            },
+            "en": {
+              "title": "Check sketch constraints",
+              "summary": "Check that changing a rectangle dimension leaves the other dimensions alone.",
+              "steps": [
+                {
+                  "title": "Work on a copy",
+                  "instruction": "Have first-sketch.FCStd ready. In FreeCAD, choose File → Save As and name the copy constraint-test.FCStd. Expand the body in the tree on the left if needed and double-click the sketch.\n\nDuplicate the document from the first lesson and open its sketch for editing. Keep the original so you can compare both versions."
+                },
+                {
+                  "title": "Observe what moves",
+                  "instruction": "Gently try to drag one corner. Note what moves. Check that the first corner coincides with the origin and find the horizontal and vertical constraints.\n\nIn the Tasks panel, read the number of degrees of freedom. A degree of freedom is a way the drawing can still move. If the rectangle is already fully constrained, the corner should stay still."
+                },
+                {
+                  "title": "Change one dimension",
+                  "instruction": "Change the width from 40 to 50 mm and leave the height alone. Check that the height stays at 25 mm and the first corner stays attached to the origin.\n\nDouble-click the 40 mm number above or below the rectangle. If you change 25 mm by mistake, undo and look for the dimension with horizontal arrows."
+                },
+                {
+                  "title": "Explain the result",
+                  "instruction": "Explain which constraint holds each dimension and which keeps the rectangle from sliding. Save your copy, then reopen the original and find the 40 mm width.\n\nExpected result. Your copy shows 50 × 25 mm and the original shows 40 × 25 mm. Explain it to your partner by pointing to the dimension that changed and the corner that should stay on the origin."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "solids",
+      "translations": {
+        "fr": {
+          "title": "De l’esquisse à la pièce"
+        },
+        "en": {
+          "title": "From sketch to part"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "first-pad",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Donner du volume à une esquisse",
+              "summary": "Transforme le rectangle de 40 × 25 mm en une plaque de 5 mm d’épaisseur.",
+              "steps": [
+                {
+                  "title": "Choisir le contour",
+                  "instruction": "Prends le document de la première leçon, puis utilise Fichier → Enregistrer sous pour travailler dans une copie nommée plaque.FCStd. Une protrusion ajoute de l’épaisseur au dessin plat.\n\nOuvre la première esquisse dans Part Design, ferme son édition et sélectionne-la dans l’arbre. Vérifie que le contour est fermé."
+                },
+                {
+                  "title": "Créer la protrusion",
+                  "instruction": "Lance Protrusion, indique une longueur de 5 mm et contrôle le sens dans l’aperçu. Valide, puis observe la plaque en vue isométrique.\n\nDans Part Design, cherche Protrusion dans les fonctions additives. Vérifie l’aperçu avant de cliquer sur OK. Si la commande est grisée, sélectionne le nom de l’esquisse dans l’arbre, après avoir fermé son édition."
+                },
+                {
+                  "title": "Relire le modèle",
+                  "instruction": "Déplie la protrusion dans l’arbre pour retrouver l’esquisse qui la pilote. Repère la différence entre une cote du rectangle et la longueur de protrusion.\n\nDans la vue 3D, vérifie que la plaque a une face supérieure et des faces latérales. Si elle ressemble toujours à un rectangle plat, choisis la vue isométrique dans Affichage → Vues standard pour voir l’épaisseur."
+                },
+                {
+                  "title": "Tester une épaisseur",
+                  "instruction": "Sur une copie, change la longueur à 8 mm. Vérifie que seul le volume dans la direction de l’épaisseur change, puis reviens à 5 mm.\n\nRésultat attendu. À 8 mm, la plaque paraît plus épaisse et sa base reste de 40 × 25 mm. Double-clique sur la protrusion dans l’arbre pour rétablir 5 mm et enregistre."
+                }
+              ]
+            },
+            "en": {
+              "title": "Give a sketch volume",
+              "summary": "Turn the 40 × 25 mm rectangle into a plate that is 5 mm thick.",
+              "steps": [
+                {
+                  "title": "Choose the outline",
+                  "instruction": "Use the first lesson document, then choose File → Save As to work on a copy named plate.FCStd. A pad adds thickness to the flat drawing.\n\nOpen the first sketch in Part Design, leave edit mode and select it in the tree. Check that its outline is closed."
+                },
+                {
+                  "title": "Create a pad",
+                  "instruction": "Start Pad, enter a length of 5 mm and check the direction in the preview. Confirm, then look at the plate in isometric view.\n\nIn Part Design, find Pad among the additive features. Check the preview before selecting OK. If the command is unavailable, close sketch editing, then click the sketch name in the tree."
+                },
+                {
+                  "title": "Read the model tree",
+                  "instruction": "Expand the pad in the tree to find the sketch that drives it. Identify how a rectangle dimension differs from the pad length.\n\nIn the 3D view, check for a top face and side faces. If it still looks flat, choose the isometric view under View → Standard Views to see the thickness."
+                },
+                {
+                  "title": "Test another thickness",
+                  "instruction": "In a copy, change the length to 8 mm. Check that only the thickness changes, then return it to 5 mm.\n\nExpected result. At 8 mm the plate is thicker and its base stays 40 × 25 mm. Double-click the pad in the tree to restore 5 mm and save."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "export-part",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Préparer un STL depuis FreeCAD",
+              "summary": "Conserve le modèle modifiable et prépare un fichier maillé pour l’aperçu dans OrcaSlicer.",
+              "steps": [
+                {
+                  "title": "Conserver le modèle source",
+                  "instruction": "Prépare plaque.FCStd, avec la plaque solide visible dans la vue 3D. Vérifie que le fichier s’ouvre et retrouve la protrusion dans l’arbre avant l’export.\n\nEnregistre d’abord le document FreeCAD avec son esquisse et sa protrusion. C’est le fichier à rouvrir pour modifier les cotes."
+                },
+                {
+                  "title": "Exporter la pièce",
+                  "instruction": "Sélectionne le corps solide dans l’arbre et utilise Exporter. Choisis STL et, lorsque l’option est proposée, le type binaire. Enregistre-le avec un nom différent du document FreeCAD.\n\nAprès avoir sélectionné le corps dans l’arbre, choisis Fichier → Exporter. Donne au fichier le nom plaque.stl. Si le STL est vide ou si FreeCAD refuse l’export, assure-toi d’avoir sélectionné le solide plutôt que le dessin plat."
+                },
+                {
+                  "title": "Contrôler les dimensions",
+                  "instruction": "Ouvre le STL dans OrcaSlicer. Vérifie que la plaque mesure environ 40 × 25 × 5 mm et qu’elle repose à plat sur le plateau.\n\nDans OrcaSlicer, utilise Fichier → Importer ou dépose le fichier sur le plateau virtuel. Clique sur la pièce puis ouvre l’outil Échelle pour lire les trois dimensions. Si l’une est inattendue, reviens à FreeCAD et vérifie le corps exporté."
+                },
+                {
+                  "title": "Identifier les deux usages",
+                  "instruction": "Explique quel fichier permet de modifier la cote de 40 mm et lequel suffit pour produire un aperçu du tranchage. Tu peux déposer le STL binaire dans la Bibliothèque.\n\nRésultat attendu. Tu peux rouvrir plaque.FCStd dans FreeCAD et déplacer plaque.stl sur le plateau OrcaSlicer. Garde les deux fichiers. Si la bibliothèque refuse le STL et que tes dimensions sont bonnes, vérifie le format d’export binaire."
+                }
+              ]
+            },
+            "en": {
+              "title": "Prepare an STL from FreeCAD",
+              "summary": "Keep an editable model and make a mesh file to preview in OrcaSlicer.",
+              "steps": [
+                {
+                  "title": "Keep the source model",
+                  "instruction": "Have plate.FCStd ready with the solid plate visible in 3D. Reopen the file and check that the pad is in the tree before exporting.\n\nFirst save the FreeCAD document with its sketch and pad. Reopen this file when you need to edit dimensions."
+                },
+                {
+                  "title": "Export the part",
+                  "instruction": "Select the solid body in the tree and use Export. Choose STL and choose the binary option when offered. Give it a different filename from the FreeCAD document.\n\nSelect the body in the tree and choose File → Export. Name the file plate.stl. If it is empty or FreeCAD refuses to export, check that you selected the solid body rather than the flat sketch."
+                },
+                {
+                  "title": "Check the dimensions",
+                  "instruction": "Open the STL in OrcaSlicer. Check that the plate is approximately 40 × 25 × 5 mm and sits flat on the build plate.\n\nIn OrcaSlicer, use File → Import or drop the file onto the virtual plate. Select the part, then open Scale to read all three dimensions. If one looks wrong, return to FreeCAD and check the exported body."
+                },
+                {
+                  "title": "Recognise the two uses",
+                  "instruction": "Explain which file lets you edit the 40 mm dimension and which is enough to preview slicing. You can upload the binary STL to the Library.\n\nExpected result. You can reopen plate.FCStd in FreeCAD and move plate.stl on the OrcaSlicer plate. Keep both files. If the Library rejects the STL even though its dimensions look right, check that the export format is binary."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "precision",
+      "translations": {
+        "fr": {
+          "title": "Percer et positionner"
+        },
+        "en": {
+          "title": "Cut and position"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "circle-diameter",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Dessiner un cercle coté",
+              "summary": "Crée un disque de 20 mm de diamètre et vérifie que son centre reste sur l’origine.",
+              "steps": [
+                {
+                  "title": "Créer une esquisse",
+                  "instruction": "Crée un nouveau document, passe dans Part Design et ouvre une esquisse sur le plan XY. Repère l’origine au croisement des axes."
+                },
+                {
+                  "title": "Placer le centre",
+                  "instruction": "Choisis le cercle par centre. Survole l’origine et attends l’indicateur de coïncidence avant de cliquer. Clique ensuite ailleurs pour donner un rayon approché, puis quitte l’outil avec Échap."
+                },
+                {
+                  "title": "Appliquer le diamètre",
+                  "instruction": "Sélectionne le bord rond et cherche la contrainte de diamètre dans le menu des contraintes. Entre 20 mm. Si une cote de rayon existe déjà, règle-la à 10 mm à la place."
+                },
+                {
+                  "title": "Vérifier et enregistrer",
+                  "instruction": "Le solveur doit indiquer zéro degré de liberté. Si le centre bouge, sélectionne son point et l’origine avec Ctrl, puis applique la coïncidence. Ferme, fais une protrusion de 5 mm, puis enregistre disque.FCStd."
+                }
+              ]
+            },
+            "en": {
+              "title": "Draw a dimensioned circle",
+              "summary": "Make a 20 mm disc and check that its centre stays at the origin.",
+              "steps": [
+                {
+                  "title": "Create a sketch",
+                  "instruction": "Create a new document, switch to Part Design, and open a sketch on the XY plane. Find the origin where the axes cross."
+                },
+                {
+                  "title": "Place the centre",
+                  "instruction": "Choose the centre-and-rim circle tool. Hover over the origin until the coincidence indicator appears, then click. Click elsewhere to set an approximate radius, then press Esc to leave the tool."
+                },
+                {
+                  "title": "Set the diameter",
+                  "instruction": "Select the circular edge and find the diameter constraint in the constraints menu. Enter 20 mm. If a radius dimension already exists, set it to 10 mm instead."
+                },
+                {
+                  "title": "Check and save",
+                  "instruction": "The solver should show zero degrees of freedom. If the centre can move, Ctrl-select the centre point and the origin, then apply coincidence. Close, pad by 5 mm, and save as disc.FCStd."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "through-hole",
+          "minutes": 25,
+          "translations": {
+            "fr": {
+              "title": "Percer une plaque de part en part",
+              "summary": "Perce un trou rectangulaire dans une nouvelle plaque et vérifie la profondeur de coupe.",
+              "steps": [
+                {
+                  "title": "Préparer le solide",
+                  "instruction": "Dans un nouveau document, dessine sur XY un rectangle de 40 × 25 mm qui part de l’origine vers la droite et le haut. Fais une protrusion de 5 mm et enregistre une copie nommée plaque-percee.FCStd."
+                },
+                {
+                  "title": "Dessiner sur la face",
+                  "instruction": "Affiche la vue de dessus. Clique dans la surface de la plaque, puis crée une esquisse. Trace un petit rectangle entièrement à l’intérieur de la plaque et cote-le à 12 × 8 mm. Laisse de la matière entre ce rectangle et chacun des quatre bords."
+                },
+                {
+                  "title": "Enlever la matière",
+                  "instruction": "Ferme l’esquisse et sélectionne-la dans l’arbre. Lance Cavité (Pocket) dans les fonctions soustractives. Pour comparer, saisis d’abord une profondeur de 2 mm et regarde l’aperçu. Choisis ensuite À travers tout et valide."
+                },
+                {
+                  "title": "Contrôler le trou",
+                  "instruction": "En vue isométrique, incline la pièce ou passe en vue de dessous. Le même trou doit être visible des deux côtés. Si l’aperçu ne mordait pas dans la plaque, vérifie que l’esquisse est sur la face du dessus et que le sens de coupe entre dans la matière. Enregistre."
+                }
+              ]
+            },
+            "en": {
+              "title": "Cut a through-hole",
+              "summary": "Cut a rectangular opening in a new plate and check the cutting depth.",
+              "steps": [
+                {
+                  "title": "Prepare the solid",
+                  "instruction": "In a new document, draw a 40 × 25 mm rectangle on XY from the origin up and to the right. Pad it by 5 mm and save as drilled-plate.FCStd."
+                },
+                {
+                  "title": "Sketch on the face",
+                  "instruction": "Switch to top view. Click inside the top face, then create a sketch. Draw a small rectangle entirely within the plate and dimension it to 12 × 8 mm. Leave material between the rectangle and each of the four edges."
+                },
+                {
+                  "title": "Remove material",
+                  "instruction": "Close the sketch and select it in the tree. Launch Pocket from the subtractive features. For comparison, first preview a depth of 2 mm. Then choose Through all and confirm."
+                },
+                {
+                  "title": "Check the opening",
+                  "instruction": "In isometric view, rotate the part or switch to bottom view. The same opening should be visible on both sides. If the preview did not cut the plate, check that the sketch is on the top face and that the cutting direction enters the material. Save."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "locate-hole",
+          "minutes": 30,
+          "translations": {
+            "fr": {
+              "title": "Placer un trou par ses coordonnées",
+              "summary": "Positionne un trou circulaire à 12 mm du bord gauche et à 12 mm du bord inférieur.",
+              "steps": [
+                {
+                  "title": "Préparer la référence",
+                  "instruction": "Repars d’une plaque de 40 × 25 × 5 mm qui s’étend vers la droite et le haut depuis l’origine. Choisis la face du dessus et ouvre une esquisse. Vérifie que les axes se croisent au coin inférieur gauche avant de continuer."
+                },
+                {
+                  "title": "Dessiner et coter",
+                  "instruction": "Place un cercle approximativement en haut à droite de l’origine, à l’intérieur de la plaque et à l’écart des axes. Quitte l’outil. Sélectionne le bord du cercle et ajoute un diamètre de 6 mm."
+                },
+                {
+                  "title": "Fixer le centre",
+                  "instruction": "Clique sur le point central du cercle. Applique la distance horizontale et saisis 12 mm. Resélectionne le centre, puis applique une distance verticale de 12 mm. Tu dois obtenir zéro degré de liberté. Si l’une des cotes est refusée, regarde si le centre est déjà attaché à un axe par une contrainte automatique."
+                },
+                {
+                  "title": "Vérifier la position",
+                  "instruction": "Lis les trois cotes avant de fermer. Fais une Cavité À travers tout et vérifie que le trou est entouré de matière. Sauvegarde sous trou-cote.FCStd. Explique à ton binôme quelle cote modifier pour avancer le trou de 2 mm vers la droite."
+                }
+              ]
+            },
+            "en": {
+              "title": "Locate a hole with coordinates",
+              "summary": "Locate a circular hole 12 mm from the left and bottom edges.",
+              "steps": [
+                {
+                  "title": "Set up the reference",
+                  "instruction": "Start with a 40 × 25 × 5 mm plate extending up and to the right from the origin. Select the top face and create a sketch. Confirm that the axes cross at the lower-left corner before continuing."
+                },
+                {
+                  "title": "Draw and dimension",
+                  "instruction": "Draw a rough circle above and to the right of the origin, inside the plate and away from the axes. Exit the tool. Select the rim and add a 6 mm diameter."
+                },
+                {
+                  "title": "Constrain the centre",
+                  "instruction": "Select the centre point. Apply a horizontal distance of 12 mm. Reselect the centre and apply a vertical distance of 12 mm. The solver should show zero degrees of freedom. If a dimension is rejected, check whether an automatic constraint already tied the centre to an axis."
+                },
+                {
+                  "title": "Check the location",
+                  "instruction": "Read all three dimensions before closing. Make a Through all pocket and check that material surrounds the hole. Save as dimensioned-hole.FCStd. Tell your partner which dimension moves the hole 2 mm to the right."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "parametric-design",
+      "translations": {
+        "fr": {
+          "title": "Modifier une pièce sans la redessiner"
+        },
+        "en": {
+          "title": "Edit a part without redrawing"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "edit-feature-tree",
+          "minutes": 25,
+          "translations": {
+            "fr": {
+              "title": "Modifier une pièce dans l’arbre",
+              "summary": "Fais passer l’épaisseur de 5 à 8 mm et contrôle que le trou reste traversant.",
+              "steps": [
+                {
+                  "title": "Identifier les opérations",
+                  "instruction": "Ouvre trou-cote.FCStd et fais Enregistrer sous → trou-variante.FCStd. Déplie le corps dans l’arbre. Montre à ton binôme quelle esquisse pilote la plaque et laquelle pilote le trou."
+                },
+                {
+                  "title": "Prédire puis modifier",
+                  "instruction": "Annonce ce qui va changer à 8 mm. Double-clique sur la protrusion, remplace 5 mm par 8 mm et valide. En vue isométrique, vérifie l’épaisseur. Depuis le dessous, vérifie que le trou reste ouvert."
+                },
+                {
+                  "title": "Comparer deux profondeurs",
+                  "instruction": "Double-clique sur la cavité. Passe temporairement au mode Dimension avec 3 mm et regarde l’aperçu. Rétablis À travers tout et valide. Explique pourquoi ce mode convient à un trou qui doit rester traversant quand l’épaisseur change."
+                },
+                {
+                  "title": "Retrouver une erreur",
+                  "instruction": "Si l’arbre affiche une erreur, lis le premier message et ouvre l’opération concernée. Annule la dernière modification si nécessaire et vérifie l’aperçu avant de refaire le changement. Enregistre la variante à 8 mm avec sa cavité traversante."
+                }
+              ]
+            },
+            "en": {
+              "title": "Edit a part in the model tree",
+              "summary": "Increase thickness from 5 to 8 mm and check that the hole still goes through.",
+              "steps": [
+                {
+                  "title": "Identify the features",
+                  "instruction": "Open dimensioned-hole.FCStd and use Save As → hole-variant.FCStd. Expand the Body in the tree. Show your partner which sketch drives the plate and which one drives the hole."
+                },
+                {
+                  "title": "Predict, then edit",
+                  "instruction": "Predict what will change at 8 mm. Double-click Pad, change 5 mm to 8 mm, and confirm. Check the thickness in isometric view, then check from below that the hole remains open."
+                },
+                {
+                  "title": "Compare two depths",
+                  "instruction": "Double-click Pocket. Temporarily choose Dimension with 3 mm and look at the preview. Restore Through all and confirm. Explain why that mode suits a hole that must stay open when thickness changes."
+                },
+                {
+                  "title": "Find an error",
+                  "instruction": "If the tree shows an error, read the first message and open the affected feature. Undo the last change if needed and examine the preview before trying again. Save the 8 mm variant with a through-pocket."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "finish-edges",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Adoucir une arête",
+              "summary": "Ajoute un congé de 1 mm sur une arête extérieure et contrôle le résultat.",
+              "steps": [
+                {
+                  "title": "Choisir une arête",
+                  "instruction": "Ouvre trou-variante.FCStd, enregistre une copie plaque-finition.FCStd et passe en vue isométrique. Survole le milieu d’une arête située en haut et à l’extérieur de la plaque. Clique quand seule la ligne est en surbrillance."
+                },
+                {
+                  "title": "Créer le congé",
+                  "instruction": "Dans Part Design, lance Congé (Fillet). Saisis 1 mm. Regarde l’aperçu pour vérifier quelle arête est arrondie, puis valide."
+                },
+                {
+                  "title": "Dépanner un congé",
+                  "instruction": "Si plusieurs arêtes s’arrondissent, annule et vérifie que tu as choisi une seule arête. Si l’opération échoue, essaie une autre arête extérieure et réduis le rayon à 0,5 mm pour comparer."
+                },
+                {
+                  "title": "Observer le résultat",
+                  "instruction": "Vérifie que le trou est toujours visible et que le détail arrondi apparaît en dernier dans l’arbre. Retrouve la protrusion et la cavité sous le congé, puis enregistre."
+                }
+              ]
+            },
+            "en": {
+              "title": "Round an edge",
+              "summary": "Add a 1 mm fillet to an outside edge and check the result.",
+              "steps": [
+                {
+                  "title": "Choose an edge",
+                  "instruction": "Open hole-variant.FCStd, save a copy as finished-plate.FCStd, and switch to isometric view. Hover over the middle of an upper outside edge. Click when just the line is highlighted."
+                },
+                {
+                  "title": "Create the fillet",
+                  "instruction": "In Part Design, launch Fillet. Enter 1 mm. Check the preview to identify the rounded edge, then confirm."
+                },
+                {
+                  "title": "Troubleshoot the fillet",
+                  "instruction": "If several edges round over, cancel and check that you selected a single edge. If the operation fails, try another outside edge and reduce the radius to 0.5 mm for comparison."
+                },
+                {
+                  "title": "Inspect the result",
+                  "instruction": "Check that the hole is still visible and that the rounded detail appears last in the tree. Find the Pad and Pocket under the fillet, then save."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "capstone",
+      "translations": {
+        "fr": {
+          "title": "Projet final · Une plaque à deux trous"
+        },
+        "en": {
+          "title": "Final project · A two-hole plate"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "plan-plate",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Lire le plan avant de modéliser",
+              "summary": "Prépare le plan d’une plaque de 60 × 30 × 5 mm avec deux trous de 6 mm.",
+              "steps": [
+                {
+                  "title": "Tracer la vue de dessus",
+                  "instruction": "Prends une feuille. Dessine un rectangle horizontal et note 60 mm pour la largeur et 30 mm pour la hauteur. Marque l’origine au coin inférieur gauche. Note 5 mm à côté pour l’épaisseur du solide."
+                },
+                {
+                  "title": "Placer les deux centres",
+                  "instruction": "Le premier centre est à 12 mm vers la droite et 15 mm vers le haut. Le second est à 48 mm vers la droite et 15 mm vers le haut. Dessine deux cercles et note un diamètre de 6 mm pour chacun."
+                },
+                {
+                  "title": "Vérifier le plan",
+                  "instruction": "Calcule la distance entre les centres. Vérifie ensuite que chaque trou garde 9 mm de matière jusqu’au bord latéral le plus proche, en retirant le rayon de 3 mm aux 12 mm de marge du centre."
+                },
+                {
+                  "title": "Préparer l’ordre des opérations",
+                  "instruction": "Indique sous ton croquis l’ordre prévu pour construire la plaque. Contrôle avec ton binôme. Le résultat attendu est un entraxe de 36 mm et une suite esquisse du contour, protrusion, esquisse des deux cercles, cavité traversante."
+                }
+              ]
+            },
+            "en": {
+              "title": "Read the plan before modelling",
+              "summary": "Plan a 60 × 30 × 5 mm plate with two 6 mm holes.",
+              "steps": [
+                {
+                  "title": "Draw the top view",
+                  "instruction": "Take a sheet of paper. Draw a horizontal rectangle and label it 60 mm wide and 30 mm tall. Mark the origin at the lower-left corner. Write 5 mm alongside for the solid thickness."
+                },
+                {
+                  "title": "Place the two centres",
+                  "instruction": "The first centre is 12 mm right and 15 mm up. The second is 48 mm right and 15 mm up. Draw two circles and label each diameter as 6 mm."
+                },
+                {
+                  "title": "Check the plan",
+                  "instruction": "Calculate the centre-to-centre distance. Then check that each hole leaves 9 mm of material to its nearest side edge by subtracting the 3 mm radius from the 12 mm centre margin."
+                },
+                {
+                  "title": "Plan the feature order",
+                  "instruction": "Write the planned build order under the drawing. Check with your partner. The expected centre spacing is 36 mm, and the sequence is outline sketch, pad, two-circle sketch, and through-pocket."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "build-plate",
+          "minutes": 35,
+          "translations": {
+            "fr": {
+              "title": "Construire la plaque à deux trous",
+              "summary": "Transforme le plan en un modèle FreeCAD coté que tu peux rouvrir et modifier.",
+              "steps": [
+                {
+                  "title": "Construire la base de mémoire",
+                  "instruction": "Dans un nouveau fichier, réalise la base 60 × 30 × 5 mm avec les outils déjà appris. Pars de l’origine et dessine vers le haut et la droite. Vérifie les deux cotes de l’esquisse et l’épaisseur de la protrusion avant de continuer."
+                },
+                {
+                  "title": "Coter les deux cercles",
+                  "instruction": "Dessine les deux cercles dans une même esquisse sur la face du dessus. Donne à chacun un diamètre de 6 mm. Cote les centres à X = 12 et 48 mm, et à Y = 15 mm pour les deux. Si FreeCAD a déjà aligné les centres automatiquement, une seule cote Y suffit avec cette contrainte."
+                },
+                {
+                  "title": "Percer et nommer",
+                  "instruction": "Vérifie que les cercles ne se recouvrent pas et que l’esquisse est entièrement contrainte. Ferme et applique une seule cavité À travers tout. Tu peux renommer les opérations dans l’arbre, par exemple Base 5 mm et Deux trous traversants, avec F2."
+                },
+                {
+                  "title": "Faire relire la pièce",
+                  "instruction": "Demande à ton binôme de suivre le croquis et de vérifier les dimensions dans les esquisses. Montrez les deux ouvertures en vue de dessous, puis enregistrez sous plaque-deux-trous.FCStd. Garde cette version à 5 mm pour la validation finale."
+                }
+              ]
+            },
+            "en": {
+              "title": "Build the two-hole plate",
+              "summary": "Turn the plan into a dimensioned FreeCAD model you can reopen and edit.",
+              "steps": [
+                {
+                  "title": "Build the base from memory",
+                  "instruction": "In a new file, build the 60 × 30 × 5 mm base using the tools you already know. Start at the origin and draw up and right. Confirm both sketch dimensions and the pad thickness before moving on."
+                },
+                {
+                  "title": "Dimension both circles",
+                  "instruction": "Draw both circles in one sketch on the top face. Give each a 6 mm diameter. Dimension the centres at X = 12 and 48 mm and Y = 15 mm for both. If FreeCAD already aligned the centres automatically, that constraint and one Y dimension are enough."
+                },
+                {
+                  "title": "Cut and label",
+                  "instruction": "Check that the circles do not overlap and that the sketch is fully constrained. Close it and apply one Through all pocket. You can rename the features in the tree with F2, for example 5 mm base and Two through-holes."
+                },
+                {
+                  "title": "Ask someone to inspect the part",
+                  "instruction": "Ask your partner to check the sketch dimensions against the drawing. Show both openings in bottom view and save as two-hole-plate.FCStd. Keep this 5 mm version for the final check."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "validate-plate",
+          "minutes": 25,
+          "translations": {
+            "fr": {
+              "title": "Valider et livrer les fichiers",
+              "summary": "Vérifie ton modèle, produis une variante et livre le fichier modifiable avec le STL.",
+              "steps": [
+                {
+                  "title": "Vérifier les dimensions",
+                  "instruction": "Rouvre plaque-deux-trous.FCStd. Dans l’arbre, contrôle la base 60 × 30 mm, l’épaisseur de 5 mm et les deux trous de diamètre 6 mm. Compare les coordonnées au croquis et vérifie les 36 mm entre centres."
+                },
+                {
+                  "title": "Prouver que la pièce se modifie",
+                  "instruction": "Crée une copie avec Enregistrer sous et augmente l’épaisseur à 7 mm. Vérifie que les deux trous débouchent toujours. Si l’un est bouché, ouvre la cavité et contrôle son mode. Ferme la variante et rouvre le modèle à 5 mm."
+                },
+                {
+                  "title": "Préparer les livrables",
+                  "instruction": "Sélectionne le corps dans l’arbre et exporte plaque-deux-trous.stl. Si OrcaSlicer est disponible, importe le STL et contrôle les dimensions 60 × 30 × 5 mm et la présence des deux ouvertures. Tu peux aussi importer le STL dans un nouveau document FreeCAD pour inspecter le maillage et retrouver les ouvertures."
+                },
+                {
+                  "title": "Expliquer le modèle",
+                  "instruction": "Montre le croquis, le FCStd, le STL et ta variante à 7 mm. Explique quelle opération ajoute de la matière, laquelle en enlève et quel fichier un autre élève doit ouvrir pour changer les dimensions. Le projet est réussi si les fichiers s’ouvrent et respectent le plan."
+                }
+              ]
+            },
+            "en": {
+              "title": "Validate and deliver the files",
+              "summary": "Check the model, make a variant, and deliver the editable file with the STL.",
+              "steps": [
+                {
+                  "title": "Check dimensions",
+                  "instruction": "Reopen two-hole-plate.FCStd. In the tree, check the 60 × 30 mm base, 5 mm thickness, and two 6 mm holes. Compare the coordinates with the drawing and verify the 36 mm centre spacing."
+                },
+                {
+                  "title": "Prove the model can be edited",
+                  "instruction": "Use Save As to make a copy and increase the thickness to 7 mm. Check that both holes still go through. If one is closed, open the Pocket and check its mode. Close the variant and reopen the 5 mm model."
+                },
+                {
+                  "title": "Prepare the deliverables",
+                  "instruction": "Select the Body in the tree and export two-hole-plate.stl. If OrcaSlicer is available, import the STL and check the 60 × 30 × 5 mm dimensions and both openings. You can also import the STL into a new FreeCAD document to inspect the mesh and see the openings."
+                },
+                {
+                  "title": "Explain your model",
+                  "instruction": "Show the drawing, FCStd, STL, and 7 mm variant. Explain which feature adds material, which one removes it, and which file another learner opens to change dimensions. The project passes when the files open and match the drawing."
                 }
               ]
             }

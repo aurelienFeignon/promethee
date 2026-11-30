@@ -78,6 +78,14 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('heading', { name: 'Discover the Sketcher workbench' }),
   ).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'Final project · A two-hole plate' }),
+  ).toBeVisible()
+  await page
+    .getByRole('link', { name: /Validate and deliver the files/ })
+    .click()
+  await expect(page.getByText(/36 mm centre spacing/)).toBeVisible()
+  await page.goBack()
   await page.getByRole('link', { name: /Create your first sketch/ }).click()
   await expect(
     page.getByRole('heading', { name: 'Create your first sketch' }),

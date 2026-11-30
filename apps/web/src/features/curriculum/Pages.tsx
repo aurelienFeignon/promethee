@@ -303,7 +303,7 @@ export function LessonPage({ userId }: { userId: string }) {
                 contentLanguage={lesson.locale}
               />
               <LessonCompletion
-                key={`${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
+                key={`completion/${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
                 userId={userId}
                 courseSlug={courseSlug}
                 moduleSlug={moduleSlug}
