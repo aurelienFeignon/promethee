@@ -8,6 +8,7 @@ const app = await createApp({
   auth: {
     repository: database.auth,
     curriculum: database.curriculum,
+    projects: database.projects,
     origins: new Set(environment.AUTH_ORIGINS),
   },
   logLevel: environment.LOG_LEVEL,

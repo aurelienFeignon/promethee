@@ -13,6 +13,8 @@ import enErrors from './messages/en/errors.json'
 
 import frCurriculum from './messages/fr/curriculum.json'
 import enCurriculum from './messages/en/curriculum.json'
+import frProjects from './messages/fr/projects.json'
+import enProjects from './messages/en/projects.json'
 import frAuth from './messages/fr/auth.json'
 import enAuth from './messages/en/auth.json'
 
@@ -25,6 +27,7 @@ export const resources = {
     dashboard: frDashboard,
     errors: frErrors,
     auth: frAuth,
+    projects: frProjects,
     curriculum: frCurriculum,
   },
   en: {
@@ -33,6 +36,7 @@ export const resources = {
     dashboard: enDashboard,
     errors: enErrors,
     auth: enAuth,
+    projects: enProjects,
     curriculum: enCurriculum,
   },
 }

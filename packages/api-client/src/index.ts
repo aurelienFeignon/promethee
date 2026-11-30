@@ -1,5 +1,9 @@
 import {
   catalogSchema,
+  projectSchema,
+  projectsSchema,
+  exerciseSchema,
+  exerciseResultSchema,
   historySchema,
   completionSchema,
   bookmarkSchema,
@@ -10,9 +14,19 @@ import {
   profileSchema,
   profilesSchema,
 } from '@promethee/contracts'
-import type { ApiErrorBody, ApiErrorCode, Login } from '@promethee/contracts'
+import type {
+  ApiErrorBody,
+  ApiErrorCode,
+  ExerciseChoice,
+  Login,
+} from '@promethee/contracts'
 
-export type { Profile, CourseSummary } from '@promethee/contracts'
+import type { ProjectInput } from '@promethee/contracts'
+export type {
+  Profile,
+  CourseSummary,
+  ExerciseChoice,
+} from '@promethee/contracts'
 
 export class ApiError extends Error {
   readonly code: ApiErrorCode
@@ -49,7 +63,8 @@ export function createApiClient(options: ClientOptions) {
     }: {
       signal?: AbortSignal
       method?: 'GET' | 'POST'
-      payload?: Login | { step: number }
+      payload?:
+        Login | ProjectInput | { step: number } | { selected: ExerciseChoice }
     } = {},
   ): Promise<{ body: unknown; status: number }> {
     const headers = new Headers(options.getHeaders?.())
@@ -166,6 +181,38 @@ export function createApiClient(options: ClientOptions) {
         }),
         bookmarkSchema,
       ),
+    getExercise: (
+      course: string,
+      module: string,
+      lesson: string,
+      signal?: AbortSignal,
+    ) =>
+      parse(
+        request(lessonPath(course, module, lesson) + '/exercise', { signal }),
+        exerciseSchema.nullable(),
+      ),
+    answerExercise: (
+      course: string,
+      module: string,
+      lesson: string,
+      selected: ExerciseChoice,
+    ) =>
+      parse(
+        request(lessonPath(course, module, lesson) + '/exercise', {
+          method: 'POST',
+          payload: { selected },
+        }),
+        exerciseResultSchema,
+      ),
+    listProjects: (page: number, signal?: AbortSignal) =>
+      parse(request(`/projects?page=${page}`, { signal }), projectsSchema),
+    getProject: (id: string, signal?: AbortSignal) =>
+      parse(
+        request(`/projects/${encodeURIComponent(id)}`, { signal }),
+        projectSchema,
+      ),
+    createProject: (payload: ProjectInput) =>
+      parse(request('/projects', { method: 'POST', payload }), projectSchema),
     getInfo: (signal?: AbortSignal) =>
       parse(request('/info', { signal }), infoSchema),
     getProfile: (signal?: AbortSignal) =>

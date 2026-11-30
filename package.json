@@ -19,7 +19,8 @@
     "db:migrate": "pnpm --filter @promethee/database exec node scripts/migrate.mjs deploy",
     "db:migrate:dev": "pnpm --filter @promethee/database exec node scripts/migrate.mjs dev",
     "user:create": "pnpm --filter @promethee/api exec tsx src/scripts/create-user.ts",
-    "content:publish": "pnpm --filter @promethee/api exec tsx src/scripts/publish-course.ts"
+    "content:publish": "pnpm --filter @promethee/api exec tsx src/scripts/publish-course.ts",
+    "content:publish-exercise": "pnpm --filter @promethee/api exec tsx src/scripts/publish-exercise.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

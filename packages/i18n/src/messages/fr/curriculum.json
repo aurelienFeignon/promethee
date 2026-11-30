@@ -21,7 +21,9 @@
   "resumeReading": "Reprendre à l’étape {step, number}",
   "history": "Historique",
   "historyEmpty": "Les leçons que tu termines apparaîtront ici.",
-  "previousPage": "Page précédente",
-  "nextPage": "Page suivante",
-  "historyPage": "Page {page, number}"
+  "exercise": "Exercice",
+  "loadingExercise": "Chargement de l’exercice…",
+  "submitAnswer": "Vérifier ma réponse",
+  "correctAnswer": "Bonne réponse",
+  "incorrectAnswer": "Essaie encore"
 }

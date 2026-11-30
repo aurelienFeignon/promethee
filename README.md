@@ -54,6 +54,14 @@ Ouvrir ensuite **Parcours** après connexion. Pour Compose, exécuter `docker co
 
 Le fichier JSON contient le parcours, ses modules, ses leçons et leurs traductions. Le français est requis et sert de repli. Les clés sont stables et les listes définissent l’ordre de lecture. SQLite contient la version publiée. Un import identique peut être rejoué. Le même identifiant avec une source modifiée déclenche un conflit, en conservant la version publiée.
 
+Pour publier l’exercice de la première leçon FreeCAD après la migration et la publication du parcours, exécuter depuis la racine.
+
+```sh
+pnpm content:publish-exercise freecad discovery first-sketch content/freecad/first-sketch-exercise.json
+```
+
+L’exercice apparaît dans la leçon. Le serveur corrige la réponse, conserve la dernière tentative par compte et renvoie une explication dans la langue disponible. Les exercices utilisent la même politique de réimportation que les parcours.
+
 ## Contrôles
 
 ```sh

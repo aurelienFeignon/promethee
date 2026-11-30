@@ -1,4 +1,8 @@
-import type { CourseSource } from '@promethee/contracts'
+import type {
+  CourseSource,
+  ExerciseChoice,
+  ExerciseSource,
+} from '@promethee/contracts'
 import type { PrismaClient } from '../generated/prisma/client.js'
 
 function translations<T extends object>({ fr, en }: { fr: T; en?: T }) {
@@ -93,6 +97,32 @@ export function createCurriculumRepository(client: PrismaClient) {
         create: { userId, lessonId, step },
         update: { step },
         select: { step: true },
+      }),
+    publishExercise: (lessonId: string, source: ExerciseSource) =>
+      client.lessonExercise.upsert({
+        where: { lessonId },
+        create: { lessonId, source },
+        update: {},
+        select: { source: true },
+      }),
+    getExercise: (lessonId: string, userId: string) =>
+      client.lessonExercise.findUnique({
+        where: { lessonId },
+        select: {
+          source: true,
+          results: { where: { userId }, take: 1, select: { selected: true } },
+        },
+      }),
+    saveExerciseResult: (
+      lessonId: string,
+      userId: string,
+      selected: ExerciseChoice,
+    ) =>
+      client.exerciseResult.upsert({
+        where: { userId_lessonId: { userId, lessonId } },
+        create: { userId, lessonId, selected },
+        update: { selected },
+        select: { selected: true },
       }),
     publish: (source: CourseSource, sourceDigest: string) =>
       client.course.upsert({

@@ -1,0 +1,13 @@
+{
+  "title": "Our projects",
+  "loading": "Loading projects…",
+  "empty": "There are no projects yet.",
+  "newProject": "New project",
+  "titleLabel": "Project name",
+  "description": "Description",
+  "missingTitle": "Enter a name for this project.",
+  "create": "Create project",
+  "creating": "Creating project…",
+  "back": "All projects",
+  "createdBy": "Created by {name}"
+}

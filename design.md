@@ -85,3 +85,7 @@ La page publique affiche la marque, les préférences de langue et de thème, pu
 | `CourseCard`     | Card, CardContent, CardActions, Button | Carte de parcours avec résumé, accent de palette et lien vers le détail.                                                                                                                              |
 
 Les composants communs vivent sous `apps/web/src/components`, la navigation sous `apps/web/src/layouts` et les composants propres au catalogue sous `apps/web/src/features/curriculum`. Ajouter une variante au thème pour les règles visuelles communes à plusieurs composants. Composer les écrans avec MUI et les tokens existants. Les modèles de cours et les états réseau restent au niveau des fonctionnalités.
+
+## Registre des projets
+
+La première tranche reprend la grille de cartes et l’entrée « Nos projets » des maquettes Stitch. La carte ouvre la fiche du projet. Le formulaire utilise les champs MUI standards. `PageControls` partage la navigation paginée entre l’historique et les projets. Les écrans réemploient `PageHeading`, `SurfacePanel` et `QueryState`.

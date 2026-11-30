@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import {
-  Button,
   List,
   ListItem,
   ListItemButton,
@@ -14,6 +13,7 @@ import { useTranslation } from 'react-i18next'
 import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
+import { PageControls } from '../../components/PageControls'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
@@ -86,25 +86,11 @@ export function HistoryPage({ userId }: { userId: string }) {
           )}
         </SurfacePanel>
       )}
-      {(page > 1 || history.data?.hasMore) && (
-        <Stack
-          direction="row"
-          useFlexGap
-          spacing={2}
-          sx={{ alignItems: 'center', flexWrap: 'wrap' }}
-        >
-          <Button onClick={() => setPage(page - 1)} disabled={page === 1}>
-            {t('previousPage')}
-          </Button>
-          <Typography role="status">{t('historyPage', { page })}</Typography>
-          <Button
-            onClick={() => setPage(page + 1)}
-            disabled={!history.data?.hasMore}
-          >
-            {t('nextPage')}
-          </Button>
-        </Stack>
-      )}
+      <PageControls
+        page={page}
+        hasMore={history.data?.hasMore ?? false}
+        onPageChange={setPage}
+      />
     </Stack>
   )
 }

@@ -3,6 +3,10 @@ import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import {
   catalogSchema,
+  exerciseSchema,
+  exerciseAnswerSchema,
+  exerciseResultSchema,
+  exerciseSourceSchema,
   historySchema,
   historyQuerySchema,
   completionSchema,
@@ -15,7 +19,12 @@ import {
   stepsSchema,
   errorSchema,
 } from '@promethee/contracts'
-import type { ContentLocale, Profile } from '@promethee/contracts'
+import type {
+  ContentLocale,
+  ExerciseChoice,
+  ExerciseSource,
+  Profile,
+} from '@promethee/contracts'
 import type { CurriculumRepository } from '@promethee/database'
 import { resolveLocale } from '@promethee/i18n/locales'
 
@@ -40,6 +49,24 @@ function selectText<T extends { locale: string }>(
     values.find(({ locale }) => locale === 'fr')
   if (!value) throw new Error('Published curriculum has no French translation')
   return { ...value, locale: contentLocaleSchema.parse(value.locale) }
+}
+
+function exerciseText(source: ExerciseSource, language: ContentLocale) {
+  return language === 'en' && source.en
+    ? { text: source.en, locale: 'en' as const }
+    : { text: source.fr, locale: 'fr' as const }
+}
+
+function evaluate(
+  source: ExerciseSource,
+  selected: ExerciseChoice,
+  language: ContentLocale,
+) {
+  return {
+    selected,
+    correct: selected === source.correct,
+    explanation: exerciseText(source, language).text.explanation,
+  }
 }
 
 function setContentLanguage(reply: FastifyReply, locales: ContentLocale[]) {
@@ -298,6 +325,96 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
             request.body.step,
           ),
         )
+    },
+  )
+  async function exerciseContext(
+    params: z.infer<typeof lessonParams>,
+    userId: string,
+  ) {
+    const { courseSlug, moduleSlug, lessonSlug } = params
+    const lesson = await repository.getPublishedLesson(
+      courseSlug,
+      moduleSlug,
+      lessonSlug,
+      new Date(),
+    )
+    if (!lesson) return null
+    const exercise = await repository.getExercise(lesson.id, userId)
+    return { lessonId: lesson.id, exercise }
+  }
+
+  const exerciseRoute = lessonRoute + '/exercise'
+  app.get(
+    exerciseRoute,
+    {
+      schema: {
+        params: lessonParams,
+        response: {
+          200: exerciseSchema.nullable(),
+          401: errorSchema,
+          404: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const profile = profiles.get(request)
+      if (!profile)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const context = await exerciseContext(request.params, profile.id)
+      if (!context)
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      if (!context.exercise) return reply.status(200).send(null)
+
+      const source = exerciseSourceSchema.parse(context.exercise.source)
+      const language = resolveLocale(request.headers['accept-language'])
+      const { text, locale } = exerciseText(source, language)
+      const previous = context.exercise.results[0]
+      const result = previous
+        ? evaluate(
+            source,
+            exerciseAnswerSchema.parse(previous).selected,
+            language,
+          )
+        : null
+      setContentLanguage(reply, [locale])
+      return reply
+        .status(200)
+        .send({ prompt: text.prompt, choices: text.choices, locale, result })
+    },
+  )
+
+  app.post(
+    exerciseRoute,
+    {
+      schema: {
+        params: lessonParams,
+        body: exerciseAnswerSchema,
+        response: {
+          200: exerciseResultSchema,
+          400: errorSchema,
+          401: errorSchema,
+          403: errorSchema,
+          404: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const profile = profiles.get(request)
+      if (!profile)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const context = await exerciseContext(request.params, profile.id)
+      if (!context?.exercise)
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      const source = exerciseSourceSchema.parse(context.exercise.source)
+      const language = resolveLocale(request.headers['accept-language'])
+      const { selected } = request.body
+      await repository.saveExerciseResult(
+        context.lessonId,
+        profile.id,
+        selected,
+      )
+      setContentLanguage(reply, [exerciseText(source, language).locale])
+      return reply.status(200).send(evaluate(source, selected, language))
     },
   )
 }

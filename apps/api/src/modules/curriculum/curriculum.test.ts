@@ -184,6 +184,57 @@ it('publishes immutable bilingual content and requires a session to read it', as
         headers: { cookie: 'promethee_session=' + otherToken },
       })
       expect(otherBookmark.json()).toEqual({ step: null })
+      const exerciseUrl = catalog + '/freecad' + lessonUrl + '/exercise'
+      expect((await get(exerciseUrl)).json()).toBeNull()
+      const publishExercise = [
+        'content:publish-exercise',
+        'freecad',
+        'discovery',
+        'first-sketch',
+        'content/freecad/first-sketch-exercise.json',
+      ]
+      run(publishExercise)
+      run(publishExercise)
+      const first = await get(exerciseUrl)
+      expect(first.statusCode).toBe(200)
+      expect(first.headers['content-language']).toBe('en')
+      expect(first.json()).toEqual({
+        prompt: expect.any(String),
+        choices: {
+          a: expect.any(String),
+          b: expect.any(String),
+          c: expect.any(String),
+        },
+        locale: 'en',
+        result: null,
+      })
+      const answer = (selected: string, origin = 'http://localhost:5173') =>
+        app.inject({
+          method: 'POST',
+          url: exerciseUrl,
+          headers: {
+            cookie: 'promethee_session=' + token,
+            origin,
+            'accept-language': 'en',
+          },
+          payload: { selected },
+        })
+      expect((await answer('b', 'https://elsewhere.example')).statusCode).toBe(
+        403,
+      )
+      expect((await answer('d')).statusCode).toBe(400)
+      expect((await answer('a')).json()).toMatchObject({
+        selected: 'a',
+        correct: false,
+      })
+      const correct = (await answer('b')).json()
+      expect(correct).toMatchObject({ selected: 'b', correct: true })
+      expect((await get(exerciseUrl)).json().result).toEqual(correct)
+      const otherExercise = await app.inject({
+        url: exerciseUrl,
+        headers: { cookie: 'promethee_session=' + otherToken },
+      })
+      expect(otherExercise.json()).toMatchObject({ locale: 'fr', result: null })
     } finally {
       await app.close()
       await db.close()

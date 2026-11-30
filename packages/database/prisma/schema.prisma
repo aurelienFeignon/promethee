@@ -18,14 +18,16 @@ enum Role {
 }
 
 model User {
-  id           String             @id @default(uuid())
-  username     String             @unique
-  displayName  String
-  passwordHash String
-  role         Role
-  sessions     Session[]
-  completions  LessonCompletion[]
-  bookmarks    LessonBookmark[]
+  id              String             @id @default(uuid())
+  username        String             @unique
+  displayName     String
+  passwordHash    String
+  role            Role
+  sessions        Session[]
+  completions     LessonCompletion[]
+  bookmarks       LessonBookmark[]
+  exerciseResults ExerciseResult[]
+  projects        Project[]
 }
 
 model Session {
@@ -89,6 +91,7 @@ model Lesson {
   translations LessonTranslation[]
   completions  LessonCompletion[]
   bookmarks    LessonBookmark[]
+  exercise     LessonExercise?
 
   @@unique([moduleId, slug])
   @@unique([moduleId, position])
@@ -125,4 +128,35 @@ model LessonBookmark {
 
   @@id([userId, lessonId])
   @@index([lessonId])
+}
+
+model LessonExercise {
+  lessonId String           @id
+  source   Json
+  lesson   Lesson           @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  results  ExerciseResult[]
+}
+
+model ExerciseResult {
+  userId     String
+  lessonId   String
+  selected   String
+  answeredAt DateTime       @updatedAt
+  user       User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercise   LessonExercise @relation(fields: [lessonId], references: [lessonId], onDelete: Cascade)
+
+  @@id([userId, lessonId])
+  @@index([lessonId])
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  createdAt   DateTime @default(now())
+  createdById String
+  createdBy   User     @relation(fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([createdAt, id])
+  @@index([createdById])
 }

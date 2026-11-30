@@ -54,3 +54,5 @@ export type Login = z.input<typeof loginSchema>
 export type Profile = z.infer<typeof profileSchema>
 
 export * from './curriculum.js'
+
+export * from './projects.js'

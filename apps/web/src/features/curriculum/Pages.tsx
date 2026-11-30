@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next'
 import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
+import { LessonExercise } from './LessonExercise'
 import { ReadingBookmark } from './ReadingBookmark'
 import { LessonCompletion } from './LessonCompletion'
 import { lessonPath } from './lessonPath'
@@ -229,6 +230,13 @@ export function LessonPage({ userId }: { userId: string }) {
               ))}
             </Box>
           </SurfacePanel>
+          <LessonExercise
+            key={`${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
+            userId={userId}
+            courseSlug={courseSlug}
+            moduleSlug={moduleSlug}
+            lessonSlug={lessonSlug}
+          />
           <LessonCompletion
             key={`${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
             userId={userId}

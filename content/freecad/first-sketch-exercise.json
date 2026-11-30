@@ -1,0 +1,21 @@
+{
+  "correct": "b",
+  "fr": {
+    "prompt": "Ton rectangle fait 40 × 25 mm. Quelle contrainte donne la largeur de 40 mm ?",
+    "choices": {
+      "a": "Une longueur verticale de 40 mm sur un côté vertical.",
+      "b": "Une longueur horizontale de 40 mm sur un côté horizontal.",
+      "c": "Un angle de 40° entre deux côtés."
+    },
+    "explanation": "La largeur se mesure sur l’axe horizontal. Applique 40 mm à un côté horizontal et conserve 25 mm sur le côté vertical pour la hauteur."
+  },
+  "en": {
+    "prompt": "Your rectangle is 40 × 25 mm. Which constraint sets its width to 40 mm?",
+    "choices": {
+      "a": "A vertical length of 40 mm on a vertical edge.",
+      "b": "A horizontal length of 40 mm on a horizontal edge.",
+      "c": "A 40° angle between two edges."
+    },
+    "explanation": "Width is measured along the horizontal axis. Apply 40 mm to a horizontal edge and keep 25 mm on the vertical edge for the height."
+  }
+}

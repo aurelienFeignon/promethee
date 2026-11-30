@@ -1,0 +1,13 @@
+{
+  "title": "Nos projets",
+  "loading": "Chargement des projets…",
+  "empty": "Aucun projet pour le moment.",
+  "newProject": "Nouveau projet",
+  "titleLabel": "Nom du projet",
+  "description": "Description",
+  "missingTitle": "Saisis un nom pour ce projet.",
+  "create": "Créer le projet",
+  "creating": "Création en cours…",
+  "back": "Tous les projets",
+  "createdBy": "Créé par {name}"
+}

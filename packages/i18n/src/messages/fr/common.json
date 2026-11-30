@@ -1,5 +1,8 @@
 {
   "brand": "Prométhée",
   "tagline": "Apprendre. Concevoir. Fabriquer.",
-  "retry": "Réessayer"
+  "retry": "Réessayer",
+  "previousPage": "Page précédente",
+  "nextPage": "Page suivante",
+  "currentPage": "Page {page, number}"
 }

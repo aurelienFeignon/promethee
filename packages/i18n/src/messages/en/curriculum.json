@@ -21,7 +21,9 @@
   "resumeReading": "Resume at step {step, number}",
   "history": "History",
   "historyEmpty": "The lessons you complete will appear here.",
-  "previousPage": "Previous page",
-  "nextPage": "Next page",
-  "historyPage": "Page {page, number}"
+  "exercise": "Exercise",
+  "loadingExercise": "Loading the exercise…",
+  "submitAnswer": "Check my answer",
+  "correctAnswer": "Correct answer",
+  "incorrectAnswer": "Try again"
 }

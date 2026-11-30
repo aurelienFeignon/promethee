@@ -1,6 +1,6 @@
 # Feuille de route
 
-Le MVP couvre les phases 0 à 4. Les phases 0 à 2 sont implémentées. La phase 3 est en cours. Les phases 4 à 9 sont à réaliser.
+Le MVP couvre les phases 0 à 4. Les phases 0 à 3 sont implémentées pour le premier parcours. La phase 4 est en cours. Les phases 5 à 9 sont à réaliser.
 
 | Phase                           | État et objectif                                                                   | Critère d’acceptation                                                                            | Dépendances                                       |
 | ------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
@@ -37,10 +37,16 @@ Les composants MUI partagés et leurs règles d’usage sont décrits dans `desi
 
 La migration du catalogue et la publication de FreeCAD sont vérifiées sur la base locale. Les sept tests Vitest et le scénario Playwright passent. Le scénario navigateur couvre la navigation entre catalogue, parcours et leçon, la lecture FR/EN, l’accès par lien direct et la mise en page à 390 px. Le lint, le typage, le format, les builds et la configuration Compose sont validés.
 
-## Phase 3 en cours
+## Phase 3
 
 La première tranche enregistre la fin d’une leçon pour le profil connecté. Elle conserve la date du premier enregistrement, même en cas de double envoi. Le lecteur propose une action MUI et confirme la réussite. L’association utilisateur/leçon isole les données des deux comptes, y compris le compte administrateur.
 
 Le lecteur propose aussi un repère enregistré par profil et par leçon. L’apprenant choisit une étape, enregistre son repère et dispose d’un lien direct vers cette étape. Le repère reste le même après changement de langue. Les traductions importées doivent présenter les mêmes étapes dans le même ordre.
 
-Les deux migrations sont appliquées à la base locale. Le typage, le lint, le format, les sept tests Vitest et le scénario Playwright passent. Le scénario navigateur vérifie la reprise à une étape et la persistance de la fin de leçon après rechargement. L’onglet Historique affiche les leçons terminées du compte connecté par ordre de fin décroissant, avec des dates localisées et un accès direct à chaque leçon. Aucun nouveau changement de schéma n’est nécessaire. Les exercices sont la prochaine partie de la phase.
+Les deux migrations sont appliquées à la base locale. Le typage, le lint, le format, les sept tests Vitest et le scénario Playwright passent. Le scénario navigateur vérifie la reprise à une étape et la persistance de la fin de leçon après rechargement. L’onglet Historique affiche les leçons terminées du compte connecté par ordre de fin décroissant, avec des dates localisées et un accès direct à chaque leçon. Aucun nouveau changement de schéma n’est nécessaire. Le premier exercice de FreeCAD est publié en français et en anglais dans la base locale. Sa correction s’effectue côté API et la dernière réponse reste privée à chaque compte. Le typage, le lint ciblé et le test d’intégration passent. Le scénario Playwright a validé la lecture de l’historique, la correction du QCM et la persistance de la dernière réponse après rechargement.
+
+## Phase 4 en cours
+
+Le registre des projets couvre la liste paginée, la création et la fiche de détail. Les deux rôles peuvent créer et consulter les projets de l’atelier. Les routes exigent une session et la création est soumise au contrôle d’origine existant. L’auteur est dérivé de la session. Le test API ciblé vérifie le partage entre les comptes, l’accès privé et la validation de la saisie.
+
+La migration est appliquée à la base locale. Playwright a validé la création puis la consultation d’un projet depuis l’interface. Les tâches, les attributions et le tableau Kanban constituent la prochaine tranche. Les transitions seront accessibles au clavier et devront gérer les modifications simultanées.

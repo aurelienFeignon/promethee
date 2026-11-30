@@ -27,6 +27,19 @@ const publish = spawnSync(
 )
 if (publish.status !== 0) process.exit(publish.status ?? 1)
 
+const exercise = spawnSync(
+  'pnpm',
+  [
+    'content:publish-exercise',
+    'freecad',
+    'discovery',
+    'first-sketch',
+    'content/freecad/first-sketch-exercise.json',
+  ],
+  { env, stdio: 'inherit' },
+)
+if (exercise.status !== 0) process.exit(exercise.status ?? 1)
+
 const server = spawn(process.execPath, ['--import', 'tsx', 'src/server.ts'], {
   cwd: 'apps/api',
   env,

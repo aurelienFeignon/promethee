@@ -125,3 +125,5 @@ export const historySchema = z.object({
   ),
   hasMore: z.boolean(),
 })
+
+export * from './exercise.js'

@@ -12,7 +12,7 @@ export function WorkshopLayout({
   children: ReactNode
   accountActions: ReactNode
 }) {
-  const { t } = useTranslation('curriculum')
+  const { t } = useTranslation(['curriculum', 'projects'])
   return (
     <Container maxWidth="lg" sx={{ py: { xs: 4, md: 8 } }}>
       <Box
@@ -48,6 +48,7 @@ export function WorkshopLayout({
                 ['/', 'home'],
                 ['/paths', 'catalog'],
                 ['/history', 'history'],
+                ['/projects', 'projects:title'],
               ] as const
             ).map(([to, label]) => (
               <Button

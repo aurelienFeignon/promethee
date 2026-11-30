@@ -84,6 +84,16 @@ test('validates the real API, local preferences and network recovery', async ({
   await page.reload()
   await page.getByRole('link', { name: 'Reprendre à l’étape 2' }).click()
   await expect(page).toHaveURL(/#lesson-step-2$/)
+  await page.getByRole('radio', { name: /longueur verticale de 40 mm/ }).check()
+  await page.getByRole('button', { name: 'Vérifier ma réponse' }).click()
+  await expect(page.getByText('Essaie encore', { exact: true })).toBeVisible()
+  await page
+    .getByRole('radio', { name: /longueur horizontale de 40 mm/ })
+    .check()
+  await page.getByRole('button', { name: 'Vérifier ma réponse' }).click()
+  await expect(page.getByText('Bonne réponse', { exact: true })).toBeVisible()
+  await page.reload()
+  await expect(page.getByText('Bonne réponse', { exact: true })).toBeVisible()
   await page
     .getByRole('button', { name: 'Marquer la leçon comme terminée' })
     .click()
@@ -96,6 +106,19 @@ test('validates the real API, local preferences and network recovery', async ({
   await page.getByRole('link', { name: /Créer sa première esquisse/ }).click()
   await expect(
     page.getByRole('heading', { name: 'Créer sa première esquisse' }),
+  ).toBeVisible()
+  await page.getByRole('link', { name: 'Nos projets' }).click()
+  await expect(page.getByText('Aucun projet pour le moment.')).toBeVisible()
+  await page.getByLabel('Nom du projet').fill('Construire notre robot')
+  await page.getByLabel('Description').fill('Un premier projet partagé.')
+  await page.getByRole('button', { name: 'Créer le projet' }).click()
+  await expect(
+    page.getByRole('heading', { name: 'Construire notre robot' }),
+  ).toBeVisible()
+  await expect(page.getByText('Un premier projet partagé.')).toBeVisible()
+  await page.getByRole('link', { name: 'Tous les projets' }).click()
+  await expect(
+    page.getByRole('link', { name: 'Construire notre robot' }),
   ).toBeVisible()
   await page.getByRole('button', { name: 'Se déconnecter' }).click()
   await expect(
