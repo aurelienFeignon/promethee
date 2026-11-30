@@ -4,5 +4,7 @@
   "retry": "Try again",
   "previousPage": "Previous page",
   "nextPage": "Next page",
-  "currentPage": "Page {page, number}"
+  "currentPage": "Page {page, number}",
+  "workshop": "Prométhée Workshop",
+  "close": "Close"
 }

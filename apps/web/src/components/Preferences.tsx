@@ -1,4 +1,4 @@
-import { useEffect, useId } from 'react'
+import { useId } from 'react'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import { useColorScheme } from '@mui/material/styles'
@@ -15,11 +15,6 @@ export function Preferences({ compact = false }: { compact?: boolean }) {
   const language = resolveLocale(i18n.resolvedLanguage)
   const languageId = useId()
   const themeId = useId()
-
-  useEffect(() => {
-    document.documentElement.lang = language
-    document.documentElement.dir = i18n.dir(language)
-  }, [language, i18n])
 
   return (
     <Stack

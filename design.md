@@ -91,3 +91,11 @@ Les composants communs vivent sous `apps/web/src/components`, la navigation sous
 La première tranche reprend la grille de cartes et l’entrée « Nos projets » des maquettes Stitch. La carte ouvre la fiche du projet. Le formulaire utilise les champs MUI standards. `PageControls` partage la navigation paginée entre l’historique et les projets. Les écrans réemploient `PageHeading`, `SurfacePanel` et `QueryState`.
 
 Le tableau Kanban utilise des colonnes MUI disposées horizontalement sur grand écran et empilées sur les petits écrans. Chaque tâche propose un sélecteur natif de statut et d’attribution, puis un bouton d’enregistrement. Le lecteur d’écran dispose de régions nommées par colonne et d’une annonce de succès. Après un déplacement, le focus revient au titre du tableau.
+
+## Réalignement avec les maquettes Stitch
+
+Le cadre d’atelier reprend la sidebar de 288 px et le bandeau de 64 px du poste desktop. Sous 1024 px, la marque et le compte sont dans le bandeau supérieur et les six destinations disponibles restent accessibles dans une barre inférieure fixe. Les préférences de langue et de thème ainsi que la déconnexion sont regroupées dans le dialogue du compte. Le thème sombre est le choix initial et les préférences enregistrées restent prioritaires.
+
+La connexion reprend le visuel d’atelier et l’introduction de « Connexion & Profils ». Elle utilise une saisie d’identifiant et mot de passe sans montrer les comptes avant authentification. L’accueil reprend le panneau de bienvenue, les indicateurs, la carte vedette et le panneau d’activité du tableau de bord. Les indicateurs présentent les parcours réellement publiés et les leçons réellement terminées. Le catalogue et le détail FreeCAD utilisent l’illustration du catalogue Stitch. La leçon reprend le schéma coté et les panneaux d’étapes. Sa mise en page répartit la lecture et les actions sur grand écran.
+
+Les visuels locaux `apps/web/src/assets/stitch/workshop.jpg` et `freecad.jpg` proviennent respectivement des écrans `a34defa222e346bb94b80846950d8a15` et `03d63c05be7f416298cc801797196ccf`. La revue de la composition des écrans métier Projets et Compétences reste distincte de ce réalignement du cadre commun. [Projet Stitch](https://stitch.withgoogle.com/projects/9972815162706835487)

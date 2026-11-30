@@ -4,5 +4,7 @@
   "retry": "Réessayer",
   "previousPage": "Page précédente",
   "nextPage": "Page suivante",
-  "currentPage": "Page {page, number}"
+  "currentPage": "Page {page, number}",
+  "workshop": "Atelier Prométhée",
+  "close": "Fermer"
 }

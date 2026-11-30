@@ -1,5 +1,12 @@
 {
   "status": "État de l’API",
   "loading": "Connexion à l’API…",
-  "connected": "Connecté à {name} · API v{version, number}"
+  "connected": "Connecté à {name} · API v{version, number}",
+  "explore": "Explorer les parcours",
+  "learning": "Parcours d’apprentissage",
+  "recent": "Dernière leçon terminée",
+  "metric": "{count, number}",
+  "metricMore": "{count, number}+",
+  "published": "Parcours publiés",
+  "completed": "Leçons terminées"
 }

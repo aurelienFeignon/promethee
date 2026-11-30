@@ -16,6 +16,8 @@ import { useTranslation } from 'react-i18next'
 import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
+import freecadArt from '../../assets/stitch/freecad.jpg'
+import { SketchDiagram } from './SketchDiagram'
 import { LessonExercise } from './LessonExercise'
 import { ReadingBookmark } from './ReadingBookmark'
 import { LessonCompletion } from './LessonCompletion'
@@ -62,6 +64,9 @@ export function CatalogPage() {
           <Typography>{t('empty')}</Typography>
         </SurfacePanel>
       )}
+      {query.data?.[0] && (
+        <CourseCard course={query.data[0]} language={language} featured />
+      )}
       <Box
         sx={{
           display: 'grid',
@@ -71,7 +76,7 @@ export function CatalogPage() {
           },
         }}
       >
-        {query.data?.map((course) => (
+        {query.data?.slice(1).map((course) => (
           <CourseCard key={course.slug} course={course} language={language} />
         ))}
       </Box>
@@ -102,11 +107,53 @@ export function CoursePage() {
       />
       {course && (
         <>
-          <PageHeading
-            title={course.title}
-            summary={course.summary}
-            language={course.locale}
-          />
+          <Box
+            component="section"
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: {
+                md:
+                  courseSlug === 'freecad'
+                    ? 'minmax(0, 3fr) minmax(200px, 2fr)'
+                    : '1fr',
+              },
+              border: 1,
+              borderColor: 'divider',
+              bgcolor: 'background.paper',
+              borderRadius: `${designTokens.radius.card}px`,
+              overflow: 'hidden',
+            }}
+          >
+            <Stack
+              spacing={2}
+              sx={{ p: { xs: 5, md: 7 }, justifyContent: 'center' }}
+            >
+              <Typography variant="overline" color="primary.main">
+                {t('catalog')}
+              </Typography>
+              <PageHeading
+                title={course.title}
+                summary={course.summary}
+                language={course.locale}
+              />
+            </Stack>
+            {courseSlug === 'freecad' && (
+              <Box
+                component="img"
+                src={freecadArt}
+                alt=""
+                width={512}
+                height={279}
+                sx={{
+                  display: 'block',
+                  width: '100%',
+                  height: '100%',
+                  maxHeight: { xs: 210, md: 'none' },
+                  objectFit: 'cover',
+                }}
+              />
+            )}
+          </Box>
           <FallbackNotice
             visible={
               course.locale !== language ||
@@ -195,55 +242,75 @@ export function LessonPage({ userId }: { userId: string }) {
             label={t('duration', { minutes: lesson.minutes })}
             sx={{ alignSelf: 'flex-start' }}
           />
-          <ReadingBookmark
-            key={`${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
-            userId={userId}
-            courseSlug={courseSlug}
-            moduleSlug={moduleSlug}
-            lessonSlug={lessonSlug}
-            stepTitles={lesson.steps.map(({ title }) => title)}
-            contentLanguage={lesson.locale}
-          />
-          <SurfacePanel labelId="lesson-steps">
-            <Typography id="lesson-steps" component="h2" variant="h5">
-              {t('steps')}
-            </Typography>
-            <Box
-              component="ol"
-              lang={lesson.locale}
-              sx={{
-                ps: 6,
-                mb: 0,
-                '& li': { mb: 4 },
-                '& li:last-child': { mb: 0 },
-              }}
-            >
-              {lesson.steps.map((step, index) => (
-                <li key={index} id={`lesson-step-${index + 1}`} tabIndex={-1}>
-                  <Typography component="h3" variant="h6">
-                    {step.title}
-                  </Typography>
-                  <Typography color="text.secondary">
-                    {step.instruction}
-                  </Typography>
-                </li>
-              ))}
-            </Box>
-          </SurfacePanel>
-          <LessonExercise
-            key={`${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
-            userId={userId}
-            courseSlug={courseSlug}
-            moduleSlug={moduleSlug}
-            lessonSlug={lessonSlug}
-          />
-          <LessonCompletion
-            key={`${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
-            userId={userId}
-            courseSlug={courseSlug}
-            moduleSlug={moduleSlug}
-            lessonSlug={lessonSlug}
-          />
+          <Box
+            sx={{
+              display: 'grid',
+              gap: 4,
+              alignItems: 'start',
+              gridTemplateColumns: { xl: 'minmax(0, 2fr) minmax(0, 1fr)' },
+            }}
+          >
+            <Stack spacing={4}>
+              {courseSlug === 'freecad' &&
+                moduleSlug === 'discovery' &&
+                lessonSlug === 'first-sketch' && <SketchDiagram />}
+              <SurfacePanel labelId="lesson-steps">
+                <Typography id="lesson-steps" component="h2" variant="h5">
+                  {t('steps')}
+                </Typography>
+                <Box
+                  component="ol"
+                  lang={lesson.locale}
+                  sx={{
+                    ps: 6,
+                    mb: 0,
+                    '& li': { mb: 4 },
+                    '& li:last-child': { mb: 0 },
+                  }}
+                >
+                  {lesson.steps.map((step, index) => (
+                    <li
+                      key={index}
+                      id={`lesson-step-${index + 1}`}
+                      tabIndex={-1}
+                    >
+                      <Typography component="h3" variant="h6">
+                        {step.title}
+                      </Typography>
+                      <Typography color="text.secondary">
+                        {step.instruction}
+                      </Typography>
+                    </li>
+                  ))}
+                </Box>
+              </SurfacePanel>
+              <LessonExercise
+                key={`${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
+                userId={userId}
+                courseSlug={courseSlug}
+                moduleSlug={moduleSlug}
+                lessonSlug={lessonSlug}
+              />
+            </Stack>
+            <Stack spacing={4}>
+              <ReadingBookmark
+                key={`${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
+                userId={userId}
+                courseSlug={courseSlug}
+                moduleSlug={moduleSlug}
+                lessonSlug={lessonSlug}
+                stepTitles={lesson.steps.map(({ title }) => title)}
+                contentLanguage={lesson.locale}
+              />
+              <LessonCompletion
+                key={`${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
+                userId={userId}
+                courseSlug={courseSlug}
+                moduleSlug={moduleSlug}
+                lessonSlug={lessonSlug}
+              />
+            </Stack>
+          </Box>
         </>
       )}
     </Stack>

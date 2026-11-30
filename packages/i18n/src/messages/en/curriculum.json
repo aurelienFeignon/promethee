@@ -25,5 +25,8 @@
   "loadingExercise": "Loading the exercise…",
   "submitAnswer": "Check my answer",
   "correctAnswer": "Correct answer",
-  "incorrectAnswer": "Try again"
+  "incorrectAnswer": "Try again",
+  "diagram": "Dimensioned sketch",
+  "diagramCaption": "A 40 × 25 mm rectangle with its bottom-left corner at the origin of the XY plane.",
+  "millimetres": "{value, number} mm"
 }

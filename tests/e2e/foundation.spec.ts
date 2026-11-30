@@ -4,6 +4,14 @@ test('validates the real API, local preferences and network recovery', async ({
   page,
   request,
 }) => {
+  const account = () =>
+    page.getByRole('button', { name: /^(Mon compte|My account)$/ }).click()
+  const closeAccount = () =>
+    page.getByRole('button', { name: /^(Fermer|Close)$/ }).click()
+  const signOut = async () => {
+    await account()
+    await page.getByRole('button', { name: 'Se déconnecter' }).click()
+  }
   const ready = await request.get('/health/ready')
   expect(await ready.json()).toEqual({ status: 'ready' })
   await page.emulateMedia({ colorScheme: 'dark' })
@@ -19,26 +27,40 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(page.getByText('Connecté à Prométhée · API v1')).toBeVisible()
   await expect(page.locator('html')).toHaveClass(/dark/)
 
+  await expect(
+    page.getByRole('complementary').getByRole('navigation'),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'Bonjour Test Learner !' }),
+  ).toBeInViewport()
+  await expect(
+    page.getByRole('heading', { name: 'Conception 3D — FreeCAD' }),
+  ).toBeVisible()
   const apiResponse = page.waitForResponse(
     (response) =>
       response.url().endsWith('/api/v1/info') &&
       response.request().headers()['accept-language'] === 'en',
   )
+  await account()
   await page.getByLabel('Langue').selectOption('en')
+  await closeAccount()
   expect((await apiResponse).headers()['content-language']).toBe('en')
   await expect(page.getByText('Connected to Prométhée · API v1')).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr')
 
+  await account()
   await page.getByLabel('Theme').selectOption('light')
   await expect(page.locator('html')).toHaveClass(/light/)
   await page.reload()
+  await account()
   await expect(page.getByLabel('Language')).toHaveValue('en')
   await expect(page.getByLabel('Theme')).toHaveValue('light')
   await expect(page.locator('html')).toHaveClass(/light/)
   await page.getByLabel('Theme').selectOption('dark')
   await expect(page.locator('html')).toHaveClass(/dark/)
   await page.getByLabel('Theme').selectOption('system')
+  await closeAccount()
   await page.emulateMedia({ colorScheme: 'light' })
   await expect(page.locator('html')).toHaveClass(/light/)
 
@@ -48,7 +70,7 @@ test('validates the real API, local preferences and network recovery', async ({
   await page.unroute('**/api/v1/info')
   await page.getByRole('button', { name: 'Try again' }).click()
   await expect(page.getByText('Connected to Prométhée · API v1')).toBeVisible()
-  await page.getByRole('link', { name: 'Learning paths' }).click()
+  await page.getByRole('link', { name: 'Learning paths', exact: true }).click()
   await expect(
     page.getByRole('heading', { name: '3D Design — FreeCAD' }),
   ).toBeVisible()
@@ -62,7 +84,22 @@ test('validates the real API, local preferences and network recovery', async ({
   ).toBeVisible()
   await expect(page.getByRole('listitem')).toHaveCount(4)
   await page.setViewportSize({ width: 390, height: 844 })
+  await expect(page.getByRole('complementary')).toHaveCount(0)
+  await expect(page.getByRole('navigation')).toBeVisible()
+  await expect(page.getByRole('navigation')).toHaveCSS('position', 'fixed')
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await expect(
+    page.getByRole('heading', { name: 'Dimensioned sketch' }),
+  ).toBeVisible()
+  await expect(
+    page
+      .getByRole('navigation')
+      .getByRole('link', { name: 'Home', exact: true }),
+  ).toHaveCSS('color', 'rgb(224, 192, 177)')
+  await account()
   await page.getByLabel('Language').selectOption('fr')
+  await closeAccount()
   await expect(
     page.getByRole('heading', { name: 'Créer sa première esquisse' }),
   ).toBeVisible()
@@ -150,7 +187,7 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('link', { name: 'Construire notre robot' }),
   ).toBeVisible()
-  await page.getByRole('button', { name: 'Se déconnecter' }).click()
+  await signOut()
   await expect(
     page.getByRole('heading', { name: 'Connexion à l’atelier' }),
   ).toBeVisible()
@@ -171,7 +208,7 @@ test('validates the real API, local preferences and network recovery', async ({
   await page.getByRole('checkbox', { name: /J’ai vu cette personne/ }).check()
   await page.getByRole('button', { name: 'Valider l’autonomie' }).click()
   await expect(page.getByText(/Validée le/)).toBeVisible()
-  await page.getByRole('button', { name: 'Se déconnecter' }).click()
+  await signOut()
   await page.getByLabel('Identifiant').fill('tester')
   await page.getByLabel('Mot de passe').fill('test-only-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
@@ -179,7 +216,7 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('heading', { name: 'Défi de maîtrise' }),
   ).toBeVisible()
-  await page.getByRole('button', { name: 'Se déconnecter' }).click()
+  await signOut()
   await page.getByLabel('Identifiant').fill('reviewer')
   await page.getByLabel('Mot de passe').fill('admin-test-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
@@ -191,7 +228,7 @@ test('validates the real API, local preferences and network recovery', async ({
     .check()
   await page.getByRole('button', { name: 'Valider la maîtrise' }).click()
   await expect(page.getByText(/Maîtrise validée le/)).toBeVisible()
-  await page.getByRole('button', { name: 'Se déconnecter' }).click()
+  await signOut()
   await page.getByLabel('Identifiant').fill('tester')
   await page.getByLabel('Mot de passe').fill('test-only-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()

@@ -1,78 +1,244 @@
-import type { ReactNode } from 'react'
-import { Box, Button, Container, Stack } from '@mui/material'
-import { NavLink } from 'react-router-dom'
+import { useLayoutEffect, useState, type ReactNode } from 'react'
+import {
+  Avatar,
+  Box,
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Stack,
+  Typography,
+} from '@mui/material'
+import { NavLink, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Preferences } from '../components/Preferences'
+import { WorkshopBrand } from '../components/WorkshopBrand'
+import { WorkshopIcon } from '../components/WorkshopIcon'
 import { designTokens } from '@promethee/design-tokens'
+
+const sections = [
+  ['/', 'home', 'home'],
+  ['/paths', 'catalog', 'paths'],
+  ['/projects', 'projects:title', 'projects'],
+  ['/library', 'library:title', 'library'],
+  ['/skills', 'skills:title', 'skills'],
+  ['/history', 'history', 'history'],
+] as const
 
 export function WorkshopLayout({
   children,
   accountActions,
+  displayName,
+  role,
 }: {
   children: ReactNode
   accountActions: ReactNode
+  displayName: string
+  role: string
 }) {
-  const { t } = useTranslation(['curriculum', 'projects', 'skills', 'library'])
+  const { t } = useTranslation([
+    'curriculum',
+    'projects',
+    'skills',
+    'library',
+    'navigation',
+    'common',
+    'auth',
+  ])
+  const [open, setOpen] = useState(false)
+  const { pathname } = useLocation()
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  const current = sections.find(([url]) =>
+    url === '/'
+      ? pathname === '/'
+      : pathname === url || pathname.startsWith(url + '/'),
+  )
   return (
-    <Container maxWidth="lg" sx={{ py: { xs: 4, md: 8 } }}>
-      <Box
+    <Box
+      sx={{
+        minHeight: '100dvh',
+        display: { lg: 'grid' },
+        gridTemplateColumns: {
+          lg: `${designTokens.workshop.sidebar}px minmax(0, 1fr)`,
+        },
+      }}
+    >
+      <Stack
+        component="aside"
         sx={{
-          display: { md: 'grid' },
-          gridTemplateColumns: { md: 'minmax(11rem, 15rem) minmax(0, 1fr)' },
-          gap: 6,
+          display: { xs: 'none', lg: 'flex' },
+          height: '100dvh',
+          position: 'sticky',
+          top: 0,
+          borderRight: 1,
+          borderColor: 'divider',
+          bgcolor: 'background.paper',
+          p: 5,
         }}
+        spacing={6}
       >
+        <WorkshopBrand />
+        <Stack component="nav" aria-label={t('navigation')} spacing={2}>
+          {sections.map(([to, label, icon]) => (
+            <Button
+              key={to}
+              component={NavLink}
+              to={to}
+              end={to === '/'}
+              startIcon={<WorkshopIcon icon={icon} />}
+              sx={{
+                justifyContent: 'flex-start',
+                color: 'text.secondary',
+                minHeight: designTokens.touchSize,
+                px: 3,
+                '&.active': {
+                  bgcolor: 'primary.main',
+                  color: 'primary.contrastText',
+                },
+              }}
+            >
+              {t(label)}
+            </Button>
+          ))}
+        </Stack>
+      </Stack>
+      <Box sx={{ minWidth: 0 }}>
         <Stack
-          component="aside"
+          component="header"
+          direction="row"
           spacing={3}
           sx={{
-            p: 4,
-            mb: { xs: 4, md: 0 },
-            alignSelf: 'start',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            minHeight: designTokens.workshop.header,
+            px: { xs: 4, lg: 8 },
+            position: 'sticky',
+            top: 0,
+            zIndex: (theme) => theme.zIndex.appBar,
             bgcolor: 'background.paper',
-            border: 1,
+            borderBottom: 1,
             borderColor: 'divider',
-            borderRadius: `${designTokens.radius.card}px`,
           }}
         >
-          <Stack
-            component="nav"
-            aria-label={t('navigation')}
-            direction={{ xs: 'row', md: 'column' }}
-            sx={{ flexWrap: 'wrap' }}
-            useFlexGap
-            spacing={2}
+          <Box
+            sx={{ display: { xs: 'block', lg: 'none' }, overflow: 'hidden' }}
           >
-            {(
-              [
-                ['/', 'home'],
-                ['/paths', 'catalog'],
-                ['/history', 'history'],
-                ['/skills', 'skills:title'],
-                ['/projects', 'projects:title'],
-                ['/library', 'library:title'],
-              ] as const
-            ).map(([to, label]) => (
-              <Button
-                key={to}
-                component={NavLink}
-                to={to}
-                end={to === '/'}
-                sx={{
-                  justifyContent: 'flex-start',
-                  minHeight: designTokens.touchSize,
-                  '&.active': { bgcolor: 'action.selected' },
-                }}
-              >
-                {t(label)}
-              </Button>
-            ))}
-          </Stack>
-          <Preferences compact />
-          {accountActions}
+            <WorkshopBrand showTagline={false} />
+          </Box>
+          <Typography
+            variant="overline"
+            color="text.secondary"
+            sx={{ display: { xs: 'none', lg: 'block' } }}
+          >
+            {t('common:brand')} /{' '}
+            {current ? t(current[1]) : t('common:workshop')}
+          </Typography>
+          <Button
+            aria-label={t('navigation:account')}
+            onClick={() => setOpen(true)}
+            color="inherit"
+            sx={{
+              minHeight: designTokens.touchSize,
+              minWidth: 0,
+              px: 2,
+              '& .MuiAvatar-root': { width: 32, height: 32 },
+            }}
+            startIcon={
+              <Avatar>{Array.from(displayName)[0]?.toUpperCase()}</Avatar>
+            }
+          >
+            <Box
+              sx={{
+                maxWidth: { xs: 100, sm: 220 },
+                textOverflow: 'ellipsis',
+                overflow: 'hidden',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {displayName}
+            </Box>
+          </Button>
         </Stack>
-        <Box sx={{ minWidth: 0 }}>{children}</Box>
+        <Box
+          sx={{
+            px: { xs: 4, sm: 6, lg: 8 },
+            pt: { xs: 4, lg: 7 },
+            pb: { xs: 24, lg: 8 },
+            maxWidth: 1440,
+            mx: 'auto',
+          }}
+        >
+          {children}
+        </Box>
       </Box>
-    </Container>
+      <Box
+        component="nav"
+        aria-label={t('navigation')}
+        sx={{
+          display: { xs: 'grid', lg: 'none' },
+          gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
+          position: 'fixed',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          zIndex: (theme) => theme.zIndex.appBar,
+          bgcolor: 'background.paper',
+          borderTop: 1,
+          borderColor: 'divider',
+          pb: 'env(safe-area-inset-bottom)',
+        }}
+      >
+        {sections.map(([to, label, icon]) => (
+          <Button
+            key={to}
+            component={NavLink}
+            to={to}
+            end={to === '/'}
+            sx={{
+              p: '6px 2px',
+              gap: 1,
+              flexDirection: 'column',
+              minWidth: 0,
+              minHeight: 58,
+              borderRadius: 0,
+              lineHeight: 1.2,
+              fontSize: '0.625rem',
+              overflowWrap: 'anywhere',
+              color: 'text.secondary',
+              '&.active': { color: 'primary.main', bgcolor: 'action.selected' },
+            }}
+          >
+            <WorkshopIcon icon={icon} />
+            {t(label)}
+          </Button>
+        ))}
+      </Box>
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        fullWidth
+        maxWidth="xs"
+      >
+        <DialogTitle>{t('navigation:account')}</DialogTitle>
+        <DialogContent dividers>
+          <Stack spacing={4}>
+            <Box>
+              <Typography variant="h6">{displayName}</Typography>
+              <Typography color="text.secondary">
+                {t(`auth:${role}`)}
+              </Typography>
+            </Box>
+            <Preferences compact />
+            {accountActions}
+          </Stack>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setOpen(false)}>{t('common:close')}</Button>
+        </DialogActions>
+      </Dialog>
+    </Box>
   )
 }

@@ -19,12 +19,20 @@ if (!root) throw new Error('Application root is missing')
 void createI18n(
   resolveLocale(localStorage.getItem(languageStorageKey) ?? undefined),
 ).then((i18n) => {
+  const applyLanguage = (value: string) => {
+    const language = resolveLocale(value)
+    document.documentElement.lang = language
+    document.documentElement.dir = i18n.dir(language)
+  }
+  applyLanguage(i18n.language)
+  i18n.on('languageChanged', applyLanguage)
   createRoot(root).render(
     <StrictMode>
       <I18nextProvider i18n={i18n}>
         <ThemeProvider
           theme={theme}
-          defaultMode="system"
+          defaultMode="dark"
+          disableTransitionOnChange
           modeStorageKey="promethee-theme"
         >
           <CssBaseline />

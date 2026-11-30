@@ -3,7 +3,10 @@ import { designTokens } from '@promethee/design-tokens'
 
 function palette(colors: typeof designTokens.dark | typeof designTokens.light) {
   return {
-    primary: { main: colors.primary, contrastText: colors.onPrimary },
+    primary: {
+      main: colors === designTokens.dark ? colors.flame : colors.primary,
+      contrastText: colors.onPrimary,
+    },
     secondary: { main: colors.secondary },
     background: { default: colors.canvas, paper: colors.panel },
     text: { primary: colors.text, secondary: colors.muted },
@@ -26,6 +29,20 @@ export const theme = createTheme({
   breakpoints: { values: designTokens.breakpoints },
   typography: {
     fontFamily: `"${designTokens.font.body} Variable", system-ui, sans-serif`,
+    h5: {
+      fontFamily: `"${designTokens.font.heading} Variable", system-ui, sans-serif`,
+      fontWeight: 700,
+    },
+    h6: {
+      fontFamily: `"${designTokens.font.heading} Variable", system-ui, sans-serif`,
+      fontWeight: 700,
+    },
+    button: { textTransform: 'none', fontWeight: 700 },
+    overline: {
+      fontFamily: `"${designTokens.font.mono}", ui-monospace, monospace`,
+      fontWeight: 600,
+      letterSpacing: '0.08em',
+    },
     h1: {
       fontFamily: `"${designTokens.font.heading} Variable", system-ui, sans-serif`,
       fontWeight: 800,

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import {
   Alert,
   Button,
+  Box,
   Container,
   Stack,
   TextField,
@@ -18,6 +19,8 @@ import { HistoryPage } from '../curriculum/HistoryPage'
 import { ProjectsPage, ProjectPage } from '../projects/Pages'
 import { WorkshopLayout } from '../../layouts/WorkshopLayout'
 import { CatalogPage, CoursePage, LessonPage } from '../curriculum/Pages'
+import workshopArt from '../../assets/stitch/workshop.jpg'
+import { WorkshopBrand } from '../../components/WorkshopBrand'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { designTokens } from '@promethee/design-tokens'
 import { resolveLocale } from '@promethee/i18n'
@@ -87,6 +90,8 @@ export function SessionGate() {
     const profile = session.data
     return (
       <WorkshopLayout
+        displayName={profile.displayName}
+        role={profile.role}
         accountActions={
           <Stack spacing={2}>
             {logout.isError && (
@@ -105,23 +110,7 @@ export function SessionGate() {
         }
       >
         <Routes>
-          <Route
-            index
-            element={
-              <App
-                profile={
-                  <Stack spacing={2}>
-                    <Typography component="h2" variant="h5">
-                      {t('welcome', { name: profile.displayName })}
-                    </Typography>
-                    <Typography color="text.secondary">
-                      {t(profile.role)}
-                    </Typography>
-                  </Stack>
-                }
-              />
-            }
-          />
+          <Route index element={<App profile={profile} />} />
           <Route
             path="history"
             element={<HistoryPage key={profile.id} userId={profile.id} />}
@@ -162,9 +151,36 @@ export function SessionGate() {
   return (
     <Container component="main" maxWidth="sm" sx={{ py: { xs: 8, md: 16 } }}>
       <Stack spacing={5}>
-        <Typography component="h1" variant="h1">
-          {t('common:brand')}
-        </Typography>
+        <WorkshopBrand />
+        <Box
+          component="header"
+          sx={{
+            position: 'relative',
+            overflow: 'hidden',
+            borderRadius: `${designTokens.radius.card}px`,
+            display: 'grid',
+            gap: 2,
+            alignContent: 'end',
+            minHeight: { xs: 250, sm: 320 },
+            p: { xs: 5, sm: 7 },
+            bgcolor: 'background.paper',
+            color: designTokens.dark.text,
+            backgroundImage: `linear-gradient(0deg, ${designTokens.dark.canvas} 4%, color-mix(in srgb, ${designTokens.dark.canvas} 74%, transparent) 63%, color-mix(in srgb, ${designTokens.dark.canvas} 28%, transparent)), url(${workshopArt})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        >
+          <Typography
+            variant="overline"
+            sx={{ color: designTokens.dark.primary }}
+          >
+            {t('common:workshop')}
+          </Typography>
+          <Typography component="h1" variant="h1">
+            {t('welcomeWorkshop')}
+          </Typography>
+          <Typography>{t('common:tagline')}</Typography>
+        </Box>
         <Preferences />
         {session.isPending && (
           <Typography role="status">{t('sessionLoading')}</Typography>

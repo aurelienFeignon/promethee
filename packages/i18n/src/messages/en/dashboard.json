@@ -1,5 +1,12 @@
 {
   "status": "API status",
   "loading": "Connecting to the API…",
-  "connected": "Connected to {name} · API v{version, number}"
+  "connected": "Connected to {name} · API v{version, number}",
+  "explore": "Explore learning paths",
+  "learning": "Learning paths",
+  "recent": "Last completed lesson",
+  "metric": "{count, number}",
+  "metricMore": "{count, number}+",
+  "published": "Published paths",
+  "completed": "Completed lessons"
 }
