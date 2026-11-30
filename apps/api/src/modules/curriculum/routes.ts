@@ -107,16 +107,27 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
         new Date(),
       )
       if (!lesson) return reply.status(200).send([])
-      const completion = await repository.getCompletion(profile.id, lesson.id)
+      const [completion, exercise] = await Promise.all([
+        repository.getCompletion(profile.id, lesson.id),
+        repository.getExercise(lesson.id, profile.id),
+      ])
+      const exercisePassedAt = exercise?.results[0]?.firstCorrectAt ?? null
+      const level = !completion
+        ? 'NOT_STARTED'
+        : exercisePassedAt
+          ? 'GUIDED_PRACTICE'
+          : 'DISCOVERY'
       const language = resolveLocale(request.headers['accept-language'])
       const { title, locale } = selectText(lesson.translations, language)
       setContentLanguage(reply, [locale])
       return reply.status(200).send([
         {
           skill: 'freecad-first-sketch',
-          level: completion ? 'DISCOVERY' : 'NOT_STARTED',
+          level,
           badge: 'first-sketch',
           earnedAt: completion?.completedAt.toISOString() ?? null,
+          exercisePassedAt: exercisePassedAt?.toISOString() ?? null,
+          exerciseAvailable: Boolean(exercise),
           evidence: { courseSlug, moduleSlug, lessonSlug, title, locale },
         },
       ])
@@ -406,7 +417,8 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       const result = previous
         ? evaluate(
             source,
-            exerciseAnswerSchema.parse(previous).selected,
+            exerciseAnswerSchema.parse({ selected: previous.selected })
+              .selected,
             language,
           )
         : null
@@ -442,13 +454,15 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       const source = exerciseSourceSchema.parse(context.exercise.source)
       const language = resolveLocale(request.headers['accept-language'])
       const { selected } = request.body
+      const result = evaluate(source, selected, language)
       await repository.saveExerciseResult(
         context.lessonId,
         profile.id,
         selected,
+        result.correct,
       )
       setContentLanguage(reply, [exerciseText(source, language).locale])
-      return reply.status(200).send(evaluate(source, selected, language))
+      return reply.status(200).send(result)
     },
   )
 }

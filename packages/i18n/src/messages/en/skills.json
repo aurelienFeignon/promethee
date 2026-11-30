@@ -7,5 +7,9 @@
   "DISCOVERY": "Discovery",
   "first-sketch": "First Sketch badge",
   "earned": "Earned on {date}",
-  "criterion": "Complete the first FreeCAD lesson to earn this badge."
+  "criterion": "Complete the first FreeCAD lesson to earn this badge.",
+  "GUIDED_PRACTICE": "Guided practice",
+  "exerciseEvidence": "FreeCAD quiz",
+  "guidedCriterion": "Complete the lesson and answer the quiz correctly to reach Guided practice.",
+  "passedExercise": "Quiz passed on {date}"
 }

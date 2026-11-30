@@ -110,20 +110,44 @@ export function createCurriculumRepository(client: PrismaClient) {
         where: { lessonId },
         select: {
           source: true,
-          results: { where: { userId }, take: 1, select: { selected: true } },
+          results: {
+            where: { userId },
+            take: 1,
+            select: { selected: true, firstCorrectAt: true },
+          },
         },
       }),
-    saveExerciseResult: (
+    async saveExerciseResult(
       lessonId: string,
       userId: string,
       selected: ExerciseChoice,
-    ) =>
-      client.exerciseResult.upsert({
+      correct: boolean,
+    ) {
+      const now = new Date()
+      const save = client.exerciseResult.upsert({
         where: { userId_lessonId: { userId, lessonId } },
-        create: { userId, lessonId, selected },
-        update: { selected },
+        create: {
+          userId,
+          lessonId,
+          selected,
+          answeredAt: now,
+          firstCorrectAt: correct ? now : null,
+        },
+        update: { selected, answeredAt: now },
         select: { selected: true },
-      }),
+      })
+      if (!correct) {
+        await save
+        return
+      }
+      await client.$transaction([
+        save,
+        client.exerciseResult.updateMany({
+          where: { userId, lessonId, firstCorrectAt: null },
+          data: { firstCorrectAt: now, answeredAt: now },
+        }),
+      ])
+    },
     publish: (source: CourseSource, sourceDigest: string) =>
       client.course.upsert({
         where: { slug: source.slug },

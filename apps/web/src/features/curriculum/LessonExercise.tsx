@@ -55,6 +55,7 @@ export function LessonExercise({
       if (exercise.data)
         queryClient.setQueryData(key, { ...exercise.data, result })
       void queryClient.invalidateQueries({ queryKey: key.slice(0, -1) })
+      void queryClient.invalidateQueries({ queryKey: ['skills', userId] })
       setSelection(null)
     },
   })

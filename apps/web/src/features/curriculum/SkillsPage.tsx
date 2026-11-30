@@ -35,51 +35,85 @@ export function SkillsPage({ userId }: { userId: string }) {
           <Typography>{t('empty')}</Typography>
         </SurfacePanel>
       )}
-      {skills.data?.map(({ skill, badge, level, earnedAt, evidence }) => (
-        <SurfacePanel key={skill} labelId={skill}>
-          <Stack spacing={3}>
-            <Typography id={skill} component="h2" variant="h5">
-              {t(skill)}
-            </Typography>
-            <Chip
-              variant="outlined"
-              label={t(level)}
-              sx={{ alignSelf: 'flex-start' }}
-            />
-            <Box>
-              <Typography component="h3" variant="h6">
-                {t(badge)}
+      {skills.data?.map(
+        ({
+          skill,
+          badge,
+          level,
+          earnedAt,
+          exercisePassedAt,
+          exerciseAvailable,
+          evidence,
+        }) => (
+          <SurfacePanel key={skill} labelId={skill}>
+            <Stack spacing={3}>
+              <Typography id={skill} component="h2" variant="h5">
+                {t(skill)}
               </Typography>
-              {earnedAt ? (
-                <Typography
-                  component="time"
-                  dateTime={earnedAt}
-                  color="text.secondary"
-                >
-                  {t('earned', { date: dates.format(new Date(earnedAt)) })}
+              <Chip
+                variant="outlined"
+                label={t(level)}
+                sx={{ alignSelf: 'flex-start' }}
+              />
+              <Box>
+                <Typography component="h3" variant="h6">
+                  {t(badge)}
                 </Typography>
-              ) : (
-                <Typography color="text.secondary">{t('criterion')}</Typography>
+                {earnedAt ? (
+                  <Typography
+                    component="time"
+                    dateTime={earnedAt}
+                    color="text.secondary"
+                  >
+                    {t('earned', { date: dates.format(new Date(earnedAt)) })}
+                  </Typography>
+                ) : (
+                  <Typography color="text.secondary">
+                    {t('criterion')}
+                  </Typography>
+                )}
+              </Box>
+              {exerciseAvailable && (
+                <Box>
+                  <Typography component="h3" variant="h6">
+                    {t('exerciseEvidence')}
+                  </Typography>
+                  {exercisePassedAt ? (
+                    <Typography
+                      component="time"
+                      dateTime={exercisePassedAt}
+                      color="text.secondary"
+                    >
+                      {t('passedExercise', {
+                        date: dates.format(new Date(exercisePassedAt)),
+                      })}
+                    </Typography>
+                  ) : (
+                    <Typography color="text.secondary">
+                      {t('guidedCriterion')}
+                    </Typography>
+                  )}
+                </Box>
               )}
-            </Box>
-            <Button
-              component={Link}
-              to={lessonPath(
-                evidence.courseSlug,
-                evidence.moduleSlug,
-                evidence.lessonSlug,
-              )}
-              lang={evidence.locale}
-              sx={{
-                alignSelf: 'flex-start',
-                minHeight: designTokens.touchSize,
-              }}
-            >
-              {evidence.title}
-            </Button>
-          </Stack>
-        </SurfacePanel>
-      ))}
+              <Button
+                component={Link}
+                to={lessonPath(
+                  evidence.courseSlug,
+                  evidence.moduleSlug,
+                  evidence.lessonSlug,
+                )}
+                lang={evidence.locale}
+                sx={{
+                  alignSelf: 'flex-start',
+                  minHeight: designTokens.touchSize,
+                }}
+              >
+                {evidence.title}
+              </Button>
+            </Stack>
+          </SurfacePanel>
+        ),
+      )}
     </Stack>
   )
 }

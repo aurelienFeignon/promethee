@@ -139,12 +139,13 @@ model LessonExercise {
 }
 
 model ExerciseResult {
-  userId     String
-  lessonId   String
-  selected   String
-  answeredAt DateTime       @updatedAt
-  user       User           @relation(fields: [userId], references: [id], onDelete: Cascade)
-  exercise   LessonExercise @relation(fields: [lessonId], references: [lessonId], onDelete: Cascade)
+  userId         String
+  lessonId       String
+  selected       String
+  firstCorrectAt DateTime?
+  answeredAt     DateTime       @updatedAt
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercise       LessonExercise @relation(fields: [lessonId], references: [lessonId], onDelete: Cascade)
 
   @@id([userId, lessonId])
   @@index([lessonId])

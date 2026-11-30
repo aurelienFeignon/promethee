@@ -53,4 +53,6 @@ La migration est appliquée à la base locale. Playwright a validé la création
 
 ## Phase 5 en cours
 
-La page Compétences affiche les premiers pas dans Sketcher. Le niveau Découverte et le badge Première esquisse sont visibles sur le compte qui a marqué la leçon comme terminée. La preuve indique la leçon et sa date de fin. Ce premier badge réutilise la progression existante et ne nécessite pas de migration. La validation Playwright de la page Compétences est à exécuter.
+La page Compétences affiche les premiers pas dans Sketcher. Le niveau Découverte et le badge Première esquisse sont visibles sur le compte qui a marqué la leçon comme terminée. La preuve indique la leçon et sa date de fin. Ce premier badge réutilise la progression existante et ne nécessite pas de migration. Playwright valide la page Compétences après le QCM et la fin de la leçon.
+
+Le niveau Pratique accompagnée exige la fin de la leçon et une réponse correcte au QCM. La première réussite est datée séparément de la dernière tentative. Une réponse ultérieure incorrecte ne retire pas le niveau. La migration récupère les dernières réponses déjà correctes avant ce changement. Les réussites plus anciennes qui avaient été remplacées par une réponse incorrecte ne sont plus présentes dans les données. Les huit tests Vitest, le scénario Playwright, le typage, le lint et le contrôle de format passent.

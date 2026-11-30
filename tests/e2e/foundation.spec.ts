@@ -107,7 +107,10 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('heading', { name: 'Badge Première esquisse' }),
   ).toBeVisible()
-  await expect(page.getByText('Découverte', { exact: true })).toBeVisible()
+  await expect(
+    page.getByText('Pratique accompagnée', { exact: true }),
+  ).toBeVisible()
+  await expect(page.getByText(/QCM réussi le/)).toBeVisible()
   await expect(page.getByText(/Obtenu le/)).toBeVisible()
   await page.getByRole('link', { name: 'Historique' }).click()
   await expect(page.getByRole('heading', { name: 'Historique' })).toBeVisible()

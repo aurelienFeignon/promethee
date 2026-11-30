@@ -253,6 +253,20 @@ it('publishes immutable bilingual content and requires a session to read it', as
       const correct = (await answer('b')).json()
       expect(correct).toMatchObject({ selected: 'b', correct: true })
       expect((await get(exerciseUrl)).json().result).toEqual(correct)
+      const practiced = (await get(skillsUrl)).json()[0]
+      expect(practiced).toMatchObject({
+        level: 'GUIDED_PRACTICE',
+        exerciseAvailable: true,
+        exercisePassedAt: expect.any(String),
+      })
+      expect((await answer('c')).json()).toMatchObject({ correct: false })
+      expect((await get(exerciseUrl)).json().result).toMatchObject({
+        selected: 'c',
+        correct: false,
+      })
+      expect((await get(skillsUrl)).json()[0]).toEqual(practiced)
+      await answer('b')
+      expect((await get(skillsUrl)).json()[0]).toEqual(practiced)
       const otherExercise = await app.inject({
         url: exerciseUrl,
         headers: { cookie: 'promethee_session=' + otherToken },
