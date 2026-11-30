@@ -2,7 +2,7 @@
 
 **Apprendre. Concevoir. Fabriquer.**
 
-Atelier pédagogique familial privé. L’atelier dispose d’un écran de connexion bilingue et de profils privés, avec une API Fastify adossée à SQLite. Les contenus pédagogiques et la progression sont prévus dans les prochaines phases.
+Atelier pédagogique familial privé. L’atelier dispose d’un écran de connexion bilingue et de profils privés, avec une API Fastify adossée à SQLite. Le catalogue privé propose un premier parcours FreeCAD en français et en anglais. La progression individuelle est prévue en phase 3.
 
 ## Démarrage local
 
@@ -42,6 +42,18 @@ Les sessions durent 12 heures. La déconnexion révoque la session courante côt
 
 La connexion et la déconnexion exigent une origine autorisée exacte. `AUTH_ORIGINS` accepte une liste d’origines séparées par des virgules, sans chemin ni barre finale. Les valeurs par défaut couvrent localhost et 127.0.0.1 pour les ports web 5173 et 8080. Sur tout autre hôte, configurer l’origine HTTPS exacte pour que le cookie soit `Secure`. Les échecs de connexion sont limités par adresse source dans le processus API. Derrière le proxy Compose, les utilisateurs partagent le quota du proxy. Après dix tentatives en quinze minutes, la réponse indique le délai de reprise.
 
+## Publier un parcours
+
+Depuis la racine, après migration de la base, publier le premier parcours.
+
+```sh
+pnpm content:publish content/freecad/course.json
+```
+
+Ouvrir ensuite **Parcours** après connexion. Pour Compose, exécuter `docker compose run --rm --no-deps promethee-api pnpm content:publish content/freecad/course.json` sur une image reconstruite et un volume migré.
+
+Le fichier JSON contient le parcours, ses modules, ses leçons et leurs traductions. Le français est requis et sert de repli. Les clés sont stables et les listes définissent l’ordre de lecture. SQLite contient la version publiée. Un import identique peut être rejoué. Le même identifiant avec une source modifiée déclenche un conflit, en conservant la version publiée.
+
 ## Contrôles
 
 ```sh
@@ -65,7 +77,7 @@ docker compose run --rm --no-deps promethee-api pnpm db:migrate
 docker compose up -d --wait
 ```
 
-Le serveur statique Nginx assure le repli SPA et relaie l’API sur le même domaine. Le seul port publié est `127.0.0.1:8080`. Pour Traefik, le routage cible est `/` vers le web et `/api` vers l’API. Garder la phase 0 sur une interface locale. La migration `deploy` est une opération explicite, à exécuter après sauvegarde lors d’une mise à jour. Créer les nouvelles migrations avec `pnpm db:migrate:dev --name nom` sur une base de développement.
+Le serveur statique Nginx assure le repli SPA et relaie l’API sur le même domaine. Le seul port publié est `127.0.0.1:8080`. Pour Traefik, le routage cible est `/` vers le web et `/api` vers l’API. Garder la phase 0 sur une interface locale. La migration `deploy` est une opération explicite, à exécuter après sauvegarde lors d’une mise à jour. Créer les nouvelles migrations avec `pnpm db:migrate:dev --name nom` sur une base de développement. Si SQLite signale `database is locked` alors qu’une migration est en attente, arrêter temporairement l’API, relancer la migration, puis redémarrer l’API.
 
 ## Sauvegarde et restauration
 

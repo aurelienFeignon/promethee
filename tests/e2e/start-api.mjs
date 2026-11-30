@@ -20,6 +20,13 @@ const seed = spawnSync(
 )
 if (seed.status !== 0) process.exit(seed.status ?? 1)
 
+const publish = spawnSync(
+  'pnpm',
+  ['content:publish', 'content/freecad/course.json'],
+  { env, stdio: 'inherit' },
+)
+if (publish.status !== 0) process.exit(publish.status ?? 1)
+
 const server = spawn(process.execPath, ['--import', 'tsx', 'src/server.ts'], {
   cwd: 'apps/api',
   env,

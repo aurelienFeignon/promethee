@@ -72,3 +72,16 @@ La comparaison des captures confirme la palette sombre et les accents communs au
 ## Connexion en phase 1
 
 La page publique affiche la marque, les préférences de langue et de thème, puis un formulaire avec identifiant et mot de passe. Le nom, le rôle et les données de profil sont affichés après une session valide. Les états de vérification, d’échec, de limite de tentatives, d’indisponibilité et d’expiration utilisent les retours d’état MUI. L’utilisateur peut passer d’un profil à l’autre en se déconnectant puis en se reconnectant.
+
+## Composants réutilisables de phase 2
+
+| Composant        | Base MUI                               | Règle d’usage                                                                                                                                                                                         |
+| ---------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WorkshopLayout` | Container, Stack, Button               | Navigation privée latérale au large et repliée au-dessus du contenu sur les petits écrans. Les liens courants utilisent `aria-current`. Le thème et la langue restent accessibles pendant la lecture. |
+| `Preferences`    | TextField natif, Stack                 | Contrôles communs à la connexion et à l’atelier privé. La variante compacte s’empile dans la navigation.                                                                                              |
+| `PageHeading`    | Typography, Stack                      | Un titre principal par page et un résumé lorsque le contenu en fournit un. L’attribut `lang` suit la langue du contenu affiché.                                                                       |
+| `SurfacePanel`   | Paper                                  | Surface bordée commune à la connexion, au statut de l’API et aux sections pédagogiques. Un identifiant de titre permet de nommer une section.                                                         |
+| `QueryState`     | CircularProgress, Alert, Button        | Chargement annoncé, erreur traduite et relance. L’état vide reste défini par l’écran.                                                                                                                 |
+| `CourseCard`     | Card, CardContent, CardActions, Button | Carte de parcours avec résumé, accent de palette et lien vers le détail.                                                                                                                              |
+
+Les composants communs vivent sous `apps/web/src/components`, la navigation sous `apps/web/src/layouts` et les composants propres au catalogue sous `apps/web/src/features/curriculum`. Ajouter une variante au thème pour les règles visuelles communes à plusieurs composants. Composer les écrans avec MUI et les tokens existants. Les modèles de cours et les états réseau restent au niveau des fonctionnalités.

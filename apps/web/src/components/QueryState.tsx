@@ -1,0 +1,44 @@
+import Alert from '@mui/material/Alert'
+import Button from '@mui/material/Button'
+import CircularProgress from '@mui/material/CircularProgress'
+import Stack from '@mui/material/Stack'
+import { useTranslation } from 'react-i18next'
+import { ApiError } from '@promethee/api-client'
+
+export function QueryState({
+  loading,
+  loadingText,
+  error,
+  retry,
+  fetching,
+}: {
+  loading: boolean
+  loadingText: string
+  error: unknown
+  retry: () => void
+  fetching: boolean
+}) {
+  const { t } = useTranslation(['common', 'errors'])
+  if (loading)
+    return (
+      <Stack
+        direction="row"
+        spacing={2}
+        sx={{ alignItems: 'center' }}
+        role="status"
+      >
+        <CircularProgress size={18} aria-hidden="true" />
+        <span>{loadingText}</span>
+      </Stack>
+    )
+  if (!error) return null
+  const code = error instanceof ApiError ? error.code : 'INTERNAL_ERROR'
+  return (
+    <Stack spacing={2}>
+      <Alert severity="error">{t(`errors:${code}`)}</Alert>
+      <Button onClick={retry} disabled={fetching}>
+        {t('common:retry')}
+      </Button>
+    </Stack>
+  )
+}

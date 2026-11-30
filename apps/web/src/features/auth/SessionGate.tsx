@@ -3,7 +3,6 @@ import {
   Alert,
   Button,
   Container,
-  Paper,
   Stack,
   TextField,
   Typography,
@@ -12,9 +11,14 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { ApiError, createApiClient } from '@promethee/api-client'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { WorkshopLayout } from '../../layouts/WorkshopLayout'
+import { CatalogPage, CoursePage, LessonPage } from '../curriculum/Pages'
+import { SurfacePanel } from '../../components/SurfacePanel'
 import { designTokens } from '@promethee/design-tokens'
 import { resolveLocale } from '@promethee/i18n'
-import App, { Preferences } from '../../App'
+import App from '../../App'
+import { Preferences } from '../../components/Preferences'
 
 const sessionKey = ['session'] as const
 
@@ -76,16 +80,11 @@ export function SessionGate() {
   })
 
   if (session.isSuccess && session.data) {
+    const profile = session.data
     return (
-      <App
-        profile={
+      <WorkshopLayout
+        accountActions={
           <Stack spacing={2}>
-            <Typography component="h2" variant="h5">
-              {t('welcome', { name: session.data.displayName })}
-            </Typography>
-            <Typography color="text.secondary">
-              {t(session.data.role)}
-            </Typography>
             {logout.isError && (
               <Alert severity="error">
                 {t(`errors:${errorCode(logout.error)}`)}
@@ -100,7 +99,34 @@ export function SessionGate() {
             </Button>
           </Stack>
         }
-      />
+      >
+        <Routes>
+          <Route
+            index
+            element={
+              <App
+                profile={
+                  <Stack spacing={2}>
+                    <Typography component="h2" variant="h5">
+                      {t('welcome', { name: profile.displayName })}
+                    </Typography>
+                    <Typography color="text.secondary">
+                      {t(profile.role)}
+                    </Typography>
+                  </Stack>
+                }
+              />
+            }
+          />
+          <Route path="paths" element={<CatalogPage />} />
+          <Route path="paths/:courseSlug" element={<CoursePage />} />
+          <Route
+            path="paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug"
+            element={<LessonPage />}
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </WorkshopLayout>
     )
   }
 
@@ -128,13 +154,7 @@ export function SessionGate() {
           </>
         )}
         {session.isSuccess && (
-          <Paper
-            variant="outlined"
-            sx={{
-              p: { xs: 4, sm: 6 },
-              borderRadius: `${designTokens.radius.card}px`,
-            }}
-          >
+          <SurfacePanel>
             <Stack component="form" spacing={4} onSubmit={submit}>
               <Typography component="h2" variant="h5">
                 {t('title')}
@@ -175,7 +195,7 @@ export function SessionGate() {
                 {t(form.formState.isSubmitting ? 'signingIn' : 'signIn')}
               </Button>
             </Stack>
-          </Paper>
+          </SurfacePanel>
         )}
       </Stack>
     </Container>

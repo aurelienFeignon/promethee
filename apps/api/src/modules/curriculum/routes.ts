@@ -1,0 +1,151 @@
+import { z } from 'zod'
+import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify'
+import type { ZodTypeProvider } from 'fastify-type-provider-zod'
+import {
+  catalogSchema,
+  courseSchema,
+  lessonSchema,
+  contentLocaleSchema,
+  slugSchema,
+  stepsSchema,
+  errorSchema,
+} from '@promethee/contracts'
+import type { ContentLocale, Profile } from '@promethee/contracts'
+import type { CurriculumRepository } from '@promethee/database'
+import { resolveLocale } from '@promethee/i18n/locales'
+
+interface Options {
+  repository: CurriculumRepository
+  getProfile: (request: FastifyRequest) => Promise<Profile | null>
+}
+
+function selectText<T extends { locale: string }>(
+  values: T[],
+  language: ContentLocale,
+) {
+  const value =
+    values.find(({ locale }) => locale === language) ??
+    values.find(({ locale }) => locale === 'fr')
+  if (!value) throw new Error('Published curriculum has no French translation')
+  return { ...value, locale: contentLocaleSchema.parse(value.locale) }
+}
+
+function setContentLanguage(reply: FastifyReply, locales: ContentLocale[]) {
+  if (locales.length)
+    reply.header('Content-Language', [...new Set(locales)].join(', '))
+}
+
+export const curriculumRoutes: FastifyPluginAsync<Options> = async (
+  instance,
+  { repository, getProfile },
+) => {
+  const app = instance.withTypeProvider<ZodTypeProvider>()
+  app.addHook('onRequest', async (request, reply) => {
+    reply.header('Vary', 'Accept-Language')
+    if (!(await getProfile(request))) {
+      return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+    }
+  })
+
+  app.get(
+    '/paths',
+    { schema: { response: { 200: catalogSchema, 401: errorSchema } } },
+    async (request, reply) => {
+      const language = resolveLocale(request.headers['accept-language'])
+      const response = (await repository.listPublished(new Date())).map(
+        ({ slug, translations }) => {
+          const { title, summary, locale } = selectText(translations, language)
+          return { slug, title, summary, locale }
+        },
+      )
+      setContentLanguage(
+        reply,
+        response.map(({ locale }) => locale),
+      )
+      return reply.status(200).send(response)
+    },
+  )
+
+  app.get(
+    '/paths/:courseSlug',
+    {
+      schema: {
+        params: z.object({ courseSlug: slugSchema }),
+        response: { 200: courseSchema, 401: errorSchema, 404: errorSchema },
+      },
+    },
+    async (request, reply) => {
+      const language = resolveLocale(request.headers['accept-language'])
+      const course = await repository.getPublished(
+        request.params.courseSlug,
+        new Date(),
+      )
+      if (!course)
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      const { title, summary, locale } = selectText(
+        course.translations,
+        language,
+      )
+      const locales = [locale]
+      const modules = course.modules.map((module) => {
+        const text = selectText(module.translations, language)
+        locales.push(text.locale)
+        return {
+          slug: module.slug,
+          title: text.title,
+          locale: text.locale,
+          lessons: module.lessons.map((lesson) => {
+            const { title, locale } = selectText(lesson.translations, language)
+            locales.push(locale)
+            return { slug: lesson.slug, minutes: lesson.minutes, title, locale }
+          }),
+        }
+      })
+      setContentLanguage(reply, locales)
+      return reply
+        .status(200)
+        .send({ slug: course.slug, title, summary, locale, modules })
+    },
+  )
+
+  app.get(
+    '/paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug',
+    {
+      schema: {
+        params: z.object({
+          courseSlug: slugSchema,
+          moduleSlug: slugSchema,
+          lessonSlug: slugSchema,
+        }),
+        response: { 200: lessonSchema, 401: errorSchema, 404: errorSchema },
+      },
+    },
+    async (request, reply) => {
+      const { courseSlug, moduleSlug, lessonSlug } = request.params
+      const lesson = await repository.getPublishedLesson(
+        courseSlug,
+        moduleSlug,
+        lessonSlug,
+        new Date(),
+      )
+      if (!lesson)
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      const language = resolveLocale(request.headers['accept-language'])
+      const { title, summary, locale, steps } = selectText(
+        lesson.translations,
+        language,
+      )
+      setContentLanguage(reply, [locale])
+      return reply.status(200).send({
+        courseSlug,
+        moduleSlug,
+        slug: lesson.slug,
+        minutes: lesson.minutes,
+        title,
+        summary,
+        locale,
+        steps: stepsSchema.parse(steps),
+      })
+    },
+  )
+}

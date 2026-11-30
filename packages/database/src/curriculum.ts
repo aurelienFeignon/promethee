@@ -1,0 +1,81 @@
+import type { CourseSource } from '@promethee/contracts'
+import type { PrismaClient } from '../generated/prisma/client.js'
+
+function translations<T extends object>({ fr, en }: { fr: T; en?: T }) {
+  return [{ locale: 'fr', ...fr }, ...(en ? [{ locale: 'en', ...en }] : [])]
+}
+
+export function createCurriculumRepository(client: PrismaClient) {
+  return {
+    listPublished: (now: Date) =>
+      client.course.findMany({
+        where: { publishedAt: { lte: now } },
+        orderBy: { slug: 'asc' },
+        include: { translations: true },
+      }),
+    getPublished: (slug: string, now: Date) =>
+      client.course.findUnique({
+        where: { slug, publishedAt: { lte: now } },
+        include: {
+          translations: true,
+          modules: {
+            orderBy: { position: 'asc' },
+            include: {
+              translations: true,
+              lessons: {
+                orderBy: { position: 'asc' },
+                include: {
+                  translations: { select: { title: true, locale: true } },
+                },
+              },
+            },
+          },
+        },
+      }),
+    getPublishedLesson: (
+      courseSlug: string,
+      moduleSlug: string,
+      slug: string,
+      now: Date,
+    ) =>
+      client.lesson.findFirst({
+        where: {
+          slug,
+          module: {
+            slug: moduleSlug,
+            course: { slug: courseSlug, publishedAt: { lte: now } },
+          },
+        },
+        include: { translations: true },
+      }),
+    publish: (source: CourseSource, sourceDigest: string) =>
+      client.course.upsert({
+        where: { slug: source.slug },
+        update: {},
+        create: {
+          slug: source.slug,
+          sourceDigest,
+          publishedAt: new Date(),
+          translations: { create: translations(source.translations) },
+          modules: {
+            create: source.modules.map((module, index) => ({
+              slug: module.slug,
+              position: index,
+              translations: { create: translations(module.translations) },
+              lessons: {
+                create: module.lessons.map((lesson, index) => ({
+                  slug: lesson.slug,
+                  minutes: lesson.minutes,
+                  position: index,
+                  translations: { create: translations(lesson.translations) },
+                })),
+              },
+            })),
+          },
+        },
+        select: { sourceDigest: true },
+      }),
+  }
+}
+
+export type CurriculumRepository = ReturnType<typeof createCurriculumRepository>

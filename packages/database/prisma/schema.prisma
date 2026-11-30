@@ -35,3 +35,68 @@ model Session {
   @@index([userId])
   @@index([expiresAt])
 }
+
+model Course {
+  id           String              @id @default(uuid())
+  slug         String              @unique
+  sourceDigest String
+  publishedAt  DateTime
+  translations CourseTranslation[]
+  modules      CourseModule[]
+}
+
+model CourseTranslation {
+  courseId String
+  locale   String
+  title    String
+  summary  String
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@id([courseId, locale])
+}
+
+model CourseModule {
+  id           String              @id @default(uuid())
+  courseId     String
+  slug         String
+  position     Int
+  course       Course              @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  translations ModuleTranslation[]
+  lessons      Lesson[]
+
+  @@unique([courseId, slug])
+  @@unique([courseId, position])
+}
+
+model ModuleTranslation {
+  moduleId String
+  locale   String
+  title    String
+  module   CourseModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  @@id([moduleId, locale])
+}
+
+model Lesson {
+  id           String              @id @default(uuid())
+  moduleId     String
+  slug         String
+  position     Int
+  minutes      Int
+  module       CourseModule        @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  translations LessonTranslation[]
+
+  @@unique([moduleId, slug])
+  @@unique([moduleId, position])
+}
+
+model LessonTranslation {
+  lessonId String
+  locale   String
+  title    String
+  summary  String
+  steps    Json
+  lesson   Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@id([lessonId, locale])
+}

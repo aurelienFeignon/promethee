@@ -1,0 +1,13 @@
+{
+  "catalog": "Learning paths",
+  "home": "Home",
+  "navigation": "Workshop navigation",
+  "loading": "Loading learning content…",
+  "empty": "There are no published learning paths yet.",
+  "openCourse": "View learning path",
+  "backToCatalog": "All learning paths",
+  "backToCourse": "Back to learning path",
+  "duration": "{minutes, plural, one {# minute} other {# minutes}}",
+  "frenchFallback": "This content is available in French.",
+  "steps": "Lesson steps"
+}

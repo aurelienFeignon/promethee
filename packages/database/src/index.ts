@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url'
 import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
 import { PrismaClient } from '../generated/prisma/client.js'
 import { createAuthRepository } from './auth.js'
+import { createCurriculumRepository } from './curriculum.js'
+export type { CurriculumRepository } from './curriculum.js'
 export type { AuthRepository } from './auth.js'
 
 export async function createDatabase(url: string) {
@@ -41,6 +43,7 @@ export async function createDatabase(url: string) {
   return {
     check: () => client.installation.count(),
     auth: createAuthRepository(client),
+    curriculum: createCurriculumRepository(client),
     close: () => client.$disconnect(),
   }
 }

@@ -1,0 +1,13 @@
+{
+  "catalog": "Parcours",
+  "home": "Accueil",
+  "navigation": "Navigation de l’atelier",
+  "loading": "Chargement des contenus…",
+  "empty": "Aucun parcours publié pour le moment.",
+  "openCourse": "Voir le parcours",
+  "backToCatalog": "Tous les parcours",
+  "backToCourse": "Retour au parcours",
+  "duration": "{minutes, plural, one {# minute} other {# minutes}}",
+  "frenchFallback": "Ce contenu est disponible en français.",
+  "steps": "Étapes de la leçon"
+}

@@ -1,4 +1,7 @@
 import {
+  catalogSchema,
+  courseSchema,
+  lessonSchema,
   errorSchema,
   infoSchema,
   profileSchema,
@@ -6,7 +9,7 @@ import {
 } from '@promethee/contracts'
 import type { ApiErrorBody, ApiErrorCode, Login } from '@promethee/contracts'
 
-export type { Profile } from '@promethee/contracts'
+export type { Profile, CourseSummary } from '@promethee/contracts'
 
 export class ApiError extends Error {
   readonly code: ApiErrorCode
@@ -94,6 +97,26 @@ export function createApiClient(options: ClientOptions) {
   }
 
   return {
+    getCatalog: (signal?: AbortSignal) =>
+      parse(request('/paths', { signal }), catalogSchema),
+    getCourse: (course: string, signal?: AbortSignal) =>
+      parse(
+        request(`/paths/${encodeURIComponent(course)}`, { signal }),
+        courseSchema,
+      ),
+    getLesson: (
+      course: string,
+      module: string,
+      lesson: string,
+      signal?: AbortSignal,
+    ) =>
+      parse(
+        request(
+          `/paths/${encodeURIComponent(course)}/modules/${encodeURIComponent(module)}/lessons/${encodeURIComponent(lesson)}`,
+          { signal },
+        ),
+        lessonSchema,
+      ),
     getInfo: (signal?: AbortSignal) =>
       parse(request('/info', { signal }), infoSchema),
     getProfile: (signal?: AbortSignal) =>

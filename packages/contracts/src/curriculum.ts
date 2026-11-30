@@ -1,0 +1,92 @@
+import { z } from 'zod'
+
+export const slugSchema = z
+  .string()
+  .max(64)
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+export const contentLocaleSchema = z.enum(['fr', 'en'])
+export const titleSchema = z.string().trim().min(1).max(160)
+export const summarySchema = z.string().trim().min(1).max(1000)
+export const lessonStepSchema = z
+  .object({
+    title: titleSchema,
+    instruction: z.string().trim().min(1).max(4000),
+  })
+  .strict()
+export const stepsSchema = z.array(lessonStepSchema).min(1).max(30)
+
+const localizedTitleSchema = z.object({
+  title: titleSchema,
+  locale: contentLocaleSchema,
+})
+export const courseSummarySchema = localizedTitleSchema.extend({
+  slug: slugSchema,
+  summary: summarySchema,
+})
+export const catalogSchema = z.array(courseSummarySchema)
+const lessonSummarySchema = localizedTitleSchema.extend({
+  slug: slugSchema,
+  minutes: z.number().int().positive().max(240),
+})
+export const courseSchema = courseSummarySchema.extend({
+  modules: z.array(
+    localizedTitleSchema.extend({
+      slug: slugSchema,
+      lessons: z.array(lessonSummarySchema),
+    }),
+  ),
+})
+export const lessonSchema = lessonSummarySchema.extend({
+  courseSlug: slugSchema,
+  moduleSlug: slugSchema,
+  summary: summarySchema,
+  steps: stepsSchema,
+})
+
+const courseText = z
+  .object({ title: titleSchema, summary: summarySchema })
+  .strict()
+const moduleText = z.object({ title: titleSchema }).strict()
+const lessonText = courseText.extend({ steps: stepsSchema })
+const lessonSource = z
+  .object({
+    slug: slugSchema,
+    minutes: lessonSummarySchema.shape.minutes,
+    translations: z
+      .object({ fr: lessonText, en: lessonText.optional() })
+      .strict(),
+  })
+  .strict()
+function uniqueSlugs<T extends { slug: string }>(schema: z.ZodType<T>) {
+  return z
+    .array(schema)
+    .min(1)
+    .max(50)
+    .refine(
+      (values) =>
+        new Set(values.map(({ slug }) => slug)).size === values.length,
+      'Slugs must be unique within their parent',
+    )
+}
+const moduleSource = z
+  .object({
+    slug: slugSchema,
+    translations: z
+      .object({ fr: moduleText, en: moduleText.optional() })
+      .strict(),
+    lessons: uniqueSlugs(lessonSource),
+  })
+  .strict()
+export const courseSourceSchema = z
+  .object({
+    slug: slugSchema,
+    translations: z
+      .object({ fr: courseText, en: courseText.optional() })
+      .strict(),
+    modules: uniqueSlugs(moduleSource),
+  })
+  .strict()
+
+export type ContentLocale = z.infer<typeof contentLocaleSchema>
+export type CourseSource = z.infer<typeof courseSourceSchema>
+export type CourseSummary = z.infer<typeof courseSummarySchema>

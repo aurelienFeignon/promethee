@@ -1,0 +1,228 @@
+import {
+  Alert,
+  Box,
+  Button,
+  Chip,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemText,
+  Stack,
+  Typography,
+} from '@mui/material'
+import { useQuery } from '@tanstack/react-query'
+import { Link, useParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { createApiClient } from '@promethee/api-client'
+import { resolveLocale } from '@promethee/i18n'
+import { designTokens } from '@promethee/design-tokens'
+import { CourseCard } from './CourseCard'
+import { PageHeading } from '../../components/PageHeading'
+import { QueryState } from '../../components/QueryState'
+import { SurfacePanel } from '../../components/SurfacePanel'
+
+function useCurriculum() {
+  const { t, i18n } = useTranslation('curriculum')
+  const language = resolveLocale(i18n.resolvedLanguage)
+  return {
+    t,
+    language,
+    client: createApiClient({ getLanguage: () => language }),
+  }
+}
+
+function FallbackNotice({ visible }: { visible: boolean }) {
+  const { t } = useTranslation('curriculum')
+  return visible && <Alert severity="info">{t('frenchFallback')}</Alert>
+}
+
+function lessonPath(course: string, module: string, lesson: string) {
+  return `/paths/${course}/modules/${module}/lessons/${lesson}`
+}
+
+export function CatalogPage() {
+  const { t, language, client } = useCurriculum()
+  const query = useQuery({
+    queryKey: ['catalog', language],
+    queryFn: ({ signal }) => client.getCatalog(signal),
+    retry: false,
+  })
+  return (
+    <Stack component="main" spacing={5} sx={{ py: 2 }}>
+      <PageHeading title={t('catalog')} />
+      <QueryState
+        loading={query.isPending}
+        loadingText={t('loading')}
+        error={query.error}
+        fetching={query.isFetching}
+        retry={() => void query.refetch()}
+      />
+      {query.data?.length === 0 && (
+        <SurfacePanel>
+          <Typography>{t('empty')}</Typography>
+        </SurfacePanel>
+      )}
+      <Box
+        sx={{
+          display: 'grid',
+          gap: 4,
+          gridTemplateColumns: {
+            sm: 'repeat(auto-fit, minmax(min(100%, 19rem), 1fr))',
+          },
+        }}
+      >
+        {query.data?.map((course) => (
+          <CourseCard key={course.slug} course={course} language={language} />
+        ))}
+      </Box>
+    </Stack>
+  )
+}
+
+export function CoursePage() {
+  const { courseSlug = '' } = useParams()
+  const { t, language, client } = useCurriculum()
+  const query = useQuery({
+    queryKey: ['course', courseSlug, language],
+    queryFn: ({ signal }) => client.getCourse(courseSlug, signal),
+    retry: false,
+  })
+  const course = query.data
+  return (
+    <Stack component="main" spacing={4} sx={{ py: 2 }}>
+      <Button component={Link} to="/paths" sx={{ alignSelf: 'flex-start' }}>
+        {t('backToCatalog')}
+      </Button>
+      <QueryState
+        loading={query.isPending}
+        loadingText={t('loading')}
+        error={query.error}
+        fetching={query.isFetching}
+        retry={() => void query.refetch()}
+      />
+      {course && (
+        <>
+          <PageHeading
+            title={course.title}
+            summary={course.summary}
+            language={course.locale}
+          />
+          <FallbackNotice
+            visible={
+              course.locale !== language ||
+              course.modules.some(
+                (module) =>
+                  module.locale !== language ||
+                  module.lessons.some((lesson) => lesson.locale !== language),
+              )
+            }
+          />
+          {course.modules.map((module) => (
+            <SurfacePanel key={module.slug} labelId={`module-${module.slug}`}>
+              <Typography
+                id={`module-${module.slug}`}
+                component="h2"
+                variant="h5"
+                lang={module.locale}
+              >
+                {module.title}
+              </Typography>
+              <List disablePadding sx={{ mt: 2 }}>
+                {module.lessons.map((lesson) => (
+                  <ListItem key={lesson.slug} disablePadding>
+                    <ListItemButton
+                      component={Link}
+                      to={lessonPath(course.slug, module.slug, lesson.slug)}
+                      divider
+                      sx={{
+                        borderRadius: 1,
+                        minHeight: designTokens.touchSize,
+                      }}
+                    >
+                      <ListItemText
+                        primary={
+                          <span lang={lesson.locale}>{lesson.title}</span>
+                        }
+                        secondary={t('duration', { minutes: lesson.minutes })}
+                      />
+                    </ListItemButton>
+                  </ListItem>
+                ))}
+              </List>
+            </SurfacePanel>
+          ))}
+        </>
+      )}
+    </Stack>
+  )
+}
+
+export function LessonPage() {
+  const { courseSlug = '', moduleSlug = '', lessonSlug = '' } = useParams()
+  const { t, language, client } = useCurriculum()
+  const query = useQuery({
+    queryKey: ['lesson', courseSlug, moduleSlug, lessonSlug, language],
+    queryFn: ({ signal }) =>
+      client.getLesson(courseSlug, moduleSlug, lessonSlug, signal),
+    retry: false,
+  })
+  const lesson = query.data
+  return (
+    <Stack component="main" spacing={4} sx={{ py: 2 }}>
+      <Button
+        component={Link}
+        to={`/paths/${courseSlug}`}
+        sx={{ alignSelf: 'flex-start' }}
+      >
+        {t('backToCourse')}
+      </Button>
+      <QueryState
+        loading={query.isPending}
+        loadingText={t('loading')}
+        error={query.error}
+        fetching={query.isFetching}
+        retry={() => void query.refetch()}
+      />
+      {lesson && (
+        <>
+          <PageHeading
+            title={lesson.title}
+            summary={lesson.summary}
+            language={lesson.locale}
+          />
+          <FallbackNotice visible={lesson.locale !== language} />
+          <Chip
+            label={t('duration', { minutes: lesson.minutes })}
+            sx={{ alignSelf: 'flex-start' }}
+          />
+          <SurfacePanel labelId="lesson-steps">
+            <Typography id="lesson-steps" component="h2" variant="h5">
+              {t('steps')}
+            </Typography>
+            <Box
+              component="ol"
+              lang={lesson.locale}
+              sx={{
+                ps: 6,
+                mb: 0,
+                '& li': { mb: 4 },
+                '& li:last-child': { mb: 0 },
+              }}
+            >
+              {lesson.steps.map((step, index) => (
+                <li key={index}>
+                  <Typography component="h3" variant="h6">
+                    {step.title}
+                  </Typography>
+                  <Typography color="text.secondary">
+                    {step.instruction}
+                  </Typography>
+                </li>
+              ))}
+            </Box>
+          </SurfacePanel>
+        </>
+      )}
+    </Stack>
+  )
+}

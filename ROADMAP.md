@@ -1,12 +1,12 @@
 # Feuille de route
 
-Le MVP couvre les phases 0 à 4. Les phases 0 et 1 sont implémentées. Les phases 2 à 9 sont à réaliser.
+Le MVP couvre les phases 0 à 4. Les phases 0 à 2 sont implémentées. Les phases 3 à 9 sont à réaliser.
 
 | Phase                           | État et objectif                                                                   | Critère d’acceptation                                                                            | Dépendances                                       |
 | ------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
 | 0 · Fondations                  | Socle vérifié localement et sous Docker                                            | Build et tests, migration, communication web/API, langues et thèmes, validation Docker           | Node 24, accès Docker pour valider les conteneurs |
 | 1 · Authentification et profils | Accès privé implémenté. Les deux comptes familiaux sont à provisionner localement. | Sessions révocables, protections CSRF et anti-bruteforce, tests RBAC, parcours connexion/erreurs | 0                                                 |
-| 2 · Moteur pédagogique          | Parcours, modules et leçons FR/EN                                                  | Publication et lecture avec repli explicite, association entité/locale unique, import contrôlé   | 1                                                 |
+| 2 · Moteur pédagogique          | Premier parcours FreeCAD avec module et leçon FR/EN                                | Publication et lecture avec repli explicite, association entité/locale unique, import contrôlé   | 1                                                 |
 | 3 · Progression et exercices    | Progression individuelle et évaluations                                            | Reprise, historique, états d’exercice et tests d’isolation entre comptes                         | 2                                                 |
 | 4 · Projets collaboratifs       | Projets et tâches interdisciplines                                                 | Attribution et mise à jour collaborative, gestion des conflits, Kanban clavier                   | 1, 3                                              |
 | 5 · Compétences et badges       | Découverte, pratique accompagnée, autonomie et maîtrise                            | Preuves et badges explicables, sans compétition ni mécaniques addictives                         | 3, 4                                              |
@@ -15,7 +15,7 @@ Le MVP couvre les phases 0 à 4. Les phases 0 et 1 sont implémentées. Les phas
 | 8 · Mobile                      | Client React Native/Expo                                                           | Contrats partagés, accès privé et UX mobile vérifiés                                             | 1, 4                                              |
 | 9 · Assistant IA                | Aide pédagogique ciblée                                                            | Contrôles adaptés à l’enfant, confidentialité et évaluation pédagogique                          | 2, 3, 7                                           |
 
-En phase 2, SQLite sera la source des contenus publiés. Les sources Markdown/YAML pourront fournir des brouillons FR/EN. Le futur import devra signaler les conflits avec les modifications administratives. Les liens externes préciseront leur langue et les consignes de sécurité nécessiteront une traduction validée.
+SQLite est la source des contenus publiés. Les parcours sont importés depuis des sources JSON FR/EN versionnées. Les consignes de sécurité futures nécessiteront une traduction validée.
 
 ## Validation de la phase 0
 
@@ -28,3 +28,11 @@ La revue de 21 maquettes Stitch et de leurs exports est consignée dans `design.
 La connexion et le profil privé fonctionnent dans les deux langues. L’API vérifie les rôles, l’origine des requêtes de session et l’expiration. L’outil de création de comptes attend un mot de passe sur l’entrée standard. La procédure figure dans le README. Le prochain développement est la publication d’un premier parcours FreeCAD multilingue.
 
 Les contrôles de phase 1 passent. Six tests Vitest et un scénario Playwright, ainsi que le lint, le typage, le format et les deux builds, ont été exécutés. Le test API couvre les rôles, l’expiration, la révocation, le contrôle d’origine et la limite de tentatives. La configuration Compose a été validée. La migration est appliquée à la base locale. Les comptes familiaux doivent être créés par leurs utilisateurs.
+
+## Phase 2
+
+Le catalogue, le détail du parcours et le lecteur de leçon sont accessibles aux deux rôles après connexion. Chaque entité dispose de ses traductions et d’identifiants stables. Les réponses précisent la langue réelle et l’interface signale les replis en français. La commande locale de publication vérifie le format, accepte une réimportation identique et refuse les conflits de contenu pour un identifiant existant. La mise à jour éditoriale d’une publication existante reste à spécifier.
+
+Les composants MUI partagés et leurs règles d’usage sont décrits dans `design.md`. La première leçon apprend à tracer un rectangle coté dans FreeCAD. La phase 3 pourra introduire le suivi individuel, les reprises et les exercices.
+
+La migration du catalogue et la publication de FreeCAD sont vérifiées sur la base locale. Les sept tests Vitest et le scénario Playwright passent. Le scénario navigateur couvre la navigation entre catalogue, parcours et leçon, la lecture FR/EN, l’accès par lien direct et la mise en page à 390 px. Le lint, le typage, le format, les builds et la configuration Compose sont validés.

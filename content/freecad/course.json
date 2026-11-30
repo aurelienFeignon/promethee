@@ -1,0 +1,74 @@
+{
+  "slug": "freecad",
+  "translations": {
+    "fr": {
+      "title": "Conception 3D — FreeCAD",
+      "summary": "Apprends à dessiner des formes précises et prépare tes premières pièces à modéliser."
+    },
+    "en": {
+      "title": "3D Design — FreeCAD",
+      "summary": "Learn to draw precise shapes and prepare your first parts for modelling."
+    }
+  },
+  "modules": [
+    {
+      "slug": "discovery",
+      "translations": {
+        "fr": { "title": "Découvrir l’atelier Sketcher" },
+        "en": { "title": "Discover the Sketcher workbench" }
+      },
+      "lessons": [
+        {
+          "slug": "first-sketch",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Créer sa première esquisse",
+              "summary": "Dessine un rectangle fermé de 40 × 25 mm qui pourra servir de base à une pièce.",
+              "steps": [
+                {
+                  "title": "Choisir le plan",
+                  "instruction": "Dans un nouveau document FreeCAD, ouvre l’atelier Part Design. Lance la création d’une esquisse et sélectionne le plan XY. Repère où les deux axes se croisent."
+                },
+                {
+                  "title": "Dessiner le rectangle",
+                  "instruction": "Dans Sketcher, choisis l’outil Rectangle. Clique sur l’origine pour le premier coin, puis place le coin opposé en haut à droite. Quitte l’outil avant de sélectionner les lignes."
+                },
+                {
+                  "title": "Donner les dimensions",
+                  "instruction": "Sélectionne un côté horizontal et applique une contrainte de longueur horizontale de 40 mm. Fais de même sur un côté vertical avec une longueur de 25 mm. Vérifie que les deux cotes sont visibles."
+                },
+                {
+                  "title": "Vérifier et enregistrer",
+                  "instruction": "Contrôle que le contour reste fermé et que le premier coin est à l’origine. Ferme l’édition de l’esquisse et enregistre ton fichier FreeCAD."
+                }
+              ]
+            },
+            "en": {
+              "title": "Create your first sketch",
+              "summary": "Draw a closed 40 × 25 mm rectangle that can form the base of a part.",
+              "steps": [
+                {
+                  "title": "Choose the plane",
+                  "instruction": "In a new FreeCAD document, open the Part Design workbench. Create a sketch and choose the XY plane. Find the point where the two axes meet."
+                },
+                {
+                  "title": "Draw the rectangle",
+                  "instruction": "In Sketcher, choose the Rectangle tool. Click the origin for the first corner, then place the opposite corner above and to the right. Leave the tool before selecting lines."
+                },
+                {
+                  "title": "Set the dimensions",
+                  "instruction": "Select a horizontal edge and constrain its horizontal length to 40 mm. Do the same for a vertical edge with a length of 25 mm. Check that both dimensions are visible."
+                },
+                {
+                  "title": "Check and save",
+                  "instruction": "Check that the outline is closed and that the first corner is at the origin. Close the sketch editor and save your FreeCAD file."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

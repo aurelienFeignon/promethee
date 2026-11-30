@@ -9,11 +9,14 @@ import {
   profilesSchema,
 } from '@promethee/contracts'
 import type { AuthRepository } from '@promethee/database'
+import { curriculumRoutes } from '../curriculum/routes.js'
+import type { CurriculumRepository } from '@promethee/database'
 import { verifyPassword } from './password.js'
 
 export interface AuthOptions {
   repository: AuthRepository
   origins: ReadonlySet<string>
+  curriculum?: CurriculumRepository
 }
 
 const sessionSeconds = 12 * 60 * 60
@@ -38,7 +41,7 @@ function sessionCookie(token: string, maxAge: number, origin: string) {
 
 export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   instance,
-  { repository, origins },
+  { repository, origins, curriculum },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
   const attempts = new Map<string, { expiresAt: number; count: number }>()
@@ -58,6 +61,9 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
     const hash = sessionHash(request)
     return hash ? repository.findProfile(hash, new Date()) : null
   }
+
+  if (curriculum)
+    await app.register(curriculumRoutes, { repository: curriculum, getProfile })
 
   app.post(
     '/auth/login',

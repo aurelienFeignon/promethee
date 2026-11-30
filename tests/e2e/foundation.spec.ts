@@ -48,12 +48,40 @@ test('validates the real API, local preferences and network recovery', async ({
   await page.unroute('**/api/v1/info')
   await page.getByRole('button', { name: 'Try again' }).click()
   await expect(page.getByText('Connected to Prométhée · API v1')).toBeVisible()
-  await page.getByRole('button', { name: 'Sign out' }).click()
+  await page.getByRole('link', { name: 'Learning paths' }).click()
   await expect(
-    page.getByRole('heading', { name: 'Sign in to the workshop' }),
+    page.getByRole('heading', { name: '3D Design — FreeCAD' }),
+  ).toBeVisible()
+  await page.getByRole('link', { name: 'View learning path' }).click()
+  await expect(
+    page.getByRole('heading', { name: 'Discover the Sketcher workbench' }),
+  ).toBeVisible()
+  await page.getByRole('link', { name: /Create your first sketch/ }).click()
+  await expect(
+    page.getByRole('heading', { name: 'Create your first sketch' }),
+  ).toBeVisible()
+  await expect(page.getByRole('listitem')).toHaveCount(4)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByLabel('Language').selectOption('fr')
+  await expect(
+    page.getByRole('heading', { name: 'Créer sa première esquisse' }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'Dessiner le rectangle' }),
+  ).toBeVisible()
+  expect(
+    await page.locator('body').evaluate((body) => body.scrollWidth),
+  ).toBeLessThanOrEqual(390)
+  await page.reload()
+  await expect(
+    page.getByRole('heading', { name: 'Créer sa première esquisse' }),
+  ).toBeVisible()
+  await page.getByRole('button', { name: 'Se déconnecter' }).click()
+  await expect(
+    page.getByRole('heading', { name: 'Connexion à l’atelier' }),
   ).toBeVisible()
   await page.reload()
   await expect(
-    page.getByRole('heading', { name: 'Sign in to the workshop' }),
+    page.getByRole('heading', { name: 'Connexion à l’atelier' }),
   ).toBeVisible()
 })

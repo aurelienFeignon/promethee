@@ -16,11 +16,25 @@ await mkdir(dirname(filename), { recursive: true, mode: 0o700 })
 
 // The Prisma 7.10 SQLite engine requires the database file to exist before migration.
 await (await open(filename, 'a', 0o600)).close()
+const env = { ...process.env, DATABASE_URL: url }
+
+// Prisma deploy can take a write lock even when there are no pending migrations.
+if (subcommand === 'deploy' && options.length === 0) {
+  const status = spawnSync('pnpm', ['exec', 'prisma', 'migrate', 'status'], {
+    env,
+    encoding: 'utf8',
+  })
+  if (status.status === 0) {
+    process.stdout.write(status.stdout)
+    process.exit(0)
+  }
+}
+
 const result = spawnSync(
   'pnpm',
   ['exec', 'prisma', 'migrate', subcommand, ...options],
   {
-    env: { ...process.env, DATABASE_URL: url },
+    env,
     stdio: 'inherit',
   },
 )

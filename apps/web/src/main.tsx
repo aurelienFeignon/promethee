@@ -8,7 +8,7 @@ import { I18nextProvider } from 'react-i18next'
 import { createI18n, resolveLocale } from '@promethee/i18n'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/manrope'
-import { languageStorageKey } from './App'
+import { languageStorageKey } from './components/Preferences'
 import { SessionGate } from './features/auth/SessionGate'
 import { theme } from './theme'
 
