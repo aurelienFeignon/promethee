@@ -1,6 +1,6 @@
 # Feuille de route
 
-Le MVP couvre les phases 0 à 4. Les phases 0 à 3 sont implémentées pour le premier parcours. La première tranche des projets collaboratifs est validée. La phase 5 est en cours. Les phases 6 à 9 sont à réaliser.
+Le MVP couvre les phases 0 à 4. Les phases 0 à 3 sont implémentées pour le premier parcours. La première tranche des projets collaboratifs est validée. La première compétence FreeCAD couvre les quatre niveaux. La phase 6 est en cours. Les phases 7 à 9 sont à réaliser.
 
 | Phase                           | État et objectif                                                                   | Critère d’acceptation                                                                            | Dépendances                                       |
 | ------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
@@ -51,7 +51,7 @@ Le registre des projets couvre la liste paginée, la création et la fiche de d�
 
 La migration est appliquée à la base locale. Playwright a validé la création puis la consultation d’un projet depuis l’interface. La fiche de projet inclut un tableau Kanban avec les colonnes À faire, En cours et Terminé. Les deux profils peuvent créer des tâches, modifier leur attribution et changer leur statut via des sélecteurs natifs. La version d’une tâche protège contre les écrasements entre deux modifications simultanées. Les huit tests Vitest, le lint et le contrôle de format passent. Playwright confirme la création et l’attribution d’une tâche, son déplacement au clavier et la persistance du statut après rechargement.
 
-## Phase 5 en cours
+## Phase 5
 
 La page Compétences affiche les premiers pas dans Sketcher. Le niveau Découverte et le badge Première esquisse sont visibles sur le compte qui a marqué la leçon comme terminée. La preuve indique la leçon et sa date de fin. Ce premier badge réutilise la progression existante et ne nécessite pas de migration. Playwright valide la page Compétences après le QCM et la fin de la leçon.
 
@@ -60,3 +60,7 @@ Le niveau Pratique accompagnée exige la fin de la leçon et une réponse correc
 Le niveau Autonomie exige une esquisse réalisée seul et observée par un administrateur. Seuls les comptes apprenants ayant terminé la leçon et réussi le QCM apparaissent dans la liste de validation. L’administrateur confirme l’observation d’un rectangle fermé de 40 × 25 mm sur le plan XY et l’enregistrement du fichier. La validation est datée, rattachée à son auteur et affichée au compte apprenant. Le test API ciblé couvre les droits, les prérequis et le rejeu. Playwright a vérifié l’aller-retour entre les deux comptes pour le niveau Autonomie. Les huit tests Vitest et les contrôles de qualité passent pour cette tranche.
 
 Le niveau Maîtrise demande un autre exercice. Créer un rectangle entièrement contraint et centré, modifier sa largeur, puis expliquer les contraintes qui préservent le centrage et la hauteur. L’administrateur atteste ce second exercice après la validation de l’autonomie. La preuve et la date de maîtrise sont indépendantes de la date d’autonomie. Le test API ciblé vérifie les droits, l’ordre des niveaux et le rejeu. Le scénario Playwright valide le passage d’Autonomie à Maîtrise entre les deux comptes. Les huit tests Vitest, le typage, le lint et le contrôle de format passent.
+
+## Phase 6 en cours
+
+La bibliothèque privée permet aux deux comptes de déposer et télécharger des fichiers STL binaires jusqu’à 5 Mio. SQLite stocke les métadonnées et les fichiers résident hors base. Le test API confirme la limite, le refus des fichiers invalides et l’accès aux téléchargements entre les deux rôles. Le typage passe. Playwright confirme le dépôt et le téléchargement avec le nom attendu. Les neuf tests Vitest, le typage, le lint et le contrôle de format passent. La prévisualisation 3D est la prochaine tranche.

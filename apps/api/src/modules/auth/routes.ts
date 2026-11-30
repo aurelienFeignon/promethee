@@ -9,6 +9,8 @@ import {
   profilesSchema,
 } from '@promethee/contracts'
 import type { AuthRepository } from '@promethee/database'
+import { artifactsRoutes } from '../artifacts/routes.js'
+import type { ArtifactStorage } from '../artifacts/routes.js'
 import { projectsRoutes } from '../projects/routes.js'
 import type { ProjectsRepository } from '@promethee/database'
 import { curriculumRoutes } from '../curriculum/routes.js'
@@ -20,6 +22,7 @@ export interface AuthOptions {
   origins: ReadonlySet<string>
   curriculum?: CurriculumRepository
   projects?: ProjectsRepository
+  artifacts?: ArtifactStorage
 }
 
 const sessionSeconds = 12 * 60 * 60
@@ -44,7 +47,7 @@ function sessionCookie(token: string, maxAge: number, origin: string) {
 
 export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   instance,
-  { repository, origins, curriculum, projects },
+  { repository, origins, curriculum, projects, artifacts },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
   const attempts = new Map<string, { expiresAt: number; count: number }>()
@@ -69,6 +72,9 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
     await app.register(curriculumRoutes, { repository: curriculum, getProfile })
   if (projects)
     await app.register(projectsRoutes, { repository: projects, getProfile })
+
+  if (artifacts)
+    await app.register(artifactsRoutes, { ...artifacts, getProfile })
 
   app.post(
     '/auth/login',

@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url'
 const directory = mkdtempSync(join(tmpdir(), 'promethee-e2e-'))
 const env = {
   ...process.env,
+  ARTIFACTS_DIR: join(directory, 'artifacts'),
   DATABASE_URL: pathToFileURL(join(directory, 'test.db')).href,
 }
 process.on('exit', () => rmSync(directory, { recursive: true, force: true }))

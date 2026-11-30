@@ -12,6 +12,7 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { ApiError, createApiClient } from '@promethee/api-client'
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { LibraryPage } from '../library/LibraryPage'
 import { SkillsPage } from '../curriculum/SkillsPage'
 import { HistoryPage } from '../curriculum/HistoryPage'
 import { ProjectsPage, ProjectPage } from '../projects/Pages'
@@ -141,6 +142,10 @@ export function SessionGate() {
                 canReview={profile.role === 'ADMIN'}
               />
             }
+          />
+          <Route
+            path="library"
+            element={<LibraryPage key={profile.id} userId={profile.id} />}
           />
           <Route path="paths" element={<CatalogPage />} />
           <Route path="paths/:courseSlug" element={<CoursePage />} />

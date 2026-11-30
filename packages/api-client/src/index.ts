@@ -1,5 +1,9 @@
 import {
   catalogSchema,
+  artifactSchema,
+  artifactFilenameSchema,
+  artifactsSchema,
+  maxArtifactBytes,
   skillsSchema,
   practicalReviewSchema,
   practicalCandidatesSchema,
@@ -68,34 +72,38 @@ interface ClientOptions {
 }
 
 export function createApiClient(options: ClientOptions) {
+  const prefix = `${options.baseUrl?.replace(/\/$/, '') ?? ''}/api/v1`
   async function request(
     path: string,
     {
       signal,
       method = 'GET',
       payload,
+      upload,
     }: {
       signal?: AbortSignal
       method?: 'GET' | 'POST' | 'PATCH'
       payload?: unknown
+      upload?: { filename: string; file: Blob }
     } = {},
   ): Promise<{ body: unknown; status: number }> {
     const headers = new Headers(options.getHeaders?.())
     headers.set('Accept', 'application/json')
     headers.set('Accept-Language', options.getLanguage())
     if (payload) headers.set('Content-Type', 'application/json')
+    if (upload) {
+      headers.set('Content-Type', 'application/octet-stream')
+      headers.set('X-Artifact-Name', encodeURIComponent(upload.filename))
+    }
     let response: Response
     try {
-      response = await fetch(
-        `${options.baseUrl?.replace(/\/$/, '') ?? ''}/api/v1${path}`,
-        {
-          headers,
-          method,
-          body: payload ? JSON.stringify(payload) : undefined,
-          credentials: options.credentials ?? 'same-origin',
-          signal,
-        },
-      )
+      response = await fetch(`${prefix}${path}`, {
+        headers,
+        method,
+        body: upload?.file ?? (payload ? JSON.stringify(payload) : undefined),
+        credentials: options.credentials ?? 'same-origin',
+        signal,
+      })
     } catch (error) {
       if (signal?.aborted) throw error
       throw new ApiError('NETWORK_ERROR')
@@ -149,6 +157,22 @@ export function createApiClient(options: ClientOptions) {
         ),
         practicalReviewSchema,
       ),
+    listArtifacts: (page: number, signal?: AbortSignal) =>
+      parse(request(`/artifacts?page=${page}`, { signal }), artifactsSchema),
+    async uploadArtifact(filename: string, file: Blob) {
+      if (file.size > maxArtifactBytes) throw new ApiError('ARTIFACT_TOO_LARGE')
+      const name = artifactFilenameSchema.safeParse(filename)
+      if (!name.success) throw new ApiError('INVALID_ARTIFACT')
+      return parse(
+        request('/artifacts', {
+          method: 'POST',
+          upload: { filename: name.data, file },
+        }),
+        artifactSchema,
+      )
+    },
+    artifactDownloadUrl: (id: string) =>
+      `${prefix}/artifacts/${encodeURIComponent(id)}/download`,
     getSkills: (signal?: AbortSignal) =>
       parse(request('/me/skills', { signal }), skillsSchema),
     getLearningHistory: (page: number, signal?: AbortSignal) =>

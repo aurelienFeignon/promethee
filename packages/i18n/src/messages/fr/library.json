@@ -1,0 +1,13 @@
+{
+  "title": "Bibliothèque",
+  "loading": "Chargement de la bibliothèque…",
+  "empty": "Aucun fichier STL dans l’atelier.",
+  "uploadTitle": "Déposer un fichier STL",
+  "uploadHelp": "Choisis un STL binaire de 5 Mio maximum. Les deux comptes de l’atelier pourront le télécharger.",
+  "fileLabel": "Fichier STL",
+  "upload": "Déposer",
+  "uploading": "Dépôt en cours…",
+  "download": "Télécharger {name}",
+  "metadata": "{size, number} Kio · {triangles, plural, one {# triangle} other {# triangles}}",
+  "by": "Déposé par {name}"
+}

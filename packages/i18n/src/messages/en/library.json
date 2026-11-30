@@ -1,0 +1,13 @@
+{
+  "title": "Library",
+  "loading": "Loading the library…",
+  "empty": "There are no STL files in the workshop.",
+  "uploadTitle": "Upload an STL file",
+  "uploadHelp": "Pick a binary STL file of up to 5 MiB. Both workshop accounts can download it.",
+  "fileLabel": "STL file",
+  "upload": "Upload",
+  "uploading": "Uploading…",
+  "download": "Download {name}",
+  "metadata": "{size, number} KiB · {triangles, plural, one {# triangle} other {# triangles}}",
+  "by": "Uploaded by {name}"
+}

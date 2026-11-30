@@ -8,6 +8,8 @@ export const infoSchema = z.object({
 })
 export const errorCodeSchema = z.enum([
   'INVALID_REQUEST',
+  'INVALID_ARTIFACT',
+  'ARTIFACT_TOO_LARGE',
   'CONFLICT',
   'INVALID_CREDENTIALS',
   'UNAUTHENTICATED',
@@ -59,3 +61,5 @@ export * from './curriculum.js'
 export * from './projects.js'
 
 export * from './skills.js'
+
+export * from './artifacts.js'

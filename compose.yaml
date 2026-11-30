@@ -19,6 +19,7 @@ services:
       target: api
     environment:
       DATABASE_URL: file:/data/promethee.db
+      ARTIFACTS_DIR: /data/artifacts
       AUTH_ORIGINS:
     volumes:
       - promethee-data:/data

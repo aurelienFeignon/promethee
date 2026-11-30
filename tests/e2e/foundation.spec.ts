@@ -196,4 +196,22 @@ test('validates the real API, local preferences and network recovery', async ({
   await page.getByLabel('Mot de passe').fill('test-only-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await expect(page.getByText('Maîtrise', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Bibliothèque' }).click()
+  await expect(
+    page.getByText('Aucun fichier STL dans l’atelier.'),
+  ).toBeVisible()
+  const stl = Buffer.alloc(134)
+  stl.writeUInt32LE(1, 80)
+  await page
+    .getByRole('region', { name: 'Déposer un fichier STL' })
+    .locator('input[type=file]')
+    .setInputFiles({
+      name: 'test.stl',
+      mimeType: 'application/octet-stream',
+      buffer: stl,
+    })
+  await page.getByRole('button', { name: 'Déposer', exact: true }).click()
+  const download = page.waitForEvent('download')
+  await page.getByRole('link', { name: 'Télécharger test.stl' }).click()
+  expect((await download).suggestedFilename()).toBe('test.stl')
 })

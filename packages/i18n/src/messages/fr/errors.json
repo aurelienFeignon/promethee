@@ -9,5 +9,7 @@
   "UNAUTHENTICATED": "Reconnecte-toi pour continuer.",
   "FORBIDDEN": "Cet accès est refusé.",
   "TOO_MANY_ATTEMPTS": "Trop de tentatives. Attends un moment avant de réessayer.",
-  "CONFLICT": "Cette tâche a changé. Vérifie son état avant de réessayer."
+  "CONFLICT": "Cette tâche a changé. Vérifie son état avant de réessayer.",
+  "INVALID_ARTIFACT": "Choisis un fichier STL binaire valide.",
+  "ARTIFACT_TOO_LARGE": "Le fichier dépasse la limite de 5 Mio."
 }

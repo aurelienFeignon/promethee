@@ -62,6 +62,12 @@ pnpm content:publish-exercise freecad discovery first-sketch content/freecad/fir
 
 L’exercice apparaît dans la leçon. Le serveur corrige la réponse, conserve la dernière tentative par compte et renvoie une explication dans la langue disponible. Les exercices utilisent la même politique de réimportation que les parcours.
 
+## Bibliothèque STL
+
+Dans **Bibliothèque**, les deux comptes de l’atelier peuvent déposer et télécharger des fichiers STL binaires jusqu’à 5 Mio. Les métadonnées sont en SQLite. Les fichiers sont stockés sous `data/artifacts/` en développement et sous `/data/artifacts` dans le volume Compose. La variable `ARTIFACTS_DIR` définit un autre répertoire si nécessaire.
+
+Le serveur vérifie la longueur et les valeurs numériques de la structure STL avant l’écriture. Les fichiers sont stockés par identifiant et le nom d’origine est utilisé comme nom du téléchargement. [Structure du STL binaire, Library of Congress](https://www.loc.gov/preservation/digital/formats/fdd/fdd000505.shtml)
+
 ## Contrôles
 
 ```sh
@@ -89,7 +95,7 @@ Le serveur statique Nginx assure le repli SPA et relaie l’API sur le même dom
 
 ## Sauvegarde et restauration
 
-La commande SQLite `.backup` produit une copie cohérente pendant que l’API écrit en mode WAL. Utiliser un nouveau chemin de sauvegarde, sur un support local protégé. Les fichiers futurs de l’atelier devront être sauvegardés séparément avec un point de cohérence documenté.
+La commande SQLite `.backup` produit une copie cohérente pendant que l’API écrit en mode WAL. Utiliser un nouveau chemin de sauvegarde, sur un support local protégé. Pour sauvegarder la bibliothèque complète, arrêter brièvement l’API de Prométhée, puis sauvegarder la base et copier le répertoire des fichiers. Lors d’une restauration, reprendre les deux éléments de la même sauvegarde.
 
 ```sh
 mkdir -p backups

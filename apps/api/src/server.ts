@@ -9,6 +9,10 @@ const app = await createApp({
     repository: database.auth,
     curriculum: database.curriculum,
     projects: database.projects,
+    artifacts: {
+      repository: database.artifacts,
+      directory: environment.ARTIFACTS_DIR,
+    },
     origins: new Set(environment.AUTH_ORIGINS),
   },
   logLevel: environment.LOG_LEVEL,

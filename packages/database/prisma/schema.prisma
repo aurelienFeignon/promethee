@@ -32,6 +32,7 @@ model User {
   practicalReviews         PracticalReview[]  @relation("ReviewedLearner")
   authoredPracticalReviews PracticalReview[]  @relation("ReviewAuthor")
   authoredMasteryReviews   PracticalReview[]  @relation("MasteryAuthor")
+  artifacts                Artifact[]
 }
 
 model Session {
@@ -205,4 +206,17 @@ model PracticalReview {
   @@index([lessonId])
   @@index([reviewerId])
   @@index([masteredById])
+}
+
+model Artifact {
+  id           String   @id
+  filename     String
+  size         Int
+  triangles    Int
+  createdAt    DateTime @default(now())
+  uploadedById String
+  uploadedBy   User     @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+
+  @@index([createdAt, id])
+  @@index([uploadedById])
 }

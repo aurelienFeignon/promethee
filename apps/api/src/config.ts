@@ -28,6 +28,7 @@ const environmentSchema = z.object({
   LOG_LEVEL: z
     .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'])
     .default('info'),
+  ARTIFACTS_DIR: z.string().min(1).default(resolve('../../data/artifacts')),
   DATABASE_URL: z
     .string()
     .regex(/^file:\/(?:\/\/)?[^/].*$/)

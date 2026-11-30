@@ -6,6 +6,7 @@
       "persistent": true,
       "passThroughEnv": [
         "API_HOST",
+        "ARTIFACTS_DIR",
         "API_PORT",
         "API_PROXY_TARGET",
         "DATABASE_URL",
