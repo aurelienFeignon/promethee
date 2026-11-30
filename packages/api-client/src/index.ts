@@ -1,6 +1,8 @@
 import {
   catalogSchema,
   skillsSchema,
+  practicalReviewSchema,
+  practicalCandidatesSchema,
   projectSchema,
   boardSchema,
   taskSchema,
@@ -24,12 +26,18 @@ import type {
   Login,
 } from '@promethee/contracts'
 
-import type { ProjectInput, TaskInput, TaskUpdate } from '@promethee/contracts'
+import type {
+  PracticalStage,
+  ProjectInput,
+  TaskInput,
+  TaskUpdate,
+} from '@promethee/contracts'
 export type {
   Profile,
   CourseSummary,
   ExerciseChoice,
   ProjectTask,
+  PracticalStage,
 } from '@promethee/contracts'
 
 export { taskStatuses } from '@promethee/contracts'
@@ -124,6 +132,23 @@ export function createApiClient(options: ClientOptions) {
   }
 
   return {
+    getPracticalCandidates: (signal?: AbortSignal) =>
+      parse(
+        request('/skills/first-sketch/practical-reviews', { signal }),
+        practicalCandidatesSchema,
+      ),
+    confirmPracticalReview: (
+      learnerId: string,
+      observed: true,
+      stage: PracticalStage,
+    ) =>
+      parse(
+        request(
+          `/skills/first-sketch/practical-reviews/${encodeURIComponent(learnerId)}`,
+          { method: 'POST', payload: { observed, stage } },
+        ),
+        practicalReviewSchema,
+      ),
     getSkills: (signal?: AbortSignal) =>
       parse(request('/me/skills', { signal }), skillsSchema),
     getLearningHistory: (page: number, signal?: AbortSignal) =>

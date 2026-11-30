@@ -11,5 +11,21 @@
   "GUIDED_PRACTICE": "Guided practice",
   "exerciseEvidence": "FreeCAD quiz",
   "guidedCriterion": "Complete the lesson and answer the quiz correctly to reach Guided practice.",
-  "passedExercise": "Quiz passed on {date}"
+  "passedExercise": "Quiz passed on {date}",
+  "AUTONOMY": "Independent practice",
+  "practicalEvidence": "Sketch assessment",
+  "reviewedOn": "Approved on {date}",
+  "autonomyCriterion": "After completing the lesson and quiz, create the FreeCAD sketch on your own and show it to an administrator.",
+  "reviewHeading": "Review sketches",
+  "reviewLoading": "Loading assessments…",
+  "reviewEmpty": "No learners have completed the lesson and passed the quiz yet.",
+  "reviewAttestation": "I observed this learner independently create a closed 40 × 25 mm rectangle on the XY plane and save the FreeCAD file.",
+  "approve": "Approve independent practice",
+  "approving": "Saving assessment…",
+  "MASTERY": "Mastery",
+  "masteryChallenge": "Mastery challenge",
+  "masteryCriterion": "Create a fully constrained 60 × 35 mm rectangle centred on the origin in a new FreeCAD sketch. Then change its width to 50 mm. Check that the centre and height remain unchanged and explain which constraints preserve them.",
+  "masteryAttestation": "I observed the centred, fully constrained rectangle. The learner changed the width from 60 to 50 mm, preserved the 35 mm height and centring, and explained the constraints.",
+  "approveMastery": "Approve mastery",
+  "masteredOn": "Mastery approved on {date}"
 }

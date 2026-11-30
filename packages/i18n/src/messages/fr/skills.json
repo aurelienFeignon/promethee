@@ -11,5 +11,21 @@
   "GUIDED_PRACTICE": "Pratique accompagnée",
   "exerciseEvidence": "QCM FreeCAD",
   "guidedCriterion": "Termine la leçon et réponds correctement au QCM pour atteindre le niveau Pratique accompagnée.",
-  "passedExercise": "QCM réussi le {date}"
+  "passedExercise": "QCM réussi le {date}",
+  "AUTONOMY": "Autonomie",
+  "practicalEvidence": "Validation de l’esquisse",
+  "reviewedOn": "Validée le {date}",
+  "autonomyCriterion": "Après la leçon et le QCM, réalise seul l’esquisse FreeCAD et montre-la à l’administrateur.",
+  "reviewHeading": "Valider les esquisses",
+  "reviewLoading": "Chargement des validations…",
+  "reviewEmpty": "Aucun compte apprenant n’a encore terminé la leçon et réussi le QCM.",
+  "reviewAttestation": "J’ai vu cette personne créer seule sur le plan XY un rectangle fermé de 40 × 25 mm et enregistrer son fichier FreeCAD.",
+  "approve": "Valider l’autonomie",
+  "approving": "Validation en cours…",
+  "MASTERY": "Maîtrise",
+  "masteryChallenge": "Défi de maîtrise",
+  "masteryCriterion": "Dans une nouvelle esquisse FreeCAD, crée un rectangle de 60 × 35 mm centré sur l’origine et entièrement contraint. Modifie ensuite la largeur à 50 mm. Vérifie que le centre et la hauteur restent inchangés, puis explique quelles contraintes les maintiennent.",
+  "masteryAttestation": "J’ai observé le rectangle centré et entièrement contraint. La personne a changé la largeur de 60 à 50 mm, conservé la hauteur de 35 mm et le centrage, puis expliqué ses contraintes.",
+  "approveMastery": "Valider la maîtrise",
+  "masteredOn": "Maîtrise validée le {date}"
 }

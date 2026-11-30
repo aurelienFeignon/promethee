@@ -20,6 +20,17 @@ const seed = spawnSync(
 )
 if (seed.status !== 0) process.exit(seed.status ?? 1)
 
+const seedAdmin = spawnSync(
+  'pnpm',
+  ['user:create', 'ADMIN', 'reviewer', 'Test Admin'],
+  {
+    env,
+    input: 'admin-test-password',
+    stdio: ['pipe', 'inherit', 'inherit'],
+  },
+)
+if (seedAdmin.status !== 0) process.exit(seedAdmin.status ?? 1)
+
 const publish = spawnSync(
   'pnpm',
   ['content:publish', 'content/freecad/course.json'],

@@ -4,6 +4,9 @@ import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import {
   catalogSchema,
   skillsSchema,
+  practicalReviewInputSchema,
+  practicalReviewSchema,
+  practicalCandidatesSchema,
   exerciseSchema,
   exerciseAnswerSchema,
   exerciseResultSchema,
@@ -39,6 +42,11 @@ const lessonParams = z.object({
   moduleSlug: slugSchema,
   lessonSlug: slugSchema,
 })
+const firstSketch = {
+  courseSlug: 'freecad',
+  moduleSlug: 'discovery',
+  lessonSlug: 'first-sketch',
+} as const
 const lessonRoute = '/paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug'
 
 function selectText<T extends { locale: string }>(
@@ -90,6 +98,83 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
     profiles.set(request, profile)
   })
 
+  function getFirstSketch() {
+    return repository.getPublishedLesson(
+      firstSketch.courseSlug,
+      firstSketch.moduleSlug,
+      firstSketch.lessonSlug,
+      new Date(),
+    )
+  }
+
+  const reviewRoute = '/skills/first-sketch/practical-reviews'
+  app.get(
+    reviewRoute,
+    {
+      schema: {
+        response: {
+          200: practicalCandidatesSchema,
+          401: errorSchema,
+          403: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const admin = profiles.get(request)
+      if (admin?.role !== 'ADMIN')
+        return reply.status(403).send({ error: { code: 'FORBIDDEN' } })
+      const lesson = await getFirstSketch()
+      if (!lesson) return reply.status(200).send([])
+      const candidates = await repository.listPracticalCandidates(lesson.id)
+      return reply.status(200).send(
+        candidates.map(({ id, displayName, practicalReviews }) => ({
+          id,
+          displayName,
+          reviewedAt: practicalReviews[0]?.reviewedAt.toISOString() ?? null,
+          masteredAt: practicalReviews[0]?.masteredAt?.toISOString() ?? null,
+        })),
+      )
+    },
+  )
+
+  app.post(
+    reviewRoute + '/:learnerId',
+    {
+      bodyLimit: 1024,
+      schema: {
+        params: z.object({ learnerId: z.uuid() }),
+        body: practicalReviewInputSchema,
+        response: {
+          200: practicalReviewSchema,
+          400: errorSchema,
+          401: errorSchema,
+          403: errorSchema,
+          404: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const admin = profiles.get(request)
+      if (admin?.role !== 'ADMIN')
+        return reply.status(403).send({ error: { code: 'FORBIDDEN' } })
+      const lesson = await getFirstSketch()
+      if (!lesson)
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      const review = await repository.reviewPracticalWork(
+        request.params.learnerId,
+        lesson.id,
+        admin.id,
+        request.body.stage,
+      )
+      if (!review)
+        return reply.status(403).send({ error: { code: 'FORBIDDEN' } })
+      return reply.status(200).send({
+        reviewedAt: review.reviewedAt.toISOString(),
+        masteredAt: review.masteredAt?.toISOString() ?? null,
+      })
+    },
+  )
+
   app.get(
     '/me/skills',
     { schema: { response: { 200: skillsSchema, 401: errorSchema } } },
@@ -97,26 +182,25 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       const profile = profiles.get(request)
       if (!profile)
         return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
-      const courseSlug = 'freecad'
-      const moduleSlug = 'discovery'
-      const lessonSlug = 'first-sketch'
-      const lesson = await repository.getPublishedLesson(
-        courseSlug,
-        moduleSlug,
-        lessonSlug,
-        new Date(),
-      )
+      const lesson = await getFirstSketch()
       if (!lesson) return reply.status(200).send([])
-      const [completion, exercise] = await Promise.all([
+      const [completion, exercise, review] = await Promise.all([
         repository.getCompletion(profile.id, lesson.id),
         repository.getExercise(lesson.id, profile.id),
+        repository.getPracticalReview(profile.id, lesson.id),
       ])
       const exercisePassedAt = exercise?.results[0]?.firstCorrectAt ?? null
-      const level = !completion
-        ? 'NOT_STARTED'
-        : exercisePassedAt
-          ? 'GUIDED_PRACTICE'
-          : 'DISCOVERY'
+      let level:
+        | 'NOT_STARTED'
+        | 'DISCOVERY'
+        | 'GUIDED_PRACTICE'
+        | 'AUTONOMY'
+        | 'MASTERY' = 'NOT_STARTED'
+      if (completion) level = 'DISCOVERY'
+      if (completion && exercisePassedAt) {
+        level = 'GUIDED_PRACTICE'
+        if (review) level = review.masteredAt ? 'MASTERY' : 'AUTONOMY'
+      }
       const language = resolveLocale(request.headers['accept-language'])
       const { title, locale } = selectText(lesson.translations, language)
       setContentLanguage(reply, [locale])
@@ -128,7 +212,9 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
           earnedAt: completion?.completedAt.toISOString() ?? null,
           exercisePassedAt: exercisePassedAt?.toISOString() ?? null,
           exerciseAvailable: Boolean(exercise),
-          evidence: { courseSlug, moduleSlug, lessonSlug, title, locale },
+          reviewedAt: review?.reviewedAt.toISOString() ?? null,
+          masteredAt: review?.masteredAt?.toISOString() ?? null,
+          evidence: { ...firstSketch, title, locale },
         },
       ])
     },

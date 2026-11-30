@@ -143,6 +143,28 @@ it('publishes immutable bilingual content and requires a session to read it', as
         new Date(Date.now() + 60_000),
         new Date(),
       )
+      const reviewsUrl = '/api/v1/skills/first-sketch/practical-reviews'
+      const getCandidates = (reviewerToken: string) =>
+        app.inject({
+          url: reviewsUrl,
+          headers: { cookie: 'promethee_session=' + reviewerToken },
+        })
+      const review = (
+        learnerId: string,
+        reviewerToken: string,
+        observed = true,
+        origin = 'http://localhost:5173',
+        stage?: 'MASTERY',
+      ) =>
+        app.inject({
+          method: 'POST',
+          url: reviewsUrl + '/' + learnerId,
+          headers: { cookie: 'promethee_session=' + reviewerToken, origin },
+          payload: { observed, stage },
+        })
+      expect((await getCandidates(token)).statusCode).toBe(403)
+      expect((await getCandidates(otherToken)).json()).toEqual([])
+      expect((await review(tester.id, otherToken)).statusCode).toBe(403)
       const otherStatus = await app.inject({
         url: completionUrl,
         headers: { cookie: 'promethee_session=' + otherToken },
@@ -267,6 +289,53 @@ it('publishes immutable bilingual content and requires a session to read it', as
       expect((await get(skillsUrl)).json()[0]).toEqual(practiced)
       await answer('b')
       expect((await get(skillsUrl)).json()[0]).toEqual(practiced)
+      expect((await getCandidates(otherToken)).json()).toEqual([
+        {
+          id: tester.id,
+          displayName: 'Test',
+          reviewedAt: null,
+          masteredAt: null,
+        },
+      ])
+      expect((await review(tester.id, token)).statusCode).toBe(403)
+      expect((await review(other.id, otherToken)).statusCode).toBe(403)
+      expect((await review(tester.id, otherToken, false)).statusCode).toBe(400)
+      expect(
+        (await review(tester.id, otherToken, true, 'https://elsewhere.example'))
+          .statusCode,
+      ).toBe(403)
+      const assessMastery = (reviewer = otherToken) =>
+        review(tester.id, reviewer, true, 'http://localhost:5173', 'MASTERY')
+      expect((await assessMastery()).statusCode).toBe(403)
+      const approval = await review(tester.id, otherToken)
+      expect(approval.statusCode).toBe(200)
+      expect((await review(tester.id, otherToken)).json()).toEqual(
+        approval.json(),
+      )
+      expect((await get(skillsUrl)).json()[0]).toMatchObject({
+        level: 'AUTONOMY',
+        reviewedAt: approval.json().reviewedAt,
+      })
+      expect((await getCandidates(otherToken)).json()).toEqual([
+        {
+          id: tester.id,
+          displayName: 'Test',
+          reviewedAt: approval.json().reviewedAt,
+          masteredAt: null,
+        },
+      ])
+      expect((await assessMastery(token)).statusCode).toBe(403)
+      const mastery = await assessMastery()
+      expect(mastery.statusCode).toBe(200)
+      expect(mastery.json()).toEqual({
+        reviewedAt: approval.json().reviewedAt,
+        masteredAt: expect.any(String),
+      })
+      expect((await assessMastery()).json()).toEqual(mastery.json())
+      expect((await get(skillsUrl)).json()[0]).toMatchObject({
+        level: 'MASTERY',
+        ...mastery.json(),
+      })
       const otherExercise = await app.inject({
         url: exerciseUrl,
         headers: { cookie: 'promethee_session=' + otherToken },

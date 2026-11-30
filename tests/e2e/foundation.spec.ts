@@ -158,4 +158,42 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('heading', { name: 'Connexion à l’atelier' }),
   ).toBeVisible()
+  await page.getByLabel('Identifiant').fill('reviewer')
+  await page.getByLabel('Mot de passe').fill('admin-test-password')
+  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await page.getByRole('link', { name: 'Compétences' }).click()
+  await expect(
+    page.getByRole('heading', { name: 'Valider les esquisses' }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Valider l’autonomie' }),
+  ).toBeDisabled()
+  await page.getByRole('checkbox', { name: /J’ai vu cette personne/ }).check()
+  await page.getByRole('button', { name: 'Valider l’autonomie' }).click()
+  await expect(page.getByText(/Validée le/)).toBeVisible()
+  await page.getByRole('button', { name: 'Se déconnecter' }).click()
+  await page.getByLabel('Identifiant').fill('tester')
+  await page.getByLabel('Mot de passe').fill('test-only-password')
+  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await expect(page.getByText('Autonomie', { exact: true })).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'Défi de maîtrise' }),
+  ).toBeVisible()
+  await page.getByRole('button', { name: 'Se déconnecter' }).click()
+  await page.getByLabel('Identifiant').fill('reviewer')
+  await page.getByLabel('Mot de passe').fill('admin-test-password')
+  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await expect(
+    page.getByRole('button', { name: 'Valider la maîtrise' }),
+  ).toBeDisabled()
+  await page
+    .getByRole('checkbox', { name: /J’ai observé le rectangle/ })
+    .check()
+  await page.getByRole('button', { name: 'Valider la maîtrise' }).click()
+  await expect(page.getByText(/Maîtrise validée le/)).toBeVisible()
+  await page.getByRole('button', { name: 'Se déconnecter' }).click()
+  await page.getByLabel('Identifiant').fill('tester')
+  await page.getByLabel('Mot de passe').fill('test-only-password')
+  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await expect(page.getByText('Maîtrise', { exact: true })).toBeVisible()
 })

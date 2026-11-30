@@ -2,6 +2,7 @@ import type {
   CourseSource,
   ExerciseChoice,
   ExerciseSource,
+  PracticalStage,
 } from '@promethee/contracts'
 import type { PrismaClient } from '../generated/prisma/client.js'
 
@@ -86,6 +87,68 @@ export function createCurriculumRepository(client: PrismaClient) {
         update: {},
         select: { completedAt: true },
       }),
+    getPracticalReview: (learnerId: string, lessonId: string) =>
+      client.practicalReview.findUnique({
+        where: { learnerId_lessonId: { learnerId, lessonId } },
+        select: { reviewedAt: true, masteredAt: true },
+      }),
+    listPracticalCandidates: (lessonId: string) =>
+      client.user.findMany({
+        where: {
+          role: 'LEARNER',
+          completions: { some: { lessonId } },
+          exerciseResults: {
+            some: { lessonId, firstCorrectAt: { not: null } },
+          },
+        },
+        select: {
+          id: true,
+          displayName: true,
+          practicalReviews: {
+            where: { lessonId },
+            take: 1,
+            select: { reviewedAt: true, masteredAt: true },
+          },
+        },
+        orderBy: [{ displayName: 'asc' }, { id: 'asc' }],
+      }),
+    async reviewPracticalWork(
+      learnerId: string,
+      lessonId: string,
+      reviewerId: string,
+      stage: PracticalStage,
+    ) {
+      return client.$transaction(async (transaction) => {
+        const eligible = await transaction.user.findUnique({
+          where: {
+            id: learnerId,
+            role: 'LEARNER',
+            completions: { some: { lessonId } },
+            exerciseResults: {
+              some: { lessonId, firstCorrectAt: { not: null } },
+            },
+          },
+          select: { id: true },
+        })
+        if (!eligible) return null
+        if (stage === 'MASTERY') {
+          await transaction.practicalReview.updateMany({
+            where: { learnerId, lessonId, masteredAt: null },
+            data: { masteredAt: new Date(), masteredById: reviewerId },
+          })
+          return transaction.practicalReview.findUnique({
+            where: { learnerId_lessonId: { learnerId, lessonId } },
+            select: { reviewedAt: true, masteredAt: true },
+          })
+        }
+        return transaction.practicalReview.upsert({
+          where: { learnerId_lessonId: { learnerId, lessonId } },
+          create: { learnerId, lessonId, reviewerId },
+          update: {},
+          select: { reviewedAt: true, masteredAt: true },
+        })
+      })
+    },
     getBookmark: (userId: string, lessonId: string) =>
       client.lessonBookmark.findUnique({
         where: { userId_lessonId: { userId, lessonId } },

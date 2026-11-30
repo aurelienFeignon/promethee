@@ -133,7 +133,15 @@ export function SessionGate() {
             path="projects/:projectId"
             element={<ProjectPage userId={profile.id} />}
           />
-          <Route path="skills" element={<SkillsPage userId={profile.id} />} />
+          <Route
+            path="skills"
+            element={
+              <SkillsPage
+                userId={profile.id}
+                canReview={profile.role === 'ADMIN'}
+              />
+            }
+          />
           <Route path="paths" element={<CatalogPage />} />
           <Route path="paths/:courseSlug" element={<CoursePage />} />
           <Route

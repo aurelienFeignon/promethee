@@ -18,17 +18,20 @@ enum Role {
 }
 
 model User {
-  id              String             @id @default(uuid())
-  username        String             @unique
-  displayName     String
-  passwordHash    String
-  role            Role
-  sessions        Session[]
-  completions     LessonCompletion[]
-  bookmarks       LessonBookmark[]
-  exerciseResults ExerciseResult[]
-  projects        Project[]
-  assignedTasks   ProjectTask[]
+  id                       String             @id @default(uuid())
+  username                 String             @unique
+  displayName              String
+  passwordHash             String
+  role                     Role
+  sessions                 Session[]
+  completions              LessonCompletion[]
+  bookmarks                LessonBookmark[]
+  exerciseResults          ExerciseResult[]
+  projects                 Project[]
+  assignedTasks            ProjectTask[]
+  practicalReviews         PracticalReview[]  @relation("ReviewedLearner")
+  authoredPracticalReviews PracticalReview[]  @relation("ReviewAuthor")
+  authoredMasteryReviews   PracticalReview[]  @relation("MasteryAuthor")
 }
 
 model Session {
@@ -83,16 +86,17 @@ model ModuleTranslation {
 }
 
 model Lesson {
-  id           String              @id @default(uuid())
-  moduleId     String
-  slug         String
-  position     Int
-  minutes      Int
-  module       CourseModule        @relation(fields: [moduleId], references: [id], onDelete: Cascade)
-  translations LessonTranslation[]
-  completions  LessonCompletion[]
-  bookmarks    LessonBookmark[]
-  exercise     LessonExercise?
+  id               String              @id @default(uuid())
+  moduleId         String
+  slug             String
+  position         Int
+  minutes          Int
+  module           CourseModule        @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  translations     LessonTranslation[]
+  completions      LessonCompletion[]
+  bookmarks        LessonBookmark[]
+  exercise         LessonExercise?
+  practicalReviews PracticalReview[]
 
   @@unique([moduleId, slug])
   @@unique([moduleId, position])
@@ -183,4 +187,22 @@ model ProjectTask {
 
   @@index([projectId, createdAt, id])
   @@index([assigneeId])
+}
+
+model PracticalReview {
+  learnerId    String
+  lessonId     String
+  reviewerId   String
+  reviewedAt   DateTime  @default(now())
+  masteredAt   DateTime?
+  masteredById String?
+  masteredBy   User?     @relation("MasteryAuthor", fields: [masteredById], references: [id], onDelete: Restrict)
+  learner      User      @relation("ReviewedLearner", fields: [learnerId], references: [id], onDelete: Cascade)
+  reviewer     User      @relation("ReviewAuthor", fields: [reviewerId], references: [id], onDelete: Restrict)
+  lesson       Lesson    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@id([learnerId, lessonId])
+  @@index([lessonId])
+  @@index([reviewerId])
+  @@index([masteredById])
 }

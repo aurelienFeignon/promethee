@@ -8,9 +8,16 @@ import { designTokens } from '@promethee/design-tokens'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
+import { PracticalReviewPanel } from './PracticalReviewPanel'
 import { lessonPath } from './lessonPath'
 
-export function SkillsPage({ userId }: { userId: string }) {
+export function SkillsPage({
+  userId,
+  canReview,
+}: {
+  userId: string
+  canReview: boolean
+}) {
   const { t, i18n } = useTranslation('skills')
   const language = resolveLocale(i18n.resolvedLanguage)
   const dates = new Intl.DateTimeFormat(language, { dateStyle: 'medium' })
@@ -43,6 +50,8 @@ export function SkillsPage({ userId }: { userId: string }) {
           earnedAt,
           exercisePassedAt,
           exerciseAvailable,
+          reviewedAt,
+          masteredAt,
           evidence,
         }) => (
           <SurfacePanel key={skill} labelId={skill}>
@@ -95,6 +104,49 @@ export function SkillsPage({ userId }: { userId: string }) {
                   )}
                 </Box>
               )}
+              {!canReview && (
+                <Box>
+                  <Typography component="h3" variant="h6">
+                    {t('practicalEvidence')}
+                  </Typography>
+                  {reviewedAt ? (
+                    <Typography
+                      component="time"
+                      dateTime={reviewedAt}
+                      color="text.secondary"
+                    >
+                      {t('reviewedOn', {
+                        date: dates.format(new Date(reviewedAt)),
+                      })}
+                    </Typography>
+                  ) : (
+                    <Typography color="text.secondary">
+                      {t('autonomyCriterion')}
+                    </Typography>
+                  )}
+                </Box>
+              )}
+              {!canReview && reviewedAt && (
+                <Box>
+                  <Typography component="h3" variant="h6">
+                    {t('masteryChallenge')}
+                  </Typography>
+                  <Typography color="text.secondary">
+                    {t('masteryCriterion')}
+                  </Typography>
+                  {masteredAt && (
+                    <Typography
+                      component="time"
+                      dateTime={masteredAt}
+                      color="text.secondary"
+                    >
+                      {t('masteredOn', {
+                        date: dates.format(new Date(masteredAt)),
+                      })}
+                    </Typography>
+                  )}
+                </Box>
+              )}
               <Button
                 component={Link}
                 to={lessonPath(
@@ -114,6 +166,7 @@ export function SkillsPage({ userId }: { userId: string }) {
           </SurfacePanel>
         ),
       )}
+      {canReview && <PracticalReviewPanel userId={userId} />}
     </Stack>
   )
 }
