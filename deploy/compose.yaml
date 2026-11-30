@@ -1,0 +1,40 @@
+name: promethee
+services:
+  promethee-web:
+    image: ${IMAGE_REPOSITORY:?IMAGE_REPOSITORY requis}-web@${WEB_DIGEST:?WEB_DIGEST requis}
+    restart: unless-stopped
+    depends_on:
+      promethee-api:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', 'http://127.0.0.1:8080/health/ready']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks:
+      default:
+      edge:
+        aliases: [promethee]
+  promethee-api:
+    image: ${IMAGE_REPOSITORY:?IMAGE_REPOSITORY requis}-api@${API_DIGEST:?API_DIGEST requis}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: file:/data/promethee.db
+      ARTIFACTS_DIR: /data/artifacts
+      AUTH_ORIGINS: ${AUTH_ORIGINS:?AUTH_ORIGINS requis}
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          'fetch("http://127.0.0.1:3001/health/ready").then(r=>{if(!r.ok)process.exitCode=1}).catch(()=>{process.exitCode=1})',
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+networks:
+  edge:
+    external: true

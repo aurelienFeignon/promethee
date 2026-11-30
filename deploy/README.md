@@ -1,0 +1,40 @@
+# Déployer Prométhée sur le VPS Portfolio
+
+Prométhée utilise une pile Compose autonome sous `/srv/promethee`. Le web rejoint le réseau Docker externe `edge` de Caddy. L’API et son stockage restent dans la pile Prométhée. Aucun port de la pile n’est publié sur le VPS.
+
+## Préparer le dépôt et le VPS
+
+1. Rattacher ce dépôt à GitHub et envoyer les changements à publier sur `main`. Laisser la CI valider le dépôt.
+2. Sur le VPS, prévoir Docker Compose, Bash, `flock` et le client `sqlite3`. Installer `deploy/compose.yaml` et `deploy/deploy.sh` dans `/srv/promethee`. Le compte SSH de déploiement doit pouvoir écrire dans ce dossier et exécuter Docker. Préparer `data/` pour l’UID 1000 du conteneur, avec lecture et écriture également possibles pour le compte de déploiement. Conserver `backups/` en accès privé.
+3. Créer `/srv/promethee/.env` en mode 600. Adapter `IMAGE_REPOSITORY` au dépôt GitHub si son nom diffère de l’exemple. Pour des images GHCR privées, authentifier le compte Docker du VPS avec un accès en lecture aux deux packages.
+
+   ```dotenv
+   IMAGE_REPOSITORY=ghcr.io/aurelienfeignon/promethee
+   AUTH_ORIGINS=https://promethee.aurelienfeignon.com
+   ```
+
+4. Configurer `promethee.aurelienfeignon.com` dans la zone Cloudflare avec la même entrée d’origine que Portfolio si les deux sites passent par le même Caddy. Ajouter ce bloc à la configuration Caddy de la pile `edge`, puis valider et recharger cette configuration lors de l’activation du service.
+
+   ```caddyfile
+   promethee.aurelienfeignon.com {
+       reverse_proxy promethee:8080
+   }
+   ```
+
+5. Créer l’environnement GitHub Actions `production`. Le workflow vérifie `https://promethee.aurelienfeignon.com/health/ready` à la fin du déploiement. Ajouter les secrets `VPS_HOST`, `VPS_USER`, `VPS_HOST_KEY` (ligne `known_hosts` vérifiée depuis le VPS) et `VPS_SSH_KEY` (clé privée dédiée à Prométhée). Sur le VPS, associer la clé publique à cette commande forcée dans `authorized_keys`.
+
+   ```text
+   restrict,command="/srv/promethee/deploy.sh" ssh-ed25519 AAAA… promethee-ci
+   ```
+
+## Publier une version
+
+Depuis GitHub Actions, lancer manuellement le workflow **CI** sur `main`. Après validation, GitHub construit les deux images et les publie dans GHCR avec le SHA du commit. Le VPS tire les deux digests avant d’arrêter les conteneurs Prométhée. Le script vérifie une sauvegarde SQLite et applique les migrations avant de redémarrer la pile. Une dernière requête vérifie la disponibilité par le domaine public.
+
+Le premier déploiement prépare le schéma. La [procédure d’exploitation](../README.md) décrit la création des comptes et la publication du catalogue. Pour exécuter une commande d’administration dans l’image déjà déployée, se placer dans `/srv/promethee` et préfixer la commande par `docker compose --env-file .env --env-file .release run --rm --no-deps -T promethee-api`. Publier aussi le QCM de la première leçon si la base est neuve. Les révisions de contenus déjà publiés s’appliquent explicitement selon leur version de départ.
+
+## Reprendre après un échec
+
+Le fichier `.release` conserve les références de la dernière version saine. En cas d’échec après le début de la migration, le script arrête la pile. Consulter les logs du job et vérifier l’état du schéma. Si la migration a modifié le schéma et qu’il faut revenir en arrière, conserver une copie de la base en échec, puis restaurer la sauvegarde vérifiée dans le répertoire de données, API arrêtée et sans réutiliser les fichiers `-wal` et `-shm` de la base en échec. Restaurer les permissions du fichier. Redémarrer ensuite avec `docker compose --env-file .env --env-file .release up -d --pull never --force-recreate --wait`, puis vérifier `/health/ready`.
+
+La sauvegarde de déploiement couvre SQLite. Sauvegarder aussi `data/artifacts/` et conserver une copie hors du VPS selon le besoin de restauration.
