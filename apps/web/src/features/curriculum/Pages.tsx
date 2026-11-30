@@ -16,6 +16,8 @@ import { useTranslation } from 'react-i18next'
 import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
+import { ReadingBookmark } from './ReadingBookmark'
+import { LessonCompletion } from './LessonCompletion'
 import { CourseCard } from './CourseCard'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
@@ -157,7 +159,7 @@ export function CoursePage() {
   )
 }
 
-export function LessonPage() {
+export function LessonPage({ userId }: { userId: string }) {
   const { courseSlug = '', moduleSlug = '', lessonSlug = '' } = useParams()
   const { t, language, client } = useCurriculum()
   const query = useQuery({
@@ -195,6 +197,15 @@ export function LessonPage() {
             label={t('duration', { minutes: lesson.minutes })}
             sx={{ alignSelf: 'flex-start' }}
           />
+          <ReadingBookmark
+            key={`${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
+            userId={userId}
+            courseSlug={courseSlug}
+            moduleSlug={moduleSlug}
+            lessonSlug={lessonSlug}
+            stepTitles={lesson.steps.map(({ title }) => title)}
+            contentLanguage={lesson.locale}
+          />
           <SurfacePanel labelId="lesson-steps">
             <Typography id="lesson-steps" component="h2" variant="h5">
               {t('steps')}
@@ -210,7 +221,7 @@ export function LessonPage() {
               }}
             >
               {lesson.steps.map((step, index) => (
-                <li key={index}>
+                <li key={index} id={`lesson-step-${index + 1}`} tabIndex={-1}>
                   <Typography component="h3" variant="h6">
                     {step.title}
                   </Typography>
@@ -221,6 +232,13 @@ export function LessonPage() {
               ))}
             </Box>
           </SurfacePanel>
+          <LessonCompletion
+            key={`${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
+            userId={userId}
+            courseSlug={courseSlug}
+            moduleSlug={moduleSlug}
+            lessonSlug={lessonSlug}
+          />
         </>
       )}
     </Stack>

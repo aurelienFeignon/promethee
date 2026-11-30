@@ -3,6 +3,9 @@ import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import {
   catalogSchema,
+  completionSchema,
+  bookmarkSchema,
+  bookmarkInputSchema,
   courseSchema,
   lessonSchema,
   contentLocaleSchema,
@@ -18,6 +21,13 @@ interface Options {
   repository: CurriculumRepository
   getProfile: (request: FastifyRequest) => Promise<Profile | null>
 }
+
+const lessonParams = z.object({
+  courseSlug: slugSchema,
+  moduleSlug: slugSchema,
+  lessonSlug: slugSchema,
+})
+const lessonRoute = '/paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug'
 
 function selectText<T extends { locale: string }>(
   values: T[],
@@ -40,11 +50,14 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
   { repository, getProfile },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
+  const profiles = new WeakMap<FastifyRequest, Profile>()
   app.addHook('onRequest', async (request, reply) => {
     reply.header('Vary', 'Accept-Language')
-    if (!(await getProfile(request))) {
+    const profile = await getProfile(request)
+    if (!profile) {
       return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
     }
+    profiles.set(request, profile)
   })
 
   app.get(
@@ -109,14 +122,10 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
   )
 
   app.get(
-    '/paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug',
+    lessonRoute,
     {
       schema: {
-        params: z.object({
-          courseSlug: slugSchema,
-          moduleSlug: slugSchema,
-          lessonSlug: slugSchema,
-        }),
+        params: lessonParams,
         response: { 200: lessonSchema, 401: errorSchema, 404: errorSchema },
       },
     },
@@ -146,6 +155,103 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
         locale,
         steps: stepsSchema.parse(steps),
       })
+    },
+  )
+  app.route({
+    method: ['GET', 'POST'],
+    url: lessonRoute + '/completion',
+    schema: {
+      params: lessonParams,
+      response: {
+        200: completionSchema,
+        401: errorSchema,
+        403: errorSchema,
+        404: errorSchema,
+      },
+    },
+    async handler(request, reply) {
+      const profile = profiles.get(request)
+      if (!profile)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const { courseSlug, moduleSlug, lessonSlug } = request.params
+      const lesson = await repository.getPublishedLesson(
+        courseSlug,
+        moduleSlug,
+        lessonSlug,
+        new Date(),
+      )
+      if (!lesson)
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      const completion = await (request.method === 'POST'
+        ? repository.completeLesson(profile.id, lesson.id)
+        : repository.getCompletion(profile.id, lesson.id))
+      return reply
+        .status(200)
+        .send({ completedAt: completion?.completedAt.toISOString() ?? null })
+    },
+  })
+  const bookmarkRoute = lessonRoute + '/bookmark'
+  const bookmarkResponses = {
+    200: bookmarkSchema,
+    401: errorSchema,
+    404: errorSchema,
+  }
+
+  app.get(
+    bookmarkRoute,
+    { schema: { params: lessonParams, response: bookmarkResponses } },
+    async (request, reply) => {
+      const profile = profiles.get(request)
+      if (!profile)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const { courseSlug, moduleSlug, lessonSlug } = request.params
+      const lesson = await repository.getPublishedLesson(
+        courseSlug,
+        moduleSlug,
+        lessonSlug,
+        new Date(),
+      )
+      if (!lesson)
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      const bookmark = await repository.getBookmark(profile.id, lesson.id)
+      return reply.status(200).send({ step: bookmark?.step ?? null })
+    },
+  )
+  app.post(
+    bookmarkRoute,
+    {
+      schema: {
+        params: lessonParams,
+        body: bookmarkInputSchema,
+        response: { ...bookmarkResponses, 400: errorSchema, 403: errorSchema },
+      },
+    },
+    async (request, reply) => {
+      const profile = profiles.get(request)
+      if (!profile)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const { courseSlug, moduleSlug, lessonSlug } = request.params
+      const lesson = await repository.getPublishedLesson(
+        courseSlug,
+        moduleSlug,
+        lessonSlug,
+        new Date(),
+      )
+      if (!lesson)
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      const french = selectText(lesson.translations, 'fr')
+      const steps = stepsSchema.parse(french.steps)
+      if (request.body.step > steps.length)
+        return reply.status(400).send({ error: { code: 'INVALID_REQUEST' } })
+      return reply
+        .status(200)
+        .send(
+          await repository.saveBookmark(
+            profile.id,
+            lesson.id,
+            request.body.step,
+          ),
+        )
     },
   )
 }

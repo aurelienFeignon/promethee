@@ -48,6 +48,30 @@ export function createCurriculumRepository(client: PrismaClient) {
         },
         include: { translations: true },
       }),
+    getCompletion: (userId: string, lessonId: string) =>
+      client.lessonCompletion.findUnique({
+        where: { userId_lessonId: { userId, lessonId } },
+        select: { completedAt: true },
+      }),
+    completeLesson: (userId: string, lessonId: string) =>
+      client.lessonCompletion.upsert({
+        where: { userId_lessonId: { userId, lessonId } },
+        create: { userId, lessonId },
+        update: {},
+        select: { completedAt: true },
+      }),
+    getBookmark: (userId: string, lessonId: string) =>
+      client.lessonBookmark.findUnique({
+        where: { userId_lessonId: { userId, lessonId } },
+        select: { step: true },
+      }),
+    saveBookmark: (userId: string, lessonId: string, step: number) =>
+      client.lessonBookmark.upsert({
+        where: { userId_lessonId: { userId, lessonId } },
+        create: { userId, lessonId, step },
+        update: { step },
+        select: { step: true },
+      }),
     publish: (source: CourseSource, sourceDigest: string) =>
       client.course.upsert({
         where: { slug: source.slug },

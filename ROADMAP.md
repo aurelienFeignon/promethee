@@ -1,6 +1,6 @@
 # Feuille de route
 
-Le MVP couvre les phases 0 à 4. Les phases 0 à 2 sont implémentées. Les phases 3 à 9 sont à réaliser.
+Le MVP couvre les phases 0 à 4. Les phases 0 à 2 sont implémentées. La phase 3 est en cours. Les phases 4 à 9 sont à réaliser.
 
 | Phase                           | État et objectif                                                                   | Critère d’acceptation                                                                            | Dépendances                                       |
 | ------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
@@ -36,3 +36,11 @@ Le catalogue, le détail du parcours et le lecteur de leçon sont accessibles au
 Les composants MUI partagés et leurs règles d’usage sont décrits dans `design.md`. La première leçon apprend à tracer un rectangle coté dans FreeCAD. La phase 3 pourra introduire le suivi individuel, les reprises et les exercices.
 
 La migration du catalogue et la publication de FreeCAD sont vérifiées sur la base locale. Les sept tests Vitest et le scénario Playwright passent. Le scénario navigateur couvre la navigation entre catalogue, parcours et leçon, la lecture FR/EN, l’accès par lien direct et la mise en page à 390 px. Le lint, le typage, le format, les builds et la configuration Compose sont validés.
+
+## Phase 3 en cours
+
+La première tranche enregistre la fin d’une leçon pour le profil connecté. Elle conserve la date du premier enregistrement, même en cas de double envoi. Le lecteur propose une action MUI et confirme la réussite. L’association utilisateur/leçon isole les données des deux comptes, y compris le compte administrateur.
+
+Le lecteur propose aussi un repère enregistré par profil et par leçon. L’apprenant choisit une étape, enregistre son repère et dispose d’un lien direct vers cette étape. Le repère reste le même après changement de langue. Les traductions importées doivent présenter les mêmes étapes dans le même ordre.
+
+Les deux migrations sont appliquées à la base locale. Le typage, le lint, le format, les sept tests Vitest et le scénario Playwright passent. Le scénario navigateur vérifie la reprise à une étape et la persistance de la fin de leçon après rechargement. L’historique et les exercices sont les prochaines parties de la phase.

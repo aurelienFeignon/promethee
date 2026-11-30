@@ -122,7 +122,7 @@ export function SessionGate() {
           <Route path="paths/:courseSlug" element={<CoursePage />} />
           <Route
             path="paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug"
-            element={<LessonPage />}
+            element={<LessonPage userId={profile.id} />}
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

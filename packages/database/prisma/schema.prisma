@@ -18,12 +18,14 @@ enum Role {
 }
 
 model User {
-  id           String    @id @default(uuid())
-  username     String    @unique
+  id           String             @id @default(uuid())
+  username     String             @unique
   displayName  String
   passwordHash String
   role         Role
   sessions     Session[]
+  completions  LessonCompletion[]
+  bookmarks    LessonBookmark[]
 }
 
 model Session {
@@ -85,6 +87,8 @@ model Lesson {
   minutes      Int
   module       CourseModule        @relation(fields: [moduleId], references: [id], onDelete: Cascade)
   translations LessonTranslation[]
+  completions  LessonCompletion[]
+  bookmarks    LessonBookmark[]
 
   @@unique([moduleId, slug])
   @@unique([moduleId, position])
@@ -99,4 +103,26 @@ model LessonTranslation {
   lesson   Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
 
   @@id([lessonId, locale])
+}
+
+model LessonCompletion {
+  userId      String
+  lessonId    String
+  completedAt DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@id([userId, lessonId])
+  @@index([lessonId])
+}
+
+model LessonBookmark {
+  userId   String
+  lessonId String
+  step     Int
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson   Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@id([userId, lessonId])
+  @@index([lessonId])
 }

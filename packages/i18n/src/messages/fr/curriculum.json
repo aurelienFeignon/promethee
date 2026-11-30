@@ -9,5 +9,14 @@
   "backToCourse": "Retour au parcours",
   "duration": "{minutes, plural, one {# minute} other {# minutes}}",
   "frenchFallback": "Ce contenu est disponible en français.",
-  "steps": "Étapes de la leçon"
+  "steps": "Étapes de la leçon",
+  "markComplete": "Marquer la leçon comme terminée",
+  "finished": "Leçon terminée",
+  "savingCompletion": "Enregistrement…",
+  "loadingCompletion": "Chargement de ta progression…",
+  "bookmarkTitle": "Repère de lecture",
+  "bookmarkStep": "Étape",
+  "saveBookmark": "Enregistrer le repère",
+  "bookmarkSaved": "Repère enregistré.",
+  "resumeReading": "Reprendre à l’étape {step, number}"
 }

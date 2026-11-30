@@ -76,6 +76,20 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('heading', { name: 'Créer sa première esquisse' }),
   ).toBeVisible()
+  await page.getByLabel('Étape', { exact: true }).selectOption('2')
+  await page.getByRole('button', { name: 'Enregistrer le repère' }).click()
+  await expect(
+    page.getByRole('link', { name: 'Reprendre à l’étape 2' }),
+  ).toBeVisible()
+  await page.reload()
+  await page.getByRole('link', { name: 'Reprendre à l’étape 2' }).click()
+  await expect(page).toHaveURL(/#lesson-step-2$/)
+  await page
+    .getByRole('button', { name: 'Marquer la leçon comme terminée' })
+    .click()
+  await expect(page.getByText('Leçon terminée', { exact: true })).toBeVisible()
+  await page.reload()
+  await expect(page.getByText('Leçon terminée', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Se déconnecter' }).click()
   await expect(
     page.getByRole('heading', { name: 'Connexion à l’atelier' }),

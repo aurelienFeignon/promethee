@@ -1,5 +1,7 @@
 import {
   catalogSchema,
+  completionSchema,
+  bookmarkSchema,
   courseSchema,
   lessonSchema,
   errorSchema,
@@ -46,7 +48,7 @@ export function createApiClient(options: ClientOptions) {
     }: {
       signal?: AbortSignal
       method?: 'GET' | 'POST'
-      payload?: Login
+      payload?: Login | { step: number }
     } = {},
   ): Promise<{ body: unknown; status: number }> {
     const headers = new Headers(options.getHeaders?.())
@@ -96,6 +98,10 @@ export function createApiClient(options: ClientOptions) {
     return result.data
   }
 
+  function lessonPath(course: string, module: string, lesson: string) {
+    return `/paths/${encodeURIComponent(course)}/modules/${encodeURIComponent(module)}/lessons/${encodeURIComponent(lesson)}`
+  }
+
   return {
     getCatalog: (signal?: AbortSignal) =>
       parse(request('/paths', { signal }), catalogSchema),
@@ -111,11 +117,48 @@ export function createApiClient(options: ClientOptions) {
       signal?: AbortSignal,
     ) =>
       parse(
-        request(
-          `/paths/${encodeURIComponent(course)}/modules/${encodeURIComponent(module)}/lessons/${encodeURIComponent(lesson)}`,
-          { signal },
-        ),
+        request(lessonPath(course, module, lesson), { signal }),
         lessonSchema,
+      ),
+    getLessonCompletion: (
+      course: string,
+      module: string,
+      lesson: string,
+      signal?: AbortSignal,
+    ) =>
+      parse(
+        request(lessonPath(course, module, lesson) + '/completion', { signal }),
+        completionSchema,
+      ),
+    completeLesson: (course: string, module: string, lesson: string) =>
+      parse(
+        request(lessonPath(course, module, lesson) + '/completion', {
+          method: 'POST',
+        }),
+        completionSchema,
+      ),
+    getBookmark: (
+      course: string,
+      module: string,
+      lesson: string,
+      signal?: AbortSignal,
+    ) =>
+      parse(
+        request(lessonPath(course, module, lesson) + '/bookmark', { signal }),
+        bookmarkSchema,
+      ),
+    saveBookmark: (
+      course: string,
+      module: string,
+      lesson: string,
+      step: number,
+    ) =>
+      parse(
+        request(lessonPath(course, module, lesson) + '/bookmark', {
+          method: 'POST',
+          payload: { step },
+        }),
+        bookmarkSchema,
       ),
     getInfo: (signal?: AbortSignal) =>
       parse(request('/info', { signal }), infoSchema),

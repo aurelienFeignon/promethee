@@ -9,5 +9,14 @@
   "backToCourse": "Back to learning path",
   "duration": "{minutes, plural, one {# minute} other {# minutes}}",
   "frenchFallback": "This content is available in French.",
-  "steps": "Lesson steps"
+  "steps": "Lesson steps",
+  "markComplete": "Mark lesson as complete",
+  "finished": "Lesson completed",
+  "savingCompletion": "Saving…",
+  "loadingCompletion": "Loading your progress…",
+  "bookmarkTitle": "Reading bookmark",
+  "bookmarkStep": "Step",
+  "saveBookmark": "Save bookmark",
+  "bookmarkSaved": "Bookmark saved.",
+  "resumeReading": "Resume at step {step, number}"
 }

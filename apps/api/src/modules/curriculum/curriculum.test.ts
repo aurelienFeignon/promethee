@@ -46,7 +46,7 @@ it('publishes immutable bilingual content and requires a session to read it', as
       auth: {
         repository: db.auth,
         curriculum: db.curriculum,
-        origins: new Set(),
+        origins: new Set(['http://localhost:5173']),
       },
     })
     try {
@@ -99,6 +99,63 @@ it('publishes immutable bilingual content and requires a session to read it', as
       ).toBe('en, fr')
       expect((await get(catalog + '/missing' + lessonUrl)).statusCode).toBe(404)
       expect(list.headers['cache-control']).toBe('no-store')
+      const completionUrl = catalog + '/freecad' + lessonUrl + '/completion'
+      expect((await get(completionUrl)).json()).toEqual({ completedAt: null })
+      const complete = (origin: string) =>
+        app.inject({
+          method: 'POST',
+          url: completionUrl,
+          headers: { cookie: 'promethee_session=' + token, origin },
+        })
+      expect((await complete('https://elsewhere.example')).statusCode).toBe(403)
+      const [saved, repeated] = await Promise.all([
+        complete('http://localhost:5173'),
+        complete('http://localhost:5173'),
+      ])
+      expect(saved.statusCode).toBe(200)
+      expect(repeated.statusCode).toBe(200)
+      expect(repeated.json()).toEqual(saved.json())
+      expect(saved.json().completedAt).toEqual(expect.any(String))
+      expect((await get(completionUrl)).json()).toEqual(saved.json())
+      const other = await db.auth.createAccount({
+        username: 'other-curriculum-test',
+        displayName: 'Other',
+        role: 'ADMIN',
+        passwordHash: 'unused',
+      })
+      const otherToken = 'd'.repeat(64)
+      await db.auth.createSession(
+        other.id,
+        createHash('sha256').update(otherToken).digest('hex'),
+        new Date(Date.now() + 60_000),
+        new Date(),
+      )
+      const otherStatus = await app.inject({
+        url: completionUrl,
+        headers: { cookie: 'promethee_session=' + otherToken },
+      })
+      expect(otherStatus.json()).toEqual({ completedAt: null })
+      const bookmarkUrl = catalog + '/freecad' + lessonUrl + '/bookmark'
+      const save = (step: number) =>
+        app.inject({
+          method: 'POST',
+          url: bookmarkUrl,
+          headers: {
+            cookie: 'promethee_session=' + token,
+            origin: 'http://localhost:5173',
+          },
+          payload: { step },
+        })
+      expect((await get(bookmarkUrl)).json()).toEqual({ step: null })
+      expect((await save(6)).statusCode).toBe(400)
+      expect((await save(2)).json()).toEqual({ step: 2 })
+      expect((await save(3)).json()).toEqual({ step: 3 })
+      expect((await get(bookmarkUrl)).json()).toEqual({ step: 3 })
+      const otherBookmark = await app.inject({
+        url: bookmarkUrl,
+        headers: { cookie: 'promethee_session=' + otherToken },
+      })
+      expect(otherBookmark.json()).toEqual({ step: null })
     } finally {
       await app.close()
       await db.close()

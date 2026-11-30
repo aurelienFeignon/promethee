@@ -57,6 +57,15 @@ const lessonSource = z
       .strict(),
   })
   .strict()
+  .refine(
+    ({ translations: { fr, en } }) =>
+      !en || en.steps.length === fr.steps.length,
+    {
+      message: 'Translated lessons must have the same number of steps',
+      path: ['translations', 'en', 'steps'],
+    },
+  )
+
 function uniqueSlugs<T extends { slug: string }>(schema: z.ZodType<T>) {
   return z
     .array(schema)
@@ -90,3 +99,14 @@ export const courseSourceSchema = z
 export type ContentLocale = z.infer<typeof contentLocaleSchema>
 export type CourseSource = z.infer<typeof courseSourceSchema>
 export type CourseSummary = z.infer<typeof courseSummarySchema>
+
+export const completionSchema = z.object({
+  completedAt: z.iso.datetime().nullable(),
+})
+
+export const bookmarkInputSchema = z
+  .object({ step: z.number().int().min(1).max(30) })
+  .strict()
+export const bookmarkSchema = bookmarkInputSchema.extend({
+  step: bookmarkInputSchema.shape.step.nullable(),
+})
