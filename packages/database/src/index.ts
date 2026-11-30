@@ -9,6 +9,7 @@ import { createArtifactsRepository } from './artifacts.js'
 export type { ArtifactsRepository } from './artifacts.js'
 import { createProjectsRepository } from './projects.js'
 export type { ProjectsRepository } from './projects.js'
+export { courseDigest } from './curriculum.js'
 export type { CurriculumRepository } from './curriculum.js'
 export type { AuthRepository } from './auth.js'
 

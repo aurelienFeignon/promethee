@@ -21,18 +21,27 @@ it('publishes immutable bilingual content and requires a session to read it', as
     })
   try {
     run(['db:migrate'])
-    run(['content:publish', 'content/freecad/course.json'])
-    run(['content:publish', 'content/freecad/course.json'])
-    const source = courseSourceSchema.parse(
+    const expansionPath = 'content/freecad/course.json'
+    const expanded = courseSourceSchema.parse(
       JSON.parse(
         await readFile(join(root, 'content/freecad/course.json'), 'utf8'),
       ),
     )
+    const source = structuredClone(expanded)
+    source.modules = source.modules.slice(0, 1)
+    source.modules[0]!.lessons = source.modules[0]!.lessons.slice(0, 1)
+    const initial = join(folder, 'initial.json')
+    await writeFile(initial, JSON.stringify(source))
+    run(['content:publish', initial])
+    run(['content:publish', initial])
     source.translations.fr.title = 'Conflicting title'
     const changed = join(folder, 'changed.json')
     await writeFile(changed, JSON.stringify(source))
     expect(() => run(['content:publish', changed])).toThrow(
       /already exists with different content/,
+    )
+    expect(() => run(['content:publish', changed, '--extend'])).toThrow(
+      /extension changes existing content or order/,
     )
     const frenchLesson = source.modules[0]!.lessons[0]!
     delete frenchLesson.translations.en
@@ -341,6 +350,59 @@ it('publishes immutable bilingual content and requires a session to read it', as
         headers: { cookie: 'promethee_session=' + otherToken },
       })
       expect(otherExercise.json()).toMatchObject({ locale: 'fr', result: null })
+      const originalSkill = (await get(skillsUrl)).json()
+      const originalHistory = (await get(historyUrl)).json()
+      expect(() => run(['content:publish', expansionPath])).toThrow(
+        /already exists with different content/,
+      )
+      run(['content:publish', expansionPath, '--extend'])
+      run(['content:publish', expansionPath, '--extend'])
+      const after = (await get(catalog + '/freecad')).json()
+      expect(
+        after.modules.map(
+          ({
+            slug,
+            lessons,
+          }: {
+            slug: string
+            lessons: { slug: string }[]
+          }) => [slug, lessons.map((entry) => entry.slug)],
+        ),
+      ).toEqual([
+        ['discovery', ['first-sketch', 'check-constraints']],
+        ['solids', ['first-pad', 'export-part']],
+      ])
+      expect((await get(catalog + '/freecad' + lessonUrl)).json()).toEqual(
+        lesson.json(),
+      )
+      expect((await get(skillsUrl)).json()).toEqual(originalSkill)
+      expect((await get(historyUrl)).json()).toEqual(originalHistory)
+      expect((await get(exerciseUrl)).json().result).toEqual(correct)
+      const revised = structuredClone(expanded)
+      revised.modules[0]!.lessons[0]!.translations.en!.steps[0]!.instruction +=
+        '\n\nReview the axes before drawing.'
+      const revisionPath = join(folder, 'revision.json')
+      await writeFile(revisionPath, JSON.stringify(revised))
+      expect(() =>
+        run(['content:publish', revisionPath, '--revise-from', initial]),
+      ).toThrow(/revision conflicts/)
+      run(['content:publish', revisionPath, '--revise-from', expansionPath])
+      run(['content:publish', revisionPath, '--revise-from', expansionPath])
+      const editedLesson = await get(catalog + '/freecad' + lessonUrl)
+      expect(editedLesson.json().steps[0].instruction).toContain(
+        'Review the axes before drawing.',
+      )
+      expect((await get(completionUrl)).json()).toEqual(saved.json())
+      expect((await get(bookmarkUrl)).json()).toEqual({ step: 3 })
+      expect((await get(historyUrl)).json()).toEqual(originalHistory)
+      expect((await get(exerciseUrl)).json().result).toEqual(correct)
+      expect((await get(skillsUrl)).json()).toEqual(originalSkill)
+      revised.modules[0]!.lessons[0]!.translations.en!.steps.reverse()
+      const reordered = join(folder, 'reordered.json')
+      await writeFile(reordered, JSON.stringify(revised))
+      expect(() =>
+        run(['content:publish', reordered, '--revise-from', revisionPath]),
+      ).toThrow(/changes lesson structure/)
     } finally {
       await app.close()
       await db.close()

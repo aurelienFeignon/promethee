@@ -1,0 +1,178 @@
+{
+  "slug": "electronics",
+  "translations": {
+    "fr": {
+      "title": "Électronique — Les fondamentaux",
+      "summary": "Explore les circuits, la polarité et la loi d’Ohm sur papier et en simulation."
+    },
+    "en": {
+      "title": "Electronics — Fundamentals",
+      "summary": "Explore circuits, polarity and Ohm’s law on paper and in a simulator."
+    }
+  },
+  "modules": [
+    {
+      "slug": "first-circuits",
+      "translations": {
+        "fr": {
+          "title": "Premiers circuits"
+        },
+        "en": {
+          "title": "First circuits"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "closed-circuit",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Reconnaître un circuit fermé",
+              "summary": "Prédis quand un courant peut circuler à partir d’un schéma très simple.",
+              "steps": [
+                {
+                  "title": "Dessiner la boucle",
+                  "instruction": "Une feuille et un crayon suffisent. Dessine la borne positive et la borne négative de la source. Le trajet à suivre est borne positive → interrupteur → ampoule → borne négative.\n\nSur papier, dessine une source basse tension, un interrupteur et une ampoule. Relie-les par une seule boucle."
+                },
+                {
+                  "title": "Changer un seul élément",
+                  "instruction": "Fais deux dessins identiques et représente l’interrupteur fermé dans l’un, ouvert dans l’autre. Aucun montage réel n’est nécessaire.\n\nPour représenter l’interrupteur ouvert, dessine un petit espace entre ses deux contacts. Pour le fermer, relie les deux contacts par un trait. Recopie le reste sans changement entre les deux dessins."
+                },
+                {
+                  "title": "Prédire le résultat",
+                  "instruction": "Suis la boucle au crayon depuis la source jusqu’au retour. Indique où elle est interrompue et dans quel dessin l’ampoule peut s’allumer.\n\nRepère le trajet interrompu au niveau de l’interrupteur. Si ton dessin de la boucle fermée ne fonctionne pas sur le papier, vérifie le retour depuis l’ampoule jusqu’à la deuxième borne de la source."
+                },
+                {
+                  "title": "Vérifier en simulation",
+                  "instruction": "Si tu disposes d’un simulateur de circuits, reproduis les deux schémas. Compare la prédiction et l’observation.\n\nRésultat attendu. Seule la boucle fermée permet à l’ampoule de s’allumer. Vous pouvez vérifier ensemble sur le dessin, même sans simulateur. Explique à l’autre personne où la boucle ouverte se coupe."
+                }
+              ]
+            },
+            "en": {
+              "title": "Recognise a closed circuit",
+              "summary": "Predict when current can flow by reading a simple circuit diagram.",
+              "steps": [
+                {
+                  "title": "Draw the loop",
+                  "instruction": "A pencil and paper are enough. Draw the source’s positive and negative terminals. Trace this route: positive terminal → switch → bulb → negative terminal.\n\nOn paper, draw a low-voltage source, a switch and a light bulb. Connect them in one loop."
+                },
+                {
+                  "title": "Change one thing",
+                  "instruction": "Make two matching diagrams. Show the switch closed in one and open in the other. You do not need a physical circuit.\n\nTo show the switch open, draw a small gap between its two contacts. To close it, draw a line joining those contacts. Keep the rest identical in both drawings."
+                },
+                {
+                  "title": "Predict the result",
+                  "instruction": "Trace the loop from the source back to the source. Mark where the path is broken and identify which drawing could light the bulb.\n\nFind the break at the switch. If your closed loop does not make sense on paper, check that the route returns from the bulb to the source’s second terminal."
+                },
+                {
+                  "title": "Check in a simulator",
+                  "instruction": "If you have a circuit simulator, recreate both diagrams. Compare your prediction with what you observe.\n\nExpected result. Only the closed loop lets the bulb light. Check the drawing together even if you have no simulator. Explain to your partner where the open loop breaks."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "led-polarity",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Orienter une LED en simulation",
+              "summary": "Repère la polarité d’une LED et le rôle de la résistance en série.",
+              "steps": [
+                {
+                  "title": "Préparer le circuit virtuel",
+                  "instruction": "Prépare le dessin de la boucle fermée. Sans simulateur, dessine les deux versions côte à côte. Dans le symbole de la LED, le côté marqué par un trait est la cathode.\n\nDans le simulateur, place une source de 5 V, une résistance de 330 Ω et une LED rouge en série. Repère les deux bornes de la LED sur son symbole."
+                },
+                {
+                  "title": "Tester les deux sens",
+                  "instruction": "Oriente l’anode du côté positif via la résistance, puis lance la simulation. Coupe la simulation, retourne la LED et réessaie.\n\nTrace la boucle du positif, à travers la résistance et l’anode, vers la cathode et le retour négatif. Une seule chose change dans le deuxième dessin ou essai virtuel : le sens de la LED."
+                },
+                {
+                  "title": "Expliquer la différence",
+                  "instruction": "Compare les deux résultats. Dessine une flèche pour le courant conventionnel quand la LED est dans le sens passant.\n\nRésultat attendu. L’anode tournée vers le positif permet à la LED de s’allumer dans ce montage. Si aucun essai virtuel ne l’allume, vérifie que la source est réglée sur 5 V et que la boucle est fermée."
+                },
+                {
+                  "title": "Retrouver le rôle de la résistance",
+                  "instruction": "Identifie le composant qui limite le courant. Garde la résistance en place et explique pourquoi la LED ne doit pas être directement reliée à la source.\n\nMontre la résistance sur le schéma final et donne son rôle en une phrase. Si tu travailles sur papier, entoure le sens passant et indique le sens du courant quand la LED s’allume."
+                }
+              ]
+            },
+            "en": {
+              "title": "Orient an LED in a simulator",
+              "summary": "Identify an LED’s polarity and the role of its series resistor.",
+              "steps": [
+                {
+                  "title": "Prepare a virtual circuit",
+                  "instruction": "Have the closed-loop drawing ready. Without a simulator, draw the two versions side by side. On the LED symbol, the side marked with a bar is the cathode.\n\nIn the simulator, place a 5 V source, a 330 Ω resistor and a red LED in series. Find the two terminals of the LED on its symbol."
+                },
+                {
+                  "title": "Try both directions",
+                  "instruction": "Point the anode towards the positive side through the resistor, then run the simulation. Stop it, flip the LED and try again.\n\nTrace the loop from positive, through the resistor and anode, to the cathode and negative return. Change only one thing in the second drawing or simulation: the LED’s direction."
+                },
+                {
+                  "title": "Explain the difference",
+                  "instruction": "Compare the two results. Draw the direction of conventional current when the LED is forward-biased.\n\nExpected result. Pointing the anode towards positive lets the LED light in this circuit. If neither simulated circuit lights it, check for a 5 V supply and a closed loop."
+                },
+                {
+                  "title": "Explain the resistor",
+                  "instruction": "Identify the component limiting the current. Keep the resistor in place and explain why the LED should not connect straight to the source.\n\nPoint to the resistor on the final drawing and explain its role in one sentence. On paper, circle the forward direction and mark the direction of current when the LED lights."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "estimate-led-current",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Estimer le courant dans une LED",
+              "summary": "Utilise la loi d’Ohm puis compare ton calcul avec une simulation.",
+              "steps": [
+                {
+                  "title": "Noter les hypothèses",
+                  "instruction": "Prépare le schéma de la LED, sa résistance et une calculatrice. On utilise un modèle simplifié où la LED rouge prend environ 2 V. Pour calculer le courant, travaille avec les 3 V de la résistance.\n\nPour ce calcul, prends une source de 5 V et suppose une chute de 2 V dans la LED rouge. Il reste environ 3 V aux bornes de la résistance."
+                },
+                {
+                  "title": "Calculer puis convertir",
+                  "instruction": "Divise la tension de la résistance par 330 Ω. Convertis le résultat des ampères en milliampères. Tu dois trouver environ 9 mA.\n\nLe calcul donne 3 ÷ 330 ≈ 0,009 A. Multiplie par 1 000 pour lire environ 9 mA. Si tu trouves 15 mA, vérifie que tu as utilisé 3 V et non la tension totale de 5 V."
+                },
+                {
+                  "title": "Mesurer en série",
+                  "instruction": "Dans le simulateur, ajoute un ampèremètre en série dans la boucle. Compare sa mesure à ton estimation. La LED simulée peut avoir une chute de tension différente de 2 V.\n\nEn simulation, ouvre la boucle à un endroit et insère le compteur à cet endroit pour que le courant le traverse. Sans simulateur, note que 9 mA est la prédiction du modèle simplifié."
+                },
+                {
+                  "title": "Changer la résistance",
+                  "instruction": "Prédis ce qui se passe avec 680 Ω. Fais la comparaison dans le simulateur et explique pourquoi le courant baisse lorsque la résistance augmente.\n\nRésultat attendu. Avec 680 Ω, le même calcul donne environ 4,4 mA. Compare les deux valeurs et montre sur le schéma quel composant a changé. Une mesure simulée un peu différente est compatible avec une tension de LED différente."
+                }
+              ]
+            },
+            "en": {
+              "title": "Estimate LED current",
+              "summary": "Use Ohm’s law and compare your calculation with a simulation.",
+              "steps": [
+                {
+                  "title": "Write down the assumptions",
+                  "instruction": "Have the LED and resistor diagram and a calculator ready. We use a simplified model in which about 2 V is across the red LED. Use the remaining 3 V across the resistor to calculate the current.\n\nFor this estimate, use a 5 V source and assume a 2 V drop across the red LED. About 3 V remains across the resistor."
+                },
+                {
+                  "title": "Calculate and convert",
+                  "instruction": "Divide the voltage across the resistor by 330 Ω. Convert the result from amperes to milliamperes. You should get about 9 mA.\n\nThe calculation gives 3 ÷ 330 ≈ 0.009 A. Multiply by 1,000 to get about 9 mA. If you find 15 mA, check that you used 3 V instead of the full 5 V supply."
+                },
+                {
+                  "title": "Measure in series",
+                  "instruction": "In the simulator, put an ammeter in series with the loop. Compare the reading with your estimate. The simulated LED may have a voltage drop other than 2 V.\n\nIn a simulator, open the loop at one point and insert the meter there so current passes through it. Without a simulator, note that 9 mA is the prediction from the simplified model."
+                },
+                {
+                  "title": "Change the resistor",
+                  "instruction": "Predict what happens with a 680 Ω resistor. Compare in the simulator and explain why current falls as resistance increases.\n\nExpected result. With 680 Ω, the same calculation gives about 4.4 mA. Compare the two values and show which component changed. A slightly different simulated reading can come from a different voltage across the LED."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

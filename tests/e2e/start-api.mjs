@@ -39,6 +39,15 @@ const publish = spawnSync(
 )
 if (publish.status !== 0) process.exit(publish.status ?? 1)
 
+for (const course of ['3d-printing', 'electronics']) {
+  const result = spawnSync(
+    'pnpm',
+    ['content:publish', `content/${course}/course.json`],
+    { env, stdio: 'inherit' },
+  )
+  if (result.status !== 0) process.exit(result.status ?? 1)
+}
+
 const exercise = spawnSync(
   'pnpm',
   [

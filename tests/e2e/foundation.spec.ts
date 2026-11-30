@@ -74,9 +74,41 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('heading', { name: '3D Design — FreeCAD' }),
   ).toBeVisible()
-  await page.getByRole('link', { name: 'View learning path' }).click()
+  await expect(
+    page.getByRole('heading', { name: '3D Printing — OrcaSlicer' }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'Electronics — Fundamentals' }),
+  ).toBeVisible()
+  const printingCard = page.getByRole('article').filter({
+    has: page.getByRole('heading', { name: '3D Printing — OrcaSlicer' }),
+  })
+  await printingCard.getByRole('link', { name: 'View learning path' }).click()
+  await page
+    .getByRole('link', { name: /Read your first OrcaSlicer preview/ })
+    .click()
+  await expect(
+    page.getByRole('heading', { name: 'Read your first OrcaSlicer preview' }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('link', { name: 'Download the STL plate' }),
+  ).toBeVisible()
+  await page
+    .getByRole('navigation')
+    .getByRole('link', { name: 'Learning paths', exact: true })
+    .click()
+  const freecadCard = page
+    .getByRole('article')
+    .filter({ has: page.getByRole('heading', { name: '3D Design — FreeCAD' }) })
+  await freecadCard.getByRole('link', { name: 'View learning path' }).click()
   await expect(
     page.getByRole('heading', { name: 'Discover the Sketcher workbench' }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'From sketch to part' }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('link', { name: /Give a sketch volume/ }),
   ).toBeVisible()
   await expect(
     page.getByRole('heading', { name: 'Final project · A two-hole plate' }),
@@ -114,6 +146,12 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('heading', { name: 'Dessiner le rectangle' }),
   ).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'Première fois dans FreeCAD ?' }),
+  ).toBeVisible()
+  await expect(page.getByText(/raccourci L/)).toBeVisible()
+  await page.getByText('Je suis bloqué dans FreeCAD', { exact: true }).click()
+  await expect(page.getByText(/La commande de cote est grisée/)).toBeVisible()
   expect(
     await page.locator('body').evaluate((body) => body.scrollWidth),
   ).toBeLessThanOrEqual(390)

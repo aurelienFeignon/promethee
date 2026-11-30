@@ -10,6 +10,7 @@ import { PageHeading } from './components/PageHeading'
 import { SurfacePanel } from './components/SurfacePanel'
 import { QueryState } from './components/QueryState'
 import { CourseCard } from './features/curriculum/CourseCard'
+import { featuredCourse } from './features/curriculum/coursePresentation'
 import { lessonPath } from './features/curriculum/lessonPath'
 import { designTokens } from '@promethee/design-tokens'
 
@@ -43,7 +44,7 @@ export default function App({ profile }: { profile?: Profile }) {
     document.title = t('common:brand')
   }, [t])
 
-  const featured = catalog.data?.[0]
+  const featured = featuredCourse(catalog.data)
   const latest = recent.data?.entries[0]
   return (
     <Stack component="main" spacing={5}>

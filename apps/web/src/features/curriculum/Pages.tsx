@@ -16,7 +16,8 @@ import { useTranslation } from 'react-i18next'
 import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
-import freecadArt from '../../assets/stitch/freecad.jpg'
+import { courseArt, featuredCourse } from './coursePresentation'
+import practicePlate from '../../assets/plate-40x25x5.stl?url'
 import { SketchDiagram } from './SketchDiagram'
 import { LessonExercise } from './LessonExercise'
 import { ReadingBookmark } from './ReadingBookmark'
@@ -49,6 +50,7 @@ export function CatalogPage() {
     queryFn: ({ signal }) => client.getCatalog(signal),
     retry: false,
   })
+  const featured = featuredCourse(query.data)
   return (
     <Stack component="main" spacing={5} sx={{ py: 2 }}>
       <PageHeading title={t('catalog')} />
@@ -64,8 +66,8 @@ export function CatalogPage() {
           <Typography>{t('empty')}</Typography>
         </SurfacePanel>
       )}
-      {query.data?.[0] && (
-        <CourseCard course={query.data[0]} language={language} featured />
+      {featured && (
+        <CourseCard course={featured} language={language} featured />
       )}
       <Box
         sx={{
@@ -76,9 +78,11 @@ export function CatalogPage() {
           },
         }}
       >
-        {query.data?.slice(1).map((course) => (
-          <CourseCard key={course.slug} course={course} language={language} />
-        ))}
+        {query.data
+          ?.filter(({ slug }) => slug !== featured?.slug)
+          .map((course) => (
+            <CourseCard key={course.slug} course={course} language={language} />
+          ))}
       </Box>
     </Stack>
   )
@@ -93,6 +97,7 @@ export function CoursePage() {
     retry: false,
   })
   const course = query.data
+  const art = courseArt.get(courseSlug)
   return (
     <Stack component="main" spacing={4} sx={{ py: 2 }}>
       <Button component={Link} to="/paths" sx={{ alignSelf: 'flex-start' }}>
@@ -112,10 +117,7 @@ export function CoursePage() {
             sx={{
               display: 'grid',
               gridTemplateColumns: {
-                md:
-                  courseSlug === 'freecad'
-                    ? 'minmax(0, 3fr) minmax(200px, 2fr)'
-                    : '1fr',
+                md: art ? 'minmax(0, 3fr) minmax(200px, 2fr)' : '1fr',
               },
               border: 1,
               borderColor: 'divider',
@@ -137,10 +139,10 @@ export function CoursePage() {
                 language={course.locale}
               />
             </Stack>
-            {courseSlug === 'freecad' && (
+            {art && (
               <Box
                 component="img"
-                src={freecadArt}
+                src={art}
                 alt=""
                 width={512}
                 height={279}
@@ -214,6 +216,10 @@ export function LessonPage({ userId }: { userId: string }) {
     retry: false,
   })
   const lesson = query.data
+  const firstFreeCADLesson =
+    courseSlug === 'freecad' &&
+    moduleSlug === 'discovery' &&
+    lessonSlug === 'first-sketch'
   return (
     <Stack component="main" spacing={4} sx={{ py: 2 }}>
       <Button
@@ -242,6 +248,34 @@ export function LessonPage({ userId }: { userId: string }) {
             label={t('duration', { minutes: lesson.minutes })}
             sx={{ alignSelf: 'flex-start' }}
           />
+          {firstFreeCADLesson && (
+            <SurfacePanel labelId="first-freecad">
+              <Stack spacing={2}>
+                <Typography id="first-freecad" component="h2" variant="h5">
+                  {t('beginnerTitle')}
+                </Typography>
+                <Typography>{t('beginnerIntro')}</Typography>
+              </Stack>
+            </SurfacePanel>
+          )}
+          {courseSlug === '3d-printing' && (
+            <SurfacePanel labelId="practice-plate">
+              <Stack spacing={2}>
+                <Typography component="h2" variant="h5" id="practice-plate">
+                  {t('practicePlate')}
+                </Typography>
+                <Typography>{t('practicePlateHelp')}</Typography>
+                <Button
+                  href={practicePlate}
+                  download="plaque-40x25x5.stl"
+                  variant="outlined"
+                  sx={{ alignSelf: 'flex-start' }}
+                >
+                  {t('downloadPlate')}
+                </Button>
+              </Stack>
+            </SurfacePanel>
+          )}
           <Box
             sx={{
               display: 'grid',
@@ -251,9 +285,7 @@ export function LessonPage({ userId }: { userId: string }) {
             }}
           >
             <Stack spacing={4}>
-              {courseSlug === 'freecad' &&
-                moduleSlug === 'discovery' &&
-                lessonSlug === 'first-sketch' && <SketchDiagram />}
+              {firstFreeCADLesson && <SketchDiagram />}
               <SurfacePanel labelId="lesson-steps">
                 <Typography id="lesson-steps" component="h2" variant="h5">
                   {t('steps')}
@@ -277,13 +309,41 @@ export function LessonPage({ userId }: { userId: string }) {
                       <Typography component="h3" variant="h6">
                         {step.title}
                       </Typography>
-                      <Typography color="text.secondary">
-                        {step.instruction}
-                      </Typography>
+                      <Stack spacing={2} sx={{ mt: 2 }}>
+                        {step.instruction
+                          .split('\n\n')
+                          .map((paragraph, index) => (
+                            <Typography key={index} color="text.secondary">
+                              {paragraph}
+                            </Typography>
+                          ))}
+                      </Stack>
                     </li>
                   ))}
                 </Box>
               </SurfacePanel>
+              {firstFreeCADLesson && (
+                <SurfacePanel>
+                  <Box component="details">
+                    <Typography
+                      component="summary"
+                      sx={{
+                        cursor: 'pointer',
+                        color: 'primary.main',
+                        fontWeight: 700,
+                        py: 1,
+                      }}
+                    >
+                      {t('beginnerHelp')}
+                    </Typography>
+                    <Stack spacing={2} sx={{ pt: 2 }}>
+                      <Typography>{t('beginnerNoSketch')}</Typography>
+                      <Typography>{t('beginnerWrongSelection')}</Typography>
+                      <Typography>{t('beginnerRedundant')}</Typography>
+                    </Stack>
+                  </Box>
+                </SurfacePanel>
+              )}
               <LessonExercise
                 key={`${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
                 userId={userId}

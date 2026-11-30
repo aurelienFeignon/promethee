@@ -28,5 +28,14 @@
   "incorrectAnswer": "Essaie encore",
   "diagram": "Schéma coté",
   "diagramCaption": "Rectangle de 40 × 25 mm avec son coin inférieur gauche à l’origine du plan XY.",
-  "millimetres": "{value, number} mm"
+  "millimetres": "{value, number} mm",
+  "beginnerTitle": "Première fois dans FreeCAD ?",
+  "beginnerIntro": "Fais la leçon en deux temps : crée d’abord un rectangle approximatif, puis donne-lui ses dimensions. Tu peux faire une pause entre les deux. Le QCM se fait ensuite dans Prométhée.",
+  "beginnerHelp": "Je suis bloqué dans FreeCAD",
+  "beginnerNoSketch": "Tu ne vois pas le menu des géométries ? Dans l’arbre à gauche, double-clique sur ton esquisse pour rouvrir son édition. L’atelier doit alors afficher Sketcher.",
+  "beginnerWrongSelection": "La commande de cote est grisée ? Clique dans le vide, puis au milieu d’un côté. Si FreeCAD indique que l’arête possède déjà une contrainte verticale, choisis Distance verticale (I). Le symbole vertical garde le côté droit, tandis que la cote fixe sa hauteur.",
+  "beginnerRedundant": "FreeCAD signale une contrainte redondante ? Annule la nouvelle cote et double-clique sur la valeur déjà affichée. Si le rectangle a disparu hors de la vue, utilise Affichage → Vues standard → Tout afficher ou le bouton Ajuster à la vue.",
+  "practicePlate": "Plaque d’exercice",
+  "practicePlateHelp": "Tu peux utiliser cette plaque de 40 × 25 × 5 mm pour ouvrir directement un modèle dans OrcaSlicer.",
+  "downloadPlate": "Télécharger la plaque STL"
 }

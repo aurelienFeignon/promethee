@@ -52,6 +52,12 @@ pnpm content:publish content/freecad/course.json
 
 Ouvrir ensuite **Parcours** après connexion. Pour Compose, exécuter `docker compose run --rm --no-deps promethee-api pnpm content:publish content/freecad/course.json` sur une image reconstruite et un volume migré.
 
+Pour étoffer une publication existante, ajouter des leçons à la fin de leur module ou des modules à la fin du parcours, puis exécuter `pnpm content:publish content/freecad/course.json --extend`. Le mode d’extension vérifie le contenu et l’ordre déjà publiés avant toute écriture. Il préserve les identifiants, les réponses et la progression.
+
+Pour réviser un texte publié, conserver le fichier JSON qui a servi à la dernière publication. Exécuter `pnpm content:publish chemin/vers/course.json --revise-from chemin/vers/ancienne-version.json`. La révision exige la version publiée comme base et conserve les parcours, modules, leçons, titres et l’ordre des étapes. Les repères continuent de pointer vers les mêmes étapes.
+
+Les autres parcours fournis sont `content/3d-printing/course.json` et `content/electronics/course.json`. Publier chaque fichier avec `pnpm content:publish chemin/vers/course.json`.
+
 Le fichier JSON contient le parcours, ses modules, ses leçons et leurs traductions. Le français est requis et sert de repli. Les clés sont stables et les listes définissent l’ordre de lecture. SQLite contient la version publiée. Un import identique peut être rejoué. Le même identifiant avec une source modifiée déclenche un conflit, en conservant la version publiée.
 
 Pour publier l’exercice de la première leçon FreeCAD après la migration et la publication du parcours, exécuter depuis la racine.

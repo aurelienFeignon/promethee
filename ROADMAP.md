@@ -37,6 +37,10 @@ Les composants MUI partagés et leurs règles d’usage sont décrits dans `desi
 
 La migration du catalogue et la publication de FreeCAD sont vérifiées sur la base locale. Les sept tests Vitest et le scénario Playwright passent. Le scénario navigateur couvre la navigation entre catalogue, parcours et leçon, la lecture FR/EN, l’accès par lien direct et la mise en page à 390 px. Le lint, le typage, le format, les builds et la configuration Compose sont validés.
 
+Le catalogue local compte désormais trois parcours bilingues et dix leçons. FreeCAD inclut les contraintes, la protrusion et l’export STL. Impression 3D introduit les aperçus dans OrcaSlicer, et Électronique propose des activités sur papier et en simulation. Le test d’intégration vérifie qu’une extension conserve la leçon initiale, son QCM et les preuves de progression. Playwright ouvre les nouveaux parcours et vérifie l’accès aux leçons FreeCAD ajoutées.
+
+Les dix leçons ont été révisées pour les débutants. Les étapes indiquent les prérequis, les commandes ou repères, les erreurs fréquentes et le résultat attendu en français et en anglais. OrcaSlicer dispose d’une plaque STL d’exercice et les activités d’électronique sont réalisables sur papier. La révision conserve les identifiants et l’ordre des étapes.
+
 ## Phase 3
 
 La première tranche enregistre la fin d’une leçon pour le profil connecté. Elle conserve la date du premier enregistrement, même en cas de double envoi. Le lecteur propose une action MUI et confirme la réussite. L’association utilisateur/leçon isole les données des deux comptes, y compris le compte administrateur.

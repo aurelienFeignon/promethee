@@ -11,7 +11,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { designTokens } from '@promethee/design-tokens'
 import type { CourseSummary } from '@promethee/api-client'
-import freecadArt from '../../assets/stitch/freecad.jpg'
+import { courseArt } from './coursePresentation'
 
 export function CourseCard({
   course,
@@ -25,7 +25,7 @@ export function CourseCard({
   headingLevel?: 'h2' | 'h3'
 }) {
   const { t } = useTranslation('curriculum')
-  const art = course.slug === 'freecad' ? freecadArt : undefined
+  const art = courseArt.get(course.slug)
   return (
     <Card
       component="article"

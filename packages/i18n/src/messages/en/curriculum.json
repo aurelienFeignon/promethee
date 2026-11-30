@@ -28,5 +28,14 @@
   "incorrectAnswer": "Try again",
   "diagram": "Dimensioned sketch",
   "diagramCaption": "A 40 × 25 mm rectangle with its bottom-left corner at the origin of the XY plane.",
-  "millimetres": "{value, number} mm"
+  "millimetres": "{value, number} mm",
+  "beginnerTitle": "First time in FreeCAD?",
+  "beginnerIntro": "Do the lesson in two passes: draw a rough rectangle first, then set its dimensions. You can pause between them. Return to Prométhée for the quiz afterwards.",
+  "beginnerHelp": "I’m stuck in FreeCAD",
+  "beginnerNoSketch": "Can’t find Sketcher geometries? Double-click the sketch in the tree on the left to edit it again. The active workbench should now be Sketcher.",
+  "beginnerWrongSelection": "Is the dimension command unavailable? Click an empty area, then the middle of an edge. If FreeCAD says that edge already has a vertical constraint, choose Vertical distance (I). The vertical constraint keeps the edge upright and the dimension sets its height.",
+  "beginnerRedundant": "Does FreeCAD report a redundant constraint? Cancel the new dimension and double-click the value already shown. If the rectangle has moved out of sight, use View → Standard Views → Fit All or the Fit All toolbar button.",
+  "practicePlate": "Practice plate",
+  "practicePlateHelp": "Use this 40 × 25 × 5 mm plate to open a model directly in OrcaSlicer.",
+  "downloadPlate": "Download the STL plate"
 }
