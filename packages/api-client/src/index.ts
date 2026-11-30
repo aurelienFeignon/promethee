@@ -1,5 +1,6 @@
 import {
   catalogSchema,
+  historySchema,
   completionSchema,
   bookmarkSchema,
   courseSchema,
@@ -103,6 +104,11 @@ export function createApiClient(options: ClientOptions) {
   }
 
   return {
+    getLearningHistory: (page: number, signal?: AbortSignal) =>
+      parse(
+        request(`/me/learning-history?page=${page}`, { signal }),
+        historySchema,
+      ),
     getCatalog: (signal?: AbortSignal) =>
       parse(request('/paths', { signal }), catalogSchema),
     getCourse: (course: string, signal?: AbortSignal) =>

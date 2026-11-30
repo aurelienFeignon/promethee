@@ -135,6 +135,34 @@ it('publishes immutable bilingual content and requires a session to read it', as
         headers: { cookie: 'promethee_session=' + otherToken },
       })
       expect(otherStatus.json()).toEqual({ completedAt: null })
+      const historyUrl = '/api/v1/me/learning-history'
+      expect((await app.inject(historyUrl)).statusCode).toBe(401)
+      const history = await get(historyUrl)
+      expect(history.headers['content-language']).toBe('en')
+      expect(history.headers['cache-control']).toBe('no-store')
+      expect(history.json()).toEqual({
+        entries: [
+          {
+            title: 'Create your first sketch',
+            locale: 'en',
+            courseSlug: 'freecad',
+            moduleSlug: 'discovery',
+            lessonSlug: 'first-sketch',
+            completedAt: saved.json().completedAt,
+          },
+        ],
+        hasMore: false,
+      })
+      expect((await get(historyUrl + '?page=2')).json()).toEqual({
+        entries: [],
+        hasMore: false,
+      })
+      expect((await get(historyUrl + '?page=0')).statusCode).toBe(400)
+      const otherHistory = await app.inject({
+        url: historyUrl,
+        headers: { cookie: 'promethee_session=' + otherToken },
+      })
+      expect(otherHistory.json()).toEqual({ entries: [], hasMore: false })
       const bookmarkUrl = catalog + '/freecad' + lessonUrl + '/bookmark'
       const save = (step: number) =>
         app.inject({

@@ -47,6 +47,7 @@ export function WorkshopLayout({
               [
                 ['/', 'home'],
                 ['/paths', 'catalog'],
+                ['/history', 'history'],
               ] as const
             ).map(([to, label]) => (
               <Button

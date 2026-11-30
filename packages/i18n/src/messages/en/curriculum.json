@@ -18,5 +18,10 @@
   "bookmarkStep": "Step",
   "saveBookmark": "Save bookmark",
   "bookmarkSaved": "Bookmark saved.",
-  "resumeReading": "Resume at step {step, number}"
+  "resumeReading": "Resume at step {step, number}",
+  "history": "History",
+  "historyEmpty": "The lessons you complete will appear here.",
+  "previousPage": "Previous page",
+  "nextPage": "Next page",
+  "historyPage": "Page {page, number}"
 }

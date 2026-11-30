@@ -18,6 +18,7 @@ import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
 import { ReadingBookmark } from './ReadingBookmark'
 import { LessonCompletion } from './LessonCompletion'
+import { lessonPath } from './lessonPath'
 import { CourseCard } from './CourseCard'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
@@ -36,10 +37,6 @@ function useCurriculum() {
 function FallbackNotice({ visible }: { visible: boolean }) {
   const { t } = useTranslation('curriculum')
   return visible && <Alert severity="info">{t('frenchFallback')}</Alert>
-}
-
-function lessonPath(course: string, module: string, lesson: string) {
-  return `/paths/${course}/modules/${module}/lessons/${lesson}`
 }
 
 export function CatalogPage() {

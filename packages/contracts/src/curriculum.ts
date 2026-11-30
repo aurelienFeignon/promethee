@@ -110,3 +110,18 @@ export const bookmarkInputSchema = z
 export const bookmarkSchema = bookmarkInputSchema.extend({
   step: bookmarkInputSchema.shape.step.nullable(),
 })
+
+export const historyQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).max(100000).default(1),
+})
+export const historySchema = z.object({
+  entries: z.array(
+    localizedTitleSchema.extend({
+      courseSlug: slugSchema,
+      moduleSlug: slugSchema,
+      lessonSlug: slugSchema,
+      completedAt: z.iso.datetime(),
+    }),
+  ),
+  hasMore: z.boolean(),
+})

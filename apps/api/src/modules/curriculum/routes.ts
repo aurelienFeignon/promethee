@@ -3,6 +3,8 @@ import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import {
   catalogSchema,
+  historySchema,
+  historyQuerySchema,
   completionSchema,
   bookmarkSchema,
   bookmarkInputSchema,
@@ -59,6 +61,50 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
     }
     profiles.set(request, profile)
   })
+
+  app.get(
+    '/me/learning-history',
+    {
+      schema: {
+        querystring: historyQuerySchema,
+        response: { 200: historySchema, 400: errorSchema, 401: errorSchema },
+      },
+    },
+    async (request, reply) => {
+      const profile = profiles.get(request)
+      if (!profile)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const pageSize = 20
+      const { page } = request.query
+      const language = resolveLocale(request.headers['accept-language'])
+      const completions = await repository.listCompletions(
+        profile.id,
+        new Date(),
+        (page - 1) * pageSize,
+        pageSize + 1,
+      )
+      const entries = completions
+        .slice(0, pageSize)
+        .map(({ completedAt, lesson }) => {
+          const { title, locale } = selectText(lesson.translations, language)
+          return {
+            title,
+            locale,
+            lessonSlug: lesson.slug,
+            moduleSlug: lesson.module.slug,
+            courseSlug: lesson.module.course.slug,
+            completedAt: completedAt.toISOString(),
+          }
+        })
+      setContentLanguage(
+        reply,
+        entries.map(({ locale }) => locale),
+      )
+      return reply
+        .status(200)
+        .send({ entries, hasMore: completions.length > pageSize })
+    },
+  )
 
   app.get(
     '/paths',

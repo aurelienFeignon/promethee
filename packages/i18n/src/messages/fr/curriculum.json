@@ -18,5 +18,10 @@
   "bookmarkStep": "Étape",
   "saveBookmark": "Enregistrer le repère",
   "bookmarkSaved": "Repère enregistré.",
-  "resumeReading": "Reprendre à l’étape {step, number}"
+  "resumeReading": "Reprendre à l’étape {step, number}",
+  "history": "Historique",
+  "historyEmpty": "Les leçons que tu termines apparaîtront ici.",
+  "previousPage": "Page précédente",
+  "nextPage": "Page suivante",
+  "historyPage": "Page {page, number}"
 }

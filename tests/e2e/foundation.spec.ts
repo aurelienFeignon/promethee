@@ -90,6 +90,13 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(page.getByText('Leçon terminée', { exact: true })).toBeVisible()
   await page.reload()
   await expect(page.getByText('Leçon terminée', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Historique' }).click()
+  await expect(page.getByRole('heading', { name: 'Historique' })).toBeVisible()
+  await expect(page.locator('time')).toHaveAttribute('datetime', /T/)
+  await page.getByRole('link', { name: /Créer sa première esquisse/ }).click()
+  await expect(
+    page.getByRole('heading', { name: 'Créer sa première esquisse' }),
+  ).toBeVisible()
   await page.getByRole('button', { name: 'Se déconnecter' }).click()
   await expect(
     page.getByRole('heading', { name: 'Connexion à l’atelier' }),
