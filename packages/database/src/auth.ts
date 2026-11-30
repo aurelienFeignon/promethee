@@ -22,6 +22,24 @@ export function createAuthRepository(client: PrismaClient) {
     }) => client.user.create({ data, select: profile }),
     listProfiles: () =>
       client.user.findMany({ select: profile, orderBy: { username: 'asc' } }),
+    async getProfilePhoto(userId: string) {
+      const photo = await client.profilePhoto.findUnique({
+        where: { userId },
+        select: { image: true },
+      })
+      return photo?.image ?? null
+    },
+    async setProfilePhoto(userId: string, image: string | null) {
+      if (image === null) {
+        await client.profilePhoto.deleteMany({ where: { userId } })
+      } else {
+        await client.profilePhoto.upsert({
+          where: { userId },
+          create: { userId, image },
+          update: { image },
+        })
+      }
+    },
     async createSession(
       userId: string,
       tokenHash: string,

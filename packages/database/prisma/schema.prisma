@@ -33,6 +33,13 @@ model User {
   authoredPracticalReviews PracticalReview[]  @relation("ReviewAuthor")
   authoredMasteryReviews   PracticalReview[]  @relation("MasteryAuthor")
   artifacts                Artifact[]
+  profilePhoto             ProfilePhoto?
+}
+
+model ProfilePhoto {
+  userId String @id
+  image  String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Session {

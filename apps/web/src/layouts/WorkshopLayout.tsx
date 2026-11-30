@@ -29,11 +29,15 @@ const sections = [
 export function WorkshopLayout({
   children,
   accountActions,
+  profileActions,
+  photoSrc,
   displayName,
   role,
 }: {
   children: ReactNode
   accountActions: ReactNode
+  profileActions: ReactNode
+  photoSrc?: string
   displayName: string
   role: string
 }) {
@@ -46,6 +50,11 @@ export function WorkshopLayout({
     'common',
     'auth',
   ])
+  const avatar = (
+    <Avatar src={photoSrc} alt="">
+      {Array.from(displayName)[0]?.toUpperCase()}
+    </Avatar>
+  )
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   useLayoutEffect(() => {
@@ -146,9 +155,7 @@ export function WorkshopLayout({
               px: 2,
               '& .MuiAvatar-root': { width: 32, height: 32 },
             }}
-            startIcon={
-              <Avatar>{Array.from(displayName)[0]?.toUpperCase()}</Avatar>
-            }
+            startIcon={avatar}
           >
             <Box
               sx={{
@@ -225,12 +232,16 @@ export function WorkshopLayout({
         <DialogTitle>{t('navigation:account')}</DialogTitle>
         <DialogContent dividers>
           <Stack spacing={4}>
-            <Box>
-              <Typography variant="h6">{displayName}</Typography>
-              <Typography color="text.secondary">
-                {t(`auth:${role}`)}
-              </Typography>
-            </Box>
+            <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+              {avatar}
+              <Box>
+                <Typography variant="h6">{displayName}</Typography>
+                <Typography color="text.secondary">
+                  {t(`auth:${role}`)}
+                </Typography>
+              </Box>
+            </Stack>
+            {profileActions}
             <Preferences compact />
             {accountActions}
           </Stack>

@@ -21,6 +21,7 @@ import {
   errorSchema,
   infoSchema,
   profileSchema,
+  profilePhotoSchema,
   profilesSchema,
 } from '@promethee/contracts'
 import type {
@@ -44,7 +45,7 @@ export type {
   PracticalStage,
 } from '@promethee/contracts'
 
-export { taskStatuses } from '@promethee/contracts'
+export { maxProfilePhotoBytes, taskStatuses } from '@promethee/contracts'
 
 export class ApiError extends Error {
   readonly code: ApiErrorCode
@@ -140,6 +141,13 @@ export function createApiClient(options: ClientOptions) {
   }
 
   return {
+    getProfilePhoto: (signal?: AbortSignal) =>
+      parse(request('/me/photo', { signal }), profilePhotoSchema),
+    setProfilePhoto: (image: string | null) =>
+      parse(
+        request('/me/photo', { method: 'POST', payload: { image } }),
+        profilePhotoSchema,
+      ),
     getPracticalCandidates: (signal?: AbortSignal) =>
       parse(
         request('/skills/first-sketch/practical-reviews', { signal }),

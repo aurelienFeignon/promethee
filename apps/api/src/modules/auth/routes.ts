@@ -5,6 +5,8 @@ import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import {
   errorSchema,
   loginSchema,
+  maxProfilePhotoBytes,
+  profilePhotoSchema,
   profileSchema,
   profilesSchema,
 } from '@promethee/contracts'
@@ -169,6 +171,52 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       if (!profile)
         return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
       return reply.status(200).send(profile)
+    },
+  )
+
+  app.get(
+    '/me/photo',
+    { schema: { response: { 200: profilePhotoSchema, 401: errorSchema } } },
+    async (request, reply) => {
+      const profile = await getProfile(request)
+      if (!profile)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      return { image: await repository.getProfilePhoto(profile.id) }
+    },
+  )
+
+  app.post(
+    '/me/photo',
+    {
+      bodyLimit: 4 * Math.ceil(maxProfilePhotoBytes / 3) + 32,
+      schema: {
+        body: profilePhotoSchema,
+        response: {
+          200: profilePhotoSchema,
+          400: errorSchema,
+          401: errorSchema,
+          403: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const profile = await getProfile(request)
+      if (!profile)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const { image } = request.body
+      if (image !== null) {
+        const bytes = Buffer.from(image, 'base64')
+        if (
+          bytes.length < 5 ||
+          bytes.length > maxProfilePhotoBytes ||
+          bytes.readUIntBE(0, 3) !== 0xffd8ff ||
+          bytes.readUInt16BE(bytes.length - 2) !== 0xffd9
+        ) {
+          return reply.status(400).send({ error: { code: 'INVALID_REQUEST' } })
+        }
+      }
+      await repository.setProfilePhoto(profile.id, image)
+      return { image }
     },
   )
 

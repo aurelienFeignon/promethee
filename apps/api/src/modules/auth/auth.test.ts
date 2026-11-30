@@ -77,6 +77,52 @@ it('protects private profiles with an expiring and revocable session, origin che
       )[0]!
       expect((await get('me', adminCookie)).json()).toEqual(admin)
       expect((await get('users', adminCookie)).json()).toEqual([admin, learner])
+      const photoUrl = '/api/v1/me/photo'
+      const updatePhoto = (payload: object, source = origin) =>
+        app.inject({
+          method: 'POST',
+          url: photoUrl,
+          headers: { origin: source, cookie: learnerCookie },
+          payload,
+        })
+      const photo = Buffer.from([0xff, 0xd8, 0xff, 0x01, 0xff, 0xd9]).toString(
+        'base64',
+      )
+      expect((await app.inject(photoUrl)).statusCode).toBe(401)
+      expect((await get('me/photo', learnerCookie)).json()).toEqual({
+        image: null,
+      })
+      expect(
+        (await updatePhoto({ image: photo }, 'https://elsewhere.example'))
+          .statusCode,
+      ).toBe(403)
+      expect(
+        (await updatePhoto({ image: photo, userId: admin.id })).statusCode,
+      ).toBe(400)
+      expect(
+        (await updatePhoto({ image: Buffer.from('<svg/>').toString('base64') }))
+          .statusCode,
+      ).toBe(400)
+      expect(
+        (await updatePhoto({ image: 'A'.repeat(180_000) })).statusCode,
+      ).toBe(413)
+      expect((await updatePhoto({ image: photo })).json()).toEqual({
+        image: photo,
+      })
+      const savedPhoto = await get('me/photo', learnerCookie)
+      expect(savedPhoto.json()).toEqual({ image: photo })
+      expect(savedPhoto.headers['cache-control']).toBe('no-store')
+      expect((await get('me/photo', adminCookie)).json()).toEqual({
+        image: null,
+      })
+      expect((await get('users', adminCookie)).json()).toEqual([admin, learner])
+      expect((await updatePhoto({ image: null })).json()).toEqual({
+        image: null,
+      })
+      expect((await get('me/photo', learnerCookie)).json()).toEqual({
+        image: null,
+      })
+
       const logout = (source: string) =>
         app.inject({
           method: 'POST',

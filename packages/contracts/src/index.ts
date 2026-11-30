@@ -52,6 +52,17 @@ export const profileSchema = z.object({
   displayName: z.string(),
   role: roleSchema,
 })
+export const maxProfilePhotoBytes = 128 * 1024
+export const profilePhotoSchema = z
+  .object({
+    image: z
+      .base64()
+      .min(8)
+      .max(4 * Math.ceil(maxProfilePhotoBytes / 3))
+      .nullable(),
+  })
+  .strict()
+
 export const profilesSchema = z.array(profileSchema)
 export type Login = z.input<typeof loginSchema>
 export type Profile = z.infer<typeof profileSchema>

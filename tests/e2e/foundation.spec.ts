@@ -36,6 +36,36 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('heading', { name: 'Conception 3D — FreeCAD' }),
   ).toBeVisible()
+  const png = await page.evaluate(() => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 24
+    canvas.height = 16
+    const context = canvas.getContext('2d')!
+    context.fillStyle = 'purple'
+    context.fillRect(0, 0, 24, 16)
+    return canvas.toDataURL('image/png').split(',')[1]!
+  })
+  await account()
+  await expect(
+    page.getByRole('button', { name: 'Ajouter une photo de profil' }),
+  ).toBeEnabled()
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'photo.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from(png, 'base64'),
+  })
+  await expect(page.getByText('Photo de profil enregistrée.')).toBeVisible()
+  await closeAccount()
+  const avatar = page.getByRole('button', { name: 'Mon compte' }).locator('img')
+  await expect(avatar).toHaveAttribute('src', /^data:image\/jpeg;base64,/)
+  await page.reload()
+  await expect(avatar).toHaveAttribute('src', /^data:image\/jpeg;base64,/)
+  await account()
+  await page.getByRole('button', { name: 'Retirer la photo' }).click()
+  await expect(page.getByText('Photo de profil retirée.')).toBeVisible()
+  await closeAccount()
+  await expect(avatar).toHaveCount(0)
+
   const apiResponse = page.waitForResponse(
     (response) =>
       response.url().endsWith('/api/v1/info') &&

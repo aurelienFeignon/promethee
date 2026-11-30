@@ -25,6 +25,7 @@ import { SurfacePanel } from '../../components/SurfacePanel'
 import { designTokens } from '@promethee/design-tokens'
 import { resolveLocale } from '@promethee/i18n'
 import App from '../../App'
+import { ProfilePhotoControls, profilePhotoKey } from './ProfilePhotoControls'
 import { Preferences } from '../../components/Preferences'
 
 const sessionKey = ['session'] as const
@@ -60,6 +61,13 @@ export function SessionGate() {
       }
     },
   })
+  const userId = session.data?.id
+  const photo = useQuery({
+    queryKey: profilePhotoKey(userId),
+    queryFn: ({ signal }) => client.getProfilePhoto(signal),
+    enabled: Boolean(userId),
+    retry: false,
+  })
   const submit = form.handleSubmit(async (values) => {
     setLoginError(null)
     try {
@@ -92,6 +100,19 @@ export function SessionGate() {
       <WorkshopLayout
         displayName={profile.displayName}
         role={profile.role}
+        photoSrc={
+          photo.data?.image
+            ? `data:image/jpeg;base64,${photo.data.image}`
+            : undefined
+        }
+        profileActions={
+          <ProfilePhotoControls
+            key={profile.id}
+            userId={profile.id}
+            hasPhoto={Boolean(photo.data?.image)}
+            loading={photo.isPending}
+          />
+        }
         accountActions={
           <Stack spacing={2}>
             {logout.isError && (
