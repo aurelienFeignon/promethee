@@ -99,6 +99,19 @@ it('publishes immutable bilingual content and requires a session to read it', as
       ).toBe('en, fr')
       expect((await get(catalog + '/missing' + lessonUrl)).statusCode).toBe(404)
       expect(list.headers['cache-control']).toBe('no-store')
+      const skillsUrl = '/api/v1/me/skills'
+      expect((await app.inject(skillsUrl)).statusCode).toBe(401)
+      const pendingSkills = await get(skillsUrl)
+      expect(pendingSkills.headers['content-language']).toBe('en')
+      expect(pendingSkills.json()).toMatchObject([
+        {
+          skill: 'freecad-first-sketch',
+          badge: 'first-sketch',
+          level: 'NOT_STARTED',
+          earnedAt: null,
+          evidence: { title: 'Create your first sketch', locale: 'en' },
+        },
+      ])
       const completionUrl = catalog + '/freecad' + lessonUrl + '/completion'
       expect((await get(completionUrl)).json()).toEqual({ completedAt: null })
       const complete = (origin: string) =>
@@ -135,6 +148,16 @@ it('publishes immutable bilingual content and requires a session to read it', as
         headers: { cookie: 'promethee_session=' + otherToken },
       })
       expect(otherStatus.json()).toEqual({ completedAt: null })
+      expect((await get(skillsUrl)).json()).toMatchObject([
+        { level: 'DISCOVERY', earnedAt: saved.json().completedAt },
+      ])
+      const otherSkills = await app.inject({
+        url: skillsUrl,
+        headers: { cookie: 'promethee_session=' + otherToken },
+      })
+      expect(otherSkills.json()).toMatchObject([
+        { level: 'NOT_STARTED', earnedAt: null, evidence: { locale: 'fr' } },
+      ])
       const historyUrl = '/api/v1/me/learning-history'
       expect((await app.inject(historyUrl)).statusCode).toBe(401)
       const history = await get(historyUrl)

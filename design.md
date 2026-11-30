@@ -89,3 +89,5 @@ Les composants communs vivent sous `apps/web/src/components`, la navigation sous
 ## Registre des projets
 
 La première tranche reprend la grille de cartes et l’entrée « Nos projets » des maquettes Stitch. La carte ouvre la fiche du projet. Le formulaire utilise les champs MUI standards. `PageControls` partage la navigation paginée entre l’historique et les projets. Les écrans réemploient `PageHeading`, `SurfacePanel` et `QueryState`.
+
+Le tableau Kanban utilise des colonnes MUI disposées horizontalement sur grand écran et empilées sur les petits écrans. Chaque tâche propose un sélecteur natif de statut et d’attribution, puis un bouton d’enregistrement. Le lecteur d’écran dispose de régions nommées par colonne et d’une annonce de succès. Après un déplacement, le focus revient au titre du tableau.

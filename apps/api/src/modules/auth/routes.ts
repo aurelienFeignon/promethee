@@ -53,7 +53,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   app.addHook('onRequest', async (request, reply) => {
     reply.header('Cache-Control', 'no-store')
     if (
-      request.method === 'POST' &&
+      !['GET', 'HEAD', 'OPTIONS'].includes(request.method) &&
       !origins.has(request.headers.origin ?? '')
     ) {
       return reply.status(403).send({ error: { code: 'FORBIDDEN' } })

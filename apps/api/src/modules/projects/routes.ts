@@ -3,6 +3,10 @@ import type { FastifyPluginAsync, FastifyRequest } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import {
   errorSchema,
+  boardSchema,
+  taskSchema,
+  taskInputSchema,
+  taskUpdateSchema,
   projectInputSchema,
   projectSchema,
   projectsSchema,
@@ -102,6 +106,102 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
       const project = await repository.create(profile.id, request.body)
       reply.header('Location', `/api/v1/projects/${project.id}`)
       return reply.status(201).send(serialize(project))
+    },
+  )
+  const boardParams = z.object({ id: z.uuid() })
+  const taskParams = boardParams.extend({ taskId: z.uuid() })
+  const tasksUrl = '/projects/:id/tasks'
+
+  app.get(
+    tasksUrl,
+    {
+      schema: {
+        params: boardParams,
+        response: {
+          200: boardSchema,
+          400: errorSchema,
+          401: errorSchema,
+          404: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { id } = request.params
+      if (!(await repository.get(id)))
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      const [tasks, assignees] = await Promise.all([
+        repository.listTasks(id),
+        repository.listAssignees(),
+      ])
+      return reply.status(200).send({ tasks, assignees })
+    },
+  )
+
+  app.post(
+    tasksUrl,
+    {
+      bodyLimit: 4096,
+      schema: {
+        params: boardParams,
+        body: taskInputSchema,
+        response: {
+          201: taskSchema,
+          400: errorSchema,
+          401: errorSchema,
+          403: errorSchema,
+          404: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { id } = request.params
+      if (!(await repository.get(id)))
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      if (
+        request.body.assigneeId &&
+        !(await repository.assigneeExists(request.body.assigneeId))
+      ) {
+        return reply.status(400).send({ error: { code: 'INVALID_REQUEST' } })
+      }
+      return reply
+        .status(201)
+        .send(await repository.createTask(id, request.body))
+    },
+  )
+
+  app.patch(
+    tasksUrl + '/:taskId',
+    {
+      bodyLimit: 4096,
+      schema: {
+        params: taskParams,
+        body: taskUpdateSchema,
+        response: {
+          200: taskSchema,
+          400: errorSchema,
+          401: errorSchema,
+          403: errorSchema,
+          404: errorSchema,
+          409: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      if (
+        request.body.assigneeId &&
+        !(await repository.assigneeExists(request.body.assigneeId))
+      ) {
+        return reply.status(400).send({ error: { code: 'INVALID_REQUEST' } })
+      }
+      const result = await repository.updateTask(
+        request.params.id,
+        request.params.taskId,
+        request.body,
+      )
+      if (result.task) return reply.status(200).send(result.task)
+      if (result.reason === 'NOT_FOUND')
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      return reply.status(409).send({ error: { code: 'CONFLICT' } })
     },
   )
 }

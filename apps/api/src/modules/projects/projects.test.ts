@@ -80,6 +80,72 @@ it('shares projects between authenticated profiles and validates creation', asyn
       const detail = await get(first.headers.location!, admin)
       expect(detail.json()).toEqual(first.json())
       expect(detail.headers['cache-control']).toBe('no-store')
+      const tasksUrl = first.headers.location + '/tasks'
+      const board = (await get(tasksUrl, admin)).json()
+      expect(board.tasks).toEqual([])
+      expect(board.assignees).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ displayName: 'Test Learner' }),
+          expect.objectContaining({ displayName: 'Test Admin' }),
+        ]),
+      )
+      expect(Object.keys(board.assignees[0]).sort()).toEqual([
+        'displayName',
+        'id',
+      ])
+      const learnerId = board.assignees.find(
+        (account: { displayName: string }) =>
+          account.displayName === 'Test Learner',
+      ).id
+      const add = (payload: { title: string; assigneeId: string | null }) =>
+        app.inject({
+          method: 'POST',
+          url: tasksUrl,
+          headers: { cookie: learner, origin },
+          payload,
+        })
+      expect(
+        (
+          await add({
+            title: 'Cut the frame',
+            assigneeId: 'e34ef71b-69df-449b-bdd3-b3e21d199d03',
+          })
+        ).statusCode,
+      ).toBe(400)
+      const task = await add({
+        title: 'Prepare the frame',
+        assigneeId: learnerId,
+      })
+      expect(task.statusCode).toBe(201)
+      expect(task.json()).toMatchObject({
+        title: 'Prepare the frame',
+        status: 'TODO',
+        version: 1,
+        assigneeId: learnerId,
+      })
+      const taskUrl = tasksUrl + '/' + task.json().id
+      const update = (status: string, requestOrigin = origin, cookie = admin) =>
+        app.inject({
+          method: 'PATCH',
+          url: taskUrl,
+          headers: { cookie, origin: requestOrigin },
+          payload: { version: 1, status, assigneeId: null },
+        })
+      expect(
+        (await update('DONE', 'https://elsewhere.example')).statusCode,
+      ).toBe(403)
+      const outcomes = await Promise.all([
+        update('IN_PROGRESS'),
+        update('DONE', origin, learner),
+      ])
+      expect(outcomes.map(({ statusCode }) => statusCode).sort()).toEqual([
+        200, 409,
+      ])
+      const winner = outcomes.find(({ statusCode }) => statusCode === 200)!
+      expect(winner.json()).toMatchObject({ version: 2, assigneeId: null })
+      expect((await get(tasksUrl, learner)).json().tasks).toEqual([
+        winner.json(),
+      ])
       const second = await create('Build a lamp', admin)
       expect(second.statusCode).toBe(201)
       const list = await get(endpoint, learner)

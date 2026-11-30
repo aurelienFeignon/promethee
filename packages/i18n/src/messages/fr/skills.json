@@ -1,0 +1,11 @@
+{
+  "title": "Compétences",
+  "loading": "Chargement des compétences…",
+  "empty": "Aucune compétence disponible pour le moment.",
+  "freecad-first-sketch": "Premiers pas dans Sketcher",
+  "NOT_STARTED": "À découvrir",
+  "DISCOVERY": "Découverte",
+  "first-sketch": "Badge Première esquisse",
+  "earned": "Obtenu le {date}",
+  "criterion": "Termine la première leçon FreeCAD pour obtenir ce badge."
+}

@@ -1,0 +1,313 @@
+import { useId, useRef, useState } from 'react'
+import { Alert, Box, Button, Stack, TextField, Typography } from '@mui/material'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useTranslation } from 'react-i18next'
+import { ApiError, createApiClient, taskStatuses } from '@promethee/api-client'
+import type { ProjectTask } from '@promethee/api-client'
+import { resolveLocale } from '@promethee/i18n'
+import { designTokens } from '@promethee/design-tokens'
+import { QueryState } from '../../components/QueryState'
+import { SurfacePanel } from '../../components/SurfacePanel'
+
+type Assignee = { id: string; displayName: string }
+type Draft = Pick<ProjectTask, 'status' | 'assigneeId' | 'version'>
+
+function AssigneeField({
+  assignees,
+  value,
+  onChange,
+  disabled,
+}: {
+  assignees: Assignee[]
+  value: string | null
+  onChange: (value: string | null) => void
+  disabled: boolean
+}) {
+  const { t } = useTranslation('projects')
+  const id = useId()
+  return (
+    <TextField
+      id={id}
+      select
+      label={t('assignee')}
+      value={value ?? ''}
+      disabled={disabled}
+      onChange={(event) => onChange(event.target.value || null)}
+      slotProps={{ select: { native: true } }}
+    >
+      <option value="">{t('unassigned')}</option>
+      {assignees.map((person) => (
+        <option key={person.id} value={person.id}>
+          {person.displayName}
+        </option>
+      ))}
+    </TextField>
+  )
+}
+
+function TaskCard({
+  task,
+  assignees,
+  update,
+  onConflict,
+}: {
+  task: ProjectTask
+  assignees: Assignee[]
+  update: (id: string, changes: Draft) => Promise<ProjectTask>
+  onConflict: () => Promise<void>
+}) {
+  const { t } = useTranslation(['projects', 'errors'])
+  const id = useId()
+  const [draft, setDraft] = useState<Draft | null>(null)
+  const current = draft ?? {
+    status: task.status,
+    assigneeId: task.assigneeId,
+    version: task.version,
+  }
+  const saving = useMutation({
+    mutationFn: (value: Draft) => update(task.id, value),
+    onSuccess: () => setDraft(null),
+    async onError(error) {
+      if (error instanceof ApiError && error.code === 'CONFLICT') {
+        setDraft(null)
+        await onConflict()
+      }
+    },
+  })
+  const conflict =
+    saving.error instanceof ApiError && saving.error.code === 'CONFLICT'
+  const modified =
+    current.status !== task.status || current.assigneeId !== task.assigneeId
+  return (
+    <SurfacePanel labelId={id}>
+      <Stack
+        spacing={3}
+        component="form"
+        onSubmit={(event) => {
+          event.preventDefault()
+          if (modified && !saving.isPending) saving.mutate(current)
+        }}
+      >
+        <Typography
+          id={id}
+          component="h4"
+          variant="h6"
+          sx={{ overflowWrap: 'anywhere' }}
+        >
+          {task.title}
+        </Typography>
+        <TextField
+          id={`${id}-status`}
+          select
+          label={t('taskStatus')}
+          value={current.status}
+          disabled={saving.isPending}
+          slotProps={{ select: { native: true } }}
+          onChange={(event) => {
+            const status = taskStatuses.find(
+              (value) => value === event.target.value,
+            )
+            if (status) setDraft({ ...current, status })
+          }}
+        >
+          {taskStatuses.map((status) => (
+            <option key={status} value={status}>
+              {t(status)}
+            </option>
+          ))}
+        </TextField>
+        <AssigneeField
+          value={current.assigneeId}
+          assignees={assignees}
+          disabled={saving.isPending}
+          onChange={(assigneeId) => setDraft({ ...current, assigneeId })}
+        />
+        {conflict && <Alert severity="warning">{t('errors:CONFLICT')}</Alert>}
+        <QueryState
+          loading={false}
+          loadingText=""
+          error={conflict ? null : saving.error}
+          fetching={saving.isPending}
+          retry={() => {
+            if (saving.variables) saving.mutate(saving.variables)
+          }}
+        />
+        <Button
+          type="submit"
+          disabled={saving.isPending || !modified}
+          sx={{ alignSelf: 'flex-start', minHeight: designTokens.touchSize }}
+        >
+          {t(saving.isPending ? 'savingTask' : 'saveTask')}
+        </Button>
+      </Stack>
+    </SurfacePanel>
+  )
+}
+
+export function ProjectBoard({
+  userId,
+  projectId,
+}: {
+  userId: string
+  projectId: string
+}) {
+  const { t, i18n } = useTranslation('projects')
+  const queryClient = useQueryClient()
+  const formTitleId = useId()
+  const heading = useRef<HTMLHeadingElement>(null)
+  const [notice, setNotice] = useState(false)
+  const [title, setTitle] = useState('')
+  const [assigneeId, setAssigneeId] = useState<string | null>(null)
+  const client = createApiClient({
+    getLanguage: () => resolveLocale(i18n.resolvedLanguage),
+  })
+  const key = ['project-board', userId, projectId]
+  const board = useQuery({
+    queryKey: key,
+    queryFn: ({ signal }) => client.getProjectBoard(projectId, signal),
+    retry: false,
+  })
+  const refresh = () => queryClient.invalidateQueries({ queryKey: key })
+  const create = useMutation({
+    mutationFn: () =>
+      client.createProjectTask(projectId, { title, assigneeId }),
+    async onSuccess() {
+      setTitle('')
+      setAssigneeId(null)
+      setNotice(true)
+      await refresh()
+    },
+  })
+  async function update(id: string, changes: Draft) {
+    const moved =
+      board.data?.tasks.find((task) => task.id === id)?.status !==
+      changes.status
+    const result = await client.updateProjectTask(projectId, id, changes)
+    setNotice(true)
+    if (moved) heading.current?.focus()
+    await refresh()
+    return result
+  }
+
+  return (
+    <Stack component="section" spacing={4} aria-labelledby={formTitleId}>
+      <Typography
+        id={formTitleId}
+        ref={heading}
+        tabIndex={-1}
+        component="h2"
+        variant="h5"
+      >
+        {t('tasks')}
+      </Typography>
+      <QueryState
+        loading={board.isPending}
+        loadingText={t('loadingTasks')}
+        error={board.error}
+        fetching={board.isFetching}
+        retry={() => void board.refetch()}
+      />
+      {notice && (
+        <Alert severity="success" role="status">
+          {t('taskSaved')}
+        </Alert>
+      )}
+      {board.data && (
+        <>
+          <Box
+            sx={{
+              display: 'grid',
+              gap: 3,
+              gridTemplateColumns: { lg: 'repeat(3, minmax(0, 1fr))' },
+            }}
+          >
+            {taskStatuses.map((status) => {
+              const tasks = board.data.tasks.filter(
+                (task) => task.status === status,
+              )
+              return (
+                <Stack
+                  component="section"
+                  aria-label={t(status)}
+                  key={status}
+                  spacing={3}
+                  sx={{ bgcolor: 'action.hover', borderRadius: 2, p: 3 }}
+                >
+                  <Typography component="h3" variant="subtitle1">
+                    {t(status)}
+                  </Typography>
+                  {tasks.length === 0 && (
+                    <Typography color="text.secondary">
+                      {t('emptyColumn')}
+                    </Typography>
+                  )}
+                  {tasks.map((task) => (
+                    <TaskCard
+                      key={task.id}
+                      task={task}
+                      assignees={board.data.assignees}
+                      update={update}
+                      onConflict={refresh}
+                    />
+                  ))}
+                </Stack>
+              )
+            })}
+          </Box>
+          <SurfacePanel>
+            <Stack
+              component="form"
+              spacing={3}
+              onSubmit={(event) => {
+                event.preventDefault()
+                if (title.trim() && !create.isPending) {
+                  setNotice(false)
+                  create.mutate()
+                }
+              }}
+            >
+              <Typography component="h3" variant="h6">
+                {t('newTask')}
+              </Typography>
+              <TextField
+                id={`${formTitleId}-title`}
+                label={t('taskTitle')}
+                value={title}
+                required
+                disabled={create.isPending}
+                onChange={(event) => setTitle(event.target.value)}
+                slotProps={{ htmlInput: { maxLength: 100 } }}
+              />
+              <AssigneeField
+                assignees={board.data.assignees}
+                value={assigneeId}
+                onChange={setAssigneeId}
+                disabled={create.isPending}
+              />
+              <QueryState
+                loading={false}
+                loadingText=""
+                error={create.error}
+                fetching={create.isPending}
+                retry={() => {
+                  if (title.trim()) create.mutate()
+                }}
+              />
+              <Button
+                type="submit"
+                variant="contained"
+                disabled={!title.trim() || create.isPending}
+                sx={{
+                  alignSelf: 'flex-start',
+                  minHeight: designTokens.touchSize,
+                }}
+              >
+                {t(create.isPending ? 'addingTask' : 'addTask')}
+              </Button>
+            </Stack>
+          </SurfacePanel>
+        </>
+      )}
+    </Stack>
+  )
+}

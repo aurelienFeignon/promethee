@@ -100,6 +100,15 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(page.getByText('Leçon terminée', { exact: true })).toBeVisible()
   await page.reload()
   await expect(page.getByText('Leçon terminée', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Compétences' }).click()
+  await expect(
+    page.getByRole('heading', { name: 'Premiers pas dans Sketcher' }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'Badge Première esquisse' }),
+  ).toBeVisible()
+  await expect(page.getByText('Découverte', { exact: true })).toBeVisible()
+  await expect(page.getByText(/Obtenu le/)).toBeVisible()
   await page.getByRole('link', { name: 'Historique' }).click()
   await expect(page.getByRole('heading', { name: 'Historique' })).toBeVisible()
   await expect(page.locator('time')).toHaveAttribute('datetime', /T/)
@@ -116,6 +125,24 @@ test('validates the real API, local preferences and network recovery', async ({
     page.getByRole('heading', { name: 'Construire notre robot' }),
   ).toBeVisible()
   await expect(page.getByText('Un premier projet partagé.')).toBeVisible()
+  await page.getByLabel('Nom de la tâche').fill('Préparer le châssis')
+  await page.getByLabel('Attribuée à').selectOption({ label: 'Test Learner' })
+  await page.getByRole('button', { name: 'Ajouter la tâche' }).click()
+  const todo = page.getByRole('region', { name: 'À faire' })
+  await expect(
+    todo.getByRole('heading', { name: 'Préparer le châssis' }),
+  ).toBeVisible()
+  await todo.getByLabel('Statut').press('End')
+  await expect(todo.getByLabel('Statut')).toHaveValue('DONE')
+  await todo.getByRole('button', { name: 'Enregistrer' }).click()
+  const done = page.getByRole('region', { name: 'Terminé' })
+  await expect(
+    done.getByRole('heading', { name: 'Préparer le châssis' }),
+  ).toBeVisible()
+  await page.reload()
+  await expect(
+    done.getByRole('heading', { name: 'Préparer le châssis' }),
+  ).toBeVisible()
   await page.getByRole('link', { name: 'Tous les projets' }).click()
   await expect(
     page.getByRole('link', { name: 'Construire notre robot' }),

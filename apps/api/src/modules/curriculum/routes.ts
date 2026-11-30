@@ -3,6 +3,7 @@ import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import {
   catalogSchema,
+  skillsSchema,
   exerciseSchema,
   exerciseAnswerSchema,
   exerciseResultSchema,
@@ -88,6 +89,39 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
     }
     profiles.set(request, profile)
   })
+
+  app.get(
+    '/me/skills',
+    { schema: { response: { 200: skillsSchema, 401: errorSchema } } },
+    async (request, reply) => {
+      const profile = profiles.get(request)
+      if (!profile)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const courseSlug = 'freecad'
+      const moduleSlug = 'discovery'
+      const lessonSlug = 'first-sketch'
+      const lesson = await repository.getPublishedLesson(
+        courseSlug,
+        moduleSlug,
+        lessonSlug,
+        new Date(),
+      )
+      if (!lesson) return reply.status(200).send([])
+      const completion = await repository.getCompletion(profile.id, lesson.id)
+      const language = resolveLocale(request.headers['accept-language'])
+      const { title, locale } = selectText(lesson.translations, language)
+      setContentLanguage(reply, [locale])
+      return reply.status(200).send([
+        {
+          skill: 'freecad-first-sketch',
+          level: completion ? 'DISCOVERY' : 'NOT_STARTED',
+          badge: 'first-sketch',
+          earnedAt: completion?.completedAt.toISOString() ?? null,
+          evidence: { courseSlug, moduleSlug, lessonSlug, title, locale },
+        },
+      ])
+    },
+  )
 
   app.get(
     '/me/learning-history',

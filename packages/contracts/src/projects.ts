@@ -20,3 +20,39 @@ export const projectsSchema = z.object({
 
 export type ProjectInput = z.input<typeof projectInputSchema>
 export type Project = z.infer<typeof projectSchema>
+
+export const taskStatuses = ['TODO', 'IN_PROGRESS', 'DONE'] as const
+const taskStatusSchema = z.enum(taskStatuses)
+const assigneeSchema = z.object({
+  id: z.uuid(),
+  displayName: z.string().min(1),
+})
+
+export const taskInputSchema = z
+  .object({
+    title: z.string().trim().min(1).max(100),
+    assigneeId: z.uuid().nullable(),
+  })
+  .strict()
+
+export const taskUpdateSchema = z
+  .object({
+    version: z.number().int().positive().max(2147483646),
+    status: taskStatusSchema,
+    assigneeId: z.uuid().nullable(),
+  })
+  .strict()
+
+export const taskSchema = taskInputSchema.extend({
+  id: z.uuid(),
+  status: taskStatusSchema,
+  version: z.number().int().positive(),
+})
+
+export const boardSchema = z.object({
+  tasks: z.array(taskSchema),
+  assignees: z.array(assigneeSchema),
+})
+export type TaskInput = z.input<typeof taskInputSchema>
+export type TaskUpdate = z.input<typeof taskUpdateSchema>
+export type ProjectTask = z.infer<typeof taskSchema>

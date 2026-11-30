@@ -1,6 +1,9 @@
 import {
   catalogSchema,
+  skillsSchema,
   projectSchema,
+  boardSchema,
+  taskSchema,
   projectsSchema,
   exerciseSchema,
   exerciseResultSchema,
@@ -21,12 +24,15 @@ import type {
   Login,
 } from '@promethee/contracts'
 
-import type { ProjectInput } from '@promethee/contracts'
+import type { ProjectInput, TaskInput, TaskUpdate } from '@promethee/contracts'
 export type {
   Profile,
   CourseSummary,
   ExerciseChoice,
+  ProjectTask,
 } from '@promethee/contracts'
+
+export { taskStatuses } from '@promethee/contracts'
 
 export class ApiError extends Error {
   readonly code: ApiErrorCode
@@ -62,9 +68,8 @@ export function createApiClient(options: ClientOptions) {
       payload,
     }: {
       signal?: AbortSignal
-      method?: 'GET' | 'POST'
-      payload?:
-        Login | ProjectInput | { step: number } | { selected: ExerciseChoice }
+      method?: 'GET' | 'POST' | 'PATCH'
+      payload?: unknown
     } = {},
   ): Promise<{ body: unknown; status: number }> {
     const headers = new Headers(options.getHeaders?.())
@@ -119,6 +124,8 @@ export function createApiClient(options: ClientOptions) {
   }
 
   return {
+    getSkills: (signal?: AbortSignal) =>
+      parse(request('/me/skills', { signal }), skillsSchema),
     getLearningHistory: (page: number, signal?: AbortSignal) =>
       parse(
         request(`/me/learning-history?page=${page}`, { signal }),
@@ -213,6 +220,27 @@ export function createApiClient(options: ClientOptions) {
       ),
     createProject: (payload: ProjectInput) =>
       parse(request('/projects', { method: 'POST', payload }), projectSchema),
+    getProjectBoard: (project: string, signal?: AbortSignal) =>
+      parse(
+        request(`/projects/${encodeURIComponent(project)}/tasks`, { signal }),
+        boardSchema,
+      ),
+    createProjectTask: (project: string, payload: TaskInput) =>
+      parse(
+        request(`/projects/${encodeURIComponent(project)}/tasks`, {
+          method: 'POST',
+          payload,
+        }),
+        taskSchema,
+      ),
+    updateProjectTask: (project: string, task: string, payload: TaskUpdate) =>
+      parse(
+        request(
+          `/projects/${encodeURIComponent(project)}/tasks/${encodeURIComponent(task)}`,
+          { method: 'PATCH', payload },
+        ),
+        taskSchema,
+      ),
     getInfo: (signal?: AbortSignal) =>
       parse(request('/info', { signal }), infoSchema),
     getProfile: (signal?: AbortSignal) =>

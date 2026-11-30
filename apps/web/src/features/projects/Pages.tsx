@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
+import { ProjectBoard } from './ProjectBoard'
 import { PageControls } from '../../components/PageControls'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
@@ -182,6 +183,11 @@ export function ProjectPage({ userId }: { userId: string }) {
               </Typography>
             </SurfacePanel>
           )}
+          <ProjectBoard
+            key={`${userId}/${projectId}`}
+            userId={userId}
+            projectId={projectId}
+          />
         </>
       )}
     </Stack>

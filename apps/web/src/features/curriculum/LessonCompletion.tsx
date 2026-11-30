@@ -42,6 +42,7 @@ export function LessonCompletion({
     async onSuccess(data) {
       await queryClient.cancelQueries({ queryKey })
       queryClient.setQueryData(queryKey, data)
+      void queryClient.invalidateQueries({ queryKey: ['skills', userId] })
       void queryClient.invalidateQueries({
         queryKey: ['learning-history', userId],
       })

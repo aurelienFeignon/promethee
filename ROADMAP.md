@@ -1,6 +1,6 @@
 # Feuille de route
 
-Le MVP couvre les phases 0 à 4. Les phases 0 à 3 sont implémentées pour le premier parcours. La phase 4 est en cours. Les phases 5 à 9 sont à réaliser.
+Le MVP couvre les phases 0 à 4. Les phases 0 à 3 sont implémentées pour le premier parcours. La première tranche des projets collaboratifs est validée. La phase 5 est en cours. Les phases 6 à 9 sont à réaliser.
 
 | Phase                           | État et objectif                                                                   | Critère d’acceptation                                                                            | Dépendances                                       |
 | ------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
@@ -45,8 +45,12 @@ Le lecteur propose aussi un repère enregistré par profil et par leçon. L’ap
 
 Les deux migrations sont appliquées à la base locale. Le typage, le lint, le format, les sept tests Vitest et le scénario Playwright passent. Le scénario navigateur vérifie la reprise à une étape et la persistance de la fin de leçon après rechargement. L’onglet Historique affiche les leçons terminées du compte connecté par ordre de fin décroissant, avec des dates localisées et un accès direct à chaque leçon. Aucun nouveau changement de schéma n’est nécessaire. Le premier exercice de FreeCAD est publié en français et en anglais dans la base locale. Sa correction s’effectue côté API et la dernière réponse reste privée à chaque compte. Le typage, le lint ciblé et le test d’intégration passent. Le scénario Playwright a validé la lecture de l’historique, la correction du QCM et la persistance de la dernière réponse après rechargement.
 
-## Phase 4 en cours
+## Phase 4
 
 Le registre des projets couvre la liste paginée, la création et la fiche de détail. Les deux rôles peuvent créer et consulter les projets de l’atelier. Les routes exigent une session et la création est soumise au contrôle d’origine existant. L’auteur est dérivé de la session. Le test API ciblé vérifie le partage entre les comptes, l’accès privé et la validation de la saisie.
 
-La migration est appliquée à la base locale. Playwright a validé la création puis la consultation d’un projet depuis l’interface. Les tâches, les attributions et le tableau Kanban constituent la prochaine tranche. Les transitions seront accessibles au clavier et devront gérer les modifications simultanées.
+La migration est appliquée à la base locale. Playwright a validé la création puis la consultation d’un projet depuis l’interface. La fiche de projet inclut un tableau Kanban avec les colonnes À faire, En cours et Terminé. Les deux profils peuvent créer des tâches, modifier leur attribution et changer leur statut via des sélecteurs natifs. La version d’une tâche protège contre les écrasements entre deux modifications simultanées. Les huit tests Vitest, le lint et le contrôle de format passent. Playwright confirme la création et l’attribution d’une tâche, son déplacement au clavier et la persistance du statut après rechargement.
+
+## Phase 5 en cours
+
+La page Compétences affiche les premiers pas dans Sketcher. Le niveau Découverte et le badge Première esquisse sont visibles sur le compte qui a marqué la leçon comme terminée. La preuve indique la leçon et sa date de fin. Ce premier badge réutilise la progression existante et ne nécessite pas de migration. La validation Playwright de la page Compétences est à exécuter.

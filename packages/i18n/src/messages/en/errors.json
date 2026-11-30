@@ -8,5 +8,6 @@
   "INVALID_CREDENTIALS": "Incorrect username or password.",
   "UNAUTHENTICATED": "Sign in again to continue.",
   "FORBIDDEN": "Access is denied.",
-  "TOO_MANY_ATTEMPTS": "Too many attempts. Wait a moment before trying again."
+  "TOO_MANY_ATTEMPTS": "Too many attempts. Wait a moment before trying again.",
+  "CONFLICT": "This task has changed. Check its state before trying again."
 }

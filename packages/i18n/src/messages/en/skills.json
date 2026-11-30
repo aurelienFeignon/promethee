@@ -1,0 +1,11 @@
+{
+  "title": "Skills",
+  "loading": "Loading skills…",
+  "empty": "There are no skills available yet.",
+  "freecad-first-sketch": "First steps in Sketcher",
+  "NOT_STARTED": "Ready to explore",
+  "DISCOVERY": "Discovery",
+  "first-sketch": "First Sketch badge",
+  "earned": "Earned on {date}",
+  "criterion": "Complete the first FreeCAD lesson to earn this badge."
+}

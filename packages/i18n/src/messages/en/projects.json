@@ -9,5 +9,21 @@
   "create": "Create project",
   "creating": "Creating project…",
   "back": "All projects",
-  "createdBy": "Created by {name}"
+  "createdBy": "Created by {name}",
+  "tasks": "Tasks",
+  "loadingTasks": "Loading tasks…",
+  "newTask": "New task",
+  "taskTitle": "Task name",
+  "addTask": "Add task",
+  "addingTask": "Adding task…",
+  "assignee": "Assigned to",
+  "unassigned": "Unassigned",
+  "taskStatus": "Status",
+  "TODO": "To do",
+  "IN_PROGRESS": "In progress",
+  "DONE": "Done",
+  "emptyColumn": "No tasks.",
+  "saveTask": "Save",
+  "savingTask": "Saving…",
+  "taskSaved": "Task saved."
 }

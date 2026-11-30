@@ -9,5 +9,21 @@
   "create": "Créer le projet",
   "creating": "Création en cours…",
   "back": "Tous les projets",
-  "createdBy": "Créé par {name}"
+  "createdBy": "Créé par {name}",
+  "tasks": "Tâches",
+  "loadingTasks": "Chargement des tâches…",
+  "newTask": "Nouvelle tâche",
+  "taskTitle": "Nom de la tâche",
+  "addTask": "Ajouter la tâche",
+  "addingTask": "Ajout en cours…",
+  "assignee": "Attribuée à",
+  "unassigned": "Sans attribution",
+  "taskStatus": "Statut",
+  "TODO": "À faire",
+  "IN_PROGRESS": "En cours",
+  "DONE": "Terminé",
+  "emptyColumn": "Aucune tâche.",
+  "saveTask": "Enregistrer",
+  "savingTask": "Enregistrement…",
+  "taskSaved": "Tâche enregistrée."
 }

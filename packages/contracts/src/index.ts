@@ -8,6 +8,7 @@ export const infoSchema = z.object({
 })
 export const errorCodeSchema = z.enum([
   'INVALID_REQUEST',
+  'CONFLICT',
   'INVALID_CREDENTIALS',
   'UNAUTHENTICATED',
   'FORBIDDEN',
@@ -56,3 +57,5 @@ export type Profile = z.infer<typeof profileSchema>
 export * from './curriculum.js'
 
 export * from './projects.js'
+
+export * from './skills.js'

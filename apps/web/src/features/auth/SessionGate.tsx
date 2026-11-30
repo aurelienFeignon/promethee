@@ -12,6 +12,7 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { ApiError, createApiClient } from '@promethee/api-client'
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { SkillsPage } from '../curriculum/SkillsPage'
 import { HistoryPage } from '../curriculum/HistoryPage'
 import { ProjectsPage, ProjectPage } from '../projects/Pages'
 import { WorkshopLayout } from '../../layouts/WorkshopLayout'
@@ -132,6 +133,7 @@ export function SessionGate() {
             path="projects/:projectId"
             element={<ProjectPage userId={profile.id} />}
           />
+          <Route path="skills" element={<SkillsPage userId={profile.id} />} />
           <Route path="paths" element={<CatalogPage />} />
           <Route path="paths/:courseSlug" element={<CoursePage />} />
           <Route
