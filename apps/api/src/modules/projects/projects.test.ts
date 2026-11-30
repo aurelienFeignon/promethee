@@ -30,7 +30,7 @@ it('shares projects between authenticated profiles and validates creation', asyn
     try {
       async function signIn(role: 'ADMIN' | 'LEARNER', displayName: string) {
         const account = await database.auth.createAccount({
-          username: role.toLowerCase(),
+          email: `${role.toLowerCase()}@example.com`,
           displayName,
           role,
           passwordHash: 'unused',

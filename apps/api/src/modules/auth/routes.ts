@@ -117,7 +117,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       attempts.set(ip, bucket)
       activeChecks++
       try {
-        const account = await repository.findAccount(request.body.username)
+        const account = await repository.findAccount(request.body.email)
         if (
           !(await verifyPassword(
             request.body.password,

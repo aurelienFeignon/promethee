@@ -32,7 +32,7 @@ it('validates uploads and shares STL downloads only within the authenticated wor
     try {
       async function signIn(role: 'ADMIN' | 'LEARNER', displayName: string) {
         const account = await database.auth.createAccount({
-          username: role.toLowerCase(),
+          email: `${role.toLowerCase()}@example.com`,
           displayName,
           role,
           passwordHash: 'unused',

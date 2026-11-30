@@ -1,8 +1,9 @@
-import { createHash } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { expect, it } from 'vitest'
 import { createDatabase } from '@promethee/database'
@@ -11,7 +12,8 @@ import { hashPassword } from './password'
 
 it('protects private profiles with an expiring and revocable session, origin checks and rate limits', async () => {
   const folder = await mkdtemp(join(tmpdir(), 'promethee-auth-'))
-  const url = pathToFileURL(join(folder, 'test.db')).href
+  const filename = join(folder, 'test.db')
+  const url = pathToFileURL(filename).href
   const origin = 'https://workshop.example'
   const password = 'test-only-password'
   try {
@@ -27,19 +29,50 @@ it('protects private profiles with an expiring and revocable session, origin che
     try {
       const passwordHash = await hashPassword(password)
       const admin = await db.auth.createAccount({
-        username: 'admin',
+        email: 'admin@example.com',
         displayName: 'Test Admin',
         role: 'ADMIN',
         passwordHash,
       })
-      const learner = await db.auth.createAccount({
+      const learner = {
+        id: randomUUID(),
         username: 'learner',
         displayName: 'Test Learner',
         role: 'LEARNER',
-        passwordHash,
-      })
+      }
+      const sqlite = new DatabaseSync(filename)
+      try {
+        sqlite
+          .prepare(
+            'INSERT INTO "User" (id, username, displayName, role, passwordHash) VALUES (?, ?, ?, ?, ?)',
+          )
+          .run(
+            learner.id,
+            learner.username,
+            learner.displayName,
+            learner.role,
+            passwordHash,
+          )
+      } finally {
+        sqlite.close()
+      }
+      const attachEmail = (username: string, email: string) =>
+        execFileSync('pnpm', ['user:set-email', username, email], {
+          cwd: fileURLToPath(new URL('../../../../../', import.meta.url)),
+          env: { ...process.env, DATABASE_URL: url },
+          stdio: 'pipe',
+        })
+      expect(() => attachEmail('learner', 'ADMIN@example.com')).toThrow()
+      attachEmail('learner', ' Learner@Example.com ')
+      expect(await db.auth.findAccount('learner@example.com')).toMatchObject(
+        learner,
+      )
+      const directory = [admin, learner].sort((left, right) =>
+        left.username < right.username ? -1 : 1,
+      )
+
       const login = (
-        username: string,
+        email: string,
         suppliedPassword: string,
         source = origin,
       ) =>
@@ -47,19 +80,25 @@ it('protects private profiles with an expiring and revocable session, origin che
           method: 'POST',
           url: '/api/v1/auth/login',
           headers: { origin: source },
-          payload: { username, password: suppliedPassword },
+          payload: { email, password: suppliedPassword },
         })
       expect(
-        (await login('learner', password, 'https://elsewhere.example'))
-          .statusCode,
+        (
+          await login(
+            'learner@example.com',
+            password,
+            'https://elsewhere.example',
+          )
+        ).statusCode,
       ).toBe(403)
       expect((await app.inject('/api/v1/me')).statusCode).toBe(401)
-      const missing = await login('missing', password)
+      expect((await login('learner', password)).statusCode).toBe(400)
+      const missing = await login('missing@example.com', password)
       expect(missing.statusCode).toBe(401)
-      expect((await login('learner', 'incorrect')).json()).toEqual(
+      expect((await login('learner@example.com', 'incorrect')).json()).toEqual(
         missing.json(),
       )
-      const signedIn = await login('Learner', password)
+      const signedIn = await login(' Learner@Example.COM ', password)
       expect(signedIn.statusCode).toBe(200)
       expect(signedIn.json()).toEqual(learner)
       const setCookie = String(signedIn.headers['set-cookie'])
@@ -71,12 +110,12 @@ it('protects private profiles with an expiring and revocable session, origin che
         app.inject({ url: '/api/v1/' + path, headers: { cookie } })
       expect((await get('me', learnerCookie)).json()).toEqual(learner)
       expect((await get('users', learnerCookie)).statusCode).toBe(403)
-      const signedInAdmin = await login('admin', password)
+      const signedInAdmin = await login('admin@example.com', password)
       const adminCookie = String(signedInAdmin.headers['set-cookie']).split(
         ';',
       )[0]!
       expect((await get('me', adminCookie)).json()).toEqual(admin)
-      expect((await get('users', adminCookie)).json()).toEqual([admin, learner])
+      expect((await get('users', adminCookie)).json()).toEqual(directory)
       const photoUrl = '/api/v1/me/photo'
       const updatePhoto = (payload: object, source = origin) =>
         app.inject({
@@ -115,7 +154,7 @@ it('protects private profiles with an expiring and revocable session, origin che
       expect((await get('me/photo', adminCookie)).json()).toEqual({
         image: null,
       })
-      expect((await get('users', adminCookie)).json()).toEqual([admin, learner])
+      expect((await get('users', adminCookie)).json()).toEqual(directory)
       expect((await updatePhoto({ image: null })).json()).toEqual({
         image: null,
       })
@@ -145,8 +184,10 @@ it('protects private profiles with an expiring and revocable session, origin che
         (await get('me', 'promethee_session=' + expiredToken)).statusCode,
       ).toBe(401)
       for (let index = 0; index < 8; index++)
-        expect((await login('learner', 'incorrect')).statusCode).toBe(401)
-      const blocked = await login('learner', password)
+        expect(
+          (await login('learner@example.com', 'incorrect')).statusCode,
+        ).toBe(401)
+      const blocked = await login('learner@example.com', password)
       expect(blocked.statusCode).toBe(429)
       expect(Number(blocked.headers['retry-after'])).toBeGreaterThan(0)
     } finally {

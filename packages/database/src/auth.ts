@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto'
 import type { PrismaClient } from '../generated/prisma/client.js'
 
 const profile = {
@@ -9,17 +10,28 @@ const profile = {
 
 export function createAuthRepository(client: PrismaClient) {
   return {
-    findAccount: (username: string) =>
+    findAccount: (email: string) =>
       client.user.findUnique({
-        where: { username },
+        where: { email },
         select: { ...profile, passwordHash: true },
       }),
     createAccount: (data: {
-      username: string
+      email: string
       displayName: string
       passwordHash: string
       role: 'ADMIN' | 'LEARNER'
-    }) => client.user.create({ data, select: profile }),
+    }) =>
+      client.user.create({
+        data: { ...data, username: `u-${randomBytes(15).toString('hex')}` },
+        select: profile,
+      }),
+    async setAccountEmail(username: string, email: string) {
+      const result = await client.user.updateMany({
+        where: { username },
+        data: { email },
+      })
+      return result.count === 1
+    },
     listProfiles: () =>
       client.user.findMany({ select: profile, orderBy: { username: 'asc' } }),
     async getProfilePhoto(userId: string) {

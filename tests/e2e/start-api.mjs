@@ -16,14 +16,14 @@ if (result.status !== 0) process.exit(result.status ?? 1)
 
 const seed = spawnSync(
   'pnpm',
-  ['user:create', 'LEARNER', 'tester', 'Test Learner'],
+  ['user:create', 'LEARNER', 'tester@example.com', 'Test Learner'],
   { env, input: 'test-only-password', stdio: ['pipe', 'inherit', 'inherit'] },
 )
 if (seed.status !== 0) process.exit(seed.status ?? 1)
 
 const seedAdmin = spawnSync(
   'pnpm',
-  ['user:create', 'ADMIN', 'reviewer', 'Test Admin'],
+  ['user:create', 'ADMIN', 'reviewer@example.com', 'Test Admin'],
   {
     env,
     input: 'admin-test-password',

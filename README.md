@@ -27,16 +27,24 @@ Après `pnpm db:generate` et `pnpm db:migrate`, créer les deux comptes depuis B
 ```bash
 read -rsp 'Mot de passe admin : ' promethee_password
 printf '\n'
-printf '%s' "$promethee_password" | pnpm user:create ADMIN papa "Papa"
+printf '%s' "$promethee_password" | pnpm user:create ADMIN papa@example.com "Papa"
 unset promethee_password
 
 read -rsp 'Mot de passe de Louve : ' promethee_password
 printf '\n'
-printf '%s' "$promethee_password" | pnpm user:create LEARNER louve "Louve"
+printf '%s' "$promethee_password" | pnpm user:create LEARNER louve@example.com "Louve"
 unset promethee_password
 ```
 
-Pour une base Compose, remplacer `pnpm user:create` dans les deux pipelines par `docker compose run --rm --no-deps -T promethee-api pnpm user:create` après avoir migré le volume. Après démarrage, se connecter sur l’interface web. L’écran public affiche le formulaire et les préférences de thème et de langue.
+Pour une base Compose, remplacer `pnpm user:create` dans les deux pipelines par `docker compose run --rm --no-deps -T promethee-api pnpm user:create` après avoir migré le volume. Après démarrage, se connecter sur l’interface web avec l’adresse e-mail et le mot de passe. L’écran public affiche le formulaire et les préférences de thème et de langue.
+
+Pour rattacher une adresse à un compte créé avant la migration, utiliser son ancien identifiant après `pnpm db:migrate`.
+
+```bash
+pnpm user:set-email louve louve@example.com
+```
+
+Le compte conserve son mot de passe, sa photo et sa progression. L’adresse est unique et la connexion ignore les majuscules. Sur le VPS, préfixer cette commande par la commande Compose du [guide de déploiement](deploy/README.md).
 
 Les sessions durent 12 heures. La déconnexion révoque la session courante côté SQLite. L’API fournit son propre profil à chaque utilisateur via `GET /api/v1/me`. Le répertoire `GET /api/v1/users` exige le rôle ADMIN. Le rôle ADMIN conserve l’accès destiné aux apprenants.
 

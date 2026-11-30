@@ -20,7 +20,7 @@ test('validates the real API, local preferences and network recovery', async ({
     page.getByRole('heading', { name: 'Connexion à l’atelier' }),
   ).toBeVisible()
   await expect(page.getByText('État de l’API')).toHaveCount(0)
-  await page.getByLabel('Identifiant').fill('tester')
+  await page.getByLabel('Adresse e-mail').fill('tester@example.com')
   await page.getByLabel('Mot de passe').fill('test-only-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await expect(page.getByText('Bonjour Test Learner !')).toBeVisible()
@@ -271,7 +271,7 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('heading', { name: 'Connexion à l’atelier' }),
   ).toBeVisible()
-  await page.getByLabel('Identifiant').fill('reviewer')
+  await page.getByLabel('Adresse e-mail').fill('reviewer@example.com')
   await page.getByLabel('Mot de passe').fill('admin-test-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await page.getByRole('link', { name: 'Compétences' }).click()
@@ -285,7 +285,7 @@ test('validates the real API, local preferences and network recovery', async ({
   await page.getByRole('button', { name: 'Valider l’autonomie' }).click()
   await expect(page.getByText(/Validée le/)).toBeVisible()
   await signOut()
-  await page.getByLabel('Identifiant').fill('tester')
+  await page.getByLabel('Adresse e-mail').fill('tester@example.com')
   await page.getByLabel('Mot de passe').fill('test-only-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await expect(page.getByText('Autonomie', { exact: true })).toBeVisible()
@@ -293,7 +293,7 @@ test('validates the real API, local preferences and network recovery', async ({
     page.getByRole('heading', { name: 'Défi de maîtrise' }),
   ).toBeVisible()
   await signOut()
-  await page.getByLabel('Identifiant').fill('reviewer')
+  await page.getByLabel('Adresse e-mail').fill('reviewer@example.com')
   await page.getByLabel('Mot de passe').fill('admin-test-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await expect(
@@ -305,7 +305,7 @@ test('validates the real API, local preferences and network recovery', async ({
   await page.getByRole('button', { name: 'Valider la maîtrise' }).click()
   await expect(page.getByText(/Maîtrise validée le/)).toBeVisible()
   await signOut()
-  await page.getByLabel('Identifiant').fill('tester')
+  await page.getByLabel('Adresse e-mail').fill('tester@example.com')
   await page.getByLabel('Mot de passe').fill('test-only-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await expect(page.getByText('Maîtrise', { exact: true })).toBeVisible()

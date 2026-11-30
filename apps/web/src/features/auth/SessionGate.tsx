@@ -42,8 +42,8 @@ export function SessionGate() {
   const client = createApiClient({
     getLanguage: () => resolveLocale(i18n.resolvedLanguage),
   })
-  const form = useForm<{ username: string; password: string }>()
-  const { ref: usernameRef, ...usernameInput } = form.register('username')
+  const form = useForm<{ email: string; password: string }>()
+  const { ref: emailRef, ...emailInput } = form.register('email')
   const { ref: passwordRef, ...passwordInput } = form.register('password')
   const session = useQuery({
     queryKey: sessionKey,
@@ -232,14 +232,15 @@ export function SessionGate() {
                 <Alert severity="error">{t(`errors:${loginError}`)}</Alert>
               )}
               <TextField
-                {...usernameInput}
-                inputRef={usernameRef}
-                id="username"
-                label={t('username')}
+                {...emailInput}
+                inputRef={emailRef}
+                id="email"
+                type="email"
+                label={t('email')}
                 autoComplete="username"
                 required
                 slotProps={{
-                  htmlInput: { maxLength: 32, autoCapitalize: 'none' },
+                  htmlInput: { maxLength: 254, autoCapitalize: 'none' },
                 }}
               />
               <TextField

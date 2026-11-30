@@ -5,7 +5,7 @@
   "INTERNAL_ERROR": "Something went wrong.",
   "NETWORK_ERROR": "Could not reach the API.",
   "INVALID_RESPONSE": "The API returned an unexpected response.",
-  "INVALID_CREDENTIALS": "Incorrect username or password.",
+  "INVALID_CREDENTIALS": "Incorrect email address or password.",
   "UNAUTHENTICATED": "Sign in again to continue.",
   "FORBIDDEN": "Access is denied.",
   "TOO_MANY_ATTEMPTS": "Too many attempts. Wait a moment before trying again.",

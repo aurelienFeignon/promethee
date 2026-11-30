@@ -62,7 +62,7 @@ it('publishes immutable bilingual content and requires a session to read it', as
       const catalog = '/api/v1/paths'
       expect((await app.inject(catalog)).statusCode).toBe(401)
       const tester = await db.auth.createAccount({
-        username: 'curriculum-test',
+        email: 'curriculum-test@example.com',
         displayName: 'Test',
         role: 'LEARNER',
         passwordHash: 'unused',
@@ -140,7 +140,7 @@ it('publishes immutable bilingual content and requires a session to read it', as
       expect(saved.json().completedAt).toEqual(expect.any(String))
       expect((await get(completionUrl)).json()).toEqual(saved.json())
       const other = await db.auth.createAccount({
-        username: 'other-curriculum-test',
+        email: 'other-curriculum-test@example.com',
         displayName: 'Other',
         role: 'ADMIN',
         passwordHash: 'unused',

@@ -5,7 +5,7 @@
   "INTERNAL_ERROR": "Une erreur est survenue.",
   "NETWORK_ERROR": "Impossible de joindre l’API.",
   "INVALID_RESPONSE": "La réponse de l’API est inattendue.",
-  "INVALID_CREDENTIALS": "Identifiant ou mot de passe incorrect.",
+  "INVALID_CREDENTIALS": "Adresse e-mail ou mot de passe incorrect.",
   "UNAUTHENTICATED": "Reconnecte-toi pour continuer.",
   "FORBIDDEN": "Cet accès est refusé.",
   "TOO_MANY_ATTEMPTS": "Trop de tentatives. Attends un moment avant de réessayer.",

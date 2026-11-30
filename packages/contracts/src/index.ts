@@ -40,9 +40,15 @@ export const usernameSchema = z
   .trim()
   .toLowerCase()
   .regex(/^[a-z0-9][a-z0-9_-]{2,31}$/)
+export const accountEmailSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .max(254)
+  .pipe(z.email())
 export const loginSchema = z
   .object({
-    username: usernameSchema,
+    email: accountEmailSchema,
     password: z.string().min(1).max(256),
   })
   .strict()
