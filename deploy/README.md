@@ -21,7 +21,7 @@ Prométhée utilise une pile Compose autonome sous `/srv/promethee`. Le web rejo
    }
    ```
 
-5. Créer l’environnement GitHub Actions `production`. Le workflow vérifie `https://promethee.aurelienfeignon.com/health/ready` à la fin du déploiement. Ajouter les secrets `VPS_HOST`, `VPS_USER`, `VPS_HOST_KEY` (ligne `known_hosts` vérifiée depuis le VPS) et `VPS_SSH_KEY` (clé privée dédiée à Prométhée). Sur le VPS, associer la clé publique à cette commande forcée dans `authorized_keys`.
+5. Créer l’environnement GitHub Actions `production`. Le workflow vérifie que le sous-domaine redirige vers Cloudflare Access pour un visiteur anonyme. Ajouter les secrets `VPS_HOST`, `VPS_USER`, `VPS_HOST_KEY` (ligne `known_hosts` vérifiée depuis le VPS) et `VPS_SSH_KEY` (clé privée dédiée à Prométhée). Sur le VPS, associer la clé publique à cette commande forcée dans `authorized_keys`.
 
    ```text
    restrict,command="/srv/promethee/deploy.sh" ssh-ed25519 AAAA… promethee-ci
@@ -29,7 +29,7 @@ Prométhée utilise une pile Compose autonome sous `/srv/promethee`. Le web rejo
 
 ## Publier une version
 
-Depuis GitHub Actions, lancer manuellement le workflow **CI** sur `main`. Cocher l’option de déploiement pour appliquer la version sur le VPS. Par défaut, le workflow publie seulement les images. Après validation, GitHub construit les deux images et les publie dans GHCR avec le SHA du commit. Le VPS tire les deux digests avant d’arrêter les conteneurs Prométhée. Le script vérifie une sauvegarde SQLite et applique les migrations avant de redémarrer la pile. Une dernière requête vérifie la disponibilité par le domaine public.
+Depuis GitHub Actions, lancer manuellement le workflow **CI** sur `main`. Cocher l’option de déploiement pour appliquer la version sur le VPS. Par défaut, le workflow publie seulement les images. Après validation, GitHub construit les deux images et les publie dans GHCR avec le SHA du commit. Le VPS tire les deux digests avant d’arrêter les conteneurs Prométhée. Le script vérifie une sauvegarde SQLite et applique les migrations avant de redémarrer la pile. Les sondes Compose vérifient l’application depuis le VPS. Une dernière requête publique vérifie le contrôle d’accès.
 
 Le premier déploiement prépare le schéma. La [procédure d’exploitation](../README.md) décrit la création des comptes et la publication du catalogue. Pour exécuter une commande d’administration dans l’image déjà déployée, se placer dans `/srv/promethee` et préfixer la commande par `docker compose --env-file .env --env-file .release run --rm --no-deps -T promethee-api`. Publier aussi le QCM de la première leçon si la base est neuve. Les révisions de contenus déjà publiés s’appliquent explicitement selon leur version de départ.
 

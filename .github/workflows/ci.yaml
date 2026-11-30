@@ -94,9 +94,19 @@ jobs:
             -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$ssh_dir/known_hosts" \
             -o GlobalKnownHostsFile=/dev/null -o ConnectTimeout=15 \
             "${VPS_USER}@${VPS_HOST}" "deploy $GITHUB_SHA $API_DIGEST $WEB_DIGEST"
-      - name: Vérifier la disponibilité depuis l’extérieur du VPS
+      - name: Vérifier la protection Cloudflare Access
         env:
           SITE_URL: https://promethee.aurelienfeignon.com
         run: |
-          curl --fail --silent --show-error --retry 5 --retry-all-errors \
-            --proto '=https' --max-time 10 "${SITE_URL:?SITE_URL requis}/health/ready"
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6; do
+            result="$(curl --silent --show-error --output /dev/null \
+              --write-out '%{http_code} %{redirect_url}' --proto '=https' \
+              --max-time 10 "$SITE_URL/health/ready")" || result=''
+            if [[ "$result" == '302 https://augure.cloudflareaccess.com/cdn-cgi/access/login/promethee.aurelienfeignon.com'* ]]; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Le sous-domaine ne renvoie pas vers le contrôle d’accès attendu." >&2
+          exit 1
