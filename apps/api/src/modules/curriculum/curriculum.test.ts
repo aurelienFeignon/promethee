@@ -371,6 +371,9 @@ it('publishes immutable bilingual content and requires a session to read it', as
       ).toEqual([
         ['discovery', ['first-sketch', 'check-constraints']],
         ['solids', ['first-pad', 'export-part']],
+        ['precision', ['circle-diameter', 'through-hole', 'locate-hole']],
+        ['parametric-design', ['edit-feature-tree', 'finish-edges']],
+        ['capstone', ['plan-plate', 'build-plate', 'validate-plate']],
       ])
       expect((await get(catalog + '/freecad' + lessonUrl)).json()).toEqual(
         lesson.json(),

@@ -1,5 +1,13 @@
 name: CI
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy_to_vps:
+        description: Déployer après la publication des images
+        type: boolean
+        default: false
 concurrency:
   group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: false
@@ -61,6 +69,7 @@ jobs:
           tags: ${{ steps.registry.outputs.repository }}-web:${{ github.sha }}
 
   deploy:
+    if: inputs.deploy_to_vps
     needs: publish
     runs-on: ubuntu-latest
     environment: production
