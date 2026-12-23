@@ -3,6 +3,7 @@ import {
   Avatar,
   Box,
   Button,
+  ButtonBase,
   Dialog,
   DialogActions,
   DialogContent,
@@ -16,6 +17,31 @@ import { Preferences } from '../components/Preferences'
 import { WorkshopBrand } from '../components/WorkshopBrand'
 import { WorkshopIcon } from '../components/WorkshopIcon'
 import { designTokens } from '@promethee/design-tokens'
+import { bodyFontFamily, monoFontFamily, surfaceEdgeSx } from '../theme'
+
+/**
+ * Floating bars of the Stitch screens: translucent and blurred, opaque when
+ * the person asks for less transparency or the browser cannot blur.
+ */
+const floatingBarSx = {
+  bgcolor:
+    'color-mix(in srgb, var(--mui-palette-background-paper) 86%, transparent)',
+  backdropFilter: 'blur(12px)',
+  '@supports not (backdrop-filter: blur(1px))': { bgcolor: 'background.paper' },
+  '@media (prefers-reduced-transparency: reduce)': {
+    bgcolor: 'background.paper',
+    backdropFilter: 'none',
+  },
+  '@media (forced-colors: active)': { borderColor: 'CanvasText' },
+} as const
+
+const ellipsisSx = {
+  display: 'block',
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+  lineHeight: 1.3,
+} as const
 
 // Five destinations: the bottom bar of small screens holds no more.
 const sections = [
@@ -76,9 +102,11 @@ export function WorkshopLayout({
           height: '100dvh',
           position: 'sticky',
           top: 0,
-          borderRight: 1,
-          borderColor: 'divider',
+          zIndex: 1,
+          ...surfaceEdgeSx,
+          borderWidth: '0 1px 0 0',
           bgcolor: 'background.paper',
+          boxShadow: '4px 0 24px -12px rgba(0, 0, 0, 0.45)',
           p: 5,
         }}
         spacing={6}
@@ -95,11 +123,13 @@ export function WorkshopLayout({
               sx={{
                 justifyContent: 'flex-start',
                 color: 'text.secondary',
-                minHeight: designTokens.touchSize,
                 px: 3,
+                '&:hover': { bgcolor: 'background.raised' },
+                // Stitch: the current section glows like a lit button.
                 '&.active': {
                   bgcolor: 'primary.main',
                   color: 'primary.contrastText',
+                  boxShadow: '0 0 15px -3px rgba(249, 115, 22, 0.4)',
                 },
               }}
             >
@@ -121,13 +151,18 @@ export function WorkshopLayout({
             position: 'sticky',
             top: 0,
             zIndex: (theme) => theme.zIndex.appBar,
-            bgcolor: 'background.paper',
-            borderBottom: 1,
-            borderColor: 'divider',
+            ...floatingBarSx,
+            border: '0 solid transparent',
+            borderBottomWidth: 1,
+            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.25)',
           }}
         >
           <Box
-            sx={{ display: { xs: 'block', lg: 'none' }, overflow: 'hidden' }}
+            sx={{
+              display: { xs: 'block', lg: 'none' },
+              overflow: 'hidden',
+              minWidth: 0,
+            }}
           >
             <WorkshopBrand showTagline={false} />
           </Box>
@@ -139,29 +174,62 @@ export function WorkshopLayout({
             {t('common:brand')} /{' '}
             {current ? t(current[1]) : t('common:workshop')}
           </Typography>
-          <Button
+          <ButtonBase
             aria-label={t('navigation:account')}
             onClick={() => setOpen(true)}
-            color="inherit"
             sx={{
+              ...surfaceEdgeSx,
+              gap: 2,
               minHeight: designTokens.touchSize,
               minWidth: 0,
-              px: 2,
-              '& .MuiAvatar-root': { width: 32, height: 32 },
+              // The brand gives way first: the role stays readable.
+              flexShrink: 0,
+              pl: 1,
+              pr: 4,
+              borderRadius: designTokens.radius.pill,
+              bgcolor: 'background.raised',
+              fontFamily: bodyFontFamily,
+              fontSize: '0.875rem',
+              color: 'text.primary',
+              textAlign: 'left',
+              boxShadow: '0 0 12px -2px rgba(249, 115, 22, 0.2)',
+              '&:hover': { bgcolor: 'action.hover' },
+              '&.Mui-focusVisible': {
+                outline: '2px solid currentColor',
+                outlineOffset: 3,
+              },
+              '& .MuiAvatar-root': {
+                width: 36,
+                height: 36,
+                bgcolor: 'primary.main',
+                color: 'primary.contrastText',
+                fontWeight: 700,
+              },
             }}
-            startIcon={avatar}
           >
-            <Box
-              sx={{
-                maxWidth: { xs: 100, sm: 220 },
-                textOverflow: 'ellipsis',
-                overflow: 'hidden',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {displayName}
-            </Box>
-          </Button>
+            {avatar}
+            <Stack sx={{ minWidth: 0, maxWidth: { xs: 120, sm: 220 } }}>
+              <Box component="span" sx={ellipsisSx}>
+                <Box component="span" sx={{ fontWeight: 600 }}>
+                  {displayName}
+                </Box>
+              </Box>
+              <Box
+                component="span"
+                sx={{
+                  ...ellipsisSx,
+                  color: 'secondary.main',
+                  fontFamily: monoFontFamily,
+                  fontSize: '0.6875rem',
+                  fontWeight: 600,
+                  letterSpacing: '0.02em',
+                  textTransform: 'uppercase',
+                }}
+              >
+                {t(`auth:${role}`)}
+              </Box>
+            </Stack>
+          </ButtonBase>
         </Stack>
         <Box
           sx={{
@@ -187,9 +255,10 @@ export function WorkshopLayout({
             left: 0,
             right: 0,
             zIndex: (theme) => theme.zIndex.appBar,
-            bgcolor: 'background.paper',
-            borderTop: 1,
-            borderColor: 'divider',
+            ...floatingBarSx,
+            border: '0 solid transparent',
+            borderTopWidth: 1,
+            boxShadow: '0 -4px 24px rgba(0, 0, 0, 0.3)',
             pb: 'env(safe-area-inset-bottom)',
           }}
         >
@@ -207,8 +276,11 @@ export function WorkshopLayout({
                 minHeight: 64,
                 borderRadius: 0,
                 lineHeight: 1.2,
+                // Inter: « Bibliothèque » in mono would not fit 78 px.
+                fontFamily: bodyFontFamily,
                 fontSize: '0.6875rem',
                 fontWeight: 500,
+                letterSpacing: 0,
                 whiteSpace: 'nowrap',
                 color: 'text.secondary',
                 // The bar sits above the content: a top line marks the
@@ -228,7 +300,7 @@ export function WorkshopLayout({
                 },
               }}
             >
-              <WorkshopIcon icon={icon} />
+              <WorkshopIcon icon={icon} fontSize="medium" />
               {t(label)}
             </Button>
           ))}

@@ -12,7 +12,7 @@ import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
-import { LessonSectionTitle } from './LessonSectionTitle'
+import { SectionTitle } from '../../components/SectionTitle'
 import { NativeSelectField } from '../../components/NativeSelectField'
 
 export interface LessonRef {
@@ -142,9 +142,9 @@ export function ReadingBookmark({
   return (
     <SurfacePanel labelId={id}>
       <Stack spacing={3}>
-        <LessonSectionTitle id={id} icon="bookmark" tone="primary">
+        <SectionTitle id={id} icon="bookmark" tone="primary">
           {t('bookmarkTitle')}
-        </LessonSectionTitle>
+        </SectionTitle>
         <QueryState
           loading={bookmark.isPending}
           loadingText={t('loadingCompletion')}

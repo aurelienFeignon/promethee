@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 import { Button, Stack, Typography } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import type { createApiClient } from '@promethee/api-client'
-import { designTokens } from '@promethee/design-tokens'
+import { WorkshopIcon } from '../../components/WorkshopIcon'
+import { raisedSx } from '../../theme'
 
 interface SummarizedArtifact {
   id: string
@@ -47,14 +48,14 @@ export function ArtifactSummary({
         <Button
           variant="outlined"
           onClick={onPreview}
-          sx={{ minHeight: designTokens.touchSize }}
+          startIcon={<WorkshopIcon icon="library" />}
         >
           {t('preview', { name: artifact.filename })}
         </Button>
         <Button
           href={client.artifactDownloadUrl(artifact.id)}
           download
-          sx={{ minHeight: designTokens.touchSize }}
+          startIcon={<WorkshopIcon icon="download" />}
         >
           {t('download', { name: artifact.filename })}
         </Button>
@@ -66,8 +67,7 @@ export function ArtifactSummary({
 
 /** Inset surface for a file listed inside a panel. */
 export const insetArtifactSx = {
+  ...raisedSx,
   listStyle: 'none',
-  bgcolor: 'action.hover',
-  borderRadius: `${designTokens.radius.base}px`,
   p: 3,
 } as const

@@ -4,11 +4,12 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
-import { designTokens } from '@promethee/design-tokens'
 import { PageControls } from '../../components/PageControls'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
+import { EmptyState } from '../../components/EmptyState'
+import { WorkshopIcon } from '../../components/WorkshopIcon'
 import { ArtifactPreviewDialog } from './ArtifactPreviewDialog'
 import { ArtifactSummary } from './ArtifactSummary'
 import type { PreviewedArtifact } from './ArtifactPreviewDialog'
@@ -43,7 +44,7 @@ export function LibraryPage({ userId }: { userId: string }) {
 
   return (
     <Stack component="main" spacing={4} sx={{ py: 2 }}>
-      <PageHeading title={t('title')} />
+      <PageHeading eyebrow={t('eyebrow')} title={t('title')} />
       <QueryState
         loading={files.isPending}
         loadingText={t('loading')}
@@ -52,7 +53,7 @@ export function LibraryPage({ userId }: { userId: string }) {
         retry={() => void files.refetch()}
       />
       {files.data?.entries.length === 0 && (
-        <Typography>{t('empty')}</Typography>
+        <EmptyState icon="library" title={t('empty')} />
       )}
       {files.data?.entries.map((artifact) => (
         <SurfacePanel key={artifact.id}>
@@ -126,7 +127,7 @@ export function LibraryPage({ userId }: { userId: string }) {
                 disabled={upload.isPending}
                 aria-describedby={`${id}-file-name ${id}-file-help`}
                 onClick={() => input.current?.click()}
-                sx={{ minHeight: designTokens.touchSize }}
+                startIcon={<WorkshopIcon icon="add" />}
               >
                 {t('chooseFile')}
               </Button>
@@ -159,7 +160,7 @@ export function LibraryPage({ userId }: { userId: string }) {
             type="submit"
             variant="contained"
             disabled={!file || upload.isPending}
-            sx={{ alignSelf: 'flex-start', minHeight: designTokens.touchSize }}
+            sx={{ alignSelf: 'flex-start' }}
           >
             {t(upload.isPending ? 'uploading' : 'upload')}
           </Button>

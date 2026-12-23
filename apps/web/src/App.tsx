@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Alert, Box, Button, Stack, Typography } from '@mui/material'
+import { Alert, Box, Button, Paper, Stack, Typography } from '@mui/material'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { createApiClient } from '@promethee/api-client'
@@ -9,10 +9,19 @@ import { useTranslation } from 'react-i18next'
 import { PageHeading } from './components/PageHeading'
 import { SurfacePanel } from './components/SurfacePanel'
 import { QueryState } from './components/QueryState'
+import { EmptyState } from './components/EmptyState'
+import { SectionTitle } from './components/SectionTitle'
 import { CourseCard } from './features/curriculum/CourseCard'
 import { featuredCourse } from './features/curriculum/coursePresentation'
 import { lessonPath } from './features/curriculum/lessonPath'
-import { designTokens } from '@promethee/design-tokens'
+import { raisedSx } from './theme'
+
+// A row of two tiles on small screens, a column beside the welcome text.
+const metricSx = {
+  p: 3,
+  flex: { xs: '1 1 8rem', md: '0 0 auto' },
+  minWidth: { md: 130 },
+} as const
 
 export default function App({ profile }: { profile?: Profile }) {
   const { t, i18n } = useTranslation([
@@ -48,15 +57,11 @@ export default function App({ profile }: { profile?: Profile }) {
   const latest = recent.data?.entries[0]
   return (
     <Stack component="main" spacing={5}>
-      <Box
+      <Paper
         component="section"
         sx={{
-          px: { xs: 5, md: 8 },
+          px: { xs: 4, md: 8 },
           py: { xs: 6, md: 9 },
-          borderRadius: `${designTokens.radius.card}px`,
-          bgcolor: 'background.paper',
-          border: 1,
-          borderColor: 'divider',
           backgroundImage:
             'radial-gradient(ellipse at 65% 60%, color-mix(in srgb, var(--mui-palette-info-main) 14%, transparent), transparent 62%), radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--mui-palette-primary-main) 17%, transparent), transparent 55%)',
         }}
@@ -82,13 +87,14 @@ export default function App({ profile }: { profile?: Profile }) {
                   : t('common:brand')
               }
               summary={t('common:tagline')}
+              hero
             />
             {profile && (
               <Button
                 component={Link}
                 to="/paths"
                 variant="contained"
-                sx={{ alignSelf: 'start', minHeight: designTokens.touchSize }}
+                sx={{ alignSelf: 'start' }}
               >
                 {t('dashboard:explore')}
               </Button>
@@ -102,14 +108,7 @@ export default function App({ profile }: { profile?: Profile }) {
               sx={{ flexWrap: 'wrap' }}
             >
               {catalog.data && (
-                <Box
-                  sx={{
-                    minWidth: 130,
-                    p: 3,
-                    bgcolor: 'action.hover',
-                    borderRadius: 2,
-                  }}
-                >
+                <Box sx={{ ...raisedSx, ...metricSx }}>
                   <Typography variant="h5" color="primary.main">
                     {t('dashboard:metric', { count: catalog.data.length })}
                   </Typography>
@@ -119,14 +118,7 @@ export default function App({ profile }: { profile?: Profile }) {
                 </Box>
               )}
               {recent.data && (
-                <Box
-                  sx={{
-                    minWidth: 130,
-                    p: 3,
-                    bgcolor: 'action.hover',
-                    borderRadius: 2,
-                  }}
-                >
+                <Box sx={{ ...raisedSx, ...metricSx }}>
                   <Typography variant="h5" color="info.main">
                     {t(
                       recent.data.hasMore
@@ -143,7 +135,7 @@ export default function App({ profile }: { profile?: Profile }) {
             </Stack>
           )}
         </Box>
-      </Box>
+      </Paper>
       {profile && (
         <Box
           sx={{
@@ -152,14 +144,14 @@ export default function App({ profile }: { profile?: Profile }) {
             gridTemplateColumns: { lg: 'minmax(0, 2fr) minmax(0, 1fr)' },
           }}
         >
-          <Stack spacing={3}>
-            <Typography
-              component="h2"
-              variant="h5"
-              sx={{ pl: 3, borderLeft: 4, borderColor: 'primary.main' }}
-            >
+          <Stack
+            component="section"
+            aria-labelledby="dashboard-learning"
+            spacing={3}
+          >
+            <SectionTitle id="dashboard-learning" icon="paths" tone="primary">
               {t('dashboard:learning')}
-            </Typography>
+            </SectionTitle>
             <QueryState
               loading={catalog.isPending}
               loadingText={t('curriculum:loading')}
@@ -177,19 +169,17 @@ export default function App({ profile }: { profile?: Profile }) {
               />
             )}
             {catalog.isSuccess && !featured && (
-              <SurfacePanel>
-                <Typography>{t('curriculum:empty')}</Typography>
-              </SurfacePanel>
+              <EmptyState icon="paths" title={t('curriculum:empty')} />
             )}
           </Stack>
-          <Stack spacing={3}>
-            <Typography
-              component="h2"
-              variant="h5"
-              sx={{ pl: 3, borderLeft: 4, borderColor: 'info.main' }}
-            >
+          <Stack
+            component="section"
+            aria-labelledby="dashboard-recent"
+            spacing={3}
+          >
+            <SectionTitle id="dashboard-recent" icon="history">
               {t('dashboard:recent')}
-            </Typography>
+            </SectionTitle>
             <SurfacePanel>
               <Stack spacing={3}>
                 <QueryState

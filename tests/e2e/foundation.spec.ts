@@ -391,6 +391,9 @@ test('validates the real API, local preferences and network recovery', async ({
   ).toBeVisible()
   await page.getByRole('link', { name: 'Projets', exact: true }).click()
   await expect(page.getByText('Aucun projet pour le moment.')).toBeVisible()
+  // The heading action leads to the form at the bottom of the page.
+  await page.getByRole('button', { name: 'Nouveau projet' }).click()
+  await expect(page.getByLabel('Nom du projet')).toBeFocused()
   await page.getByLabel('Nom du projet').fill('Construire notre robot')
   await page.getByLabel('Description').fill('Un premier projet partagé.')
   await page.getByRole('button', { name: 'Créer le projet' }).click()
@@ -603,6 +606,49 @@ test('validates the real API, local preferences and network recovery', async ({
       .getByRole('region', { name: 'Ma réalisation' })
       .getByText('Tu n’as encore déposé aucun fichier STL.'),
   ).toBeVisible()
+})
+
+test('tells surfaces apart without contours, unless contrast is forced', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/')
+  await page.getByLabel('Adresse e-mail').fill('tester@example.com')
+  await page.getByLabel('Mot de passe').fill('test-only-password')
+  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await page.getByRole('link', { name: 'Projets', exact: true }).click()
+  // Another test may already have created projects: the form is always there.
+  const panel = page.getByRole('region', { name: 'Nouveau projet' })
+  await expect(panel).toBeVisible()
+  const edge = () =>
+    panel.evaluate((panel) => {
+      const style = getComputedStyle(panel)
+      return { border: style.borderTopColor, shadow: style.boxShadow }
+    })
+  const transparent = 'rgba(0, 0, 0, 0)'
+  const tinted = await edge()
+  expect(tinted.border).toBe(transparent)
+  expect(tinted.shadow).not.toBe('none')
+  await page.emulateMedia({ contrast: 'more' })
+  expect((await edge()).border).toBe('rgb(224, 192, 177)')
+  await page.emulateMedia({ contrast: 'no-preference', forcedColors: 'active' })
+  expect((await edge()).border).not.toBe(transparent)
+  await page.emulateMedia({ forcedColors: 'none' })
+
+  // Translucent, blurred bottom bar, opaque on request.
+  const bar = page.getByRole('navigation', { name: 'Navigation de l’atelier' })
+  const backdrop = () =>
+    bar.evaluate((nav) => getComputedStyle(nav).backdropFilter)
+  expect(await backdrop()).toBe('blur(12px)')
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
+  })
+  expect(await backdrop()).toBe('none')
+  expect(
+    await bar.evaluate((nav) => getComputedStyle(nav).backgroundColor),
+  ).toBe('rgb(23, 31, 51)')
 })
 
 test('keeps the small screen margin on the sign-in page', async ({ page }) => {

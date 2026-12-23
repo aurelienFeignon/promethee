@@ -91,7 +91,7 @@ it('checks the session then signs a learner into the workshop', async () => {
     password: 'secret',
   })
   expect(screen.getByRole('button', { name: 'Mon compte' }).textContent).toBe(
-    'LLouve',
+    'LLouveProfil apprenant',
   )
 })
 

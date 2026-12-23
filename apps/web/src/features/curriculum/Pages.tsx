@@ -3,6 +3,7 @@ import {
   Button,
   List,
   ListItem,
+  Paper,
   ListItemButton,
   ListItemText,
   Stack,
@@ -23,6 +24,8 @@ import { CourseAudience } from './CourseAudience'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
+import { EmptyState } from '../../components/EmptyState'
+import { WorkshopIcon } from '../../components/WorkshopIcon'
 
 function useCurriculum() {
   const { t, i18n } = useTranslation('curriculum')
@@ -49,7 +52,7 @@ export function CatalogPage({
   const featured = featuredCourse(query.data)
   return (
     <Stack component="main" spacing={5} sx={{ py: 2 }}>
-      <PageHeading title={t('catalog')} />
+      <PageHeading eyebrow={t('catalogEyebrow')} title={t('catalog')} />
       <QueryState
         loading={query.isPending}
         loadingText={t('loading')}
@@ -58,9 +61,7 @@ export function CatalogPage({
         retry={() => void query.refetch()}
       />
       {query.data?.length === 0 && (
-        <SurfacePanel>
-          <Typography>{t('empty')}</Typography>
-        </SurfacePanel>
+        <EmptyState icon="paths" title={t('empty')} />
       )}
       {featured && (
         <CourseCard
@@ -102,7 +103,12 @@ export function CoursePage() {
   const art = courseArt.get(courseSlug)
   return (
     <Stack component="main" spacing={4} sx={{ py: 2 }}>
-      <Button component={Link} to="/paths" sx={{ alignSelf: 'flex-start' }}>
+      <Button
+        component={Link}
+        to="/paths"
+        startIcon={<WorkshopIcon icon="previous" />}
+        sx={{ alignSelf: 'flex-start' }}
+      >
         {t('backToCatalog')}
       </Button>
       <QueryState
@@ -114,17 +120,13 @@ export function CoursePage() {
       />
       {course && (
         <>
-          <Box
+          <Paper
             component="section"
             sx={{
               display: 'grid',
               gridTemplateColumns: {
                 md: art ? 'minmax(0, 3fr) minmax(200px, 2fr)' : '1fr',
               },
-              border: 1,
-              borderColor: 'divider',
-              bgcolor: 'background.paper',
-              borderRadius: `${designTokens.radius.card}px`,
               overflow: 'hidden',
             }}
           >
@@ -158,7 +160,7 @@ export function CoursePage() {
                 }}
               />
             )}
-          </Box>
+          </Paper>
           <FallbackNotice
             visible={
               course.locale !== language ||

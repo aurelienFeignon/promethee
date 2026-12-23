@@ -43,5 +43,6 @@
   "attachFile": "Attach the file",
   "attaching": "Attaching…",
   "emptyLibrary": "The library does not contain any files yet.",
-  "openLibrary": "Upload a file to the library"
+  "openLibrary": "Upload a file to the library",
+  "eyebrow": "Builds and creations"
 }

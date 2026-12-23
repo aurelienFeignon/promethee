@@ -383,8 +383,7 @@ describe('LessonPage', () => {
     expect(
       screen
         .getByRole('heading', { level: 1, name: 'Première esquisse' })
-        .closest('header')
-        ?.getAttribute('lang'),
+        .getAttribute('lang'),
     ).toBe('fr')
   })
 

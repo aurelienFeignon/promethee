@@ -28,5 +28,6 @@
   "zoomOut": "Zoom out",
   "reset": "Reset view",
   "chooseFile": "Choose a file",
-  "noFile": "No file chosen"
+  "noFile": "No file chosen",
+  "eyebrow": "Workshop files"
 }

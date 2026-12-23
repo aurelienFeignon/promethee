@@ -8,7 +8,7 @@ import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
-import { LessonSectionTitle, MetaLabel } from './LessonSectionTitle'
+import { SectionTitle, MetaLabel } from '../../components/SectionTitle'
 import { ExerciseQuestion } from './ExerciseQuestion'
 import { FallbackNotice } from './FallbackNotice'
 
@@ -68,7 +68,7 @@ export function LessonExercise(props: Props) {
   return (
     <SurfacePanel labelId={id}>
       <Stack spacing={3}>
-        <LessonSectionTitle
+        <SectionTitle
           id={id}
           icon="quiz"
           tone="info"
@@ -88,7 +88,7 @@ export function LessonExercise(props: Props) {
           }
         >
           {t('exercise')}
-        </LessonSectionTitle>
+        </SectionTitle>
         <QueryState
           loading={exercise.isPending}
           loadingText={t('loadingExercise')}

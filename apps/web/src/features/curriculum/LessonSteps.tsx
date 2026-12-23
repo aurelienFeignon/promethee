@@ -3,9 +3,9 @@ import { Box, Stack, Typography } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import { designTokens } from '@promethee/design-tokens'
 import { SurfacePanel } from '../../components/SurfacePanel'
-import { LessonSectionTitle, MetaLabel } from './LessonSectionTitle'
+import { SectionTitle, MetaLabel } from '../../components/SectionTitle'
 import type { Lesson } from './lessonNavigation'
-import { monoFontFamily } from '../../theme'
+import { monoFontFamily, raisedSx } from '../../theme'
 import { WorkshopIcon } from '../../components/WorkshopIcon'
 
 type Step = Lesson['steps'][number]
@@ -52,8 +52,6 @@ export function LessonStepContent({
             fontWeight: 700,
             bgcolor: tone ? `${tone}.main` : 'background.paper',
             color: tone ? `${tone}.contrastText` : 'text.primary',
-            border: 1,
-            borderColor: tone ? `${tone}.main` : 'divider',
           }}
         >
           {done && !highlighted ? <WorkshopIcon icon="check" /> : number}
@@ -100,7 +98,7 @@ export function LessonSteps({
   return (
     <SurfacePanel labelId="lesson-steps">
       <Stack spacing={4}>
-        <LessonSectionTitle
+        <SectionTitle
           id="lesson-steps"
           icon="steps"
           tone="secondary"
@@ -123,7 +121,7 @@ export function LessonSteps({
           }
         >
           {t('steps')}
-        </LessonSectionTitle>
+        </SectionTitle>
         <Box
           component="ol"
           // Keeps the list semantics that Safari drops without list markers.
@@ -149,11 +147,10 @@ export function LessonSteps({
                 sx={{
                   display: 'grid',
                   gap: 2,
+                  ...raisedSx,
                   p: { xs: 3, sm: 4 },
-                  border: 1,
-                  borderColor: bookmarked ? 'primary.main' : 'divider',
-                  borderRadius: `${designTokens.radius.base * 1.5}px`,
-                  bgcolor: 'action.hover',
+                  // The bookmark keeps a flame contour besides its label.
+                  ...(bookmarked && { borderColor: 'primary.main' }),
                   scrollMarginTop: designTokens.workshop.header + 16,
                 }}
               >

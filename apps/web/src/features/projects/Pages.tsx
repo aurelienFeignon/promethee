@@ -6,13 +6,14 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
-import { designTokens } from '@promethee/design-tokens'
 import { ProjectArtifacts } from './ProjectArtifacts'
 import { ProjectBoard } from './ProjectBoard'
 import { PageControls } from '../../components/PageControls'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
+import { EmptyState } from '../../components/EmptyState'
+import { WorkshopIcon } from '../../components/WorkshopIcon'
 
 function useProjects() {
   const { t, i18n } = useTranslation('projects')
@@ -24,7 +25,13 @@ function useProjects() {
   }
 }
 
-function NewProjectForm({ userId }: { userId: string }) {
+function NewProjectForm({
+  userId,
+  titleId,
+}: {
+  userId: string
+  titleId: string
+}) {
   const { t, client } = useProjects()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
@@ -55,6 +62,7 @@ function NewProjectForm({ userId }: { userId: string }) {
         <TextField
           {...title}
           inputRef={titleRef}
+          id={titleId}
           label={t('titleLabel')}
           required
           error={Boolean(form.formState.errors.title)}
@@ -80,7 +88,7 @@ function NewProjectForm({ userId }: { userId: string }) {
           type="submit"
           variant="contained"
           disabled={creation.isPending}
-          sx={{ alignSelf: 'flex-start', minHeight: designTokens.touchSize }}
+          sx={{ alignSelf: 'flex-start' }}
         >
           {t(creation.isPending ? 'creating' : 'create')}
         </Button>
@@ -92,6 +100,7 @@ function NewProjectForm({ userId }: { userId: string }) {
 export function ProjectsPage({ userId }: { userId: string }) {
   const { t, client } = useProjects()
   const [page, setPage] = useState(1)
+  const titleId = useId()
   const list = useQuery({
     queryKey: ['projects', userId, page],
     queryFn: ({ signal }) => client.listProjects(page, signal),
@@ -99,7 +108,20 @@ export function ProjectsPage({ userId }: { userId: string }) {
   })
   return (
     <Stack component="main" spacing={4} sx={{ py: 2 }}>
-      <PageHeading title={t('title')} />
+      <PageHeading
+        eyebrow={t('eyebrow')}
+        title={t('title')}
+        action={
+          // The form stays on the page: the action leads to its first field.
+          <Button
+            variant="contained"
+            startIcon={<WorkshopIcon icon="add" />}
+            onClick={() => document.getElementById(titleId)?.focus()}
+          >
+            {t('newProject')}
+          </Button>
+        }
+      />
       <QueryState
         loading={list.isPending}
         loadingText={t('loading')}
@@ -107,7 +129,9 @@ export function ProjectsPage({ userId }: { userId: string }) {
         fetching={list.isFetching}
         retry={() => void list.refetch()}
       />
-      {list.data?.entries.length === 0 && <Typography>{t('empty')}</Typography>}
+      {list.data?.entries.length === 0 && (
+        <EmptyState icon="projects" tone="primary" title={t('empty')} />
+      )}
       {Boolean(list.data?.entries.length) && (
         <Box
           sx={{
@@ -142,7 +166,7 @@ export function ProjectsPage({ userId }: { userId: string }) {
         hasMore={list.data?.hasMore ?? false}
         onPageChange={setPage}
       />
-      <NewProjectForm userId={userId} />
+      <NewProjectForm userId={userId} titleId={titleId} />
     </Stack>
   )
 }
@@ -161,7 +185,12 @@ export function ProjectPage({ userId }: { userId: string }) {
       spacing={4}
       sx={{ py: 2, overflowWrap: 'anywhere' }}
     >
-      <Button component={Link} to="/projects" sx={{ alignSelf: 'flex-start' }}>
+      <Button
+        component={Link}
+        to="/projects"
+        startIcon={<WorkshopIcon icon="previous" />}
+        sx={{ alignSelf: 'flex-start' }}
+      >
         {t('back')}
       </Button>
       <QueryState

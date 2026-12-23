@@ -9,6 +9,7 @@ import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { NativeSelectField } from '../../components/NativeSelectField'
+import { raisedSx } from '../../theme'
 
 const isConflict = (error: unknown) =>
   error instanceof ApiError && error.code === 'CONFLICT'
@@ -289,7 +290,7 @@ export function ProjectBoard({
                   aria-label={t(status)}
                   key={status}
                   spacing={3}
-                  sx={{ bgcolor: 'action.hover', borderRadius: 2, p: 3 }}
+                  sx={{ ...raisedSx, p: 3 }}
                 >
                   <Typography component="h3" variant="subtitle1">
                     {t(status)}

@@ -5,7 +5,6 @@ import {
   ListItemButton,
   ListItemText,
   Stack,
-  Typography,
 } from '@mui/material'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
@@ -16,6 +15,7 @@ import { designTokens } from '@promethee/design-tokens'
 import { PageControls } from '../../components/PageControls'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
+import { EmptyState } from '../../components/EmptyState'
 import { lessonPath } from './lessonPath'
 
 export function HistoryPanel({ userId }: { userId: string }) {
@@ -45,53 +45,52 @@ export function HistoryPanel({ userId }: { userId: string }) {
         fetching={history.isFetching}
         retry={() => void history.refetch()}
       />
-      {history.data && (
+      {history.data?.entries.length === 0 && (
+        <EmptyState icon="history" title={t('historyEmpty')} />
+      )}
+      {history.data && history.data.entries.length > 0 && (
         <SurfacePanel>
-          {history.data.entries.length ? (
-            <List disablePadding>
-              {history.data.entries.map((item, index) => {
-                const path = lessonPath(
-                  item.courseSlug,
-                  item.moduleSlug,
-                  item.lessonSlug,
-                )
-                return (
-                  <ListItem key={path} disablePadding>
-                    <ListItemButton
-                      component={Link}
-                      to={path}
-                      divider={index + 1 < history.data.entries.length}
-                      sx={{
-                        borderRadius: 1,
-                        minHeight: designTokens.touchSize,
-                      }}
-                    >
-                      <ListItemText
-                        primary={<span lang={item.locale}>{item.title}</span>}
-                        secondary={
-                          <>
-                            <time dateTime={item.completedAt}>
-                              {dates.format(new Date(item.completedAt))}
-                            </time>
-                            {item.realization && (
-                              <>
-                                {' · '}
-                                {t('historyRealization', {
-                                  name: item.realization,
-                                })}
-                              </>
-                            )}
-                          </>
-                        }
-                      />
-                    </ListItemButton>
-                  </ListItem>
-                )
-              })}
-            </List>
-          ) : (
-            <Typography>{t('historyEmpty')}</Typography>
-          )}
+          <List disablePadding>
+            {history.data.entries.map((item, index) => {
+              const path = lessonPath(
+                item.courseSlug,
+                item.moduleSlug,
+                item.lessonSlug,
+              )
+              return (
+                <ListItem key={path} disablePadding>
+                  <ListItemButton
+                    component={Link}
+                    to={path}
+                    divider={index + 1 < history.data.entries.length}
+                    sx={{
+                      borderRadius: 1,
+                      minHeight: designTokens.touchSize,
+                    }}
+                  >
+                    <ListItemText
+                      primary={<span lang={item.locale}>{item.title}</span>}
+                      secondary={
+                        <>
+                          <time dateTime={item.completedAt}>
+                            {dates.format(new Date(item.completedAt))}
+                          </time>
+                          {item.realization && (
+                            <>
+                              {' · '}
+                              {t('historyRealization', {
+                                name: item.realization,
+                              })}
+                            </>
+                          )}
+                        </>
+                      }
+                    />
+                  </ListItemButton>
+                </ListItem>
+              )
+            })}
+          </List>
         </SurfacePanel>
       )}
       <PageControls

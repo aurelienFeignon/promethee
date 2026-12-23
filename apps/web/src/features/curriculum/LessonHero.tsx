@@ -4,7 +4,7 @@ import { Link as RouterLink } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { designTokens } from '@promethee/design-tokens'
 import { PageHeading } from '../../components/PageHeading'
-import { MetaLabel } from './LessonSectionTitle'
+import { MetaLabel } from '../../components/SectionTitle'
 import type { Lesson, LessonPlace } from './lessonNavigation'
 import { monoFontFamily } from '../../theme'
 
@@ -26,13 +26,7 @@ export function LessonHero({
 }) {
   const { t } = useTranslation('curriculum')
   return (
-    <Paper
-      variant="outlined"
-      sx={{
-        p: { xs: 4, sm: 6, md: 8 },
-        borderRadius: `${designTokens.radius.card}px`,
-      }}
-    >
+    <Paper sx={{ p: { xs: 4, sm: 6, md: 8 } }}>
       <Stack spacing={4}>
         <Breadcrumbs
           aria-label={t('breadcrumb')}

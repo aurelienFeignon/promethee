@@ -28,5 +28,6 @@
   "zoomOut": "Éloigner",
   "reset": "Recentrer",
   "chooseFile": "Choisir un fichier",
-  "noFile": "Aucun fichier choisi"
+  "noFile": "Aucun fichier choisi",
+  "eyebrow": "Fichiers de l’atelier"
 }

@@ -1,21 +1,61 @@
+import type { ReactNode } from 'react'
+import Box from '@mui/material/Box'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 
+/**
+ * Title of a page, as in the Stitch screens: optional monospace eyebrow,
+ * level-1 title, summary, and an action aligned on the right that moves
+ * under the title on small screens.
+ */
 export function PageHeading({
   title,
   summary,
+  eyebrow,
+  action,
   language,
+  hero = false,
 }: {
   title: string
   summary?: string
+  eyebrow?: string
+  action?: ReactNode
   language?: string
+  /** Welcome banners use the larger Stitch headline. */
+  hero?: boolean
 }) {
   return (
-    <Stack component="header" spacing={2} lang={language}>
-      <Typography component="h1" variant="h1">
-        {title}
-      </Typography>
-      {summary && <Typography color="text.secondary">{summary}</Typography>}
+    <Stack
+      component="header"
+      direction={{ xs: 'column', sm: 'row' }}
+      spacing={3}
+      sx={{ alignItems: { sm: 'flex-end' }, justifyContent: 'space-between' }}
+    >
+      <Stack spacing={2} sx={{ minWidth: 0 }}>
+        {eyebrow && (
+          <Typography variant="overline" component="p" color="primary.main">
+            {eyebrow}
+          </Typography>
+        )}
+        <Typography
+          lang={language}
+          component="h1"
+          variant="h1"
+          sx={
+            hero
+              ? { fontSize: 'clamp(2rem, 6vw, 3rem)', lineHeight: 1.17 }
+              : undefined
+          }
+        >
+          {title}
+        </Typography>
+        {summary && (
+          <Typography lang={language} color="text.secondary">
+            {summary}
+          </Typography>
+        )}
+      </Stack>
+      {action && <Box sx={{ flexShrink: 0 }}>{action}</Box>}
     </Stack>
   )
 }

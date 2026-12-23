@@ -8,7 +8,7 @@ import {
 } from '@mui/material'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { designTokens } from '@promethee/design-tokens'
+import { WorkshopIcon } from '../../components/WorkshopIcon'
 import type { CourseSummary } from '@promethee/api-client'
 import { courseArt } from './coursePresentation'
 import { CourseAudience } from './CourseAudience'
@@ -33,16 +33,12 @@ export function CourseCard({
   return (
     <Card
       component="article"
-      variant="outlined"
       sx={{
-        borderRadius: `${designTokens.radius.card}px`,
         overflow: 'hidden',
         display: 'grid',
         gridTemplateColumns: {
           sm: featured && art ? 'minmax(210px, 4fr) minmax(0, 6fr)' : '1fr',
         },
-        borderLeft: featured ? 4 : 1,
-        borderLeftColor: featured ? 'primary.main' : 'divider',
       }}
     >
       {art && (
@@ -81,7 +77,8 @@ export function CourseCard({
             component={Link}
             to={`/paths/${course.slug}`}
             variant={featured ? 'contained' : 'outlined'}
-            sx={{ alignSelf: 'flex-start', minHeight: designTokens.touchSize }}
+            endIcon={<WorkshopIcon icon="next" />}
+            sx={{ alignSelf: 'flex-start' }}
           >
             {t('openCourse')}
           </Button>

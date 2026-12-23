@@ -2,7 +2,6 @@ import { useId } from 'react'
 import { Box, Stack, Tab, Tabs } from '@mui/material'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { designTokens } from '@promethee/design-tokens'
 import { PageHeading } from '../../components/PageHeading'
 import { HistoryPanel } from './HistoryPanel'
 import { SkillsPanel } from './SkillsPanel'
@@ -33,7 +32,10 @@ export function ProgressPage({
   const id = useId()
   return (
     <Stack component="main" spacing={4} sx={{ py: 2 }}>
-      <PageHeading title={t('navigation:progress')} />
+      <PageHeading
+        eyebrow={t('navigation:progressEyebrow')}
+        title={t('navigation:progress')}
+      />
       <Tabs
         value={view}
         aria-label={t('navigation:progressViews')}
@@ -48,7 +50,6 @@ export function ProgressPage({
             to={progressPaths[value]}
             id={`${id}-${value}`}
             aria-controls={`${id}-panel`}
-            sx={{ minHeight: designTokens.touchSize }}
           />
         ))}
       </Tabs>

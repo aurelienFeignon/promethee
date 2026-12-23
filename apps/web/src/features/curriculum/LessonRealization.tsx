@@ -7,7 +7,7 @@ import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
-import { LessonSectionTitle } from './LessonSectionTitle'
+import { SectionTitle } from '../../components/SectionTitle'
 import { ArtifactPicker } from '../library/ArtifactPicker'
 import { ArtifactPreviewDialog } from '../library/ArtifactPreviewDialog'
 import { ArtifactSummary, insetArtifactSx } from '../library/ArtifactSummary'
@@ -93,14 +93,9 @@ export function LessonRealization({
   return (
     <SurfacePanel labelId={titleId}>
       <Stack spacing={3} sx={{ overflowWrap: 'anywhere' }}>
-        <LessonSectionTitle
-          id={titleId}
-          ref={heading}
-          icon="library"
-          tone="success"
-        >
+        <SectionTitle id={titleId} ref={heading} icon="library" tone="success">
           {t('realizationTitle')}
-        </LessonSectionTitle>
+        </SectionTitle>
         <Typography color="text.secondary">{t('realizationHelp')}</Typography>
         <QueryState
           loading={current.isPending}

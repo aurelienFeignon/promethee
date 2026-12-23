@@ -1,21 +1,20 @@
 import type { ReactNode, Ref } from 'react'
 import { Box, Stack, Typography } from '@mui/material'
 import { designTokens } from '@promethee/design-tokens'
-import {
-  WorkshopIcon,
-  type WorkshopIconName,
-} from '../../components/WorkshopIcon'
-import { monoFontFamily, toneTint } from '../../theme'
+import { WorkshopIcon, type WorkshopIconName } from './WorkshopIcon'
+import { monoFontFamily, toneTint } from '../theme'
 
 export type SectionTone = 'primary' | 'secondary' | 'info' | 'success'
 
-/** Tinted square holding a section pictogram, as in the Stitch lesson. */
+/** Tinted square holding a section pictogram, as in the Stitch screens. */
 export function IconTile({
   icon,
   tone = 'info',
+  size = 36,
 }: {
   icon: WorkshopIconName
   tone?: SectionTone
+  size?: number
 }) {
   return (
     <Box
@@ -24,11 +23,12 @@ export function IconTile({
         display: 'grid',
         placeItems: 'center',
         flexShrink: 0,
-        width: 36,
-        height: 36,
+        width: size,
+        height: size,
         borderRadius: `${designTokens.radius.base}px`,
         color: `${tone}.main`,
         bgcolor: toneTint(tone, 15),
+        '& .MuiSvgIcon-root': { fontSize: Math.round(size * 0.56) },
       }}
     >
       <WorkshopIcon icon={icon} />
@@ -36,8 +36,8 @@ export function IconTile({
   )
 }
 
-/** Heading of a lesson panel: pictogram, level-2 title and optional aside. */
-export function LessonSectionTitle({
+/** Heading of a panel: pictogram, title and optional aside. */
+export function SectionTitle({
   id,
   icon,
   tone,
@@ -74,7 +74,7 @@ export function LessonSectionTitle({
   )
 }
 
-/** Small monospace label used for lesson metadata and section asides. */
+/** Small monospace label for metadata and section asides. */
 export function MetaLabel({
   icon,
   tone,

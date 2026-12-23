@@ -121,7 +121,7 @@ it('scrolls back to the top when the page changes', async () => {
 it('opens the account dialog with the profile and its actions', async () => {
   await renderLayout('/', { role: 'ADMIN' })
   const account = screen.getByRole('button', { name: 'Mon compte' })
-  expect(account.textContent).toBe('Éélise')
+  expect(account.textContent).toBe('ÉéliseAdministrateur')
 
   await userEvent.click(account)
   const dialog = screen.getByRole('dialog', { name: 'Mon compte' })
@@ -153,7 +153,7 @@ it('shows the profile photo instead of the initial', async () => {
   )
   expect(photo?.getAttribute('alt')).toBe('')
   expect(screen.getByRole('button', { name: 'Mon compte' }).textContent).toBe(
-    'élise',
+    'éliseProfil apprenant',
   )
 })
 

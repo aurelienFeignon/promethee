@@ -87,5 +87,6 @@
   "playerEndTitle": "Étincelle allumée !",
   "playerEndSummary": "Tu as parcouru {count, plural, one {la seule étape} other {les # étapes}} de « {lesson} ».",
   "playerNextLesson": "Continuer vers la leçon suivante",
-  "playerSaveFailed": "Ta position n’a pas pu être enregistrée."
+  "playerSaveFailed": "Ta position n’a pas pu être enregistrée.",
+  "catalogEyebrow": "Feuille de route"
 }

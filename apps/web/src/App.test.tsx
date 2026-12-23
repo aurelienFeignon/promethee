@@ -129,8 +129,7 @@ it('retries each dashboard section independently', async () => {
   await vi.waitFor(() =>
     expect(screen.getAllByText('La base est indisponible.')).toHaveLength(3),
   )
-  const section = (name: string) =>
-    screen.getByRole('heading', { level: 2, name }).parentElement!
+  const section = (name: string) => screen.getByRole('region', { name })
 
   await userEvent.click(
     within(section('Parcours d’apprentissage')).getByRole('button', {

@@ -232,13 +232,7 @@ function LessonPlayer({
       >
         {step ? (
           <Stack spacing={4}>
-            <Paper
-              variant="outlined"
-              sx={{
-                p: { xs: 4, sm: 6 },
-                borderRadius: `${designTokens.radius.card}px`,
-              }}
-            >
+            <Paper sx={{ p: { xs: 4, sm: 6 } }}>
               <LessonStepContent
                 step={step}
                 number={position}

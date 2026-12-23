@@ -7,7 +7,7 @@ import practicePlate from '../../assets/plate-40x25x5.stl?url'
 import { WorkshopIcon } from '../../components/WorkshopIcon'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
-import { monoFontFamily } from '../../theme'
+import { monoFontFamily, raisedSx } from '../../theme'
 import { useCourseQuery, useLessonQuery } from './curriculumQueries'
 import { FallbackNotice } from './FallbackNotice'
 import { SketchDiagram } from './SketchDiagram'
@@ -17,7 +17,7 @@ import { LessonCompletion, useCompletionStatus } from './LessonCompletion'
 import { LessonRealization } from './LessonRealization'
 import { LessonHero } from './LessonHero'
 import { LessonSteps } from './LessonSteps'
-import { IconTile, LessonSectionTitle } from './LessonSectionTitle'
+import { IconTile, SectionTitle } from '../../components/SectionTitle'
 import { locateLesson, type LessonLink } from './lessonNavigation'
 import { lessonPlayPath, type PlayerState } from './lessonPath'
 import { playerButtonSx } from './player/PlayerActions'
@@ -88,13 +88,13 @@ export function LessonPage({ userId }: { userId: string }) {
               {firstFreeCADLesson && (
                 <SurfacePanel labelId="first-freecad">
                   <Stack spacing={3}>
-                    <LessonSectionTitle
+                    <SectionTitle
                       id="first-freecad"
                       icon="flag"
                       tone="secondary"
                     >
                       {t('beginnerTitle')}
-                    </LessonSectionTitle>
+                    </SectionTitle>
                     <Typography color="text.secondary">
                       {t('beginnerIntro')}
                     </Typography>
@@ -205,9 +205,9 @@ function PracticePlate() {
   return (
     <SurfacePanel labelId="practice-plate">
       <Stack spacing={3}>
-        <LessonSectionTitle id="practice-plate" icon="download" tone="info">
+        <SectionTitle id="practice-plate" icon="download" tone="info">
           {t('practicePlate')}
-        </LessonSectionTitle>
+        </SectionTitle>
         <Typography color="text.secondary">{t('practicePlateHelp')}</Typography>
         <Stack
           direction="row"
@@ -216,9 +216,8 @@ function PracticePlate() {
             alignItems: 'center',
             flexWrap: 'wrap',
             rowGap: 2,
+            ...raisedSx,
             p: 3,
-            borderRadius: `${designTokens.radius.base * 1.5}px`,
-            bgcolor: 'action.hover',
           }}
         >
           <IconTile icon="library" tone="info" />

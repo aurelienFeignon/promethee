@@ -3,7 +3,7 @@ import { Box, Stack, Typography } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import { designTokens } from '@promethee/design-tokens'
 import { SurfacePanel } from '../../components/SurfacePanel'
-import { LessonSectionTitle, MetaLabel } from './LessonSectionTitle'
+import { SectionTitle, MetaLabel } from '../../components/SectionTitle'
 import { monoFontFamily } from '../../theme'
 
 const color = (name: string) => `var(--mui-palette-${name}-main)`
@@ -19,14 +19,14 @@ export function SketchDiagram() {
   return (
     <SurfacePanel labelId="sketch-diagram">
       <Stack spacing={4}>
-        <LessonSectionTitle
+        <SectionTitle
           id="sketch-diagram"
           icon="diagram"
           tone="info"
           aside={<MetaLabel>{t('diagramUnit')}</MetaLabel>}
         >
           {t('diagram')}
-        </LessonSectionTitle>
+        </SectionTitle>
         <Box component="figure" sx={{ m: 0 }}>
           <Box
             sx={{

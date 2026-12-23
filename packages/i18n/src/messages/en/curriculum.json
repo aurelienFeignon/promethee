@@ -87,5 +87,6 @@
   "playerEndTitle": "Spark lit!",
   "playerEndSummary": "You went through {count, plural, one {the only step} other {all # steps}} of “{lesson}”.",
   "playerNextLesson": "Go on to the next lesson",
-  "playerSaveFailed": "Your place could not be saved."
+  "playerSaveFailed": "Your place could not be saved.",
+  "catalogEyebrow": "Learning roadmap"
 }

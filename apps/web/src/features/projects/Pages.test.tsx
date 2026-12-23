@@ -60,6 +60,16 @@ it('shows the empty state when the workshop has no project', async () => {
   expect(screen.queryByRole('button', { name: 'Page suivante' })).toBeNull()
 })
 
+it('titles the page and leads its heading action to the creation form', async () => {
+  mockApi({ 'GET /projects': { body: { entries: [], hasMore: false } } })
+  await renderWithProviders(<ProjectsPage userId={learner.id} />)
+  const header = screen.getByRole('heading', { level: 1, name: 'Nos projets' })
+    .parentElement!.parentElement!
+  expect(header.textContent).toContain('Chantiers et créations')
+  await userEvent.click(screen.getByRole('button', { name: 'Nouveau projet' }))
+  expect(document.activeElement).toBe(screen.getByLabelText(/Nom du projet/))
+})
+
 it('reports a list error and retries on demand', async () => {
   let attempt = 0
   mockApi({

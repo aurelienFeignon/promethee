@@ -6,6 +6,7 @@ import { resolveLocale } from '@promethee/i18n'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { WorkshopIcon } from '../../components/WorkshopIcon'
+import { raisedSx } from '../../theme'
 
 export function RewardsPanel({ userId }: { userId: string }) {
   const { t, i18n } = useTranslation('skills')
@@ -79,10 +80,9 @@ export function RewardsPanel({ userId }: { userId: string }) {
                     component="li"
                     spacing={1}
                     sx={{
-                      p: 2,
-                      border: 1,
-                      borderColor: earnedAt ? 'primary.main' : 'divider',
-                      borderRadius: 2,
+                      ...raisedSx,
+                      p: 3,
+                      ...(earnedAt && { borderColor: 'primary.main' }),
                     }}
                   >
                     <Stack
