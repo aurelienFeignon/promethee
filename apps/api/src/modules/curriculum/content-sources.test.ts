@@ -28,3 +28,25 @@ describe('provided course sources', () => {
     expect(lessons.filter(({ translations }) => !translations.en)).toEqual([])
   })
 })
+
+describe('3d-printer-start safety frame', () => {
+  it('keeps a safety step and a checkable result in every short lesson', async () => {
+    const source = await readRepoJson(
+      'content/3d-printer-start/course.json',
+      courseSourceSchema,
+    )
+    const lessons = source.modules.flatMap(({ lessons }) => lessons)
+
+    expect(source.audience).toEqual({ minAge: 10 })
+    expect(lessons[0]?.slug).toBe('workshop-rules')
+    for (const { slug, minutes, translations } of lessons) {
+      const steps = translations.fr.steps
+      expect(minutes, slug).toBeLessThanOrEqual(20)
+      expect(
+        steps.some(({ title }) => title.startsWith('Sécurité')),
+        slug,
+      ).toBe(true)
+      expect(steps.at(-1)?.instruction, slug).toMatch(/^Résultat attendu\./)
+    }
+  })
+})
