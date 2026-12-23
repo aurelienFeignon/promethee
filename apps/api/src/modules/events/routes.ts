@@ -14,6 +14,8 @@ interface Options {
 }
 
 export const maxStreamsPerAccount = 5
+/** Consecutive failed session checks that end a stream. */
+export const maxFailedChecks = 3
 
 /**
  * Server-Sent Events stream of the notices published on the bus (ADR 0002).
@@ -59,20 +61,25 @@ export const eventsRoutes: FastifyPluginAsync<Options> = async (
       const unsubscribe = bus.subscribe((event) => {
         response.write(`data: ${JSON.stringify(event)}\n\n`)
       })
+      let failures = 0
       const heartbeat = setInterval(() => {
-        // A failed check (busy database…) skips this tick: only a missing
-        // session ends the stream.
+        // A failed check (busy database…) skips this tick. The stream ends
+        // when the session is gone or cannot be checked several times in a
+        // row, so a revoked session is never served for long.
         getProfile(request).then(
           (profile) => {
             if (closed) return
+            failures = 0
             if (profile) response.write(': ping\n\n')
             else response.end()
           },
-          (error: unknown) =>
+          (error: unknown) => {
             request.log.warn(
               { err: error },
               'Event stream session check failed',
-            ),
+            )
+            if (!closed && ++failures >= maxFailedChecks) response.end()
+          },
         )
       }, heartbeatMs)
 

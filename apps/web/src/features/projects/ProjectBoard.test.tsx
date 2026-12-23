@@ -572,3 +572,57 @@ it('drops the draft of a task that left the board', async () => {
     card('Percer').getByRole('button', { name: 'Enregistrer' }),
   ).toHaveProperty('disabled', true)
 })
+
+it('keeps a saved card busy until the board shows the new version', async () => {
+  const staleText =
+    'Cette tâche vient d’être modifiée par un autre compte. Vérifie son état avant d’enregistrer.'
+  const refreshed = deferred<{ body: unknown }>()
+  let loads = 0
+  mockApi({
+    [`GET ${tasksPath}`]: () =>
+      ++loads === 1
+        ? { body: { tasks: [task(11, { title: 'Scier' })], assignees } }
+        : refreshed.promise,
+    [`PATCH ${tasksPath}/${uuid(11)}`]: () => ({
+      body: task(11, { title: 'Scier', status: 'DONE', version: 2 }),
+    }),
+  })
+  await renderBoard()
+  await screen.findByRole('heading', { name: 'Scier' })
+
+  await userEvent.selectOptions(
+    card('Scier').getByRole('combobox', { name: 'Statut' }),
+    'DONE',
+  )
+  await userEvent.click(
+    card('Scier').getByRole('button', { name: 'Enregistrer' }),
+  )
+
+  // The saved version is newer than the board until the refresh lands: this
+  // is the caller's own change, not someone else's.
+  expect(
+    await card('Scier').findByRole('button', { name: 'Enregistrement…' }),
+  ).toHaveProperty('disabled', true)
+  expect(
+    card('Scier').getByRole('combobox', { name: 'Statut' }),
+  ).toHaveProperty('disabled', true)
+  expect(screen.queryByText(staleText)).toBeNull()
+
+  refreshed.resolve({
+    body: {
+      tasks: [task(11, { title: 'Scier', status: 'DONE', version: 2 })],
+      assignees,
+    },
+  })
+  const done = within(screen.getByRole('region', { name: 'Terminé' }))
+  await done.findByRole('heading', { name: 'Scier' })
+  await waitFor(() =>
+    expect(
+      card('Scier').getByRole('button', { name: 'Enregistrer' }),
+    ).toHaveProperty('disabled', true),
+  )
+  expect(
+    card('Scier').getByRole('combobox', { name: 'Statut' }),
+  ).toHaveProperty('disabled', false)
+  expect(screen.queryByText(staleText)).toBeNull()
+})

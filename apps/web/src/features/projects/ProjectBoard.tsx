@@ -54,6 +54,7 @@ function TaskCard({
   draft,
   setDraft,
   update,
+  saved,
   conflict,
   onConflict,
 }: {
@@ -62,6 +63,8 @@ function TaskCard({
   draft: Draft | undefined
   setDraft: (draft: Draft) => void
   update: (id: string, changes: Draft) => Promise<ProjectTask>
+  /** The board is still refreshing after this card's last save. */
+  saved: boolean
   conflict: boolean
   onConflict: (id: string) => Promise<void>
 }) {
@@ -78,11 +81,12 @@ function TaskCard({
       if (isConflict(error)) await onConflict(task.id)
     },
   })
+  // A save that moves the card remounts it: the board tells the new card.
+  const busy = saving.isPending || saved
   const modified =
     current.status !== task.status || current.assigneeId !== task.assigneeId
   // The draft is kept: the 409 answer still protects the newer version.
-  const stale =
-    draft !== undefined && draft.version !== task.version && !saving.isPending
+  const stale = draft !== undefined && draft.version !== task.version && !busy
   return (
     <SurfacePanel labelId={id}>
       <Stack
@@ -90,7 +94,7 @@ function TaskCard({
         component="form"
         onSubmit={(event) => {
           event.preventDefault()
-          if (modified && !saving.isPending) saving.mutate(current)
+          if (modified && !busy) saving.mutate(current)
         }}
       >
         <Typography
@@ -106,7 +110,7 @@ function TaskCard({
           select
           label={t('taskStatus')}
           value={current.status}
-          disabled={saving.isPending}
+          disabled={busy}
           slotProps={{ select: { native: true } }}
           onChange={(event) => {
             const status = taskStatuses.find(
@@ -124,7 +128,7 @@ function TaskCard({
         <AssigneeField
           value={current.assigneeId}
           assignees={assignees}
-          disabled={saving.isPending}
+          disabled={busy}
           onChange={(assigneeId) => setDraft({ ...current, assigneeId })}
         />
         {stale && <Alert severity="info">{t('staleDraft')}</Alert>}
@@ -133,17 +137,17 @@ function TaskCard({
           loading={false}
           loadingText=""
           error={isConflict(saving.error) ? null : saving.error}
-          fetching={saving.isPending}
+          fetching={busy}
           retry={() => {
             if (saving.variables) saving.mutate(saving.variables)
           }}
         />
         <Button
           type="submit"
-          disabled={saving.isPending || !modified}
+          disabled={busy || !modified}
           sx={{ alignSelf: 'flex-start', minHeight: designTokens.touchSize }}
         >
-          {t(saving.isPending ? 'savingTask' : 'saveTask')}
+          {t(busy ? 'savingTask' : 'saveTask')}
         </Button>
       </Stack>
     </SurfacePanel>
@@ -168,6 +172,7 @@ export function ProjectBoard({
   // Unsaved changes by task, kept here for the same reason: a change made by
   // another account may move the card while it is being edited.
   const [drafts, setDrafts] = useState<Partial<Record<string, Draft>>>({})
+  const [savedId, setSavedId] = useState<string | null>(null)
   const setDraft = (id: string, draft: Draft | null) =>
     setDrafts((current) => {
       const next = { ...current }
@@ -225,11 +230,23 @@ export function ProjectBoard({
     const moved = statusOf(id) !== changes.status
     const result = await client.updateProjectTask(projectId, id, changes)
     // The draft follows the saved version until the board shows it.
-    setDraft(id, { ...changes, version: result.version })
+    const saved = { ...changes, version: result.version }
+    setDraft(id, saved)
+    setSavedId(id)
     setNotice(true)
     if (moved) heading.current?.focus()
-    await refresh()
-    setDraft(id, null)
+    try {
+      await refresh()
+    } finally {
+      setSavedId((current) => (current === id ? null : current))
+      // A change made meanwhile is a new draft and stays.
+      setDrafts((current) => {
+        if (current[id] !== saved) return current
+        const next = { ...current }
+        delete next[id]
+        return next
+      })
+    }
     return result
   }
 
@@ -293,6 +310,7 @@ export function ProjectBoard({
                       draft={drafts[task.id]}
                       setDraft={(draft) => setDraft(task.id, draft)}
                       update={update}
+                      saved={savedId === task.id}
                       conflict={conflictId === task.id}
                       onConflict={onConflict}
                     />

@@ -1,21 +1,22 @@
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createHarness, origin } from '../../test/harness'
+import { maxFailedChecks } from './routes'
 
 type Harness = Awaited<ReturnType<typeof createHarness>>
 
 let harness: Harness
 let base: string
-let sessionChecksFail = false
-let failedChecks = 0
+// Number of upcoming session checks that fail like a busy database.
+let failingChecks = 0
 
 async function start() {
   const started = await createHarness((database, folder) => ({
     repository: {
       ...database.auth,
       findProfile: (...args: Parameters<typeof database.auth.findProfile>) => {
-        if (!sessionChecksFail) return database.auth.findProfile(...args)
-        failedChecks++
+        if (failingChecks === 0) return database.auth.findProfile(...args)
+        failingChecks--
         return Promise.reject(new Error('SQLITE_BUSY'))
       },
     },
@@ -287,13 +288,8 @@ describe('GET /api/v1/events', () => {
     const response = await openStream(learner.cookie)
     const stream = frames(response)
     expect(await stream.next()).toBe('retry: 5000')
-    const before = failedChecks
-    sessionChecksFail = true
-    try {
-      await expect.poll(() => failedChecks - before).toBeGreaterThan(1)
-    } finally {
-      sessionChecksFail = false
-    }
+    failingChecks = maxFailedChecks - 1
+    await expect.poll(() => failingChecks).toBe(0)
 
     // The stream still delivers notices, then ends once the session is gone.
     await send('POST', '/projects', learner.cookie, {
@@ -306,6 +302,17 @@ describe('GET /api/v1/events', () => {
     })
     await send('POST', '/auth/logout', learner.cookie)
     expect(await stream.ended()).toBe(true)
+  })
+
+  it('ends the stream after repeated failed session checks', async () => {
+    const learner = await harness.signIn('LEARNER')
+    const response = await openStream(learner.cookie)
+    const stream = frames(response)
+    expect(await stream.next()).toBe('retry: 5000')
+
+    failingChecks = maxFailedChecks
+    expect(await stream.ended()).toBe(true)
+    expect(failingChecks).toBe(0)
   })
 
   it('cuts the open streams when the server closes', async () => {
