@@ -355,4 +355,47 @@ test('validates the real API, local preferences and network recovery', async ({
   const download = page.waitForEvent('download')
   await page.getByRole('link', { name: 'Télécharger test.stl' }).click()
   expect((await download).suggestedFilename()).toBe('test.stl')
+  await page.getByRole('link', { name: 'Nos projets' }).click()
+  await page.getByRole('link', { name: 'Construire notre robot' }).click()
+  const projectFiles = page.getByRole('region', { name: 'Fichiers du projet' })
+  await expect(
+    projectFiles.getByText('Aucun fichier rattaché à ce projet.'),
+  ).toBeVisible()
+  await projectFiles
+    .getByLabel('Fichier de la bibliothèque')
+    .selectOption({ label: 'test.stl · déposé par Test Learner' })
+  await projectFiles
+    .getByRole('button', { name: 'Rattacher le fichier' })
+    .click()
+  await expect(
+    projectFiles.getByText('Fichier rattaché au projet.'),
+  ).toBeVisible()
+  await expect(
+    projectFiles.getByRole('heading', { name: 'test.stl' }),
+  ).toBeVisible()
+  await expect(
+    projectFiles.getByText('Rattaché par Test Learner'),
+  ).toBeVisible()
+  await page.reload()
+  const projectPreview = projectFiles.getByRole('button', {
+    name: 'Aperçu 3D de test.stl',
+  })
+  await projectPreview.click()
+  await expect(
+    page
+      .getByRole('dialog', { name: 'Aperçu 3D · test.stl' })
+      .getByText('Dimensions : 40 × 25 × 5 mm · 1 triangle'),
+  ).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(projectPreview).toBeFocused()
+  await projectFiles
+    .getByRole('button', { name: 'Retirer test.stl du projet' })
+    .click()
+  await expect(projectFiles.getByText(/Fichier retiré du projet/)).toBeVisible()
+  await expect(
+    projectFiles.getByRole('heading', { name: 'Fichiers du projet' }),
+  ).toBeFocused()
+  await expect(
+    projectFiles.getByText('Aucun fichier rattaché à ce projet.'),
+  ).toBeVisible()
 })

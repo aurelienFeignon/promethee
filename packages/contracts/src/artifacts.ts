@@ -1,6 +1,8 @@
 import { z } from 'zod'
 
 export const maxArtifactBytes = 5 * 1024 * 1024
+export const maxArtifactPageSize = 100
+export const maxProjectArtifacts = 50
 export const artifactFilenameSchema = z
   .string()
   .trim()
@@ -30,3 +32,12 @@ export const artifactsSchema = z.object({
   entries: z.array(artifactSchema),
   hasMore: z.boolean(),
 })
+
+export const projectArtifactSchema = artifactSchema.extend({
+  attachedAt: z.iso.datetime(),
+  attachedBy: z.string().min(1),
+})
+export const projectArtifactsSchema = z.object({
+  entries: z.array(projectArtifactSchema).max(maxProjectArtifacts),
+})
+export type ProjectArtifact = z.infer<typeof projectArtifactSchema>

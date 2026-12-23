@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
+import { ProjectArtifacts } from './ProjectArtifacts'
 import { ProjectBoard } from './ProjectBoard'
 import { PageControls } from '../../components/PageControls'
 import { PageHeading } from '../../components/PageHeading'
@@ -185,6 +186,11 @@ export function ProjectPage({ userId }: { userId: string }) {
           )}
           <ProjectBoard
             key={`${userId}/${projectId}`}
+            userId={userId}
+            projectId={projectId}
+          />
+          <ProjectArtifacts
+            key={`${userId}/${projectId}/files`}
             userId={userId}
             projectId={projectId}
           />

@@ -1,6 +1,6 @@
 import type { PrismaClient } from '../generated/prisma/client.js'
 
-const metadata = {
+export const artifactMetadata = {
   id: true,
   filename: true,
   size: true,
@@ -16,17 +16,17 @@ export function createArtifactsRepository(client: PrismaClient) {
         skip,
         take,
         orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
-        select: metadata,
+        select: artifactMetadata,
       }),
     get: (id: string) =>
-      client.artifact.findUnique({ where: { id }, select: metadata }),
+      client.artifact.findUnique({ where: { id }, select: artifactMetadata }),
     create: (data: {
       id: string
       filename: string
       size: number
       triangles: number
       uploadedById: string
-    }) => client.artifact.create({ data, select: metadata }),
+    }) => client.artifact.create({ data, select: artifactMetadata }),
   }
 }
 

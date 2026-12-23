@@ -25,5 +25,22 @@
   "emptyColumn": "Aucune tâche.",
   "saveTask": "Enregistrer",
   "savingTask": "Enregistrement…",
-  "taskSaved": "Tâche enregistrée."
+  "taskSaved": "Tâche enregistrée.",
+  "files": "Fichiers du projet",
+  "loadingFiles": "Chargement des fichiers du projet…",
+  "noFiles": "Aucun fichier rattaché à ce projet.",
+  "attachedBy": "Rattaché par {name}",
+  "detachFile": "Retirer {name} du projet",
+  "fileAttached": "Fichier rattaché au projet.",
+  "fileDetached": "Fichier retiré du projet. Il reste disponible dans la bibliothèque.",
+  "attachTitle": "Rattacher un fichier de la bibliothèque",
+  "libraryFile": "Fichier de la bibliothèque",
+  "chooseFile": "Choisir un fichier",
+  "fileOption": "{name} · déposé par {author}",
+  "attachHelp": "La liste propose les {count, number} derniers fichiers déposés. Un projet réunit jusqu’à {limit, number} fichiers.",
+  "filesFull": "Ce projet réunit déjà {limit, number} fichiers. Retire un fichier pour en rattacher un autre.",
+  "attachFile": "Rattacher le fichier",
+  "attaching": "Rattachement…",
+  "emptyLibrary": "La bibliothèque ne contient encore aucun fichier.",
+  "openLibrary": "Déposer un fichier dans la bibliothèque"
 }

@@ -84,6 +84,8 @@ Le serveur vérifie la longueur et les valeurs numériques de la structure STL a
 
 Le bouton d’aperçu télécharge le fichier par la route existante et l’affiche dans le navigateur. Les dimensions sont calculées côté client et supposent des coordonnées en millimètres, l’axe Z étant vertical. Le rendu utilise three.js et WebGL. Sans WebGL, les dimensions et le téléchargement restent disponibles.
 
+Depuis la fiche d’un projet, les deux comptes rattachent un fichier de la bibliothèque, au plus cinquante par projet. Le retrait détache le fichier sans le supprimer. La suppression d’un projet ou d’un fichier retire ses rattachements. `GET /api/v1/artifacts` accepte un paramètre `size` de 1 à 100.
+
 ## Contrôles
 
 ```sh

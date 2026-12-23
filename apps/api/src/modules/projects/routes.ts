@@ -10,9 +10,14 @@ import {
   projectInputSchema,
   projectSchema,
   projectsSchema,
+  projectArtifactSchema,
+  projectArtifactsSchema,
+  maxProjectArtifacts,
 } from '@promethee/contracts'
 import type { Profile } from '@promethee/contracts'
 import type { ProjectsRepository } from '@promethee/database'
+import { serializeArtifact } from '../artifacts/serialize.js'
+import type { ArtifactMetadata } from '../artifacts/serialize.js'
 
 interface Options {
   repository: ProjectsRepository
@@ -25,6 +30,22 @@ function serialize({ createdAt, createdBy, ...project }: Record) {
     ...project,
     createdAt: createdAt.toISOString(),
     createdBy: createdBy.displayName,
+  }
+}
+
+function serializeAttachment({
+  artifact,
+  attachedAt,
+  attachedBy,
+}: {
+  artifact: ArtifactMetadata
+  attachedAt: Date
+  attachedBy: { displayName: string }
+}) {
+  return {
+    ...serializeArtifact(artifact),
+    attachedAt: attachedAt.toISOString(),
+    attachedBy: attachedBy.displayName,
   }
 }
 
@@ -202,6 +223,96 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
       if (result.reason === 'NOT_FOUND')
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
       return reply.status(409).send({ error: { code: 'CONFLICT' } })
+    },
+  )
+
+  const artifactsUrl = '/projects/:id/artifacts'
+  const artifactParams = boardParams.extend({ artifactId: z.uuid() })
+
+  app.get(
+    artifactsUrl,
+    {
+      schema: {
+        params: boardParams,
+        response: {
+          200: projectArtifactsSchema,
+          400: errorSchema,
+          401: errorSchema,
+          404: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { id } = request.params
+      if (!(await repository.get(id)))
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      const attachments = await repository.listArtifacts(id)
+      return reply
+        .status(200)
+        .send({ entries: attachments.map(serializeAttachment) })
+    },
+  )
+
+  app.put(
+    artifactsUrl + '/:artifactId',
+    {
+      schema: {
+        params: artifactParams,
+        response: {
+          200: projectArtifactSchema,
+          201: projectArtifactSchema,
+          400: errorSchema,
+          401: errorSchema,
+          403: errorSchema,
+          404: errorSchema,
+          409: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const profile = profiles.get(request)
+      if (!profile)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const result = await repository.attachArtifact(
+        request.params.id,
+        request.params.artifactId,
+        profile.id,
+      )
+      if (result.reason === 'NOT_FOUND')
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      if (result.reason === 'LIMIT')
+        return reply.status(409).send({
+          error: {
+            code: 'ATTACHMENT_LIMIT',
+            params: { limit: maxProjectArtifacts },
+          },
+        })
+      return reply
+        .status(result.created ? 201 : 200)
+        .send(serializeAttachment(result.attachment))
+    },
+  )
+
+  app.delete(
+    artifactsUrl + '/:artifactId',
+    {
+      schema: {
+        params: artifactParams,
+        response: {
+          204: z.undefined(),
+          400: errorSchema,
+          401: errorSchema,
+          403: errorSchema,
+          404: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { id, artifactId } = request.params
+      if (!(await repository.get(id)))
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      await repository.detachArtifact(id, artifactId)
+      return reply.status(204).send()
     },
   )
 }

@@ -33,9 +33,10 @@ export function QueryState({
     )
   if (!error) return null
   const code = error instanceof ApiError ? error.code : 'INTERNAL_ERROR'
+  const params = error instanceof ApiError ? error.params : undefined
   return (
     <Stack spacing={2}>
-      <Alert severity="error">{t(`errors:${code}`)}</Alert>
+      <Alert severity="error">{t(`errors:${code}`, { ...params })}</Alert>
       <Button onClick={retry} disabled={fetching}>
         {t('common:retry')}
       </Button>

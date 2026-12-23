@@ -3,6 +3,8 @@ import {
   artifactSchema,
   artifactFilenameSchema,
   artifactsSchema,
+  projectArtifactSchema,
+  projectArtifactsSchema,
   maxArtifactBytes,
   skillsSchema,
   practicalReviewSchema,
@@ -43,10 +45,16 @@ export type {
   CourseSummary,
   ExerciseChoice,
   ProjectTask,
+  ProjectArtifact,
   PracticalStage,
 } from '@promethee/contracts'
 
-export { maxProfilePhotoBytes, taskStatuses } from '@promethee/contracts'
+export {
+  maxArtifactPageSize,
+  maxProfilePhotoBytes,
+  maxProjectArtifacts,
+  taskStatuses,
+} from '@promethee/contracts'
 
 export class ApiError extends Error {
   readonly code: ApiErrorCode
@@ -85,7 +93,7 @@ export function createApiClient(options: ClientOptions) {
       binary = false,
     }: {
       signal?: AbortSignal
-      method?: 'GET' | 'POST' | 'PATCH'
+      method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
       payload?: unknown
       upload?: { filename: string; file: Blob }
       binary?: boolean
@@ -180,8 +188,33 @@ export function createApiClient(options: ClientOptions) {
         ),
         practicalReviewSchema,
       ),
-    listArtifacts: (page: number, signal?: AbortSignal) =>
-      parse(request(`/artifacts?page=${page}`, { signal }), artifactsSchema),
+    listArtifacts: (page: number, signal?: AbortSignal, size = 20) =>
+      parse(
+        request(`/artifacts?page=${page}&size=${size}`, { signal }),
+        artifactsSchema,
+      ),
+    listProjectArtifacts: (project: string, signal?: AbortSignal) =>
+      parse(
+        request(`/projects/${encodeURIComponent(project)}/artifacts`, {
+          signal,
+        }),
+        projectArtifactsSchema,
+      ),
+    attachProjectArtifact: (project: string, artifact: string) =>
+      parse(
+        request(
+          `/projects/${encodeURIComponent(project)}/artifacts/${encodeURIComponent(artifact)}`,
+          { method: 'PUT' },
+        ),
+        projectArtifactSchema,
+      ),
+    async detachProjectArtifact(project: string, artifact: string) {
+      const { status } = await request(
+        `/projects/${encodeURIComponent(project)}/artifacts/${encodeURIComponent(artifact)}`,
+        { method: 'DELETE' },
+      )
+      if (status !== 204) throw new ApiError('INVALID_RESPONSE', status)
+    },
     async uploadArtifact(filename: string, file: Blob) {
       if (file.size > maxArtifactBytes) throw new ApiError('ARTIFACT_TOO_LARGE')
       const name = artifactFilenameSchema.safeParse(filename)

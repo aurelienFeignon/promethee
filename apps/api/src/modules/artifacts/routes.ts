@@ -10,9 +10,12 @@ import {
   artifactsSchema,
   errorSchema,
   maxArtifactBytes,
+  maxArtifactPageSize,
 } from '@promethee/contracts'
 import type { Profile } from '@promethee/contracts'
 import type { ArtifactsRepository } from '@promethee/database'
+import { serializeArtifact as serialize } from './serialize.js'
+import type { ArtifactMetadata as Metadata } from './serialize.js'
 
 export interface ArtifactStorage {
   repository: ArtifactsRepository
@@ -21,16 +24,6 @@ export interface ArtifactStorage {
 
 interface Options extends ArtifactStorage {
   getProfile: (request: FastifyRequest) => Promise<Profile | null>
-}
-
-type Metadata = NonNullable<Awaited<ReturnType<ArtifactsRepository['get']>>>
-
-function serialize({ createdAt, uploadedBy, ...artifact }: Metadata) {
-  return {
-    ...artifact,
-    createdAt: createdAt.toISOString(),
-    uploadedBy: uploadedBy.displayName,
-  }
 }
 
 function filenameHeader(encoded: string | string[] | undefined) {
@@ -90,16 +83,19 @@ export const artifactsRoutes: FastifyPluginAsync<Options> = async (
       schema: {
         querystring: z.object({
           page: z.coerce.number().int().min(1).max(100000).default(1),
+          size: z.coerce
+            .number()
+            .int()
+            .min(1)
+            .max(maxArtifactPageSize)
+            .default(20),
         }),
-        response: { 200: artifactsSchema, 401: errorSchema },
+        response: { 200: artifactsSchema, 400: errorSchema, 401: errorSchema },
       },
     },
     async (request, reply) => {
-      const size = 20
-      const files = await repository.list(
-        (request.query.page - 1) * size,
-        size + 1,
-      )
+      const { page, size } = request.query
+      const files = await repository.list((page - 1) * size, size + 1)
       return reply.status(200).send({
         entries: files.slice(0, size).map(serialize),
         hasMore: files.length > size,

@@ -25,5 +25,22 @@
   "emptyColumn": "No tasks.",
   "saveTask": "Save",
   "savingTask": "Saving…",
-  "taskSaved": "Task saved."
+  "taskSaved": "Task saved.",
+  "files": "Project files",
+  "loadingFiles": "Loading project files…",
+  "noFiles": "No files attached to this project.",
+  "attachedBy": "Attached by {name}",
+  "detachFile": "Remove {name} from the project",
+  "fileAttached": "File attached to the project.",
+  "fileDetached": "File removed from the project. It is still available in the library.",
+  "attachTitle": "Attach a library file",
+  "libraryFile": "Library file",
+  "chooseFile": "Choose a file",
+  "fileOption": "{name} · uploaded by {author}",
+  "attachHelp": "The list shows the {count, number} most recent uploads. A project holds up to {limit, number} files.",
+  "filesFull": "This project already holds {limit, number} files. Remove a file to attach another one.",
+  "attachFile": "Attach the file",
+  "attaching": "Attaching…",
+  "emptyLibrary": "The library does not contain any files yet.",
+  "openLibrary": "Upload a file to the library"
 }
