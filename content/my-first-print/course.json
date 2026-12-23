@@ -345,7 +345,7 @@
                 },
                 {
                   "title": "Lire avant de lancer",
-                  "instruction": "Sur l’écran de la machine, lis la durée prévue et le nombre de couches. Compare-les avec ton carnet : ils sont proches de ceux du trancheur.\n\nNote l’heure de début. Si l’impression a démarré toute seule à l’envoi, l’adulte l’arrête depuis l’écran. Attendez que la buse soit sous 50 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte et retire le plastique déjà posé, hors de la machine. Il remet la tôle propre, face texturée vers le haut et bien à plat, et décoche les cases d’envoi. Avant de relancer depuis l’écran de la machine : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine."
+                  "instruction": "Sur l’écran de la machine, lis la durée prévue et le nombre de couches. Compare-les avec ton carnet : ils sont proches de ceux du trancheur.\n\nNote l’heure de début. Si l’impression a démarré toute seule à l’envoi, l’adulte l’arrête depuis l’écran. Attendez que la buse soit sous 50 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte et retire le plastique déjà posé, hors de la machine. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui. Sinon, il remet la tôle propre, face texturée vers le haut et bien à plat, et décoche les cases d’envoi. Avant de relancer depuis l’écran de la machine : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine."
                 },
                 {
                   "title": "Lancer",
@@ -399,7 +399,7 @@
                 },
                 {
                   "title": "Read before starting",
-                  "instruction": "On the machine’s screen, read the estimated time and the number of layers. Compare them with your notebook: they are close to the slicer’s.\n\nWrite down the start time. If the print started on its own when the file was sent, the adult stops it from the screen. Wait until the nozzle is below 50 °C and the bed below 40 °C. Only then does the adult open the door and remove any plastic already laid down, outside the machine. They put the clean sheet back, textured side up and flat, and untick the send boxes. Before starting again from the machine’s screen: sheet checked, door closed, hands out, and an adult in front of the machine."
+                  "instruction": "On the machine’s screen, read the estimated time and the number of layers. Compare them with your notebook: they are close to the slicer’s.\n\nWrite down the start time. If the print started on its own when the file was sent, the adult stops it from the screen. Wait until the nozzle is below 50 °C and the bed below 40 °C. Only then does the adult open the door and remove any plastic already laid down, outside the machine. If they see plastic stuck around the nozzle, we do not start anything else today. Otherwise, they put the clean sheet back, textured side up and flat, and untick the send boxes. Before starting again from the machine’s screen: sheet checked, door closed, hands out, and an adult in front of the machine."
                 },
                 {
                   "title": "Start",
