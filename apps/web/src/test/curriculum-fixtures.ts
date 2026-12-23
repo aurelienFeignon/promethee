@@ -115,6 +115,7 @@ export function rewards(
 /** Routes answering every request a lesson page makes on first render. */
 export function lessonPageRoutes(api = lessonApi, body: unknown = lesson) {
   return {
+    [`GET ${api.split('/modules/')[0]}`]: { body: course },
     [`GET ${api}`]: { body },
     [`GET ${api}/exercise`]: { body: null },
     [`GET ${api}/bookmark`]: { body: { step: null } },

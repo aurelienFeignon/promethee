@@ -56,6 +56,8 @@ it('checks answers and explains the result', async () => {
   expect(group).toBeTruthy()
   const check = screen.getByRole('button', { name: 'Vérifier ma réponse' })
   expect(check).toHaveProperty('disabled', true)
+  expect(screen.queryByText('À revoir')).toBeNull()
+  expect(screen.queryByText('Réussi')).toBeNull()
 
   await userEvent.click(screen.getByRole('radio', { name: 'Le plan XZ' }))
   expect(check).toHaveProperty('disabled', false)
@@ -71,6 +73,8 @@ it('checks answers and explains the result', async () => {
 
   const feedback = await screen.findByRole('status')
   expect(feedback.textContent).toBe('Essaie encoreXZ est vertical.')
+  // The panel heading keeps the state of the last checked answer.
+  expect(screen.getByText('À revoir')).toBeTruthy()
   expect(api.calls.find(({ method }) => method === 'POST')?.body).toEqual({
     selected: 'b',
   })
@@ -88,6 +92,8 @@ it('checks answers and explains the result', async () => {
   expect((await screen.findByRole('status')).textContent).toBe(
     'Bonne réponseXY est le plan de base.',
   )
+  expect(screen.getByText('Réussi')).toBeTruthy()
+  expect(screen.queryByText('À revoir')).toBeNull()
   expect(
     api.calls.filter(({ method }) => method === 'POST').map(({ body }) => body),
   ).toEqual([{ selected: 'b' }, { selected: 'a' }])
@@ -104,6 +110,7 @@ it('restores a previous correct answer', async () => {
     await screen.findByRole('radio', { name: 'Le plan XY' }),
   ).toHaveProperty('checked', true)
   expect(screen.getByRole('status').textContent).toContain('Bonne réponse')
+  expect(screen.getByText('Réussi')).toBeTruthy()
   expect(
     screen.getByRole('button', { name: 'Vérifier ma réponse' }),
   ).toHaveProperty('disabled', true)

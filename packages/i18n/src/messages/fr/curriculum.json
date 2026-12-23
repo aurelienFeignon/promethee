@@ -57,5 +57,17 @@
   "audienceFrom": "Dès {minAge, number} ans",
   "audienceRange": "{minAge, number}–{maxAge, number} ans",
   "audienceExact": "{age, number} ans",
-  "suitedToAge": "Adapté à ton âge"
+  "suitedToAge": "Adapté à ton âge",
+  "breadcrumb": "Fil d’Ariane",
+  "lessonPosition": "Leçon {position, number} sur {count, number}",
+  "stepCount": "{count, plural, one {# étape} other {# étapes}}",
+  "bookmarkedStep": "Ton repère",
+  "bookmarkProgress": "Repère {step, number} / {count, number}",
+  "exerciseValidated": "Réussi",
+  "exerciseToReview": "À revoir",
+  "diagramUnit": "Unité : mm",
+  "practicePlateMeta": "Plaque STL · 40 × 25 × 5 mm",
+  "lessonNavigation": "Leçons du parcours",
+  "previousLesson": "Leçon précédente",
+  "nextLesson": "Leçon suivante"
 }

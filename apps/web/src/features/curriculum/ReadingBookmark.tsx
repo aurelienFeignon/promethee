@@ -7,14 +7,44 @@ import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
+import { LessonSectionTitle } from './LessonSectionTitle'
 
-interface Props {
+interface LessonRef {
   userId: string
   courseSlug: string
   moduleSlug: string
   lessonSlug: string
+}
+
+interface Props extends LessonRef {
   stepTitles: string[]
   contentLanguage: string
+}
+
+const bookmarkKey = ({
+  userId,
+  courseSlug,
+  moduleSlug,
+  lessonSlug,
+}: LessonRef) => ['lesson-bookmark', userId, courseSlug, moduleSlug, lessonSlug]
+
+/** The learner's saved reading bookmark for a lesson, shared by its panels. */
+export function useBookmark(lesson: LessonRef) {
+  const { i18n } = useTranslation()
+  const client = createApiClient({
+    getLanguage: () => resolveLocale(i18n.resolvedLanguage),
+  })
+  return useQuery({
+    queryKey: bookmarkKey(lesson),
+    queryFn: ({ signal }) =>
+      client.getBookmark(
+        lesson.courseSlug,
+        lesson.moduleSlug,
+        lesson.lessonSlug,
+        signal,
+      ),
+    retry: false,
+  })
 }
 
 export function ReadingBookmark({
@@ -32,13 +62,9 @@ export function ReadingBookmark({
   const client = createApiClient({
     getLanguage: () => resolveLocale(i18n.resolvedLanguage),
   })
-  const key = ['lesson-bookmark', userId, courseSlug, moduleSlug, lessonSlug]
-  const bookmark = useQuery({
-    queryKey: key,
-    queryFn: ({ signal }) =>
-      client.getBookmark(courseSlug, moduleSlug, lessonSlug, signal),
-    retry: false,
-  })
+  const lesson = { userId, courseSlug, moduleSlug, lessonSlug }
+  const key = bookmarkKey(lesson)
+  const bookmark = useBookmark(lesson)
   const saved = bookmark.data?.step
   const current = saved && saved <= stepTitles.length ? saved : undefined
   const step = editedStep ?? current ?? 1
@@ -55,9 +81,9 @@ export function ReadingBookmark({
   return (
     <SurfacePanel labelId={id}>
       <Stack spacing={3}>
-        <Typography id={id} component="h2" variant="h5">
+        <LessonSectionTitle id={id} icon="bookmark" tone="primary">
           {t('bookmarkTitle')}
-        </Typography>
+        </LessonSectionTitle>
         <QueryState
           loading={bookmark.isPending}
           loadingText={t('loadingCompletion')}

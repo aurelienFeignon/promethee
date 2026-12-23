@@ -2,7 +2,6 @@ import {
   Alert,
   Box,
   Button,
-  Chip,
   List,
   ListItem,
   ListItemButton,
@@ -20,15 +19,22 @@ import { courseArt, featuredCourse } from './coursePresentation'
 import practicePlate from '../../assets/plate-40x25x5.stl?url'
 import { SketchDiagram } from './SketchDiagram'
 import { LessonExercise } from './LessonExercise'
-import { ReadingBookmark } from './ReadingBookmark'
+import { ReadingBookmark, useBookmark } from './ReadingBookmark'
 import { LessonCompletion } from './LessonCompletion'
 import { LessonRealization } from './LessonRealization'
+import { LessonHero } from './LessonHero'
+import { LessonSteps } from './LessonSteps'
+import { IconTile, LessonSectionTitle } from './LessonSectionTitle'
+import { locateLesson, type LessonLink } from './lessonNavigation'
+import { WorkshopIcon } from '../../components/WorkshopIcon'
 import { lessonPath } from './lessonPath'
 import { CourseCard } from './CourseCard'
 import { CourseAudience } from './CourseAudience'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
+
+const monoFont = `"${designTokens.font.mono}", ui-monospace, monospace`
 
 function useCurriculum() {
   const { t, i18n } = useTranslation('curriculum')
@@ -233,20 +239,32 @@ export function LessonPage({ userId }: { userId: string }) {
       client.getLesson(courseSlug, moduleSlug, lessonSlug, signal),
     retry: false,
   })
+  // The course only places the lesson; the page stays usable without it.
+  const courseQuery = useQuery({
+    queryKey: ['course', courseSlug, language],
+    queryFn: ({ signal }) => client.getCourse(courseSlug, signal),
+    retry: false,
+  })
+  const ref = { userId, courseSlug, moduleSlug, lessonSlug }
+  const bookmark = useBookmark(ref)
   const lesson = query.data
+  const course = courseQuery.data
+  const place = course ? locateLesson(course, moduleSlug, lessonSlug) : null
+  const saved = bookmark.data?.step
+  const bookmarkedStep =
+    lesson && saved && saved <= lesson.steps.length ? saved : undefined
   const firstFreeCADLesson =
     courseSlug === 'freecad' &&
     moduleSlug === 'discovery' &&
     lessonSlug === 'first-sketch'
+  const key = `${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`
   return (
-    <Stack component="main" spacing={4} sx={{ py: 2 }}>
-      <Button
-        component={Link}
-        to={`/paths/${courseSlug}`}
-        sx={{ alignSelf: 'flex-start' }}
-      >
-        {t('backToCourse')}
-      </Button>
+    <Stack
+      component="main"
+      spacing={4}
+      // The lesson grid adapts to the width left by the workshop navigation.
+      sx={{ py: 2, containerType: 'inline-size' }}
+    >
       <QueryState
         loading={query.isPending}
         loadingText={t('loading')}
@@ -256,148 +274,236 @@ export function LessonPage({ userId }: { userId: string }) {
       />
       {lesson && (
         <>
-          <PageHeading
-            title={lesson.title}
-            summary={lesson.summary}
-            language={lesson.locale}
-          />
-          <FallbackNotice visible={lesson.locale !== language} />
-          <Chip
-            label={t('duration', { minutes: lesson.minutes })}
-            sx={{ alignSelf: 'flex-start' }}
-          />
-          {firstFreeCADLesson && (
-            <SurfacePanel labelId="first-freecad">
-              <Stack spacing={2}>
-                <Typography id="first-freecad" component="h2" variant="h5">
-                  {t('beginnerTitle')}
-                </Typography>
-                <Typography>{t('beginnerIntro')}</Typography>
-              </Stack>
-            </SurfacePanel>
-          )}
-          {courseSlug === '3d-printing' && (
-            <SurfacePanel labelId="practice-plate">
-              <Stack spacing={2}>
-                <Typography component="h2" variant="h5" id="practice-plate">
-                  {t('practicePlate')}
-                </Typography>
-                <Typography>{t('practicePlateHelp')}</Typography>
-                <Button
-                  href={practicePlate}
-                  download="plaque-40x25x5.stl"
-                  variant="outlined"
-                  sx={{ alignSelf: 'flex-start' }}
-                >
-                  {t('downloadPlate')}
-                </Button>
-              </Stack>
-            </SurfacePanel>
-          )}
+          <LessonHero lesson={lesson} course={course} place={place}>
+            <FallbackNotice visible={lesson.locale !== language} />
+          </LessonHero>
           <Box
             sx={{
               display: 'grid',
               gap: 4,
               alignItems: 'start',
-              gridTemplateColumns: { xl: 'minmax(0, 2fr) minmax(0, 1fr)' },
+              // Reading and learner panels side by side once the main column
+              // is wide enough, as on the Stitch desktop lesson.
+              '@container (min-width: 56rem)': {
+                gridTemplateColumns: 'minmax(0, 3fr) minmax(18rem, 2fr)',
+              },
             }}
           >
-            <Stack spacing={4}>
-              {firstFreeCADLesson && <SketchDiagram />}
-              <SurfacePanel labelId="lesson-steps">
-                <Typography id="lesson-steps" component="h2" variant="h5">
-                  {t('steps')}
-                </Typography>
-                <Box
-                  component="ol"
-                  lang={lesson.locale}
-                  sx={{
-                    ps: 6,
-                    mb: 0,
-                    '& li': { mb: 4 },
-                    '& li:last-child': { mb: 0 },
-                  }}
-                >
-                  {lesson.steps.map((step, index) => (
-                    <li
-                      key={index}
-                      id={`lesson-step-${index + 1}`}
-                      tabIndex={-1}
-                    >
-                      <Typography component="h3" variant="h6">
-                        {step.title}
-                      </Typography>
-                      <Stack spacing={2} sx={{ mt: 2 }}>
-                        {step.instruction
-                          .split('\n\n')
-                          .map((paragraph, index) => (
-                            <Typography key={index} color="text.secondary">
-                              {paragraph}
-                            </Typography>
-                          ))}
-                      </Stack>
-                    </li>
-                  ))}
-                </Box>
-              </SurfacePanel>
+            <Stack spacing={4} sx={{ minWidth: 0 }}>
               {firstFreeCADLesson && (
-                <SurfacePanel>
-                  <Box component="details">
-                    <Typography
-                      component="summary"
-                      sx={{
-                        cursor: 'pointer',
-                        color: 'primary.main',
-                        fontWeight: 700,
-                        py: 1,
-                      }}
+                <SurfacePanel labelId="first-freecad">
+                  <Stack spacing={3}>
+                    <LessonSectionTitle
+                      id="first-freecad"
+                      icon="flag"
+                      tone="secondary"
                     >
-                      {t('beginnerHelp')}
+                      {t('beginnerTitle')}
+                    </LessonSectionTitle>
+                    <Typography color="text.secondary">
+                      {t('beginnerIntro')}
                     </Typography>
-                    <Stack spacing={2} sx={{ pt: 2 }}>
-                      <Typography>{t('beginnerNoSketch')}</Typography>
-                      <Typography>{t('beginnerWrongSelection')}</Typography>
-                      <Typography>{t('beginnerRedundant')}</Typography>
-                    </Stack>
-                  </Box>
+                  </Stack>
                 </SurfacePanel>
               )}
+              {courseSlug === '3d-printing' && <PracticePlate />}
+              {firstFreeCADLesson && <SketchDiagram />}
+              <LessonSteps
+                steps={lesson.steps}
+                locale={lesson.locale}
+                bookmarkedStep={bookmarkedStep}
+              />
+              {firstFreeCADLesson && <BeginnerHints />}
               <LessonExercise
-                key={`${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
+                key={key}
                 userId={userId}
                 courseSlug={courseSlug}
                 moduleSlug={moduleSlug}
                 lessonSlug={lessonSlug}
               />
             </Stack>
-            <Stack spacing={4}>
+            <Stack spacing={4} sx={{ minWidth: 0 }}>
               <ReadingBookmark
-                key={`${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
-                userId={userId}
-                courseSlug={courseSlug}
-                moduleSlug={moduleSlug}
-                lessonSlug={lessonSlug}
+                key={key}
+                {...ref}
                 stepTitles={lesson.steps.map(({ title }) => title)}
                 contentLanguage={lesson.locale}
               />
-              <LessonCompletion
-                key={`completion/${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
-                userId={userId}
-                courseSlug={courseSlug}
-                moduleSlug={moduleSlug}
-                lessonSlug={lessonSlug}
-              />
-              <LessonRealization
-                key={`realization/${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
-                userId={userId}
-                courseSlug={courseSlug}
-                moduleSlug={moduleSlug}
-                lessonSlug={lessonSlug}
-              />
+              <LessonRealization key={`realization/${key}`} {...ref} />
+              <LessonCompletion key={`completion/${key}`} {...ref} />
             </Stack>
           </Box>
+          {place && (place.previous || place.next) && (
+            <LessonNeighbours previous={place.previous} next={place.next} />
+          )}
         </>
       )}
     </Stack>
+  )
+}
+
+/** Downloadable practice file, shown as a file row like the Stitch lesson. */
+function PracticePlate() {
+  const { t } = useTranslation('curriculum')
+  return (
+    <SurfacePanel labelId="practice-plate">
+      <Stack spacing={3}>
+        <LessonSectionTitle id="practice-plate" icon="download" tone="info">
+          {t('practicePlate')}
+        </LessonSectionTitle>
+        <Typography color="text.secondary">{t('practicePlateHelp')}</Typography>
+        <Stack
+          direction="row"
+          spacing={3}
+          sx={{
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            rowGap: 2,
+            p: 3,
+            borderRadius: `${designTokens.radius.base * 1.5}px`,
+            bgcolor: 'action.hover',
+          }}
+        >
+          <IconTile icon="library" tone="info" />
+          <Stack sx={{ flex: '1 1 10rem', minWidth: 0 }}>
+            <Typography
+              sx={{
+                fontFamily: monoFont,
+                fontWeight: 600,
+                overflowWrap: 'anywhere',
+              }}
+            >
+              plaque-40x25x5.stl
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              {t('practicePlateMeta')}
+            </Typography>
+          </Stack>
+          <Button
+            href={practicePlate}
+            download="plaque-40x25x5.stl"
+            variant="outlined"
+            startIcon={<WorkshopIcon icon="download" />}
+            sx={{ minHeight: designTokens.touchSize }}
+          >
+            {t('downloadPlate')}
+          </Button>
+        </Stack>
+      </Stack>
+    </SurfacePanel>
+  )
+}
+
+/** Collapsible help for the first FreeCAD lesson, « Indices » in Stitch. */
+function BeginnerHints() {
+  const { t } = useTranslation('curriculum')
+  return (
+    <SurfacePanel>
+      <Box
+        component="details"
+        sx={{
+          '& > summary': { listStyle: 'none' },
+          '& > summary::-webkit-details-marker': { display: 'none' },
+          '&[open] .hint-chevron': { transform: 'rotate(180deg)' },
+        }}
+      >
+        <Stack
+          component="summary"
+          direction="row"
+          spacing={3}
+          sx={{
+            alignItems: 'center',
+            minHeight: designTokens.touchSize,
+            cursor: 'pointer',
+            borderRadius: 1,
+          }}
+        >
+          <IconTile icon="hint" tone="secondary" />
+          <Typography
+            component="span"
+            variant="h6"
+            sx={{ flex: 1, minWidth: 0 }}
+          >
+            {t('beginnerHelp')}
+          </Typography>
+          <Box
+            className="hint-chevron"
+            aria-hidden="true"
+            sx={{
+              display: 'grid',
+              color: 'text.secondary',
+              transition: 'transform 150ms',
+            }}
+          >
+            <WorkshopIcon icon="chevronDown" />
+          </Box>
+        </Stack>
+        <Stack spacing={2} sx={{ pt: 3 }}>
+          <Typography color="text.secondary">
+            {t('beginnerNoSketch')}
+          </Typography>
+          <Typography color="text.secondary">
+            {t('beginnerWrongSelection')}
+          </Typography>
+          <Typography color="text.secondary">
+            {t('beginnerRedundant')}
+          </Typography>
+        </Stack>
+      </Box>
+    </SurfacePanel>
+  )
+}
+
+/** Previous and next lessons of the course, in reading order. */
+function LessonNeighbours({
+  previous,
+  next,
+}: {
+  previous: LessonLink | null
+  next: LessonLink | null
+}) {
+  const { t } = useTranslation('curriculum')
+  const link = (target: LessonLink, label: string, forward: boolean) => (
+    <Button
+      component={Link}
+      to={target.path}
+      variant="outlined"
+      startIcon={forward ? undefined : <WorkshopIcon icon="previous" />}
+      endIcon={forward ? <WorkshopIcon icon="next" /> : undefined}
+      sx={{
+        gridColumn: { sm: forward ? 2 : 1 },
+        justifyContent: forward ? 'flex-end' : 'flex-start',
+        minHeight: designTokens.touchSize + 8,
+        px: 4,
+        textAlign: forward ? 'right' : 'left',
+      }}
+    >
+      <Stack component="span" sx={{ minWidth: 0 }}>
+        <Box component="span">{label}</Box>
+        <Typography
+          component="span"
+          variant="body2"
+          color="text.secondary"
+          lang={target.locale}
+          sx={{ overflowWrap: 'anywhere' }}
+        >
+          {target.title}
+        </Typography>
+      </Stack>
+    </Button>
+  )
+  return (
+    <Box
+      component="nav"
+      aria-label={t('lessonNavigation')}
+      sx={{
+        display: 'grid',
+        gap: 3,
+        gridTemplateColumns: { sm: 'repeat(2, minmax(0, 1fr))' },
+      }}
+    >
+      {previous && link(previous, t('previousLesson'), false)}
+      {next && link(next, t('nextLesson'), true)}
+    </Box>
   )
 }

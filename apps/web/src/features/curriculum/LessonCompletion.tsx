@@ -6,6 +6,7 @@ import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
+import { WorkshopIcon } from '../../components/WorkshopIcon'
 
 interface Props {
   userId: string
@@ -113,9 +114,13 @@ export function LessonCompletion({
                 variant="contained"
                 onClick={() => completion.mutate()}
                 disabled={completion.isPending}
+                size="large"
+                fullWidth
+                endIcon={<WorkshopIcon icon="check" />}
                 sx={{
-                  alignSelf: 'flex-start',
-                  minHeight: designTokens.touchSize,
+                  minHeight: designTokens.touchSize + 16,
+                  borderRadius: `${designTokens.radius.card}px`,
+                  fontSize: '1.125rem',
                 }}
               >
                 {t(completion.isPending ? 'savingCompletion' : 'markComplete')}

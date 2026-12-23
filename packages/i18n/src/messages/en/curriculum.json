@@ -57,5 +57,17 @@
   "audienceFrom": "Ages {minAge, number} and up",
   "audienceRange": "Ages {minAge, number}–{maxAge, number}",
   "audienceExact": "Age {age, number}",
-  "suitedToAge": "Suited to your age"
+  "suitedToAge": "Suited to your age",
+  "breadcrumb": "Breadcrumb",
+  "lessonPosition": "Lesson {position, number} of {count, number}",
+  "stepCount": "{count, plural, one {# step} other {# steps}}",
+  "bookmarkedStep": "Your bookmark",
+  "bookmarkProgress": "Bookmark {step, number} / {count, number}",
+  "exerciseValidated": "Passed",
+  "exerciseToReview": "To review",
+  "diagramUnit": "Unit: mm",
+  "practicePlateMeta": "STL plate · 40 × 25 × 5 mm",
+  "lessonNavigation": "Learning path lessons",
+  "previousLesson": "Previous lesson",
+  "nextLesson": "Next lesson"
 }

@@ -132,7 +132,7 @@ test('validates the real API, local preferences and network recovery', async ({
     page.getByRole('link', { name: 'Download the STL plate' }),
   ).toBeVisible()
   await page
-    .getByRole('navigation')
+    .getByRole('navigation', { name: 'Workshop navigation' })
     .getByRole('link', { name: 'Learning paths', exact: true })
     .click()
   const freecadCard = page
@@ -160,20 +160,29 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('heading', { name: 'Create your first sketch' }),
   ).toBeVisible()
-  await expect(page.getByRole('listitem')).toHaveCount(4)
+  await expect(
+    page.getByRole('region', { name: 'Lesson steps' }).getByRole('listitem'),
+  ).toHaveCount(4)
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Breadcrumb' })
+      .getByRole('link', { name: '3D Design — FreeCAD' }),
+  ).toHaveAttribute('href', '/paths/freecad')
+  await expect(page.getByText('Lesson 1 of 2', { exact: true })).toBeVisible()
   await page.setViewportSize({ width: 390, height: 844 })
+  const workshopNavigation = page.getByRole('navigation', {
+    name: 'Workshop navigation',
+  })
   await expect(page.getByRole('complementary')).toHaveCount(0)
-  await expect(page.getByRole('navigation')).toBeVisible()
-  await expect(page.getByRole('navigation')).toHaveCSS('position', 'fixed')
+  await expect(workshopNavigation).toBeVisible()
+  await expect(workshopNavigation).toHaveCSS('position', 'fixed')
   await page.emulateMedia({ colorScheme: 'dark' })
   await expect(page.locator('html')).toHaveClass(/dark/)
   await expect(
     page.getByRole('heading', { name: 'Dimensioned sketch' }),
   ).toBeVisible()
   await expect(
-    page
-      .getByRole('navigation')
-      .getByRole('link', { name: 'Home', exact: true }),
+    workshopNavigation.getByRole('link', { name: 'Home', exact: true }),
   ).toHaveCSS('color', 'rgb(224, 192, 177)')
   await account()
   await page.getByLabel('Language').selectOption('fr')
@@ -203,6 +212,11 @@ test('validates the real API, local preferences and network recovery', async ({
     page.getByRole('link', { name: 'Reprendre à l’étape 2' }),
   ).toBeVisible()
   await page.reload()
+  const lessonSteps = page.getByRole('region', { name: 'Étapes de la leçon' })
+  await expect(lessonSteps.getByText('Repère 2 / 4')).toBeVisible()
+  await expect(
+    page.locator('#lesson-step-2').getByText('Ton repère'),
+  ).toBeVisible()
   await page.getByRole('link', { name: 'Reprendre à l’étape 2' }).click()
   await expect(page).toHaveURL(/#lesson-step-2$/)
   await page.getByRole('radio', { name: /longueur verticale de 40 mm/ }).check()
@@ -224,6 +238,17 @@ test('validates the real API, local preferences and network recovery', async ({
   ).toBeVisible()
   await page.reload()
   await expect(page.getByText('Leçon terminée', { exact: true })).toBeVisible()
+  await page
+    .getByRole('navigation', { name: 'Leçons du parcours' })
+    .getByRole('link', { name: /Leçon suivante/ })
+    .click()
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: 'Vérifier les contraintes d’une esquisse',
+    }),
+  ).toBeVisible()
+  await expect(page.getByText('Leçon 2 sur 2', { exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Compétences' }).click()
   await expect(
     page.getByRole('heading', { name: 'Mes badges et mes points' }),

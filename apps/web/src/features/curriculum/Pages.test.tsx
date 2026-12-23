@@ -346,12 +346,36 @@ describe('LessonPage', () => {
         name: 'Première esquisse',
       }),
     ).toBeTruthy()
+    // The breadcrumb places the lesson once the course is loaded.
+    const breadcrumb = screen.getByRole('navigation', { name: 'Fil d’Ariane' })
     expect(
-      screen
-        .getByRole('link', { name: 'Retour au parcours' })
-        .getAttribute('href'),
+      (
+        await within(breadcrumb).findByRole('link', {
+          name: 'Concevoir avec FreeCAD',
+        })
+      ).getAttribute('href'),
     ).toBe('/paths/freecad')
+    expect(
+      within(breadcrumb).getByText('Découvrir l’atelier Sketcher'),
+    ).toBeTruthy()
+    expect(
+      within(breadcrumb)
+        .getByText('Leçon 1 sur 2')
+        .getAttribute('aria-current'),
+    ).toBe('page')
     expect(screen.getByText('20 minutes')).toBeTruthy()
+    expect(screen.getByText('3 étapes')).toBeTruthy()
+    const neighbours = screen.getByRole('navigation', {
+      name: 'Leçons du parcours',
+    })
+    expect(
+      within(neighbours)
+        .getByRole('link', { name: /Leçon suivante\s*Contraintes/ })
+        .getAttribute('href'),
+    ).toBe('/paths/freecad/modules/discovery/lessons/constraints')
+    expect(
+      within(neighbours).queryByRole('link', { name: /Leçon précédente/ }),
+    ).toBeNull()
     expect(
       screen.getByRole('region', { name: 'Première fois dans FreeCAD ?' }),
     ).toBeTruthy()
@@ -366,6 +390,7 @@ describe('LessonPage', () => {
       'lesson-step-2',
       'lesson-step-3',
     ])
+    expect(within(steps).queryByText('Ton repère')).toBeNull()
     // Blank lines split an instruction into paragraphs.
     expect(within(items[0]!).getByText('Lance FreeCAD.')).toBeTruthy()
     expect(
@@ -386,6 +411,58 @@ describe('LessonPage', () => {
     expect(
       screen.queryByText('Ce contenu est disponible en français.'),
     ).toBeNull()
+  })
+
+  it('marks the bookmarked step and links back to the previous lesson', async () => {
+    const api = '/paths/freecad/modules/discovery/lessons/constraints'
+    mockApi({
+      ...lessonPageRoutes(api, {
+        ...lesson,
+        slug: 'constraints',
+        title: 'Contraintes',
+      }),
+      [`GET ${api}/bookmark`]: { body: { step: 2 } },
+    })
+    await renderLesson(api)
+    const steps = await screen.findByRole('region', {
+      name: 'Étapes de la leçon',
+    })
+    expect(await within(steps).findByText('Repère 2 / 3')).toBeTruthy()
+    const marked = within(steps).getByText('Ton repère').closest('li')
+    expect(marked?.id).toBe('lesson-step-2')
+    const neighbours = await screen.findByRole('navigation', {
+      name: 'Leçons du parcours',
+    })
+    expect(
+      within(neighbours)
+        .getByRole('link', { name: /Leçon précédente\s*Première esquisse/ })
+        .getAttribute('href'),
+    ).toBe(lessonApi)
+    expect(
+      within(neighbours).queryByRole('link', { name: /Leçon suivante/ }),
+    ).toBeNull()
+  })
+
+  it('keeps the lesson usable when its course cannot be loaded', async () => {
+    mockApi({
+      ...lessonPageRoutes(),
+      'GET /paths/freecad': apiError('NOT_FOUND', 404),
+      [`GET ${lessonApi}/bookmark`]: { body: { step: 9 } },
+    })
+    await renderLesson()
+    await screen.findByRole('heading', { level: 1, name: 'Première esquisse' })
+    expect(
+      screen
+        .getByRole('link', { name: 'Retour au parcours' })
+        .getAttribute('href'),
+    ).toBe('/paths/freecad')
+    expect(screen.queryByText(/Leçon 1 sur/)).toBeNull()
+    expect(
+      screen.queryByRole('navigation', { name: 'Leçons du parcours' }),
+    ).toBeNull()
+    // A bookmark beyond the published steps is ignored.
+    await screen.findByRole('region', { name: 'Repère de lecture' })
+    expect(screen.queryByText('Ton repère')).toBeNull()
   })
 
   it('offers the practice plate in the 3D printing course', async () => {
