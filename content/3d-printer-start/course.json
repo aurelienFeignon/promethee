@@ -708,7 +708,7 @@
                 },
                 {
                   "title": "Vider la purge",
-                  "instruction": "L’adulte éteint la machine. Cherchez ensemble où tombe le plastique purgé sur ta machine, et note l’endroit dans le carnet.\n\nVide ces déchets à la poubelle."
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : buse sous 50 °C et plateau sous 40 °C. Si tu viens de décharger le filament, la buse a chauffé : attends qu’elle refroidisse. Ensuite seulement, l’adulte éteint la machine. Cherchez ensemble où tombe le plastique purgé sur ta machine, et note l’endroit dans le carnet.\n\nVide ces déchets à la poubelle."
                 },
                 {
                   "title": "Vérifier le résultat",
@@ -754,7 +754,7 @@
                 },
                 {
                   "title": "Empty the purge waste",
-                  "instruction": "The adult switches the machine off. Find together where the purged plastic falls on your machine, and write the place in the notebook.\n\nThrow this waste in the bin."
+                  "instruction": "Before putting your hands in the machine, read the screen: nozzle below 50 °C and bed below 40 °C. If you have just unloaded the filament, the nozzle has heated up: wait for it to cool down. Only then does the adult switch the machine off. Find together where the purged plastic falls on your machine, and write the place in the notebook.\n\nThrow this waste in the bin."
                 },
                 {
                   "title": "Check the result",
