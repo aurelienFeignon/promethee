@@ -16,7 +16,12 @@ export default defineConfig({
         'apps/web/src/main.tsx',
       ],
       reporter: ['text-summary', 'text'],
-      thresholds: { statements: 95, branches: 95, functions: 95, lines: 95 },
+      thresholds: {
+        statements: 99.5,
+        branches: 97,
+        functions: 99.5,
+        lines: 99.5,
+      },
     },
   },
 })
