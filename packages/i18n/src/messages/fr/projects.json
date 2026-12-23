@@ -26,6 +26,7 @@
   "saveTask": "Enregistrer",
   "savingTask": "Enregistrement…",
   "taskSaved": "Tâche enregistrée.",
+  "staleDraft": "Cette tâche vient d’être modifiée par un autre compte. Vérifie son état avant d’enregistrer.",
   "files": "Fichiers du projet",
   "loadingFiles": "Chargement des fichiers du projet…",
   "noFiles": "Aucun fichier rattaché à ce projet.",

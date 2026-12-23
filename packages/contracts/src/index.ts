@@ -16,6 +16,7 @@ export const errorCodeSchema = z.enum([
   'UNAUTHENTICATED',
   'FORBIDDEN',
   'TOO_MANY_ATTEMPTS',
+  'TOO_MANY_STREAMS',
   'NOT_FOUND',
   'DATABASE_UNAVAILABLE',
   'INTERNAL_ERROR',

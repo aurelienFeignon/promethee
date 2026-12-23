@@ -43,6 +43,7 @@ import type {
 } from '@promethee/contracts'
 export type {
   Profile,
+  RealtimeEvent,
   CourseSummary,
   ExerciseChoice,
   ProjectTask,
@@ -54,6 +55,7 @@ export {
   maxArtifactPageSize,
   maxProfilePhotoBytes,
   maxProjectArtifacts,
+  realtimeEventSchema,
   taskStatuses,
 } from '@promethee/contracts'
 
@@ -247,6 +249,8 @@ export function createApiClient(options: ClientOptions) {
     },
     artifactDownloadUrl: (id: string) =>
       `${prefix}/artifacts/${encodeURIComponent(id)}/download`,
+    /** Server-Sent Events stream of the realtime notices (ADR 0002). */
+    eventsUrl: () => `${prefix}/events`,
     getRewards: (signal?: AbortSignal) =>
       parse(request('/me/rewards', { signal }), rewardsSchema),
     getSkills: (signal?: AbortSignal) =>

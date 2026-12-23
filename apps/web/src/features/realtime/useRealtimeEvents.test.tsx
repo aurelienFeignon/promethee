@@ -1,0 +1,194 @@
+// @vitest-environment jsdom
+import { afterEach, expect, it, vi } from 'vitest'
+import { cleanup, waitFor } from '@testing-library/react'
+import { useQuery } from '@tanstack/react-query'
+import { createApiClient } from '@promethee/api-client'
+import { reopenDelayMs, useRealtimeEvents } from './useRealtimeEvents'
+import {
+  FakeEventSource,
+  admin,
+  learner,
+  mockApi,
+  renderWithProviders,
+} from '../../test/render'
+import { uuid } from '../../test/library-fixtures'
+
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+})
+
+const projectId = uuid(100)
+const otherProjectId = uuid(101)
+const paths = {
+  projects: '/projects',
+  board: `/projects/${projectId}/tasks`,
+  otherBoard: `/projects/${otherProjectId}/tasks`,
+  files: `/projects/${projectId}/artifacts`,
+}
+
+/** Mounts the project queries of the web app next to the realtime hook. */
+function Probe() {
+  const client = createApiClient({ getLanguage: () => 'fr' })
+  useRealtimeEvents(learner.id, client.eventsUrl())
+  useQuery({
+    queryKey: ['projects', learner.id, 1],
+    queryFn: ({ signal }) => client.listProjects(1, signal),
+  })
+  useQuery({
+    queryKey: ['project-board', learner.id, projectId],
+    queryFn: ({ signal }) => client.getProjectBoard(projectId, signal),
+  })
+  useQuery({
+    queryKey: ['project-board', learner.id, otherProjectId],
+    queryFn: ({ signal }) => client.getProjectBoard(otherProjectId, signal),
+  })
+  useQuery({
+    queryKey: ['project-artifacts', learner.id, projectId],
+    queryFn: ({ signal }) => client.listProjectArtifacts(projectId, signal),
+  })
+  return null
+}
+
+async function renderProbe() {
+  const api = mockApi({
+    'GET /projects': { body: { entries: [], hasMore: false } },
+    [`GET ${paths.board}`]: { body: { tasks: [], assignees: [] } },
+    [`GET ${paths.otherBoard}`]: { body: { tasks: [], assignees: [] } },
+    [`GET ${paths.files}`]: { body: { entries: [] } },
+  })
+  const view = await renderWithProviders(<Probe />)
+  const counts = () =>
+    Object.fromEntries(
+      Object.entries(paths).map(([name, path]) => [
+        name,
+        api.calls.filter((call) => call.path === path).length,
+      ]),
+    )
+  await waitFor(() =>
+    expect(counts()).toEqual({
+      projects: 1,
+      board: 1,
+      otherBoard: 1,
+      files: 1,
+    }),
+  )
+  return { ...view, counts, source: FakeEventSource.instances[0]! }
+}
+
+it('opens one stream with the session cookie', async () => {
+  const { source } = await renderProbe()
+  expect(FakeEventSource.instances).toHaveLength(1)
+  expect(source.url).toBe('/api/v1/events')
+  expect(source.init).toEqual({ withCredentials: true })
+})
+
+it('refreshes only the queries named by each notice', async () => {
+  const { counts, source } = await renderProbe()
+  source.open()
+
+  source.send(
+    JSON.stringify({
+      type: 'task.changed',
+      projectId,
+      taskId: uuid(1),
+      version: 2,
+      by: admin.id,
+    }),
+  )
+  await waitFor(() => expect(counts().board).toBe(2))
+
+  source.send(
+    JSON.stringify({ type: 'project.created', projectId, by: admin.id }),
+  )
+  await waitFor(() => expect(counts().projects).toBe(2))
+
+  source.send(
+    JSON.stringify({
+      type: 'project.artifacts.changed',
+      projectId,
+      by: admin.id,
+    }),
+  )
+  await waitFor(() => expect(counts().files).toBe(2))
+  expect(counts()).toEqual({ projects: 2, board: 2, otherBoard: 1, files: 2 })
+})
+
+it('ignores messages that are not valid notices', async () => {
+  const { counts, source } = await renderProbe()
+  source.open()
+
+  source.send('not json')
+  source.send(JSON.stringify({ type: 'project.deleted', projectId }))
+  source.send(JSON.stringify({ type: 'task.changed', projectId, by: admin.id }))
+  source.send(
+    JSON.stringify({ type: 'project.created', projectId, by: admin.id }),
+  )
+
+  await waitFor(() => expect(counts().projects).toBe(2))
+  expect(counts()).toEqual({ projects: 2, board: 1, otherBoard: 1, files: 1 })
+})
+
+it('refreshes every active query after a reconnection', async () => {
+  const { counts, source } = await renderProbe()
+  source.open()
+  source.fail()
+  expect(counts()).toEqual({ projects: 1, board: 1, otherBoard: 1, files: 1 })
+
+  source.open()
+
+  await waitFor(() =>
+    expect(counts()).toEqual({
+      projects: 2,
+      board: 2,
+      otherBoard: 2,
+      files: 2,
+    }),
+  )
+})
+
+it('opens a new stream when the browser gives up, then refreshes', async () => {
+  const { counts, source } = await renderProbe()
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  source.fail(true)
+
+  vi.advanceTimersByTime(reopenDelayMs - 1)
+  expect(FakeEventSource.instances).toHaveLength(1)
+  vi.advanceTimersByTime(1)
+  vi.useRealTimers()
+  expect(FakeEventSource.instances).toHaveLength(2)
+
+  FakeEventSource.instances[1]!.open()
+  await waitFor(() => expect(counts().otherBoard).toBe(2))
+})
+
+it('closes the stream on unmount', async () => {
+  const { source, unmount } = await renderProbe()
+  source.open()
+
+  unmount()
+
+  expect(source.readyState).toBe(FakeEventSource.CLOSED)
+})
+
+it('cancels a pending reopening on unmount', async () => {
+  const { source, unmount } = await renderProbe()
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  source.fail(true)
+
+  unmount()
+  vi.advanceTimersByTime(reopenDelayMs)
+
+  expect(FakeEventSource.instances).toHaveLength(1)
+})
+
+it('opens no stream without a signed-in profile', async () => {
+  mockApi({})
+  function Anonymous() {
+    useRealtimeEvents(undefined, '/api/v1/events')
+    return null
+  }
+  await renderWithProviders(<Anonymous />)
+  expect(FakeEventSource.instances).toHaveLength(0)
+})

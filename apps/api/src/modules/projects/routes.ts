@@ -18,10 +18,12 @@ import type { Profile } from '@promethee/contracts'
 import { requireProfile } from '../auth/require-profile.js'
 import type { ProjectsRepository } from '@promethee/database'
 import { serializeAttachedArtifact } from '../artifacts/serialize.js'
+import type { EventBus } from '../events/bus.js'
 
 interface Options {
   repository: ProjectsRepository
   getProfile: (request: FastifyRequest) => Promise<Profile | null>
+  events: EventBus
 }
 
 type Record = NonNullable<Awaited<ReturnType<ProjectsRepository['get']>>>
@@ -47,7 +49,7 @@ function serializeAttachment({
 
 export const projectsRoutes: FastifyPluginAsync<Options> = async (
   instance,
-  { repository, getProfile },
+  { repository, getProfile, events },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
   const profileOf = requireProfile(app, getProfile)
@@ -113,6 +115,11 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
     async (request, reply) => {
       const profile = profileOf(request)
       const project = await repository.create(profile.id, request.body)
+      events.publish({
+        type: 'project.created',
+        projectId: project.id,
+        by: profile.id,
+      })
       reply.header('Location', `/api/v1/projects/${project.id}`)
       return reply.status(201).send(serialize(project))
     },
@@ -172,9 +179,15 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
       ) {
         return reply.status(400).send({ error: { code: 'INVALID_REQUEST' } })
       }
-      return reply
-        .status(201)
-        .send(await repository.createTask(id, request.body))
+      const task = await repository.createTask(id, request.body)
+      events.publish({
+        type: 'task.changed',
+        projectId: id,
+        taskId: task.id,
+        version: task.version,
+        by: profileOf(request).id,
+      })
+      return reply.status(201).send(task)
     },
   )
 
@@ -207,7 +220,16 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
         request.params.taskId,
         request.body,
       )
-      if (result.task) return reply.status(200).send(result.task)
+      if (result.task) {
+        events.publish({
+          type: 'task.changed',
+          projectId: request.params.id,
+          taskId: result.task.id,
+          version: result.task.version,
+          by: profileOf(request).id,
+        })
+        return reply.status(200).send(result.task)
+      }
       if (result.reason === 'NOT_FOUND')
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
       return reply.status(409).send({ error: { code: 'CONFLICT' } })
@@ -276,6 +298,13 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
             params: { limit: maxProjectArtifacts },
           },
         })
+      // Attaching an already attached file changes nothing (200).
+      if (result.created)
+        events.publish({
+          type: 'project.artifacts.changed',
+          projectId: request.params.id,
+          by: profile.id,
+        })
       return reply
         .status(result.created ? 201 : 200)
         .send(serializeAttachment(result.attachment))
@@ -300,7 +329,13 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
       const { id, artifactId } = request.params
       if (!(await repository.get(id)))
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
-      await repository.detachArtifact(id, artifactId)
+      const { count } = await repository.detachArtifact(id, artifactId)
+      if (count > 0)
+        events.publish({
+          type: 'project.artifacts.changed',
+          projectId: id,
+          by: profileOf(request).id,
+        })
       return reply.status(204).send()
     },
   )

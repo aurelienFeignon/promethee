@@ -55,6 +55,8 @@ Le registre des projets couvre la liste paginée, la création et la fiche de d�
 
 La migration est appliquée à la base locale. Playwright a validé la création puis la consultation d’un projet depuis l’interface. La fiche de projet inclut un tableau Kanban avec les colonnes À faire, En cours et Terminé. Les deux profils peuvent créer des tâches, modifier leur attribution et changer leur statut via des sélecteurs natifs. La version d’une tâche protège contre les écrasements entre deux modifications simultanées. Les huit tests Vitest, le lint et le contrôle de format passent. Playwright confirme la création et l’attribution d’une tâche, son déplacement au clavier et la persistance du statut après rechargement.
 
+Les projets, tableaux et fichiers rattachés ouverts se mettent à jour sans rechargement lorsqu’un autre compte les modifie, via un flux Server-Sent Events décrit dans l’ADR 0002. Une tâche en cours d’édition conserve le brouillon et signale la modification concurrente, la version restant la protection contre l’écrasement.
+
 ## Phase 5
 
 La page Compétences affiche les premiers pas dans Sketcher. Le niveau Découverte et le badge Première esquisse sont visibles sur le compte qui a marqué la leçon comme terminée. La preuve indique la leçon et sa date de fin. Ce premier badge réutilise la progression existante et ne nécessite pas de migration. Playwright valide la page Compétences après le QCM et la fin de la leçon.

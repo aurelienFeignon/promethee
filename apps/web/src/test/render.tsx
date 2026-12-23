@@ -15,6 +15,52 @@ type Reply =
   | ((request: { body: unknown; url: URL }) => ReplyBody | Promise<ReplyBody>)
 
 /**
+ * EventSource stand-in driven by the test. `mockApi` installs it and resets
+ * the list of opened streams.
+ */
+export class FakeEventSource {
+  static readonly CONNECTING = 0
+  static readonly OPEN = 1
+  static readonly CLOSED = 2
+  static instances: FakeEventSource[] = []
+  readyState = FakeEventSource.CONNECTING
+  onopen: ((event: Event) => void) | null = null
+  onmessage: ((event: MessageEvent) => void) | null = null
+  onerror: ((event: Event) => void) | null = null
+  readonly url: string
+  readonly init?: EventSourceInit
+
+  constructor(url: string, init?: EventSourceInit) {
+    this.url = url
+    this.init = init
+    FakeEventSource.instances.push(this)
+  }
+
+  close() {
+    this.readyState = FakeEventSource.CLOSED
+  }
+
+  /** The server accepted the stream. */
+  open() {
+    this.readyState = FakeEventSource.OPEN
+    this.onopen?.(new Event('open'))
+  }
+
+  /** The server sent an unnamed event. */
+  send(data: string) {
+    this.onmessage?.(new MessageEvent('message', { data }))
+  }
+
+  /** The connection dropped; `closed` when the browser gives up. */
+  fail(closed = false) {
+    this.readyState = closed
+      ? FakeEventSource.CLOSED
+      : FakeEventSource.CONNECTING
+    this.onerror?.(new Event('error'))
+  }
+}
+
+/**
  * Replaces fetch with a router keyed by "METHOD /path" (query string
  * excluded). Unknown requests fail the test with a clear message.
  */
@@ -43,6 +89,8 @@ export function mockApi(routes: Record<string, Reply>) {
     },
   )
   vi.stubGlobal('fetch', fetchMock)
+  FakeEventSource.instances = []
+  vi.stubGlobal('EventSource', FakeEventSource)
   return { calls, fetchMock }
 }
 

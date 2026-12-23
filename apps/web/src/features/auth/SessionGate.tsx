@@ -27,6 +27,7 @@ import { resolveLocale } from '@promethee/i18n'
 import App from '../../App'
 import { ProfilePhotoControls, profilePhotoKey } from './ProfilePhotoControls'
 import { Preferences } from '../../components/Preferences'
+import { useRealtimeEvents } from '../realtime/useRealtimeEvents'
 
 const sessionKey = ['session'] as const
 
@@ -62,6 +63,7 @@ export function SessionGate() {
     },
   })
   const userId = session.data?.id
+  useRealtimeEvents(userId, client.eventsUrl())
   const photo = useQuery({
     queryKey: profilePhotoKey(userId),
     queryFn: ({ signal }) => client.getProfilePhoto(signal),

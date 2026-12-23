@@ -26,6 +26,7 @@
   "saveTask": "Save",
   "savingTask": "Saving…",
   "taskSaved": "Task saved.",
+  "staleDraft": "Another account has just changed this task. Check its state before saving.",
   "files": "Project files",
   "loadingFiles": "Loading project files…",
   "noFiles": "No files attached to this project.",

@@ -99,6 +99,9 @@ describe('request', () => {
     expect(
       client({ baseUrl: 'https://example.com' }).artifactDownloadUrl('a b'),
     ).toBe('https://example.com/api/v1/artifacts/a%20b/download')
+    expect(client({ baseUrl: 'https://example.com' }).eventsUrl()).toBe(
+      'https://example.com/api/v1/events',
+    )
   })
 
   it('maps fetch failures to NETWORK_ERROR', async () => {

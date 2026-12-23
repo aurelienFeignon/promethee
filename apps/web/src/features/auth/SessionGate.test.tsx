@@ -4,6 +4,7 @@ import { cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { SessionGate } from './SessionGate'
 import {
+  FakeEventSource,
   admin,
   apiError,
   deferred,
@@ -166,6 +167,10 @@ it('shows the profile photo and signs out from the account dialog', async () => 
   })
   const { container, client } = await renderWithProviders(<SessionGate />)
   await screen.findByRole('heading', { level: 1, name: 'Bonjour Louve !' })
+  // The signed-in workshop listens to the realtime notices.
+  expect(FakeEventSource.instances.map(({ url }) => url)).toEqual([
+    '/api/v1/events',
+  ])
   await vi.waitFor(() =>
     expect(container.querySelector('header img')?.getAttribute('src')).toBe(
       `data:image/jpeg;base64,${photo}`,
@@ -193,6 +198,8 @@ it('shows the profile photo and signs out from the account dialog', async () => 
   // Private data of the previous session leaves the cache.
   expect(client.getQueryData(['catalog', 'fr'])).toBeUndefined()
   expect(client.getQueryData(['session'])).toBeNull()
+  expect(FakeEventSource.instances).toHaveLength(1)
+  expect(FakeEventSource.instances[0]!.readyState).toBe(FakeEventSource.CLOSED)
 })
 
 it('keeps the session open when signing out fails', async () => {

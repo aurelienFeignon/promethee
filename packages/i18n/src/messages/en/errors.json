@@ -9,6 +9,7 @@
   "UNAUTHENTICATED": "Sign in again to continue.",
   "FORBIDDEN": "Access is denied.",
   "TOO_MANY_ATTEMPTS": "Too many attempts. Wait a moment before trying again.",
+  "TOO_MANY_STREAMS": "Too many live connections are open for this account. Close a tab and try again.",
   "CONFLICT": "This task has changed. Check its state before trying again.",
   "INVALID_ARTIFACT": "Choose a valid binary STL file.",
   "ARTIFACT_TOO_LARGE": "The file is larger than 5 MiB.",

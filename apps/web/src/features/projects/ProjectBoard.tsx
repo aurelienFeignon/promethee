@@ -78,6 +78,9 @@ function TaskCard({
   })
   const modified =
     current.status !== task.status || current.assigneeId !== task.assigneeId
+  // The draft is kept: the 409 answer still protects the newer version.
+  const stale =
+    draft !== null && draft.version !== task.version && !saving.isPending
   return (
     <SurfacePanel labelId={id}>
       <Stack
@@ -122,6 +125,7 @@ function TaskCard({
           disabled={saving.isPending}
           onChange={(assigneeId) => setDraft({ ...current, assigneeId })}
         />
+        {stale && <Alert severity="info">{t('staleDraft')}</Alert>}
         {conflict && <Alert severity="warning">{t('errors:CONFLICT')}</Alert>}
         <QueryState
           loading={false}

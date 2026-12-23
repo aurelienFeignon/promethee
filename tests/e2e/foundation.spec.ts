@@ -446,3 +446,61 @@ test('validates the real API, local preferences and network recovery', async ({
       .getByText('Tu n’as encore déposé aucun fichier STL.'),
   ).toBeVisible()
 })
+
+test('shows the board changes of another account without reloading', async ({
+  browser,
+}) => {
+  const signIn = async (email: string, password: string) => {
+    const context = await browser.newContext()
+    const page = await context.newPage()
+    await page.goto('/')
+    await page.getByLabel('Adresse e-mail').fill(email)
+    await page.getByLabel('Mot de passe').fill(password)
+    await page.getByRole('button', { name: 'Se connecter' }).click()
+    await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()
+    return { context, page }
+  }
+  const learner = await signIn('tester@example.com', 'test-only-password')
+  const admin = await signIn('reviewer@example.com', 'admin-test-password')
+  try {
+    await learner.page.getByRole('link', { name: 'Nos projets' }).click()
+    await expect(
+      learner.page.getByRole('heading', { name: 'Nos projets' }),
+    ).toBeVisible()
+
+    await admin.page.getByRole('link', { name: 'Nos projets' }).click()
+    await admin.page.getByLabel('Nom du projet').fill('Atelier en direct')
+    await admin.page.getByRole('button', { name: 'Créer le projet' }).click()
+    await admin.page.getByLabel('Nom de la tâche').fill('Souder les fils')
+    await admin.page.getByRole('button', { name: 'Ajouter la tâche' }).click()
+    const adminTodo = admin.page.getByRole('region', { name: 'À faire' })
+    await expect(
+      adminTodo.getByRole('heading', { name: 'Souder les fils' }),
+    ).toBeVisible()
+
+    // The new project appears in the open list, then its board shows the task.
+    await learner.page.getByRole('link', { name: 'Atelier en direct' }).click()
+    await expect(
+      learner.page
+        .getByRole('region', { name: 'À faire' })
+        .getByRole('heading', { name: 'Souder les fils' }),
+    ).toBeVisible()
+
+    await adminTodo.getByLabel('Statut').selectOption('IN_PROGRESS')
+    await adminTodo.getByRole('button', { name: 'Enregistrer' }).click()
+
+    await expect(
+      learner.page
+        .getByRole('region', { name: 'En cours' })
+        .getByRole('heading', { name: 'Souder les fils' }),
+    ).toBeVisible()
+    await expect(
+      learner.page
+        .getByRole('region', { name: 'À faire' })
+        .getByRole('heading', { name: 'Souder les fils' }),
+    ).toHaveCount(0)
+  } finally {
+    await learner.context.close()
+    await admin.context.close()
+  }
+})

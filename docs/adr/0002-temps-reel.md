@@ -1,0 +1,13 @@
+# ADR 0002 — Mises à jour en temps réel
+
+Statut accepté pour la collaboration sur les projets.
+
+| Décision                 | Motif et conséquence                                                                                                                                                                                                                                             |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Server-Sent Events       | Le navigateur n’a besoin que de recevoir des avis : les écritures passent déjà par l’API REST. SSE fonctionne en HTTP simple, se reconnecte seul et traverse Caddy et nginx sans protocole supplémentaire. WebSocket et l’interrogation périodique sont écartés. |
+| Flux unique par session  | `GET /api/v1/events` exige une session valide. Le flux se ferme à la déconnexion ou à l’expiration de la session. Le nombre de flux ouverts par compte est limité.                                                                                               |
+| Avis sans données        | Un événement ne porte que des identifiants, une version et l’auteur. Le client relit les données par les routes habituelles, qui appliquent les droits. Le flux ne constitue ni une seconde source de vérité ni un canal de fuite.                               |
+| Diffusion en mémoire     | L’API tourne en une seule instance sur SQLite. Un émetteur interne publie après chaque écriture validée. Plusieurs instances exigeraient un bus partagé et une révision de cet ADR.                                                                              |
+| Reprise par invalidation | Après une reconnexion, le client invalide ses requêtes actives au lieu de rejouer les événements manqués. Les événements ne sont pas conservés.                                                                                                                  |
+| Version toujours requise | Les avis réduisent les conflits sans les supprimer. La version de chaque tâche reste la protection contre l’écrasement.                                                                                                                                          |
+| Proxy                    | L’API envoie `X-Accel-Buffering: no`, que nginx applique sans changer sa configuration. Un commentaire toutes les 25 secondes maintient la connexion ouverte sous le délai de lecture par défaut de 60 secondes.                                                 |

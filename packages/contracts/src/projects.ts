@@ -56,3 +56,28 @@ export const boardSchema = z.object({
 export type TaskInput = z.input<typeof taskInputSchema>
 export type TaskUpdate = z.input<typeof taskUpdateSchema>
 export type ProjectTask = z.infer<typeof taskSchema>
+
+/**
+ * Notice sent on the event stream after a validated write. It carries only
+ * identifiers: clients read the data again through the regular routes.
+ */
+export const realtimeEventSchema = z.discriminatedUnion('type', [
+  z.object({
+    type: z.literal('project.created'),
+    projectId: z.uuid(),
+    by: z.uuid(),
+  }),
+  z.object({
+    type: z.literal('task.changed'),
+    projectId: z.uuid(),
+    taskId: z.uuid(),
+    version: z.number().int().positive(),
+    by: z.uuid(),
+  }),
+  z.object({
+    type: z.literal('project.artifacts.changed'),
+    projectId: z.uuid(),
+    by: z.uuid(),
+  }),
+])
+export type RealtimeEvent = z.infer<typeof realtimeEventSchema>

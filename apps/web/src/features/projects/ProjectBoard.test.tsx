@@ -438,3 +438,65 @@ it('keeps the draft after a server error and retries the same update', async () 
   ])
   expect(screen.queryByText('La base est indisponible.')).toBeNull()
 })
+
+it('keeps the draft and warns when another account changes the task', async () => {
+  let version = 1
+  const staleText =
+    'Cette tâche vient d’être modifiée par un autre compte. Vérifie son état avant d’enregistrer.'
+  const api = mockApi({
+    [`GET ${tasksPath}`]: () => ({
+      body: {
+        tasks: [
+          task(11, {
+            title: 'Visser',
+            assigneeId: version === 1 ? null : admin.id,
+            version,
+          }),
+        ],
+        assignees,
+      },
+    }),
+    [`PATCH ${tasksPath}/${uuid(11)}`]: () => apiError('CONFLICT', 409),
+  })
+  const { client } = await renderBoard()
+  await screen.findByRole('heading', { name: 'Visser' })
+  const assignee = () =>
+    card('Visser').getByRole('combobox', { name: 'Attribuée à' })
+  await userEvent.selectOptions(assignee(), learner.id)
+
+  // A realtime notice reloads the board after another account's edit.
+  version = 2
+  await client.invalidateQueries()
+
+  expect(await card('Visser').findByText(staleText)).toBeTruthy()
+  expect(assignee()).toHaveProperty('value', learner.id)
+  await userEvent.click(
+    card('Visser').getByRole('button', { name: 'Enregistrer' }),
+  )
+  expect(patches(api.calls)[0]?.body).toMatchObject({ version: 1 })
+  expect(
+    await card('Visser').findByText(
+      'Cette tâche a changé. Vérifie son état avant de réessayer.',
+    ),
+  ).toBeTruthy()
+  expect(card('Visser').queryByText(staleText)).toBeNull()
+})
+
+it('shows no stale notice without a draft', async () => {
+  let version = 1
+  mockApi({
+    [`GET ${tasksPath}`]: () => ({
+      body: { tasks: [task(12, { title: 'Peindre', version })], assignees },
+    }),
+  })
+  const { client } = await renderBoard()
+  await screen.findByRole('heading', { name: 'Peindre' })
+
+  version = 2
+  await client.invalidateQueries()
+
+  expect(screen.queryByRole('alert')).toBeNull()
+  expect(
+    screen.queryByText(/vient d’être modifiée par un autre compte/),
+  ).toBeNull()
+})

@@ -16,6 +16,9 @@ import type { ArtifactStorage } from '../artifacts/routes.js'
 import { projectsRoutes } from '../projects/routes.js'
 import type { ProjectsRepository } from '@promethee/database'
 import { curriculumRoutes } from '../curriculum/routes.js'
+import { createEventBus } from '../events/bus.js'
+import type { EventBus } from '../events/bus.js'
+import { eventsRoutes } from '../events/routes.js'
 import type { CurriculumRepository } from '@promethee/database'
 import { verifyPassword } from './password.js'
 
@@ -25,6 +28,10 @@ export interface AuthOptions {
   curriculum?: CurriculumRepository
   projects?: ProjectsRepository
   artifacts?: ArtifactStorage
+  /** Broadcasts the notices of the event stream; one bus per application. */
+  events?: EventBus
+  /** Delay between the session checks of an event stream. */
+  eventHeartbeatMs?: number
 }
 
 const sessionSeconds = 12 * 60 * 60
@@ -49,7 +56,15 @@ function sessionCookie(token: string, maxAge: number, origin: string) {
 
 export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   instance,
-  { repository, origins, curriculum, projects, artifacts },
+  {
+    repository,
+    origins,
+    curriculum,
+    projects,
+    artifacts,
+    events = createEventBus(instance.log),
+    eventHeartbeatMs,
+  },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
   const attempts = new Map<string, { expiresAt: number; count: number }>()
@@ -73,7 +88,16 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   if (curriculum)
     await app.register(curriculumRoutes, { repository: curriculum, getProfile })
   if (projects)
-    await app.register(projectsRoutes, { repository: projects, getProfile })
+    await app.register(projectsRoutes, {
+      repository: projects,
+      getProfile,
+      events,
+    })
+  await app.register(eventsRoutes, {
+    bus: events,
+    getProfile,
+    heartbeatMs: eventHeartbeatMs,
+  })
 
   if (artifacts)
     await app.register(artifactsRoutes, { ...artifacts, getProfile })

@@ -88,6 +88,10 @@ Depuis la fiche d’un projet, les deux comptes rattachent un fichier de la bibl
 
 Dans une leçon, l’encart **Ma réalisation** rattache un STL déposé par le compte connecté. Chaque compte garde au plus une réalisation par leçon, visible seulement par lui et rappelée dans l’historique. Retirer la réalisation conserve le fichier dans la bibliothèque.
 
+## Mises à jour en direct
+
+Une fois connecté, le navigateur ouvre `GET /api/v1/events`, un flux Server-Sent Events. Après chaque création de projet, création ou modification de tâche, rattachement ou retrait de fichier, l’API y publie un avis qui ne contient que des identifiants, la version de la tâche et l’auteur. Le client relit alors les données concernées par les routes habituelles. Après une coupure, il recharge les requêtes affichées. Le flux exige une session, se ferme au plus 25 secondes après la déconnexion ou l’expiration de celle-ci et se limite à cinq connexions par compte (`429 TOO_MANY_STREAMS` au-delà). Les avis restent en mémoire : l’API doit tourner en une seule instance (ADR 0002).
+
 ## Contrôles
 
 ```sh
@@ -112,7 +116,7 @@ docker compose run --rm --no-deps promethee-api pnpm db:migrate
 docker compose up -d --wait
 ```
 
-Le serveur statique Nginx assure le repli SPA et relaie l’API sur le même domaine. Le seul port publié est `127.0.0.1:8080`. Pour Traefik, le routage cible est `/` vers le web et `/api` vers l’API. Garder la phase 0 sur une interface locale. La migration `deploy` est une opération explicite, à exécuter après sauvegarde lors d’une mise à jour. Créer les nouvelles migrations avec `pnpm db:migrate:dev --name nom` sur une base de développement. Si SQLite signale `database is locked` alors qu’une migration est en attente, arrêter temporairement l’API, relancer la migration, puis redémarrer l’API.
+Le serveur statique Nginx assure le repli SPA et relaie l’API sur le même domaine. Le seul port publié est `127.0.0.1:8080`. Le flux d’événements envoie l’en-tête `X-Accel-Buffering: no`, qui désactive la mise en tampon de Nginx, et un commentaire toutes les 25 secondes, sous le délai de lecture par défaut de 60 secondes. Un autre proxy ne doit ni mettre en tampon ni compresser `/api/v1/events`. Pour Traefik, le routage cible est `/` vers le web et `/api` vers l’API. Garder la phase 0 sur une interface locale. La migration `deploy` est une opération explicite, à exécuter après sauvegarde lors d’une mise à jour. Créer les nouvelles migrations avec `pnpm db:migrate:dev --name nom` sur une base de développement. Si SQLite signale `database is locked` alors qu’une migration est en attente, arrêter temporairement l’API, relancer la migration, puis redémarrer l’API.
 
 ## Sauvegarde et restauration
 
