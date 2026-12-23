@@ -76,5 +76,5 @@ describe('foundation API', () => {
     } finally {
       await rm(folder, { recursive: true, force: true })
     }
-  }, 60_000)
+  }, 30_000)
 })

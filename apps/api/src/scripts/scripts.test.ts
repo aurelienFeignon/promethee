@@ -1,13 +1,12 @@
-import { execFileSync } from 'node:child_process'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Readable } from 'node:stream'
-import { fileURLToPath, pathToFileURL } from 'node:url'
 import type { CourseSource, ExerciseSource } from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { verifyPassword } from '../modules/auth/password.js'
+import { migratedDatabaseUrl } from '../test/harness.js'
 import { createUser } from './create-user.js'
 import { publishCourse } from './publish-course.js'
 import { publishExercise } from './publish-exercise.js'
@@ -44,12 +43,7 @@ async function json(name: string, value: unknown) {
 
 beforeAll(async () => {
   folder = await mkdtemp(join(tmpdir(), 'promethee-scripts-'))
-  databaseUrl = pathToFileURL(join(folder, 'test.db')).href
-  execFileSync('pnpm', ['db:migrate'], {
-    cwd: fileURLToPath(new URL('../../../../', import.meta.url)),
-    env: { ...process.env, DATABASE_URL: databaseUrl },
-    stdio: 'pipe',
-  })
+  databaseUrl = await migratedDatabaseUrl(folder)
   database = await createDatabase(databaseUrl)
 })
 

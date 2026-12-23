@@ -1,8 +1,7 @@
-import { execFileSync } from 'node:child_process'
-import { mkdtemp, rm } from 'node:fs/promises'
+import { copyFile, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { pathToFileURL } from 'node:url'
 import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
 import type { CourseSource, ExerciseSource } from '@promethee/contracts'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -86,11 +85,8 @@ beforeAll(async () => {
   folder = await mkdtemp(join(tmpdir(), 'promethee-database-curriculum-'))
   const filename = join(folder, 'test.db')
   const url = pathToFileURL(filename).href
-  execFileSync('pnpm', ['db:migrate'], {
-    cwd: fileURLToPath(new URL('../../../', import.meta.url)),
-    env: { ...process.env, DATABASE_URL: url },
-    stdio: 'pipe',
-  })
+  // Template migrated once by vitest.global-setup.ts.
+  await copyFile(process.env.PROMETHEE_TEST_DATABASE!, filename)
   database = await createDatabase(url)
   raw = new PrismaClient({
     adapter: new PrismaBetterSqlite3({ url: filename }),

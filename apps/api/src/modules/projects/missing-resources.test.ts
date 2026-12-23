@@ -27,7 +27,7 @@ beforeAll(async () => {
   project = (
     await send('POST', '/projects', { title: 'Robot', description: '' })
   ).json<{ id: string }>().id
-}, 60_000)
+})
 
 afterAll(() => harness?.close())
 

@@ -2,17 +2,18 @@ import { execFileSync } from 'node:child_process'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
 import { createHash } from 'node:crypto'
 import { courseSourceSchema } from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
 import { createApp } from '../../app'
+import { migratedDatabaseUrl } from '../../test/harness'
 
 it('publishes immutable bilingual content and requires a session to read it', async () => {
   const root = fileURLToPath(new URL('../../../../../', import.meta.url))
   const folder = await mkdtemp(join(tmpdir(), 'promethee-curriculum-'))
-  const url = pathToFileURL(join(folder, 'test.db')).href
+  const url = await migratedDatabaseUrl(folder)
   const run = (args: string[]) =>
     execFileSync('pnpm', args, {
       cwd: root,
@@ -20,7 +21,6 @@ it('publishes immutable bilingual content and requires a session to read it', as
       stdio: 'pipe',
     })
   try {
-    run(['db:migrate'])
     const expansionPath = 'content/freecad/course.json'
     const expanded = courseSourceSchema.parse(
       JSON.parse(
@@ -464,4 +464,4 @@ it('publishes immutable bilingual content and requires a session to read it', as
   } finally {
     await rm(folder, { recursive: true, force: true })
   }
-}, 60_000)
+}, 45_000)

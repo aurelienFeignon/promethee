@@ -49,7 +49,7 @@ beforeAll(async () => {
     role: 'LEARNER',
     passwordHash: await hashPassword(password),
   })
-}, 60_000)
+})
 
 afterAll(() => harness?.close())
 afterEach(() => {

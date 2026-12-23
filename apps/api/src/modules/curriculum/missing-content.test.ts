@@ -49,7 +49,7 @@ beforeAll(async () => {
   await harness.database.curriculum.publish(source, courseDigest(source))
   learner = (await harness.signIn('LEARNER')).cookie
   admin = (await harness.signIn('ADMIN')).cookie
-}, 60_000)
+})
 
 afterAll(() => harness?.close())
 
