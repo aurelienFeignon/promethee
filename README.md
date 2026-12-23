@@ -75,7 +75,7 @@ Pour étoffer une publication existante, ajouter des leçons à la fin de leur m
 
 Pour réviser un texte publié, conserver le fichier JSON qui a servi à la dernière publication. Exécuter `pnpm content:publish chemin/vers/course.json --revise-from chemin/vers/ancienne-version.json`. La révision exige la version publiée comme base et conserve les parcours, modules, leçons, titres et l’ordre des étapes. Les repères continuent de pointer vers les mêmes étapes.
 
-Les autres parcours fournis sont `content/3d-printing/course.json` et `content/electronics/course.json`. Publier chaque fichier avec `pnpm content:publish chemin/vers/course.json`.
+Les autres parcours fournis sont `content/3d-printing/course.json`, `content/3d-printer-start/course.json` et `content/electronics/course.json`. Publier chaque fichier avec `pnpm content:publish chemin/vers/course.json`.
 
 Le champ facultatif `audience` indique l’âge visé, par exemple `{ "minAge": 9, "maxAge": 12 }`. Les âges vont de 3 à 18 ans. Sans `maxAge`, le parcours s’adresse aux apprenants de `minAge` ans et plus. Le catalogue affiche cette tranche et signale « Adapté à ton âge » lorsque l’âge du profil connecté s’y trouve, sans masquer les autres parcours. L’extension refuse un changement d’`audience`. La révision peut l’ajouter, le modifier ou le retirer en même temps que les textes. Pour un parcours publié avant l’ajout de son `audience`, réviser depuis la version précédente du fichier, par exemple `git show <commit>:content/freecad/course.json > data/freecad-avant.json` puis `pnpm content:publish content/freecad/course.json --revise-from data/freecad-avant.json`.
 

@@ -1,0 +1,1228 @@
+{
+  "slug": "3d-printer-start",
+  "translations": {
+    "fr": {
+      "title": "Premiers pas avec l’imprimante 3D — Centauri Carbon 2",
+      "summary": "Avec un adulte, prépare l’atelier, monte et calibre l’Elegoo Centauri Carbon 2, puis imprime en PLA tes premières pièces. Le parcours s’adapte à ta machine (simple ou Combo avec CANVAS), à ton mode d’envoi (clé USB, réseau local ou cloud) et à ton trancheur (OrcaSlicer ou ElegooSlicer)."
+    },
+    "en": {
+      "title": "First steps with the 3D printer — Centauri Carbon 2",
+      "summary": "With an adult, set up the workshop, assemble and calibrate the Elegoo Centauri Carbon 2, then print your first PLA parts. The course adapts to your machine (standard or Combo with CANVAS), to how you send files (USB stick, local network or cloud) and to your slicer (OrcaSlicer or ElegooSlicer)."
+    }
+  },
+  "audience": {
+    "minAge": 10
+  },
+  "modules": [
+    {
+      "slug": "prepare-workshop",
+      "translations": {
+        "fr": {
+          "title": "Préparer l’atelier"
+        },
+        "en": {
+          "title": "Prepare the workshop"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "workshop-rules",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Les règles et la fiche de l’atelier",
+              "summary": "Découvre la machine éteinte, choisis sa place, écris les règles de l’atelier et remplis la fiche qui guidera tout le parcours.",
+              "steps": [
+                {
+                  "title": "Préparer le carnet",
+                  "instruction": "Prends un carnet d’atelier et un crayon. L’imprimante reste débranchée pendant toute la leçon.\n\nDans ce parcours, l’adulte est l’opérateur : il branche, allume, lance et arrête la machine. Toi, tu es le copilote : tu lis, tu prépares, tu observes et tu vérifies. Le manuel d’Elegoo réserve l’appareil à des personnes expérimentées. C’est pour cela que l’adulte garde les commandes.\n\nSi la machine est encore dans son carton, fais la visite sur les schémas du manuel. Tu la referas en vrai à la fin de la leçon de montage."
+                },
+                {
+                  "title": "Sécurité : repérer les trois zones à risque",
+                  "instruction": "Montre avec ton doigt, sans toucher, les trois zones à risque.\n\n1. La zone chaude : la buse peut monter jusqu’à 350 °C et le plateau jusqu’à 110 °C.\n2. La zone qui bouge : la tête et le plateau se déplacent vite. Ils peuvent pincer les doigts.\n3. La zone électrique : le cordon secteur, la prise et l’interrupteur.\n\nRègle à retenir : « porte fermée, mains dehors »."
+                },
+                {
+                  "title": "Nommer les parties de la machine",
+                  "instruction": "Avec l’adulte, nomme chaque partie et écris son nom dans le carnet :\n\n- la buse, le petit embout chaud d’où sort le plastique fondu ;\n- le plateau, sur lequel la pièce est fabriquée ;\n- la tôle flexible posée sur le plateau. Elle a deux faces : une face texturée (PEI, un plastique rugueux sur lequel le PLA accroche bien) et une face lisse prévue pour le PLA ;\n- la porte vitrée et l’écran tactile ;\n- la prise et l’interrupteur, à l’arrière.\n\nCherche l’interrupteur avec l’adulte, près de la prise. Vérifie son emplacement exact sur ta machine et note-le : c’est lui qu’on coupe en cas d’urgence."
+                },
+                {
+                  "title": "Choisir l’emplacement",
+                  "instruction": "Choisissez ensemble la place de l’imprimante. Coche chaque point dans le carnet :\n\n- une table stable et solide : la machine pèse 17,5 kg, et environ 19,4 kg en version Combo ;\n- une prise murale reliée à la terre, sans multiprise bon marché : la machine consomme jusqu’à 1 100 W ;\n- l’adulte atteint l’interrupteur et la prise sans passer le bras au-dessus de la machine ;\n- une pièce que l’on peut aérer, entre 5 et 40 °C ;\n- pas ta chambre : la machine va dans une pièce où tu n’es jamais seul avec elle."
+                },
+                {
+                  "title": "Si tu as le module CANVAS",
+                  "instruction": "Le module CANVAS charge jusqu’à 4 bobines. Il se pose en haut de la machine et les 4 porte-bobines se fixent sur les côtés.\n\nLa version Combo mesure 500 × 480 × 743 mm. Avec un mètre, vérifie que l’emplacement laisse cette place, sur les côtés et en hauteur. Note les mesures dans le carnet."
+                },
+                {
+                  "title": "Écrire les règles de l’atelier",
+                  "instruction": "Recopie ces six règles dans le carnet :\n\n1. L’adulte branche, allume, lance et arrête la machine. Tu appuies sur un bouton seulement quand il t’y invite.\n2. Porte fermée pendant toute l’impression, mains dehors.\n3. On ne met pas la main dans la machine tant que l’écran affiche une buse au-dessus de 50 °C ou un plateau au-dessus de 40 °C. Ce sont les seuils de notre atelier.\n4. On sort la tôle et on décolle la pièce hors de la machine, une fois tout refroidi.\n5. Pas d’impression la nuit ni sans adulte à la maison.\n6. Fumée, odeur de brûlé ou bruit anormal : tu t’éloignes et tu préviens l’adulte, qui coupe l’interrupteur. On aère la pièce après chaque impression.\n\nAjoute : les outils coupants (grattoir, aiguille, pince) sont rangés et manipulés par l’adulte. Signez les règles tous les deux."
+                },
+                {
+                  "title": "Fiche atelier : la machine",
+                  "instruction": "Dessine une fiche à quatre cases dans le carnet : Machine, Envoi des fichiers, Trancheur, Filament. Les leçons suivantes contiennent des étapes qui commencent par « Si… ». Tu ne fais que celles qui correspondent à ta fiche.\n\nCase Machine : regarde l’étiquette du carton avec l’adulte. Le mot « Combo » et la présence du module CANVAS (un boîtier à 4 emplacements de bobine) indiquent la version Combo. Écris « CC2 simple » ou « Combo (CANVAS) ».\n\nVérifie aussi que le carton indique bien « Centauri Carbon 2 ». La « Centauri 2 », sans le mot Carbon, est une autre machine, ouverte et sans porte. Ce parcours ne la couvre pas."
+                },
+                {
+                  "title": "Fiche atelier : l’envoi des fichiers",
+                  "instruction": "L’adulte choisit comment les fichiers arrivent à l’imprimante. Écris son choix dans la case :\n\n- Clé USB : la machine reste hors réseau et aucun compte n’est créé. Aucune donnée n’est envoyée, sauf si l’adulte connecte un moment la machine pour une mise à jour.\n- Réseau local (mode LAN Only) : la machine utilise le Wi-Fi de la maison, sans compte, avec un code d’accès.\n- Cloud : la machine passe par Internet et par un compte Elegoo. Ce compte sert à l’application Elegoo Matrix et à l’accès à distance. La machine envoie aussi à Elegoo des informations sur son fonctionnement.\n\nElegoo indique que ses services ne sont pas conçus pour les enfants et que l’utilisateur du compte doit avoir 18 ans ou plus."
+                },
+                {
+                  "title": "Si tu choisis le cloud",
+                  "instruction": "Le compte Elegoo est celui de l’adulte, jamais le tien. On n’écrit jamais ton nom et on ne met jamais ta photo dans l’application.\n\nLa caméra est dans la machine et vise le plateau. En mode cloud, ses images peuvent être envoyées à Elegoo. Règle de l’atelier : on ne colle pas son visage à la vitre, et l’adulte ne partage aucune image où tu apparais.\n\nÉcris dans la fiche : « compte de l’adulte »."
+                },
+                {
+                  "title": "Fiche atelier : le trancheur",
+                  "instruction": "Un trancheur est un logiciel qui découpe la pièce en couches et prépare le fichier que l’imprimante lit (le G-code).\n\n- OrcaSlicer : celui du parcours « Impression 3D — OrcaSlicer ».\n- ElegooSlicer : le logiciel officiel d’Elegoo, fourni sur la clé USB de la boîte.\n\nÉcris le choix de l’adulte dans la case. OrcaSlicer avec la clé USB est le chemin le plus simple. Pour imprimer en plusieurs couleurs avec le CANVAS, Elegoo documente la méthode dans ElegooSlicer."
+                },
+                {
+                  "title": "Fiche atelier : le filament",
+                  "instruction": "Dans ce parcours, on imprime seulement en PLA, une matière facile et adaptée à l’atelier. Les autres matières (PETG, ABS, ASA, TPU…) sont réservées à l’adulte, en dehors du parcours. On évite aussi pour l’instant les PLA spéciaux : soie, bois, carbone ou phosphorescent.\n\nÉcris dans la case l’un de ces trois cas :\n\n- Échantillon seul : la petite bobine livrée dans la boîte ;\n- Bobine Elegoo PLA avec étiquette RFID (une puce que le CANVAS sait lire) ;\n- PLA d’une autre marque."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Les quatre cases de la fiche atelier sont remplies. Les six règles sont signées par l’adulte et par toi.\n\nMontre à l’adulte les trois zones à risque et l’interrupteur d’urgence, puis récite la règle « porte fermée, mains dehors ». Si une case reste vide, laisse un point d’interrogation et complète-la à la leçon suivante, en ouvrant le carton."
+                }
+              ]
+            },
+            "en": {
+              "title": "Workshop rules and setup card",
+              "summary": "Explore the switched-off machine, choose where it goes, write the workshop rules and fill in the card that guides the whole course.",
+              "steps": [
+                {
+                  "title": "Get the notebook ready",
+                  "instruction": "Take a workshop notebook and a pencil. The printer stays unplugged for the whole lesson.\n\nIn this course, the adult is the operator: they plug in, switch on, start and stop the machine. You are the co-pilot: you read, prepare, watch and check. Elegoo’s manual says the machine is meant for experienced people. That is why the adult keeps the controls.\n\nIf the machine is still in its box, do the tour with the manual’s drawings. You will do it again for real at the end of the assembly lesson."
+                },
+                {
+                  "title": "Safety: find the three risk zones",
+                  "instruction": "Point at the three risk zones without touching them.\n\n1. The hot zone: the nozzle can reach 350 °C and the bed 110 °C.\n2. The moving zone: the print head and the bed move fast. They can pinch fingers.\n3. The electrical zone: the power cord, the socket and the switch.\n\nRule to remember: “door closed, hands out”."
+                },
+                {
+                  "title": "Name the parts of the machine",
+                  "instruction": "With the adult, name each part and write it in the notebook:\n\n- the nozzle, the small hot tip where melted plastic comes out;\n- the bed, where the part is built;\n- the flexible sheet on the bed. It has two sides: a textured side (PEI, a rough plastic that PLA sticks to well) and a smooth side meant for PLA;\n- the glass door and the touch screen;\n- the power socket and the switch, at the back.\n\nLook for the switch with the adult, near the socket. Check exactly where it is on your machine and write it down: this is what you turn off in an emergency."
+                },
+                {
+                  "title": "Choose the location",
+                  "instruction": "Choose the printer’s place together. Tick each point in the notebook:\n\n- a stable, sturdy table: the machine weighs 17.5 kg, and about 19.4 kg for the Combo;\n- an earthed wall socket, without a cheap power strip: the machine uses up to 1,100 W;\n- the adult can reach the switch and the plug without reaching over the machine;\n- a room you can air out, between 5 and 40 °C;\n- not your bedroom: the machine goes in a room where you are never alone with it."
+                },
+                {
+                  "title": "If you have the CANVAS module",
+                  "instruction": "The CANVAS module feeds up to 4 spools. It sits on top of the machine, and the 4 spool holders attach to the sides.\n\nThe Combo measures 500 × 480 × 743 mm. With a tape measure, check that the location leaves this much room, on the sides and above. Write the measurements in the notebook."
+                },
+                {
+                  "title": "Write the workshop rules",
+                  "instruction": "Copy these six rules into the notebook:\n\n1. The adult plugs in, switches on, starts and stops the machine. You press a button only when they invite you to.\n2. Door closed for the whole print, hands out.\n3. No hand inside the machine while the screen shows the nozzle above 50 °C or the bed above 40 °C. These are our workshop limits.\n4. Take the sheet out and remove the part outside the machine, once everything has cooled.\n5. No printing at night or without an adult at home.\n6. Smoke, a burning smell or an unusual noise: you move away and tell the adult, who turns off the switch. Air the room after every print.\n\nAdd: sharp tools (scraper, needle, cutters) are stored away and handled by the adult. Both of you sign the rules."
+                },
+                {
+                  "title": "Setup card: the machine",
+                  "instruction": "Draw a card with four boxes in the notebook: Machine, Sending files, Slicer, Filament. The next lessons contain steps that start with “If…”. You only do the ones that match your card.\n\nMachine box: look at the label on the box with the adult. The word “Combo” and the CANVAS module (a unit with 4 spool slots) mean you have the Combo. Write “standard CC2” or “Combo (CANVAS)”.\n\nAlso check that the box says “Centauri Carbon 2”. The “Centauri 2”, without the word Carbon, is a different, open machine with no door. This course does not cover it."
+                },
+                {
+                  "title": "Setup card: sending files",
+                  "instruction": "The adult chooses how files reach the printer. Write their choice in the box:\n\n- USB stick: the machine stays offline and no account is created. No data is sent, unless the adult connects the machine for a moment to update it.\n- Local network (LAN Only mode): the machine uses the home Wi-Fi, with no account and an access code.\n- Cloud: the machine goes through the Internet and an Elegoo account. This account is used by the Elegoo Matrix app and for remote access. The machine also sends Elegoo information about how it is working.\n\nElegoo states that its services are not designed for children and that the account user must be 18 or older."
+                },
+                {
+                  "title": "If you choose the cloud",
+                  "instruction": "The Elegoo account belongs to the adult, never to you. Your name and your photo never go into the app.\n\nThe camera is inside the machine and points at the bed. In cloud mode, its pictures can be sent to Elegoo. Workshop rule: do not press your face against the glass, and the adult never shares a picture you appear in.\n\nWrite on the card: “adult’s account”."
+                },
+                {
+                  "title": "Setup card: the slicer",
+                  "instruction": "A slicer is software that cuts the part into layers and prepares the file the printer reads (the G-code).\n\n- OrcaSlicer: the one used in the “3D Printing — OrcaSlicer” course.\n- ElegooSlicer: Elegoo’s official software, supplied on the USB stick in the box.\n\nWrite the adult’s choice in the box. OrcaSlicer with the USB stick is the simplest path. For multi-colour printing with the CANVAS, Elegoo documents the method in ElegooSlicer."
+                },
+                {
+                  "title": "Setup card: the filament",
+                  "instruction": "In this course, you only print with PLA, an easy material suited to the workshop. Other materials (PETG, ABS, ASA, TPU…) are for the adult, outside the course. For now, also avoid special PLAs: silk, wood, carbon or glow-in-the-dark.\n\nWrite one of these three cases in the box:\n\n- Sample only: the small spool supplied in the box;\n- Elegoo PLA spool with an RFID tag (a chip the CANVAS can read);\n- PLA from another brand."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. All four boxes of the setup card are filled in. The six rules are signed by the adult and by you.\n\nShow the adult the three risk zones and the emergency switch, then say the rule “door closed, hands out”. If a box is still empty, put a question mark and fill it in during the next lesson, when you open the box."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "unbox-and-assemble",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Déballer et monter l’imprimante",
+              "summary": "Avec l’adulte, sors la machine du carton, retire les protections de transport et monte l’écran et le porte-bobine.",
+              "steps": [
+                {
+                  "title": "Sécurité : machine débranchée, deux adultes pour porter",
+                  "instruction": "La machine reste débranchée pendant tout le montage. Elle pèse 17,5 kg, et environ 19,4 kg en version Combo : deux adultes la sortent du carton et la posent sur la table. Toi, tu ne la portes pas.\n\nLes outils pointus de la trousse (aiguille de débouchage, lame de grattoir) restent dans les mains de l’adulte."
+                },
+                {
+                  "title": "Cocher le contenu de la boîte",
+                  "instruction": "Ouvre le manuel à la page du contenu de la boîte et coche chaque élément trouvé.\n\nVersion simple : écran tactile, support et porte-bobine, câble du capteur de fin de filament, cordon secteur, manuel, et une trousse avec aiguille de débouchage, clés Allen de 1,5, 2, 2,5 et 3 mm, tournevis, échantillon de filament, essuie-buse de rechange, clé USB, lame de grattoir et vis.\n\nVersion Combo : la liste comprend en plus le CANVAS, le hub 4-en-1, 4 tubes PTFE, 4 porte-bobines, le support du CANVAS, le chapeau et un câble 4 broches. Suis la liste du manuel de ta version.\n\nNote la couleur de l’échantillon et regarde s’il porte une étiquette RFID."
+                },
+                {
+                  "title": "Retirer les mousses",
+                  "instruction": "L’adulte ouvre la porte et sort de la machine les mousses, l’écran et la boîte à outils. Si tu as le Combo, il sort aussi le chapeau, l’essuie-buse et le CANVAS rangés dans l’enceinte.\n\nTu regardes à l’intérieur avec une lampe et tu signales chaque mousse qui reste."
+                },
+                {
+                  "title": "Retirer les vis de transport",
+                  "instruction": "Trois vis marquées en bleu bloquent le plateau pendant le transport : deux à l’avant et une à l’arrière, au centre.\n\nL’adulte les retire avec la clé Allen de 2,5 mm. Tu les ranges dans un sachet sur lequel tu écris « vis de transport ». Elles serviront si la machine doit voyager. Compte-les : il doit y en avoir 3."
+                },
+                {
+                  "title": "Brancher l’écran",
+                  "instruction": "L’écran se branche avec une nappe, un câble plat et souple. Avant que l’adulte la branche, vérifie que ses contacts dorés sont tournés vers le haut.\n\nL’adulte branche la nappe sur l’écran, glisse l’écran dans sa fente en façade et appuie pour le verrouiller. Vérifie qu’il ne bouge plus."
+                },
+                {
+                  "title": "Si tu as la CC2 simple",
+                  "instruction": "L’adulte fixe le support du porte-bobine sur le profilé en aluminium avec 2 vis HM3×14, puis enclenche le porte-bobine en le poussant vers le bas.\n\nEnsuite, il branche le câble du capteur de fin de filament : le connecteur coudé à l’arrière de l’imprimante, le connecteur droit sur le capteur. Ce capteur détecte quand le filament manque. Tu vérifies que les deux connecteurs sont enfoncés."
+                },
+                {
+                  "title": "Si tu as le module CANVAS",
+                  "instruction": "Arrête le montage ici. Le CANVAS, ses tubes, ses porte-bobines et le chapeau se montent à la leçon suivante, dans une autre séance de 20 minutes.\n\nRange les pièces du CANVAS ensemble, à l’abri, avec leurs vis."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le sachet contient 3 vis de transport. L’écran est verrouillé. Aucune mousse ne reste dans l’enceinte. La liste du contenu est cochée. CC2 simple : le porte-bobine est fixé et le câble du capteur est branché.\n\nSi tu as fait la visite sur les schémas à la leçon « Les règles et la fiche de l’atelier », refais-la maintenant sur la vraie machine, toujours débranchée."
+                }
+              ]
+            },
+            "en": {
+              "title": "Unbox and assemble the printer",
+              "summary": "With the adult, take the machine out of its box, remove the shipping protection and fit the screen and spool holder.",
+              "steps": [
+                {
+                  "title": "Safety: machine unplugged, two adults to lift",
+                  "instruction": "The machine stays unplugged for the whole assembly. It weighs 17.5 kg, and about 19.4 kg for the Combo: two adults take it out of the box and put it on the table. You do not carry it.\n\nThe pointed tools in the kit (unclogging needle, scraper blade) stay in the adult’s hands."
+                },
+                {
+                  "title": "Tick the box contents",
+                  "instruction": "Open the manual at the box contents page and tick each item you find.\n\nStandard version: touch screen, spool holder and bracket, filament runout sensor cable, power cord, manual, and a kit with an unclogging needle, 1.5, 2, 2.5 and 3 mm Allen keys, a screwdriver, a filament sample, a spare nozzle wiper, a USB stick, a scraper blade and screws.\n\nCombo version: the list also includes the CANVAS, the 4-in-1 hub, 4 PTFE tubes, 4 spool holders, the CANVAS bracket, the top cover and a 4-pin cable. Follow the list in the manual for your version.\n\nWrite down the sample’s colour and check whether it has an RFID tag."
+                },
+                {
+                  "title": "Remove the foam",
+                  "instruction": "The adult opens the door and takes the foam, the screen and the tool box out of the machine. If you have the Combo, they also take out the top cover, the nozzle wiper and the CANVAS stored inside.\n\nYou look inside with a torch and point out any foam left."
+                },
+                {
+                  "title": "Remove the shipping screws",
+                  "instruction": "Three screws marked in blue lock the bed during shipping: two at the front and one at the back, in the middle.\n\nThe adult removes them with the 2.5 mm Allen key. You put them in a bag labelled “shipping screws”. They will be needed if the machine travels. Count them: there must be 3."
+                },
+                {
+                  "title": "Connect the screen",
+                  "instruction": "The screen connects with a ribbon cable, a flat and flexible cable. Before the adult plugs it in, check that its gold contacts face up.\n\nThe adult connects the ribbon cable to the screen, slides the screen into its slot at the front and presses to lock it. Check that it no longer moves."
+                },
+                {
+                  "title": "If you have the standard CC2",
+                  "instruction": "The adult fixes the spool holder bracket to the aluminium profile with 2 HM3×14 screws, then clicks the spool holder in by pushing it down.\n\nNext, they connect the filament runout sensor cable: the angled connector at the back of the printer, the straight connector on the sensor. This sensor detects when filament runs out. You check that both connectors are pushed fully in."
+                },
+                {
+                  "title": "If you have the CANVAS module",
+                  "instruction": "Stop the assembly here. The CANVAS, its tubes, its spool holders and the top cover are fitted in the next lesson, in another 20-minute session.\n\nKeep the CANVAS parts together in a safe place, with their screws."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The bag holds 3 shipping screws. The screen is locked. No foam is left inside. The contents list is ticked. Standard CC2: the spool holder is fixed and the sensor cable is connected.\n\nIf you did the tour on the drawings in the “Workshop rules and setup card” lesson, do it again now on the real machine, still unplugged."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "assemble-canvas",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Monter le module CANVAS",
+              "summary": "Pour le Combo : installe le CANVAS, ses tubes et ses quatre porte-bobines en contrôlant chaque numéro.",
+              "steps": [
+                {
+                  "title": "Si tu as la CC2 simple",
+                  "instruction": "Cette leçon concerne seulement la version Combo. Passe directement à la leçon « Premier démarrage, connexion et calibration ».\n\nSi un jour vous ajoutez un kit CANVAS, l’adulte suivra le guide de mise à niveau d’Elegoo : il diffère un peu de ce montage."
+                },
+                {
+                  "title": "Sécurité : l’adulte en hauteur, toi au sol",
+                  "instruction": "La machine reste débranchée. Le CANVAS et le chapeau se montent en haut de la machine : l’adulte travaille sur un escabeau stable si c’est trop haut pour lui. Toi, tu restes au sol.\n\nTon rôle : lire le manuel Combo à voix haute, passer les pièces et contrôler les numéros. Range les petites vis dans des bols pour ne pas les perdre."
+                },
+                {
+                  "title": "Trier les vis",
+                  "instruction": "Suis la liste des vis du manuel Combo et trie-les par taille dans des bols étiquetés.\n\nLis les références : « PM3×8 » désigne une vis de 3 mm de diamètre et de 8 mm de long. Pour ce montage, le manuel cite notamment 2 vis PM3×50 pour le support du CANVAS, 3 vis PM3×8 pour le CANVAS, 2 vis PM3×6 pour le hub et 8 vis pour le support des porte-bobines. Vérifie leurs noms dans ton manuel."
+                },
+                {
+                  "title": "Fixer l’essuie-buse",
+                  "instruction": "L’essuie-buse est une petite pièce qui nettoie la buse quand elle purge du plastique.\n\nSi ton manuel Combo le demande, l’adulte visse l’essuie-buse à l’arrière. Coche l’étape."
+                },
+                {
+                  "title": "Monter le support et le CANVAS",
+                  "instruction": "L’adulte retire les bouchons en silicone prévus par le manuel, fixe le support du CANVAS avec les 2 vis PM3×50, puis pose le CANVAS et le fixe avec les 3 vis PM3×8.\n\nTu coches chaque étape dans le manuel au fur et à mesure."
+                },
+                {
+                  "title": "Monter le hub sur la tête",
+                  "instruction": "Le hub 4-en-1 réunit les 4 filaments avant la tête d’impression. L’adulte le fixe sur la tête avec les 2 vis PM3×6.\n\nVérifie que le hub ne bouge pas quand l’adulte le touche doucement."
+                },
+                {
+                  "title": "Raccorder les 4 tubes",
+                  "instruction": "Les 4 tubes PTFE guident les filaments du CANVAS jusqu’au hub. L’adulte enfonce chaque tube dans son raccord sur le dessus, puis pose les clips.\n\nCompte les clips en place : il en faut un par raccord. Signale tout tube qui ressort quand on le tire doucement."
+                },
+                {
+                  "title": "Poser les porte-bobines à leur numéro",
+                  "instruction": "L’adulte fixe le support des porte-bobines avec ses 8 vis. Ensuite, chaque porte-bobine porte un numéro, et le châssis aussi.\n\nAvant chaque fixation, lis à voix haute le numéro du porte-bobine et celui de sa place : ils doivent être identiques. Le wiki d’Elegoo explique pourquoi : si les numéros sont inversés, le rembobinage du filament échoue et le filament se bloque."
+                },
+                {
+                  "title": "Brancher le câble 4 broches",
+                  "instruction": "Le câble 4 broches relie le CANVAS à la machine. L’adulte branche le connecteur coudé à l’arrière de la machine et le connecteur droit sur le CANVAS.\n\nVérifie que les deux connecteurs sont bien enfoncés."
+                },
+                {
+                  "title": "Poser le chapeau",
+                  "instruction": "Le chapeau couvre le dessus de la machine et son extension couvre le CANVAS. L’adulte le pose et le verrouille comme le montre le manuel Combo.\n\nVérifie qu’il est stable et qu’aucun tube n’est écrasé dessous."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Les 4 porte-bobines portent le même numéro que leur place sur le châssis. Les 4 tubes sont clipsés. Le câble 4 broches est branché. Le chapeau est en place. L’essuie-buse est vissé, si ton manuel le demande. Aucune vis prévue par le manuel ne reste dans les bols.\n\nÉcris la durée réelle du montage dans le carnet."
+                }
+              ]
+            },
+            "en": {
+              "title": "Assemble the CANVAS module",
+              "summary": "For the Combo: fit the CANVAS, its tubes and its four spool holders, checking every number.",
+              "steps": [
+                {
+                  "title": "If you have the standard CC2",
+                  "instruction": "This lesson is only for the Combo. Go straight to the lesson “First start-up, connection and calibration”.\n\nIf you add a CANVAS kit one day, the adult will follow Elegoo’s upgrade guide: it differs a little from this assembly."
+                },
+                {
+                  "title": "Safety: the adult up high, you on the floor",
+                  "instruction": "The machine stays unplugged. The CANVAS and the top cover go on top of the machine: the adult works on a stable step stool if it is too high for them. You stay on the floor.\n\nYour job: read the Combo manual aloud, hand over the parts and check the numbers. Put the small screws in bowls so they do not get lost."
+                },
+                {
+                  "title": "Sort the screws",
+                  "instruction": "Follow the screw list in the Combo manual and sort them by size into labelled bowls.\n\nRead the codes: “PM3×8” means a screw 3 mm in diameter and 8 mm long. For this assembly, the manual lists 2 PM3×50 screws for the CANVAS bracket, 3 PM3×8 screws for the CANVAS, 2 PM3×6 screws for the hub and 8 screws for the spool holder bracket, among others. Check their names in your manual."
+                },
+                {
+                  "title": "Fit the nozzle wiper",
+                  "instruction": "The nozzle wiper is a small part that cleans the nozzle when it purges plastic.\n\nIf your Combo manual asks for it, the adult screws the nozzle wiper on at the back. Tick the step."
+                },
+                {
+                  "title": "Fit the bracket and the CANVAS",
+                  "instruction": "The adult removes the silicone plugs named in the manual, fixes the CANVAS bracket with the 2 PM3×50 screws, then places the CANVAS and fixes it with the 3 PM3×8 screws.\n\nYou tick each step in the manual as you go."
+                },
+                {
+                  "title": "Fit the hub on the print head",
+                  "instruction": "The 4-in-1 hub brings the 4 filaments together before the print head. The adult fixes it on the head with the 2 PM3×6 screws.\n\nCheck that the hub does not move when the adult touches it gently."
+                },
+                {
+                  "title": "Connect the 4 tubes",
+                  "instruction": "The 4 PTFE tubes guide the filaments from the CANVAS to the hub. The adult pushes each tube into its fitting on top, then fits the clips.\n\nCount the clips in place: there must be one per fitting. Point out any tube that comes out when pulled gently."
+                },
+                {
+                  "title": "Fit the spool holders by number",
+                  "instruction": "The adult fixes the spool holder bracket with its 8 screws. Each spool holder has a number, and so does the frame.\n\nBefore each one is fixed, read aloud the spool holder’s number and its place’s number: they must match. Elegoo’s wiki explains why: if the numbers are swapped, filament rewinding fails and the filament jams."
+                },
+                {
+                  "title": "Connect the 4-pin cable",
+                  "instruction": "The 4-pin cable links the CANVAS to the machine. The adult plugs the angled connector into the back of the machine and the straight connector into the CANVAS.\n\nCheck that both connectors are pushed fully in."
+                },
+                {
+                  "title": "Fit the top cover",
+                  "instruction": "The top cover closes the top of the machine and its extension covers the CANVAS. The adult places it and locks it as shown in the Combo manual.\n\nCheck that it is stable and that no tube is squashed under it."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The 4 spool holders have the same number as their place on the frame. The 4 tubes are clipped. The 4-pin cable is connected. The top cover is in place. The nozzle wiper is screwed on, if your manual asks for it. No screw listed in the manual is left in the bowls.\n\nWrite the real assembly time in the notebook."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "first-boot-calibration",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Premier démarrage, connexion et calibration",
+              "summary": "L’adulte met la machine sous tension. Ensemble, vous choisissez la langue, réglez la connexion de votre fiche et lancez la calibration automatique.",
+              "steps": [
+                {
+                  "title": "Sécurité : la machine bouge et chauffe seule",
+                  "instruction": "Pendant la calibration, la machine bouge seule, vite, et chauffe. La porte reste fermée et les mains restent dehors. Tu observes à travers la vitre.\n\nSi tu entends un bruit anormal ou sens une odeur de brûlé, préviens l’adulte : il coupe l’alimentation à l’interrupteur."
+                },
+                {
+                  "title": "Mettre sous tension",
+                  "instruction": "L’adulte branche le cordon sur la prise murale reliée à la terre, puis allume la machine à l’interrupteur.\n\nRegarde l’écran s’allumer. Note l’heure dans le carnet."
+                },
+                {
+                  "title": "Choisir la langue",
+                  "instruction": "Le français fait partie des langues de l’écran. Choisis-le, avec l’accord de l’adulte.\n\nDans ce parcours, les noms de menus sont écrits en anglais, comme dans la documentation d’Elegoo, par exemple Settings (probablement Paramètres en français). Ton écran peut afficher d’autres mots en français. Recopie-les dans le carnet à côté du nom anglais.\n\nLa barre latérale a cinq icônes, de haut en bas : Accueil, Fichiers, Contrôle, Filament (ou CANVAS sur le Combo), Paramètres."
+                },
+                {
+                  "title": "Suivre l’assistant de démarrage",
+                  "instruction": "Au premier démarrage, l’écran pose des questions. Leur ordre exact n’est pas documenté : lis chaque écran à voix haute et note son titre dans le carnet. Si l’adulte a déjà allumé la machine seul pour une mise à jour, l’assistant est déjà passé : il te dit ce qu’il a choisi et tu le notes.\n\nSi l’écran propose de lier un compte, l’adulte lit attentivement. La procédure en réseau local d’Elegoo n’exige aucun compte. Cherche sur ton écran une option pour passer cette étape. S’il n’y en a pas, arrêtez-vous à cet écran et notez-le. L’adulte décide : lier son propre compte (passe alors à « Si tu utilises le cloud ») ou ne pas continuer avant d’avoir vérifié.\n\nOn ne crée jamais de compte à ton nom."
+                },
+                {
+                  "title": "Si tu imprimes par clé USB",
+                  "instruction": "Ne configure pas le Wi-Fi. La machine reste hors réseau.\n\nSi l’assistant demande le Wi-Fi, cherche une option pour passer. Si tu ne la trouves pas, note l’écran dans le carnet et laisse l’adulte décider."
+                },
+                {
+                  "title": "Si tu utilises le réseau local",
+                  "instruction": "L’adulte ouvre Settings > Network et choisit le Wi-Fi de la maison. Une fois la machine connectée, son adresse IP s’affiche. C’est son numéro sur le réseau de la maison : recopie-la dans ton carnet.\n\nEnsuite, l’adulte ouvre Settings > LAN Only, active Enable LAN Only et choisit un code d’accès (Access Code). Le code est facultatif mais conseillé. L’adulte le garde dans son propre carnet, pas dans le tien."
+                },
+                {
+                  "title": "Si tu utilises le cloud",
+                  "instruction": "L’adulte fait cette étape seul, avec son compte :\n\n1. Il crée son compte Elegoo dans ElegooSlicer (Home > Login/Register) ou dans l’application Elegoo Matrix.\n2. Il vérifie que LAN Only est désactivé.\n3. Settings > Device > Account affiche un PINCODE et un QR code.\n4. Dans ElegooSlicer : Device > Manual Add > WAN, puis le PINCODE. L’écran de la machine affiche « External Connection Request » : il appuie sur Bind. Avec Matrix : Add Printer, puis il scanne le QR code.\n\nMatrix demande un micrologiciel V01.03.01.89 ou plus récent. Tu regardes, sans saisir de données."
+                },
+                {
+                  "title": "Noter la version du micrologiciel",
+                  "instruction": "Le micrologiciel est le programme qui fait fonctionner la machine. L’adulte cherche sa version dans Settings et te la dicte. Recopie-la dans la fiche atelier, avec la date.\n\nUn site spécialisé signale que le mot « LITE » désigne le micrologiciel de la Centauri 2 ouverte. Si ta version le contient, arrêtez-vous et vérifiez le modèle sur la plaque signalétique."
+                },
+                {
+                  "title": "Mise à jour : l’adulte, avant la séance",
+                  "instruction": "Si l’adulte veut faire une mise à jour, il la fait seul avant cette séance. Pendant une mise à jour, on ne coupe jamais l’alimentation, sauf urgence.\n\nLe menu s’appelle Settings > Check for Updates et demande un accès à Internet. On n’installe jamais un fichier prévu pour une autre machine."
+                },
+                {
+                  "title": "Lancer la calibration",
+                  "instruction": "Le manuel dit de suivre les instructions de l’écran pour faire la calibration initiale. La calibration règle la machine toute seule : elle mesure le plateau en 121 points et règle la hauteur de la buse.\n\nSi l’écran ne la propose pas, cherche dans Settings > Calibration. Le nom exact du test complet est à vérifier sur ton écran. Porte fermée, l’adulte lance la calibration."
+                },
+                {
+                  "title": "Observer à travers la vitre",
+                  "instruction": "Regarde la buse toucher le plateau à plusieurs endroits. Sur cette machine, la tête se déplace à l’horizontale et c’est le plateau qui monte vers elle. Ce nivellement mesure si le plateau est bien plat, pour que la première couche soit régulière partout.\n\nLa calibration peut être longue : un test publié parle d’environ 26 minutes. Note l’heure de début. Tu n’as pas besoin d’attendre la fin : un adulte reste dans la maison et passe voir la machine de temps en temps. Tu vérifies le résultat au début de la leçon suivante."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. L’écran est en français. Le mode d’envoi de la fiche est réglé : pas de Wi-Fi, LAN Only avec code d’accès, ou compte de l’adulte lié. La version du micrologiciel est notée. La calibration est lancée et son heure de début est notée.\n\nLes noms français des menus vus aujourd’hui sont recopiés dans le carnet."
+                }
+              ]
+            },
+            "en": {
+              "title": "First start-up, connection and calibration",
+              "summary": "The adult powers the machine on. Together, you choose the language, set up the connection from your card and start the automatic calibration.",
+              "steps": [
+                {
+                  "title": "Safety: the machine moves and heats by itself",
+                  "instruction": "During calibration, the machine moves by itself, fast, and heats up. The door stays closed and hands stay out. You watch through the glass.\n\nIf you hear an unusual noise or smell burning, tell the adult: they turn the power off at the switch."
+                },
+                {
+                  "title": "Power on",
+                  "instruction": "The adult plugs the cord into the earthed wall socket, then turns the machine on at the switch.\n\nWatch the screen light up. Write the time in the notebook."
+                },
+                {
+                  "title": "Choose the language",
+                  "instruction": "French is one of the screen languages, along with English and others. Choose your language, with the adult’s agreement.\n\nIn this course, menu names are written in English, as in Elegoo’s documentation, for example Settings. If your screen is in another language, copy its words into the notebook next to the English names.\n\nThe sidebar has five icons, from top to bottom: Home, Files, Control, Filament (or CANVAS on the Combo), Settings."
+                },
+                {
+                  "title": "Follow the start-up wizard",
+                  "instruction": "On first start-up, the screen asks questions. Their exact order is not documented: read each screen aloud and write its title in the notebook. If the adult has already switched the machine on alone for an update, the wizard is already done: they tell you what they chose and you write it down.\n\nIf the screen offers to link an account, the adult reads carefully. Elegoo’s local network procedure does not need an account. Look on your screen for an option to skip this step. If there is none, stop at this screen and write it down. The adult decides: link their own account (then go to “If you use the cloud”) or not go on until they have checked.\n\nAn account is never created in your name."
+                },
+                {
+                  "title": "If you print from a USB stick",
+                  "instruction": "Do not set up Wi-Fi. The machine stays offline.\n\nIf the wizard asks for Wi-Fi, look for an option to skip. If you cannot find it, write down the screen in the notebook and let the adult decide."
+                },
+                {
+                  "title": "If you use the local network",
+                  "instruction": "The adult opens Settings > Network and chooses the home Wi-Fi. Once the machine is connected, its IP address appears. It is the machine’s number on the home network: copy it into your notebook.\n\nNext, the adult opens Settings > LAN Only, turns on Enable LAN Only and chooses an Access Code. The code is optional but recommended. The adult keeps it in their own notebook, not in yours."
+                },
+                {
+                  "title": "If you use the cloud",
+                  "instruction": "The adult does this step alone, with their account:\n\n1. They create their Elegoo account in ElegooSlicer (Home > Login/Register) or in the Elegoo Matrix app.\n2. They check that LAN Only is turned off.\n3. Settings > Device > Account shows a PINCODE and a QR code.\n4. In ElegooSlicer: Device > Manual Add > WAN, then the PINCODE. The machine’s screen shows “External Connection Request”: they press Bind. With Matrix: Add Printer, then they scan the QR code.\n\nMatrix needs firmware V01.03.01.89 or newer. You watch, without entering any data."
+                },
+                {
+                  "title": "Write down the firmware version",
+                  "instruction": "Firmware is the program that runs the machine. The adult finds its version in Settings and reads it to you. Copy it onto the setup card, with the date.\n\nA specialist website reports that the word “LITE” refers to the firmware of the open Centauri 2. If your version contains it, stop and check the model on the rating plate."
+                },
+                {
+                  "title": "Update: the adult, before the session",
+                  "instruction": "If the adult wants to update, they do it alone before this session. During an update, never cut the power, except in an emergency.\n\nThe menu is Settings > Check for Updates and needs Internet access. Never install a file made for another machine."
+                },
+                {
+                  "title": "Start the calibration",
+                  "instruction": "The manual says to follow the on-screen instructions for the initial calibration. Calibration sets the machine up by itself: it measures the bed at 121 points and sets the nozzle height.\n\nIf the screen does not offer it, look in Settings > Calibration. The exact name of the full test needs checking on your screen. With the door closed, the adult starts the calibration."
+                },
+                {
+                  "title": "Watch through the glass",
+                  "instruction": "Watch the nozzle touch the bed in several places. On this machine, the head moves horizontally and it is the bed that rises towards it. This levelling measures whether the bed is flat, so the first layer is even everywhere.\n\nCalibration can take a while: a published test mentions about 26 minutes. Write down the start time. You do not need to wait for the end: an adult stays in the house and checks on the machine from time to time. You check the result at the start of the next lesson."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The screen is in your language. The sending mode from your card is set: no Wi-Fi, LAN Only with an access code, or the adult’s account linked. The firmware version is written down. Calibration has started and its start time is written down.\n\nThe screen’s menu names seen today are copied into the notebook."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "first-print",
+      "translations": {
+        "fr": {
+          "title": "Première impression"
+        },
+        "en": {
+          "title": "First print"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "load-filament",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Charger et décharger le PLA",
+              "summary": "Lis l’étiquette de ta bobine, suis le trajet du filament et charge-le avec l’adulte, selon ta version de machine.",
+              "steps": [
+                {
+                  "title": "Vérifier la calibration",
+                  "instruction": "Regarde l’écran : la calibration lancée à la leçon précédente doit être terminée, sans message d’erreur. Note sa durée réelle si tu la connais.\n\nSi un code d’erreur s’affiche, recopie-le. L’adulte cherche sa signification dans la liste des codes du wiki d’Elegoo avant d’aller plus loin."
+                },
+                {
+                  "title": "Sécurité : buse chaude et purge",
+                  "instruction": "Pendant le chargement, la buse chauffe : lis sa température à l’écran. Elle pousse ensuite un peu de plastique fondu pour vider l’ancien : c’est la purge.\n\nPorte fermée pendant la purge. Ne touche pas le plastique purgé tant qu’il est chaud. La pince coupante reste dans les mains de l’adulte."
+                },
+                {
+                  "title": "Lire l’étiquette de la bobine",
+                  "instruction": "Lis l’étiquette de la bobine et recopie dans le carnet : la matière, le diamètre et la plage de température de la buse.\n\nRésultat attendu : la matière est du PLA et le diamètre est de 1,75 mm. Compare avec la case Filament de ta fiche. Si la matière n’est pas du PLA, arrête-toi : cette bobine n’est pas pour le parcours.\n\nSi tu n’as que l’échantillon : il n’a pas d’étiquette. Elegoo prévoit ses fichiers de test pour le PLA, et un test publié décrit un échantillon de PLA blanc. Écris « PLA, échantillon »."
+                },
+                {
+                  "title": "Si ta bobine vient d’une autre marque",
+                  "instruction": "Mesure le diamètre du filament au pied à coulisse en 3 endroits, espacés d’environ 30 cm. Note les 3 valeurs. Si une mesure s’éloigne nettement de 1,75 mm, montre-la à l’adulte : il décide avant de charger. Le tube qui guide le filament mesure 2 mm à l’intérieur : un filament trop épais par endroits peut se bloquer. Elegoo vise environ ±0,02 mm autour de 1,75 mm pour son PLA.\n\nSi tu as le module CANVAS, mesure aussi le trou central de la bobine : le porte-bobine accepte de 53 à 58 mm. Pour un trou de 72 mm, Elegoo propose un adaptateur à imprimer plus tard."
+                },
+                {
+                  "title": "Couper le bout du filament",
+                  "instruction": "L’adulte coupe proprement le bout du filament avec la pince coupante, pour qu’il entre sans accrocher.\n\nTiens la bobine pendant ce temps : le filament ne doit pas se dérouler tout seul."
+                },
+                {
+                  "title": "Si tu as la CC2 simple : insérer le filament",
+                  "instruction": "Pose la bobine sur le porte-bobine latéral. L’adulte insère le tube PTFE (un tube en plastique lisse qui guide le filament) dans le raccord du capteur de fin de filament.\n\nPousse ensuite le bout du filament dans le capteur, vers le haut, jusqu’à sentir la butée."
+                },
+                {
+                  "title": "Si tu as la CC2 simple : charger à l’écran",
+                  "instruction": "Ouvre la 4ᵉ icône de la barre latérale, celle de la bobine. Cherche l’action de chargement : son nom exact est à vérifier sur ton écran. Note-le dans le carnet.\n\nL’adulte lance le chargement, porte fermée. Regarde la température monter, puis le plastique sortir de la buse.\n\nPour t’entraîner, déchargez une fois depuis le même écran. Attends que l’écran indique la fin du déchargement. Si l’écran te demande de retirer le filament, tire-le doucement hors du capteur, coince son bout dans un trou du bord de la bobine, puis rechargez."
+                },
+                {
+                  "title": "Si tu as le module CANVAS et une bobine RFID",
+                  "instruction": "Le CANVAS est en haut de la machine. Si tu ne l’atteins pas debout au sol, l’adulte approche l’étiquette et pousse le filament, et toi tu lis l’écran. Tu ne montes jamais sur une chaise ni sur un escabeau.\n\nApproche l’étiquette de la bobine de la zone marquée « RFID » sur le CANVAS jusqu’au bip.\n\nL’écran affiche « RFID identified this filament as: PLA » et te demande de choisir un emplacement. Touche le numéro choisi, puis Confirm. Vérifie que la matière affichée correspond à l’étiquette."
+                },
+                {
+                  "title": "Si tu as le module CANVAS sans RFID",
+                  "instruction": "C’est le cas des autres marques, et souvent de l’échantillon : regarde ce que tu as noté au déballage. Ouvre l’écran CANVAS, touche un emplacement, puis Edit.\n\nRemplis les champs avec l’adulte : Brand (la marque), Type : PLA, Name (le nom) et Color (la couleur). Pour l’échantillon, Brand ELEGOO, Type PLA. L’adulte choisit les températures de buse (Nozzle temperature Min et Max). Vérifie sur ton écran si elles sont déjà remplies. Termine par Confirm."
+                },
+                {
+                  "title": "Si tu as le module CANVAS : poser et charger",
+                  "instruction": "Le CANVAS est en haut de la machine. Si tu ne l’atteins pas debout au sol, l’adulte approche l’étiquette et pousse le filament, et toi tu lis l’écran. Tu ne montes jamais sur une chaise ni sur un escabeau.\n\nPose la bobine sur le porte-bobine qui porte le même numéro que l’emplacement, bien en butée contre le rebord. Pousse le filament dans l’entrée du même numéro : le CANVAS le détecte et l’amène tout seul en position d’attente.\n\nSur l’écran CANVAS, choisis d’abord l’emplacement, puis Load. Observe la purge, porte fermée. Ensuite, entraîne-toi : même emplacement, puis Unload. La tête coupe le filament et le CANVAS le rembobine. Recharge-le avec Load."
+                },
+                {
+                  "title": "Dire le trajet du filament",
+                  "instruction": "Explique à l’adulte le chemin du filament, en le montrant du doigt sans toucher la tête :\n\n- CC2 simple : bobine, capteur, tube, tête, buse ;\n- Combo : bobine, CANVAS, tube, hub, tête, buse."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Du PLA fondu est sorti de la buse. L’écran affiche la bonne matière, et la bonne couleur sur le Combo. Tu sais dire le trajet du filament.\n\nLe filament reste chargé pour la leçon suivante. Note dans le carnet le nom français des actions de chargement et de déchargement."
+                }
+              ]
+            },
+            "en": {
+              "title": "Load and unload PLA",
+              "summary": "Read your spool’s label, follow the filament path and load it with the adult, for your version of the machine.",
+              "steps": [
+                {
+                  "title": "Check the calibration",
+                  "instruction": "Look at the screen: the calibration started in the previous lesson should be finished, with no error message. Write down how long it really took if you know.\n\nIf an error code appears, copy it down. The adult looks up its meaning in the error code list on Elegoo’s wiki before going further."
+                },
+                {
+                  "title": "Safety: hot nozzle and purge",
+                  "instruction": "During loading, the nozzle heats up: read its temperature on the screen. It then pushes out some melted plastic to clear the old one: this is the purge.\n\nDoor closed during the purge. Do not touch the purged plastic while it is hot. The cutters stay in the adult’s hands."
+                },
+                {
+                  "title": "Read the spool label",
+                  "instruction": "Read the spool label and copy into the notebook: the material, the diameter and the nozzle temperature range.\n\nExpected result: the material is PLA and the diameter is 1.75 mm. Compare with the Filament box on your card. If the material is not PLA, stop: this spool is not for the course.\n\nIf you only have the sample: it has no label. Elegoo makes its test files for PLA, and a published test describes a white PLA sample. Write “PLA, sample”."
+                },
+                {
+                  "title": "If your spool is from another brand",
+                  "instruction": "Measure the filament diameter with callipers in 3 places, about 30 cm apart. Write down the 3 values. If a measurement is clearly far from 1.75 mm, show it to the adult: they decide before loading. The tube that guides the filament is 2 mm wide inside: filament that is too thick in places can jam. Elegoo aims for about ±0.02 mm around 1.75 mm for its PLA.\n\nIf you have the CANVAS module, also measure the spool’s centre hole: the spool holder accepts 53 to 58 mm. For a 72 mm hole, Elegoo offers an adapter to print later."
+                },
+                {
+                  "title": "Cut the filament end",
+                  "instruction": "The adult cuts the end of the filament cleanly with the cutters, so it goes in without catching.\n\nHold the spool meanwhile: the filament must not unwind by itself."
+                },
+                {
+                  "title": "If you have the standard CC2: insert the filament",
+                  "instruction": "Put the spool on the side spool holder. The adult pushes the PTFE tube (a smooth plastic tube that guides the filament) into the fitting of the filament runout sensor.\n\nThen push the end of the filament into the sensor, upwards, until you feel it stop."
+                },
+                {
+                  "title": "If you have the standard CC2: load from the screen",
+                  "instruction": "Open the 4th icon of the sidebar, the spool. Look for the load action: check its exact name on your screen and write it down.\n\nThe adult starts loading, with the door closed. Watch the temperature rise, then plastic come out of the nozzle.\n\nTo practise, unload once from the same screen. Wait until the screen shows that unloading is finished. If the screen asks you to remove the filament, gently pull it out of the sensor, tuck its end into a hole in the spool’s rim, then load again."
+                },
+                {
+                  "title": "If you have the CANVAS module and an RFID spool",
+                  "instruction": "The CANVAS is at the top of the machine. If you cannot reach it standing on the floor, the adult holds the tag near it and pushes the filament, and you read the screen. You never climb on a chair or a step stool.\n\nHold the spool’s tag near the area marked “RFID” on the CANVAS until it beeps.\n\nThe screen shows “RFID identified this filament as: PLA” and asks you to choose a slot. Tap the number you choose, then Confirm. Check that the material shown matches the label."
+                },
+                {
+                  "title": "If you have the CANVAS module without RFID",
+                  "instruction": "This is the case for other brands, and often for the sample: look at what you wrote down when unboxing. Open the CANVAS screen, tap a slot, then Edit.\n\nFill in the fields with the adult: Brand, Type: PLA, Name and Color. For the sample, Brand ELEGOO, Type PLA. The adult chooses the nozzle temperatures (Nozzle temperature Min and Max). Check on your screen whether they are already filled in. Finish with Confirm."
+                },
+                {
+                  "title": "If you have the CANVAS module: place and load",
+                  "instruction": "The CANVAS is at the top of the machine. If you cannot reach it standing on the floor, the adult holds the tag near it and pushes the filament, and you read the screen. You never climb on a chair or a step stool.\n\nPut the spool on the spool holder with the same number as the slot, pushed right against the rim. Push the filament into the inlet with the same number: the CANVAS detects it and feeds it to the waiting position by itself.\n\nOn the CANVAS screen, first choose the slot, then Load. Watch the purge, door closed. Then practise: same slot, then Unload. The head cuts the filament and the CANVAS rewinds it. Load it again with Load."
+                },
+                {
+                  "title": "Describe the filament path",
+                  "instruction": "Explain the filament’s path to the adult, pointing without touching the head:\n\n- standard CC2: spool, sensor, tube, head, nozzle;\n- Combo: spool, CANVAS, tube, hub, head, nozzle."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Melted PLA came out of the nozzle. The screen shows the right material, and the right colour on the Combo. You can describe the filament path.\n\nThe filament stays loaded for the next lesson. Write in the notebook the screen’s names for the load and unload actions."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "print-preloaded-model",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Imprimer un modèle préchargé",
+              "summary": "Lance avec l’adulte un modèle déjà préparé par Elegoo et observe la première couche à travers la vitre.",
+              "steps": [
+                {
+                  "title": "Sécurité : porte fermée jusqu’à la fin",
+                  "instruction": "La porte reste fermée pendant toute l’impression et les mains restent dehors.\n\nSi la pièce se décolle ou si une boule de plastique se forme autour de la buse, préviens l’adulte : il met en pause ou arrête l’impression. On ne retire jamais une pièce ratée pendant que la machine tourne."
+                },
+                {
+                  "title": "Préparer la tôle",
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 50 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nVérifie que la tôle est propre et posée bien à plat sur le plateau. Tiens-la par les bords : les traces de doigts gênent l’accroche.\n\nNote quelle face est en haut : la face texturée (PEI) ou la face lisse PLA. Un test publié signale que la face lisse accroche moins : si la pièce se décolle, essaie l’autre face la prochaine fois."
+                },
+                {
+                  "title": "Choisir le fichier",
+                  "instruction": "Ouvre l’icône Fichiers, onglet Local. Elegoo a déjà préparé plusieurs modèles pour le PLA. Deux modèles courts sont :\n\n- ECC2_ELEGOO Nameplate : environ 24 minutes, 31 couches ;\n- ECC2_otter_PLA : une loutre, environ 22 minutes, 18 couches.\n\nChoisis l’un des deux avec l’adulte."
+                },
+                {
+                  "title": "Si tu n’as que l’échantillon",
+                  "instruction": "Choisis la loutre, la plus courte des deux, pour garder du filament pour la suite.\n\nRegarde combien il reste de filament sur l’échantillon. S’il se termine pendant l’impression, le capteur de fin de filament le détecte : préviens l’adulte."
+                },
+                {
+                  "title": "Si tu as le module CANVAS",
+                  "instruction": "Vérifie quel emplacement du CANVAS sera utilisé. Si l’écran te demande d’associer une couleur à un emplacement, choisis celui que tu as chargé à la leçon précédente.\n\nCette fenêtre n’est pas décrite dans la documentation : vérifie sur ton écran et note ce qu’elle affiche."
+                },
+                {
+                  "title": "Lire avant de lancer",
+                  "instruction": "Avant de lancer, lis à l’écran la durée prévue et le nombre de couches du modèle choisi. Recopie-les dans le carnet, avec l’heure de début."
+                },
+                {
+                  "title": "Lancer l’impression",
+                  "instruction": "L’adulte vérifie que la porte est fermée, puis t’invite à appuyer sur le bouton de lancement. Son nom exact est à vérifier sur ton écran.\n\nLa machine peut d’abord chauffer et se préparer avant de déposer la première ligne. Patiente."
+                },
+                {
+                  "title": "Observer la première couche",
+                  "instruction": "Regarde à travers la vitre. La buse trace d’abord le contour de la pièce, puis remplit l’intérieur. Si tu as fait le parcours « Impression 3D — OrcaSlicer », compare avec l’aperçu de la première couche.\n\nUne bonne première couche est continue, bien collée, sans fil qui traîne."
+                },
+                {
+                  "title": "Laisser finir",
+                  "instruction": "Tu n’as pas besoin de rester devant toute l’impression. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps.\n\nÀ la fin, note l’heure dans le carnet. Laisse la pièce sur le plateau : elle refroidit jusqu’à la leçon suivante."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. La première couche est continue et collée. Le carnet indique l’heure de début, la durée prévue et la durée réelle.\n\nCalcule l’écart entre la durée prévue et la durée réelle, en minutes."
+                }
+              ]
+            },
+            "en": {
+              "title": "Print a preloaded model",
+              "summary": "With the adult, start a model already prepared by Elegoo and watch the first layer through the glass.",
+              "steps": [
+                {
+                  "title": "Safety: door closed until the end",
+                  "instruction": "The door stays closed for the whole print and hands stay out.\n\nIf the part comes loose or a blob of plastic forms around the nozzle, tell the adult: they pause or stop the print. Never remove a failed part while the machine is running."
+                },
+                {
+                  "title": "Prepare the sheet",
+                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 50 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nCheck that the sheet is clean and lies flat on the bed. Hold it by the edges: fingerprints reduce grip.\n\nWrite down which side faces up: the textured side (PEI) or the smooth PLA side. A published test reports that the smooth side grips less: if the part comes loose, try the other side next time."
+                },
+                {
+                  "title": "Choose the file",
+                  "instruction": "Open the Files icon, Local tab. Elegoo has already prepared several models for PLA. Two short models are:\n\n- ECC2_ELEGOO Nameplate: about 24 minutes, 31 layers;\n- ECC2_otter_PLA: an otter, about 22 minutes, 18 layers.\n\nChoose one of them with the adult."
+                },
+                {
+                  "title": "If you only have the sample",
+                  "instruction": "Choose the otter, the shorter of the two, to keep filament for later.\n\nLook at how much filament is left on the sample. If it runs out during the print, the filament runout sensor detects it: tell the adult."
+                },
+                {
+                  "title": "If you have the CANVAS module",
+                  "instruction": "Check which CANVAS slot will be used. If the screen asks you to match a colour to a slot, choose the one you loaded in the previous lesson.\n\nThis window is not described in the documentation: check on your screen and write down what it shows."
+                },
+                {
+                  "title": "Read before starting",
+                  "instruction": "Before starting, read the estimated time and the layer count of the chosen model on the screen. Copy them into the notebook, with the start time."
+                },
+                {
+                  "title": "Start the print",
+                  "instruction": "The adult checks that the door is closed, then invites you to press the start button. Check its exact name on your screen.\n\nThe machine may heat up and get ready before laying down the first line. Be patient."
+                },
+                {
+                  "title": "Watch the first layer",
+                  "instruction": "Look through the glass. The nozzle first traces the part’s outline, then fills the inside. If you have done the “3D Printing — OrcaSlicer” course, compare with the first-layer preview.\n\nA good first layer is continuous, well stuck, with no loose strands."
+                },
+                {
+                  "title": "Let it finish",
+                  "instruction": "You do not need to stay in front of the whole print. An adult stays in the house until the end and checks on the machine from time to time.\n\nAt the end, write the time in the notebook. Leave the part on the bed: it cools until the next lesson."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The first layer is continuous and stuck. The notebook shows the start time, the estimated time and the real time.\n\nWork out the difference between the estimated and real times, in minutes."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "remove-and-clean",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Retirer, nettoyer et ranger",
+              "summary": "Décolle ta pièce sans abîmer la tôle, nettoie et prépare la machine pour la prochaine impression.",
+              "steps": [
+                {
+                  "title": "Sécurité : attendre que tout refroidisse",
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 50 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nL’adulte éteint la machine avant de vider les déchets de purge.\n\nNe plie pas la tôle trop fort. Pas de grattoir ni de brosse métallique sur la face PEI."
+                },
+                {
+                  "title": "Lire les températures",
+                  "instruction": "Lis à l’écran la température de la buse et celle du plateau, et note-les. Si la buse dépasse 50 °C ou le plateau 40 °C, attends et relis-les toutes les quelques minutes."
+                },
+                {
+                  "title": "Sortir la tôle",
+                  "instruction": "L’adulte ouvre la porte. Retire la tôle en la tenant par les bords et pose-la sur la table, hors de la machine."
+                },
+                {
+                  "title": "Décoller la pièce",
+                  "instruction": "Courbe légèrement la tôle, comme une page qu’on plie à peine : la pièce se décolle d’elle-même. Si elle résiste, courbe dans l’autre sens plutôt que de forcer.\n\nPose la pièce sur ton carnet."
+                },
+                {
+                  "title": "Laver la tôle",
+                  "instruction": "Lave la tôle à l’eau tiède avec un peu de liquide vaisselle et une éponge, sans brosse métallique. Sèche-la avec un chiffon qui ne laisse pas de peluches.\n\nTiens-la toujours par les bords."
+                },
+                {
+                  "title": "Reposer la tôle",
+                  "instruction": "Repose la tôle bien à plat sur le plateau, en la tenant par les bords. Note dans le carnet la face tournée vers le haut."
+                },
+                {
+                  "title": "Si tu as le module CANVAS",
+                  "instruction": "Avant d’éteindre, ouvre l’écran CANVAS et vérifie l’état du filament : il doit être revenu en position d’attente. Vérifie sur ton écran ce qu’il affiche et note-le.\n\nTourne doucement chaque bobine à la main : elle doit tourner librement."
+                },
+                {
+                  "title": "Si tu as la CC2 simple",
+                  "instruction": "Si la prochaine séance est dans plusieurs jours, déchargez le filament et rangez la bobine dans un sac fermé avec un sachet déshydratant. Un filament humide fait des fils pendant l’impression.\n\nCoince le bout du filament dans un trou du bord de la bobine."
+                },
+                {
+                  "title": "Vider la purge",
+                  "instruction": "L’adulte éteint la machine. Cherchez ensemble où tombe le plastique purgé sur ta machine, et note l’endroit dans le carnet.\n\nVide ces déchets à la poubelle."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. La pièce est intacte sur le carnet. La tôle est propre et sans trace de doigts. Les déchets de purge sont vidés. La bobine est rangée ou en attente.\n\nLa face de tôle utilisée est notée dans le carnet."
+                }
+              ]
+            },
+            "en": {
+              "title": "Remove, clean and tidy up",
+              "summary": "Remove your part without damaging the sheet, clean up and get the machine ready for the next print.",
+              "steps": [
+                {
+                  "title": "Safety: wait until everything has cooled",
+                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 50 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nThe adult switches the machine off before emptying the purge waste.\n\nDo not bend the sheet too much. No metal scraper or brush on the PEI side."
+                },
+                {
+                  "title": "Read the temperatures",
+                  "instruction": "Read the nozzle and bed temperatures on the screen and write them down. If the nozzle is above 50 °C or the bed above 40 °C, wait and read them again every few minutes."
+                },
+                {
+                  "title": "Take the sheet out",
+                  "instruction": "The adult opens the door. Take the sheet out by its edges and put it on the table, outside the machine."
+                },
+                {
+                  "title": "Remove the part",
+                  "instruction": "Bend the sheet slightly, like a page you barely fold: the part pops off by itself. If it resists, bend the other way rather than forcing it.\n\nPut the part on your notebook."
+                },
+                {
+                  "title": "Wash the sheet",
+                  "instruction": "Wash the sheet in warm water with a little washing-up liquid and a sponge, without a metal brush. Dry it with a lint-free cloth.\n\nAlways hold it by the edges."
+                },
+                {
+                  "title": "Put the sheet back",
+                  "instruction": "Put the sheet back flat on the bed, holding it by the edges. Write down in the notebook which side faces up."
+                },
+                {
+                  "title": "If you have the CANVAS module",
+                  "instruction": "Before switching off, open the CANVAS screen and check the filament status: it should be back in the waiting position. Check what your screen shows and write it down.\n\nGently turn each spool by hand: it should turn freely."
+                },
+                {
+                  "title": "If you have the standard CC2",
+                  "instruction": "If the next session is several days away, unload the filament and store the spool in a sealed bag with a desiccant pack. Damp filament makes strings while printing.\n\nTuck the filament end into a hole in the spool’s rim."
+                },
+                {
+                  "title": "Empty the purge waste",
+                  "instruction": "The adult switches the machine off. Find together where the purged plastic falls on your machine, and write the place in the notebook.\n\nThrow this waste in the bin."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The part is intact on the notebook. The sheet is clean with no fingerprints. The purge waste is emptied. The spool is stored or waiting.\n\nThe sheet side used is written in the notebook."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "my-own-print",
+      "translations": {
+        "fr": {
+          "title": "De mon fichier à mon objet"
+        },
+        "en": {
+          "title": "From my file to my object"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "slice-calibration-cube",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Choisir le profil et trancher le cube",
+              "summary": "Prépare un cube de 20 mm avec le bon profil de machine et de PLA, compare deux remplissages et prépare l’envoi.",
+              "steps": [
+                {
+                  "title": "Sécurité : pas de machine aujourd’hui",
+                  "instruction": "Cette leçon se fait sur l’ordinateur, sans toucher l’imprimante. À la fin, l’adulte vérifie le profil choisi : un profil de mauvaise matière peut boucher la buse.\n\nConseil : fais d’abord les trois leçons du parcours « Impression 3D — OrcaSlicer ». Elles t’apprennent à lire l’aperçu, l’orientation et la hauteur de couche. Si tu utilises ElegooSlicer, ces leçons restent utiles : il est dérivé d’OrcaSlicer, mais certains noms de menus peuvent changer."
+                },
+                {
+                  "title": "Préparer le cube",
+                  "instruction": "Il te faut un cube de 20 mm de côté. L’adulte choisit l’une de ces deux façons :\n\n- dans FreeCAD, comme dans le parcours FreeCAD : esquisse carrée de 20 × 20 mm, protrusion de 20 mm, puis export sous le nom cube20.stl. Fais-le maintenant ;\n- dans le trancheur, avec une forme toute prête : tu l’ajouteras à l’étape « Placer le cube »."
+                },
+                {
+                  "title": "Si tu utilises ElegooSlicer",
+                  "instruction": "Au premier lancement, un assistant de configuration s’ouvre. Choisis l’imprimante Elegoo Centauri Carbon 2 avec la buse de 0,4 mm. Si le logiciel propose une mise à jour, l’adulte l’accepte.\n\nAvec le Combo connecté en réseau local ou en cloud, le bouton Sync Filament List reprend les 4 emplacements du CANVAS."
+                },
+                {
+                  "title": "Choisir l’imprimante",
+                  "instruction": "Un profil est un ensemble de réglages enregistré sous un nom. Choisis le profil d’imprimante « Elegoo Centauri Carbon 2 0.4 nozzle ». Il n’existe pas de profil Combo séparé : le même sert aux deux versions.\n\nAvec OrcaSlicer, si ce profil manque dans la liste Imprimante (Printer), l’adulte l’ajoute une fois avec l’Assistant de configuration (Configuration Wizard) : marque Elegoo, Centauri Carbon 2, buse de 0,4 mm. Vérifie sur ton écran le menu qui ouvre l’assistant.\n\nChoisis le réglage d’impression (Traitement, en anglais Process) « 0.20mm Standard @Elegoo CC2 0.4 nozzle » : chaque couche mesurera 0,20 mm. Choisis le type de plateau (Type de plaque, en anglais Bed type) qui correspond à la face notée dans ton carnet."
+                },
+                {
+                  "title": "Choisir le filament",
+                  "instruction": "Choisis le profil de filament selon ta fiche :\n\n- échantillon ou bobine Elegoo RFID : « Elegoo PLA @ECC2 », ou le profil @ECC2 qui porte le même nom que l’étiquette (par exemple PLA Basic, PLA+, PLA Matte) ;\n- autre marque : « Elegoo PLA @ECC2 », puis l’adulte ajuste la température de buse à la plage de l’étiquette.\n\nL’adulte vérifie la température du plateau proposée.\n\nAvant chaque impression, l’adulte compare trois choses : la bobine réelle, ce qu’affiche l’écran et le profil du trancheur. Elles doivent correspondre."
+                },
+                {
+                  "title": "Placer le cube",
+                  "instruction": "Si tu as un fichier cube20.stl, importe-le avec Importer (Import).\n\nSinon, fais un clic droit sur le plateau vide, puis Ajouter une primitive (Add Primitive) > Cube. Vérifie dans ton trancheur que ce menu existe. Sélectionne le cube, ouvre l’outil Redimensionner (Scale), garde Échelle uniforme (Uniform scale) cochée et mets la taille (Size) à 20 mm.\n\nVérifie que le cube est posé à plat, entièrement sur le plateau, et que ses dimensions affichées sont 20 × 20 × 20 mm."
+                },
+                {
+                  "title": "Trancher à 15 % de remplissage",
+                  "instruction": "Le remplissage est la quantité de matière à l’intérieur de la pièce. Les parois sont les contours de la pièce. Les supports sont des échafaudages imprimés sous les parties en l’air : un cube n’en a pas besoin.\n\nVérifie dans les réglages : remplissage 15 % (Densité de remplissage, en anglais Sparse infill density), 2 parois (Nombre de parois, Wall loops), supports désactivés (Activer les supports, Enable support). Si une valeur diffère, l’adulte la règle.\n\nTranche avec Découper la plaque (Slice plate). Dans l’aperçu, lis la durée estimée et la masse de filament en grammes. Recopie-les dans le carnet."
+                },
+                {
+                  "title": "Comparer avec 5 %",
+                  "instruction": "Mets le remplissage à 5 % et tranche à nouveau. Lis la durée et la masse, puis compare-les à la version à 15 %.\n\nDans l’aperçu, descends au milieu du cube et compare le quadrillage intérieur des deux versions.\n\nRemets le remplissage à 15 % et tranche à nouveau : c’est cette version que tu envoies."
+                },
+                {
+                  "title": "Si tu imprimes par clé USB",
+                  "instruction": "Exporte le G-code : Exporter le fichier G-code (Export G-code file) dans OrcaSlicer, Export G-code dans ElegooSlicer. Enregistre le fichier à la racine de la clé, c’est-à-dire pas dans un dossier, avec un nom court sans accent ni caractère spécial, par exemple cube20.gcode.\n\nLa clé doit être formatée en FAT32, un format que la machine sait lire, et faire 16 Go au plus. L’adulte vérifie ce point."
+                },
+                {
+                  "title": "Si tu utilises le réseau local",
+                  "instruction": "Avec ElegooSlicer : repère le bouton Print en haut à droite, sans l’utiliser aujourd’hui.\n\nAvec OrcaSlicer : l’adulte configure une seule fois l’imprimante physique (Imprimante Physique, en anglais Physical Printer), avec l’icône Wi-Fi à côté du nom de l’imprimante. Il garde le type ElegooLink, saisit l’adresse IP notée dans ton carnet et met le code d’accès dans le champ « API Key / Password ». Puis il teste la connexion. Elegoo ne documente pas cet envoi depuis OrcaSlicer : si le test échoue, utilise la clé USB."
+                },
+                {
+                  "title": "Si tu utilises le cloud",
+                  "instruction": "Dans ElegooSlicer connecté au compte de l’adulte, repère l’onglet Device et le bouton Print, sans envoyer le fichier aujourd’hui.\n\nAvec OrcaSlicer, Elegoo ne documente pas l’envoi par le cloud : utilise la clé USB."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le fichier du cube est prêt : sur la clé USB, ou dans le trancheur. Le carnet indique la durée et la masse à 15 % et à 5 %. L’adulte a vérifié le profil d’imprimante et de filament, et il a signé dans le carnet.\n\nExplique en une phrase pourquoi la version à 5 % est plus rapide."
+                }
+              ]
+            },
+            "en": {
+              "title": "Choose the profile and slice the cube",
+              "summary": "Prepare a 20 mm cube with the right machine and PLA profiles, compare two infill settings and get it ready to send.",
+              "steps": [
+                {
+                  "title": "Safety: no machine today",
+                  "instruction": "This lesson happens on the computer, without touching the printer. At the end, the adult checks the chosen profile: a profile for the wrong material can clog the nozzle.\n\nTip: do the three lessons of the “3D Printing — OrcaSlicer” course first. They teach you to read the preview, the orientation and the layer height. If you use ElegooSlicer, these lessons still help: it is based on OrcaSlicer, but some menu names may differ."
+                },
+                {
+                  "title": "Prepare the cube",
+                  "instruction": "You need a 20 mm cube. The adult chooses one of these two ways:\n\n- in FreeCAD, as in the FreeCAD course: a 20 × 20 mm square sketch, a 20 mm pad, then export as cube20.stl. Do it now;\n- in the slicer, with a ready-made shape: you will add it at the “Place the cube” step."
+                },
+                {
+                  "title": "If you use ElegooSlicer",
+                  "instruction": "On first launch, a setup wizard opens. Choose the Elegoo Centauri Carbon 2 printer with the 0.4 mm nozzle. If the software offers an update, the adult accepts it.\n\nWith the Combo connected over the local network or the cloud, the Sync Filament List button imports the 4 CANVAS slots."
+                },
+                {
+                  "title": "Choose the printer",
+                  "instruction": "A profile is a set of settings saved under a name. Choose the printer profile “Elegoo Centauri Carbon 2 0.4 nozzle”. There is no separate Combo profile: the same one is used for both versions.\n\nWith OrcaSlicer, if this profile is missing from the Printer list, the adult adds it once with the Configuration Wizard: brand Elegoo, Centauri Carbon 2, 0.4 mm nozzle. Check on your screen which menu opens the wizard.\n\nChoose the process “0.20mm Standard @Elegoo CC2 0.4 nozzle”: each layer will be 0.20 mm thick. Choose the Bed type that matches the sheet side written in your notebook."
+                },
+                {
+                  "title": "Choose the filament",
+                  "instruction": "Choose the filament profile from your card:\n\n- sample or Elegoo RFID spool: “Elegoo PLA @ECC2”, or the @ECC2 profile with the same name as the label (for example PLA Basic, PLA+, PLA Matte);\n- another brand: “Elegoo PLA @ECC2”, then the adult adjusts the nozzle temperature to the range on the label.\n\nThe adult checks the suggested bed temperature.\n\nBefore every print, the adult compares three things: the real spool, what the screen shows and the slicer profile. They must match."
+                },
+                {
+                  "title": "Place the cube",
+                  "instruction": "If you have a cube20.stl file, import it with Import.\n\nOtherwise, right-click on the empty bed, then Add Primitive > Cube. Check in your slicer that this menu exists. Select the cube, open the Scale tool, keep Uniform scale ticked and set the Size to 20 mm.\n\nCheck that the cube lies flat, fully on the bed, and that its displayed size is 20 × 20 × 20 mm."
+                },
+                {
+                  "title": "Slice at 15% infill",
+                  "instruction": "Infill is the amount of material inside the part. Walls are the outlines of the part. Supports are scaffolding printed under parts that hang in the air: a cube does not need any.\n\nCheck in the settings: 15% infill (Sparse infill density), 2 walls (Wall loops), supports turned off (Enable support). If a value is different, the adult sets it.\n\nSlice with Slice plate. In the preview, read the estimated time and the filament weight in grams. Copy them into the notebook."
+                },
+                {
+                  "title": "Compare with 5%",
+                  "instruction": "Set infill to 5% and slice again. Read the time and weight, then compare them with the 15% version.\n\nIn the preview, go down to the middle of the cube and compare the inside pattern of both versions.\n\nSet infill back to 15% and slice again: this is the version you send."
+                },
+                {
+                  "title": "If you print from a USB stick",
+                  "instruction": "Export the G-code: Export G-code file in OrcaSlicer, Export G-code in ElegooSlicer. Save the file at the root of the stick, meaning not inside a folder, with a short name without accents or special characters, for example cube20.gcode.\n\nThe stick must be formatted as FAT32, a format the machine can read, and be 16 GB or smaller. The adult checks this."
+                },
+                {
+                  "title": "If you use the local network",
+                  "instruction": "With ElegooSlicer: find the Print button at the top right, without using it today.\n\nWith OrcaSlicer: the adult sets up the Physical Printer once, with the Wi-Fi icon next to the printer name. They keep the ElegooLink type, enter the IP address from your notebook and put the access code in the “API Key / Password” field. Then they test the connection. Elegoo does not document sending from OrcaSlicer: if the test fails, use the USB stick."
+                },
+                {
+                  "title": "If you use the cloud",
+                  "instruction": "In ElegooSlicer, signed in with the adult’s account, find the Device tab and the Print button, without sending the file today.\n\nWith OrcaSlicer, Elegoo does not document sending through the cloud: use the USB stick."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The cube file is ready: on the USB stick, or in the slicer. The notebook shows the time and weight at 15% and at 5%. The adult has checked the printer and filament profiles and signed the notebook.\n\nExplain in one sentence why the 5% version is faster."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "print-and-measure-cube",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Imprimer et mesurer le cube",
+              "summary": "Imprime ton propre fichier, puis mesure le cube au pied à coulisse pour contrôler sa précision.",
+              "steps": [
+                {
+                  "title": "Sécurité : mêmes règles, adulte présent",
+                  "instruction": "Les règles des leçons précédentes s’appliquent : porte fermée, mains dehors, plateau sous 40 °C avant d’y toucher. On lance une impression à distance seulement si un adulte est devant la machine.\n\nOn ne mesure qu’une pièce froide."
+                },
+                {
+                  "title": "Préparer la machine",
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 50 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nVérifie que la tôle est propre et à plat, et que le PLA est chargé.\n\nAvec l’adulte, compare les trois correspondances : la bobine réelle, ce qu’affiche l’écran et le profil du trancheur."
+                },
+                {
+                  "title": "Si tu imprimes par clé USB",
+                  "instruction": "Insère la clé dans la machine. Ouvre Fichiers, onglet USB, et choisis cube20.gcode.\n\nUn appui long sur le fichier le copie dans la mémoire de la machine : utile si tu veux le réimprimer sans la clé."
+                },
+                {
+                  "title": "Si tu utilises le réseau local ou le cloud",
+                  "instruction": "L’adulte envoie le fichier depuis le trancheur, par exemple avec le bouton Print d’ElegooSlicer. Avec OrcaSlicer, Elegoo ne documente pas l’envoi par le cloud : utilise la clé USB.\n\nLe bouton Print peut lancer l’impression tout de suite. Avant de cliquer : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine. Vérifie sur ton écran si une confirmation est demandée et note-le.\n\nLis le nom du fichier sur l’écran de la machine : ce doit être ton cube. S’il y a une erreur d’envoi, utilise la clé USB."
+                },
+                {
+                  "title": "Si tu as le module CANVAS",
+                  "instruction": "Dans la fenêtre d’envoi ou sur l’écran de la machine, vérifie que la couleur du fichier correspond au bon emplacement du CANVAS. Vérifie sur ton écran comment cette association s’affiche et note-le. Fais comme à la leçon « Imprimer un modèle préchargé »."
+                },
+                {
+                  "title": "Lancer et observer",
+                  "instruction": "Si l’impression n’a pas déjà démarré avec le bouton Print, l’adulte vérifie que la porte est fermée et lance le fichier depuis l’écran. Observe la première couche comme à la leçon « Imprimer un modèle préchargé ».\n\nNote l’heure de début et la durée prévue. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps."
+                },
+                {
+                  "title": "Refroidir et décoller",
+                  "instruction": "Après l’impression, attends que l’écran affiche une buse sous 50 °C et un plateau sous 40 °C. Sors la tôle et décolle le cube comme à la leçon « Retirer, nettoyer et ranger ».\n\nSi la séance se termine avant, fais la mesure à la séance suivante."
+                },
+                {
+                  "title": "Mesurer X, Y et Z",
+                  "instruction": "Avec le pied à coulisse, mesure les trois côtés du cube : la largeur (X), la profondeur (Y) et la hauteur (Z). Note chaque mesure au dixième de millimètre près.\n\nCalcule l’écart avec 20 mm pour chaque côté. Exemple : 20,1 mm donne un écart de +0,1 mm."
+                },
+                {
+                  "title": "Observer la face du dessous",
+                  "instruction": "Compare la face qui touchait le plateau avec la face du dessus. Mesure les deux si tu peux.\n\nLa face du dessous est-elle un peu plus large ? Écris ta réponse et ton explication : la première couche est écrasée contre le plateau pour bien coller."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le carnet contient 3 mesures, 3 écarts et la durée réelle à côté de la durée estimée.\n\nDis quel côté a le plus grand écart. Notre atelier vise un écart de moins de 0,2 mm : écris si ton cube y arrive."
+                }
+              ]
+            },
+            "en": {
+              "title": "Print and measure the cube",
+              "summary": "Print your own file, then measure the cube with callipers to check its accuracy.",
+              "steps": [
+                {
+                  "title": "Safety: same rules, adult present",
+                  "instruction": "The rules from the previous lessons apply: door closed, hands out, bed below 40 °C before touching it. A print is started remotely only if an adult is in front of the machine.\n\nOnly measure a cold part."
+                },
+                {
+                  "title": "Prepare the machine",
+                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 50 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nCheck that the sheet is clean and flat, and that PLA is loaded.\n\nWith the adult, compare the three matches: the real spool, what the screen shows and the slicer profile."
+                },
+                {
+                  "title": "If you print from a USB stick",
+                  "instruction": "Insert the stick into the machine. Open Files, USB tab, and choose cube20.gcode.\n\nA long press on the file copies it into the machine’s memory: useful if you want to print it again without the stick."
+                },
+                {
+                  "title": "If you use the local network or the cloud",
+                  "instruction": "The adult sends the file from the slicer, for example with ElegooSlicer’s Print button. With OrcaSlicer, Elegoo does not document sending through the cloud: use the USB stick.\n\nThe Print button can start the print straight away. Before clicking: sheet checked, door closed, hands out, and an adult in front of the machine. Check on your screen whether a confirmation is asked for and write it down.\n\nRead the file name on the machine’s screen: it must be your cube. If sending fails, use the USB stick."
+                },
+                {
+                  "title": "If you have the CANVAS module",
+                  "instruction": "In the send window or on the machine’s screen, check that the file’s colour matches the right CANVAS slot. Check on your screen how this match is shown and write it down. Do as in the “Print a preloaded model” lesson."
+                },
+                {
+                  "title": "Start and watch",
+                  "instruction": "If the print has not already started with the Print button, the adult checks that the door is closed and starts the file from the screen. Watch the first layer as in the “Print a preloaded model” lesson.\n\nWrite down the start time and the estimated time. An adult stays in the house until the end and checks on the machine from time to time."
+                },
+                {
+                  "title": "Cool down and remove",
+                  "instruction": "After printing, wait until the screen shows the nozzle below 50 °C and the bed below 40 °C. Take the sheet out and remove the cube as in the “Remove, clean and tidy up” lesson.\n\nIf the session ends before that, measure in the next session."
+                },
+                {
+                  "title": "Measure X, Y and Z",
+                  "instruction": "With the callipers, measure the cube’s three sides: width (X), depth (Y) and height (Z). Write each measurement to a tenth of a millimetre.\n\nWork out the difference from 20 mm for each side. Example: 20.1 mm gives a difference of +0.1 mm."
+                },
+                {
+                  "title": "Look at the bottom face",
+                  "instruction": "Compare the face that touched the bed with the top face. Measure both if you can.\n\nIs the bottom face slightly wider? Write your answer and your explanation: the first layer is pressed against the bed so it sticks well."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The notebook has 3 measurements, 3 differences and the real time next to the estimated time.\n\nSay which side has the biggest difference. Our workshop aims for a difference below 0.2 mm: write whether your cube achieves it."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "print-freecad-plate",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Ma plaque, en une ou deux couleurs",
+              "summary": "Imprime la plaque que tu as dessinée dans FreeCAD, transforme-la en porte-clés grâce à ses trous et, avec le CANVAS, découvre ce que coûte une couleur de plus.",
+              "steps": [
+                {
+                  "title": "Sécurité : bords coupants et purge chaude",
+                  "instruction": "Les bords d’une pièce imprimée et la bordure éventuelle peuvent couper. On les ébavure avec l’adulte, jamais au cutter par toi.\n\nAvec le CANVAS, chaque changement de couleur produit de la purge chaude : on ne la ramasse pas avant qu’elle ait refroidi."
+                },
+                {
+                  "title": "Choisir la plaque",
+                  "instruction": "Prends la plaque de ton projet final FreeCAD : 60 × 30 × 5 mm avec deux trous de 6 mm de diamètre, exportée en STL.\n\nSi tu n’as pas fait le parcours FreeCAD, prends la plaque d’exercice de 40 × 25 × 5 mm du parcours « Impression 3D — OrcaSlicer ». Elle n’a pas de trou : elle ne deviendra pas un porte-clés."
+                },
+                {
+                  "title": "Si tu n’as que l’échantillon",
+                  "instruction": "Regarde ce qui reste de l’échantillon. Dans FreeCAD, fais une copie de la plaque, double-clique sur la protrusion dans l’arbre et change sa longueur de 5 mm à 3 mm. Résultat attendu : une plaque de 3 mm de haut, qui demande moins de filament. Exporte-la en STL et imprime-la d’une seule couleur.\n\nLa plaque d’exercice est déjà petite : garde-la telle quelle."
+                },
+                {
+                  "title": "Placer et trancher",
+                  "instruction": "Importe la plaque, grande face à plat, sans support. Garde les mêmes profils que pour le cube.\n\nSi le cube s’est décollé, ajoute une bordure (Type de bordure, en anglais Brim type) : quelques lignes autour de la pièce qui l’aident à tenir. Sinon, n’en mets pas. Tranche et note la durée et la masse estimées."
+                },
+                {
+                  "title": "Si tu as le module CANVAS, deux PLA et ElegooSlicer",
+                  "instruction": "Charge deux couleurs de PLA dans deux emplacements. Dans ElegooSlicer, ajoute un deuxième filament avec « + » et choisis sa matière et sa couleur.\n\nSélectionne la plaque, puis Color painting (touche N). Choisis l’outil Height Range, qui colorie par hauteur. Avec la touche 2, colorie seulement le dernier millimètre du haut dans la deuxième couleur : de 4 à 5 mm de hauteur pour une plaque de 5 mm. Ctrl+Z annule une erreur. Puis Slice plate."
+                },
+                {
+                  "title": "Si tu as le module CANVAS : lire le coût de la couleur",
+                  "instruction": "Dans l’aperçu, repère la tour de purge (Prime tower, « Tour d’amorçage » dans OrcaSlicer en français) : une petite tour imprimée à côté de la pièce, qui sert à nettoyer la buse après le changement de couleur. Compte les changements de couleur : il doit y en avoir 1.\n\nCompare la masse de filament avec la version d’une seule couleur : la différence correspond surtout aux déchets. Des tests publiés comptent environ 1 min 10 s par changement de couleur."
+                },
+                {
+                  "title": "Si tu as le module CANVAS et OrcaSlicer",
+                  "instruction": "OrcaSlicer a aussi un outil de coloriage : Mettre en couleur (Color Painting), avec l’outil Plage de hauteur (Height Range). Elegoo documente l’impression multicolore seulement dans ElegooSlicer. Vérifie ces noms sur ton écran.\n\nL’adulte fait d’abord un essai court à deux couleurs. S’il échoue, imprime la version d’une seule couleur."
+                },
+                {
+                  "title": "Si tu as la CC2 simple",
+                  "instruction": "Imprime la plaque d’une seule couleur. L’impression en plusieurs couleurs demande le module CANVAS."
+                },
+                {
+                  "title": "Envoyer et imprimer",
+                  "instruction": "Envoie le fichier selon ta fiche : export sur la clé USB, ou bouton Print en réseau local ou en cloud.\n\nLe bouton Print peut lancer l’impression tout de suite. Avant de cliquer : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine. Vérifie sur ton écran si une confirmation est demandée et note-le.\n\nL’adulte vérifie le nom du fichier et le profil sur l’écran. Si l’impression n’a pas déjà démarré, il la lance, porte fermée. Note l’heure de début et la durée prévue. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps."
+                },
+                {
+                  "title": "Contrôler la plaque",
+                  "instruction": "Après l’impression, attends buse sous 50 °C et plateau sous 40 °C, puis décolle la plaque comme à la leçon « Retirer, nettoyer et ranger ». Si la séance se termine avant, contrôle-la à la séance suivante.\n\nMesure sa longueur et sa largeur au pied à coulisse. Pour la plaque FreeCAD, vise 60 × 30 mm à 0,2 mm près. Pour la plaque d’exercice, qui n’a pas de trou, vise 40 × 25 mm à 0,2 mm près. Le porte-clés demande la plaque FreeCAD.\n\nPlaque FreeCAD : regarde à travers les trous, ils doivent être débouchants. Passe un anneau de porte-clés dans un trou."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. La plaque est mesurée et ses dimensions sont notées. Plaque FreeCAD : les trous sont débouchants et l’anneau passe. Le carnet compare la durée réelle à l’estimation.\n\nAvec le CANVAS en deux couleurs : explique à l’adulte pourquoi une couleur de plus coûte de la matière et du temps."
+                }
+              ]
+            },
+            "en": {
+              "title": "My plate, in one or two colours",
+              "summary": "Print the plate you designed in FreeCAD, turn it into a key ring using its holes and, with the CANVAS, find out what an extra colour costs.",
+              "steps": [
+                {
+                  "title": "Safety: sharp edges and hot purge",
+                  "instruction": "The edges of a printed part and any brim can be sharp. They are trimmed with the adult, never with a craft knife by you.\n\nWith the CANVAS, each colour change makes hot purge waste: do not pick it up before it has cooled."
+                },
+                {
+                  "title": "Choose the plate",
+                  "instruction": "Take the plate from your FreeCAD final project: 60 × 30 × 5 mm with two 6 mm holes, exported as STL.\n\nIf you have not done the FreeCAD course, take the 40 × 25 × 5 mm practice plate from the “3D Printing — OrcaSlicer” course. It has no hole: it will not become a key ring."
+                },
+                {
+                  "title": "If you only have the sample",
+                  "instruction": "Look at how much of the sample is left. In FreeCAD, make a copy of the plate, double-click the pad in the tree and change its length from 5 mm to 3 mm. Expected result: a plate 3 mm high, which needs less filament. Export it as STL and print it in a single colour.\n\nThe practice plate is already small: keep it as it is."
+                },
+                {
+                  "title": "Place and slice",
+                  "instruction": "Import the plate, largest face flat, without supports. Keep the same profiles as for the cube.\n\nIf the cube came loose, add a brim (Brim type): a few lines around the part that help it stay down. Otherwise, do not add one. Slice and write down the estimated time and weight."
+                },
+                {
+                  "title": "If you have the CANVAS module, two PLAs and ElegooSlicer",
+                  "instruction": "Load two PLA colours into two slots. In ElegooSlicer, add a second filament with “+” and choose its material and colour.\n\nSelect the plate, then Color painting (key N). Choose the Height Range tool, which paints by height. With key 2, paint only the top millimetre in the second colour: from 4 to 5 mm high for a 5 mm plate. Ctrl+Z undoes a mistake. Then Slice plate."
+                },
+                {
+                  "title": "If you have the CANVAS module: read the cost of colour",
+                  "instruction": "In the preview, find the prime tower (Prime tower): a small tower printed next to the part, used to clean the nozzle after the colour change. Count the colour changes: there should be 1.\n\nCompare the filament weight with the single-colour version: the difference is mostly waste. Published tests count about 1 min 10 s per colour change."
+                },
+                {
+                  "title": "If you have the CANVAS module and OrcaSlicer",
+                  "instruction": "OrcaSlicer also has a colouring tool: Color Painting, with the Height Range tool. Elegoo documents multi-colour printing only in ElegooSlicer. Check these names on your screen.\n\nThe adult first runs a short two-colour test. If it fails, print the single-colour version."
+                },
+                {
+                  "title": "If you have the standard CC2",
+                  "instruction": "Print the plate in a single colour. Multi-colour printing needs the CANVAS module."
+                },
+                {
+                  "title": "Send and print",
+                  "instruction": "Send the file according to your card: export to the USB stick, or the Print button on the local network or cloud.\n\nThe Print button can start the print straight away. Before clicking: sheet checked, door closed, hands out, and an adult in front of the machine. Check on your screen whether a confirmation is asked for and write it down.\n\nThe adult checks the file name and the profile on the screen. If the print has not already started, they start it, door closed. Write down the start time and the estimated time. An adult stays in the house until the end and checks on the machine from time to time."
+                },
+                {
+                  "title": "Check the plate",
+                  "instruction": "After printing, wait for the nozzle below 50 °C and the bed below 40 °C, then remove the plate as in the “Remove, clean and tidy up” lesson. If the session ends before that, check it in the next session.\n\nMeasure its length and width with the callipers. For the FreeCAD plate, aim for 60 × 30 mm within 0.2 mm. For the practice plate, which has no hole, aim for 40 × 25 mm within 0.2 mm. The key ring needs the FreeCAD plate.\n\nFreeCAD plate: look through the holes, they must go right through. Put a key ring through one hole."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The plate is measured and its dimensions are written down. FreeCAD plate: the holes go through and the ring fits. The notebook compares the real time with the estimate.\n\nWith the CANVAS in two colours: explain to the adult why an extra colour costs material and time."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "care-and-fix",
+      "translations": {
+        "fr": {
+          "title": "Diagnostiquer et entretenir"
+        },
+        "en": {
+          "title": "Diagnose and maintain"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "diagnose-and-maintain",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Lire un défaut et entretenir sa machine",
+              "summary": "Associe trois défauts courants à leur cause et à leur correction, puis fais l’entretien de la semaine avec l’adulte.",
+              "steps": [
+                {
+                  "title": "Sécurité : machine éteinte et débranchée",
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 50 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte. Une machine éteinte et débranchée n’est pas forcément froide : lis l’écran avant que l’adulte l’éteigne.\n\nPour le nettoyage, l’adulte éteint et débranche ensuite la machine.\n\nRéservé à l’adulte : déboucher la buse (gants thermiques, porte fermée, tête hors de l’enceinte, comme l’indique Elegoo) et retirer une boule de plastique. Graisser les tiges, retendre les courroies et démonter le hub se font machine éteinte et débranchée."
+                },
+                {
+                  "title": "Rassembler les pièces ratées",
+                  "instruction": "Rassemble les pièces ratées du parcours. Si tu n’en as pas, l’adulte te montre des photos de défauts, par exemple dans le wiki d’Elegoo. Pose-les devant toi avec ton carnet."
+                },
+                {
+                  "title": "Défaut 1 : la pièce se décolle",
+                  "instruction": "Symptôme : la première couche ne colle pas ou la pièce se soulève.\n\nCauses possibles : tôle grasse ou poussiéreuse, plateau mal nivelé, première couche mal réglée.\n\nCorrections : laver la tôle, demander à l’adulte de relancer le nivellement (Settings > Calibration > Auto Leveling), ajouter une bordure, essayer la face texturée de la tôle."
+                },
+                {
+                  "title": "Défaut 2 : des fils entre les parties",
+                  "instruction": "Symptôme : de fins fils de plastique relient les parties de la pièce, comme une toile d’araignée.\n\nCauses possibles : buse trop chaude, rétraction mal réglée (la rétraction est le petit recul du filament avant chaque déplacement de la buse), filament humide.\n\nCorrections : baisser un peu la température dans la plage de l’étiquette, sécher le filament et le ranger au sec."
+                },
+                {
+                  "title": "Défaut 3 : des couches incomplètes",
+                  "instruction": "Symptôme : il manque de la matière, les couches ont des trous ou des lignes trop fines. C’est la sous-extrusion.\n\nCauses possibles : buse partiellement bouchée, filament humide, buse trop froide, impression trop rapide.\n\nCorrections : l’adulte vérifie le trajet du filament, réchauffe un peu la buse ou ralentit l’impression."
+                },
+                {
+                  "title": "Associer défaut, cause et correction",
+                  "instruction": "Pour chaque pièce ratée, écris dans le carnet : le défaut, sa cause la plus probable et la correction à essayer. Explique ton choix à l’adulte."
+                },
+                {
+                  "title": "Si tu as le module CANVAS",
+                  "instruction": "Vérifie que chaque porte-bobine porte toujours le même numéro que sa place sur le châssis. Tourne chaque bobine : elle doit tourner librement, sans filament emmêlé.\n\nAjoute un défaut à ton tableau : couleur au mauvais endroit. Cause : la couleur choisie dans le trancheur ne correspond pas au bon emplacement du CANVAS. Correction : vérifier l’association avant l’impression."
+                },
+                {
+                  "title": "Si ta bobine vient d’une autre marque",
+                  "instruction": "S’il y a des fils ou des couches incomplètes, pense d’abord à l’humidité et au diamètre. Mesure de nouveau le diamètre en 3 endroits et compare avec tes premières mesures."
+                },
+                {
+                  "title": "Faire l’entretien de la semaine",
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 50 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nEnsuite, machine éteinte et débranchée :\n\n1. Lave la tôle à l’eau tiède et au liquide vaisselle, sèche-la avec un chiffon non pelucheux.\n2. Vide les déchets de purge.\n3. Enlève la poussière autour de la machine avec un chiffon sec.\n4. Essuie doucement la lentille de la caméra avec un chiffon doux.\n\nCoche chaque point sur une page d’entretien datée."
+                },
+                {
+                  "title": "Si tu imprimes par clé USB",
+                  "instruction": "Avec l’adulte, sur l’ordinateur, supprime de la clé les anciens fichiers que tu ne réimprimeras pas. Garde-les à la racine, avec des noms courts."
+                },
+                {
+                  "title": "Si tu utilises le réseau local ou le cloud",
+                  "instruction": "L’adulte compare la version du micrologiciel à celle notée dans la fiche et regarde s’il existe une mise à jour (Settings > Check for Updates). S’il y en a une, il la fait en dehors de la séance."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Trois défauts sont associés à la bonne cause et à la bonne correction. La page d’entretien est datée et cochée. La tôle est propre. Les étapes « Si… » de ta fiche sont cochées.\n\nBravo : tu sais préparer, lancer, contrôler et entretenir une impression avec l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "Read a defect and maintain the machine",
+              "summary": "Match three common defects to their cause and fix, then do the weekly maintenance with the adult.",
+              "steps": [
+                {
+                  "title": "Safety: machine off and unplugged",
+                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 50 °C and bed below 40 °C. Otherwise, wait. The adult opens the door. A machine that is off and unplugged is not necessarily cold: read the screen before the adult switches it off.\n\nFor cleaning, the adult then switches the machine off and unplugs it.\n\nAdult only: unclogging the nozzle (heat-resistant gloves, door closed, head kept out of the enclosure, as Elegoo says) and removing a plastic blob. Greasing the rods, tightening the belts and taking the hub apart are done with the machine off and unplugged."
+                },
+                {
+                  "title": "Gather the failed parts",
+                  "instruction": "Gather the failed parts from the course. If you have none, the adult shows you photos of defects, for example on Elegoo’s wiki. Put them in front of you with your notebook."
+                },
+                {
+                  "title": "Defect 1: the part comes loose",
+                  "instruction": "Symptom: the first layer does not stick or the part lifts.\n\nPossible causes: greasy or dusty sheet, bed not levelled, first layer badly set.\n\nFixes: wash the sheet, ask the adult to run levelling again (Settings > Calibration > Auto Leveling), add a brim, try the textured side of the sheet."
+                },
+                {
+                  "title": "Defect 2: strings between parts",
+                  "instruction": "Symptom: thin plastic strings link the parts of the print, like a spider’s web.\n\nPossible causes: nozzle too hot, retraction badly set (retraction is the small pull-back of the filament before each nozzle move), damp filament.\n\nFixes: lower the temperature a little within the label’s range, dry the filament and store it dry."
+                },
+                {
+                  "title": "Defect 3: incomplete layers",
+                  "instruction": "Symptom: material is missing, layers have gaps or lines that are too thin. This is under-extrusion.\n\nPossible causes: partly clogged nozzle, damp filament, nozzle too cold, printing too fast.\n\nFixes: the adult checks the filament path, heats the nozzle slightly more or slows the print down."
+                },
+                {
+                  "title": "Match defect, cause and fix",
+                  "instruction": "For each failed part, write in the notebook: the defect, its most likely cause and the fix to try. Explain your choice to the adult."
+                },
+                {
+                  "title": "If you have the CANVAS module",
+                  "instruction": "Check that each spool holder still has the same number as its place on the frame. Turn each spool: it should turn freely, with no tangled filament.\n\nAdd a defect to your table: colour in the wrong place. Cause: the colour chosen in the slicer does not match the right CANVAS slot. Fix: check the match before printing."
+                },
+                {
+                  "title": "If your spool is from another brand",
+                  "instruction": "If there are strings or incomplete layers, think of damp filament and diameter first. Measure the diameter again in 3 places and compare with your first measurements."
+                },
+                {
+                  "title": "Do the weekly maintenance",
+                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 50 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nThen, with the machine off and unplugged:\n\n1. Wash the sheet in warm water with washing-up liquid, dry it with a lint-free cloth.\n2. Empty the purge waste.\n3. Dust around the machine with a dry cloth.\n4. Gently wipe the camera lens with a soft cloth.\n\nTick each point on a dated maintenance page."
+                },
+                {
+                  "title": "If you print from a USB stick",
+                  "instruction": "With the adult, on the computer, delete old files from the stick that you will not print again. Keep files at the root, with short names."
+                },
+                {
+                  "title": "If you use the local network or the cloud",
+                  "instruction": "The adult compares the firmware version with the one on your card and checks whether an update exists (Settings > Check for Updates). If there is one, they install it outside the session."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Three defects are matched with the right cause and fix. The maintenance page is dated and ticked. The sheet is clean. The “If…” steps from your card are ticked.\n\nWell done: you can prepare, start, check and maintain a print with the adult."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
