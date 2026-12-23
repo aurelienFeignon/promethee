@@ -190,4 +190,4 @@ it('keeps one private realization file per profile and lesson', async () => {
   } finally {
     await rm(folder, { recursive: true, force: true })
   }
-}, 30_000)
+}, 60_000)

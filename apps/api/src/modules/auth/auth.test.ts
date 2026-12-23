@@ -197,4 +197,4 @@ it('protects private profiles with an expiring and revocable session, origin che
   } finally {
     await rm(folder, { recursive: true, force: true })
   }
-}, 20_000)
+}, 60_000)

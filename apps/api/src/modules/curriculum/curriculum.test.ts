@@ -464,4 +464,4 @@ it('publishes immutable bilingual content and requires a session to read it', as
   } finally {
     await rm(folder, { recursive: true, force: true })
   }
-}, 25_000)
+}, 60_000)

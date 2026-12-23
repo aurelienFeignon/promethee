@@ -203,4 +203,4 @@ it('attaches library files to projects for both workshop profiles', async () => 
   } finally {
     await rm(folder, { recursive: true, force: true })
   }
-}, 30_000)
+}, 60_000)

@@ -118,4 +118,4 @@ it('validates uploads and shares STL downloads only within the authenticated wor
   } finally {
     await rm(folder, { recursive: true, force: true })
   }
-}, 15_000)
+}, 60_000)

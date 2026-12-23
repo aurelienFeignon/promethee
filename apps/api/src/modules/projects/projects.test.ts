@@ -169,4 +169,4 @@ it('shares projects between authenticated profiles and validates creation', asyn
   } finally {
     await rm(folder, { recursive: true, force: true })
   }
-}, 15_000)
+}, 60_000)

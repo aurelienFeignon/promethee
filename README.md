@@ -95,13 +95,14 @@ pnpm lint
 pnpm format:check
 pnpm typecheck
 pnpm test
+pnpm test:coverage
 pnpm build
 pnpm exec playwright install chromium
 pnpm test:e2e
 docker compose config --quiet
 ```
 
-Playwright démarre les deux services sur des ports dédiés avec une base jetable. En CI Linux, installer Chromium avec `--with-deps`. Le contrôle des catalogues est inclus dans Vitest. Les packages partagés fournissent les sources TypeScript, compilées dans les deux applications.
+Playwright démarre les deux services sur des ports dédiés avec une base jetable. En CI Linux, installer Chromium avec `--with-deps`. Le contrôle des catalogues est inclus dans Vitest. `pnpm test:coverage` mesure la couverture des sources des applications et des packages avec V8. Les points d’entrée `server.ts` et `main.tsx` sont exclus, car ils ne font qu’assembler des modules testés. Les packages partagés fournissent les sources TypeScript, compilées dans les deux applications.
 
 ## Conteneurs locaux
 
