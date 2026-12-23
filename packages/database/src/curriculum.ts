@@ -113,13 +113,8 @@ export function createCurriculumRepository(client: PrismaClient) {
         },
         include: { translations: true },
       }),
-    async listCompletions(
-      userId: string,
-      now: Date,
-      skip: number,
-      take: number,
-    ) {
-      const completions = await client.lessonCompletion.findMany({
+    listCompletions: (userId: string, now: Date, skip: number, take: number) =>
+      client.lessonCompletion.findMany({
         where: {
           userId,
           lesson: { module: { course: { publishedAt: { lte: now } } } },
@@ -129,7 +124,6 @@ export function createCurriculumRepository(client: PrismaClient) {
         take,
         select: {
           completedAt: true,
-          lessonId: true,
           lesson: {
             select: {
               slug: true,
@@ -137,28 +131,30 @@ export function createCurriculumRepository(client: PrismaClient) {
               module: {
                 select: { slug: true, course: { select: { slug: true } } },
               },
+              realizations: {
+                where: { userId },
+                select: { artifact: { select: { filename: true } } },
+              },
             },
           },
         },
-      })
-      const realizations = await client.lessonRealization.findMany({
+      }),
+    findPublishedLessonId: (
+      courseSlug: string,
+      moduleSlug: string,
+      slug: string,
+      now: Date,
+    ) =>
+      client.lesson.findFirst({
         where: {
-          userId,
-          lessonId: { in: completions.map(({ lessonId }) => lessonId) },
+          slug,
+          module: {
+            slug: moduleSlug,
+            course: { slug: courseSlug, publishedAt: { lte: now } },
+          },
         },
-        select: { lessonId: true, artifact: { select: { filename: true } } },
-      })
-      const filenames = new Map(
-        realizations.map(({ lessonId, artifact }) => [
-          lessonId,
-          artifact.filename,
-        ]),
-      )
-      return completions.map((completion) => ({
-        ...completion,
-        realization: filenames.get(completion.lessonId) ?? null,
-      }))
-    },
+        select: { id: true },
+      }),
     getRealization: (userId: string, lessonId: string) =>
       client.lessonRealization.findUnique({
         where: { userId_lessonId: { userId, lessonId } },
@@ -177,9 +173,8 @@ export function createCurriculumRepository(client: PrismaClient) {
       if (!artifact) return { reason: 'NOT_FOUND' } as const
       if (artifact.uploadedById !== userId)
         return { reason: 'FORBIDDEN' } as const
-      const key = { userId_lessonId: { userId, lessonId } }
       const realization = await client.lessonRealization.upsert({
-        where: key,
+        where: { userId_lessonId: { userId, lessonId } },
         create: { userId, lessonId, artifactId },
         update: { artifactId, attachedAt: new Date() },
         select: realizationFields,

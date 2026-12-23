@@ -16,8 +16,7 @@ import {
 } from '@promethee/contracts'
 import type { Profile } from '@promethee/contracts'
 import type { ProjectsRepository } from '@promethee/database'
-import { serializeArtifact } from '../artifacts/serialize.js'
-import type { ArtifactMetadata } from '../artifacts/serialize.js'
+import { serializeAttachedArtifact } from '../artifacts/serialize.js'
 
 interface Options {
   repository: ProjectsRepository
@@ -34,17 +33,13 @@ function serialize({ createdAt, createdBy, ...project }: Record) {
 }
 
 function serializeAttachment({
-  artifact,
-  attachedAt,
   attachedBy,
-}: {
-  artifact: ArtifactMetadata
-  attachedAt: Date
+  ...attachment
+}: Parameters<typeof serializeAttachedArtifact>[0] & {
   attachedBy: { displayName: string }
 }) {
   return {
-    ...serializeArtifact(artifact),
-    attachedAt: attachedAt.toISOString(),
+    ...serializeAttachedArtifact(attachment),
     attachedBy: attachedBy.displayName,
   }
 }
@@ -244,9 +239,12 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
     },
     async (request, reply) => {
       const { id } = request.params
-      if (!(await repository.get(id)))
+      const [project, attachments] = await Promise.all([
+        repository.get(id),
+        repository.listArtifacts(id),
+      ])
+      if (!project)
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
-      const attachments = await repository.listArtifacts(id)
       return reply
         .status(200)
         .send({ entries: attachments.map(serializeAttachment) })

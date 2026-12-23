@@ -10,6 +10,7 @@ import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { ArtifactPreviewDialog } from './ArtifactPreviewDialog'
+import { ArtifactSummary } from './ArtifactSummary'
 import type { PreviewedArtifact } from './ArtifactPreviewDialog'
 
 export function LibraryPage({ userId }: { userId: string }) {
@@ -56,37 +57,16 @@ export function LibraryPage({ userId }: { userId: string }) {
       {files.data?.entries.map((artifact) => (
         <SurfacePanel key={artifact.id}>
           <Stack spacing={2} sx={{ overflowWrap: 'anywhere' }}>
-            <Typography component="h2" variant="h5">
-              {artifact.filename}
-            </Typography>
-            <Typography color="text.secondary">
-              {t('metadata', {
-                size: Math.ceil(artifact.size / 1024),
-                triangles: artifact.triangles,
-              })}
-            </Typography>
-            <Typography color="text.secondary">
-              {t('by', { name: artifact.uploadedBy })}
-            </Typography>
-            <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
-              <Button
-                variant="outlined"
-                onClick={() => {
-                  setPreviewed(artifact)
-                  setPreviewOpen(true)
-                }}
-                sx={{ minHeight: designTokens.touchSize }}
-              >
-                {t('preview', { name: artifact.filename })}
-              </Button>
-              <Button
-                href={client.artifactDownloadUrl(artifact.id)}
-                download
-                sx={{ minHeight: designTokens.touchSize }}
-              >
-                {t('download', { name: artifact.filename })}
-              </Button>
-            </Stack>
+            <ArtifactSummary
+              artifact={artifact}
+              client={client}
+              heading="h2"
+              details={t('by', { name: artifact.uploadedBy })}
+              onPreview={() => {
+                setPreviewed(artifact)
+                setPreviewOpen(true)
+              }}
+            />
           </Stack>
         </SurfacePanel>
       ))}

@@ -35,19 +35,13 @@ import type {
 import type { CurriculumRepository } from '@promethee/database'
 import { resolveLocale } from '@promethee/i18n/locales'
 import { learningRewards } from './rewards.js'
-import { serializeArtifact } from '../artifacts/serialize.js'
-import type { ArtifactMetadata } from '../artifacts/serialize.js'
+import { serializeAttachedArtifact } from '../artifacts/serialize.js'
 
 function serializeRealization(
-  realization: { attachedAt: Date; artifact: ArtifactMetadata } | null,
+  realization: Parameters<typeof serializeAttachedArtifact>[0] | null,
 ) {
   return {
-    realization: realization
-      ? {
-          ...serializeArtifact(realization.artifact),
-          attachedAt: realization.attachedAt.toISOString(),
-        }
-      : null,
+    realization: realization ? serializeAttachedArtifact(realization) : null,
   }
 }
 
@@ -275,7 +269,7 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       )
       const entries = completions
         .slice(0, pageSize)
-        .map(({ completedAt, lesson, realization }) => {
+        .map(({ completedAt, lesson }) => {
           const { title, locale } = selectText(lesson.translations, language)
           return {
             title,
@@ -284,7 +278,7 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
             moduleSlug: lesson.module.slug,
             courseSlug: lesson.module.course.slug,
             completedAt: completedAt.toISOString(),
-            realization,
+            realization: lesson.realizations[0]?.artifact.filename ?? null,
           }
         })
       setContentLanguage(
@@ -428,14 +422,21 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
     },
   })
   const realizationRoute = lessonRoute + '/realization'
-  async function publishedLessonId(params: z.infer<typeof lessonParams>) {
-    const lesson = await repository.getPublishedLesson(
-      params.courseSlug,
-      params.moduleSlug,
-      params.lessonSlug,
+  /** Resolves the signed-in profile and the published lesson of a request. */
+  async function realizationContext(
+    request: FastifyRequest<{ Params: z.infer<typeof lessonParams> }>,
+  ) {
+    const profile = profiles.get(request)
+    if (!profile) return { status: 401, code: 'UNAUTHENTICATED' } as const
+    const { courseSlug, moduleSlug, lessonSlug } = request.params
+    const lesson = await repository.findPublishedLessonId(
+      courseSlug,
+      moduleSlug,
+      lessonSlug,
       new Date(),
     )
-    return lesson?.id ?? null
+    if (!lesson) return { status: 404, code: 'NOT_FOUND' } as const
+    return { userId: profile.id, lessonId: lesson.id }
   }
 
   app.get(
@@ -451,17 +452,17 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const profile = profiles.get(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
-      const lessonId = await publishedLessonId(request.params)
-      if (!lessonId)
-        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      const context = await realizationContext(request)
+      if (context.status)
+        return reply
+          .status(context.status)
+          .send({ error: { code: context.code } })
+      const { userId, lessonId } = context
       return reply
         .status(200)
         .send(
           serializeRealization(
-            await repository.getRealization(profile.id, lessonId),
+            await repository.getRealization(userId, lessonId),
           ),
         )
     },
@@ -484,14 +485,14 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const profile = profiles.get(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
-      const lessonId = await publishedLessonId(request.params)
-      if (!lessonId)
-        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      const context = await realizationContext(request)
+      if (context.status)
+        return reply
+          .status(context.status)
+          .send({ error: { code: context.code } })
+      const { userId, lessonId } = context
       const result = await repository.saveRealization(
-        profile.id,
+        userId,
         lessonId,
         request.body.artifactId,
       )
@@ -517,13 +518,13 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const profile = profiles.get(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
-      const lessonId = await publishedLessonId(request.params)
-      if (!lessonId)
-        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
-      await repository.removeRealization(profile.id, lessonId)
+      const context = await realizationContext(request)
+      if (context.status)
+        return reply
+          .status(context.status)
+          .send({ error: { code: context.code } })
+      const { userId, lessonId } = context
+      await repository.removeRealization(userId, lessonId)
       return reply.status(204).send()
     },
   )

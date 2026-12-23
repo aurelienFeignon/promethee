@@ -33,8 +33,10 @@ export const artifactsSchema = z.object({
   hasMore: z.boolean(),
 })
 
-export const projectArtifactSchema = artifactSchema.extend({
+export const attachedArtifactSchema = artifactSchema.extend({
   attachedAt: z.iso.datetime(),
+})
+export const projectArtifactSchema = attachedArtifactSchema.extend({
   attachedBy: z.string().min(1),
 })
 export const projectArtifactsSchema = z.object({
@@ -46,8 +48,6 @@ export const realizationInputSchema = z
   .object({ artifactId: z.uuid() })
   .strict()
 export const realizationSchema = z.object({
-  realization: artifactSchema
-    .extend({ attachedAt: z.iso.datetime() })
-    .nullable(),
+  realization: attachedArtifactSchema.nullable(),
 })
 export type RealizationInput = z.input<typeof realizationInputSchema>

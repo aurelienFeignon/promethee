@@ -160,6 +160,15 @@ export function createApiClient(options: ClientOptions) {
     return result.data
   }
 
+  async function noContent(pending: ReturnType<typeof request>) {
+    const { status } = await pending
+    if (status !== 204) throw new ApiError('INVALID_RESPONSE', status)
+  }
+
+  function projectArtifactPath(project: string, artifact: string) {
+    return `/projects/${encodeURIComponent(project)}/artifacts/${encodeURIComponent(artifact)}`
+  }
+
   function lessonPath(course: string, module: string, lesson: string) {
     return `/paths/${encodeURIComponent(course)}/modules/${encodeURIComponent(module)}/lessons/${encodeURIComponent(lesson)}`
   }
@@ -192,15 +201,13 @@ export function createApiClient(options: ClientOptions) {
     listArtifacts: (
       page: number,
       signal?: AbortSignal,
-      size = 20,
-      mine = false,
-    ) =>
-      parse(
-        request(`/artifacts?page=${page}&size=${size}&mine=${mine}`, {
-          signal,
-        }),
-        artifactsSchema,
-      ),
+      { size, mine }: { size?: number; mine?: boolean } = {},
+    ) => {
+      const query = new URLSearchParams({ page: String(page) })
+      if (size) query.set('size', String(size))
+      if (mine) query.set('mine', 'true')
+      return parse(request(`/artifacts?${query}`, { signal }), artifactsSchema)
+    },
     listProjectArtifacts: (project: string, signal?: AbortSignal) =>
       parse(
         request(`/projects/${encodeURIComponent(project)}/artifacts`, {
@@ -210,19 +217,13 @@ export function createApiClient(options: ClientOptions) {
       ),
     attachProjectArtifact: (project: string, artifact: string) =>
       parse(
-        request(
-          `/projects/${encodeURIComponent(project)}/artifacts/${encodeURIComponent(artifact)}`,
-          { method: 'PUT' },
-        ),
+        request(projectArtifactPath(project, artifact), { method: 'PUT' }),
         projectArtifactSchema,
       ),
-    async detachProjectArtifact(project: string, artifact: string) {
-      const { status } = await request(
-        `/projects/${encodeURIComponent(project)}/artifacts/${encodeURIComponent(artifact)}`,
-        { method: 'DELETE' },
-      )
-      if (status !== 204) throw new ApiError('INVALID_RESPONSE', status)
-    },
+    detachProjectArtifact: (project: string, artifact: string) =>
+      noContent(
+        request(projectArtifactPath(project, artifact), { method: 'DELETE' }),
+      ),
     async uploadArtifact(filename: string, file: Blob) {
       if (file.size > maxArtifactBytes) throw new ApiError('ARTIFACT_TOO_LARGE')
       const name = artifactFilenameSchema.safeParse(filename)
@@ -337,13 +338,12 @@ export function createApiClient(options: ClientOptions) {
         }),
         realizationSchema,
       ),
-    async removeRealization(course: string, module: string, lesson: string) {
-      const { status } = await request(
-        lessonPath(course, module, lesson) + '/realization',
-        { method: 'DELETE' },
-      )
-      if (status !== 204) throw new ApiError('INVALID_RESPONSE', status)
-    },
+    removeRealization: (course: string, module: string, lesson: string) =>
+      noContent(
+        request(lessonPath(course, module, lesson) + '/realization', {
+          method: 'DELETE',
+        }),
+      ),
     getExercise: (
       course: string,
       module: string,
@@ -405,9 +405,6 @@ export function createApiClient(options: ClientOptions) {
       parse(request('/users', { signal }), profilesSchema),
     login: (payload: Login) =>
       parse(request('/auth/login', { method: 'POST', payload }), profileSchema),
-    async logout() {
-      const { status } = await request('/auth/logout', { method: 'POST' })
-      if (status !== 204) throw new ApiError('INVALID_RESPONSE', status)
-    },
+    logout: () => noContent(request('/auth/logout', { method: 'POST' })),
   }
 }

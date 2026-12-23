@@ -15,3 +15,16 @@ export function serializeArtifact({
     uploadedBy: uploadedBy.displayName,
   }
 }
+
+export function serializeAttachedArtifact({
+  artifact,
+  attachedAt,
+}: {
+  artifact: ArtifactMetadata
+  attachedAt: Date
+}) {
+  return {
+    ...serializeArtifact(artifact),
+    attachedAt: attachedAt.toISOString(),
+  }
+}

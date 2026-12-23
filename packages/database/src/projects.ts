@@ -40,48 +40,39 @@ export function createProjectsRepository(client: PrismaClient) {
       artifactId: string,
       attachedById: string,
     ) {
-      const key = { projectId_artifactId: { projectId, artifactId } }
-      const attach = () =>
-        client.$transaction(async (transaction) => {
-          const existing = await transaction.projectArtifact.findUnique({
-            where: key,
-            select: attachmentFields,
-          })
-          if (existing) return { attachment: existing, created: false } as const
-          const [project, artifact, count] = await Promise.all([
-            transaction.project.findUnique({
-              where: { id: projectId },
-              select: { id: true },
-            }),
-            transaction.artifact.findUnique({
-              where: { id: artifactId },
-              select: { id: true },
-            }),
-            transaction.projectArtifact.count({ where: { projectId } }),
-          ])
-          if (!project || !artifact) return { reason: 'NOT_FOUND' } as const
-          if (count >= maxProjectArtifacts) return { reason: 'LIMIT' } as const
-          const attachment = await transaction.projectArtifact.create({
-            data: { projectId, artifactId, attachedById },
-            select: attachmentFields,
-          })
-          return { attachment, created: true } as const
+      const existing = () =>
+        client.projectArtifact.findUnique({
+          where: { projectId_artifactId: { projectId, artifactId } },
+          select: attachmentFields,
         })
+      const [attached, project, artifact, count] = await Promise.all([
+        existing(),
+        client.project.findUnique({
+          where: { id: projectId },
+          select: { id: true },
+        }),
+        client.artifact.findUnique({
+          where: { id: artifactId },
+          select: { id: true },
+        }),
+        client.projectArtifact.count({ where: { projectId } }),
+      ])
+      if (attached) return { attachment: attached, created: false } as const
+      if (!project || !artifact) return { reason: 'NOT_FOUND' } as const
+      if (count >= maxProjectArtifacts) return { reason: 'LIMIT' } as const
       try {
-        return await attach()
+        const attachment = await client.projectArtifact.create({
+          data: { projectId, artifactId, attachedById },
+          select: attachmentFields,
+        })
+        return { attachment, created: true } as const
       } catch (error) {
         // A concurrent request attached the same file first.
-        if (
-          error instanceof Error &&
-          'code' in error &&
-          error.code === 'P2002'
-        ) {
-          const attachment = await client.projectArtifact.findUnique({
-            where: key,
-            select: attachmentFields,
-          })
-          if (attachment) return { attachment, created: false } as const
-        }
+        const winner =
+          error instanceof Error && 'code' in error && error.code === 'P2002'
+            ? await existing()
+            : null
+        if (winner) return { attachment: winner, created: false } as const
         throw error
       }
     },
