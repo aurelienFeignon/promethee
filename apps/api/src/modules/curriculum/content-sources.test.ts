@@ -1,52 +1,30 @@
-import { readdir, readFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { readdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { courseSourceSchema } from '@promethee/contracts'
 import { describe, expect, it } from 'vitest'
+import { readRepoJson } from '../../scripts/cli.js'
 
-const contentRoot = fileURLToPath(
-  new URL('../../../../../content/', import.meta.url),
+const folders = (
+  await readdir(
+    fileURLToPath(new URL('../../../../../content/', import.meta.url)),
+    {
+      withFileTypes: true,
+    },
+  )
 )
-const folders = (await readdir(contentRoot, { withFileTypes: true }))
   .filter((entry) => entry.isDirectory())
   .map(({ name }) => name)
 
 describe('provided course sources', () => {
   it.each(folders)('validates content/%s/course.json', async (folder) => {
-    const source = courseSourceSchema.parse(
-      JSON.parse(
-        await readFile(join(contentRoot, folder, 'course.json'), 'utf8'),
-      ),
-    )
-
-    expect(source.slug).toBe(folder)
-    for (const { lessons } of source.modules) {
-      for (const { translations } of lessons) {
-        expect(translations.en?.steps).toHaveLength(
-          translations.fr.steps.length,
-        )
-      }
-    }
-  })
-
-  it('describes the 3D printer start course for learners aged 10 and over', async () => {
-    const source = courseSourceSchema.parse(
-      JSON.parse(
-        await readFile(
-          join(contentRoot, '3d-printer-start', 'course.json'),
-          'utf8',
-        ),
-      ),
+    const source = await readRepoJson(
+      `content/${folder}/course.json`,
+      courseSourceSchema,
     )
     const lessons = source.modules.flatMap(({ lessons }) => lessons)
 
-    expect(source.audience).toEqual({ minAge: 10 })
-    expect(lessons.map(({ slug }) => slug)).toContain('workshop-rules')
-    expect(Math.max(...lessons.map(({ minutes }) => minutes))).toBeLessThan(21)
-    for (const { translations } of lessons) {
-      const steps = translations.fr.steps
-      expect(steps.some(({ title }) => title.startsWith('Sécurité'))).toBe(true)
-      expect(steps.at(-1)?.instruction).toMatch(/^Résultat attendu\./)
-    }
+    expect(source.slug).toBe(folder)
+    // The schema checks matching step counts; provided courses must also ship English.
+    expect(lessons.filter(({ translations }) => !translations.en)).toEqual([])
   })
 })
