@@ -326,6 +326,8 @@ test('validates the real API, local preferences and network recovery', async ({
   ).toBeVisible()
   const stl = Buffer.alloc(134)
   stl.writeUInt32LE(1, 80)
+  for (const [index, value] of [0, 0, 0, 40, 0, 0, 0, 25, 5].entries())
+    stl.writeFloatLE(value, 96 + index * 4)
   await page
     .getByRole('region', { name: 'Déposer un fichier STL' })
     .locator('input[type=file]')
@@ -335,6 +337,21 @@ test('validates the real API, local preferences and network recovery', async ({
       buffer: stl,
     })
   await page.getByRole('button', { name: 'Déposer', exact: true }).click()
+  const previewButton = page.getByRole('button', {
+    name: 'Aperçu 3D de test.stl',
+  })
+  await previewButton.click()
+  const preview = page.getByRole('dialog', { name: 'Aperçu 3D · test.stl' })
+  await expect(
+    preview.getByText('Dimensions : 40 × 25 × 5 mm · 1 triangle'),
+  ).toBeVisible()
+  const viewer = preview.getByRole('img', { name: 'Vue 3D de test.stl' })
+  await expect(viewer.locator('canvas')).toBeVisible()
+  await preview.getByRole('button', { name: 'Tourner à gauche' }).click()
+  await preview.getByRole('button', { name: 'Recentrer' }).click()
+  await page.keyboard.press('Escape')
+  await expect(preview).toBeHidden()
+  await expect(previewButton).toBeFocused()
   const download = page.waitForEvent('download')
   await page.getByRole('link', { name: 'Télécharger test.stl' }).click()
   expect((await download).suggestedFilename()).toBe('test.stl')

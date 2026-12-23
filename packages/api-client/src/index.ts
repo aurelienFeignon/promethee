@@ -82,15 +82,20 @@ export function createApiClient(options: ClientOptions) {
       method = 'GET',
       payload,
       upload,
+      binary = false,
     }: {
       signal?: AbortSignal
       method?: 'GET' | 'POST' | 'PATCH'
       payload?: unknown
       upload?: { filename: string; file: Blob }
+      binary?: boolean
     } = {},
   ): Promise<{ body: unknown; status: number }> {
     const headers = new Headers(options.getHeaders?.())
-    headers.set('Accept', 'application/json')
+    headers.set(
+      'Accept',
+      binary ? 'application/octet-stream' : 'application/json',
+    )
     headers.set('Accept-Language', options.getLanguage())
     if (payload) headers.set('Content-Type', 'application/json')
     if (upload) {
@@ -110,7 +115,16 @@ export function createApiClient(options: ClientOptions) {
       if (signal?.aborted) throw error
       throw new ApiError('NETWORK_ERROR')
     }
-    const body: unknown = await response.json().catch(() => undefined)
+    let body: unknown
+    try {
+      body =
+        binary && response.ok
+          ? await response.arrayBuffer()
+          : await response.json().catch(() => undefined)
+    } catch (error) {
+      if (signal?.aborted) throw error
+      throw new ApiError('NETWORK_ERROR')
+    }
     if (signal?.aborted) signal.throwIfAborted()
     if (!response.ok) {
       const result = errorSchema.safeParse(body)
@@ -179,6 +193,15 @@ export function createApiClient(options: ClientOptions) {
         }),
         artifactSchema,
       )
+    },
+    async getArtifactContent(id: string, signal?: AbortSignal) {
+      const { body, status } = await request(
+        `/artifacts/${encodeURIComponent(id)}/download`,
+        { signal, binary: true },
+      )
+      if (!(body instanceof ArrayBuffer))
+        throw new ApiError('INVALID_RESPONSE', status)
+      return body
     },
     artifactDownloadUrl: (id: string) =>
       `${prefix}/artifacts/${encodeURIComponent(id)}/download`,

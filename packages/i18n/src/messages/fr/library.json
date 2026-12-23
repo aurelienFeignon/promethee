@@ -9,5 +9,22 @@
   "uploading": "Dépôt en cours…",
   "download": "Télécharger {name}",
   "metadata": "{size, number} Kio · {triangles, plural, one {# triangle} other {# triangles}}",
-  "by": "Déposé par {name}"
+  "by": "Déposé par {name}",
+  "preview": "Aperçu 3D de {name}",
+  "previewTitle": "Aperçu 3D · {name}",
+  "previewLoading": "Chargement du fichier…",
+  "previewInvalid": "Ce fichier ne peut pas être lu comme un STL binaire.",
+  "previewUnavailable": "L’aperçu 3D n’est pas disponible sur cet appareil. Les dimensions ci-dessus et le téléchargement restent accessibles.",
+  "dimensions": "Dimensions : {x, number} × {y, number} × {z, number} mm · {triangles, plural, one {# triangle} other {# triangles}}",
+  "viewerLoading": "Préparation de la vue 3D…",
+  "viewerLabel": "Vue 3D de {name}",
+  "viewerHelp": "Fais glisser pour tourner autour de la pièce, utilise la molette ou deux doigts pour zoomer. Les boutons pilotent aussi la vue au clavier.",
+  "viewControls": "Commandes de la vue 3D",
+  "rotateLeft": "Tourner à gauche",
+  "rotateRight": "Tourner à droite",
+  "tiltUp": "Voir de plus haut",
+  "tiltDown": "Voir de plus bas",
+  "zoomIn": "Rapprocher",
+  "zoomOut": "Éloigner",
+  "reset": "Recentrer"
 }

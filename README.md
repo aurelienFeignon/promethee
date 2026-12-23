@@ -82,6 +82,8 @@ Dans **Bibliothèque**, les deux comptes de l’atelier peuvent déposer et tél
 
 Le serveur vérifie la longueur et les valeurs numériques de la structure STL avant l’écriture. Les fichiers sont stockés par identifiant et le nom d’origine est utilisé comme nom du téléchargement. [Structure du STL binaire, Library of Congress](https://www.loc.gov/preservation/digital/formats/fdd/fdd000505.shtml)
 
+Le bouton d’aperçu télécharge le fichier par la route existante et l’affiche dans le navigateur. Les dimensions sont calculées côté client et supposent des coordonnées en millimètres, l’axe Z étant vertical. Le rendu utilise three.js et WebGL. Sans WebGL, les dimensions et le téléchargement restent disponibles.
+
 ## Contrôles
 
 ```sh

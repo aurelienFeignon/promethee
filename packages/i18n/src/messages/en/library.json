@@ -9,5 +9,22 @@
   "uploading": "Uploading…",
   "download": "Download {name}",
   "metadata": "{size, number} KiB · {triangles, plural, one {# triangle} other {# triangles}}",
-  "by": "Uploaded by {name}"
+  "by": "Uploaded by {name}",
+  "preview": "3D preview of {name}",
+  "previewTitle": "3D preview · {name}",
+  "previewLoading": "Loading the file…",
+  "previewInvalid": "This file cannot be read as a binary STL.",
+  "previewUnavailable": "The 3D preview is not available on this device. The dimensions above and the download remain available.",
+  "dimensions": "Dimensions: {x, number} × {y, number} × {z, number} mm · {triangles, plural, one {# triangle} other {# triangles}}",
+  "viewerLoading": "Preparing the 3D view…",
+  "viewerLabel": "3D view of {name}",
+  "viewerHelp": "Drag to orbit around the part, use the wheel or two fingers to zoom. The buttons also control the view from the keyboard.",
+  "viewControls": "3D view controls",
+  "rotateLeft": "Rotate left",
+  "rotateRight": "Rotate right",
+  "tiltUp": "View from higher",
+  "tiltDown": "View from lower",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "reset": "Reset view"
 }

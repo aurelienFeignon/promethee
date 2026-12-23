@@ -9,6 +9,8 @@ import { PageControls } from '../../components/PageControls'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
+import { ArtifactPreviewDialog } from './ArtifactPreviewDialog'
+import type { PreviewedArtifact } from './ArtifactPreviewDialog'
 
 export function LibraryPage({ userId }: { userId: string }) {
   const { t, i18n } = useTranslation('library')
@@ -17,6 +19,8 @@ export function LibraryPage({ userId }: { userId: string }) {
   const input = useRef<HTMLInputElement>(null)
   const [file, setFile] = useState<File | null>(null)
   const [page, setPage] = useState(1)
+  const [previewed, setPreviewed] = useState<PreviewedArtifact | null>(null)
+  const [previewOpen, setPreviewOpen] = useState(false)
   const client = createApiClient({
     getLanguage: () => resolveLocale(i18n.resolvedLanguage),
   })
@@ -64,19 +68,34 @@ export function LibraryPage({ userId }: { userId: string }) {
             <Typography color="text.secondary">
               {t('by', { name: artifact.uploadedBy })}
             </Typography>
-            <Button
-              href={client.artifactDownloadUrl(artifact.id)}
-              download
-              sx={{
-                alignSelf: 'flex-start',
-                minHeight: designTokens.touchSize,
-              }}
-            >
-              {t('download', { name: artifact.filename })}
-            </Button>
+            <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
+              <Button
+                variant="outlined"
+                onClick={() => {
+                  setPreviewed(artifact)
+                  setPreviewOpen(true)
+                }}
+                sx={{ minHeight: designTokens.touchSize }}
+              >
+                {t('preview', { name: artifact.filename })}
+              </Button>
+              <Button
+                href={client.artifactDownloadUrl(artifact.id)}
+                download
+                sx={{ minHeight: designTokens.touchSize }}
+              >
+                {t('download', { name: artifact.filename })}
+              </Button>
+            </Stack>
           </Stack>
         </SurfacePanel>
       ))}
+      <ArtifactPreviewDialog
+        artifact={previewed}
+        open={previewOpen}
+        client={client}
+        onClose={() => setPreviewOpen(false)}
+      />
       <PageControls
         page={page}
         hasMore={files.data?.hasMore ?? false}
