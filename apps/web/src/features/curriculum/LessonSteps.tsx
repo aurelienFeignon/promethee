@@ -69,7 +69,12 @@ export function LessonStepContent({
         </Typography>
       </Stack>
       {step.instruction.split('\n\n').map((paragraph, index) => (
-        <Typography key={index} color="text.secondary">
+        // Single line breaks inside a paragraph keep lists of « - » items readable.
+        <Typography
+          key={index}
+          color="text.secondary"
+          sx={{ whiteSpace: 'pre-line' }}
+        >
           {paragraph}
         </Typography>
       ))}
