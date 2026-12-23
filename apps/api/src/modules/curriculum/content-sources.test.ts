@@ -29,24 +29,34 @@ describe('provided course sources', () => {
   })
 })
 
-describe('3d-printer-start safety frame', () => {
-  it('keeps a safety step and a checkable result in every short lesson', async () => {
-    const source = await readRepoJson(
-      'content/3d-printer-start/course.json',
-      courseSourceSchema,
-    )
-    const lessons = source.modules.flatMap(({ lessons }) => lessons)
+describe('adult-operated printer courses safety frame', () => {
+  it.each([
+    {
+      folder: '3d-printer-start',
+      firstLesson: 'workshop-rules',
+      maxMinutes: 20,
+    },
+    { folder: 'my-first-print', firstLesson: 'hello-printer', maxMinutes: 15 },
+  ])(
+    'keeps a safety step and a checkable result in every short lesson of $folder',
+    async ({ folder, firstLesson, maxMinutes }) => {
+      const source = await readRepoJson(
+        `content/${folder}/course.json`,
+        courseSourceSchema,
+      )
+      const lessons = source.modules.flatMap(({ lessons }) => lessons)
 
-    expect(source.audience).toEqual({ minAge: 10 })
-    expect(lessons[0]?.slug).toBe('workshop-rules')
-    for (const { slug, minutes, translations } of lessons) {
-      const steps = translations.fr.steps
-      expect(minutes, slug).toBeLessThanOrEqual(20)
-      expect(
-        steps.some(({ title }) => title.startsWith('Sécurité')),
-        slug,
-      ).toBe(true)
-      expect(steps.at(-1)?.instruction, slug).toMatch(/^Résultat attendu\./)
-    }
-  })
+      expect(source.audience).toEqual({ minAge: 10 })
+      expect(lessons[0]?.slug).toBe(firstLesson)
+      for (const { slug, minutes, translations } of lessons) {
+        const steps = translations.fr.steps
+        expect(minutes, slug).toBeLessThanOrEqual(maxMinutes)
+        expect(
+          steps.some(({ title }) => title.startsWith('Sécurité')),
+          slug,
+        ).toBe(true)
+        expect(steps.at(-1)?.instruction, slug).toMatch(/^Résultat attendu\./)
+      }
+    },
+  )
 })

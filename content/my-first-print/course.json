@@ -1,0 +1,632 @@
+{
+  "slug": "my-first-print",
+  "translations": {
+    "fr": {
+      "title": "Ma première impression",
+      "summary": "Avec un adulte, découvre l’imprimante 3D Elegoo Centauri Carbon 2 et fabrique ton premier objet : un porte-clés à tes initiales ou à un pseudo inventé, imprimé en PLA couche par couche. Avant de commencer, l’adulte prépare la machine avec le parcours « Premiers pas avec l’imprimante 3D » et installe le trancheur. Le fichier passe par la clé USB ou le réseau local, sans cloud, avec OrcaSlicer ou ElegooSlicer."
+    },
+    "en": {
+      "title": "My first print",
+      "summary": "With an adult, discover the Elegoo Centauri Carbon 2 3D printer and make your first object: a keychain with your initials or a made-up nickname, printed in PLA layer by layer. Before you start, the adult prepares the machine with the “First steps with the 3D printer” course and installs the slicer. The file goes by USB stick or local network, without the cloud, with OrcaSlicer or ElegooSlicer."
+    }
+  },
+  "audience": {
+    "minAge": 10
+  },
+  "modules": [
+    {
+      "slug": "meet-the-machine",
+      "translations": {
+        "fr": {
+          "title": "Rencontre avec la machine"
+        },
+        "en": {
+          "title": "Meet the machine"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "hello-printer",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Faire connaissance avec l’imprimante",
+              "summary": "Découvre les parties de la machine et les trois règles de l’atelier, comprends l’idée de « couche par couche » et découvre le trancheur.",
+              "steps": [
+                {
+                  "title": "Ce que l’adulte a déjà fait",
+                  "instruction": "Prends un carnet d’atelier en papier et un crayon. Tes notes, et plus tard le texte de ton porte-clés, s’écrivent sur ce papier : jamais dans Prométhée ni sur un site.\n\nCe parcours commence quand la machine est prête. L’adulte l’a préparée seul, avant, avec le parcours « Premiers pas avec l’imprimante 3D — Centauri Carbon 2 » : tout le module « Préparer l’atelier » (déballage, montage, CANVAS s’il y en a un, premier démarrage et calibration), puis la leçon « Charger et décharger le PLA ». Il a aussi installé le trancheur avec les deux étapes « Pour l’adulte » de cette leçon.\n\nCoche avec lui dans ton carnet :\n- la machine est montée et calibrée ;\n- du PLA est chargé ;\n- la tôle est propre, posée sur le plateau ;\n- l’adulte sait où est l’interrupteur ;\n- le trancheur (OrcaSlicer ou ElegooSlicer) est installé sur l’ordinateur de l’atelier ;\n- si vous utilisez le réseau local : le trancheur est relié à la machine.\n\nSi une case manque, arrêtez-vous ici. L’adulte finit d’abord la préparation : ce parcours ne la répète pas."
+                },
+                {
+                  "title": "Qui fait quoi",
+                  "instruction": "Dans l’atelier, l’adulte est l’opérateur : il allume, ouvre la porte, lance et arrête la machine. Toi, tu es le copilote : tu choisis, tu lis l’écran, tu observes et tu vérifies.\n\nTu appuies sur un bouton seulement quand l’adulte t’y invite. Le manuel d’Elegoo réserve la machine à des personnes expérimentées : c’est pour cela que l’adulte garde les commandes."
+                },
+                {
+                  "title": "Sécurité : les trois règles de l’atelier",
+                  "instruction": "Lis ces trois règles à voix haute avec l’adulte :\n\n1. Porte fermée, mains dehors, pendant que la machine chauffe ou imprime. C’est l’adulte qui ouvre la porte.\n2. Je lis l’écran avant de toucher : aucune impression en cours, buse sous 50 °C et plateau sous 40 °C. Ce sont les seuils de notre atelier. Une machine éteinte n’est pas forcément froide.\n3. Si ça fume, si ça sent le brûlé ou si ça fait un bruit bizarre, je m’éloigne et j’appelle l’adulte. Il coupe l’interrupteur.\n\nDans le carnet, recopie seulement le début de chaque règle : « Porte fermée », « Je lis l’écran », « Si ça fume ».\n\nAjoute : pas d’impression la nuit ni sans adulte à la maison, et on aère la pièce après chaque impression."
+                },
+                {
+                  "title": "Faire le tour de la machine",
+                  "instruction": "Porte fermée, montre chaque partie du doigt, sans toucher, et nomme-la avec l’adulte :\n- la bobine de filament, le fil de plastique qui sert de matière ;\n- la buse, le petit embout chaud d’où sort le plastique fondu ;\n- le plateau, sur lequel l’objet est fabriqué, et la tôle flexible posée dessus. La tôle a deux faces : une face texturée, rugueuse, et une face lisse. L’adulte te dit laquelle est tournée vers le haut ;\n- la porte vitrée et l’écran tactile.\n\nÉcris ces noms dans le carnet. La buse peut monter jusqu’à 350 °C : on ne la touche jamais."
+                },
+                {
+                  "title": "Si tu as le module CANVAS",
+                  "instruction": "Le CANVAS est le boîtier à bobines posé en haut de la machine. Des bobines peuvent aussi être sur les côtés, en hauteur. Regarde le CANVAS et les bobines depuis le sol. Tu ne montes jamais sur une chaise ni sur un escabeau : les gestes en hauteur, c’est l’adulte qui les fait."
+                },
+                {
+                  "title": "Comprendre « couche par couche »",
+                  "instruction": "Empile 10 feuilles de papier : chaque feuille est une couche. L’imprimante fait pareil avec du plastique fondu. Elle pose une couche très fine, puis une autre dessus, et encore une autre.\n\nDans ce parcours, une couche mesure 0,2 mm. Il en faut 5 pour faire 1 mm."
+                },
+                {
+                  "title": "Calculer les couches de ton porte-clés",
+                  "instruction": "Ton porte-clés aura une plaque de 3 mm et des lettres de 1 mm en relief, soit 4 mm de haut. Le relief, c’est ce qui dépasse d’une surface.\n\nCalcule combien de couches de 0,2 mm il faut pour 4 mm. Écris ta réponse dans le carnet : tu la compareras au trancheur dans la leçon « Dessiner mon porte-clés »."
+                },
+                {
+                  "title": "Lire l’écran",
+                  "instruction": "L’adulte allume la machine. Sur l’écran, cherche la température de la buse et celle du plateau, sans rien changer. Note-les dans le carnet.\n\nAu repos, elles sont proches de la température de la pièce. L’endroit exact où elles s’affichent est à vérifier sur ton écran."
+                },
+                {
+                  "title": "Le trancheur",
+                  "instruction": "Un trancheur est un logiciel. Il découpe l’objet en couches et prépare le fichier que l’imprimante lit, le G-code.\n\nL’adulte l’a installé avant la séance sur l’ordinateur de l’atelier : OrcaSlicer ou ElegooSlicer. Les deux marchent avec cette machine. Il te le montre à l’écran. Écris son nom dans le carnet. Les deux étapes suivantes sont pour l’adulte : ce sont celles qu’il a suivies."
+                },
+                {
+                  "title": "Si tu utilises OrcaSlicer",
+                  "instruction": "Pour l’adulte, avant la séance. Téléchargez OrcaSlicer uniquement depuis sa page officielle : github.com/SoftFever/OrcaSlicer, rubrique Releases. De faux sites existent : n’en utilisez aucun autre. Prenez le fichier de votre système (Windows, macOS ou Linux) et installez-le.\n\nAu premier lancement, l’Assistant de configuration (Setup Wizard) s’ouvre. Choisissez la marque Elegoo, l’imprimante Elegoo Centauri Carbon 2 avec la buse de 0,4 mm, puis le filament Elegoo PLA @ECC2. Vérifiez ces noms sur votre écran. Aucun compte n’est nécessaire : ne connectez aucun compte en ligne.\n\nRéseau local, si vous l’utilisez. Le mode LAN Only relie la machine à l’ordinateur par le Wi-Fi de la maison, sans passer par le cloud ni par un compte. Il doit être activé sur la machine, avec un code d’accès. Cliquez sur l’icône Wi-Fi à côté du nom de l’imprimante (Imprimante Physique, en anglais Physical Printer) : type ElegooLink, adresse IP de la machine et code d’accès dans le champ « API Key / Password », puis testez la connexion. Elegoo ne documente pas cette méthode : si le test échoue, utilisez la clé USB."
+                },
+                {
+                  "title": "Si tu utilises ElegooSlicer",
+                  "instruction": "Pour l’adulte, avant la séance. ElegooSlicer est le logiciel officiel d’Elegoo. Installez-le depuis la clé USB livrée dans la boîte (Windows ou macOS), ou depuis sa page officielle github.com/ELEGOO-3D/ElegooSlicer, rubrique Releases, qui propose aussi une version Linux.\n\nAu premier lancement, un assistant de configuration s’ouvre. Choisissez l’imprimante Elegoo Centauri Carbon 2 avec la buse de 0,4 mm. Si le logiciel propose une mise à jour, acceptez-la. S’il propose de créer un compte ou de se connecter, passez cette étape : ce parcours n’utilise pas le cloud. Vérifiez ces fenêtres sur votre écran.\n\nRéseau local, si vous l’utilisez. Le mode LAN Only relie la machine à l’ordinateur par le Wi-Fi de la maison, sans passer par le cloud ni par un compte. Il doit être activé sur la machine, avec un code d’accès. Ouvrez l’onglet Device, puis Add Printer, choisissez la machine, Connect, et saisissez le code d’accès. Si la liaison échoue, utilisez la clé USB."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu montres la buse et le plateau à l’adulte, sans toucher, et tu dis : « La machine pose des couches de plastique fondu, l’une sur l’autre. »\n\nLe début des trois règles et le nom du trancheur sont dans le carnet. Ton calcul est noté : 4 mm ÷ 0,2 mm = 20 couches."
+                }
+              ]
+            },
+            "en": {
+              "title": "Say hello to the printer",
+              "summary": "Discover the parts of the machine and the three workshop rules, understand the idea of “layer by layer” and discover the slicer.",
+              "steps": [
+                {
+                  "title": "What the adult has already done",
+                  "instruction": "Take a paper workshop notebook and a pencil. Your notes, and later the text of your keychain, are written on this paper: never in Prométhée or on a website.\n\nThis course starts when the machine is ready. The adult prepared it alone, beforehand, with the “First steps with the 3D printer — Centauri Carbon 2” course: the whole “Prepare the workshop” module (unboxing, assembly, CANVAS if there is one, first start-up and calibration), then the “Load and unload PLA” lesson. They also installed the slicer with the two “For the adult” steps of this lesson.\n\nTick these with them in your notebook:\n- the machine is assembled and calibrated;\n- PLA is loaded;\n- the sheet is clean and lies on the bed;\n- the adult knows where the power switch is;\n- the slicer (OrcaSlicer or ElegooSlicer) is installed on the workshop computer;\n- if you use the local network: the slicer is linked to the machine.\n\nIf a box is missing, stop here. The adult finishes the preparation first: this course does not repeat it."
+                },
+                {
+                  "title": "Who does what",
+                  "instruction": "In the workshop, the adult is the operator: they switch on, open the door, start and stop the machine. You are the co-pilot: you choose, read the screen, watch and check.\n\nYou press a button only when the adult invites you to. Elegoo’s manual reserves the machine for experienced people: that is why the adult keeps the controls."
+                },
+                {
+                  "title": "Safety: the three workshop rules",
+                  "instruction": "Read these three rules aloud with the adult:\n\n1. Door closed, hands out, while the machine heats up or prints. The adult opens the door.\n2. I read the screen before touching: no print running, nozzle below 50 °C and bed below 40 °C. These are our workshop limits. A machine that is switched off is not always cold.\n3. If it smokes, smells burnt or makes a strange noise, I step away and call the adult. They switch off the power switch.\n\nIn the notebook, copy only the start of each rule: “Door closed”, “I read the screen”, “If it smokes”.\n\nAdd: no printing at night or without an adult at home, and we air the room after each print."
+                },
+                {
+                  "title": "Walk around the machine",
+                  "instruction": "With the door closed, point at each part without touching it, and name it with the adult:\n- the filament spool, the plastic thread used as material;\n- the nozzle, the small hot tip where melted plastic comes out;\n- the bed, on which the object is made, and the flexible sheet lying on it. The sheet has two sides: a textured, rough side and a smooth side. The adult tells you which one is facing up;\n- the glass door and the touch screen.\n\nWrite these names in the notebook. The nozzle can reach 350 °C: we never touch it."
+                },
+                {
+                  "title": "If you have the CANVAS module",
+                  "instruction": "The CANVAS is the spool box sitting on top of the machine. Spools may also sit on the sides, up high. Look at the CANVAS and the spools from the floor. You never climb on a chair or a stepladder: the adult does anything up high."
+                },
+                {
+                  "title": "Understand “layer by layer”",
+                  "instruction": "Stack 10 sheets of paper: each sheet is a layer. The printer does the same with melted plastic. It lays down a very thin layer, then another one on top, and another.\n\nIn this course, a layer is 0.2 mm thick. It takes 5 of them to make 1 mm."
+                },
+                {
+                  "title": "Count the layers of your keychain",
+                  "instruction": "Your keychain will have a 3 mm plate and 1 mm raised letters, so it will be 4 mm high. Raised means sticking out from a surface.\n\nWork out how many 0.2 mm layers you need for 4 mm. Write your answer in the notebook: you will compare it with the slicer in the “Design my keychain” lesson."
+                },
+                {
+                  "title": "Read the screen",
+                  "instruction": "The adult switches the machine on. On the screen, find the nozzle temperature and the bed temperature, without changing anything. Write them in the notebook.\n\nAt rest, they are close to room temperature. Check on your screen exactly where they are shown."
+                },
+                {
+                  "title": "The slicer",
+                  "instruction": "A slicer is a piece of software. It cuts the object into layers and prepares the file the printer reads, the G-code.\n\nThe adult installed it before the session on the workshop computer: OrcaSlicer or ElegooSlicer. Both work with this machine. They show it to you on screen. Write its name in the notebook. The next two steps are for the adult: they are the ones they followed."
+                },
+                {
+                  "title": "If you use OrcaSlicer",
+                  "instruction": "For the adult, before the session. Download OrcaSlicer only from its official page: github.com/SoftFever/OrcaSlicer, Releases section. Fake sites exist: do not use any other. Take the file for your system (Windows, macOS or Linux) and install it.\n\nOn first launch, the Setup Wizard opens. Choose the Elegoo brand, the Elegoo Centauri Carbon 2 printer with the 0.4 mm nozzle, then the Elegoo PLA @ECC2 filament. Check these names on your screen. No account is needed: do not connect any online account.\n\nLocal network, if you use it. LAN Only mode links the machine to the computer through the home Wi-Fi, without going through the cloud or an account. It must be turned on in the machine, with an access code. Click the Wi-Fi icon next to the printer name (Physical Printer): ElegooLink type, the machine’s IP address and the access code in the “API Key / Password” field, then test the connection. Elegoo does not document this method: if the test fails, use the USB stick."
+                },
+                {
+                  "title": "If you use ElegooSlicer",
+                  "instruction": "For the adult, before the session. ElegooSlicer is Elegoo’s official software. Install it from the USB stick supplied in the box (Windows or macOS), or from its official page github.com/ELEGOO-3D/ElegooSlicer, Releases section, which also offers a Linux version.\n\nOn first launch, a setup wizard opens. Choose the Elegoo Centauri Carbon 2 printer with the 0.4 mm nozzle. If the software offers an update, accept it. If it offers to create an account or to log in, skip that step: this course does not use the cloud. Check these windows on your screen.\n\nLocal network, if you use it. LAN Only mode links the machine to the computer through the home Wi-Fi, without going through the cloud or an account. It must be turned on in the machine, with an access code. Open the Device tab, then Add Printer, choose the machine, Connect, and enter the access code. If linking fails, use the USB stick."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You show the nozzle and the bed to the adult, without touching, and you say: “The machine lays down layers of melted plastic, one on top of the other.”\n\nThe start of the three rules and the slicer’s name are in the notebook. Your calculation is written down: 4 mm ÷ 0.2 mm = 20 layers."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "build-my-plate",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Construire ma plaque",
+              "summary": "Choisis des initiales ou un pseudo inventé, vérifie les profils avec l’adulte et regarde-le construire dans le trancheur la plaque percée de ton porte-clés.",
+              "steps": [
+                {
+                  "title": "Sécurité : pas de machine, pas de prénom, pas de cloud",
+                  "instruction": "Cette leçon se fait sur l’ordinateur, sans toucher l’imprimante.\n\nTon porte-clés portera des initiales ou un pseudo inventé, jamais ton prénom. Le texte s’écrit dans le carnet, puis dans le trancheur de l’atelier : on ne l’écrit pas dans Prométhée et on ne l’envoie sur aucun site. Dans ce parcours, le fichier passe par la clé USB ou par le réseau local (LAN Only), jamais par le cloud.\n\nLe bouton Print du trancheur, « Imprimer la plaque » dans OrcaSlicer en français, peut lancer l’impression tout de suite. Aujourd’hui, on n’imprime pas : on ne clique pas sur ce bouton."
+                },
+                {
+                  "title": "Choisir mon texte",
+                  "instruction": "Choisis de 1 à 4 caractères : tes initiales, ou un pseudo que tu inventes, par exemple « P3D ».\n\nÉcris-le en grandes lettres dans le carnet. Les lettres simples et épaisses s’impriment mieux que les signes compliqués. Tu l’ajouteras à la plaque dans la leçon suivante."
+                },
+                {
+                  "title": "Vérifier les profils",
+                  "instruction": "Un profil est un ensemble de réglages enregistré sous un nom. Dans le trancheur, vérifie avec l’adulte :\n- imprimante : Elegoo Centauri Carbon 2 0.4 nozzle ;\n- filament : Elegoo PLA @ECC2 ;\n- réglage d’impression (Traitement, en anglais Process) : 0.20mm Standard @Elegoo CC2 0.4 nozzle. Chaque couche mesure alors 0,2 mm.\n\nPour une première impression, on imprime sur la face texturée de la tôle : c’est elle qui accroche le mieux. L’adulte la tournera vers le haut, machine froide, au début de la leçon « Lancer et regarder la première couche ». Choisis dès maintenant le type de plateau Plaque PEI texturée (Textured PEI Plate). La face lisse correspond à Cool Plate/Plaque PLA. Dans ElegooSlicer, les noms peuvent changer un peu : vérifie sur ton écran. L’adulte vérifie le profil de filament : un mauvais profil peut boucher la buse."
+                },
+                {
+                  "title": "Construire la plaque",
+                  "instruction": "L’adulte construit la plaque : un pavé de 50 × 22 × 3 mm. Toi, tu lis les cotes, c’est-à-dire les mesures, et tu vérifies.\n\nPour l’adulte : faites un clic droit sur le plateau vide, puis Ajouter une primitive (Add Primitive) > Cube. Sélectionnez le cube, ouvrez l’outil Redimensionner (Scale), décochez Échelle uniforme (Uniform scale) et réglez la taille (Size) : 50 mm en X, 22 mm en Y, 3 mm en Z.\n\nCe menu existe dans OrcaSlicer. Avec ElegooSlicer, vérifie sur ton écran qu’il existe aussi."
+                },
+                {
+                  "title": "Percer le trou",
+                  "instruction": "Le trou sert à passer l’anneau. Une partie négative est une forme qui enlève de la matière.\n\nPour l’adulte : faites un clic droit sur la plaque, puis Ajouter une partie négative (Add Negative Part) > Cylindre (Cylinder). Réglez sa taille : 5 mm en X, 5 mm en Y, et 10 mm en Z, plus haut que la plaque pour la traverser. Avec l’outil Déplacer (Move), placez son centre à 6 mm d’un petit bord, au milieu de la largeur. Il reste ainsi au moins 3 mm de plastique autour du trou.\n\nToi, tourne la vue 3D avec la souris : le cylindre traverse la plaque de part en part. C’est là que sera le trou."
+                },
+                {
+                  "title": "Enregistrer le projet portecles",
+                  "instruction": "Pour l’adulte : dans la liste des objets, faites un clic droit sur la plaque, puis Renommer (Rename), et nommez-la portecles. Avec ElegooSlicer, vérifie sur ton écran que ce menu existe.\n\nPuis enregistrez le projet (Enregistrer le projet, en anglais Save Project) sous le même nom neutre : portecles, sans accent et sans ton prénom. Ce projet sert pour la clé USB comme pour le réseau local : vous le rouvrirez à la leçon suivante pour ajouter ton texte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le trancheur montre une plaque de 50 × 22 × 3 mm, traversée par un cylindre de 5 mm de diamètre placé à 6 mm d’un petit bord. Le type de plateau est Plaque PEI texturée, ou son équivalent dans ElegooSlicer.\n\nLe projet est enregistré sous le nom portecles. Ton texte est écrit dans le carnet. Rien n’a été imprimé."
+                }
+              ]
+            },
+            "en": {
+              "title": "Build my plate",
+              "summary": "Choose initials or a made-up nickname, check the profiles with the adult and watch them build your keychain’s plate, with its hole, in the slicer.",
+              "steps": [
+                {
+                  "title": "Safety: no machine, no first name, no cloud",
+                  "instruction": "This lesson happens on the computer, without touching the printer.\n\nYour keychain will show initials or a made-up nickname, never your first name. The text is written in the notebook, then in the workshop slicer: we do not write it in Prométhée and we do not send it to any website. In this course, the file goes by USB stick or by the local network (LAN Only), never through the cloud.\n\nThe slicer’s Print button, “Print plate” in OrcaSlicer, can start the print straight away. Today we do not print: we do not click that button."
+                },
+                {
+                  "title": "Choose my text",
+                  "instruction": "Choose 1 to 4 characters: your initials, or a nickname you make up, for example “P3D”.\n\nWrite it in big letters in the notebook. Simple, thick letters print better than complicated symbols. You will add it to the plate in the next lesson."
+                },
+                {
+                  "title": "Check the profiles",
+                  "instruction": "A profile is a set of settings saved under a name. In the slicer, check with the adult:\n- printer: Elegoo Centauri Carbon 2 0.4 nozzle;\n- filament: Elegoo PLA @ECC2;\n- print settings (Process): 0.20mm Standard @Elegoo CC2 0.4 nozzle. Each layer is then 0.2 mm thick.\n\nFor a first print, we print on the textured side of the sheet: it grips best. The adult will turn it face up, with the machine cold, at the start of the “Start and watch the first layer” lesson. Choose the Textured PEI Plate bed type now. The smooth side matches Cool Plate. In ElegooSlicer, the names may differ slightly: check on your screen. The adult checks the filament profile: a wrong profile can clog the nozzle."
+                },
+                {
+                  "title": "Build the plate",
+                  "instruction": "The adult builds the plate: a 50 × 22 × 3 mm block. You read the dimensions and check them.\n\nFor the adult: right-click on the empty bed, then Add Primitive > Cube. Select the cube, open the Scale tool, untick Uniform scale and set the Size: 50 mm in X, 22 mm in Y, 3 mm in Z.\n\nThis menu exists in OrcaSlicer. With ElegooSlicer, check on your screen that it exists too."
+                },
+                {
+                  "title": "Make the hole",
+                  "instruction": "The hole is for the ring. A negative part is a shape that removes material.\n\nFor the adult: right-click on the plate, then Add Negative Part > Cylinder. Set its size: 5 mm in X, 5 mm in Y, and 10 mm in Z, taller than the plate so it goes right through. With the Move tool, put its centre 6 mm from a short edge, in the middle of the width. That leaves at least 3 mm of plastic around the hole.\n\nYou, turn the 3D view with the mouse: the cylinder goes right through the plate. That is where the hole will be."
+                },
+                {
+                  "title": "Save the portecles project",
+                  "instruction": "For the adult: in the object list, right-click on the plate, then Rename, and name it portecles. With ElegooSlicer, check on your screen that this menu exists.\n\nThen save the project (Save Project) under the same neutral name: portecles, without accents and without your first name. This project is used for the USB stick as well as for the local network: you will open it again in the next lesson to add your text."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The slicer shows a 50 × 22 × 3 mm plate, with a 5 mm diameter cylinder going through it, 6 mm from a short edge. The bed type is Textured PEI Plate, or its equivalent in ElegooSlicer.\n\nThe project is saved under the name portecles. Your text is written in the notebook. Nothing has been printed."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "design-my-keychain",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Dessiner mon porte-clés",
+              "summary": "Rouvre le projet portecles, ajoute ton texte en relief, tranche, fais glisser le curseur des couches et prépare le fichier pour la clé USB ou le réseau local.",
+              "steps": [
+                {
+                  "title": "Sécurité : ton texte reste à l’atelier, on n’imprime pas",
+                  "instruction": "Cette leçon se fait sur l’ordinateur, sans toucher l’imprimante.\n\nTu tapes ton texte seulement dans le trancheur de l’atelier : jamais dans Prométhée ni sur un site. Jamais ton prénom, ni dans le texte ni dans un nom de fichier.\n\nLe bouton Print du trancheur, « Imprimer la plaque » dans OrcaSlicer en français, peut lancer l’impression tout de suite. Aujourd’hui, on n’imprime pas : on ne clique pas sur ce bouton.\n\nDans cette leçon, lis seulement les étapes de ton trancheur et de ton mode d’envoi, clé USB ou réseau local."
+                },
+                {
+                  "title": "Si tu utilises OrcaSlicer",
+                  "instruction": "Pour l’adulte : ouvrez le projet portecles. Faites un clic droit sur le dessus de la plaque, puis Ajouter une pièce (Add Part) > Texte (Text). La fenêtre Texte en relief (Embossed text) s’ouvre.\n\nToi, tape ton texte. Choisis une police (Police, en anglais Font) grasse et simple. Règle la hauteur des lettres (Hauteur, Height) à 10 mm et leur épaisseur (Profondeur, Depth) à 1 mm. Vérifie sur ton écran où se trouvent ces réglages."
+                },
+                {
+                  "title": "Si tu utilises ElegooSlicer",
+                  "instruction": "Pour l’adulte : ouvrez le projet portecles, sélectionnez la plaque et cliquez sur l’icône Emboss.\n\nToi, tape ton texte. Choisis une police (Font) grasse et simple. Règle l’épaisseur (Depth) à 1 mm et la hauteur des lettres à environ 10 mm : le nom de ce réglage est à vérifier sur ton écran.\n\nGarde le mode Join, qui ajoute les lettres en relief. Le mode Cut, lui, les creuserait dans la plaque."
+                },
+                {
+                  "title": "Placer les lettres",
+                  "instruction": "Tourne la vue 3D avec la souris. Les lettres sont posées sur le dessus de la plaque, à côté du trou, sans le toucher et sans dépasser du bord. Sinon, pour l’adulte : déplacez-les avec l’outil Déplacer (Move).\n\nRegarde de côté : elles dépassent d’environ 1 mm. Si une lettre a des traits très fins, choisis une police plus épaisse : un trait de moins de 1,2 mm s’imprime mal.\n\nDans la liste des objets, la pièce texte porte ton texte comme nom : elle reste dans le trancheur de l’atelier."
+                },
+                {
+                  "title": "Si tu as le module CANVAS",
+                  "instruction": "Cette fois, on imprime d’une seule couleur. Les deux couleurs viendront plus tard, dans la leçon « Ma plaque, en une ou deux couleurs » du parcours « Premiers pas avec l’imprimante 3D »."
+                },
+                {
+                  "title": "Trancher",
+                  "instruction": "Clique sur Découper la plaque (Slice plate). L’aperçu montre les couches.\n\nLis la durée estimée et le nombre de couches, puis recopie-les dans le carnet. Compare le nombre de couches avec ton calcul de la première leçon."
+                },
+                {
+                  "title": "Faire glisser le curseur des couches",
+                  "instruction": "À côté de l’aperçu, un curseur permet de choisir la couche affichée. Descends-le tout en bas : il ne reste que la première couche. Remonte-le doucement : l’objet se construit. Les lettres apparaissent dans les dernières couches.\n\nRegarde aussi le trou : il est ouvert dans toutes les couches."
+                },
+                {
+                  "title": "Si tu imprimes par clé USB",
+                  "instruction": "Pour l’adulte : cliquez sur Exporter le fichier G-code (Export G-code file) dans OrcaSlicer, ou Export G-code dans ElegooSlicer. Enregistrez le fichier à la racine de la clé, c’est-à-dire pas dans un dossier, sous un nom neutre et court sans accent : portecles.gcode. Jamais ton prénom dans le nom du fichier. Enregistrez aussi le projet (Enregistrer le projet, en anglais Save Project).\n\nLa clé doit être formatée en FAT32, un format que la machine sait lire, et faire 16 Go au plus. L’adulte vérifie ce point."
+                },
+                {
+                  "title": "Si tu utilises le réseau local",
+                  "instruction": "Le trancheur est déjà relié à la machine depuis la préparation. Aujourd’hui, on n’envoie rien : l’envoi se fera à la leçon suivante, après les vérifications de la machine.\n\nPour l’adulte : enregistrez le projet (Enregistrer le projet, en anglais Save Project). Il garde maintenant ton texte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. L’aperçu tranché montre une plaque de 50 × 22 mm, un trou ouvert et ton texte en relief de 1 mm. Le carnet indique la durée estimée et le nombre de couches, autour de 20.\n\nLe fichier portecles.gcode est sur la clé USB, ou le projet portecles est enregistré avec ton texte. Rien n’a été imprimé."
+                }
+              ]
+            },
+            "en": {
+              "title": "Design my keychain",
+              "summary": "Open the portecles project again, add your raised text, slice, slide the layer slider and prepare the file for the USB stick or the local network.",
+              "steps": [
+                {
+                  "title": "Safety: your text stays in the workshop, we do not print",
+                  "instruction": "This lesson happens on the computer, without touching the printer.\n\nYou type your text only in the workshop slicer: never in Prométhée or on a website. Never your first name, neither in the text nor in a file name.\n\nThe slicer’s Print button, “Print plate” in OrcaSlicer, can start the print straight away. Today we do not print: we do not click that button.\n\nIn this lesson, read only the steps for your slicer and your way of sending, USB stick or local network."
+                },
+                {
+                  "title": "If you use OrcaSlicer",
+                  "instruction": "For the adult: open the portecles project. Right-click on the top of the plate, then Add Part > Text. The Embossed text window opens.\n\nYou, type your text. Choose a bold, simple Font. Set the letter Height to 10 mm and the Depth to 1 mm. Check on your screen where these settings are."
+                },
+                {
+                  "title": "If you use ElegooSlicer",
+                  "instruction": "For the adult: open the portecles project, select the plate and click the Emboss icon.\n\nYou, type your text. Choose a bold, simple Font. Set the Depth to 1 mm and the letter height to about 10 mm: check the name of that setting on your screen.\n\nKeep the Join mode, which adds raised letters. The Cut mode would carve them into the plate instead."
+                },
+                {
+                  "title": "Place the letters",
+                  "instruction": "Turn the 3D view with the mouse. The letters sit on top of the plate, next to the hole, without touching it and without going over the edge. If not, for the adult: move them with the Move tool.\n\nLook from the side: they stick out by about 1 mm. If a letter has very thin strokes, choose a thicker font: a stroke thinner than 1.2 mm prints badly.\n\nIn the object list, the text part has your text as its name: it stays in the workshop slicer."
+                },
+                {
+                  "title": "If you have the CANVAS module",
+                  "instruction": "This time, we print in a single colour. Two colours will come later, in the “My plate, in one or two colours” lesson of the “First steps with the 3D printer” course."
+                },
+                {
+                  "title": "Slice",
+                  "instruction": "Click Slice plate. The preview shows the layers.\n\nRead the estimated time and the number of layers, then copy them into the notebook. Compare the number of layers with your calculation from the first lesson."
+                },
+                {
+                  "title": "Slide the layer slider",
+                  "instruction": "Next to the preview, a slider lets you choose which layer is shown. Move it all the way down: only the first layer is left. Move it up slowly: the object builds up. The letters appear in the last layers.\n\nAlso look at the hole: it is open in every layer."
+                },
+                {
+                  "title": "If you print by USB stick",
+                  "instruction": "For the adult: click Export G-code file in OrcaSlicer, or Export G-code in ElegooSlicer. Save the file at the root of the stick, meaning not inside a folder, with a short neutral name without accents: portecles.gcode. Never your first name in the file name. Also save the project (Save Project).\n\nThe stick must be formatted as FAT32, a format the machine can read, and be 16 GB or smaller. The adult checks this."
+                },
+                {
+                  "title": "If you use the local network",
+                  "instruction": "The slicer has been linked to the machine since the preparation. Today we send nothing: sending happens in the next lesson, after the machine checks.\n\nFor the adult: save the project (Save Project). It now keeps your text."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The sliced preview shows a 50 × 22 mm plate, an open hole and your 1 mm raised text. The notebook shows the estimated time and the number of layers, about 20.\n\nThe portecles.gcode file is on the USB stick, or the portecles project is saved with your text. Nothing has been printed."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "start-and-watch",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Lancer et regarder la première couche",
+              "summary": "Avec l’adulte, vérifie la machine, lance l’impression de ton porte-clés et reconnais une bonne première couche. Si quelque chose ne va pas, la loutre préchargée prend le relais.",
+              "steps": [
+                {
+                  "title": "Sécurité : porte fermée jusqu’à la fin",
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 50 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nPendant toute l’impression, la porte reste fermée et les mains restent dehors. On ne retire jamais une pièce pendant que la machine tourne. Fumée, odeur de brûlé ou bruit bizarre : tu t’éloignes et l’adulte coupe l’interrupteur.\n\nUne caméra est dans la machine : ne colle pas ton visage à la vitre."
+                },
+                {
+                  "title": "Vérifier la tôle",
+                  "instruction": "L’adulte ouvre la porte. Vérifie que la tôle est propre et posée bien à plat. Si on doit la toucher, on la tient par les bords : les traces de doigts gênent l’accroche.\n\nVérifie que la face tournée vers le haut est celle choisie dans le trancheur : la face texturée. Sinon, l’adulte sort la tôle, la retourne en la tenant par les bords et la repose bien à plat. Puis l’adulte referme la porte."
+                },
+                {
+                  "title": "Vérifier le filament",
+                  "instruction": "Sur l’écran, vérifie avec l’adulte que du PLA est chargé. Regarde la bobine : il reste du fil dessus.\n\nSi l’écran n’indique pas de filament chargé, l’adulte le charge en suivant la leçon « Charger et décharger le PLA » du parcours complet."
+                },
+                {
+                  "title": "Si tu imprimes par clé USB",
+                  "instruction": "L’adulte branche la clé sur le port USB de la machine. Ouvre l’icône Fichiers, onglet USB, et choisis portecles.gcode."
+                },
+                {
+                  "title": "Si tu utilises le réseau local",
+                  "instruction": "Avec le réseau local, on envoie seulement le fichier. On lance ensuite depuis l’écran de la machine, comme avec la clé.\n- OrcaSlicer : l’adulte ouvre le projet portecles, tranche, puis clique sur Imprimer la plaque (Print plate). Dans la fenêtre d’envoi, il décoche les cases Envoyer & Imprimer (Upload and Print) et Timelapse (Time-lapse). Il choisit la face de la tôle tournée vers le haut, Plateau texturé (côté A) ou Plateau lisse (côté B), puis clique sur Envoyer (Upload). La fenêtre garde les cases de la dernière fois : vérifiez-les à chaque envoi.\n- ElegooSlicer : l’adulte ouvre le projet portecles, tranche, puis clique sur Print. Si la fenêtre propose une case Upload and Print ou Time-lapse, il les décoche. Vérifie sur ton écran ce que propose la fenêtre, et note-le.\n\nSur l’écran de la machine, ouvre l’icône Fichiers, onglet Local, et choisis portecles. Vérifie sur ton écran que le fichier y est.\n\nSi une case reste cochée, l’impression démarre dès l’envoi. Avant de cliquer : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine. Si l’envoi échoue, utilisez la clé USB."
+                },
+                {
+                  "title": "Si tu as le module CANVAS",
+                  "instruction": "Si l’écran te demande d’associer la couleur du fichier à un emplacement du CANVAS, choisis celui où le PLA est chargé. Elegoo ne décrit pas cette fenêtre : vérifie sur ton écran et note ce qu’elle affiche."
+                },
+                {
+                  "title": "Lire avant de lancer",
+                  "instruction": "Sur l’écran de la machine, lis la durée prévue et le nombre de couches. Compare-les avec ton carnet : ils sont proches de ceux du trancheur.\n\nNote l’heure de début. Si une case d’envoi est restée cochée et que l’impression a déjà démarré, lis-les pendant qu’elle commence."
+                },
+                {
+                  "title": "Lancer",
+                  "instruction": "L’adulte vérifie que la porte est fermée et que les mains sont dehors. Puis il t’invite à appuyer sur le bouton de lancement. Son nom exact est à vérifier sur ton écran. Si l’impression a déjà démarré, passe à l’étape suivante.\n\nLa machine chauffe et se prépare d’abord : cela peut prendre quelques minutes. Patiente."
+                },
+                {
+                  "title": "Observer la première couche",
+                  "instruction": "Regarde à travers la vitre, sans coller ton visage. La buse peut d’abord tracer une ligne de plastique au bord du plateau : c’est une ligne de purge, qui prépare la buse. Ce n’est pas encore ton objet. Ensuite, la buse trace le contour de ton porte-clés, puis remplit l’intérieur.\n\nUne bonne première couche est continue et bien collée, sans fil qui traîne et sans coin qui se soulève."
+                },
+                {
+                  "title": "Si la première couche se décolle ou si le fichier n’est pas prêt",
+                  "instruction": "Ça arrive, même aux personnes qui impriment depuis longtemps.\n\nSi la première couche se décolle, préviens l’adulte : il arrête l’impression depuis l’écran. Attendez que la buse soit sous 50 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte, sort la tôle et retire le plastique raté, hors de la machine. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui.\n\nPour lancer la loutre préchargée, refais d’abord les vérifications de l’étape « Lancer » : tôle en place, porte fermée, mains dehors. Puis, quand l’adulte t’y invite, ouvre l’icône Fichiers, onglet Local, et choisis ECC2_otter_PLA. Elle dure environ 22 minutes, en 18 couches, et Elegoo l’a déjà préparée. Si c’est le fichier du porte-clés qui n’était pas prêt, commence directement par ces vérifications.\n\nTon porte-clés attendra la prochaine séance. L’adulte en cherche d’abord la cause avec la leçon « Lire un défaut et entretenir sa machine » du parcours complet."
+                },
+                {
+                  "title": "Laisser finir",
+                  "instruction": "Tu n’as pas besoin de rester devant. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps. Si tu es là vers la fin, regarde les lettres apparaître dans les dernières couches.\n\nÀ la fin, note l’heure dans le carnet. Laisse l’objet refroidir sur le plateau, porte fermée, et aérez la pièce."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. La première couche est continue et collée. Le carnet indique l’heure de début, ainsi que la durée prévue et le nombre de couches lus sur l’écran.\n\nSi la loutre a pris le relais, le carnet le note aussi, avec la raison."
+                }
+              ]
+            },
+            "en": {
+              "title": "Start and watch the first layer",
+              "summary": "With the adult, check the machine, start printing your keychain and recognise a good first layer. If something goes wrong, the preloaded otter takes over.",
+              "steps": [
+                {
+                  "title": "Safety: door closed until the end",
+                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 50 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nDuring the whole print, the door stays closed and hands stay out. We never remove a part while the machine is running. Smoke, a burning smell or a strange noise: you step away and the adult switches off the power switch.\n\nThere is a camera inside the machine: do not press your face against the glass."
+                },
+                {
+                  "title": "Check the sheet",
+                  "instruction": "The adult opens the door. Check that the sheet is clean and lies flat. If it must be touched, hold it by the edges: fingerprints reduce grip.\n\nCheck that the side facing up is the one chosen in the slicer: the textured side. If not, the adult takes out the sheet, turns it over holding it by the edges and puts it back flat. Then the adult closes the door."
+                },
+                {
+                  "title": "Check the filament",
+                  "instruction": "On the screen, check with the adult that PLA is loaded. Look at the spool: there is still thread on it.\n\nIf the screen shows no filament loaded, the adult loads it by following the “Load and unload PLA” lesson of the full course."
+                },
+                {
+                  "title": "If you print by USB stick",
+                  "instruction": "The adult plugs the stick into the machine’s USB port. Open the Files icon, USB tab, and choose portecles.gcode."
+                },
+                {
+                  "title": "If you use the local network",
+                  "instruction": "With the local network, we only send the file. We then start from the machine’s screen, as with the USB stick.\n- OrcaSlicer: the adult opens the portecles project, slices, then clicks Print plate. In the send window, they untick Upload and Print and Time-lapse. They choose the sheet side facing up, Textured Build Plate (Side A) or Smooth Build Plate (Side B), then click Upload. The window keeps last time’s boxes: check them every time you send.\n- ElegooSlicer: the adult opens the portecles project, slices, then clicks Print. If the window offers an Upload and Print or Time-lapse box, they untick it. Check on your screen what the window offers, and write it down.\n\nOn the machine’s screen, open the Files icon, Local tab, and choose portecles. Check on your screen that the file is there.\n\nIf a box stays ticked, the print starts as soon as the file is sent. Before clicking: sheet checked, door closed, hands out, and an adult in front of the machine. If sending fails, use the USB stick."
+                },
+                {
+                  "title": "If you have the CANVAS module",
+                  "instruction": "If the screen asks you to match the file’s colour to a CANVAS slot, choose the one where the PLA is loaded. Elegoo does not describe this window: check on your screen and write down what it shows."
+                },
+                {
+                  "title": "Read before starting",
+                  "instruction": "On the machine’s screen, read the estimated time and the number of layers. Compare them with your notebook: they are close to the slicer’s.\n\nWrite down the start time. If a send box stayed ticked and the print has already started, read them while it begins."
+                },
+                {
+                  "title": "Start",
+                  "instruction": "The adult checks that the door is closed and hands are out. Then they invite you to press the start button. Check its exact name on your screen. If the print has already started, go to the next step.\n\nThe machine first heats up and gets ready: this can take a few minutes. Be patient."
+                },
+                {
+                  "title": "Watch the first layer",
+                  "instruction": "Look through the glass, without pressing your face against it. The nozzle may first draw a line of plastic at the edge of the bed: it is a purge line, which gets the nozzle ready. It is not your object yet. Then the nozzle traces the outline of your keychain, then fills the inside.\n\nA good first layer is continuous and well stuck, with no loose strands and no corner lifting."
+                },
+                {
+                  "title": "If the first layer comes loose or the file is not ready",
+                  "instruction": "This happens, even to people who have been printing for a long time.\n\nIf the first layer comes loose, tell the adult: they stop the print from the screen. Wait until the nozzle is below 50 °C and the bed below 40 °C. Only then does the adult open the door, take out the sheet and remove the failed plastic, outside the machine. If they see plastic stuck around the nozzle, we do not start anything else today.\n\nTo start the preloaded otter, first redo the checks of the “Start” step: sheet in place, door closed, hands out. Then, when the adult invites you, open the Files icon, Local tab, and choose ECC2_otter_PLA. It takes about 22 minutes, in 18 layers, and Elegoo has already prepared it. If it was the keychain file that was not ready, start straight away with these checks.\n\nYour keychain will wait for the next session. The adult first looks for the cause with the “Read a defect and maintain the machine” lesson of the full course."
+                },
+                {
+                  "title": "Let it finish",
+                  "instruction": "You do not need to stay in front of it. An adult stays in the house until the end and checks on the machine from time to time. If you are there near the end, watch the letters appear in the last layers.\n\nAt the end, write the time in the notebook. Leave the object to cool on the bed, door closed, and air the room."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The first layer is continuous and stuck. The notebook shows the start time, plus the estimated time and the number of layers read on the screen.\n\nIf the otter took over, the notebook says so too, with the reason."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "i-made-it",
+      "translations": {
+        "fr": {
+          "title": "Je l’ai fait !"
+        },
+        "en": {
+          "title": "I made it!"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "unbox-my-object",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Décoller et découvrir mon objet",
+              "summary": "Attends que tout refroidisse, décolle ton porte-clés de la tôle, observe ses couches, mesure-le et passe l’anneau dans le trou.",
+              "steps": [
+                {
+                  "title": "Sécurité : attendre le froid",
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 50 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nLe grattoir et la pince coupante restent dans les mains de l’adulte. Avant l’ébavurage, les bords de l’objet peuvent un peu couper."
+                },
+                {
+                  "title": "Lire l’écran",
+                  "instruction": "Note dans le carnet ce qu’affiche l’écran : impression terminée, température de la buse, température du plateau.\n\nSi la buse dépasse 50 °C ou le plateau 40 °C, attends et relis-les toutes les quelques minutes."
+                },
+                {
+                  "title": "Sortir la tôle",
+                  "instruction": "L’adulte ouvre la porte. Retire la tôle en la tenant par les bords et pose-la sur la table, hors de la machine."
+                },
+                {
+                  "title": "Décoller l’objet",
+                  "instruction": "Courbe doucement la tôle, comme une page qu’on plie à peine : l’objet se décolle tout seul. S’il résiste, courbe dans l’autre sens plutôt que de forcer.\n\nNe plie jamais la tôle trop fort."
+                },
+                {
+                  "title": "Observer les couches",
+                  "instruction": "Regarde la tranche de ton porte-clés avec la lampe ou une loupe. Les fines lignes que tu vois sont les couches.\n\nTouche le relief des lettres du bout du doigt. Cherche les petits fils qui dépassent."
+                },
+                {
+                  "title": "Ébavurer",
+                  "instruction": "Ébavurer, c’est retirer les petits fils et les bavures. Montre les endroits à l’adulte : c’est lui qui les retire avec la pince ou le grattoir.\n\nVérifie ensuite que le trou est bien ouvert d’un côté à l’autre."
+                },
+                {
+                  "title": "Mesurer",
+                  "instruction": "Avec le pied à coulisse, s’il y en a un, mesure la plaque : environ 50 × 22 mm. Mesure l’épaisseur à l’endroit des lettres : environ 4 mm.\n\nSans pied à coulisse, une règle suffit pour la longueur et la largeur. Note les mesures dans le carnet."
+                },
+                {
+                  "title": "Monter l’anneau",
+                  "instruction": "Passe l’anneau de porte-clés dans le trou. Ton objet est prêt."
+                },
+                {
+                  "title": "Si la loutre a pris le relais",
+                  "instruction": "Fais les mêmes observations sur la loutre : couches, petits fils, mesures. Elle n’a pas de trou, donc pas d’anneau cette fois. Ton porte-clés sera imprimé à une prochaine séance."
+                },
+                {
+                  "title": "Reposer la tôle",
+                  "instruction": "Si la tôle a des traces, lave-la à l’eau tiède avec un peu de liquide vaisselle, sans brosse métallique, puis sèche-la. Repose-la bien à plat sur le plateau, en la tenant par les bords.\n\nSi de petits déchets de plastique sont tombés dans la machine, l’adulte les retire machine froide et éteinte, comme dans la leçon « Retirer, nettoyer et ranger ». Puis il referme la porte."
+                },
+                {
+                  "title": "Comparer les durées",
+                  "instruction": "Calcule l’écart entre la durée prévue et la durée réelle, en minutes, avec les heures notées dans le carnet.\n\nC’est juste pour comprendre : l’estimation du trancheur n’est jamais tout à fait exacte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le porte-clés est sur son anneau, son texte se lit, et il mesure environ 50 × 22 × 4 mm. La tôle est propre et en place.\n\nLe carnet indique les mesures, la durée réelle et l’écart avec la durée prévue."
+                }
+              ]
+            },
+            "en": {
+              "title": "Remove and discover my object",
+              "summary": "Wait for everything to cool, take your keychain off the sheet, look at its layers, measure it and put the ring through the hole.",
+              "steps": [
+                {
+                  "title": "Safety: wait for it to cool",
+                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 50 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nThe scraper and the cutting pliers stay in the adult’s hands. Before deburring, the edges of the object can be a little sharp."
+                },
+                {
+                  "title": "Read the screen",
+                  "instruction": "Write in the notebook what the screen shows: print finished, nozzle temperature, bed temperature.\n\nIf the nozzle is above 50 °C or the bed above 40 °C, wait and read them again every few minutes."
+                },
+                {
+                  "title": "Take out the sheet",
+                  "instruction": "The adult opens the door. Take out the sheet by holding its edges and put it on the table, outside the machine."
+                },
+                {
+                  "title": "Remove the object",
+                  "instruction": "Gently bend the sheet, like a page you barely fold: the object comes off by itself. If it resists, bend the other way rather than forcing.\n\nNever bend the sheet too hard."
+                },
+                {
+                  "title": "Look at the layers",
+                  "instruction": "Look at the edge of your keychain with the torch or a magnifying glass. The thin lines you see are the layers.\n\nFeel the raised letters with your fingertip. Look for small strands sticking out."
+                },
+                {
+                  "title": "Deburr",
+                  "instruction": "Deburring means removing small strands and rough bits. Show the spots to the adult: they remove them with the pliers or the scraper.\n\nThen check that the hole is open all the way through."
+                },
+                {
+                  "title": "Measure",
+                  "instruction": "With the calliper, if there is one, measure the plate: about 50 × 22 mm. Measure the thickness where the letters are: about 4 mm.\n\nWithout a calliper, a ruler is enough for the length and the width. Write the measurements in the notebook."
+                },
+                {
+                  "title": "Fit the ring",
+                  "instruction": "Put the keychain ring through the hole. Your object is ready."
+                },
+                {
+                  "title": "If the otter took over",
+                  "instruction": "Make the same observations on the otter: layers, small strands, measurements. It has no hole, so no ring this time. Your keychain will be printed at a later session."
+                },
+                {
+                  "title": "Put the sheet back",
+                  "instruction": "If the sheet has marks, wash it with warm water and a little washing-up liquid, without a wire brush, then dry it. Put it back flat on the bed, holding it by the edges.\n\nIf small bits of plastic have fallen inside the machine, the adult removes them with the machine cold and switched off, as in the “Remove, clean and tidy up” lesson. Then they close the door."
+                },
+                {
+                  "title": "Compare the times",
+                  "instruction": "Work out the difference between the estimated and the real time, in minutes, using the times written in the notebook.\n\nThis is just to understand: the slicer’s estimate is never quite exact."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The keychain is on its ring, its text is readable, and it measures about 50 × 22 × 4 mm. The sheet is clean and in place.\n\nThe notebook shows the measurements, the real time and the difference from the estimated time."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "whats-next",
+          "minutes": 10,
+          "translations": {
+            "fr": {
+              "title": "Raconter et choisir la suite",
+              "summary": "Raconte, ton objet en main, comment il est né, range l’atelier et découvre ce que tu pourras apprendre ensuite.",
+              "steps": [
+                {
+                  "title": "Sécurité : les règles et une photo sans visage",
+                  "instruction": "Récite les trois règles de l’atelier sans regarder le carnet, puis vérifie avec lui. Si tu en oublies une, relis-la : ce n’est pas grave.\n\nSi l’adulte est d’accord, tu peux photographier ton objet. La photo montre l’objet seul : ni ton visage, ni ton prénom. La photo reste sur l’appareil de l’adulte : on ne la met ni dans Prométhée ni en ligne, car elle montre tes initiales."
+                },
+                {
+                  "title": "Raconter le trajet",
+                  "instruction": "Objet en main, raconte à l’adulte les quatre étapes :\n1. l’idée : ton texte ;\n2. le trancheur : l’objet découpé en couches ;\n3. l’impression : la buse qui pose les couches sur le plateau ;\n4. l’objet : celui que tu tiens.\n\nUtilise au moins une fois le mot « couche »."
+                },
+                {
+                  "title": "Ma réalisation, si tu veux",
+                  "instruction": "Dans Prométhée, l’encart « Ma réalisation » est facultatif. Il rattache à la leçon un fichier STL déposé dans la bibliothèque de l’atelier, partagée entre les comptes de la maison. Un fichier STL décrit la forme d’un objet en 3D.\n\nTon porte-clés porte tes initiales ou ton pseudo : il ne va pas dans la bibliothèque, ni en fichier, ni en photo. Pour cette leçon, laisse l’encart vide. Ta réalisation, c’est le porte-clés que tu tiens dans ta main."
+                },
+                {
+                  "title": "Ranger l’atelier",
+                  "instruction": "Vérifie avec l’adulte : la tôle est propre et à plat, la porte est fermée, la clé USB est rangée. Aérez la pièce.\n\nSi la prochaine séance est dans plusieurs jours, l’adulte décide s’il décharge le filament. Le déchargement chauffe la buse : il suit la leçon « Charger et décharger le PLA » du parcours complet."
+                },
+                {
+                  "title": "Découvrir la suite",
+                  "instruction": "Voici ce que tu pourras apprendre ensuite, quand vous le déciderez ensemble :\n- le parcours « Premiers pas avec l’imprimante 3D — Centauri Carbon 2 » : charger le filament en copilote, trancher un cube, le mesurer, et imprimer une plaque en deux couleurs si tu as le CANVAS ;\n- le parcours FreeCAD : dessiner tes propres pièces, puis les imprimer.\n\nPrévois un deuxième anneau : le parcours complet fabrique un autre porte-clés."
+                },
+                {
+                  "title": "Choisir le prochain pas",
+                  "instruction": "Choisis avec l’adulte ce que tu feras ensuite et écris-le dans le carnet. Rien ne presse : la machine et les parcours t’attendront."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu expliques sans aide les quatre étapes : idée, trancheur, impression, objet. Tu nommes le parcours que tu feras ensuite.\n\nL’atelier est rangé et la pièce est aérée."
+                }
+              ]
+            },
+            "en": {
+              "title": "Tell the story and choose what’s next",
+              "summary": "With your object in hand, tell how it was made, tidy the workshop and discover what you can learn next.",
+              "steps": [
+                {
+                  "title": "Safety: the rules and a photo without a face",
+                  "instruction": "Say the three workshop rules without looking at the notebook, then check them against it. If you forget one, read it again: that is fine.\n\nIf the adult agrees, you can take a photo of your object. The photo shows the object alone: neither your face nor your first name. The photo stays on the adult’s device: it goes neither into Prométhée nor online, because it shows your initials."
+                },
+                {
+                  "title": "Tell the journey",
+                  "instruction": "With the object in hand, tell the adult the four stages:\n1. the idea: your text;\n2. the slicer: the object cut into layers;\n3. the print: the nozzle laying layers on the bed;\n4. the object: the one you are holding.\n\nUse the word “layer” at least once."
+                },
+                {
+                  "title": "My creation, if you like",
+                  "instruction": "In Prométhée, the “My creation” box is optional. It attaches to the lesson an STL file uploaded to the workshop library, which is shared between the household accounts. An STL file describes the shape of an object in 3D.\n\nYour keychain carries your initials or your nickname, so it does not go into the library, neither as a file nor as a photo. For this lesson, leave the box empty. Your creation is the keychain you are holding."
+                },
+                {
+                  "title": "Tidy the workshop",
+                  "instruction": "Check with the adult: the sheet is clean and flat, the door is closed, the USB stick is put away. Air the room.\n\nIf the next session is several days away, the adult decides whether to unload the filament. Unloading heats the nozzle: they follow the “Load and unload PLA” lesson of the full course."
+                },
+                {
+                  "title": "Discover what comes next",
+                  "instruction": "Here is what you can learn next, when you decide together:\n- the “First steps with the 3D printer — Centauri Carbon 2” course: load the filament as co-pilot, slice a cube, measure it, and print a plate in two colours if you have the CANVAS;\n- the FreeCAD course: draw your own parts, then print them.\n\nKeep a second ring: the full course makes another keychain."
+                },
+                {
+                  "title": "Choose the next step",
+                  "instruction": "Choose with the adult what you will do next and write it in the notebook. There is no hurry: the machine and the courses will wait for you."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You explain the four stages without help: idea, slicer, print, object. You name the course you will do next.\n\nThe workshop is tidy and the room has been aired."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
