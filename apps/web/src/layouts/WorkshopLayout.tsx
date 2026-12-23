@@ -60,6 +60,8 @@ export function WorkshopLayout({
   useLayoutEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
+  // The lesson player keeps the bottom of small screens for its own actions.
+  const focused = pathname.endsWith('/play')
   const current = sections.find(([url]) =>
     url === '/'
       ? pathname === '/'
@@ -173,7 +175,7 @@ export function WorkshopLayout({
           sx={{
             px: { xs: 4, sm: 6, lg: 8 },
             pt: { xs: 4, lg: 7 },
-            pb: { xs: 24, lg: 8 },
+            pb: focused ? 2 : { xs: 24, lg: 8 },
             maxWidth: 1440,
             mx: 'auto',
           }}
@@ -181,48 +183,53 @@ export function WorkshopLayout({
           {children}
         </Box>
       </Box>
-      <Box
-        component="nav"
-        aria-label={t('navigation')}
-        sx={{
-          display: { xs: 'grid', lg: 'none' },
-          gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
-          position: 'fixed',
-          bottom: 0,
-          left: 0,
-          right: 0,
-          zIndex: (theme) => theme.zIndex.appBar,
-          bgcolor: 'background.paper',
-          borderTop: 1,
-          borderColor: 'divider',
-          pb: 'env(safe-area-inset-bottom)',
-        }}
-      >
-        {sections.map(([to, label, icon]) => (
-          <Button
-            key={to}
-            component={NavLink}
-            to={to}
-            end={to === '/'}
-            sx={{
-              p: '6px 2px',
-              gap: 1,
-              flexDirection: 'column',
-              minWidth: 0,
-              minHeight: 58,
-              borderRadius: 0,
-              lineHeight: 1.2,
-              fontSize: '0.625rem',
-              overflowWrap: 'anywhere',
-              color: 'text.secondary',
-              '&.active': { color: 'primary.main', bgcolor: 'action.selected' },
-            }}
-          >
-            <WorkshopIcon icon={icon} />
-            {t(label)}
-          </Button>
-        ))}
-      </Box>
+      {!focused && (
+        <Box
+          component="nav"
+          aria-label={t('navigation')}
+          sx={{
+            display: { xs: 'grid', lg: 'none' },
+            gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
+            position: 'fixed',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            zIndex: (theme) => theme.zIndex.appBar,
+            bgcolor: 'background.paper',
+            borderTop: 1,
+            borderColor: 'divider',
+            pb: 'env(safe-area-inset-bottom)',
+          }}
+        >
+          {sections.map(([to, label, icon]) => (
+            <Button
+              key={to}
+              component={NavLink}
+              to={to}
+              end={to === '/'}
+              sx={{
+                p: '6px 2px',
+                gap: 1,
+                flexDirection: 'column',
+                minWidth: 0,
+                minHeight: 58,
+                borderRadius: 0,
+                lineHeight: 1.2,
+                fontSize: '0.625rem',
+                overflowWrap: 'anywhere',
+                color: 'text.secondary',
+                '&.active': {
+                  color: 'primary.main',
+                  bgcolor: 'action.selected',
+                },
+              }}
+            >
+              <WorkshopIcon icon={icon} />
+              {t(label)}
+            </Button>
+          ))}
+        </Box>
+      )}
       <Dialog
         open={open}
         onClose={() => setOpen(false)}

@@ -30,6 +30,9 @@ const paths = {
     'M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4 3.6 3.6V3ZM4 19h16v2H4v-2Z',
   previous: 'M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z',
   next: 'M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2Z',
+  play: 'M8 5v14l11-7L8 5Zm2 3.6 5.3 3.4-5.3 3.4V8.6Z',
+  close:
+    'M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4Z',
 } as const
 
 export type WorkshopIconName = keyof typeof paths

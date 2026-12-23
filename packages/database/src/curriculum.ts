@@ -283,15 +283,28 @@ export function createCurriculumRepository(client: PrismaClient) {
     getBookmark: (userId: string, lessonId: string) =>
       client.lessonBookmark.findUnique({
         where: { userId_lessonId: { userId, lessonId } },
-        select: { step: true },
+        select: { step: true, furthestStep: true },
       }),
-    saveBookmark: (userId: string, lessonId: string, step: number) =>
-      client.lessonBookmark.upsert({
-        where: { userId_lessonId: { userId, lessonId } },
-        create: { userId, lessonId, step },
-        update: { step },
-        select: { step: true },
-      }),
+    async saveBookmark(userId: string, lessonId: string, step: number) {
+      const where = { userId_lessonId: { userId, lessonId } }
+      // One batch keeps the furthest step monotonic under concurrent saves.
+      const [, , bookmark] = await client.$transaction([
+        client.lessonBookmark.upsert({
+          where,
+          create: { userId, lessonId, step, furthestStep: step },
+          update: { step },
+        }),
+        client.lessonBookmark.updateMany({
+          where: { userId, lessonId, furthestStep: { lt: step } },
+          data: { furthestStep: step },
+        }),
+        client.lessonBookmark.findUniqueOrThrow({
+          where,
+          select: { step: true, furthestStep: true },
+        }),
+      ])
+      return bookmark
+    },
     publishExercise: (lessonId: string, source: ExerciseSource) =>
       client.lessonExercise.upsert({
         where: { lessonId },

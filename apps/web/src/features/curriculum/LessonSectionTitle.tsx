@@ -5,6 +5,7 @@ import {
   WorkshopIcon,
   type WorkshopIconName,
 } from '../../components/WorkshopIcon'
+import { monoFontFamily } from '../../theme'
 
 export type SectionTone = 'primary' | 'secondary' | 'info' | 'success'
 
@@ -97,7 +98,7 @@ export function MetaLabel({
           ? `color-mix(in srgb, var(--mui-palette-${tone}-main) 15%, transparent)`
           : 'action.hover',
         color: tone ? `${tone}.main` : 'text.primary',
-        fontFamily: `"${designTokens.font.mono}", ui-monospace, monospace`,
+        fontFamily: monoFontFamily,
         fontSize: '0.8125rem',
         fontWeight: 600,
         lineHeight: 1.4,

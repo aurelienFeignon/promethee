@@ -134,3 +134,17 @@ it('shows the profile photo instead of the initial', async () => {
     'élise',
   )
 })
+
+it('leaves the bottom of the screen to the lesson player', async () => {
+  const { container } = await renderLayout(
+    '/paths/freecad/modules/discovery/lessons/first-sketch/play',
+  )
+  expect(screen.getByText('Contenu de la page')).toBeTruthy()
+  // Only the sidebar of wide screens remains: no bottom bar on small ones.
+  const remaining = container.querySelectorAll(
+    'nav[aria-label="Navigation de l’atelier"]',
+  )
+  expect(remaining).toHaveLength(1)
+  expect(remaining[0]!.closest('aside')).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Mon compte' })).toBeTruthy()
+})

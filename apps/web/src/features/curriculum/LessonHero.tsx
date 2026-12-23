@@ -6,8 +6,7 @@ import { designTokens } from '@promethee/design-tokens'
 import { PageHeading } from '../../components/PageHeading'
 import { MetaLabel } from './LessonSectionTitle'
 import type { Lesson, LessonPlace } from './lessonNavigation'
-
-const mono = `"${designTokens.font.mono}", ui-monospace, monospace`
+import { monoFontFamily } from '../../theme'
 
 /**
  * Lesson header of the Stitch lesson screens: breadcrumb, title, summary and
@@ -38,7 +37,7 @@ export function LessonHero({
         <Breadcrumbs
           aria-label={t('breadcrumb')}
           sx={{
-            fontFamily: mono,
+            fontFamily: monoFontFamily,
             fontSize: '0.8125rem',
             '& .MuiBreadcrumbs-ol': { rowGap: 1 },
           }}

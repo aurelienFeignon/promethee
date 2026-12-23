@@ -1,13 +1,14 @@
+import type { Ref } from 'react'
 import { Box, Stack, Typography } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import { designTokens } from '@promethee/design-tokens'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { LessonSectionTitle, MetaLabel } from './LessonSectionTitle'
 import type { Lesson } from './lessonNavigation'
+import { monoFontFamily } from '../../theme'
+import { WorkshopIcon } from '../../components/WorkshopIcon'
 
 type Step = Lesson['steps'][number]
-
-const mono = `"${designTokens.font.mono}", ui-monospace, monospace`
 
 /**
  * Numbered title and paragraphs of one step. Kept apart from the list so
@@ -18,13 +19,23 @@ export function LessonStepContent({
   number,
   locale,
   highlighted = false,
+  done = false,
+  headingRef,
+  headingLevel = 'h3',
 }: {
   step: Step
   /** 1-based position, shown as a badge; the list conveys it to readers. */
   number: number
   locale: string
   highlighted?: boolean
+  /** The learner went past this step: its badge becomes a check mark. */
+  done?: boolean
+  /** Makes the title focusable, for the player to move the focus to it. */
+  headingRef?: Ref<HTMLHeadingElement>
+  /** The list nests steps under its panel title; the player does not. */
+  headingLevel?: 'h2' | 'h3'
 }) {
+  const tone = highlighted ? 'primary' : done ? 'success' : null
   return (
     <Stack spacing={2} lang={locale} sx={{ minWidth: 0 }}>
       <Stack direction="row" spacing={3} sx={{ alignItems: 'center' }}>
@@ -37,17 +48,23 @@ export function LessonStepContent({
             width: 32,
             height: 32,
             borderRadius: `${designTokens.radius.base}px`,
-            fontFamily: mono,
+            fontFamily: monoFontFamily,
             fontWeight: 700,
-            bgcolor: highlighted ? 'primary.main' : 'background.paper',
-            color: highlighted ? 'primary.contrastText' : 'text.primary',
+            bgcolor: tone ? `${tone}.main` : 'background.paper',
+            color: tone ? `${tone}.contrastText` : 'text.primary',
             border: 1,
-            borderColor: highlighted ? 'primary.main' : 'divider',
+            borderColor: tone ? `${tone}.main` : 'divider',
           }}
         >
-          {number}
+          {done && !highlighted ? <WorkshopIcon icon="check" /> : number}
         </Box>
-        <Typography component="h3" variant="h6" sx={{ minWidth: 0 }}>
+        <Typography
+          component={headingLevel}
+          variant="h6"
+          ref={headingRef}
+          tabIndex={headingRef ? -1 : undefined}
+          sx={{ minWidth: 0 }}
+        >
           {step.title}
         </Typography>
       </Stack>
@@ -65,11 +82,14 @@ export function LessonSteps({
   steps,
   locale,
   bookmarkedStep,
+  doneSteps = 0,
 }: {
   steps: Step[]
   locale: string
   /** 1-based step saved as the reading bookmark, if any. */
   bookmarkedStep?: number
+  /** Number of leading steps the learner went past. */
+  doneSteps?: number
 }) {
   const { t } = useTranslation('curriculum')
   return (
@@ -80,14 +100,21 @@ export function LessonSteps({
           icon="steps"
           tone="secondary"
           aside={
-            bookmarkedStep && (
-              <MetaLabel>
-                {t('bookmarkProgress', {
-                  step: bookmarkedStep,
-                  count: steps.length,
-                })}
-              </MetaLabel>
-            )
+            <>
+              {doneSteps > 0 && (
+                <MetaLabel icon="check" tone="success">
+                  {t('stepsDone', { done: doneSteps, count: steps.length })}
+                </MetaLabel>
+              )}
+              {bookmarkedStep && (
+                <MetaLabel>
+                  {t('bookmarkProgress', {
+                    step: bookmarkedStep,
+                    count: steps.length,
+                  })}
+                </MetaLabel>
+              )}
+            </>
           }
         >
           {t('steps')}
@@ -107,6 +134,7 @@ export function LessonSteps({
           {steps.map((step, index) => {
             const number = index + 1
             const bookmarked = number === bookmarkedStep
+            const done = number <= doneSteps
             return (
               <Box
                 component="li"
@@ -124,18 +152,26 @@ export function LessonSteps({
                   scrollMarginTop: designTokens.workshop.header + 16,
                 }}
               >
-                {bookmarked && (
-                  <Box sx={{ justifySelf: 'start' }}>
-                    <MetaLabel icon="bookmark" tone="primary">
-                      {t('bookmarkedStep')}
-                    </MetaLabel>
-                  </Box>
+                {(bookmarked || done) && (
+                  <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 2 }}>
+                    {bookmarked && (
+                      <MetaLabel icon="bookmark" tone="primary">
+                        {t('bookmarkedStep')}
+                      </MetaLabel>
+                    )}
+                    {done && (
+                      <MetaLabel icon="check" tone="success">
+                        {t('stepDone')}
+                      </MetaLabel>
+                    )}
+                  </Stack>
                 )}
                 <LessonStepContent
                   step={step}
                   number={number}
                   locale={locale}
                   highlighted={bookmarked}
+                  done={done}
                 />
               </Box>
             )

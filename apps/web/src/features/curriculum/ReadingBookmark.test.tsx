@@ -10,7 +10,7 @@ import {
   mockApi,
   renderWithProviders,
 } from '../../test/render'
-import { lessonApi } from '../../test/curriculum-fixtures'
+import { lessonApi, savedBookmark } from '../../test/curriculum-fixtures'
 
 afterEach(() => {
   cleanup()
@@ -31,8 +31,8 @@ const stepSelect = () =>
 
 it('saves the first step when no bookmark exists yet', async () => {
   const api = mockApi({
-    [`GET ${lessonApi}/bookmark`]: { body: { step: null } },
-    [`POST ${lessonApi}/bookmark`]: ({ body }) => ({ body }),
+    [`GET ${lessonApi}/bookmark`]: { body: { step: null, furthestStep: null } },
+    [`POST ${lessonApi}/bookmark`]: ({ body }) => savedBookmark(body),
   })
   await renderWithProviders(<ReadingBookmark {...props} />)
   expect(screen.getByRole('status').textContent).toBe(
@@ -62,10 +62,10 @@ it('saves the first step when no bookmark exists yet', async () => {
 it('resumes a saved step and moves the bookmark further', async () => {
   const saved = deferred<void>()
   const api = mockApi({
-    [`GET ${lessonApi}/bookmark`]: { body: { step: 2 } },
+    [`GET ${lessonApi}/bookmark`]: { body: { step: 2, furthestStep: 2 } },
     [`POST ${lessonApi}/bookmark`]: async ({ body }) => {
       await saved.promise
-      return { body }
+      return savedBookmark(body)
     },
   })
   await renderWithProviders(<ReadingBookmark {...props} />)
@@ -94,7 +94,9 @@ it('resumes a saved step and moves the bookmark further', async () => {
 })
 
 it('ignores a bookmark beyond the current lesson steps', async () => {
-  mockApi({ [`GET ${lessonApi}/bookmark`]: { body: { step: 5 } } })
+  mockApi({
+    [`GET ${lessonApi}/bookmark`]: { body: { step: 5, furthestStep: 5 } },
+  })
   await renderWithProviders(<ReadingBookmark {...props} />)
   expect((await stepSelect()).value).toBe('1')
   expect(screen.queryByRole('link', { name: /Reprendre/ })).toBeNull()
@@ -106,9 +108,9 @@ it('ignores a bookmark beyond the current lesson steps', async () => {
 it('resends the chosen step after a failed save', async () => {
   let attempts = 0
   const api = mockApi({
-    [`GET ${lessonApi}/bookmark`]: { body: { step: null } },
+    [`GET ${lessonApi}/bookmark`]: { body: { step: null, furthestStep: null } },
     [`POST ${lessonApi}/bookmark`]: ({ body }) =>
-      ++attempts === 1 ? apiError('INVALID_REQUEST', 400) : { body },
+      ++attempts === 1 ? apiError('INVALID_REQUEST', 400) : savedBookmark(body),
   })
   await renderWithProviders(<ReadingBookmark {...props} />)
   await userEvent.selectOptions(await stepSelect(), 'Tracer le rectangle')
@@ -131,7 +133,7 @@ it('reloads the bookmark after a failure', async () => {
     [`GET ${lessonApi}/bookmark`]: () =>
       ++attempts === 1
         ? apiError('DATABASE_UNAVAILABLE', 503)
-        : { body: { step: 3 } },
+        : { body: { step: 3, furthestStep: 3 } },
   })
   await renderWithProviders(<ReadingBookmark {...props} />)
   expect(await screen.findByText('La base est indisponible.')).toBeTruthy()

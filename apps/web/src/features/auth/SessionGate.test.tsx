@@ -12,7 +12,12 @@ import {
   mockApi,
   renderWithProviders,
 } from '../../test/render'
-import { freecadSummary, rewards } from '../../test/curriculum-fixtures'
+import {
+  freecadSummary,
+  lessonApi,
+  lessonPageRoutes,
+  rewards,
+} from '../../test/curriculum-fixtures'
 
 beforeEach(() => {
   vi.stubGlobal('scrollTo', vi.fn())
@@ -281,4 +286,17 @@ it('sends unknown addresses back to the dashboard', async () => {
   expect(
     await screen.findByRole('heading', { level: 1, name: 'Bonjour Louve !' }),
   ).toBeTruthy()
+})
+
+it('loads the lesson player on demand', async () => {
+  mockApi({
+    ...workshopRoutes,
+    ...lessonPageRoutes(),
+    'GET /me': { body: learner },
+  })
+  await renderWithProviders(<SessionGate />, { route: `${lessonApi}/play` })
+  expect(
+    await screen.findByRole('heading', { level: 2, name: 'Ouvrir Sketcher' }),
+  ).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Continuer' })).toBeTruthy()
 })

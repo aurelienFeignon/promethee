@@ -15,30 +15,41 @@ interface Props {
   lessonSlug: string
 }
 
-export function LessonCompletion({
+const completionKey = ({
   userId,
   courseSlug,
   moduleSlug,
   lessonSlug,
-}: Props) {
+}: Props) => ['lesson-completion', userId, courseSlug, moduleSlug, lessonSlug]
+
+/** Whether and when the learner finished the lesson. */
+export function useCompletionStatus(lesson: Props) {
+  const { i18n } = useTranslation()
+  const client = createApiClient({
+    getLanguage: () => resolveLocale(i18n.resolvedLanguage),
+  })
+  return useQuery({
+    queryKey: completionKey(lesson),
+    queryFn: ({ signal }) =>
+      client.getLessonCompletion(
+        lesson.courseSlug,
+        lesson.moduleSlug,
+        lesson.lessonSlug,
+        signal,
+      ),
+    retry: false,
+  })
+}
+
+export function LessonCompletion(props: Props) {
+  const { userId, courseSlug, moduleSlug, lessonSlug } = props
   const { t, i18n } = useTranslation(['curriculum', 'skills'])
   const queryClient = useQueryClient()
   const client = createApiClient({
     getLanguage: () => resolveLocale(i18n.resolvedLanguage),
   })
-  const queryKey = [
-    'lesson-completion',
-    userId,
-    courseSlug,
-    moduleSlug,
-    lessonSlug,
-  ]
-  const status = useQuery({
-    queryKey,
-    queryFn: ({ signal }) =>
-      client.getLessonCompletion(courseSlug, moduleSlug, lessonSlug, signal),
-    retry: false,
-  })
+  const queryKey = completionKey(props)
+  const status = useCompletionStatus(props)
   const completion = useMutation({
     mutationFn: () => client.completeLesson(courseSlug, moduleSlug, lessonSlug),
     async onSuccess(data) {

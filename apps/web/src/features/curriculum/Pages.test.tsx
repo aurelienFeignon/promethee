@@ -391,6 +391,12 @@ describe('LessonPage', () => {
       'lesson-step-3',
     ])
     expect(within(steps).queryByText('Ton repère')).toBeNull()
+    expect(within(steps).queryByText('Étape faite')).toBeNull()
+    expect(
+      screen
+        .getByRole('link', { name: 'Commencer la leçon' })
+        .getAttribute('href'),
+    ).toBe(`${lessonApi}/play`)
     // Blank lines split an instruction into paragraphs.
     expect(within(items[0]!).getByText('Lance FreeCAD.')).toBeTruthy()
     expect(
@@ -421,7 +427,8 @@ describe('LessonPage', () => {
         slug: 'constraints',
         title: 'Contraintes',
       }),
-      [`GET ${api}/bookmark`]: { body: { step: 2 } },
+      // The learner went back to step 2 after reaching step 3.
+      [`GET ${api}/bookmark`]: { body: { step: 2, furthestStep: 3 } },
     })
     await renderLesson(api)
     const steps = await screen.findByRole('region', {
@@ -430,6 +437,17 @@ describe('LessonPage', () => {
     expect(await within(steps).findByText('Repère 2 / 3')).toBeTruthy()
     const marked = within(steps).getByText('Ton repère').closest('li')
     expect(marked?.id).toBe('lesson-step-2')
+    expect(within(steps).getByText('2 / 3 faites')).toBeTruthy()
+    expect(
+      within(steps)
+        .getAllByText('Étape faite')
+        .map((label) => label.closest('li')?.id),
+    ).toEqual(['lesson-step-1', 'lesson-step-2'])
+    expect(
+      screen
+        .getByRole('link', { name: 'Continuer la leçon · étape 2 sur 3' })
+        .getAttribute('href'),
+    ).toBe(`${api}/play`)
     const neighbours = await screen.findByRole('navigation', {
       name: 'Leçons du parcours',
     })
@@ -443,11 +461,27 @@ describe('LessonPage', () => {
     ).toBeNull()
   })
 
+  it('checks every step once the lesson is finished', async () => {
+    mockApi({
+      ...lessonPageRoutes(),
+      [`GET ${lessonApi}/bookmark`]: { body: { step: 1, furthestStep: 1 } },
+      [`GET ${lessonApi}/completion`]: {
+        body: { completedAt: '2026-12-01T10:00:00.000Z' },
+      },
+    })
+    await renderLesson()
+    const steps = await screen.findByRole('region', {
+      name: 'Étapes de la leçon',
+    })
+    expect(await within(steps).findByText('3 / 3 faites')).toBeTruthy()
+    expect(within(steps).getAllByText('Étape faite')).toHaveLength(3)
+  })
+
   it('keeps the lesson usable when its course cannot be loaded', async () => {
     mockApi({
       ...lessonPageRoutes(),
       'GET /paths/freecad': apiError('NOT_FOUND', 404),
-      [`GET ${lessonApi}/bookmark`]: { body: { step: 9 } },
+      [`GET ${lessonApi}/bookmark`]: { body: { step: 9, furthestStep: 9 } },
     })
     await renderLesson()
     await screen.findByRole('heading', { level: 1, name: 'Première esquisse' })

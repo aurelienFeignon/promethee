@@ -457,7 +457,7 @@ const operations: {
     call: (api, signal) => api.getBookmark('free cad', 'd/x', 's?1', signal),
     method: 'GET',
     url: lesson + '/bookmark',
-    response: { step: null },
+    response: { step: null, furthestStep: null },
   },
   {
     name: 'saveBookmark',
@@ -465,7 +465,7 @@ const operations: {
     method: 'POST',
     url: lesson + '/bookmark',
     payload: { step: 2 },
-    response: { step: 2 },
+    response: { step: 2, furthestStep: 3 },
   },
   {
     name: 'getRealization',

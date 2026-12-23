@@ -89,6 +89,8 @@ pnpm content:publish-exercise freecad discovery first-sketch content/freecad/fir
 
 L’exercice apparaît dans la leçon. Le serveur corrige la réponse, conserve la dernière tentative par compte et renvoie une explication dans la langue disponible. Les exercices utilisent la même politique de réimportation que les parcours.
 
+Chaque leçon s’ouvre aussi en mode pas à pas, à l’adresse `/paths/:course/modules/:module/lessons/:lesson/play`, depuis le bouton « Commencer la leçon » ou « Continuer la leçon ». Le lecteur reprend au repère de lecture et l’enregistre en avançant. `GET /api/v1/paths/…/bookmark` renvoie aussi `furthestStep`, l’étape la plus avancée atteinte, qui ne recule jamais. La page complète coche les étapes qui la précèdent, puis toutes les étapes une fois la leçon terminée. La migration `20261223180000_lesson_furthest_step` initialise cette valeur avec le repère existant.
+
 ## Bibliothèque STL
 
 Dans **Bibliothèque**, les deux comptes de l’atelier peuvent déposer et télécharger des fichiers STL binaires jusqu’à 5 Mio. Les métadonnées sont en SQLite. Les fichiers sont stockés sous `data/artifacts/` en développement et sous `/data/artifacts` dans le volume Compose. La variable `ARTIFACTS_DIR` définit un autre répertoire si nécessaire.

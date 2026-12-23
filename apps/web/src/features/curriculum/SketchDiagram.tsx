@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { designTokens } from '@promethee/design-tokens'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { LessonSectionTitle, MetaLabel } from './LessonSectionTitle'
+import { monoFontFamily } from '../../theme'
 
 const color = (name: string) => `var(--mui-palette-${name}-main)`
 
@@ -15,7 +16,6 @@ export function SketchDiagram() {
   const { t } = useTranslation('curriculum')
   // Marker references need an id that is valid inside url().
   const arrow = `arrow-${useId().replace(/[^\w-]/g, '')}`
-  const font = `${designTokens.font.mono}, ui-monospace, monospace`
   return (
     <SurfacePanel labelId="sketch-diagram">
       <Stack spacing={4}>
@@ -114,7 +114,7 @@ export function SketchDiagram() {
                 <line x1="234" y1="150" x2="256" y2="150" />
               </g>
               <g
-                fontFamily={font}
+                fontFamily={monoFontFamily}
                 fontSize="14"
                 fontWeight="600"
                 style={{ fill: color('info') }}

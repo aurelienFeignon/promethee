@@ -143,11 +143,13 @@ model LessonCompletion {
 }
 
 model LessonBookmark {
-  userId   String
-  lessonId String
-  step     Int
-  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-  lesson   Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  userId       String
+  lessonId     String
+  step         Int
+  /// Highest step ever saved; never decreases when the learner goes back.
+  furthestStep Int    @default(0)
+  user         User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson       Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
 
   @@id([userId, lessonId])
   @@index([lessonId])

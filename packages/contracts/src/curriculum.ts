@@ -143,8 +143,14 @@ export const completionSchema = z.object({
 export const bookmarkInputSchema = z
   .object({ step: z.number().int().min(1).max(30) })
   .strict()
+/**
+ * `step` is where the learner stands and may move back. `furthestStep` is
+ * the highest step ever reached and never decreases: the steps before it
+ * count as done.
+ */
 export const bookmarkSchema = bookmarkInputSchema.extend({
   step: bookmarkInputSchema.shape.step.nullable(),
+  furthestStep: bookmarkInputSchema.shape.step.nullable(),
 })
 
 export const historyQuerySchema = z.object({

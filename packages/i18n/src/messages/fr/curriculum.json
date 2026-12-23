@@ -69,5 +69,22 @@
   "practicePlateMeta": "Plaque STL · 40 × 25 × 5 mm",
   "lessonNavigation": "Leçons du parcours",
   "previousLesson": "Leçon précédente",
-  "nextLesson": "Leçon suivante"
+  "nextLesson": "Leçon suivante",
+  "stepDone": "Étape faite",
+  "stepsDone": "{done, number} / {count, number} faites",
+  "playerStart": "Commencer la leçon",
+  "playerResume": "Continuer la leçon · étape {step, number} sur {count, number}",
+  "playerIntro": "Une étape par écran, à ton rythme. Ta progression est gardée.",
+  "playerFullLesson": "Voir la leçon complète",
+  "playerProgress": "Étape {step, number} sur {count, number}",
+  "playerQuizProgress": "Question finale",
+  "playerContinue": "Continuer",
+  "playerBack": "Retour",
+  "playerQuizTitle": "À toi de jouer !",
+  "playerAlmost": "Pas tout à fait",
+  "playerRetry": "Réessayer",
+  "playerEndTitle": "Étincelle allumée !",
+  "playerEndSummary": "Tu as parcouru {count, plural, one {la seule étape} other {les # étapes}} de « {lesson} ».",
+  "playerNextLesson": "Continuer vers la leçon suivante",
+  "playerSaveFailed": "Ta position n’a pas pu être enregistrée."
 }

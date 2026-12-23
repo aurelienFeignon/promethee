@@ -530,7 +530,10 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       if (!lessonId)
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
       const bookmark = await repository.getBookmark(profile.id, lessonId)
-      return reply.status(200).send({ step: bookmark?.step ?? null })
+      return reply.status(200).send({
+        step: bookmark?.step ?? null,
+        furthestStep: bookmark?.furthestStep ?? null,
+      })
     },
   )
   app.post(

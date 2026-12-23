@@ -9,7 +9,7 @@ import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { LessonSectionTitle } from './LessonSectionTitle'
 
-interface LessonRef {
+export interface LessonRef {
   userId: string
   courseSlug: string
   moduleSlug: string
@@ -21,7 +21,7 @@ interface Props extends LessonRef {
   contentLanguage: string
 }
 
-const bookmarkKey = ({
+export const bookmarkKey = ({
   userId,
   courseSlug,
   moduleSlug,

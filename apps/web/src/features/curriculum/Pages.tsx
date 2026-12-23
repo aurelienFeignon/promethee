@@ -20,7 +20,7 @@ import practicePlate from '../../assets/plate-40x25x5.stl?url'
 import { SketchDiagram } from './SketchDiagram'
 import { LessonExercise } from './LessonExercise'
 import { ReadingBookmark, useBookmark } from './ReadingBookmark'
-import { LessonCompletion } from './LessonCompletion'
+import { LessonCompletion, useCompletionStatus } from './LessonCompletion'
 import { LessonRealization } from './LessonRealization'
 import { LessonHero } from './LessonHero'
 import { LessonSteps } from './LessonSteps'
@@ -33,8 +33,7 @@ import { CourseAudience } from './CourseAudience'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
-
-const monoFont = `"${designTokens.font.mono}", ui-monospace, monospace`
+import { monoFontFamily } from '../../theme'
 
 function useCurriculum() {
   const { t, i18n } = useTranslation('curriculum')
@@ -247,12 +246,18 @@ export function LessonPage({ userId }: { userId: string }) {
   })
   const ref = { userId, courseSlug, moduleSlug, lessonSlug }
   const bookmark = useBookmark(ref)
+  const completion = useCompletionStatus(ref)
   const lesson = query.data
   const course = courseQuery.data
   const place = course ? locateLesson(course, moduleSlug, lessonSlug) : null
   const saved = bookmark.data?.step
   const bookmarkedStep =
     lesson && saved && saved <= lesson.steps.length ? saved : undefined
+  const stepCount = lesson?.steps.length ?? 0
+  // Every step before the furthest one reached is done; all once finished.
+  const doneSteps = completion.data?.completedAt
+    ? stepCount
+    : Math.min((bookmark.data?.furthestStep ?? 1) - 1, stepCount)
   const firstFreeCADLesson =
     courseSlug === 'freecad' &&
     moduleSlug === 'discovery' &&
@@ -276,6 +281,11 @@ export function LessonPage({ userId }: { userId: string }) {
         <>
           <LessonHero lesson={lesson} course={course} place={place}>
             <FallbackNotice visible={lesson.locale !== language} />
+            <PlayerEntry
+              to={lessonPath(courseSlug, moduleSlug, lessonSlug) + '/play'}
+              step={bookmarkedStep}
+              count={stepCount}
+            />
           </LessonHero>
           <Box
             sx={{
@@ -312,6 +322,7 @@ export function LessonPage({ userId }: { userId: string }) {
                 steps={lesson.steps}
                 locale={lesson.locale}
                 bookmarkedStep={bookmarkedStep}
+                doneSteps={doneSteps}
               />
               {firstFreeCADLesson && <BeginnerHints />}
               <LessonExercise
@@ -342,6 +353,45 @@ export function LessonPage({ userId }: { userId: string }) {
   )
 }
 
+/** Opens the step-by-step player, at the bookmarked step when there is one. */
+function PlayerEntry({
+  to,
+  step,
+  count,
+}: {
+  to: string
+  step: number | undefined
+  count: number
+}) {
+  const { t } = useTranslation('curriculum')
+  return (
+    <Stack
+      direction={{ xs: 'column', sm: 'row' }}
+      spacing={3}
+      sx={{ alignItems: { sm: 'center' } }}
+    >
+      <Button
+        component={Link}
+        to={to}
+        variant="contained"
+        size="large"
+        startIcon={<WorkshopIcon icon="play" />}
+        sx={{
+          minHeight: designTokens.touchSize + 8,
+          px: 6,
+          borderRadius: `${designTokens.radius.card}px`,
+          fontSize: '1.0625rem',
+        }}
+      >
+        {step ? t('playerResume', { step, count }) : t('playerStart')}
+      </Button>
+      <Typography variant="body2" color="text.secondary">
+        {t('playerIntro')}
+      </Typography>
+    </Stack>
+  )
+}
+
 /** Downloadable practice file, shown as a file row like the Stitch lesson. */
 function PracticePlate() {
   const { t } = useTranslation('curriculum')
@@ -368,7 +418,7 @@ function PracticePlate() {
           <Stack sx={{ flex: '1 1 10rem', minWidth: 0 }}>
             <Typography
               sx={{
-                fontFamily: monoFont,
+                fontFamily: monoFontFamily,
                 fontWeight: 600,
                 overflowWrap: 'anywhere',
               }}

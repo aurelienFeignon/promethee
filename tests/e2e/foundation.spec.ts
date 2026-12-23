@@ -219,16 +219,50 @@ test('validates the real API, local preferences and network recovery', async ({
   ).toBeVisible()
   await page.getByRole('link', { name: 'Reprendre à l’étape 2' }).click()
   await expect(page).toHaveURL(/#lesson-step-2$/)
+  // Step-by-step player, resumed at the bookmark and driven by the keyboard.
+  await page
+    .getByRole('link', { name: 'Continuer la leçon · étape 2 sur 4' })
+    .click()
+  await expect(page).toHaveURL(/\/first-sketch\/play$/)
+  const stepHeading = (name: string) =>
+    page.getByRole('heading', { level: 2, name })
+  await expect(stepHeading('Dessiner le rectangle')).toBeFocused()
+  await expect(
+    page.getByRole('progressbar', { name: 'Étape 2 sur 4' }),
+  ).toHaveAttribute('aria-valuenow', '50')
+  // The bottom bar leaves its place to the player actions.
+  await expect(
+    page.getByRole('navigation', { name: 'Navigation de l’atelier' }),
+  ).toHaveCount(0)
+  const continueWithKeyboard = async () => {
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('button', { name: 'Continuer' })).toBeFocused()
+    await page.keyboard.press('Enter')
+  }
+  await continueWithKeyboard()
+  await expect(stepHeading('Donner les dimensions')).toBeFocused()
+  await expect(page.getByRole('heading', { name: 'Schéma coté' })).toBeVisible()
+  await continueWithKeyboard()
+  await expect(stepHeading('Vérifier et enregistrer')).toBeFocused()
+  expect(
+    await page.locator('body').evaluate((body) => body.scrollWidth),
+  ).toBeLessThanOrEqual(390)
+  await continueWithKeyboard()
+  await expect(stepHeading('À toi de jouer !')).toBeFocused()
   await page.getByRole('radio', { name: /longueur verticale de 40 mm/ }).check()
   await page.getByRole('button', { name: 'Vérifier ma réponse' }).click()
-  await expect(page.getByText('Essaie encore', { exact: true })).toBeVisible()
+  await expect(page.getByRole('status')).toContainText('Pas tout à fait')
+  await expect(page.getByRole('button', { name: 'Réessayer' })).toBeFocused()
+  await page.keyboard.press('Enter')
   await page
     .getByRole('radio', { name: /longueur horizontale de 40 mm/ })
     .check()
   await page.getByRole('button', { name: 'Vérifier ma réponse' }).click()
-  await expect(page.getByText('Bonne réponse', { exact: true })).toBeVisible()
-  await page.reload()
-  await expect(page.getByText('Bonne réponse', { exact: true })).toBeVisible()
+  await expect(page.getByRole('status')).toContainText('Bonne réponse')
+  await expect(page.getByRole('button', { name: 'Continuer' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(stepHeading('Étincelle allumée !')).toBeFocused()
   await page
     .getByRole('button', { name: 'Marquer la leçon comme terminée' })
     .click()
@@ -236,8 +270,20 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByText('Nouveau badge obtenu — Premier pas'),
   ).toBeVisible()
+  await expect(
+    page.getByRole('link', { name: 'Continuer vers la leçon suivante' }),
+  ).toHaveAttribute(
+    'href',
+    '/paths/freecad/modules/discovery/lessons/check-constraints',
+  )
+  await page.getByRole('link', { name: 'Voir la leçon complète' }).click()
+  await expect(lessonSteps.getByText('4 / 4 faites')).toBeVisible()
+  await expect(lessonSteps.getByText('Étape faite')).toHaveCount(4)
+  await expect(lessonSteps.getByText('Repère 4 / 4')).toBeVisible()
   await page.reload()
+  await expect(page.getByText('Bonne réponse', { exact: true })).toBeVisible()
   await expect(page.getByText('Leçon terminée', { exact: true })).toBeVisible()
+  await expect(lessonSteps.getByText('4 / 4 faites')).toBeVisible()
   await page
     .getByRole('navigation', { name: 'Leçons du parcours' })
     .getByRole('link', { name: /Leçon suivante/ })

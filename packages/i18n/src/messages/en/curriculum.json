@@ -69,5 +69,22 @@
   "practicePlateMeta": "STL plate · 40 × 25 × 5 mm",
   "lessonNavigation": "Learning path lessons",
   "previousLesson": "Previous lesson",
-  "nextLesson": "Next lesson"
+  "nextLesson": "Next lesson",
+  "stepDone": "Step done",
+  "stepsDone": "{done, number} / {count, number} done",
+  "playerStart": "Start the lesson",
+  "playerResume": "Continue the lesson · step {step, number} of {count, number}",
+  "playerIntro": "One step per screen, at your own pace. Your progress is kept.",
+  "playerFullLesson": "View the full lesson",
+  "playerProgress": "Step {step, number} of {count, number}",
+  "playerQuizProgress": "Final question",
+  "playerContinue": "Continue",
+  "playerBack": "Back",
+  "playerQuizTitle": "Your turn!",
+  "playerAlmost": "Not quite",
+  "playerRetry": "Try again",
+  "playerEndTitle": "Spark lit!",
+  "playerEndSummary": "You went through {count, plural, one {the only step} other {all # steps}} of “{lesson}”.",
+  "playerNextLesson": "Go on to the next lesson",
+  "playerSaveFailed": "Your place could not be saved."
 }

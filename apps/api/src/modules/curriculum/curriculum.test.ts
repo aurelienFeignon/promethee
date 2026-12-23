@@ -255,16 +255,24 @@ it('publishes immutable bilingual content and requires a session to read it', as
           },
           payload: { step },
         })
-      expect((await get(bookmarkUrl)).json()).toEqual({ step: null })
+      expect((await get(bookmarkUrl)).json()).toEqual({
+        step: null,
+        furthestStep: null,
+      })
       expect((await save(6)).statusCode).toBe(400)
-      expect((await save(2)).json()).toEqual({ step: 2 })
-      expect((await save(3)).json()).toEqual({ step: 3 })
-      expect((await get(bookmarkUrl)).json()).toEqual({ step: 3 })
+      expect((await save(2)).json()).toEqual({ step: 2, furthestStep: 2 })
+      expect((await save(4)).json()).toEqual({ step: 4, furthestStep: 4 })
+      // Going back moves the bookmark but keeps the furthest step reached.
+      expect((await save(3)).json()).toEqual({ step: 3, furthestStep: 4 })
+      expect((await get(bookmarkUrl)).json()).toEqual({
+        step: 3,
+        furthestStep: 4,
+      })
       const otherBookmark = await app.inject({
         url: bookmarkUrl,
         headers: { cookie: 'promethee_session=' + otherToken },
       })
-      expect(otherBookmark.json()).toEqual({ step: null })
+      expect(otherBookmark.json()).toEqual({ step: null, furthestStep: null })
       const exerciseUrl = catalog + '/freecad' + lessonUrl + '/exercise'
       expect((await get(exerciseUrl)).json()).toBeNull()
       const publishExercise = [
@@ -423,7 +431,10 @@ it('publishes immutable bilingual content and requires a session to read it', as
         'Review the axes before drawing.',
       )
       expect((await get(completionUrl)).json()).toEqual(saved.json())
-      expect((await get(bookmarkUrl)).json()).toEqual({ step: 3 })
+      expect((await get(bookmarkUrl)).json()).toEqual({
+        step: 3,
+        furthestStep: 4,
+      })
       expect((await get(historyUrl)).json()).toEqual(originalHistory)
       expect((await get(exerciseUrl)).json().result).toEqual(correct)
       expect((await get(skillsUrl)).json()).toEqual(originalSkill)

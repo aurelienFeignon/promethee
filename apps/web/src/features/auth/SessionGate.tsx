@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import {
   Alert,
   Button,
@@ -28,6 +28,13 @@ import App from '../../App'
 import { ProfilePhotoControls, profilePhotoKey } from './ProfilePhotoControls'
 import { Preferences } from '../../components/Preferences'
 import { useRealtimeEvents } from '../realtime/useRealtimeEvents'
+
+// The player and its animations load only when a lesson is played.
+const LessonPlayerPage = lazy(() =>
+  import('../curriculum/player/LessonPlayerPage').then((module) => ({
+    default: module.LessonPlayerPage,
+  })),
+)
 
 const sessionKey = ['session'] as const
 
@@ -167,6 +174,20 @@ export function SessionGate() {
           <Route
             path="paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug"
             element={<LessonPage userId={profile.id} />}
+          />
+          <Route
+            path="paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug/play"
+            element={
+              <Suspense
+                fallback={
+                  <Typography role="status">
+                    {t('curriculum:loading')}
+                  </Typography>
+                }
+              >
+                <LessonPlayerPage userId={profile.id} />
+              </Suspense>
+            }
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

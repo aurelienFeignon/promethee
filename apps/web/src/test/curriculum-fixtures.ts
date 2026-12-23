@@ -118,9 +118,15 @@ export function lessonPageRoutes(api = lessonApi, body: unknown = lesson) {
     [`GET ${api.split('/modules/')[0]}`]: { body: course },
     [`GET ${api}`]: { body },
     [`GET ${api}/exercise`]: { body: null },
-    [`GET ${api}/bookmark`]: { body: { step: null } },
+    [`GET ${api}/bookmark`]: { body: { step: null, furthestStep: null } },
     [`GET ${api}/completion`]: { body: { completedAt: null } },
     [`GET ${api}/realization`]: { body: { realization: null } },
     'GET /artifacts': { body: { entries: [], hasMore: false } },
   }
+}
+
+/** Saved bookmark as the API returns it: the furthest step never goes back. */
+export function savedBookmark(body: unknown, furthest = 0) {
+  const { step } = body as { step: number }
+  return { body: { step, furthestStep: Math.max(step, furthest) } }
 }

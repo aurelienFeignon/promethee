@@ -51,6 +51,8 @@ Le lecteur propose aussi un repère enregistré par profil et par leçon. L’ap
 
 Les deux migrations sont appliquées à la base locale. Le typage, le lint, le format, les sept tests Vitest et le scénario Playwright passent. Le scénario navigateur vérifie la reprise à une étape et la persistance de la fin de leçon après rechargement. L’onglet Historique affiche les leçons terminées du compte connecté par ordre de fin décroissant, avec des dates localisées et un accès direct à chaque leçon. Aucun nouveau changement de schéma n’est nécessaire. Le premier exercice de FreeCAD est publié en français et en anglais dans la base locale. Sa correction s’effectue côté API et la dernière réponse reste privée à chaque compte. Le typage, le lint ciblé et le test d’intégration passent. Le scénario Playwright a validé la lecture de l’historique, la correction du QCM et la persistance de la dernière réponse après rechargement.
 
+Le lecteur pas à pas présente une étape par écran, puis le QCM avec un retour immédiat et des essais illimités, et enfin l’écran de fin de leçon. Il reprend au repère enregistré. L’API conserve en plus l’étape la plus avancée, ce qui permet à la page complète de cocher les étapes franchies. Les sons restent à étudier.
+
 ## Phase 4
 
 Le registre des projets couvre la liste paginée, la création et la fiche de détail. Les deux rôles peuvent créer et consulter les projets de l’atelier. Les routes exigent une session et la création est soumise au contrôle d’origine existant. L’auteur est dérivé de la session. Le test API ciblé vérifie le partage entre les comptes, l’accès privé et la validation de la saisie.

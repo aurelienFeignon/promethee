@@ -18,6 +18,9 @@ function palette(colors: typeof designTokens.dark | typeof designTokens.light) {
   }
 }
 
+/** Technical labels: local JetBrains Mono, then the system monospace. */
+export const monoFontFamily = `"${designTokens.font.mono} Variable", "${designTokens.font.mono}", ui-monospace, monospace`
+
 export const theme = createTheme({
   cssVariables: { colorSchemeSelector: 'class' },
   colorSchemes: {
@@ -39,7 +42,7 @@ export const theme = createTheme({
     },
     button: { textTransform: 'none', fontWeight: 700 },
     overline: {
-      fontFamily: `"${designTokens.font.mono}", ui-monospace, monospace`,
+      fontFamily: monoFontFamily,
       fontWeight: 600,
       letterSpacing: '0.08em',
     },
