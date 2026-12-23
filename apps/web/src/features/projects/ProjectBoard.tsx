@@ -9,6 +9,9 @@ import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 
+const isConflict = (error: unknown) =>
+  error instanceof ApiError && error.code === 'CONFLICT'
+
 type Assignee = { id: string; displayName: string }
 type Draft = Pick<ProjectTask, 'status' | 'assigneeId' | 'version'>
 
@@ -70,7 +73,7 @@ function TaskCard({
     mutationFn: (value: Draft) => update(task.id, value),
     onSuccess: () => setDraft(null),
     async onError(error) {
-      if (error instanceof ApiError && error.code === 'CONFLICT') {
+      if (isConflict(error)) {
         setDraft(null)
         await onConflict(task.id)
       }
@@ -130,11 +133,7 @@ function TaskCard({
         <QueryState
           loading={false}
           loadingText=""
-          error={
-            saving.error instanceof ApiError && saving.error.code === 'CONFLICT'
-              ? null
-              : saving.error
-          }
+          error={isConflict(saving.error) ? null : saving.error}
           fetching={saving.isPending}
           retry={() => {
             if (saving.variables) saving.mutate(saving.variables)

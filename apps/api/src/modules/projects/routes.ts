@@ -14,11 +14,17 @@ import {
   projectArtifactsSchema,
   maxProjectArtifacts,
 } from '@promethee/contracts'
-import type { Profile } from '@promethee/contracts'
+import type { Profile, RealtimeEvent } from '@promethee/contracts'
 import { requireProfile } from '../auth/require-profile.js'
 import type { ProjectsRepository } from '@promethee/database'
 import { serializeAttachedArtifact } from '../artifacts/serialize.js'
 import type { EventBus } from '../events/bus.js'
+
+type Notice = RealtimeEvent extends infer Event
+  ? Event extends RealtimeEvent
+    ? Omit<Event, 'by'>
+    : never
+  : never
 
 interface Options {
   repository: ProjectsRepository
@@ -53,6 +59,9 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
   const profileOf = requireProfile(app, getProfile)
+  /** Publishes a notice once the write succeeded, signed by the caller. */
+  const notify = (request: FastifyRequest, event: Notice) =>
+    events.publish({ ...event, by: profileOf(request).id } as RealtimeEvent)
 
   app.get(
     '/projects',
@@ -115,11 +124,7 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
     async (request, reply) => {
       const profile = profileOf(request)
       const project = await repository.create(profile.id, request.body)
-      events.publish({
-        type: 'project.created',
-        projectId: project.id,
-        by: profile.id,
-      })
+      notify(request, { type: 'project.created', projectId: project.id })
       reply.header('Location', `/api/v1/projects/${project.id}`)
       return reply.status(201).send(serialize(project))
     },
@@ -180,12 +185,11 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
         return reply.status(400).send({ error: { code: 'INVALID_REQUEST' } })
       }
       const task = await repository.createTask(id, request.body)
-      events.publish({
+      notify(request, {
         type: 'task.changed',
         projectId: id,
         taskId: task.id,
         version: task.version,
-        by: profileOf(request).id,
       })
       return reply.status(201).send(task)
     },
@@ -221,12 +225,11 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
         request.body,
       )
       if (result.task) {
-        events.publish({
+        notify(request, {
           type: 'task.changed',
           projectId: request.params.id,
           taskId: result.task.id,
           version: result.task.version,
-          by: profileOf(request).id,
         })
         return reply.status(200).send(result.task)
       }
@@ -300,10 +303,9 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
         })
       // Attaching an already attached file changes nothing (200).
       if (result.created)
-        events.publish({
+        notify(request, {
           type: 'project.artifacts.changed',
           projectId: request.params.id,
-          by: profile.id,
         })
       return reply
         .status(result.created ? 201 : 200)
@@ -331,11 +333,7 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
       const { count } = await repository.detachArtifact(id, artifactId)
       if (count > 0)
-        events.publish({
-          type: 'project.artifacts.changed',
-          projectId: id,
-          by: profileOf(request).id,
-        })
+        notify(request, { type: 'project.artifacts.changed', projectId: id })
       return reply.status(204).send()
     },
   )
