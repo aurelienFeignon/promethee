@@ -14,7 +14,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../../components/QueryState'
@@ -50,7 +50,7 @@ const diagramSteps: Record<string, number> = {
 export function LessonPlayerPage({ userId }: { userId: string }) {
   const { courseSlug = '', moduleSlug = '', lessonSlug = '' } = useParams()
   const { t } = useTranslation('curriculum')
-  const fromStart = (useLocation().state as PlayerState | null)?.fromStart
+  const fromStart = useFromStart()
   const lessonRef = { userId, courseSlug, moduleSlug, lessonSlug }
   // A language change swaps the text without leaving the current step.
   const lesson = useLessonQuery(lessonRef, { keepPrevious: true })
@@ -77,11 +77,28 @@ export function LessonPlayerPage({ userId }: { userId: string }) {
               : null
           }
           storedStep={bookmark.data.step}
-          fromStart={fromStart === true}
+          fromStart={fromStart}
         />
       )}
     </Box>
   )
+}
+
+/**
+ * Whether the navigation asked to start from the first step. The request is
+ * read once then removed from the history entry, so that reloading or coming
+ * back to the player during a review resumes at the bookmark.
+ */
+function useFromStart() {
+  const { pathname, search, hash, state } = useLocation()
+  const navigate = useNavigate()
+  const asked = (state as PlayerState | null)?.fromStart === true
+  const [fromStart] = useState(asked)
+  useEffect(() => {
+    if (asked)
+      void navigate({ pathname, search, hash }, { replace: true, state: null })
+  }, [asked, navigate, pathname, search, hash])
+  return fromStart
 }
 
 function LessonPlayer({

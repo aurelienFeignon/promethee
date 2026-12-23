@@ -203,6 +203,9 @@ describe('LessonPage', () => {
     expect(
       screen.queryByRole('link', { name: /Continuer la leçon/ }),
     ).toBeNull()
+    expect(
+      screen.queryByRole('link', { name: 'Revoir depuis le début' }),
+    ).toBeNull()
 
     await userEvent.click(review)
     // The bookmark sits on the last step, the review starts at the first.
@@ -221,6 +224,93 @@ describe('LessonPage', () => {
         ).toEqual([{ step: 1 }]),
       { timeout: 2000 },
     )
+  })
+
+  it('resumes a review left midway and offers to start over', async () => {
+    mockApi({
+      ...lessonPageRoutes(),
+      [`GET ${lessonApi}/bookmark`]: { body: { step: 2, furthestStep: 3 } },
+      [`POST ${lessonApi}/bookmark`]: ({ body }) => savedBookmark(body, 3),
+      [`GET ${lessonApi}/completion`]: {
+        body: { completedAt: '2026-12-01T10:00:00.000Z' },
+      },
+    })
+    const routes = (
+      <Routes>
+        <Route
+          path={lessonPattern}
+          element={<LessonPage userId={learner.id} />}
+        />
+        <Route
+          path={`${lessonPattern}/play`}
+          element={<LessonPlayerPage userId={learner.id} />}
+        />
+      </Routes>
+    )
+    await renderWithProviders(routes, { route: lessonApi })
+    const resume = await screen.findByRole('link', {
+      name: 'Continuer la leçon · étape 2 sur 3',
+    })
+    expect(resume.getAttribute('href')).toBe(`${lessonApi}/play`)
+    expect(screen.queryByRole('link', { name: 'Revoir la leçon' })).toBeNull()
+    await userEvent.click(resume)
+    expect(
+      await screen.findByRole('heading', {
+        level: 2,
+        name: 'Tracer le rectangle',
+      }),
+    ).toBeTruthy()
+    cleanup()
+
+    await renderWithProviders(routes, { route: lessonApi })
+    await userEvent.click(
+      await screen.findByRole('link', { name: 'Revoir depuis le début' }),
+    )
+    expect(
+      await screen.findByRole('heading', {
+        level: 2,
+        name: 'Ouvrir Sketcher',
+      }),
+    ).toBeTruthy()
+  })
+
+  it('offers only a review once the bookmark is back at the first step', async () => {
+    mockApi({
+      ...lessonPageRoutes(),
+      [`GET ${lessonApi}/bookmark`]: { body: { step: 1, furthestStep: 3 } },
+      [`GET ${lessonApi}/completion`]: {
+        body: { completedAt: '2026-12-01T10:00:00.000Z' },
+      },
+    })
+    await renderLesson()
+    expect(
+      await screen.findByRole('link', { name: 'Revoir la leçon' }),
+    ).toBeTruthy()
+    expect(
+      screen.queryByRole('link', { name: /Continuer la leçon/ }),
+    ).toBeNull()
+    expect(
+      screen.queryByRole('link', { name: 'Revoir depuis le début' }),
+    ).toBeNull()
+  })
+
+  it('resumes a review left midway in English', async () => {
+    mockApi({
+      ...lessonPageRoutes(),
+      [`GET ${lessonApi}/bookmark`]: { body: { step: 2, furthestStep: 3 } },
+      [`GET ${lessonApi}/completion`]: {
+        body: { completedAt: '2026-12-01T10:00:00.000Z' },
+      },
+    })
+    await renderLesson(lessonApi, 'en')
+    expect(
+      await screen.findByRole('link', {
+        name: 'Continue the lesson · step 2 of 3',
+      }),
+    ).toBeTruthy()
+    expect(
+      screen.getByRole('link', { name: 'Review from the start' }),
+    ).toBeTruthy()
   })
 
   it('reviews a completed lesson in English', async () => {

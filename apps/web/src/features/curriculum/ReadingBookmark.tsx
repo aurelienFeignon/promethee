@@ -1,6 +1,11 @@
 import { useId, useState } from 'react'
 import { Button, Stack, TextField, Typography } from '@mui/material'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type QueryClient,
+} from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
@@ -47,10 +52,40 @@ export function useBookmark(lesson: LessonRef) {
   })
 }
 
+/** Bookmark writes of each lesson, per query client: the tail and last id. */
+const writeQueues = new WeakMap<
+  QueryClient,
+  Map<string, { tail: Promise<unknown>; latest: number }>
+>()
+
 /**
- * Writes the reading bookmark. The answer replaces the cached bookmark once
- * any read still in flight is cancelled, so that an older position cannot
- * overwrite it.
+ * Runs the write after those already queued for the same bookmark. A write
+ * overtaken by a newer one before its turn is dropped and resolves to null.
+ */
+function queueWrite<T>(
+  queryClient: QueryClient,
+  key: string,
+  write: () => Promise<T>,
+) {
+  const queues = writeQueues.get(queryClient) ?? new Map()
+  writeQueues.set(queryClient, queues)
+  const queue = queues.get(key) ?? { tail: Promise.resolve(), latest: 0 }
+  queues.set(key, queue)
+  const id = ++queue.latest
+  const run = queue.tail.then(() => (id === queue.latest ? write() : null))
+  const release = () => {
+    if (id === queue.latest) queues.delete(key)
+  }
+  queue.tail = run.then(release, release)
+  return run
+}
+
+/**
+ * Writes the reading bookmark. Every write of a lesson, from the player or
+ * the lesson page, goes through one queue, so the latest one asked for is
+ * the last applied. Its answer replaces the cached bookmark once any read
+ * still in flight is cancelled, so that an older position cannot overwrite
+ * it.
  */
 export function useSaveBookmark(lesson: LessonRef) {
   const { i18n } = useTranslation()
@@ -61,16 +96,18 @@ export function useSaveBookmark(lesson: LessonRef) {
   const key = bookmarkKey(lesson)
   return useMutation({
     mutationFn: (step: number) =>
-      client.saveBookmark(
-        lesson.courseSlug,
-        lesson.moduleSlug,
-        lesson.lessonSlug,
-        step,
-      ),
-    async onSuccess(data) {
-      await queryClient.cancelQueries({ queryKey: key })
-      queryClient.setQueryData(key, data)
-    },
+      queueWrite(queryClient, JSON.stringify(key), async () => {
+        const data = await client.saveBookmark(
+          lesson.courseSlug,
+          lesson.moduleSlug,
+          lesson.lessonSlug,
+          step,
+        )
+        // Applied before the next write is sent, to keep the answers in order.
+        await queryClient.cancelQueries({ queryKey: key })
+        queryClient.setQueryData(key, data)
+        return data
+      }),
   })
 }
 

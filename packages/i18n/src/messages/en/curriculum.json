@@ -75,6 +75,7 @@
   "playerStart": "Start the lesson",
   "playerResume": "Continue the lesson · step {step, number} of {count, number}",
   "playerReview": "Review the lesson",
+  "playerReviewFromStart": "Review from the start",
   "playerIntro": "One step per screen, at your own pace. Your progress is kept.",
   "playerFullLesson": "View the full lesson",
   "playerProgress": "Step {step, number} of {count, number}",

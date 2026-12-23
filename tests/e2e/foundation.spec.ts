@@ -290,6 +290,28 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('progressbar', { name: 'Étape 1 sur 4' }),
   ).toBeVisible()
+  const reviewSaved = page.waitForResponse(
+    (response) =>
+      response.url().endsWith('/first-sketch/bookmark') &&
+      response.request().method() === 'POST' &&
+      (response.request().postDataJSON() as { step: number }).step === 2,
+  )
+  await page.getByRole('button', { name: 'Continuer' }).click()
+  await expect(stepHeading('Dessiner le rectangle')).toBeFocused()
+  // Reloading during the review resumes at the step reached.
+  await reviewSaved
+  await page.reload()
+  await expect(stepHeading('Dessiner le rectangle')).toBeFocused()
+  await page.getByRole('link', { name: 'Voir la leçon complète' }).click()
+  await expect(page.getByText('Leçon terminée', { exact: true })).toBeVisible()
+  // A review left midway is resumed, or started over.
+  await expect(
+    page.getByRole('link', { name: 'Revoir depuis le début' }),
+  ).toBeVisible()
+  await page
+    .getByRole('link', { name: 'Continuer la leçon · étape 2 sur 4' })
+    .click()
+  await expect(stepHeading('Dessiner le rectangle')).toBeFocused()
   await page.getByRole('link', { name: 'Voir la leçon complète' }).click()
   await expect(page.getByText('Leçon terminée', { exact: true })).toBeVisible()
   await page

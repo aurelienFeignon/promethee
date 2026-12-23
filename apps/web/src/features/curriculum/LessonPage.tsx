@@ -140,7 +140,9 @@ export function LessonPage({ userId }: { userId: string }) {
 
 /**
  * Opens the step-by-step player, at the bookmarked step when there is one.
- * A completed lesson is reviewed from its first step.
+ * A completed lesson is reviewed from its first step, unless a review was
+ * left between the first and the last step: it is resumed, and starting over
+ * becomes the second choice.
  */
 function PlayerEntry({
   to,
@@ -154,27 +156,42 @@ function PlayerEntry({
   completed: boolean
 }) {
   const { t } = useTranslation('curriculum')
+  const resume = step && (!completed || (step > 1 && step < count))
+  const fromStart = { fromStart: true } satisfies PlayerState
   return (
     <Stack
       direction={{ xs: 'column', sm: 'row' }}
       spacing={3}
-      sx={{ alignItems: { sm: 'center' } }}
+      useFlexGap
+      sx={{ alignItems: { sm: 'center' }, flexWrap: 'wrap' }}
     >
       <Button
         component={Link}
         to={to}
-        state={completed ? ({ fromStart: true } satisfies PlayerState) : null}
+        state={completed && !resume ? fromStart : null}
         variant="contained"
         size="large"
         startIcon={<WorkshopIcon icon="play" />}
         sx={{ ...playerButtonSx, px: 6 }}
       >
-        {completed
-          ? t('playerReview')
-          : step
-            ? t('playerResume', { step, count })
+        {resume
+          ? t('playerResume', { step, count })
+          : completed
+            ? t('playerReview')
             : t('playerStart')}
       </Button>
+      {completed && resume && (
+        <Button
+          component={Link}
+          to={to}
+          state={fromStart}
+          variant="outlined"
+          size="large"
+          sx={{ ...playerButtonSx, px: 6 }}
+        >
+          {t('playerReviewFromStart')}
+        </Button>
+      )}
       <Typography variant="body2" color="text.secondary">
         {t('playerIntro')}
       </Typography>

@@ -2,9 +2,10 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { useState } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { LessonPlayerPage } from './LessonPlayerPage'
-import { bookmarkKey, useBookmark } from '../ReadingBookmark'
+import { bookmarkKey, ReadingBookmark, useBookmark } from '../ReadingBookmark'
 import {
   apiError,
   deferred,
@@ -252,6 +253,97 @@ it('keeps the step written on leaving over an older read of the lesson page', as
   read.resolve({ body: { step: null, furthestStep: null } })
   await pause()
   expect(screen.getByText('Repère 2')).toBeTruthy()
+})
+
+it('lets a bookmark set on the lesson page win over a write left by the player', async () => {
+  const first = deferred<ReturnType<typeof savedBookmark>>()
+  let writes = 0
+  const api = playerApi(null, {
+    [`POST ${lessonApi}/bookmark`]: ({ body }: { body: unknown }) =>
+      ++writes === 1 ? first.promise : savedBookmark(body, 3),
+  })
+  const { client } = await renderWithProviders(
+    <Routes>
+      <Route
+        path={`${lessonPattern}/play`}
+        element={<LessonPlayerPage userId={learner.id} />}
+      />
+      <Route
+        path={lessonPattern}
+        element={
+          <ReadingBookmark
+            {...lessonRef}
+            stepTitles={['Ouvrir Sketcher', 'Tracer le rectangle', 'Coter']}
+            contentLanguage="fr"
+          />
+        }
+      />
+    </Routes>,
+    { route: `${lessonApi}/play` },
+  )
+  await expectFocusOn('Ouvrir Sketcher')
+  await userEvent.click(continueButton())
+  await vi.waitFor(() => expect(bookmarkWrites(api)).toEqual([{ step: 2 }]), {
+    timeout: 2000,
+  })
+  // Step 3 waits behind the slow write when the player closes.
+  await userEvent.click(continueButton())
+  await expectFocusOn('Coter')
+  await userEvent.click(
+    screen.getByRole('link', { name: 'Voir la leçon complète' }),
+  )
+  const select = await screen.findByRole<HTMLSelectElement>('combobox', {
+    name: 'Étape',
+  })
+  await userEvent.selectOptions(select, '1')
+  await userEvent.click(
+    screen.getByRole('button', { name: 'Enregistrer le repère' }),
+  )
+
+  first.resolve(savedBookmark({ step: 2 }))
+  await vi.waitFor(() =>
+    expect(bookmarkWrites(api)).toEqual([{ step: 2 }, { step: 1 }]),
+  )
+  await vi.waitFor(() =>
+    expect(client.getQueryData(bookmarkKey(lessonRef))).toEqual({
+      step: 1,
+      furthestStep: 3,
+    }),
+  )
+  await pause()
+  expect(bookmarkWrites(api)).toEqual([{ step: 2 }, { step: 1 }])
+})
+
+it('resumes at the bookmark when a review from the start is opened again', async () => {
+  const api = playerApi(2)
+  // Opens the same history entry again, as a reload does.
+  function Reopened() {
+    const [opening, setOpening] = useState(0)
+    return (
+      <>
+        <button type="button" onClick={() => setOpening(opening + 1)}>
+          Rouvrir
+        </button>
+        <LessonPlayerPage key={opening} userId={learner.id} />
+      </>
+    )
+  }
+  await renderWithProviders(<Reopened />, {
+    route: { pathname: `${lessonApi}/play`, state: { fromStart: true } },
+    path: `${lessonPattern}/play`,
+  })
+  await expectFocusOn('Ouvrir Sketcher')
+  await userEvent.click(continueButton())
+  await userEvent.click(continueButton())
+  await expectFocusOn('Coter')
+  await vi.waitFor(() => expect(bookmarkWrites(api)).toEqual([{ step: 3 }]), {
+    timeout: 2000,
+  })
+
+  await userEvent.click(screen.getByRole('button', { name: 'Rouvrir' }))
+  await expectFocusOn('Coter')
+  await pause()
+  expect(bookmarkWrites(api)).toEqual([{ step: 3 }])
 })
 
 it('shows the dimensioned drawing on the step that sets the dimensions', async () => {

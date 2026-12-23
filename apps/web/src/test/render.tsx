@@ -3,7 +3,12 @@ import { render } from '@testing-library/react'
 import { ThemeProvider } from '@mui/material/styles'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { I18nextProvider } from 'react-i18next'
-import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import {
+  MemoryRouter,
+  Route,
+  Routes,
+  type InitialEntry,
+} from 'react-router-dom'
 import { vi } from 'vitest'
 import { createI18n } from '@promethee/i18n'
 import type { Locale } from '@promethee/i18n'
@@ -118,7 +123,7 @@ export async function renderWithProviders(
     route = '/',
     path = '*',
     language = 'fr',
-  }: { route?: string; path?: string; language?: Locale } = {},
+  }: { route?: InitialEntry; path?: string; language?: Locale } = {},
 ) {
   const i18n = await createI18n(language)
   const client = new QueryClient({

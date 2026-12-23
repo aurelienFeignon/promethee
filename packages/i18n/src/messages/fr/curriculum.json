@@ -75,6 +75,7 @@
   "playerStart": "Commencer la leçon",
   "playerResume": "Continuer la leçon · étape {step, number} sur {count, number}",
   "playerReview": "Revoir la leçon",
+  "playerReviewFromStart": "Revoir depuis le début",
   "playerIntro": "Une étape par écran, à ton rythme. Ta progression est gardée.",
   "playerFullLesson": "Voir la leçon complète",
   "playerProgress": "Étape {step, number} sur {count, number}",
