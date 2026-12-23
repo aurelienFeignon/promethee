@@ -329,6 +329,68 @@ it('warns about a conflicting edit and reloads the latest task', async () => {
   expect(api.calls.filter(({ method }) => method === 'GET')).toHaveLength(2)
 })
 
+it('keeps the conflict warning when the other edit moved the task', async () => {
+  let version = 1
+  const conflictText =
+    'Cette tâche a changé. Vérifie son état avant de réessayer.'
+  const api = mockApi({
+    [`GET ${tasksPath}`]: () => ({
+      body: {
+        tasks: [
+          task(9, {
+            title: 'Poncer',
+            status: version === 1 ? 'TODO' : 'IN_PROGRESS',
+            version,
+          }),
+        ],
+        assignees,
+      },
+    }),
+    [`PATCH ${tasksPath}/${uuid(9)}`]: ({ body }) => {
+      if (version === 1) {
+        // Someone else started the task meanwhile.
+        version = 2
+        return apiError('CONFLICT', 409)
+      }
+      return { body: task(9, { ...(body as object), version: 3 }) }
+    },
+  })
+  await renderBoard()
+  await screen.findByRole('heading', { name: 'Poncer' })
+
+  await userEvent.selectOptions(
+    card('Poncer').getByRole('combobox', { name: 'Attribuée à' }),
+    learner.id,
+  )
+  await userEvent.click(
+    card('Poncer').getByRole('button', { name: 'Enregistrer' }),
+  )
+
+  const doing = within(screen.getByRole('region', { name: 'En cours' }))
+  await doing.findByRole('heading', { name: 'Poncer' })
+  expect(card('Poncer').getByText(conflictText)).toBeTruthy()
+  expect(document.activeElement).toBe(
+    screen.getByRole('heading', { name: 'Tâches' }),
+  )
+
+  // Saving again against the latest version clears the warning.
+  await userEvent.selectOptions(
+    card('Poncer').getByRole('combobox', { name: 'Attribuée à' }),
+    learner.id,
+  )
+  await userEvent.click(
+    card('Poncer').getByRole('button', { name: 'Enregistrer' }),
+  )
+  expect((await screen.findByRole('status')).textContent).toBe(
+    'Tâche enregistrée.',
+  )
+  expect(screen.queryByText(conflictText)).toBeNull()
+  expect(patches(api.calls).map(({ body }) => body)).toEqual([
+    { status: 'TODO', assigneeId: learner.id, version: 1 },
+    { status: 'IN_PROGRESS', assigneeId: learner.id, version: 2 },
+  ])
+})
+
 it('keeps the draft after a server error and retries the same update', async () => {
   let attempt = 0
   const api = mockApi({

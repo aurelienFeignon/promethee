@@ -49,12 +49,14 @@ function TaskCard({
   task,
   assignees,
   update,
+  conflict,
   onConflict,
 }: {
   task: ProjectTask
   assignees: Assignee[]
   update: (id: string, changes: Draft) => Promise<ProjectTask>
-  onConflict: () => Promise<void>
+  conflict: boolean
+  onConflict: (id: string) => Promise<void>
 }) {
   const { t } = useTranslation(['projects', 'errors'])
   const id = useId()
@@ -70,12 +72,10 @@ function TaskCard({
     async onError(error) {
       if (error instanceof ApiError && error.code === 'CONFLICT') {
         setDraft(null)
-        await onConflict()
+        await onConflict(task.id)
       }
     },
   })
-  const conflict =
-    saving.error instanceof ApiError && saving.error.code === 'CONFLICT'
   const modified =
     current.status !== task.status || current.assigneeId !== task.assigneeId
   return (
@@ -126,7 +126,11 @@ function TaskCard({
         <QueryState
           loading={false}
           loadingText=""
-          error={conflict ? null : saving.error}
+          error={
+            saving.error instanceof ApiError && saving.error.code === 'CONFLICT'
+              ? null
+              : saving.error
+          }
           fetching={saving.isPending}
           retry={() => {
             if (saving.variables) saving.mutate(saving.variables)
@@ -156,6 +160,9 @@ export function ProjectBoard({
   const formTitleId = useId()
   const heading = useRef<HTMLHeadingElement>(null)
   const [notice, setNotice] = useState(false)
+  // The board keeps the conflict: a refresh may move the card to another
+  // column, which remounts it and drops its own mutation state.
+  const [conflictId, setConflictId] = useState<string | null>(null)
   const [title, setTitle] = useState('')
   const [assigneeId, setAssigneeId] = useState<string | null>(null)
   const client = createApiClient({
@@ -178,10 +185,19 @@ export function ProjectBoard({
       await refresh()
     },
   })
+  const statusOf = (id: string) =>
+    queryClient
+      .getQueryData<typeof board.data>(key)
+      ?.tasks.find((task) => task.id === id)?.status
+  async function onConflict(id: string) {
+    setConflictId(id)
+    const before = statusOf(id)
+    await refresh()
+    if (statusOf(id) !== before) heading.current?.focus()
+  }
   async function update(id: string, changes: Draft) {
-    const moved =
-      board.data?.tasks.find((task) => task.id === id)?.status !==
-      changes.status
+    setConflictId((current) => (current === id ? null : current))
+    const moved = statusOf(id) !== changes.status
     const result = await client.updateProjectTask(projectId, id, changes)
     setNotice(true)
     if (moved) heading.current?.focus()
@@ -247,7 +263,8 @@ export function ProjectBoard({
                       task={task}
                       assignees={board.data.assignees}
                       update={update}
-                      onConflict={refresh}
+                      conflict={conflictId === task.id}
+                      onConflict={onConflict}
                     />
                   ))}
                 </Stack>
