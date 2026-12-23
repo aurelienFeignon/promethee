@@ -109,3 +109,7 @@ Chaque fichier propose un bouton d’aperçu en contour à côté du télécharg
 ## Fichiers d’un projet
 
 La fiche de projet présente un `SurfacePanel` « Fichiers du projet » sous le tableau Kanban. Chaque fichier rattaché forme un élément de liste sur fond `action.hover`, avec son nom, ses métadonnées, l’auteur du rattachement et trois actions : aperçu 3D en contour, téléchargement, puis retrait en texte rouge. Le formulaire de rattachement utilise un sélecteur natif des cent derniers dépôts, sans les fichiers déjà rattachés. Une aide indique cette fenêtre et la limite de cinquante fichiers par projet. Une bibliothèque vide affiche un lien vers la Bibliothèque. Les succès sont annoncés par une alerte de statut. Après un retrait, le focus revient au titre du panneau. L’aperçu réutilise le dialogue de la bibliothèque et rend le focus au bouton qui l’a ouvert.
+
+## Réalisation d’une leçon
+
+La colonne d’actions du lecteur de leçon se termine par un `SurfacePanel` « Ma réalisation ». Une phrase rappelle que le lien est propre au compte et que le fichier reste dans la bibliothèque. La réalisation reprend l’élément de fichier des projets : nom, métadonnées, aperçu 3D en contour, téléchargement et retrait en texte rouge. Un sélecteur natif limité aux dépôts du compte permet de rattacher ou de remplacer le fichier. Sans dépôt personnel, un lien mène à la Bibliothèque. Les succès sont annoncés par une alerte de statut et le focus revient au titre après un retrait. L’historique ajoute « Réalisation : nom du fichier » après la date de fin.

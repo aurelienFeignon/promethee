@@ -37,5 +37,21 @@
   "beginnerRedundant": "FreeCAD signale une contrainte redondante ? Annule la nouvelle cote et double-clique sur la valeur déjà affichée. Si le rectangle a disparu hors de la vue, utilise Affichage → Vues standard → Tout afficher ou le bouton Ajuster à la vue.",
   "practicePlate": "Plaque d’exercice",
   "practicePlateHelp": "Tu peux utiliser cette plaque de 40 × 25 × 5 mm pour ouvrir directement un modèle dans OrcaSlicer.",
-  "downloadPlate": "Télécharger la plaque STL"
+  "downloadPlate": "Télécharger la plaque STL",
+  "realizationTitle": "Ma réalisation",
+  "realizationHelp": "Rattache à cette leçon un fichier STL que tu as déposé, pour garder une trace de ce que tu as conçu. Le lien n’apparaît que sur ton compte et le fichier reste dans la bibliothèque de l’atelier.",
+  "realizationLoading": "Chargement de ta réalisation…",
+  "realizationEmpty": "Aucune réalisation rattachée à cette leçon.",
+  "realizationSaved": "Réalisation enregistrée.",
+  "realizationRemoved": "Réalisation retirée. Le fichier reste dans la bibliothèque.",
+  "removeRealization": "Retirer {name} de la leçon",
+  "realizationFile": "Mon fichier STL",
+  "realizationFileHelp": "La liste propose tes {count, number} derniers dépôts.",
+  "realizationChoose": "Choisir un fichier",
+  "realizationNoFiles": "Tu n’as encore déposé aucun fichier STL.",
+  "realizationOpenLibrary": "Déposer un fichier dans la bibliothèque",
+  "saveRealization": "Rattacher ma réalisation",
+  "replaceRealization": "Remplacer ma réalisation",
+  "savingRealization": "Enregistrement…",
+  "historyRealization": "Réalisation : {name}"
 }

@@ -22,6 +22,7 @@ import { SketchDiagram } from './SketchDiagram'
 import { LessonExercise } from './LessonExercise'
 import { ReadingBookmark } from './ReadingBookmark'
 import { LessonCompletion } from './LessonCompletion'
+import { LessonRealization } from './LessonRealization'
 import { lessonPath } from './lessonPath'
 import { CourseCard } from './CourseCard'
 import { PageHeading } from '../../components/PageHeading'
@@ -364,6 +365,13 @@ export function LessonPage({ userId }: { userId: string }) {
               />
               <LessonCompletion
                 key={`completion/${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
+                userId={userId}
+                courseSlug={courseSlug}
+                moduleSlug={moduleSlug}
+                lessonSlug={lessonSlug}
+              />
+              <LessonRealization
+                key={`realization/${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`}
                 userId={userId}
                 courseSlug={courseSlug}
                 moduleSlug={moduleSlug}

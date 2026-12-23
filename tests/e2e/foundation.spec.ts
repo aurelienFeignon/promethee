@@ -398,4 +398,51 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     projectFiles.getByText('Aucun fichier rattaché à ce projet.'),
   ).toBeVisible()
+  await page.getByRole('link', { name: 'Historique' }).click()
+  await page.getByRole('link', { name: /Créer sa première esquisse/ }).click()
+  const realization = page.getByRole('region', { name: 'Ma réalisation' })
+  await expect(
+    realization.getByText('Aucune réalisation rattachée à cette leçon.'),
+  ).toBeVisible()
+  await realization.getByLabel('Mon fichier STL').selectOption({
+    label: 'test.stl',
+  })
+  await realization
+    .getByRole('button', { name: 'Rattacher ma réalisation' })
+    .click()
+  await expect(realization.getByText('Réalisation enregistrée.')).toBeVisible()
+  await expect(
+    realization.getByRole('heading', { name: 'test.stl' }),
+  ).toBeVisible()
+  await page.reload()
+  await realization
+    .getByRole('button', { name: 'Aperçu 3D de test.stl' })
+    .click()
+  await expect(
+    page
+      .getByRole('dialog', { name: 'Aperçu 3D · test.stl' })
+      .getByText('Dimensions : 40 × 25 × 5 mm · 1 triangle'),
+  ).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.getByRole('link', { name: 'Historique' }).click()
+  await expect(page.getByText('Réalisation : test.stl')).toBeVisible()
+  await page.getByRole('link', { name: /Créer sa première esquisse/ }).click()
+  await realization
+    .getByRole('button', { name: 'Retirer test.stl de la leçon' })
+    .click()
+  await expect(realization.getByText(/Réalisation retirée/)).toBeVisible()
+  await expect(
+    realization.getByRole('heading', { name: 'Ma réalisation' }),
+  ).toBeFocused()
+  await signOut()
+  await page.getByLabel('Adresse e-mail').fill('reviewer@example.com')
+  await page.getByLabel('Mot de passe').fill('admin-test-password')
+  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()
+  await page.goto('/paths/freecad/modules/discovery/lessons/first-sketch')
+  await expect(
+    page
+      .getByRole('region', { name: 'Ma réalisation' })
+      .getByText('Tu n’as encore déposé aucun fichier STL.'),
+  ).toBeVisible()
 })

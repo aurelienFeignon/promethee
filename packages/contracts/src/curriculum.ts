@@ -121,6 +121,7 @@ export const historySchema = z.object({
       moduleSlug: slugSchema,
       lessonSlug: slugSchema,
       completedAt: z.iso.datetime(),
+      realization: z.string().min(1).nullable(),
     }),
   ),
   hasMore: z.boolean(),

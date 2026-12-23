@@ -229,6 +229,7 @@ it('publishes immutable bilingual content and requires a session to read it', as
             moduleSlug: 'discovery',
             lessonSlug: 'first-sketch',
             completedAt: saved.json().completedAt,
+            realization: null,
           },
         ],
         hasMore: false,

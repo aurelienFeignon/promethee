@@ -35,6 +35,7 @@ model User {
   authoredMasteryReviews   PracticalReview[]  @relation("MasteryAuthor")
   artifacts                Artifact[]
   attachedArtifacts        ProjectArtifact[]
+  realizations             LessonRealization[]
   profilePhoto             ProfilePhoto?
 }
 
@@ -107,6 +108,7 @@ model Lesson {
   bookmarks        LessonBookmark[]
   exercise         LessonExercise?
   practicalReviews PracticalReview[]
+  realizations     LessonRealization[]
 
   @@unique([moduleId, slug])
   @@unique([moduleId, position])
@@ -227,6 +229,7 @@ model Artifact {
   uploadedById String
   uploadedBy   User     @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
   projects     ProjectArtifact[]
+  realizations LessonRealization[]
 
   @@index([createdAt, id])
   @@index([uploadedById])
@@ -244,4 +247,18 @@ model ProjectArtifact {
   @@id([projectId, artifactId])
   @@index([artifactId])
   @@index([attachedById])
+}
+
+model LessonRealization {
+  userId     String
+  lessonId   String
+  artifactId String
+  attachedAt DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson     Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  artifact   Artifact @relation(fields: [artifactId], references: [id], onDelete: Cascade)
+
+  @@id([userId, lessonId])
+  @@index([lessonId])
+  @@index([artifactId])
 }

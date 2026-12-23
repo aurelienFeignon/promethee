@@ -71,9 +71,19 @@ export function HistoryPage({ userId }: { userId: string }) {
                       <ListItemText
                         primary={<span lang={item.locale}>{item.title}</span>}
                         secondary={
-                          <time dateTime={item.completedAt}>
-                            {dates.format(new Date(item.completedAt))}
-                          </time>
+                          <>
+                            <time dateTime={item.completedAt}>
+                              {dates.format(new Date(item.completedAt))}
+                            </time>
+                            {item.realization && (
+                              <>
+                                {' · '}
+                                {t('historyRealization', {
+                                  name: item.realization,
+                                })}
+                              </>
+                            )}
+                          </>
                         }
                       />
                     </ListItemButton>

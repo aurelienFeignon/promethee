@@ -89,13 +89,21 @@ export const artifactsRoutes: FastifyPluginAsync<Options> = async (
             .min(1)
             .max(maxArtifactPageSize)
             .default(20),
+          mine: z.enum(['true', 'false']).default('false'),
         }),
         response: { 200: artifactsSchema, 400: errorSchema, 401: errorSchema },
       },
     },
     async (request, reply) => {
-      const { page, size } = request.query
-      const files = await repository.list((page - 1) * size, size + 1)
+      const profile = profiles.get(request)
+      if (!profile)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const { page, size, mine } = request.query
+      const files = await repository.list(
+        (page - 1) * size,
+        size + 1,
+        mine === 'true' ? profile.id : undefined,
+      )
       return reply.status(200).send({
         entries: files.slice(0, size).map(serialize),
         hasMore: files.length > size,

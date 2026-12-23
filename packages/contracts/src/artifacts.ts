@@ -41,3 +41,13 @@ export const projectArtifactsSchema = z.object({
   entries: z.array(projectArtifactSchema).max(maxProjectArtifacts),
 })
 export type ProjectArtifact = z.infer<typeof projectArtifactSchema>
+
+export const realizationInputSchema = z
+  .object({ artifactId: z.uuid() })
+  .strict()
+export const realizationSchema = z.object({
+  realization: artifactSchema
+    .extend({ attachedAt: z.iso.datetime() })
+    .nullable(),
+})
+export type RealizationInput = z.input<typeof realizationInputSchema>

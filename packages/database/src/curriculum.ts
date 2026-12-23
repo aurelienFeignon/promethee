@@ -7,6 +7,12 @@ import type {
   PracticalStage,
 } from '@promethee/contracts'
 import type { PrismaClient } from '../generated/prisma/client.js'
+import { artifactMetadata } from './artifacts.js'
+
+const realizationFields = {
+  attachedAt: true,
+  artifact: { select: artifactMetadata },
+} as const
 
 function translations<T extends object>({ fr, en }: { fr: T; en?: T }) {
   return [{ locale: 'fr', ...fr }, ...(en ? [{ locale: 'en', ...en }] : [])]
@@ -107,8 +113,13 @@ export function createCurriculumRepository(client: PrismaClient) {
         },
         include: { translations: true },
       }),
-    listCompletions: (userId: string, now: Date, skip: number, take: number) =>
-      client.lessonCompletion.findMany({
+    async listCompletions(
+      userId: string,
+      now: Date,
+      skip: number,
+      take: number,
+    ) {
+      const completions = await client.lessonCompletion.findMany({
         where: {
           userId,
           lesson: { module: { course: { publishedAt: { lte: now } } } },
@@ -118,6 +129,7 @@ export function createCurriculumRepository(client: PrismaClient) {
         take,
         select: {
           completedAt: true,
+          lessonId: true,
           lesson: {
             select: {
               slug: true,
@@ -128,7 +140,54 @@ export function createCurriculumRepository(client: PrismaClient) {
             },
           },
         },
+      })
+      const realizations = await client.lessonRealization.findMany({
+        where: {
+          userId,
+          lessonId: { in: completions.map(({ lessonId }) => lessonId) },
+        },
+        select: { lessonId: true, artifact: { select: { filename: true } } },
+      })
+      const filenames = new Map(
+        realizations.map(({ lessonId, artifact }) => [
+          lessonId,
+          artifact.filename,
+        ]),
+      )
+      return completions.map((completion) => ({
+        ...completion,
+        realization: filenames.get(completion.lessonId) ?? null,
+      }))
+    },
+    getRealization: (userId: string, lessonId: string) =>
+      client.lessonRealization.findUnique({
+        where: { userId_lessonId: { userId, lessonId } },
+        select: realizationFields,
       }),
+    /** Only the uploader can present a file as their realization. */
+    async saveRealization(
+      userId: string,
+      lessonId: string,
+      artifactId: string,
+    ) {
+      const artifact = await client.artifact.findUnique({
+        where: { id: artifactId },
+        select: { uploadedById: true },
+      })
+      if (!artifact) return { reason: 'NOT_FOUND' } as const
+      if (artifact.uploadedById !== userId)
+        return { reason: 'FORBIDDEN' } as const
+      const key = { userId_lessonId: { userId, lessonId } }
+      const realization = await client.lessonRealization.upsert({
+        where: key,
+        create: { userId, lessonId, artifactId },
+        update: { artifactId, attachedAt: new Date() },
+        select: realizationFields,
+      })
+      return { realization } as const
+    },
+    removeRealization: (userId: string, lessonId: string) =>
+      client.lessonRealization.deleteMany({ where: { userId, lessonId } }),
     listRewardCompletions: (userId: string, now: Date) =>
       client.lessonCompletion.findMany({
         where: {

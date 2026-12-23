@@ -5,6 +5,7 @@ import {
   artifactsSchema,
   projectArtifactSchema,
   projectArtifactsSchema,
+  realizationSchema,
   maxArtifactBytes,
   skillsSchema,
   practicalReviewSchema,
@@ -188,9 +189,16 @@ export function createApiClient(options: ClientOptions) {
         ),
         practicalReviewSchema,
       ),
-    listArtifacts: (page: number, signal?: AbortSignal, size = 20) =>
+    listArtifacts: (
+      page: number,
+      signal?: AbortSignal,
+      size = 20,
+      mine = false,
+    ) =>
       parse(
-        request(`/artifacts?page=${page}&size=${size}`, { signal }),
+        request(`/artifacts?page=${page}&size=${size}&mine=${mine}`, {
+          signal,
+        }),
         artifactsSchema,
       ),
     listProjectArtifacts: (project: string, signal?: AbortSignal) =>
@@ -304,6 +312,38 @@ export function createApiClient(options: ClientOptions) {
         }),
         bookmarkSchema,
       ),
+    getRealization: (
+      course: string,
+      module: string,
+      lesson: string,
+      signal?: AbortSignal,
+    ) =>
+      parse(
+        request(lessonPath(course, module, lesson) + '/realization', {
+          signal,
+        }),
+        realizationSchema,
+      ),
+    saveRealization: (
+      course: string,
+      module: string,
+      lesson: string,
+      artifactId: string,
+    ) =>
+      parse(
+        request(lessonPath(course, module, lesson) + '/realization', {
+          method: 'PUT',
+          payload: { artifactId },
+        }),
+        realizationSchema,
+      ),
+    async removeRealization(course: string, module: string, lesson: string) {
+      const { status } = await request(
+        lessonPath(course, module, lesson) + '/realization',
+        { method: 'DELETE' },
+      )
+      if (status !== 204) throw new ApiError('INVALID_RESPONSE', status)
+    },
     getExercise: (
       course: string,
       module: string,

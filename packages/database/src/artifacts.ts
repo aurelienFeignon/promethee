@@ -11,8 +11,9 @@ export const artifactMetadata = {
 
 export function createArtifactsRepository(client: PrismaClient) {
   return {
-    list: (skip: number, take: number) =>
+    list: (skip: number, take: number, uploadedById?: string) =>
       client.artifact.findMany({
+        where: uploadedById ? { uploadedById } : {},
         skip,
         take,
         orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],

@@ -23,6 +23,8 @@ import {
   slugSchema,
   stepsSchema,
   errorSchema,
+  realizationInputSchema,
+  realizationSchema,
 } from '@promethee/contracts'
 import type {
   ContentLocale,
@@ -33,6 +35,21 @@ import type {
 import type { CurriculumRepository } from '@promethee/database'
 import { resolveLocale } from '@promethee/i18n/locales'
 import { learningRewards } from './rewards.js'
+import { serializeArtifact } from '../artifacts/serialize.js'
+import type { ArtifactMetadata } from '../artifacts/serialize.js'
+
+function serializeRealization(
+  realization: { attachedAt: Date; artifact: ArtifactMetadata } | null,
+) {
+  return {
+    realization: realization
+      ? {
+          ...serializeArtifact(realization.artifact),
+          attachedAt: realization.attachedAt.toISOString(),
+        }
+      : null,
+  }
+}
 
 interface Options {
   repository: CurriculumRepository
@@ -258,7 +275,7 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       )
       const entries = completions
         .slice(0, pageSize)
-        .map(({ completedAt, lesson }) => {
+        .map(({ completedAt, lesson, realization }) => {
           const { title, locale } = selectText(lesson.translations, language)
           return {
             title,
@@ -267,6 +284,7 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
             moduleSlug: lesson.module.slug,
             courseSlug: lesson.module.course.slug,
             completedAt: completedAt.toISOString(),
+            realization,
           }
         })
       setContentLanguage(
@@ -409,6 +427,107 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
         .send({ completedAt: completion?.completedAt.toISOString() ?? null })
     },
   })
+  const realizationRoute = lessonRoute + '/realization'
+  async function publishedLessonId(params: z.infer<typeof lessonParams>) {
+    const lesson = await repository.getPublishedLesson(
+      params.courseSlug,
+      params.moduleSlug,
+      params.lessonSlug,
+      new Date(),
+    )
+    return lesson?.id ?? null
+  }
+
+  app.get(
+    realizationRoute,
+    {
+      schema: {
+        params: lessonParams,
+        response: {
+          200: realizationSchema,
+          401: errorSchema,
+          404: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const profile = profiles.get(request)
+      if (!profile)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const lessonId = await publishedLessonId(request.params)
+      if (!lessonId)
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      return reply
+        .status(200)
+        .send(
+          serializeRealization(
+            await repository.getRealization(profile.id, lessonId),
+          ),
+        )
+    },
+  )
+
+  app.put(
+    realizationRoute,
+    {
+      bodyLimit: 1024,
+      schema: {
+        params: lessonParams,
+        body: realizationInputSchema,
+        response: {
+          200: realizationSchema,
+          400: errorSchema,
+          401: errorSchema,
+          403: errorSchema,
+          404: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const profile = profiles.get(request)
+      if (!profile)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const lessonId = await publishedLessonId(request.params)
+      if (!lessonId)
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      const result = await repository.saveRealization(
+        profile.id,
+        lessonId,
+        request.body.artifactId,
+      )
+      if (result.reason)
+        return reply
+          .status(result.reason === 'NOT_FOUND' ? 404 : 403)
+          .send({ error: { code: result.reason } })
+      return reply.status(200).send(serializeRealization(result.realization))
+    },
+  )
+
+  app.delete(
+    realizationRoute,
+    {
+      schema: {
+        params: lessonParams,
+        response: {
+          204: z.undefined(),
+          401: errorSchema,
+          403: errorSchema,
+          404: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const profile = profiles.get(request)
+      if (!profile)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const lessonId = await publishedLessonId(request.params)
+      if (!lessonId)
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      await repository.removeRealization(profile.id, lessonId)
+      return reply.status(204).send()
+    },
+  )
+
   const bookmarkRoute = lessonRoute + '/bookmark'
   const bookmarkResponses = {
     200: bookmarkSchema,
