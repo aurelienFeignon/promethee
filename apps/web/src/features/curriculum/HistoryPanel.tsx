@@ -14,12 +14,11 @@ import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
 import { PageControls } from '../../components/PageControls'
-import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { lessonPath } from './lessonPath'
 
-export function HistoryPage({ userId }: { userId: string }) {
+export function HistoryPanel({ userId }: { userId: string }) {
   const { t, i18n } = useTranslation('curriculum')
   const [page, setPage] = useState(1)
   const language = resolveLocale(i18n.resolvedLanguage)
@@ -38,8 +37,7 @@ export function HistoryPage({ userId }: { userId: string }) {
   })
 
   return (
-    <Stack component="main" spacing={4} sx={{ py: 2 }}>
-      <PageHeading title={t('history')} />
+    <Stack spacing={4}>
       <QueryState
         loading={history.isPending}
         loadingText={t('loadingCompletion')}

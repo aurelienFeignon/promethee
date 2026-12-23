@@ -2,7 +2,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { HistoryPage } from './HistoryPage'
+import { HistoryPanel } from './HistoryPanel'
 import {
   apiError,
   learner,
@@ -42,10 +42,7 @@ it('lists completed lessons with their date and realization, page by page', asyn
             },
           },
   })
-  await renderWithProviders(<HistoryPage userId={learner.id} />)
-  expect(
-    screen.getByRole('heading', { level: 1, name: 'Historique' }),
-  ).toBeTruthy()
+  await renderWithProviders(<HistoryPanel userId={learner.id} />)
   expect(screen.getByRole('status').textContent).toBe(
     'Chargement de ta progression…',
   )
@@ -81,7 +78,7 @@ it('explains that completed lessons will appear here', async () => {
   mockApi({
     'GET /me/learning-history': { body: { entries: [], hasMore: false } },
   })
-  await renderWithProviders(<HistoryPage userId={learner.id} />)
+  await renderWithProviders(<HistoryPanel userId={learner.id} />)
   expect(
     await screen.findByText('Les leçons que tu termines apparaîtront ici.'),
   ).toBeTruthy()
@@ -96,7 +93,7 @@ it('reloads the history after a failure', async () => {
         ? apiError('DATABASE_UNAVAILABLE', 503)
         : { body: { entries: [historyEntry()], hasMore: false } },
   })
-  await renderWithProviders(<HistoryPage userId={learner.id} />)
+  await renderWithProviders(<HistoryPanel userId={learner.id} />)
   expect(await screen.findByText('La base est indisponible.')).toBeTruthy()
   await userEvent.click(screen.getByRole('button', { name: 'Réessayer' }))
   expect(

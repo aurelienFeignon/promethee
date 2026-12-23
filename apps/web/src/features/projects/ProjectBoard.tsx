@@ -8,6 +8,7 @@ import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
+import { NativeSelectField } from '../../components/NativeSelectField'
 
 const isConflict = (error: unknown) =>
   error instanceof ApiError && error.code === 'CONFLICT'
@@ -29,14 +30,12 @@ function AssigneeField({
   const { t } = useTranslation('projects')
   const id = useId()
   return (
-    <TextField
+    <NativeSelectField
       id={id}
-      select
       label={t('assignee')}
       value={value ?? ''}
       disabled={disabled}
       onChange={(event) => onChange(event.target.value || null)}
-      slotProps={{ select: { native: true } }}
     >
       <option value="">{t('unassigned')}</option>
       {assignees.map((person) => (
@@ -44,7 +43,7 @@ function AssigneeField({
           {person.displayName}
         </option>
       ))}
-    </TextField>
+    </NativeSelectField>
   )
 }
 
@@ -105,13 +104,11 @@ function TaskCard({
         >
           {task.title}
         </Typography>
-        <TextField
+        <NativeSelectField
           id={`${id}-status`}
-          select
           label={t('taskStatus')}
           value={current.status}
           disabled={busy}
-          slotProps={{ select: { native: true } }}
           onChange={(event) => {
             const status = taskStatuses.find(
               (value) => value === event.target.value,
@@ -124,7 +121,7 @@ function TaskCard({
               {t(status)}
             </option>
           ))}
-        </TextField>
+        </NativeSelectField>
         <AssigneeField
           value={current.assigneeId}
           assignees={assignees}

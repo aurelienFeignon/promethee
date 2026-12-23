@@ -6,5 +6,11 @@
   "light": "Light",
   "dark": "Dark",
   "system": "System",
-  "account": "My account"
+  "account": "My account",
+  "home": "Home",
+  "paths": "Paths",
+  "projects": "Projects",
+  "library": "Library",
+  "progress": "Progress",
+  "progressViews": "Views of my progress"
 }

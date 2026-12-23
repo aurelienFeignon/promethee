@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { Button, Stack, TextField, Typography } from '@mui/material'
+import { Button, Stack, Typography } from '@mui/material'
 import {
   useMutation,
   useQuery,
@@ -13,6 +13,7 @@ import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { LessonSectionTitle } from './LessonSectionTitle'
+import { NativeSelectField } from '../../components/NativeSelectField'
 
 export interface LessonRef {
   userId: string
@@ -161,13 +162,11 @@ export function ReadingBookmark({
                 submit(step)
               }}
             >
-              <TextField
+              <NativeSelectField
                 id={`${id}-step`}
-                select
                 label={t('bookmarkStep')}
                 value={step}
                 disabled={save.isPending}
-                slotProps={{ select: { native: true } }}
                 onChange={(event) => setEditedStep(Number(event.target.value))}
               >
                 {stepTitles.map((title, index) => (
@@ -175,7 +174,7 @@ export function ReadingBookmark({
                     {title}
                   </option>
                 ))}
-              </TextField>
+              </NativeSelectField>
               <Button
                 type="submit"
                 variant="outlined"

@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { Button, Stack, TextField, Typography } from '@mui/material'
+import { Button, Stack, Typography } from '@mui/material'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
+import { NativeSelectField } from '../../components/NativeSelectField'
 
 interface PickableFiles {
   isPending: boolean
@@ -87,9 +88,8 @@ export function ArtifactPicker({
       )}
       {options.length > 0 && (
         <>
-          <TextField
+          <NativeSelectField
             id={id}
-            select
             label={label}
             value={selected}
             required
@@ -99,7 +99,6 @@ export function ArtifactPicker({
               onChange()
               setSelected(event.target.value)
             }}
-            slotProps={{ select: { native: true } }}
           >
             <option value="">{placeholder}</option>
             {options.map((option) => (
@@ -107,7 +106,7 @@ export function ArtifactPicker({
                 {option.label}
               </option>
             ))}
-          </TextField>
+          </NativeSelectField>
           <QueryState
             loading={false}
             loadingText=""

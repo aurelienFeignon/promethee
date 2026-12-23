@@ -5,14 +5,13 @@ import { useTranslation } from 'react-i18next'
 import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
-import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { RewardsPanel } from './RewardsPanel'
 import { PracticalReviewPanel } from './PracticalReviewPanel'
 import { lessonPath } from './lessonPath'
 
-export function SkillsPage({
+export function SkillsPanel({
   userId,
   canReview,
 }: {
@@ -29,8 +28,7 @@ export function SkillsPage({
     retry: false,
   })
   return (
-    <Stack component="main" spacing={4} sx={{ py: 2 }}>
-      <PageHeading title={t('title')} />
+    <Stack spacing={4}>
       <RewardsPanel userId={userId} />
       <QueryState
         loading={skills.isPending}

@@ -26,5 +26,7 @@
   "tiltDown": "Voir de plus bas",
   "zoomIn": "Rapprocher",
   "zoomOut": "Éloigner",
-  "reset": "Recentrer"
+  "reset": "Recentrer",
+  "chooseFile": "Choisir un fichier",
+  "noFile": "Aucun fichier choisi"
 }

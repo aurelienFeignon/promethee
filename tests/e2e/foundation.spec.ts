@@ -12,6 +12,29 @@ test('validates the real API, local preferences and network recovery', async ({
     await account()
     await page.getByRole('button', { name: 'Se déconnecter' }).click()
   }
+  // Each label of the bottom bar stays on one line and inside its tab.
+  const expectBottomBar = async (labels: string[]) => {
+    const bar = page.getByRole('navigation', {
+      name: /^(Navigation de l’atelier|Workshop navigation)$/,
+    })
+    await expect(bar.getByRole('link')).toHaveText(labels)
+    expect(
+      await bar.getByRole('link').evaluateAll((links) =>
+        links.map((link) => {
+          const range = document.createRange()
+          range.selectNodeContents(link.lastChild!)
+          const lines = new Set(
+            Array.from(range.getClientRects(), (rect) => Math.round(rect.top)),
+          ).size
+          return {
+            lines,
+            fits: link.scrollWidth <= link.clientWidth,
+            tall: link.getBoundingClientRect().height >= 48,
+          }
+        }),
+      ),
+    ).toEqual(labels.map(() => ({ lines: 1, fits: true, tall: true })))
+  }
   const ready = await request.get('/health/ready')
   expect(await ready.json()).toEqual({ status: 'ready' })
   await page.emulateMedia({ colorScheme: 'dark' })
@@ -100,7 +123,7 @@ test('validates the real API, local preferences and network recovery', async ({
   await page.unroute('**/api/v1/info')
   await page.getByRole('button', { name: 'Try again' }).click()
   await expect(page.getByText('Connected to Prométhée · API v1')).toBeVisible()
-  await page.getByRole('link', { name: 'Learning paths', exact: true }).click()
+  await page.getByRole('link', { name: 'Paths', exact: true }).click()
   await expect(
     page.getByRole('heading', { name: '3D Design — FreeCAD' }),
   ).toBeVisible()
@@ -133,7 +156,7 @@ test('validates the real API, local preferences and network recovery', async ({
   ).toBeVisible()
   await page
     .getByRole('navigation', { name: 'Workshop navigation' })
-    .getByRole('link', { name: 'Learning paths', exact: true })
+    .getByRole('link', { name: 'Paths', exact: true })
     .click()
   const freecadCard = page
     .getByRole('article')
@@ -184,9 +207,17 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     workshopNavigation.getByRole('link', { name: 'Home', exact: true }),
   ).toHaveCSS('color', 'rgb(224, 192, 177)')
+  await expectBottomBar(['Home', 'Paths', 'Projects', 'Library', 'Progress'])
   await account()
   await page.getByLabel('Language').selectOption('fr')
   await closeAccount()
+  await expectBottomBar([
+    'Accueil',
+    'Parcours',
+    'Projets',
+    'Bibliothèque',
+    'Progrès',
+  ])
   await expect(
     page.getByRole('heading', { name: 'Créer sa première esquisse' }),
   ).toBeVisible()
@@ -325,7 +356,12 @@ test('validates the real API, local preferences and network recovery', async ({
     }),
   ).toBeVisible()
   await expect(page.getByText('Leçon 2 sur 2', { exact: true })).toBeVisible()
-  await page.getByRole('link', { name: 'Compétences' }).click()
+  await page.getByRole('link', { name: 'Progrès', exact: true }).click()
+  await expect(page).toHaveURL('/progress')
+  await expect(page.getByRole('tab', { name: 'Compétences' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  )
   await expect(
     page.getByRole('heading', { name: 'Mes badges et mes points' }),
   ).toBeVisible()
@@ -345,14 +381,15 @@ test('validates the real API, local preferences and network recovery', async ({
       .getByRole('region', { name: 'Premiers pas dans Sketcher' })
       .getByText(/Obtenu le/),
   ).toBeVisible()
-  await page.getByRole('link', { name: 'Historique' }).click()
-  await expect(page.getByRole('heading', { name: 'Historique' })).toBeVisible()
+  await page.getByRole('tab', { name: 'Historique' }).click()
+  await expect(page).toHaveURL('/progress/history')
+  await expect(page.getByRole('tabpanel', { name: 'Historique' })).toBeVisible()
   await expect(page.locator('time')).toHaveAttribute('datetime', /T/)
   await page.getByRole('link', { name: /Créer sa première esquisse/ }).click()
   await expect(
     page.getByRole('heading', { name: 'Créer sa première esquisse' }),
   ).toBeVisible()
-  await page.getByRole('link', { name: 'Nos projets' }).click()
+  await page.getByRole('link', { name: 'Projets', exact: true }).click()
   await expect(page.getByText('Aucun projet pour le moment.')).toBeVisible()
   await page.getByLabel('Nom du projet').fill('Construire notre robot')
   await page.getByLabel('Description').fill('Un premier projet partagé.')
@@ -394,7 +431,10 @@ test('validates the real API, local preferences and network recovery', async ({
   await page.getByLabel('Adresse e-mail').fill('reviewer@example.com')
   await page.getByLabel('Mot de passe').fill('admin-test-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
-  await page.getByRole('link', { name: 'Compétences' }).click()
+  await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()
+  // The former address still leads to the skills.
+  await page.goto('/skills')
+  await expect(page).toHaveURL('/progress')
   await expect(
     page.getByRole('heading', { name: 'Valider les esquisses' }),
   ).toBeVisible()
@@ -437,14 +477,20 @@ test('validates the real API, local preferences and network recovery', async ({
   stl.writeUInt32LE(1, 80)
   for (const [index, value] of [0, 0, 0, 40, 0, 0, 0, 25, 5].entries())
     stl.writeFloatLE(value, 96 + index * 4)
-  await page
-    .getByRole('region', { name: 'Déposer un fichier STL' })
-    .locator('input[type=file]')
-    .setInputFiles({
-      name: 'test.stl',
-      mimeType: 'application/octet-stream',
-      buffer: stl,
-    })
+  const uploadForm = page.getByRole('region', {
+    name: 'Déposer un fichier STL',
+  })
+  await expect(uploadForm.getByText('Aucun fichier choisi')).toBeVisible()
+  const chooser = page.waitForEvent('filechooser')
+  await uploadForm.getByRole('button', { name: 'Choisir un fichier' }).click()
+  await (
+    await chooser
+  ).setFiles({
+    name: 'test.stl',
+    mimeType: 'application/octet-stream',
+    buffer: stl,
+  })
+  await expect(uploadForm.getByText('test.stl')).toBeVisible()
   await page.getByRole('button', { name: 'Déposer', exact: true }).click()
   const previewButton = page.getByRole('button', {
     name: 'Aperçu 3D de test.stl',
@@ -464,7 +510,7 @@ test('validates the real API, local preferences and network recovery', async ({
   const download = page.waitForEvent('download')
   await page.getByRole('link', { name: 'Télécharger test.stl' }).click()
   expect((await download).suggestedFilename()).toBe('test.stl')
-  await page.getByRole('link', { name: 'Nos projets' }).click()
+  await page.getByRole('link', { name: 'Projets', exact: true }).click()
   await page.getByRole('link', { name: 'Construire notre robot' }).click()
   const projectFiles = page.getByRole('region', { name: 'Fichiers du projet' })
   await expect(
@@ -507,7 +553,9 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     projectFiles.getByText('Aucun fichier rattaché à ce projet.'),
   ).toBeVisible()
-  await page.getByRole('link', { name: 'Historique' }).click()
+  // The former address leads to the history tab.
+  await page.goto('/history')
+  await expect(page).toHaveURL('/progress/history')
   await page.getByRole('link', { name: /Créer sa première esquisse/ }).click()
   const realization = page.getByRole('region', { name: 'Ma réalisation' })
   await expect(
@@ -533,7 +581,8 @@ test('validates the real API, local preferences and network recovery', async ({
       .getByText('Dimensions : 40 × 25 × 5 mm · 1 triangle'),
   ).toBeVisible()
   await page.keyboard.press('Escape')
-  await page.getByRole('link', { name: 'Historique' }).click()
+  await page.getByRole('link', { name: 'Progrès', exact: true }).click()
+  await page.getByRole('tab', { name: 'Historique' }).click()
   await expect(page.getByText('Réalisation : test.stl')).toBeVisible()
   await page.getByRole('link', { name: /Créer sa première esquisse/ }).click()
   await realization
@@ -556,6 +605,18 @@ test('validates the real API, local preferences and network recovery', async ({
   ).toBeVisible()
 })
 
+test('keeps the small screen margin on the sign-in page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await expect(
+    page.getByRole('heading', { name: 'Connexion à l’atelier' }),
+  ).toBeVisible()
+  // Same 16 px side margins as the workshop pages.
+  const content = await page.locator('main > *').first().boundingBox()
+  expect(content?.x).toBe(16)
+  expect(content?.width).toBe(390 - 32)
+})
+
 test('shows the board changes of another account without reloading', async ({
   browser,
 }) => {
@@ -572,12 +633,14 @@ test('shows the board changes of another account without reloading', async ({
   const learner = await signIn('tester@example.com', 'test-only-password')
   const admin = await signIn('reviewer@example.com', 'admin-test-password')
   try {
-    await learner.page.getByRole('link', { name: 'Nos projets' }).click()
+    await learner.page
+      .getByRole('link', { name: 'Projets', exact: true })
+      .click()
     await expect(
       learner.page.getByRole('heading', { name: 'Nos projets' }),
     ).toBeVisible()
 
-    await admin.page.getByRole('link', { name: 'Nos projets' }).click()
+    await admin.page.getByRole('link', { name: 'Projets', exact: true }).click()
     await admin.page.getByLabel('Nom du projet').fill('Atelier en direct')
     await admin.page.getByRole('button', { name: 'Créer le projet' }).click()
     await admin.page.getByLabel('Nom de la tâche').fill('Souder les fils')

@@ -1,10 +1,10 @@
 import { useId } from 'react'
 import Stack from '@mui/material/Stack'
-import TextField from '@mui/material/TextField'
 import { useColorScheme } from '@mui/material/styles'
 import { designTokens } from '@promethee/design-tokens'
 import { locales, resolveLocale } from '@promethee/i18n'
 import { useTranslation } from 'react-i18next'
+import { NativeSelectField } from './NativeSelectField'
 
 export const languageStorageKey = 'promethee-language'
 const themeModes = ['light', 'dark', 'system'] as const
@@ -21,13 +21,11 @@ export function Preferences({ compact = false }: { compact?: boolean }) {
       direction={{ xs: 'column', sm: compact ? 'column' : 'row' }}
       spacing={3}
     >
-      <TextField
+      <NativeSelectField
         id={languageId}
-        select
         label={t('language')}
         value={language}
         slotProps={{
-          select: { native: true },
           input: { sx: { minHeight: designTokens.touchSize } },
         }}
         onChange={(event) => {
@@ -41,14 +39,12 @@ export function Preferences({ compact = false }: { compact?: boolean }) {
             {t(locale === 'fr' ? 'french' : 'english')}
           </option>
         ))}
-      </TextField>
-      <TextField
+      </NativeSelectField>
+      <NativeSelectField
         id={themeId}
-        select
         label={t('theme')}
         value={mode ?? 'system'}
         slotProps={{
-          select: { native: true },
           input: { sx: { minHeight: designTokens.touchSize } },
         }}
         onChange={(event) => {
@@ -61,7 +57,7 @@ export function Preferences({ compact = false }: { compact?: boolean }) {
             {t(value)}
           </option>
         ))}
-      </TextField>
+      </NativeSelectField>
     </Stack>
   )
 }

@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react'
-import { Button, Stack, TextField, Typography } from '@mui/material'
+import { Button, Stack, Typography } from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { createApiClient } from '@promethee/api-client'
@@ -93,23 +93,59 @@ export function LibraryPage({ userId }: { userId: string }) {
           <Typography component="h2" variant="h5" id={id}>
             {t('uploadTitle')}
           </Typography>
-          <TextField
-            id={`${id}-file`}
-            inputRef={input}
-            type="file"
-            label={t('fileLabel')}
-            helperText={t('uploadHelp')}
-            required
-            disabled={upload.isPending}
-            slotProps={{
-              htmlInput: { accept: '.stl' },
-              inputLabel: { shrink: true },
-            }}
-            onChange={() => {
-              upload.reset()
-              setFile(input.current?.files?.[0] ?? null)
-            }}
-          />
+          <Stack spacing={2}>
+            <Typography
+              component="label"
+              htmlFor={`${id}-file`}
+              variant="subtitle2"
+            >
+              {t('fileLabel')}
+            </Typography>
+            {/* The browser's own control would show its language, not ours. */}
+            <input
+              ref={input}
+              id={`${id}-file`}
+              type="file"
+              accept=".stl"
+              hidden
+              aria-describedby={`${id}-file-help`}
+              disabled={upload.isPending}
+              onChange={({ currentTarget }) => {
+                upload.reset()
+                setFile(currentTarget.files?.[0] ?? null)
+              }}
+            />
+            <Stack
+              direction="row"
+              spacing={3}
+              useFlexGap
+              sx={{ alignItems: 'center', flexWrap: 'wrap' }}
+            >
+              <Button
+                variant="outlined"
+                disabled={upload.isPending}
+                aria-describedby={`${id}-file-name ${id}-file-help`}
+                onClick={() => input.current?.click()}
+                sx={{ minHeight: designTokens.touchSize }}
+              >
+                {t('chooseFile')}
+              </Button>
+              <Typography
+                id={`${id}-file-name`}
+                color={file ? 'text.primary' : 'text.secondary'}
+                sx={{ minWidth: 0, overflowWrap: 'anywhere' }}
+              >
+                {file?.name ?? t('noFile')}
+              </Typography>
+            </Stack>
+            <Typography
+              id={`${id}-file-help`}
+              variant="body2"
+              color="text.secondary"
+            >
+              {t('uploadHelp')}
+            </Typography>
+          </Stack>
           <QueryState
             loading={false}
             loadingText=""

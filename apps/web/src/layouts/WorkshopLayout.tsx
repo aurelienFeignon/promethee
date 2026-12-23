@@ -17,13 +17,13 @@ import { WorkshopBrand } from '../components/WorkshopBrand'
 import { WorkshopIcon } from '../components/WorkshopIcon'
 import { designTokens } from '@promethee/design-tokens'
 
+// Five destinations: the bottom bar of small screens holds no more.
 const sections = [
-  ['/', 'home', 'home'],
-  ['/paths', 'catalog', 'paths'],
-  ['/projects', 'projects:title', 'projects'],
-  ['/library', 'library:title', 'library'],
-  ['/skills', 'skills:title', 'skills'],
-  ['/history', 'history', 'history'],
+  ['/', 'navigation:home', 'home'],
+  ['/paths', 'navigation:paths', 'paths'],
+  ['/projects', 'navigation:projects', 'projects'],
+  ['/library', 'navigation:library', 'library'],
+  ['/progress', 'navigation:progress', 'skills'],
 ] as const
 
 export function WorkshopLayout({
@@ -41,15 +41,7 @@ export function WorkshopLayout({
   displayName: string
   role: string
 }) {
-  const { t } = useTranslation([
-    'curriculum',
-    'projects',
-    'skills',
-    'library',
-    'navigation',
-    'common',
-    'auth',
-  ])
+  const { t } = useTranslation(['curriculum', 'navigation', 'common', 'auth'])
   const avatar = (
     <Avatar src={photoSrc} alt="">
       {Array.from(displayName)[0]?.toUpperCase()}
@@ -189,7 +181,7 @@ export function WorkshopLayout({
           aria-label={t('navigation')}
           sx={{
             display: { xs: 'grid', lg: 'none' },
-            gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
+            gridTemplateColumns: `repeat(${sections.length}, minmax(0, 1fr))`,
             position: 'fixed',
             bottom: 0,
             left: 0,
@@ -208,19 +200,31 @@ export function WorkshopLayout({
               to={to}
               end={to === '/'}
               sx={{
-                p: '6px 2px',
+                p: '8px 2px',
                 gap: 1,
                 flexDirection: 'column',
                 minWidth: 0,
-                minHeight: 58,
+                minHeight: 64,
                 borderRadius: 0,
                 lineHeight: 1.2,
-                fontSize: '0.625rem',
-                overflowWrap: 'anywhere',
+                fontSize: '0.6875rem',
+                fontWeight: 500,
+                whiteSpace: 'nowrap',
                 color: 'text.secondary',
+                // The bar sits above the content: a top line marks the
+                // current section besides its colour and weight.
+                '&::before': {
+                  content: '""',
+                  position: 'absolute',
+                  top: 0,
+                  width: 32,
+                  height: 3,
+                  borderRadius: '0 0 3px 3px',
+                },
                 '&.active': {
                   color: 'primary.main',
-                  bgcolor: 'action.selected',
+                  fontWeight: 700,
+                  '&::before': { bgcolor: 'primary.main' },
                 },
               }}
             >

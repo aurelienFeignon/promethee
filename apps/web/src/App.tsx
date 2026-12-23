@@ -219,7 +219,7 @@ export default function App({ profile }: { profile?: Profile }) {
                 )}
                 <Button
                   component={Link}
-                  to="/history"
+                  to="/progress/history"
                   variant="outlined"
                   sx={{ alignSelf: 'start' }}
                 >

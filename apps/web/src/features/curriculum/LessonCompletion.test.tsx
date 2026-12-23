@@ -72,7 +72,7 @@ it('marks the lesson complete and announces the badges it unlocked', async () =>
   expect(screen.queryByText(/Premiers tracés/)).toBeNull()
   expect(
     screen.getByRole('link', { name: 'Voir mes badges' }).getAttribute('href'),
-  ).toBe('/skills')
+  ).toBe('/progress')
   expect(
     client.getQueryState(['learning-history', learner.id, 1, 'fr'])
       ?.isInvalidated,

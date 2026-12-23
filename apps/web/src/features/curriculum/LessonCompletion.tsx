@@ -104,7 +104,7 @@ export function LessonCompletion(props: Props) {
           )}
           <Button
             component={Link}
-            to="/skills"
+            to="/progress"
             sx={{ alignSelf: 'flex-start' }}
           >
             {t('skills:viewRewards')}

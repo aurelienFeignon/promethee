@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { SkillsPage } from './SkillsPage'
+import { SkillsPanel } from './SkillsPanel'
 import { RewardsPanel } from './RewardsPanel'
 import {
   admin,
@@ -45,18 +45,15 @@ function skill(overrides: Record<string, unknown> = {}) {
   }
 }
 
-describe('SkillsPage', () => {
+describe('SkillsPanel', () => {
   it('shows a learner every criterion still to reach', async () => {
     mockApi({
       'GET /me/rewards': { body: rewards() },
       'GET /me/skills': { body: [skill()] },
     })
     await renderWithProviders(
-      <SkillsPage userId={learner.id} canReview={false} />,
+      <SkillsPanel userId={learner.id} canReview={false} />,
     )
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Compétences' }),
-    ).toBeTruthy()
     const panel = await screen.findByRole('region', {
       name: 'Premiers pas dans Sketcher',
     })
@@ -105,7 +102,7 @@ describe('SkillsPage', () => {
       },
     })
     await renderWithProviders(
-      <SkillsPage userId={learner.id} canReview={false} />,
+      <SkillsPanel userId={learner.id} canReview={false} />,
     )
     const panel = await screen.findByRole('region', {
       name: 'Premiers pas dans Sketcher',
@@ -139,7 +136,7 @@ describe('SkillsPage', () => {
       },
     })
     await renderWithProviders(
-      <SkillsPage userId={learner.id} canReview={false} />,
+      <SkillsPanel userId={learner.id} canReview={false} />,
     )
     const panel = await screen.findByRole('region', {
       name: 'Premiers pas dans Sketcher',
@@ -159,7 +156,7 @@ describe('SkillsPage', () => {
       'GET /me/skills': { body: [skill({ reviewedAt })] },
       'GET /skills/first-sketch/practical-reviews': { body: [] },
     })
-    await renderWithProviders(<SkillsPage userId={admin.id} canReview />)
+    await renderWithProviders(<SkillsPanel userId={admin.id} canReview />)
     const panel = await screen.findByRole('region', {
       name: 'Premiers pas dans Sketcher',
     })
@@ -182,7 +179,7 @@ describe('SkillsPage', () => {
       'GET /me/skills': { body: [] },
     })
     await renderWithProviders(
-      <SkillsPage userId={learner.id} canReview={false} />,
+      <SkillsPanel userId={learner.id} canReview={false} />,
     )
     expect(
       await screen.findByText('Aucune compétence disponible pour le moment.'),
@@ -197,7 +194,7 @@ describe('SkillsPage', () => {
         ++attempts === 1 ? apiError('INTERNAL_ERROR') : { body: [skill()] },
     })
     await renderWithProviders(
-      <SkillsPage userId={learner.id} canReview={false} />,
+      <SkillsPanel userId={learner.id} canReview={false} />,
     )
     expect(screen.getByText('Chargement des compétences…')).toBeTruthy()
     expect(await screen.findByText('Une erreur est survenue.')).toBeTruthy()

@@ -25,8 +25,7 @@ afterEach(() => {
 
 const fileInput = () => screen.getByLabelText(/Fichier STL/) as HTMLInputElement
 const uploadButton = () => screen.getByRole('button', { name: 'Déposer' })
-// jsdom ignores files set by user-event when checking `required`, so the
-// form is submitted directly once the button is known to be enabled.
+// The form is submitted directly once the button is known to be enabled.
 function submitUpload() {
   const button = uploadButton()
   expect(button).toHaveProperty('disabled', false)
@@ -137,8 +136,23 @@ it('uploads the chosen STL, then returns to the first page', async () => {
   expect(uploadButton()).toHaveProperty('disabled', true)
   expect(fileInput().getAttribute('accept')).toBe('.stl')
 
+  // The translated button opens the hidden browser control.
+  const choose = screen.getByRole('button', { name: 'Choisir un fichier' })
+  const describedBy = (choose.getAttribute('aria-describedby') ?? '')
+    .split(' ')
+    .map((id) => document.getElementById(id)?.textContent)
+  expect(describedBy).toEqual([
+    'Aucun fichier choisi',
+    expect.stringContaining('STL binaire de 5 Mio maximum'),
+  ])
+  const openPicker = vi.spyOn(fileInput(), 'click')
+  await userEvent.click(choose)
+  expect(openPicker).toHaveBeenCalledTimes(1)
+
   const file = stlFile('support.stl')
   await userEvent.upload(fileInput(), file)
+  expect(screen.getByText('support.stl')).toBeTruthy()
+  expect(screen.queryByText('Aucun fichier choisi')).toBeNull()
   submitUpload()
 
   expect(
@@ -166,6 +180,7 @@ it('uploads the chosen STL, then returns to the first page', async () => {
   ).toBeTruthy()
   expect(screen.getByText('Page 1')).toBeTruthy()
   expect(fileInput().value).toBe('')
+  expect(screen.getByText('Aucun fichier choisi')).toBeTruthy()
   expect(uploadButton()).toHaveProperty('disabled', true)
 })
 

@@ -14,8 +14,7 @@ import { useTranslation } from 'react-i18next'
 import { ApiError, createApiClient } from '@promethee/api-client'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { LibraryPage } from '../library/LibraryPage'
-import { SkillsPage } from '../curriculum/SkillsPage'
-import { HistoryPage } from '../curriculum/HistoryPage'
+import { ProgressPage, progressPaths } from '../curriculum/ProgressPage'
 import { ProjectsPage, ProjectPage } from '../projects/Pages'
 import { WorkshopLayout } from '../../layouts/WorkshopLayout'
 import { CatalogPage, CoursePage } from '../curriculum/Pages'
@@ -144,10 +143,6 @@ export function SessionGate() {
         <Routes>
           <Route index element={<App profile={profile} />} />
           <Route
-            path="history"
-            element={<HistoryPage key={profile.id} userId={profile.id} />}
-          />
-          <Route
             path="projects"
             element={<ProjectsPage key={profile.id} userId={profile.id} />}
           />
@@ -155,14 +150,28 @@ export function SessionGate() {
             path="projects/:projectId"
             element={<ProjectPage userId={profile.id} />}
           />
+          {(['skills', 'history'] as const).map((view) => (
+            <Route
+              key={view}
+              path={progressPaths[view]}
+              element={
+                <ProgressPage
+                  key={profile.id}
+                  userId={profile.id}
+                  canReview={profile.role === 'ADMIN'}
+                  view={view}
+                />
+              }
+            />
+          ))}
+          {/* Addresses from before the progress page was created. */}
           <Route
             path="skills"
-            element={
-              <SkillsPage
-                userId={profile.id}
-                canReview={profile.role === 'ADMIN'}
-              />
-            }
+            element={<Navigate to={progressPaths.skills} replace />}
+          />
+          <Route
+            path="history"
+            element={<Navigate to={progressPaths.history} replace />}
           />
           <Route
             path="library"
@@ -198,7 +207,11 @@ export function SessionGate() {
   }
 
   return (
-    <Container component="main" maxWidth="sm" sx={{ py: { xs: 8, md: 16 } }}>
+    <Container
+      component="main"
+      maxWidth="sm"
+      sx={{ px: { xs: 4, sm: 6 }, py: { xs: 8, md: 16 } }}
+    >
       <Stack spacing={5}>
         <WorkshopBrand />
         <Box

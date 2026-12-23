@@ -26,5 +26,7 @@
   "tiltDown": "View from lower",
   "zoomIn": "Zoom in",
   "zoomOut": "Zoom out",
-  "reset": "Reset view"
+  "reset": "Reset view",
+  "chooseFile": "Choose a file",
+  "noFile": "No file chosen"
 }

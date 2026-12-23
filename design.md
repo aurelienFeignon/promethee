@@ -75,14 +75,15 @@ La page publique affiche la marque, les préférences de langue et de thème, pu
 
 ## Composants réutilisables de phase 2
 
-| Composant        | Base MUI                               | Règle d’usage                                                                                                                                                                                         |
-| ---------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `WorkshopLayout` | Container, Stack, Button               | Navigation privée latérale au large et repliée au-dessus du contenu sur les petits écrans. Les liens courants utilisent `aria-current`. Le thème et la langue restent accessibles pendant la lecture. |
-| `Preferences`    | TextField natif, Stack                 | Contrôles communs à la connexion et à l’atelier privé. La variante compacte s’empile dans la navigation.                                                                                              |
-| `PageHeading`    | Typography, Stack                      | Un titre principal par page et un résumé lorsque le contenu en fournit un. L’attribut `lang` suit la langue du contenu affiché.                                                                       |
-| `SurfacePanel`   | Paper                                  | Surface bordée commune à la connexion, au statut de l’API et aux sections pédagogiques. Un identifiant de titre permet de nommer une section.                                                         |
-| `QueryState`     | CircularProgress, Alert, Button        | Chargement annoncé, erreur traduite et relance. L’état vide reste défini par l’écran.                                                                                                                 |
-| `CourseCard`     | Card, CardContent, CardActions, Button | Carte de parcours avec résumé, accent de palette et lien vers le détail.                                                                                                                              |
+| Composant           | Base MUI                               | Règle d’usage                                                                                                                                                                                         |
+| ------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WorkshopLayout`    | Container, Stack, Button               | Navigation privée latérale au large et repliée au-dessus du contenu sur les petits écrans. Les liens courants utilisent `aria-current`. Le thème et la langue restent accessibles pendant la lecture. |
+| `Preferences`       | `NativeSelectField`, Stack             | Contrôles communs à la connexion et à l’atelier privé. La variante compacte s’empile dans la navigation.                                                                                              |
+| `NativeSelectField` | TextField `select` natif               | Sélecteur natif en contour dont le libellé reste au-dessus de la valeur, même lorsque la première option a une valeur vide (« Sans attribution »). Tous les sélecteurs de l’application l’emploient.  |
+| `PageHeading`       | Typography, Stack                      | Un titre principal par page et un résumé lorsque le contenu en fournit un. L’attribut `lang` suit la langue du contenu affiché.                                                                       |
+| `SurfacePanel`      | Paper                                  | Surface bordée commune à la connexion, au statut de l’API et aux sections pédagogiques. Un identifiant de titre permet de nommer une section.                                                         |
+| `QueryState`        | CircularProgress, Alert, Button        | Chargement annoncé, erreur traduite et relance. L’état vide reste défini par l’écran.                                                                                                                 |
+| `CourseCard`        | Card, CardContent, CardActions, Button | Carte de parcours avec résumé, accent de palette et lien vers le détail.                                                                                                                              |
 
 Les composants communs vivent sous `apps/web/src/components`, la navigation sous `apps/web/src/layouts` et les composants propres au catalogue sous `apps/web/src/features/curriculum`. Ajouter une variante au thème pour les règles visuelles communes à plusieurs composants. Composer les écrans avec MUI et les tokens existants. Les modèles de cours et les états réseau restent au niveau des fonctionnalités.
 
@@ -94,17 +95,29 @@ La carte de parcours et l’en-tête du détail affichent la tranche d’âge da
 
 La première tranche reprend la grille de cartes et l’entrée « Nos projets » des maquettes Stitch. La carte ouvre la fiche du projet. Le formulaire utilise les champs MUI standards. `PageControls` partage la navigation paginée entre l’historique et les projets. Les écrans réemploient `PageHeading`, `SurfacePanel` et `QueryState`.
 
-Le tableau Kanban utilise des colonnes MUI disposées horizontalement sur grand écran et empilées sur les petits écrans. Chaque tâche propose un sélecteur natif de statut et d’attribution, puis un bouton d’enregistrement. Le lecteur d’écran dispose de régions nommées par colonne et d’une annonce de succès. Après un déplacement, le focus revient au titre du tableau.
+Le tableau Kanban utilise des colonnes MUI disposées horizontalement sur grand écran et empilées sur les petits écrans. Chaque tâche propose un sélecteur natif de statut et d’attribution (`NativeSelectField`), puis un bouton d’enregistrement. Le lecteur d’écran dispose de régions nommées par colonne et d’une annonce de succès. Après un déplacement, le focus revient au titre du tableau.
 
 ## Réalignement avec les maquettes Stitch
 
-Le cadre d’atelier reprend la sidebar de 288 px et le bandeau de 64 px du poste desktop. Sous 1024 px, la marque et le compte sont dans le bandeau supérieur et les six destinations disponibles restent accessibles dans une barre inférieure fixe. Les préférences de langue et de thème ainsi que la déconnexion sont regroupées dans le dialogue du compte. Le thème sombre est le choix initial et les préférences enregistrées restent prioritaires.
+Le cadre d’atelier reprend la sidebar de 288 px et le bandeau de 64 px du poste desktop. Sous 1024 px, la marque et le compte sont dans le bandeau supérieur et les cinq destinations restent accessibles dans une barre inférieure fixe. Les préférences de langue et de thème ainsi que la déconnexion sont regroupées dans le dialogue du compte. Le thème sombre est le choix initial et les préférences enregistrées restent prioritaires.
 
 La connexion reprend le visuel d’atelier et l’introduction de « Connexion & Profils ». Elle utilise une saisie d’identifiant et mot de passe sans montrer les comptes avant authentification. L’accueil reprend le panneau de bienvenue, les indicateurs, la carte vedette et le panneau d’activité du tableau de bord. Les indicateurs présentent les parcours réellement publiés et les leçons réellement terminées. Le catalogue et le détail FreeCAD utilisent l’illustration du catalogue Stitch. La leçon reprend le schéma coté et les panneaux d’étapes. Sa mise en page répartit la lecture et les actions sur grand écran.
 
 Les visuels locaux `apps/web/src/assets/stitch/workshop.jpg` et `freecad.jpg` proviennent respectivement des écrans `a34defa222e346bb94b80846950d8a15` et `03d63c05be7f416298cc801797196ccf`. La revue de la composition des écrans métier Projets et Compétences reste distincte de ce réalignement du cadre commun. [Projet Stitch](https://stitch.withgoogle.com/projects/9972815162706835487)
 
 Le catalogue conserve FreeCAD en carte vedette et présente les nouveaux parcours dans la grille. Les visuels locaux `3d-printing.jpg` et `electronics.jpg` sont les illustrations correspondantes de l’écran « Catalogue des Parcours » (`03d63c05be7f416298cc801797196ccf`). [Projet Stitch](https://stitch.withgoogle.com/projects/9972815162706835487)
+
+## Navigation à cinq destinations
+
+Décision du propriétaire : la navigation compte cinq destinations, dans cet ordre, sur la sidebar comme dans la barre basse : Accueil (`/`), Parcours (`/paths`), Projets (`/projects`), Bibliothèque (`/library`) et Progrès (`/progress`). Les libellés de navigation sont courts et vivent dans le namespace `navigation` (« Projets » et non « Nos projets », « Paths » en anglais). Le titre des pages garde sa forme longue. Les maquettes mobiles ont aussi cinq onglets, mais d’autres destinations (Atelier, Profil) : l’ordre et les libellés suivent l’application.
+
+« Progrès » regroupe les compétences et l’historique sous un même titre, avec des onglets MUI `Tabs`. Chaque onglet est un lien vers sa propre adresse, `/progress` pour les compétences et `/progress/history` pour l’historique : le retour du navigateur et les liens directs fonctionnent. Les onglets portent `aria-controls` vers le panneau, qui est nommé par l’onglet actif, et mesurent 48 px de haut. Les anciennes adresses `/skills` et `/history` redirigent vers l’onglet correspondant, en remplaçant l’entrée d’historique. Les liens internes (fin de leçon, accueil) visent directement les nouvelles adresses.
+
+La barre basse répartit cinq colonnes égales de 64 px de haut, avec le pictogramme au-dessus d’un libellé de 11 px sur une seule ligne, sans césure, en français comme en anglais à 390 px. L’onglet courant passe en couleur primaire et en gras, avec un trait de 3 px en haut de l’onglet, comme les maquettes (`text-primary font-bold`) : l’état ne repose pas que sur la couleur. Les pictogrammes restent les tracés de `WorkshopIcon` ; Progrès reprend celui des compétences. Le fond translucide et flouté de la barre et le passage aux Material Symbols relèvent des tranches cadre et thème.
+
+## Champs de formulaire
+
+Le choix d’un fichier n’emploie pas le contrôle natif du navigateur, qui s’affiche dans la langue du navigateur (« Choose File »). Un bouton en contour « Choisir un fichier » ouvre le sélecteur, le nom du fichier choisi s’affiche à côté, ou « Aucun fichier choisi ». Le champ natif reste dans le document, masqué, relié à son libellé et à l’aide. Le bouton est décrit par le nom choisi et l’aide. La photo de profil suivait déjà ce modèle. La page de connexion garde des marges latérales de 16 px sur petit écran, comme les pages de l’atelier.
 
 ## Aperçu 3D de la bibliothèque
 

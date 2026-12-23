@@ -280,6 +280,26 @@ it('hides the practical review from a learner', async () => {
   )
 })
 
+it.each([
+  ['/skills', 'Compétences'],
+  ['/history', 'Historique'],
+])('sends the former address %s to its progress tab', async (route, tab) => {
+  mockApi({
+    ...workshopRoutes,
+    'GET /me': { body: learner },
+    'GET /me/rewards': { body: rewards() },
+    'GET /me/skills': { body: [] },
+  })
+  await renderWithProviders(<SessionGate />, { route })
+  expect(
+    await screen.findByRole('heading', { level: 1, name: 'Progrès' }),
+  ).toBeTruthy()
+  expect(
+    screen.getByRole('tab', { name: tab }).getAttribute('aria-selected'),
+  ).toBe('true')
+  expect(screen.getByRole('tabpanel', { name: tab })).toBeTruthy()
+})
+
 it('sends unknown addresses back to the dashboard', async () => {
   mockApi({ ...workshopRoutes, 'GET /me': { body: learner } })
   await renderWithProviders(<SessionGate />, { route: '/nowhere' })

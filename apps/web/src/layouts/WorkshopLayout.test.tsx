@@ -38,7 +38,7 @@ function renderLayout(
 const navigations = () =>
   screen.getAllByRole('navigation', { name: 'Navigation de l’atelier' })
 
-it('offers the same six sections in the sidebar and the bottom bar', async () => {
+it('offers the same five sections in the sidebar and the bottom bar', async () => {
   const { container } = await renderLayout()
   expect(screen.getByText('Contenu de la page')).toBeTruthy()
   // On the narrow jsdom viewport only the bottom bar is exposed.
@@ -57,18 +57,40 @@ it('offers the same six sections in the sidebar and the bottom bar', async () =>
     ).toEqual([
       ['Accueil', '/'],
       ['Parcours', '/paths'],
-      ['Nos projets', '/projects'],
+      ['Projets', '/projects'],
       ['Bibliothèque', '/library'],
-      ['Compétences', '/skills'],
-      ['Historique', '/history'],
+      ['Progrès', '/progress'],
     ])
   }
+})
+
+it('keeps the English labels short enough for the bottom bar', async () => {
+  await renderWithProviders(
+    <WorkshopLayout
+      displayName="Elise"
+      role="LEARNER"
+      profileActions={null}
+      accountActions={null}
+    >
+      <p>Page</p>
+    </WorkshopLayout>,
+    { language: 'en' },
+  )
+  const [bar] = screen.getAllByRole('navigation', {
+    name: 'Workshop navigation',
+  })
+  expect(
+    within(bar!)
+      .getAllByRole('link')
+      .map((link) => link.textContent),
+  ).toEqual(['Home', 'Paths', 'Projects', 'Library', 'Progress'])
 })
 
 it.each([
   ['/', 'Accueil'],
   ['/paths/freecad/modules/discovery/lessons/first-sketch', 'Parcours'],
-  ['/history', 'Historique'],
+  ['/progress/history', 'Progrès'],
+  ['/projects/42', 'Projets'],
 ])('marks the section of %s as current', async (route, section) => {
   await renderLayout(route)
   for (const nav of navigations())
@@ -89,9 +111,9 @@ it('scrolls back to the top when the page changes', async () => {
   await renderLayout('/')
   expect(scrollTo).toHaveBeenCalledTimes(1)
   await userEvent.click(
-    within(navigations()[0]!).getByRole('link', { name: 'Compétences' }),
+    within(navigations()[0]!).getByRole('link', { name: 'Progrès' }),
   )
-  expect(screen.getByText('Prométhée / Compétences')).toBeTruthy()
+  expect(screen.getByText('Prométhée / Progrès')).toBeTruthy()
   expect(scrollTo).toHaveBeenCalledTimes(2)
   expect(scrollTo).toHaveBeenLastCalledWith(0, 0)
 })

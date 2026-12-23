@@ -80,7 +80,7 @@ it('welcomes a learner with their progress and the featured course', async () =>
   expect(latest.getAttribute('lang')).toBe('en')
   expect(
     screen.getByRole('link', { name: 'Historique' }).getAttribute('href'),
-  ).toBe('/history')
+  ).toBe('/progress/history')
   expect(
     within(screen.getByRole('region', { name: 'État de l’API' })).getByRole(
       'status',
