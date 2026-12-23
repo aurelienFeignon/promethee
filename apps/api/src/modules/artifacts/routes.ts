@@ -13,6 +13,7 @@ import {
   maxArtifactPageSize,
 } from '@promethee/contracts'
 import type { Profile } from '@promethee/contracts'
+import { requireProfile } from '../auth/require-profile.js'
 import type { ArtifactsRepository } from '@promethee/database'
 import { serializeArtifact as serialize } from './serialize.js'
 import type { ArtifactMetadata as Metadata } from './serialize.js'
@@ -53,13 +54,7 @@ export const artifactsRoutes: FastifyPluginAsync<Options> = async (
   { repository, directory, getProfile },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
-  const profiles = new WeakMap<FastifyRequest, Profile>()
-  app.addHook('onRequest', async (request, reply) => {
-    const profile = await getProfile(request)
-    if (!profile)
-      return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
-    profiles.set(request, profile)
-  })
+  const profileOf = requireProfile(app, getProfile)
 
   app.addContentTypeParser(
     'application/octet-stream',
@@ -95,9 +90,7 @@ export const artifactsRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const profile = profiles.get(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const profile = profileOf(request)
       const { page, size, mine } = request.query
       const files = await repository.list(
         (page - 1) * size,
@@ -126,9 +119,7 @@ export const artifactsRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const profile = profiles.get(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const profile = profileOf(request)
       const filename = filenameHeader(request.headers['x-artifact-name'])
       const body = request.body
       if (!filename || !Buffer.isBuffer(body))

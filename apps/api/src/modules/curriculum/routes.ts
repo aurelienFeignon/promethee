@@ -35,6 +35,7 @@ import type {
 import type { CurriculumRepository } from '@promethee/database'
 import { resolveLocale } from '@promethee/i18n/locales'
 import { learningRewards } from './rewards.js'
+import { requireProfile } from '../auth/require-profile.js'
 import { serializeAttachedArtifact } from '../artifacts/serialize.js'
 
 function serializeRealization(
@@ -60,6 +61,7 @@ const firstSketch = {
   moduleSlug: 'discovery',
   lessonSlug: 'first-sketch',
 } as const
+type LessonParams = z.infer<typeof lessonParams>
 const lessonRoute = '/paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug'
 
 function selectText<T extends { locale: string }>(
@@ -101,24 +103,29 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
   { repository, getProfile },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
-  const profiles = new WeakMap<FastifyRequest, Profile>()
-  app.addHook('onRequest', async (request, reply) => {
+  app.addHook('onRequest', async (_request, reply) => {
     reply.header('Vary', 'Accept-Language')
-    const profile = await getProfile(request)
-    if (!profile) {
-      return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
-    }
-    profiles.set(request, profile)
   })
+  const profileOf = requireProfile(app, getProfile)
 
-  function getFirstSketch() {
+  function publishedLesson(params: LessonParams) {
     return repository.getPublishedLesson(
-      firstSketch.courseSlug,
-      firstSketch.moduleSlug,
-      firstSketch.lessonSlug,
+      params.courseSlug,
+      params.moduleSlug,
+      params.lessonSlug,
       new Date(),
     )
   }
+  async function publishedLessonId(params: LessonParams) {
+    const lesson = await repository.findPublishedLessonId(
+      params.courseSlug,
+      params.moduleSlug,
+      params.lessonSlug,
+      new Date(),
+    )
+    return lesson?.id ?? null
+  }
+  const getFirstSketch = () => publishedLesson(firstSketch)
 
   const reviewRoute = '/skills/first-sketch/practical-reviews'
   app.get(
@@ -133,8 +140,8 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const admin = profiles.get(request)
-      if (admin?.role !== 'ADMIN')
+      const admin = profileOf(request)
+      if (admin.role !== 'ADMIN')
         return reply.status(403).send({ error: { code: 'FORBIDDEN' } })
       const lesson = await getFirstSketch()
       if (!lesson) return reply.status(200).send([])
@@ -167,8 +174,8 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const admin = profiles.get(request)
-      if (admin?.role !== 'ADMIN')
+      const admin = profileOf(request)
+      if (admin.role !== 'ADMIN')
         return reply.status(403).send({ error: { code: 'FORBIDDEN' } })
       const lesson = await getFirstSketch()
       if (!lesson)
@@ -192,9 +199,7 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
     '/me/skills',
     { schema: { response: { 200: skillsSchema, 401: errorSchema } } },
     async (request, reply) => {
-      const profile = profiles.get(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const profile = profileOf(request)
       const lesson = await getFirstSketch()
       if (!lesson) return reply.status(200).send([])
       const [completion, exercise, review] = await Promise.all([
@@ -236,10 +241,8 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
   app.get(
     '/me/rewards',
     { schema: { response: { 200: rewardsSchema, 401: errorSchema } } },
-    async (request, reply) => {
-      const profile = profiles.get(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+    async (request) => {
+      const profile = profileOf(request)
       return learningRewards(
         await repository.listRewardCompletions(profile.id, new Date()),
       )
@@ -255,9 +258,7 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const profile = profiles.get(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const profile = profileOf(request)
       const pageSize = 20
       const { page } = request.query
       const language = resolveLocale(request.headers['accept-language'])
@@ -361,13 +362,8 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const { courseSlug, moduleSlug, lessonSlug } = request.params
-      const lesson = await repository.getPublishedLesson(
-        courseSlug,
-        moduleSlug,
-        lessonSlug,
-        new Date(),
-      )
+      const { courseSlug, moduleSlug } = request.params
+      const lesson = await publishedLesson(request.params)
       if (!lesson)
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
       const language = resolveLocale(request.headers['accept-language'])
@@ -401,44 +397,19 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async handler(request, reply) {
-      const profile = profiles.get(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
-      const { courseSlug, moduleSlug, lessonSlug } = request.params
-      const lesson = await repository.getPublishedLesson(
-        courseSlug,
-        moduleSlug,
-        lessonSlug,
-        new Date(),
-      )
-      if (!lesson)
+      const profile = profileOf(request)
+      const lessonId = await publishedLessonId(request.params)
+      if (!lessonId)
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
       const completion = await (request.method === 'POST'
-        ? repository.completeLesson(profile.id, lesson.id)
-        : repository.getCompletion(profile.id, lesson.id))
+        ? repository.completeLesson(profile.id, lessonId)
+        : repository.getCompletion(profile.id, lessonId))
       return reply
         .status(200)
         .send({ completedAt: completion?.completedAt.toISOString() ?? null })
     },
   })
   const realizationRoute = lessonRoute + '/realization'
-  /** Resolves the signed-in profile and the published lesson of a request. */
-  async function realizationContext(
-    request: FastifyRequest<{ Params: z.infer<typeof lessonParams> }>,
-  ) {
-    const profile = profiles.get(request)
-    if (!profile) return { status: 401, code: 'UNAUTHENTICATED' } as const
-    const { courseSlug, moduleSlug, lessonSlug } = request.params
-    const lesson = await repository.findPublishedLessonId(
-      courseSlug,
-      moduleSlug,
-      lessonSlug,
-      new Date(),
-    )
-    if (!lesson) return { status: 404, code: 'NOT_FOUND' } as const
-    return { userId: profile.id, lessonId: lesson.id }
-  }
-
   app.get(
     realizationRoute,
     {
@@ -452,12 +423,10 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const context = await realizationContext(request)
-      if (context.status)
-        return reply
-          .status(context.status)
-          .send({ error: { code: context.code } })
-      const { userId, lessonId } = context
+      const userId = profileOf(request).id
+      const lessonId = await publishedLessonId(request.params)
+      if (!lessonId)
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
       return reply
         .status(200)
         .send(
@@ -485,12 +454,10 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const context = await realizationContext(request)
-      if (context.status)
-        return reply
-          .status(context.status)
-          .send({ error: { code: context.code } })
-      const { userId, lessonId } = context
+      const userId = profileOf(request).id
+      const lessonId = await publishedLessonId(request.params)
+      if (!lessonId)
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
       const result = await repository.saveRealization(
         userId,
         lessonId,
@@ -518,12 +485,10 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const context = await realizationContext(request)
-      if (context.status)
-        return reply
-          .status(context.status)
-          .send({ error: { code: context.code } })
-      const { userId, lessonId } = context
+      const userId = profileOf(request).id
+      const lessonId = await publishedLessonId(request.params)
+      if (!lessonId)
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
       await repository.removeRealization(userId, lessonId)
       return reply.status(204).send()
     },
@@ -540,19 +505,11 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
     bookmarkRoute,
     { schema: { params: lessonParams, response: bookmarkResponses } },
     async (request, reply) => {
-      const profile = profiles.get(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
-      const { courseSlug, moduleSlug, lessonSlug } = request.params
-      const lesson = await repository.getPublishedLesson(
-        courseSlug,
-        moduleSlug,
-        lessonSlug,
-        new Date(),
-      )
-      if (!lesson)
+      const profile = profileOf(request)
+      const lessonId = await publishedLessonId(request.params)
+      if (!lessonId)
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
-      const bookmark = await repository.getBookmark(profile.id, lesson.id)
+      const bookmark = await repository.getBookmark(profile.id, lessonId)
       return reply.status(200).send({ step: bookmark?.step ?? null })
     },
   )
@@ -566,16 +523,8 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const profile = profiles.get(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
-      const { courseSlug, moduleSlug, lessonSlug } = request.params
-      const lesson = await repository.getPublishedLesson(
-        courseSlug,
-        moduleSlug,
-        lessonSlug,
-        new Date(),
-      )
+      const profile = profileOf(request)
+      const lesson = await publishedLesson(request.params)
       if (!lesson)
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
       const french = selectText(lesson.translations, 'fr')
@@ -593,20 +542,11 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
         )
     },
   )
-  async function exerciseContext(
-    params: z.infer<typeof lessonParams>,
-    userId: string,
-  ) {
-    const { courseSlug, moduleSlug, lessonSlug } = params
-    const lesson = await repository.getPublishedLesson(
-      courseSlug,
-      moduleSlug,
-      lessonSlug,
-      new Date(),
-    )
-    if (!lesson) return null
-    const exercise = await repository.getExercise(lesson.id, userId)
-    return { lessonId: lesson.id, exercise }
+  async function exerciseContext(params: LessonParams, userId: string) {
+    const lessonId = await publishedLessonId(params)
+    if (!lessonId) return null
+    const exercise = await repository.getExercise(lessonId, userId)
+    return { lessonId, exercise }
   }
 
   const exerciseRoute = lessonRoute + '/exercise'
@@ -623,9 +563,7 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const profile = profiles.get(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const profile = profileOf(request)
       const context = await exerciseContext(request.params, profile.id)
       if (!context)
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
@@ -666,9 +604,7 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const profile = profiles.get(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const profile = profileOf(request)
       const context = await exerciseContext(request.params, profile.id)
       if (!context?.exercise)
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })

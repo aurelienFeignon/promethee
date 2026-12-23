@@ -15,6 +15,7 @@ import {
   maxProjectArtifacts,
 } from '@promethee/contracts'
 import type { Profile } from '@promethee/contracts'
+import { requireProfile } from '../auth/require-profile.js'
 import type { ProjectsRepository } from '@promethee/database'
 import { serializeAttachedArtifact } from '../artifacts/serialize.js'
 
@@ -49,13 +50,7 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
   { repository, getProfile },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
-  const profiles = new WeakMap<FastifyRequest, Profile>()
-  app.addHook('onRequest', async (request, reply) => {
-    const profile = await getProfile(request)
-    if (!profile)
-      return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
-    profiles.set(request, profile)
-  })
+  const profileOf = requireProfile(app, getProfile)
 
   app.get(
     '/projects',
@@ -116,9 +111,7 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const profile = profiles.get(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const profile = profileOf(request)
       const project = await repository.create(profile.id, request.body)
       reply.header('Location', `/api/v1/projects/${project.id}`)
       return reply.status(201).send(serialize(project))
@@ -268,9 +261,7 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const profile = profiles.get(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const profile = profileOf(request)
       const result = await repository.attachArtifact(
         request.params.id,
         request.params.artifactId,
