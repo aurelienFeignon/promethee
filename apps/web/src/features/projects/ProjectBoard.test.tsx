@@ -500,3 +500,75 @@ it('shows no stale notice without a draft', async () => {
     screen.queryByText(/vient d’être modifiée par un autre compte/),
   ).toBeNull()
 })
+
+it('keeps the draft and the notice when another account moves the task', async () => {
+  let version = 1
+  mockApi({
+    [`GET ${tasksPath}`]: () => ({
+      body: {
+        tasks: [
+          task(13, {
+            title: 'Câbler',
+            status: version === 1 ? 'TODO' : 'IN_PROGRESS',
+            version,
+          }),
+        ],
+        assignees,
+      },
+    }),
+  })
+  const { client } = await renderBoard()
+  await screen.findByRole('heading', { name: 'Câbler' })
+  await userEvent.selectOptions(
+    card('Câbler').getByRole('combobox', { name: 'Attribuée à' }),
+    learner.id,
+  )
+
+  version = 2
+  await client.invalidateQueries()
+
+  const doing = within(screen.getByRole('region', { name: 'En cours' }))
+  await doing.findByRole('heading', { name: 'Câbler' })
+  expect(
+    card('Câbler').getByText(
+      'Cette tâche vient d’être modifiée par un autre compte. Vérifie son état avant d’enregistrer.',
+    ),
+  ).toBeTruthy()
+  expect(
+    card('Câbler').getByRole('combobox', { name: 'Attribuée à' }),
+  ).toHaveProperty('value', learner.id)
+})
+
+it('drops the draft of a task that left the board', async () => {
+  let listed = true
+  mockApi({
+    [`GET ${tasksPath}`]: () => ({
+      body: {
+        tasks: listed ? [task(14, { title: 'Percer' })] : [],
+        assignees,
+      },
+    }),
+  })
+  const { client } = await renderBoard()
+  await screen.findByRole('heading', { name: 'Percer' })
+  await userEvent.selectOptions(
+    card('Percer').getByRole('combobox', { name: 'Attribuée à' }),
+    learner.id,
+  )
+
+  listed = false
+  await client.invalidateQueries()
+  await waitFor(() =>
+    expect(screen.queryByRole('heading', { name: 'Percer' })).toBeNull(),
+  )
+  listed = true
+  await client.invalidateQueries()
+
+  await screen.findByRole('heading', { name: 'Percer' })
+  expect(
+    card('Percer').getByRole('combobox', { name: 'Attribuée à' }),
+  ).toHaveProperty('value', '')
+  expect(
+    card('Percer').getByRole('button', { name: 'Enregistrer' }),
+  ).toHaveProperty('disabled', true)
+})

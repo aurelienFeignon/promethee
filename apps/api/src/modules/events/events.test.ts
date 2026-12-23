@@ -7,15 +7,17 @@ type Harness = Awaited<ReturnType<typeof createHarness>>
 let harness: Harness
 let base: string
 let sessionChecksFail = false
+let failedChecks = 0
 
 async function start() {
   const started = await createHarness((database, folder) => ({
     repository: {
       ...database.auth,
-      findProfile: (...args: Parameters<typeof database.auth.findProfile>) =>
-        sessionChecksFail
-          ? Promise.reject(new Error('Database unavailable'))
-          : database.auth.findProfile(...args),
+      findProfile: (...args: Parameters<typeof database.auth.findProfile>) => {
+        if (!sessionChecksFail) return database.auth.findProfile(...args)
+        failedChecks++
+        return Promise.reject(new Error('SQLITE_BUSY'))
+      },
     },
     projects: database.projects,
     artifacts: {
@@ -280,17 +282,30 @@ describe('GET /api/v1/events', () => {
     expect(await stream.ended()).toBe(true)
   })
 
-  it('ends the stream when the session can no longer be checked', async () => {
+  it('keeps the stream open when a session check fails', async () => {
     const learner = await harness.signIn('LEARNER')
     const response = await openStream(learner.cookie)
     const stream = frames(response)
     expect(await stream.next()).toBe('retry: 5000')
+    const before = failedChecks
     sessionChecksFail = true
     try {
-      expect(await stream.ended()).toBe(true)
+      await expect.poll(() => failedChecks - before).toBeGreaterThan(1)
     } finally {
       sessionChecksFail = false
     }
+
+    // The stream still delivers notices, then ends once the session is gone.
+    await send('POST', '/projects', learner.cookie, {
+      title: 'Still listening',
+      description: '',
+    })
+    expect(await stream.nextEvent()).toMatchObject({
+      type: 'project.created',
+      by: learner.id,
+    })
+    await send('POST', '/auth/logout', learner.cookie)
+    expect(await stream.ended()).toBe(true)
   })
 
   it('cuts the open streams when the server closes', async () => {

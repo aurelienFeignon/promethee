@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Alert, Box, Button, Stack, TextField, Typography } from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -51,19 +51,22 @@ function AssigneeField({
 function TaskCard({
   task,
   assignees,
+  draft,
+  setDraft,
   update,
   conflict,
   onConflict,
 }: {
   task: ProjectTask
   assignees: Assignee[]
+  draft: Draft | undefined
+  setDraft: (draft: Draft) => void
   update: (id: string, changes: Draft) => Promise<ProjectTask>
   conflict: boolean
   onConflict: (id: string) => Promise<void>
 }) {
   const { t } = useTranslation(['projects', 'errors'])
   const id = useId()
-  const [draft, setDraft] = useState<Draft | null>(null)
   const current = draft ?? {
     status: task.status,
     assigneeId: task.assigneeId,
@@ -71,19 +74,15 @@ function TaskCard({
   }
   const saving = useMutation({
     mutationFn: (value: Draft) => update(task.id, value),
-    onSuccess: () => setDraft(null),
     async onError(error) {
-      if (isConflict(error)) {
-        setDraft(null)
-        await onConflict(task.id)
-      }
+      if (isConflict(error)) await onConflict(task.id)
     },
   })
   const modified =
     current.status !== task.status || current.assigneeId !== task.assigneeId
   // The draft is kept: the 409 answer still protects the newer version.
   const stale =
-    draft !== null && draft.version !== task.version && !saving.isPending
+    draft !== undefined && draft.version !== task.version && !saving.isPending
   return (
     <SurfacePanel labelId={id}>
       <Stack
@@ -166,6 +165,16 @@ export function ProjectBoard({
   // The board keeps the conflict: a refresh may move the card to another
   // column, which remounts it and drops its own mutation state.
   const [conflictId, setConflictId] = useState<string | null>(null)
+  // Unsaved changes by task, kept here for the same reason: a change made by
+  // another account may move the card while it is being edited.
+  const [drafts, setDrafts] = useState<Partial<Record<string, Draft>>>({})
+  const setDraft = (id: string, draft: Draft | null) =>
+    setDrafts((current) => {
+      const next = { ...current }
+      if (draft) next[id] = draft
+      else delete next[id]
+      return next
+    })
   const [title, setTitle] = useState('')
   const [assigneeId, setAssigneeId] = useState<string | null>(null)
   const client = createApiClient({
@@ -178,6 +187,18 @@ export function ProjectBoard({
     retry: false,
   })
   const refresh = () => queryClient.invalidateQueries({ queryKey: key })
+  // Drafts of tasks that left the board are dropped.
+  useEffect(() => {
+    if (!board.data) return
+    const ids = new Set(board.data.tasks.map((task) => task.id))
+    setDrafts((current) =>
+      Object.keys(current).every((id) => ids.has(id))
+        ? current
+        : Object.fromEntries(
+            Object.entries(current).filter(([id]) => ids.has(id)),
+          ),
+    )
+  }, [board.data])
   const create = useMutation({
     mutationFn: () =>
       client.createProjectTask(projectId, { title, assigneeId }),
@@ -193,6 +214,7 @@ export function ProjectBoard({
       .getQueryData<typeof board.data>(key)
       ?.tasks.find((task) => task.id === id)?.status
   async function onConflict(id: string) {
+    setDraft(id, null)
     setConflictId(id)
     const before = statusOf(id)
     await refresh()
@@ -202,9 +224,12 @@ export function ProjectBoard({
     setConflictId((current) => (current === id ? null : current))
     const moved = statusOf(id) !== changes.status
     const result = await client.updateProjectTask(projectId, id, changes)
+    // The draft follows the saved version until the board shows it.
+    setDraft(id, { ...changes, version: result.version })
     setNotice(true)
     if (moved) heading.current?.focus()
     await refresh()
+    setDraft(id, null)
     return result
   }
 
@@ -265,6 +290,8 @@ export function ProjectBoard({
                       key={task.id}
                       task={task}
                       assignees={board.data.assignees}
+                      draft={drafts[task.id]}
+                      setDraft={(draft) => setDraft(task.id, draft)}
                       update={update}
                       conflict={conflictId === task.id}
                       onConflict={onConflict}

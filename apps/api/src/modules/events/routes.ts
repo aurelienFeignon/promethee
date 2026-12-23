@@ -60,13 +60,20 @@ export const eventsRoutes: FastifyPluginAsync<Options> = async (
         response.write(`data: ${JSON.stringify(event)}\n\n`)
       })
       const heartbeat = setInterval(() => {
-        void getProfile(request)
-          .catch(() => null)
-          .then((profile) => {
+        // A failed check (busy database…) skips this tick: only a missing
+        // session ends the stream.
+        getProfile(request).then(
+          (profile) => {
             if (closed) return
             if (profile) response.write(': ping\n\n')
             else response.end()
-          })
+          },
+          (error: unknown) =>
+            request.log.warn(
+              { err: error },
+              'Event stream session check failed',
+            ),
+        )
       }, heartbeatMs)
 
       response.once('close', () => {

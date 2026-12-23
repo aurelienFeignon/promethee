@@ -2,11 +2,18 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { cleanup, waitFor } from '@testing-library/react'
 import { useQuery } from '@tanstack/react-query'
-import { createApiClient } from '@promethee/api-client'
-import { reopenDelayMs, useRealtimeEvents } from './useRealtimeEvents'
+import { ApiError, createApiClient } from '@promethee/api-client'
+import {
+  maxReopenDelayMs,
+  reopenDelay,
+  reopenDelayMs,
+  useRealtimeEvents,
+} from './useRealtimeEvents'
 import {
   FakeEventSource,
   admin,
+  apiError,
+  deferred,
   learner,
   mockApi,
   renderWithProviders,
@@ -28,10 +35,31 @@ const paths = {
   files: `/projects/${projectId}/artifacts`,
 }
 
-/** Mounts the project queries of the web app next to the realtime hook. */
+const sessionKey = ['session']
+
+/**
+ * Mounts the session and project queries of the web app next to the
+ * realtime hook, which listens while the session holds a profile.
+ */
 function Probe() {
   const client = createApiClient({ getLanguage: () => 'fr' })
-  useRealtimeEvents(learner.id, client.eventsUrl())
+  const session = useQuery({
+    queryKey: sessionKey,
+    queryFn: async ({ signal }) => {
+      try {
+        return await client.getProfile(signal)
+      } catch (error) {
+        if (error instanceof ApiError && error.code === 'UNAUTHENTICATED')
+          return null
+        throw error
+      }
+    },
+  })
+  useRealtimeEvents({
+    userId: session.data?.id,
+    url: client.eventsUrl(),
+    sessionKey,
+  })
   useQuery({
     queryKey: ['projects', learner.id, 1],
     queryFn: ({ signal }) => client.listProjects(1, signal),
@@ -51,8 +79,11 @@ function Probe() {
   return null
 }
 
-async function renderProbe() {
+async function renderProbe(
+  me: () => Promise<object> | object = () => ({ body: learner }),
+) {
   const api = mockApi({
+    'GET /me': me,
     'GET /projects': { body: { entries: [], hasMore: false } },
     [`GET ${paths.board}`]: { body: { tasks: [], assignees: [] } },
     [`GET ${paths.otherBoard}`]: { body: { tasks: [], assignees: [] } },
@@ -66,15 +97,23 @@ async function renderProbe() {
         api.calls.filter((call) => call.path === path).length,
       ]),
     )
-  await waitFor(() =>
+  await waitFor(() => {
     expect(counts()).toEqual({
       projects: 1,
       board: 1,
       otherBoard: 1,
       files: 1,
-    }),
-  )
-  return { ...view, counts, source: FakeEventSource.instances[0]! }
+    })
+    expect(FakeEventSource.instances).toHaveLength(1)
+  })
+  const sessionChecks = () =>
+    api.calls.filter((call) => call.path === '/me').length
+  return {
+    ...view,
+    counts,
+    sessionChecks,
+    source: FakeEventSource.instances[0]!,
+  }
 }
 
 it('opens one stream with the session cookie', async () => {
@@ -148,19 +187,84 @@ it('refreshes every active query after a reconnection', async () => {
   )
 })
 
-it('opens a new stream when the browser gives up, then refreshes', async () => {
-  const { counts, source } = await renderProbe()
+it('checks the session, then opens a new stream when the browser gives up', async () => {
+  const { counts, sessionChecks, source } = await renderProbe()
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   source.fail(true)
 
-  vi.advanceTimersByTime(reopenDelayMs - 1)
+  await vi.advanceTimersByTimeAsync(reopenDelayMs - 1)
+  expect(sessionChecks()).toBe(1)
   expect(FakeEventSource.instances).toHaveLength(1)
-  vi.advanceTimersByTime(1)
+  await vi.advanceTimersByTimeAsync(1)
+  await vi.waitFor(() => expect(FakeEventSource.instances).toHaveLength(2))
+  expect(sessionChecks()).toBe(2)
   vi.useRealTimers()
-  expect(FakeEventSource.instances).toHaveLength(2)
 
   FakeEventSource.instances[1]!.open()
   await waitFor(() => expect(counts().otherBoard).toBe(2))
+})
+
+it('stops reopening once the session has ended', async () => {
+  let signedIn = true
+  const { sessionChecks, source } = await renderProbe(() =>
+    signedIn ? { body: learner } : apiError('UNAUTHENTICATED', 401),
+  )
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  signedIn = false
+  source.fail(true)
+
+  await vi.advanceTimersByTimeAsync(reopenDelayMs)
+  await vi.waitFor(() => expect(sessionChecks()).toBe(2))
+  await vi.advanceTimersByTimeAsync(maxReopenDelayMs * 2)
+
+  expect(FakeEventSource.instances).toHaveLength(1)
+  expect(sessionChecks()).toBe(2)
+})
+
+it('backs off on repeated refusals and starts over after an accepted stream', async () => {
+  const { source } = await renderProbe()
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  const reopened = async (count: number) =>
+    vi.waitFor(() => expect(FakeEventSource.instances).toHaveLength(count))
+
+  source.fail(true)
+  await vi.advanceTimersByTimeAsync(reopenDelayMs)
+  await reopened(2)
+  FakeEventSource.instances[1]!.fail(true)
+  await vi.advanceTimersByTimeAsync(2 * reopenDelayMs - 1)
+  expect(FakeEventSource.instances).toHaveLength(2)
+  await vi.advanceTimersByTimeAsync(1)
+  await reopened(3)
+
+  FakeEventSource.instances[2]!.open()
+  FakeEventSource.instances[2]!.fail(true)
+  await vi.advanceTimersByTimeAsync(reopenDelayMs)
+  await reopened(4)
+})
+
+it('doubles the reopening delay up to five minutes', () => {
+  expect([1, 2, 3, 6, 7, 20].map(reopenDelay)).toEqual([
+    5_000, 10_000, 20_000, 160_000, 300_000, 300_000,
+  ])
+  expect(maxReopenDelayMs).toBe(300_000)
+})
+
+it('opens nothing when unmounted during the session check', async () => {
+  const pending = deferred<object>()
+  let held = false
+  const { source, unmount } = await renderProbe(() =>
+    held ? pending.promise : { body: learner },
+  )
+  held = true
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  source.fail(true)
+  await vi.advanceTimersByTimeAsync(reopenDelayMs)
+
+  unmount()
+  pending.resolve({ body: learner })
+  await vi.advanceTimersByTimeAsync(maxReopenDelayMs)
+
+  expect(FakeEventSource.instances).toHaveLength(1)
 })
 
 it('closes the stream on unmount', async () => {
@@ -186,7 +290,7 @@ it('cancels a pending reopening on unmount', async () => {
 it('opens no stream without a signed-in profile', async () => {
   mockApi({})
   function Anonymous() {
-    useRealtimeEvents(undefined, '/api/v1/events')
+    useRealtimeEvents({ userId: undefined, url: '/api/v1/events', sessionKey })
     return null
   }
   await renderWithProviders(<Anonymous />)

@@ -1,10 +1,18 @@
 import { useEffect } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import type { QueryKey } from '@tanstack/react-query'
 import { realtimeEventSchema } from '@promethee/api-client'
 import type { RealtimeEvent } from '@promethee/api-client'
 
-/** Delay before opening a new stream once the browser has given up. */
+/** First delay before opening a new stream once the browser has given up. */
 export const reopenDelayMs = 5_000
+/** Longest delay between two refused streams (session limit, proxy error). */
+export const maxReopenDelayMs = 5 * 60_000
+
+/** Delay before the given consecutive reopening, doubled each time. */
+export function reopenDelay(attempt: number) {
+  return Math.min(reopenDelayMs * 2 ** (attempt - 1), maxReopenDelayMs)
+}
 
 function queryKeyOf(event: RealtimeEvent, userId: string) {
   switch (event.type) {
@@ -31,18 +39,37 @@ function parse(data: unknown) {
  * and refreshes the matching queries (ADR 0002). Missed notices are not
  * replayed: after an interruption, every active query is refreshed.
  */
-export function useRealtimeEvents(userId: string | undefined, url: string) {
+export function useRealtimeEvents({
+  userId,
+  url,
+  sessionKey,
+}: {
+  userId: string | undefined
+  url: string
+  /** Query holding the profile, or null once signed out. */
+  sessionKey: QueryKey
+}) {
   const queryClient = useQueryClient()
   useEffect(() => {
     if (!userId) return
     const user = userId
     let source: EventSource
     let interrupted = false
+    let refused = 0
+    let stopped = false
     let reopen: ReturnType<typeof setTimeout> | undefined
+
+    // A refused stream may mean that the session ended: the session query
+    // decides, and signing out unmounts this hook.
+    async function retry() {
+      await queryClient.refetchQueries({ queryKey: sessionKey })
+      if (!stopped && queryClient.getQueryData(sessionKey)) open()
+    }
 
     function open() {
       source = new EventSource(url, { withCredentials: true })
       source.onopen = () => {
+        refused = 0
         if (!interrupted) return
         interrupted = false
         void queryClient.invalidateQueries({ type: 'active' })
@@ -50,9 +77,9 @@ export function useRealtimeEvents(userId: string | undefined, url: string) {
       source.onerror = () => {
         interrupted = true
         // The browser retries by itself unless the response was refused
-        // (proxy error during a restart, session limit…).
+        // (expired session, session limit, proxy error during a restart…).
         if (source.readyState === EventSource.CLOSED)
-          reopen = setTimeout(open, reopenDelayMs)
+          reopen = setTimeout(() => void retry(), reopenDelay(++refused))
       }
       source.onmessage = ({ data }) => {
         const event = parse(data)
@@ -65,8 +92,9 @@ export function useRealtimeEvents(userId: string | undefined, url: string) {
 
     open()
     return () => {
+      stopped = true
       clearTimeout(reopen)
       source.close()
     }
-  }, [queryClient, userId, url])
+  }, [queryClient, userId, url, sessionKey])
 }

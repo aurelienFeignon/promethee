@@ -90,7 +90,7 @@ Dans une leçon, l’encart **Ma réalisation** rattache un STL déposé par le 
 
 ## Mises à jour en direct
 
-Une fois connecté, le navigateur ouvre `GET /api/v1/events`, un flux Server-Sent Events. Après chaque création de projet, création ou modification de tâche, rattachement ou retrait de fichier, l’API y publie un avis qui ne contient que des identifiants, la version de la tâche et l’auteur. Le client relit alors les données concernées par les routes habituelles. Après une coupure, il recharge les requêtes affichées. Le flux exige une session, se ferme au plus 25 secondes après la déconnexion ou l’expiration de celle-ci et se limite à cinq connexions par compte (`429 TOO_MANY_STREAMS` au-delà). Les avis restent en mémoire : l’API doit tourner en une seule instance (ADR 0002).
+Une fois connecté, le navigateur ouvre `GET /api/v1/events`, un flux Server-Sent Events. Après chaque création de projet, création ou modification de tâche, rattachement ou retrait de fichier, l’API y publie un avis qui ne contient que des identifiants, la version de la tâche et l’auteur. Le client relit alors les données concernées par les routes habituelles. Après une coupure, il recharge les requêtes affichées. Si l’API refuse le flux, le client vérifie la session puis réessaie après 5 secondes, en doublant le délai jusqu’à 5 minutes. Une erreur passagère de vérification de session ne ferme pas le flux. Le flux exige une session, se ferme au plus 25 secondes après la déconnexion ou l’expiration de celle-ci et se limite à cinq connexions par compte (`429 TOO_MANY_STREAMS` au-delà). Les avis restent en mémoire : l’API doit tourner en une seule instance (ADR 0002).
 
 ## Contrôles
 

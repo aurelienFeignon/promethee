@@ -63,7 +63,7 @@ export function SessionGate() {
     },
   })
   const userId = session.data?.id
-  useRealtimeEvents(userId, client.eventsUrl())
+  useRealtimeEvents({ userId, url: client.eventsUrl(), sessionKey })
   const photo = useQuery({
     queryKey: profilePhotoKey(userId),
     queryFn: ({ signal }) => client.getProfilePhoto(signal),
