@@ -337,7 +337,7 @@
                 },
                 {
                   "title": "Si tu utilises le réseau local",
-                  "instruction": "Avec le réseau local, on envoie seulement le fichier. On lance ensuite depuis l’écran de la machine, comme avec la clé.\n- OrcaSlicer : l’adulte ouvre le projet portecles, tranche, puis clique sur Imprimer la plaque (Print plate). Dans la fenêtre d’envoi, il décoche les cases Envoyer & Imprimer (Upload and Print) et Timelapse (Time-lapse). Il choisit la face de la tôle tournée vers le haut, Plateau texturé (côté A) ou Plateau lisse (côté B), puis clique sur Envoyer (Upload). La fenêtre garde les cases de la dernière fois : vérifiez-les à chaque envoi.\n- ElegooSlicer : l’adulte ouvre le projet portecles, tranche, puis clique sur Print. Si la fenêtre propose une case Upload and Print ou Time-lapse, il les décoche. Vérifie sur ton écran ce que propose la fenêtre, et note-le.\n\nSur l’écran de la machine, ouvre l’icône Fichiers, onglet Local, et choisis portecles. Vérifie sur ton écran que le fichier y est.\n\nSi une case reste cochée, l’impression démarre dès l’envoi. Avant de cliquer : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine. Si l’envoi échoue, utilisez la clé USB."
+                  "instruction": "Avec le réseau local, on envoie seulement le fichier. On lance ensuite depuis l’écran de la machine, comme avec la clé.\n\nAvant tout clic : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine. Si une case reste cochée, l’impression démarre dès l’envoi.\n- OrcaSlicer : l’adulte ouvre le projet portecles, tranche, puis clique sur Imprimer la plaque (Print plate). Dans la fenêtre d’envoi, il décoche les cases Envoyer & Imprimer (Upload and Print) et Timelapse (Time-lapse). Il choisit la face de la tôle tournée vers le haut, Plateau texturé (côté A) ou Plateau lisse (côté B), puis clique sur Envoyer (Upload). La fenêtre garde les cases de la dernière fois : vérifiez-les à chaque envoi.\n- ElegooSlicer : l’adulte ouvre le projet portecles, tranche, puis clique sur Print. Si la fenêtre propose une case Upload and Print ou Time-lapse, il les décoche. Vérifie sur ton écran ce que propose la fenêtre, et note-le.\n\nSur l’écran de la machine, ouvre l’icône Fichiers, onglet Local, et choisis portecles. Vérifie sur ton écran que le fichier y est.\n\nSi l’envoi échoue, utilisez la clé USB."
                 },
                 {
                   "title": "Si tu as le module CANVAS",
@@ -345,7 +345,7 @@
                 },
                 {
                   "title": "Lire avant de lancer",
-                  "instruction": "Sur l’écran de la machine, lis la durée prévue et le nombre de couches. Compare-les avec ton carnet : ils sont proches de ceux du trancheur.\n\nNote l’heure de début. Si une case d’envoi est restée cochée et que l’impression a déjà démarré, lis-les pendant qu’elle commence."
+                  "instruction": "Sur l’écran de la machine, lis la durée prévue et le nombre de couches. Compare-les avec ton carnet : ils sont proches de ceux du trancheur.\n\nNote l’heure de début. Si l’impression a démarré toute seule à l’envoi, l’adulte l’arrête depuis l’écran : on vérifie la tôle, la porte et les cases d’envoi, puis on relance depuis l’écran de la machine."
                 },
                 {
                   "title": "Lancer",
@@ -391,7 +391,7 @@
                 },
                 {
                   "title": "If you use the local network",
-                  "instruction": "With the local network, we only send the file. We then start from the machine’s screen, as with the USB stick.\n- OrcaSlicer: the adult opens the portecles project, slices, then clicks Print plate. In the send window, they untick Upload and Print and Time-lapse. They choose the sheet side facing up, Textured Build Plate (Side A) or Smooth Build Plate (Side B), then click Upload. The window keeps last time’s boxes: check them every time you send.\n- ElegooSlicer: the adult opens the portecles project, slices, then clicks Print. If the window offers an Upload and Print or Time-lapse box, they untick it. Check on your screen what the window offers, and write it down.\n\nOn the machine’s screen, open the Files icon, Local tab, and choose portecles. Check on your screen that the file is there.\n\nIf a box stays ticked, the print starts as soon as the file is sent. Before clicking: sheet checked, door closed, hands out, and an adult in front of the machine. If sending fails, use the USB stick."
+                  "instruction": "With the local network, we only send the file. We then start from the machine’s screen, as with the USB stick.\n\nBefore any click: sheet checked, door closed, hands out, and an adult in front of the machine. If a box stays ticked, the print starts as soon as the file is sent.\n- OrcaSlicer: the adult opens the portecles project, slices, then clicks Print plate. In the send window, they untick Upload and Print and Time-lapse. They choose the sheet side facing up, Textured Build Plate (Side A) or Smooth Build Plate (Side B), then click Upload. The window keeps last time’s boxes: check them every time you send.\n- ElegooSlicer: the adult opens the portecles project, slices, then clicks Print. If the window offers an Upload and Print or Time-lapse box, they untick it. Check on your screen what the window offers, and write it down.\n\nOn the machine’s screen, open the Files icon, Local tab, and choose portecles. Check on your screen that the file is there.\n\nIf sending fails, use the USB stick."
                 },
                 {
                   "title": "If you have the CANVAS module",
@@ -399,7 +399,7 @@
                 },
                 {
                   "title": "Read before starting",
-                  "instruction": "On the machine’s screen, read the estimated time and the number of layers. Compare them with your notebook: they are close to the slicer’s.\n\nWrite down the start time. If a send box stayed ticked and the print has already started, read them while it begins."
+                  "instruction": "On the machine’s screen, read the estimated time and the number of layers. Compare them with your notebook: they are close to the slicer’s.\n\nWrite down the start time. If the print started on its own when the file was sent, the adult stops it from the screen: we check the sheet, the door and the send boxes, then start again from the machine’s screen."
                 },
                 {
                   "title": "Start",
@@ -492,7 +492,7 @@
                 },
                 {
                   "title": "Vérifier le résultat",
-                  "instruction": "Résultat attendu. Le porte-clés est sur son anneau, son texte se lit, et il mesure environ 50 × 22 × 4 mm. La tôle est propre et en place.\n\nLe carnet indique les mesures, la durée réelle et l’écart avec la durée prévue."
+                  "instruction": "Résultat attendu. Le porte-clés est sur son anneau, son texte se lit, et il mesure environ 50 × 22 × 4 mm. Si la loutre a pris le relais, elle est décollée et observée, et ses mesures sont notées. Si rien n’a été imprimé, le carnet dit pourquoi et ce que l’adulte a vérifié. La tôle est propre et en place.\n\nLe carnet indique les mesures, la durée réelle et l’écart avec la durée prévue."
                 }
               ]
             },
@@ -546,7 +546,7 @@
                 },
                 {
                   "title": "Check the result",
-                  "instruction": "Expected result. The keychain is on its ring, its text is readable, and it measures about 50 × 22 × 4 mm. The sheet is clean and in place.\n\nThe notebook shows the measurements, the real time and the difference from the estimated time."
+                  "instruction": "Expected result. The keychain is on its ring, its text is readable, and it measures about 50 × 22 × 4 mm. If the otter took over, it is removed and looked at, and its measurements are written down. If nothing was printed, the notebook says why and what the adult checked. The sheet is clean and in place.\n\nThe notebook shows the measurements, the real time and the difference from the estimated time."
                 }
               ]
             }
