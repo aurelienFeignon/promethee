@@ -345,11 +345,11 @@
                 },
                 {
                   "title": "Lire avant de lancer",
-                  "instruction": "Sur l’écran de la machine, lis la durée prévue et le nombre de couches. Compare-les avec ton carnet : ils sont proches de ceux du trancheur.\n\nNote l’heure de début. Si l’impression a démarré toute seule à l’envoi, l’adulte l’arrête depuis l’écran. Attendez que la buse soit sous 50 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte et retire le plastique déjà posé, hors de la machine. Il décoche les cases d’envoi, puis refaites les vérifications de l’étape « Lancer » avant de relancer depuis l’écran de la machine."
+                  "instruction": "Sur l’écran de la machine, lis la durée prévue et le nombre de couches. Compare-les avec ton carnet : ils sont proches de ceux du trancheur.\n\nNote l’heure de début. Si l’impression a démarré toute seule à l’envoi, l’adulte l’arrête depuis l’écran. Attendez que la buse soit sous 50 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte et retire le plastique déjà posé, hors de la machine. Il remet la tôle propre, face texturée vers le haut et bien à plat, et décoche les cases d’envoi. Avant de relancer depuis l’écran de la machine : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine."
                 },
                 {
                   "title": "Lancer",
-                  "instruction": "L’adulte vérifie que la porte est fermée et que les mains sont dehors. Puis il t’invite à appuyer sur le bouton de lancement. Son nom exact est à vérifier sur ton écran. Si l’impression a démarré toute seule, suis la conduite de l’étape « Lire avant de lancer ».\n\nLa machine chauffe et se prépare d’abord : cela peut prendre quelques minutes. Patiente."
+                  "instruction": "L’adulte vérifie que la tôle est en place, que la porte est fermée, que les mains sont dehors, et il reste devant la machine. Puis il t’invite à appuyer sur le bouton de lancement. Son nom exact est à vérifier sur ton écran. Si l’impression a démarré toute seule, suis la conduite de l’étape « Lire avant de lancer ».\n\nLa machine chauffe et se prépare d’abord : cela peut prendre quelques minutes. Patiente."
                 },
                 {
                   "title": "Observer la première couche",
@@ -399,11 +399,11 @@
                 },
                 {
                   "title": "Read before starting",
-                  "instruction": "On the machine’s screen, read the estimated time and the number of layers. Compare them with your notebook: they are close to the slicer’s.\n\nWrite down the start time. If the print started on its own when the file was sent, the adult stops it from the screen. Wait until the nozzle is below 50 °C and the bed below 40 °C. Only then does the adult open the door and remove any plastic already laid down, outside the machine. They untick the send boxes, then redo the checks of the “Start” step before starting again from the machine’s screen."
+                  "instruction": "On the machine’s screen, read the estimated time and the number of layers. Compare them with your notebook: they are close to the slicer’s.\n\nWrite down the start time. If the print started on its own when the file was sent, the adult stops it from the screen. Wait until the nozzle is below 50 °C and the bed below 40 °C. Only then does the adult open the door and remove any plastic already laid down, outside the machine. They put the clean sheet back, textured side up and flat, and untick the send boxes. Before starting again from the machine’s screen: sheet checked, door closed, hands out, and an adult in front of the machine."
                 },
                 {
                   "title": "Start",
-                  "instruction": "The adult checks that the door is closed and hands are out. Then they invite you to press the start button. Check its exact name on your screen. If the print started on its own, follow the steps in “Read before starting”.\n\nThe machine first heats up and gets ready: this can take a few minutes. Be patient."
+                  "instruction": "The adult checks that the sheet is in place, the door is closed and hands are out, and stays in front of the machine. Then they invite you to press the start button. Check its exact name on your screen. If the print started on its own, follow the steps in “Read before starting”.\n\nThe machine first heats up and gets ready: this can take a few minutes. Be patient."
                 },
                 {
                   "title": "Watch the first layer",
