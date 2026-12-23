@@ -17,23 +17,29 @@ import { Preferences } from '../components/Preferences'
 import { WorkshopBrand } from '../components/WorkshopBrand'
 import { WorkshopIcon } from '../components/WorkshopIcon'
 import { designTokens } from '@promethee/design-tokens'
-import { bodyFontFamily, monoFontFamily, surfaceEdgeSx } from '../theme'
+import { bodyFontFamily, glow, monoFontFamily, surfaceEdgeSx } from '../theme'
 
 /**
  * Floating bars of the Stitch screens: translucent and blurred, opaque when
  * the person asks for less transparency or the browser cannot blur.
  */
-const floatingBarSx = {
-  bgcolor:
-    'color-mix(in srgb, var(--mui-palette-background-paper) 86%, transparent)',
-  backdropFilter: 'blur(12px)',
-  '@supports not (backdrop-filter: blur(1px))': { bgcolor: 'background.paper' },
-  '@media (prefers-reduced-transparency: reduce)': {
-    bgcolor: 'background.paper',
-    backdropFilter: 'none',
-  },
-  '@media (forced-colors: active)': { borderColor: 'CanvasText' },
-} as const
+function floatingBarSx(edge: 'Top' | 'Bottom') {
+  return {
+    border: '0 solid transparent',
+    [`border${edge}Width`]: 1,
+    bgcolor:
+      'color-mix(in srgb, var(--mui-palette-background-paper) 86%, transparent)',
+    backdropFilter: 'blur(12px)',
+    '@supports not (backdrop-filter: blur(1px))': {
+      bgcolor: 'background.paper',
+    },
+    '@media (prefers-reduced-transparency: reduce)': {
+      bgcolor: 'background.paper',
+      backdropFilter: 'none',
+    },
+    '@media (forced-colors: active)': { borderColor: 'CanvasText' },
+  } as const
+}
 
 const ellipsisSx = {
   display: 'block',
@@ -129,7 +135,7 @@ export function WorkshopLayout({
                 '&.active': {
                   bgcolor: 'primary.main',
                   color: 'primary.contrastText',
-                  boxShadow: '0 0 15px -3px rgba(249, 115, 22, 0.4)',
+                  boxShadow: `0 0 15px -3px ${glow(40)}`,
                 },
               }}
             >
@@ -151,9 +157,7 @@ export function WorkshopLayout({
             position: 'sticky',
             top: 0,
             zIndex: (theme) => theme.zIndex.appBar,
-            ...floatingBarSx,
-            border: '0 solid transparent',
-            borderBottomWidth: 1,
+            ...floatingBarSx('Bottom'),
             boxShadow: '0 4px 20px rgba(0, 0, 0, 0.25)',
           }}
         >
@@ -186,13 +190,13 @@ export function WorkshopLayout({
               flexShrink: 0,
               pl: 1,
               pr: 4,
-              borderRadius: designTokens.radius.pill,
+              borderRadius: `${designTokens.radius.pill}px`,
               bgcolor: 'background.raised',
               fontFamily: bodyFontFamily,
               fontSize: '0.875rem',
               color: 'text.primary',
               textAlign: 'left',
-              boxShadow: '0 0 12px -2px rgba(249, 115, 22, 0.2)',
+              boxShadow: `0 0 12px -2px ${glow(20)}`,
               '&:hover': { bgcolor: 'action.hover' },
               '&.Mui-focusVisible': {
                 outline: '2px solid currentColor',
@@ -255,9 +259,7 @@ export function WorkshopLayout({
             left: 0,
             right: 0,
             zIndex: (theme) => theme.zIndex.appBar,
-            ...floatingBarSx,
-            border: '0 solid transparent',
-            borderTopWidth: 1,
+            ...floatingBarSx('Top'),
             boxShadow: '0 -4px 24px rgba(0, 0, 0, 0.3)',
             pb: 'env(safe-area-inset-bottom)',
           }}

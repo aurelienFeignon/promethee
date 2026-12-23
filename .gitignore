@@ -15,3 +15,5 @@ playwright-report/
 *.tsbuildinfo
 backups/
 coverage/
+.claude/settings.local.json
+.claude/worktrees/

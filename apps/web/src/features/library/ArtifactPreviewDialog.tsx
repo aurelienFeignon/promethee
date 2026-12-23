@@ -14,7 +14,6 @@ import { useTheme } from '@mui/material/styles'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import type { createApiClient } from '@promethee/api-client'
-import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
 import { parseBinaryStl, stlDimensions } from './stl'
 
@@ -138,17 +137,11 @@ export function ArtifactPreviewDialog({
       </DialogContent>
       <DialogActions sx={{ flexWrap: 'wrap', gap: 1 }}>
         {artifact && (
-          <Button
-            href={client.artifactDownloadUrl(artifact.id)}
-            download
-            sx={{ minHeight: designTokens.touchSize }}
-          >
+          <Button href={client.artifactDownloadUrl(artifact.id)} download>
             {t('download', { name: artifact.filename })}
           </Button>
         )}
-        <Button onClick={onClose} sx={{ minHeight: designTokens.touchSize }}>
-          {t('common:close')}
-        </Button>
+        <Button onClick={onClose}>{t('common:close')}</Button>
       </DialogActions>
     </Dialog>
   )

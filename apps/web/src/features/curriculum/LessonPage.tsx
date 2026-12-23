@@ -240,7 +240,6 @@ function PracticePlate() {
             download="plaque-40x25x5.stl"
             variant="outlined"
             startIcon={<WorkshopIcon icon="download" />}
-            sx={{ minHeight: designTokens.touchSize }}
           >
             {t('downloadPlate')}
           </Button>

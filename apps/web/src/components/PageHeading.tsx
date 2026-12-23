@@ -3,6 +3,11 @@ import Box from '@mui/material/Box'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 
+const heroSize = { fontSize: 'clamp(2rem, 6vw, 3rem)', lineHeight: 1.17 }
+
+// Same breakpoint as the h1 variant of the theme, which would win otherwise.
+const heroSx = { ...heroSize, '@media (min-width: 1024px)': heroSize }
+
 /**
  * Title of a page, as in the Stitch screens: optional monospace eyebrow,
  * level-1 title, summary, and an action aligned on the right that moves
@@ -41,11 +46,7 @@ export function PageHeading({
           lang={language}
           component="h1"
           variant="h1"
-          sx={
-            hero
-              ? { fontSize: 'clamp(2rem, 6vw, 3rem)', lineHeight: 1.17 }
-              : undefined
-          }
+          sx={hero ? heroSx : undefined}
         >
           {title}
         </Typography>

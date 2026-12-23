@@ -93,7 +93,7 @@ export function MetaLabel({
         gap: 1,
         px: 2.5,
         py: 1,
-        borderRadius: 999,
+        borderRadius: `${designTokens.radius.pill}px`,
         bgcolor: tone ? toneTint(tone, 15) : 'action.hover',
         color: tone ? `${tone}.main` : 'text.primary',
         fontFamily: monoFontFamily,

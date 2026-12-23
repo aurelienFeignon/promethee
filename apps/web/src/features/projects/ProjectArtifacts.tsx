@@ -8,7 +8,6 @@ import {
   maxProjectArtifacts,
 } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
-import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { ArtifactPicker } from '../library/ArtifactPicker'
@@ -125,7 +124,6 @@ export function ProjectArtifacts({
                         setNotice(null)
                         detach.mutate(artifact.id)
                       }}
-                      sx={{ minHeight: designTokens.touchSize }}
                     >
                       {t('detachFile', { name: artifact.filename })}
                     </Button>

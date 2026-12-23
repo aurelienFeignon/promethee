@@ -722,3 +722,52 @@ test('shows the board changes of another account without reloading', async ({
     await admin.context.close()
   }
 })
+
+test('keeps the welcome headline large and long chip labels inside their pill', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  await page.getByLabel('Adresse e-mail').fill('tester@example.com')
+  await page.getByLabel('Mot de passe').fill('test-only-password')
+  await page.getByRole('button', { name: 'Se connecter' }).click()
+  // The welcome banner keeps its 48 px headline beside the h1 breakpoint.
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCSS(
+    'font-size',
+    '48px',
+  )
+
+  await page.getByRole('link', { name: 'Parcours', exact: true }).click()
+  // The featured card may still change while the progress loads: measure
+  // again until the chip stays in the page.
+  const chip = page
+    .getByRole('article')
+    .first()
+    .getByText('Dès 10 ans', { exact: true })
+    .locator('xpath=ancestor-or-self::*[contains(@class, "MuiChip-root")][1]')
+  await expect(async () => {
+    // A narrow chip wraps its label on two lines: the pill grows with it.
+    const box = await chip.evaluate((chip) => {
+      const label = chip.querySelector('.MuiChip-label')!
+      // Words that cannot fit on one line once the chip is narrow.
+      label.textContent = 'Adapté à ton âge'
+      // Height of a single line, whatever the width of the card.
+      label.style.whiteSpace = 'nowrap'
+      const oneLine = label.getBoundingClientRect().height
+      label.style.whiteSpace = ''
+      chip.style.width = '72px'
+      const outer = chip.getBoundingClientRect()
+      const inner = label.getBoundingClientRect()
+      return {
+        connected: chip.isConnected,
+        wrapped: inner.height > oneLine,
+        height: outer.height,
+        overflow: inner.bottom - outer.bottom,
+      }
+    })
+    expect(box.connected).toBe(true)
+    expect(box.wrapped).toBe(true)
+    expect(box.height).toBeGreaterThan(32)
+    expect(box.overflow).toBeLessThanOrEqual(0)
+  }).toPass()
+})

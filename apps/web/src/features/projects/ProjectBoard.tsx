@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next'
 import { ApiError, createApiClient, taskStatuses } from '@promethee/api-client'
 import type { ProjectTask } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
-import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { NativeSelectField } from '../../components/NativeSelectField'
@@ -143,7 +142,7 @@ function TaskCard({
         <Button
           type="submit"
           disabled={busy || !modified}
-          sx={{ alignSelf: 'flex-start', minHeight: designTokens.touchSize }}
+          sx={{ alignSelf: 'flex-start' }}
         >
           {t(busy ? 'savingTask' : 'saveTask')}
         </Button>
@@ -360,10 +359,7 @@ export function ProjectBoard({
                 type="submit"
                 variant="contained"
                 disabled={!title.trim() || create.isPending}
-                sx={{
-                  alignSelf: 'flex-start',
-                  minHeight: designTokens.touchSize,
-                }}
+                sx={{ alignSelf: 'flex-start' }}
               >
                 {t(create.isPending ? 'addingTask' : 'addTask')}
               </Button>

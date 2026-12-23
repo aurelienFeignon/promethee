@@ -50,6 +50,11 @@ export function toneTint(
   return `color-mix(in srgb, var(--mui-palette-${tone}-main) ${percent}%, transparent)`
 }
 
+/** Flame halo colour at `percent` % opacity, following the colour scheme. */
+export function glow(percent: number) {
+  return toneTint('primary', percent)
+}
+
 /**
  * Surfaces are told apart by tone and shadow, not by a contour. The
  * transparent border keeps their size and turns visible when the person asks
@@ -233,8 +238,7 @@ export const theme = createTheme({
           // Stitch: light top edge, flame halo on hover.
           boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.25)',
           '&:hover': {
-            boxShadow:
-              'inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 20px -4px rgba(249, 115, 22, 0.45)',
+            boxShadow: `inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 20px -4px ${glow(45)}`,
           },
         },
         sizeLarge: { minHeight: 56 },
@@ -248,6 +252,9 @@ export const theme = createTheme({
           fontSize: '0.75rem',
           letterSpacing: '0.02em',
           borderRadius: designTokens.radius.pill,
+          // A long label wraps: the pill grows with it.
+          height: 'auto',
+          minHeight: 32,
         },
         label: { whiteSpace: 'normal', paddingBlock: 4 },
       },

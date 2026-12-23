@@ -298,7 +298,6 @@ export function SessionGate() {
                 type="submit"
                 variant="contained"
                 disabled={form.formState.isSubmitting}
-                sx={{ minHeight: designTokens.touchSize }}
               >
                 {t(form.formState.isSubmitting ? 'signingIn' : 'signIn')}
               </Button>

@@ -4,7 +4,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { createApiClient, maxArtifactPageSize } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
-import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { SectionTitle } from '../../components/SectionTitle'
@@ -127,7 +126,6 @@ export function LessonRealization({
                     setNotice(null)
                     remove.mutate()
                   }}
-                  sx={{ minHeight: designTokens.touchSize }}
                 >
                   {t('removeRealization', { name: realization.filename })}
                 </Button>

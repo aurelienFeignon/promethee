@@ -22,7 +22,6 @@ import {
   WebGLRenderer,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { designTokens } from '@promethee/design-tokens'
 import type { StlMesh } from './stl'
 
 type ViewCommand =
@@ -210,7 +209,6 @@ export function StlViewer({
             variant="outlined"
             size="small"
             onClick={() => command.current(name)}
-            sx={{ minHeight: designTokens.touchSize }}
           >
             {t(name)}
           </Button>

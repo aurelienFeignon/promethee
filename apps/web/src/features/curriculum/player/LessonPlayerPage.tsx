@@ -16,7 +16,6 @@ import {
 } from '@mui/material'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../../components/QueryState'
 import { WorkshopIcon } from '../../../components/WorkshopIcon'
 import { monoFontFamily } from '../../../theme'
@@ -176,7 +175,7 @@ function LessonPlayer({
             component={Link}
             to={fullLesson}
             startIcon={<WorkshopIcon icon="close" />}
-            sx={{ minHeight: designTokens.touchSize, ml: -2 }}
+            sx={{ ml: -2 }}
           >
             {t('playerFullLesson')}
           </Button>
@@ -201,12 +200,7 @@ function LessonPlayer({
             variant="determinate"
             value={Math.round(Math.min(position / count, 1) * 100)}
             aria-labelledby="player-progress"
-            sx={{
-              height: 12,
-              borderRadius: 999,
-              bgcolor: 'action.hover',
-              '& .MuiLinearProgress-bar': { borderRadius: 999 },
-            }}
+            sx={{ height: 12 }}
           />
         )}
         <Typography

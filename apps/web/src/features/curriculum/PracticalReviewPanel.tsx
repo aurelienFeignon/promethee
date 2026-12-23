@@ -11,7 +11,6 @@ import { useTranslation } from 'react-i18next'
 import { createApiClient } from '@promethee/api-client'
 import type { PracticalStage } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
-import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 
@@ -59,7 +58,7 @@ function ConfirmReview({
         type="submit"
         variant="contained"
         disabled={!observed || save.isPending}
-        sx={{ alignSelf: 'flex-start', minHeight: designTokens.touchSize }}
+        sx={{ alignSelf: 'flex-start' }}
       >
         {t(
           save.isPending

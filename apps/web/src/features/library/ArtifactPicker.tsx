@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Button, Stack, Typography } from '@mui/material'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
 import { NativeSelectField } from '../../components/NativeSelectField'
 
@@ -118,7 +117,7 @@ export function ArtifactPicker({
             type="submit"
             variant="contained"
             disabled={!selected || pending || disabled}
-            sx={{ alignSelf: 'flex-start', minHeight: designTokens.touchSize }}
+            sx={{ alignSelf: 'flex-start' }}
           >
             {submitLabel}
           </Button>
