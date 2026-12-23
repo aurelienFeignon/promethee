@@ -21,6 +21,14 @@ function palette(colors: typeof designTokens.dark | typeof designTokens.light) {
 /** Technical labels: local JetBrains Mono, then the system monospace. */
 export const monoFontFamily = `"${designTokens.font.mono} Variable", "${designTokens.font.mono}", ui-monospace, monospace`
 
+/** A palette colour laid over the background at `percent` % opacity. */
+export function toneTint(
+  tone: 'primary' | 'secondary' | 'info' | 'success' | 'warning',
+  percent: number,
+) {
+  return `color-mix(in srgb, var(--mui-palette-${tone}-main) ${percent}%, transparent)`
+}
+
 export const theme = createTheme({
   cssVariables: { colorSchemeSelector: 'class' },
   colorSchemes: {

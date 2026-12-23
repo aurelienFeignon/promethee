@@ -5,7 +5,7 @@ import {
   WorkshopIcon,
   type WorkshopIconName,
 } from '../../components/WorkshopIcon'
-import { monoFontFamily } from '../../theme'
+import { monoFontFamily, toneTint } from '../../theme'
 
 export type SectionTone = 'primary' | 'secondary' | 'info' | 'success'
 
@@ -28,7 +28,7 @@ export function IconTile({
         height: 36,
         borderRadius: `${designTokens.radius.base}px`,
         color: `${tone}.main`,
-        bgcolor: `color-mix(in srgb, var(--mui-palette-${tone}-main) 15%, transparent)`,
+        bgcolor: toneTint(tone, 15),
       }}
     >
       <WorkshopIcon icon={icon} />
@@ -94,9 +94,7 @@ export function MetaLabel({
         px: 2.5,
         py: 1,
         borderRadius: 999,
-        bgcolor: tone
-          ? `color-mix(in srgb, var(--mui-palette-${tone}-main) 15%, transparent)`
-          : 'action.hover',
+        bgcolor: tone ? toneTint(tone, 15) : 'action.hover',
         color: tone ? `${tone}.main` : 'text.primary',
         fontFamily: monoFontFamily,
         fontSize: '0.8125rem',

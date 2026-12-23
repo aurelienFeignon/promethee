@@ -284,6 +284,14 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(page.getByText('Bonne réponse', { exact: true })).toBeVisible()
   await expect(page.getByText('Leçon terminée', { exact: true })).toBeVisible()
   await expect(lessonSteps.getByText('4 / 4 faites')).toBeVisible()
+  // A completed lesson is reviewed from its first step.
+  await page.getByRole('link', { name: 'Revoir la leçon' }).click()
+  await expect(stepHeading('Choisir le plan')).toBeFocused()
+  await expect(
+    page.getByRole('progressbar', { name: 'Étape 1 sur 4' }),
+  ).toBeVisible()
+  await page.getByRole('link', { name: 'Voir la leçon complète' }).click()
+  await expect(page.getByText('Leçon terminée', { exact: true })).toBeVisible()
   await page
     .getByRole('navigation', { name: 'Leçons du parcours' })
     .getByRole('link', { name: /Leçon suivante/ })

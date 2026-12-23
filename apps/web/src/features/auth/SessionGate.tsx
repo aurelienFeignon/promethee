@@ -18,7 +18,9 @@ import { SkillsPage } from '../curriculum/SkillsPage'
 import { HistoryPage } from '../curriculum/HistoryPage'
 import { ProjectsPage, ProjectPage } from '../projects/Pages'
 import { WorkshopLayout } from '../../layouts/WorkshopLayout'
-import { CatalogPage, CoursePage, LessonPage } from '../curriculum/Pages'
+import { CatalogPage, CoursePage } from '../curriculum/Pages'
+import { LessonPage } from '../curriculum/LessonPage'
+import { lessonPath, lessonPlayPath } from '../curriculum/lessonPath'
 import workshopArt from '../../assets/stitch/workshop.jpg'
 import { WorkshopBrand } from '../../components/WorkshopBrand'
 import { SurfacePanel } from '../../components/SurfacePanel'
@@ -172,11 +174,11 @@ export function SessionGate() {
           />
           <Route path="paths/:courseSlug" element={<CoursePage />} />
           <Route
-            path="paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug"
+            path={lessonPath(':courseSlug', ':moduleSlug', ':lessonSlug')}
             element={<LessonPage userId={profile.id} />}
           />
           <Route
-            path="paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug/play"
+            path={lessonPlayPath(':courseSlug', ':moduleSlug', ':lessonSlug')}
             element={
               <Suspense
                 fallback={

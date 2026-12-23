@@ -14,20 +14,18 @@ import {
   Stack,
   Typography,
 } from '@mui/material'
-import { useQuery } from '@tanstack/react-query'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { createApiClient } from '@promethee/api-client'
-import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../../components/QueryState'
 import { WorkshopIcon } from '../../../components/WorkshopIcon'
 import { monoFontFamily } from '../../../theme'
 import { LessonStepContent } from '../LessonSteps'
 import { useLessonExercise } from '../LessonExercise'
-import { useBookmark, type LessonRef } from '../ReadingBookmark'
+import { useCourseQuery, useLessonQuery } from '../curriculumQueries'
+import { bookmarkedStep, useBookmark, type LessonRef } from '../ReadingBookmark'
 import { SketchDiagram } from '../SketchDiagram'
-import { lessonPath } from '../lessonPath'
+import { lessonPath, type PlayerState } from '../lessonPath'
 import {
   locateLesson,
   type Lesson,
@@ -46,27 +44,17 @@ const diagramSteps: Record<string, number> = {
 
 /**
  * Step-by-step player of a lesson, at `…/lessons/:lessonSlug/play`. It
- * opens at the reading bookmark and keeps it up to date.
+ * opens at the reading bookmark, or at the first step when the navigation
+ * asks for it, and keeps the bookmark up to date.
  */
 export function LessonPlayerPage({ userId }: { userId: string }) {
   const { courseSlug = '', moduleSlug = '', lessonSlug = '' } = useParams()
-  const { t, i18n } = useTranslation('curriculum')
-  const language = resolveLocale(i18n.resolvedLanguage)
-  const client = createApiClient({ getLanguage: () => language })
+  const { t } = useTranslation('curriculum')
+  const fromStart = (useLocation().state as PlayerState | null)?.fromStart
   const lessonRef = { userId, courseSlug, moduleSlug, lessonSlug }
-  const lesson = useQuery({
-    queryKey: ['lesson', courseSlug, moduleSlug, lessonSlug, language],
-    queryFn: ({ signal }) =>
-      client.getLesson(courseSlug, moduleSlug, lessonSlug, signal),
-    // A language change swaps the text without leaving the current step.
-    placeholderData: (previous) => previous,
-    retry: false,
-  })
-  const course = useQuery({
-    queryKey: ['course', courseSlug, language],
-    queryFn: ({ signal }) => client.getCourse(courseSlug, signal),
-    retry: false,
-  })
+  // A language change swaps the text without leaving the current step.
+  const lesson = useLessonQuery(lessonRef, { keepPrevious: true })
+  const course = useCourseQuery(courseSlug)
   const bookmark = useBookmark(lessonRef)
   const failed = lesson.error ? lesson : bookmark
   return (
@@ -89,6 +77,7 @@ export function LessonPlayerPage({ userId }: { userId: string }) {
               : null
           }
           storedStep={bookmark.data.step}
+          fromStart={fromStart === true}
         />
       )}
     </Box>
@@ -100,18 +89,20 @@ function LessonPlayer({
   lesson,
   place,
   storedStep,
+  fromStart,
 }: {
   lessonRef: LessonRef
   lesson: Lesson
   place: LessonPlace | null
   storedStep: number | null
+  fromStart: boolean
 }) {
   const { t } = useTranslation('curriculum')
   const count = lesson.steps.length
   const quiz = count + 1
   const end = count + 2
   const [screen, setScreen] = useState(() => ({
-    position: storedStep && storedStep <= count ? storedStep : 1,
+    position: fromStart ? 1 : (bookmarkedStep(storedStep, count) ?? 1),
     direction: 1,
   }))
   const exercise = useLessonExercise(lessonRef)

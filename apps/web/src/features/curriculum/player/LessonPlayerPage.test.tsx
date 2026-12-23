@@ -2,9 +2,12 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { Route, Routes } from 'react-router-dom'
 import { LessonPlayerPage } from './LessonPlayerPage'
+import { bookmarkKey, useBookmark } from '../ReadingBookmark'
 import {
   apiError,
+  deferred,
   learner,
   mockApi,
   renderWithProviders,
@@ -161,6 +164,94 @@ it('writes the pending step at once when leaving the player', async () => {
     screen.queryByRole('heading', { name: 'Tracer le rectangle' }),
   ).toBeNull()
   expect(bookmarkWrites(api)).toEqual([{ step: 2 }])
+})
+
+const lessonRef = {
+  userId: learner.id,
+  courseSlug: 'freecad',
+  moduleSlug: 'discovery',
+  lessonSlug: 'first-sketch',
+}
+const pause = () => new Promise((resolve) => setTimeout(resolve, 800))
+
+it('waits for a write in flight and then sends only the latest step', async () => {
+  const first = deferred<ReturnType<typeof savedBookmark>>()
+  let writes = 0
+  const api = playerApi(null, {
+    [`POST ${lessonApi}/bookmark`]: ({ body }: { body: unknown }) =>
+      ++writes === 1 ? first.promise : savedBookmark(body, 2),
+  })
+  const { client } = await renderPlayer()
+  await expectFocusOn('Ouvrir Sketcher')
+  await userEvent.click(continueButton())
+  await vi.waitFor(() => expect(bookmarkWrites(api)).toEqual([{ step: 2 }]), {
+    timeout: 2000,
+  })
+  // Three positions, each held long enough to be written.
+  await userEvent.click(continueButton())
+  await expectFocusOn('Coter')
+  await pause()
+  await userEvent.click(screen.getByRole('button', { name: 'Retour' }))
+  await expectFocusOn('Tracer le rectangle')
+  await pause()
+  await userEvent.click(continueButton())
+  await expectFocusOn('Coter')
+  await pause()
+  expect(bookmarkWrites(api)).toEqual([{ step: 2 }])
+
+  first.resolve(savedBookmark({ step: 2 }))
+  await vi.waitFor(() =>
+    expect(bookmarkWrites(api)).toEqual([{ step: 2 }, { step: 3 }]),
+  )
+  await vi.waitFor(() =>
+    expect(client.getQueryData(bookmarkKey(lessonRef))).toEqual({
+      step: 3,
+      furthestStep: 3,
+    }),
+  )
+  await pause()
+  expect(bookmarkWrites(api)).toHaveLength(2)
+})
+
+it('keeps the step written on leaving over an older read of the lesson page', async () => {
+  const write = deferred<ReturnType<typeof savedBookmark>>()
+  const read = deferred<{ body: unknown }>()
+  let reads = 0
+  playerApi(null, {
+    [`GET ${lessonApi}/bookmark`]: () =>
+      ++reads === 1
+        ? { body: { step: null, furthestStep: null } }
+        : read.promise,
+    [`POST ${lessonApi}/bookmark`]: () => write.promise,
+  })
+  // The lesson page reads the bookmark again as soon as it opens.
+  function LessonBookmark() {
+    const bookmark = useBookmark(lessonRef)
+    return <p>Repère {bookmark.data?.step ?? 'aucun'}</p>
+  }
+  await renderWithProviders(
+    <Routes>
+      <Route
+        path={`${lessonPattern}/play`}
+        element={<LessonPlayerPage userId={learner.id} />}
+      />
+      <Route path={lessonPattern} element={<LessonBookmark />} />
+    </Routes>,
+    { route: `${lessonApi}/play` },
+  )
+  await expectFocusOn('Ouvrir Sketcher')
+  await userEvent.click(continueButton())
+  await userEvent.click(
+    screen.getByRole('link', { name: 'Voir la leçon complète' }),
+  )
+  await vi.waitFor(() => expect(reads).toBe(2))
+
+  write.resolve(savedBookmark({ step: 2 }))
+  expect(await screen.findByText('Repère 2')).toBeTruthy()
+  // The read was answered by the server before the write.
+  read.resolve({ body: { step: null, furthestStep: null } })
+  await pause()
+  expect(screen.getByText('Repère 2')).toBeTruthy()
 })
 
 it('shows the dimensioned drawing on the step that sets the dimensions', async () => {
@@ -351,6 +442,35 @@ it('reports a lost bookmark write and sends it again', async () => {
     ).toBeNull(),
   )
   expect(bookmarkWrites(api)).toEqual([{ step: 2 }, { step: 2 }])
+})
+
+it('keeps a newer step when sending a lost write again', async () => {
+  let attempts = 0
+  const api = playerApi(null, {
+    [`POST ${lessonApi}/bookmark`]: ({ body }: { body: unknown }) =>
+      ++attempts === 1
+        ? apiError('DATABASE_UNAVAILABLE', 503)
+        : savedBookmark(body),
+  })
+  await renderPlayer()
+  await expectFocusOn('Ouvrir Sketcher')
+  await userEvent.click(continueButton())
+  expect(
+    await screen.findByText(
+      'Ta position n’a pas pu être enregistrée.',
+      {},
+      { timeout: 2000 },
+    ),
+  ).toBeTruthy()
+  // The learner moves on, then retries before the new step is written.
+  await userEvent.click(continueButton())
+  await expectFocusOn('Coter')
+  await userEvent.click(screen.getByRole('button', { name: 'Réessayer' }))
+  await vi.waitFor(() =>
+    expect(bookmarkWrites(api)).toEqual([{ step: 2 }, { step: 3 }]),
+  )
+  await pause()
+  expect(bookmarkWrites(api)).toEqual([{ step: 2 }, { step: 3 }])
 })
 
 it('reports a lesson that cannot be loaded and loads it on retry', async () => {

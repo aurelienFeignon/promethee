@@ -29,3 +29,6 @@ export function parseBirthMonth(value: string, now: Date): BirthMonth | null {
   const age = ageAt(birth, now)
   return age >= learnerAgeRange.min && age <= learnerAgeRange.max ? birth : null
 }
+
+/** CLI message for a birth month refused by `parseBirthMonth`. */
+export const invalidBirthMonthMessage = `Birth month must be a past YYYY-MM giving an age from ${learnerAgeRange.min} to ${learnerAgeRange.max}.\n`

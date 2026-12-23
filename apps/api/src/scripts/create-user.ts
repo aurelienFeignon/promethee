@@ -3,7 +3,10 @@ import { z } from 'zod'
 import { roleSchema, accountEmailSchema } from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
 import { hashPassword } from '../modules/auth/password.js'
-import { parseBirthMonth } from '../modules/auth/age.js'
+import {
+  invalidBirthMonthMessage,
+  parseBirthMonth,
+} from '../modules/auth/age.js'
 import { runCli, type ScriptIo } from './cli.js'
 
 const argumentsSchema = z.union([
@@ -33,9 +36,7 @@ export async function createUser(
   const [role, email, displayName, , born] = args.data
   const birth = born === undefined ? null : parseBirthMonth(born, now)
   if (born !== undefined && !birth) {
-    io.stderr.write(
-      'Birth month must be a past YYYY-MM giving an age from 3 to 18.\n',
-    )
+    io.stderr.write(invalidBirthMonthMessage)
     return 1
   }
 

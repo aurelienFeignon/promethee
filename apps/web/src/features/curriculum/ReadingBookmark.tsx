@@ -47,6 +47,41 @@ export function useBookmark(lesson: LessonRef) {
   })
 }
 
+/**
+ * Writes the reading bookmark. The answer replaces the cached bookmark once
+ * any read still in flight is cancelled, so that an older position cannot
+ * overwrite it.
+ */
+export function useSaveBookmark(lesson: LessonRef) {
+  const { i18n } = useTranslation()
+  const queryClient = useQueryClient()
+  const client = createApiClient({
+    getLanguage: () => resolveLocale(i18n.resolvedLanguage),
+  })
+  const key = bookmarkKey(lesson)
+  return useMutation({
+    mutationFn: (step: number) =>
+      client.saveBookmark(
+        lesson.courseSlug,
+        lesson.moduleSlug,
+        lesson.lessonSlug,
+        step,
+      ),
+    async onSuccess(data) {
+      await queryClient.cancelQueries({ queryKey: key })
+      queryClient.setQueryData(key, data)
+    },
+  })
+}
+
+/** The saved step when it is still one of the lesson steps. */
+export function bookmarkedStep(
+  saved: number | null | undefined,
+  count: number,
+) {
+  return saved && saved <= count ? saved : undefined
+}
+
 export function ReadingBookmark({
   userId,
   courseSlug,
@@ -55,28 +90,16 @@ export function ReadingBookmark({
   stepTitles,
   contentLanguage,
 }: Props) {
-  const { t, i18n } = useTranslation('curriculum')
+  const { t } = useTranslation('curriculum')
   const id = useId()
-  const queryClient = useQueryClient()
   const [editedStep, setEditedStep] = useState<number | null>(null)
-  const client = createApiClient({
-    getLanguage: () => resolveLocale(i18n.resolvedLanguage),
-  })
   const lesson = { userId, courseSlug, moduleSlug, lessonSlug }
-  const key = bookmarkKey(lesson)
   const bookmark = useBookmark(lesson)
-  const saved = bookmark.data?.step
-  const current = saved && saved <= stepTitles.length ? saved : undefined
+  const current = bookmarkedStep(bookmark.data?.step, stepTitles.length)
   const step = editedStep ?? current ?? 1
-  const save = useMutation({
-    mutationFn: (value: number) =>
-      client.saveBookmark(courseSlug, moduleSlug, lessonSlug, value),
-    async onSuccess(data) {
-      await queryClient.cancelQueries({ queryKey: key })
-      queryClient.setQueryData(key, data)
-      setEditedStep(null)
-    },
-  })
+  const save = useSaveBookmark(lesson)
+  const submit = (value: number) =>
+    save.mutate(value, { onSuccess: () => setEditedStep(null) })
 
   return (
     <SurfacePanel labelId={id}>
@@ -98,7 +121,7 @@ export function ReadingBookmark({
               spacing={2}
               onSubmit={(event) => {
                 event.preventDefault()
-                save.mutate(step)
+                submit(step)
               }}
             >
               <TextField
@@ -133,7 +156,7 @@ export function ReadingBookmark({
               loadingText=""
               error={save.error}
               fetching={save.isPending}
-              retry={() => save.mutate(save.variables ?? step)}
+              retry={() => submit(save.variables ?? step)}
             />
             {save.isSuccess && (
               <Typography role="status">{t('bookmarkSaved')}</Typography>

@@ -1,5 +1,4 @@
 import {
-  Alert,
   Box,
   Button,
   Card,
@@ -13,6 +12,7 @@ import { designTokens } from '@promethee/design-tokens'
 import type { CourseSummary } from '@promethee/api-client'
 import { courseArt } from './coursePresentation'
 import { CourseAudience } from './CourseAudience'
+import { FallbackNotice } from './FallbackNotice'
 
 export function CourseCard({
   course,
@@ -76,9 +76,7 @@ export function CourseCard({
             <Typography color="text.secondary">{course.summary}</Typography>
           </Stack>
           <CourseAudience audience={course.audience} learnerAge={learnerAge} />
-          {course.locale !== language && (
-            <Alert severity="info">{t('frenchFallback')}</Alert>
-          )}
+          <FallbackNotice visible={course.locale !== language} />
           <Button
             component={Link}
             to={`/paths/${course.slug}`}

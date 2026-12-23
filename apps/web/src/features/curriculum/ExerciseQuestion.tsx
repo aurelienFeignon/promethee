@@ -10,7 +10,7 @@ import {
 import type { ExerciseChoice } from '@promethee/api-client'
 import { designTokens } from '@promethee/design-tokens'
 import { WorkshopIcon } from '../../components/WorkshopIcon'
-import { monoFontFamily } from '../../theme'
+import { monoFontFamily, toneTint } from '../../theme'
 
 const choices = ['a', 'b', 'c'] as const
 
@@ -30,8 +30,7 @@ const choiceSx = {
   '&:hover': { borderColor: 'text.secondary' },
   '&:has(input:checked)': {
     borderColor: 'primary.main',
-    bgcolor:
-      'color-mix(in srgb, var(--mui-palette-primary-main) 12%, transparent)',
+    bgcolor: toneTint('primary', 12),
   },
   '&:has(input:focus-visible)': {
     outline: '2px solid currentColor',

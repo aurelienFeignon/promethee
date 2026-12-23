@@ -1,11 +1,13 @@
 import { useEffect, useId, useRef, useState, type Ref } from 'react'
-import { Alert, Box, Button, Stack, Typography } from '@mui/material'
+import { Box, Button, Stack, Typography } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import type { ExerciseChoice } from '@promethee/api-client'
 import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../../components/QueryState'
 import { WorkshopIcon } from '../../../components/WorkshopIcon'
+import { toneTint } from '../../../theme'
 import { ExerciseQuestion } from '../ExerciseQuestion'
+import { FallbackNotice } from '../FallbackNotice'
 import type { useLessonExercise } from '../LessonExercise'
 import { PlayerActions, playerButtonSx } from './PlayerActions'
 import { sheetIn, springEasing } from './motion'
@@ -73,9 +75,7 @@ export function PlayerQuiz({
       />
       {data && (
         <>
-          {data.locale !== language && (
-            <Alert severity="info">{t('frenchFallback')}</Alert>
-          )}
+          <FallbackNotice visible={data.locale !== language} />
           <ExerciseQuestion
             id={id}
             prompt={data.prompt}
@@ -157,7 +157,7 @@ function FeedbackSheet({
         borderColor: `${tone}.main`,
         borderRadius: `${designTokens.radius.card}px`,
         bgcolor: 'background.paper',
-        backgroundImage: `linear-gradient(color-mix(in srgb, var(--mui-palette-${tone}-main) 14%, transparent), color-mix(in srgb, var(--mui-palette-${tone}-main) 14%, transparent))`,
+        backgroundImage: `linear-gradient(${toneTint(tone, 14)}, ${toneTint(tone, 14)})`,
         animation: reducedMotion
           ? 'none'
           : `${sheetIn} 380ms ${springEasing} both`,

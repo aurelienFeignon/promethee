@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useTranslation } from 'react-i18next'
-import { createApiClient } from '@promethee/api-client'
-import { resolveLocale } from '@promethee/i18n'
-import { bookmarkKey, type LessonRef } from '../ReadingBookmark'
+import { useSaveBookmark, type LessonRef } from '../ReadingBookmark'
 
 /** Quiet time before the step reached is written. */
 export const bookmarkSaveDelay = 600
@@ -11,28 +7,18 @@ export const bookmarkSaveDelay = 600
 /**
  * Saves the player position as the reading bookmark. Moves closer than the
  * delay are merged into one write, the step already stored is never sent
- * again and a pending step is written when the player closes.
+ * again and a pending step is written when the player closes. Writes go one
+ * at a time: those overtaken while another is in flight are dropped, so the
+ * last answer applied is always the latest position.
  */
 export function useBookmarkSaver(lesson: LessonRef, stored: number | null) {
-  const { i18n } = useTranslation()
-  const queryClient = useQueryClient()
-  const client = createApiClient({
-    getLanguage: () => resolveLocale(i18n.resolvedLanguage),
-  })
-  const save = useMutation({
-    mutationFn: (step: number) =>
-      client.saveBookmark(
-        lesson.courseSlug,
-        lesson.moduleSlug,
-        lesson.lessonSlug,
-        step,
-      ),
-    onSuccess: (data) => queryClient.setQueryData(bookmarkKey(lesson), data),
-  })
-  const { mutate } = save
+  const save = useSaveBookmark(lesson)
+  const { mutateAsync } = save
   const last = useRef(stored)
   const pending = useRef<number | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const queue = useRef(Promise.resolve())
+  const latest = useRef(0)
 
   const flush = useCallback(() => {
     clearTimeout(timer.current)
@@ -40,13 +26,16 @@ export function useBookmarkSaver(lesson: LessonRef, stored: number | null) {
     pending.current = null
     if (step === null || step === last.current) return
     last.current = step
-    mutate(step, {
-      // Allows the same step to be sent again on the next move.
-      onError: () => {
-        last.current = null
-      },
-    })
-  }, [mutate])
+    const write = ++latest.current
+    // The chain outlives the player, so the write sent on closing still
+    // waits for the previous one.
+    queue.current = queue.current
+      .then(() => (write === latest.current ? mutateAsync(step) : undefined))
+      .then(undefined, () => {
+        // Allows the same step to be sent again on the next move.
+        if (write === latest.current) last.current = null
+      })
+  }, [mutateAsync])
 
   const schedule = useCallback(
     (step: number) => {
@@ -64,7 +53,8 @@ export function useBookmarkSaver(lesson: LessonRef, stored: number | null) {
     flush,
     failed: save.isError,
     retry: () => {
-      pending.current = save.variables!
+      // A newer position waiting for its delay replaces the lost one.
+      pending.current ??= save.variables!
       flush()
     },
   }

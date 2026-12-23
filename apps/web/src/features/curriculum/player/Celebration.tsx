@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { Box } from '@mui/material'
 import { WorkshopIcon } from '../../../components/WorkshopIcon'
+import { toneTint } from '../../../theme'
 import { celebrationDuration, flamePop, sparkOut } from './motion'
 
 const sparks = Array.from({ length: 10 }, (_, index) => ({
@@ -74,8 +75,7 @@ export function Celebration({ reducedMotion }: { reducedMotion: boolean }) {
           borderRadius: '28px',
           color: 'primary.contrastText',
           bgcolor: 'primary.main',
-          boxShadow:
-            '0 0 0 8px color-mix(in srgb, var(--mui-palette-primary-main) 20%, transparent)',
+          boxShadow: `0 0 0 8px ${toneTint('primary', 20)}`,
           animation: playing ? `${flamePop} 600ms ease-out both` : 'none',
           '& .MuiSvgIcon-root': { fontSize: 52 },
         }}

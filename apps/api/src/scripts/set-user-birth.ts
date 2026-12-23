@@ -1,7 +1,10 @@
 import { z } from 'zod'
 import { usernameSchema } from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
-import { parseBirthMonth } from '../modules/auth/age.js'
+import {
+  invalidBirthMonthMessage,
+  parseBirthMonth,
+} from '../modules/auth/age.js'
 import { runCli, type ScriptIo } from './cli.js'
 
 /** Sets or clears the birth month of a learner and returns the exit code. */
@@ -18,9 +21,7 @@ export async function setUserBirth(
   const [username, value] = args.data
   const birth = value === 'none' ? null : parseBirthMonth(value, now)
   if (value !== 'none' && !birth) {
-    io.stderr.write(
-      'Birth month must be a past YYYY-MM giving an age from 3 to 18.\n',
-    )
+    io.stderr.write(invalidBirthMonthMessage)
     return 1
   }
 

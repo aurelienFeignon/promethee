@@ -10,6 +10,7 @@ import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { LessonSectionTitle, MetaLabel } from './LessonSectionTitle'
 import { ExerciseQuestion } from './ExerciseQuestion'
+import { FallbackNotice } from './FallbackNotice'
 
 interface Props {
   userId: string
@@ -97,9 +98,7 @@ export function LessonExercise(props: Props) {
         />
         {data && (
           <>
-            {data.locale !== language && (
-              <Alert severity="info">{t('frenchFallback')}</Alert>
-            )}
+            <FallbackNotice visible={data.locale !== language} />
             <Stack
               component="form"
               spacing={3}
