@@ -1,0 +1,567 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { maxArtifactBytes } from '@promethee/contracts'
+import { ApiError, createApiClient } from './index'
+
+const id = '00000000-0000-4000-8000-000000000001'
+const other = '00000000-0000-4000-8000-000000000002'
+const at = '2026-01-02T03:04:05.000Z'
+const profile = { id, username: 'louve', displayName: 'Louve', role: 'LEARNER' }
+const artifact = {
+  id,
+  filename: 'part.stl',
+  size: 134,
+  triangles: 1,
+  createdAt: at,
+  uploadedBy: 'Louve',
+}
+const attached = { ...artifact, attachedAt: at, attachedBy: 'Papa' }
+const project = {
+  id,
+  title: 'Robot',
+  description: '',
+  createdAt: at,
+  createdBy: 'Louve',
+}
+const task = {
+  id: other,
+  title: 'Wheels',
+  assigneeId: null,
+  status: 'TODO',
+  version: 1,
+}
+const lesson = '/paths/free%20cad/modules/d%2Fx/lessons/s%3F1'
+
+let fetchMock: ReturnType<typeof vi.fn<typeof fetch>>
+
+function respond(body: unknown, status = 200) {
+  fetchMock.mockResolvedValueOnce(
+    body === undefined
+      ? new Response(null, { status })
+      : Response.json(body, { status }),
+  )
+}
+
+function lastRequest() {
+  const [url, init] = fetchMock.mock.lastCall!
+  return { url, init: init!, headers: new Headers(init!.headers) }
+}
+
+const client = (options: Partial<Parameters<typeof createApiClient>[0]> = {}) =>
+  createApiClient({ getLanguage: () => 'en', ...options })
+
+beforeEach(() => {
+  fetchMock = vi.fn<typeof fetch>()
+  vi.stubGlobal('fetch', fetchMock)
+})
+afterEach(() => vi.unstubAllGlobals())
+
+describe('request', () => {
+  it('sends JSON headers, language, custom headers and same-origin credentials', async () => {
+    respond(profile)
+    await client({ getHeaders: () => ({ 'X-Custom': 'yes' }) }).login({
+      email: 'louve@example.com',
+      password: 'secret',
+    })
+    const { url, init, headers } = lastRequest()
+    expect(url).toBe('/api/v1/auth/login')
+    expect(init.method).toBe('POST')
+    expect(init.credentials).toBe('same-origin')
+    expect(init.body).toBe(
+      JSON.stringify({ email: 'louve@example.com', password: 'secret' }),
+    )
+    expect(headers.get('accept')).toBe('application/json')
+    expect(headers.get('accept-language')).toBe('en')
+    expect(headers.get('content-type')).toBe('application/json')
+    expect(headers.get('x-custom')).toBe('yes')
+  })
+
+  it('omits the content type and body without payload and honors options', async () => {
+    respond({ name: 'Prométhée', apiVersion: 1 })
+    const signal = new AbortController().signal
+    await client({
+      baseUrl: 'https://example.com/',
+      credentials: 'include',
+      getLanguage: () => 'fr',
+    }).getInfo(signal)
+    const { url, init, headers } = lastRequest()
+    expect(url).toBe('https://example.com/api/v1/info')
+    expect(init).toMatchObject({
+      method: 'GET',
+      credentials: 'include',
+      signal,
+    })
+    expect(init.body).toBeUndefined()
+    expect(headers.has('content-type')).toBe(false)
+    expect(headers.get('accept-language')).toBe('fr')
+  })
+
+  it('keeps a base URL without trailing slash unchanged', () => {
+    expect(
+      client({ baseUrl: 'https://example.com' }).artifactDownloadUrl('a b'),
+    ).toBe('https://example.com/api/v1/artifacts/a%20b/download')
+  })
+
+  it('maps fetch failures to NETWORK_ERROR', async () => {
+    fetchMock.mockRejectedValueOnce(new TypeError('offline'))
+    const error = await client()
+      .getInfo()
+      .catch((reason: unknown) => reason)
+    expect(error).toBeInstanceOf(ApiError)
+    expect(error).toMatchObject({
+      name: 'ApiError',
+      message: 'NETWORK_ERROR',
+      code: 'NETWORK_ERROR',
+      status: undefined,
+    })
+  })
+
+  it('rethrows the abort reason when the signal was aborted', async () => {
+    const controller = new AbortController()
+    const abort = new DOMException('aborted', 'AbortError')
+    fetchMock.mockImplementationOnce(async () => {
+      controller.abort()
+      throw abort
+    })
+    await expect(client().getInfo(controller.signal)).rejects.toBe(abort)
+  })
+
+  it('maps body read failures to NETWORK_ERROR unless aborted', async () => {
+    const broken = () =>
+      ({
+        ok: true,
+        status: 200,
+        arrayBuffer: () => Promise.reject(new TypeError('reset')),
+      }) as unknown as Response
+    fetchMock.mockResolvedValueOnce(broken())
+    await expect(client().getArtifactContent(id)).rejects.toMatchObject({
+      code: 'NETWORK_ERROR',
+    })
+
+    const controller = new AbortController()
+    const abort = new Error('stopped')
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      arrayBuffer: () => {
+        controller.abort()
+        return Promise.reject(abort)
+      },
+    } as unknown as Response)
+    await expect(
+      client().getArtifactContent(id, controller.signal),
+    ).rejects.toBe(abort)
+  })
+
+  it('throws the abort reason when aborted after the body was read', async () => {
+    const controller = new AbortController()
+    const reason = new Error('late abort')
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => {
+        controller.abort(reason)
+        return { name: 'Prométhée', apiVersion: 1 }
+      },
+    } as unknown as Response)
+    await expect(client().getInfo(controller.signal)).rejects.toBe(reason)
+  })
+
+  it('exposes the stable error code, status and params of API errors', async () => {
+    respond({ error: { code: 'ATTACHMENT_LIMIT', params: { limit: 50 } } }, 409)
+    await expect(
+      client().attachProjectArtifact(id, other),
+    ).rejects.toMatchObject({
+      code: 'ATTACHMENT_LIMIT',
+      status: 409,
+      params: { limit: 50 },
+    })
+  })
+
+  it.each([
+    ['an unknown error body', { message: 'nope' }],
+    ['a non-JSON body', undefined],
+  ])('maps %s to INVALID_RESPONSE', async (_name, body) => {
+    if (body === undefined)
+      fetchMock.mockResolvedValueOnce(new Response('<html>', { status: 502 }))
+    else respond(body, 500)
+    await expect(client().getProfile()).rejects.toMatchObject({
+      code: 'INVALID_RESPONSE',
+      status: body === undefined ? 502 : 500,
+      params: undefined,
+    })
+  })
+
+  it('rejects successful responses that do not match the contract', async () => {
+    respond({ ...profile, role: 'OWNER' })
+    await expect(client().getProfile()).rejects.toMatchObject({
+      code: 'INVALID_RESPONSE',
+      status: 200,
+    })
+  })
+})
+
+describe('artifacts', () => {
+  it('downloads binary content', async () => {
+    const bytes = new Uint8Array([1, 2, 3])
+    fetchMock.mockResolvedValueOnce(new Response(bytes))
+    const content = await client().getArtifactContent('a/b')
+    expect(new Uint8Array(content)).toEqual(bytes)
+    const { url, headers } = lastRequest()
+    expect(url).toBe('/api/v1/artifacts/a%2Fb/download')
+    expect(headers.get('accept')).toBe('application/octet-stream')
+  })
+
+  it('rejects a download body that is not binary', async () => {
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      arrayBuffer: async () => 'text',
+    } as unknown as Response)
+    await expect(client().getArtifactContent(id)).rejects.toMatchObject({
+      code: 'INVALID_RESPONSE',
+      status: 200,
+    })
+  })
+
+  it('parses download errors as JSON', async () => {
+    respond({ error: { code: 'NOT_FOUND' } }, 404)
+    await expect(client().getArtifactContent(id)).rejects.toMatchObject({
+      code: 'NOT_FOUND',
+      status: 404,
+    })
+  })
+
+  it('uploads the raw file with its encoded, trimmed name', async () => {
+    respond(artifact, 201)
+    const file = new Blob([new Uint8Array(134)])
+    await expect(
+      client().uploadArtifact('  pièce (1).stl ', file),
+    ).resolves.toEqual(artifact)
+    const { url, init, headers } = lastRequest()
+    expect(url).toBe('/api/v1/artifacts')
+    expect(init.method).toBe('POST')
+    expect(init.body).toBe(file)
+    expect(headers.get('content-type')).toBe('application/octet-stream')
+    expect(headers.get('x-artifact-name')).toBe(
+      encodeURIComponent('pièce (1).stl'),
+    )
+  })
+
+  it.each([
+    [
+      'too large files',
+      'part.stl',
+      { size: maxArtifactBytes + 1 } as Blob,
+      'ARTIFACT_TOO_LARGE',
+    ],
+    ['invalid names', '../part.obj', new Blob(['x']), 'INVALID_ARTIFACT'],
+  ])('rejects %s before sending', async (_name, filename, file, code) => {
+    await expect(client().uploadArtifact(filename, file)).rejects.toMatchObject(
+      { code, status: undefined },
+    )
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    [1, undefined, '/api/v1/artifacts?page=1'],
+    [2, { size: 50 }, '/api/v1/artifacts?page=2&size=50'],
+    [3, { mine: true }, '/api/v1/artifacts?page=3&mine=true'],
+    [4, { size: 10, mine: false }, '/api/v1/artifacts?page=4&size=10'],
+  ])(
+    'lists page %i with only the provided filters',
+    async (page, filters, url) => {
+      respond({ entries: [artifact], hasMore: false })
+      await expect(
+        client().listArtifacts(page, undefined, filters),
+      ).resolves.toEqual({ entries: [artifact], hasMore: false })
+      expect(lastRequest().url).toBe(url)
+    },
+  )
+})
+
+describe('no-content operations', () => {
+  const operations = [
+    ['logout', (api: ReturnType<typeof client>) => api.logout()],
+    [
+      'detachProjectArtifact',
+      (api: ReturnType<typeof client>) => api.detachProjectArtifact(id, other),
+    ],
+    [
+      'removeRealization',
+      (api: ReturnType<typeof client>) =>
+        api.removeRealization('free cad', 'd/x', 's?1'),
+    ],
+  ] as const
+
+  it.each(operations)('%s resolves on 204', async (_name, call) => {
+    respond(undefined, 204)
+    await expect(call(client())).resolves.toBeUndefined()
+  })
+
+  it.each(operations)('%s rejects other successes', async (_name, call) => {
+    respond({}, 200)
+    await expect(call(client())).rejects.toMatchObject({
+      code: 'INVALID_RESPONSE',
+      status: 200,
+    })
+  })
+})
+
+type Client = ReturnType<typeof client>
+const operations: {
+  name: string
+  call: (api: Client, signal: AbortSignal) => Promise<unknown>
+  method: string
+  url: string
+  payload?: unknown
+  response: unknown
+}[] = [
+  {
+    name: 'getProfilePhoto',
+    call: (api, signal) => api.getProfilePhoto(signal),
+    method: 'GET',
+    url: '/me/photo',
+    response: { image: null },
+  },
+  {
+    name: 'setProfilePhoto',
+    call: (api) => api.setProfilePhoto(null),
+    method: 'POST',
+    url: '/me/photo',
+    payload: { image: null },
+    response: { image: null },
+  },
+  {
+    name: 'getPracticalCandidates',
+    call: (api, signal) => api.getPracticalCandidates(signal),
+    method: 'GET',
+    url: '/skills/first-sketch/practical-reviews',
+    response: [
+      { id, displayName: 'Louve', reviewedAt: null, masteredAt: null },
+    ],
+  },
+  {
+    name: 'confirmPracticalReview',
+    call: (api) => api.confirmPracticalReview('a/b', true, 'MASTERY'),
+    method: 'POST',
+    url: '/skills/first-sketch/practical-reviews/a%2Fb',
+    payload: { observed: true, stage: 'MASTERY' },
+    response: { reviewedAt: at, masteredAt: at },
+  },
+  {
+    name: 'listProjectArtifacts',
+    call: (api, signal) => api.listProjectArtifacts('p/1', signal),
+    method: 'GET',
+    url: '/projects/p%2F1/artifacts',
+    response: { entries: [attached] },
+  },
+  {
+    name: 'attachProjectArtifact',
+    call: (api) => api.attachProjectArtifact('p/1', 'a?1'),
+    method: 'PUT',
+    url: '/projects/p%2F1/artifacts/a%3F1',
+    response: attached,
+  },
+  {
+    name: 'getRewards',
+    call: (api, signal) => api.getRewards(signal),
+    method: 'GET',
+    url: '/me/rewards',
+    response: { lessons: 0, points: 0, badges: [] },
+  },
+  {
+    name: 'getSkills',
+    call: (api, signal) => api.getSkills(signal),
+    method: 'GET',
+    url: '/me/skills',
+    response: [],
+  },
+  {
+    name: 'getLearningHistory',
+    call: (api, signal) => api.getLearningHistory(3, signal),
+    method: 'GET',
+    url: '/me/learning-history?page=3',
+    response: { entries: [], hasMore: true },
+  },
+  {
+    name: 'getCatalog',
+    call: (api, signal) => api.getCatalog(signal),
+    method: 'GET',
+    url: '/paths',
+    response: [
+      { slug: 'freecad', title: 'FreeCAD', summary: 'S', locale: 'fr' },
+    ],
+  },
+  {
+    name: 'getCourse',
+    call: (api, signal) => api.getCourse('free cad', signal),
+    method: 'GET',
+    url: '/paths/free%20cad',
+    response: {
+      slug: 'freecad',
+      title: 'FreeCAD',
+      summary: 'S',
+      locale: 'en',
+      modules: [],
+    },
+  },
+  {
+    name: 'getLesson',
+    call: (api, signal) => api.getLesson('free cad', 'd/x', 's?1', signal),
+    method: 'GET',
+    url: lesson,
+    response: {
+      slug: 'sketch',
+      title: 'Sketch',
+      locale: 'fr',
+      minutes: 20,
+      courseSlug: 'freecad',
+      moduleSlug: 'discovery',
+      summary: 'S',
+      steps: [{ title: 'T', instruction: 'I' }],
+    },
+  },
+  {
+    name: 'getLessonCompletion',
+    call: (api, signal) =>
+      api.getLessonCompletion('free cad', 'd/x', 's?1', signal),
+    method: 'GET',
+    url: lesson + '/completion',
+    response: { completedAt: null },
+  },
+  {
+    name: 'completeLesson',
+    call: (api) => api.completeLesson('free cad', 'd/x', 's?1'),
+    method: 'POST',
+    url: lesson + '/completion',
+    response: { completedAt: at },
+  },
+  {
+    name: 'getBookmark',
+    call: (api, signal) => api.getBookmark('free cad', 'd/x', 's?1', signal),
+    method: 'GET',
+    url: lesson + '/bookmark',
+    response: { step: null },
+  },
+  {
+    name: 'saveBookmark',
+    call: (api) => api.saveBookmark('free cad', 'd/x', 's?1', 2),
+    method: 'POST',
+    url: lesson + '/bookmark',
+    payload: { step: 2 },
+    response: { step: 2 },
+  },
+  {
+    name: 'getRealization',
+    call: (api, signal) => api.getRealization('free cad', 'd/x', 's?1', signal),
+    method: 'GET',
+    url: lesson + '/realization',
+    response: { realization: null },
+  },
+  {
+    name: 'saveRealization',
+    call: (api) => api.saveRealization('free cad', 'd/x', 's?1', id),
+    method: 'PUT',
+    url: lesson + '/realization',
+    payload: { artifactId: id },
+    response: { realization: { ...artifact, attachedAt: at } },
+  },
+  {
+    name: 'getExercise',
+    call: (api, signal) => api.getExercise('free cad', 'd/x', 's?1', signal),
+    method: 'GET',
+    url: lesson + '/exercise',
+    response: null,
+  },
+  {
+    name: 'answerExercise',
+    call: (api) => api.answerExercise('free cad', 'd/x', 's?1', 'b'),
+    method: 'POST',
+    url: lesson + '/exercise',
+    payload: { selected: 'b' },
+    response: { selected: 'b', correct: false, explanation: 'Because.' },
+  },
+  {
+    name: 'listProjects',
+    call: (api, signal) => api.listProjects(2, signal),
+    method: 'GET',
+    url: '/projects?page=2',
+    response: { entries: [project], hasMore: false },
+  },
+  {
+    name: 'getProject',
+    call: (api, signal) => api.getProject('p/1', signal),
+    method: 'GET',
+    url: '/projects/p%2F1',
+    response: project,
+  },
+  {
+    name: 'createProject',
+    call: (api) => api.createProject({ title: 'Robot', description: '' }),
+    method: 'POST',
+    url: '/projects',
+    payload: { title: 'Robot', description: '' },
+    response: project,
+  },
+  {
+    name: 'getProjectBoard',
+    call: (api, signal) => api.getProjectBoard('p/1', signal),
+    method: 'GET',
+    url: '/projects/p%2F1/tasks',
+    response: { tasks: [task], assignees: [{ id, displayName: 'Louve' }] },
+  },
+  {
+    name: 'createProjectTask',
+    call: (api) =>
+      api.createProjectTask('p/1', { title: 'Wheels', assigneeId: null }),
+    method: 'POST',
+    url: '/projects/p%2F1/tasks',
+    payload: { title: 'Wheels', assigneeId: null },
+    response: task,
+  },
+  {
+    name: 'updateProjectTask',
+    call: (api) =>
+      api.updateProjectTask('p/1', 't/2', {
+        version: 1,
+        status: 'DONE',
+        assigneeId: id,
+      }),
+    method: 'PATCH',
+    url: '/projects/p%2F1/tasks/t%2F2',
+    payload: { version: 1, status: 'DONE', assigneeId: id },
+    response: { ...task, status: 'DONE', version: 2, assigneeId: id },
+  },
+  {
+    name: 'getProfile',
+    call: (api, signal) => api.getProfile(signal),
+    method: 'GET',
+    url: '/me',
+    response: profile,
+  },
+  {
+    name: 'listProfiles',
+    call: (api, signal) => api.listProfiles(signal),
+    method: 'GET',
+    url: '/users',
+    response: [profile],
+  },
+]
+
+describe('endpoints', () => {
+  it.each(operations)(
+    '$name sends $method $url and returns the parsed body',
+    async ({ call, method, url, payload, response }) => {
+      respond(response)
+      const signal = new AbortController().signal
+      await expect(call(client(), signal)).resolves.toEqual(response)
+      const { url: sent, init } = lastRequest()
+      expect(sent).toBe('/api/v1' + url)
+      expect(init.method).toBe(method)
+      expect(init.body).toBe(
+        payload === undefined ? undefined : JSON.stringify(payload),
+      )
+      if (method === 'GET') expect(init.signal).toBe(signal)
+    },
+  )
+})

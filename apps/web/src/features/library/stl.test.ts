@@ -31,5 +31,16 @@ describe('binary STL preview', () => {
     ).toBe(null)
     expect(parseBinaryStl(stl([[0, 0, 0, NaN, 0, 0, 0, 1, 0]]))).toBe(null)
     expect(parseBinaryStl(new ArrayBuffer(10))).toBe(null)
+    const overstated = stl([[0, 0, 0, 1, 0, 0, 0, 1, 0]])
+    new DataView(overstated).setUint32(80, 2, true)
+    expect(parseBinaryStl(overstated)).toBe(null)
+  })
+
+  it('keeps a null normal for a degenerate triangle', () => {
+    const mesh = parseBinaryStl(stl([[0, 0, 0, 1, 1, 1, 2, 2, 2]]))
+    expect([...(mesh?.normals ?? [])]).toEqual(
+      Array.from({ length: 9 }, () => 0),
+    )
+    expect(mesh && stlDimensions(mesh)).toEqual([2, 2, 2])
   })
 })

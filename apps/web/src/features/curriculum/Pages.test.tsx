@@ -1,0 +1,372 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { CatalogPage, CoursePage, LessonPage } from './Pages'
+import { learner, mockApi, renderWithProviders } from '../../test/render'
+import {
+  apiError,
+  course,
+  electronicsSummary,
+  freecadSummary,
+  lesson,
+  lessonApi,
+  lessonPageRoutes,
+  lessonPattern,
+  lessonRoute,
+  printingSummary,
+} from '../../test/curriculum-fixtures'
+
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
+
+describe('CatalogPage', () => {
+  it('features the FreeCAD course first and lists the others', async () => {
+    const api = mockApi({
+      'GET /paths': {
+        body: [printingSummary, freecadSummary, electronicsSummary],
+      },
+    })
+    await renderWithProviders(<CatalogPage />)
+
+    expect(screen.getByRole('status').textContent).toBe(
+      'Chargement des contenus…',
+    )
+    const articles = await screen.findAllByRole('article')
+    expect(
+      articles.map(
+        (article) => within(article).getByRole('heading').textContent,
+      ),
+    ).toEqual(['Concevoir avec FreeCAD', 'Impression 3D', 'Electronics basics'])
+    expect(
+      within(articles[0]!)
+        .getByRole('link', { name: 'Voir le parcours' })
+        .getAttribute('href'),
+    ).toBe('/paths/freecad')
+    // Only the English course warns that it is not in the interface language.
+    expect(
+      within(articles[2]!)
+        .getByRole('heading')
+        .closest('[lang]')
+        ?.getAttribute('lang'),
+    ).toBe('en')
+    expect(
+      screen.getAllByText('Ce contenu est disponible en français.'),
+    ).toHaveLength(1)
+    expect(
+      (api.fetchMock.mock.calls[0]![1]!.headers as Headers).get(
+        'Accept-Language',
+      ),
+    ).toBe('fr')
+  })
+
+  it('features the first course when FreeCAD is not published', async () => {
+    mockApi({ 'GET /paths': { body: [printingSummary] } })
+    await renderWithProviders(<CatalogPage />)
+    const [article] = await screen.findAllByRole('article')
+    expect(within(article!).getByRole('heading').textContent).toBe(
+      'Impression 3D',
+    )
+    expect(screen.getAllByRole('article')).toHaveLength(1)
+  })
+
+  it('says when nothing is published yet', async () => {
+    mockApi({ 'GET /paths': { body: [] } })
+    await renderWithProviders(<CatalogPage />)
+    expect(
+      await screen.findByText('Aucun parcours publié pour le moment.'),
+    ).toBeTruthy()
+    expect(screen.queryByRole('article')).toBeNull()
+  })
+
+  it('reports a failure and loads the catalog on retry', async () => {
+    let attempts = 0
+    mockApi({
+      'GET /paths': () =>
+        ++attempts === 1
+          ? apiError('DATABASE_UNAVAILABLE', 503)
+          : { body: [freecadSummary] },
+    })
+    await renderWithProviders(<CatalogPage />)
+    expect(await screen.findByText('La base est indisponible.')).toBeTruthy()
+    await userEvent.click(screen.getByRole('button', { name: 'Réessayer' }))
+    expect(
+      await screen.findByRole('heading', { name: 'Concevoir avec FreeCAD' }),
+    ).toBeTruthy()
+    expect(screen.queryByText('La base est indisponible.')).toBeNull()
+  })
+
+  it('requests and renders the catalog in English', async () => {
+    const api = mockApi({ 'GET /paths': { body: [electronicsSummary] } })
+    await renderWithProviders(<CatalogPage />, { language: 'en' })
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Learning paths' }),
+    ).toBeTruthy()
+    expect(
+      await screen.findByRole('link', { name: 'View learning path' }),
+    ).toBeTruthy()
+    expect(
+      screen.queryByText('This content is available in French.'),
+    ).toBeNull()
+    expect(
+      (api.fetchMock.mock.calls[0]![1]!.headers as Headers).get(
+        'Accept-Language',
+      ),
+    ).toBe('en')
+  })
+})
+
+describe('CoursePage', () => {
+  const renderCourse = (route = '/paths/freecad', language?: 'en') =>
+    renderWithProviders(<CoursePage />, {
+      route,
+      path: '/paths/:courseSlug',
+      language,
+    })
+
+  it('lists modules and links each lesson with its duration', async () => {
+    mockApi({ 'GET /paths/freecad': { body: course } })
+    const { container } = await renderCourse()
+
+    expect(
+      screen
+        .getByRole('link', { name: 'Tous les parcours' })
+        .getAttribute('href'),
+    ).toBe('/paths')
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'Concevoir avec FreeCAD',
+      }),
+    ).toBeTruthy()
+    const module = screen.getByRole('region', {
+      name: 'Découvrir l’atelier Sketcher',
+    })
+    const first = within(module).getByRole('link', {
+      name: /Première esquisse/,
+    })
+    expect(first.getAttribute('href')).toBe(lessonRoute)
+    expect(first.textContent).toContain('20 minutes')
+    expect(
+      within(module).getByRole('link', { name: /Contraintes/ }).textContent,
+    ).toContain('1 minute')
+    expect(container.querySelector('img')).not.toBeNull()
+    expect(
+      screen.queryByText('Ce contenu est disponible en français.'),
+    ).toBeNull()
+  })
+
+  it('renders a course without illustration', async () => {
+    mockApi({
+      'GET /paths/woodwork': {
+        body: { ...course, slug: 'woodwork', title: 'Menuiserie' },
+      },
+    })
+    const { container } = await renderCourse('/paths/woodwork')
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Menuiserie' }),
+    ).toBeTruthy()
+    expect(container.querySelector('img')).toBeNull()
+  })
+
+  it.each([
+    ['the course', { ...course, locale: 'fr' as const }],
+    [
+      'a module',
+      {
+        ...course,
+        locale: 'en' as const,
+        modules: [
+          { ...course.modules[0]!, locale: 'fr' as const, lessons: [] },
+        ],
+      },
+    ],
+    [
+      'a lesson',
+      {
+        ...course,
+        locale: 'en' as const,
+        modules: [
+          {
+            ...course.modules[0]!,
+            locale: 'en' as const,
+            lessons: [{ ...course.modules[0]!.lessons[0]! }],
+          },
+        ],
+      },
+    ],
+  ])(
+    'tells English readers when %s falls back to French',
+    async (_part, body) => {
+      mockApi({ 'GET /paths/freecad': { body } })
+      await renderCourse('/paths/freecad', 'en')
+      expect(
+        await screen.findByText('This content is available in French.'),
+      ).toBeTruthy()
+    },
+  )
+
+  it('does not warn when everything is translated', async () => {
+    const english = {
+      ...course,
+      locale: 'en' as const,
+      modules: [
+        {
+          ...course.modules[0]!,
+          locale: 'en' as const,
+          lessons: [
+            { ...course.modules[0]!.lessons[0]!, locale: 'en' as const },
+          ],
+        },
+      ],
+    }
+    mockApi({ 'GET /paths/freecad': { body: english } })
+    await renderCourse('/paths/freecad', 'en')
+    await screen.findByRole('heading', { level: 2 })
+    expect(
+      screen.queryByText('This content is available in French.'),
+    ).toBeNull()
+  })
+
+  it('reports a missing course and retries', async () => {
+    let attempts = 0
+    mockApi({
+      'GET /paths/freecad': () =>
+        ++attempts === 1 ? apiError('NOT_FOUND', 404) : { body: course },
+    })
+    await renderCourse()
+    expect(
+      await screen.findByText('La ressource est introuvable.'),
+    ).toBeTruthy()
+    await userEvent.click(screen.getByRole('button', { name: 'Réessayer' }))
+    expect(
+      await screen.findByRole('heading', { name: 'Concevoir avec FreeCAD' }),
+    ).toBeTruthy()
+  })
+})
+
+describe('LessonPage', () => {
+  const renderLesson = (route = lessonRoute, language?: 'en') =>
+    renderWithProviders(<LessonPage userId={learner.id} />, {
+      route,
+      path: lessonPattern,
+      language,
+    })
+
+  it('guides a FreeCAD beginner through the first sketch', async () => {
+    mockApi(lessonPageRoutes())
+    await renderLesson()
+
+    expect(screen.getAllByRole('status')[0]!.textContent).toBe(
+      'Chargement des contenus…',
+    )
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'Première esquisse',
+      }),
+    ).toBeTruthy()
+    expect(
+      screen
+        .getByRole('link', { name: 'Retour au parcours' })
+        .getAttribute('href'),
+    ).toBe('/paths/freecad')
+    expect(screen.getByText('20 minutes')).toBeTruthy()
+    expect(
+      screen.getByRole('region', { name: 'Première fois dans FreeCAD ?' }),
+    ).toBeTruthy()
+    expect(screen.getByRole('region', { name: 'Schéma coté' })).toBeTruthy()
+    expect(screen.getByText('Je suis bloqué dans FreeCAD')).toBeTruthy()
+    expect(screen.queryByText('Plaque d’exercice')).toBeNull()
+
+    const steps = screen.getByRole('region', { name: 'Étapes de la leçon' })
+    const items = within(steps).getAllByRole('listitem')
+    expect(items.map((item) => item.id)).toEqual([
+      'lesson-step-1',
+      'lesson-step-2',
+      'lesson-step-3',
+    ])
+    // Blank lines split an instruction into paragraphs.
+    expect(within(items[0]!).getByText('Lance FreeCAD.')).toBeTruthy()
+    expect(
+      within(items[0]!).getByText('Crée un nouveau document.'),
+    ).toBeTruthy()
+
+    // Side panels load their own state.
+    expect(
+      await screen.findByRole('button', {
+        name: 'Marquer la leçon comme terminée',
+      }),
+    ).toBeTruthy()
+    expect(
+      screen.getByRole('region', { name: 'Repère de lecture' }),
+    ).toBeTruthy()
+    expect(screen.getByRole('region', { name: 'Ma réalisation' })).toBeTruthy()
+    expect(screen.queryByRole('region', { name: 'Exercice' })).toBeNull()
+    expect(
+      screen.queryByText('Ce contenu est disponible en français.'),
+    ).toBeNull()
+  })
+
+  it('offers the practice plate in the 3D printing course', async () => {
+    const api = '/paths/3d-printing/modules/basics/lessons/slicing'
+    mockApi(
+      lessonPageRoutes(api, {
+        ...lesson,
+        courseSlug: '3d-printing',
+        moduleSlug: 'basics',
+        slug: 'slicing',
+        title: 'Trancher',
+      }),
+    )
+    await renderLesson(api)
+    const plate = await screen.findByRole('region', {
+      name: 'Plaque d’exercice',
+    })
+    const download = within(plate).getByRole('link', {
+      name: 'Télécharger la plaque STL',
+    })
+    expect(download.getAttribute('download')).toBe('plaque-40x25x5.stl')
+    expect(download.getAttribute('href')).toMatch(/plate-40x25x5\.stl/)
+    expect(
+      screen.queryByRole('region', { name: 'Première fois dans FreeCAD ?' }),
+    ).toBeNull()
+    expect(screen.queryByRole('region', { name: 'Schéma coté' })).toBeNull()
+  })
+
+  it('tells English readers the lesson is only in French', async () => {
+    mockApi(lessonPageRoutes())
+    await renderLesson(lessonRoute, 'en')
+    expect(
+      await screen.findByText('This content is available in French.'),
+    ).toBeTruthy()
+    expect(
+      screen
+        .getByRole('heading', { level: 1, name: 'Première esquisse' })
+        .closest('header')
+        ?.getAttribute('lang'),
+    ).toBe('fr')
+  })
+
+  it('reports a failure and loads the lesson on retry', async () => {
+    let attempts = 0
+    mockApi({
+      ...lessonPageRoutes(),
+      [`GET ${lessonApi}`]: () =>
+        ++attempts === 1 ? { status: 500, body: 'oops' } : { body: lesson },
+    })
+    await renderLesson()
+    expect(
+      await screen.findByText('La réponse de l’API est inattendue.'),
+    ).toBeTruthy()
+    await userEvent.click(screen.getByRole('button', { name: 'Réessayer' }))
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'Première esquisse',
+      }),
+    ).toBeTruthy()
+  })
+})
