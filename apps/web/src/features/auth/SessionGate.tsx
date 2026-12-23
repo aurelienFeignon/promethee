@@ -159,7 +159,10 @@ export function SessionGate() {
             path="library"
             element={<LibraryPage key={profile.id} userId={profile.id} />}
           />
-          <Route path="paths" element={<CatalogPage />} />
+          <Route
+            path="paths"
+            element={<CatalogPage learnerAge={profile.age} />}
+          />
           <Route path="paths/:courseSlug" element={<CoursePage />} />
           <Route
             path="paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug"

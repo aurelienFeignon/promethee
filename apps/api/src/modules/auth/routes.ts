@@ -10,6 +10,7 @@ import {
   profileSchema,
   profilesSchema,
 } from '@promethee/contracts'
+import type { Profile } from '@promethee/contracts'
 import type { AuthRepository } from '@promethee/database'
 import { artifactsRoutes } from '../artifacts/routes.js'
 import type { ArtifactStorage } from '../artifacts/routes.js'
@@ -21,6 +22,7 @@ import type { EventBus } from '../events/bus.js'
 import { eventsRoutes } from '../events/routes.js'
 import type { CurriculumRepository } from '@promethee/database'
 import { verifyPassword } from './password.js'
+import { accountAge } from './age.js'
 
 export interface AuthOptions {
   repository: AuthRepository
@@ -48,6 +50,23 @@ function sessionHash(request: FastifyRequest) {
     /(?:^|;\s*)promethee_session=([a-f0-9]{64})(?=;|$)/,
   )?.[1]
   return token ? digest(token) : undefined
+}
+
+/** Public profile of an account: the age replaces the birth month. */
+function toProfile(
+  account: Omit<Profile, 'age'> & {
+    birthYear: number | null
+    birthMonth: number | null
+  },
+  now: Date,
+): Profile {
+  return {
+    id: account.id,
+    username: account.username,
+    displayName: account.displayName,
+    role: account.role,
+    age: accountAge(account, now),
+  }
 }
 
 function sessionCookie(token: string, maxAge: number, origin: string) {
@@ -82,7 +101,10 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
 
   async function getProfile(request: FastifyRequest) {
     const hash = sessionHash(request)
-    return hash ? repository.findProfile(hash, new Date()) : null
+    if (!hash) return null
+    const now = new Date()
+    const account = await repository.findProfile(hash, now)
+    return account && toProfile(account, now)
   }
 
   if (curriculum)
@@ -166,7 +188,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
           'Set-Cookie',
           sessionCookie(token, sessionSeconds, request.headers.origin ?? ''),
         )
-        return reply.status(200).send(profileSchema.parse(account))
+        return reply.status(200).send(toProfile(account, new Date(now)))
       } finally {
         activeChecks--
       }
@@ -257,7 +279,14 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
         return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
       if (profile.role !== 'ADMIN')
         return reply.status(403).send({ error: { code: 'FORBIDDEN' } })
-      return reply.status(200).send(await repository.listProfiles())
+      const now = new Date()
+      return reply
+        .status(200)
+        .send(
+          (await repository.listProfiles()).map((account) =>
+            toProfile(account, now),
+          ),
+        )
     },
   )
 }

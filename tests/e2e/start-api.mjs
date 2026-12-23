@@ -14,9 +14,18 @@ process.on('exit', () => rmSync(directory, { recursive: true, force: true }))
 const result = spawnSync('pnpm', ['db:migrate'], { env, stdio: 'inherit' })
 if (result.status !== 0) process.exit(result.status ?? 1)
 
+// January ten years ago: the learner is 10 for the whole current year.
+const born = `${new Date().getUTCFullYear() - 10}-01`
 const seed = spawnSync(
   'pnpm',
-  ['user:create', 'LEARNER', 'tester@example.com', 'Test Learner'],
+  [
+    'user:create',
+    'LEARNER',
+    'tester@example.com',
+    'Test Learner',
+    '--born',
+    born,
+  ],
   { env, input: 'test-only-password', stdio: ['pipe', 'inherit', 'inherit'] },
 )
 if (seed.status !== 0) process.exit(seed.status ?? 1)

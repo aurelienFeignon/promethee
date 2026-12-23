@@ -5,7 +5,13 @@ import { ApiError, createApiClient } from './index'
 const id = '00000000-0000-4000-8000-000000000001'
 const other = '00000000-0000-4000-8000-000000000002'
 const at = '2026-01-02T03:04:05.000Z'
-const profile = { id, username: 'louve', displayName: 'Louve', role: 'LEARNER' }
+const profile = {
+  id,
+  username: 'louve',
+  displayName: 'Louve',
+  role: 'LEARNER',
+  age: 11,
+}
 const artifact = {
   id,
   filename: 'part.stl',
@@ -392,7 +398,13 @@ const operations: {
     method: 'GET',
     url: '/paths',
     response: [
-      { slug: 'freecad', title: 'FreeCAD', summary: 'S', locale: 'fr' },
+      {
+        slug: 'freecad',
+        title: 'FreeCAD',
+        summary: 'S',
+        locale: 'fr',
+        audience: { minAge: 10, maxAge: null },
+      },
     ],
   },
   {
@@ -405,6 +417,7 @@ const operations: {
       title: 'FreeCAD',
       summary: 'S',
       locale: 'en',
+      audience: null,
       modules: [],
     },
   },

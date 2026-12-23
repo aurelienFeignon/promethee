@@ -344,6 +344,67 @@ describe('reviseLessons', () => {
     }))
 })
 
+describe('audience', () => {
+  async function audience(slug: string) {
+    return raw.course.findUniqueOrThrow({
+      where: { slug },
+      select: { minAge: true, maxAge: true },
+    })
+  }
+
+  it('stores the audience on publication and leaves it empty when absent', async () => {
+    const open = course('audience-open', { a: [lesson('x')] })
+    await publish({ ...open, audience: { minAge: 10 } })
+    expect(await audience('audience-open')).toEqual({
+      minAge: 10,
+      maxAge: null,
+    })
+    await publish(course('audience-none', { a: [lesson('x')] }))
+    expect(await audience('audience-none')).toEqual({
+      minAge: null,
+      maxAge: null,
+    })
+  })
+
+  it('refuses an audience change on extension', async () => {
+    const source = {
+      ...course('audience-extend', { a: [lesson('x')] }),
+      audience: { minAge: 9, maxAge: 12 },
+    }
+    await publish(source)
+    const longer = course('audience-extend', { a: [lesson('x'), lesson('y')] })
+    expect(
+      await curriculum().extend({
+        ...longer,
+        audience: { minAge: 10, maxAge: 12 },
+      }),
+    ).toBe('conflict')
+    expect(
+      await curriculum().extend({ ...longer, audience: source.audience }),
+    ).toBe('extended')
+    expect(await audience('audience-extend')).toEqual({
+      minAge: 9,
+      maxAge: 12,
+    })
+  })
+
+  it('sets, changes and removes the audience on revision', async () => {
+    const source = course('audience-revise', { a: [lesson('x')] })
+    await publish(source)
+    const set = { ...source, audience: { minAge: 8, maxAge: 11 } }
+    expect(await curriculum().reviseLessons(set, source)).toBe('revised')
+    expect(await audience('audience-revise')).toEqual({ minAge: 8, maxAge: 11 })
+    expect(await outline('audience-revise')).toMatchObject({
+      sourceDigest: courseDigest(set),
+    })
+    expect(await curriculum().reviseLessons(source, set)).toBe('revised')
+    expect(await audience('audience-revise')).toEqual({
+      minAge: null,
+      maxAge: null,
+    })
+  })
+})
+
 describe('publishExercise', () => {
   it('stores the first exercise and returns it on later publications', async () => {
     const source = course('exercise', { first: [lesson('one')] })

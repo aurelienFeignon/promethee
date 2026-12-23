@@ -53,5 +53,9 @@
   "saveRealization": "Attach my creation",
   "replaceRealization": "Replace my creation",
   "savingRealization": "Saving…",
-  "historyRealization": "Creation: {name}"
+  "historyRealization": "Creation: {name}",
+  "audienceFrom": "Ages {minAge, number} and up",
+  "audienceRange": "Ages {minAge, number}–{maxAge, number}",
+  "audienceExact": "Age {age, number}",
+  "suitedToAge": "Suited to your age"
 }

@@ -113,6 +113,14 @@ test('validates the real API, local preferences and network recovery', async ({
   const printingCard = page.getByRole('article').filter({
     has: page.getByRole('heading', { name: '3D Printing — OrcaSlicer' }),
   })
+  // The seeded learner is 10: only the courses open to that age are marked.
+  await expect(printingCard.getByText('Ages 10 and up')).toBeVisible()
+  await expect(printingCard.getByText('Suited to your age')).toBeVisible()
+  const electronicsCard = page.getByRole('article').filter({
+    has: page.getByRole('heading', { name: 'Electronics — Fundamentals' }),
+  })
+  await expect(electronicsCard.getByText('Ages 11 and up')).toBeVisible()
+  await expect(electronicsCard.getByText('Suited to your age')).toHaveCount(0)
   await printingCard.getByRole('link', { name: 'View learning path' }).click()
   await page
     .getByRole('link', { name: /Read your first OrcaSlicer preview/ })

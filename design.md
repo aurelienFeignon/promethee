@@ -86,6 +86,10 @@ La page publique affiche la marque, les préférences de langue et de thème, pu
 
 Les composants communs vivent sous `apps/web/src/components`, la navigation sous `apps/web/src/layouts` et les composants propres au catalogue sous `apps/web/src/features/curriculum`. Ajouter une variante au thème pour les règles visuelles communes à plusieurs composants. Composer les écrans avec MUI et les tokens existants. Les modèles de cours et les états réseau restent au niveau des fonctionnalités.
 
+## Âge visé d’un parcours
+
+La carte de parcours et l’en-tête du détail affichent la tranche d’âge dans une puce en contour, sous le résumé : « Dès 10 ans », « 9–12 ans » ou « 9 ans ». Dans le catalogue et la carte vedette de l’accueil, une puce pleine `success` « Adapté à ton âge » suit la tranche lorsque l’âge du profil connecté s’y trouve. Le texte porte l’information et la couleur ne fait que la renforcer. Aucun parcours n’est masqué ni réordonné. Sans tranche ou sans âge connu, la puce de repère n’apparaît pas.
+
 ## Registre des projets
 
 La première tranche reprend la grille de cartes et l’entrée « Nos projets » des maquettes Stitch. La carte ouvre la fiche du projet. Le formulaire utilise les champs MUI standards. `PageControls` partage la navigation paginée entre l’historique et les projets. Les écrans réemploient `PageHeading`, `SurfacePanel` et `QueryState`.

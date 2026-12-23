@@ -6,7 +6,30 @@ const profile = {
   username: true,
   displayName: true,
   role: true,
+  birthYear: true,
+  birthMonth: true,
 } as const
+
+/** Birth year and month of a learner; the day is never stored. */
+export interface BirthMonth {
+  year: number
+  month: number
+}
+
+/** Maps a birth month to its two columns, which are set or cleared together. */
+function birthColumns(birth: BirthMonth | null) {
+  if (
+    birth &&
+    !(
+      Number.isInteger(birth.year) &&
+      Number.isInteger(birth.month) &&
+      birth.month >= 1 &&
+      birth.month <= 12
+    )
+  )
+    throw new RangeError('Invalid birth month')
+  return { birthYear: birth?.year ?? null, birthMonth: birth?.month ?? null }
+}
 
 export function createAuthRepository(client: PrismaClient) {
   return {
@@ -15,16 +38,39 @@ export function createAuthRepository(client: PrismaClient) {
         where: { email },
         select: { ...profile, passwordHash: true },
       }),
-    createAccount: (data: {
+    createAccount: async ({
+      birth = null,
+      ...data
+    }: {
       email: string
       displayName: string
       passwordHash: string
       role: 'ADMIN' | 'LEARNER'
-    }) =>
-      client.user.create({
-        data: { ...data, username: `u-${randomBytes(15).toString('hex')}` },
+      birth?: BirthMonth | null
+    }) => {
+      if (birth && data.role !== 'LEARNER')
+        throw new RangeError('Only a learner has a birth month')
+      return client.user.create({
+        data: {
+          ...data,
+          ...birthColumns(birth),
+          username: `u-${randomBytes(15).toString('hex')}`,
+        },
         select: profile,
-      }),
+      })
+    },
+    /** Sets or clears the birth month; only a learner may have one. */
+    async setBirthMonth(username: string, birth: BirthMonth | null) {
+      const data = birthColumns(birth)
+      const account = await client.user.findUnique({
+        where: { username },
+        select: { role: true },
+      })
+      if (!account) return 'missing' as const
+      if (birth && account.role !== 'LEARNER') return 'not-learner' as const
+      await client.user.update({ where: { username }, data })
+      return 'updated' as const
+    },
     async setAccountEmail(username: string, email: string) {
       const result = await client.user.updateMany({
         where: { username },

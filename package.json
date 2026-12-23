@@ -21,6 +21,7 @@
     "db:migrate:dev": "pnpm --filter @promethee/database exec node scripts/migrate.mjs dev",
     "user:create": "pnpm --filter @promethee/api exec tsx src/scripts/create-user.ts",
     "user:set-email": "pnpm --filter @promethee/api exec tsx src/scripts/set-user-email.ts",
+    "user:set-birth": "pnpm --filter @promethee/api exec tsx src/scripts/set-user-birth.ts",
     "content:publish": "pnpm --filter @promethee/api exec tsx src/scripts/publish-course.ts",
     "content:publish-exercise": "pnpm --filter @promethee/api exec tsx src/scripts/publish-exercise.ts"
   },

@@ -42,6 +42,7 @@ import type {
   TaskUpdate,
 } from '@promethee/contracts'
 export type {
+  Audience,
   Profile,
   RealtimeEvent,
   CourseSummary,
@@ -52,6 +53,7 @@ export type {
 } from '@promethee/contracts'
 
 export {
+  audienceIncludes,
   maxArtifactPageSize,
   maxProfilePhotoBytes,
   maxProjectArtifacts,

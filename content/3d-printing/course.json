@@ -10,6 +10,9 @@
       "summary": "Prepare a part, read its slicing preview and compare settings in the software."
     }
   },
+  "audience": {
+    "minAge": 10
+  },
   "modules": [
     {
       "slug": "first-slices",

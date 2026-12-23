@@ -11,7 +11,7 @@ import { createProjectsRepository } from './projects.js'
 export type { ProjectsRepository } from './projects.js'
 export { courseDigest } from './curriculum.js'
 export type { CurriculumRepository } from './curriculum.js'
-export type { AuthRepository } from './auth.js'
+export type { AuthRepository, BirthMonth } from './auth.js'
 
 export async function createDatabase(url: string) {
   const filename = fileURLToPath(url)

@@ -1,6 +1,8 @@
+import { randomUUID } from 'node:crypto'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { Readable } from 'node:stream'
 import type { CourseSource, ExerciseSource } from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
@@ -11,6 +13,7 @@ import { createUser } from './create-user.js'
 import { publishCourse } from './publish-course.js'
 import { publishExercise } from './publish-exercise.js'
 import { setUserEmail } from './set-user-email.js'
+import { setUserBirth } from './set-user-birth.js'
 
 let folder: string
 let databaseUrl: string
@@ -54,13 +57,22 @@ afterAll(async () => {
 
 describe('user:create', () => {
   const usage =
-    'Usage: pnpm user:create ADMIN|LEARNER email "Display name" (password on stdin)\n'
+    'Usage: pnpm user:create ADMIN|LEARNER email "Display name" [--born YYYY-MM] (password on stdin; --born for LEARNER only)\n'
 
   it.each([
     ['missing arguments', ['ADMIN', 'admin@example.com']],
     ['an unknown role', ['OWNER', 'admin@example.com', 'Admin']],
     ['an invalid email', ['ADMIN', 'not-an-email', 'Admin']],
     ['a blank display name', ['ADMIN', 'admin@example.com', '  ']],
+    [
+      'a birth month for an admin',
+      ['ADMIN', 'admin@example.com', 'Admin', '--born', '2015-06'],
+    ],
+    [
+      'a birth month without value',
+      ['LEARNER', 'kid@example.com', 'Kid', '--born'],
+    ],
+    ['an unknown option', ['LEARNER', 'kid@example.com', 'Kid', '--age', '11']],
   ])('prints the usage for %s', async (_name, argv) => {
     const streams = io('a long enough password')
     expect(await createUser(argv, streams)).toBe(1)
@@ -114,6 +126,132 @@ describe('user:create', () => {
     expect(await database.auth.findAccount('papa@example.com')).toMatchObject({
       role: 'ADMIN',
     })
+  })
+})
+
+describe('user:create --born', () => {
+  const now = new Date('2026-12-23T12:00:00Z')
+  const columns = async (email: string) => {
+    const account = await database.auth.findAccount(email)
+    return account && { year: account.birthYear, month: account.birthMonth }
+  }
+
+  it('stores the birth month of a learner', async () => {
+    const streams = io('correct horse battery')
+    expect(
+      await createUser(
+        ['LEARNER', 'born@example.com', 'Born', '--born', '2015-06'],
+        streams,
+        now,
+      ),
+    ).toBe(0)
+    expect(streams.stdout.text).toBe('Account created.\n')
+    expect(await columns('born@example.com')).toEqual({ year: 2015, month: 6 })
+  })
+
+  it.each([
+    ['a day', '2015-06-12'],
+    ['an invalid month', '2015-13'],
+    ['a future month', '2027-01'],
+    ['an age under 3', '2024-01'],
+    ['an age over 18', '2007-12'],
+  ])('rejects %s before reading the password', async (_name, born) => {
+    const streams = io('correct horse battery')
+    expect(
+      await createUser(
+        ['LEARNER', 'invalid-born@example.com', 'Kid', '--born', born],
+        streams,
+        now,
+      ),
+    ).toBe(1)
+    expect(streams.stderr.text).toBe(
+      'Birth month must be a past YYYY-MM giving an age from 3 to 18.\n',
+    )
+    expect(
+      await database.auth.findAccount('invalid-born@example.com'),
+    ).toBeNull()
+  })
+})
+
+describe('user:set-birth', () => {
+  const now = new Date('2026-12-23T12:00:00Z')
+  const usage = 'Usage: pnpm user:set-birth username YYYY-MM|none\n'
+  async function account(role: 'ADMIN' | 'LEARNER' = 'LEARNER') {
+    return database.auth.createAccount({
+      email: `${randomUUID()}@example.com`,
+      displayName: 'Birth',
+      role,
+      passwordHash: 'unused',
+    })
+  }
+  it.each([
+    ['missing arguments', ['louve']],
+    ['an invalid username', ['-bad', '2015-06']],
+    ['extra arguments', ['louve', '2015-06', 'more']],
+  ])('prints the usage for %s', async (_name, argv) => {
+    const streams = io()
+    expect(await setUserBirth(argv, streams, now)).toBe(1)
+    expect(streams.stderr.text).toBe(usage)
+  })
+
+  it('sets then removes the birth month of a learner', async () => {
+    const learner = await account()
+    const streams = io()
+    expect(
+      await setUserBirth([learner.username, '2014-09'], streams, now),
+    ).toBe(0)
+    expect(streams.stdout.text).toBe('Account birth month updated.\n')
+    const saved = await database.auth.listProfiles()
+    expect(saved.find(({ id }) => id === learner.id)).toMatchObject({
+      birthYear: 2014,
+      birthMonth: 9,
+    })
+
+    const cleared = io()
+    expect(await setUserBirth([learner.username, 'none'], cleared, now)).toBe(0)
+    expect(cleared.stdout.text).toBe('Account birth month removed.\n')
+    expect(
+      (await database.auth.listProfiles()).find(({ id }) => id === learner.id),
+    ).toMatchObject({ birthYear: null, birthMonth: null })
+  })
+
+  it('rejects an invalid birth month without touching the account', async () => {
+    const learner = await account()
+    const streams = io()
+    expect(
+      await setUserBirth([learner.username, '2025-01'], streams, now),
+    ).toBe(1)
+    expect(streams.stderr.text).toBe(
+      'Birth month must be a past YYYY-MM giving an age from 3 to 18.\n',
+    )
+  })
+
+  it('reports an unknown account', async () => {
+    const streams = io()
+    expect(await setUserBirth(['ghost', '2015-06'], streams, now)).toBe(1)
+    expect(streams.stderr.text).toBe('Account not found.\n')
+  })
+
+  it('refuses a birth month for an admin account', async () => {
+    const admin = await account('ADMIN')
+    const streams = io()
+    expect(await setUserBirth([admin.username, '2015-06'], streams, now)).toBe(
+      1,
+    )
+    expect(streams.stderr.text).toBe(
+      'Only a learner account has a birth month.\n',
+    )
+  })
+
+  it('reports a database without the migration', async () => {
+    const streams = {
+      ...io(),
+      databaseUrl: pathToFileURL(join(folder, 'unmigrated.db')).href,
+    }
+    expect(await setUserBirth(['louve', 'none'], streams, now)).toBe(1)
+    expect(streams.stderr.text).toBe(
+      'Could not update the birth month. Check the migration.\n',
+    )
   })
 })
 

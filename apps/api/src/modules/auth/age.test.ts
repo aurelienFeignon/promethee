@@ -1,0 +1,94 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { createHarness } from '../../test/harness'
+import { ageAt, parseBirthMonth } from './age'
+
+afterEach(() => {
+  vi.useRealTimers()
+})
+
+describe('ageAt', () => {
+  it('counts the birthday from the first day of the birth month (UTC)', () => {
+    const birth = { year: 2015, month: 6 }
+    expect(ageAt(birth, new Date('2026-05-31T23:59:59.999Z'))).toBe(10)
+    expect(ageAt(birth, new Date('2026-06-01T00:00:00.000Z'))).toBe(11)
+    expect(ageAt(birth, new Date('2026-12-31T23:59:59.999Z'))).toBe(11)
+    expect(ageAt({ year: 2015, month: 1 }, new Date('2026-01-01Z'))).toBe(11)
+    expect(ageAt({ year: 2015, month: 12 }, new Date('2026-11-30Z'))).toBe(10)
+  })
+})
+
+describe('parseBirthMonth', () => {
+  const now = new Date('2026-12-23T12:00:00Z')
+
+  it('accepts a learner age from 3 to 18', () => {
+    expect(parseBirthMonth('2015-06', now)).toEqual({ year: 2015, month: 6 })
+    expect(parseBirthMonth('2023-12', now)).toEqual({ year: 2023, month: 12 })
+    expect(parseBirthMonth('2008-01', now)).toEqual({ year: 2008, month: 1 })
+  })
+
+  it.each([
+    ['a day', '2015-06-12'],
+    ['a month 13', '2015-13'],
+    ['a month 0', '2015-00'],
+    ['a single-digit month', '2015-6'],
+    ['a future month', '2027-01'],
+    ['an age under 3', '2024-01'],
+    ['an age over 18', '2007-12'],
+    ['text', 'none'],
+  ])('rejects %s', (_name, value) => {
+    expect(parseBirthMonth(value, now)).toBeNull()
+  })
+})
+
+describe('GET /me', () => {
+  it('computes the age at request time without exposing the birth month', async () => {
+    const harness = await createHarness(() => ({}))
+    try {
+      const learner = await harness.signIn('LEARNER')
+      await harness.database.auth.setBirthMonth(learner.username, {
+        year: 2015,
+        month: 6,
+      })
+      const admin = await harness.signIn('ADMIN')
+      const me = (cookie: string) =>
+        harness.app.inject({ url: '/api/v1/me', headers: { cookie } })
+
+      vi.useFakeTimers({ toFake: ['Date'] })
+      vi.setSystemTime(new Date('2026-05-31T23:59:59Z'))
+      const before = await me(learner.cookie)
+      expect(before.json()).toEqual({
+        id: learner.id,
+        username: learner.username,
+        displayName: 'Test Learner',
+        role: 'LEARNER',
+        age: 10,
+      })
+      expect(before.body).not.toMatch(/birth|2015/)
+      vi.setSystemTime(new Date('2026-06-01T00:00:00Z'))
+      expect((await me(learner.cookie)).json()).toMatchObject({ age: 11 })
+
+      expect((await me(admin.cookie)).json()).toMatchObject({ age: null })
+      const users = await harness.app.inject({
+        url: '/api/v1/users',
+        headers: { cookie: admin.cookie },
+      })
+      expect(users.body).not.toMatch(/birth/)
+      expect(
+        users
+          .json<{ id: string; age: number | null }[]>()
+          .map(({ id, age }) => ({
+            id,
+            age,
+          })),
+      ).toEqual(
+        expect.arrayContaining([
+          { id: learner.id, age: 11 },
+          { id: admin.id, age: null },
+        ]),
+      )
+    } finally {
+      vi.useRealTimers()
+      await harness.close()
+    }
+  })
+})

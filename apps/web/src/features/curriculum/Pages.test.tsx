@@ -121,6 +121,61 @@ describe('CatalogPage', () => {
   })
 })
 
+describe('CatalogPage audience', () => {
+  const catalog = {
+    'GET /paths': {
+      body: [printingSummary, freecadSummary, electronicsSummary],
+    },
+  }
+  const articleOf = async (name: string) =>
+    (await screen.findByRole('heading', { name })).closest('article')!
+
+  it('marks only the courses whose audience contains the learner age', async () => {
+    mockApi(catalog)
+    await renderWithProviders(<CatalogPage learnerAge={learner.age} />)
+
+    const freecad = await articleOf('Concevoir avec FreeCAD')
+    expect(within(freecad).getByText('Dès 10 ans')).toBeTruthy()
+    expect(within(freecad).getByText('Adapté à ton âge')).toBeTruthy()
+    const printing = await articleOf('Impression 3D')
+    expect(within(printing).getByText('12–14 ans')).toBeTruthy()
+    expect(within(printing).queryByText('Adapté à ton âge')).toBeNull()
+    // A course without audience shows neither the range nor the marker.
+    const electronics = await articleOf('Electronics basics')
+    expect(within(electronics).queryByText(/ans$/)).toBeNull()
+    expect(screen.getAllByText('Adapté à ton âge')).toHaveLength(1)
+    // Every course stays listed: the marker never filters the catalog.
+    expect(screen.getAllByRole('article')).toHaveLength(3)
+  })
+
+  it('shows the audiences without marker when the age is unknown', async () => {
+    mockApi(catalog)
+    await renderWithProviders(<CatalogPage learnerAge={null} />)
+    expect(await screen.findByText('Dès 10 ans')).toBeTruthy()
+    expect(screen.getByText('12–14 ans')).toBeTruthy()
+    expect(screen.queryByText('Adapté à ton âge')).toBeNull()
+  })
+
+  it('does not mark a course when the learner is older than its audience', async () => {
+    mockApi(catalog)
+    await renderWithProviders(<CatalogPage learnerAge={15} />)
+    expect(await screen.findByText('12–14 ans')).toBeTruthy()
+    const freecad = await articleOf('Concevoir avec FreeCAD')
+    expect(within(freecad).getByText('Adapté à ton âge')).toBeTruthy()
+    expect(screen.getAllByText('Adapté à ton âge')).toHaveLength(1)
+  })
+
+  it('labels the audiences in English', async () => {
+    mockApi(catalog)
+    await renderWithProviders(<CatalogPage learnerAge={12} />, {
+      language: 'en',
+    })
+    expect(await screen.findByText('Ages 10 and up')).toBeTruthy()
+    expect(screen.getByText('Ages 12–14')).toBeTruthy()
+    expect(screen.getAllByText('Suited to your age')).toHaveLength(2)
+  })
+})
+
 describe('CoursePage', () => {
   const renderCourse = (route = '/paths/freecad', language?: 'en') =>
     renderWithProviders(<CoursePage />, {
@@ -128,6 +183,26 @@ describe('CoursePage', () => {
       path: '/paths/:courseSlug',
       language,
     })
+
+  it('shows the course audience without the catalog marker', async () => {
+    mockApi({
+      'GET /paths/freecad': { body: course },
+      'GET /paths/woodwork': {
+        body: {
+          ...course,
+          slug: 'woodwork',
+          title: 'Menuiserie',
+          audience: { minAge: 9, maxAge: 9 },
+        },
+      },
+    })
+    await renderCourse()
+    expect(await screen.findByText('Dès 10 ans')).toBeTruthy()
+    expect(screen.queryByText('Adapté à ton âge')).toBeNull()
+    cleanup()
+    await renderCourse('/paths/woodwork', 'en')
+    expect(await screen.findByText('Age 9')).toBeTruthy()
+  })
 
   it('lists modules and links each lesson with its duration', async () => {
     mockApi({ 'GET /paths/freecad': { body: course } })

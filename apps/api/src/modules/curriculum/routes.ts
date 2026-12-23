@@ -93,6 +93,12 @@ function evaluate(
   }
 }
 
+function audienceOf(course: { minAge: number | null; maxAge: number | null }) {
+  return course.minAge === null
+    ? null
+    : { minAge: course.minAge, maxAge: course.maxAge }
+}
+
 function setContentLanguage(reply: FastifyReply, locales: ContentLocale[]) {
   if (locales.length)
     reply.header('Content-Language', [...new Set(locales)].join(', '))
@@ -298,9 +304,18 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
     async (request, reply) => {
       const language = resolveLocale(request.headers['accept-language'])
       const response = (await repository.listPublished(new Date())).map(
-        ({ slug, translations }) => {
-          const { title, summary, locale } = selectText(translations, language)
-          return { slug, title, summary, locale }
+        (course) => {
+          const { title, summary, locale } = selectText(
+            course.translations,
+            language,
+          )
+          return {
+            slug: course.slug,
+            title,
+            summary,
+            locale,
+            audience: audienceOf(course),
+          }
         },
       )
       setContentLanguage(
@@ -347,9 +362,14 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
         }
       })
       setContentLanguage(reply, locales)
-      return reply
-        .status(200)
-        .send({ slug: course.slug, title, summary, locale, modules })
+      return reply.status(200).send({
+        slug: course.slug,
+        title,
+        summary,
+        locale,
+        audience: audienceOf(course),
+        modules,
+      })
     },
   )
 

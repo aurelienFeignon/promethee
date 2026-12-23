@@ -15,6 +15,26 @@ export const lessonStepSchema = z
   .strict()
 export const stepsSchema = z.array(lessonStepSchema).min(1).max(30)
 
+/** Learner ages accepted for a course audience and an account. */
+export const learnerAgeRange = { min: 3, max: 18 } as const
+const audienceAgeSchema = z
+  .number()
+  .int()
+  .min(learnerAgeRange.min)
+  .max(learnerAgeRange.max)
+/** Audience of a published course; a null maxAge means "and older". */
+export const audienceSchema = z.object({
+  minAge: audienceAgeSchema,
+  maxAge: audienceAgeSchema.nullable(),
+})
+export const audienceSourceSchema = z
+  .object({ minAge: audienceAgeSchema, maxAge: audienceAgeSchema.optional() })
+  .strict()
+  .refine(({ minAge, maxAge }) => maxAge === undefined || maxAge >= minAge, {
+    message: 'maxAge must be greater than or equal to minAge',
+    path: ['maxAge'],
+  })
+
 const localizedTitleSchema = z.object({
   title: titleSchema,
   locale: contentLocaleSchema,
@@ -22,6 +42,7 @@ const localizedTitleSchema = z.object({
 export const courseSummarySchema = localizedTitleSchema.extend({
   slug: slugSchema,
   summary: summarySchema,
+  audience: audienceSchema.nullable(),
 })
 export const catalogSchema = z.array(courseSummarySchema)
 const lessonSummarySchema = localizedTitleSchema.extend({
@@ -92,6 +113,7 @@ export const courseSourceSchema = z
     translations: z
       .object({ fr: courseText, en: courseText.optional() })
       .strict(),
+    audience: audienceSourceSchema.optional(),
     modules: uniqueSlugs(moduleSource),
   })
   .strict()
@@ -99,6 +121,20 @@ export const courseSourceSchema = z
 export type ContentLocale = z.infer<typeof contentLocaleSchema>
 export type CourseSource = z.infer<typeof courseSourceSchema>
 export type CourseSummary = z.infer<typeof courseSummarySchema>
+export type Audience = z.infer<typeof audienceSchema>
+
+/** Whether an age falls within a course audience; false when either is unknown. */
+export function audienceIncludes(
+  audience: Audience | null,
+  age: number | null,
+) {
+  return (
+    audience !== null &&
+    age !== null &&
+    age >= audience.minAge &&
+    (audience.maxAge === null || age <= audience.maxAge)
+  )
+}
 
 export const completionSchema = z.object({
   completedAt: z.iso.datetime().nullable(),

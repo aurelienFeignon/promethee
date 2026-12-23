@@ -39,6 +39,8 @@ La migration du catalogue et la publication de FreeCAD sont vérifiées sur la b
 
 Le catalogue local compte désormais trois parcours bilingues et dix leçons. FreeCAD inclut les contraintes, la protrusion et l’export STL. Impression 3D introduit les aperçus dans OrcaSlicer, et Électronique propose des activités sur papier et en simulation. Le test d’intégration vérifie qu’une extension conserve la leçon initiale, son QCM et les preuves de progression. Playwright ouvre les nouveaux parcours et vérifie l’accès aux leçons FreeCAD ajoutées.
 
+Chaque parcours peut déclarer la tranche d’âge visée. Le catalogue signale les parcours adaptés à l’âge de l’apprenant connecté, calculé à partir de l’année et du mois de naissance saisis par la ligne de commande en attendant une inscription autonome.
+
 Les dix leçons ont été révisées pour les débutants. Les étapes indiquent les prérequis, les commandes ou repères, les erreurs fréquentes et le résultat attendu en français et en anglais. OrcaSlicer dispose d’une plaque STL d’exercice et les activités d’électronique sont réalisables sur papier. La révision conserve les identifiants et l’ordre des étapes.
 
 ## Phase 3

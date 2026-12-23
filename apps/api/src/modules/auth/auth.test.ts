@@ -15,17 +15,24 @@ it('protects private profiles with an expiring and revocable session, origin che
   const filename = join(harness.folder, 'test.db')
   try {
     const passwordHash = await hashPassword(password)
-    const admin = await db.auth.createAccount({
-      email: 'admin@example.com',
-      displayName: 'Test Admin',
-      role: 'ADMIN',
-      passwordHash,
+    const { birthYear, birthMonth, ...adminAccount } =
+      await db.auth.createAccount({
+        email: 'admin@example.com',
+        displayName: 'Test Admin',
+        role: 'ADMIN',
+        passwordHash,
+      })
+    expect({ birthYear, birthMonth }).toEqual({
+      birthYear: null,
+      birthMonth: null,
     })
+    const admin = { ...adminAccount, age: null }
     const learner = {
       id: randomUUID(),
       username: 'learner',
       displayName: 'Test Learner',
       role: 'LEARNER',
+      age: null,
     }
     const sqlite = new DatabaseSync(filename)
     try {
@@ -51,9 +58,9 @@ it('protects private profiles with an expiring and revocable session, origin che
       })
     expect(() => attachEmail('learner', 'ADMIN@example.com')).toThrow()
     attachEmail('learner', ' Learner@Example.com ')
-    expect(await db.auth.findAccount('learner@example.com')).toMatchObject(
-      learner,
-    )
+    expect(await db.auth.findAccount('learner@example.com')).toMatchObject({
+      id: learner.id,
+    })
     const directory = [admin, learner].sort((left, right) =>
       left.username < right.username ? -1 : 1,
     )

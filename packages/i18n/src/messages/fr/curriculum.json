@@ -53,5 +53,9 @@
   "saveRealization": "Rattacher ma réalisation",
   "replaceRealization": "Remplacer ma réalisation",
   "savingRealization": "Enregistrement…",
-  "historyRealization": "Réalisation : {name}"
+  "historyRealization": "Réalisation : {name}",
+  "audienceFrom": "Dès {minAge, number} ans",
+  "audienceRange": "{minAge, number}–{maxAge, number} ans",
+  "audienceExact": "{age, number} ans",
+  "suitedToAge": "Adapté à ton âge"
 }

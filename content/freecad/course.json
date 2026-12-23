@@ -10,6 +10,9 @@
       "summary": "Learn to draw precise shapes and prepare your first parts for modelling."
     }
   },
+  "audience": {
+    "minAge": 10
+  },
   "modules": [
     {
       "slug": "discovery",

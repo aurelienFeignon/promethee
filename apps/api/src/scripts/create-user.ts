@@ -3,20 +3,38 @@ import { z } from 'zod'
 import { roleSchema, accountEmailSchema } from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
 import { hashPassword } from '../modules/auth/password.js'
+import { parseBirthMonth } from '../modules/auth/age.js'
 import { runCli, type ScriptIo } from './cli.js'
 
-const argumentsSchema = z.tuple([
-  roleSchema,
-  accountEmailSchema,
-  z.string().trim().min(1).max(64),
+const argumentsSchema = z.union([
+  z.tuple([roleSchema, accountEmailSchema, z.string().trim().min(1).max(64)]),
+  z.tuple([
+    z.literal('LEARNER'),
+    accountEmailSchema,
+    z.string().trim().min(1).max(64),
+    z.literal('--born'),
+    z.string(),
+  ]),
 ])
 
 /** Creates an account from the CLI arguments and returns the exit code. */
-export async function createUser(argv: string[], io: ScriptIo) {
+export async function createUser(
+  argv: string[],
+  io: ScriptIo,
+  now = new Date(),
+) {
   const args = argumentsSchema.safeParse(argv)
   if (!args.success || io.stdin.isTTY) {
     io.stderr.write(
-      'Usage: pnpm user:create ADMIN|LEARNER email "Display name" (password on stdin)\n',
+      'Usage: pnpm user:create ADMIN|LEARNER email "Display name" [--born YYYY-MM] (password on stdin; --born for LEARNER only)\n',
+    )
+    return 1
+  }
+  const [role, email, displayName, , born] = args.data
+  const birth = born === undefined ? null : parseBirthMonth(born, now)
+  if (born !== undefined && !birth) {
+    io.stderr.write(
+      'Birth month must be a past YYYY-MM giving an age from 3 to 18.\n',
     )
     return 1
   }
@@ -33,7 +51,6 @@ export async function createUser(argv: string[], io: ScriptIo) {
     )
     return 1
   }
-  const [role, email, displayName] = args.data
   const database = await createDatabase(io.databaseUrl)
   try {
     const passwordHash = await hashPassword(password.data)
@@ -42,6 +59,7 @@ export async function createUser(argv: string[], io: ScriptIo) {
       email,
       displayName,
       passwordHash,
+      birth,
     })
     io.stdout.write('Account created.\n')
     return 0

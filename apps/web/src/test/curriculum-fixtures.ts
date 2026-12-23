@@ -12,18 +12,21 @@ export const freecadSummary = {
   title: 'Concevoir avec FreeCAD',
   summary: 'Dessiner des pièces paramétriques.',
   locale: 'fr' as const,
+  audience: { minAge: 10, maxAge: null },
 }
 export const printingSummary = {
   slug: '3d-printing',
   title: 'Impression 3D',
   summary: 'Préparer et lancer une impression.',
   locale: 'fr' as const,
+  audience: { minAge: 12, maxAge: 14 },
 }
 export const electronicsSummary = {
   slug: 'electronics',
   title: 'Electronics basics',
   summary: 'Build a first circuit.',
   locale: 'en' as const,
+  audience: null,
 }
 
 export const course = {

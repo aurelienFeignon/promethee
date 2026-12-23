@@ -24,6 +24,9 @@ model User {
   displayName              String
   passwordHash             String
   role                     Role
+  /// Birth year and month only, never the day: both set or both null.
+  birthYear                Int?
+  birthMonth               Int?
   sessions                 Session[]
   completions              LessonCompletion[]
   bookmarks                LessonBookmark[]
@@ -60,6 +63,9 @@ model Course {
   slug         String              @unique
   sourceDigest String
   publishedAt  DateTime
+  /// Audience age range in years; maxAge null means "and older".
+  minAge       Int?
+  maxAge       Int?
   translations CourseTranslation[]
   modules      CourseModule[]
 }

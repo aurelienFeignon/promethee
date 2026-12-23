@@ -59,6 +59,8 @@ export const profileSchema = z.object({
   username: usernameSchema,
   displayName: z.string(),
   role: roleSchema,
+  /** Whole years computed from the birth month; null when it is unknown. */
+  age: z.number().int().min(0).nullable(),
 })
 export const maxProfilePhotoBytes = 128 * 1024
 export const profilePhotoSchema = z

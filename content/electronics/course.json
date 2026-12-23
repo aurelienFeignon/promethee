@@ -10,6 +10,9 @@
       "summary": "Explore circuits, polarity and Ohm’s law on paper and in a simulator."
     }
   },
+  "audience": {
+    "minAge": 11
+  },
   "modules": [
     {
       "slug": "first-circuits",

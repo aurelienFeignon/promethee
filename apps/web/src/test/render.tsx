@@ -145,12 +145,14 @@ export const learner = {
   username: 'louve',
   displayName: 'Louve',
   role: 'LEARNER' as const,
+  age: 11,
 }
 export const admin = {
   id: '9f7d4f08-2d43-4b61-9c39-2f1ab8a0f002',
   username: 'papa',
   displayName: 'Papa',
   role: 'ADMIN' as const,
+  age: null,
 }
 
 /** A 1-triangle binary STL measuring 40 × 25 × 5 mm. */

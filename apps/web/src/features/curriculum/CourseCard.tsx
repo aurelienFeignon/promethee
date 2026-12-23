@@ -12,17 +12,21 @@ import { useTranslation } from 'react-i18next'
 import { designTokens } from '@promethee/design-tokens'
 import type { CourseSummary } from '@promethee/api-client'
 import { courseArt } from './coursePresentation'
+import { CourseAudience } from './CourseAudience'
 
 export function CourseCard({
   course,
   language,
   featured = false,
   headingLevel = 'h2',
+  learnerAge = null,
 }: {
   course: CourseSummary
   language: string
   featured?: boolean
   headingLevel?: 'h2' | 'h3'
+  /** Age of the signed-in learner, to mark the courses suited to it. */
+  learnerAge?: number | null
 }) {
   const { t } = useTranslation('curriculum')
   const art = courseArt.get(course.slug)
@@ -71,6 +75,7 @@ export function CourseCard({
             </Typography>
             <Typography color="text.secondary">{course.summary}</Typography>
           </Stack>
+          <CourseAudience audience={course.audience} learnerAge={learnerAge} />
           {course.locale !== language && (
             <Alert severity="info">{t('frenchFallback')}</Alert>
           )}

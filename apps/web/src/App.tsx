@@ -171,6 +171,7 @@ export default function App({ profile }: { profile?: Profile }) {
               <CourseCard
                 course={featured}
                 language={language}
+                learnerAge={profile.age}
                 featured
                 headingLevel="h3"
               />

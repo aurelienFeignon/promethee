@@ -36,6 +36,8 @@ printf '%s' "$promethee_password" | pnpm user:create LEARNER louve@example.com "
 unset promethee_password
 ```
 
+Pour un compte apprenant, l’option `--born AAAA-MM` enregistre l’année et le mois de naissance, par exemple `pnpm user:create LEARNER louve@example.com "Louve" --born 2015-06`. Le jour n’est jamais demandé ni stocké. Le mois doit être passé et donner un âge de 3 à 18 ans. L’option est refusée pour un compte ADMIN.
+
 Pour une base Compose, remplacer `pnpm user:create` dans les deux pipelines par `docker compose run --rm --no-deps -T promethee-api pnpm user:create` après avoir migré le volume. Après démarrage, se connecter sur l’interface web avec l’adresse e-mail et le mot de passe. L’écran public affiche le formulaire et les préférences de thème et de langue.
 
 Pour rattacher une adresse à un compte créé avant la migration, utiliser son ancien identifiant après `pnpm db:migrate`.
@@ -46,7 +48,16 @@ pnpm user:set-email louve louve@example.com
 
 Le compte conserve son mot de passe, sa photo et sa progression. L’adresse est unique et la connexion ignore les majuscules. Sur le VPS, préfixer cette commande par la commande Compose du [guide de déploiement](deploy/README.md).
 
-Les sessions durent 12 heures. La déconnexion révoque la session courante côté SQLite. L’API fournit son propre profil à chaque utilisateur via `GET /api/v1/me`. Le répertoire `GET /api/v1/users` exige le rôle ADMIN. Le rôle ADMIN conserve l’accès destiné aux apprenants.
+Pour renseigner ou corriger le mois de naissance d’un apprenant, ou l’effacer avec `none`, utiliser son identifiant.
+
+```bash
+pnpm user:set-birth louve 2015-06
+pnpm user:set-birth louve none
+```
+
+Les mêmes règles s’appliquent qu’à la création, et seul un compte LEARNER accepte une date. `GET /api/v1/me` renvoie l’âge en années entières, calculé à chaque requête, ou `null` sans date. L’anniversaire est compté à partir du premier jour du mois de naissance, en UTC. L’année et le mois ne sont jamais renvoyés par l’API. Un parcours d’inscription autonome remplacera plus tard cette saisie en ligne de commande. Sur le VPS, préfixer aussi ces commandes par la commande Compose.
+
+Les sessions durent 12 heures. La déconnexion révoque la session courante côté SQLite. L’API fournit son propre profil à chaque utilisateur via `GET /api/v1/me`. Le répertoire `GET /api/v1/users` exige le rôle ADMIN et indique aussi l’âge de chaque compte. Le rôle ADMIN conserve l’accès destiné aux apprenants.
 
 La connexion et la déconnexion exigent une origine autorisée exacte. `AUTH_ORIGINS` accepte une liste d’origines séparées par des virgules, sans chemin ni barre finale. Les valeurs par défaut couvrent localhost et 127.0.0.1 pour les ports web 5173 et 8080. Sur tout autre hôte, configurer l’origine HTTPS exacte pour que le cookie soit `Secure`. Les échecs de connexion sont limités par adresse source dans le processus API. Derrière le proxy Compose, les utilisateurs partagent le quota du proxy. Après dix tentatives en quinze minutes, la réponse indique le délai de reprise.
 
@@ -65,6 +76,8 @@ Pour étoffer une publication existante, ajouter des leçons à la fin de leur m
 Pour réviser un texte publié, conserver le fichier JSON qui a servi à la dernière publication. Exécuter `pnpm content:publish chemin/vers/course.json --revise-from chemin/vers/ancienne-version.json`. La révision exige la version publiée comme base et conserve les parcours, modules, leçons, titres et l’ordre des étapes. Les repères continuent de pointer vers les mêmes étapes.
 
 Les autres parcours fournis sont `content/3d-printing/course.json` et `content/electronics/course.json`. Publier chaque fichier avec `pnpm content:publish chemin/vers/course.json`.
+
+Le champ facultatif `audience` indique l’âge visé, par exemple `{ "minAge": 9, "maxAge": 12 }`. Les âges vont de 3 à 18 ans. Sans `maxAge`, le parcours s’adresse aux apprenants de `minAge` ans et plus. Le catalogue affiche cette tranche et signale « Adapté à ton âge » lorsque l’âge du profil connecté s’y trouve, sans masquer les autres parcours. L’extension refuse un changement d’`audience`. La révision peut l’ajouter, le modifier ou le retirer en même temps que les textes. Pour un parcours publié avant l’ajout de son `audience`, réviser depuis la version précédente du fichier, par exemple `git show <commit>:content/freecad/course.json > data/freecad-avant.json` puis `pnpm content:publish content/freecad/course.json --revise-from data/freecad-avant.json`.
 
 Le fichier JSON contient le parcours, ses modules, ses leçons et leurs traductions. Le français est requis et sert de repli. Les clés sont stables et les listes définissent l’ordre de lecture. SQLite contient la version publiée. Un import identique peut être rejoué. Le même identifiant avec une source modifiée déclenche un conflit, en conservant la version publiée.
 

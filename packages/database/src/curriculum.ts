@@ -48,9 +48,15 @@ function moduleCreate(
 
 const locales = ['fr', 'en'] as const
 
+function audienceColumns({ audience }: CourseSource) {
+  return { minAge: audience?.minAge ?? null, maxAge: audience?.maxAge ?? null }
+}
+
+/** Structure that a revision must keep; the audience may change. */
 function courseOutline(source: CourseSource) {
   return {
     ...source,
+    audience: null,
     modules: source.modules.map((module) => ({
       ...module,
       lessons: module.lessons.map((lesson) => ({
@@ -344,6 +350,7 @@ export function createCurriculumRepository(client: PrismaClient) {
           slug: source.slug,
           sourceDigest,
           publishedAt: new Date(),
+          ...audienceColumns(source),
           translations: { create: translations(source.translations) },
           modules: { create: source.modules.map(moduleCreate) },
         },
@@ -440,7 +447,7 @@ export function createCurriculumRepository(client: PrismaClient) {
           await transaction.lessonTranslation.update(change)
         await transaction.course.update({
           where: { id: current.id, sourceDigest: beforeDigest },
-          data: { sourceDigest },
+          data: { sourceDigest, ...audienceColumns(source) },
         })
         return 'revised' as const
       })

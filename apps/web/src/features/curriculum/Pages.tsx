@@ -25,6 +25,7 @@ import { LessonCompletion } from './LessonCompletion'
 import { LessonRealization } from './LessonRealization'
 import { lessonPath } from './lessonPath'
 import { CourseCard } from './CourseCard'
+import { CourseAudience } from './CourseAudience'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
@@ -44,7 +45,12 @@ function FallbackNotice({ visible }: { visible: boolean }) {
   return visible && <Alert severity="info">{t('frenchFallback')}</Alert>
 }
 
-export function CatalogPage() {
+export function CatalogPage({
+  learnerAge = null,
+}: {
+  /** Age of the signed-in learner, to mark the courses suited to it. */
+  learnerAge?: number | null
+}) {
   const { t, language, client } = useCurriculum()
   const query = useQuery({
     queryKey: ['catalog', language],
@@ -68,7 +74,12 @@ export function CatalogPage() {
         </SurfacePanel>
       )}
       {featured && (
-        <CourseCard course={featured} language={language} featured />
+        <CourseCard
+          course={featured}
+          language={language}
+          learnerAge={learnerAge}
+          featured
+        />
       )}
       <Box
         sx={{
@@ -82,7 +93,12 @@ export function CatalogPage() {
         {query.data
           ?.filter(({ slug }) => slug !== featured?.slug)
           .map((course) => (
-            <CourseCard key={course.slug} course={course} language={language} />
+            <CourseCard
+              key={course.slug}
+              course={course}
+              language={language}
+              learnerAge={learnerAge}
+            />
           ))}
       </Box>
     </Stack>
@@ -139,6 +155,7 @@ export function CoursePage() {
                 summary={course.summary}
                 language={course.locale}
               />
+              <CourseAudience audience={course.audience} />
             </Stack>
             {art && (
               <Box

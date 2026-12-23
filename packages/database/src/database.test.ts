@@ -76,6 +76,92 @@ describe('setAccountEmail', () => {
   })
 })
 
+describe('birth month', () => {
+  const columns = (id: string) =>
+    raw.user.findUniqueOrThrow({
+      where: { id },
+      select: { birthYear: true, birthMonth: true },
+    })
+
+  it('stores the year and month of a learner together, never a day', async () => {
+    const learner = await database.auth.createAccount({
+      email: 'born@example.com',
+      displayName: 'Born',
+      role: 'LEARNER',
+      passwordHash: 'unused',
+      birth: { year: 2015, month: 6 },
+    })
+    expect(learner).toMatchObject({ birthYear: 2015, birthMonth: 6 })
+    expect(
+      await database.auth.setBirthMonth(learner.username, {
+        year: 2014,
+        month: 12,
+      }),
+    ).toBe('updated')
+    expect(await columns(learner.id)).toEqual({
+      birthYear: 2014,
+      birthMonth: 12,
+    })
+    expect(await database.auth.setBirthMonth(learner.username, null)).toBe(
+      'updated',
+    )
+    expect(await columns(learner.id)).toEqual({
+      birthYear: null,
+      birthMonth: null,
+    })
+  })
+
+  it('refuses a partial or invalid birth month and an admin birth month', async () => {
+    const learner = await database.auth.createAccount({
+      email: 'partial@example.com',
+      displayName: 'Partial',
+      role: 'LEARNER',
+      passwordHash: 'unused',
+      birth: { year: 2015, month: 6 },
+    })
+    for (const birth of [
+      { year: 2015, month: 0 },
+      { year: 2015, month: 13 },
+      { year: 2015.5, month: 6 },
+      { year: 2015, month: Number.NaN },
+    ]) {
+      await expect(
+        database.auth.setBirthMonth(learner.username, birth),
+      ).rejects.toThrow(RangeError)
+    }
+    expect(await columns(learner.id)).toEqual({
+      birthYear: 2015,
+      birthMonth: 6,
+    })
+    await expect(
+      database.auth.createAccount({
+        email: 'admin-born@example.com',
+        displayName: 'Admin',
+        role: 'ADMIN',
+        passwordHash: 'unused',
+        birth: { year: 1985, month: 3 },
+      }),
+    ).rejects.toThrow(RangeError)
+    expect(await database.auth.findAccount('admin-born@example.com')).toBeNull()
+    const admin = await database.auth.createAccount({
+      email: 'admin-plain@example.com',
+      displayName: 'Admin',
+      role: 'ADMIN',
+      passwordHash: 'unused',
+    })
+    expect(
+      await database.auth.setBirthMonth(admin.username, {
+        year: 1985,
+        month: 3,
+      }),
+    ).toBe('not-learner')
+    expect(await database.auth.setBirthMonth(admin.username, null)).toBe(
+      'updated',
+    )
+    expect(await database.auth.setBirthMonth('nobody', null)).toBe('missing')
+  })
+})
+
 describe('attachArtifact', () => {
   async function fixture() {
     const user = await database.auth.createAccount({
