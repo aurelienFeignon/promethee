@@ -28,9 +28,9 @@ Valider aux frontières, encadrer les droits côté API et réduire les privilè
 
 ## Tests, Git et exécution
 
-Tester les comportements critiques avec fixtures déterministes et ressources isolées. Utiliser Vitest pour unités, catalogues et intégration, `app.inject()` pour HTTP, Testing Library pour React et Playwright pour le parcours navigateur. Ajouter des tests de régression et des scénarios d’autorisation avec la fonctionnalité. Une modification de test doit refléter un changement de comportement ou une correction démontrable.
+Tester les comportements critiques avec fixtures déterministes et ressources isolées. Utiliser Vitest pour unités, catalogues et intégration, `app.inject()` pour HTTP, Testing Library pour React et Playwright pour le parcours navigateur. Ajouter des tests de régression et des scénarios d’autorisation avec la fonctionnalité. Chaque développement apporte ses tests. Un test utile vérifie un comportement observable : réponse et droits de l’API, état affiché, appel envoyé, focus ou annonce. Les tests écrits seulement pour exécuter des lignes sont refusés. La CI impose un seuil de couverture de 95 % sur les instructions, les branches, les fonctions et les lignes. Une modification de test doit refléter un changement de comportement ou une correction démontrable.
 
-Utiliser Conventional Commits, des branches courtes et des commits atomiques. Préserver les changements en cours. Décrire les décisions structurantes dans un ADR. Les publications et opérations destructives requièrent une autorisation. Les validations et la CI font partie de la livraison.
+Utiliser Conventional Commits, des branches courtes et des commits atomiques. Préserver les changements en cours. Décrire les décisions structurantes dans un ADR. Les publications et opérations destructives requièrent une autorisation. Les validations et la CI font partie de la livraison. Avant chaque push, passer `/code-review`, `/security-review` et `/simplify` sur les commits concernés, puis relancer les contrôles après correction.
 
 Maîtriser les versions des images. Employer des processus non-root sans accès privilégié ni socket Docker. Définir des probes, une persistance explicite, une procédure de restauration et un traitement des signaux. Restreindre les interfaces locales et les flux réseau.
 
