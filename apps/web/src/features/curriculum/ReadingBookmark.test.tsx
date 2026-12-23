@@ -3,8 +3,14 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { cleanup, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ReadingBookmark } from './ReadingBookmark'
-import { learner, mockApi, renderWithProviders } from '../../test/render'
-import { apiError, deferred, lessonApi } from '../../test/curriculum-fixtures'
+import {
+  apiError,
+  deferred,
+  learner,
+  mockApi,
+  renderWithProviders,
+} from '../../test/render'
+import { lessonApi } from '../../test/curriculum-fixtures'
 
 afterEach(() => {
   cleanup()

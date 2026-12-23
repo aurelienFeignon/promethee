@@ -9,14 +9,14 @@ import {
 } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ProjectArtifacts } from './ProjectArtifacts'
-import { learner, mockApi, renderWithProviders } from '../../test/render'
 import {
   apiError,
-  artifact,
   deferred,
-  projectArtifact,
-  uuid,
-} from '../../test/library-fixtures'
+  learner,
+  mockApi,
+  renderWithProviders,
+} from '../../test/render'
+import { artifact, projectArtifact, uuid } from '../../test/library-fixtures'
 
 afterEach(() => {
   cleanup()
@@ -150,10 +150,9 @@ it('explains an attachment refusal, retries, and clears it on a new choice', asy
   const api = mockApi({
     [`GET ${filesPath}`]: { body: { entries: [] } },
     'GET /artifacts': library(4, 5),
-    [`PUT ${filesPath}/${uuid(4)}`]: {
-      status: 409,
-      body: apiError('ATTACHMENT_LIMIT', { limit: 50 }),
-    },
+    [`PUT ${filesPath}/${uuid(4)}`]: apiError('ATTACHMENT_LIMIT', 409, {
+      limit: 50,
+    }),
   })
   await renderFiles()
   await waitFor(() => expect(picker()).toBeTruthy())
@@ -243,9 +242,7 @@ it('reports a detach error and retries the same file', async () => {
     }),
     'GET /artifacts': library(7),
     [`DELETE ${filesPath}/${uuid(7)}`]: () =>
-      ++attempt === 1
-        ? { status: 503, body: apiError('DATABASE_UNAVAILABLE') }
-        : { status: 204 },
+      ++attempt === 1 ? apiError('DATABASE_UNAVAILABLE', 503) : { status: 204 },
   })
   await renderFiles()
   await userEvent.click(
@@ -272,11 +269,11 @@ it('reports list errors for project files and the library, with retries', async 
   mockApi({
     [`GET ${filesPath}`]: () =>
       ++filesAttempt === 1
-        ? { status: 404, body: apiError('NOT_FOUND') }
+        ? apiError('NOT_FOUND', 404)
         : { body: { entries: [] } },
     'GET /artifacts': () =>
       ++libraryAttempt === 1
-        ? { status: 503, body: apiError('DATABASE_UNAVAILABLE') }
+        ? apiError('DATABASE_UNAVAILABLE', 503)
         : library(8),
   })
   await renderFiles()

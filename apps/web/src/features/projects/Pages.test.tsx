@@ -4,8 +4,14 @@ import { cleanup, fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Route, Routes } from 'react-router-dom'
 import { ProjectPage, ProjectsPage } from './Pages'
-import { learner, mockApi, renderWithProviders } from '../../test/render'
-import { apiError, deferred, project } from '../../test/library-fixtures'
+import {
+  apiError,
+  deferred,
+  learner,
+  mockApi,
+  renderWithProviders,
+} from '../../test/render'
+import { project } from '../../test/library-fixtures'
 
 afterEach(() => {
   cleanup()
@@ -59,7 +65,7 @@ it('reports a list error and retries on demand', async () => {
   mockApi({
     'GET /projects': () =>
       ++attempt === 1
-        ? { status: 503, body: apiError('DATABASE_UNAVAILABLE') }
+        ? apiError('DATABASE_UNAVAILABLE', 503)
         : { body: { entries: [project(2)], hasMore: false } },
   })
   await renderWithProviders(<ProjectsPage userId={learner.id} />)
@@ -162,8 +168,8 @@ it('reports a creation error and submits again on retry', async () => {
     'GET /projects': { body: { entries: [], hasMore: false } },
     'POST /projects': () =>
       ++attempt === 1
-        ? { status: 400, body: apiError('INVALID_REQUEST') }
-        : { status: 500, body: apiError('INTERNAL_ERROR') },
+        ? apiError('INVALID_REQUEST', 400)
+        : apiError('INTERNAL_ERROR', 500),
   })
   await renderWithProviders(<ProjectsPage userId={learner.id} />)
   await screen.findByText('Aucun projet pour le moment.')
@@ -230,9 +236,7 @@ it('reports a missing project and retries', async () => {
   let attempt = 0
   mockApi({
     [`GET /projects/${shown.id}`]: () =>
-      ++attempt === 1
-        ? { status: 404, body: apiError('NOT_FOUND') }
-        : { body: shown },
+      ++attempt === 1 ? apiError('NOT_FOUND', 404) : { body: shown },
     ...emptyDetailRoutes(shown.id),
   })
   await renderWithProviders(<ProjectPage userId={learner.id} />, {

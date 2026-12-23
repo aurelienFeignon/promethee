@@ -1,10 +1,9 @@
 import { text } from 'node:stream/consumers'
-import type { Readable } from 'node:stream'
 import { z } from 'zod'
 import { roleSchema, accountEmailSchema } from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
 import { hashPassword } from '../modules/auth/password.js'
-import { environment } from '../config.js'
+import { runCli, type ScriptIo } from './cli.js'
 
 const argumentsSchema = z.tuple([
   roleSchema,
@@ -12,20 +11,8 @@ const argumentsSchema = z.tuple([
   z.string().trim().min(1).max(64),
 ])
 
-interface Output {
-  write(text: string): unknown
-}
-
 /** Creates an account from the CLI arguments and returns the exit code. */
-export async function createUser(
-  argv: string[],
-  io: {
-    stdin: Readable & { isTTY?: boolean }
-    stdout: Output
-    stderr: Output
-    databaseUrl: string
-  },
-) {
+export async function createUser(argv: string[], io: ScriptIo) {
   const args = argumentsSchema.safeParse(argv)
   if (!args.success || io.stdin.isTTY) {
     io.stderr.write(
@@ -68,14 +55,4 @@ export async function createUser(
   }
 }
 
-// The CLI entry point only wires the process streams to the tested function.
-/* v8 ignore next */
-if (import.meta.main) {
-  const code = await createUser(process.argv.slice(2), {
-    stdin: process.stdin,
-    stdout: process.stdout,
-    stderr: process.stderr,
-    databaseUrl: environment.DATABASE_URL,
-  })
-  if (code) process.exit(code)
-}
+await runCli(import.meta, createUser)

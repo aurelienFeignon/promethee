@@ -1,27 +1,18 @@
 import { isDeepStrictEqual } from 'node:util'
-import { readFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
 import { z } from 'zod'
 import { slugSchema, exerciseSourceSchema } from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
-import { environment } from '../config.js'
+import { readRepoJson, runCli, type ScriptIo } from './cli.js'
 
 /** Publishes the exercise of a lesson; throws when nothing may change. */
 export async function publishExercise(
   argv: string[],
-  io: { stdout: { write(text: string): unknown }; databaseUrl: string },
+  io: Pick<ScriptIo, 'stdout' | 'databaseUrl'>,
 ) {
   const [course, module, slug, filename] = z
     .tuple([slugSchema, slugSchema, slugSchema, z.string().min(1)])
     .parse(argv)
-  const source = exerciseSourceSchema.parse(
-    JSON.parse(
-      await readFile(
-        resolve(import.meta.dirname, '../../../..', filename),
-        'utf8',
-      ),
-    ),
-  )
+  const source = await readRepoJson(filename, exerciseSourceSchema)
   const database = await createDatabase(io.databaseUrl)
   try {
     const lesson = await database.curriculum.getPublishedLesson(
@@ -48,10 +39,4 @@ export async function publishExercise(
   }
 }
 
-// The CLI entry point only wires the process streams to the tested function.
-/* v8 ignore next */
-if (import.meta.main)
-  await publishExercise(process.argv.slice(2), {
-    stdout: process.stdout,
-    databaseUrl: environment.DATABASE_URL,
-  })
+await runCli(import.meta, publishExercise)

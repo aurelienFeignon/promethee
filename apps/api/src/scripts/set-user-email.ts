@@ -1,16 +1,12 @@
 import { z } from 'zod'
 import { accountEmailSchema, usernameSchema } from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
-import { environment } from '../config.js'
-
-interface Output {
-  write(text: string): unknown
-}
+import { runCli, type ScriptIo } from './cli.js'
 
 /** Updates the email of an account and returns the exit code. */
 export async function setUserEmail(
   argv: string[],
-  io: { stdout: Output; stderr: Output; databaseUrl: string },
+  io: Pick<ScriptIo, 'stdout' | 'stderr' | 'databaseUrl'>,
 ) {
   const args = z.tuple([usernameSchema, accountEmailSchema]).safeParse(argv)
 
@@ -37,13 +33,4 @@ export async function setUserEmail(
   }
 }
 
-// The CLI entry point only wires the process streams to the tested function.
-/* v8 ignore next */
-if (import.meta.main) {
-  const code = await setUserEmail(process.argv.slice(2), {
-    stdout: process.stdout,
-    stderr: process.stderr,
-    databaseUrl: environment.DATABASE_URL,
-  })
-  if (code) process.exit(code)
-}
+await runCli(import.meta, setUserEmail)

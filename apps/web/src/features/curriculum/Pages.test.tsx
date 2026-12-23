@@ -3,9 +3,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { CatalogPage, CoursePage, LessonPage } from './Pages'
-import { learner, mockApi, renderWithProviders } from '../../test/render'
 import {
   apiError,
+  learner,
+  mockApi,
+  renderWithProviders,
+} from '../../test/render'
+import {
   course,
   electronicsSummary,
   freecadSummary,
@@ -13,7 +17,6 @@ import {
   lessonApi,
   lessonPageRoutes,
   lessonPattern,
-  lessonRoute,
   printingSummary,
 } from '../../test/curriculum-fixtures'
 
@@ -147,7 +150,7 @@ describe('CoursePage', () => {
     const first = within(module).getByRole('link', {
       name: /Première esquisse/,
     })
-    expect(first.getAttribute('href')).toBe(lessonRoute)
+    expect(first.getAttribute('href')).toBe(lessonApi)
     expect(first.textContent).toContain('20 minutes')
     expect(
       within(module).getByRole('link', { name: /Contraintes/ }).textContent,
@@ -248,7 +251,7 @@ describe('CoursePage', () => {
 })
 
 describe('LessonPage', () => {
-  const renderLesson = (route = lessonRoute, language?: 'en') =>
+  const renderLesson = (route = lessonApi, language?: 'en') =>
     renderWithProviders(<LessonPage userId={learner.id} />, {
       route,
       path: lessonPattern,
@@ -338,7 +341,7 @@ describe('LessonPage', () => {
 
   it('tells English readers the lesson is only in French', async () => {
     mockApi(lessonPageRoutes())
-    await renderLesson(lessonRoute, 'en')
+    await renderLesson(lessonApi, 'en')
     expect(
       await screen.findByText('This content is available in French.'),
     ).toBeTruthy()

@@ -4,7 +4,6 @@
  */
 
 export const lessonApi = '/paths/freecad/modules/discovery/lessons/first-sketch'
-export const lessonRoute = lessonApi
 export const lessonPattern =
   '/paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug'
 
@@ -79,26 +78,6 @@ export const exercise = {
 
 export const completedAt = '2026-12-01T10:00:00.000Z'
 
-export function artifact(
-  overrides: Partial<{ id: string; filename: string }> = {},
-) {
-  return {
-    id: '5c8b1d1e-7a43-4c39-9f6c-000000000001',
-    filename: 'plaque.stl',
-    size: 2048,
-    triangles: 12,
-    createdAt: '2026-11-30T09:00:00.000Z',
-    uploadedBy: 'Louve',
-    ...overrides,
-  }
-}
-
-export function attached(
-  overrides: Partial<{ id: string; filename: string }> = {},
-) {
-  return { ...artifact(overrides), attachedAt: '2026-12-02T09:00:00.000Z' }
-}
-
 export function historyEntry(
   overrides: Partial<{
     lessonSlug: string
@@ -140,22 +119,4 @@ export function lessonPageRoutes(api = lessonApi, body: unknown = lesson) {
     [`GET ${api}/realization`]: { body: { realization: null } },
     'GET /artifacts': { body: { entries: [], hasMore: false } },
   }
-}
-
-/** An error body understood by the API client. */
-export function apiError(
-  code: string,
-  status = 500,
-  params?: Record<string, string | number | boolean>,
-) {
-  return { status, body: { error: { code, ...(params && { params }) } } }
-}
-
-/** A promise whose resolution is driven by the test. */
-export function deferred<T>() {
-  let resolve!: (value: T) => void
-  const promise = new Promise<T>((done) => {
-    resolve = done
-  })
-  return { promise, resolve }
 }

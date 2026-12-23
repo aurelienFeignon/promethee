@@ -3,8 +3,13 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ProfilePhotoControls, profilePhotoKey } from './ProfilePhotoControls'
-import { learner, mockApi, renderWithProviders } from '../../test/render'
-import { apiError, deferred } from '../../test/curriculum-fixtures'
+import {
+  apiError,
+  deferred,
+  learner,
+  mockApi,
+  renderWithProviders,
+} from '../../test/render'
 
 const encoded = btoa('encoded jpeg bytes')
 const context = { fillStyle: '', fillRect: vi.fn(), drawImage: vi.fn() }

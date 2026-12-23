@@ -3,14 +3,15 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { LessonRealization } from './LessonRealization'
-import { learner, mockApi, renderWithProviders } from '../../test/render'
 import {
   apiError,
-  artifact,
-  attached,
   deferred,
-  lessonApi,
-} from '../../test/curriculum-fixtures'
+  learner,
+  mockApi,
+  renderWithProviders,
+} from '../../test/render'
+import { lessonApi } from '../../test/curriculum-fixtures'
+import { artifact, projectArtifact } from '../../test/library-fixtures'
 
 afterEach(() => {
   cleanup()
@@ -23,11 +24,9 @@ const props = {
   moduleSlug: 'discovery',
   lessonSlug: 'first-sketch',
 }
-const plate = artifact()
-const bracket = artifact({
-  id: '5c8b1d1e-7a43-4c39-9f6c-000000000002',
-  filename: 'equerre.stl',
-})
+const plate = artifact(1, { filename: 'plaque.stl' })
+const bracket = artifact(2, { filename: 'equerre.stl' })
+const attached = projectArtifact(1, { filename: 'plaque.stl' })
 
 it('attaches one of my files to the lesson', async () => {
   const saved = deferred<void>()
@@ -36,7 +35,7 @@ it('attaches one of my files to the lesson', async () => {
     'GET /artifacts': { body: { entries: [plate, bracket], hasMore: false } },
     [`PUT ${lessonApi}/realization`]: async () => {
       await saved.promise
-      return { body: { realization: attached() } }
+      return { body: { realization: attached } }
     },
   })
   const { client } = await renderWithProviders(<LessonRealization {...props} />)
@@ -114,7 +113,7 @@ it('points to the library when I have not uploaded anything', async () => {
 
 it('removes the realization and moves focus back to the panel title', async () => {
   const api = mockApi({
-    [`GET ${lessonApi}/realization`]: { body: { realization: attached() } },
+    [`GET ${lessonApi}/realization`]: { body: { realization: attached } },
     'GET /artifacts': { body: { entries: [plate], hasMore: false } },
     [`DELETE ${lessonApi}/realization`]: { status: 204 },
   })
@@ -142,7 +141,7 @@ it('removes the realization and moves focus back to the panel title', async () =
 it('retries a failed removal', async () => {
   let attempts = 0
   mockApi({
-    [`GET ${lessonApi}/realization`]: { body: { realization: attached() } },
+    [`GET ${lessonApi}/realization`]: { body: { realization: attached } },
     'GET /artifacts': { body: { entries: [], hasMore: false } },
     [`DELETE ${lessonApi}/realization`]: () =>
       ++attempts === 1 ? apiError('INTERNAL_ERROR') : { status: 204 },
@@ -165,7 +164,7 @@ it('retries a failed removal', async () => {
 
 it('opens and closes the 3D preview of the realization', async () => {
   const api = mockApi({
-    [`GET ${lessonApi}/realization`]: { body: { realization: attached() } },
+    [`GET ${lessonApi}/realization`]: { body: { realization: attached } },
     'GET /artifacts': { body: { entries: [], hasMore: false } },
     [`GET /artifacts/${plate.id}/download`]: apiError('NOT_FOUND', 404),
   })

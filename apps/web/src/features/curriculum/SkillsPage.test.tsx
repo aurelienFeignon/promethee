@@ -4,8 +4,14 @@ import { cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { SkillsPage } from './SkillsPage'
 import { RewardsPanel } from './RewardsPanel'
-import { admin, learner, mockApi, renderWithProviders } from '../../test/render'
-import { apiError, completedAt, rewards } from '../../test/curriculum-fixtures'
+import {
+  admin,
+  apiError,
+  learner,
+  mockApi,
+  renderWithProviders,
+} from '../../test/render'
+import { completedAt, rewards } from '../../test/curriculum-fixtures'
 
 afterEach(() => {
   cleanup()

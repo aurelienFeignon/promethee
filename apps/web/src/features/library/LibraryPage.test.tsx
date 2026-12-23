@@ -9,8 +9,14 @@ import {
 } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { LibraryPage } from './LibraryPage'
-import { learner, mockApi, renderWithProviders } from '../../test/render'
-import { apiError, artifact, deferred, uuid } from '../../test/library-fixtures'
+import {
+  apiError,
+  deferred,
+  learner,
+  mockApi,
+  renderWithProviders,
+} from '../../test/render'
+import { artifact, uuid } from '../../test/library-fixtures'
 
 afterEach(() => {
   cleanup()
@@ -202,7 +208,7 @@ it('reports a server refusal and retries the same file', async () => {
     'GET /artifacts': { body: { entries: [], hasMore: false } },
     'POST /artifacts': () =>
       ++attempt === 1
-        ? { status: 400, body: apiError('INVALID_ARTIFACT') }
+        ? apiError('INVALID_ARTIFACT', 400)
         : { status: 201, body: artifact(3, { filename: 'cale.stl' }) },
   })
   await renderWithProviders(<LibraryPage userId={learner.id} />)
@@ -232,7 +238,7 @@ it('opens a preview that reports a download error and retries it', async () => {
     'GET /artifacts': { body: { entries: [artifact(4)], hasMore: false } },
     [`GET /artifacts/${uuid(4)}/download`]: () =>
       ++attempt === 1
-        ? { status: 404, body: apiError('NOT_FOUND') }
+        ? apiError('NOT_FOUND', 404)
         : { binary: new ArrayBuffer(3) },
   })
   await renderWithProviders(<LibraryPage userId={learner.id} />)

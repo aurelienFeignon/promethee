@@ -3,13 +3,15 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { SessionGate } from './SessionGate'
-import { admin, learner, mockApi, renderWithProviders } from '../../test/render'
 import {
+  admin,
   apiError,
   deferred,
-  freecadSummary,
-  rewards,
-} from '../../test/curriculum-fixtures'
+  learner,
+  mockApi,
+  renderWithProviders,
+} from '../../test/render'
+import { freecadSummary, rewards } from '../../test/curriculum-fixtures'
 
 beforeEach(() => {
   vi.stubGlobal('scrollTo', vi.fn())

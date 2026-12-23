@@ -9,14 +9,10 @@ import { createI18n } from '@promethee/i18n'
 import type { Locale } from '@promethee/i18n'
 import { theme } from '../theme'
 
+type ReplyBody = { status?: number; body?: unknown; binary?: ArrayBuffer }
 type Reply =
-  | { status?: number; body?: unknown; binary?: ArrayBuffer }
-  | ((request: {
-      body: unknown
-      url: URL
-    }) =>
-      | { status?: number; body?: unknown; binary?: ArrayBuffer }
-      | Promise<{ status?: number; body?: unknown; binary?: ArrayBuffer }>)
+  | ReplyBody
+  | ((request: { body: unknown; url: URL }) => ReplyBody | Promise<ReplyBody>)
 
 /**
  * Replaces fetch with a router keyed by "METHOD /path" (query string
@@ -47,7 +43,25 @@ export function mockApi(routes: Record<string, Reply>) {
     },
   )
   vi.stubGlobal('fetch', fetchMock)
-  return { calls, fetchMock, routes }
+  return { calls, fetchMock }
+}
+
+/** An error reply understood by the API client. */
+export function apiError(
+  code: string,
+  status = 500,
+  params?: Record<string, string | number | boolean>,
+) {
+  return { status, body: { error: { code, ...(params && { params }) } } }
+}
+
+/** A promise whose resolution is driven by the test. */
+export function deferred<T>() {
+  let resolve!: (value: T) => void
+  const promise = new Promise<T>((done) => {
+    resolve = done
+  })
+  return { promise, resolve }
 }
 
 export async function renderWithProviders(

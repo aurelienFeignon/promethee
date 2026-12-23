@@ -3,8 +3,14 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { PracticalReviewPanel } from './PracticalReviewPanel'
-import { admin, mockApi, renderWithProviders } from '../../test/render'
-import { apiError, deferred } from '../../test/curriculum-fixtures'
+import {
+  admin,
+  apiError,
+  deferred,
+  learner,
+  mockApi,
+  renderWithProviders,
+} from '../../test/render'
 
 afterEach(() => {
   cleanup()
@@ -16,8 +22,8 @@ const day = (iso: string) =>
 const reviewedAt = '2026-12-05T10:00:00.000Z'
 const masteredAt = '2026-12-08T10:00:00.000Z'
 const louve = {
-  id: '9f7d4f08-2d43-4b61-9c39-2f1ab8a0f001',
-  displayName: 'Louve',
+  id: learner.id,
+  displayName: learner.displayName,
   reviewedAt: null,
   masteredAt: null,
 }

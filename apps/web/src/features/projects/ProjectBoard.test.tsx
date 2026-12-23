@@ -10,8 +10,15 @@ import {
 import userEvent from '@testing-library/user-event'
 import type { ProjectTask } from '@promethee/api-client'
 import { ProjectBoard } from './ProjectBoard'
-import { admin, learner, mockApi, renderWithProviders } from '../../test/render'
-import { apiError, deferred, task, uuid } from '../../test/library-fixtures'
+import {
+  admin,
+  apiError,
+  deferred,
+  learner,
+  mockApi,
+  renderWithProviders,
+} from '../../test/render'
+import { task, uuid } from '../../test/library-fixtures'
 
 afterEach(() => {
   cleanup()
@@ -77,7 +84,7 @@ it('reports a board error and retries', async () => {
   mockApi({
     [`GET ${tasksPath}`]: () =>
       ++attempt === 1
-        ? { status: 403, body: apiError('FORBIDDEN') }
+        ? apiError('FORBIDDEN', 403)
         : { body: { tasks: [], assignees } },
   })
   await renderBoard()
@@ -148,7 +155,7 @@ it('sends an unassigned task and retries after a creation error', async () => {
     [`GET ${tasksPath}`]: { body: { tasks: [], assignees } },
     [`POST ${tasksPath}`]: () =>
       ++attempt === 1
-        ? { status: 400, body: apiError('INVALID_REQUEST') }
+        ? apiError('INVALID_REQUEST', 400)
         : { status: 201, body: task(4) },
   })
   await renderBoard()
@@ -290,7 +297,7 @@ it('warns about a conflicting edit and reloads the latest task', async () => {
     [`PATCH ${tasksPath}/${uuid(7)}`]: () => {
       // Someone else took the task meanwhile.
       version = 4
-      return { status: 409, body: apiError('CONFLICT') }
+      return apiError('CONFLICT', 409)
     },
   })
   await renderBoard()
@@ -339,7 +346,7 @@ it('keeps the draft after a server error and retries the same update', async () 
     }),
     [`PATCH ${tasksPath}/${uuid(8)}`]: () =>
       ++attempt === 1
-        ? { status: 503, body: apiError('DATABASE_UNAVAILABLE') }
+        ? apiError('DATABASE_UNAVAILABLE', 503)
         : { body: task(8, { status: 'DONE', version: 2 }) },
   })
   await renderBoard()

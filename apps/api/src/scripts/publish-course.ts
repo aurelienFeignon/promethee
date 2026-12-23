@@ -1,21 +1,11 @@
-import { readFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
 import { courseSourceSchema } from '@promethee/contracts'
 import { courseDigest, createDatabase } from '@promethee/database'
-import { environment } from '../config.js'
-
-async function readSource(path: string) {
-  return courseSourceSchema.parse(
-    JSON.parse(
-      await readFile(resolve(import.meta.dirname, '../../../..', path), 'utf8'),
-    ),
-  )
-}
+import { readRepoJson, runCli, type ScriptIo } from './cli.js'
 
 /** Publishes, extends or revises a course; throws when nothing may change. */
 export async function publishCourse(
   argv: string[],
-  io: { stdout: { write(text: string): unknown }; databaseUrl: string },
+  io: Pick<ScriptIo, 'stdout' | 'databaseUrl'>,
 ) {
   const [filename, ...rest] = argv
   const extend = rest.length === 1 && rest[0] === '--extend'
@@ -26,31 +16,25 @@ export async function publishCourse(
       'Usage: pnpm content:publish path/to/course.json [--extend | --revise-from previous.json]',
     )
 
-  const source = await readSource(filename)
+  const source = await readRepoJson(filename, courseSourceSchema)
   const previous = previousFilename
-    ? await readSource(previousFilename)
+    ? await readRepoJson(previousFilename, courseSourceSchema)
     : undefined
   const database = await createDatabase(io.databaseUrl)
   try {
-    if (previous) {
-      const result = await database.curriculum.reviseLessons(source, previous)
+    if (previous || extend) {
+      const result = previous
+        ? await database.curriculum.reviseLessons(source, previous)
+        : await database.curriculum.extend(source)
       if (result === 'missing')
         throw new Error(
           `Course "${source.slug}" does not exist. Publish it first.`,
         )
       if (result === 'conflict')
         throw new Error(
-          `Course "${source.slug}" revision conflicts with the current version or changes lesson structure. No changes were made.`,
-        )
-    } else if (extend) {
-      const result = await database.curriculum.extend(source)
-      if (result === 'missing')
-        throw new Error(
-          `Course "${source.slug}" does not exist. Publish it first.`,
-        )
-      if (result === 'conflict')
-        throw new Error(
-          `Course "${source.slug}" extension changes existing content or order. No changes were made.`,
+          previous
+            ? `Course "${source.slug}" revision conflicts with the current version or changes lesson structure. No changes were made.`
+            : `Course "${source.slug}" extension changes existing content or order. No changes were made.`,
         )
     } else {
       const sourceDigest = courseDigest(source)
@@ -67,10 +51,4 @@ export async function publishCourse(
   }
 }
 
-// The CLI entry point only wires the process streams to the tested function.
-/* v8 ignore next */
-if (import.meta.main)
-  await publishCourse(process.argv.slice(2), {
-    stdout: process.stdout,
-    databaseUrl: environment.DATABASE_URL,
-  })
+await runCli(import.meta, publishCourse)

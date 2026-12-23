@@ -6,8 +6,14 @@ import userEvent from '@testing-library/user-event'
 import { createApiClient } from '@promethee/api-client'
 import { ArtifactPreviewDialog } from './ArtifactPreviewDialog'
 import type { PreviewedArtifact } from './ArtifactPreviewDialog'
-import { mockApi, renderWithProviders, sampleStl } from '../../test/render'
-import { apiError, deferred, uuid } from '../../test/library-fixtures'
+import {
+  apiError,
+  deferred,
+  mockApi,
+  renderWithProviders,
+  sampleStl,
+} from '../../test/render'
+import { uuid } from '../../test/library-fixtures'
 import { FakeRenderer, FakeResizeObserver } from '../../test/fake-webgl'
 
 vi.mock('three', async (original) => {
@@ -139,9 +145,7 @@ it('reports a download error and retries it', async () => {
   let attempt = 0
   mockApi({
     [`GET ${downloadPath}`]: () =>
-      ++attempt === 1
-        ? { status: 403, body: apiError('FORBIDDEN') }
-        : { binary: sampleStl() },
+      ++attempt === 1 ? apiError('FORBIDDEN', 403) : { binary: sampleStl() },
   })
   await openPreview()
 

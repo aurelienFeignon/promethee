@@ -3,12 +3,13 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HistoryPage } from './HistoryPage'
-import { learner, mockApi, renderWithProviders } from '../../test/render'
 import {
   apiError,
-  completedAt,
-  historyEntry,
-} from '../../test/curriculum-fixtures'
+  learner,
+  mockApi,
+  renderWithProviders,
+} from '../../test/render'
+import { completedAt, historyEntry } from '../../test/curriculum-fixtures'
 
 afterEach(() => {
   cleanup()

@@ -64,16 +64,3 @@ export function task(
     ...overrides,
   }
 }
-
-export function apiError(code: string, params?: Record<string, number>) {
-  return { error: { code, ...(params ? { params } : {}) } }
-}
-
-/** A promise whose resolution the test controls. */
-export function deferred<T>() {
-  let resolve!: (value: T) => void
-  const promise = new Promise<T>((done) => {
-    resolve = done
-  })
-  return { promise, resolve }
-}
