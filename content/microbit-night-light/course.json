@@ -937,7 +937,7 @@
                 },
                 {
                   "title": "Réessayer dans le noir",
-                  "instruction": "Assombris la pièce, puis rallume. Si la veilleuse s’allume et s’éteint toute seule dans le noir, la lumière des LED rebondit peut-être dans le boîtier : baisse la luminosité, ou monte un peu ton seuil sans dépasser ta mesure de jour."
+                  "instruction": "Assombris la pièce, puis rallume. Si la veilleuse s’allume et s’éteint toute seule dans le noir, la lumière des LED rebondit peut-être dans le boîtier : baisse la luminosité ou monte un peu ton seuil, puis reprogramme comme à l’étape précédente, piles débranchées avant le câble USB. Vérifie ensuite qu’à la lumière, la veilleuse s’éteint toujours."
                 },
                 {
                   "title": "Garder la preuve",
@@ -971,7 +971,7 @@
                 },
                 {
                   "title": "Try again in the dark",
-                  "instruction": "Darken the room, then switch the light back on. If the night light switches on and off by itself in the dark, the light of the LEDs may be bouncing inside the case: lower the brightness, or raise your threshold a little without going above your day measurement."
+                  "instruction": "Darken the room, then switch the light back on. If the night light switches on and off by itself in the dark, the light of the LEDs may be bouncing inside the case: lower the brightness or raise your threshold a little, then reprogram as in the previous step, batteries unplugged before the USB cable. Then check that the night light still switches off in the light."
                 },
                 {
                   "title": "Keep the proof",
