@@ -94,17 +94,21 @@ function NewProjectForm({
   const [description, setDescription] = useState('')
   const [missingTitle, setMissingTitle] = useState(false)
   const creation = useCreateProject(learner)
+  // Set before the next render: a second tap would create a duplicate.
+  const sending = useRef(false)
   function submit() {
-    if (creation.isPending) return
+    if (sending.current) return
     if (!title.trim()) {
       setMissingTitle(true)
       return
     }
+    sending.current = true
     creation.mutate(
       { title, description },
       {
         onSuccess: (project) =>
           navigate({ name: 'project', projectId: project.id }),
+        onSettled: () => (sending.current = false),
       },
     )
   }

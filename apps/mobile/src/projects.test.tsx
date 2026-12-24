@@ -1,6 +1,5 @@
-import { AppState, ScrollView, View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import {
-  act,
   fireEvent,
   render,
   screen,
@@ -20,6 +19,7 @@ import {
   storeSession,
 } from './test/api'
 import type { Sent } from './test/api'
+import { appState, doubleTap, pullControl, pullToRefresh } from './test/screen'
 
 beforeEach(() => {
   secureStore.clear()
@@ -157,15 +157,6 @@ function card(title: string) {
   while (node && !within(node).queryByRole('button', { name: toggle }))
     node = node.parent
   return within(node!)
-}
-
-/** Pull-to-refresh control of the page, held by its scroll view. */
-function pullControl() {
-  let node = screen.getByText('Prométhée').parent
-  while (node && !node.props.refreshControl) node = node.parent
-  return node!.props.refreshControl as {
-    props: { refreshing: boolean; onRefresh: () => void }
-  }
 }
 
 /**
@@ -469,33 +460,65 @@ itAcrossScreens('retries a project that failed to load', async () => {
 itAcrossScreens(
   'reloads the board when pulled down and when the app comes back',
   async () => {
-    const listeners: ((status: string) => void)[] = []
-    jest.spyOn(AppState, 'addEventListener').mockImplementation(((
-      _event: string,
-      listener: (status: string) => void,
-    ) => {
-      listeners.push(listener)
-      return { remove: jest.fn() }
-    }) as never)
+    const comeBack = appState()
     const { calls, state } = projectServer()
     await openRobot()
     const boardReads = () => sentTo(calls, 'GET', tasksPath).length
     const before = boardReads()
 
     state.tasks[0]!.title = 'Dessiner la coque'
-    await act(async () => pullControl().props.onRefresh())
+    await pullToRefresh()
     expect(
       await screen.findByRole('header', { name: 'Dessiner la coque' }),
     ).toBeOnTheScreen()
     expect(boardReads()).toBe(before + 1)
     await waitFor(() => expect(pullControl().props.refreshing).toBe(false))
 
-    // Back to the foreground, the stale board is read again.
-    await act(async () =>
-      listeners.forEach((listener) => listener('background')),
-    )
-    expect(focusManager.isFocused()).toBe(false)
-    await act(async () => listeners.forEach((listener) => listener('active')))
+    // Back to the foreground, the projects board is read again.
+    await comeBack()
     await waitFor(() => expect(boardReads()).toBe(before + 2))
+    expect(focusManager.isFocused()).toBe(true)
   },
 )
+
+itAcrossScreens('sends one change and one task for a double tap', async () => {
+  const { calls } = projectServer()
+  await openRobot()
+  const patches = () => sentTo(calls, 'PATCH', `${tasksPath}/${id(10)}`)
+
+  await doubleTap(
+    screen.getByRole('button', {
+      name: 'Déplacer vers « En cours » · Dessiner le châssis',
+    }),
+  )
+  expect(await screen.findByText('Tâche enregistrée.')).toBeOnTheScreen()
+  expect(patches()).toHaveLength(1)
+
+  await fireEvent.press(
+    screen.getByRole('button', { name: 'Modifier · Dessiner le châssis' }),
+  )
+  await doubleTap(
+    card('Dessiner le châssis').getByRole('radio', { name: 'Papa' }),
+  )
+  await waitFor(() =>
+    expect(
+      card('Dessiner le châssis').getByText('Attribuée à · Papa'),
+    ).toBeOnTheScreen(),
+  )
+  expect(patches()).toHaveLength(2)
+  expect(screen.queryByText(/Cette tâche a changé/)).toBeNull()
+
+  await fireEvent.changeText(screen.getByLabelText('Nom de la tâche'), 'Vis')
+  await doubleTap(screen.getByRole('button', { name: 'Ajouter la tâche' }))
+  expect(await screen.findByRole('header', { name: 'Vis' })).toBeOnTheScreen()
+  expect(sentTo(calls, 'POST', tasksPath)).toHaveLength(1)
+})
+
+itAcrossScreens('creates one project for a double tap', async () => {
+  const { calls } = projectServer()
+  await openProjects()
+  await fireEvent.changeText(screen.getByLabelText('Nom du projet'), 'Lampe')
+  await doubleTap(screen.getByRole('button', { name: 'Créer le projet' }))
+  expect(await screen.findByRole('header', { name: 'Lampe' })).toBeOnTheScreen()
+  expect(sentTo(calls, 'POST', '/projects')).toHaveLength(1)
+})

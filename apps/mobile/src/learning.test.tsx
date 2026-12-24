@@ -20,6 +20,7 @@ import {
   storeSession,
 } from './test/api'
 import type { Sent } from './test/api'
+import { appState, pullToRefresh } from './test/screen'
 
 beforeEach(() => {
   secureStore.clear()
@@ -533,4 +534,41 @@ it('writes the bookmark once at a time and waits for the completion', async () =
   expect(
     screen.getByRole('button', { name: 'Enregistrer le repère' }),
   ).toBeEnabled()
+})
+
+it('keeps the lesson usable when the network is lost on return', async () => {
+  const comeBack = appState()
+  const { calls } = lessonServer()
+  await openLessonFromResume()
+  const tracer = await screen.findByRole('checkbox', {
+    name: 'Étape faite · Tracer',
+  })
+  await waitFor(() => expect(tracer).toBeEnabled())
+  const reads = calls.length
+
+  // The phone wakes up without network: every request fails.
+  const offline = jest.fn(async () => {
+    throw new TypeError('Network request failed')
+  })
+  globalThis.fetch = offline as unknown as typeof fetch
+  // Back to the foreground, the lesson is not read again.
+  await comeBack()
+  expect(offline).not.toHaveBeenCalled()
+  expect(calls).toHaveLength(reads)
+
+  // Pulled down, the reload fails, yet what was read stays usable.
+  await pullToRefresh()
+  expect((await screen.findAllByRole('alert')).length).toBeGreaterThan(0)
+  expect(
+    screen.getByRole('checkbox', { name: 'Étape faite · Tracer' }),
+  ).toBeEnabled()
+  expect(
+    screen.getByRole('button', { name: 'Enregistrer le repère' }),
+  ).toBeOnTheScreen()
+  expect(
+    screen.getByRole('button', { name: 'Marquer la leçon comme terminée' }),
+  ).toBeOnTheScreen()
+  expect(
+    screen.getByText('Quelle contrainte fixe une longueur ?'),
+  ).toBeOnTheScreen()
 })

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { taskStatuses } from '@promethee/api-client'
@@ -40,9 +40,16 @@ export function ProjectBoard({
   const [notice, setNotice] = useState(false)
   // Kept on the board: moving a card remounts it in another column.
   const [editing, setEditing] = useState<string | null>(null)
+  // Set before the next render: a second tap would send the same version.
+  const writing = useRef(false)
   const change = (value: TaskChange) => {
+    if (writing.current) return
+    writing.current = true
     setNotice(false)
-    update.mutate(value, { onSuccess: () => setNotice(true) })
+    update.mutate(value, {
+      onSuccess: () => setNotice(true),
+      onSettled: () => (writing.current = false),
+    })
   }
   const failed = update.isError ? update.variables?.task.id : undefined
   return (
@@ -228,9 +235,12 @@ function NewTaskForm({
   const { t } = useTranslation('projects')
   const [title, setTitle] = useState('')
   const [assigneeId, setAssigneeId] = useState<string | null>(null)
+  // Set before the next render: a second tap would add the task twice.
+  const sending = useRef(false)
   const ready = title.trim() !== '' && !creation.isPending
   function submit() {
-    if (!ready) return
+    if (!ready || sending.current) return
+    sending.current = true
     onStart()
     creation.mutate(
       { title, assigneeId },
@@ -240,6 +250,7 @@ function NewTaskForm({
           setAssigneeId(null)
           onCreated()
         },
+        onSettled: () => (sending.current = false),
       },
     )
   }

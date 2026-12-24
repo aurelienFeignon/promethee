@@ -5,8 +5,8 @@ import { focusManager } from '@tanstack/react-query'
 
 /**
  * Tells TanStack Query when the app comes back to the foreground, as a
- * browser tab regaining focus: the stale queries of the screen shown,
- * such as a project board, are then read again.
+ * browser tab regaining focus. Only the queries with
+ * `refetchOnWindowFocus`, such as a project board, are then read again.
  */
 export function useAppFocus() {
   useEffect(() => {

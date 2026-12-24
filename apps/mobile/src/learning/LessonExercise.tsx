@@ -28,7 +28,7 @@ export function LessonExercise({ lesson }: { lesson: LessonRef }) {
   const [selection, setSelection] = useState<ExerciseChoice | null>(null)
   const language = useLanguage()
   const { exercise, answer } = useExercise(lesson)
-  if (exercise.isSuccess && !exercise.data) return null
+  if (exercise.data === null) return null
   const data = exercise.data
   const result = data?.result
   const selected = selection ?? result?.selected ?? null

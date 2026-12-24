@@ -42,6 +42,9 @@ export function useScrollToView() {
   }
 }
 
+/** Longest time the pull-to-refresh spinner stays shown. */
+export const maxRefreshMs = 10_000
+
 /**
  * Page of the app: safe areas, brand, language and scrolling content.
  * With `onRefresh`, pulling the page down reloads it.
@@ -66,7 +69,13 @@ export function Screen({
     onRefresh &&
     (() => {
       setRefreshing(true)
-      void onRefresh().finally(() => setRefreshing(false))
+      // Retries may wait, or pause in the background: the spinner does not.
+      const stop = () => setRefreshing(false)
+      const timer = setTimeout(stop, maxRefreshMs)
+      void onRefresh().finally(() => {
+        clearTimeout(timer)
+        stop()
+      })
     })
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.canvas }}>

@@ -50,7 +50,7 @@ export function LessonCompletion({
           ))}
         </>
       ) : (
-        status.isSuccess && (
+        status.data && (
           <>
             {complete.isError && <RequestError error={complete.error} />}
             <Button
@@ -92,9 +92,7 @@ export function LessonRealization({ lesson }: { lesson: LessonRef }) {
           {t(notice === 'saved' ? 'realizationSaved' : 'realizationRemoved')}
         </Message>
       )}
-      {current.isSuccess && !realization && (
-        <Body>{t('realizationEmpty')}</Body>
-      )}
+      {current.data && !realization && <Body>{t('realizationEmpty')}</Body>}
       {realization && (
         <>
           <Body>{realization.filename}</Body>
@@ -112,10 +110,10 @@ export function LessonRealization({ lesson }: { lesson: LessonRef }) {
         </>
       )}
       {remove.isError && <RequestError error={remove.error} />}
-      {current.isSuccess && (
+      {current.data && (
         <>
           <QueryState query={mine} loadingText={t('realizationLoading')} />
-          {mine.isSuccess && mine.data.entries.length === 0 && (
+          {mine.data?.entries.length === 0 && (
             <Body muted>
               {t('realizationNoFiles')} {t('mobile:realizationOnSite')}
             </Body>

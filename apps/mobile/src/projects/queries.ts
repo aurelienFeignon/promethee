@@ -11,8 +11,9 @@ type TaskInput = Parameters<MobileClient['createProjectTask']>[1]
  * Queries of the workshop projects, with the keys of the site
  * (`apps/web/src/features/projects`). Projects are shared by the whole
  * workshop and change often: they are never kept fresh, so opening or
- * coming back to a screen reads them again.
+ * coming back to a screen, or to the app, reads them again.
  */
+const shared = { refetchOnWindowFocus: true } as const
 export const projectsKey = (userId: string) => ['projects', userId]
 export const projectKey = (userId: string, projectId: string) => [
   'project',
@@ -33,6 +34,7 @@ export function useProjects({ client, userId }: Learner, page: number) {
   return useQuery({
     queryKey: [...projectsKey(userId), page],
     queryFn: ({ signal }) => client.listProjects(page, signal),
+    ...shared,
   })
 }
 
@@ -40,6 +42,7 @@ export function useProject({ client, userId }: Learner, projectId: string) {
   return useQuery({
     queryKey: projectKey(userId, projectId),
     queryFn: ({ signal }) => client.getProject(projectId, signal),
+    ...shared,
   })
 }
 
@@ -77,6 +80,7 @@ export function useProjectBoard(
   const board = useQuery({
     queryKey,
     queryFn: ({ signal }) => client.getProjectBoard(projectId, signal),
+    ...shared,
   })
   const create = useMutation({
     mutationFn: (payload: TaskInput) =>

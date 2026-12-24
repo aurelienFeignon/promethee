@@ -147,7 +147,9 @@ function SignedIn({
       key={entry.key(route)}
       title={t(entry.title)}
       // Pulling down reloads what the screen shows, published content too.
-      onRefresh={() => queries.refetchQueries({ type: 'active' })}
+      onRefresh={() =>
+        queries.refetchQueries({ type: 'active' }, { throwOnError: false })
+      }
     >
       {canGoBack && (
         <View style={{ flexDirection: 'row', gap: space(2), flexWrap: 'wrap' }}>
@@ -192,7 +194,12 @@ export function App({
     return new QueryClient({
       queryCache: new QueryCache({ onError: report }),
       mutationCache: new MutationCache({ onError: report }),
-      defaultOptions: { queries: { retry }, mutations: { retry: false } },
+      defaultOptions: {
+        // Coming back to the foreground reloads only the queries that ask
+        // for it (the projects): a lesson keeps what it shows.
+        queries: { retry, refetchOnWindowFocus: false },
+        mutations: { retry: false },
+      },
     })
   })
   useEffect(() => {

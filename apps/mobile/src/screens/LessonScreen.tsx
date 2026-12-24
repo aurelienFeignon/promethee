@@ -112,7 +112,8 @@ export function LessonScreen({
             steps={lesson.steps}
             bookmarked={current}
             done={doneSteps(bookmark.data?.furthestStep, count, completed)}
-            busy={writing || !bookmark.isSuccess || !status.isSuccess}
+            // A failed reload keeps the data already read usable.
+            busy={writing || !bookmark.data || !status.data}
             onTick={onTick}
             stepRef={(step, view) => {
               if (view) steps.current.set(step, view)
@@ -120,7 +121,7 @@ export function LessonScreen({
             }}
           />
           {firstSketch && <BeginnerHelp />}
-          {bookmark.isSuccess && (
+          {bookmark.data && (
             <ReadingBookmark
               titles={lesson.steps.map(({ title }) => title)}
               current={current}
