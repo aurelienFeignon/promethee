@@ -1,0 +1,876 @@
+{
+  "slug": "music-first-steps",
+  "translations": {
+    "fr": {
+      "title": "Premiers pas en musique",
+      "summary": "Avec un adulte qui apprend à côté de toi, découvre la musique avec ton corps, ta voix et des objets de la maison. Tu trouves la pulsation, tu inventes des rythmes, tu chantes doucement des chansons traditionnelles et tu crées un paysage sonore. Ensuite, tu choisis ton instrument, ou « pas encore », et tu donnes un petit concert en famille. Rien n’est à acheter avant la leçon du choix, et rien n’est noté : l’application ne juge pas ton jeu."
+    },
+    "en": {
+      "title": "First steps in music",
+      "summary": "With an adult who learns alongside you, discover music with your body, your voice and things from home. You find the beat, make up rhythms, softly sing traditional songs and create a soundscape. Then you choose your instrument, or “not yet”, and give a short family concert. Nothing needs to be bought before the choice lesson, and nothing is graded: the app does not judge your playing."
+    }
+  },
+  "audience": {
+    "minAge": 8,
+    "maxAge": 12
+  },
+  "modules": [
+    {
+      "slug": "body-beat",
+      "translations": {
+        "fr": {
+          "title": "Le corps qui bat"
+        },
+        "en": {
+          "title": "Body and beat"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "find-the-beat",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Trouver la pulsation",
+              "summary": "Marche, frappe et arrête-toi avec la pulsation, à trois tempos différents, puis choisis ton propre tempo.",
+              "steps": [
+                {
+                  "title": "Préparer l’atelier de musique",
+                  "instruction": "Prends un carnet de musique en papier et un crayon. Tu y écriras tes idées.\n\nL’adulte joue avec toi : il marche, frappe et chante aussi. Il n’a pas besoin d’être musicien.\n\nDans ce parcours, rien n’est noté. L’application ne t’écoute pas et ne juge pas ton jeu. Il n’y a rien à acheter : ton corps, ta voix et des objets de la maison suffisent.\n\nUn métronome est un outil qui fait un clic régulier. Pour l’adulte, avant la séance (5 minutes) : installez une application de métronome gratuite sur votre téléphone. Sans métronome, frappez des mains, bien régulièrement."
+                },
+                {
+                  "title": "Sécurité : de la place et un son modéré",
+                  "instruction": "Pousse les chaises et ramasse ce qui traîne par terre : il te faut de la place pour marcher. Marche pieds nus ou en chaussures, pas en chaussettes sur un sol glissant.\n\nL’adulte met le métronome sur le haut-parleur du téléphone, pas fort : vous devez pouvoir vous parler sans élever la voix. Pas de casque pour cette leçon.\n\nSi tu as mal quelque part, arrête-toi et dis-le. Savoir s’arrêter fait partie de la musique."
+                },
+                {
+                  "title": "Écouter la pulsation",
+                  "instruction": "La pulsation, c’est le battement régulier de la musique, comme le tic-tac d’une horloge.\n\nL’adulte règle le métronome sur 80. Ce chiffre s’appelle le tempo : c’est le nombre de clics par minute. Écoute 8 clics sans bouger. Ensuite, frappe doucement tes genoux sur chaque clic."
+                },
+                {
+                  "title": "Marcher sur la pulsation",
+                  "instruction": "Marche dans la pièce : un pas sur chaque clic. L’adulte marche avec toi.\n\nQuand l’adulte arrête le métronome, arrête-toi net, comme une statue. Faites-le 3 fois.\n\nPour l’adulte : on accélère souvent sans s’en rendre compte. Écoutez le clic plutôt que les pas de l’enfant."
+                },
+                {
+                  "title": "Changer de tempo",
+                  "instruction": "L’adulte règle le métronome sur 60, puis sur 100. Marche environ 30 secondes à chaque tempo.\n\nRegarde ce qui change : plus le chiffre est grand, plus les clics sont rapprochés. À 60, il y a un clic par seconde."
+                },
+                {
+                  "title": "Dire une comptine en rythme",
+                  "instruction": "Assieds-toi. Le métronome est sur 80. Frappe tes genoux sur chaque clic et dis la comptine traditionnelle avec l’adulte, ou une autre comptine que tu connais :\n\n« Une poule sur un mur\nQui picore du pain dur,\nPicoti, picota,\nLève la queue et puis s’en va. »\n\nLes mots avancent, mais tes mains restent sur la pulsation."
+                },
+                {
+                  "title": "À toi de choisir le tempo",
+                  "instruction": "Choisis un tempo entre 50 et 120, ou invente-le en frappant sans métronome. Marche à ton tempo : l’adulte doit te suivre.\n\nÉcris ton tempo préféré dans le carnet."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Métronome sur 80, marche sur la pulsation pendant 8 clics. Arrête-toi quand le métronome s’arrête. L’adulte te dit ce qu’il a vu.\n\nSi tu veux, l’adulte t’enregistre avec son téléphone, le son seulement, sans vidéo. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement.\n\nPour l’adulte : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud) et ne l’envoyez à personne."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute, sans rien écrire :\n- Quel tempo était le plus facile pour toi ?\n- Qu’est-ce qui change quand le chiffre du tempo grandit ?\n\nIl n’y a pas de mauvaise réponse."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu marches et tu frappes sur la pulsation à 60, 80 et 100, et tu t’arrêtes quand le clic s’arrête. Ton tempo préféré est écrit dans le carnet.\n\nSi un tempo reste difficile, c’est normal : tu y reviendras quand tu voudras."
+                }
+              ]
+            },
+            "en": {
+              "title": "Find the beat",
+              "summary": "Walk, clap and stop with the beat, at three different tempos, then choose your own tempo.",
+              "steps": [
+                {
+                  "title": "Get the music workshop ready",
+                  "instruction": "Take a paper music notebook and a pencil. You will write your ideas in it.\n\nThe adult plays with you: they walk, clap and sing too. They do not need to be a musician.\n\nIn this course, nothing is graded. The app does not listen to you and does not judge your playing. There is nothing to buy: your body, your voice and things from home are enough.\n\nA metronome is a tool that makes a regular click. For the adult, before the session (5 minutes): install a free metronome app on your phone. Without a metronome, clap your hands, very regularly."
+                },
+                {
+                  "title": "Safety: room to move and a moderate sound",
+                  "instruction": "Push the chairs aside and pick up what is lying on the floor: you need room to walk. Walk barefoot or in shoes, not in socks on a slippery floor.\n\nThe adult puts the metronome on the phone speaker, not loud: you must be able to talk to each other without raising your voice. No headphones for this lesson.\n\nIf something hurts, stop and say so. Knowing when to stop is part of music."
+                },
+                {
+                  "title": "Listen to the beat",
+                  "instruction": "The beat is the regular pulse of music, like the tick-tock of a clock.\n\nThe adult sets the metronome to 80. This number is called the tempo: it is the number of clicks per minute. Listen to 8 clicks without moving. Then gently tap your knees on each click."
+                },
+                {
+                  "title": "Walk on the beat",
+                  "instruction": "Walk around the room: one step on each click. The adult walks with you.\n\nWhen the adult stops the metronome, stop at once, like a statue. Do it 3 times.\n\nFor the adult: people often speed up without noticing. Listen to the click rather than to the child’s steps."
+                },
+                {
+                  "title": "Change the tempo",
+                  "instruction": "The adult sets the metronome to 60, then to 100. Walk for about 30 seconds at each tempo.\n\nNotice what changes: the bigger the number, the closer together the clicks. At 60, there is one click per second."
+                },
+                {
+                  "title": "Say a rhyme in rhythm",
+                  "instruction": "Sit down. The metronome is on 80. Tap your knees on each click and say the traditional French rhyme with the adult, or another rhyme you know (this one means “A hen on a wall pecks at hard bread, then lifts its tail and off it goes”):\n\n“Une poule sur un mur\nQui picore du pain dur,\nPicoti, picota,\nLève la queue et puis s’en va.”\n\nThe words move along, but your hands stay on the beat."
+                },
+                {
+                  "title": "Your turn to choose the tempo",
+                  "instruction": "Choose a tempo between 50 and 120, or make one up by clapping without the metronome. Walk at your tempo: the adult has to follow you.\n\nWrite your favourite tempo in the notebook."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Metronome on 80, walk on the beat for 8 clicks. Stop when the metronome stops. The adult tells you what they saw.\n\nIf you like, the adult records you with their phone, sound only, no video. Do not say your first name, your school or where you live. Prométhée does not receive the recording.\n\nFor the adult: check beforehand that the app does not back it up online (cloud sync), and do not send it to anyone."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud, without writing anything:\n- Which tempo was the easiest for you?\n- What changes when the tempo number gets bigger?\n\nThere is no wrong answer."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You walk and clap on the beat at 60, 80 and 100, and you stop when the click stops. Your favourite tempo is written in the notebook.\n\nIf one tempo is still hard, that is normal: you can come back to it whenever you want."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "echo-rhythms",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Rythmes en écho",
+              "summary": "Apprends trois syllabes de rythme, répète des motifs de 4 clics en écho, puis invente un motif que l’adulte doit répéter.",
+              "steps": [
+                {
+                  "title": "Apprendre trois syllabes",
+                  "instruction": "Le rythme, c’est la façon dont les sons sont longs ou courts. On le dit avec trois syllabes :\n- « ta » : un son qui dure un clic. Tu frappes une fois.\n- « ti-ti » : deux sons rapides dans un seul clic. Tu frappes deux fois.\n- « chut » : un clic de silence. Tu ouvres les mains, sans frapper.\n\nÉcris ces trois syllabes dans le carnet."
+                },
+                {
+                  "title": "Sécurité : des mains et des oreilles ménagées",
+                  "instruction": "Frappe doucement, dans tes mains ou sur tes genoux. Frapper fort ne s’entend pas mieux et fatigue les mains.\n\nLe métronome reste sur le haut-parleur, pas fort, sans casque : les oreilles se fatiguent sans prévenir. Si tes mains piquent ou font mal, fais une pause et dis-le à l’adulte."
+                },
+                {
+                  "title": "Dire avant de frapper",
+                  "instruction": "L’adulte règle le métronome sur 70. Dites ensemble « ta ta ti-ti ta », un morceau par clic, sur 4 clics.\n\nEnsuite, frappe ce motif en le disant. Puis frappe-le sans parler, en le disant dans ta tête."
+                },
+                {
+                  "title": "Jouer en écho",
+                  "instruction": "Un écho répète ce qu’il entend. L’adulte frappe un motif de 4 clics. Tu le répètes sur les 4 clics suivants, sans t’arrêter.\n\nMotifs à essayer :\n1. ta ta ta chut\n2. ti-ti ta ti-ti ta\n3. ta ti-ti chut ta\n\nL’adulte peut lire les syllabes s’il hésite.\n\nPour l’adulte : si un écho ne ressemble pas, refaites-le ensemble, plus lentement, à 60, plutôt que de corriger."
+                },
+                {
+                  "title": "Changer de son",
+                  "instruction": "Les percussions corporelles sont les sons que l’on fait avec son corps. Refais les échos avec d’autres sons : claquer des doigts, taper des pieds au sol, tapoter ta poitrine.\n\nChoisis le son qui te plaît le plus."
+                },
+                {
+                  "title": "Inventer ton motif",
+                  "instruction": "Invente un motif de 4 clics avec ta, ti-ti et chut. Frappe-le : l’adulte le répète en écho.\n\nÉcris ton motif dans le carnet. Tu peux en inventer un deuxième."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Répète trois motifs de l’adulte en écho, l’un après l’autre, sans t’arrêter entre eux.\n\nSi tu veux, l’adulte t’enregistre avec son téléphone, le son seulement, sans vidéo. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement.\n\nPour l’adulte : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud) et ne l’envoyez à personne."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute :\n- Quel motif était le plus difficile ?\n- Pourquoi le « chut » compte-t-il autant que les sons ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu répètes en écho trois motifs de 4 clics faits de ta, ti-ti et chut. Ton motif inventé est écrit dans le carnet, et l’adulte l’a répété avec toi."
+                }
+              ]
+            },
+            "en": {
+              "title": "Echo rhythms",
+              "summary": "Learn three rhythm syllables, repeat 4-click patterns as an echo, then make up a pattern the adult has to repeat.",
+              "steps": [
+                {
+                  "title": "Learn three syllables",
+                  "instruction": "Rhythm is how long or short the sounds are. We say it with three syllables:\n- “ta”: a sound that lasts one click. You clap once.\n- “ti-ti”: two quick sounds in a single click. You clap twice.\n- “shh”: one click of silence. You open your hands, without clapping.\n\nWrite these three syllables in the notebook."
+                },
+                {
+                  "title": "Safety: go easy on hands and ears",
+                  "instruction": "Clap gently, in your hands or on your knees. Clapping hard is not easier to hear and it tires your hands.\n\nThe metronome stays on the speaker, not loud, without headphones: ears get tired without warning. If your hands sting or hurt, take a break and tell the adult."
+                },
+                {
+                  "title": "Say it before you clap it",
+                  "instruction": "The adult sets the metronome to 70. Say together “ta ta ti-ti ta”, one part per click, over 4 clicks.\n\nThen clap this pattern while saying it. Then clap it without speaking, saying it in your head."
+                },
+                {
+                  "title": "Play the echo",
+                  "instruction": "An echo repeats what it hears. The adult claps a 4-click pattern. You repeat it on the next 4 clicks, without stopping.\n\nPatterns to try:\n1. ta ta ta shh\n2. ti-ti ta ti-ti ta\n3. ta ti-ti shh ta\n\nThe adult can read the syllables if unsure.\n\nFor the adult: if an echo does not match, do it again together, more slowly, at 60, rather than correcting."
+                },
+                {
+                  "title": "Change the sound",
+                  "instruction": "Body percussion means the sounds you make with your body. Do the echoes again with other sounds: snapping your fingers, stamping your feet on the floor, patting your chest.\n\nChoose the sound you like best."
+                },
+                {
+                  "title": "Make up your pattern",
+                  "instruction": "Make up a 4-click pattern with ta, ti-ti and shh. Clap it: the adult repeats it as an echo.\n\nWrite your pattern in the notebook. You can make up a second one."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Repeat three of the adult’s patterns as an echo, one after the other, without stopping between them.\n\nIf you like, the adult records you with their phone, sound only, no video. Do not say your first name, your school or where you live. Prométhée does not receive the recording.\n\nFor the adult: check beforehand that the app does not back it up online (cloud sync), and do not send it to anyone."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud:\n- Which pattern was the hardest?\n- Why does the “shh” count as much as the sounds?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You repeat as an echo three 4-click patterns made of ta, ti-ti and shh. Your own pattern is written in the notebook, and the adult has repeated it with you."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "ostinato-and-round",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Ostinato et canon",
+              "summary": "Tiens un rythme en boucle pendant que l’adulte chante « Frère Jacques », compose ton rythme de 4 clics avec des objets de la cuisine, et, si vous avez le temps, chante la chanson en canon.",
+              "steps": [
+                {
+                  "title": "Préparer les objets",
+                  "instruction": "Avec l’adulte, trouve : une casserole vide et froide, prise dans le placard, ou une boîte en carton, deux cuillères en bois et un torchon. La casserole ne va jamais sur la plaque de cuisson pendant ce jeu. Pour l’adulte : comptez 2 minutes de préparation.\n\nDeux mots pour cette leçon :\n- un ostinato est un petit rythme répété en boucle, sans s’arrêter ;\n- un canon, c’est chanter la même mélodie à plusieurs, mais en commençant l’un après l’autre."
+                },
+                {
+                  "title": "Sécurité : sons doux et voix légère",
+                  "instruction": "Pas de verre, pas d’objet fragile et pas de couteau. Retourne la casserole sur la table. Frappe-la doucement, à bout de bras, jamais près de tes oreilles, et ne dirige jamais les cuillères vers un visage. Si elle résonne trop fort, pose le torchon dessus.\n\nChante doucement. Ne crie pas pour couvrir l’autre voix : écoute-la. Garde une gourde ou une bouteille d’eau fermée à portée de main, loin du téléphone. Si ta gorge gratte, arrête et bois. Si un son te fait mal aux oreilles, arrête et dis-le."
+                },
+                {
+                  "title": "Apprendre « Frère Jacques »",
+                  "instruction": "« Frère Jacques » est une chanson traditionnelle française. On y réveille un moine qui doit sonner les matines, les cloches de la prière du matin. Chantez-la ensemble deux fois, doucement :\n\n« Frère Jacques, frère Jacques,\nDormez-vous ? Dormez-vous ?\nSonnez les matines, sonnez les matines,\nDing, dang, dong. Ding, dang, dong. »"
+                },
+                {
+                  "title": "Tenir l’ostinato",
+                  "instruction": "Frappe sur tes genoux « ta ta ti-ti ta », en boucle. Commence l’ostinato seul. L’adulte commence à chanter « Frère Jacques » après 4 clics, à la même vitesse.\n\nNe t’arrête pas avant la fin de la chanson. Si tu te perds, attends le début de la mesure suivante et reprends au premier « ta ».\n\nPour l’adulte : chantez à la vitesse de l’ostinato de l’enfant. S’il se perd, rechantez ensemble plutôt que de corriger."
+                },
+                {
+                  "title": "Inverser les rôles",
+                  "instruction": "Maintenant, tu chantes « Frère Jacques » et l’adulte tient l’ostinato sur ses genoux."
+                },
+                {
+                  "title": "Composer ton rythme de 4 clics",
+                  "instruction": "Avec la casserole, les cuillères et tes mains, invente ton propre ostinato de 4 clics. Choisis quel son joue sur chaque clic. Tu peux mettre un « chut ».\n\nDonne-lui un nom et écris-le dans le carnet, avec ses syllabes. C’est ton rythme composé : tu pourras le jouer au concert de la fin du parcours."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Joue ton rythme composé en boucle pendant que l’adulte chante « Frère Jacques » jusqu’au bout.\n\nSi tu veux, l’adulte t’enregistre avec son téléphone, le son seulement, sans vidéo. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement.\n\nPour l’adulte : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud) et ne l’envoyez à personne."
+                },
+                {
+                  "title": "Pour aller plus loin : le canon",
+                  "instruction": "Si vous avez le temps, ou un autre jour : l’adulte commence la chanson. Quand il arrive à « Dormez-vous ? », commence « Frère Jacques » à ton tour. Chacun chante jusqu’au bout, sans attendre l’autre.\n\nSi vous vous mélangez, riez et recommencez : c’est normal au début."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute :\n- Qu’est-ce qui était le plus difficile : chanter ou tenir le rythme ?\n- Comment fais-tu pour garder ton rythme quand l’autre chante ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu tiens un ostinato jusqu’à la fin de « Frère Jacques » pendant que l’adulte chante. Ton rythme composé de 4 clics est écrit dans le carnet, avec son nom. Si vous avez essayé le canon, chacun serait allé jusqu’au bout de sa voix, même en riant."
+                }
+              ]
+            },
+            "en": {
+              "title": "Ostinato and round",
+              "summary": "Keep a rhythm going in a loop while the adult sings “Frère Jacques”, compose your 4-click rhythm with kitchen objects and, if you have time, sing the song as a round.",
+              "steps": [
+                {
+                  "title": "Get the objects ready",
+                  "instruction": "With the adult, find: an empty, cold saucepan taken from the cupboard, or a cardboard box, two wooden spoons and a tea towel. The saucepan never goes on the hob during this game. For the adult: allow 2 minutes to get ready.\n\nTwo words for this lesson:\n- an ostinato is a short rhythm repeated in a loop, without stopping;\n- a round means singing the same melody together, but starting one after the other."
+                },
+                {
+                  "title": "Safety: soft sounds and a light voice",
+                  "instruction": "No glass, nothing fragile and no knives. Turn the saucepan upside down on the table. Tap it gently, at arm’s length, never close to your ears, and never point the spoons at anyone’s face. If it rings too loudly, put the tea towel on it.\n\nSing softly. Do not shout to cover the other voice: listen to it. Keep a water bottle, closed, within reach and away from the phone. If your throat feels scratchy, stop and drink. If a sound hurts your ears, stop and say so."
+                },
+                {
+                  "title": "Learn “Frère Jacques”",
+                  "instruction": "“Frère Jacques” is a traditional French song. It wakes up a monk who has to ring the matins, the bells for morning prayer. Sing it together twice, softly:\n\n“Frère Jacques, frère Jacques,\nDormez-vous ? Dormez-vous ?\nSonnez les matines, sonnez les matines,\nDing, dang, dong. Ding, dang, dong.”"
+                },
+                {
+                  "title": "Keep the ostinato going",
+                  "instruction": "Tap “ta ta ti-ti ta” on your knees, in a loop. Start the ostinato on your own. The adult starts singing “Frère Jacques” after 4 clicks, at the same speed.\n\nDo not stop before the end of the song. If you get lost, wait for the start of the next bar and start again on the first “ta”.\n\nFor the adult: sing at the speed of the child’s ostinato. If they get lost, sing it again together rather than correcting."
+                },
+                {
+                  "title": "Swap roles",
+                  "instruction": "Now you sing “Frère Jacques” and the adult keeps the ostinato going on their knees."
+                },
+                {
+                  "title": "Compose your 4-click rhythm",
+                  "instruction": "With the saucepan, the spoons and your hands, make up your own 4-click ostinato. Choose which sound plays on each click. You can include a “shh”.\n\nGive it a name and write it in the notebook, with its syllables. This is your composed rhythm: you can play it at the concert at the end of the course."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Play your composed rhythm in a loop while the adult sings “Frère Jacques” to the end.\n\nIf you like, the adult records you with their phone, sound only, no video. Do not say your first name, your school or where you live. Prométhée does not receive the recording.\n\nFor the adult: check beforehand that the app does not back it up online (cloud sync), and do not send it to anyone."
+                },
+                {
+                  "title": "Going further: the round",
+                  "instruction": "If you have time, or on another day: the adult starts the song. When they reach “Dormez-vous ?”, start “Frère Jacques” yourself. Each of you sings to the end, without waiting for the other.\n\nIf you get mixed up, laugh and start again: that is normal at first."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud:\n- What was harder: singing or keeping the rhythm?\n- How do you keep your rhythm while the other person sings?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You keep an ostinato going to the end of “Frère Jacques” while the adult sings. Your composed 4-click rhythm is written in the notebook, with its name. If you tried the round, each of you would have sung your part to the end, even while laughing."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "voice-and-ear",
+      "translations": {
+        "fr": {
+          "title": "Voix et oreille"
+        },
+        "en": {
+          "title": "Voice and ear"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "light-voice",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Ma voix légère",
+              "summary": "Échauffe ta voix sans forcer, trouve ta note de départ et chante « Au clair de la lune » dans ta tessiture, puis prête ta voix à un personnage.",
+              "steps": [
+                {
+                  "title": "Préparer ta voix",
+                  "instruction": "Pose une gourde ou une bouteille d’eau fermée à portée de main, loin du téléphone. Tiens-toi debout, les épaules basses.\n\nTa tessiture, ce sont les notes que ta voix chante sans effort, des plus graves aux plus aiguës. Une note grave est basse, comme un ours. Une note aiguë est haute, comme un oiseau."
+                },
+                {
+                  "title": "Sécurité : chanter sans forcer",
+                  "instruction": "Chante avec une voix légère, comme pour parler à quelqu’un assis près de toi. Ne crie pas et ne pousse pas ta voix pour chanter plus fort.\n\nNe chante pas si ta voix est enrouée ou si ta gorge te fait mal. Si ça gratte, si ça fait mal ou si ta voix casse, arrête, bois un peu d’eau et repose ta voix. Si ta voix change en ce moment (la mue), chante plus bas. T’arrêter n’est pas un échec.\n\nPour l’adulte : une seule leçon de chant à la fois, ou une pause avec de l’eau entre deux. Si la voix reste enrouée plusieurs jours sans rhume, demandez l’avis d’un médecin. Si l’enfant a un suivi pour sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Bâiller et faire la sirène",
+                  "instruction": "Bâille deux fois en ouvrant grand la bouche.\n\nFais ensuite une sirène douce sur « ou » : glisse du grave vers l’aigu, puis redescends. Ne va pas plus haut ni plus bas que ce qui est confortable. Fais 3 sirènes."
+                },
+                {
+                  "title": "Trouver ta note de départ",
+                  "instruction": "Fredonne « mmm » sur une note confortable, ni grave ni aiguë. C’est ta note de départ. L’adulte la fredonne avec toi.\n\nPour l’adulte : suivez la hauteur de l’enfant, pas la vôtre. Si vous avez un clavier ou une application de piano, essayez le fa au-dessus du do du milieu : les trois chansons du parcours tiennent alors dans une voix d’enfant. Si la fin de « je n’ai plus de feu » est trop grave, repartez un peu plus haut."
+                },
+                {
+                  "title": "Chanter « Au clair de la lune »",
+                  "instruction": "« Au clair de la lune » est une chanson traditionnelle française. Au clair de lune, quelqu’un demande à son ami Pierrot de lui prêter une plume, le stylo d’autrefois, et d’ouvrir sa porte. L’adulte chante un vers, tu le répètes. Ensuite, chantez tout ensemble, doucement, à partir de ta note de départ :\n\n« Au clair de la lune,\nMon ami Pierrot,\nPrête-moi ta plume\nPour écrire un mot.\nMa chandelle est morte,\nJe n’ai plus de feu.\nOuvre-moi ta porte\nPour l’amour de Dieu. »"
+                },
+                {
+                  "title": "Prêter ta voix à un personnage",
+                  "instruction": "Chante « Au clair de la lune, mon ami Pierrot » avec la voix d’un personnage : un robot, une souris, un ogre, ou un personnage que tu inventes. L’adulte devine qui chante.\n\nReste doux : un ogre peut chanter grave sans chanter fort."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Chante les quatre premiers vers, de « Au clair de la lune » à « pour écrire un mot », seul ou avec l’adulte, à partir de ta note de départ.\n\nSi tu veux, l’adulte t’enregistre avec son téléphone, le son seulement, sans vidéo. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement.\n\nPour l’adulte : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud) et ne l’envoyez à personne."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute :\n- Comment ta voix se sentait-elle à la fin ?\n- Quel personnage as-tu préféré, et pourquoi ?\n\nÉcris le nom de ce personnage dans le carnet."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu chantes doucement les quatre premiers vers de « Au clair de la lune », de « Au clair de la lune » à « pour écrire un mot », à partir de ta note de départ, sans forcer ni crier. Ton personnage préféré est écrit dans le carnet.\n\nTa gorge va bien. Sinon, tu t’es arrêté et tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "My light voice",
+              "summary": "Warm up your voice without straining, find your starting note and sing “Au clair de la lune” in your range, then lend your voice to a character.",
+              "steps": [
+                {
+                  "title": "Get your voice ready",
+                  "instruction": "Put a water bottle, closed, within reach and away from the phone. Stand up, shoulders relaxed and low.\n\nYour range is the set of notes your voice sings without effort, from the lowest to the highest. A low note sounds deep, like a bear. A high note sounds thin and bright, like a bird."
+                },
+                {
+                  "title": "Safety: sing without straining",
+                  "instruction": "Sing with a light voice, as if talking to someone sitting next to you. Do not shout and do not push your voice to sing louder.\n\nDo not sing if your voice is hoarse or your throat hurts. If it feels scratchy, if it hurts or if your voice cracks, stop, drink a little water and rest your voice. If your voice is changing at the moment (breaking), sing lower. Stopping is not a failure.\n\nFor the adult: one singing lesson at a time, or a break with some water in between. If the voice stays hoarse for several days without a cold, seek a doctor’s advice. If the child is followed for their voice, follow that advice first."
+                },
+                {
+                  "title": "Yawn and do the siren",
+                  "instruction": "Yawn twice, opening your mouth wide.\n\nThen do a soft siren on “oo”: slide from low to high, then back down. Do not go higher or lower than feels comfortable. Do 3 sirens."
+                },
+                {
+                  "title": "Find your starting note",
+                  "instruction": "Hum “mmm” on a comfortable note, neither low nor high. This is your starting note. The adult hums it with you.\n\nFor the adult: follow the child’s pitch, not your own. If you have a keyboard or a piano app, try the F above middle C: the three songs of the course then fit in a child’s voice. If the end of “je n’ai plus de feu” is too low, start again a little higher."
+                },
+                {
+                  "title": "Sing “Au clair de la lune”",
+                  "instruction": "“Au clair de la lune” is a traditional French song. By moonlight, someone asks their friend Pierrot to lend them a quill, the pen of olden days, and to open his door. The adult sings one line, you repeat it. Then sing it all together, softly, starting from your starting note:\n\n“Au clair de la lune,\nMon ami Pierrot,\nPrête-moi ta plume\nPour écrire un mot.\nMa chandelle est morte,\nJe n’ai plus de feu.\nOuvre-moi ta porte\nPour l’amour de Dieu.”"
+                },
+                {
+                  "title": "Lend your voice to a character",
+                  "instruction": "Sing “Au clair de la lune, mon ami Pierrot” in the voice of a character: a robot, a mouse, an ogre, or a character you make up. The adult guesses who is singing.\n\nStay gentle: an ogre can sing low without singing loud."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Sing the first four lines, from “Au clair de la lune” to “pour écrire un mot”, alone or with the adult, starting from your starting note.\n\nIf you like, the adult records you with their phone, sound only, no video. Do not say your first name, your school or where you live. Prométhée does not receive the recording.\n\nFor the adult: check beforehand that the app does not back it up online (cloud sync), and do not send it to anyone."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud:\n- How did your voice feel at the end?\n- Which character did you like best, and why?\n\nWrite that character’s name in the notebook."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You softly sing the first four lines of “Au clair de la lune”, from “Au clair de la lune” to “pour écrire un mot”, starting from your starting note, without straining or shouting. Your favourite character is written in the notebook.\n\nYour throat feels fine. If not, you stopped and told the adult."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "up-and-down",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Monter, descendre",
+              "summary": "Montre avec la main si une mélodie monte, descend ou reste sur place, découvre les degrés 1, 2, 3 et 5, puis invente une réponse chantée.",
+              "steps": [
+                {
+                  "title": "Comprendre la hauteur",
+                  "instruction": "Une mélodie est une suite de notes. Chaque note a une hauteur : elle est plus grave ou plus aiguë.\n\nLa hauteur, ce n’est pas le volume : on peut chanter une note aiguë tout doucement, et un tambour grave peut sonner fort."
+                },
+                {
+                  "title": "Sécurité : voix légère, même en haut",
+                  "instruction": "Garde une gourde ou une bouteille d’eau fermée à portée de main, loin du téléphone. Chante doucement, comme à la leçon « Ma voix légère ».\n\nSi une note est trop haute pour toi, ne force pas : chante-la plus bas ou fredonne-la. Si ta gorge gratte ou fait mal, arrête et repose ta voix.\n\nPour l’adulte : une seule leçon de chant à la fois, ou une pause avec de l’eau entre deux. Si la voix reste enrouée plusieurs jours sans rhume, demandez l’avis d’un médecin. Si l’enfant a un suivi pour sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Montrer les degrés avec la main",
+                  "instruction": "Pour parler de hauteur, on donne un numéro à chaque note d’une chanson : ce sont les degrés. Le 1 est la note où la chanson se repose et finit. Dans « Au clair de la lune », c’est aussi la note de départ.\n\nTa main montre chaque degré :\n- 1 : main sur le ventre ;\n- 2 : main sur la poitrine ;\n- 3 : main aux épaules ;\n- 5 : main au-dessus de la tête.\n\nChante les deux premiers vers de « Au clair de la lune » en montrant les degrés : « Au clair de la lu-ne » fait 1 1 1 2 3 2. Puis « mon a-mi Pier-rot » fait 1 3 2 2 1."
+                },
+                {
+                  "title": "Sauter jusqu’au 5",
+                  "instruction": "« Ah ! vous dirai-je, maman » est un air traditionnel français. En anglais, c’est l’air de « Twinkle, Twinkle, Little Star ». Son début saute plus haut.\n\nChantez « Ah ! vous di-rai- » avec l’adulte. Sur « Ah ! vous », ta main est sur le ventre : c’est le 1. Sur « di-rai », elle saute au-dessus de ta tête : c’est le 5."
+                },
+                {
+                  "title": "Ça monte ou ça descend ?",
+                  "instruction": "L’adulte chante 3 notes sur « la ». Montre avec la main et dis : « ça monte », « ça descend » ou « ça reste pareil ». Faites 6 essais.\n\nPour l’adulte : prenez des morceaux de « Au clair de la lune », chantés sur « la ». « Au clair de » reste pareil. « De la lu- » monte. « Lu-ne mon » descend. Faites aussi deux essais avec des notes inventées.\n\nSi vous n’êtes pas d’accord, rechantez lentement en montrant tous les deux avec la main. Personne ne compte les bonnes réponses."
+                },
+                {
+                  "title": "Question et réponse",
+                  "instruction": "L’adulte chante une question de 3 notes sur « la », qui finit en haut. Réponds avec 3 notes qui finissent en bas, sur le 1. Par exemple, l’adulte chante 1 2 3 et tu réponds 3 2 1. Écoute : une réponse qui finit sur le 1 sonne « finie ».\n\nEnsuite, invente ta réponse librement : elle peut monter, descendre, sauter ou rester pareille. Puis inversez : tu chantes la question et l’adulte invente la réponse. Il n’y a pas de fausse réponse."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Chante les deux premiers vers, « Au clair de la lu-ne, mon a-mi Pier-rot », en montrant les degrés avec la main. Puis dis, sur 3 essais, si les notes de l’adulte montent, descendent ou restent pareilles.\n\nSi tu veux, l’adulte t’enregistre avec son téléphone, le son seulement, sans vidéo. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement.\n\nPour l’adulte : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud) et ne l’envoyez à personne."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute :\n- Est-ce plus facile d’entendre une mélodie qui monte ou qui descend ?\n- À quoi ressemblait ta réponse préférée ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu montres avec la main si trois notes montent, descendent ou restent pareilles, et tu le dis. Tu chantes les deux premiers vers de « Au clair de la lune » en montrant les degrés 1, 2 et 3.\n\nLes hésitations ont servi à réécouter : personne n’a compté les bonnes réponses."
+                }
+              ]
+            },
+            "en": {
+              "title": "Going up, going down",
+              "summary": "Show with your hand whether a melody goes up, goes down or stays the same, discover degrees 1, 2, 3 and 5, then make up a sung answer.",
+              "steps": [
+                {
+                  "title": "Understand pitch",
+                  "instruction": "A melody is a series of notes. Each note has a pitch: it is lower or higher.\n\nPitch is not volume: you can sing a high note very softly, and a low drum can sound loud."
+                },
+                {
+                  "title": "Safety: a light voice, even up high",
+                  "instruction": "Keep a water bottle, closed, within reach and away from the phone. Sing softly, as in the “My light voice” lesson.\n\nIf a note is too high for you, do not force it: sing it lower or hum it. If your throat feels scratchy or hurts, stop and rest your voice.\n\nFor the adult: one singing lesson at a time, or a break with some water in between. If the voice stays hoarse for several days without a cold, seek a doctor’s advice. If the child is followed for their voice, follow that advice first."
+                },
+                {
+                  "title": "Show the degrees with your hand",
+                  "instruction": "To talk about pitch, we give a number to each note of a song: these are the degrees. Degree 1 is the note where the song rests and ends. In “Au clair de la lune”, it is also the starting note.\n\nYour hand shows each degree:\n- 1: hand on your belly;\n- 2: hand on your chest;\n- 3: hand at your shoulders;\n- 5: hand above your head.\n\nSing the first two lines of “Au clair de la lune” while showing the degrees: “Au clair de la lu-ne” goes 1 1 1 2 3 2. Then “mon a-mi Pier-rot” goes 1 3 2 2 1."
+                },
+                {
+                  "title": "Jump up to 5",
+                  "instruction": "“Ah! vous dirai-je, maman” is a traditional French tune. In English it is the tune of “Twinkle, Twinkle, Little Star”. Its start jumps higher.\n\nSing “Ah! vous di-rai-” with the adult. On “Ah! vous”, your hand is on your belly: that is 1. On “di-rai”, it jumps above your head: that is 5."
+                },
+                {
+                  "title": "Up or down?",
+                  "instruction": "The adult sings 3 notes on “la”. Show with your hand and say: “it goes up”, “it goes down” or “it stays the same”. Have 6 tries.\n\nFor the adult: use pieces of “Au clair de la lune”, sung on “la”. “Au clair de” stays the same. “De la lu-” goes up. “Lu-ne mon” goes down. Also have two tries with notes you make up.\n\nIf you disagree, sing it again slowly, both showing with your hand. Nobody counts the right answers."
+                },
+                {
+                  "title": "Question and answer",
+                  "instruction": "The adult sings a 3-note question on “la”, ending high. Answer with 3 notes ending low, on 1. For example, the adult sings 1 2 3 and you answer 3 2 1. Listen: an answer that ends on 1 sounds “finished”.\n\nThen make up your answer freely: it can go up, go down, jump or stay the same. Then swap: you sing the question and the adult makes up the answer. There is no wrong answer."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Sing the first two lines, “Au clair de la lu-ne, mon a-mi Pier-rot”, while showing the degrees with your hand. Then say, over 3 tries, whether the adult’s notes go up, go down or stay the same.\n\nIf you like, the adult records you with their phone, sound only, no video. Do not say your first name, your school or where you live. Prométhée does not receive the recording.\n\nFor the adult: check beforehand that the app does not back it up online (cloud sync), and do not send it to anyone."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud:\n- Is it easier to hear a melody going up or going down?\n- What was your favourite answer like?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You show with your hand whether three notes go up, go down or stay the same, and you say it. You sing the first two lines of “Au clair de la lune” while showing degrees 1, 2 and 3.\n\nThe hesitations were a chance to listen again: nobody counted the right answers."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "soundscape",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Le paysage sonore et mon premier enregistrement",
+              "summary": "Raconte une petite scène avec trois sons d’objets, enregistre-la si tu veux, réécoute-la et améliore-la. Prométhée ne reçoit pas l’enregistrement.",
+              "steps": [
+                {
+                  "title": "Découvrir le paysage sonore",
+                  "instruction": "Un paysage sonore est une petite scène racontée seulement avec des sons, sans paroles. Par exemple, « le matin à la maison » : un réveil, de l’eau, une porte.\n\nTa scène durera environ 20 secondes, avec 3 sons.\n\nPour l’adulte, avant la séance (5 minutes) : rassemblez sur la table une feuille de papier, une bouteille en plastique fermée avec un peu d’eau et deux cuillères en bois."
+                },
+                {
+                  "title": "Sécurité : oreilles, objets et vie privée",
+                  "instruction": "Pas de verre, pas d’objet fragile et pas de couteau. La bouteille reste bien fermée, loin du téléphone, de l’ordinateur et des prises électriques. Pour une porte, imite-la avec ta bouche ou les cuillères, sans la claquer. Tes sons ne sont pas plus forts qu’une conversation.\n\nTes oreilles se fatiguent sans prévenir : c’est pour cela qu’on règle le son avant d’écouter.\n\nPréfère le haut-parleur ou une enceinte, à volume moyen : vous devez pouvoir vous parler sans crier. Avec un casque, l’adulte règle le volume à la moitié au plus avant que tu le mettes. Tiens le casque à bout de bras : si tu entends nettement la musique, c’est trop fort. Si tu as déjà beaucoup écouté au casque aujourd’hui, prends le haut-parleur.\n\nSi un son te fait mal ou si tes oreilles sifflent, enlève le casque, fais une pause et dis-le. Si tes oreilles sifflent encore après la pause, plus de casque ni de son fort aujourd’hui.\n\nPour l’adulte : activez le limiteur de volume de l’appareil s’il en a un. Si le sifflement continue ou si l’enfant entend moins bien, demandez rapidement l’avis d’un médecin. Si l’enfant a un suivi pour ses oreilles (otites, aérateurs, sifflements), suivez d’abord ce suivi.\n\nDans l’enregistrement, ne dis ni ton prénom, ni ton école, ni où tu habites."
+                },
+                {
+                  "title": "À toi de choisir le thème",
+                  "instruction": "Choisis le thème de ta scène : le matin à la maison, un orage, une forêt, la cuisine, ou une idée à toi.\n\nChoisis 3 sons parmi les objets de la table et tes mains : le papier froissé pour le vent ou le feu, les doigts qui tapotent pour la pluie, la bouteille qu’on secoue pour l’eau, les cuillères pour une horloge ou des pas. Écris le thème et tes 3 sons dans le carnet, dans l’ordre."
+                },
+                {
+                  "title": "Répéter la scène",
+                  "instruction": "Joue ta scène une fois en entier, devant l’adulte, sans enregistrer. Elle dure environ 20 secondes : pas besoin d’être exact.\n\nChange ce que tu veux : l’ordre, un son, un silence.\n\nPour l’adulte : dites ce que vous avez entendu, sans corriger. C’est la scène de l’enfant."
+                },
+                {
+                  "title": "T’enregistrer",
+                  "instruction": "L’adulte ouvre l’application d’enregistrement de son téléphone, celle des mémos vocaux, et la lance. Joue ta scène.\n\nProméthée ne reçoit pas l’enregistrement. Pour l’adulte : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud) et ne l’envoyez à personne.\n\nSi vous ne voulez pas enregistrer, rejoue simplement ta scène en direct."
+                },
+                {
+                  "title": "Réécouter et améliorer",
+                  "instruction": "Réécoute ton enregistrement une fois, au haut-parleur, à volume moyen. Qu’entends-tu que tu n’avais pas prévu ?\n\nChange une seule chose : un son plus doux, plus lent, ou un silence en plus. Rejoue ou réenregistre ta scène une fois."
+                },
+                {
+                  "title": "Présenter ta scène",
+                  "instruction": "Fais écouter ta meilleure version à l’adulte, enregistrée ou en direct. Il devine le thème, puis il te dit le son qu’il a préféré.\n\nChoisis ensuite avec lui : garder l’enregistrement sur le téléphone ou l’effacer. Les deux choix vont bien. Pour l’adulte : si vous l’effacez, videz aussi le dossier des enregistrements supprimés récemment, s’il existe."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute :\n- Quel son de ta scène te plaît le plus ?\n- Qu’est-ce que ça fait d’entendre ce que tu as joué ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton paysage sonore d’environ 20 secondes a été joué, enregistré ou en direct, et tu l’as amélioré une fois. Le thème et tes 3 sons sont dans le carnet.\n\nL’enregistrement est gardé sur le téléphone ou effacé, comme tu l’as choisi. Prométhée ne l’a pas reçu."
+                }
+              ]
+            },
+            "en": {
+              "title": "The soundscape and my first recording",
+              "summary": "Create a short scene with three object sounds, record it if you like, listen back and improve it. Prométhée does not receive the recording.",
+              "steps": [
+                {
+                  "title": "Discover the soundscape",
+                  "instruction": "A soundscape is a short scene told only with sounds, without words. For example, “morning at home”: an alarm clock, water, a door.\n\nYour scene will last about 20 seconds, with 3 sounds.\n\nFor the adult, before the session (5 minutes): gather on the table a sheet of paper, a closed plastic bottle with a little water in it and two wooden spoons."
+                },
+                {
+                  "title": "Safety: ears, objects and privacy",
+                  "instruction": "No glass, nothing fragile and no knives. The bottle stays tightly closed, away from the phone, the computer and the power sockets. For a door, imitate it with your mouth or the spoons, without slamming it. Your sounds are no louder than a conversation.\n\nYour ears get tired without warning: that is why we set the sound before listening.\n\nPrefer the phone speaker or a loudspeaker, at medium volume: you must be able to talk to each other without shouting. With headphones, the adult sets the volume to half at most before you put them on. Hold the headphones at arm’s length: if you can clearly hear the music, it is too loud. If you have already listened a lot with headphones today, use the speaker.\n\nIf a sound hurts or your ears ring, take the headphones off, take a break and say so. If your ears are still ringing after the break, no more headphones or loud sounds today.\n\nFor the adult: turn on the device’s volume limiter if it has one. If the ringing goes on or the child hears less well, seek a doctor’s advice quickly. If the child is followed for their ears (ear infections, grommets, ringing), follow that advice first.\n\nIn the recording, do not say your first name, your school or where you live."
+                },
+                {
+                  "title": "Your turn to choose the theme",
+                  "instruction": "Choose the theme of your scene: morning at home, a thunderstorm, a forest, the kitchen, or an idea of your own.\n\nChoose 3 sounds from the objects on the table and your hands: crumpled paper for wind or fire, tapping fingers for rain, the shaken bottle for water, the spoons for a clock or footsteps. Write the theme and your 3 sounds in the notebook, in order."
+                },
+                {
+                  "title": "Rehearse the scene",
+                  "instruction": "Play your whole scene once, in front of the adult, without recording. It lasts about 20 seconds: no need to be exact.\n\nChange whatever you like: the order, a sound, a silence.\n\nFor the adult: say what you heard, without correcting. It is the child’s scene."
+                },
+                {
+                  "title": "Record yourself",
+                  "instruction": "The adult opens the recording app on their phone, the voice memo one, and starts it. Play your scene.\n\nProméthée does not receive the recording. For the adult: check beforehand that the app does not back it up online (cloud sync), and do not send it to anyone.\n\nIf you would rather not record, simply play your scene again live."
+                },
+                {
+                  "title": "Listen back and improve",
+                  "instruction": "Listen to your recording once, on the speaker, at medium volume. What do you hear that you had not planned?\n\nChange just one thing: a softer sound, a slower one, or an extra silence. Play or record your scene once more."
+                },
+                {
+                  "title": "Present your scene",
+                  "instruction": "Play your best version to the adult, recorded or live. They guess the theme, then tell you which sound they liked best.\n\nThen choose with them: keep the recording on the phone or delete it. Both choices are fine. For the adult: if you delete it, also empty the recently deleted recordings folder, if there is one."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud:\n- Which sound in your scene do you like most?\n- What is it like to hear what you played?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your soundscape of about 20 seconds has been played, recorded or live, and you improved it once. The theme and your 3 sounds are in the notebook.\n\nThe recording is kept on the phone or deleted, as you chose. Prométhée has not received it."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "choose-an-instrument",
+      "translations": {
+        "fr": {
+          "title": "Choisir son instrument"
+        },
+        "en": {
+          "title": "Choosing an instrument"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "instrument-tour",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "La visite des instruments",
+              "summary": "Écoute quatre courts extraits, reconnais les familles d’instruments, compare à voix haute ce que chacun permet, puis classe tes trois instruments préférés.",
+              "steps": [
+                {
+                  "title": "Préparer l’écoute",
+                  "instruction": "Pour l’adulte, avant la séance (environ 15 minutes) : choisissez 4 courts extraits d’environ 30 secondes, où l’on entend surtout un instrument. Par exemple un ukulélé ou une guitare, un piano ou un clavier, une flûte à bec et des percussions. Disques de la médiathèque, radio, vidéos ou un proche qui joue en vrai : tout convient. Préparez les vidéos à l’avance et coupez la lecture automatique : les publicités sont souvent plus fortes.\n\nToi, ton travail : écouter, deviner et choisir."
+                },
+                {
+                  "title": "Sécurité : volume d’écoute",
+                  "instruction": "Tes oreilles se fatiguent sans prévenir : c’est pour cela qu’on règle le son avant d’écouter.\n\nPréfère le haut-parleur ou une enceinte, à volume moyen : vous devez pouvoir vous parler sans crier. Avec un casque, l’adulte règle le volume à la moitié au plus avant que tu le mettes. Tiens le casque à bout de bras : si tu entends nettement la musique, c’est trop fort. Si tu as déjà beaucoup écouté au casque aujourd’hui, prends le haut-parleur.\n\nSi un son te fait mal ou si tes oreilles sifflent, enlève le casque, fais une pause et dis-le. Si tes oreilles sifflent encore après la pause, plus de casque ni de son fort aujourd’hui.\n\nPour l’adulte : activez le limiteur de volume de l’appareil s’il en a un. Si le sifflement continue ou si l’enfant entend moins bien, demandez rapidement l’avis d’un médecin. Si l’enfant a un suivi pour ses oreilles (otites, aérateurs, sifflements), suivez d’abord ce suivi.\n\nPour l’adulte : baissez le volume avant chaque extrait, puis remontez-le doucement jusqu’au volume moyen."
+                },
+                {
+                  "title": "Connaître les familles",
+                  "instruction": "Les instruments se rangent en familles, selon la façon dont ils font du son :\n- les cordes : on les gratte ou on les pince, comme le ukulélé et la guitare ;\n- les claviers : on appuie sur des touches, comme le piano ;\n- les vents : on souffle dedans, comme la flûte à bec ;\n- les percussions : on les frappe, comme un tambour ;\n- la voix ;\n- l’ordinateur : on fabrique la musique avec un logiciel, c’est la MAO, la musique assistée par ordinateur."
+                },
+                {
+                  "title": "Écouter et deviner",
+                  "instruction": "Pour chaque extrait, écoute les yeux fermés. Dis ensuite à quelle famille appartient l’instrument, puis son nom si tu le connais. L’adulte te dit la réponse."
+                },
+                {
+                  "title": "Comparer à voix haute",
+                  "instruction": "Pour chaque instrument, demandez-vous à voix haute : les premiers airs sont-ils faciles ? Peut-on chanter en jouant ? Joue-t-on seul ou avec d’autres ? Quelques repères :\n- ukulélé : 4 cordes en nylon, des accords avec un ou deux doigts ; on joue seul en chantant, ou avec d’autres ;\n- guitare classique : 6 cordes en nylon, plus grande ; on joue seul en chantant, ou avec d’autres ;\n- clavier : une mélodie dès le premier jour ; on peut jouer seul la mélodie et l’accompagnement ;\n- flûte à bec : petite et légère, on ne peut pas chanter en jouant ; on en joue souvent à plusieurs ;\n- percussions : le rythme d’abord, souvent sonores ; on en joue souvent avec d’autres ;\n- voix : gratuite, elle te suit partout.\n\nSur les cordes, le bout des doigts est sensible les premières semaines : c’est normal."
+                },
+                {
+                  "title": "Classer tes trois préférés",
+                  "instruction": "Choisis tes trois instruments préférés, parmi ceux entendus ou d’autres que tu connais, et classe-les : 1, 2 et 3. Écris-les dans le carnet. Pour chacun, ajoute quelques mots qui commencent par « J’aime parce que… ».\n\nC’est ton classement : il n’y a pas de bon ordre."
+                },
+                {
+                  "title": "Présenter ton classement",
+                  "instruction": "Présente ton classement à l’adulte et explique ton numéro 1 avec une raison.\n\nL’adulte te dit aussi quel instrument il aimerait apprendre, et pourquoi."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute :\n- Un instrument t’a-t-il surpris ?\n- Lequel aimerais-tu entendre ou toucher en vrai ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu nommes la famille des quatre instruments entendus. Tes trois instruments préférés sont classés dans le carnet, chacun avec sa raison."
+                }
+              ]
+            },
+            "en": {
+              "title": "The instrument tour",
+              "summary": "Listen to four short excerpts, recognise the instrument families, compare out loud what each one lets you do, then rank your three favourite instruments.",
+              "steps": [
+                {
+                  "title": "Get ready to listen",
+                  "instruction": "For the adult, before the session (about 15 minutes): choose 4 short excerpts of about 30 seconds, where you mainly hear one instrument. For example a ukulele or a guitar, a piano or keyboard, a recorder and percussion. Library CDs, radio, videos or a relative playing for real: anything works. Get the videos ready in advance and turn off autoplay: adverts are often louder.\n\nYour job: listen, guess and choose."
+                },
+                {
+                  "title": "Safety: listening volume",
+                  "instruction": "Your ears get tired without warning: that is why we set the sound before listening.\n\nPrefer the phone speaker or a loudspeaker, at medium volume: you must be able to talk to each other without shouting. With headphones, the adult sets the volume to half at most before you put them on. Hold the headphones at arm’s length: if you can clearly hear the music, it is too loud. If you have already listened a lot with headphones today, use the speaker.\n\nIf a sound hurts or your ears ring, take the headphones off, take a break and say so. If your ears are still ringing after the break, no more headphones or loud sounds today.\n\nFor the adult: turn on the device’s volume limiter if it has one. If the ringing goes on or the child hears less well, seek a doctor’s advice quickly. If the child is followed for their ears (ear infections, grommets, ringing), follow that advice first.\n\nFor the adult: turn the volume down before each excerpt, then raise it gently up to medium volume."
+                },
+                {
+                  "title": "Know the families",
+                  "instruction": "Instruments are grouped into families, depending on how they make sound:\n- strings: you strum or pluck them, like the ukulele and the guitar;\n- keyboards: you press keys, like the piano;\n- winds: you blow into them, like the recorder;\n- percussion: you hit them, like a drum;\n- the voice;\n- the computer: making music on a computer with software, called computer-aided music."
+                },
+                {
+                  "title": "Listen and guess",
+                  "instruction": "For each excerpt, listen with your eyes closed. Then say which family the instrument belongs to, and its name if you know it. The adult tells you the answer."
+                },
+                {
+                  "title": "Compare out loud",
+                  "instruction": "For each instrument, ask yourselves out loud: are the first tunes easy? Can you sing while playing? Do you play alone or with others? A few pointers:\n- ukulele: 4 nylon strings, chords with one or two fingers; you play alone while singing, or with others;\n- classical guitar: 6 nylon strings, bigger; you play alone while singing, or with others;\n- keyboard: a melody from the very first day; you can play the melody and the accompaniment on your own;\n- recorder: small and light, you cannot sing while playing; it is often played in a group;\n- percussion: rhythm first, often loud; often played with others;\n- voice: free, it goes everywhere with you.\n\nOn strings, your fingertips are sensitive for the first few weeks: that is normal."
+                },
+                {
+                  "title": "Rank your three favourites",
+                  "instruction": "Choose your three favourite instruments, from those you heard or others you know, and rank them: 1, 2 and 3. Write them in the notebook. For each one, add a few words starting with “I like it because…”.\n\nThis is your ranking: there is no right order."
+                },
+                {
+                  "title": "Present your ranking",
+                  "instruction": "Present your ranking to the adult and explain your number 1 with one reason.\n\nThe adult also tells you which instrument they would like to learn, and why."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud:\n- Did an instrument surprise you?\n- Which one would you like to hear or touch for real?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You name the family of the four instruments you heard. Your three favourite instruments are ranked in the notebook, each with its reason."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "my-choice",
+          "minutes": 10,
+          "translations": {
+            "fr": {
+              "title": "Mon choix",
+              "summary": "Remplis la fiche « Mon instrument » et choisis en famille. L’essai d’un instrument se fait un autre jour, avec l’adulte. « Pas encore » est une réponse acceptée, et rien n’est à acheter aujourd’hui.",
+              "steps": [
+                {
+                  "title": "Relire ton classement",
+                  "instruction": "Ouvre le carnet à ton classement de la leçon « La visite des instruments ». Relis tes trois préférés et leurs raisons à voix haute."
+                },
+                {
+                  "title": "Sécurité : pour essayer un instrument un autre jour",
+                  "instruction": "Tu essaies un instrument hors de la maison toujours avec l’adulte. Demande avant de toucher un instrument, dans un magasin ou chez quelqu’un. Joue assis, épaules basses, sans serrer l’instrument.\n\nSur des cordes, appuie juste assez pour que la note sonne. Les bouts des doigts un peu sensibles, c’est normal. Une douleur vive, c’est l’arrêt : tu lâches et tu le dis. Si la peau se fend, repose tes doigts 1 ou 2 jours.\n\nInstruments à vent (flûte à bec, harmonica, mélodica) : on n’essaie qu’un instrument nettoyé selon sa notice, ou une embouchure propre en magasin, et pas quand on est enrhumé. Une flûte en plastique se lave à l’eau tiède savonneuse.\n\nDe près, un piano, une batterie ou une trompette peuvent sonner très fort : essaie peu de temps, mets les protections d’oreilles si on t’en propose, et éloigne-toi si vous ne pouvez plus vous parler. Sur un clavier avec casque, l’adulte règle le volume à la moitié au plus. Si tes oreilles sifflent encore après une pause, plus de casque ni de son fort aujourd’hui."
+                },
+                {
+                  "title": "Remplir la fiche « Mon instrument »",
+                  "instruction": "Sur une nouvelle page du carnet, écris :\n- l’instrument que tu choisis ;\n- pourquoi tu le choisis ;\n- la première chose que tu aimerais jouer ;\n- avec qui tu aimerais jouer."
+                },
+                {
+                  "title": "Pour l’adulte : budget, taille, place et essai",
+                  "instruction": "Pour l’adulte : vérifiez le budget, la taille de l’instrument et la place à la maison. Rien n’est à acheter aujourd’hui.\n\nRepères à confirmer en magasin : une guitare classique 3/4 convient souvent vers 8 à 12 ans, à essayer assis ; un ukulélé soprano ou concert ; un clavier de 61 touches dynamiques, dont le son est plus fort quand on appuie plus fort.\n\nPrévoyez l’essai un autre jour, avec l’enfant : chez un proche, dans un magasin de musique ou à une journée portes ouvertes d’une école de musique. Emprunter ou louer avant d’acheter est une bonne façon d’essayer. La leçon continue sans essai."
+                },
+                {
+                  "title": "C’est ton choix",
+                  "instruction": "Le choix t’appartient. Tu peux choisir un instrument, ou dire « pas encore ». Avec « pas encore », tu continues avec ta voix, ton corps et les objets de la maison.\n\nTu as le droit de changer d’avis plus tard, par exemple après l’essai."
+                },
+                {
+                  "title": "Annoncer ton choix",
+                  "instruction": "Annonce ton choix à l’adulte en deux phrases : l’instrument, ou « pas encore », et ta raison principale. L’adulte te répète ce qu’il a compris."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute :\n- Qu’est-ce qui t’a le plus aidé à choisir ?\n- Qu’as-tu envie de jouer en premier ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. La fiche « Mon instrument » est remplie dans le carnet, avec un instrument ou « pas encore ». L’adulte a noté ce qu’il doit vérifier : budget, taille, place et jour de l’essai. Rien n’a été acheté pendant cette leçon."
+                }
+              ]
+            },
+            "en": {
+              "title": "My choice",
+              "summary": "Fill in the “My instrument” card and choose as a family. Trying an instrument happens on another day, with the adult. “Not yet” is an accepted answer, and nothing needs to be bought today.",
+              "steps": [
+                {
+                  "title": "Read your ranking again",
+                  "instruction": "Open the notebook at your ranking from “The instrument tour” lesson. Read your three favourites and their reasons out loud."
+                },
+                {
+                  "title": "Safety: for trying an instrument another day",
+                  "instruction": "You always try an instrument outside the home with the adult. Ask before touching an instrument, in a shop or at someone’s home. Play sitting down, shoulders low, without squeezing the instrument.\n\nOn strings, press just hard enough for the note to sound. Slightly sensitive fingertips are normal. Sharp pain means stop: let go and say so. If the skin splits, rest your fingers for 1 or 2 days.\n\nWind instruments (recorder, harmonica, melodica): only try an instrument cleaned according to its instructions, or a clean mouthpiece in the shop, and not when you have a cold. A plastic recorder is washed in warm soapy water.\n\nClose up, a piano, a drum kit or a trumpet can sound very loud: try them briefly, wear the ear protection if you are offered some, and move away if you can no longer talk to each other. On a keyboard with headphones, the adult sets the volume to half at most. If your ears are still ringing after a break, no more headphones or loud sounds today."
+                },
+                {
+                  "title": "Fill in the “My instrument” card",
+                  "instruction": "On a new notebook page, write:\n- the instrument you choose;\n- why you choose it;\n- the first thing you would like to play;\n- who you would like to play with."
+                },
+                {
+                  "title": "For the adult: budget, size, space and trying",
+                  "instruction": "For the adult: check the budget, the size of the instrument and the space at home. Nothing needs to be bought today.\n\nGuidelines to check in the shop: a 3/4 classical guitar often suits ages 8 to 12, to be tried sitting down; a soprano or concert ukulele; a keyboard with 61 touch-sensitive keys, whose sound gets louder when you press harder.\n\nPlan the try-out for another day, with the child: at a relative’s home, in a music shop or at an open day of a music school. Borrowing or renting before buying is a good way to try. The lesson goes on without trying."
+                },
+                {
+                  "title": "It is your choice",
+                  "instruction": "The choice is yours. You can choose an instrument, or say “not yet”. With “not yet”, you carry on with your voice, your body and things from home.\n\nYou are allowed to change your mind later, for example after trying."
+                },
+                {
+                  "title": "Announce your choice",
+                  "instruction": "Announce your choice to the adult in two sentences: the instrument, or “not yet”, and your main reason. The adult repeats back what they understood."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud:\n- What helped you most to choose?\n- What do you want to play first?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The “My instrument” card has been filled in in the notebook, with an instrument or “not yet”. The adult has noted what they need to check: budget, size, space and the day of the try-out. Nothing was bought during this lesson."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "family-concert",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Premier concert familial",
+              "summary": "Choisis ton programme et ton public, écris-le, répète une fois, puis donne un petit concert de 2 à 3 minutes. Le concert est facultatif et rien n’est noté.",
+              "steps": [
+                {
+                  "title": "Choisir ton programme",
+                  "instruction": "Ton concert dure 2 à 3 minutes. Choisis 2 morceaux parmi :\n- « Au clair de la lune », chanté avec ta note de départ ;\n- ton rythme composé de 4 clics ;\n- ton paysage sonore ;\n- « Frère Jacques », avec ton ostinato ou en canon avec l’adulte ;\n- une autre chanson traditionnelle que vous connaissez : « Sur le pont d’Avignon », « Ah ! vous dirai-je, maman », « Savez-vous planter les choux », « Alouette ».\n\nChoisis aussi l’ordre."
+                },
+                {
+                  "title": "Choisir ton public",
+                  "instruction": "Choisis qui t’écoute : ta famille, un ours en peluche, ou les grands-parents en appel vidéo, que l’adulte lance.\n\nLe concert est facultatif. Tu peux jouer seulement pour l’adulte, ou le garder pour un autre jour."
+                },
+                {
+                  "title": "Sécurité : voix, oreilles, images et trac",
+                  "instruction": "Garde une gourde ou une bouteille d’eau fermée à portée de main, loin du téléphone et chante avec ta voix légère, sans crier. Frappe les objets doucement, loin des oreilles. Si une enceinte sert, elle reste à volume moyen : on se parle sans crier. Un casque, c’est à la moitié du volume au plus, réglé par l’adulte. Si tes oreilles sifflent encore après une pause, plus de son fort aujourd’hui.\n\nLe public ne filme pas, et l’appel vidéo n’est pas enregistré. Un souvenir sonore se garde seulement si tu es d’accord, et il reste dans la famille.\n\nLe trac, c’est le cœur qui bat vite avant de jouer : il est normal. Respire lentement 3 fois avant de commencer. Si ta gorge ou tes oreilles font mal, arrête : le concert peut attendre."
+                },
+                {
+                  "title": "Écrire le programme",
+                  "instruction": "Écris le programme sur une page du carnet : le titre de chaque morceau, dans l’ordre, et qui joue avec toi."
+                },
+                {
+                  "title": "Répéter une fois",
+                  "instruction": "Joue tout le programme une fois avec l’adulte, sans public. L’adulte chante, frappe la pulsation ou tient l’ostinato quand un morceau en a besoin."
+                },
+                {
+                  "title": "Jouer le concert",
+                  "instruction": "Annonce chaque morceau par son titre, puis joue-le. Si tu t’arrêtes ou si tu te trompes, continue ou reprends le morceau : ça arrive aussi aux musiciens.\n\nSi tu veux, l’adulte t’enregistre avec son téléphone, le son seulement, sans vidéo. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement.\n\nPour l’adulte : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud) et ne l’envoyez à personne."
+                },
+                {
+                  "title": "Écouter ton public",
+                  "instruction": "Chaque personne du public te dit une chose qu’elle a aimée. Il n’y a ni note ni classement.\n\nPour l’adulte : dites à l’enfant ce que vous avez observé, avec des mots. Par exemple : il tient la pulsation, il tient l’ostinato pendant que quelqu’un chante, il chante un vers sans forcer."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute :\n- De quoi es-tu fier ou fière ?\n- Qu’as-tu envie d’apprendre ensuite ?\n\nÉcris ta réponse à la deuxième question dans le carnet."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton programme est écrit dans le carnet. Tu l’as joué devant le public de ton choix, ou seulement pour l’adulte, ou tu as choisi de le garder pour un autre jour. L’adulte t’a dit avec des mots ce qu’il a observé.\n\nPersonne n’a filmé. S’il y a un souvenir sonore, tu étais d’accord et il reste dans la famille."
+                }
+              ]
+            },
+            "en": {
+              "title": "First family concert",
+              "summary": "Choose your programme and your audience, write it down, rehearse once, then give a short concert of 2 to 3 minutes. The concert is optional and nothing is graded.",
+              "steps": [
+                {
+                  "title": "Choose your programme",
+                  "instruction": "Your concert lasts 2 to 3 minutes. Choose 2 pieces from:\n- “Au clair de la lune”, sung from your starting note;\n- your composed 4-click rhythm;\n- your soundscape;\n- “Frère Jacques”, with your ostinato or as a round with the adult;\n- another traditional song you know: “Sur le pont d’Avignon”, “Ah! vous dirai-je, maman”, “Savez-vous planter les choux”, “Alouette”.\n\nChoose the order too."
+                },
+                {
+                  "title": "Choose your audience",
+                  "instruction": "Choose who listens to you: your family, a teddy bear, or your grandparents on a video call, which the adult starts.\n\nThe concert is optional. You can play only for the adult, or keep it for another day."
+                },
+                {
+                  "title": "Safety: voice, ears, pictures and stage fright",
+                  "instruction": "Keep a water bottle, closed, within reach and away from the phone and sing with your light voice, without shouting. Tap the objects gently, away from your ears. If a loudspeaker is used, it stays at medium volume: you can talk without shouting. Headphones are at half volume at most, set by the adult. If your ears are still ringing after a break, no more loud sounds today.\n\nThe audience does not film, and the video call is not recorded. A sound souvenir is kept only if you agree, and it stays in the family.\n\nStage fright is your heart beating fast before playing: it is normal. Breathe slowly 3 times before starting. If your throat or ears hurt, stop: the concert can wait."
+                },
+                {
+                  "title": "Write the programme",
+                  "instruction": "Write the programme on a notebook page: the title of each piece, in order, and who plays with you."
+                },
+                {
+                  "title": "Rehearse once",
+                  "instruction": "Play the whole programme once with the adult, without an audience. The adult sings, claps the beat or keeps the ostinato going when a piece needs it."
+                },
+                {
+                  "title": "Play the concert",
+                  "instruction": "Announce each piece by its title, then play it. If you stop or make a mistake, carry on or start the piece again: it happens to musicians too.\n\nIf you like, the adult records you with their phone, sound only, no video. Do not say your first name, your school or where you live. Prométhée does not receive the recording.\n\nFor the adult: check beforehand that the app does not back it up online (cloud sync), and do not send it to anyone."
+                },
+                {
+                  "title": "Listen to your audience",
+                  "instruction": "Each person in the audience tells you one thing they liked. There is no grade and no ranking.\n\nFor the adult: tell the child what you observed, in words. For example: they keep the beat, they keep the ostinato going while someone sings, they sing a line without straining."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud:\n- What are you proud of?\n- What do you want to learn next?\n\nWrite your answer to the second question in the notebook."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your programme is written in the notebook. You played it for the audience of your choice, or only for the adult, or you chose to keep it for another day. The adult told you in words what they observed.\n\nNobody filmed. If there is a sound souvenir, you agreed to it and it stays in the family."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
