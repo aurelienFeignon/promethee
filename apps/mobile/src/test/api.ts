@@ -34,7 +34,8 @@ function reply({ status = 200, body, html = false }: Reply) {
 }
 
 /**
- * Replaces fetch with a router keyed by "METHOD /path" below /api/v1.
+ * Replaces fetch with a router keyed by "METHOD /path" below /api/v1; a
+ * route ending in `/:id` answers any identifier the exact routes leave.
  * Unknown requests fail the test with a clear message.
  */
 export function mockApi(routes: Record<string, Route>) {
@@ -54,7 +55,10 @@ export function mockApi(routes: Record<string, Route>) {
       body: typeof raw === 'string' ? (JSON.parse(raw) as unknown) : raw,
     }
     calls.push(sent)
-    const route = routes[`${method} ${path}`]
+    // A path ending in an identifier may match a route ending in `:id`.
+    const route =
+      routes[`${method} ${path}`] ??
+      routes[`${method} ${path.replace(/\/[0-9a-f-]{36}$/, '/:id')}`]
     if (!route) throw new Error(`Unexpected request: ${method} ${path}`)
     return reply(typeof route === 'function' ? await route(sent) : route)
   }) as unknown as typeof fetch
@@ -65,8 +69,17 @@ export function mockApi(routes: Record<string, Route>) {
 export const sentTo = (calls: Sent[], method: string, path: string) =>
   calls.filter((call) => call.method === method && call.path === path)
 
-export function apiError(code: string, status: number, params?: object) {
-  return { status, body: { error: { code, ...(params && { params }) } } }
+/** An error reply; `extra` joins the body, as the state of a 409. */
+export function apiError(
+  code: string,
+  status: number,
+  params?: object,
+  extra: object = {},
+) {
+  return {
+    status,
+    body: { error: { code, ...(params && { params }) }, ...extra },
+  }
 }
 
 /** The in-memory secure store of jest.setup.ts. */

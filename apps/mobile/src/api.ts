@@ -1,4 +1,4 @@
-import { createApiClient } from '@promethee/api-client'
+import { ConflictError, createApiClient } from '@promethee/api-client'
 
 /** Credentials of the current requests, kept in memory by the session. */
 export interface Credentials {
@@ -55,3 +55,11 @@ export function createMobileClient(
 }
 
 export type MobileClient = ReturnType<typeof createMobileClient>
+
+/**
+ * Newer state sent back with a 409, already checked by the client against
+ * the conflict schema of the route; null for any other outcome.
+ */
+export function conflictCurrent<T = object>(error: unknown): T | null {
+  return error instanceof ConflictError ? (error.current as T) : null
+}

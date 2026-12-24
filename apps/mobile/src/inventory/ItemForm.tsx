@@ -4,7 +4,10 @@ import {
   inventoryCategories,
   inventoryUnits,
   maxInventoryQuantity,
-  maxInventorySearch,
+  maxItemLocationLength,
+  maxItemNameLength,
+  maxItemNoteLength,
+  parseWholeNumber,
 } from '@promethee/api-client'
 import type {
   InventoryCategory,
@@ -18,9 +21,8 @@ import {
   Chip,
   ChipGroup,
   Field,
-  RequestError,
+  WriteError,
 } from '../components/ui'
-import { parseWholeNumber } from './format'
 
 /**
  * Fields of an item, with the limits and the checks of the site
@@ -38,7 +40,7 @@ export function ItemForm({
   /** The item to edit; none to create one. */
   item?: InventoryItem
   busy: boolean
-  /** Error of the last write, a conflict excepted. */
+  /** Error of the last write; the panel tells a conflict in its words. */
   error: unknown
   onSubmit: (values: InventoryItemInput) => void
   onCancel?: () => void
@@ -89,7 +91,7 @@ export function ItemForm({
       <Field
         label={t('name')}
         value={name}
-        maxLength={maxInventorySearch}
+        maxLength={maxItemNameLength}
         editable={!busy}
         error={shown(errors.name)}
         onChangeText={setName}
@@ -141,7 +143,7 @@ export function ItemForm({
       <Field
         label={t('locationLabel')}
         value={location}
-        maxLength={100}
+        maxLength={maxItemLocationLength}
         editable={!busy}
         help={t('locationHelp')}
         onChangeText={setLocation}
@@ -149,14 +151,14 @@ export function ItemForm({
       <Field
         label={t('common:note')}
         value={note}
-        maxLength={1000}
+        maxLength={maxItemNoteLength}
         multiline
         numberOfLines={3}
         textAlignVertical="top"
         editable={!busy}
         onChangeText={setNote}
       />
-      {error != null && <RequestError error={error} />}
+      <WriteError error={error} />
       <Button
         label={t(busy ? labels.busy : labels.idle)}
         disabled={busy}

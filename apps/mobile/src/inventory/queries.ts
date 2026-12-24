@@ -1,17 +1,17 @@
 import {
   keepPreviousData,
-  skipToken,
   useMutation,
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query'
 import type { QueryClient } from '@tanstack/react-query'
-import { ConflictError, errorCode } from '@promethee/api-client'
+import { errorCode } from '@promethee/api-client'
 import type {
   InventoryFilters,
   InventoryItem,
   InventoryItemInput,
 } from '@promethee/api-client'
+import { conflictCurrent } from '../api'
 import type { MobileClient } from '../api'
 import { useExclusive } from '../exclusive'
 import { shared } from '../focus'
@@ -25,7 +25,8 @@ type ItemUpdate = Parameters<MobileClient['updateInventoryItem']>[1]
 /**
  * Queries of the shared stock of the workshop, with the keys of the site
  * (`apps/web/src/features/inventory`). Like the projects, the stock changes
- * from other accounts: it is never kept fresh.
+ * from other accounts: it is never kept fresh, and a list, a journal or an
+ * item is read again whenever it shows.
  */
 export const inventoryKey = (userId: string) => ['inventory', userId]
 /** The item selector of the project materials, read apart from the lists. */
@@ -33,26 +34,19 @@ export const inventoryPickerKey = (userId: string) => [
   'inventory-picker',
   userId,
 ]
-/**
- * An item, as last read in a list or a bill, or as a write returned it. The
- * API reads items by list only: the page of an item shows this state.
- */
+/** An item, for its page. */
 export const itemKey = (userId: string, itemId: string) => [
   'inventory-item',
   userId,
   itemId,
 ]
 
-/** Keeps the newest known state of an item, for its page. */
-export function keepItem(
-  queryClient: QueryClient,
-  userId: string,
-  item: InventoryItem,
-) {
-  queryClient.setQueryData<InventoryItem>(itemKey(userId, item.id), (known) =>
-    known && known.version > item.version ? known : item,
-  )
-}
+/**
+ * Reads the item selector again after a change of the stocks. The lists,
+ * journals and items are never fresh: they are read again when they show.
+ */
+export const staleInventory = (queryClient: QueryClient, userId: string) =>
+  queryClient.invalidateQueries({ queryKey: inventoryPickerKey(userId) })
 
 /** Replaces an item in the cached lists, or removes it with `null`. */
 function putInLists(
@@ -64,56 +58,50 @@ function putInLists(
   queryClient.setQueriesData<ItemPage>(
     { queryKey: [...inventoryKey(userId), 'list'] },
     (page) =>
-      page && {
-        ...page,
-        entries: page.entries.flatMap((entry) =>
-          entry.id !== id ? [entry] : item ? [item] : [],
-        ),
-      },
+      page?.entries.some((entry) => entry.id === id)
+        ? {
+            ...page,
+            entries: page.entries.flatMap((entry) =>
+              entry.id !== id ? [entry] : item ? [item] : [],
+            ),
+          }
+        : page,
   )
 }
 
-/** Marks the item selector stale: a stock or a name changed. */
-const stalePicker = (queryClient: QueryClient, userId: string) =>
-  queryClient.invalidateQueries({
-    queryKey: inventoryPickerKey(userId),
-    refetchType: 'none',
-  })
-
-/** Opens the page of an item, with the state just read. */
+/**
+ * Opens the page of an item. The state just read in a list or a bill
+ * shows at once, while the page reads the item again.
+ */
 export function useOpenItem({ userId }: Learner, navigate: Navigate) {
   const queryClient = useQueryClient()
   return (item: InventoryItem) => {
-    keepItem(queryClient, userId, item)
+    queryClient.setQueryData(itemKey(userId, item.id), item)
     navigate({ name: 'inventoryItem', itemId: item.id })
   }
 }
 
-/** A page of the inventory, filtered; each item read is kept for its page. */
+/** A page of the inventory, filtered. */
 export function useInventoryList(
   { client, userId }: Learner,
   page: number,
   filters: InventoryFilters,
 ) {
-  const queryClient = useQueryClient()
   return useQuery({
     queryKey: [...inventoryKey(userId), 'list', page, filters],
-    queryFn: async ({ signal }) => {
-      const list = await client.listInventory(page, filters, signal)
-      for (const item of list.entries) keepItem(queryClient, userId, item)
-      return list
-    },
+    queryFn: ({ signal }) => client.listInventory(page, filters, signal),
     // The previous results stay while a filter loads, without flashing.
     placeholderData: keepPreviousData,
     ...shared,
   })
 }
 
-/** The newest known state of an item, from the cache only. */
-export function useInventoryItem({ userId }: Learner, itemId: string) {
-  return useQuery<InventoryItem>({
+/** An item, read on its page; a 404 tells it is gone. */
+export function useInventoryItem({ client, userId }: Learner, itemId: string) {
+  return useQuery({
     queryKey: itemKey(userId, itemId),
-    queryFn: skipToken,
+    queryFn: ({ signal }) => client.getInventoryItem(itemId, signal),
+    ...shared,
   })
 }
 
@@ -131,40 +119,34 @@ export function useItemHistory(
   })
 }
 
-/** Creates an item, then keeps it for its page; the lists are read when shown. */
+/** Creates an item, then keeps it for its page, which opens. */
 export function useCreateItem({ client, userId }: Learner) {
   const queryClient = useQueryClient()
   return useExclusive(
     useMutation({
       mutationFn: (payload: InventoryItemInput) =>
         client.createInventoryItem(payload),
-      onSuccess(item) {
-        keepItem(queryClient, userId, item)
-        void queryClient.invalidateQueries({
-          queryKey: inventoryKey(userId),
-          refetchType: 'none',
-        })
-        void stalePicker(queryClient, userId)
-      },
+      onSuccess: (item) =>
+        queryClient.setQueryData(itemKey(userId, item.id), item),
     }),
   )
 }
 
 /**
  * The writes of an item: its metadata, its stock and its deletion. Each
- * carries the version shown. The item returned takes its place in the
- * cache, and so does the newer state of a 409, which the page then shows;
- * nothing is read again. An item another account deleted leaves the lists.
+ * carries the version shown. The item returned takes its place on its
+ * page and in the lists, and so does the newer state of a 409, which the
+ * page then shows; nothing is read again. An item another account deleted
+ * leaves the lists.
  */
 export function useItemWrites({ client, userId }: Learner, itemId: string) {
   const queryClient = useQueryClient()
   const store = (item: InventoryItem) => {
-    keepItem(queryClient, userId, item)
+    queryClient.setQueryData(itemKey(userId, item.id), item)
     putInLists(queryClient, userId, item.id, item)
-    void stalePicker(queryClient, userId)
   }
   const onError = (error: Error) => {
-    const current = conflictItem(error)
+    const current = conflictCurrent<InventoryItem>(error)
     if (current) store(current)
     if (errorCode(error) === 'NOT_FOUND')
       putInLists(queryClient, userId, itemId, null)
@@ -181,13 +163,7 @@ export function useItemWrites({ client, userId }: Learner, itemId: string) {
     useMutation({
       mutationFn: (payload: Adjustment) =>
         client.adjustInventoryItem(itemId, payload),
-      onSuccess({ item }) {
-        store(item)
-        // The journal gains its newest entry.
-        void queryClient.invalidateQueries({
-          queryKey: [...inventoryKey(userId), 'history', itemId],
-        })
-      },
+      onSuccess: ({ item }) => store(item),
       onError,
     }),
   )
@@ -197,20 +173,11 @@ export function useItemWrites({ client, userId }: Learner, itemId: string) {
         client.deleteInventoryItem(itemId, version),
       onSuccess() {
         putInLists(queryClient, userId, itemId, null)
-        // Coming back to its page tells it is gone.
+        // Coming back to its page reads it, and tells it is gone.
         queryClient.removeQueries({ queryKey: itemKey(userId, itemId) })
-        void stalePicker(queryClient, userId)
       },
       onError,
     }),
   )
   return { update, adjust, remove }
-}
-
-/** Newer state of an item sent back with a 409, if any. */
-export function conflictItem(error: unknown): InventoryItem | null {
-  // The client checked it against the conflict schema of the route.
-  return error instanceof ConflictError
-    ? (error.current as InventoryItem)
-    : null
 }

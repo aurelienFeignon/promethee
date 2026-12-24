@@ -14,7 +14,7 @@ import type { TextInputProps } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { StatusBar } from 'expo-status-bar'
 import { useTranslation } from 'react-i18next'
-import { ApiError } from '@promethee/api-client'
+import { ApiError, ConflictError } from '@promethee/api-client'
 import { locales, resolveLocale } from '@promethee/i18n'
 import { labelText, radius, space, touchSize, usePalette } from '../theme'
 import type { Palette } from '../theme'
@@ -395,6 +395,23 @@ export function Message({
       </Text>
     </View>
   )
+}
+
+/**
+ * Error of a write, unless it is one the screen tells in its own words: a
+ * conflict by default, and the errors of `ignore`.
+ */
+export function WriteError({
+  error,
+  ignore = [],
+}: {
+  error: unknown
+  ignore?: (abstract new (...args: never[]) => Error)[]
+}) {
+  if (error == null) return null
+  if ([ConflictError, ...ignore].some((kind) => error instanceof kind))
+    return null
+  return <RequestError error={error} />
 }
 
 /** Translated error of a request with its parameters, announced at once. */

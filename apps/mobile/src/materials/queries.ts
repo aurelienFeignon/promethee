@@ -4,16 +4,13 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query'
-import { ConflictError, errorCode } from '@promethee/api-client'
+import { errorCode } from '@promethee/api-client'
 import type { BillOfMaterials, ProjectMaterial } from '@promethee/api-client'
+import { conflictCurrent } from '../api'
 import type { MobileClient } from '../api'
 import { useExclusive } from '../exclusive'
 import { shared } from '../focus'
-import {
-  inventoryKey,
-  inventoryPickerKey,
-  keepItem,
-} from '../inventory/queries'
+import { inventoryPickerKey, staleInventory } from '../inventory/queries'
 import type { Learner } from '../learning/queries'
 
 type LineInput = Parameters<MobileClient['addProjectMaterial']>[1]
@@ -32,7 +29,7 @@ export const materialsKey = (userId: string, projectId: string) => [
  * the site. A line written replaces or joins the cached bill, a use stores
  * the bill returned; only a stale or missing line (409, 404) or a refused
  * use reads the bill again. A use, or an item gone, changes the stocks:
- * the inventory is read again.
+ * the item selector is read again.
  */
 export function useProjectMaterials(
   { client, userId }: Learner,
@@ -61,31 +58,22 @@ export function useProjectMaterials(
         ? entries.map((entry) => (entry.id === line.id ? line : entry))
         : [...entries, line],
     )
-  const staleInventory = () =>
-    Promise.all(
-      [inventoryKey(userId), inventoryPickerKey(userId)].map((key) =>
-        queryClient.invalidateQueries({ queryKey: key }),
-      ),
-    )
   /**
    * After a line write: read the bill again if it was stale. The newer
    * line of a 409 shows at once, while the bill is read.
    */
   const settle = async (_data: unknown, error: Error | null) => {
     const missing = errorCode(error) === 'NOT_FOUND'
-    // The client checked it against the conflict schema of the route.
-    if (error instanceof ConflictError)
-      await put(error.current as ProjectMaterial)
-    if (missing || error instanceof ConflictError)
-      void queryClient.invalidateQueries({ queryKey })
+    const current = conflictCurrent<ProjectMaterial>(error)
+    if (current) await put(current)
+    if (missing || current) void queryClient.invalidateQueries({ queryKey })
     // The item may have left the inventory: the selector reads it again.
-    if (missing) void staleInventory()
+    if (missing) void staleInventory(queryClient, userId)
   }
-  /** The whole bill returned by a use, with the stocks of its items. */
+  /** The whole bill returned by a use or a 409, with the new stocks. */
   const store = async (current: BillOfMaterials) => {
     await queryClient.cancelQueries({ queryKey })
     queryClient.setQueryData(queryKey, current)
-    for (const { item } of current.entries) keepItem(queryClient, userId, item)
   }
 
   const add = useExclusive(
@@ -124,14 +112,14 @@ export function useProjectMaterials(
       mutationFn: (payload: Consumption) =>
         client.consumeProjectMaterials(projectId, payload),
       onSuccess: store,
-      async onError(error) {
-        if (error instanceof ConflictError)
-          return store(error.current as BillOfMaterials)
+      onError(error) {
+        const current = conflictCurrent<BillOfMaterials>(error)
+        if (current) return store(current)
         if (errorCode(error) === 'INSUFFICIENT_STOCK')
-          await queryClient.invalidateQueries({ queryKey })
+          void queryClient.invalidateQueries({ queryKey })
       },
       // A use changes the stocks; a refusal tells they changed.
-      onSettled: staleInventory,
+      onSettled: () => void staleInventory(queryClient, userId),
     }),
   )
   return { bill, add, update, remove, consume }

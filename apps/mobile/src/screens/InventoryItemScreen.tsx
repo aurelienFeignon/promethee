@@ -1,7 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { adjustmentReasons, maxInventoryQuantity } from '@promethee/api-client'
+import {
+  adjustmentReasons,
+  maxAdjustmentNoteLength,
+  maxInventoryQuantity,
+  parseWholeNumber,
+} from '@promethee/api-client'
 import type { AdjustmentReason, InventoryItem } from '@promethee/api-client'
 import {
   Body,
@@ -13,15 +18,15 @@ import {
   PageControls,
   Panel,
   QueryState,
-  RequestError,
   SectionTitle,
   Wrap,
+  WriteError,
 } from '../components/ui'
-import { parseWholeNumber, useQuantity } from '../inventory/format'
+import { conflictCurrent } from '../api'
+import { useQuantity } from '../inventory/format'
 import { ItemForm } from '../inventory/ItemForm'
 import { ItemSummary } from '../inventory/ItemSummary'
 import {
-  conflictItem,
   useInventoryItem,
   useItemHistory,
   useItemWrites,
@@ -37,8 +42,9 @@ type Action = 'adjust' | 'edit' | 'history' | 'delete'
 /**
  * Page of an item: what its card shows on the site, and the actions of its
  * dialogs (adjust the stock, edit, history, delete), one open at a time.
- * The item is the state last read in a list or a bill, or returned by a
- * write; after a 409, the page shows the newer state the API sent back.
+ * The state read in a list or a bill shows at once, while the item is read
+ * again; after a 409, the page shows the newer state the API sent back.
+ * No panel opens while a write runs.
  */
 export function InventoryItemScreen({
   learner,
@@ -49,9 +55,10 @@ export function InventoryItemScreen({
   itemId: string
   navigate: Navigate
 }) {
-  const { t } = useTranslation(['inventory', 'common', 'errors'])
+  const { t } = useTranslation(['inventory', 'common'])
   const quantity = useQuantity()
-  const item = useInventoryItem(learner, itemId).data
+  const query = useInventoryItem(learner, itemId)
+  const item = query.data
   const writes = useItemWrites(learner, itemId)
   const [opened, setOpened] = useState<Action | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
@@ -73,12 +80,14 @@ export function InventoryItemScreen({
   if (!item)
     return (
       <>
-        <Message tone="error">{t('errors:NOT_FOUND')}</Message>
+        <QueryState query={query} loadingText={t('loading')} />
         {toInventory}
       </>
     )
-  const done = (message: string) => {
-    setOpened(null)
+  const busy = writes.update.busy || writes.adjust.busy || writes.remove.busy
+  /** A write succeeded: its panel closes, if it is still the one open. */
+  const done = (action: Action, message: string) => {
+    setOpened((current) => (current === action ? null : current))
     setNotice(message)
   }
   const open = (action: Action) => {
@@ -108,6 +117,7 @@ export function InventoryItemScreen({
             variant={opened === action ? 'contained' : 'outlined'}
             label={label}
             accessibilityLabel={t(name, { name: item.name })}
+            disabled={busy}
             onPress={() => open(action)}
           />
         ))}
@@ -119,6 +129,7 @@ export function InventoryItemScreen({
           onClose={() => setOpened(null)}
           onAdjusted={(adjusted) =>
             done(
+              'adjust',
               t('itemAdjusted', {
                 name: adjusted.name,
                 quantity: quantity(adjusted.unit, adjusted.quantity),
@@ -132,7 +143,9 @@ export function InventoryItemScreen({
           item={item}
           update={writes.update}
           onClose={() => setOpened(null)}
-          onSaved={(saved) => done(t('itemUpdated', { name: saved.name }))}
+          onSaved={(saved) =>
+            done('edit', t('itemUpdated', { name: saved.name }))
+          }
         />
       )}
       {opened === 'history' && <HistoryPanel learner={learner} item={item} />}
@@ -141,7 +154,7 @@ export function InventoryItemScreen({
           <SectionTitle tone="warning">
             {t('deleteTitle', { name: item.name })}
           </SectionTitle>
-          {conflictItem(writes.remove.error) && (
+          {conflictCurrent(writes.remove.error) && (
             <Message tone="warning">
               {t('deleteConflict', {
                 quantity: quantity(item.unit, item.quantity),
@@ -149,7 +162,7 @@ export function InventoryItemScreen({
             </Message>
           )}
           <Body>{t('deleteBody')}</Body>
-          <WriteError mutation={writes.remove} />
+          <WriteError error={writes.remove.error} />
           <Button
             label={t(writes.remove.busy ? 'deleting' : 'confirmDelete')}
             disabled={writes.remove.busy}
@@ -168,13 +181,6 @@ export function InventoryItemScreen({
       )}
     </>
   )
-}
-
-/** Error of a write, a conflict excepted: the panel tells it in its words. */
-function WriteError({ mutation }: { mutation: { error: unknown } }) {
-  return mutation.error != null && !conflictItem(mutation.error) ? (
-    <RequestError error={mutation.error} />
-  ) : null
 }
 
 const defaultReason = { add: 'PURCHASE', remove: 'USE' } as const
@@ -210,7 +216,7 @@ function AdjustPanel({
   return (
     <Panel>
       <SectionTitle>{t('adjustTitle', { name: item.name })}</SectionTitle>
-      {conflictItem(adjust.error) && (
+      {conflictCurrent(adjust.error) && (
         <Message tone="warning">
           {t('adjustConflict', {
             quantity: quantity(item.unit, item.quantity),
@@ -260,11 +266,11 @@ function AdjustPanel({
       <Field
         label={t('common:note')}
         value={note}
-        maxLength={500}
+        maxLength={maxAdjustmentNoteLength}
         editable={!adjust.busy}
         onChangeText={setNote}
       />
-      <WriteError mutation={adjust} />
+      <WriteError error={adjust.error} />
       <Button
         label={t(adjust.busy ? 'adjusting' : 'confirmAdjust')}
         disabled={blocked}
@@ -296,19 +302,18 @@ function EditPanel({
   onSaved: (item: InventoryItem) => void
 }) {
   const { t } = useTranslation('inventory')
-  // A new key fills the form again with the newer values of a conflict.
-  const [version, setVersion] = useState(item.version)
   return (
     <Panel>
       <SectionTitle>{t('editTitle')}</SectionTitle>
-      {conflictItem(update.error) && (
+      {conflictCurrent(update.error) && (
         <Message tone="warning">{t('editConflict')}</Message>
       )}
+      {/* A newer version, after a 409, fills the form again. */}
       <ItemForm
-        key={version}
+        key={item.version}
         item={item}
         busy={update.busy}
-        error={conflictItem(update.error) ? null : update.error}
+        error={update.error}
         onCancel={onClose}
         onSubmit={({ name, category, lowStockThreshold, location, note }) =>
           update.run(
@@ -320,13 +325,7 @@ function EditPanel({
               note,
               version: item.version,
             },
-            {
-              onSuccess: onSaved,
-              onError(error) {
-                const current = conflictItem(error)
-                if (current) setVersion(current.version)
-              },
-            },
+            { onSuccess: onSaved },
           )
         }
       />

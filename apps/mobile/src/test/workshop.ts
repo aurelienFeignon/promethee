@@ -1,5 +1,6 @@
 import { fireEvent, screen, within } from '@testing-library/react-native'
-import { info, mockApi, profile, resume } from './api'
+import type { InventoryItem, ProjectMaterial } from '@promethee/api-client'
+import { apiError, info, mockApi, profile, resume } from './api'
 import type { Sent } from './api'
 
 /** Identifiers of the workshop fixtures, valid UUIDs. */
@@ -8,30 +9,9 @@ export const id = (n: number) =>
 
 const at = '2026-12-20T10:00:00.000Z'
 
-export type Item = {
-  id: string
-  name: string
-  category: string
-  unit: 'PIECE' | 'GRAM' | 'METER'
-  quantity: number
-  lowStockThreshold: number | null
-  lowStock: boolean
-  location: string | null
-  note: string | null
-  version: number
-  createdAt: string
-  updatedAt: string
-}
-
-export type Line = {
-  id: string
-  item: Item
-  quantity: number
-  note: string | null
-  version: number
-  status: 'ok' | 'low' | 'short'
-  shortage: number
-}
+/** Fixtures typed as the client parses them. */
+export type Item = InventoryItem
+export type Line = ProjectMaterial
 
 export function item(n: number, fields: Partial<Item>): Item {
   return {
@@ -81,10 +61,8 @@ export const projectPath = `/projects/${robot.id}`
 export const materialsPath = `${projectPath}/materials`
 
 /** The response of a 409 with the newer state. */
-export const conflict = (current: unknown) => ({
-  status: 409,
-  body: { error: { code: 'CONFLICT' }, current },
-})
+export const conflict = (current: unknown) =>
+  apiError('CONFLICT', 409, undefined, { current })
 
 /**
  * A server keeping the inventory and the bill of the robot project. The
@@ -121,6 +99,10 @@ export function workshopServer(
           hasMore: entries.length > page * 50,
         },
       }
+    },
+    'GET /inventory/:id': ({ path }: Sent) => {
+      const found = state.items.find((entry) => path.endsWith(entry.id))
+      return found ? { body: found } : apiError('NOT_FOUND', 404)
     },
     'POST /inventory': ({ body }: Sent) => {
       const created = item(99, body as Partial<Item>)

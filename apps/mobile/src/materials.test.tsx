@@ -74,7 +74,7 @@ const lineCard = (name: string) => cardOf(name, /^Retirer .* du matériel$/)
 itAcrossScreens(
   'shows the bill against the stock and opens an item',
   async () => {
-    const { calls } = await start(
+    const { calls, state } = await start(
       [spool, screws, motor],
       [spoolLine, screwsLine, motorLine],
     )
@@ -96,20 +96,18 @@ itAcrossScreens(
       lineCard('Moteur N20').getByText('Stock bas après usage'),
     ).toBeOnTheScreen()
 
-    // An item opens with the stock the bill read, without a request.
-    const reads = calls.length
+    // An item opens with the stock the bill read, then reads it again.
+    state.items = state.items.map((entry) =>
+      entry.id === screws.id ? { ...entry, quantity: 6, version: 2 } : entry,
+    )
     await fireEvent.press(
       screwsCard.getByRole('button', {
         name: 'Voir Vis M3 dans l’inventaire',
       }),
     )
-    expect(
-      await screen.findByRole('button', {
-        name: 'Ajuster le stock de Vis M3',
-      }),
-    ).toBeOnTheScreen()
     expect(screen.getByText('En stock : 4 pièces')).toBeOnTheScreen()
-    expect(calls).toHaveLength(reads)
+    expect(await screen.findByText('En stock : 6 pièces')).toBeOnTheScreen()
+    expect(sentTo(calls, 'GET', `/inventory/${screws.id}`)).toHaveLength(1)
   },
 )
 
@@ -648,6 +646,13 @@ itAcrossScreens(
     await fireEvent.press(
       screen.getAllByRole('button', { name: 'Annuler' })[0]!,
     )
+    // Nothing else starts before the answer comes.
+    expect(
+      screen.getByRole('button', { name: 'Modifier la ligne de PLA noir' }),
+    ).toBeDisabled()
+    expect(
+      screen.getByRole('button', { name: 'Consommer pour ce projet' }),
+    ).toBeDisabled()
     await act(async () => answer())
     expect(
       await screen.findByText('Ligne de PLA noir enregistrée.'),
@@ -672,3 +677,40 @@ itAcrossScreens(
     ).toEqual([1, 2])
   },
 )
+
+itAcrossScreens('keeps a form opened while another write runs', async () => {
+  let answer: () => void = () => {}
+  const { state } = await start([spool, screws], [spoolLine], {
+    [`POST ${materialsPath}`]: ({ body }: Sent) =>
+      new Promise((resolve) => {
+        answer = () =>
+          resolve({
+            status: 201,
+            body: line(
+              33,
+              state.items[1]!,
+              (body as { quantity: number }).quantity,
+            ),
+          })
+      }),
+  })
+  await fireEvent(screen.getByLabelText('Article de l’inventaire'), 'focus')
+  await fireEvent.press(
+    await screen.findByRole('radio', { name: 'Vis M3 · 4 pièces en stock' }),
+  )
+  await fireEvent.press(
+    screen.getByRole('button', { name: 'Ajouter au projet' }),
+  )
+  // The line form opens while the item is being added.
+  await fireEvent.press(
+    screen.getByRole('button', { name: 'Modifier la ligne de PLA noir' }),
+  )
+  await act(async () => answer())
+  expect(
+    await screen.findByText('Vis M3 ajouté au matériel du projet.'),
+  ).toBeOnTheScreen()
+  expect(screen.getAllByLabelText('Quantité prévue')[0]!.props.value).toBe(
+    '300',
+  )
+  expect(screen.getAllByRole('button', { name: 'Enregistrer' })).toHaveLength(1)
+})

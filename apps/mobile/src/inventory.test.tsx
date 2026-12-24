@@ -576,7 +576,7 @@ itAcrossScreens(
 )
 
 itAcrossScreens(
-  'keeps an adjustment going when another panel opens meanwhile',
+  'keeps an adjustment going when its panel closes meanwhile',
   async () => {
     let answer: () => void = () => {}
     let current = { ...spool }
@@ -619,15 +619,21 @@ itAcrossScreens(
     await fireEvent.press(
       screen.getByRole('button', { name: 'Valider l’ajustement' }),
     )
-    // The history opens before the answer comes.
-    await fireEvent.press(
-      screen.getByRole('button', { name: 'Historique de PLA noir' }),
-    )
+    // No other panel opens before the answer comes, but this one closes.
+    const history = screen.getByRole('button', {
+      name: 'Historique de PLA noir',
+    })
+    expect(history).toBeDisabled()
+    await fireEvent.press(screen.getByRole('button', { name: 'Annuler' }))
+    expect(
+      screen.queryByRole('button', { name: 'Valider l’ajustement' }),
+    ).toBeNull()
     await act(async () => answer())
     expect(
       await screen.findByText('Stock de PLA noir mis à jour : 751 g.'),
     ).toBeOnTheScreen()
     expect(screen.getByText('En stock : 751 g')).toBeOnTheScreen()
+    expect(history).toBeEnabled()
 
     // A new adjustment may be confirmed.
     await fireEvent.press(adjust)

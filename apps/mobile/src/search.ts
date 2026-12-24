@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 
 /** Delay before a search typed in a field reaches the API, as on the site. */
-export const searchDelayMs = 300
+const searchDelayMs = 300
 
 /**
- * The trimmed search, once the typing has paused for `searchDelayMs`, as
- * `useDebouncedSearch` of the site. `onSearch` runs with each new value;
- * the setter applies a value at once, to clear the search for instance.
+ * The trimmed search, once the typing has paused for `searchDelayMs`: a
+ * copy of `apps/web/src/components/useDebouncedSearch.ts`, until a client
+ * package shared by the web and the app (see ROADMAP). `onSearch` runs
+ * with each new value; the setter applies a value at once, to clear the
+ * search for instance.
  */
 export function useDebouncedSearch(
   text: string,

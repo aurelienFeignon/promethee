@@ -22,6 +22,7 @@ import {
 } from './test/api'
 import type { Sent } from './test/api'
 import { appState, pullControl, pullToRefresh } from './test/screen'
+import { id } from './test/workshop'
 
 beforeEach(() => {
   secureStore.clear()
@@ -30,8 +31,6 @@ beforeEach(() => {
 
 afterEach(() => jest.restoreAllMocks())
 
-const id = (n: number) =>
-  `7c1e0b6a-4d2f-4a1b-9c3e-${String(n).padStart(12, '0')}`
 const admin = { id: id(90), displayName: 'Papa' }
 const assignees = [{ id: profile.id, displayName: profile.displayName }, admin]
 const robot = {
