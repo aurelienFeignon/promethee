@@ -1,11 +1,8 @@
 import { vi } from 'vitest'
-import type { Tool } from '../../../packages/contracts/src/tools.ts'
+import type { Tool } from '@promethee/contracts'
 
 export const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { 'content-type': 'application/json' },
-  })
+  Response.json(body, { status })
 
 /**
  * Stub of `fetch` answering `"METHOD /path"` routes of the GitHub API; any

@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import type { Release, ToolCheck } from './check.ts'
-import { syncIssues } from './issues.ts'
-import { issueFor } from './report.ts'
-import { fakeGithub, json, tool } from './test/fake-github.ts'
+import type { Release, ToolCheck } from './check.js'
+import { issueFor, syncIssues } from './issues.js'
+import { fakeGithub, json, tool } from './test/fake-github.js'
 
 const repository = 'family/promethee'
 const listPage = (page: number) =>
@@ -12,7 +11,6 @@ const createIssue = `POST /repos/${repository}/issues`
 const bot = { login: 'github-actions[bot]' }
 const latest: Release = {
   version: '26.3',
-  tag: '26.3',
   url: 'https://github.com/FreeCAD/FreeCAD/releases/tag/26.3',
   publishedOn: '2026-12-03',
 }
@@ -191,5 +189,49 @@ describe('syncIssues', () => {
     await expect(syncIssues({ fetch }, repository, [freecad])).rejects.toThrow(
       message,
     )
+  })
+})
+
+describe('issueFor', () => {
+  it('asks to revalidate the courses on a new release', () => {
+    const issue = issueFor({ tool: tool(), status: 'update', latest })
+
+    expect(issue?.title).toBe(
+      'Nouvelle version de FreeCAD (26.3) : revalider les parcours freecad, custom-object',
+    )
+    expect(issue?.body).toContain('<!-- tool-release-watch:freecad -->')
+    expect(issue?.body).toContain(
+      'FreeCAD 26.3 est la dernière version stable, publiée le 2026-12-03 : [notes de version](https://github.com/FreeCAD/FreeCAD/releases/tag/26.3).',
+    )
+    expect(issue?.body).toContain(
+      'Version validée dans `content/tools.json` : 1.0.2 (2026-06-01).',
+    )
+    expect(issue?.body).toContain('- [ ] `freecad`\n- [ ] `custom-object`')
+    expect(issue?.body).toContain('docs/veille-versions-outils.md')
+  })
+
+  it('asks for a first validation when none is recorded', () => {
+    const issue = issueFor({
+      tool: tool({ validatedVersion: null, validatedOn: null }),
+      status: 'unvalidated',
+      latest: { ...latest, publishedOn: null },
+    })
+
+    expect(issue?.title).toBe(
+      'Version de FreeCAD à valider (26.3) : parcours freecad, custom-object',
+    )
+    expect(issue?.body).toContain(
+      'FreeCAD 26.3 est la dernière version stable : [notes de version]',
+    )
+    expect(issue?.body).toContain('`content/tools.json` : à valider.')
+  })
+
+  it.each<ToolCheck>([
+    { tool: tool(), status: 'up-to-date', latest },
+    { tool: tool(), status: 'manual', url: 'https://example.org' },
+    { tool: tool(), status: 'error', message: 'HTTP 503' },
+    { tool: tool({ courses: [] }), status: 'update', latest },
+  ])('opens nothing for a $status check of $tool.courses', (check) => {
+    expect(issueFor(check)).toBeNull()
   })
 })

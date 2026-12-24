@@ -10,7 +10,7 @@
     "dev": "turbo run dev",
     "build": "turbo run build",
     "lint": "eslint .",
-    "typecheck": "turbo run typecheck && tsc -p scripts",
+    "typecheck": "turbo run typecheck",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
@@ -24,7 +24,7 @@
     "user:set-birth": "pnpm --filter @promethee/api exec tsx src/scripts/set-user-birth.ts",
     "content:publish": "pnpm --filter @promethee/api exec tsx src/scripts/publish-course.ts",
     "content:publish-exercise": "pnpm --filter @promethee/api exec tsx src/scripts/publish-exercise.ts",
-    "tools:check": "node scripts/check-tool-releases.ts"
+    "tools:check": "pnpm --filter @promethee/scripts check-tool-releases"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

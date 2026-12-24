@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import {
-  checkTool,
-  checkTools,
-  compareVersions,
-  parseStableVersion,
-} from './check.ts'
-import { fakeGithub, json, release, tool } from './test/fake-github.ts'
+import { checkTool, compareVersions, parseStableVersion } from './check.js'
+import { fakeGithub, json, release, tool } from './test/fake-github.js'
 
 const latestPath = 'GET /repos/FreeCAD/FreeCAD/releases/latest'
 const page = (number: number) =>
@@ -54,7 +49,6 @@ describe('checkTool', () => {
       status: 'update',
       latest: {
         version: '26.3',
-        tag: '26.3',
         url: 'https://github.com/FreeCAD/FreeCAD/releases/tag/26.3',
         publishedOn: '2026-12-03',
       },
@@ -90,7 +84,7 @@ describe('checkTool', () => {
 
     expect(await checkTool({ fetch }, tool())).toMatchObject({
       status: 'update',
-      latest: { version: '26.3', tag: '26.3' },
+      latest: { version: '26.3' },
     })
     expect(fetch).toHaveBeenCalledTimes(3)
   })
@@ -175,23 +169,5 @@ describe('checkTool', () => {
       url: 'https://example.org/download',
     })
     expect(fetch).not.toHaveBeenCalled()
-  })
-})
-
-describe('checkTools', () => {
-  it('checks every tool, one failure not hiding the others', async () => {
-    const fetch = fakeGithub({
-      [latestPath]: () => json(release('26.3')),
-      'GET /repos/OrcaSlicer/OrcaSlicer/releases/latest': () =>
-        Promise.reject(new TypeError('fetch failed')),
-    })
-    const orca = tool({
-      id: 'orcaslicer',
-      source: { type: 'github', repository: 'OrcaSlicer/OrcaSlicer' },
-    })
-
-    const checks = await checkTools({ fetch }, [tool(), orca])
-
-    expect(checks.map(({ status }) => status)).toEqual(['update', 'error'])
   })
 })

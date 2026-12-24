@@ -16,7 +16,7 @@ Le schéma est `toolsManifestSchema` dans `packages/contracts/src/tools.ts`. Vit
 
 ## Le contrôle hebdomadaire
 
-Le workflow `.github/workflows/tool-releases.yaml` tourne chaque lundi à 06:17 UTC. On peut aussi le lancer à la main depuis l’onglet Actions (« Veille des versions d’outils », « Run workflow »). Il exécute `node scripts/check-tool-releases.ts --sync-issues` avec le `GITHUB_TOKEN` du dépôt, limité à `contents: read` et `issues: write`.
+Le workflow `.github/workflows/tool-releases.yaml` tourne chaque lundi à 06:17 UTC. On peut aussi le lancer à la main depuis l’onglet Actions (« Veille des versions d’outils », « Run workflow »). Il exécute `pnpm --filter @promethee/scripts check-tool-releases --sync-issues` avec le `GITHUB_TOKEN` du dépôt, limité à `contents: read` et `issues: write`.
 
 Pour chaque dépôt GitHub, le script lit d’abord la publication que GitHub désigne comme la dernière (`releases/latest`). Si elle n’existe pas ou que son étiquette n’est pas un simple numéro, il parcourt au plus cinq pages de cent publications et retient la plus haute version stable. Il ignore les brouillons, les publications marquées comme pré-versions et les étiquettes qui ne sont pas un simple numéro (`v2.5.0-rc`, `26.3rc3`, `weekly-2026.12.23`, `nightly-builds`). Il la compare à `validatedVersion` et écrit un rapport en markdown dans le résumé de l’exécution.
 

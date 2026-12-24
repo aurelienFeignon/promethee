@@ -1,8 +1,8 @@
-import { toolsManifestSchema } from '../../packages/contracts/src/tools.ts'
-import { checkTools } from './check.ts'
-import type { Fetch } from './github.ts'
-import { syncIssues } from './issues.ts'
-import { renderReport } from './report.ts'
+import { toolsManifestSchema } from '@promethee/contracts'
+import { checkTool } from './check.js'
+import type { Fetch } from './github.js'
+import { syncIssues } from './issues.js'
+import { renderReport } from './report.js'
 
 export interface RunOptions {
   argv: readonly string[]
@@ -30,7 +30,9 @@ export async function runReleaseCheck(options: RunOptions): Promise<number> {
     JSON.parse(await options.readManifest()),
   )
   const access = { fetch: options.fetch, token: env.GITHUB_TOKEN }
-  const checks = await checkTools(access, manifest.tools)
+  const checks = await Promise.all(
+    manifest.tools.map((tool) => checkTool(access, tool)),
+  )
   const report = renderReport(checks, options.today)
   options.write(report)
   if (env.GITHUB_STEP_SUMMARY) {

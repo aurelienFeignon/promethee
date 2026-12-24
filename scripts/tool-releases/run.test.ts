@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { runReleaseCheck, type RunOptions } from './run.ts'
-import { fakeGithub, json, release, tool } from './test/fake-github.ts'
+import { runReleaseCheck, type RunOptions } from './run.js'
+import { fakeGithub, json, release, tool } from './test/fake-github.js'
 
 const releasesPath = 'GET /repos/FreeCAD/FreeCAD/releases/latest'
 const manifest = JSON.stringify({ tools: [tool()] })

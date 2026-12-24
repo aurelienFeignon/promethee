@@ -1,9 +1,9 @@
 // Compares the latest stable release of each tool listed in
 // content/tools.json with the version the courses were validated on.
-// Usage: node scripts/check-tool-releases.ts [--sync-issues]
+// Usage: pnpm tools:check [--sync-issues]
 // The procedure is described in docs/veille-versions-outils.md.
 import { appendFile, readFile } from 'node:fs/promises'
-import { runReleaseCheck } from './tool-releases/run.ts'
+import { runReleaseCheck } from './tool-releases/run.js'
 
 process.exitCode = await runReleaseCheck({
   argv: process.argv.slice(2),

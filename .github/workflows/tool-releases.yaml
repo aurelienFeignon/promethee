@@ -25,8 +25,7 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm install --global pnpm@12.23.0
-      # Le script ne dépend que de zod, porté par les contrats.
-      - run: pnpm install --frozen-lockfile --filter @promethee/contracts
-      - run: node scripts/check-tool-releases.ts --sync-issues
+      - run: pnpm install --frozen-lockfile --filter '@promethee/scripts...'
+      - run: pnpm --filter @promethee/scripts check-tool-releases --sync-issues
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

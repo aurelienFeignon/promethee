@@ -1,3 +1,5 @@
+import { z } from 'zod'
+
 /** Subset of the global `fetch` used here, so tests can hand in a stub. */
 export type Fetch = (url: string, init: RequestInit) => Promise<Response>
 
@@ -17,8 +19,31 @@ export class GithubError extends Error {
   }
 }
 
+// REST responses read by the release watch: only the fields it uses.
+export const githubReleaseSchema = z.object({
+  tag_name: z.string(),
+  html_url: z.url(),
+  published_at: z.iso.datetime().nullable(),
+  draft: z.boolean(),
+  prerelease: z.boolean(),
+})
+export const githubIssueSchema = z.object({
+  number: z.number().int().positive(),
+  title: z.string(),
+  body: z.string().nullable(),
+  user: z.object({ login: z.string() }).nullable(),
+  pull_request: z.object({}).optional(),
+})
+export const createdIssueSchema = z.object({
+  number: z.number().int().positive(),
+})
+
+export type GithubRelease = z.infer<typeof githubReleaseSchema>
+export type GithubIssue = z.infer<typeof githubIssueSchema>
+
 const apiRoot = 'https://api.github.com'
 const timeoutMs = 20_000
+const pageSize = 100
 
 /** Sends one REST request and returns its JSON body, still unvalidated. */
 export async function githubRequest(
@@ -47,4 +72,28 @@ export async function githubRequest(
     )
   }
   return response.json()
+}
+
+/** Reads a paginated list page by page, up to `maxPages`, and validates it. */
+export async function githubPages<Entry extends z.ZodType>(
+  access: GithubAccess,
+  path: string,
+  entry: Entry,
+  maxPages = Infinity,
+): Promise<z.output<Entry>[]> {
+  const separator = path.includes('?') ? '&' : '?'
+  const entries: z.output<Entry>[] = []
+  for (let page = 1; page <= maxPages; page++) {
+    const batch = z
+      .array(entry)
+      .parse(
+        await githubRequest(
+          access,
+          `${path}${separator}per_page=${pageSize}&page=${page}`,
+        ),
+      )
+    entries.push(...batch)
+    if (batch.length < pageSize) break
+  }
+  return entries
 }

@@ -1,0 +1,14 @@
+{
+  "name": "@promethee/scripts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-tool-releases": "tsx check-tool-releases.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@promethee/contracts": "workspace:*",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,14 +1,15 @@
+import { toolVersionSchema, type Tool } from '@promethee/contracts'
 import {
+  GithubError,
+  githubPages,
   githubReleaseSchema,
-  githubReleasesSchema,
+  githubRequest,
+  type GithubAccess,
   type GithubRelease,
-  type Tool,
-} from '../../packages/contracts/src/tools.ts'
-import { GithubError, githubRequest, type GithubAccess } from './github.ts'
+} from './github.js'
 
 export interface Release {
   version: string
-  tag: string
   url: string
   publishedOn: string | null
 }
@@ -28,7 +29,8 @@ export type ToolCheck =
  * null for any other tag (`v2.5.0-rc`, `26.3rc3`, `weekly-2026.12.23`).
  */
 export function parseStableVersion(tag: string): string | null {
-  return /^v?(\d+(?:\.\d+)*)$/i.exec(tag)?.[1] ?? null
+  const parsed = toolVersionSchema.safeParse(tag.replace(/^v/i, ''))
+  return parsed.success ? parsed.data : null
 }
 
 /** Compares dotted version numbers; missing parts count as zero. */
@@ -42,7 +44,6 @@ export function compareVersions(left: string, right: string): number {
   return 0
 }
 
-const pageSize = 100
 const maxPages = 5
 
 function stableRelease(release: GithubRelease): Release | null {
@@ -50,7 +51,6 @@ function stableRelease(release: GithubRelease): Release | null {
   if (release.draft || release.prerelease || version === null) return null
   return {
     version,
-    tag: release.tag_name,
     url: release.html_url,
     publishedOn: release.published_at?.slice(0, 10) ?? null,
   }
@@ -76,25 +76,22 @@ export async function fetchLatestStableRelease(
   } catch (error) {
     if (!(error instanceof GithubError) || error.status !== 404) throw error
   }
+  const releases = await githubPages(
+    access,
+    `/repos/${repository}/releases`,
+    githubReleaseSchema,
+    maxPages,
+  )
   let highest: Release | null = null
-  for (let page = 1; page <= maxPages; page++) {
-    const releases = githubReleasesSchema.parse(
-      await githubRequest(
-        access,
-        `/repos/${repository}/releases?per_page=${pageSize}&page=${page}`,
-      ),
-    )
-    for (const release of releases) {
-      const candidate = stableRelease(release)
-      if (
-        candidate &&
-        (highest === null ||
-          compareVersions(candidate.version, highest.version) > 0)
-      ) {
-        highest = candidate
-      }
+  for (const release of releases) {
+    const candidate = stableRelease(release)
+    if (
+      candidate &&
+      (highest === null ||
+        compareVersions(candidate.version, highest.version) > 0)
+    ) {
+      highest = candidate
     }
-    if (releases.length < pageSize) break
   }
   return highest
 }
@@ -118,13 +115,13 @@ export async function checkTool(
         message: 'aucune version stable parmi les 500 dernières publications',
       }
     }
-    const status =
-      tool.validatedVersion === null
-        ? 'unvalidated'
-        : compareVersions(latest.version, tool.validatedVersion) > 0
-          ? 'update'
-          : 'up-to-date'
-    return { tool, status, latest }
+    if (tool.validatedVersion === null) {
+      return { tool, status: 'unvalidated', latest }
+    }
+    if (compareVersions(latest.version, tool.validatedVersion) > 0) {
+      return { tool, status: 'update', latest }
+    }
+    return { tool, status: 'up-to-date', latest }
   } catch (error) {
     return {
       tool,
@@ -132,11 +129,4 @@ export async function checkTool(
       message: error instanceof Error ? error.message : String(error),
     }
   }
-}
-
-export function checkTools(
-  access: GithubAccess,
-  tools: readonly Tool[],
-): Promise<ToolCheck[]> {
-  return Promise.all(tools.map((tool) => checkTool(access, tool)))
 }
