@@ -15,7 +15,12 @@ const keys = {
   access: 'promethee.access',
   device: 'promethee.device',
   language: 'promethee.language',
+  theme: 'promethee.theme',
 } as const
+
+/** Colour scheme chosen in the app, as the site's theme preference. */
+export const themeModes = ['light', 'dark', 'system'] as const
+export type ThemeMode = (typeof themeModes)[number]
 
 /** Cloudflare Access token; null when Access keeps it in an HttpOnly cookie. */
 export interface AccessPass {
@@ -34,6 +39,7 @@ export interface StoredState {
   access: AccessPass | null
   device: DeviceCredentials | null
   language: Locale | null
+  theme: ThemeMode
 }
 
 function parse<T>(value: string | null, check: (data: T) => boolean) {
@@ -49,7 +55,7 @@ function parse<T>(value: string | null, check: (data: T) => boolean) {
 }
 
 export async function loadState(): Promise<StoredState> {
-  const [access, device, language] = await Promise.all(
+  const [access, device, language, theme] = await Promise.all(
     Object.values(keys).map((key) => SecureStore.getItemAsync(key, options)),
   )
   return {
@@ -65,6 +71,7 @@ export async function loadState(): Promise<StoredState> {
         typeof key.issuedAt === 'number',
     ),
     language: language ? resolveLocale(language) : null,
+    theme: themeModes.find((mode) => mode === theme) ?? 'system',
   }
 }
 
@@ -82,3 +89,4 @@ export const saveAccess = (pass: AccessPass | null) => save(keys.access, pass)
 export const saveDevice = (device: DeviceCredentials | null) =>
   save(keys.device, device)
 export const saveLanguage = (language: Locale) => save(keys.language, language)
+export const saveTheme = (theme: ThemeMode) => save(keys.theme, theme)

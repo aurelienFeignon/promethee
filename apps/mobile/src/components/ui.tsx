@@ -705,6 +705,105 @@ export function QueryState({
   return query.isPending ? <Message busy>{loadingText}</Message> : null
 }
 
+/**
+ * Row of a list that opens a screen, as the site's list links: a title
+ * and a muted detail line, at least 48 dp high, read as one link.
+ */
+export function LinkRow({
+  title,
+  detail,
+  onPress,
+}: {
+  title: string
+  detail: string
+  onPress: () => void
+}) {
+  const palette = usePalette()
+  return (
+    <Pressable
+      accessibilityRole="link"
+      accessibilityLabel={`${title}, ${detail}`}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        minHeight: touchSize,
+        justifyContent: 'center',
+        paddingVertical: space(2),
+        paddingHorizontal: space(3),
+        borderRadius: radius.base,
+        backgroundColor: pressed ? palette.raised : 'transparent',
+        borderBottomWidth: 1,
+        borderBottomColor: palette.outline,
+      })}
+    >
+      <Text style={{ color: palette.text, fontSize: 16 }}>{title}</Text>
+      <Text style={{ color: palette.muted, fontSize: 14 }}>{detail}</Text>
+    </Pressable>
+  )
+}
+
+/**
+ * Tabs of at least 48 dp, as the site's: the current one in the primary
+ * colour, bold and underlined, so that its state is not told by colour
+ * alone.
+ */
+export function Tabs<T extends string>({
+  label,
+  tabs,
+  value,
+  onChange,
+}: {
+  label: string
+  tabs: { value: T; label: string }[]
+  value: T
+  onChange: (value: T) => void
+}) {
+  const palette = usePalette()
+  return (
+    <View
+      accessibilityRole="tablist"
+      accessibilityLabel={label}
+      style={{
+        flexDirection: 'row',
+        borderBottomWidth: 1,
+        borderColor: palette.outline,
+      }}
+    >
+      {tabs.map((tab) => {
+        const selected = tab.value === value
+        return (
+          <Pressable
+            key={tab.value}
+            accessibilityRole="tab"
+            accessibilityLabel={tab.label}
+            accessibilityState={{ selected }}
+            onPress={() => onChange(tab.value)}
+            style={{
+              flex: 1,
+              minHeight: touchSize,
+              alignItems: 'center',
+              justifyContent: 'center',
+              paddingHorizontal: space(2),
+              borderBottomWidth: 3,
+              borderColor: selected ? palette.primary : 'transparent',
+            }}
+          >
+            <Text
+              style={{
+                color: selected ? palette.primary : palette.muted,
+                fontSize: 16,
+                fontWeight: selected ? '700' : '500',
+                textAlign: 'center',
+              }}
+            >
+              {tab.label}
+            </Text>
+          </Pressable>
+        )
+      })}
+    </View>
+  )
+}
+
 /** Previous and next page of a paged list, hidden when there is one page. */
 export function PageControls({
   page,

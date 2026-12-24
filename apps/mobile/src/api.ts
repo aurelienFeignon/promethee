@@ -10,6 +10,12 @@ export interface Credentials {
 export const requestTimeoutMs = 15_000
 
 /**
+ * Longest wait for a library upload: up to 5 Mio sent from a phone, which
+ * a slow mobile network takes far longer than 15 s to carry.
+ */
+export const uploadTimeoutMs = 120_000
+
+/**
  * Fetch that gives up after `timeoutMs`: a phone may keep a request
  * hanging on a lost network. The caller's signal still aborts it. React
  * Native provides `AbortSignal.timeout` and `AbortSignal.any`.
@@ -24,6 +30,14 @@ export const timeoutFetch =
       signal: init.signal ? AbortSignal.any([init.signal, timeout]) : timeout,
     })
   }
+
+/** Timeout of a request: a file body is an upload, JSON is not. */
+const clientFetch: typeof fetch = (input, init) =>
+  timeoutFetch(
+    init?.body == null || typeof init.body === 'string'
+      ? requestTimeoutMs
+      : uploadTimeoutMs,
+  )(input, init)
 
 /**
  * Client of the workshop API for the app: the device key in
@@ -40,7 +54,7 @@ export function createMobileClient(
     getLanguage,
     behindAccess: true,
     // A request past its timeout fails as a network error.
-    fetch: timeoutFetch(requestTimeoutMs),
+    fetch: clientFetch,
     // The WebView and the app share their cookies on Android: an HttpOnly
     // CF_Authorization cookie then still reaches Cloudflare.
     credentials: 'include',

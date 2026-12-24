@@ -113,6 +113,7 @@ export {
   audienceIncludes,
   choiceIds,
   deviceTokenSchema,
+  maxArtifactBytes,
   maxArtifactPageSize,
   maxDeviceNameLength,
   maxEmailLength,

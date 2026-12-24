@@ -1,4 +1,5 @@
 import { BackHandler, ScrollView, View } from 'react-native'
+import * as DocumentPicker from 'expo-document-picker'
 import {
   act,
   fireEvent,
@@ -442,11 +443,110 @@ it('tells where to upload when the learner has no file', async () => {
   lessonServer({ 'GET /artifacts': { body: { entries: [], hasMore: false } } })
   await openLessonFromResume()
   expect(
-    await screen.findByText(
-      /Le dépôt d’un fichier se fait dans la bibliothèque du site/,
-    ),
+    await screen.findByText('Tu n’as encore déposé aucun fichier STL.'),
+  ).toBeOnTheScreen()
+  await fireEvent.press(
+    screen.getByRole('button', {
+      name: 'Déposer un fichier dans la bibliothèque',
+    }),
+  )
+  expect(
+    await screen.findByRole('header', { name: 'Déposer un fichier STL' }),
   ).toBeOnTheScreen()
 })
+
+it(
+  'uploads a file from the lesson, then attaches it at once',
+  async () => {
+    const uploaded = {
+      ...learning.artifacts.entries[0]!,
+      id: '0b6c3c1a-6f1e-4c2a-9a39-6a0f2b9e0002',
+      filename: 'support.stl',
+    }
+    let files: (typeof uploaded)[] = []
+    const { calls } = lessonServer({
+      'GET /artifacts': () => ({ body: { entries: files, hasMore: false } }),
+      'GET file:///cache/support.stl': { body: { size: 2048 } },
+      'POST /artifacts': () => {
+        files = [uploaded]
+        return { status: 201, body: uploaded }
+      },
+      [`PUT ${lessonPath}/realization`]: () => ({
+        body: {
+          realization: { ...uploaded, attachedAt: '2026-12-24T12:00:00.000Z' },
+        },
+      }),
+    })
+    jest.mocked(DocumentPicker.getDocumentAsync).mockResolvedValueOnce({
+      canceled: false,
+      assets: [
+        {
+          name: 'support.stl',
+          size: 2048,
+          uri: 'file:///cache/support.stl',
+          mimeType: 'application/octet-stream',
+          lastModified: 0,
+        },
+      ],
+    })
+    await openLessonFromResume()
+    await fireEvent.press(
+      await screen.findByRole('button', {
+        name: 'Déposer un fichier dans la bibliothèque',
+      }),
+    )
+    await fireEvent.press(
+      await screen.findByRole('button', {
+        name: 'Choisir un fichier · Aucun fichier choisi',
+      }),
+    )
+    expect(await screen.findByText('support.stl')).toBeOnTheScreen()
+    await fireEvent.press(screen.getByRole('button', { name: 'Déposer' }))
+    expect(
+      await screen.findByText('support.stl est déposé dans la bibliothèque.'),
+    ).toBeOnTheScreen()
+    const [sent] = sentTo(calls, 'POST', '/artifacts')
+    expect(sent!.headers['x-artifact-name']).toBe('support.stl')
+    expect(sent!.body).toEqual({ size: 2048 })
+    // The file sent back joins the list without reading it again.
+    expect(
+      screen.getByRole('header', { name: 'support.stl' }),
+    ).toBeOnTheScreen()
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Retour' }))
+    await fireEvent.press(
+      await screen.findByRole('radio', { name: 'support.stl' }),
+    )
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Rattacher ma réalisation' }),
+    )
+    expect(
+      await screen.findByText('Réalisation enregistrée.'),
+    ).toBeOnTheScreen()
+  },
+  multiScreen,
+)
+
+it(
+  'leads from a completed lesson to all the badges',
+  async () => {
+    lessonServer({
+      [`GET ${lessonPath}/completion`]: {
+        body: { completedAt: '2026-12-24T12:00:00.000Z' },
+      },
+      'GET /me/skills': { body: [] },
+    })
+    await openLessonFromResume()
+    await fireEvent.press(
+      await screen.findByRole('button', { name: 'Voir mes badges' }),
+    )
+    expect(
+      await screen.findByRole('header', { name: 'Mes badges et mes points' }),
+    ).toBeOnTheScreen()
+    expect(await screen.findByText('10 points')).toBeOnTheScreen()
+  },
+  multiScreen,
+)
 
 it('shows an unavailable lesson and retries it', async () => {
   let attempts = 0
@@ -494,7 +594,7 @@ it('keeps the empty resume card when its reload fails', async () => {
     throw new TypeError('Network request failed')
   }) as unknown as typeof fetch
   await pullToRefresh()
-  expect(await screen.findByRole('alert')).toBeOnTheScreen()
+  expect((await screen.findAllByRole('alert')).length).toBeGreaterThan(0)
   expect(
     screen.getByRole('button', { name: 'Choisir un parcours' }),
   ).toBeOnTheScreen()

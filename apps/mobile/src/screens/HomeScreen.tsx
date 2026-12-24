@@ -1,4 +1,3 @@
-import { useMutation } from '@tanstack/react-query'
 import { Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import {
@@ -6,34 +5,36 @@ import {
   Button,
   Message,
   Panel,
+  MetaLabel,
   ProgressBar,
   QueryState,
   RequestError,
+  SectionTitle,
+  Wrap,
 } from '../components/ui'
-import { useLearningResume } from '../learning/queries'
+import { useCatalog, useLearningResume } from '../learning/queries'
 import type { Learner } from '../learning/queries'
-import { useExclusive } from '../exclusive'
 import type { Navigate } from '../navigation'
+import { useLearningHistory } from '../progress/queries'
 import type { useProfile } from '../session/useSession'
 import { space, usePalette } from '../theme'
 
 /**
- * Home of the app: the profile, the « Reprendre » card that opens the
- * lesson, the ways to the courses and the projects, and the sign-out.
+ * Home of the app, as the site's: the profile, the « Reprendre » card that
+ * opens the lesson, the last lesson completed, and the ways to the five
+ * destinations of the site and to the account, which holds the sign-out.
  */
 export function HomeScreen({
   server,
   profile,
   learner,
   navigate,
-  onSignOut,
 }: {
   server: string
   profile: ReturnType<typeof useProfile>
   /** The signed-in learner, once the profile is loaded. */
   learner: Learner | undefined
   navigate: Navigate
-  onSignOut: () => Promise<void>
 }) {
   const { t } = useTranslation([
     'mobile',
@@ -43,7 +44,6 @@ export function HomeScreen({
     'navigation',
   ])
   const palette = usePalette()
-  const signOut = useExclusive(useMutation({ mutationFn: onSignOut }))
 
   return (
     <>
@@ -73,31 +73,99 @@ export function HomeScreen({
         <Body muted>{t('mobile:connectedTo', { server })}</Body>
       </Panel>
       {learner && <ResumeCard learner={learner} navigate={navigate} />}
+      {learner && <RecentCard learner={learner} navigate={navigate} />}
       {learner && (
-        <Button
-          variant="outlined"
-          label={t('dashboard:explore')}
-          onPress={() => navigate({ name: 'catalog' })}
-        />
+        <>
+          <Button
+            variant="outlined"
+            label={t('dashboard:explore')}
+            onPress={() => navigate({ name: 'catalog' })}
+          />
+          <Button
+            variant="outlined"
+            label={t('navigation:projects')}
+            onPress={() => navigate({ name: 'projects' })}
+          />
+          <Button
+            variant="outlined"
+            label={t('navigation:library')}
+            onPress={() => navigate({ name: 'library' })}
+          />
+          <Button
+            variant="outlined"
+            label={t('navigation:progress')}
+            onPress={() => navigate({ name: 'progress', view: 'skills' })}
+          />
+          <Button
+            variant="outlined"
+            label={t('navigation:account')}
+            onPress={() => navigate({ name: 'account' })}
+          />
+        </>
       )}
-      {learner && (
-        <Button
-          variant="outlined"
-          label={t('navigation:projects')}
-          onPress={() => navigate({ name: 'projects' })}
-        />
-      )}
-      <Panel>
-        <Body muted>{t('mobile:signOutHelp')}</Body>
-        {signOut.isError && <RequestError error={signOut.error} />}
-        <Button
-          variant="outlined"
-          label={t(signOut.busy ? 'auth:signingOut' : 'auth:signOut')}
-          disabled={signOut.busy}
-          onPress={() => signOut.run()}
-        />
-      </Panel>
     </>
+  )
+}
+
+/**
+ * The published courses and the lessons completed, then the last lesson
+ * completed and the way to the history, as the site's home.
+ */
+function RecentCard({
+  learner,
+  navigate,
+}: {
+  learner: Learner
+  navigate: Navigate
+}) {
+  const { t } = useTranslation(['dashboard', 'curriculum'])
+  const catalog = useCatalog(learner)
+  const recent = useLearningHistory(learner, 1)
+  const latest = recent.data?.entries[0]
+  return (
+    <Panel>
+      <Wrap>
+        {catalog.data && (
+          <MetaLabel tone="primary">
+            {`${t('metric', { count: catalog.data.length })} · ${t('published')}`}
+          </MetaLabel>
+        )}
+        {recent.data && (
+          <MetaLabel tone="info">
+            {`${t(recent.data.hasMore ? 'metricMore' : 'metric', {
+              count: recent.data.entries.length,
+            })} · ${t('completed')}`}
+          </MetaLabel>
+        )}
+      </Wrap>
+      <SectionTitle tone="info">{t('recent')}</SectionTitle>
+      <QueryState
+        query={recent}
+        loadingText={t('curriculum:loadingCompletion')}
+      />
+      {latest && (
+        <Button
+          variant="text"
+          label={latest.title}
+          onPress={() =>
+            navigate({
+              name: 'lesson',
+              courseSlug: latest.courseSlug,
+              moduleSlug: latest.moduleSlug,
+              lessonSlug: latest.lessonSlug,
+            })
+          }
+        />
+      )}
+      {recent.data && !latest && (
+        <Body muted>{t('curriculum:historyEmpty')}</Body>
+      )}
+      <Button
+        variant="outlined"
+        label={t('curriculum:history')}
+        onPress={() => navigate({ name: 'progress', view: 'history' })}
+      />
+    </Panel>
   )
 }
 

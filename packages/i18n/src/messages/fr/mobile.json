@@ -6,14 +6,17 @@
   "accessFailed": "L’accès n’a pas pu être vérifié. Réessaie.",
   "accessRetry": "Recommencer",
   "signInTitle": "Connecter cet appareil",
-  "signInHelp": "Utilise le compte de l’atelier. L’appareil reçoit une clé que tu pourras révoquer dans les réglages du site.",
+  "signInHelp": "Utilise le compte de l’atelier. L’appareil reçoit une clé que tu pourras révoquer dans « Mon compte », dans l’application ou sur le site.",
   "deviceName": "Nom de cet appareil",
   "defaultDeviceName": "Téléphone Android",
   "connectedTo": "Connecté à {server}",
   "signOutHelp": "La déconnexion révoque la clé de cet appareil.",
   "serverMissing": "Cette version de l’application ne connaît pas l’adresse de l’atelier. Elle doit être compilée avec une adresse valide dans EXPO_PUBLIC_API_URL.",
   "back": "Retour",
-  "realizationOnSite": "Le dépôt d’un fichier se fait dans la bibliothèque du site.",
   "openItem": "Voir l’article",
-  "moreChoices": "{count, plural, one {# autre article correspond : précise la recherche.} other {# autres articles correspondent : précise la recherche.}}"
+  "moreChoices": "{count, plural, one {# autre article correspond : précise la recherche.} other {# autres articles correspondent : précise la recherche.}}",
+  "libraryOnSite": "L’aperçu 3D et le téléchargement des fichiers se font sur le site.",
+  "uploaded": "{name} est déposé dans la bibliothèque.",
+  "photoOnSite": "La photo de profil se change sur le site.",
+  "currentDeviceHelp": "Pour révoquer cet appareil, déconnecte-le : sa clé est révoquée et oubliée."
 }

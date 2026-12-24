@@ -1,8 +1,9 @@
-import { Pressable, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import type { Course, CourseProgress } from '@promethee/api-client'
 import {
   Body,
+  LinkRow,
   MetaLabel,
   Panel,
   ProgressBar,
@@ -24,7 +25,7 @@ import {
 } from '../learning/parts'
 import { statusTone } from '../learning/presentation'
 import type { Navigate } from '../navigation'
-import { radius, space, touchSize, usePalette } from '../theme'
+import { radius, space, usePalette } from '../theme'
 
 /** A course, the learner's progress and its modules with their lessons. */
 export function CourseScreen({
@@ -165,10 +166,10 @@ function ModulePath({
                 />
               )}
               {module.lessons.map((lesson) => (
-                <Pressable
+                <LinkRow
                   key={lesson.slug}
-                  accessibilityRole="link"
-                  accessibilityLabel={`${lesson.title}, ${t('duration', { minutes: lesson.minutes })}`}
+                  title={lesson.title}
+                  detail={t('duration', { minutes: lesson.minutes })}
                   onPress={() =>
                     navigate({
                       name: 'lesson',
@@ -177,24 +178,7 @@ function ModulePath({
                       lessonSlug: lesson.slug,
                     })
                   }
-                  style={({ pressed }) => ({
-                    minHeight: touchSize,
-                    justifyContent: 'center',
-                    paddingVertical: space(2),
-                    paddingHorizontal: space(3),
-                    borderRadius: radius.base,
-                    backgroundColor: pressed ? palette.raised : 'transparent',
-                    borderBottomWidth: 1,
-                    borderBottomColor: palette.outline,
-                  })}
-                >
-                  <Text style={{ color: palette.text, fontSize: 16 }}>
-                    {lesson.title}
-                  </Text>
-                  <Text style={{ color: palette.muted, fontSize: 14 }}>
-                    {t('duration', { minutes: lesson.minutes })}
-                  </Text>
-                </Pressable>
+                />
               ))}
             </Panel>
           </View>

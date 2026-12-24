@@ -4,7 +4,12 @@ import {
   accessExpiry,
   readAccessMessage,
 } from './access'
-import { createMobileClient, requestTimeoutMs, timeoutFetch } from './api'
+import {
+  createMobileClient,
+  requestTimeoutMs,
+  timeoutFetch,
+  uploadTimeoutMs,
+} from './api'
 import { normalizeServerUrl } from './config'
 import { loadState, saveAccess, saveDevice } from './storage'
 import {
@@ -167,6 +172,21 @@ describe('mobile client', () => {
     timeout.mockRestore()
   })
 
+  it('waits longer for an upload than for a request', async () => {
+    blockedFetch()
+    const deadline = new AbortController()
+    const timeout = jest
+      .spyOn(AbortSignal, 'timeout')
+      .mockReturnValue(deadline.signal)
+    const upload = anonymous().uploadArtifact('plaque.stl', {
+      size: 1200,
+    } as Blob)
+    expect(timeout).toHaveBeenCalledWith(uploadTimeoutMs)
+    deadline.abort()
+    await expect(upload).rejects.toMatchObject({ code: 'NETWORK_ERROR' })
+    timeout.mockRestore()
+  })
+
   it('still lets the caller abort a request', async () => {
     const fetch = blockedFetch()
     const caller = new AbortController()
@@ -190,6 +210,7 @@ describe('secure storage', () => {
       access: null,
       device: null,
       language: null,
+      theme: 'system',
     })
     const device = { id: 'd', token: deviceToken, issuedAt: 1 }
     await saveAccess({ token: null, expiresAt: null })
@@ -206,10 +227,12 @@ describe('secure storage', () => {
     secureStore.set('promethee.access', '{broken')
     secureStore.set('promethee.device', JSON.stringify({ id: 'd', token: 'x' }))
     secureStore.set('promethee.language', 'de')
+    secureStore.set('promethee.theme', 'sepia')
     expect(await loadState()).toEqual({
       access: null,
       device: null,
       language: 'fr',
+      theme: 'system',
     })
     secureStore.set('promethee.access', '42')
     expect((await loadState()).access).toBeNull()

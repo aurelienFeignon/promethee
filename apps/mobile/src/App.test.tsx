@@ -110,7 +110,10 @@ it('connects a device from the first launch to the resume card, then signs out',
   ).toBeOnTheScreen()
   expect(calls.at(-1)!.headers.authorization).toBe(`Bearer ${deviceToken}`)
 
-  await fireEvent.press(screen.getByRole('button', { name: 'Se déconnecter' }))
+  await fireEvent.press(screen.getByRole('button', { name: 'Mon compte' }))
+  await fireEvent.press(
+    await screen.findByRole('button', { name: 'Se déconnecter' }),
+  )
   expect(
     await screen.findByRole('header', { name: 'Connecter cet appareil' }),
   ).toBeOnTheScreen()
@@ -184,7 +187,8 @@ it('reopens Access when its token expired or the API asks for it', async () => {
   expect(await screen.findByText('Hello Louve!')).toBeOnTheScreen()
   expect(secureStore.get('promethee.language')).toBe('en')
   // The Access login answers instead of the API: Access opens again.
-  await fireEvent.press(screen.getByRole('button', { name: 'Sign out' }))
+  await fireEvent.press(screen.getByRole('button', { name: 'My account' }))
+  await fireEvent.press(await screen.findByRole('button', { name: 'Sign out' }))
   expect(
     await screen.findByRole('header', { name: 'Access check' }),
   ).toBeOnTheScreen()
@@ -248,12 +252,15 @@ it('keeps the device signed in when the revocation fails', async () => {
   })
   await render(<App server={server} retry={false} />)
   await fireEvent.press(
+    await screen.findByRole('button', { name: 'Mon compte' }),
+  )
+  await fireEvent.press(
     await screen.findByRole('button', { name: 'Se déconnecter' }),
   )
   expect(await screen.findByRole('alert')).toHaveTextContent(
     'La base est indisponible.',
   )
-  expect(screen.getByText('Bonjour Louve !')).toBeOnTheScreen()
+  expect(screen.getByRole('header', { name: 'Mon compte' })).toBeOnTheScreen()
   expect(stored('device')).toMatchObject({ id: device.id })
 })
 

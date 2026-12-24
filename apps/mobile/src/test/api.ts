@@ -30,7 +30,21 @@ function reply({ status = 200, body, html = false }: Reply) {
       if (status === 204 || html) throw new SyntaxError('No JSON')
       return body
     },
+    /** A local file read by the app: the body stands for its content. */
+    blob: async () => body,
   }
+}
+
+/**
+ * Reads that most tests leave aside, empty unless a test gives its own:
+ * the published courses and the last lesson completed of the home, the
+ * photo and the devices of the account.
+ */
+const defaultReads: Record<string, Route> = {
+  'GET /paths': { body: [] },
+  'GET /me/learning-history': { body: { entries: [], hasMore: false } },
+  'GET /me/photo': { body: { image: null } },
+  'GET /auth/devices': { body: [] },
 }
 
 /**
@@ -38,7 +52,8 @@ function reply({ status = 200, body, html = false }: Reply) {
  * route ending in `/:id` answers any identifier the exact routes leave.
  * Unknown requests fail the test with a clear message.
  */
-export function mockApi(routes: Record<string, Route>) {
+export function mockApi(given: Record<string, Route>) {
+  const routes = { ...defaultReads, ...given }
   const calls: Sent[] = []
   globalThis.fetch = jest.fn(async (input: unknown, init?: RequestInit) => {
     const url = String(input)

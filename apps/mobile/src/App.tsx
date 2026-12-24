@@ -21,7 +21,7 @@ import {
   Screen,
 } from './components/ui'
 import { configuredServer } from './config'
-import { initialLocale } from './i18n'
+import { initialLocale, useChangeLanguage } from './i18n'
 import type { MobileClient } from './api'
 import { useAppFocus } from './focus'
 import { useNavigator } from './navigation'
@@ -29,8 +29,9 @@ import { routeEntry } from './routes'
 import { AccessScreen } from './screens/AccessScreen'
 import { SignInScreen } from './screens/SignInScreen'
 import { profileKey, useProfile, useSession } from './session/useSession'
-import { space } from './theme'
-import { loadState, saveLanguage } from './storage'
+import { applyTheme, space, ThemeChoice } from './theme'
+import { loadState, saveTheme } from './storage'
+import type { ThemeMode } from './storage'
 
 type ErrorHandler = { current: (error: unknown) => void }
 
@@ -44,17 +45,9 @@ function Page({
   children: ReactNode
   onRefresh?: () => Promise<unknown>
 }) {
-  const { i18n } = useTranslation()
+  const changeLanguage = useChangeLanguage()
   return (
-    <Screen
-      title={title}
-      onRefresh={onRefresh}
-      onLanguage={(language) => {
-        const locale = resolveLocale(language)
-        void saveLanguage(locale)
-        void i18n.changeLanguage(locale)
-      }}
-    >
+    <Screen title={title} onRefresh={onRefresh} onLanguage={changeLanguage}>
       {children}
     </Screen>
   )
@@ -195,6 +188,7 @@ export function App({
   retry?: number | false
 }) {
   const [i18n, setI18n] = useState<I18n | null>(null)
+  const [theme, setTheme] = useState<ThemeMode>('system')
   const onError = useRef<ErrorHandler['current']>(() => {})
   const [queries] = useState(() => {
     const report = (error: unknown) => onError.current(error)
@@ -211,7 +205,11 @@ export function App({
   })
   useEffect(() => {
     void loadState()
-      .then(({ language }) => createI18n(initialLocale(language)))
+      .then(({ language, theme: stored }) => {
+        setTheme(stored)
+        if (stored !== 'system') applyTheme(stored)
+        return createI18n(initialLocale(language))
+      })
       .then(setI18n)
   }, [])
   useEffect(() => () => queries.clear(), [queries])
@@ -220,13 +218,24 @@ export function App({
   return (
     <SafeAreaProvider>
       <I18nextProvider i18n={i18n}>
-        <QueryClientProvider client={queries}>
-          {server ? (
-            <Workshop server={server} queries={queries} onError={onError} />
-          ) : (
-            <MissingServer />
-          )}
-        </QueryClientProvider>
+        <ThemeChoice.Provider
+          value={{
+            mode: theme,
+            choose: (mode) => {
+              setTheme(mode)
+              applyTheme(mode)
+              void saveTheme(mode)
+            },
+          }}
+        >
+          <QueryClientProvider client={queries}>
+            {server ? (
+              <Workshop server={server} queries={queries} onError={onError} />
+            ) : (
+              <MissingServer />
+            )}
+          </QueryClientProvider>
+        </ThemeChoice.Provider>
       </I18nextProvider>
     </SafeAreaProvider>
   )

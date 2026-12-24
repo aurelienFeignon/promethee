@@ -6,14 +6,17 @@
   "accessFailed": "Access could not be checked. Try again.",
   "accessRetry": "Start again",
   "signInTitle": "Connect this device",
-  "signInHelp": "Use your workshop account. The device receives a key that you can revoke in the website settings.",
+  "signInHelp": "Use your workshop account. The device receives a key that you can revoke in “My account”, in the app or on the website.",
   "deviceName": "Name of this device",
   "defaultDeviceName": "Android phone",
   "connectedTo": "Connected to {server}",
   "signOutHelp": "Signing out revokes the key of this device.",
   "serverMissing": "This build of the app does not know the workshop address. It must be built with a valid address in EXPO_PUBLIC_API_URL.",
   "back": "Back",
-  "realizationOnSite": "Files are uploaded in the library of the website.",
   "openItem": "View item",
-  "moreChoices": "{count, plural, one {# more item matches: refine the search.} other {# more items match: refine the search.}}"
+  "moreChoices": "{count, plural, one {# more item matches: refine the search.} other {# more items match: refine the search.}}",
+  "libraryOnSite": "Files are previewed in 3D and downloaded on the website.",
+  "uploaded": "{name} is now in the library.",
+  "photoOnSite": "The profile photo is changed on the website.",
+  "currentDeviceHelp": "To revoke this device, sign it out: its key is revoked and forgotten."
 }

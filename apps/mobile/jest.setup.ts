@@ -1,7 +1,7 @@
 import { configure } from '@testing-library/react-native'
 
 // Native modules replaced for the tests: an in-memory secure store, a
-// French device and a WebView stand-in that the tests drive.
+// French device, a file picker and a WebView stand-in that the tests drive.
 jest.mock('expo-secure-store', () => {
   const store = new Map<string, string>()
   return {
@@ -29,6 +29,11 @@ jest.mock('react-native-webview', () => {
       createElement(View, { ...props, testID: props.testID }),
   }
 })
+
+// The system file picker, cancelled unless a test picks a file.
+jest.mock('expo-document-picker', () => ({
+  getDocumentAsync: jest.fn(async () => ({ canceled: true, assets: null })),
+}))
 
 // Without native insets the provider renders nothing: use its mock.
 jest.mock(

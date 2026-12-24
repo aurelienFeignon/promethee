@@ -3,12 +3,15 @@ import { useTranslation } from 'react-i18next'
 import { QueryState } from './components/ui'
 import type { Learner } from './learning/queries'
 import type { Navigate, Route } from './navigation'
+import { AccountScreen } from './screens/AccountScreen'
 import { CatalogScreen } from './screens/CatalogScreen'
 import { CourseScreen } from './screens/CourseScreen'
 import { HomeScreen } from './screens/HomeScreen'
 import { InventoryItemScreen } from './screens/InventoryItemScreen'
 import { InventoryScreen } from './screens/InventoryScreen'
 import { LessonScreen } from './screens/LessonScreen'
+import { LibraryScreen } from './screens/LibraryScreen'
+import { ProgressScreen } from './screens/ProgressScreen'
 import { ProjectScreen } from './screens/ProjectScreen'
 import { ProjectsScreen } from './screens/ProjectsScreen'
 import type { useProfile } from './session/useSession'
@@ -61,13 +64,12 @@ export const routes: RouteTable = {
   home: {
     title: 'common:workshop',
     key: () => 'home',
-    render: (_route, { server, navigate, onSignOut, profile, learner }) => (
+    render: (_route, { server, navigate, profile, learner }) => (
       <HomeScreen
         server={server}
         profile={profile}
         learner={learner}
         navigate={navigate}
-        onSignOut={onSignOut}
       />
     ),
   },
@@ -134,6 +136,36 @@ export const routes: RouteTable = {
         learner={learner}
         itemId={itemId}
         navigate={navigate}
+      />
+    )),
+  },
+  progress: {
+    title: 'navigation:progress',
+    key: ({ view }) => `progress/${view}`,
+    render: withLearner(({ view }, { learner, profile, navigate }) => (
+      <ProgressScreen
+        learner={learner}
+        view={view}
+        canReview={profile.data?.role === 'ADMIN'}
+        navigate={navigate}
+      />
+    )),
+  },
+  library: {
+    title: 'library:title',
+    key: () => 'library',
+    render: withLearner((_route, { learner }) => (
+      <LibraryScreen learner={learner} />
+    )),
+  },
+  account: {
+    title: 'navigation:account',
+    key: () => 'account',
+    render: withLearner((_route, { learner, profile, onSignOut }) => (
+      <AccountScreen
+        learner={learner}
+        profile={profile.data!}
+        onSignOut={onSignOut}
       />
     )),
   },

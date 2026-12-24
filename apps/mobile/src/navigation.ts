@@ -9,6 +9,9 @@ export interface LessonSlugs {
   lessonSlug: string
 }
 
+/** Tabs of « Progrès », each with its own route as on the site. */
+export type ProgressView = 'skills' | 'history'
+
 /**
  * Screens of the signed-in app. The site's routes become a stack of these
  * states: no router, the history is the stack itself.
@@ -22,6 +25,9 @@ export type Route =
   | { name: 'project'; projectId: string }
   | { name: 'inventory' }
   | { name: 'inventoryItem'; itemId: string }
+  | { name: 'progress'; view: ProgressView }
+  | { name: 'library' }
+  | { name: 'account' }
 
 export type Navigate = (route: Route) => void
 

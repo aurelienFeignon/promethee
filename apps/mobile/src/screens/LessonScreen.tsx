@@ -131,11 +131,12 @@ export function LessonScreen({
             />
           )}
           <LessonExercise lesson={lessonRef} />
-          <LessonRealization lesson={lessonRef} />
+          <LessonRealization lesson={lessonRef} navigate={navigate} />
           <LessonCompletion
             lesson={lessonRef}
             status={status}
             complete={complete}
+            navigate={navigate}
           />
           {place && (place.previous || place.next) && (
             <LessonNeighbours place={place} navigate={navigate} />
