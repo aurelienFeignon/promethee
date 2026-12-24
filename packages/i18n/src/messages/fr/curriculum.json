@@ -88,5 +88,11 @@
   "playerEndSummary": "Tu as parcouru {count, plural, one {la seule étape} other {les # étapes}} de « {lesson} ».",
   "playerNextLesson": "Continuer vers la leçon suivante",
   "playerSaveFailed": "Ta position n’a pas pu être enregistrée.",
-  "catalogEyebrow": "Feuille de route"
+  "catalogEyebrow": "Feuille de route",
+  "progressStatus": "{status, select, NOT_STARTED {Pas encore commencé} IN_PROGRESS {En cours} other {Terminé}}",
+  "lessonsProgress": "{completed, number}/{total, plural, one {# leçon} other {# leçons}}",
+  "lessonsProgressLabel": "{completed, plural, =0 {Aucune leçon terminée} one {# leçon terminée} other {# leçons terminées}} sur {total, number}",
+  "learningPath": "Chemin pédagogique",
+  "moduleNumber": "Module {position, number}",
+  "moduleStatus": "Module {position, number} · {status, select, NOT_STARTED {À découvrir} IN_PROGRESS {En cours} other {Terminé}}"
 }

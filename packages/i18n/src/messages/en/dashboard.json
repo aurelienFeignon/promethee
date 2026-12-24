@@ -8,5 +8,12 @@
   "metric": "{count, number}",
   "metricMore": "{count, number}+",
   "published": "Published paths",
-  "completed": "Completed lessons"
+  "completed": "Completed lessons",
+  "resumeTitle": "Pick up where you left off",
+  "resumeLoading": "Finding your next lesson…",
+  "resumeNext": "Next lesson",
+  "resumeAction": "Resume the lesson",
+  "resumeStart": "Start the lesson",
+  "resumeEmpty": "Nothing to resume for now. Pick a path you like: your first lesson is waiting.",
+  "resumeChoose": "Choose a path"
 }

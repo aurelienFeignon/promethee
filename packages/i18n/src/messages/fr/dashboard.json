@@ -8,5 +8,12 @@
   "metric": "{count, number}",
   "metricMore": "{count, number}+",
   "published": "Parcours publiés",
-  "completed": "Leçons terminées"
+  "completed": "Leçons terminées",
+  "resumeTitle": "Reprendre mon apprentissage",
+  "resumeLoading": "Recherche de ta prochaine leçon…",
+  "resumeNext": "Prochaine leçon",
+  "resumeAction": "Reprendre la leçon",
+  "resumeStart": "Commencer la leçon",
+  "resumeEmpty": "Rien à reprendre pour l’instant. Choisis un parcours qui te plaît : ta première leçon t’attend.",
+  "resumeChoose": "Choisir un parcours"
 }

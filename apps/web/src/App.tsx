@@ -12,6 +12,7 @@ import { QueryState } from './components/QueryState'
 import { EmptyState } from './components/EmptyState'
 import { SectionTitle } from './components/SectionTitle'
 import { CourseCard } from './features/curriculum/CourseCard'
+import { ResumeCard } from './features/curriculum/ResumeCard'
 import { featuredCourse } from './features/curriculum/coursePresentation'
 import { lessonPath } from './features/curriculum/lessonPath'
 import { raisedSx } from './theme'
@@ -136,6 +137,7 @@ export default function App({ profile }: { profile?: Profile }) {
           )}
         </Box>
       </Paper>
+      {profile && <ResumeCard userId={profile.id} />}
       {profile && (
         <Box
           sx={{

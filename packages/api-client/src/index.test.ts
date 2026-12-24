@@ -379,6 +379,52 @@ const operations: {
     response: { lessons: 0, points: 0, badges: [] },
   },
   {
+    name: 'getLearningProgress',
+    call: (api, signal) => api.getLearningProgress(signal),
+    method: 'GET',
+    url: '/me/progress',
+    response: {
+      courses: [
+        {
+          slug: 'freecad',
+          completedLessons: 1,
+          totalLessons: 2,
+          status: 'IN_PROGRESS',
+          lastActivityAt: '2026-12-23T10:00:00.000Z',
+          modules: [
+            {
+              slug: 'discovery',
+              completedLessons: 1,
+              totalLessons: 2,
+              status: 'IN_PROGRESS',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    name: 'getLearningResume',
+    call: (api, signal) => api.getLearningResume(signal),
+    method: 'GET',
+    url: '/me/resume',
+    response: {
+      resume: {
+        reason: 'BOOKMARK',
+        step: 2,
+        course: { slug: 'freecad', title: 'FreeCAD', locale: 'fr' },
+        module: { slug: 'discovery', title: 'Découverte', locale: 'fr' },
+        lesson: {
+          slug: 'first-sketch',
+          title: 'Esquisse',
+          locale: 'en',
+          minutes: 20,
+          stepCount: 4,
+        },
+      },
+    },
+  },
+  {
     name: 'getSkills',
     call: (api, signal) => api.getSkills(signal),
     method: 'GET',

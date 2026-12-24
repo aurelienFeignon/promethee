@@ -88,5 +88,11 @@
   "playerEndSummary": "You went through {count, plural, one {the only step} other {all # steps}} of “{lesson}”.",
   "playerNextLesson": "Go on to the next lesson",
   "playerSaveFailed": "Your place could not be saved.",
-  "catalogEyebrow": "Learning roadmap"
+  "catalogEyebrow": "Learning roadmap",
+  "progressStatus": "{status, select, NOT_STARTED {Not started yet} IN_PROGRESS {In progress} other {Completed}}",
+  "lessonsProgress": "{completed, number}/{total, plural, one {# lesson} other {# lessons}}",
+  "lessonsProgressLabel": "{completed, plural, =0 {No lesson completed} one {# lesson completed} other {# lessons completed}} out of {total, number}",
+  "learningPath": "Learning path",
+  "moduleNumber": "Module {position, number}",
+  "moduleStatus": "Module {position, number} · {status, select, NOT_STARTED {To discover} IN_PROGRESS {In progress} other {Completed}}"
 }

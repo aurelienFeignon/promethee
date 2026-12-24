@@ -9,10 +9,11 @@ import {
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { WorkshopIcon } from '../../components/WorkshopIcon'
-import type { CourseSummary } from '@promethee/api-client'
+import type { CourseProgress, CourseSummary } from '@promethee/api-client'
 import { courseArt } from './coursePresentation'
 import { CourseAudience } from './CourseAudience'
 import { FallbackNotice } from './FallbackNotice'
+import { LessonProgress } from './CourseProgress'
 
 export function CourseCard({
   course,
@@ -20,6 +21,7 @@ export function CourseCard({
   featured = false,
   headingLevel = 'h2',
   learnerAge = null,
+  progress,
 }: {
   course: CourseSummary
   language: string
@@ -27,6 +29,8 @@ export function CourseCard({
   headingLevel?: 'h2' | 'h3'
   /** Age of the signed-in learner, to mark the courses suited to it. */
   learnerAge?: number | null
+  /** Progress of the signed-in learner, once loaded. */
+  progress?: CourseProgress
 }) {
   const { t } = useTranslation('curriculum')
   const art = courseArt.get(course.slug)
@@ -73,6 +77,7 @@ export function CourseCard({
           </Stack>
           <CourseAudience audience={course.audience} learnerAge={learnerAge} />
           <FallbackNotice visible={course.locale !== language} />
+          {progress && <LessonProgress progress={progress} />}
           <Button
             component={Link}
             to={`/paths/${course.slug}`}

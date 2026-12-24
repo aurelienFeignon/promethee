@@ -19,6 +19,8 @@ import {
   historySchema,
   completionSchema,
   rewardsSchema,
+  learningProgressSchema,
+  learningResumeSchema,
   bookmarkSchema,
   courseSchema,
   lessonSchema,
@@ -46,6 +48,9 @@ export type {
   Profile,
   RealtimeEvent,
   CourseSummary,
+  CourseProgress,
+  LearningResume,
+  ProgressStatus,
   ExerciseChoice,
   ProjectTask,
   ProjectArtifact,
@@ -255,6 +260,10 @@ export function createApiClient(options: ClientOptions) {
     eventsUrl: () => `${prefix}/events`,
     getRewards: (signal?: AbortSignal) =>
       parse(request('/me/rewards', { signal }), rewardsSchema),
+    getLearningProgress: (signal?: AbortSignal) =>
+      parse(request('/me/progress', { signal }), learningProgressSchema),
+    getLearningResume: (signal?: AbortSignal) =>
+      parse(request('/me/resume', { signal }), learningResumeSchema),
     getSkills: (signal?: AbortSignal) =>
       parse(request('/me/skills', { signal }), skillsSchema),
     getLearningHistory: (page: number, signal?: AbortSignal) =>

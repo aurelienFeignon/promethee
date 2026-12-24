@@ -103,6 +103,69 @@ export function createCurriculumRepository(client: PrismaClient) {
           },
         },
       }),
+    /**
+     * Published courses in order with, for each lesson, only the given
+     * learner's completion, bookmark and exercise answer.
+     */
+    listProgress: (userId: string, now: Date) =>
+      client.course.findMany({
+        where: { publishedAt: { lte: now } },
+        orderBy: { slug: 'asc' },
+        select: {
+          slug: true,
+          modules: {
+            orderBy: { position: 'asc' },
+            select: {
+              slug: true,
+              lessons: {
+                orderBy: { position: 'asc' },
+                select: {
+                  id: true,
+                  slug: true,
+                  completions: {
+                    where: { userId },
+                    select: { completedAt: true },
+                  },
+                  bookmarks: {
+                    where: { userId },
+                    select: { step: true, updatedAt: true },
+                  },
+                  exercise: {
+                    select: {
+                      results: {
+                        where: { userId },
+                        select: { answeredAt: true },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      }),
+    /** Texts of a lesson and of its module and course, to resume it. */
+    getResumeLesson: (lessonId: string) =>
+      client.lesson.findUnique({
+        where: { id: lessonId },
+        select: {
+          slug: true,
+          minutes: true,
+          translations: { select: { locale: true, title: true, steps: true } },
+          module: {
+            select: {
+              slug: true,
+              translations: { select: { locale: true, title: true } },
+              course: {
+                select: {
+                  slug: true,
+                  translations: { select: { locale: true, title: true } },
+                },
+              },
+            },
+          },
+        },
+      }),
     getPublishedLesson: (
       courseSlug: string,
       moduleSlug: string,
@@ -291,8 +354,14 @@ export function createCurriculumRepository(client: PrismaClient) {
       const [, , bookmark] = await client.$transaction([
         client.lessonBookmark.upsert({
           where,
-          create: { userId, lessonId, step, furthestStep: step },
-          update: { step },
+          create: {
+            userId,
+            lessonId,
+            step,
+            furthestStep: step,
+            updatedAt: new Date(),
+          },
+          update: { step, updatedAt: new Date() },
         }),
         client.lessonBookmark.updateMany({
           where: { userId, lessonId, furthestStep: { lt: step } },

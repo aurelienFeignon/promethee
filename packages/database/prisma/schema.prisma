@@ -147,9 +147,12 @@ model LessonBookmark {
   lessonId     String
   step         Int
   /// Highest step ever saved; never decreases when the learner goes back.
-  furthestStep Int    @default(0)
-  user         User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-  lesson       Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  furthestStep Int       @default(0)
+  /// Last time the learner moved the bookmark; null for bookmarks saved
+  /// before this column existed.
+  updatedAt    DateTime?
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson       Lesson    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
 
   @@id([userId, lessonId])
   @@index([lessonId])

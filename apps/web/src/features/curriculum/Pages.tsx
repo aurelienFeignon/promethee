@@ -1,29 +1,18 @@
-import {
-  Box,
-  Button,
-  List,
-  ListItem,
-  Paper,
-  ListItemButton,
-  ListItemText,
-  Stack,
-  Typography,
-} from '@mui/material'
+import { Box, Button, Paper, Stack, Typography } from '@mui/material'
 import { useQuery } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
-import { designTokens } from '@promethee/design-tokens'
 import { courseArt, featuredCourse } from './coursePresentation'
-import { useCourseQuery } from './curriculumQueries'
+import { useCourseQuery, useLearningProgress } from './curriculumQueries'
 import { FallbackNotice } from './FallbackNotice'
-import { lessonPath } from './lessonPath'
 import { CourseCard } from './CourseCard'
 import { CourseAudience } from './CourseAudience'
+import { LessonProgress } from './CourseProgress'
+import { ModulePath } from './ModulePath'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
-import { SurfacePanel } from '../../components/SurfacePanel'
 import { EmptyState } from '../../components/EmptyState'
 import { WorkshopIcon } from '../../components/WorkshopIcon'
 
@@ -37,11 +26,33 @@ function useCurriculum() {
   }
 }
 
+/** Progress query of the signed-in learner and its error state. */
+function useProgressOf(userId: string | undefined) {
+  const { t } = useTranslation('curriculum')
+  const progress = useLearningProgress(userId)
+  const courses = new Map(
+    progress.data?.courses.map((course) => [course.slug, course]),
+  )
+  const state = (
+    <QueryState
+      loading={false}
+      loadingText={t('loadingCompletion')}
+      error={progress.error}
+      fetching={progress.isFetching}
+      retry={() => void progress.refetch()}
+    />
+  )
+  return { courses, state }
+}
+
 export function CatalogPage({
   learnerAge = null,
+  userId,
 }: {
   /** Age of the signed-in learner, to mark the courses suited to it. */
   learnerAge?: number | null
+  /** Signed-in learner whose progress is shown on each course. */
+  userId?: string
 }) {
   const { t, language, client } = useCurriculum()
   const query = useQuery({
@@ -49,6 +60,7 @@ export function CatalogPage({
     queryFn: ({ signal }) => client.getCatalog(signal),
     retry: false,
   })
+  const progress = useProgressOf(userId)
   const featured = featuredCourse(query.data)
   return (
     <Stack component="main" spacing={5} sx={{ py: 2 }}>
@@ -60,6 +72,7 @@ export function CatalogPage({
         fetching={query.isFetching}
         retry={() => void query.refetch()}
       />
+      {progress.state}
       {query.data?.length === 0 && (
         <EmptyState icon="paths" title={t('empty')} />
       )}
@@ -68,6 +81,7 @@ export function CatalogPage({
           course={featured}
           language={language}
           learnerAge={learnerAge}
+          progress={progress.courses.get(featured.slug)}
           featured
         />
       )}
@@ -88,6 +102,7 @@ export function CatalogPage({
               course={course}
               language={language}
               learnerAge={learnerAge}
+              progress={progress.courses.get(course.slug)}
             />
           ))}
       </Box>
@@ -95,11 +110,13 @@ export function CatalogPage({
   )
 }
 
-export function CoursePage() {
+export function CoursePage({ userId }: { userId?: string }) {
   const { courseSlug = '' } = useParams()
   const { t, language } = useCurriculum()
   const query = useCourseQuery(courseSlug)
+  const progress = useProgressOf(userId)
   const course = query.data
+  const courseProgress = progress.courses.get(courseSlug)
   const art = courseArt.get(courseSlug)
   return (
     <Stack component="main" spacing={4} sx={{ py: 2 }}>
@@ -143,6 +160,7 @@ export function CoursePage() {
                 language={course.locale}
               />
               <CourseAudience audience={course.audience} />
+              {courseProgress && <LessonProgress progress={courseProgress} />}
             </Stack>
             {art && (
               <Box
@@ -171,40 +189,8 @@ export function CoursePage() {
               )
             }
           />
-          {course.modules.map((module) => (
-            <SurfacePanel key={module.slug} labelId={`module-${module.slug}`}>
-              <Typography
-                id={`module-${module.slug}`}
-                component="h2"
-                variant="h5"
-                lang={module.locale}
-              >
-                {module.title}
-              </Typography>
-              <List disablePadding sx={{ mt: 2 }}>
-                {module.lessons.map((lesson) => (
-                  <ListItem key={lesson.slug} disablePadding>
-                    <ListItemButton
-                      component={Link}
-                      to={lessonPath(course.slug, module.slug, lesson.slug)}
-                      divider
-                      sx={{
-                        borderRadius: 1,
-                        minHeight: designTokens.touchSize,
-                      }}
-                    >
-                      <ListItemText
-                        primary={
-                          <span lang={lesson.locale}>{lesson.title}</span>
-                        }
-                        secondary={t('duration', { minutes: lesson.minutes })}
-                      />
-                    </ListItemButton>
-                  </ListItem>
-                ))}
-              </List>
-            </SurfacePanel>
-          ))}
+          {progress.state}
+          <ModulePath course={course} progress={courseProgress} />
         </>
       )}
     </Stack>

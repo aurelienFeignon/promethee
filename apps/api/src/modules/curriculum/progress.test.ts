@@ -1,0 +1,395 @@
+import { setTimeout as sleep } from 'node:timers/promises'
+import { describe, expect, it } from 'vitest'
+import type { CourseSource } from '@promethee/contracts'
+import { courseDigest } from '@promethee/database'
+import { createHarness, origin } from '../../test/harness'
+import { findResume, summarizeProgress } from './progress'
+
+function lessonSource(slug: string, steps: number, english = true) {
+  const text = (language: string) => ({
+    title: `${language} ${slug}`,
+    summary: `${language} summary of ${slug}`,
+    steps: Array.from({ length: steps }, (_, index) => ({
+      title: `${language} step ${index + 1}`,
+      instruction: `${language} instruction ${index + 1}`,
+    })),
+  })
+  return {
+    slug,
+    minutes: 15,
+    translations: english
+      ? { fr: text('FR'), en: text('EN') }
+      : { fr: text('FR') },
+  }
+}
+
+const alpha: CourseSource = {
+  slug: 'alpha',
+  translations: {
+    fr: { title: 'Parcours alpha', summary: 'Résumé alpha' },
+    en: { title: 'Alpha path', summary: 'Alpha summary' },
+  },
+  modules: [
+    {
+      slug: 'first',
+      translations: { fr: { title: 'Premier' }, en: { title: 'First' } },
+      lessons: [lessonSource('one', 2), lessonSource('two', 3)],
+    },
+    {
+      slug: 'second',
+      translations: { fr: { title: 'Second' }, en: { title: 'Second EN' } },
+      lessons: [lessonSource('three', 4)],
+    },
+  ],
+}
+
+const beta: CourseSource = {
+  slug: 'beta',
+  translations: { fr: { title: 'Parcours bêta', summary: 'Résumé bêta' } },
+  modules: [
+    {
+      slug: 'only',
+      translations: { fr: { title: 'Unique' } },
+      lessons: [lessonSource('solo', 2, false)],
+    },
+  ],
+}
+
+function notStarted(slug: string, totalLessons: number) {
+  return { slug, completedLessons: 0, totalLessons, status: 'NOT_STARTED' }
+}
+
+it('reports the progress and the lesson to resume of the signed-in learner only', async () => {
+  const harness = await createHarness((database) => ({
+    curriculum: database.curriculum,
+  }))
+  const { app, database } = harness
+  try {
+    for (const source of [alpha, beta])
+      await database.curriculum.publish(source, courseDigest(source))
+    const learner = (await harness.signIn('LEARNER')).cookie
+    const admin = (await harness.signIn('ADMIN')).cookie
+    const get = (url: string, cookie?: string) =>
+      app.inject({
+        url: '/api/v1/me/' + url,
+        headers: { 'accept-language': 'en', ...(cookie && { cookie }) },
+      })
+    const progress = async (cookie = learner) =>
+      (await get('progress', cookie)).json<{
+        courses: { slug: string; lastActivityAt: string | null }[]
+      }>()
+    const resume = async (cookie = learner) =>
+      (await get('resume', cookie)).json<{ resume: unknown }>().resume
+    const lesson = (course: string, module: string, slug: string) =>
+      `/api/v1/paths/${course}/modules/${module}/lessons/${slug}`
+    const complete = (path: string, cookie = learner) =>
+      app.inject({
+        method: 'POST',
+        url: path + '/completion',
+        headers: { cookie, origin },
+      })
+    const bookmark = (path: string, step: number, cookie = learner) =>
+      app.inject({
+        method: 'POST',
+        url: path + '/bookmark',
+        headers: { cookie, origin },
+        payload: { step },
+      })
+    const one = lesson('alpha', 'first', 'one')
+    const two = lesson('alpha', 'first', 'two')
+    const three = lesson('alpha', 'second', 'three')
+    const solo = lesson('beta', 'only', 'solo')
+
+    expect((await get('progress')).statusCode).toBe(401)
+    expect((await get('resume')).statusCode).toBe(401)
+    const empty = {
+      courses: [
+        {
+          ...notStarted('alpha', 3),
+          lastActivityAt: null,
+          modules: [notStarted('first', 2), notStarted('second', 1)],
+        },
+        {
+          ...notStarted('beta', 1),
+          lastActivityAt: null,
+          modules: [notStarted('only', 1)],
+        },
+      ],
+    }
+    expect(await progress()).toEqual(empty)
+    expect(await resume()).toBeNull()
+
+    expect((await complete(one)).statusCode).toBe(200)
+    const started = await progress()
+    expect(started.courses[0]).toMatchObject({
+      completedLessons: 1,
+      totalLessons: 3,
+      status: 'IN_PROGRESS',
+      modules: [
+        { slug: 'first', completedLessons: 1, status: 'IN_PROGRESS' },
+        notStarted('second', 1),
+      ],
+    })
+    expect(Date.parse(started.courses[0]!.lastActivityAt!)).not.toBeNaN()
+    const next = await get('resume', learner)
+    expect(next.headers['content-language']).toBe('en')
+    expect(next.json()).toEqual({
+      resume: {
+        reason: 'NEXT_LESSON',
+        step: null,
+        course: { slug: 'alpha', title: 'Alpha path', locale: 'en' },
+        module: { slug: 'first', title: 'First', locale: 'en' },
+        lesson: {
+          slug: 'two',
+          title: 'EN two',
+          locale: 'en',
+          minutes: 15,
+          stepCount: 3,
+        },
+      },
+    })
+
+    // A bookmark makes the course started and wins over the next lesson.
+    expect((await bookmark(solo, 1)).statusCode).toBe(200)
+    expect((await progress()).courses[1]).toMatchObject({
+      completedLessons: 0,
+      status: 'IN_PROGRESS',
+      modules: [{ slug: 'only', status: 'IN_PROGRESS' }],
+    })
+    const fallback = await get('resume', learner)
+    expect(fallback.headers['content-language']).toBe('fr')
+    expect(fallback.json()).toMatchObject({
+      resume: {
+        reason: 'BOOKMARK',
+        step: 1,
+        course: { slug: 'beta', title: 'Parcours bêta', locale: 'fr' },
+        lesson: { slug: 'solo', title: 'FR solo', stepCount: 2 },
+      },
+    })
+
+    await sleep(5)
+    await bookmark(three, 2)
+    expect(await resume()).toMatchObject({
+      reason: 'BOOKMARK',
+      step: 2,
+      lesson: { slug: 'three' },
+    })
+    // A completed lesson is no longer resumed. The older bookmark of beta
+    // gives way to alpha, where the latest activity happened.
+    await sleep(5)
+    await complete(three)
+    expect(await resume()).toMatchObject({
+      reason: 'NEXT_LESSON',
+      step: null,
+      lesson: { slug: 'two' },
+    })
+    await sleep(5)
+    await complete(solo)
+    const done = await progress()
+    expect(done.courses[1]).toMatchObject({
+      completedLessons: 1,
+      totalLessons: 1,
+      status: 'COMPLETED',
+      modules: [{ slug: 'only', status: 'COMPLETED' }],
+    })
+    expect(
+      done.courses[1]!.lastActivityAt! >= done.courses[0]!.lastActivityAt!,
+    ).toBe(true)
+    // Beta is the latest active course but has nothing left: alpha follows.
+    expect(await resume()).toMatchObject({
+      reason: 'NEXT_LESSON',
+      lesson: { slug: 'two' },
+    })
+
+    // Another account sees none of it and does not change it.
+    expect(await progress(admin)).toEqual(empty)
+    expect(await resume(admin)).toBeNull()
+    await bookmark(two, 3, admin)
+    expect(await resume(admin)).toMatchObject({
+      reason: 'BOOKMARK',
+      step: 3,
+      lesson: { slug: 'two' },
+    })
+    expect(await resume()).toMatchObject({ reason: 'NEXT_LESSON', step: null })
+
+    // A revision keeps the lessons; an extension adds to the totals.
+    const revised = structuredClone(alpha)
+    revised.modules[0]!.lessons[0]!.translations.fr.summary = 'Résumé révisé'
+    expect(await database.curriculum.reviseLessons(revised, alpha)).toBe(
+      'revised',
+    )
+    expect((await progress()).courses[0]).toMatchObject({
+      completedLessons: 2,
+      totalLessons: 3,
+    })
+    const extended = structuredClone(revised)
+    extended.modules[1]!.lessons.push(lessonSource('four', 1))
+    expect(await database.curriculum.extend(extended)).toBe('extended')
+    expect((await progress()).courses[0]).toMatchObject({
+      completedLessons: 2,
+      totalLessons: 4,
+      status: 'IN_PROGRESS',
+      modules: [
+        { slug: 'first', completedLessons: 1, totalLessons: 2 },
+        {
+          slug: 'second',
+          completedLessons: 1,
+          totalLessons: 2,
+          status: 'IN_PROGRESS',
+        },
+      ],
+    })
+    await complete(two)
+    await complete(lesson('alpha', 'second', 'four'))
+    expect((await progress()).courses[0]).toMatchObject({
+      completedLessons: 4,
+      status: 'COMPLETED',
+    })
+    expect(await resume()).toBeNull()
+  } finally {
+    await harness.close()
+  }
+})
+
+it('counts the French steps of the resumed lesson and stays within them', async () => {
+  const harness = await createHarness((database) => ({
+    curriculum: database.curriculum,
+  }))
+  const { app, database } = harness
+  try {
+    // Stored data that the source contract would refuse: the English text
+    // has fewer steps than the French one the bookmark is checked against.
+    const uneven = structuredClone(beta)
+    const solo = uneven.modules[0]!.lessons[0]!
+    solo.translations.fr.steps = lessonSource('solo', 4).translations.fr.steps
+    solo.translations.en = lessonSource('solo', 2).translations.en
+    await database.curriculum.publish(uneven, courseDigest(uneven))
+    const learner = await harness.signIn('LEARNER')
+    const lesson = await database.curriculum.findPublishedLessonId(
+      'beta',
+      'only',
+      'solo',
+      new Date(),
+    )
+    const resume = async () =>
+      (
+        await app.inject({
+          url: '/api/v1/me/resume',
+          headers: { cookie: learner.cookie, 'accept-language': 'en' },
+        })
+      ).json<{ resume: { step: number; lesson: { stepCount: number } } }>()
+        .resume
+
+    await database.curriculum.saveBookmark(learner.id, lesson!.id, 3)
+    expect(await resume()).toMatchObject({
+      step: 3,
+      lesson: { locale: 'en', stepCount: 4 },
+    })
+    // A bookmark beyond the last step points to the last one.
+    await database.curriculum.saveBookmark(learner.id, lesson!.id, 9)
+    expect(await resume()).toMatchObject({
+      step: 4,
+      lesson: { stepCount: 4 },
+    })
+  } finally {
+    await harness.close()
+  }
+})
+
+describe('progress rules', () => {
+  type Lesson = Parameters<
+    typeof summarizeProgress
+  >[0][number]['modules'][number]['lessons'][number]
+  const at = (minute: number) => new Date(Date.UTC(2026, 0, 1, 0, minute))
+  function lesson(id: string, activity: Partial<Lesson> = {}): Lesson {
+    return {
+      id,
+      slug: id,
+      completions: [],
+      bookmarks: [],
+      exercise: null,
+      ...activity,
+    }
+  }
+  const course = (slug: string, lessons: Lesson[]) => ({
+    slug,
+    modules: [{ slug: 'module', lessons }],
+  })
+
+  it('counts an exercise answer as the latest activity of a started lesson', () => {
+    const answered = lesson('quiz', {
+      completions: [{ completedAt: at(1) }],
+      exercise: { results: [{ answeredAt: at(9) }] },
+    })
+    const untouched = lesson('later', { exercise: { results: [] } })
+    expect(
+      summarizeProgress([
+        course('quiz', [
+          lesson('first', { exercise: { results: [{ answeredAt: at(3) }] } }),
+          untouched,
+        ]),
+        course('done', [answered]),
+      ]).courses.map(({ status, lastActivityAt }) => ({
+        status,
+        lastActivityAt,
+      })),
+    ).toEqual([
+      { status: 'IN_PROGRESS', lastActivityAt: at(3).toISOString() },
+      { status: 'COMPLETED', lastActivityAt: at(9).toISOString() },
+    ])
+    expect(
+      findResume([
+        course('quiz', [
+          lesson('first', { exercise: { results: [{ answeredAt: at(3) }] } }),
+          untouched,
+        ]),
+        course('done', [answered]),
+      ]),
+    ).toEqual({ reason: 'NEXT_LESSON', lessonId: 'first', step: null })
+  })
+
+  it('prefers the course active since an older bookmark', () => {
+    const done = lesson('done', { completions: [{ completedAt: at(5) }] })
+    const next = lesson('next')
+    const old = lesson('old', { bookmarks: [{ step: 2, updatedAt: at(1) }] })
+    const legacy = lesson('legacy', {
+      bookmarks: [{ step: 3, updatedAt: null }],
+    })
+    expect(findResume([course('a', [old]), course('b', [done, next])])).toEqual(
+      { reason: 'NEXT_LESSON', lessonId: 'next', step: null },
+    )
+    expect(
+      findResume([course('a', [legacy]), course('b', [done, next])]),
+    ).toEqual({ reason: 'NEXT_LESSON', lessonId: 'next', step: null })
+    // Nothing else is left: the undated bookmark is still offered.
+    expect(findResume([course('a', [legacy]), course('b', [done])])).toEqual({
+      reason: 'BOOKMARK',
+      lessonId: 'legacy',
+      step: 3,
+    })
+    // The next lesson of the active course keeps its own bookmark.
+    expect(findResume([course('b', [done, old])])).toEqual({
+      reason: 'BOOKMARK',
+      lessonId: 'old',
+      step: 2,
+    })
+  })
+
+  it('places bookmarks saved before their date was recorded after dated ones', () => {
+    const legacy = (id: string, step: number) =>
+      lesson(id, { bookmarks: [{ step, updatedAt: null }] })
+    expect(
+      findResume([course('old', [legacy('a', 1), legacy('b', 2)])]),
+    ).toEqual({ reason: 'BOOKMARK', lessonId: 'a', step: 1 })
+    expect(
+      findResume([
+        course('mixed', [
+          legacy('a', 1),
+          lesson('b', { bookmarks: [{ step: 2, updatedAt: at(2) }] }),
+          lesson('c', { bookmarks: [{ step: 3, updatedAt: at(1) }] }),
+          legacy('d', 4),
+        ]),
+      ]),
+    ).toEqual({ reason: 'BOOKMARK', lessonId: 'b', step: 2 })
+  })
+})

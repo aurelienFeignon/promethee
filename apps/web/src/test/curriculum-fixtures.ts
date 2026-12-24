@@ -130,3 +130,51 @@ export function savedBookmark(body: unknown, furthest = 0) {
   const { step } = body as { step: number }
   return { body: { step, furthestStep: Math.max(step, furthest) } }
 }
+
+type Status = 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED'
+
+/** Progress of one course in the shape of `GET /me/progress`. */
+export function courseProgress(
+  slug: string,
+  completedLessons: number,
+  totalLessons: number,
+  status: Status,
+  modules: {
+    slug: string
+    completedLessons: number
+    totalLessons: number
+    status: Status
+  }[] = [],
+) {
+  return {
+    slug,
+    completedLessons,
+    totalLessons,
+    status,
+    lastActivityAt: status === 'NOT_STARTED' ? null : completedAt,
+    modules,
+  }
+}
+
+/** Resume answer of `GET /me/resume` for the first FreeCAD sketch. */
+export function resumeBody(step: number | null = 2) {
+  return {
+    resume: {
+      reason: step ? ('BOOKMARK' as const) : ('NEXT_LESSON' as const),
+      step,
+      course: { slug: 'freecad', title: 'FreeCAD', locale: 'fr' as const },
+      module: {
+        slug: 'discovery',
+        title: 'Découvrir Sketcher',
+        locale: 'fr' as const,
+      },
+      lesson: {
+        slug: 'first-sketch',
+        title: 'Première esquisse',
+        locale: 'fr' as const,
+        minutes: 20,
+        stepCount: 4,
+      },
+    },
+  }
+}

@@ -42,3 +42,25 @@ export function useCourseQuery(courseSlug: string) {
     retry: false,
   })
 }
+
+/** Progress of the signed-in learner in each published course. */
+export function useLearningProgress(userId: string | undefined) {
+  const { client } = useClient()
+  return useQuery({
+    queryKey: ['learning-progress', userId],
+    queryFn: ({ signal }) => client.getLearningProgress(signal),
+    enabled: Boolean(userId),
+    retry: false,
+  })
+}
+
+/** Lesson the signed-in learner can resume, in the interface language. */
+export function useLearningResume(userId: string | undefined) {
+  const { language, client } = useClient()
+  return useQuery({
+    queryKey: ['learning-resume', userId, language],
+    queryFn: ({ signal }) => client.getLearningResume(signal),
+    enabled: Boolean(userId),
+    retry: false,
+  })
+}

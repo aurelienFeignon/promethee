@@ -179,9 +179,14 @@ export function SessionGate() {
           />
           <Route
             path="paths"
-            element={<CatalogPage learnerAge={profile.age} />}
+            element={
+              <CatalogPage learnerAge={profile.age} userId={profile.id} />
+            }
           />
-          <Route path="paths/:courseSlug" element={<CoursePage />} />
+          <Route
+            path="paths/:courseSlug"
+            element={<CoursePage userId={profile.id} />}
+          />
           <Route
             path={lessonPath(':courseSlug', ':moduleSlug', ':lessonSlug')}
             element={<LessonPage userId={profile.id} />}

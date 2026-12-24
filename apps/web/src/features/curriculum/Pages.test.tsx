@@ -11,6 +11,7 @@ import {
 } from '../../test/render'
 import {
   course,
+  courseProgress,
   electronicsSummary,
   freecadSummary,
   lessonApi,
@@ -319,5 +320,179 @@ describe('CoursePage', () => {
     expect(
       await screen.findByRole('heading', { name: 'Concevoir avec FreeCAD' }),
     ).toBeTruthy()
+  })
+})
+
+describe('learning progress', () => {
+  const freecadProgress = courseProgress('freecad', 1, 2, 'IN_PROGRESS', [
+    {
+      slug: 'discovery',
+      completedLessons: 1,
+      totalLessons: 2,
+      status: 'IN_PROGRESS',
+    },
+  ])
+  const progressRoute = (courses: unknown[]) => ({
+    'GET /me/progress': { body: { courses } },
+  })
+
+  it('shows the lessons done and the status on each catalog card', async () => {
+    mockApi({
+      'GET /paths': {
+        body: [printingSummary, freecadSummary, electronicsSummary],
+      },
+      ...progressRoute([
+        freecadProgress,
+        courseProgress('3d-printing', 3, 3, 'COMPLETED'),
+        courseProgress('electronics', 0, 3, 'NOT_STARTED'),
+      ]),
+    })
+    await renderWithProviders(<CatalogPage userId={learner.id} />)
+    const article = async (name: string) =>
+      (await screen.findByRole('heading', { name })).closest('article')!
+
+    const freecad = await article('Concevoir avec FreeCAD')
+    const bar = await within(freecad).findByRole('progressbar', {
+      name: '1 leçon terminée sur 2',
+    })
+    expect(bar.getAttribute('aria-valuenow')).toBe('50')
+    expect(freecad.textContent).toContain('En cours')
+    expect(freecad.textContent).toContain('1/2 leçons')
+    const printing = await article('Impression 3D')
+    expect(printing.textContent).toContain('Terminé')
+    expect(
+      within(printing)
+        .getByRole('progressbar', { name: '3 leçons terminées sur 3' })
+        .getAttribute('aria-valuenow'),
+    ).toBe('100')
+    const electronics = await article('Electronics basics')
+    expect(electronics.textContent).toContain('Pas encore commencé')
+    expect(
+      within(electronics).getByRole('progressbar', {
+        name: 'Aucune leçon terminée sur 3',
+      }),
+    ).toBeTruthy()
+  })
+
+  it('keeps the catalog readable when the progress fails, then retries', async () => {
+    let attempts = 0
+    mockApi({
+      'GET /paths': { body: [freecadSummary] },
+      'GET /me/progress': () =>
+        ++attempts === 1
+          ? apiError('DATABASE_UNAVAILABLE', 503)
+          : { body: { courses: [freecadProgress] } },
+    })
+    await renderWithProviders(<CatalogPage userId={learner.id} />, {
+      language: 'en',
+    })
+    expect(await screen.findByText('The database is unavailable.')).toBeTruthy()
+    expect(
+      screen.getByRole('heading', { name: 'Concevoir avec FreeCAD' }),
+    ).toBeTruthy()
+    expect(screen.queryByRole('progressbar')).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
+    expect(
+      await screen.findByRole('progressbar', {
+        name: '1 lesson completed out of 2',
+      }),
+    ).toBeTruthy()
+    expect(screen.getByText('1/2 lessons')).toBeTruthy()
+  })
+
+  const twoModules = {
+    ...course,
+    modules: [
+      course.modules[0]!,
+      {
+        slug: 'solids',
+        title: 'Volumes',
+        locale: 'fr' as const,
+        lessons: [course.modules[0]!.lessons[0]!],
+      },
+      {
+        slug: 'capstone',
+        title: 'Projet final',
+        locale: 'fr' as const,
+        lessons: [course.modules[0]!.lessons[1]!],
+      },
+    ],
+  }
+  const renderCourse = (userId?: string) =>
+    renderWithProviders(<CoursePage userId={userId} />, {
+      route: '/paths/freecad',
+      path: '/paths/:courseSlug',
+    })
+
+  it('draws the module path with the state of each module', async () => {
+    mockApi({
+      'GET /paths/freecad': { body: twoModules },
+      ...progressRoute([
+        courseProgress('freecad', 2, 4, 'IN_PROGRESS', [
+          {
+            slug: 'discovery',
+            completedLessons: 1,
+            totalLessons: 2,
+            status: 'IN_PROGRESS',
+          },
+          {
+            slug: 'solids',
+            completedLessons: 1,
+            totalLessons: 1,
+            status: 'COMPLETED',
+          },
+          {
+            slug: 'capstone',
+            completedLessons: 0,
+            totalLessons: 1,
+            status: 'NOT_STARTED',
+          },
+        ]),
+      ]),
+    })
+    await renderCourse(learner.id)
+    const path = await screen.findByRole('region', {
+      name: 'Chemin pédagogique',
+    })
+    expect(path.querySelectorAll('ol > li')).toHaveLength(3)
+    const module = (name: string) => within(path).getByRole('region', { name })
+    await within(module('Découvrir l’atelier Sketcher')).findByText(
+      'Module 1 · En cours',
+    )
+    expect(
+      within(module('Découvrir l’atelier Sketcher')).getByRole('progressbar', {
+        name: '1 leçon terminée sur 2',
+      }),
+    ).toBeTruthy()
+    expect(
+      within(module('Volumes')).getByText('Module 2 · Terminé'),
+    ).toBeTruthy()
+    expect(within(module('Volumes')).getByText('1/1 leçon')).toBeTruthy()
+    expect(within(module('Volumes')).queryByRole('progressbar')).toBeNull()
+    expect(
+      within(module('Projet final')).getByText('Module 3 · À découvrir'),
+    ).toBeTruthy()
+    // The course header sums up the whole path.
+    expect(
+      screen
+        .getAllByRole('progressbar', { name: '2 leçons terminées sur 4' })
+        .map((bar) => bar.closest('[aria-labelledby="learning-path"]')),
+    ).toEqual([null])
+    expect(
+      within(module('Projet final'))
+        .getByRole('link', { name: /Contraintes/ })
+        .getAttribute('href'),
+    ).toBe('/paths/freecad/modules/capstone/lessons/constraints')
+  })
+
+  it('numbers the modules while the progress is unknown', async () => {
+    mockApi({ 'GET /paths/freecad': { body: twoModules } })
+    await renderCourse()
+    const path = await screen.findByRole('region', {
+      name: 'Chemin pédagogique',
+    })
+    expect(within(path).getByText('Module 1')).toBeTruthy()
+    expect(within(path).getByText('Module 3')).toBeTruthy()
+    expect(screen.queryByRole('progressbar')).toBeNull()
   })
 })

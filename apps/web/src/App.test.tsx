@@ -17,6 +17,7 @@ import {
   historyEntry,
   lessonApi,
   printingSummary,
+  resumeBody,
 } from './test/curriculum-fixtures'
 
 afterEach(() => {
@@ -44,6 +45,7 @@ const dashboardRoutes = {
       hasMore: true,
     },
   },
+  'GET /me/resume': { body: resumeBody(2) },
 }
 
 it('welcomes a learner with their progress and the featured course', async () => {
@@ -75,6 +77,16 @@ it('welcomes a learner with their progress and the featured course', async () =>
   expect(screen.getByText('1+').nextElementSibling?.textContent).toBe(
     'Leçons terminées',
   )
+  // The resume card comes before the learning paths.
+  const resume = await screen.findByRole('link', {
+    name: 'Reprendre la leçon',
+  })
+  expect(resume.getAttribute('href')).toBe(`${lessonApi}/play`)
+  expect(
+    resume.compareDocumentPosition(
+      screen.getByRole('heading', { name: 'Parcours d’apprentissage' }),
+    ) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy()
   const latest = screen.getByRole('link', { name: 'First sketch' })
   expect(latest.getAttribute('href')).toBe(lessonApi)
   expect(latest.getAttribute('lang')).toBe('en')
@@ -98,6 +110,7 @@ it('introduces the administrator role and the empty workshop', async () => {
     ...dashboardRoutes,
     'GET /paths': { body: [] },
     'GET /me/learning-history': { body: { entries: [], hasMore: false } },
+    'GET /me/resume': { body: { resume: null } },
   })
   await renderWithProviders(<App profile={admin} />)
   expect(screen.getByText('Administrateur')).toBeTruthy()
@@ -108,6 +121,9 @@ it('introduces the administrator role and the empty workshop', async () => {
     await screen.findByText('Les leçons que tu termines apparaîtront ici.'),
   ).toBeTruthy()
   expect(screen.getAllByText('0')).toHaveLength(2)
+  expect(
+    await screen.findByRole('link', { name: 'Choisir un parcours' }),
+  ).toBeTruthy()
   expect(screen.queryByRole('article')).toBeNull()
 })
 
@@ -118,6 +134,7 @@ it('retries each dashboard section independently', async () => {
     return { body }
   }
   mockApi({
+    'GET /me/resume': dashboardRoutes['GET /me/resume'],
     'GET /info': failOnce('/info', dashboardRoutes['GET /info'].body),
     'GET /paths': failOnce('/paths', dashboardRoutes['GET /paths'].body),
     'GET /me/learning-history': failOnce(

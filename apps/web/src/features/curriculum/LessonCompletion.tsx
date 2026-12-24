@@ -62,6 +62,8 @@ export function LessonCompletion(props: Props) {
       void queryClient.invalidateQueries({
         queryKey: ['learning-history', userId],
       })
+      for (const key of ['learning-progress', 'learning-resume'])
+        void queryClient.invalidateQueries({ queryKey: [key, userId] })
     },
   })
 

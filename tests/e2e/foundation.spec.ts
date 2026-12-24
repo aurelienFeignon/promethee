@@ -4,6 +4,8 @@ test('validates the real API, local preferences and network recovery', async ({
   page,
   request,
 }) => {
+  // The whole learner journey runs in one session and outgrows the default.
+  test.setTimeout(60_000)
   const account = () =>
     page.getByRole('button', { name: /^(Mon compte|My account)$/ }).click()
   const closeAccount = () =>
@@ -48,6 +50,7 @@ test('validates the real API, local preferences and network recovery', async ({
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await expect(page.getByText('Bonjour Test Learner !')).toBeVisible()
   await expect(page.getByText('Connecté à Prométhée · API v1')).toBeVisible()
+  await expect(page.getByText(/Rien à reprendre pour l’instant/)).toBeVisible()
   await expect(page.locator('html')).toHaveClass(/dark/)
 
   await expect(
@@ -242,6 +245,28 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('link', { name: 'Reprendre à l’étape 2' }),
   ).toBeVisible()
+  // The dashboard card resumes the bookmarked step in the player.
+  const lessonUrl = new URL(page.url()).pathname
+  const workshopLink = (name: string) =>
+    page
+      .getByRole('navigation', { name: 'Navigation de l’atelier' })
+      .getByRole('link', { name, exact: true })
+  await workshopLink('Accueil').click()
+  const resumeCard = page.getByRole('region', {
+    name: 'Reprendre mon apprentissage',
+  })
+  await expect(
+    resumeCard.getByRole('heading', { name: 'Créer sa première esquisse' }),
+  ).toBeVisible()
+  await expect(
+    resumeCard.getByRole('progressbar', { name: 'Étape 2 sur 4' }),
+  ).toBeVisible()
+  await resumeCard.getByRole('link', { name: 'Reprendre la leçon' }).click()
+  await expect(page).toHaveURL(/\/first-sketch\/play$/)
+  await expect(
+    page.getByRole('heading', { level: 2, name: 'Dessiner le rectangle' }),
+  ).toBeFocused()
+  await page.goto(lessonUrl)
   await page.reload()
   const lessonSteps = page.getByRole('region', { name: 'Étapes de la leçon' })
   await expect(lessonSteps.getByText('Repère 2 / 4')).toBeVisible()
@@ -356,6 +381,39 @@ test('validates the real API, local preferences and network recovery', async ({
     }),
   ).toBeVisible()
   await expect(page.getByText('Leçon 2 sur 2', { exact: true })).toBeVisible()
+  // Progress after the first lesson: catalog card, module path and resume.
+  await workshopLink('Parcours').click()
+  const pathCard = page
+    .getByRole('article')
+    .filter({ hasText: 'Conception 3D — FreeCAD' })
+  await expect(pathCard.getByText('1/12 leçons')).toBeVisible()
+  await expect(
+    pathCard.getByRole('progressbar', { name: '1 leçon terminée sur 12' }),
+  ).toBeVisible()
+  await expect(pathCard.getByText('En cours', { exact: true })).toBeVisible()
+  await pathCard.getByRole('link', { name: 'Voir le parcours' }).click()
+  const firstModule = page.getByRole('region', {
+    name: 'Découvrir l’atelier Sketcher',
+  })
+  await expect(firstModule.getByText('Module 1 · En cours')).toBeVisible()
+  await expect(firstModule.getByText('1/2 leçons')).toBeVisible()
+  await expect(
+    page
+      .getByRole('region', { name: 'De l’esquisse à la pièce' })
+      .getByText('Module 2 · À découvrir'),
+  ).toBeVisible()
+  await workshopLink('Accueil').click()
+  await expect(
+    resumeCard.getByRole('heading', {
+      name: 'Vérifier les contraintes d’une esquisse',
+    }),
+  ).toBeVisible()
+  await expect(
+    resumeCard.getByRole('link', { name: 'Commencer la leçon' }),
+  ).toHaveAttribute(
+    'href',
+    '/paths/freecad/modules/discovery/lessons/check-constraints/play',
+  )
   await page.getByRole('link', { name: 'Progrès', exact: true }).click()
   await expect(page).toHaveURL('/progress')
   await expect(page.getByRole('tab', { name: 'Compétences' })).toHaveAttribute(

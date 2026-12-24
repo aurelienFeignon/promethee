@@ -47,6 +47,8 @@ it('marks the lesson complete and announces the badges it unlocked', async () =>
     entries: [],
     hasMore: false,
   })
+  client.setQueryData(['learning-progress', learner.id], { courses: [] })
+  client.setQueryData(['learning-resume', learner.id, 'fr'], { resume: null })
   expect(screen.getByRole('status').textContent).toBe(
     'Chargement de ta progression…',
   )
@@ -73,10 +75,13 @@ it('marks the lesson complete and announces the badges it unlocked', async () =>
   expect(
     screen.getByRole('link', { name: 'Voir mes badges' }).getAttribute('href'),
   ).toBe('/progress')
-  expect(
-    client.getQueryState(['learning-history', learner.id, 1, 'fr'])
-      ?.isInvalidated,
-  ).toBe(true)
+  // The dashboard and catalog progress are fetched again.
+  for (const key of [
+    ['learning-history', learner.id, 1, 'fr'],
+    ['learning-progress', learner.id],
+    ['learning-resume', learner.id, 'fr'],
+  ])
+    expect(client.getQueryState(key)?.isInvalidated).toBe(true)
 })
 
 it('shows an already completed lesson without fetching rewards', async () => {

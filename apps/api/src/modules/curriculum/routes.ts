@@ -25,6 +25,8 @@ import {
   errorSchema,
   realizationInputSchema,
   realizationSchema,
+  learningProgressSchema,
+  learningResumeSchema,
 } from '@promethee/contracts'
 import type {
   ContentLocale,
@@ -35,6 +37,7 @@ import type {
 import type { CurriculumRepository } from '@promethee/database'
 import { resolveLocale } from '@promethee/i18n/locales'
 import { learningRewards } from './rewards.js'
+import { findResume, summarizeProgress } from './progress.js'
 import { requireProfile } from '../auth/require-profile.js'
 import { serializeAttachedArtifact } from '../artifacts/serialize.js'
 
@@ -252,6 +255,68 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       return learningRewards(
         await repository.listRewardCompletions(profile.id, new Date()),
       )
+    },
+  )
+
+  app.get(
+    '/me/progress',
+    { schema: { response: { 200: learningProgressSchema, 401: errorSchema } } },
+    async (request) => {
+      const profile = profileOf(request)
+      return summarizeProgress(
+        await repository.listProgress(profile.id, new Date()),
+      )
+    },
+  )
+
+  app.get(
+    '/me/resume',
+    { schema: { response: { 200: learningResumeSchema, 401: errorSchema } } },
+    async (request, reply) => {
+      const profile = profileOf(request)
+      const target = findResume(
+        await repository.listProgress(profile.id, new Date()),
+      )
+      const lesson =
+        target && (await repository.getResumeLesson(target.lessonId))
+      if (!target || !lesson) return reply.status(200).send({ resume: null })
+      const language = resolveLocale(request.headers['accept-language'])
+      const text = selectText(lesson.translations, language)
+      const moduleText = selectText(lesson.module.translations, language)
+      const courseText = selectText(lesson.module.course.translations, language)
+      // Bookmarks are checked against the French steps: count the same ones,
+      // and never point past the last step.
+      const stepCount = stepsSchema.parse(
+        selectText(lesson.translations, 'fr').steps,
+      ).length
+      setContentLanguage(reply, [
+        text.locale,
+        moduleText.locale,
+        courseText.locale,
+      ])
+      return reply.status(200).send({
+        resume: {
+          reason: target.reason,
+          step: target.step && Math.min(target.step, stepCount),
+          course: {
+            slug: lesson.module.course.slug,
+            title: courseText.title,
+            locale: courseText.locale,
+          },
+          module: {
+            slug: lesson.module.slug,
+            title: moduleText.title,
+            locale: moduleText.locale,
+          },
+          lesson: {
+            slug: lesson.slug,
+            title: text.title,
+            locale: text.locale,
+            minutes: lesson.minutes,
+            stepCount,
+          },
+        },
+      })
     },
   )
 

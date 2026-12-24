@@ -53,6 +53,8 @@ Les deux migrations sont appliquées à la base locale. Le typage, le lint, le f
 
 Le lecteur pas à pas présente une étape par écran, puis le QCM avec un retour immédiat et des essais illimités, et enfin l’écran de fin de leçon. Il reprend au repère enregistré. L’API conserve en plus l’étape la plus avancée, ce qui permet à la page complète de cocher les étapes franchies. Les sons restent à étudier.
 
+L’API agrège aussi la progression du compte connecté par parcours et par module, et désigne la leçon à reprendre. Le catalogue affiche l’état et le nombre de leçons terminées de chaque parcours. Le détail présente un chemin de modules avec leur état. L’accueil propose une carte « Reprendre mon apprentissage » qui ouvre le lecteur au repère. Le repère enregistre désormais la date de son dernier déplacement.
+
 ## Phase 4
 
 Le registre des projets couvre la liste paginée, la création et la fiche de détail. Les deux rôles peuvent créer et consulter les projets de l’atelier. Les routes exigent une session et la création est soumise au contrôle d’origine existant. L’auteur est dérivé de la session. Le test API ciblé vérifie le partage entre les comptes, l’accès privé et la validation de la saisie.

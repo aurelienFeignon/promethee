@@ -91,6 +91,15 @@ L’exercice apparaît dans la leçon. Le serveur corrige la réponse, conserve 
 
 Chaque leçon s’ouvre aussi en mode pas à pas, à l’adresse `/paths/:course/modules/:module/lessons/:lesson/play`, depuis le bouton « Commencer la leçon » ou « Continuer la leçon ». Le lecteur reprend au repère de lecture et l’enregistre en avançant. `GET /api/v1/paths/…/bookmark` renvoie aussi `furthestStep`, l’étape la plus avancée atteinte, qui ne recule jamais. La page complète coche les étapes qui la précèdent, puis toutes les étapes une fois la leçon terminée. La migration `20261223180000_lesson_furthest_step` initialise cette valeur avec le repère existant.
 
+## Progression et reprise
+
+Deux routes d’agrégat, réservées à la session, ne renvoient que les données du compte connecté.
+
+- `GET /api/v1/me/progress` donne, pour chaque parcours publié et chacun de ses modules, le nombre de leçons terminées, le nombre total de leçons et un statut `NOT_STARTED`, `IN_PROGRESS` ou `COMPLETED`. Un parcours ou un module est en cours dès qu’une de ses leçons a un repère, une réponse au QCM ou une fin enregistrée. Il est terminé quand toutes ses leçons publiées le sont. `lastActivityAt` reprend la plus récente de ces dates pour le parcours, ou `null`. Une extension ajoute ses nouvelles leçons au total, et une révision conserve les leçons déjà terminées.
+- `GET /api/v1/me/resume` choisit la leçon à reprendre. C’est le repère déplacé le plus récemment sur une leçon non terminée, s’il est la dernière activité du compte (`reason: BOOKMARK`, `step` renseigné). Sinon, c’est la première leçon non terminée du parcours le plus récemment actif qui en contient encore une, avec son repère éventuel (`NEXT_LESSON` et `step: null` sans repère). Sinon, `resume` vaut `null`. Le nombre d’étapes est celui de la version française, contre laquelle le repère est validé, et `step` ne le dépasse jamais. La réponse donne les titres du parcours, du module et de la leçon dans la langue demandée, avec repli en français, ainsi que la durée.
+
+Les deux routes lisent le catalogue et l’activité du compte en une requête groupée, sans requête par leçon. La migration `20261223190000_lesson_bookmark_activity` ajoute au repère la date de son dernier déplacement. Les repères enregistrés avant cette migration restent sans date : ils sont plus anciens que toute activité datée et ne sont proposés qu’à défaut d’autre leçon.
+
 ## Bibliothèque STL
 
 Dans **Bibliothèque**, les deux comptes de l’atelier peuvent déposer et télécharger des fichiers STL binaires jusqu’à 5 Mio. Les métadonnées sont en SQLite. Les fichiers sont stockés sous `data/artifacts/` en développement et sous `/data/artifacts` dans le volume Compose. La variable `ARTIFACTS_DIR` définit un autre répertoire si nécessaire.

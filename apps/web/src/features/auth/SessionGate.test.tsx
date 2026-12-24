@@ -34,6 +34,8 @@ const workshopRoutes = {
   'GET /paths': { body: [freecadSummary] },
   'GET /me/learning-history': { body: { entries: [], hasMore: false } },
   'GET /me/photo': { body: { image: null } },
+  'GET /me/resume': { body: { resume: null } },
+  'GET /me/progress': { body: { courses: [] } },
 }
 const photo = btoa('profile photo bytes')
 
