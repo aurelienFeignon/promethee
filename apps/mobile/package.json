@@ -7,7 +7,8 @@
     "android": "expo run:android",
     "typecheck": "tsc --noEmit",
     "test": "jest",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
     "@promethee/api-client": "workspace:*",
