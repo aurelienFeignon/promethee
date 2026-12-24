@@ -4,7 +4,7 @@ import {
   accessExpiry,
   readAccessMessage,
 } from './access'
-import { createMobileClient } from './api'
+import { createMobileClient, requestTimeoutMs, timeoutFetch } from './api'
 import { normalizeServerUrl } from './config'
 import { loadState, saveAccess, saveDevice } from './storage'
 import {
@@ -129,6 +129,58 @@ describe('mobile client', () => {
     await client.getInfo()
     expect(calls[0]!.headers.authorization).toBeUndefined()
     expect(calls[0]!.headers['cf-access-token']).toBeUndefined()
+  })
+
+  /** A request that never gets its reply, until its signal aborts it. */
+  function blockedFetch() {
+    const fetch = jest.fn(
+      (_input: unknown, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) =>
+          init!.signal!.addEventListener('abort', () =>
+            reject(init!.signal!.reason),
+          ),
+        ),
+    )
+    globalThis.fetch = fetch as unknown as typeof globalThis.fetch
+    return fetch
+  }
+  const anonymous = () =>
+    createMobileClient(
+      server,
+      () => 'fr',
+      () => ({
+        accessToken: null,
+        deviceToken: null,
+      }),
+    )
+
+  it('gives up a blocked request as a network error', async () => {
+    blockedFetch()
+    const deadline = new AbortController()
+    const timeout = jest
+      .spyOn(AbortSignal, 'timeout')
+      .mockReturnValue(deadline.signal)
+    const request = anonymous().getInfo()
+    expect(timeout).toHaveBeenCalledWith(requestTimeoutMs)
+    deadline.abort()
+    await expect(request).rejects.toMatchObject({ code: 'NETWORK_ERROR' })
+    timeout.mockRestore()
+  })
+
+  it('still lets the caller abort a request', async () => {
+    const fetch = blockedFetch()
+    const caller = new AbortController()
+    const request = anonymous().getInfo(caller.signal)
+    caller.abort()
+    await expect(request).rejects.toMatchObject({ name: 'AbortError' })
+    expect(fetch.mock.calls[0]![1]!.signal!.aborted).toBe(true)
+  })
+
+  it('times a request out for real', async () => {
+    blockedFetch()
+    await expect(timeoutFetch(10)(server)).rejects.toMatchObject({
+      name: 'TimeoutError',
+    })
   })
 })
 

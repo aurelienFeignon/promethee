@@ -218,6 +218,16 @@ describe('request', () => {
     })
   })
 
+  it('sends the requests through the fetch given, if any', async () => {
+    const own = vi.fn<typeof fetch>().mockRejectedValueOnce(new Error('late'))
+    const error = await client({ fetch: own })
+      .getInfo()
+      .catch((reason: unknown) => reason)
+    expect(own).toHaveBeenCalledOnce()
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(error).toMatchObject({ code: 'NETWORK_ERROR' })
+  })
+
   it('rethrows the abort reason when the signal was aborted', async () => {
     const controller = new AbortController()
     const abort = new DOMException('aborted', 'AbortError')

@@ -6,6 +6,25 @@ export interface Credentials {
   deviceToken: string | null
 }
 
+/** Longest wait for the reply of a request, network included. */
+export const requestTimeoutMs = 15_000
+
+/**
+ * Fetch that gives up after `timeoutMs`: a phone may keep a request
+ * hanging on a lost network. The caller's signal still aborts it. React
+ * Native provides `AbortSignal.timeout` and `AbortSignal.any`.
+ */
+export const timeoutFetch =
+  (timeoutMs: number): typeof fetch =>
+  (input, init = {}) => {
+    const timeout = AbortSignal.timeout(timeoutMs)
+    // Read when called: the tests replace the global fetch.
+    return globalThis.fetch(input, {
+      ...init,
+      signal: init.signal ? AbortSignal.any([init.signal, timeout]) : timeout,
+    })
+  }
+
 /**
  * Client of the workshop API for the app: the device key in
  * `Authorization: Bearer` and the Access token in `cf-access-token`. The
@@ -20,6 +39,8 @@ export function createMobileClient(
     baseUrl: server,
     getLanguage,
     behindAccess: true,
+    // A request past its timeout fails as a network error.
+    fetch: timeoutFetch(requestTimeoutMs),
     // The WebView and the app share their cookies on Android: an HttpOnly
     // CF_Authorization cookie then still reaches Cloudflare.
     credentials: 'include',

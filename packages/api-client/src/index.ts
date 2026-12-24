@@ -182,6 +182,11 @@ interface ClientOptions {
    * token is missing or expired and throws ACCESS_REQUIRED.
    */
   behindAccess?: boolean
+  /**
+   * Fetch of the requests, the global one by default. The mobile app wraps
+   * it with a network timeout; a rejection becomes NETWORK_ERROR.
+   */
+  fetch?: typeof fetch
 }
 
 /** Scheme and host of an absolute URL; React Native has no full URL API. */
@@ -235,7 +240,7 @@ export function createApiClient(options: ClientOptions) {
     }
     let response: Response
     try {
-      response = await fetch(`${prefix}${path}`, {
+      response = await (options.fetch ?? fetch)(`${prefix}${path}`, {
         headers,
         method,
         body: upload?.file ?? (payload ? JSON.stringify(payload) : undefined),
