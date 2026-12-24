@@ -401,6 +401,39 @@ describe('progress rules', () => {
     ).toEqual({ reason: 'BOOKMARK', lessonId: 'working', step: 3 })
   })
 
+  it('follows the latest activity of the account', () => {
+    // A more recent exercise answer beats an older bookmark.
+    const old = lesson('x', { bookmarks: [{ step: 2, updatedAt: at(1) }] })
+    const answered = lesson('y', {
+      exercise: { results: [{ answeredAt: at(9) }] },
+    })
+    expect(findResume([course('a', [old, answered, lesson('z')])])).toEqual({
+      reason: 'NEXT_LESSON',
+      lessonId: 'y',
+      step: null,
+    })
+    // An undated bookmark loses to the skipped first lesson.
+    const legacy = lesson('legacy', {
+      bookmarks: [{ step: 1, updatedAt: null }],
+    })
+    const done = lesson('done', { completions: [{ completedAt: at(4) }] })
+    expect(
+      findResume([course('a', [lesson('skipped'), legacy, done])]),
+    ).toEqual({ reason: 'NEXT_LESSON', lessonId: 'skipped', step: null })
+    // After moving on, the lesson following the last finished one comes next.
+    const abandoned = lesson('l2', {
+      bookmarks: [{ step: 1, updatedAt: at(1) }],
+    })
+    const finished = [2, 3, 4].map((minute) =>
+      lesson(`l${minute + 1}`, { completions: [{ completedAt: at(minute) }] }),
+    )
+    expect(
+      findResume([
+        course('a', [lesson('l1'), abandoned, ...finished, lesson('l6')]),
+      ]),
+    ).toEqual({ reason: 'NEXT_LESSON', lessonId: 'l6', step: null })
+  })
+
   it('places bookmarks saved before their date was recorded after dated ones', () => {
     const legacy = (id: string, step: number) =>
       lesson(id, { bookmarks: [{ step, updatedAt: null }] })

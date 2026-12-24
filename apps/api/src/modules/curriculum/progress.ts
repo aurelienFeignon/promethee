@@ -61,26 +61,14 @@ export function summarizeProgress(courses: ProgressCourse[]): LearningProgress {
 }
 
 /**
- * Lesson to resume. The most recently moved bookmark of an unfinished lesson
- * wins when it is the latest activity of the account. Otherwise it is the
- * lesson of the most recently active course that still has an unfinished
- * one: its most recently bookmarked unfinished lesson, or else its first
- * unfinished lesson. A bookmark saved before its date was
- * recorded is older than any dated activity and is only kept when nothing
- * else applies. Ties keep the catalogue order.
+ * Lesson to resume, from the latest dated activity of the account. When it
+ * happened in an unfinished lesson, that lesson continues, at its bookmark
+ * if any. When it finished a lesson, the next unfinished lesson of that
+ * course follows, else its most recently started unfinished lesson, else its
+ * first unfinished one, then the other courses by activity. A bookmark saved before its date was recorded only counts when
+ * nothing else applies. Ties keep the catalogue order.
  */
 export function findResume(courses: ProgressCourse[]) {
-  let bookmarked: ProgressLesson | undefined
-  for (const lesson of courses.flatMap(courseLessons)) {
-    const bookmark = lesson.bookmarks[0]
-    if (!bookmark || isCompleted(lesson)) continue
-    const best = bookmarked?.bookmarks[0]?.updatedAt
-    if (
-      !bookmarked ||
-      (bookmark.updatedAt && (!best || bookmark.updatedAt > best))
-    )
-      bookmarked = lesson
-  }
   const resume = (lesson: ProgressLesson) => {
     const step = lesson.bookmarks[0]?.step ?? null
     return {
@@ -89,7 +77,37 @@ export function findResume(courses: ProgressCourse[]) {
       step,
     }
   }
+  const unfinishedIn = (course: ProgressCourse) =>
+    courseLessons(course).filter((lesson) => !isCompleted(lesson))
 
+  let current: { lesson: ProgressLesson; at: Date } | undefined
+  let finished: { course: ProgressCourse; index: number; at: Date } | undefined
+  for (const course of courses)
+    courseLessons(course).forEach((lesson, index) => {
+      if (isCompleted(lesson)) {
+        const at = lesson.completions[0]!.completedAt
+        if (!finished || at > finished.at) finished = { course, index, at }
+        return
+      }
+      const at = lessonActivity(lesson)
+      if (at && (!current || at > current.at)) current = { lesson, at }
+    })
+
+  if (current && (!finished || current.at >= finished.at))
+    return resume(current.lesson)
+  if (finished) {
+    const lessons = courseLessons(finished.course)
+    const after = lessons
+      .slice(finished.index + 1)
+      .find((lesson) => !isCompleted(lesson))
+    const started = unfinishedIn(finished.course)
+      .map((lesson) => ({ lesson, at: lessonActivity(lesson) }))
+      .filter(({ at }) => at)
+      .sort((a, b) => b.at!.getTime() - a.at!.getTime())[0]?.lesson
+    const next = after ?? started ?? unfinishedIn(finished.course)[0]
+    if (next) return resume(next)
+  }
+  if (current) return resume(current.lesson)
   const active = courses
     .map((course) => ({
       course,
@@ -97,26 +115,12 @@ export function findResume(courses: ProgressCourse[]) {
     }))
     .filter(({ activity }) => activity)
     .sort((a, b) => b.activity!.getTime() - a.activity!.getTime())
-  const moved = bookmarked?.bookmarks[0]?.updatedAt
-  if (
-    bookmarked &&
-    (!active.length || (moved && moved >= active[0]!.activity!))
-  )
-    return resume(bookmarked)
   for (const { course } of active) {
-    const unfinished = courseLessons(course).filter(
-      (lesson) => !isCompleted(lesson),
-    )
-    // The lesson the learner is working on comes before one they skipped.
-    const marked = unfinished
-      .filter((lesson) => lesson.bookmarks[0])
-      .sort(
-        (a, b) =>
-          (b.bookmarks[0]!.updatedAt?.getTime() ?? -1) -
-          (a.bookmarks[0]!.updatedAt?.getTime() ?? -1),
-      )[0]
-    const next = marked ?? unfinished[0]
+    const next = unfinishedIn(course)[0]
     if (next) return resume(next)
   }
-  return bookmarked ? resume(bookmarked) : null
+  const legacy = courses
+    .flatMap(courseLessons)
+    .find((lesson) => lesson.bookmarks[0] && !isCompleted(lesson))
+  return legacy ? resume(legacy) : null
 }
