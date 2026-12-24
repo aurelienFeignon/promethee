@@ -945,7 +945,7 @@
                 },
                 {
                   "title": "Vérifier le résultat",
-                  "instruction": "Résultat attendu. Dans la pièce assombrie, les LED s’allument à travers le plastique ; à la lumière, elles s’éteignent. Le nouveau seuil est noté.\n\nRaconte à l’adulte, si tu veux : pourquoi as-tu dû changer ton seuil avec le boîtier ?"
+                  "instruction": "Résultat attendu. Dans la pièce assombrie, les LED s’allument à travers le plastique ; à la lumière, elles s’éteignent. Le nouveau seuil est noté.\n\nSi l’adulte a arrêté la séance à cause du reflet : ton carnet note « boîtier à réimprimer », les piles sont débranchées, et tu reprendras cette leçon avec le nouveau boîtier avant « Personnaliser ma veilleuse ». Ce n’est pas un échec.\n\nRaconte à l’adulte, si tu veux : pourquoi as-tu dû changer ton seuil avec le boîtier ?"
                 }
               ]
             },
@@ -979,7 +979,7 @@
                 },
                 {
                   "title": "Check the result",
-                  "instruction": "Expected result. In the darkened room, the LEDs switch on through the plastic; in the light, they switch off. The new threshold is written down.\n\nTell the adult, if you like: why did you have to change your threshold with the case?"
+                  "instruction": "Expected result. In the darkened room, the LEDs switch on through the plastic; in the light, they switch off. The new threshold is written down.\n\nIf the adult stopped the session because of the reflection: your notebook says “case to reprint”, the batteries are unplugged, and you will do this lesson again with the new case before “Personalise my night light”. It is not a failure.\n\nTell the adult, if you like: why did you have to change your threshold with the case?"
                 }
               ]
             }
