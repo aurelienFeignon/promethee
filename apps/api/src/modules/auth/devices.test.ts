@@ -336,6 +336,25 @@ describe('device keys', () => {
     expect((await get('/me', bearer(token))).statusCode).toBe(401)
   })
 
+  it('keeps the pending key of a later rotation when the current key is used', async () => {
+    const { token } = await newDevice('louve@example.com')
+    const rotate = async (key: string) => {
+      const reply = await harness.app.inject({
+        method: 'POST',
+        url: '/api/v1/auth/devices/current/token',
+        headers: bearer(key),
+      })
+      expect(reply.statusCode).toBe(200)
+      return reply.json<{ token: string }>().token
+    }
+    const b = await rotate(token)
+    expect((await get('/me', bearer(b))).statusCode).toBe(200)
+    const c = await rotate(b)
+    expect((await get('/me', bearer(b))).statusCode).toBe(200)
+    expect((await get('/me', bearer(c))).statusCode).toBe(200)
+    expect((await get('/me', bearer(b))).statusCode).toBe(401)
+  })
+
   it('refuses the rotation of a key replaced meanwhile', async () => {
     const { token, device } = await newDevice('louve@example.com')
     const { auth } = harness.database

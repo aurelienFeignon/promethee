@@ -192,17 +192,21 @@ export function createAuthRepository(client: PrismaClient) {
       })
       if (!found) return null
       if (found.pendingTokenHash === tokenHash) {
-        // Idempotent: a concurrent request with the same key may have
-        // promoted it first, which leaves it the device's key.
+        // Only the pending key is promoted: a use of the current key never
+        // clears the replacement of a later rotation.
         const promoted = await client.deviceToken.updateMany({
-          where: {
-            id: found.id,
-            revokedAt: null,
-            OR: [{ pendingTokenHash: tokenHash }, { tokenHash }],
-          },
+          where: { id: found.id, pendingTokenHash: tokenHash, revokedAt: null },
           data: { tokenHash, pendingTokenHash: null, lastUsedAt: now },
         })
-        if (promoted.count !== 1) return null
+        // A concurrent request with the same key may have promoted it
+        // first: the key is then the device's, and still valid.
+        if (
+          promoted.count !== 1 &&
+          !(await client.deviceToken.count({
+            where: { id: found.id, tokenHash, revokedAt: null },
+          }))
+        )
+          return null
       } else if (now.getTime() - found.lastUsedAt.getTime() >= deviceTouchMs)
         await client.deviceToken.updateMany({
           where: { id: found.id, revokedAt: null },
