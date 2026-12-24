@@ -131,7 +131,8 @@ itAcrossScreens('pages the stock and leaves an emptied page', async () => {
   expect(screen.getByText('50 articles affichés')).toBeOnTheScreen()
   await fireEvent.press(screen.getByRole('button', { name: 'Page suivante' }))
   expect(await screen.findByText('Page 2')).toBeOnTheScreen()
-  expect(screen.getByText('1 article affiché')).toBeOnTheScreen()
+  // The previous page stays shown while page 2 loads (keepPreviousData).
+  expect(await screen.findByText('1 article affiché')).toBeOnTheScreen()
 
   // The last item left meanwhile: the empty page goes back one.
   state.items = many.slice(0, 50)
