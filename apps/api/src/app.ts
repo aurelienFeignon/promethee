@@ -22,15 +22,18 @@ interface AppOptions {
   auth?: AuthOptions
   checkDatabase: () => Promise<unknown>
   logLevel?: string
+  /** Destination of the logs, standard output by default. */
+  logStream?: { write: (line: string) => void }
 }
 
 export async function createApp({
   checkDatabase,
   auth,
   logLevel = 'silent',
+  logStream,
 }: AppOptions) {
   const app = Fastify({
-    logger: { level: logLevel },
+    logger: { level: logLevel, ...(logStream && { stream: logStream }) },
   }).withTypeProvider<ZodTypeProvider>()
   app.setValidatorCompiler(validatorCompiler)
   app.setSerializerCompiler(serializerCompiler)

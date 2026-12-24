@@ -1,16 +1,21 @@
 import { createHash, randomBytes } from 'node:crypto'
 import { z } from 'zod'
-import type { FastifyPluginAsync, FastifyRequest } from 'fastify'
+import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import {
+  deviceKeySchema,
+  deviceSignInResultSchema,
+  deviceSignInSchema,
+  devicesSchema,
   errorSchema,
   loginSchema,
+  maxDevicesPerAccount,
   maxProfilePhotoBytes,
   profilePhotoSchema,
   profileSchema,
   profilesSchema,
 } from '@promethee/contracts'
-import type { Profile } from '@promethee/contracts'
+import type { Device, Profile } from '@promethee/contracts'
 import type {
   AuthRepository,
   CurriculumRepository,
@@ -29,6 +34,15 @@ import type { EventBus } from '../events/bus.js'
 import { eventsRoutes } from '../events/routes.js'
 import { verifyPassword } from './password.js'
 import { accountAge } from './age.js'
+
+type Account = NonNullable<Awaited<ReturnType<AuthRepository['findAccount']>>>
+
+declare module 'fastify' {
+  interface FastifyContextConfig {
+    /** The route signs a device in: native clients send no Origin. */
+    deviceSignIn?: boolean
+  }
+}
 
 export interface AuthOptions {
   repository: AuthRepository
@@ -53,11 +67,42 @@ function digest(token: string) {
   return createHash('sha256').update(token).digest('hex')
 }
 
+/**
+ * A request with an Authorization header is authenticated by it alone: its
+ * cookies are ignored, so a device key never mixes with a browser session.
+ */
 function sessionHash(request: FastifyRequest) {
+  if (request.headers.authorization !== undefined) return undefined
   const token = request.headers.cookie?.match(
     /(?:^|;\s*)promethee_session=([a-f0-9]{64})(?=;|$)/,
   )?.[1]
   return token ? digest(token) : undefined
+}
+
+/** Hash of the device key of an `Authorization: Bearer` header. */
+function bearerHash(request: FastifyRequest) {
+  const token = /^Bearer ([a-f0-9]{64})$/.exec(
+    request.headers.authorization ?? '',
+  )?.[1]
+  return token ? digest(token) : undefined
+}
+
+function newToken() {
+  const token = randomBytes(32).toString('hex')
+  return { token, hash: digest(token) }
+}
+
+function toDevice(
+  device: { id: string; name: string; createdAt: Date; lastUsedAt: Date },
+  currentId?: string,
+): Device {
+  return {
+    id: device.id,
+    name: device.name,
+    createdAt: device.createdAt.toISOString(),
+    lastUsedAt: device.lastUsedAt.toISOString(),
+    current: device.id === currentId,
+  }
 }
 
 /** Public profile of an account: the age replaces the birth month. */
@@ -101,20 +146,87 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
 
   app.addHook('onRequest', async (request, reply) => {
     reply.header('Cache-Control', 'no-store')
+    const origin = request.headers.origin
     if (
       !['GET', 'HEAD', 'OPTIONS'].includes(request.method) &&
-      !origins.has(request.headers.origin ?? '')
+      !origins.has(origin ?? '') &&
+      // A browser cannot add an Authorization header to a cross-site
+      // request without a CORS preflight, which the API never grants.
+      request.headers.authorization === undefined &&
+      // The device sign-in sets no cookie and returns its key in the body;
+      // a native client sends no Origin, a foreign page is still refused.
+      !(origin === undefined && request.routeOptions.config.deviceSignIn)
     ) {
       return reply.status(403).send({ error: { code: 'FORBIDDEN' } })
     }
   })
 
-  async function getProfile(request: FastifyRequest) {
-    const hash = sessionHash(request)
-    if (!hash) return null
+  /** Profile of the session cookie or of the device key, and that device. */
+  async function authenticate(request: FastifyRequest) {
     const now = new Date()
-    const account = await repository.findProfile(hash, now)
-    return account && toProfile(account, now)
+    if (request.headers.authorization !== undefined) {
+      const hash = bearerHash(request)
+      const found = hash && (await repository.findDeviceProfile(hash, now))
+      return found
+        ? { profile: toProfile(found.user, now), deviceId: found.deviceId }
+        : null
+    }
+    const hash = sessionHash(request)
+    const account = hash && (await repository.findProfile(hash, now))
+    return account ? { profile: toProfile(account, now) } : null
+  }
+
+  async function getProfile(request: FastifyRequest) {
+    return (await authenticate(request))?.profile ?? null
+  }
+
+  /**
+   * Checks a password under the per-address attempt limit shared by the
+   * browser and device sign-ins, then lets `signIn` answer.
+   */
+  async function checkPassword(
+    request: FastifyRequest,
+    reply: FastifyReply,
+    credentials: { email: string; password: string },
+    signIn: (account: Account, now: number) => Promise<void>,
+  ): Promise<void> {
+    const now = Date.now()
+    for (const [ip, bucket] of attempts) {
+      if (bucket.expiresAt <= now) attempts.delete(ip)
+    }
+    const ip = request.ip
+    const bucket = attempts.get(ip) ?? { expiresAt: now + windowMs, count: 0 }
+    if (
+      bucket.count >= attemptLimit ||
+      activeChecks >= 2 ||
+      (!attempts.has(ip) && attempts.size >= 1000)
+    ) {
+      reply.header(
+        'Retry-After',
+        bucket.count >= attemptLimit
+          ? Math.ceil((bucket.expiresAt - now) / 1000)
+          : 5,
+      )
+      reply.status(429).send({ error: { code: 'TOO_MANY_ATTEMPTS' } })
+      return
+    }
+    bucket.count++
+    attempts.set(ip, bucket)
+    activeChecks++
+    try {
+      const account = await repository.findAccount(credentials.email)
+      if (
+        !(await verifyPassword(credentials.password, account?.passwordHash)) ||
+        !account
+      ) {
+        reply.status(401).send({ error: { code: 'INVALID_CREDENTIALS' } })
+        return
+      }
+      bucket.count--
+      await signIn(account, now)
+    } finally {
+      activeChecks--
+    }
   }
 
   if (curriculum)
@@ -162,58 +274,150 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       },
     },
     async (request, reply) => {
-      const now = Date.now()
-      for (const [ip, bucket] of attempts) {
-        if (bucket.expiresAt <= now) attempts.delete(ip)
-      }
-      const ip = request.ip
-      const bucket = attempts.get(ip) ?? { expiresAt: now + windowMs, count: 0 }
+      await checkPassword(
+        request,
+        reply,
+        request.body,
+        async (account, now) => {
+          const { token, hash } = newToken()
+          await repository.createSession(
+            account.id,
+            hash,
+            new Date(now + sessionSeconds * 1000),
+            new Date(now),
+            sessionHash(request),
+          )
+          reply.header(
+            'Set-Cookie',
+            sessionCookie(token, sessionSeconds, request.headers.origin ?? ''),
+          )
+          reply.status(200).send(toProfile(account, new Date(now)))
+        },
+      )
+      return reply
+    },
+  )
+
+  app.post(
+    '/auth/devices',
+    {
+      bodyLimit: 4096,
+      config: { deviceSignIn: true },
+      schema: {
+        body: deviceSignInSchema,
+        response: {
+          201: deviceSignInResultSchema,
+          400: errorSchema,
+          401: errorSchema,
+          403: errorSchema,
+          409: errorSchema,
+          429: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      await checkPassword(
+        request,
+        reply,
+        request.body,
+        async (account, now) => {
+          const { token, hash } = newToken()
+          const device = await repository.createDevice(
+            account.id,
+            request.body.deviceName,
+            hash,
+            new Date(now),
+            maxDevicesPerAccount,
+          )
+          if (!device)
+            reply.status(409).send({
+              error: {
+                code: 'DEVICE_LIMIT',
+                params: { limit: maxDevicesPerAccount },
+              },
+            })
+          else
+            reply.status(201).send({
+              device: toDevice(device, device.id),
+              token,
+              profile: toProfile(account, new Date(now)),
+            })
+        },
+      )
+      return reply
+    },
+  )
+
+  app.get(
+    '/auth/devices',
+    { schema: { response: { 200: devicesSchema, 401: errorSchema } } },
+    async (request, reply) => {
+      const auth = await authenticate(request)
+      if (!auth)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      return (await repository.listDevices(auth.profile.id)).map((device) =>
+        toDevice(device, auth.deviceId),
+      )
+    },
+  )
+
+  app.delete(
+    '/auth/devices/:id',
+    {
+      schema: {
+        params: z.object({ id: z.uuid() }),
+        response: {
+          204: z.undefined(),
+          400: errorSchema,
+          401: errorSchema,
+          403: errorSchema,
+          404: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const profile = await getProfile(request)
+      if (!profile)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
       if (
-        bucket.count >= attemptLimit ||
-        activeChecks >= 2 ||
-        (!attempts.has(ip) && attempts.size >= 1000)
-      ) {
-        reply.header(
-          'Retry-After',
-          bucket.count >= attemptLimit
-            ? Math.ceil((bucket.expiresAt - now) / 1000)
-            : 5,
-        )
-        return reply.status(429).send({ error: { code: 'TOO_MANY_ATTEMPTS' } })
-      }
-      bucket.count++
-      attempts.set(ip, bucket)
-      activeChecks++
-      try {
-        const account = await repository.findAccount(request.body.email)
-        if (
-          !(await verifyPassword(
-            request.body.password,
-            account?.passwordHash,
-          )) ||
-          !account
-        ) {
-          return reply
-            .status(401)
-            .send({ error: { code: 'INVALID_CREDENTIALS' } })
-        }
-        const token = randomBytes(32).toString('hex')
-        await repository.createSession(
-          account.id,
-          digest(token),
-          new Date(now + sessionSeconds * 1000),
-          new Date(now),
-          sessionHash(request),
-        )
-        bucket.count--
-        reply.header(
-          'Set-Cookie',
-          sessionCookie(token, sessionSeconds, request.headers.origin ?? ''),
-        )
-        return reply.status(200).send(toProfile(account, new Date(now)))
-      } finally {
-        activeChecks--
-      }
+        !(await repository.revokeDevice(
+          profile.id,
+          request.params.id,
+          new Date(),
+        ))
+      )
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      return reply.status(204).send()
+    },
+  )
+
+  app.post(
+    '/auth/devices/current/token',
+    {
+      schema: {
+        response: {
+          200: deviceKeySchema,
+          401: errorSchema,
+          403: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const auth = await authenticate(request)
+      if (!auth)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      // A browser session has no device key to replace.
+      if (!auth.deviceId)
+        return reply.status(403).send({ error: { code: 'FORBIDDEN' } })
+      const { token, hash } = newToken()
+      const device = await repository.rotateDevice(
+        auth.deviceId,
+        hash,
+        new Date(),
+      )
+      if (!device)
+        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      return { device: toDevice(device, device.id), token }
     },
   )
 

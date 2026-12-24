@@ -15,6 +15,7 @@ export const errorCodeSchema = z.enum([
   'INSUFFICIENT_STOCK',
   'ITEM_IN_USE',
   'MATERIAL_LIMIT',
+  'DEVICE_LIMIT',
   'INVALID_CREDENTIALS',
   'UNAUTHENTICATED',
   'FORBIDDEN',
@@ -25,6 +26,7 @@ export const errorCodeSchema = z.enum([
   'INTERNAL_ERROR',
   'NETWORK_ERROR',
   'INVALID_RESPONSE',
+  'ACCESS_REQUIRED',
 ])
 export const errorSchema = z.object({
   error: z.object({
@@ -79,6 +81,45 @@ export const profilePhotoSchema = z
 export const profilesSchema = z.array(profileSchema)
 export type Login = z.input<typeof loginSchema>
 export type Profile = z.infer<typeof profileSchema>
+
+/** Active device keys an account may hold at once. */
+export const maxDevicesPerAccount = 20
+
+/** Opaque device key: 32 random bytes in hexadecimal, shown only once. */
+export const deviceTokenSchema = z.string().regex(/^[a-f0-9]{64}$/)
+
+export const deviceNameSchema = z.string().trim().min(1).max(64)
+
+/** Sign-in of a mobile device: the account password and a device name. */
+export const deviceSignInSchema = loginSchema
+  .extend({ deviceName: deviceNameSchema })
+  .strict()
+
+export const deviceSchema = z.object({
+  id: z.uuid(),
+  name: z.string().min(1),
+  createdAt: z.iso.datetime(),
+  lastUsedAt: z.iso.datetime(),
+  /** The device key authenticates the request that lists the devices. */
+  current: z.boolean(),
+})
+
+export const devicesSchema = z.array(deviceSchema)
+
+/** A new device key; the server keeps only its hash. */
+export const deviceKeySchema = z.object({
+  device: deviceSchema,
+  token: deviceTokenSchema,
+})
+
+export const deviceSignInResultSchema = deviceKeySchema.extend({
+  profile: profileSchema,
+})
+
+export type DeviceSignIn = z.input<typeof deviceSignInSchema>
+export type Device = z.infer<typeof deviceSchema>
+export type DeviceKey = z.infer<typeof deviceKeySchema>
+export type DeviceSignInResult = z.infer<typeof deviceSignInResultSchema>
 
 export * from './curriculum.js'
 

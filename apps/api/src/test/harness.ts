@@ -34,12 +34,17 @@ export async function migratedDatabaseUrl(folder: string): Promise<string> {
 export async function createHarness(
   configure: (database: Database, folder: string) => Partial<AuthOptions>,
   origins: Iterable<string> = [origin],
+  logs?: string[],
 ) {
   const folder = await mkdtemp(join(tmpdir(), 'promethee-api-'))
   const url = await migratedDatabaseUrl(folder)
   const database = await createDatabase(url)
   const app = await createApp({
     checkDatabase: database.check,
+    ...(logs && {
+      logLevel: 'trace',
+      logStream: { write: (line: string) => void logs.push(line) },
+    }),
     auth: {
       repository: database.auth,
       origins: new Set(origins),

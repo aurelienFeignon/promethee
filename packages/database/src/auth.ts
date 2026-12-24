@@ -31,6 +31,19 @@ function birthColumns(birth: BirthMonth | null) {
   return { birthYear: birth?.year ?? null, birthMonth: birth?.month ?? null }
 }
 
+const day = 24 * 60 * 60 * 1000
+/** A device key unused for this long is refused. */
+export const deviceIdleMs = 90 * day
+/** Least delay between two records of the last use of a device key. */
+const deviceTouchMs = 60 * 60 * 1000
+
+const device = {
+  id: true,
+  name: true,
+  createdAt: true,
+  lastUsedAt: true,
+} as const
+
 export function createAuthRepository(client: PrismaClient) {
   return {
     findAccount: (email: string) =>
@@ -127,6 +140,72 @@ export function createAuthRepository(client: PrismaClient) {
     async revokeSession(tokenHash: string) {
       await client.session.deleteMany({ where: { tokenHash } })
     },
+    /** Adds a device key unless the account already holds `limit` keys. */
+    createDevice: (
+      userId: string,
+      name: string,
+      tokenHash: string,
+      now: Date,
+      limit: number,
+    ) =>
+      client.$transaction(async (transaction) => {
+        const active = await transaction.deviceToken.count({
+          where: { userId, revokedAt: null },
+        })
+        if (active >= limit) return null
+        return transaction.deviceToken.create({
+          data: { userId, name, tokenHash, createdAt: now, lastUsedAt: now },
+          select: device,
+        })
+      }),
+    /**
+     * Profile and device of an active key, and records its use at most
+     * once an hour.
+     */
+    async findDeviceProfile(tokenHash: string, now: Date) {
+      const found = await client.deviceToken.findUnique({
+        where: {
+          tokenHash,
+          revokedAt: null,
+          lastUsedAt: { gt: new Date(now.getTime() - deviceIdleMs) },
+        },
+        select: { id: true, lastUsedAt: true, user: { select: profile } },
+      })
+      if (!found) return null
+      if (now.getTime() - found.lastUsedAt.getTime() >= deviceTouchMs)
+        await client.deviceToken.updateMany({
+          where: { id: found.id, revokedAt: null },
+          data: { lastUsedAt: now },
+        })
+      return { deviceId: found.id, user: found.user }
+    },
+    listDevices: (userId: string) =>
+      client.deviceToken.findMany({
+        where: { userId, revokedAt: null },
+        select: device,
+        orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+      }),
+    /** Revokes a key of the account; false when it has no such active key. */
+    async revokeDevice(userId: string, id: string, now: Date) {
+      const result = await client.deviceToken.updateMany({
+        where: { id, userId, revokedAt: null },
+        data: { revokedAt: now },
+      })
+      return result.count === 1
+    },
+    /** Replaces the key of an active device; null when it was revoked. */
+    rotateDevice: (id: string, tokenHash: string, now: Date) =>
+      client.$transaction(async (transaction) => {
+        const result = await transaction.deviceToken.updateMany({
+          where: { id, revokedAt: null },
+          data: { tokenHash, lastUsedAt: now },
+        })
+        if (result.count !== 1) return null
+        return transaction.deviceToken.findUniqueOrThrow({
+          where: { id },
+          select: device,
+        })
+      }),
   }
 }
 

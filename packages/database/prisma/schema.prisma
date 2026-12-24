@@ -28,6 +28,7 @@ model User {
   birthYear                Int?
   birthMonth               Int?
   sessions                 Session[]
+  devices                  DeviceToken[]
   completions              LessonCompletion[]
   bookmarks                LessonBookmark[]
   exerciseResults          ExerciseResult[]
@@ -57,6 +58,24 @@ model Session {
 
   @@index([userId])
   @@index([expiresAt])
+}
+
+/// Key of a mobile device, sent as `Authorization: Bearer`. Only the SHA-256
+/// of the random key is stored. A revoked key stays listed for the audit
+/// until its account is deleted.
+model DeviceToken {
+  id         String    @id @default(uuid())
+  userId     String
+  name       String
+  tokenHash  String    @unique
+  createdAt  DateTime  @default(now())
+  /// Updated at most once an hour; a key unused for 90 days is refused.
+  lastUsedAt DateTime  @default(now())
+  revokedAt  DateTime?
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Devices of an account in creation order.
+  @@index([userId, createdAt])
 }
 
 model Course {

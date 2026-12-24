@@ -16,5 +16,7 @@
   "ATTACHMENT_LIMIT": "Ce projet a atteint la limite de {limit, number} fichiers. Retire un fichier avant d’en rattacher un autre.",
   "INSUFFICIENT_STOCK": "Le stock ne peut pas devenir négatif : il reste {quantity, number}.",
   "ITEM_IN_USE": "Cet article figure dans le matériel de {count, plural, one {# projet} other {# projets}}. Retire-le de ce matériel avant de le supprimer.",
-  "MATERIAL_LIMIT": "Ce projet prévoit déjà {limit, number} articles. Retire une ligne avant d’en ajouter une autre."
+  "MATERIAL_LIMIT": "Ce projet prévoit déjà {limit, number} articles. Retire une ligne avant d’en ajouter une autre.",
+  "DEVICE_LIMIT": "Ce compte a atteint la limite de {limit, number} appareils. Révoque un appareil depuis les réglages du site avant d’en connecter un autre.",
+  "ACCESS_REQUIRED": "Le contrôle d’accès de l’atelier a expiré. Reconnecte-toi pour continuer."
 }
