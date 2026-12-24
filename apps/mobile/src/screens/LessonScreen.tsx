@@ -79,7 +79,9 @@ export function LessonScreen({
   const onTick = (step: number) => {
     const action = tickStep(step, count)
     if ('bookmark' in action) tick.mutate(action.bookmark)
-    else complete.mutate()
+    // A completed lesson is not completed again: the answer would carry
+    // the first completion date and list old badges as just unlocked.
+    else if (!completed) complete.mutate()
   }
   return (
     <>
@@ -109,7 +111,11 @@ export function LessonScreen({
             bookmarked={current}
             done={doneSteps(bookmark.data?.furthestStep, count, completed)}
             pending={
-              tick.isPending || complete.isPending || !bookmark.isSuccess
+              tick.isPending ||
+              move.isPending ||
+              complete.isPending ||
+              !bookmark.isSuccess ||
+              !status.isSuccess
             }
             onTick={onTick}
             stepRef={(step, view) => {
@@ -123,6 +129,7 @@ export function LessonScreen({
               titles={lesson.steps.map(({ title }) => title)}
               current={current}
               save={move}
+              busy={tick.isPending || complete.isPending}
               onResume={(step) => scrollTo(steps.current.get(step) ?? null)}
             />
           )}

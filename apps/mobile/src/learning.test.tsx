@@ -481,3 +481,41 @@ it('starts a lesson without bookmark from the resume card', async () => {
   expect(screen.getByText('Prochaine leçon · 15 minutes')).toBeOnTheScreen()
   expect(screen.queryByRole('progressbar')).toBeNull()
 })
+
+it('writes the bookmark once at a time and waits for the completion', async () => {
+  let release = () => {}
+  let loadCompletion = () => {}
+  const { state } = lessonServer({
+    [`GET ${lessonPath}/completion`]: () =>
+      new Promise((resolve) => {
+        loadCompletion = () => resolve({ body: { completedAt: null } })
+      }),
+    [`POST ${lessonPath}/bookmark`]: ({ body }: Sent) =>
+      new Promise((resolve) => {
+        release = () => {
+          const { step } = body as { step: number }
+          state.bookmark = { step, furthestStep: step }
+          resolve({ body: state.bookmark })
+        }
+      }),
+  })
+  await openLessonFromResume()
+  const tracer = await screen.findByRole('checkbox', {
+    name: 'Étape faite · Tracer',
+  })
+  // Without the completion, ticking could complete an old lesson again.
+  expect(tracer).toBeDisabled()
+  await act(async () => loadCompletion())
+  await waitFor(() => expect(tracer).toBeEnabled())
+
+  await fireEvent.press(tracer)
+  await fireEvent.press(screen.getByRole('radio', { name: 'Ouvrir Sketcher' }))
+  expect(
+    screen.getByRole('button', { name: 'Enregistrer le repère' }),
+  ).toBeDisabled()
+  await act(async () => release())
+  expect(await screen.findByText('2 / 3 faites')).toBeOnTheScreen()
+  expect(
+    screen.getByRole('button', { name: 'Enregistrer le repère' }),
+  ).toBeEnabled()
+})

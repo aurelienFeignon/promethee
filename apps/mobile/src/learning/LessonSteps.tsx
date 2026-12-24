@@ -174,10 +174,13 @@ export function ReadingBookmark({
   titles,
   current,
   save,
+  busy,
   onResume,
 }: {
   titles: string[]
   current: number | undefined
+  /** Another write of the bookmark is running: wait for it. */
+  busy: boolean
   save: {
     mutate: (step: number, options?: { onSuccess?: () => void }) => void
     isPending: boolean
@@ -211,7 +214,7 @@ export function ReadingBookmark({
       <Button
         variant="outlined"
         label={t(save.isPending ? 'savingCompletion' : 'saveBookmark')}
-        disabled={save.isPending || step === current}
+        disabled={save.isPending || busy || step === current}
         onPress={() => save.mutate(step, { onSuccess: () => setEdited(null) })}
       />
       {Boolean(save.error) && <RequestError error={save.error} />}
