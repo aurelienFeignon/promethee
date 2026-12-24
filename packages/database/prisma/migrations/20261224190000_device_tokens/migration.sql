@@ -1,5 +1,6 @@
--- Keys of the mobile devices (ADR 0004). Only the SHA-256 of each key is
--- stored. Deleting an account deletes its keys.
+-- Keys of the mobile devices (ADR 0004). Only the SHA-256 of each key, and
+-- of the replacement awaiting its first use after a rotation, is stored.
+-- Deleting an account deletes its keys.
 
 -- CreateTable
 CREATE TABLE "DeviceToken" (
@@ -7,6 +8,7 @@ CREATE TABLE "DeviceToken" (
     "userId" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "tokenHash" TEXT NOT NULL,
+    "pendingTokenHash" TEXT,
     "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "lastUsedAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "revokedAt" DATETIME,
@@ -15,6 +17,9 @@ CREATE TABLE "DeviceToken" (
 
 -- CreateIndex
 CREATE UNIQUE INDEX "DeviceToken_tokenHash_key" ON "DeviceToken"("tokenHash");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "DeviceToken_pendingTokenHash_key" ON "DeviceToken"("pendingTokenHash");
 
 -- CreateIndex
 CREATE INDEX "DeviceToken_userId_createdAt_idx" ON "DeviceToken"("userId", "createdAt");

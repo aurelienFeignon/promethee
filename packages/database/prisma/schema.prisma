@@ -61,18 +61,21 @@ model Session {
 }
 
 /// Key of a mobile device, sent as `Authorization: Bearer`. Only the SHA-256
-/// of the random key is stored. A revoked key stays listed for the audit
-/// until its account is deleted.
+/// of the random key is stored. A revoked or idle key is refused, then
+/// deleted at the next device sign-in of its account.
 model DeviceToken {
-  id         String    @id @default(uuid())
-  userId     String
-  name       String
-  tokenHash  String    @unique
-  createdAt  DateTime  @default(now())
+  id               String    @id @default(uuid())
+  userId           String
+  name             String
+  tokenHash        String    @unique
+  /// Replacement of a rotation: it takes over at its first use, and the
+  /// current key keeps working until then.
+  pendingTokenHash String?   @unique
+  createdAt        DateTime  @default(now())
   /// Updated at most once an hour; a key unused for 90 days is refused.
-  lastUsedAt DateTime  @default(now())
-  revokedAt  DateTime?
-  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lastUsedAt       DateTime  @default(now())
+  revokedAt        DateTime?
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   /// Devices of an account in creation order.
   @@index([userId, createdAt])

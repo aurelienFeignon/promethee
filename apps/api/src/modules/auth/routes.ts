@@ -68,11 +68,17 @@ function digest(token: string) {
 }
 
 /**
- * A request with an Authorization header is authenticated by it alone: its
- * cookies are ignored, so a device key never mixes with a browser session.
+ * A request with a Bearer Authorization header is authenticated by it
+ * alone: its cookies are ignored, so a device key never mixes with a
+ * browser session. Other schemes, such as cached Basic credentials, are
+ * ignored and leave the request to its cookie and origin checks.
  */
+function isBearer(request: FastifyRequest) {
+  return /^Bearer\b/i.test(request.headers.authorization ?? '')
+}
+
 function sessionHash(request: FastifyRequest) {
-  if (request.headers.authorization !== undefined) return undefined
+  if (isBearer(request)) return undefined
   const token = request.headers.cookie?.match(
     /(?:^|;\s*)promethee_session=([a-f0-9]{64})(?=;|$)/,
   )?.[1]
@@ -150,9 +156,10 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
     if (
       !['GET', 'HEAD', 'OPTIONS'].includes(request.method) &&
       !origins.has(origin ?? '') &&
-      // A browser cannot add an Authorization header to a cross-site
-      // request without a CORS preflight, which the API never grants.
-      request.headers.authorization === undefined &&
+      // A browser cannot add a Bearer key to a cross-site request without
+      // a CORS preflight, which the API never grants; it may replay cached
+      // Basic credentials, which therefore do not lift the check.
+      bearerHash(request) === undefined &&
       // The device sign-in sets no cookie and returns its key in the body;
       // a native client sends no Origin, a foreign page is still refused.
       !(origin === undefined && request.routeOptions.config.deviceSignIn)
@@ -164,16 +171,26 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   /** Profile of the session cookie or of the device key, and that device. */
   async function authenticate(request: FastifyRequest) {
     const now = new Date()
-    if (request.headers.authorization !== undefined) {
+    if (isBearer(request)) {
       const hash = bearerHash(request)
       const found = hash && (await repository.findDeviceProfile(hash, now))
       return found
-        ? { profile: toProfile(found.user, now), deviceId: found.deviceId }
+        ? {
+            profile: toProfile(found.user, now),
+            deviceId: found.deviceId,
+            keyHash: hash,
+          }
         : null
     }
     const hash = sessionHash(request)
     const account = hash && (await repository.findProfile(hash, now))
-    return account ? { profile: toProfile(account, now) } : null
+    return account
+      ? {
+          profile: toProfile(account, now),
+          deviceId: undefined,
+          keyHash: undefined,
+        }
+      : null
   }
 
   async function getProfile(request: FastifyRequest) {
@@ -355,8 +372,8 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       const auth = await authenticate(request)
       if (!auth)
         return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
-      return (await repository.listDevices(auth.profile.id)).map((device) =>
-        toDevice(device, auth.deviceId),
+      return (await repository.listDevices(auth.profile.id, new Date())).map(
+        (device) => toDevice(device, auth.deviceId),
       )
     },
   )
@@ -399,6 +416,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
           200: deviceKeySchema,
           401: errorSchema,
           403: errorSchema,
+          409: errorSchema,
         },
       },
     },
@@ -407,16 +425,18 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       if (!auth)
         return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
       // A browser session has no device key to replace.
-      if (!auth.deviceId)
+      if (!auth.deviceId || !auth.keyHash)
         return reply.status(403).send({ error: { code: 'FORBIDDEN' } })
       const { token, hash } = newToken()
       const device = await repository.rotateDevice(
         auth.deviceId,
+        auth.keyHash,
         hash,
         new Date(),
       )
+      // Revoked, or replaced meanwhile by the first use of a pending key.
       if (!device)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+        return reply.status(409).send({ error: { code: 'CONFLICT' } })
       return { device: toDevice(device, device.id), token }
     },
   )

@@ -192,16 +192,27 @@ describe('device keys', () => {
         })
       ).statusCode,
     ).toBe(403)
-    // The Authorization header replaces the cookie: a bad key is refused
-    // even next to a valid session.
+    // A Bearer header replaces the cookie: a bad key is refused even next
+    // to a valid session.
     for (const authorization of [
       'Bearer ' + 'f'.repeat(64),
       'Bearer ' + token.toUpperCase(),
-      'Basic ' + token,
-      token,
-      '',
+      'bearer ' + token.slice(1),
     ])
       expect((await get('/me', { authorization, cookie })).statusCode).toBe(401)
+    // Other schemes, which a browser may replay from its cache, neither
+    // authenticate nor lift the origin check.
+    for (const authorization of ['Basic ' + token, token, '']) {
+      expect((await get('/me', { authorization, cookie })).statusCode).toBe(200)
+      expect((await get('/me', { authorization })).statusCode).toBe(401)
+      const logout = await harness.app.inject({
+        method: 'POST',
+        url: '/api/v1/auth/logout',
+        headers: { authorization, cookie, origin: 'https://elsewhere.example' },
+      })
+      expect(logout.statusCode).toBe(403)
+    }
+    expect((await get('/me', { cookie })).statusCode).toBe(200)
     expect((await get('/me', {})).statusCode).toBe(401)
     expect((await get('/me/progress', bearer(token))).statusCode).toBe(200)
   })
@@ -275,7 +286,7 @@ describe('device keys', () => {
     ).not.toContainEqual(expect.objectContaining({ id: second.device.id }))
   })
 
-  it('rotates the key of the calling device', async () => {
+  it('rotates in two steps so that a lost reply keeps the device signed in', async () => {
     const { token, device } = await newDevice('louve@example.com')
     const rotate = (headers: Record<string, string>) =>
       harness.app.inject({
@@ -285,9 +296,15 @@ describe('device keys', () => {
       })
     const rotated = await rotate(bearer(token))
     expect(rotated.statusCode).toBe(200)
-    const next = rotated.json<{ token: string; device: { id: string } }>()
-    expect(next.device.id).toBe(device.id)
-    expect(next.token).not.toBe(token)
+    const lost = rotated.json<{ token: string; device: { id: string } }>()
+    expect(lost.device.id).toBe(device.id)
+    expect(lost.token).not.toBe(token)
+    // The reply was lost: the old key still works and rotates again.
+    expect((await get('/me', bearer(token))).statusCode).toBe(200)
+    const next = (await rotate(bearer(token))).json<{ token: string }>()
+    expect((await get('/me', bearer(lost.token))).statusCode).toBe(401)
+    // The first use of the new key retires the old one.
+    expect((await get('/me', bearer(next.token))).statusCode).toBe(200)
     expect((await get('/me', bearer(token))).statusCode).toBe(401)
     expect((await get('/me', bearer(next.token))).statusCode).toBe(200)
 
@@ -302,6 +319,23 @@ describe('device keys', () => {
     expect((await rotate(bearer(next.token))).statusCode).toBe(401)
   })
 
+  it('refuses the rotation of a key replaced meanwhile', async () => {
+    const { token, device } = await newDevice('louve@example.com')
+    const { auth } = harness.database
+    const hash = (value: string) =>
+      createHash('sha256').update(value).digest('hex')
+    const now = new Date()
+    expect(
+      await auth.rotateDevice(device.id, hash(token), hash('first'), now),
+    ).toMatchObject({ id: device.id })
+    expect(await auth.findDeviceProfile(hash('first'), now)).not.toBeNull()
+    // A concurrent rotation still holding the old key loses.
+    expect(
+      await auth.rotateDevice(device.id, hash(token), hash('second'), now),
+    ).toBeNull()
+    expect(await auth.findDeviceProfile(hash('second'), now)).toBeNull()
+  })
+
   it('refuses a key unused for 90 days and records use hourly', async () => {
     const { token, device } = await newDevice('louve@example.com')
     const hash = createHash('sha256').update(token).digest('hex')
@@ -311,12 +345,51 @@ describe('device keys', () => {
     expect(await auth.findDeviceProfile(hash, later)).toMatchObject({
       deviceId: device.id,
     })
-    const [listed] = (
-      await auth.listDevices((await auth.findAccount('louve@example.com'))!.id)
-    ).filter((entry) => entry.id === device.id)
+    const userId = (await auth.findAccount('louve@example.com'))!.id
+    const [listed] = (await auth.listDevices(userId, later)).filter(
+      (entry) => entry.id === device.id,
+    )
     expect(listed!.lastUsedAt).toEqual(later)
     const idle = new Date(later.getTime() + 90 * 24 * 60 * 60 * 1000)
     expect(await auth.findDeviceProfile(hash, idle)).toBeNull()
+    // An idle key is no longer listed.
+    expect(
+      (await auth.listDevices(userId, idle)).some(
+        (entry) => entry.id === device.id,
+      ),
+    ).toBe(false)
+  })
+
+  it('frees the places of revoked and idle keys and deletes them', async () => {
+    const email = 'idle@example.com'
+    const { auth } = harness.database
+    const account = await createAccount(email, 'LEARNER')
+    const keys = []
+    for (let index = 0; index < maxDevicesPerAccount; index++)
+      keys.push(await newDevice(email, `Device ${index}`))
+    const now = new Date()
+    const idle = new Date(now.getTime() + 91 * 24 * 60 * 60 * 1000)
+    const add = (hash: string, at: Date) =>
+      auth.createDevice(account.id, 'New', hash, at, maxDevicesPerAccount)
+    expect(await add('f'.repeat(64), now)).toBeNull()
+    await auth.revokeDevice(account.id, keys[0]!.device.id, now)
+    const sqlite = new DatabaseSync(join(harness.folder, 'test.db'))
+    const rows = () =>
+      (
+        sqlite
+          .prepare('SELECT count(*) AS n FROM "DeviceToken" WHERE userId = ?')
+          .get(account.id) as { n: number }
+      ).n
+    try {
+      expect(rows()).toBe(maxDevicesPerAccount)
+      expect(await add('e'.repeat(64), now)).not.toBeNull()
+      // The revoked row is gone; once idle, all the others go too.
+      expect(rows()).toBe(maxDevicesPerAccount)
+      expect(await add('d'.repeat(64), idle)).not.toBeNull()
+      expect(rows()).toBe(1)
+    } finally {
+      sqlite.close()
+    }
   })
 
   it('stores and logs only hashes of the keys', async () => {
