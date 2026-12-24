@@ -1,0 +1,76 @@
+import { useCallback, useEffect, useState } from 'react'
+import { BackHandler } from 'react-native'
+
+/** Slugs that name a published lesson. */
+export interface LessonSlugs {
+  courseSlug: string
+  moduleSlug: string
+  lessonSlug: string
+}
+
+/**
+ * Screens of the signed-in app. The site's routes become a stack of these
+ * states: no router, the history is the stack itself.
+ */
+export type Route =
+  | { name: 'home' }
+  | { name: 'catalog' }
+  | { name: 'course'; courseSlug: string }
+  | ({ name: 'lesson' } & LessonSlugs)
+
+export type Navigate = (route: Route) => void
+
+/** Stable key of a route, to give each screen a fresh scroll position. */
+export function routeKey(route: Route) {
+  switch (route.name) {
+    case 'home':
+    case 'catalog':
+      return route.name
+    case 'course':
+      return `course/${route.courseSlug}`
+    case 'lesson':
+      return `lesson/${route.courseSlug}/${route.moduleSlug}/${route.lessonSlug}`
+  }
+}
+
+/**
+ * Pushes a route. Opening home goes back to the root, and opening a route
+ * already in the stack returns to it instead of piling up a loop.
+ */
+export function push(stack: Route[], route: Route): Route[] {
+  if (route.name === 'home') return stack.slice(0, 1)
+  const key = routeKey(route)
+  const index = stack.findIndex((entry) => routeKey(entry) === key)
+  return index >= 0 ? stack.slice(0, index + 1) : [...stack, route]
+}
+
+/** Removes the top route; home always stays. */
+export function pop(stack: Route[]): Route[] {
+  return stack.length > 1 ? stack.slice(0, -1) : stack
+}
+
+/**
+ * Stack navigation of the signed-in app, from home. The Android back
+ * button returns to the previous screen, then leaves the app from home.
+ */
+export function useNavigator() {
+  const [stack, setStack] = useState<Route[]>([{ name: 'home' }])
+  const navigate = useCallback<Navigate>(
+    (route) => setStack((current) => push(current, route)),
+    [],
+  )
+  const back = useCallback(() => setStack(pop), [])
+  const canGoBack = stack.length > 1
+  useEffect(() => {
+    if (!canGoBack) return
+    const subscription = BackHandler.addEventListener(
+      'hardwareBackPress',
+      () => {
+        back()
+        return true
+      },
+    )
+    return () => subscription.remove()
+  }, [canGoBack, back])
+  return { route: stack.at(-1)!, navigate, back, canGoBack }
+}

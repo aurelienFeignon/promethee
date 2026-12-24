@@ -2,36 +2,49 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import type { MobileClient } from '../api'
-import { Body, Button, Message, Panel, RequestError } from '../components/ui'
+import {
+  Body,
+  Button,
+  Message,
+  Panel,
+  ProgressBar,
+  QueryState,
+  RequestError,
+} from '../components/ui'
+import { useLearningResume } from '../learning/queries'
+import type { Learner } from '../learning/queries'
+import type { Navigate } from '../navigation'
 import { profileKey } from '../session/useSession'
 import { space, usePalette } from '../theme'
 
 /**
- * First home of the app: the profile and the « Reprendre » card prove the
- * chain app → Access → API with the device key.
+ * Home of the app: the profile, the « Reprendre » card that opens the
+ * lesson, the way to the courses and the sign-out.
  */
 export function HomeScreen({
   client,
   server,
+  navigate,
   onSignOut,
 }: {
   client: MobileClient
   server: string
+  navigate: Navigate
   onSignOut: () => Promise<void>
 }) {
-  const { t } = useTranslation(['mobile', 'auth', 'dashboard', 'curriculum'])
+  const { t } = useTranslation([
+    'mobile',
+    'auth',
+    'dashboard',
+    'curriculum',
+    'navigation',
+  ])
   const palette = usePalette()
   const profile = useQuery({
     queryKey: profileKey,
     queryFn: ({ signal }) => client.getProfile(signal),
   })
-  const resume = useQuery({
-    queryKey: ['resume', profile.data?.id],
-    queryFn: ({ signal }) => client.getLearningResume(signal),
-    enabled: Boolean(profile.data),
-  })
   const signOut = useMutation({ mutationFn: onSignOut })
-  const next = resume.data?.resume
 
   return (
     <>
@@ -61,39 +74,17 @@ export function HomeScreen({
         <Body muted>{t('mobile:connectedTo', { server })}</Body>
       </Panel>
       {profile.data && (
-        <Panel>
-          <Text
-            accessibilityRole="header"
-            style={{ color: palette.primary, fontWeight: '700', fontSize: 14 }}
-          >
-            {t('dashboard:resumeTitle').toUpperCase()}
-          </Text>
-          {resume.isPending && (
-            <Message>{t('dashboard:resumeLoading')}</Message>
-          )}
-          {resume.isError && <RequestError error={resume.error} />}
-          {resume.data && !next && <Body>{t('dashboard:resumeEmpty')}</Body>}
-          {next && (
-            <View style={{ gap: space(2) }}>
-              <Text style={{ color: palette.info }}>
-                {next.course.title} · {next.module.title}
-              </Text>
-              <Text
-                style={{ color: palette.text, fontSize: 20, fontWeight: '700' }}
-              >
-                {next.lesson.title}
-              </Text>
-              <Body muted>
-                {next.step
-                  ? t('curriculum:playerProgress', {
-                      step: next.step,
-                      count: next.lesson.stepCount,
-                    })
-                  : t('dashboard:resumeNext')}
-              </Body>
-            </View>
-          )}
-        </Panel>
+        <ResumeCard
+          learner={{ client, userId: profile.data.id }}
+          navigate={navigate}
+        />
+      )}
+      {profile.data && (
+        <Button
+          variant="outlined"
+          label={t('dashboard:explore')}
+          onPress={() => navigate({ name: 'catalog' })}
+        />
       )}
       <Panel>
         <Body muted>{t('mobile:signOutHelp')}</Body>
@@ -106,5 +97,86 @@ export function HomeScreen({
         />
       </Panel>
     </>
+  )
+}
+
+/**
+ * « Reprendre mon apprentissage »: the lesson chosen by the API, its
+ * bookmarked step, and the way into the lesson.
+ */
+function ResumeCard({
+  learner,
+  navigate,
+}: {
+  learner: Learner
+  navigate: Navigate
+}) {
+  const { t } = useTranslation(['dashboard', 'curriculum'])
+  const palette = usePalette()
+  const query = useLearningResume(learner)
+  const next = query.data?.resume
+  const step = next?.step
+    ? t('curriculum:playerProgress', {
+        step: next.step,
+        count: next.lesson.stepCount,
+      })
+    : null
+  return (
+    <Panel>
+      <Text
+        accessibilityRole="header"
+        style={{ color: palette.primary, fontWeight: '700', fontSize: 14 }}
+      >
+        {t('resumeTitle').toUpperCase()}
+      </Text>
+      <QueryState query={query} loadingText={t('resumeLoading')} />
+      {next && (
+        <>
+          <View style={{ gap: space(2) }}>
+            <Text style={{ color: palette.info }}>
+              {next.course.title} · {next.module.title}
+            </Text>
+            <Text
+              style={{ color: palette.text, fontSize: 20, fontWeight: '700' }}
+            >
+              {next.lesson.title}
+            </Text>
+            <Body muted>
+              {step ?? t('resumeNext')} ·{' '}
+              {t('curriculum:duration', { minutes: next.lesson.minutes })}
+            </Body>
+          </View>
+          {step && next.step && (
+            <ProgressBar
+              label={step}
+              value={next.step}
+              max={next.lesson.stepCount}
+              height={12}
+            />
+          )}
+          <Button
+            label={t(step ? 'resumeAction' : 'resumeStart')}
+            onPress={() =>
+              navigate({
+                name: 'lesson',
+                courseSlug: next.course.slug,
+                moduleSlug: next.module.slug,
+                lessonSlug: next.lesson.slug,
+              })
+            }
+          />
+        </>
+      )}
+      {query.isSuccess && !next && (
+        <>
+          <Body>{t('resumeEmpty')}</Body>
+          <Button
+            variant="outlined"
+            label={t('resumeChoose')}
+            onPress={() => navigate({ name: 'catalog' })}
+          />
+        </>
+      )}
+    </Panel>
   )
 }

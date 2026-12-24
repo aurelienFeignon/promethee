@@ -6,6 +6,18 @@ Client Android en React Native avec Expo SDK 58. Les décisions figurent dans `d
 
 `EXPO_PUBLIC_API_URL` donne l’origine HTTPS du site qui sert `/api/v1`. Elle est lue au moment du bundle, depuis le shell ou depuis `apps/mobile/.env`, et n’a pas de valeur par défaut. Sans adresse valide, l’app affiche une erreur. En CI, elle vient de la variable de dépôt du même nom.
 
+## Écrans et navigation
+
+Une fois l’appareil connecté, l’app ouvre l’accueil : profil, carte « Reprendre mon apprentissage » et accès aux parcours. Les écrans reprennent ceux du site (`apps/web/src/features/curriculum`) avec les mêmes routes de l’API, les mêmes clés de requête TanStack Query et les catalogues `@promethee/i18n` :
+
+- **Parcours** : cartes des parcours publiés, âge visé, « Adapté à ton âge » et progression ;
+- **Parcours détaillé** : en-tête, progression et chemin pédagogique, module par module, avec ses leçons ;
+- **Leçon** : fil d’Ariane, objectif, durée et nombre d’étapes, étapes à cocher, schéma coté et aide « Je suis bloqué » pour la première esquisse FreeCAD, repère de lecture, QCM, réalisation, fin de leçon et leçons voisines.
+
+Cocher une étape enregistre le repère à l’étape suivante, ce qui la compte comme faite, comme lorsque le lecteur pas à pas du site avance. Cocher la dernière étape termine la leçon. Une étape faite ne se décoche pas, car l’API ne fait jamais reculer l’étape la plus avancée. La réalisation se choisit parmi les fichiers STL déjà déposés ; le dépôt et l’aperçu 3D restent sur le site.
+
+La navigation est une pile d’états (`src/navigation.ts`), sans routeur : chaque écran a sa page, remise en haut, et le bouton retour d’Android dépile jusqu’à l’accueil. Une bibliothèque comme React Navigation n’apporterait rien à quatre écrans et alourdirait l’APK. Les composants partagés (`src/components/ui.tsx`) respectent la cible tactile de 48 dp, 56 dp pour les réponses, et suivent le thème clair ou sombre du système avec `@promethee/design-tokens`.
+
 ## Commandes
 
 ```sh

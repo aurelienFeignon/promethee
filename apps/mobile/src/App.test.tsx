@@ -104,7 +104,10 @@ it('connects a device from the first launch to the resume card, then signs out',
   expect(calls[1]!.headers.authorization).toBeUndefined()
   expect(stored('device')).toMatchObject({ id: device.id, token: deviceToken })
   expect(await screen.findByText('Tracer un rectangle')).toBeOnTheScreen()
-  expect(screen.getByText('Étape 3 sur 6')).toBeOnTheScreen()
+  expect(screen.getByText('Étape 3 sur 6 · 15 minutes')).toBeOnTheScreen()
+  expect(
+    screen.getByRole('progressbar', { name: 'Étape 3 sur 6' }),
+  ).toBeOnTheScreen()
   expect(calls.at(-1)!.headers.authorization).toBe(`Bearer ${deviceToken}`)
 
   await fireEvent.press(screen.getByRole('button', { name: 'Se déconnecter' }))

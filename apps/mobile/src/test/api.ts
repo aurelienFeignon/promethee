@@ -115,3 +115,138 @@ export const resume = {
     },
   },
 }
+
+/** Published content and learner data of the course screens. */
+export const learning = {
+  catalog: [
+    {
+      slug: 'freecad',
+      title: 'FreeCAD',
+      summary: 'Dessiner des pièces en 3D.',
+      locale: 'fr',
+      audience: { minAge: 9, maxAge: null },
+    },
+    {
+      slug: 'electronics',
+      title: 'Electronics',
+      summary: 'Circuits in English only.',
+      locale: 'en',
+      audience: { minAge: 12, maxAge: 14 },
+    },
+  ],
+  course: {
+    slug: 'freecad',
+    title: 'FreeCAD',
+    summary: 'Dessiner des pièces en 3D.',
+    locale: 'fr',
+    audience: { minAge: 9, maxAge: null },
+    modules: [
+      {
+        slug: 'discovery',
+        title: 'Découverte',
+        locale: 'fr',
+        lessons: [
+          {
+            slug: 'interface',
+            title: 'L’interface',
+            locale: 'fr',
+            minutes: 10,
+          },
+          {
+            slug: 'first-sketch',
+            title: 'Première esquisse',
+            locale: 'fr',
+            minutes: 20,
+          },
+        ],
+      },
+      {
+        slug: 'parts',
+        title: 'Pièces',
+        locale: 'fr',
+        lessons: [
+          { slug: 'pad', title: 'Protrusion', locale: 'fr', minutes: 15 },
+        ],
+      },
+    ],
+  },
+  progress: {
+    courses: [
+      {
+        slug: 'freecad',
+        completedLessons: 1,
+        totalLessons: 3,
+        status: 'IN_PROGRESS',
+        modules: [
+          {
+            slug: 'discovery',
+            completedLessons: 1,
+            totalLessons: 2,
+            status: 'IN_PROGRESS',
+          },
+          {
+            slug: 'parts',
+            completedLessons: 0,
+            totalLessons: 1,
+            status: 'NOT_STARTED',
+          },
+        ],
+      },
+    ],
+  },
+  lesson: {
+    slug: 'first-sketch',
+    title: 'Première esquisse',
+    locale: 'fr',
+    minutes: 20,
+    courseSlug: 'freecad',
+    moduleSlug: 'discovery',
+    summary: 'Tracer un rectangle de 40 × 25 mm.',
+    steps: [
+      { title: 'Ouvrir Sketcher', instruction: 'Crée une esquisse.' },
+      {
+        title: 'Tracer',
+        instruction: 'Trace un rectangle.\n\nPeu importe la taille.',
+      },
+      { title: 'Coter', instruction: 'Donne 40 et 25 mm.' },
+    ],
+  },
+  exercise: {
+    prompt: 'Quelle contrainte fixe une longueur ?',
+    choices: { a: 'Une cote', b: 'Une coïncidence', c: 'Une symétrie' },
+    locale: 'fr',
+    result: null,
+  },
+  artifacts: {
+    entries: [
+      {
+        id: '0b6c3c1a-6f1e-4c2a-9a39-6a0f2b9e0001',
+        filename: 'plaque.stl',
+        size: 1200,
+        triangles: 12,
+        createdAt: '2026-12-20T10:00:00.000Z',
+        uploadedBy: 'Louve',
+      },
+    ],
+    hasMore: false,
+  },
+}
+
+/** API path of the first FreeCAD sketch lesson. */
+export const lessonPath =
+  '/paths/freecad/modules/discovery/lessons/first-sketch'
+
+/** Stores a valid Access pass and a fresh device key: the app opens home. */
+export function storeSession() {
+  secureStore.set(
+    'promethee.access',
+    JSON.stringify({
+      token: accessToken(Math.floor(Date.now() / 1000) + 3600),
+      expiresAt: Date.now() + 3600_000,
+    }),
+  )
+  secureStore.set(
+    'promethee.device',
+    JSON.stringify({ id: device.id, token: deviceToken, issuedAt: Date.now() }),
+  )
+}

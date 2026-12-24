@@ -11,3 +11,5 @@ export function usePalette(): Palette {
 export const { radius, touchSize } = designTokens
 /** Spacing unit of the tokens, in density-independent pixels. */
 export const space = (steps: number) => steps * designTokens.spacing
+/** Monospace face of the technical labels; Android names it so. */
+export const monoFont = 'monospace'

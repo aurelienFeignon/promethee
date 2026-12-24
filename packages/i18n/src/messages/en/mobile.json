@@ -11,5 +11,7 @@
   "defaultDeviceName": "Android phone",
   "connectedTo": "Connected to {server}",
   "signOutHelp": "Signing out revokes the key of this device.",
-  "serverMissing": "This build of the app does not know the workshop address. It must be built with a valid address in EXPO_PUBLIC_API_URL."
+  "serverMissing": "This build of the app does not know the workshop address. It must be built with a valid address in EXPO_PUBLIC_API_URL.",
+  "back": "Back",
+  "realizationOnSite": "Files are uploaded in the library of the website."
 }
