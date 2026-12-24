@@ -1,6 +1,6 @@
 # Parcours Premiers pas en 3D avec SolidCraft
 
-Brouillon **non publié**, hors du dépôt (`drafts/solidcraft-first-steps/`). Version 2 du 24 décembre 2026 : elle applique en entier `corrections-v2.md` (relectures pédagogie et sécurité, arbitrages de la session). Slug `solidcraft-first-steps`. Il se place **avant** le cursus `freecad`.
+Parcours **non publié**, dans `content/solidcraft-first-steps/`. Version 2 du 24 décembre 2026, après relectures pédagogie et sécurité, contre-relecture et revue de code ; les notes de travail (`verification-2026-12-24.md`, `corrections-v2.md`) restent hors dépôt dans `~/.cache/promethee-autonome/drafts/solidcraft-first-steps/`. Slug `solidcraft-first-steps`. Il se place **avant** le cursus `freecad`.
 
 Neuf leçons en quatre modules, 2 h 30 en tout : six leçons de 15 minutes et trois de 20 minutes. L’enfant tourne autour d’un objet et dessine une esquisse cotée. Il lui donne de l’épaisseur et la mesure, la modifie depuis l’Historique, place un trou, arrondit les coins puis perce une face. Il construit enfin seul un porte-clés et en vérifie le STL dans Prométhée.
 
@@ -9,9 +9,9 @@ Le plan suit la section 6 de `solidcraft-etude.md`, corrigée par `verification-
 ## Validation faite
 
 - Le JSON valide `courseSourceSchema` avec `promethee-pn` et `tsx`.
-- La validation a tourné sur une copie dans `.claude/tmp-solidcraft/`, supprimée ensuite.
+- Le parcours est validé à chaque CI par `apps/api/src/modules/curriculum/content-sources.test.ts`.
 - Le même script a vérifié la parité FR/EN des étapes, la présence d’une étape « Sécurité… » et une dernière consigne commençant par « Résultat attendu. » ou « Expected result. ».
-- Ni `content/` ni le dépôt n’ont été modifiés : `git status` reste propre.
+- La relecture automatisée à chaque nouvelle version de SolidCraft n’existe pas encore : d’ici là, l’adulte consulte la page des versions une fois par mois.
 
 ## Public
 
@@ -186,7 +186,7 @@ Mots lus par l’enfant : texte français des étapes, sans l’étape adulte ni
 
 ## Sécurité
 
-- **Écran.** Écran à une longueur de bras (AAO). Regard au loin à la fin de la séance, sans durée officielle (HCSP, ministère de la Santé). Pas d’écran dans l’heure avant le coucher (HCSP 2020, carnet de santé 2025). Les formulations et leurs sources reprennent `drafts/microbit-night-light/securite-verification.md`, sections 4a à 4d. Les leçons de 20 minutes contiennent une étape « Pause des yeux ».
+- **Écran.** Écran à une longueur de bras (AAO). Regard au loin à la fin de la séance, sans durée officielle (HCSP, ministère de la Santé). Pas d’écran dans l’heure avant le coucher (HCSP 2020, carnet de santé 2025). Les formulations et leurs sources reprennent `~/.cache/promethee-autonome/drafts/microbit-night-light/securite-verification.md`, sections 4a à 4d. Les leçons de 20 minutes contiennent une étape « Pause des yeux ».
 - **Internet et vie privée.**
   - Pas de compte. On ne touche ni à l’assistant IA, ni à EasyPrint, ni à Discord.
   - Devant une question à l’écran, on appelle l’adulte. La consigne demande à l’enfant de ne pas toucher à la notice des statistiques et d’appeler l’adulte.
@@ -230,10 +230,10 @@ Il faut ensuite la relecture de `pedagogy-reviewer` et la décision d’Aurélie
 **Internes**
 
 - `~/.cache/promethee-autonome/solidcraft-etude.md` (0.70.0, 23/12/2026).
-- `drafts/solidcraft-first-steps/verification-2026-12-24.md`, qui prime.
+- `~/.cache/promethee-autonome/drafts/solidcraft-first-steps/verification-2026-12-24.md`, qui prime.
 - `pedagogie-principes.md`.
-- `drafts/solidcraft-first-steps/corrections-v2.md` (relectures pédagogie et sécurité).
-- Brouillons `custom-object` et `microbit-night-light`, pour la forme ; `drafts/microbit-night-light/securite-verification.md` (4a à 4d) pour les règles d’écran et leurs sources (AAO, HCSP, ministère de la Santé, carnet de santé 2025).
+- `~/.cache/promethee-autonome/drafts/solidcraft-first-steps/corrections-v2.md` (relectures pédagogie et sécurité).
+- Brouillons `custom-object` et `microbit-night-light`, pour la forme ; `~/.cache/promethee-autonome/drafts/microbit-night-light/securite-verification.md` (4a à 4d) pour les règles d’écran et leurs sources (AAO, HCSP, ministère de la Santé, carnet de santé 2025).
 - `content/freecad/` et `packages/contracts/src/curriculum.ts`.
 - Libellés Prométhée dans `packages/i18n/src/messages/{fr,en}/{curriculum,library}.json`.
 
