@@ -29,6 +29,7 @@ import { resolveLocale } from '@promethee/i18n'
 import App from '../../App'
 import { ProfilePhotoControls, profilePhotoKey } from './ProfilePhotoControls'
 import { Preferences } from '../../components/Preferences'
+import { DevicesPanel } from './DevicesPanel'
 import { useRealtimeEvents } from '../realtime/useRealtimeEvents'
 
 // The player and its animations load only when a lesson is played.
@@ -126,6 +127,7 @@ export function SessionGate() {
         }
         accountActions={
           <Stack spacing={2}>
+            <DevicesPanel key={profile.id} userId={profile.id} />
             {logout.isError && (
               <Alert severity="error">
                 {t(`errors:${errorCode(logout.error)}`)}

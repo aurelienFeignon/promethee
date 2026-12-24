@@ -36,6 +36,7 @@ const workshopRoutes = {
   'GET /me/photo': { body: { image: null } },
   'GET /me/resume': { body: { resume: null } },
   'GET /me/progress': { body: { courses: [] } },
+  'GET /auth/devices': { body: [] },
 }
 const photo = btoa('profile photo bytes')
 
@@ -188,6 +189,9 @@ it('shows the profile photo and signs out from the account dialog', async () => 
   const dialog = screen.getByRole('dialog', { name: 'Mon compte' })
   expect(
     within(dialog).getByRole('button', { name: 'Changer la photo' }),
+  ).toBeTruthy()
+  expect(
+    await within(dialog).findByText('Aucun appareil mobile n’est connecté.'),
   ).toBeTruthy()
   await userEvent.click(
     within(dialog).getByRole('button', { name: 'Se déconnecter' }),
