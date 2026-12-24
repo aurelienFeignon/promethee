@@ -59,11 +59,48 @@ it('runs a write after an open transaction instead of inside it', async () => {
   expect(await installations()).toBe(before + 1)
 })
 
-it('runs reads at once and waits only for writes', async () => {
+it('keeps reads out of an open transaction', async () => {
+  const before = await installations()
   const held = await holdTransaction()
-  await expect(installations()).resolves.toEqual(expect.any(Number))
+  // Inside the transaction, this read would count its uncommitted row.
+  const read = installations().then((count) => count)
+  await new Promise((resolve) => setTimeout(resolve, 50))
   held.release()
   await held.done
+  expect(await read).toBe(before)
+  expect(
+    await client.$queryRaw<{ count: bigint }[]>`
+      SELECT COUNT(*) AS count FROM Installation`,
+  ).toEqual([{ count: BigInt(before) }])
+})
+
+it('refuses the queued client inside a transaction instead of blocking', async () => {
+  await expect(
+    client.$transaction(async () => client.installation.count()),
+  ).rejects.toThrow('use the transaction client')
+  await expect(
+    client.$transaction(async () => client.$transaction(async () => 1)),
+  ).rejects.toThrow('use the transaction client')
+  // The queue is free again.
+  await expect(installations()).resolves.toEqual(expect.any(Number))
+})
+
+it('gives up a query that waits too long for its turn', async () => {
+  const impatient = serializeWrites(raw, { timeout: 20 })
+  let release = () => {}
+  const held = impatient.$transaction(
+    () => new Promise<void>((resolve) => (release = resolve)),
+  )
+  const before = await raw.installation.count()
+  const late = impatient.installation.create({ data: {} }).then(
+    () => 'ran',
+    (error: Error) => error.message,
+  )
+  expect(await late).toBe('Database queue wait over 20 ms')
+  release()
+  await held
+  // The expired query never ran, and the queue goes on.
+  expect(await impatient.installation.count()).toBe(before)
 })
 
 it('keeps the queue going after a failed write', async () => {

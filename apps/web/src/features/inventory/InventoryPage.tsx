@@ -236,6 +236,16 @@ export function InventoryPage({ userId }: { userId: string }) {
     setNotice(message)
   }
   const entries = list.data?.entries
+  // A later page found empty, by a deletion or by another profile: go back
+  // one. An empty page left in cache is being read again: wait for it.
+  const emptyPage =
+    page > 1 &&
+    !list.isPlaceholderData &&
+    !list.isFetching &&
+    entries?.length === 0
+  useEffect(() => {
+    if (emptyPage) setPage((current) => current - 1)
+  }, [emptyPage])
 
   return (
     <Stack component="main" spacing={4} sx={{ py: 2 }}>
@@ -334,6 +344,7 @@ export function InventoryPage({ userId }: { userId: string }) {
         </Typography>
       )}
       {entries?.length === 0 &&
+        !emptyPage &&
         (filtered ? (
           <EmptyState
             icon="inventory"
@@ -433,11 +444,7 @@ export function InventoryPage({ userId }: { userId: string }) {
           }}
           onDeleted={() => {
             // Close the dialog first: while open, it keeps the focus.
-            flushSync(() => {
-              done(t('itemDeleted', { name: opened.item.name }))
-              // The last item of a later page: show the previous page.
-              if (page > 1 && entries?.length === 1) setPage(page - 1)
-            })
+            flushSync(() => done(t('itemDeleted', { name: opened.item.name })))
             heading.current?.focus()
           }}
         />

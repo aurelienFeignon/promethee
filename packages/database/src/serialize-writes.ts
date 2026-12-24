@@ -1,53 +1,87 @@
+import { AsyncLocalStorage } from 'node:async_hooks'
 import type { PrismaClient } from '../generated/prisma/client.js'
 
-const mutations = new Set([
-  'create',
-  'createMany',
-  'createManyAndReturn',
-  'update',
-  'updateMany',
-  'updateManyAndReturn',
-  'upsert',
-  'delete',
-  'deleteMany',
+/** Raw queries of the client, queued like the model queries. */
+const rawQueries = new Set([
+  '$queryRaw',
+  '$queryRawUnsafe',
+  '$executeRaw',
+  '$executeRawUnsafe',
 ])
 
-/** The Prisma query behind a queued write, for batch transactions. */
+/** The Prisma query behind a queued one, for batch transactions. */
 const query = Symbol('query')
 type Queued = Promise<unknown> & { [query]: unknown }
 
 /**
- * The SQLite adapter runs every query on one better-sqlite3 connection. A
- * write issued while an interactive transaction is open would run inside
- * it, and its ROLLBACK would undo a write already confirmed to another
- * request. This client queues transactions and the writes made outside
- * them, so that they run one at a time; reads are not queued.
+ * The SQLite adapter runs every query on one better-sqlite3 connection, so
+ * a query issued while an interactive transaction is open runs inside it:
+ * a read would see its uncommitted state, and its ROLLBACK would undo a
+ * write already confirmed to another request. This client queues every
+ * query, reads included, and every transaction, so that they run one at a
+ * time.
  *
  * The client handed to a transaction callback is Prisma's own and is not
- * queued, so writes inside a transaction go through it. Writing through
- * this client from inside a transaction callback would wait for the
- * transaction to end: a deadlock.
+ * queued: queries inside a transaction go through it. A call to this
+ * client from inside a transaction callback would wait for the transaction
+ * to end; it fails at once instead. A query that waits longer than
+ * `timeout` milliseconds for its turn fails too, and never runs.
  */
-export function serializeWrites(client: PrismaClient): PrismaClient {
-  let queue: Promise<unknown> = Promise.resolve()
+export function serializeWrites(
+  client: PrismaClient,
+  { timeout = 10_000 }: { timeout?: number } = {},
+): PrismaClient {
+  const inTransaction = new AsyncLocalStorage<true>()
+  let queue: Promise<void> = Promise.resolve()
+
   function exclusive<T>(run: () => PromiseLike<T>): Promise<T> {
-    const result = queue.then(run)
-    queue = result.catch(() => undefined)
-    return result
+    if (inTransaction.getStore())
+      return Promise.reject(
+        new Error(
+          'Database queried outside the open transaction: use the transaction client',
+        ),
+      )
+    const previous = queue
+    let release = () => {}
+    queue = previous.then(() => new Promise<void>((done) => (release = done)))
+    return new Promise<T>((resolve, reject) => {
+      let expired = false
+      const timer = setTimeout(() => {
+        expired = true
+        reject(new Error(`Database queue wait over ${timeout} ms`))
+      }, timeout)
+      void previous.then(() => {
+        clearTimeout(timer)
+        if (expired) return release()
+        Promise.resolve()
+          .then(run)
+          .then(resolve, reject)
+          .finally(() => release())
+      })
+    })
   }
-  // Like a Prisma query, a write only runs once awaited, so that a batch
-  // transaction can still take it.
+  // Like a Prisma query, a queued one only runs once awaited, so that a
+  // batch transaction can still take it.
   function queued(pending: PromiseLike<unknown>): Queued {
     let started: Promise<unknown> | undefined
     const run = () => (started ??= exclusive(() => pending))
     return {
       [query]: pending,
-      [Symbol.toStringTag]: 'QueuedWrite',
+      [Symbol.toStringTag]: 'QueuedQuery',
       then: (fulfilled, rejected) => run().then(fulfilled, rejected),
       catch: (rejected) => run().catch(rejected),
       finally: (settled) => run().finally(settled),
     }
   }
+  const queuedCall =
+    (target: object, method: unknown) =>
+    (...args: unknown[]) =>
+      queued(
+        (method as (...input: unknown[]) => PromiseLike<unknown>).apply(
+          target,
+          args,
+        ),
+      )
   const delegates = new Map<string, object>()
 
   return new Proxy(client, {
@@ -59,32 +93,26 @@ export function serializeWrites(client: PrismaClient): PrismaClient {
             target.$transaction(
               (Array.isArray(input)
                 ? input.map((item: Partial<Queued>) => item[query] ?? item)
-                : input) as never,
+                : (transaction: unknown) =>
+                    inTransaction.run(true, () =>
+                      (input as (transaction: unknown) => unknown)(transaction),
+                    )) as never,
               options as never,
             ),
           )
-      if (
-        typeof property !== 'string' ||
-        property.startsWith('$') ||
-        typeof value !== 'object' ||
-        value === null
-      )
+      if (typeof property !== 'string') return value
+      if (rawQueries.has(property)) return queuedCall(target, value)
+      if (property.startsWith('$') || typeof value !== 'object' || !value)
         return value
-      // A model delegate: queue its writes, leave its reads alone.
+      // A model delegate: queue its queries, leave its other members.
       let delegate = delegates.get(property)
       if (!delegate) {
         delegate = new Proxy(value, {
           get(model, method, modelReceiver) {
             const member: unknown = Reflect.get(model, method, modelReceiver)
-            if (typeof method !== 'string' || !mutations.has(method))
-              return member
-            return (...args: unknown[]) =>
-              queued(
-                (member as (...input: unknown[]) => PromiseLike<unknown>).apply(
-                  model,
-                  args,
-                ),
-              )
+            return typeof member === 'function'
+              ? queuedCall(model, member)
+              : member
           },
         })
         delegates.set(property, delegate)

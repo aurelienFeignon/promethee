@@ -41,8 +41,8 @@ async function conflictOrMissing(reader: Reader, id: string) {
 export function createInventoryRepository(client: PrismaClient) {
   const items = client.inventoryItem
 
-  // Writes are queued by `serializeWrites`: no write lands inside another
-  // request's transaction, so only `adjust`, with its two writes, needs one.
+  // Queries are queued by `serializeWrites`: none runs inside another
+  // request's transaction.
   return {
     list(
       { category, lowStock, search }: InventoryFilters,
@@ -85,13 +85,16 @@ export function createInventoryRepository(client: PrismaClient) {
               : undefined,
         },
       }),
-    async update(id: string, { version, ...input }: InventoryItemUpdateData) {
-      const [item] = await items.updateManyAndReturn({
-        where: { id, version },
-        data: { ...input, version: { increment: 1 } },
-      })
-      return item ? ({ item } as const) : conflictOrMissing(client, id)
-    },
+    // A refused write reads the item in the same transaction, which tells
+    // the state that refused it.
+    update: (id: string, { version, ...input }: InventoryItemUpdateData) =>
+      client.$transaction(async (transaction) => {
+        const [item] = await transaction.inventoryItem.updateManyAndReturn({
+          where: { id, version },
+          data: { ...input, version: { increment: 1 } },
+        })
+        return item ? ({ item } as const) : conflictOrMissing(transaction, id)
+      }),
     adjust: (
       id: string,
       authorId: string,
@@ -132,12 +135,15 @@ export function createInventoryRepository(client: PrismaClient) {
         return { item, adjustment: withAuthor(adjustment) } as const
       }),
     /** Deletes the version the client knows, with its journal. */
-    async remove(id: string, version: number) {
-      const { count } = await items.deleteMany({ where: { id, version } })
-      return count > 0
-        ? ({ deleted: true } as const)
-        : conflictOrMissing(client, id)
-    },
+    remove: (id: string, version: number) =>
+      client.$transaction(async (transaction) => {
+        const { count } = await transaction.inventoryItem.deleteMany({
+          where: { id, version },
+        })
+        return count > 0
+          ? ({ deleted: true } as const)
+          : conflictOrMissing(transaction, id)
+      }),
     /** Newest first: the item version orders adjustments of the same instant. */
     history: async (itemId: string, skip: number, take: number) =>
       (
