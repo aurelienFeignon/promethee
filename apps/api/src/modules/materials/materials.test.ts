@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { maxProjectMaterials } from '@promethee/contracts'
+import type { RealtimeEvent } from '@promethee/contracts'
 import { createHarness, origin } from '../../test/harness'
+import { createEventBus } from '../events/bus'
 import { materialStatus } from './routes'
 
 type Harness = Awaited<ReturnType<typeof createHarness>>
@@ -27,11 +29,23 @@ const filament = {
 let harness: Harness
 let learner: { id: string; cookie: string }
 let admin: { id: string; cookie: string }
+/** Committed consumptions and published notices, in their order. */
+const journal: (RealtimeEvent | 'consumed')[] = []
 
 beforeAll(async () => {
+  const events = createEventBus()
+  events.subscribe((event) => journal.push(event))
   harness = await createHarness((database) => ({
     inventory: database.inventory,
-    materials: database.materials,
+    materials: {
+      ...database.materials,
+      consume: async (...args) => {
+        const result = await database.materials.consume(...args)
+        if (!result.reason) journal.push('consumed')
+        return result
+      },
+    },
+    events,
   }))
   learner = await harness.signIn('LEARNER')
   admin = await harness.signIn('ADMIN')
@@ -470,5 +484,68 @@ describe('inventory items used by a bill', () => {
     for (const [index, { id }] of [first, second].entries())
       await send('DELETE', `${bill(id)}/${lines[index].id}?version=1`)
     expect((await send('DELETE', url + '?version=1')).statusCode).toBe(204)
+  })
+})
+
+describe('bill of materials notices', () => {
+  it('publishes each accepted write once committed, never a refusal', async () => {
+    const { id } = await project('Notices')
+    const servos = await item({ name: 'Servo notices', quantity: 1 })
+    const lines = bill(id)
+    const changed = {
+      type: 'project.materials.changed',
+      projectId: id,
+      by: learner.id,
+    }
+    journal.length = 0
+
+    const line = (await add(id, servos.id, 1)).json()
+    const url = `${lines}/${line.id}`
+    expect(journal).toEqual([changed])
+    journal.length = 0
+    expect(
+      (await send('PATCH', url, { version: 1, quantity: 2, note: null }))
+        .statusCode,
+    ).toBe(200)
+    expect(journal).toEqual([changed])
+
+    journal.length = 0
+    const use = [{ id: line.id, version: 2, itemVersion: 1 }]
+    const refusals = [
+      // Already listed, stale versions, unknown resources, no stock.
+      await add(id, servos.id, 1),
+      await send('PATCH', url, { version: 1, quantity: 1, note: null }),
+      await send('DELETE', url + '?version=1'),
+      await add(unknownId, servos.id, 1),
+      await send('POST', lines + '/consumption', {
+        materials: [{ ...use[0], itemVersion: 9 }],
+      }),
+      await send('POST', lines + '/consumption', { materials: use }),
+      await send('POST', `${bill(unknownId)}/consumption`, { materials: use }),
+      await send('DELETE', `/api/v1/inventory/${servos.id}?version=1`),
+    ]
+    expect(refusals.map(({ statusCode }) => statusCode)).toEqual([
+      409, 409, 409, 404, 409, 400, 404, 409,
+    ])
+    expect(journal).toEqual([])
+
+    expect(
+      (await send('PATCH', url, { version: 2, quantity: 1, note: null }))
+        .statusCode,
+    ).toBe(200)
+    journal.length = 0
+    const consumed = await send('POST', lines + '/consumption', {
+      materials: [{ ...use[0], version: 3 }],
+    })
+    expect(consumed.statusCode).toBe(201)
+    // The notice follows the committed consumption.
+    expect(journal).toEqual([
+      'consumed',
+      { ...changed, type: 'project.materials.consumed' },
+    ])
+
+    journal.length = 0
+    expect((await send('DELETE', url + '?version=3')).statusCode).toBe(204)
+    expect(journal).toEqual([changed])
   })
 })

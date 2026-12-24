@@ -14,17 +14,12 @@ import {
   projectArtifactsSchema,
   maxProjectArtifacts,
 } from '@promethee/contracts'
-import type { Profile, RealtimeEvent } from '@promethee/contracts'
+import type { Profile } from '@promethee/contracts'
 import { requireProfile } from '../auth/require-profile.js'
 import type { ProjectsRepository } from '@promethee/database'
 import { serializeAttachedArtifact } from '../artifacts/serialize.js'
+import { notifier } from '../events/bus.js'
 import type { EventBus } from '../events/bus.js'
-
-type Notice = RealtimeEvent extends infer Event
-  ? Event extends RealtimeEvent
-    ? Omit<Event, 'by'>
-    : never
-  : never
 
 interface Options {
   repository: ProjectsRepository
@@ -59,9 +54,7 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
   const profileOf = requireProfile(app, getProfile)
-  /** Publishes a notice once the write succeeded, signed by the caller. */
-  const notify = (request: FastifyRequest, event: Notice) =>
-    events.publish({ ...event, by: profileOf(request).id } as RealtimeEvent)
+  const notify = notifier(events, profileOf)
 
   app.get(
     '/projects',

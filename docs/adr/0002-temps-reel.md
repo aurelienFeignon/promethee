@@ -1,6 +1,6 @@
 # ADR 0002 — Mises à jour en temps réel
 
-Statut accepté pour la collaboration sur les projets.
+Statut accepté pour la collaboration sur les projets, étendu à l’inventaire de l’atelier et aux nomenclatures en phase 7.
 
 | Décision                 | Motif et conséquence                                                                                                                                                                                                                                             |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -9,5 +9,5 @@ Statut accepté pour la collaboration sur les projets.
 | Avis sans données        | Un événement ne porte que des identifiants, une version et l’auteur. Le client relit les données par les routes habituelles, qui appliquent les droits. Le flux ne constitue ni une seconde source de vérité ni un canal de fuite.                               |
 | Diffusion en mémoire     | L’API tourne en une seule instance sur SQLite. Un émetteur interne publie après chaque écriture validée. Plusieurs instances exigeraient un bus partagé et une révision de cet ADR.                                                                              |
 | Reprise par invalidation | Après une reconnexion, le client invalide ses requêtes actives au lieu de rejouer les événements manqués. Les événements ne sont pas conservés.                                                                                                                  |
-| Version toujours requise | Les avis réduisent les conflits sans les supprimer. La version de chaque tâche reste la protection contre l’écrasement.                                                                                                                                          |
+| Version toujours requise | Les avis réduisent les conflits sans les supprimer. La version de chaque tâche, article ou ligne de nomenclature reste la protection contre l’écrasement.                                                                                                        |
 | Proxy                    | L’API envoie `X-Accel-Buffering: no`, que nginx applique sans changer sa configuration. Un commentaire toutes les 25 secondes maintient la connexion ouverte sous le délai de lecture par défaut de 60 secondes.                                                 |

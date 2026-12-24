@@ -3,6 +3,8 @@ import { useQueryClient } from '@tanstack/react-query'
 import type { QueryKey } from '@tanstack/react-query'
 import { realtimeEventSchema } from '@promethee/api-client'
 import type { RealtimeEvent } from '@promethee/api-client'
+import { inventoryKeys } from '../inventory/useInventory'
+import { allMaterialsKey, materialsKey } from '../materials/useMaterials'
 
 /** First delay before opening a new stream once the browser has given up. */
 export const reopenDelayMs = 5_000
@@ -14,14 +16,20 @@ export function reopenDelay(attempt: number) {
   return Math.min(reopenDelayMs * 2 ** (attempt - 1), maxReopenDelayMs)
 }
 
-function queryKeyOf(event: RealtimeEvent, userId: string) {
+function queryKeysOf(event: RealtimeEvent, userId: string): QueryKey[] {
   switch (event.type) {
     case 'project.created':
-      return ['projects', userId]
+      return [['projects', userId]]
     case 'task.changed':
-      return ['project-board', userId, event.projectId]
+      return [['project-board', userId, event.projectId]]
     case 'project.artifacts.changed':
-      return ['project-artifacts', userId, event.projectId]
+      return [['project-artifacts', userId, event.projectId]]
+    case 'project.materials.changed':
+      return [materialsKey(userId, event.projectId)]
+    // A stock read by every bill changed: their statuses follow it.
+    case 'inventory.changed':
+    case 'project.materials.consumed':
+      return [...inventoryKeys(userId), allMaterialsKey(userId)]
   }
 }
 
@@ -84,9 +92,8 @@ export function useRealtimeEvents({
       source.onmessage = ({ data }) => {
         const event = parse(data)
         if (event)
-          void queryClient.invalidateQueries({
-            queryKey: queryKeyOf(event, user),
-          })
+          for (const queryKey of queryKeysOf(event, user))
+            void queryClient.invalidateQueries({ queryKey })
       }
     }
 

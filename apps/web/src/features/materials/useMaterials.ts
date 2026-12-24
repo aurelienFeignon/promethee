@@ -4,9 +4,13 @@ import { ApiError, ConflictError } from '@promethee/api-client'
 import type { BillOfMaterials, ProjectMaterial } from '@promethee/api-client'
 import { useInvalidateInventory, useInventory } from '../inventory/useInventory'
 
+/** Every bill of materials cached for a profile starts with this key. */
+export const allMaterialsKey = (userId: string) =>
+  ['project-materials', userId] as const
+
 /** The bill of materials of a project, as cached for a profile. */
 export const materialsKey = (userId: string, projectId: string) =>
-  ['project-materials', userId, projectId] as const
+  [...allMaterialsKey(userId), projectId] as const
 
 /** Translations, API client and quantity formats of the materials. */
 export function useMaterials() {

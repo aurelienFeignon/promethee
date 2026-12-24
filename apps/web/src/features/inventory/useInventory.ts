@@ -30,12 +30,18 @@ export const inventoryKey = (userId: string) => ['inventory', userId] as const
 export const inventoryPickerKey = (userId: string) =>
   ['inventory-picker', userId] as const
 
+/** The lists and the item selector, read again after a stock change. */
+export const inventoryKeys = (userId: string) => [
+  inventoryKey(userId),
+  inventoryPickerKey(userId),
+]
+
 /** Reads the lists and the item selector again after a stock change. */
 export function useInvalidateInventory(userId: string) {
   const queryClient = useQueryClient()
   return () =>
     Promise.all(
-      [inventoryKey(userId), inventoryPickerKey(userId)].map((queryKey) =>
+      inventoryKeys(userId).map((queryKey) =>
         queryClient.invalidateQueries({ queryKey }),
       ),
     )

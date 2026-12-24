@@ -126,9 +126,17 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       events,
     })
   if (inventory)
-    await app.register(inventoryRoutes, { repository: inventory, getProfile })
+    await app.register(inventoryRoutes, {
+      repository: inventory,
+      getProfile,
+      events,
+    })
   if (materials)
-    await app.register(materialsRoutes, { repository: materials, getProfile })
+    await app.register(materialsRoutes, {
+      repository: materials,
+      getProfile,
+      events,
+    })
   await app.register(eventsRoutes, {
     bus: events,
     getProfile,

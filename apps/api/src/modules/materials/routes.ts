@@ -23,12 +23,15 @@ import type {
 import type { MaterialsRepository } from '@promethee/database'
 import { resolveLocale } from '@promethee/i18n/locales'
 import { requireProfile } from '../auth/require-profile.js'
+import { notifier } from '../events/bus.js'
+import type { EventBus } from '../events/bus.js'
 import { serializeItem } from '../inventory/serialize.js'
 import { conflict, missed, notFound } from '../replies.js'
 
 interface Options {
   repository: MaterialsRepository
   getProfile: (request: FastifyRequest) => Promise<Profile | null>
+  events: EventBus
 }
 
 type LineRecord = NonNullable<
@@ -72,13 +75,17 @@ const lineParams = params.extend({ materialId: z.uuid() })
  * Bill of materials of a project, read against the shared inventory. Every
  * signed-in profile reads and writes it; writes carry the version the
  * client knows and never overwrite a newer state (409 with that state).
+ * Each accepted write publishes a notice naming the project.
  */
 export const materialsRoutes: FastifyPluginAsync<Options> = async (
   instance,
-  { repository, getProfile },
+  { repository, getProfile, events },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
   const profileOf = requireProfile(app, getProfile)
+  const notify = notifier(events, profileOf)
+  const changed = (request: FastifyRequest, projectId: string) =>
+    notify(request, { type: 'project.materials.changed', projectId })
   const url = '/projects/:id/materials'
 
   app.get(
@@ -129,6 +136,7 @@ export const materialsRoutes: FastifyPluginAsync<Options> = async (
           },
         })
       if (result.reason) return missed(reply, result, serializeLine)
+      changed(request, request.params.id)
       return reply.status(201).send(serializeLine(result.material))
     },
   )
@@ -153,8 +161,10 @@ export const materialsRoutes: FastifyPluginAsync<Options> = async (
     async (request, reply) => {
       const { id, materialId } = request.params
       const result = await repository.update(id, materialId, request.body)
-      if ('material' in result)
+      if ('material' in result) {
+        changed(request, id)
         return reply.status(200).send(serializeLine(result.material))
+      }
       return missed(reply, result, serializeLine)
     },
   )
@@ -182,7 +192,10 @@ export const materialsRoutes: FastifyPluginAsync<Options> = async (
         materialId,
         request.query.version,
       )
-      if ('deleted' in result) return reply.status(204).send()
+      if ('deleted' in result) {
+        changed(request, id)
+        return reply.status(204).send()
+      }
       return missed(reply, result, serializeLine)
     },
   )
@@ -233,6 +246,10 @@ export const materialsRoutes: FastifyPluginAsync<Options> = async (
             })),
           })
       }
+      notify(request, {
+        type: 'project.materials.consumed',
+        projectId: request.params.id,
+      })
       return reply.status(201).send(serializeBill(result.materials))
     },
   )

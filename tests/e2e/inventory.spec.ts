@@ -151,3 +151,57 @@ test('shares the workshop stock and resolves a concurrent adjustment', async ({
     await admin.context.close()
   }
 })
+
+test('shows the stock changes of another account without reloading', async ({
+  browser,
+}) => {
+  test.setTimeout(60_000)
+  // The inventory is shared by the specs running in parallel: a unique name.
+  const name = `Écrous direct ${Date.now().toString(36)}`
+  const learner = await signIn(
+    browser,
+    'tester@example.com',
+    'test-only-password',
+  )
+  const admin = await signIn(
+    browser,
+    'reviewer@example.com',
+    'admin-test-password',
+  )
+  try {
+    const { page } = learner
+    await page.goto('/workshop/inventory')
+    await page.getByLabel('Rechercher par nom').fill(name)
+    await expect(page.getByText('Aucun article ne correspond')).toBeVisible()
+
+    await admin.page.goto('/workshop/inventory')
+    await createItem(admin.page, {
+      name,
+      category: 'HARDWARE',
+      unit: 'PIECE',
+      quantity: '10',
+      threshold: '2',
+    })
+    // The new item joins the open search of the other account.
+    const nuts = card(page, name)
+    await expect(nuts.getByText('En stock : 10 pièces')).toBeVisible()
+
+    await card(admin.page, name)
+      .getByRole('button', { name: `Ajuster le stock de ${name}` })
+      .click()
+    const dialog = admin.page.getByRole('dialog')
+    await dialog.getByRole('button', { name: '+ Ajouter' }).click()
+    await dialog
+      .getByRole('textbox', { name: 'Quantité', exact: true })
+      .fill('5')
+    await dialog.getByRole('button', { name: 'Valider l’ajustement' }).click()
+    await expect(
+      admin.page.getByText(`Stock de ${name} mis à jour : 15 pièces.`),
+    ).toBeVisible()
+
+    await expect(nuts.getByText('En stock : 15 pièces')).toBeVisible()
+  } finally {
+    await learner.context.close()
+    await admin.context.close()
+  }
+})

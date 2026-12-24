@@ -1,5 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import type { RealtimeEvent } from '@promethee/contracts'
 import { createHarness, origin } from '../../test/harness'
+import { createEventBus } from '../events/bus'
 
 type Harness = Awaited<ReturnType<typeof createHarness>>
 const endpoint = '/api/v1/inventory'
@@ -16,13 +18,28 @@ const filament = {
 
 let harness: Harness
 let learner: string
+let learnerId: string
 let admin: string
+/** Committed adjustments and published notices, in their order. */
+const journal: (RealtimeEvent | 'adjusted')[] = []
 
 beforeAll(async () => {
+  const events = createEventBus()
+  events.subscribe((event) => journal.push(event))
   harness = await createHarness((database) => ({
-    inventory: database.inventory,
+    inventory: {
+      ...database.inventory,
+      adjust: async (...args) => {
+        const result = await database.inventory.adjust(...args)
+        if ('item' in result) journal.push('adjusted')
+        return result
+      },
+    },
+    events,
   }))
-  learner = (await harness.signIn('LEARNER')).cookie
+  const signedIn = await harness.signIn('LEARNER')
+  learner = signedIn.cookie
+  learnerId = signedIn.id
   admin = (await harness.signIn('ADMIN')).cookie
 })
 
@@ -556,5 +573,60 @@ describe('interleaved writes', () => {
         })
       }
     }
+  })
+})
+
+describe('inventory notices', () => {
+  it('publishes each accepted write once committed, never a refusal', async () => {
+    journal.length = 0
+    const item = (await create({ ...filament, name: 'Notices' })).json()
+    const url = `${endpoint}/${item.id}`
+    const changed = {
+      type: 'inventory.changed',
+      itemId: item.id,
+      by: learnerId,
+    }
+    expect(journal).toEqual([changed])
+
+    journal.length = 0
+    const metadata = {
+      name: 'Notices 2',
+      category: 'FILAMENT',
+      lowStockThreshold: null,
+      location: null,
+      note: null,
+      version: 1,
+    }
+    expect((await send('PATCH', url, metadata)).statusCode).toBe(200)
+    expect(journal).toEqual([changed])
+
+    journal.length = 0
+    const use = { version: 2, delta: -50, reason: 'USE', note: null }
+    expect((await adjust(item.id, use)).statusCode).toBe(201)
+    // The notice follows the committed adjustment.
+    expect(journal).toEqual(['adjusted', changed])
+
+    journal.length = 0
+    const refusals = [
+      // Stale versions.
+      await send('PATCH', url, metadata),
+      await adjust(item.id, use),
+      await send('DELETE', url + '?version=1'),
+      // A negative stock, an invalid body, unknown items, another origin.
+      await adjust(item.id, { ...use, version: 3, delta: -10_000 }),
+      await adjust(item.id, { ...use, version: 3, reason: 'GIFT' }),
+      await adjust(unknownId, { ...use, version: 3 }),
+      await send('DELETE', `${endpoint}/${unknownId}?version=1`),
+      await send('DELETE', url + '?version=3', undefined, {
+        from: 'https://elsewhere.example',
+      }),
+    ]
+    expect(refusals.map(({ statusCode }) => statusCode)).toEqual([
+      409, 409, 409, 400, 400, 404, 404, 403,
+    ])
+    expect(journal).toEqual([])
+
+    expect((await send('DELETE', url + '?version=3')).statusCode).toBe(204)
+    expect(journal).toEqual([changed])
   })
 })

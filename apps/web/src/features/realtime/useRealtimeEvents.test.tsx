@@ -2,6 +2,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { cleanup, waitFor } from '@testing-library/react'
 import { useQuery } from '@tanstack/react-query'
+import type { QueryKey } from '@tanstack/react-query'
 import { ApiError, createApiClient } from '@promethee/api-client'
 import {
   maxReopenDelayMs,
@@ -19,6 +20,8 @@ import {
   renderWithProviders,
 } from '../../test/render'
 import { uuid } from '../../test/library-fixtures'
+import { inventoryKey, inventoryPickerKey } from '../inventory/useInventory'
+import { materialsKey } from '../materials/useMaterials'
 
 afterEach(() => {
   cleanup()
@@ -295,4 +298,77 @@ it('opens no stream without a signed-in profile', async () => {
   }
   await renderWithProviders(<Anonymous />)
   expect(FakeEventSource.instances).toHaveLength(0)
+})
+
+it('refreshes the inventory and the bills of materials named by each notice', async () => {
+  mockApi({})
+  const reads = {
+    inventory: 0,
+    history: 0,
+    picker: 0,
+    materials: 0,
+    otherMaterials: 0,
+    board: 0,
+  }
+  type Read = keyof typeof reads
+  const queries: Record<Read, QueryKey> = {
+    inventory: [...inventoryKey(learner.id), 'list', 1],
+    history: [...inventoryKey(learner.id), 'history', uuid(1), 1],
+    picker: [...inventoryPickerKey(learner.id), ''],
+    materials: materialsKey(learner.id, projectId),
+    otherMaterials: materialsKey(learner.id, otherProjectId),
+    board: ['project-board', learner.id, projectId],
+  }
+  function Counted({ name }: { name: Read }) {
+    useQuery({
+      queryKey: queries[name],
+      queryFn: () => {
+        reads[name]++
+        return null
+      },
+    })
+    return null
+  }
+  function Workshop() {
+    useRealtimeEvents({ userId: learner.id, url: '/api/v1/events', sessionKey })
+    return Object.keys(queries).map((name) => (
+      <Counted key={name} name={name as Read} />
+    ))
+  }
+  await renderWithProviders(<Workshop />)
+  const once = Object.fromEntries(Object.keys(reads).map((name) => [name, 1]))
+  await waitFor(() => expect(reads).toEqual(once))
+  const source = FakeEventSource.instances[0]!
+  source.open()
+
+  // A line of one bill changed: only that bill is read again.
+  source.send(
+    JSON.stringify({
+      type: 'project.materials.changed',
+      projectId,
+      by: admin.id,
+    }),
+  )
+  await waitFor(() => expect(reads.materials).toBe(2))
+  expect(reads).toEqual({ ...once, materials: 2 })
+
+  // A stock changed, by the inventory or a consumption: the lists, the
+  // selector and every bill are read again.
+  const stock = { inventory: 1, history: 1, picker: 1, otherMaterials: 1 }
+  for (const [count, notice] of [
+    { type: 'inventory.changed', itemId: uuid(1), by: admin.id },
+    { type: 'project.materials.consumed', projectId, by: admin.id },
+  ].entries()) {
+    source.send(JSON.stringify(notice))
+    const expected = Object.fromEntries(
+      Object.entries(stock).map(([name, value]) => [name, value + count + 1]),
+    )
+    await waitFor(() =>
+      expect(reads).toEqual({
+        ...expected,
+        materials: 3 + count,
+        board: 1,
+      }),
+    )
+  }
 })

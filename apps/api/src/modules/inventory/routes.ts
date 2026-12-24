@@ -20,12 +20,15 @@ import {
 import type { Profile } from '@promethee/contracts'
 import type { InventoryRepository } from '@promethee/database'
 import { requireProfile } from '../auth/require-profile.js'
+import { notifier } from '../events/bus.js'
+import type { EventBus } from '../events/bus.js'
 import { conflict, missed, notFound } from '../replies.js'
 import { serializeItem } from './serialize.js'
 
 interface Options {
   repository: InventoryRepository
   getProfile: (request: FastifyRequest) => Promise<Profile | null>
+  events: EventBus
 }
 
 type AdjustmentRecord = Awaited<
@@ -40,14 +43,18 @@ const params = z.object({ id: z.uuid() })
 /**
  * Shared stock of the household workshop: every signed-in profile reads and
  * writes it. Writes carry the version the client knows and never overwrite
- * a newer state (409 with that state).
+ * a newer state (409 with that state). Each accepted write publishes an
+ * `inventory.changed` notice.
  */
 export const inventoryRoutes: FastifyPluginAsync<Options> = async (
   instance,
-  { repository, getProfile },
+  { repository, getProfile, events },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
   const profileOf = requireProfile(app, getProfile)
+  const notify = notifier(events, profileOf)
+  const changed = (request: FastifyRequest, itemId: string) =>
+    notify(request, { type: 'inventory.changed', itemId })
 
   app.get(
     '/inventory',
@@ -91,6 +98,7 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
     },
     async (request, reply) => {
       const item = await repository.create(profileOf(request).id, request.body)
+      changed(request, item.id)
       return reply.status(201).send(serializeItem(item))
     },
   )
@@ -114,8 +122,10 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
     },
     async (request, reply) => {
       const result = await repository.update(request.params.id, request.body)
-      if ('item' in result)
+      if ('item' in result) {
+        changed(request, result.item.id)
         return reply.status(200).send(serializeItem(result.item))
+      }
       return missed(reply, result, serializeItem)
     },
   )
@@ -142,7 +152,10 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
         request.params.id,
         request.query.version,
       )
-      if ('deleted' in result) return reply.status(204).send()
+      if ('deleted' in result) {
+        changed(request, request.params.id)
+        return reply.status(204).send()
+      }
       if (result.reason === 'IN_USE')
         return reply.status(409).send({
           error: { code: 'ITEM_IN_USE', params: { count: result.projects } },
@@ -174,11 +187,13 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
         profileOf(request).id,
         request.body,
       )
-      if ('item' in result)
+      if ('item' in result) {
+        changed(request, result.item.id)
         return reply.status(201).send({
           item: serializeItem(result.item),
           adjustment: serializeAdjustment(result.adjustment),
         })
+      }
       switch (result.reason) {
         case 'NOT_FOUND':
           return notFound(reply)

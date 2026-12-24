@@ -80,5 +80,24 @@ export const realtimeEventSchema = z.discriminatedUnion('type', [
     projectId: z.uuid(),
     by: z.uuid(),
   }),
+  // An item of the shared inventory was created, edited, adjusted or
+  // deleted: the lists and every bill of materials read it again.
+  z.object({
+    type: z.literal('inventory.changed'),
+    itemId: z.uuid(),
+    by: z.uuid(),
+  }),
+  // A line of the bill of materials was added, edited or removed.
+  z.object({
+    type: z.literal('project.materials.changed'),
+    projectId: z.uuid(),
+    by: z.uuid(),
+  }),
+  // Lines of the bill were used: the stocks of the inventory changed too.
+  z.object({
+    type: z.literal('project.materials.consumed'),
+    projectId: z.uuid(),
+    by: z.uuid(),
+  }),
 ])
 export type RealtimeEvent = z.infer<typeof realtimeEventSchema>

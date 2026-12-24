@@ -1,4 +1,5 @@
-import type { RealtimeEvent } from '@promethee/contracts'
+import type { FastifyRequest } from 'fastify'
+import type { Profile, RealtimeEvent } from '@promethee/contracts'
 
 export type EventListener = (event: RealtimeEvent) => void
 
@@ -33,4 +34,23 @@ export function createEventBus(logger?: {
       }
     },
   }
+}
+
+/** A notice before it is signed by the profile that wrote. */
+export type Notice = RealtimeEvent extends infer Event
+  ? Event extends RealtimeEvent
+    ? Omit<Event, 'by'>
+    : never
+  : never
+
+/**
+ * Returns the function that publishes a notice signed by the caller. Routes
+ * call it once the write succeeded, never on a refusal.
+ */
+export function notifier(
+  events: EventBus,
+  profileOf: (request: FastifyRequest) => Profile,
+) {
+  return (request: FastifyRequest, event: Notice) =>
+    events.publish({ ...event, by: profileOf(request).id } as RealtimeEvent)
 }
