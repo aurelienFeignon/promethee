@@ -2,14 +2,17 @@ import { Text } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { Body, Button, Panel, QueryState } from '../components/ui'
 import type { Learner } from '../learning/queries'
+import { ProjectMaterials } from '../materials/ProjectMaterials'
+import { useProjectMaterials } from '../materials/queries'
 import type { Navigate } from '../navigation'
 import { ProjectBoard } from '../projects/ProjectBoard'
 import { useProject, useProjectBoard } from '../projects/queries'
 import { usePalette } from '../theme'
 
 /**
- * A project of the workshop: title, author, description and task board.
- * The board is read along with the project, not after it.
+ * A project of the workshop: title, author, description, task board and
+ * bill of materials. The board and the bill are read along with the
+ * project, not after it.
  */
 export function ProjectScreen({
   learner,
@@ -24,6 +27,7 @@ export function ProjectScreen({
   const palette = usePalette()
   const project = useProject(learner, projectId)
   const board = useProjectBoard(learner, projectId)
+  const materials = useProjectMaterials(learner, projectId)
   return (
     <>
       <Button
@@ -47,6 +51,12 @@ export function ProjectScreen({
             </Panel>
           )}
           <ProjectBoard {...board} />
+          <ProjectMaterials
+            learner={learner}
+            state={materials}
+            projectTitle={project.data.title}
+            navigate={navigate}
+          />
         </>
       )}
     </>

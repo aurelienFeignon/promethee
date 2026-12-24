@@ -106,6 +106,8 @@ function projectServer(overrides: Record<string, unknown> = {}) {
     [`GET ${projectPath}`]: { body: robot },
     [`GET /projects/${id(3)}`]: () => ({ body: state.projects[0] }),
     [`GET /projects/${id(3)}/tasks`]: { body: { tasks: [], assignees } },
+    [`GET /projects/${id(3)}/materials`]: { body: { entries: [] } },
+    [`GET ${projectPath}/materials`]: { body: { entries: [] } },
     [`GET ${tasksPath}`]: () => ({ body: { tasks: state.tasks, assignees } }),
     [`POST ${tasksPath}`]: ({ body }: Sent) => {
       const task = {
