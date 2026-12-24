@@ -18,5 +18,6 @@
   "libraryOnSite": "Files are previewed in 3D and downloaded on the website.",
   "uploaded": "{name} is now in the library.",
   "photoOnSite": "The profile photo is changed on the website.",
-  "currentDeviceHelp": "To revoke this device, sign it out: its key is revoked and forgotten."
+  "currentDeviceHelp": "To revoke this device, sign it out: its key is revoked and forgotten.",
+  "offline": "No network: the workshop cannot be reached. What is already shown stays readable. Pull the page down to try again."
 }

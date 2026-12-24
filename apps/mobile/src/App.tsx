@@ -24,6 +24,7 @@ import { configuredServer } from './config'
 import { initialLocale, useChangeLanguage } from './i18n'
 import type { MobileClient } from './api'
 import { useAppFocus } from './focus'
+import { createNetworkStatus, Network, OfflineNotice } from './network'
 import { useNavigator } from './navigation'
 import { routeEntry } from './routes'
 import { AccessScreen } from './screens/AccessScreen'
@@ -150,6 +151,7 @@ function SignedIn({
         )
       }
     >
+      <OfflineNotice />
       {canGoBack && (
         <View style={{ flexDirection: 'row', gap: space(2), flexWrap: 'wrap' }}>
           <Button variant="outlined" label={t('back')} onPress={back} />
@@ -189,11 +191,19 @@ export function App({
   const [i18n, setI18n] = useState<I18n | null>(null)
   const { choice: theme, restore: restoreTheme } = useThemeState()
   const onError = useRef<ErrorHandler['current']>(() => {})
+  const [network] = useState(createNetworkStatus)
   const [queries] = useState(() => {
-    const report = (error: unknown) => onError.current(error)
+    const report = (error: unknown) => {
+      network.settled(error)
+      onError.current(error)
+    }
+    const reached = () => network.settled()
     return new QueryClient({
-      queryCache: new QueryCache({ onError: report }),
-      mutationCache: new MutationCache({ onError: report }),
+      queryCache: new QueryCache({ onError: report, onSuccess: reached }),
+      mutationCache: new MutationCache({
+        onError: report,
+        onSuccess: reached,
+      }),
       defaultOptions: {
         // Coming back to the foreground reloads only the queries that ask
         // for it (the projects): a lesson keeps what it shows.
@@ -217,13 +227,15 @@ export function App({
     <SafeAreaProvider>
       <I18nextProvider i18n={i18n}>
         <ThemeChoice.Provider value={theme}>
-          <QueryClientProvider client={queries}>
-            {server ? (
-              <Workshop server={server} queries={queries} onError={onError} />
-            ) : (
-              <MissingServer />
-            )}
-          </QueryClientProvider>
+          <Network.Provider value={network}>
+            <QueryClientProvider client={queries}>
+              {server ? (
+                <Workshop server={server} queries={queries} onError={onError} />
+              ) : (
+                <MissingServer />
+              )}
+            </QueryClientProvider>
+          </Network.Provider>
         </ThemeChoice.Provider>
       </I18nextProvider>
     </SafeAreaProvider>

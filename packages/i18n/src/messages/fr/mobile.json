@@ -18,5 +18,6 @@
   "libraryOnSite": "L’aperçu 3D et le téléchargement des fichiers se font sur le site.",
   "uploaded": "{name} est déposé dans la bibliothèque.",
   "photoOnSite": "La photo de profil se change sur le site.",
-  "currentDeviceHelp": "Pour révoquer cet appareil, déconnecte-le : sa clé est révoquée et oubliée."
+  "currentDeviceHelp": "Pour révoquer cet appareil, déconnecte-le : sa clé est révoquée et oubliée.",
+  "offline": "Pas de réseau : l’atelier est injoignable. Ce qui est déjà affiché reste lisible. Tire la page vers le bas pour réessayer."
 }

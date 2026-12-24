@@ -43,11 +43,46 @@ Toutes les écritures de l’app (projets, inventaire, matériel, leçon, valida
 
 La navigation est une pile d’états (`src/navigation.ts`), sans routeur : chaque écran a sa page, remise en haut, et le bouton retour d’Android dépile jusqu’à l’accueil. La table `src/routes.tsx` donne pour chaque route son titre, sa clé et son écran ; un nouvel écran y ajoute son entrée. Le contenu publié (catalogue, parcours, leçon) et le profil restent en cache 5 minutes ; les données de l’apprenant sont rafraîchies par les écritures, et les données partagées de l’atelier ne sont jamais gardées fraîches. Une bibliothèque comme React Navigation n’apporterait rien à onze écrans et alourdirait l’APK. Les composants partagés (`src/components/ui.tsx`), dont `PageControls` pour les listes paginées, `Title` pour les titres, `Tabs` pour les onglets, `LinkRow` pour une ligne de liste qui ouvre un écran, `Chip` et `ChipGroup` pour les filtres et les options courtes, et `Field` avec son aide ou son erreur, respectent la cible tactile de 48 dp, 56 dp pour les réponses, et suivent le thème clair ou sombre du système, ou celui choisi dans « Mon compte », avec `@promethee/design-tokens`.
 
-## Illustrations et police
+## Illustrations
 
 Les cartes du catalogue et l’en-tête d’un parcours portent l’illustration Stitch du site, décorative et masquée aux lecteurs d’écran. `courseArt` (`src/learning/presentation.ts`) reprend la correspondance de `apps/web/src/features/curriculum/coursePresentation.ts`. Les images sont des copies de `apps/web/src/assets/stitch` dans `assets/stitch/` (512 × 279, moins de 45 Ko chacune), car une app n’importe pas les sources d’une autre. La maquette mobile de connexion n’a pas d’illustration : l’écran de connexion n’en a pas.
 
-Les pastilles, badges et le fil d’Ariane utilisent la police système avec un léger espacement des lettres (`labelText`, `src/theme.ts`), comme le style « label » des maquettes, jusqu’à l’intégration des polices de marque. La police `monospace` d’Android reste réservée au code et aux cotes du schéma.
+## Polices
+
+L’app reprend les polices du site (`design.md`, `font` de `@promethee/design-tokens`) : Manrope pour la marque et les titres (`Screen`, `Title`, `SectionTitle`), Inter pour tout autre texte, et JetBrains Mono pour les cotes du schéma et les valeurs techniques de l’inventaire et du matériel (`fonts.mono`). Les pastilles, badges, surtitres et le fil d’Ariane gardent Inter avec un léger espacement des lettres (`labelText`), comme le style « label » des maquettes. Le site les met en JetBrains Mono, plus large, qui ferait passer plus tôt les pastilles à la ligne sur un téléphone. `theme.ts` exporte `fonts`, et `components/ui.tsx` exporte un `Text` à la police du texte. Les écrans importent ce `Text` à la place de celui de React Native et ne nomment aucune police.
+
+Le plugin de configuration `expo-font` (`app.json`) copie au build les fichiers de `assets/fonts/` dans les ressources Android et inscrit chaque famille avec ses graisses : `fontWeight` choisit le fichier, sans chargement au lancement ni écran blanc. Expo Go, qui n’a pas ces ressources, affiche la police système. `expo-font` faisait déjà partie d’Expo : la dépendance directe ne sert qu’au plugin et n’ajoute rien à l’APK.
+
+| Famille        | Graisses      | Fichiers                                                                   |
+| -------------- | ------------- | -------------------------------------------------------------------------- |
+| Manrope        | 700, 800      | `manrope_bold.ttf`, `manrope_extrabold.ttf` (35 Ko chacun)                 |
+| Inter          | 400, 600, 700 | `inter_regular.ttf`, `inter_semibold.ttf`, `inter_bold.ttf` (66 Ko chacun) |
+| JetBrains Mono | 500           | `jetbrainsmono_medium.ttf` (57 Ko)                                         |
+
+Les six fichiers pèsent 328 Ko, environ 160 Ko une fois compressés dans l’APK. Ce sont des instances statiques des fichiers variables « latin » de `@fontsource-variable/manrope`, `/inter` et `/jetbrains-mono`, ceux que charge le site, car Android n’associe `fontWeight` qu’à des fichiers statiques. `scripts/instance-fonts.py` les produit avec fontTools ; son en-tête donne la commande. Le sous-ensemble latin couvre le français et l’anglais. Android prend les rares caractères absents, comme l’espace fine insécable ou ✓, dans la police système.
+
+Les trois polices sont sous licence SIL Open Font License 1.1 (Manrope : The Manrope Project Authors, [sharanda/manrope](https://github.com/sharanda/manrope) ; Inter : The Inter Project Authors, [rsms/inter](https://github.com/rsms/inter) ; JetBrains Mono : The JetBrains Mono Project Authors, [JetBrains/JetBrainsMono](https://github.com/JetBrains/JetBrainsMono)). Aucune ne déclare de nom de police réservé, si bien que les instances gardent leur nom. Les licences accompagnent les fichiers dans `assets/fonts/OFL-*.txt`. `appConfig.test.ts` vérifie que chaque famille des tokens est embarquée et que chaque fichier est un TTF statique de la graisse déclarée.
+
+## Accessibilité
+
+Tous les textes suivent la taille de police du système (`allowFontScaling`, actif par défaut). Seule l’initiale décorative de l’avatar, dans un disque de taille fixe, ne grandit pas. À 200 %, l’en-tête passe à la ligne, les titres se resserrent, et les pastilles numérotées grandissent avec leur chiffre. Les boutons, puces, onglets, cases et liens mesurent au moins 48 dp, et les réponses 56 dp. Chaque bouton porte un libellé, au besoin plus précis que son texte (« Voir le projet · Robot »). Les surtitres en capitales (`Overline`) donnent aux lecteurs d’écran les mots tels qu’écrits. Les erreurs sont annoncées aussitôt (`alert`, région `assertive`), et les statuts poliment (région `polite`). L’ordre de lecture suit celui de l’écran : marque, langue, titre, bandeau réseau, retour, contenu.
+
+`a11y.test.tsx` parcourt les douze écrans de l’app. Sur chacun, `inaccessibleControls` (`src/test/a11y.ts`) vérifie que tout élément pressable non masqué a un rôle, un libellé et une hauteur d’au moins 48 dp, et que tout champ a un libellé. `contrast.test.ts` calcule, selon WCAG 2.2, le contraste des tokens dans les deux palettes :
+
+| Paire                                                              | Sombre       | Clair        | Seuil |
+| ------------------------------------------------------------------ | ------------ | ------------ | ----- |
+| Texte et texte atténué sur les quatre surfaces                     | 8,4 à 14,9:1 | 6,4 à 17,9:1 | 4,5:1 |
+| Tons (primaire, secondaire, info, succès, alerte, erreur) en texte | 7,4 à 12,3:1 | 4,9 à 7,7:1  | 4,5:1 |
+| Texte des boutons pleins (`onPrimary` sur `primary`)               | 10,1:1       | 6,5:1        | 4,5:1 |
+| Bord des champs (`field`) sur les surfaces                         | 4,5 à 6,1:1  | 4,0 à 4,8:1  | 3:1   |
+
+La teinte `flame` de l’icône n’est jamais un fond de texte dans l’app. La taille de police à 200 % et TalkBack restent à essayer sur un téléphone : les tests ne mesurent pas la mise en page.
+
+## Réseau perdu
+
+L’app ne garde sur le téléphone que ses secrets (passe Access, clé d’appareil) et ses préférences (langue, thème). Le cache des requêtes reste en mémoire : le garder sur le téléphone, pour relire sans réseau, y stockerait des données de l’enfant et attend une décision d’Aurélien (`ROADMAP.md`).
+
+Quand une requête échoue faute de réseau (`NETWORK_ERROR`, délai dépassé compris), un bandeau non bloquant le dit en haut de chaque page, annoncé poliment (`OfflineNotice`, `src/network.tsx`). Les données déjà lues restent affichées et utilisables. Toute réponse du serveur, même une erreur de l’API, efface le bandeau ; une erreur levée sur le téléphone avant l’envoi, comme un fichier refusé, n’y change rien. Au retour au premier plan, l’app relit les requêtes en échec et le profil, qui sert de sonde. Il n’y a pas de dépendance réseau comme NetInfo : ce sont les requêtes qui disent si l’atelier répond.
 
 ## Intl sous Hermes
 
@@ -61,7 +96,7 @@ pnpm --filter @promethee/mobile test:coverage
 pnpm --filter @promethee/mobile start
 ```
 
-Les tests utilisent jest-expo et Testing Library. Le faux serveur `mockApi` (`src/test/api.ts`) ne répond qu’aux routes données : chaque test étale les lectures de l’accueil (`homeReads`) ou du compte (`accountReads`) dont il a besoin, et une requête sans route fait échouer le test à sa fin (`jest.setup.ts`). Les seuils de couverture figurent dans `jest.config.js`.
+Les tests utilisent jest-expo et Testing Library. Une réponse arrivée après la dernière vérification d’un test mettrait l’écran à jour hors de `act()`. `jest.settle.ts`, chargé avant Testing Library, laisse donc passer ces réponses dans `act()` avant que l’écran soit démonté, sauf dans un test à minuteurs simulés. Le faux serveur `mockApi` (`src/test/api.ts`) ne répond qu’aux routes données : chaque test étale les lectures de l’accueil (`homeReads`) ou du compte (`accountReads`) dont il a besoin, et une requête sans route fait échouer le test à sa fin (`jest.setup.ts`). Les seuils de couverture figurent dans `jest.config.js`.
 
 ## Icône
 

@@ -1,6 +1,6 @@
 import * as SecureStore from 'expo-secure-store'
 
-type Reply = { status?: number; body?: unknown; html?: boolean }
+export type Reply = { status?: number; body?: unknown; html?: boolean }
 type Route = Reply | ((request: Sent) => Reply | Promise<Reply>)
 
 export interface Sent {
