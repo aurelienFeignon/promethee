@@ -1,0 +1,32 @@
+# Veille hebdomadaire des versions des logiciels enseignés (content/tools.json).
+# Procédure : docs/veille-versions-outils.md.
+name: Veille des versions d’outils
+on:
+  schedule:
+    # Le lundi à 06:17 UTC.
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+concurrency:
+  group: tool-releases
+  cancel-in-progress: false
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm install --global pnpm@12.23.0
+      # Le script ne dépend que de zod, porté par les contrats.
+      - run: pnpm install --frozen-lockfile --filter @promethee/contracts
+      - run: node scripts/check-tool-releases.ts --sync-issues
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

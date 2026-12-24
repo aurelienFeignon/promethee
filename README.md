@@ -91,6 +91,10 @@ L’exercice apparaît dans la leçon. Le serveur corrige la réponse, conserve 
 
 Chaque leçon s’ouvre aussi en mode pas à pas, à l’adresse `/paths/:course/modules/:module/lessons/:lesson/play`, depuis le bouton « Commencer la leçon » ou « Continuer la leçon ». Le lecteur reprend au repère de lecture et l’enregistre en avançant. `GET /api/v1/paths/…/bookmark` renvoie aussi `furthestStep`, l’étape la plus avancée atteinte, qui ne recule jamais. La page complète coche les étapes qui la précèdent, puis toutes les étapes une fois la leçon terminée. La migration `20261223180000_lesson_furthest_step` initialise cette valeur avec le repère existant.
 
+## Veille des versions d’outils
+
+Le manifeste `content/tools.json` liste les logiciels enseignés (FreeCAD, OrcaSlicer, ElegooSlicer, SolidCraft), leur dépôt, la dernière version validée et les parcours concernés. Le workflow `tool-releases.yaml` le compare chaque lundi aux dernières versions stables publiées. Il ouvre ou met à jour une issue par logiciel à revalider. `pnpm tools:check` affiche le même rapport en local. La procédure de validation est décrite dans [`docs/veille-versions-outils.md`](docs/veille-versions-outils.md).
+
 ## Progression et reprise
 
 Deux routes d’agrégat, réservées à la session, ne renvoient que les données du compte connecté.
@@ -130,7 +134,7 @@ pnpm test:e2e
 docker compose config --quiet
 ```
 
-Playwright démarre les deux services sur des ports dédiés avec une base jetable. En CI Linux, installer Chromium avec `--with-deps`. Le contrôle des catalogues est inclus dans Vitest. `pnpm test:coverage` mesure la couverture des sources des applications et des packages avec V8. Les points d’entrée `server.ts` et `main.tsx` ainsi que les outils de test sont exclus. La commande échoue sous le seuil configuré dans `vitest.config.ts`, et la CI l’exécute à la place de `pnpm test`. Les packages partagés fournissent les sources TypeScript, compilées dans les deux applications.
+Playwright démarre les deux services sur des ports dédiés avec une base jetable. En CI Linux, installer Chromium avec `--with-deps`. Le contrôle des catalogues est inclus dans Vitest. `pnpm test:coverage` mesure la couverture des sources des applications, des packages et de `scripts/` avec V8. Les points d’entrée `server.ts`, `main.tsx` et `check-tool-releases.ts` ainsi que les outils de test sont exclus. La commande échoue sous le seuil configuré dans `vitest.config.ts`, et la CI l’exécute à la place de `pnpm test`. Les packages partagés fournissent les sources TypeScript, compilées dans les deux applications.
 
 ## Conteneurs locaux
 

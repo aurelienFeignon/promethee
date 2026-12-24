@@ -12,14 +12,20 @@ export default defineConfig({
     globalSetup: ['./vitest.global-setup.ts'],
     coverage: {
       provider: 'v8',
-      include: ['apps/*/src/**/*.{ts,tsx}', 'packages/*/src/**/*.ts'],
+      include: [
+        'apps/*/src/**/*.{ts,tsx}',
+        'packages/*/src/**/*.ts',
+        'scripts/**/*.ts',
+      ],
       // Test helpers are not product code. Process entry points only wire
       // the tested modules together.
       exclude: [
         '**/*.test.*',
         'apps/*/src/test/**',
+        'scripts/**/test/**',
         'apps/api/src/server.ts',
         'apps/web/src/main.tsx',
+        'scripts/check-tool-releases.ts',
       ],
       reporter: ['text-summary', 'text'],
       thresholds: {
