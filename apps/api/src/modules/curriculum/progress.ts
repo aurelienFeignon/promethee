@@ -89,7 +89,7 @@ export function findResume(courses: ProgressCourse[]) {
   for (const course of courses)
     courseLessons(course).forEach((lesson, index) => {
       if (isCompleted(lesson)) {
-        const at = lesson.completions[0]!.completedAt
+        const at = lessonActivity(lesson)!
         if (!finished || at > finished.at) finished = { course, index, at }
         return
       }

@@ -441,6 +441,32 @@ describe('progress rules', () => {
     ).toEqual({ lessonId: 'l6', step: null })
   })
 
+  it('returns to a started lesson elsewhere once the latest course is finished', () => {
+    const started = lesson('started', {
+      bookmarks: [{ step: 2, updatedAt: at(1) }],
+    })
+    const last = lesson('last', { completions: [{ completedAt: at(5) }] })
+    expect(findResume([course('a', [started]), course('b', [last])])).toEqual(
+      expect.objectContaining({ lessonId: 'started', step: 2 }),
+    )
+  })
+
+  it('counts a revisit of a finished lesson as activity of its course', () => {
+    const revisited = lesson('l1', {
+      completions: [{ completedAt: at(1) }],
+      bookmarks: [{ step: 2, updatedAt: at(3) }],
+    })
+    const elsewhere = lesson('x', {
+      bookmarks: [{ step: 1, updatedAt: at(2) }],
+    })
+    expect(
+      findResume([
+        course('a', [revisited, lesson('l2')]),
+        course('b', [elsewhere]),
+      ]),
+    ).toEqual({ lessonId: 'l2', step: null })
+  })
+
   it('places bookmarks saved before their date was recorded after dated ones', () => {
     const legacy = (id: string, step: number) =>
       lesson(id, { bookmarks: [{ step, updatedAt: null }] })
