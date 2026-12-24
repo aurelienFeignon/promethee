@@ -1,4 +1,5 @@
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -613,5 +614,61 @@ itAcrossScreens(
     expect(
       await screen.findByText('La ressource est introuvable.'),
     ).toBeOnTheScreen()
+  },
+)
+
+itAcrossScreens(
+  'keeps a line saving when its edit is cancelled meanwhile',
+  async () => {
+    let answer: () => void = () => {}
+    let version = 1
+    const { calls } = await start([spool], [spoolLine], {
+      [`PATCH ${linePath(spoolLine)}`]: ({ body }: Sent) =>
+        new Promise((resolve) => {
+          answer = () => {
+            version += 1
+            resolve({
+              body: { ...spoolLine, ...(body as object), version },
+            })
+          }
+        }),
+    })
+    const edit = screen.getByRole('button', {
+      name: 'Modifier la ligne de PLA noir',
+    })
+    await fireEvent.press(edit)
+    await fireEvent.changeText(
+      screen.getAllByLabelText('Quantité prévue')[0]!,
+      '320',
+    )
+    await fireEvent.press(
+      screen.getAllByRole('button', { name: 'Enregistrer' })[0]!,
+    )
+    // The edit is cancelled before the answer comes.
+    await fireEvent.press(
+      screen.getAllByRole('button', { name: 'Annuler' })[0]!,
+    )
+    await act(async () => answer())
+    expect(
+      await screen.findByText('Ligne de PLA noir enregistrée.'),
+    ).toBeOnTheScreen()
+    expect(lineCard('PLA noir').getByText('Prévu : 320 g')).toBeOnTheScreen()
+
+    // A new edit may be saved.
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Modifier la ligne de PLA noir' }),
+    )
+    await fireEvent.press(
+      screen.getAllByRole('button', { name: 'Enregistrer' })[0]!,
+    )
+    await act(async () => answer())
+    await waitFor(() =>
+      expect(sentTo(calls, 'PATCH', linePath(spoolLine))).toHaveLength(2),
+    )
+    expect(
+      sentTo(calls, 'PATCH', linePath(spoolLine)).map(
+        ({ body }) => (body as { version: number }).version,
+      ),
+    ).toEqual([1, 2])
   },
 )

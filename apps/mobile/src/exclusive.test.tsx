@@ -57,3 +57,22 @@ it('frees the guard after a failed write', async () => {
   await act(async () => result.current.run(2))
   expect(write).toHaveBeenCalledTimes(2)
 })
+
+it('leaves a running write alone when reset', async () => {
+  let finish: (value: number) => void = () => {}
+  const write = jest.fn<Promise<number>, [number]>(
+    () => new Promise((resolve) => (finish = resolve)),
+  )
+  const succeeded = jest.fn()
+  const { result } = await renderExclusive(write)
+  await act(async () => result.current.run(1, { onSuccess: succeeded }))
+  await act(async () => result.current.reset())
+  await act(async () => finish(1))
+  // The write's own callbacks still run, and the guard falls.
+  await waitFor(() => expect(succeeded).toHaveBeenCalled())
+  expect(result.current.busy).toBe(false)
+  await act(async () => result.current.reset())
+  await waitFor(() => expect(result.current.isIdle).toBe(true))
+  await act(async () => result.current.run(2))
+  expect(write).toHaveBeenCalledTimes(2)
+})

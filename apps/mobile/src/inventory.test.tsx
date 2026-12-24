@@ -1,5 +1,6 @@
 import { ScrollView, View } from 'react-native'
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -571,5 +572,76 @@ itAcrossScreens(
     await fireEvent.press(screen.getByRole('button', { name: 'Retour' }))
     expect(screen.queryByRole('header', { name: 'PLA noir' })).toBeNull()
     expect(screen.getByRole('header', { name: 'Vis M3' })).toBeOnTheScreen()
+  },
+)
+
+itAcrossScreens(
+  'keeps an adjustment going when another panel opens meanwhile',
+  async () => {
+    let answer: () => void = () => {}
+    let current = { ...spool }
+    const { calls } = await start([spool], {
+      [`POST ${spoolPath}/adjustments`]: ({ body }: Sent) =>
+        new Promise((resolve) => {
+          answer = () => {
+            const { delta, reason } = body as { delta: number; reason: string }
+            current = {
+              ...current,
+              quantity: current.quantity + delta,
+              version: current.version + 1,
+            }
+            resolve({
+              status: 201,
+              body: {
+                item: current,
+                adjustment: {
+                  id: id(71),
+                  delta,
+                  quantityAfter: current.quantity,
+                  reason,
+                  note: null,
+                  createdAt: '2026-12-24T10:00:00.000Z',
+                  author: 'Louve',
+                },
+              },
+            })
+          }
+        }),
+      [`GET ${spoolPath}/adjustments`]: {
+        body: { entries: [], hasMore: false },
+      },
+    })
+    await openSpool()
+    const adjust = screen.getByRole('button', {
+      name: 'Ajuster le stock de PLA noir',
+    })
+    await fireEvent.press(adjust)
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Valider l’ajustement' }),
+    )
+    // The history opens before the answer comes.
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Historique de PLA noir' }),
+    )
+    await act(async () => answer())
+    expect(
+      await screen.findByText('Stock de PLA noir mis à jour : 751 g.'),
+    ).toBeOnTheScreen()
+    expect(screen.getByText('En stock : 751 g')).toBeOnTheScreen()
+
+    // A new adjustment may be confirmed.
+    await fireEvent.press(adjust)
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Valider l’ajustement' }),
+    )
+    await act(async () => answer())
+    expect(
+      await screen.findByText('Stock de PLA noir mis à jour : 752 g.'),
+    ).toBeOnTheScreen()
+    expect(
+      sentTo(calls, 'POST', `${spoolPath}/adjustments`).map(
+        ({ body }) => (body as { version: number }).version,
+      ),
+    ).toEqual([1, 2])
   },
 )
