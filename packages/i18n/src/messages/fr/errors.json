@@ -13,5 +13,6 @@
   "CONFLICT": "Cette tâche a changé. Vérifie son état avant de réessayer.",
   "INVALID_ARTIFACT": "Choisis un fichier STL binaire valide.",
   "ARTIFACT_TOO_LARGE": "Le fichier dépasse la limite de 5 Mio.",
-  "ATTACHMENT_LIMIT": "Ce projet a atteint la limite de {limit, number} fichiers. Retire un fichier avant d’en rattacher un autre."
+  "ATTACHMENT_LIMIT": "Ce projet a atteint la limite de {limit, number} fichiers. Retire un fichier avant d’en rattacher un autre.",
+  "INSUFFICIENT_STOCK": "Le stock ne peut pas devenir négatif : il reste {quantity, number}."
 }

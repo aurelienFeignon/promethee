@@ -12,6 +12,7 @@ export const errorCodeSchema = z.enum([
   'ARTIFACT_TOO_LARGE',
   'ATTACHMENT_LIMIT',
   'CONFLICT',
+  'INSUFFICIENT_STOCK',
   'INVALID_CREDENTIALS',
   'UNAUTHENTICATED',
   'FORBIDDEN',
@@ -88,3 +89,5 @@ export * from './artifacts.js'
 export * from './rewards.js'
 
 export * from './progress.js'
+
+export * from './inventory.js'

@@ -13,5 +13,6 @@
   "CONFLICT": "This task has changed. Check its state before trying again.",
   "INVALID_ARTIFACT": "Choose a valid binary STL file.",
   "ARTIFACT_TOO_LARGE": "The file is larger than 5 MiB.",
-  "ATTACHMENT_LIMIT": "This project has reached the limit of {limit, number} files. Remove a file before attaching another one."
+  "ATTACHMENT_LIMIT": "This project has reached the limit of {limit, number} files. Remove a file before attaching another one.",
+  "INSUFFICIENT_STOCK": "Stock cannot go below zero: {quantity, number} left."
 }

@@ -15,6 +15,8 @@ import type { AuthRepository } from '@promethee/database'
 import { artifactsRoutes } from '../artifacts/routes.js'
 import type { ArtifactStorage } from '../artifacts/routes.js'
 import { projectsRoutes } from '../projects/routes.js'
+import { inventoryRoutes } from '../inventory/routes.js'
+import type { InventoryRepository } from '@promethee/database'
 import type { ProjectsRepository } from '@promethee/database'
 import { curriculumRoutes } from '../curriculum/routes.js'
 import { createEventBus } from '../events/bus.js'
@@ -30,6 +32,7 @@ export interface AuthOptions {
   curriculum?: CurriculumRepository
   projects?: ProjectsRepository
   artifacts?: ArtifactStorage
+  inventory?: InventoryRepository
   /** Broadcasts the notices of the event stream; one bus per application. */
   events?: EventBus
   /** Delay between the session checks of an event stream. */
@@ -81,6 +84,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
     curriculum,
     projects,
     artifacts,
+    inventory,
     events = createEventBus(instance.log),
     eventHeartbeatMs,
   },
@@ -115,6 +119,8 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       getProfile,
       events,
     })
+  if (inventory)
+    await app.register(inventoryRoutes, { repository: inventory, getProfile })
   await app.register(eventsRoutes, {
     bus: events,
     getProfile,

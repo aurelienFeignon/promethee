@@ -39,6 +39,7 @@ model User {
   artifacts                Artifact[]
   attachedArtifacts        ProjectArtifact[]
   realizations             LessonRealization[]
+  inventoryAdjustments     InventoryAdjustment[]
   profilePhoto             ProfilePhoto?
 }
 
@@ -272,4 +273,71 @@ model LessonRealization {
   @@id([userId, lessonId])
   @@index([lessonId])
   @@index([artifactId])
+}
+
+enum InventoryCategory {
+  FILAMENT
+  ELECTRONICS
+  HARDWARE
+  TOOL
+  CONSUMABLE
+  OTHER
+}
+
+enum InventoryUnit {
+  PIECE
+  GRAM
+  METER
+}
+
+enum AdjustmentReason {
+  PURCHASE
+  USE
+  CORRECTION
+  LOSS
+}
+
+/// Shared stock of the household workshop. The quantity only changes through
+/// an adjustment, so the journal always explains it.
+model InventoryItem {
+  id                String                @id @default(uuid())
+  name              String
+  category          InventoryCategory
+  unit              InventoryUnit
+  quantity          Int                   @default(0)
+  /// Low stock when the quantity is at or below it; null disables the alert.
+  lowStockThreshold Int?
+  location          String?
+  note              String?
+  /// Incremented by every write: the client sends the version it knows.
+  version           Int                   @default(1)
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
+  adjustments       InventoryAdjustment[]
+
+  // Default list order (name, id) and the category filter with that order.
+  @@index([name, id])
+  @@index([category, name, id])
+}
+
+model InventoryAdjustment {
+  id            String           @id @default(uuid())
+  itemId        String
+  /// Version of the item written by this adjustment: orders the journal
+  /// even within the same millisecond and forbids two writes of one version.
+  itemVersion   Int
+  delta         Int
+  quantityAfter Int
+  reason        AdjustmentReason
+  note          String?
+  createdAt     DateTime         @default(now())
+  /// Null once the author's profile is deleted: the journal stays.
+  authorId      String?
+  item          InventoryItem    @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  author        User?            @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  // The history of an item, newest first, reads this unique index backwards.
+  @@unique([itemId, itemVersion])
+  // Deleting a profile looks its adjustments up to set the author to null.
+  @@index([authorId])
 }

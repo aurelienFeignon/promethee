@@ -8,6 +8,8 @@ import { createCurriculumRepository } from './curriculum.js'
 import { createArtifactsRepository } from './artifacts.js'
 export type { ArtifactsRepository } from './artifacts.js'
 import { createProjectsRepository } from './projects.js'
+import { createInventoryRepository } from './inventory.js'
+export type { InventoryRepository } from './inventory.js'
 export type { ProjectsRepository } from './projects.js'
 export { courseDigest } from './curriculum.js'
 export type { CurriculumRepository } from './curriculum.js'
@@ -51,6 +53,7 @@ export async function createDatabase(url: string) {
     curriculum: createCurriculumRepository(client),
     projects: createProjectsRepository(client),
     artifacts: createArtifactsRepository(client),
+    inventory: createInventoryRepository(client),
     close: () => client.$disconnect(),
   }
 }
