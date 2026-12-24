@@ -11,19 +11,13 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   Typography,
-  useMediaQuery,
 } from '@mui/material'
-import type { Theme } from '@mui/material/styles'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import {
-  InventoryConflictError,
-  adjustmentReasons,
-  maxInventoryQuantity,
-} from '@promethee/api-client'
+import { adjustmentReasons, maxInventoryQuantity } from '@promethee/api-client'
 import type { AdjustmentReason, InventoryItem } from '@promethee/api-client'
 import { NativeSelectField } from '../../components/NativeSelectField'
 import { QueryState } from '../../components/QueryState'
-import { inventoryKey, useInventory } from './useInventory'
+import { useFullScreenDialog } from '../../components/useFullScreenDialog'
+import { useInventory, useInventoryWrite } from './useInventory'
 
 type Direction = 'add' | 'remove'
 const defaultReason = { add: 'PURCHASE', remove: 'USE' } as const
@@ -45,40 +39,30 @@ export function AdjustDialog({
   onAdjusted: (item: InventoryItem) => void
 }) {
   const { t, client, quantity } = useInventory()
-  const queryClient = useQueryClient()
-  const fullScreen = useMediaQuery((theme: Theme) =>
-    theme.breakpoints.down('sm'),
-  )
-  const [item, setItem] = useState(initial)
-  const [conflict, setConflict] = useState(false)
+  const fullScreen = useFullScreenDialog()
   const [direction, setDirection] = useState<Direction>('add')
-  const [reason, setReason] = useState<AdjustmentReason>('PURCHASE')
+  const [reason, setReason] = useState<AdjustmentReason>(defaultReason.add)
   const [amount, setAmount] = useState('1')
   const [note, setNote] = useState('')
   const value = /^\d+$/.test(amount) ? Number(amount) : 0
   const delta = direction === 'add' ? value : -value
-  const result = item.quantity + delta
   const invalidAmount = value < 1 || value > maxInventoryQuantity
-  const belowZero = !invalidAmount && result < 0
-  const adjust = useMutation({
-    mutationFn: () =>
+  const write = useInventoryWrite<{ item: InventoryItem }>({
+    userId,
+    write: () =>
       client.adjustInventoryItem(item.id, {
         version: item.version,
         delta,
         reason,
         note,
       }),
-    onSuccess({ item: adjusted }) {
-      void queryClient.invalidateQueries({ queryKey: inventoryKey(userId) })
-      onAdjusted(adjusted)
-    },
-    onError(error) {
-      if (!(error instanceof InventoryConflictError)) return
-      setItem(error.current)
-      setConflict(true)
-      void queryClient.invalidateQueries({ queryKey: inventoryKey(userId) })
-    },
+    onSuccess: ({ item: adjusted }) => onAdjusted(adjusted),
   })
+  // The newer state after a conflict: the entry stays, the preview follows.
+  const item: InventoryItem = write.current ?? initial
+  const adjust = write.mutation
+  const result = item.quantity + delta
+  const belowZero = !invalidAmount && result < 0
 
   return (
     <Dialog
@@ -93,7 +77,6 @@ export function AdjustDialog({
         onSubmit={(event) => {
           event.preventDefault()
           if (invalidAmount || belowZero || adjust.isPending) return
-          setConflict(false)
           adjust.mutate()
         }}
       >
@@ -102,7 +85,7 @@ export function AdjustDialog({
         </DialogTitle>
         <DialogContent dividers>
           <Stack spacing={4}>
-            {conflict && (
+            {write.conflict && (
               <Alert severity="warning" role="alert">
                 {t('adjustConflict', {
                   quantity: quantity(item.unit, item.quantity),
@@ -177,11 +160,7 @@ export function AdjustDialog({
               slotProps={{ htmlInput: { maxLength: 500 } }}
             />
             <QueryState
-              error={
-                adjust.error instanceof InventoryConflictError
-                  ? null
-                  : adjust.error
-              }
+              error={write.error}
               fetching={adjust.isPending}
               retry={() => adjust.mutate()}
             />

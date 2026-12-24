@@ -91,3 +91,5 @@ export * from './rewards.js'
 export * from './progress.js'
 
 export * from './inventory.js'
+
+export * from './shared.js'

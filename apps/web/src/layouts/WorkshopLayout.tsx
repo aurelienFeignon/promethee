@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next'
 import { Preferences } from '../components/Preferences'
 import { WorkshopBrand } from '../components/WorkshopBrand'
 import { WorkshopIcon } from '../components/WorkshopIcon'
+import type { WorkshopIconName } from '../components/WorkshopIcon'
 import { designTokens } from '@promethee/design-tokens'
 import { bodyFontFamily, glow, monoFontFamily, surfaceEdgeSx } from '../theme'
 
@@ -51,13 +52,24 @@ const ellipsisSx = {
 
 // Five destinations: the bottom bar of small screens holds no more. The
 // workshop inventory belongs to the projects, which lead to it.
-const sections = [
-  ['/', 'navigation:home', 'home', []],
-  ['/paths', 'navigation:paths', 'paths', []],
-  ['/projects', 'navigation:projects', 'projects', ['/workshop']],
-  ['/library', 'navigation:library', 'library', []],
-  ['/progress', 'navigation:progress', 'skills', []],
-] as const
+const sections: {
+  to: string
+  label: string
+  icon: WorkshopIconName
+  /** Other addresses that belong to the destination. */
+  prefixes?: string[]
+}[] = [
+  { to: '/', label: 'navigation:home', icon: 'home' },
+  { to: '/paths', label: 'navigation:paths', icon: 'paths' },
+  {
+    to: '/projects',
+    label: 'navigation:projects',
+    icon: 'projects',
+    prefixes: ['/workshop'],
+  },
+  { to: '/library', label: 'navigation:library', icon: 'library' },
+  { to: '/progress', label: 'navigation:progress', icon: 'skills' },
+]
 
 const within = (pathname: string, url: string) =>
   pathname === url || pathname.startsWith(url + '/')
@@ -90,16 +102,15 @@ export function WorkshopLayout({
   }, [pathname])
   // The lesson player keeps the bottom of small screens for its own actions.
   const focused = pathname.endsWith('/play')
-  const current = sections.find(([url, , , aliases]) =>
-    url === '/'
+  const current = sections.find(({ to, prefixes = [] }) =>
+    to === '/'
       ? pathname === '/'
-      : [url, ...aliases].some((prefix) => within(pathname, prefix)),
+      : [to, ...prefixes].some((prefix) => within(pathname, prefix)),
   )
   const link = (section: (typeof sections)[number]) => ({
     component: Link,
-    to: section[0],
+    to: section.to,
     'aria-current': section === current ? ('page' as const) : undefined,
-    className: section === current ? 'active' : undefined,
   })
   return (
     <Box
@@ -131,23 +142,23 @@ export function WorkshopLayout({
         <Stack component="nav" aria-label={t('navigation')} spacing={2}>
           {sections.map((section) => (
             <Button
-              key={section[0]}
+              key={section.to}
               {...link(section)}
-              startIcon={<WorkshopIcon icon={section[2]} />}
+              startIcon={<WorkshopIcon icon={section.icon} />}
               sx={{
                 justifyContent: 'flex-start',
                 color: 'text.secondary',
                 px: 3,
                 '&:hover': { bgcolor: 'background.raised' },
                 // Stitch: the current section glows like a lit button.
-                '&.active': {
+                '&[aria-current="page"]': {
                   bgcolor: 'primary.main',
                   color: 'primary.contrastText',
                   boxShadow: `0 0 15px -3px ${glow(40)}`,
                 },
               }}
             >
-              {t(section[1])}
+              {t(section.label)}
             </Button>
           ))}
         </Stack>
@@ -184,7 +195,7 @@ export function WorkshopLayout({
             sx={{ display: { xs: 'none', lg: 'block' } }}
           >
             {t('common:brand')} /{' '}
-            {current ? t(current[1]) : t('common:workshop')}
+            {current ? t(current.label) : t('common:workshop')}
           </Typography>
           <ButtonBase
             aria-label={t('navigation:account')}
@@ -274,7 +285,7 @@ export function WorkshopLayout({
         >
           {sections.map((section) => (
             <Button
-              key={section[0]}
+              key={section.to}
               {...link(section)}
               sx={{
                 p: '8px 2px',
@@ -301,15 +312,15 @@ export function WorkshopLayout({
                   height: 3,
                   borderRadius: '0 0 3px 3px',
                 },
-                '&.active': {
+                '&[aria-current="page"]': {
                   color: 'primary.main',
                   fontWeight: 700,
                   '&::before': { bgcolor: 'primary.main' },
                 },
               }}
             >
-              <WorkshopIcon icon={section[2]} fontSize="medium" />
-              {t(section[1])}
+              <WorkshopIcon icon={section.icon} fontSize="medium" />
+              {t(section.label)}
             </Button>
           ))}
         </Box>

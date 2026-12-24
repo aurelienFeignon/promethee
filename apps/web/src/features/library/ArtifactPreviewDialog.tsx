@@ -9,8 +9,7 @@ import DialogContent from '@mui/material/DialogContent'
 import DialogTitle from '@mui/material/DialogTitle'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import useMediaQuery from '@mui/material/useMediaQuery'
-import { useTheme } from '@mui/material/styles'
+import { useFullScreenDialog } from '../../components/useFullScreenDialog'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import type { createApiClient } from '@promethee/api-client'
@@ -54,8 +53,7 @@ export function ArtifactPreviewDialog({
   onClose: () => void
 }) {
   const { t } = useTranslation(['library', 'common'])
-  const theme = useTheme()
-  const fullScreen = useMediaQuery(theme.breakpoints.down('sm'))
+  const fullScreen = useFullScreenDialog()
   const titleId = useId()
   const descriptionId = useId()
   const content = useQuery({

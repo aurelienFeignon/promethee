@@ -11,18 +11,20 @@ import {
   profilesSchema,
 } from '@promethee/contracts'
 import type { Profile } from '@promethee/contracts'
-import type { AuthRepository } from '@promethee/database'
+import type {
+  AuthRepository,
+  CurriculumRepository,
+  InventoryRepository,
+  ProjectsRepository,
+} from '@promethee/database'
 import { artifactsRoutes } from '../artifacts/routes.js'
 import type { ArtifactStorage } from '../artifacts/routes.js'
 import { projectsRoutes } from '../projects/routes.js'
 import { inventoryRoutes } from '../inventory/routes.js'
-import type { InventoryRepository } from '@promethee/database'
-import type { ProjectsRepository } from '@promethee/database'
 import { curriculumRoutes } from '../curriculum/routes.js'
 import { createEventBus } from '../events/bus.js'
 import type { EventBus } from '../events/bus.js'
 import { eventsRoutes } from '../events/routes.js'
-import type { CurriculumRepository } from '@promethee/database'
 import { verifyPassword } from './password.js'
 import { accountAge } from './age.js'
 

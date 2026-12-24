@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
   Box,
   Button,
@@ -8,9 +8,8 @@ import {
   DialogTitle,
   Stack,
   Typography,
-  useMediaQuery,
 } from '@mui/material'
-import type { Theme } from '@mui/material/styles'
+import { useFullScreenDialog } from '../../components/useFullScreenDialog'
 import { useQuery } from '@tanstack/react-query'
 import type { InventoryItem } from '@promethee/api-client'
 import { PageControls } from '../../components/PageControls'
@@ -29,19 +28,21 @@ export function HistoryDialog({
   onClose: () => void
 }) {
   const { t, client, quantity, language } = useInventory()
-  const fullScreen = useMediaQuery((theme: Theme) =>
-    theme.breakpoints.down('sm'),
-  )
+  const fullScreen = useFullScreenDialog()
   const [page, setPage] = useState(1)
   const history = useQuery({
     queryKey: [...inventoryKey(userId), 'history', item.id, page],
     queryFn: ({ signal }) =>
       client.listInventoryAdjustments(item.id, page, signal),
   })
-  const dates = new Intl.DateTimeFormat(language, {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  })
+  const dates = useMemo(
+    () =>
+      new Intl.DateTimeFormat(language, {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      }),
+    [language],
+  )
   return (
     <Dialog
       open

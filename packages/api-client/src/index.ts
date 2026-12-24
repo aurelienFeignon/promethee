@@ -41,7 +41,6 @@ import type {
   ExerciseChoice,
   InventoryAdjustmentInput,
   InventoryFilters,
-  InventoryItem,
   InventoryItemInput,
   InventoryItemUpdate,
   Login,
@@ -92,33 +91,36 @@ export class ApiError extends Error {
   readonly code: ApiErrorCode
   readonly status?: number
   readonly params?: ApiErrorBody['error']['params']
-  /** Whole error body, for the routes that add details to the code. */
-  readonly body?: unknown
 
   constructor(
     code: ApiErrorCode,
     status?: number,
     params?: ApiErrorBody['error']['params'],
-    body?: unknown,
   ) {
     super(code)
     this.name = 'ApiError'
     this.code = code
     this.status = status
     this.params = params
-    this.body = body
   }
 }
 
-/** 409 of an inventory write: the item changed, `current` is its state. */
-export class InventoryConflictError extends ApiError {
-  readonly current: InventoryItem
+/**
+ * 409 of a versioned write: the resource changed, `current` is its newer
+ * state, already checked against the route's conflict schema.
+ */
+export class ConflictError<T = unknown> extends ApiError {
+  readonly current: T
 
-  constructor(current: InventoryItem) {
+  constructor(current: T) {
     super('CONFLICT', 409)
-    this.name = 'InventoryConflictError'
+    this.name = 'ConflictError'
     this.current = current
   }
+}
+
+type Schema<T> = {
+  safeParse: (body: unknown) => { success: true; data: T } | { success: false }
 }
 
 interface ClientOptions {
@@ -138,12 +140,15 @@ export function createApiClient(options: ClientOptions) {
       payload,
       upload,
       binary = false,
+      conflict,
     }: {
       signal?: AbortSignal
       method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
       payload?: unknown
       upload?: { filename: string; file: Blob }
       binary?: boolean
+      /** 409 body of a versioned write, carrying the newer state. */
+      conflict?: Schema<{ current: unknown }>
     } = {},
   ): Promise<{ body: unknown; status: number }> {
     const headers = new Headers(options.getHeaders?.())
@@ -182,12 +187,13 @@ export function createApiClient(options: ClientOptions) {
     }
     if (signal?.aborted) signal.throwIfAborted()
     if (!response.ok) {
+      const newer = response.status === 409 && conflict?.safeParse(body)
+      if (newer && newer.success) throw new ConflictError(newer.data.current)
       const result = errorSchema.safeParse(body)
       throw new ApiError(
         result.success ? result.data.error.code : 'INVALID_RESPONSE',
         response.status,
         result.success ? result.data.error.params : undefined,
-        body,
       )
     }
     return { body, status: response.status }
@@ -195,31 +201,12 @@ export function createApiClient(options: ClientOptions) {
 
   async function parse<T>(
     pending: ReturnType<typeof request>,
-    schema: {
-      safeParse: (
-        body: unknown,
-      ) => { success: true; data: T } | { success: false }
-    },
+    schema: Schema<T>,
   ) {
     const { body, status } = await pending
     const result = schema.safeParse(body)
     if (!result.success) throw new ApiError('INVALID_RESPONSE', status)
     return result.data
-  }
-
-  /** Turns the 409 of an inventory write into its newer state. */
-  async function inventoryWrite<T>(pending: Promise<T>) {
-    try {
-      return await pending
-    } catch (error) {
-      const conflict =
-        error instanceof ApiError && error.code === 'CONFLICT'
-          ? inventoryConflictSchema.safeParse(error.body)
-          : undefined
-      if (conflict?.success)
-        throw new InventoryConflictError(conflict.data.current)
-      throw error
-    }
   }
 
   function inventoryPath(item: string) {
@@ -477,43 +464,44 @@ export function createApiClient(options: ClientOptions) {
       const query = new URLSearchParams({ page: String(page) })
       if (category) query.set('category', category)
       if (lowStock) query.set('lowStock', 'true')
-      if (search?.trim()) query.set('search', search.trim())
+      if (search) query.set('search', search)
       return parse(
         request(`/inventory?${query}`, { signal }),
         inventoryItemsSchema,
       )
     },
-    getInventoryItem: (item: string, signal?: AbortSignal) =>
-      parse(request(inventoryPath(item), { signal }), inventoryItemSchema),
     createInventoryItem: (payload: InventoryItemInput) =>
       parse(
         request('/inventory', { method: 'POST', payload }),
         inventoryItemSchema,
       ),
+    /** Throws ConflictError<InventoryItem> when the version is stale. */
     updateInventoryItem: (item: string, payload: InventoryItemUpdate) =>
-      inventoryWrite(
-        parse(
-          request(inventoryPath(item), { method: 'PATCH', payload }),
-          inventoryItemSchema,
-        ),
+      parse(
+        request(inventoryPath(item), {
+          method: 'PATCH',
+          payload,
+          conflict: inventoryConflictSchema,
+        }),
+        inventoryItemSchema,
       ),
+    /** Throws ConflictError<InventoryItem> when the version is stale. */
     deleteInventoryItem: (item: string, version: number) =>
-      inventoryWrite(
-        noContent(
-          request(`${inventoryPath(item)}?version=${version}`, {
-            method: 'DELETE',
-          }),
-        ),
+      noContent(
+        request(`${inventoryPath(item)}?version=${version}`, {
+          method: 'DELETE',
+          conflict: inventoryConflictSchema,
+        }),
       ),
+    /** Throws ConflictError<InventoryItem> when the version is stale. */
     adjustInventoryItem: (item: string, payload: InventoryAdjustmentInput) =>
-      inventoryWrite(
-        parse(
-          request(inventoryPath(item) + '/adjustments', {
-            method: 'POST',
-            payload,
-          }),
-          inventoryAdjustmentResultSchema,
-        ),
+      parse(
+        request(inventoryPath(item) + '/adjustments', {
+          method: 'POST',
+          payload,
+          conflict: inventoryConflictSchema,
+        }),
+        inventoryAdjustmentResultSchema,
       ),
     listInventoryAdjustments: (
       item: string,

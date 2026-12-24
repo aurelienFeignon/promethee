@@ -42,6 +42,14 @@ const send = (
   })
 const get = (url: string, cookie = admin) =>
   harness.app.inject({ url, headers: { cookie } })
+/** The item as listed, or undefined once it has been deleted. */
+async function listed(id: string) {
+  for (let page = 1; ; page++) {
+    const { entries, hasMore } = (await get(`${endpoint}?page=${page}`)).json()
+    const item = entries.find((entry: { id: string }) => entry.id === id)
+    if (item || !hasMore) return item
+  }
+}
 const create = (payload: object, cookie = learner) =>
   send('POST', endpoint, payload, { cookie })
 const adjust = (id: string, payload: object, cookie = learner) =>
@@ -78,7 +86,7 @@ describe('inventory access', () => {
       403, 403, 403, 403,
     ])
     // Nothing changed.
-    expect((await get(item)).json()).toEqual(created)
+    expect(await listed(created.id)).toEqual(created)
   })
 })
 
@@ -101,9 +109,8 @@ describe('inventory items', () => {
       createdAt: expect.any(String),
       updatedAt: expect.any(String),
     })
-    expect(response.headers.location).toBe(`${endpoint}/${item.id}`)
     // Another profile of the household reads the same item.
-    expect((await get(response.headers.location!, admin)).json()).toEqual(item)
+    expect(await listed(item.id)).toEqual(item)
     expect((await get(`${endpoint}/${item.id}/adjustments`)).json()).toEqual({
       entries: [
         {
@@ -139,8 +146,12 @@ describe('inventory items', () => {
     ]
     for (const payload of invalid)
       expect((await create(payload)).statusCode).toBe(400)
-    expect((await get(`${endpoint}/not-an-id`)).statusCode).toBe(400)
-    expect((await get(`${endpoint}/${unknownId}`)).statusCode).toBe(404)
+    expect((await get(`${endpoint}/not-an-id/adjustments`)).statusCode).toBe(
+      400,
+    )
+    expect((await get(`${endpoint}/${unknownId}/adjustments`)).statusCode).toBe(
+      404,
+    )
   })
 
   it('updates the metadata with the known version and returns the newer state otherwise', async () => {
@@ -213,12 +224,12 @@ describe('inventory items', () => {
       error: { code: 'CONFLICT' },
       current: { id: item.id, quantity: 700, version: 2 },
     })
-    expect((await get(url)).statusCode).toBe(200)
+    expect(await listed(item.id)).toBeDefined()
     expect(
       (await send('DELETE', url + '?version=2', undefined, { cookie: admin }))
         .statusCode,
     ).toBe(204)
-    expect((await get(url)).statusCode).toBe(404)
+    expect(await listed(item.id)).toBeUndefined()
     expect((await get(url + '/adjustments')).statusCode).toBe(404)
     expect(await harness.database.inventory.history(item.id, 0, 10)).toEqual([])
     expect((await send('DELETE', url + '?version=2')).statusCode).toBe(404)
@@ -288,7 +299,7 @@ describe('inventory list', () => {
       expect(await list('?lowStock=true&category=FILAMENT')).toEqual([
         'PLA blanc',
       ])
-      expect(await list('?search=%20pla%20')).toEqual(['PLA blanc'])
+      expect(await list('?search=pla')).toEqual(['PLA blanc'])
       expect(await list('?search=zzz')).toEqual([])
       const invalid = await scoped.app.inject({
         url: endpoint + '?category=FOOD',
@@ -475,7 +486,7 @@ describe('inventory adjustments', () => {
     const winner = outcomes.find(({ statusCode }) => statusCode === 201)!.json()
     const loser = outcomes.find(({ statusCode }) => statusCode === 409)!.json()
     expect(loser.current).toEqual(winner.item)
-    expect((await get(`${endpoint}/${item.id}`)).json()).toEqual(winner.item)
+    expect(await listed(item.id)).toEqual(winner.item)
   })
 })
 
@@ -507,7 +518,7 @@ describe('interleaved writes', () => {
       expect(statuses(outcomes)).toEqual(
         outcomes[0].statusCode === 201 ? [201, 409] : [200, 409],
       )
-      const final = (await get(url)).json()
+      const final = await listed(item.id)
       expect(final.version).toBe(2)
       const loser = outcomes.find(({ statusCode }) => statusCode === 409)!
       expect(loser.json().current).toEqual(final)
@@ -534,12 +545,12 @@ describe('interleaved writes', () => {
       if (deleted.statusCode === 204) {
         // The deletion went first: the adjustment finds nothing.
         expect(adjusted.statusCode).toBe(404)
-        expect((await get(url)).statusCode).toBe(404)
+        expect(await listed(item.id)).toBeUndefined()
       } else {
         expect(adjusted.statusCode).toBe(201)
         expect(deleted.statusCode).toBe(409)
         expect(deleted.json().current).toEqual(adjusted.json().item)
-        expect((await get(url)).json()).toMatchObject({
+        expect(await listed(item.id)).toMatchObject({
           quantity: 12,
           version: 2,
         })

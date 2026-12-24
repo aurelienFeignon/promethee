@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { maxArtifactBytes } from '@promethee/contracts'
-import { ApiError, InventoryConflictError, createApiClient } from './index'
+import { ApiError, ConflictError, createApiClient } from './index'
 
 const id = '00000000-0000-4000-8000-000000000001'
 const other = '00000000-0000-4000-8000-000000000002'
@@ -631,7 +631,7 @@ const operations: {
     call: (api, signal) =>
       api.listInventory(
         1,
-        { category: 'FILAMENT', lowStock: true, search: ' pla ' },
+        { category: 'FILAMENT', lowStock: true, search: 'pla' },
         signal,
       ),
     method: 'GET',
@@ -639,19 +639,12 @@ const operations: {
     response: { entries: [], hasMore: true },
   },
   {
-    name: 'listInventory with a blank search',
+    name: 'listInventory without filters',
     call: (api, signal) =>
-      api.listInventory(1, { lowStock: false, search: '  ' }, signal),
+      api.listInventory(1, { lowStock: false, search: '' }, signal),
     method: 'GET',
     url: '/inventory?page=1',
     response: { entries: [], hasMore: false },
-  },
-  {
-    name: 'getInventoryItem',
-    call: (api, signal) => api.getInventoryItem('i/1', signal),
-    method: 'GET',
-    url: '/inventory/i%2F1',
-    response: item,
   },
   {
     name: 'createInventoryItem',
@@ -769,7 +762,7 @@ describe('inventory conflicts', () => {
     const current = { ...item, quantity: 12, version: 4 }
     respond({ error: { code: 'CONFLICT' }, current }, 409)
     const error = await adjust(client()).catch((reason: unknown) => reason)
-    expect(error).toBeInstanceOf(InventoryConflictError)
+    expect(error).toBeInstanceOf(ConflictError)
     expect(error).toMatchObject({ code: 'CONFLICT', status: 409, current })
   })
 
@@ -781,14 +774,14 @@ describe('inventory conflicts', () => {
       .catch((reason: unknown) => reason)
     expect(lastRequest().url).toBe('/api/v1/inventory/i%2F1?version=2')
     expect(lastRequest().init.method).toBe('DELETE')
-    expect(error).toBeInstanceOf(InventoryConflictError)
+    expect(error).toBeInstanceOf(ConflictError)
     expect(error).toMatchObject({ current })
   })
 
   it('keeps other errors, and a conflict without state, unchanged', async () => {
     respond({ error: { code: 'CONFLICT' } }, 409)
     const conflict = await adjust(client()).catch((reason: unknown) => reason)
-    expect(conflict).not.toBeInstanceOf(InventoryConflictError)
+    expect(conflict).not.toBeInstanceOf(ConflictError)
     expect(conflict).toMatchObject({ code: 'CONFLICT', status: 409 })
     respond(
       { error: { code: 'INSUFFICIENT_STOCK', params: { quantity: 3 } } },

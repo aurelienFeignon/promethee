@@ -639,7 +639,7 @@ it('deletes an item after confirmation and moves the focus to the title', async 
 it('goes back one page when the last item of a later page is deleted', async () => {
   const user = userEvent.setup()
   let deleted = false
-  const api = mockApi({
+  mockApi({
     'GET /inventory': ({ url }) =>
       url.searchParams.get('page') === '1'
         ? { body: { entries: [item(1)], hasMore: true } }
@@ -664,17 +664,58 @@ it('goes back one page when the last item of a later page is deleted', async () 
       name: 'Supprimer l’article',
     }),
   )
-  // Refresh of page 2, then page 1: give the two requests time under load.
   expect(
-    await screen.findByRole(
-      'heading',
-      { name: 'Article 1', level: 2 },
-      { timeout: 5000 },
-    ),
+    await screen.findByRole('heading', { name: 'Article 1', level: 2 }),
   ).toBeTruthy()
   expect(screen.queryByText('L’inventaire est vide.')).toBeNull()
   expect(screen.getByText('Page 1')).toBeTruthy()
-  expect(
-    api.calls.filter(({ url }) => url.search === '?page=2').length,
-  ).toBeGreaterThanOrEqual(2)
+})
+
+it('shows page 2 again once an item is added after emptying it', async () => {
+  const user = userEvent.setup()
+  // Page 2 holds item 2, then nothing after its deletion, then item 3.
+  let second: InventoryItem[] = [item(2)]
+  mockApi({
+    'GET /inventory': ({ url }) =>
+      url.searchParams.get('page') === '1'
+        ? { body: { entries: [item(1)], hasMore: second.length > 0 } }
+        : page(...second),
+    [`DELETE /inventory/${uuid(2)}`]: () => {
+      second = []
+      return { status: 204 }
+    },
+    'POST /inventory': () => {
+      second = [item(3)]
+      return { status: 201, body: item(3) }
+    },
+  })
+  await renderPage()
+  await card('Article 1')
+  await user.click(screen.getByRole('button', { name: 'Page suivante' }))
+  await user.click(
+    (await card('Article 2')).getByRole('button', {
+      name: 'Supprimer Article 2',
+    }),
+  )
+  await user.click(
+    within(await screen.findByRole('dialog')).getByRole('button', {
+      name: 'Supprimer l’article',
+    }),
+  )
+  await card('Article 1')
+
+  await user.click(screen.getByRole('button', { name: 'Nouvel article' }))
+  const dialog = within(await screen.findByRole('dialog'))
+  await user.type(
+    dialog.getByRole('textbox', { name: 'Nom de l’article' }),
+    'Article 3',
+  )
+  await user.click(dialog.getByRole('button', { name: 'Ajouter l’article' }))
+  await user.click(await screen.findByRole('button', { name: 'Page suivante' }))
+  // The cached empty page 2 must not send the person back to page 1.
+  await card('Article 3')
+  expect(screen.getByText('Page 2')).toBeTruthy()
+  await new Promise((resolve) => setTimeout(resolve, 100))
+  expect(screen.getByText('Page 2')).toBeTruthy()
+  expect(screen.queryByRole('heading', { name: 'Article 1' })).toBeNull()
 })

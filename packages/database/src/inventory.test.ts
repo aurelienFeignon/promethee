@@ -7,6 +7,7 @@ import { afterAll, beforeAll, expect, it } from 'vitest'
 import { PrismaClient } from '../generated/prisma/client.js'
 import { createDatabase } from './index'
 import { createInventoryRepository } from './inventory'
+import { serializeWrites } from './serialize-writes'
 
 let folder: string
 let database: Awaited<ReturnType<typeof createDatabase>>
@@ -118,9 +119,10 @@ it('refuses a negative stock or an empty adjustment at the database level', asyn
 })
 
 it('keeps a write out of a transaction opened on the shared connection', async () => {
-  // Same connection as the repository: the adapter serialises its
-  // transactions, and a write outside one would run inside the open one.
-  const repository = createInventoryRepository(raw)
+  // Same queued connection as the repository: without the queue, a write
+  // outside a transaction would run inside the open one.
+  const queued = serializeWrites(raw)
+  const repository = createInventoryRepository(queued)
   const author = await database.auth.createAccount({
     email: 'interleave@example.com',
     displayName: 'Interleave',
@@ -133,7 +135,7 @@ it('keeps a write out of a transaction opened on the shared connection', async (
     let opened = () => {}
     const ready = new Promise<void>((resolve) => (opened = resolve))
     // Another request's transaction that will roll back.
-    const held = raw
+    const held = queued
       .$transaction(async (transaction) => {
         await transaction.inventoryItem.findUnique({
           where: { id: created.id },

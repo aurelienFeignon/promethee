@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import {
   Alert,
   Box,
@@ -15,17 +16,9 @@ import {
   TextField,
   Typography,
 } from '@mui/material'
-import {
-  keepPreviousData,
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
-import {
-  InventoryConflictError,
-  inventoryCategories,
-} from '@promethee/api-client'
+import { inventoryCategories } from '@promethee/api-client'
 import type { InventoryCategory, InventoryItem } from '@promethee/api-client'
 import { EmptyState } from '../../components/EmptyState'
 import { NativeSelectField } from '../../components/NativeSelectField'
@@ -38,7 +31,7 @@ import { monoMetaSx } from '../../theme'
 import { AdjustDialog } from './AdjustDialog'
 import { HistoryDialog } from './HistoryDialog'
 import { ItemFormDialog } from './ItemFormDialog'
-import { inventoryKey, useInventory } from './useInventory'
+import { inventoryKey, useInventory, useInventoryWrite } from './useInventory'
 
 type Opened =
   | { kind: 'create' }
@@ -52,7 +45,7 @@ function ItemCard({
   open,
 }: {
   item: InventoryItem
-  open: (kind: Exclude<Opened['kind'], 'create'>) => void
+  open: (kind: Exclude<Opened['kind'], 'create'>, opener: HTMLElement) => void
 }) {
   const { t, quantity } = useInventory()
   const id = useId()
@@ -114,27 +107,27 @@ function ItemCard({
           <Button
             variant="contained"
             aria-label={t('adjustItem', name)}
-            onClick={() => open('adjust')}
+            onClick={(event) => open('adjust', event.currentTarget)}
           >
             {t('adjust')}
           </Button>
           <Button
             variant="outlined"
             aria-label={t('editItem', name)}
-            onClick={() => open('edit')}
+            onClick={(event) => open('edit', event.currentTarget)}
           >
             {t('edit')}
           </Button>
           <Button
             aria-label={t('historyItem', name)}
-            onClick={() => open('history')}
+            onClick={(event) => open('history', event.currentTarget)}
           >
             {t('history')}
           </Button>
           <Button
             color="error"
             aria-label={t('deleteItem', name)}
-            onClick={() => open('delete')}
+            onClick={(event) => open('delete', event.currentTarget)}
           >
             {t('delete')}
           </Button>
@@ -156,31 +149,23 @@ function DeleteDialog({
   onDeleted: () => void
 }) {
   const { t, client, quantity } = useInventory()
-  const queryClient = useQueryClient()
-  // The version confirmed; a conflict moves it to the newer state shown.
-  const [item, setItem] = useState(initial)
-  const [conflict, setConflict] = useState(false)
-  const removal = useMutation({
-    mutationFn: () => client.deleteInventoryItem(item.id, item.version),
-    onSuccess() {
-      void queryClient.invalidateQueries({ queryKey: inventoryKey(userId) })
-      onDeleted()
-    },
-    onError(error) {
-      if (!(error instanceof InventoryConflictError)) return
-      setItem(error.current)
-      setConflict(true)
-      void queryClient.invalidateQueries({ queryKey: inventoryKey(userId) })
-    },
+  const write = useInventoryWrite<void>({
+    userId,
+    write: () => client.deleteInventoryItem(item.id, item.version),
+    onSuccess: onDeleted,
   })
+  // The version confirmed, or the newer state shown after a conflict.
+  const item: InventoryItem = write.current ?? initial
+  const removal = write.mutation
   return (
-    <Dialog open onClose={onClose} fullWidth maxWidth="xs">
+    // The page places the focus: the opener leaves with a deleted item.
+    <Dialog open onClose={onClose} fullWidth maxWidth="xs" disableRestoreFocus>
       <DialogTitle sx={{ overflowWrap: 'anywhere' }}>
         {t('deleteTitle', { name: item.name })}
       </DialogTitle>
       <DialogContent>
         <Stack spacing={3}>
-          {conflict && (
+          {write.conflict && (
             <Alert severity="warning" role="alert">
               {t('deleteConflict', {
                 quantity: quantity(item.unit, item.quantity),
@@ -189,11 +174,7 @@ function DeleteDialog({
           )}
           <DialogContentText>{t('deleteBody')}</DialogContentText>
           <QueryState
-            error={
-              removal.error instanceof InventoryConflictError
-                ? null
-                : removal.error
-            }
+            error={write.error}
             fetching={removal.isPending}
             retry={() => removal.mutate()}
           />
@@ -205,10 +186,7 @@ function DeleteDialog({
           color="error"
           variant="contained"
           disabled={removal.isPending}
-          onClick={() => {
-            setConflict(false)
-            removal.mutate()
-          }}
+          onClick={() => removal.mutate()}
         >
           {t(removal.isPending ? 'deleting' : 'confirmDelete')}
         </Button>
@@ -231,11 +209,8 @@ export function InventoryPage({ userId }: { userId: string }) {
   const [search, setSearch] = useState('')
   const [opened, setOpened] = useState<Opened | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
-  // Runs after the dialog closed, which gives the focus back to its opener.
-  const [focusHeading, setFocusHeading] = useState(0)
-  useEffect(() => {
-    if (focusHeading) heading.current?.focus()
-  }, [focusHeading])
+  // The button that opened the delete dialog, for a cancellation.
+  const opener = useRef<HTMLElement | null>(null)
   useEffect(() => {
     const timer = setTimeout(() => {
       setSearch(searchText.trim())
@@ -261,11 +236,6 @@ export function InventoryPage({ userId }: { userId: string }) {
     setNotice(message)
   }
   const entries = list.data?.entries
-  // Deleting the last item of a later page leaves it empty: go back one.
-  const emptyPage = page > 1 && !list.isPlaceholderData && entries?.length === 0
-  useEffect(() => {
-    if (emptyPage) setPage((current) => current - 1)
-  }, [emptyPage])
 
   return (
     <Stack component="main" spacing={4} sx={{ py: 2 }}>
@@ -364,7 +334,6 @@ export function InventoryPage({ userId }: { userId: string }) {
         </Typography>
       )}
       {entries?.length === 0 &&
-        !emptyPage &&
         (filtered ? (
           <EmptyState
             icon="inventory"
@@ -407,7 +376,8 @@ export function InventoryPage({ userId }: { userId: string }) {
             <li key={item.id}>
               <ItemCard
                 item={item}
-                open={(kind) => {
+                open={(kind, button) => {
+                  opener.current = button
                   setNotice(null)
                   setOpened({ kind, item })
                 }}
@@ -421,19 +391,18 @@ export function InventoryPage({ userId }: { userId: string }) {
         hasMore={list.data?.hasMore ?? false}
         onPageChange={setPage}
       />
-      {opened?.kind === 'create' && (
+      {(opened?.kind === 'create' || opened?.kind === 'edit') && (
         <ItemFormDialog
           userId={userId}
+          item={opened.kind === 'edit' ? opened.item : undefined}
           onClose={close}
-          onSaved={(item) => done(t('itemCreated', { name: item.name }))}
-        />
-      )}
-      {opened?.kind === 'edit' && (
-        <ItemFormDialog
-          userId={userId}
-          item={opened.item}
-          onClose={close}
-          onSaved={(item) => done(t('itemUpdated', { name: item.name }))}
+          onSaved={(item) =>
+            done(
+              t(opened.kind === 'edit' ? 'itemUpdated' : 'itemCreated', {
+                name: item.name,
+              }),
+            )
+          }
         />
       )}
       {opened?.kind === 'adjust' && (
@@ -458,11 +427,18 @@ export function InventoryPage({ userId }: { userId: string }) {
         <DeleteDialog
           userId={userId}
           item={opened.item}
-          onClose={close}
+          onClose={() => {
+            close()
+            opener.current?.focus()
+          }}
           onDeleted={() => {
-            done(t('itemDeleted', { name: opened.item.name }))
-            // The button that opened the dialog leaves with the item.
-            setFocusHeading((count) => count + 1)
+            // Close the dialog first: while open, it keeps the focus.
+            flushSync(() => {
+              done(t('itemDeleted', { name: opened.item.name }))
+              // The last item of a later page: show the previous page.
+              if (page > 1 && entries?.length === 1) setPage(page - 1)
+            })
+            heading.current?.focus()
           }}
         />
       )}

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { versionSchema } from './shared.js'
 
 export const projectInputSchema = z
   .object({
@@ -37,7 +38,7 @@ export const taskInputSchema = z
 
 export const taskUpdateSchema = z
   .object({
-    version: z.number().int().positive().max(2147483646),
+    version: versionSchema,
     status: taskStatusSchema,
     assigneeId: z.uuid().nullable(),
   })

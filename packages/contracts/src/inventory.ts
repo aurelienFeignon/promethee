@@ -1,4 +1,10 @@
 import { z } from 'zod'
+import {
+  conflictSchema,
+  pageQuerySchema,
+  paged,
+  versionSchema,
+} from './shared.js'
 
 export const inventoryCategories = [
   'FILAMENT',
@@ -26,7 +32,6 @@ export const inventoryUnitSchema = z.enum(inventoryUnits)
 export const adjustmentReasonSchema = z.enum(adjustmentReasons)
 
 const quantitySchema = z.number().int().min(0).max(maxInventoryQuantity)
-const versionSchema = z.number().int().positive().max(2147483646)
 /** Optional text: blank is stored as null. */
 const optionalText = (max: number) =>
   z
@@ -64,7 +69,18 @@ export const inventoryItemUpdateSchema = z
 
 /** The version the client knows, required to delete an item. */
 export const inventoryDeleteQuerySchema = z.object({
-  version: z.coerce.number().int().positive().max(2147483646),
+  version: z.coerce.number().pipe(versionSchema),
+})
+
+/** Filters of the list; the page trims the search before sending it. */
+export const inventoryListQuerySchema = z.object({
+  page: pageQuerySchema,
+  category: inventoryCategorySchema.optional(),
+  lowStock: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
+  search: z.string().max(100).optional(),
 })
 
 export const inventoryAdjustmentInputSchema = z
@@ -97,10 +113,7 @@ export const inventoryItemSchema = z.object({
   updatedAt: z.iso.datetime(),
 })
 
-export const inventoryItemsSchema = z.object({
-  entries: z.array(inventoryItemSchema),
-  hasMore: z.boolean(),
-})
+export const inventoryItemsSchema = paged(inventoryItemSchema)
 
 export const inventoryAdjustmentSchema = z.object({
   id: z.uuid(),
@@ -113,10 +126,7 @@ export const inventoryAdjustmentSchema = z.object({
   author: z.string().nullable(),
 })
 
-export const inventoryAdjustmentsSchema = z.object({
-  entries: z.array(inventoryAdjustmentSchema),
-  hasMore: z.boolean(),
-})
+export const inventoryAdjustmentsSchema = paged(inventoryAdjustmentSchema)
 
 export const inventoryAdjustmentResultSchema = z.object({
   item: inventoryItemSchema,
@@ -124,10 +134,7 @@ export const inventoryAdjustmentResultSchema = z.object({
 })
 
 /** 409: the item changed since the version sent; `current` is its state. */
-export const inventoryConflictSchema = z.object({
-  error: z.object({ code: z.literal('CONFLICT') }),
-  current: inventoryItemSchema,
-})
+export const inventoryConflictSchema = conflictSchema(inventoryItemSchema)
 
 export type InventoryCategory = z.infer<typeof inventoryCategorySchema>
 export type InventoryUnit = z.infer<typeof inventoryUnitSchema>
@@ -145,8 +152,6 @@ export type InventoryAdjustmentData = z.output<
 >
 export type InventoryItem = z.infer<typeof inventoryItemSchema>
 export type InventoryAdjustment = z.infer<typeof inventoryAdjustmentSchema>
-export type InventoryFilters = {
-  category?: InventoryCategory
-  lowStock?: boolean
-  search?: string
-}
+export type InventoryFilters = Partial<
+  Omit<z.output<typeof inventoryListQuerySchema>, 'page'>
+>

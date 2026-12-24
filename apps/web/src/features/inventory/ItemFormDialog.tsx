@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import {
   Alert,
   Button,
@@ -8,13 +7,9 @@ import {
   DialogTitle,
   Stack,
   TextField,
-  useMediaQuery,
 } from '@mui/material'
-import type { Theme } from '@mui/material/styles'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import {
-  InventoryConflictError,
   inventoryCategories,
   inventoryUnits,
   maxInventoryQuantity,
@@ -26,7 +21,8 @@ import type {
 } from '@promethee/api-client'
 import { NativeSelectField } from '../../components/NativeSelectField'
 import { QueryState } from '../../components/QueryState'
-import { inventoryKey, useInventory } from './useInventory'
+import { useFullScreenDialog } from '../../components/useFullScreenDialog'
+import { useInventory, useInventoryWrite } from './useInventory'
 
 type Values = {
   name: string
@@ -67,16 +63,10 @@ export function ItemFormDialog({
   /** The item to edit; none to create one. */
   item?: InventoryItem
   onClose: () => void
-  onSaved: (item: InventoryItem, created: boolean) => void
+  onSaved: (item: InventoryItem) => void
 }) {
   const { t, client } = useInventory()
-  const queryClient = useQueryClient()
-  const fullScreen = useMediaQuery((theme: Theme) =>
-    theme.breakpoints.down('sm'),
-  )
-  // The version the edit started from; a conflict moves it to the newer one.
-  const [version, setVersion] = useState(item?.version ?? 0)
-  const [conflict, setConflict] = useState(false)
+  const fullScreen = useFullScreenDialog()
   const form = useForm<Values>({ defaultValues: valuesOf(item) })
   const { errors } = form.formState
   const number = (required: boolean) => ({
@@ -92,8 +82,9 @@ export function ItemFormDialog({
     const { ref, ...rest } = form.register(name, options)
     return { ...rest, inputRef: ref }
   }
-  const save = useMutation({
-    mutationFn: (values: Values) => {
+  const write = useInventoryWrite<InventoryItem, Values>({
+    userId,
+    write: (values) => {
       const metadata = {
         name: values.name,
         category: values.category,
@@ -112,22 +103,17 @@ export function ItemFormDialog({
             quantity: Number(values.quantity),
           })
     },
-    onSuccess(saved) {
-      void queryClient.invalidateQueries({ queryKey: inventoryKey(userId) })
-      onSaved(saved, !item)
-    },
-    onError(error) {
-      if (!(error instanceof InventoryConflictError)) return
-      setConflict(true)
-      setVersion(error.current.version)
-      form.reset(valuesOf(error.current))
-      void queryClient.invalidateQueries({ queryKey: inventoryKey(userId) })
-    },
+    onSuccess: onSaved,
+    // The form shows the newer values: the person makes the change again.
+    onConflict: (current) => form.reset(valuesOf(current)),
   })
-  const submit = form.handleSubmit((values) => {
-    setConflict(false)
-    save.mutate(values)
-  })
+  const save = write.mutation
+  // The version the edit started from, or the newer one after a conflict.
+  const version: number = write.current?.version ?? item?.version ?? 0
+  const submit = form.handleSubmit((values) => save.mutate(values))
+  const labels = item
+    ? { idle: 'save', busy: 'saving' }
+    : { idle: 'create', busy: 'creating' }
   return (
     <Dialog
       open
@@ -140,7 +126,7 @@ export function ItemFormDialog({
         <DialogTitle>{t(item ? 'editTitle' : 'createTitle')}</DialogTitle>
         <DialogContent dividers>
           <Stack spacing={4}>
-            {conflict && (
+            {write.conflict && (
               <Alert severity="warning" role="alert">
                 {t('editConflict')}
               </Alert>
@@ -212,9 +198,7 @@ export function ItemFormDialog({
               slotProps={{ htmlInput: { maxLength: 1000 } }}
             />
             <QueryState
-              error={
-                save.error instanceof InventoryConflictError ? null : save.error
-              }
+              error={write.error}
               fetching={save.isPending}
               retry={() => void submit()}
             />
@@ -223,9 +207,7 @@ export function ItemFormDialog({
         <DialogActions>
           <Button onClick={onClose}>{t('cancel')}</Button>
           <Button type="submit" variant="contained" disabled={save.isPending}>
-            {item
-              ? t(save.isPending ? 'saving' : 'save')
-              : t(save.isPending ? 'creating' : 'create')}
+            {t(save.isPending ? labels.busy : labels.idle)}
           </Button>
         </DialogActions>
       </form>

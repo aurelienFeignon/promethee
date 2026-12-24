@@ -25,13 +25,24 @@ function withAuthor<T extends { author: { displayName: string } | null }>({
   return { ...adjustment, author: author?.displayName ?? null }
 }
 
-const currentItem = (transaction: Prisma.TransactionClient, id: string) =>
-  transaction.inventoryItem.findUnique({ where: { id } })
+type Reader = Pick<Prisma.TransactionClient, 'inventoryItem'>
+
+const find = (reader: Reader, id: string) =>
+  reader.inventoryItem.findUnique({ where: { id } })
+
+/** After a versioned write that matched nothing: stale or gone. */
+async function conflictOrMissing(reader: Reader, id: string) {
+  const current = await find(reader, id)
+  return current
+    ? ({ reason: 'CONFLICT', current } as const)
+    : ({ reason: 'NOT_FOUND' } as const)
+}
 
 export function createInventoryRepository(client: PrismaClient) {
   const items = client.inventoryItem
-  const find = (id: string) => items.findUnique({ where: { id } })
 
+  // Writes are queued by `serializeWrites`: no write lands inside another
+  // request's transaction, so only `adjust`, with its two writes, needs one.
   return {
     list(
       { category, lowStock, search }: InventoryFilters,
@@ -54,20 +65,19 @@ export function createInventoryRepository(client: PrismaClient) {
         orderBy: [{ name: 'asc' }, { id: 'asc' }],
       })
     },
-    get: find,
+    get: (id: string) => find(client, id),
     /** The initial quantity, when there is one, opens the journal. */
-    create: (authorId: string, { quantity, ...input }: InventoryItemData) =>
+    create: (authorId: string, input: InventoryItemData) =>
       items.create({
         data: {
           ...input,
-          quantity,
           adjustments:
-            quantity > 0
+            input.quantity > 0
               ? {
                   create: {
                     itemVersion: 1,
-                    delta: quantity,
-                    quantityAfter: quantity,
+                    delta: input.quantity,
+                    quantityAfter: input.quantity,
                     reason: 'CORRECTION',
                     authorId,
                   },
@@ -75,75 +85,59 @@ export function createInventoryRepository(client: PrismaClient) {
               : undefined,
         },
       }),
-    // Every write runs in a transaction: the adapter shares one SQLite
-    // connection, and only its transaction lock keeps a write from landing
-    // inside another request's transaction. A write that matches no row
-    // (stale version) answers CONFLICT with the current state, never 500.
-    update: (id: string, { version, ...input }: InventoryItemUpdateData) =>
-      client.$transaction(async (transaction) => {
-        const [item] = await transaction.inventoryItem.updateManyAndReturn({
-          where: { id, version },
-          data: { ...input, version: { increment: 1 } },
-        })
-        if (item) return { item } as const
-        const current = await currentItem(transaction, id)
-        return current
-          ? ({ reason: 'CONFLICT', current } as const)
-          : ({ reason: 'NOT_FOUND' } as const)
-      }),
+    async update(id: string, { version, ...input }: InventoryItemUpdateData) {
+      const [item] = await items.updateManyAndReturn({
+        where: { id, version },
+        data: { ...input, version: { increment: 1 } },
+      })
+      return item ? ({ item } as const) : conflictOrMissing(client, id)
+    },
     adjust: (
       id: string,
       authorId: string,
       { version, delta, reason, note }: InventoryAdjustmentData,
     ) =>
       client.$transaction(async (transaction) => {
-        const item = await currentItem(transaction, id)
-        if (!item) return { reason: 'NOT_FOUND' } as const
-        if (item.version !== version)
-          return { reason: 'CONFLICT', current: item } as const
-        const quantity = item.quantity + delta
-        if (quantity < 0)
-          return { reason: 'INSUFFICIENT_STOCK', current: item } as const
-        if (quantity > maxInventoryQuantity)
-          return { reason: 'TOO_LARGE' } as const
-        // The version in the condition keeps a write that slipped in since
-        // the read from being merged: it becomes a conflict.
-        const [updated] = await transaction.inventoryItem.updateManyAndReturn({
-          where: { id, version },
-          data: { quantity, version: { increment: 1 } },
+        // One guard: the version and the bounds of the resulting quantity.
+        const [item] = await transaction.inventoryItem.updateManyAndReturn({
+          where: {
+            id,
+            version,
+            quantity: { gte: -delta, lte: maxInventoryQuantity - delta },
+          },
+          data: { quantity: { increment: delta }, version: { increment: 1 } },
         })
-        if (!updated) {
-          const current = await currentItem(transaction, id)
-          return current
-            ? ({ reason: 'CONFLICT', current } as const)
-            : ({ reason: 'NOT_FOUND' } as const)
+        if (!item) {
+          // Only a refused write reads the item, to tell why.
+          const current = await find(transaction, id)
+          if (!current) return { reason: 'NOT_FOUND' } as const
+          if (current.version !== version)
+            return { reason: 'CONFLICT', current } as const
+          if (current.quantity + delta < 0)
+            return { reason: 'INSUFFICIENT_STOCK', current } as const
+          return { reason: 'TOO_LARGE' } as const
         }
         const adjustment = await transaction.inventoryAdjustment.create({
           data: {
             itemId: id,
-            itemVersion: updated.version,
+            itemVersion: item.version,
             delta,
-            quantityAfter: quantity,
+            quantityAfter: item.quantity,
             reason,
             note,
             authorId,
           },
           select: adjustmentFields,
         })
-        return { item: updated, adjustment: withAuthor(adjustment) } as const
+        return { item, adjustment: withAuthor(adjustment) } as const
       }),
     /** Deletes the version the client knows, with its journal. */
-    remove: (id: string, version: number) =>
-      client.$transaction(async (transaction) => {
-        const { count } = await transaction.inventoryItem.deleteMany({
-          where: { id, version },
-        })
-        if (count > 0) return { deleted: true } as const
-        const current = await currentItem(transaction, id)
-        return current
-          ? ({ reason: 'CONFLICT', current } as const)
-          : ({ reason: 'NOT_FOUND' } as const)
-      }),
+    async remove(id: string, version: number) {
+      const { count } = await items.deleteMany({ where: { id, version } })
+      return count > 0
+        ? ({ deleted: true } as const)
+        : conflictOrMissing(client, id)
+    },
     /** Newest first: the item version orders adjustments of the same instant. */
     history: async (itemId: string, skip: number, take: number) =>
       (

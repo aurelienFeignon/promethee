@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
 import { PrismaClient } from '../generated/prisma/client.js'
 import { createAuthRepository } from './auth.js'
+import { serializeWrites } from './serialize-writes.js'
 import { createCurriculumRepository } from './curriculum.js'
 import { createArtifactsRepository } from './artifacts.js'
 export type { ArtifactsRepository } from './artifacts.js'
@@ -47,13 +48,15 @@ export async function createDatabase(url: string) {
     throw error
   }
 
+  // One SQLite connection: writes and transactions run one at a time.
+  const queued = serializeWrites(client)
   return {
-    check: () => client.installation.count(),
-    auth: createAuthRepository(client),
-    curriculum: createCurriculumRepository(client),
-    projects: createProjectsRepository(client),
-    artifacts: createArtifactsRepository(client),
-    inventory: createInventoryRepository(client),
+    check: () => queued.installation.count(),
+    auth: createAuthRepository(queued),
+    curriculum: createCurriculumRepository(queued),
+    projects: createProjectsRepository(queued),
+    artifacts: createArtifactsRepository(queued),
+    inventory: createInventoryRepository(queued),
     close: () => client.$disconnect(),
   }
 }

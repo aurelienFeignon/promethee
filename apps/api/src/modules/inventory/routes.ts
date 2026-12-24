@@ -7,14 +7,15 @@ import {
   inventoryAdjustmentInputSchema,
   inventoryAdjustmentResultSchema,
   inventoryAdjustmentsSchema,
-  inventoryCategorySchema,
   inventoryConflictSchema,
   inventoryDeleteQuerySchema,
   inventoryItemInputSchema,
   inventoryItemSchema,
   inventoryItemsSchema,
   inventoryItemUpdateSchema,
+  inventoryListQuerySchema,
   inventoryPageSize,
+  pageQuerySchema,
 } from '@promethee/contracts'
 import type { InventoryItem, Profile } from '@promethee/contracts'
 import type { InventoryRepository } from '@promethee/database'
@@ -49,7 +50,6 @@ function serializeAdjustment({ createdAt, ...adjustment }: AdjustmentRecord) {
   return { ...adjustment, createdAt: createdAt.toISOString() }
 }
 
-const page = z.coerce.number().int().min(1).max(100000).default(1)
 const params = z.object({ id: z.uuid() })
 const notFound = (reply: FastifyReply) =>
   reply.status(404).send({ error: { code: 'NOT_FOUND' } })
@@ -58,6 +58,14 @@ const conflict = (reply: FastifyReply, current: ItemRecord) =>
   reply
     .status(409)
     .send({ error: { code: 'CONFLICT' }, current: serializeItem(current) })
+/** A versioned write that matched nothing: the item changed or is gone. */
+const missed = (
+  reply: FastifyReply,
+  result: { reason: 'CONFLICT'; current: ItemRecord } | { reason: 'NOT_FOUND' },
+) =>
+  result.reason === 'CONFLICT'
+    ? conflict(reply, result.current)
+    : notFound(reply)
 
 /**
  * Shared stock of the household workshop: every signed-in profile reads and
@@ -75,12 +83,7 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
     '/inventory',
     {
       schema: {
-        querystring: z.object({
-          page,
-          category: inventoryCategorySchema.optional(),
-          lowStock: z.enum(['true', 'false']).default('false'),
-          search: z.string().trim().max(100).optional(),
-        }),
+        querystring: inventoryListQuerySchema,
         response: {
           200: inventoryItemsSchema,
           400: errorSchema,
@@ -89,9 +92,9 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const { page, category, lowStock, search } = request.query
+      const { page, ...filters } = request.query
       const records = await repository.list(
-        { category, lowStock: lowStock === 'true', search },
+        filters,
         (page - 1) * inventoryPageSize,
         inventoryPageSize + 1,
       )
@@ -118,28 +121,7 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
     },
     async (request, reply) => {
       const item = await repository.create(profileOf(request).id, request.body)
-      reply.header('Location', `/api/v1/inventory/${item.id}`)
       return reply.status(201).send(serializeItem(item))
-    },
-  )
-
-  app.get(
-    '/inventory/:id',
-    {
-      schema: {
-        params,
-        response: {
-          200: inventoryItemSchema,
-          400: errorSchema,
-          401: errorSchema,
-          404: errorSchema,
-        },
-      },
-    },
-    async (request, reply) => {
-      const item = await repository.get(request.params.id)
-      if (!item) return notFound(reply)
-      return reply.status(200).send(serializeItem(item))
     },
   )
 
@@ -162,9 +144,9 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
     },
     async (request, reply) => {
       const result = await repository.update(request.params.id, request.body)
-      if (result.reason === 'NOT_FOUND') return notFound(reply)
-      if (result.reason === 'CONFLICT') return conflict(reply, result.current)
-      return reply.status(200).send(serializeItem(result.item))
+      if ('item' in result)
+        return reply.status(200).send(serializeItem(result.item))
+      return missed(reply, result)
     },
   )
 
@@ -189,9 +171,8 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
         request.params.id,
         request.query.version,
       )
-      if (result.reason === 'NOT_FOUND') return notFound(reply)
-      if (result.reason === 'CONFLICT') return conflict(reply, result.current)
-      return reply.status(204).send()
+      if ('deleted' in result) return reply.status(204).send()
+      return missed(reply, result)
     },
   )
 
@@ -245,7 +226,7 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
     {
       schema: {
         params,
-        querystring: z.object({ page }),
+        querystring: z.object({ page: pageQuerySchema }),
         response: {
           200: inventoryAdjustmentsSchema,
           400: errorSchema,
@@ -256,15 +237,14 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
     },
     async (request, reply) => {
       const { id } = request.params
-      const [item, records] = await Promise.all([
-        repository.get(id),
-        repository.history(
-          id,
-          (request.query.page - 1) * adjustmentPageSize,
-          adjustmentPageSize + 1,
-        ),
-      ])
-      if (!item) return notFound(reply)
+      const records = await repository.history(
+        id,
+        (request.query.page - 1) * adjustmentPageSize,
+        adjustmentPageSize + 1,
+      )
+      // An empty page is an empty history only if the item exists.
+      if (records.length === 0 && !(await repository.get(id)))
+        return notFound(reply)
       return reply.status(200).send({
         entries: records.slice(0, adjustmentPageSize).map(serializeAdjustment),
         hasMore: records.length > adjustmentPageSize,
