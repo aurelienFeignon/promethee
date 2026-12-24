@@ -448,7 +448,9 @@ test('validates the real API, local preferences and network recovery', async ({
     page.getByRole('heading', { name: 'Créer sa première esquisse' }),
   ).toBeVisible()
   await page.getByRole('link', { name: 'Projets', exact: true }).click()
-  await expect(page.getByText('Aucun projet pour le moment.')).toBeVisible()
+  // The projects belong to the whole workshop and the other specs run in
+  // parallel: the list may already hold theirs. Vitest covers the empty one.
+  await expect(page.getByRole('heading', { name: 'Nos projets' })).toBeVisible()
   // The heading action leads to the form at the bottom of the page.
   await page.getByRole('button', { name: 'Nouveau projet' }).click()
   await expect(page.getByLabel('Nom du projet')).toBeFocused()
