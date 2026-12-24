@@ -1,0 +1,904 @@
+{
+  "slug": "solidcraft-first-steps",
+  "translations": {
+    "fr": {
+      "title": "Premiers pas en 3D avec SolidCraft",
+      "summary": "Découvre la conception 3D dans SolidCraft, sur l’ordinateur : tourne autour d’un objet, dessine une esquisse, donne-lui de l’épaisseur, arrondis ses coins, perce-la, puis construis et vérifie ton porte-clés. À faire avant le parcours FreeCAD, sans prérequis."
+    },
+    "en": {
+      "title": "First steps in 3D with SolidCraft",
+      "summary": "Discover 3D design in SolidCraft, on the computer: look around an object, draw a sketch, give it thickness, round its corners, drill it, then build and check your keyring. Do it before the FreeCAD course, with no prerequisites."
+    }
+  },
+  "audience": {
+    "minAge": 10
+  },
+  "modules": [
+    {
+      "slug": "discover-the-workshop",
+      "translations": {
+        "fr": {
+          "title": "Découvrir l’atelier"
+        },
+        "en": {
+          "title": "Discover the workshop"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "look-around",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Se repérer et tourner autour d’un objet",
+              "summary": "Ouvre SolidCraft, construis une boîte de 30 × 20 × 10 mm et tourne autour pour la voir de tous les côtés.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : installer",
+                  "instruction": "Pour l’adulte. Lisez cette étape et la suivante seul, avant la première séance : elles ne comptent pas dans la durée de la leçon. Aucune connaissance en 3D n’est nécessaire. Tous les gestes décrits sont les vôtres, pas ceux de l’enfant.\n\nSolidCraft est un logiciel de conception 3D gratuit et libre (licence MIT ou Apache-2.0), utilisable sans compte. Il change très souvent : installez la dernière version stable, jamais une version « nightly », « rc » ou « edge ». Les leçons ne citent pas de numéro de version. Si un bouton a bougé, la touche S ouvre Rechercher des commandes : tapez le nom de l’outil.\n\nLa voie par défaut est l’application de bureau. Téléchargez-la uniquement depuis la page des versions du dépôt officiel, github.com/tangency-labs/solidcraft/releases, jamais depuis un autre site. Ces versions ne sont pas signées : l’alerte du système est attendue pour ce fichier-là, et seulement pour lui ; ne contournez jamais une alerte pour un fichier venu d’ailleurs. Avant le premier lancement, posez la politique avec au moins ces valeurs : UsageStatistics 0, CheckForUpdates 0, AiFeatures 0, AgentControl 0, ConnectAiApps 0, AllowEasyPrint 0, AllowProblemReports 0, ShowDiscordButton 0, Language \"fr\", DefaultUnits \"mm\".\n- Sous Linux, dans /etc/solidcraft/policy.json, propriétaire root et droits 644, sinon le fichier est ignoré. Il est sans effet avec Flatpak ou Snap : prenez le .deb, le .rpm ou l’AppImage.\n- Sous Windows, dans le registre (clé Software\\Policies\\SolidCraft).\n- Sous macOS, dans un profil de configuration.\n\nSi l’installateur propose de lancer SolidCraft à la fin, décochez cette case : la politique doit être en place avant le premier lancement. Sous Windows, SmartScreen bloque le lancement : vous seul cliquez sur « Informations complémentaires » puis « Exécuter quand même ». Sous macOS, une fois le profil installé, faites clic droit › Ouvrir (sur un macOS récent, le geste peut passer par Réglages Système › Confidentialité et sécurité : à vérifier à l’écran). Sur Mac, là où les leçons disent Ctrl, l’enfant appuie sur Cmd (⌘).\n\nAvec CheckForUpdates à 0, SolidCraft ne cherche plus ses mises à jour. Revenez sur la page officielle des versions pour chaque nouvelle version stable ; la veille automatique de Prométhée ouvrira une issue pour vous le signaler."
+                },
+                {
+                  "title": "Pour l’adulte, avant la séance : verrouiller",
+                  "instruction": "Pour l’adulte. Ouvrez SolidCraft une première fois sans l’enfant. Sur l’application de bureau, vérifiez à l’écran que la notice des statistiques, l’assistant IA et le bouton Discord n’apparaissent pas. S’ils apparaissent, la politique n’est pas appliquée : pas de séance tant que ce n’est pas corrigé. Ne cliquez jamais sur OK dans cette notice : c’est OK qui active l’envoi. Vérifiez aussi que l’interface est en français et l’unité en millimètres. Sur un ordinateur lent, Préférences › Graphisme propose un rendu « Classic » (à vérifier à l’écran).\n\nLe navigateur est une option future, quand l’atelier aura sa propre instance SolidCraft. Si l’atelier n’en a pas encore, prenez l’application de bureau : n’utilisez pas l’instance publique solidcraft.io/app. Avec une instance de l’atelier, prenez Chrome ou Edge : ils enregistrent de vrais fichiers .sc avec Enregistrer sous… ; c’est vous qui accordez l’autorisation d’écrire, pour le dossier Prométhée-3D seulement ; elle est redemandée après un rechargement. Le navigateur ne lit aucune politique : à la notice des statistiques, cliquez sur « Paramètres » et désactivez « Partager des statistiques d’utilisation anonymes ». Ce réglage se perd si les données du site sont effacées : revérifiez-le alors. Dans le navigateur, l’assistant IA, EasyPrint, Discord et les rapports de problème ne sont pas coupés : seule la consigne de l’enfant les écarte. Restez à portée de voix pendant la séance. Évitez Firefox et Safari, qui gardent les conceptions dans le stockage du site ; si vous n’avez pas le choix, l’enfant fait Fichier › Télécharger la conception à la fin de chaque leçon.\n\nFaites un essai de cinq minutes : Nouvelle conception en millimètres, touche S, tapez « boîte » puis Entrée. Notez les noms des cases qui s’affichent : la leçon 1 les décrit sans avoir pu les voir.\n\nPréparez un dossier Prométhée-3D, une souris à trois boutons (la molette enfoncée sert de bouton du milieu) et une feuille ou le carnet d’atelier. L’enfant n’a besoin d’aucun compte en ligne. Les noms de fichiers ne portent pas son prénom. L’assistant IA, EasyPrint (qui envoie le modèle vers le site Printables), Discord et les rapports de problème ne servent pas dans ce parcours. Une leçon par séance : à la fin, l’enfant quitte l’écran pour faire autre chose."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : construire une boîte de 30 × 20 × 10 mm et la regarder de tous les côtés. SolidCraft est un logiciel de CAO, de la conception assistée par ordinateur : on y dessine des objets en 3D, avec des mesures exactes en millimètres (mm). Une boîte aux faces rectangulaires s’appelle aussi un pavé.\n\nPour l’adulte : vous n’avez pas besoin de connaître SolidCraft. Lisez les étapes à voix haute si l’enfant le souhaite et laissez-lui la souris."
+                },
+                {
+                  "title": "Sécurité : l’écran et Internet",
+                  "instruction": "Assieds-toi le dos contre le dossier, l’écran à environ une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre : tes yeux se reposent. Le soir, arrête l’écran au moins une heure avant d’aller te coucher.\n\nSi tes yeux piquent, si tu as mal à la tête, au dos ou au poignet, arrête-toi pour aujourd’hui et dis-le à l’adulte. Ce n’est pas un échec : ton travail enregistré t’attend.\n\nTu n’as pas besoin de compte. Ne clique ni sur l’assistant IA, ni sur un bouton qui envoie ton modèle sur Internet, comme EasyPrint ou Discord. Si une fenêtre te pose une question, par exemple sur des statistiques, ne clique pas sur OK : appelle l’adulte. Si SolidCraft se ferme tout seul ou affiche une erreur, appelle l’adulte : ce n’est pas ta faute."
+                },
+                {
+                  "title": "Ouvrir une nouvelle conception",
+                  "instruction": "Ouvre SolidCraft. Sur la page d’accueil, clique sur Nouvelle conception en millimètres. Une conception, c’est ton fichier de travail. Au milieu, tu vois la vue 3D, avec des axes de couleur."
+                },
+                {
+                  "title": "Construire la boîte",
+                  "instruction": "Appuie sur S : la recherche de commandes s’ouvre. Tape boîte, puis appuie sur Entrée (nom de l’outil à vérifier à l’écran). Donne à la boîte 30 mm, 20 mm et 10 mm. Passe d’une case à l’autre avec Tab et valide avec Entrée (cases à vérifier à l’écran). Une boîte apparaît."
+                },
+                {
+                  "title": "Tourner, déplacer, zoomer",
+                  "instruction": "Garde le bouton droit de la souris enfoncé et fais glisser : la vue tourne autour de la boîte. Fais pareil avec la molette enfoncée : la vue se déplace. Fais tourner la molette : tu zoomes. Regarde la boîte par-dessous. Pour revenir, clique sur la petite maison au-dessus des axes : c’est la vue d’accueil."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Construis une deuxième boîte, de la taille que tu veux. Regarde-la, puis appuie sur Ctrl+Z (Annuler) : elle disparaît. Ctrl+Y (Rétablir) la fait revenir. Termine par Ctrl+Z pour ne garder que la première boîte. Si la première disparaît aussi, appuie une fois sur Ctrl+Y."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Appuie sur Ctrl+Maj+S, ou Fichier › Enregistrer sous…, puis choisis le dossier Prométhée-3D et nomme le fichier lecon1-pave.sc, sans ton prénom.\n\nAvec Firefox ou Safari, ajoute Fichier › Télécharger la conception."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le fichier lecon1-pave.sc contient une seule boîte de 30 × 20 × 10 mm. Tu sais tourner autour, zoomer et revenir à la vue d’accueil.\n\nRaconte à l’adulte, si tu veux : quel geste de souris était le plus facile ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Find your way and look around an object",
+              "summary": "Open SolidCraft, build a 30 × 20 × 10 mm box and turn around it to see it from every side.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: install",
+                  "instruction": "For the adult. Read this step and the next one alone, before the first session: they do not count in the lesson time. No 3D knowledge is needed. All the actions described are yours, not the child’s.\n\nSolidCraft is free and open 3D design software (MIT or Apache-2.0 licence) that works without an account. It changes very often: install the latest stable release, never a “nightly”, “rc” or “edge” build. The lessons do not quote a version number. If a button has moved, the S key opens Search commands: type the tool’s name.\n\nThe default route is the desktop app. Download it only from the releases page of the official repository, github.com/tangency-labs/solidcraft/releases, never from another site. These releases are not signed: the system warning is expected for that file, and only for that file; never bypass a warning for a file that came from anywhere else. Before the first launch, set the policy with at least these values: UsageStatistics 0, CheckForUpdates 0, AiFeatures 0, AgentControl 0, ConnectAiApps 0, AllowEasyPrint 0, AllowProblemReports 0, ShowDiscordButton 0, Language \"en\", DefaultUnits \"mm\".\n- On Linux, in /etc/solidcraft/policy.json, owned by root with permissions 644, otherwise the file is ignored. It has no effect with Flatpak or Snap: use the .deb, the .rpm or the AppImage.\n- On Windows, in the registry (key Software\\Policies\\SolidCraft).\n- On macOS, in a configuration profile.\n\nIf the installer offers to launch SolidCraft at the end, untick that box: the policy must be in place before the first launch. On Windows, SmartScreen blocks the launch: only you click “More info” then “Run anyway”. On macOS, once the profile is installed, right-click › Open (on a recent macOS, this may go through System Settings › Privacy & Security: check on your screen). On a Mac, where the lessons say Ctrl, the child presses Cmd (⌘).\n\nWith CheckForUpdates at 0, SolidCraft no longer looks for updates. Come back to the official releases page for each new stable release; Prométhée’s automatic watch will open an issue to tell you."
+                },
+                {
+                  "title": "For the adult, before the session: lock down",
+                  "instruction": "For the adult. Open SolidCraft once without the child. In the desktop app, check on screen that the statistics notice, the AI assistant and the Discord button do not appear. If they do, the policy is not applied: no session until it is fixed. Never click OK in that notice: OK is what turns sending on. Also check the interface language and that the unit is millimetres. On a slow computer, Preferences › Graphics offers a “Classic” renderer (check on your screen).\n\nThe browser is a future option, once the workshop has its own SolidCraft instance. If the workshop does not have one yet, use the desktop app: do not use the public instance solidcraft.io/app. With a workshop instance, use Chrome or Edge: they save real .sc files with Save As…; you are the one who grants write permission, for the Prométhée-3D folder only; it is asked again after a reload. The browser reads no policy: when the statistics notice appears, click “Settings” and turn off “Share anonymous usage statistics”. This setting is lost if the site’s data is cleared: check it again then. In the browser, the AI assistant, EasyPrint, Discord and problem reports are not switched off: only the child’s instructions keep them away. Stay within earshot during the session. Avoid Firefox and Safari, which keep designs in the site’s storage; if you have no choice, the child uses File › Download design at the end of every lesson.\n\nDo a five-minute trial: New design (in millimetres), S key, type “box”, then Enter. Write down the names of the fields that appear: lesson 1 describes them without having seen them.\n\nPrepare a Prométhée-3D folder, a three-button mouse (pressing the wheel acts as the middle button) and a sheet of paper or the workshop notebook. The child needs no online account. File names never include their first name. The AI assistant, EasyPrint (which sends the model to the Printables website), Discord and problem reports are not used in this course. One lesson per session: at the end, the child leaves the screen to do something else."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: build a 30 × 20 × 10 mm box and look at it from every side. SolidCraft is CAD software, which means computer-aided design: you draw 3D objects in it, with exact measurements in millimetres (mm). A box with rectangular faces is also called a cuboid.\n\nFor the adult: you do not need to know SolidCraft. Read the steps aloud if the child wishes and let them hold the mouse."
+                },
+                {
+                  "title": "Safety: the screen and the Internet",
+                  "instruction": "Sit with your back against the chair, the screen about an arm’s length away. At the end of the session, stand up and look far away through the window: your eyes get a rest. In the evening, stop using the screen at least one hour before going to bed.\n\nIf your eyes sting, or if your head, back or wrist hurts, stop for today and tell the adult. It is not a failure: your saved work waits for you.\n\nYou do not need an account. Click neither the AI assistant nor any button that sends your model to the Internet, such as EasyPrint or Discord. If a window asks you a question, for example about statistics, do not click OK: call the adult. If SolidCraft closes by itself or shows an error, call the adult: it is not your fault."
+                },
+                {
+                  "title": "Open a new design",
+                  "instruction": "Open SolidCraft. On the start page, click New design (in millimetres). A design is your work file. In the middle, you see the 3D view, with coloured axes."
+                },
+                {
+                  "title": "Build the box",
+                  "instruction": "Press S: command search opens. Type box, then press Enter (tool name: check on your screen). Give the box 30 mm, 20 mm and 10 mm. Move from one field to the next with Tab and confirm with Enter (fields: check on your screen). A box appears."
+                },
+                {
+                  "title": "Orbit, pan, zoom",
+                  "instruction": "Hold down the right mouse button and drag: the view turns around the box. Do the same with the wheel pressed down: the view moves. Roll the wheel: you zoom. Look at the box from underneath. To go back, click the small house above the axes: that is the Home view."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Build a second box, any size you like. Look at it, then press Ctrl+Z (Undo): it disappears. Ctrl+Y (Redo) brings it back. Finish with Ctrl+Z so you keep only the first box. If the first one disappears too, press Ctrl+Y once."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Press Ctrl+Shift+S, or File › Save As…, then choose the Prométhée-3D folder and name the file lesson1-box.sc, without your first name.\n\nWith Firefox or Safari, also choose File › Download design."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The file lesson1-box.sc contains a single 30 × 20 × 10 mm box. You can turn around it, zoom and go back to the Home view.\n\nTell the adult, if you like: which mouse gesture was the easiest?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "my-first-sketch",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Ma première esquisse",
+              "summary": "Dessine à plat un rectangle de 40 × 30 mm entièrement contraint : la base de tes futures pièces.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : dessiner à plat un rectangle de 40 × 30 mm. Une esquisse est un dessin en deux dimensions, posé sur une surface plate appelée plan. Presque toutes les pièces commencent par une esquisse.\n\nPour l’adulte : Ctrl+Z annule la dernière action. Laissez l’enfant essayer avant d’aider."
+                },
+                {
+                  "title": "Sécurité : l’écran",
+                  "instruction": "Dos contre le dossier, l’écran à une longueur de bras. Pas de compte, ni d’assistant IA, ni de bouton qui envoie ton modèle sur Internet. Une fenêtre te pose une question ? Appelle l’adulte.\n\nÀ la fin, lève-toi et regarde loin. Mal aux yeux, à la tête ou au dos ? On s’arrête pour aujourd’hui et on le dit à l’adulte."
+                },
+                {
+                  "title": "Commencer l’esquisse",
+                  "instruction": "Ouvre SolidCraft et clique sur Nouvelle conception en millimètres. Clique sur Nouvelle esquisse, puis sur le plan Dessus : il s’éclaire quand la souris passe dessus. La vue tourne pour te montrer le plan bien en face."
+                },
+                {
+                  "title": "Dessiner le rectangle",
+                  "instruction": "Appuie sur R : c’est l’outil Rectangle. Clique sur l’origine, le point où les axes se croisent. Tape 40, appuie sur Tab, tape 30, puis appuie sur Entrée. Chaque nombre tapé devient une cote : une mesure écrite sur le dessin, qui fixe la taille."
+                },
+                {
+                  "title": "Une esquisse bloquée",
+                  "instruction": "Une contrainte est une règle qui bloque le dessin : une cote, ou un coin attaché à l’origine. Quand tout est bloqué, l’esquisse est Entièrement contrainte : les traits changent de couleur (couleur à vérifier à l’écran). Le rectangle ne peut plus bouger ni changer de taille."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Double-clique sur la cote 30. Tape la valeur de ton choix et appuie sur Entrée : le rectangle change de hauteur. Essaie autant que tu veux, puis remets 30."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Clique sur Terminer l’esquisse. Appuie sur Ctrl+Maj+S, ou Fichier › Enregistrer sous…, et nomme le fichier lecon2-esquisse.sc, dans le dossier Prométhée-3D.\n\nAvec Firefox ou Safari, ajoute Fichier › Télécharger la conception."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Dans le Navigateur, à gauche, ton fichier contient Esquisse1 (à vérifier à l’écran) : un rectangle de 40 × 30 mm, entièrement contraint, avec un coin sur l’origine.\n\nRaconte à l’adulte, si tu veux : à quoi pourrait servir ce rectangle ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "My first sketch",
+              "summary": "Draw a fully constrained 40 × 30 mm rectangle flat on a plane: the base of your future parts.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: draw a 40 × 30 mm rectangle flat on a plane. A sketch is a two-dimensional drawing, laid on a flat surface called a plane. Almost every part starts with a sketch.\n\nFor the adult: Ctrl+Z undoes the last action. Let the child try before helping."
+                },
+                {
+                  "title": "Safety: the screen",
+                  "instruction": "Back against the chair, the screen an arm’s length away. No account, no AI assistant, no button that sends your model to the Internet. A window asks you a question? Call the adult.\n\nAt the end, stand up and look far away. Sore eyes, head or back? We stop for today and tell the adult."
+                },
+                {
+                  "title": "Start the sketch",
+                  "instruction": "Open SolidCraft and click New design (in millimetres). Click New Sketch, then the Top plane: it lights up when the pointer passes over it. The view turns to show you the plane straight on."
+                },
+                {
+                  "title": "Draw the rectangle",
+                  "instruction": "Press R: this is the Rectangle tool. Click the origin, the point where the axes cross. Type 40, press Tab, type 30, then press Enter. Each number you type becomes a dimension: a measurement written on the drawing that sets the size."
+                },
+                {
+                  "title": "A locked sketch",
+                  "instruction": "A constraint is a rule that locks the drawing: a dimension, or a corner attached to the origin. When everything is locked, the sketch is Fully constrained: the lines change colour (colour: check on your screen). The rectangle can no longer move or change size."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Double-click the 30 dimension. Type any value you like and press Enter: the rectangle changes height. Try as many as you want, then put 30 back."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Click Finish Sketch. Press Ctrl+Shift+S, or File › Save As…, and name the file lesson2-sketch.sc, in the Prométhée-3D folder.\n\nWith Firefox or Safari, also choose File › Download design."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. In the Browser on the left, your file contains Sketch1 (check on your screen): a 40 × 30 mm rectangle, fully constrained, with one corner on the origin.\n\nTell the adult, if you like: what could this rectangle be used for?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "sketch-to-solid",
+      "translations": {
+        "fr": {
+          "title": "De l’esquisse au volume"
+        },
+        "en": {
+          "title": "From sketch to solid"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "add-thickness",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Donner de l’épaisseur",
+              "summary": "Transforme ton esquisse en une plaque de 40 × 30 × 4 mm avec l’extrusion.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : transformer ton rectangle en plaque de 40 × 30 × 4 mm. L’extrusion pousse une esquisse pour lui donner de l’épaisseur : le dessin plat devient un solide, un objet en volume.\n\nPour l’adulte : si le fichier de la leçon 2 manque, l’enfant refait le rectangle. C’est un bon rappel."
+                },
+                {
+                  "title": "Sécurité : l’écran",
+                  "instruction": "Dos contre le dossier, l’écran à une longueur de bras. Pas de compte, ni d’assistant IA, ni de bouton qui envoie ton modèle sur Internet. Une fenêtre te pose une question ? Appelle l’adulte.\n\nÀ la fin, lève-toi et regarde loin. Mal aux yeux, à la tête ou au dos ? On s’arrête pour aujourd’hui et on le dit à l’adulte."
+                },
+                {
+                  "title": "Faire une copie",
+                  "instruction": "Ouvre SolidCraft. Sur la page d’accueil, clique sur Ouvrir… et choisis lecon2-esquisse.sc. Tout de suite, appuie sur Ctrl+Maj+S, ou Fichier › Enregistrer sous…, et nomme la copie lecon3-plaque.sc, dans le dossier Prométhée-3D. Le fichier lecon2-esquisse.sc reste comme il était."
+                },
+                {
+                  "title": "Lancer l’extrusion",
+                  "instruction": "Appuie sur E : c’est l’outil Extrusion. Clique à l’intérieur du rectangle. Un aperçu apparaît, avec une flèche."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Tire la flèche avec la souris : la plaque grandit ou rétrécit. Essaie plusieurs épaisseurs. Quand tu as fini d’essayer, tape 4 et appuie sur Entrée."
+                },
+                {
+                  "title": "Mesurer la plaque",
+                  "instruction": "Fais tourner la vue avec le bouton droit et regarde ta plaque de côté. Appuie sur I : l’outil Mesurer s’ouvre. Clique sur une arête, c’est-à-dire un bord de la plaque : sa longueur s’affiche (affichage à vérifier à l’écran). Mesure une arête verticale : 4 mm. Mesure aussi les deux grands côtés : 40 et 30 mm. Ferme ensuite l’outil Mesurer."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Appuie sur Ctrl+S (Enregistrer). Le fichier lecon3-plaque.sc garde ta plaque.\n\nAvec Firefox ou Safari, ajoute Fichier › Télécharger la conception."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. lecon3-plaque.sc contient une plaque de 40 × 30 × 4 mm. En bas de la fenêtre, l’Historique (tu t’en serviras à la leçon suivante) montre deux étapes : l’esquisse, puis l’extrusion.\n\nRaconte à l’adulte, si tu veux : quel objet de la maison a la forme d’une plaque ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Add thickness",
+              "summary": "Turn your sketch into a 40 × 30 × 4 mm plate with Extrude.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: turn your rectangle into a 40 × 30 × 4 mm plate. Extrude pushes a sketch to give it thickness: the flat drawing becomes a solid, an object with volume.\n\nFor the adult: if the lesson 2 file is missing, the child redraws the rectangle. It is good practice."
+                },
+                {
+                  "title": "Safety: the screen",
+                  "instruction": "Back against the chair, the screen an arm’s length away. No account, no AI assistant, no button that sends your model to the Internet. A window asks you a question? Call the adult.\n\nAt the end, stand up and look far away. Sore eyes, head or back? We stop for today and tell the adult."
+                },
+                {
+                  "title": "Make a copy",
+                  "instruction": "Open SolidCraft. On the start page, click Open… and choose lesson2-sketch.sc. Straight away, press Ctrl+Shift+S, or File › Save As…, and name the copy lesson3-plate.sc, in the Prométhée-3D folder. The file lesson2-sketch.sc stays as it was."
+                },
+                {
+                  "title": "Start the extrusion",
+                  "instruction": "Press E: this is the Extrude tool. Click inside the rectangle. A preview appears, with an arrow."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Drag the arrow with the mouse: the plate grows or shrinks. Try several thicknesses. When you have finished trying, type 4 and press Enter."
+                },
+                {
+                  "title": "Measure the plate",
+                  "instruction": "Turn the view with the right button and look at your plate from the side. Press I: the Measure tool opens. Click an edge, that is, one side of the plate: its length appears (display: check on your screen). Measure a vertical edge: 4 mm. Also measure the two long sides: 40 and 30 mm. Then close the Measure tool."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Press Ctrl+S (Save). The file lesson3-plate.sc keeps your plate.\n\nWith Firefox or Safari, also choose File › Download design."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. lesson3-plate.sc contains a 40 × 30 × 4 mm plate. At the bottom of the window, the History (you will use it in the next lesson) shows two steps: the sketch, then the extrusion.\n\nTell the adult, if you like: which object at home is shaped like a plate?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "change-your-mind",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Changer d’avis sans tout refaire",
+              "summary": "Rouvre une étape de l’Historique pour changer l’épaisseur de ta plaque sans la redessiner.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : changer l’épaisseur de ta plaque sans la redessiner. L’Historique garde chaque étape de ta pièce, dans l’ordre. Tu peux rouvrir une étape, changer un nombre, et SolidCraft reconstruit tout ce qui suit.\n\nPour l’adulte : c’est l’idée la plus importante du parcours. L’enfant la retrouvera dans FreeCAD."
+                },
+                {
+                  "title": "Sécurité : l’écran",
+                  "instruction": "Dos contre le dossier, l’écran à une longueur de bras. Pas de compte, ni d’assistant IA, ni de bouton qui envoie ton modèle sur Internet. Une fenêtre te pose une question ? Appelle l’adulte.\n\nÀ la fin, lève-toi et regarde loin. Mal aux yeux, à la tête ou au dos ? On s’arrête pour aujourd’hui et on le dit à l’adulte."
+                },
+                {
+                  "title": "Faire une copie",
+                  "instruction": "Ouvre SolidCraft. Sur la page d’accueil, clique sur Ouvrir… et choisis lecon3-plaque.sc. Tout de suite, appuie sur Ctrl+Maj+S, ou Fichier › Enregistrer sous…, et nomme la copie lecon4-plaque-variante.sc, dans le dossier Prométhée-3D. Le fichier lecon3-plaque.sc reste comme il était."
+                },
+                {
+                  "title": "Rouvrir l’extrusion",
+                  "instruction": "En bas de la fenêtre, dans l’Historique, double-clique sur l’étape de l’extrusion (son nom ressemble à Extrude1 : à vérifier à l’écran). La pièce revient à cette étape et la fenêtre de l’Extrusion s’ouvre."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis la nouvelle épaisseur : 5, 6, 8 ou 10 mm. Tape-la et appuie sur Entrée. La plaque change, sans rien redessiner."
+                },
+                {
+                  "title": "Mesurer la variante",
+                  "instruction": "Appuie sur I et mesure une arête verticale : tu lis l’épaisseur choisie. Mesure aussi les deux grands côtés : toujours 40 et 30 mm."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Appuie sur Ctrl+S (Enregistrer). Écris l’épaisseur choisie sur ta feuille ou dans ton carnet.\n\nAvec Firefox ou Safari, ajoute Fichier › Télécharger la conception."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. lecon4-plaque-variante.sc contient une plaque de 40 × 30 mm à l’épaisseur choisie. Ouvre lecon3-plaque.sc : cette plaque mesure toujours 4 mm.\n\nRaconte à l’adulte, si tu veux : pourquoi est-ce pratique de pouvoir changer d’avis ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Change your mind without starting over",
+              "summary": "Reopen a step in the History to change your plate’s thickness without redrawing it.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: change your plate’s thickness without redrawing it. The History keeps every step of your part, in order. You can reopen a step, change a number, and SolidCraft rebuilds everything after it.\n\nFor the adult: this is the most important idea of the course. The child will meet it again in FreeCAD."
+                },
+                {
+                  "title": "Safety: the screen",
+                  "instruction": "Back against the chair, the screen an arm’s length away. No account, no AI assistant, no button that sends your model to the Internet. A window asks you a question? Call the adult.\n\nAt the end, stand up and look far away. Sore eyes, head or back? We stop for today and tell the adult."
+                },
+                {
+                  "title": "Make a copy",
+                  "instruction": "Open SolidCraft. On the start page, click Open… and choose lesson3-plate.sc. Straight away, press Ctrl+Shift+S, or File › Save As…, and name the copy lesson4-plate-variant.sc, in the Prométhée-3D folder. The file lesson3-plate.sc stays as it was."
+                },
+                {
+                  "title": "Reopen the extrusion",
+                  "instruction": "At the bottom of the window, in the History, double-click the extrusion step (its name looks like Extrude1: check on your screen). The part goes back to that step and the Extrude window opens."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose the new thickness: 5, 6, 8 or 10 mm. Type it and press Enter. The plate changes, without redrawing anything."
+                },
+                {
+                  "title": "Measure the variant",
+                  "instruction": "Press I and measure a vertical edge: you read the thickness you chose. Also measure the two long sides: still 40 and 30 mm."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Press Ctrl+S (Save). Write the thickness you chose on your sheet or in your notebook.\n\nWith Firefox or Safari, also choose File › Download design."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. lesson4-plate-variant.sc contains a 40 × 30 mm plate at the thickness you chose. Open lesson3-plate.sc: that plate is still 4 mm thick.\n\nTell the adult, if you like: why is it handy to be able to change your mind?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "place-a-hole",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Un trou bien placé",
+              "summary": "Ajoute dans l’esquisse un cercle de Ø10 mm placé par deux cotes : il devient un trou au milieu de la plaque.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : percer un trou de 10 mm de diamètre au milieu de la plaque, à une place exacte. Le diamètre est la largeur d’un cercle, mesurée en passant par son centre. Ø10 se lit « diamètre 10 ».\n\nPour l’adulte : si le trou n’apparaît pas tout seul, ce n’est pas une erreur de l’enfant. L’étape « Voir le trou » donne la marche à suivre."
+                },
+                {
+                  "title": "Sécurité : l’écran",
+                  "instruction": "Dos contre le dossier, l’écran à une longueur de bras. Pas de compte, ni d’assistant IA, ni de bouton qui envoie ton modèle sur Internet. Une fenêtre te pose une question ? Appelle l’adulte.\n\nÀ la fin, lève-toi et regarde loin. Mal aux yeux, à la tête ou au dos ? On s’arrête pour aujourd’hui et on le dit à l’adulte.\n\nCette leçon dure 20 minutes : au milieu, une étape te propose une pause des yeux."
+                },
+                {
+                  "title": "Faire une copie",
+                  "instruction": "Ouvre SolidCraft. Sur la page d’accueil, clique sur Ouvrir… et choisis lecon3-plaque.sc. Tout de suite, appuie sur Ctrl+Maj+S, ou Fichier › Enregistrer sous…, et nomme la copie lecon5-plaque-trou.sc, dans le dossier Prométhée-3D. Le fichier lecon3-plaque.sc reste comme il était."
+                },
+                {
+                  "title": "Rouvrir l’esquisse",
+                  "instruction": "Dans l’Historique, en bas, double-clique sur l’esquisse Esquisse1 (à vérifier à l’écran). Tu retrouves ton rectangle à plat."
+                },
+                {
+                  "title": "Dessiner le cercle",
+                  "instruction": "Appuie sur C : c’est l’outil Cercle. Clique à peu près au milieu du rectangle, tape 10 pour le diamètre, puis clique."
+                },
+                {
+                  "title": "Placer le centre",
+                  "instruction": "Appuie sur D : c’est l’outil Cote d’esquisse. Clique sur le centre du cercle, puis sur le côté gauche du rectangle. Clique à côté pour poser la cote, tape 20 et appuie sur Entrée. Si une case s’ouvre tout de suite, tape la valeur directement. Recommence avec le centre et le côté du bas : tape 15. 20, c’est la moitié de 40, et 15 la moitié de 30 : le cercle est au milieu."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Double-clique sur la cote 20, essaie une autre valeur et regarde le cercle glisser. Essaie autant que tu veux, puis remets 20."
+                },
+                {
+                  "title": "Pause des yeux",
+                  "instruction": "Lève-toi, regarde loin par la fenêtre ou au bout de la pièce et compte jusqu’à 20. Ton travail reste ouvert et t’attend."
+                },
+                {
+                  "title": "Voir le trou",
+                  "instruction": "Clique sur Terminer l’esquisse. Le cercle est une île au milieu du rectangle : l’extrusion la laisse vide, et le trou apparaît. S’il n’apparaît pas, double-clique sur l’extrusion dans l’Historique, clique dans la plaque autour du cercle, puis appuie sur Entrée (à vérifier à l’écran)."
+                },
+                {
+                  "title": "Mesurer le trou",
+                  "instruction": "Appuie sur I et clique sur le bord du trou : tu lis un diamètre de 10 mm. Tourne la vue : le trou traverse la plaque de part en part."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Appuie sur Ctrl+S (Enregistrer).\n\nAvec Firefox ou Safari, ajoute Fichier › Télécharger la conception."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. lecon5-plaque-trou.sc contient une plaque de 40 × 30 × 4 mm avec un trou traversant de Ø10 mm. Son centre est à 20 mm du bord gauche et à 15 mm du bord du bas.\n\nRaconte à l’adulte, si tu veux : à quoi pourrait servir ce trou ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "A well-placed hole",
+              "summary": "Add a Ø10 mm circle to the sketch, placed by two dimensions: it becomes a hole in the middle of the plate.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: make a 10 mm diameter hole in the middle of the plate, in an exact place. The diameter is the width of a circle, measured through its centre. Ø10 reads “diameter 10”.\n\nFor the adult: if the hole does not appear by itself, it is not the child’s mistake. The step “See the hole” explains what to do."
+                },
+                {
+                  "title": "Safety: the screen",
+                  "instruction": "Back against the chair, the screen an arm’s length away. No account, no AI assistant, no button that sends your model to the Internet. A window asks you a question? Call the adult.\n\nAt the end, stand up and look far away. Sore eyes, head or back? We stop for today and tell the adult.\n\nThis lesson lasts 20 minutes: halfway through, a step offers you an eye break."
+                },
+                {
+                  "title": "Make a copy",
+                  "instruction": "Open SolidCraft. On the start page, click Open… and choose lesson3-plate.sc. Straight away, press Ctrl+Shift+S, or File › Save As…, and name the copy lesson5-plate-hole.sc, in the Prométhée-3D folder. The file lesson3-plate.sc stays as it was."
+                },
+                {
+                  "title": "Reopen the sketch",
+                  "instruction": "In the History at the bottom, double-click the sketch Sketch1 (check on your screen). You find your flat rectangle again."
+                },
+                {
+                  "title": "Draw the circle",
+                  "instruction": "Press C: this is the Circle tool. Click roughly in the middle of the rectangle, type 10 for the diameter, then click."
+                },
+                {
+                  "title": "Place the centre",
+                  "instruction": "Press D: this is the Sketch Dimension tool. Click the centre of the circle, then the left side of the rectangle. Click next to them to place the dimension, type 20 and press Enter. If a box opens straight away, type the value directly. Do it again with the centre and the bottom side: type 15. 20 is half of 40, and 15 is half of 30: the circle is in the middle."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Double-click the 20 dimension, try another value and watch the circle slide. Try as many as you want, then put 20 back."
+                },
+                {
+                  "title": "Eye break",
+                  "instruction": "Stand up, look far away through the window or across the room and count to 20. Your work stays open and waits for you."
+                },
+                {
+                  "title": "See the hole",
+                  "instruction": "Click Finish Sketch. The circle is an island in the middle of the rectangle: the extrusion leaves it empty, and the hole appears. If it does not appear, double-click the extrusion in the History, click in the plate around the circle, then press Enter (check on your screen)."
+                },
+                {
+                  "title": "Measure the hole",
+                  "instruction": "Press I and click the edge of the hole: you read a diameter of 10 mm. Turn the view: the hole goes right through the plate."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Press Ctrl+S (Save).\n\nWith Firefox or Safari, also choose File › Download design."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. lesson5-plate-hole.sc contains a 40 × 30 × 4 mm plate with a Ø10 mm through hole. Its centre is 20 mm from the left edge and 15 mm from the bottom edge.\n\nTell the adult, if you like: what could this hole be used for?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "round-and-drill",
+      "translations": {
+        "fr": {
+          "title": "Arrondir et percer"
+        },
+        "en": {
+          "title": "Round and drill"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "round-the-corners",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Arrondir les coins",
+              "summary": "Pose un congé sur les quatre coins de ta plaque de 4 mm, avec le rayon de ton choix.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : arrondir les quatre coins de ta plaque de 4 mm. Un congé est un arrondi posé sur une arête : il adoucit un coin pointu. Son rayon donne la taille de l’arrondi : plus il est grand, plus le coin est rond.\n\nPour l’adulte : sur un objet imprimé, des coins arrondis piquent moins. On arrondit avant de percer : SolidCraft se trompe parfois quand on arrondit une pièce déjà percée."
+                },
+                {
+                  "title": "Sécurité : l’écran",
+                  "instruction": "Dos contre le dossier, l’écran à une longueur de bras. Pas de compte, ni d’assistant IA, ni de bouton qui envoie ton modèle sur Internet. Une fenêtre te pose une question ? Appelle l’adulte.\n\nÀ la fin, lève-toi et regarde loin. Mal aux yeux, à la tête ou au dos ? On s’arrête pour aujourd’hui et on le dit à l’adulte."
+                },
+                {
+                  "title": "Faire une copie",
+                  "instruction": "Ouvre SolidCraft. Sur la page d’accueil, clique sur Ouvrir… et choisis lecon3-plaque.sc. Tout de suite, appuie sur Ctrl+Maj+S, ou Fichier › Enregistrer sous…, et nomme la copie lecon6-coins.sc, dans le dossier Prométhée-3D. Le fichier lecon3-plaque.sc reste comme il était."
+                },
+                {
+                  "title": "Choisir les arêtes",
+                  "instruction": "Appuie sur F : c’est l’outil Congé. Clique sur les quatre arêtes verticales des coins, les petits bords de 4 mm de haut. Fais tourner la vue pour atteindre le coin caché derrière."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis le rayon : 2, 3 ou 4 mm. Tape-le et appuie sur Entrée. Les quatre coins s’arrondissent."
+                },
+                {
+                  "title": "Mesurer",
+                  "instruction": "Appuie sur I et clique sur un bord arrondi : tu lis le rayon choisi (à vérifier à l’écran). Mesure ensuite un grand côté resté droit. Il est plus court que 40 mm, car chaque coin a pris un rayon. Avec un rayon de 2, tu lis 36 mm ; de 3, 34 mm ; de 4, 32 mm."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Appuie sur Ctrl+S (Enregistrer). Écris le rayon choisi sur ta feuille ou dans ton carnet.\n\nAvec Firefox ou Safari, ajoute Fichier › Télécharger la conception."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. lecon6-coins.sc contient une plaque de 40 × 30 mm au total, épaisse de 4 mm, avec quatre coins arrondis au rayon choisi.\n\nRaconte à l’adulte, si tu veux : quel rayon trouves-tu le plus joli, et pourquoi ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Round the corners",
+              "summary": "Put a fillet on the four corners of your 4 mm plate, with the radius of your choice.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: round the four corners of your 4 mm plate. A fillet is a rounding placed on an edge: it softens a sharp corner. Its radius gives the size of the rounding: the bigger it is, the rounder the corner.\n\nFor the adult: on a printed object, rounded corners are less pointy. We round before drilling: SolidCraft sometimes gets it wrong when rounding a part that already has holes."
+                },
+                {
+                  "title": "Safety: the screen",
+                  "instruction": "Back against the chair, the screen an arm’s length away. No account, no AI assistant, no button that sends your model to the Internet. A window asks you a question? Call the adult.\n\nAt the end, stand up and look far away. Sore eyes, head or back? We stop for today and tell the adult."
+                },
+                {
+                  "title": "Make a copy",
+                  "instruction": "Open SolidCraft. On the start page, click Open… and choose lesson3-plate.sc. Straight away, press Ctrl+Shift+S, or File › Save As…, and name the copy lesson6-corners.sc, in the Prométhée-3D folder. The file lesson3-plate.sc stays as it was."
+                },
+                {
+                  "title": "Choose the edges",
+                  "instruction": "Press F: this is the Fillet tool. Click the four vertical corner edges, the short edges 4 mm high. Turn the view to reach the corner hidden at the back."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose the radius: 2, 3 or 4 mm. Type it and press Enter. The four corners become round."
+                },
+                {
+                  "title": "Measure",
+                  "instruction": "Press I and click a rounded edge: you read the radius you chose (check on your screen). Then measure a long side that stayed straight. It is shorter than 40 mm, because each corner took one radius. With a radius of 2, you read 36 mm; of 3, 34 mm; of 4, 32 mm."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Press Ctrl+S (Save). Write the radius you chose on your sheet or in your notebook.\n\nWith Firefox or Safari, also choose File › Download design."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. lesson6-corners.sc contains a plate 40 × 30 mm in total, 4 mm thick, with four corners rounded to the radius you chose.\n\nTell the adult, if you like: which radius do you find the nicest, and why?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "drill-a-face",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Percer une pièce déjà faite",
+              "summary": "Dessine sur le dessus de ta plaque arrondie et enlève de la matière : un trou d’accroche de Ø4 mm.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : percer un trou d’accroche de Ø4 mm en dessinant directement sur le dessus de ta plaque aux coins arrondis. Cette fois, tu enlèves de la matière à une pièce déjà en volume.\n\nPour l’adulte : si une petite tige monte au lieu d’un trou, l’extrusion part vers le haut. L’étape « Couper à travers tout » explique comment la retourner."
+                },
+                {
+                  "title": "Sécurité : l’écran",
+                  "instruction": "Dos contre le dossier, l’écran à une longueur de bras. Pas de compte, ni d’assistant IA, ni de bouton qui envoie ton modèle sur Internet. Une fenêtre te pose une question ? Appelle l’adulte.\n\nÀ la fin, lève-toi et regarde loin. Mal aux yeux, à la tête ou au dos ? On s’arrête pour aujourd’hui et on le dit à l’adulte.\n\nCette leçon dure 20 minutes : au milieu, une étape te propose une pause des yeux."
+                },
+                {
+                  "title": "Faire une copie",
+                  "instruction": "Ouvre SolidCraft. Sur la page d’accueil, clique sur Ouvrir… et choisis lecon6-coins.sc. Tout de suite, appuie sur Ctrl+Maj+S, ou Fichier › Enregistrer sous…, et nomme la copie lecon7-accroche.sc, dans le dossier Prométhée-3D. Le fichier lecon6-coins.sc reste comme il était."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Le trou d’accroche servira à suspendre la plaque. Choisis son côté : à gauche ou à droite."
+                },
+                {
+                  "title": "Dessiner sur la face",
+                  "instruction": "Clique sur Nouvelle esquisse, puis sur la face du dessus de la plaque. Les bords de la face apparaissent dans l’esquisse : SolidCraft les recopie pour toi."
+                },
+                {
+                  "title": "Placer le petit cercle",
+                  "instruction": "Appuie sur C. Clique dans la plaque, à un doigt du bord choisi, tape 4 pour le diamètre, puis clique. Appuie sur D, la Cote d’esquisse : place le centre à 5 mm du bord gauche, ou du bord droit si tu as choisi la droite, puis à 15 mm du bord du bas. Clique sur Terminer l’esquisse."
+                },
+                {
+                  "title": "Pause des yeux",
+                  "instruction": "Lève-toi, regarde loin par la fenêtre ou au bout de la pièce et compte jusqu’à 20. Ton travail reste ouvert et t’attend."
+                },
+                {
+                  "title": "Couper à travers tout",
+                  "instruction": "Appuie sur E et clique dans le petit cercle. Si l’aperçu montre une tige qui monte, tire la flèche vers le bas, dans la plaque. SolidCraft choisit alors seul l’opération : vérifie que Couper est sélectionné. Choisis ensuite l’Étendue À travers tout (à vérifier à l’écran). Appuie sur Entrée."
+                },
+                {
+                  "title": "Mesurer",
+                  "instruction": "Appuie sur I et clique sur le bord du trou : Ø4 mm. Regarde la plaque par-dessous : le trou la traverse."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Appuie sur Ctrl+S (Enregistrer).\n\nAvec Firefox ou Safari, ajoute Fichier › Télécharger la conception."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. lecon7-accroche.sc contient ta plaque arrondie de 40 × 30 × 4 mm, avec un trou traversant de Ø4 mm à 5 mm du bord choisi et à 15 mm du bord du bas.\n\nRaconte à l’adulte, si tu veux : où accrocherais-tu cette plaque ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Drill a finished part",
+              "summary": "Draw on top of your rounded plate and remove material: a Ø4 mm hanging hole.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: make a Ø4 mm hanging hole by drawing directly on top of your plate with rounded corners. This time, you remove material from a part that already has volume.\n\nFor the adult: if a small rod grows upwards instead of a hole, the extrusion is going up. The step “Cut through all” explains how to turn it round."
+                },
+                {
+                  "title": "Safety: the screen",
+                  "instruction": "Back against the chair, the screen an arm’s length away. No account, no AI assistant, no button that sends your model to the Internet. A window asks you a question? Call the adult.\n\nAt the end, stand up and look far away. Sore eyes, head or back? We stop for today and tell the adult.\n\nThis lesson lasts 20 minutes: halfway through, a step offers you an eye break."
+                },
+                {
+                  "title": "Make a copy",
+                  "instruction": "Open SolidCraft. On the start page, click Open… and choose lesson6-corners.sc. Straight away, press Ctrl+Shift+S, or File › Save As…, and name the copy lesson7-hanging-hole.sc, in the Prométhée-3D folder. The file lesson6-corners.sc stays as it was."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "The hanging hole will be used to hang the plate. Choose its side: left or right."
+                },
+                {
+                  "title": "Draw on the face",
+                  "instruction": "Click New Sketch, then the top face of the plate. The edges of the face appear in the sketch: SolidCraft copies them for you."
+                },
+                {
+                  "title": "Place the small circle",
+                  "instruction": "Press C. Click in the plate, a finger’s width from the side you chose, type 4 for the diameter, then click. Press D, the Sketch Dimension tool: place the centre 5 mm from the left edge, or from the right edge if you chose the right, then 15 mm from the bottom edge. Click Finish Sketch."
+                },
+                {
+                  "title": "Eye break",
+                  "instruction": "Stand up, look far away through the window or across the room and count to 20. Your work stays open and waits for you."
+                },
+                {
+                  "title": "Cut through all",
+                  "instruction": "Press E and click inside the small circle. If the preview shows a rod going up, drag the arrow down, into the plate. SolidCraft then picks the operation by itself: check that Cut is selected. Then choose the Extent Through all (check on your screen). Press Enter."
+                },
+                {
+                  "title": "Measure",
+                  "instruction": "Press I and click the edge of the hole: Ø4 mm. Look at the plate from underneath: the hole goes right through."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Press Ctrl+S (Save).\n\nWith Firefox or Safari, also choose File › Download design."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. lesson7-hanging-hole.sc contains your rounded 40 × 30 × 4 mm plate, with a Ø4 mm through hole 5 mm from the side you chose and 15 mm from the bottom edge.\n\nTell the adult, if you like: where would you hang this plate?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "keyring-project",
+      "translations": {
+        "fr": {
+          "title": "Projet · Mon porte-clés"
+        },
+        "en": {
+          "title": "Project · My keyring"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "build-the-keyring",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Construire le porte-clés",
+              "summary": "Enchaîne seul esquisse, extrusion, congé et trou pour construire un porte-clés de 50 × 20 × 3 mm.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : construire seul un porte-clés de 50 × 20 × 3 mm, avec des coins arrondis et un trou de Ø5 mm. Tu enchaînes tout ce que tu sais déjà, dans l’ordre : arrondir d’abord, percer ensuite. Tu as le droit de relire les leçons d’avant.\n\nPour l’adulte : restez à côté sans prendre la souris. Si l’enfant bloque, demandez « Quelle leçon montrait ce geste ? » plutôt que de donner la réponse."
+                },
+                {
+                  "title": "Sécurité : l’écran",
+                  "instruction": "Dos contre le dossier, l’écran à une longueur de bras. Pas de compte, ni d’assistant IA, ni de bouton qui envoie ton modèle sur Internet. Une fenêtre te pose une question ? Appelle l’adulte.\n\nÀ la fin, lève-toi et regarde loin. Mal aux yeux, à la tête ou au dos ? On s’arrête pour aujourd’hui et on le dit à l’adulte.\n\nCette leçon dure 20 minutes : au milieu, une étape te propose une pause des yeux."
+                },
+                {
+                  "title": "La plaque",
+                  "instruction": "Clique sur Nouvelle conception en millimètres, puis sur Nouvelle esquisse et le plan Dessus. Avec le Rectangle, pars de l’origine : tape 50, appuie sur Tab, tape 20, puis appuie sur Entrée. Clique sur Terminer l’esquisse. Avec l’Extrusion, donne 3 mm d’épaisseur."
+                },
+                {
+                  "title": "Les coins",
+                  "instruction": "Avec le Congé, arrondis les quatre arêtes verticales des coins : rayon 4 mm."
+                },
+                {
+                  "title": "Pause des yeux",
+                  "instruction": "Lève-toi, regarde loin par la fenêtre ou au bout de la pièce et compte jusqu’à 20. Ton travail reste ouvert et t’attend."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Où mettre le trou de l’anneau : à gauche ou à droite du porte-clés ?"
+                },
+                {
+                  "title": "Le trou de l’anneau",
+                  "instruction": "Fais une Nouvelle esquisse sur la face du dessus. Dessine un Cercle de diamètre 5. Avec la Cote d’esquisse, place son centre à 6 mm du petit côté choisi et à 10 mm du bord du bas. Clique sur Terminer l’esquisse. Avec l’Extrusion, tire la flèche vers le bas dans la plaque, vérifie que Couper est sélectionné et coupe À travers tout."
+                },
+                {
+                  "title": "Mesurer",
+                  "instruction": "Avec Mesurer, vérifie le trou de Ø5 mm et un grand côté droit : 42 mm, car chaque coin a pris 4 mm."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Appuie sur Ctrl+Maj+S, ou Fichier › Enregistrer sous…, et nomme le fichier porte-cles.sc, dans le dossier Prométhée-3D, sans ton prénom.\n\nAvec Firefox ou Safari, ajoute Fichier › Télécharger la conception."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. porte-cles.sc contient un porte-clés de 50 × 20 × 3 mm au total, avec quatre coins de rayon 4 mm et un trou traversant de Ø5 mm à 6 mm du petit côté choisi et à 10 mm du bord du bas.\n\nRaconte à l’adulte, si tu veux : quelle étape as-tu préférée, et pourquoi ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Build the keyring",
+              "summary": "Chain sketch, extrusion, fillet and hole on your own to build a 50 × 20 × 3 mm keyring.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: build a 50 × 20 × 3 mm keyring on your own, with rounded corners and a Ø5 mm hole. You chain together everything you already know, in this order: round first, drill second. You may reread the earlier lessons.\n\nFor the adult: stay nearby without taking the mouse. If the child gets stuck, ask “Which lesson showed that gesture?” rather than giving the answer."
+                },
+                {
+                  "title": "Safety: the screen",
+                  "instruction": "Back against the chair, the screen an arm’s length away. No account, no AI assistant, no button that sends your model to the Internet. A window asks you a question? Call the adult.\n\nAt the end, stand up and look far away. Sore eyes, head or back? We stop for today and tell the adult.\n\nThis lesson lasts 20 minutes: halfway through, a step offers you an eye break."
+                },
+                {
+                  "title": "The plate",
+                  "instruction": "Click New design (in millimetres), then New Sketch and the Top plane. With the Rectangle, start from the origin: type 50, press Tab, type 20, then press Enter. Click Finish Sketch. With Extrude, give it 3 mm of thickness."
+                },
+                {
+                  "title": "The corners",
+                  "instruction": "With Fillet, round the four vertical corner edges: radius 4 mm."
+                },
+                {
+                  "title": "Eye break",
+                  "instruction": "Stand up, look far away through the window or across the room and count to 20. Your work stays open and waits for you."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Where should the ring hole go: on the left or on the right of the keyring?"
+                },
+                {
+                  "title": "The ring hole",
+                  "instruction": "Make a New Sketch on the top face. Draw a Circle with a diameter of 5. With Sketch Dimension, place its centre 6 mm from the short side you chose and 10 mm from the bottom edge. Click Finish Sketch. With Extrude, drag the arrow down into the plate, check that Cut is selected and cut Through all."
+                },
+                {
+                  "title": "Measure",
+                  "instruction": "With Measure, check the Ø5 mm hole and a straight long side: 42 mm, because each corner took 4 mm."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Press Ctrl+Shift+S, or File › Save As…, and name the file keyring.sc, in the Prométhée-3D folder, without your first name.\n\nWith Firefox or Safari, also choose File › Download design."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. keyring.sc contains a 50 × 20 × 3 mm keyring in total, with four corners with a 4 mm radius and a Ø5 mm through hole 6 mm from the short side you chose and 10 mm from the bottom edge.\n\nTell the adult, if you like: which step did you like best, and why?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "prepare-to-print",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Préparer l’impression",
+              "summary": "Exporte ton porte-clés en STL et vérifie ses dimensions dans l’aperçu 3D de Prométhée.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : transformer ton porte-clés en fichier STL et vérifier ses mesures. Le STL décrit la surface de l’objet avec des milliers de petits triangles. C’est le fichier que lit le trancheur, le logiciel qui découpe l’objet en couches pour l’imprimante 3D.\n\nPour l’adulte : aucune impression dans cette leçon. Pour imprimer, suivez ensemble le parcours « Ma première impression », où l’adulte conduit la machine. Si la bibliothèque refuse le fichier, notez-le : SolidCraft a peut-être écrit un STL texte, et Prométhée n’accepte que le STL binaire. Vérifiez alors dans SolidCraft : ouvrez porte-cles.stl par la tuile de la page d’accueil qui ouvre un fichier STEP, IGES ou maillage dans une nouvelle conception, ou par Fichier › Ouvrir, puis mesurez avec l’enfant."
+                },
+                {
+                  "title": "Sécurité : l’écran",
+                  "instruction": "Dos contre le dossier, l’écran à une longueur de bras. Pas de compte, ni d’assistant IA, ni de bouton qui envoie ton modèle sur Internet. Une fenêtre te pose une question ? Appelle l’adulte.\n\nÀ la fin, lève-toi et regarde loin. Mal aux yeux, à la tête ou au dos ? On s’arrête pour aujourd’hui et on le dit à l’adulte."
+                },
+                {
+                  "title": "Ouvrir le porte-clés",
+                  "instruction": "Ouvre SolidCraft. Sur la page d’accueil, clique sur Ouvrir… et choisis porte-cles.sc."
+                },
+                {
+                  "title": "Exporter le STL",
+                  "instruction": "Clique sur le menu Fichier, puis sur Exporter STL… . S’il n’y a qu’un objet, il est déjà choisi. Nomme le fichier porte-cles.stl, sans ton prénom, puis valide. Dans un navigateur, le fichier arrive dans les téléchargements : avec l’adulte, range-le dans Prométhée-3D."
+                },
+                {
+                  "title": "Le déposer dans Prométhée",
+                  "instruction": "Plus bas dans cette leçon, ouvre l’encart « Ma réalisation ». Clique sur « Déposer un fichier dans la bibliothèque » et dépose porte-cles.stl. Reviens à la leçon, choisis-le dans « Mon fichier STL », puis clique sur « Rattacher ma réalisation »."
+                },
+                {
+                  "title": "Vérifier dans l’aperçu",
+                  "instruction": "Ouvre l’aperçu 3D de porte-cles.stl. Lis la ligne Dimensions : 50 × 20 × 3 mm, peut-être dans un autre ordre. Fais tourner l’objet : le trou se voit de part en part."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Imprimer bientôt le porte-clés avec l’adulte, ou garder le fichier pour plus tard. Les deux sont bien."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Ton dossier Prométhée-3D contient porte-cles.sc, que tu peux encore modifier, et porte-cles.stl, prêt pour le trancheur."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Prométhée affiche porte-cles.stl de 50 × 20 × 3 mm, avec le trou visible de part en part. Un STL ne se modifie plus : pour changer le porte-clés, retouche porte-cles.sc puis exporte à nouveau. Dans FreeCAD, tu retrouveras l’esquisse, les cotes, le congé, et l’extrusion sous le nom de Protrusion.\n\nRaconte à l’adulte, si tu veux : qu’aimerais-tu dessiner ensuite ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Get ready to print",
+              "summary": "Export your keyring as an STL and check its dimensions in Prométhée’s 3D preview.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: turn your keyring into an STL file and check its measurements. An STL describes the object’s surface with thousands of small triangles. It is the file the slicer reads; the slicer is the software that cuts the object into layers for the 3D printer.\n\nFor the adult: there is no printing in this lesson. To print, follow the course “My first print” together, where the adult operates the machine. If the library refuses the file, note it down: SolidCraft may have written a text STL, and Prométhée only accepts binary STL. Then check in SolidCraft: open keyring.stl with the start-page tile that opens a STEP, IGES or mesh file in a new design, or with File › Open, and measure it with the child."
+                },
+                {
+                  "title": "Safety: the screen",
+                  "instruction": "Back against the chair, the screen an arm’s length away. No account, no AI assistant, no button that sends your model to the Internet. A window asks you a question? Call the adult.\n\nAt the end, stand up and look far away. Sore eyes, head or back? We stop for today and tell the adult."
+                },
+                {
+                  "title": "Open the keyring",
+                  "instruction": "Open SolidCraft. On the start page, click Open… and choose keyring.sc."
+                },
+                {
+                  "title": "Export the STL",
+                  "instruction": "Click the File menu, then Export STL… . If there is only one object, it is already selected. Name the file keyring.stl, without your first name, then confirm. In a browser, the file goes to your downloads: with the adult, move it to Prométhée-3D."
+                },
+                {
+                  "title": "Upload it to Prométhée",
+                  "instruction": "Further down in this lesson, open the “My creation” panel. Click “Upload a file to the library” and upload keyring.stl. Come back to the lesson, choose it under “My STL file”, then click “Attach my creation”."
+                },
+                {
+                  "title": "Check in the preview",
+                  "instruction": "Open the 3D preview of keyring.stl. Read the Dimensions line: 50 × 20 × 3 mm, maybe in a different order. Turn the object: you can see right through the hole."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Print the keyring soon with the adult, or keep the file for later. Both are fine."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Your Prométhée-3D folder contains keyring.sc, which you can still change, and keyring.stl, ready for the slicer."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Prométhée shows keyring.stl at 50 × 20 × 3 mm, with the hole visible right through. An STL can no longer be edited: to change the keyring, edit keyring.sc and export again. In FreeCAD, you will meet the sketch, dimensions and fillet again, and the extrusion under the name Pad.\n\nTell the adult, if you like: what would you like to design next?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
