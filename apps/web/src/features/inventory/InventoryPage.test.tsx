@@ -640,6 +640,49 @@ it('deletes an item after confirmation and moves the focus to the title', async 
   expect(screen.queryByText('Pince supprimé avec son historique.')).toBeNull()
 })
 
+it('explains that an item used by project materials cannot be deleted', async () => {
+  const api = mockApi({
+    'GET /inventory': page(item(1, { name: 'Servo' })),
+    [`DELETE /inventory/${uuid(1)}`]: apiError('ITEM_IN_USE', 409, {
+      count: 2,
+    }),
+  })
+  await renderPage()
+  await userEvent.click(
+    (await card('Servo')).getByRole('button', { name: 'Supprimer Servo' }),
+  )
+  const dialog = within(await screen.findByRole('dialog'))
+  await userEvent.click(
+    dialog.getByRole('button', { name: 'Supprimer l’article' }),
+  )
+  expect(
+    await dialog.findByText(
+      'Cet article figure dans le matériel de 2 projets. Retire-le de ce matériel avant de le supprimer.',
+    ),
+  ).toBeTruthy()
+  // Not a version conflict: no newer state to confirm again.
+  expect(dialog.queryByText(/Un autre profil/)).toBeNull()
+  expect(api.calls.filter(({ method }) => method === 'DELETE')).toHaveLength(1)
+})
+
+it('opens on the search of a link from the project materials', async () => {
+  const api = mockApi({
+    'GET /inventory': page(item(1, { name: 'Servo SG90' })),
+  })
+  await renderWithProviders(<InventoryPage userId={learner.id} />, {
+    route: '/workshop/inventory?search=%20Servo%20SG90%20',
+  })
+
+  expect(await card('Servo SG90')).toBeTruthy()
+  expect(
+    screen.getByRole('searchbox', { name: 'Rechercher par nom' }),
+  ).toHaveProperty('value', 'Servo SG90')
+  // The linked search is read at once, without waiting for typing.
+  expect(api.calls.map(({ url }) => url.searchParams.get('search'))).toEqual([
+    'Servo SG90',
+  ])
+})
+
 it('goes back one page when the last item of a later page is deleted', async () => {
   const user = userEvent.setup()
   let deleted = false

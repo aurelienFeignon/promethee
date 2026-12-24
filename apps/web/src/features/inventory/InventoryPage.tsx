@@ -17,7 +17,7 @@ import {
   Typography,
 } from '@mui/material'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { inventoryCategories } from '@promethee/api-client'
 import type { InventoryCategory, InventoryItem } from '@promethee/api-client'
 import { EmptyState } from '../../components/EmptyState'
@@ -31,14 +31,16 @@ import { monoMetaSx } from '../../theme'
 import { AdjustDialog } from './AdjustDialog'
 import { HistoryDialog } from './HistoryDialog'
 import { ItemFormDialog } from './ItemFormDialog'
-import { inventoryKey, useInventory, useInventoryWrite } from './useInventory'
+import {
+  inventoryKey,
+  searchDelayMs,
+  useInventory,
+  useInventoryWrite,
+} from './useInventory'
 
 type Opened =
   | { kind: 'create' }
   | { kind: 'edit' | 'adjust' | 'history' | 'delete'; item: InventoryItem }
-
-/** Delay before a search typed in the field reaches the API. */
-export const searchDelayMs = 300
 
 function ItemCard({
   item,
@@ -205,8 +207,12 @@ export function InventoryPage({ userId }: { userId: string }) {
   const [page, setPage] = useState(1)
   const [category, setCategory] = useState<InventoryCategory | ''>('')
   const [lowStock, setLowStock] = useState(false)
-  const [searchText, setSearchText] = useState('')
-  const [search, setSearch] = useState('')
+  // A link may open the page on a search (`?search=`), as the project
+  // materials do for one item.
+  const [params] = useSearchParams()
+  const linked = params.get('search')?.trim().slice(0, 100) ?? ''
+  const [searchText, setSearchText] = useState(linked)
+  const [search, setSearch] = useState(linked)
   const [opened, setOpened] = useState<Opened | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   // The button that opened the delete dialog, for a cancellation.

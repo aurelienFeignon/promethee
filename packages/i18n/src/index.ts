@@ -21,6 +21,8 @@ import frLibrary from './messages/fr/library.json'
 import enLibrary from './messages/en/library.json'
 import frInventory from './messages/fr/inventory.json'
 import enInventory from './messages/en/inventory.json'
+import frMaterials from './messages/fr/materials.json'
+import enMaterials from './messages/en/materials.json'
 import frAuth from './messages/fr/auth.json'
 import enAuth from './messages/en/auth.json'
 
@@ -37,6 +39,7 @@ export const resources = {
     skills: frSkills,
     projects: frProjects,
     inventory: frInventory,
+    materials: frMaterials,
     curriculum: frCurriculum,
   },
   en: {
@@ -49,6 +52,7 @@ export const resources = {
     skills: enSkills,
     projects: enProjects,
     inventory: enInventory,
+    materials: enMaterials,
     curriculum: enCurriculum,
   },
 }

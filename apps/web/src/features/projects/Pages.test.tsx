@@ -22,6 +22,8 @@ const emptyDetailRoutes = (id: string) => ({
   [`GET /projects/${id}/tasks`]: { body: { tasks: [], assignees: [] } },
   [`GET /projects/${id}/artifacts`]: { body: { entries: [] } },
   'GET /artifacts': { body: { entries: [], hasMore: false } },
+  [`GET /projects/${id}/materials`]: { body: { entries: [], shortLines: 0 } },
+  'GET /inventory': { body: { entries: [], hasMore: false } },
 })
 
 function ProjectRoutes() {
@@ -202,7 +204,7 @@ it('reports a creation error and submits again on retry', async () => {
   expect(api.calls.filter(({ method }) => method === 'POST')).toHaveLength(2)
 })
 
-it('shows a project with its board and files', async () => {
+it('shows a project with its board, materials and files', async () => {
   const shown = project(3, { title: 'Lampe', description: 'Ligne 1\nLigne 2' })
   const api = mockApi({
     [`GET /projects/${shown.id}`]: { body: shown },
@@ -225,6 +227,16 @@ it('shows a project with its board and files', async () => {
   expect(
     await screen.findByText('Aucun fichier rattaché à ce projet.'),
   ).toBeTruthy()
+  // The materials follow the board, before the files.
+  const sections = screen
+    .getAllByRole('region')
+    .map((region) => region.getAttribute('aria-labelledby'))
+    .map((id) => document.getElementById(id!)?.textContent)
+  expect(
+    sections.filter((name) =>
+      ['Tâches', 'Matériel', 'Fichiers du projet'].includes(name!),
+    ),
+  ).toEqual(['Tâches', 'Matériel', 'Fichiers du projet'])
   expect(api.calls.map(({ path }) => path)).toContain(
     `/projects/${shown.id}/tasks`,
   )

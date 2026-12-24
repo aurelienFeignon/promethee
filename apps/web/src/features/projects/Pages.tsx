@@ -8,6 +8,7 @@ import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { ProjectArtifacts } from './ProjectArtifacts'
 import { ProjectBoard } from './ProjectBoard'
+import { ProjectMaterials } from '../materials/ProjectMaterials'
 import { PageControls } from '../../components/PageControls'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
@@ -232,6 +233,12 @@ export function ProjectPage({ userId }: { userId: string }) {
             key={`${userId}/${projectId}`}
             userId={userId}
             projectId={projectId}
+          />
+          <ProjectMaterials
+            key={`${userId}/${projectId}/materials`}
+            userId={userId}
+            projectId={projectId}
+            projectTitle={query.data.title}
           />
           <ProjectArtifacts
             key={`${userId}/${projectId}/files`}

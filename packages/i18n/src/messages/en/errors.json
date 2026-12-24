@@ -14,5 +14,7 @@
   "INVALID_ARTIFACT": "Choose a valid binary STL file.",
   "ARTIFACT_TOO_LARGE": "The file is larger than 5 MiB.",
   "ATTACHMENT_LIMIT": "This project has reached the limit of {limit, number} files. Remove a file before attaching another one.",
-  "INSUFFICIENT_STOCK": "Stock cannot go below zero: {quantity, number} left."
+  "INSUFFICIENT_STOCK": "Stock cannot go below zero: {quantity, number} left.",
+  "ITEM_IN_USE": "This item is in the materials of {count, plural, one {# project} other {# projects}}. Remove it from those materials before deleting it.",
+  "MATERIAL_LIMIT": "This project already plans {limit, number} items. Remove a line before adding another one."
 }

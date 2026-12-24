@@ -24,6 +24,9 @@ export function useInventory() {
   }
 }
 
+/** Delay before a search typed in a field reaches the API. */
+export const searchDelayMs = 300
+
 /** Every query of the inventory starts with this key. */
 export const inventoryKey = (userId: string) => ['inventory', userId] as const
 

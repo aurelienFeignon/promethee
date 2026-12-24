@@ -79,12 +79,10 @@ const missed = (
   result: { reason: 'CONFLICT'; current: LineRecord } | { reason: 'NOT_FOUND' },
 ) =>
   result.reason === 'CONFLICT'
-    ? reply
-        .status(409)
-        .send({
-          error: { code: 'CONFLICT' },
-          current: serializeLine(result.current),
-        })
+    ? reply.status(409).send({
+        error: { code: 'CONFLICT' },
+        current: serializeLine(result.current),
+      })
     : notFound(reply)
 
 /**
