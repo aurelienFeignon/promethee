@@ -102,7 +102,7 @@ const statuses = () =>
 
 it('announces loading, then the empty bill and an empty inventory', async () => {
   const reply = deferred<{ body: unknown }>()
-  mockApi({
+  const api = mockApi({
     [`GET ${billPath}`]: () => reply.promise,
     'GET /inventory': inventory(),
   })
@@ -116,6 +116,11 @@ it('announces loading, then the empty bill and an empty inventory', async () => 
   expect(
     await screen.findByText('Aucun matériel prévu pour ce projet.'),
   ).toBeTruthy()
+  // The inventory is read once the selector is used.
+  expect(api.calls.map(({ path }) => path)).toEqual([billPath])
+  await userEvent.click(
+    screen.getByRole('combobox', { name: /Article de l’inventaire/ }),
+  )
   expect(
     (
       await screen.findByRole('link', {
@@ -123,7 +128,6 @@ it('announces loading, then the empty bill and an empty inventory', async () => 
       })
     ).getAttribute('href'),
   ).toBe('/workshop/inventory')
-  expect(screen.queryByRole('combobox')).toBeNull()
 })
 
 it('reports a loading error and retries', async () => {
@@ -256,6 +260,12 @@ it('searches the inventory and adds the chosen item', async () => {
     note: 'Bras',
   })
   expect(await lineOf('Servo SG90')).toBeTruthy()
+  // The line comes from the response: the bill is not read again.
+  expect(
+    api.calls.filter(
+      ({ method, path }) => method === 'GET' && path === billPath,
+    ),
+  ).toHaveLength(1)
   expect(picker).toHaveProperty('value', '')
   expect(
     screen.getByRole('textbox', { name: /Quantité prévue/ }),
@@ -310,6 +320,10 @@ it('reports an inventory search error and retries it', async () => {
       ++attempt === 1 ? apiError('NETWORK_ERROR', 503) : inventory(servos.item),
   })
   await renderSection()
+  const picker = await screen.findByRole('combobox', {
+    name: /Article de l’inventaire/,
+  })
+  await userEvent.click(picker)
 
   expect(await screen.findByText('Impossible de joindre l’API.')).toBeTruthy()
   await userEvent.click(screen.getByRole('button', { name: 'Réessayer' }))
@@ -517,6 +531,12 @@ it('consumes the chosen lines after confirmation and focuses the title', async (
   expect(api.calls.find(({ method }) => method === 'POST')?.body).toEqual({
     materials: [{ id: pla.id, version: 1, itemVersion: 1 }],
   })
+  // The bill comes from the response; only the inventory is stale.
+  expect(
+    api.calls.filter(
+      ({ method, path }) => method === 'GET' && path === billPath,
+    ),
+  ).toHaveLength(1)
   // The notice stays until it is dismissed.
   await userEvent.click(screen.getByRole('button', { name: 'Close' }))
   expect(screen.queryByText(/Stock de 1 article mis à jour/)).toBeNull()

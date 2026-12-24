@@ -21,6 +21,7 @@ import type {
 } from '@promethee/api-client'
 import { NativeSelectField } from '../../components/NativeSelectField'
 import { QueryState } from '../../components/QueryState'
+import { parseWholeNumber } from '../../components/wholeNumber'
 import { useFullScreenDialog } from '../../components/useFullScreenDialog'
 import { useInventory, useInventoryWrite } from './useInventory'
 
@@ -46,8 +47,6 @@ function valuesOf(item?: InventoryItem): Values {
   }
 }
 
-const wholeNumber = /^\d+$/
-
 /**
  * Creation (with the initial quantity) or edition of the metadata. An edit
  * sends the version it started from; when another profile saved first, the
@@ -72,7 +71,7 @@ export function ItemFormDialog({
   const number = (required: boolean) => ({
     validate: (value: string) =>
       (!required && value === '') ||
-      (wholeNumber.test(value) && Number(value) <= maxInventoryQuantity) ||
+      parseWholeNumber(value, 0, maxInventoryQuantity) !== null ||
       t('invalidNumber', { max: maxInventoryQuantity }),
   })
   const field = (
@@ -112,7 +111,7 @@ export function ItemFormDialog({
   const version: number = write.current?.version ?? item?.version ?? 0
   const submit = form.handleSubmit((values) => save.mutate(values))
   const labels = item
-    ? { idle: 'save', busy: 'saving' }
+    ? { idle: 'common:save', busy: 'common:saving' }
     : { idle: 'create', busy: 'creating' }
   return (
     <Dialog
@@ -192,7 +191,7 @@ export function ItemFormDialog({
             />
             <TextField
               {...field('note')}
-              label={t('note')}
+              label={t('common:note')}
               multiline
               minRows={2}
               slotProps={{ htmlInput: { maxLength: 1000 } }}
@@ -205,7 +204,7 @@ export function ItemFormDialog({
           </Stack>
         </DialogContent>
         <DialogActions>
-          <Button onClick={onClose}>{t('cancel')}</Button>
+          <Button onClick={onClose}>{t('common:cancel')}</Button>
           <Button type="submit" variant="contained" disabled={save.isPending}>
             {t(save.isPending ? labels.busy : labels.idle)}
           </Button>

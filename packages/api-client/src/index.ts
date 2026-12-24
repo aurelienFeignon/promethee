@@ -92,6 +92,7 @@ export {
   inventoryCategories,
   inventoryUnits,
   maxInventoryQuantity,
+  maxInventorySearch,
   maxProjectMaterials,
   audienceIncludes,
   maxArtifactPageSize,

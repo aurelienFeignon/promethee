@@ -1,18 +1,19 @@
 import { useId, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Alert, Box, Button, Chip, Stack, Typography } from '@mui/material'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
-import { ConflictError } from '@promethee/api-client'
 import type { MaterialStatus, ProjectMaterial } from '@promethee/api-client'
 import { QueryState } from '../../components/QueryState'
+import { SectionTitle } from '../../components/SectionTitle'
+import { useVersionedWrite } from '../../components/useVersionedWrite'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { WorkshopIcon } from '../../components/WorkshopIcon'
 import { monoMetaSx, raisedSx } from '../../theme'
 import { AddMaterialForm } from './AddMaterialForm'
 import { ConsumeDialog } from './ConsumeDialog'
 import { EditMaterialDialog } from './EditMaterialDialog'
-import { materialsKey, useMaterials, useRefreshMaterials } from './useMaterials'
+import { materialsKey, useBillCache, useMaterials } from './useMaterials'
 
 /** The status is always written; colour and pictogram only reinforce it. */
 const statusChip = {
@@ -40,7 +41,7 @@ export function ProjectMaterials({
   projectTitle: string
 }) {
   const { t, client, quantity, language } = useMaterials()
-  const refresh = useRefreshMaterials(userId, projectId)
+  const cache = useBillCache(userId, projectId)
   const titleId = useId()
   const heading = useRef<HTMLHeadingElement>(null)
   const [notice, setNotice] = useState<Notice | null>(null)
@@ -52,25 +53,25 @@ export function ProjectMaterials({
     queryFn: ({ signal }) => client.listProjectMaterials(projectId, signal),
     retry: false,
   })
-  const removal = useMutation({
-    mutationFn: (line: ProjectMaterial) =>
+  const remove = useVersionedWrite<void, ProjectMaterial>({
+    write: (line) =>
       client.removeProjectMaterial(projectId, line.id, line.version),
     onSuccess(_result, line) {
+      cache.update((lines) => lines.filter(({ id }) => id !== line.id))
       setNotice({
         severity: 'success',
         text: t('removed', { name: line.item.name }),
       })
       heading.current?.focus()
     },
-    onError(error, line) {
-      if (error instanceof ConflictError)
-        setNotice({
-          severity: 'warning',
-          text: t('removeConflict', { name: line.item.name }),
-        })
-    },
-    onSettled: refresh,
+    onConflict: (_current, line) =>
+      setNotice({
+        severity: 'warning',
+        text: t('removeConflict', { name: line.item.name }),
+      }),
+    onSettled: cache.settle,
   })
+  const removal = remove.mutation
   const names = useMemo(
     () => new Intl.ListFormat(language, { type: 'conjunction' }),
     [language],
@@ -82,36 +83,28 @@ export function ProjectMaterials({
   return (
     <SurfacePanel labelId={titleId}>
       <Stack spacing={3} sx={{ overflowWrap: 'anywhere' }}>
-        <Stack
-          direction="row"
-          spacing={2}
-          useFlexGap
-          sx={{ flexWrap: 'wrap', alignItems: 'center' }}
-        >
-          <Stack spacing={1} sx={{ flexGrow: 1, minWidth: '14rem' }}>
-            <Typography
-              id={titleId}
-              ref={heading}
-              tabIndex={-1}
-              component="h2"
-              variant="h5"
+        <SectionTitle
+          id={titleId}
+          ref={heading}
+          icon="inventory"
+          tone="primary"
+          aside={
+            <Button
+              ref={consumeButton}
+              variant="contained"
+              disabled={!entries?.length}
+              onClick={() => {
+                setNotice(null)
+                setConsuming(true)
+              }}
             >
-              {t('title')}
-            </Typography>
-            <Typography color="text.secondary">{t('summary')}</Typography>
-          </Stack>
-          <Button
-            ref={consumeButton}
-            variant="contained"
-            disabled={!entries?.length}
-            onClick={() => {
-              setNotice(null)
-              setConsuming(true)
-            }}
-          >
-            {t('consume')}
-          </Button>
-        </Stack>
+              {t('consume')}
+            </Button>
+          }
+        >
+          {t('title')}
+        </SectionTitle>
+        <Typography color="text.secondary">{t('summary')}</Typography>
         <QueryState
           loading={bill.isPending}
           loadingText={t('loading')}
@@ -177,7 +170,7 @@ export function ProjectMaterials({
           </>
         )}
         <QueryState
-          error={removal.error instanceof ConflictError ? null : removal.error}
+          error={remove.error}
           fetching={removal.isPending}
           retry={() => {
             if (removal.variables) removal.mutate(removal.variables)
@@ -301,7 +294,7 @@ function MaterialLine({
           aria-label={t('editLine', name)}
           onClick={onEdit}
         >
-          {t('edit')}
+          {t('common:edit')}
         </Button>
         <Button
           component={Link}

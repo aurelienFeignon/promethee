@@ -6,5 +6,10 @@
   "nextPage": "Page suivante",
   "currentPage": "Page {page, number}",
   "workshop": "Atelier Prométhée",
-  "close": "Fermer"
+  "close": "Fermer",
+  "cancel": "Annuler",
+  "save": "Enregistrer",
+  "saving": "Enregistrement…",
+  "edit": "Modifier",
+  "note": "Note"
 }

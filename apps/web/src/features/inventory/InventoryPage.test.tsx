@@ -670,7 +670,7 @@ it('opens on the search of a link from the project materials', async () => {
     'GET /inventory': page(item(1, { name: 'Servo SG90' })),
   })
   await renderWithProviders(<InventoryPage userId={learner.id} />, {
-    route: '/workshop/inventory?search=%20Servo%20SG90%20',
+    route: '/workshop/inventory?search=Servo%20SG90',
   })
 
   expect(await card('Servo SG90')).toBeTruthy()

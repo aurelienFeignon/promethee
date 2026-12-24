@@ -16,6 +16,7 @@ import { adjustmentReasons, maxInventoryQuantity } from '@promethee/api-client'
 import type { AdjustmentReason, InventoryItem } from '@promethee/api-client'
 import { NativeSelectField } from '../../components/NativeSelectField'
 import { QueryState } from '../../components/QueryState'
+import { parseWholeNumber } from '../../components/wholeNumber'
 import { useFullScreenDialog } from '../../components/useFullScreenDialog'
 import { useInventory, useInventoryWrite } from './useInventory'
 
@@ -44,9 +45,9 @@ export function AdjustDialog({
   const [reason, setReason] = useState<AdjustmentReason>(defaultReason.add)
   const [amount, setAmount] = useState('1')
   const [note, setNote] = useState('')
-  const value = /^\d+$/.test(amount) ? Number(amount) : 0
-  const delta = direction === 'add' ? value : -value
-  const invalidAmount = value < 1 || value > maxInventoryQuantity
+  const value = parseWholeNumber(amount, 1, maxInventoryQuantity)
+  const invalidAmount = value === null
+  const delta = (direction === 'add' ? 1 : -1) * (value ?? 0)
   const write = useInventoryWrite<{ item: InventoryItem }>({
     userId,
     write: () =>
@@ -154,7 +155,7 @@ export function AdjustDialog({
               ))}
             </NativeSelectField>
             <TextField
-              label={t('note')}
+              label={t('common:note')}
               value={note}
               onChange={(event) => setNote(event.target.value)}
               slotProps={{ htmlInput: { maxLength: 500 } }}
@@ -167,7 +168,7 @@ export function AdjustDialog({
           </Stack>
         </DialogContent>
         <DialogActions>
-          <Button onClick={onClose}>{t('cancel')}</Button>
+          <Button onClick={onClose}>{t('common:cancel')}</Button>
           <Button
             type="submit"
             variant="contained"

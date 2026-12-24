@@ -18,7 +18,7 @@ import {
 } from '@mui/material'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { Link, useSearchParams } from 'react-router-dom'
-import { inventoryCategories } from '@promethee/api-client'
+import { inventoryCategories, maxInventorySearch } from '@promethee/api-client'
 import type { InventoryCategory, InventoryItem } from '@promethee/api-client'
 import { EmptyState } from '../../components/EmptyState'
 import { NativeSelectField } from '../../components/NativeSelectField'
@@ -31,12 +31,8 @@ import { monoMetaSx } from '../../theme'
 import { AdjustDialog } from './AdjustDialog'
 import { HistoryDialog } from './HistoryDialog'
 import { ItemFormDialog } from './ItemFormDialog'
-import {
-  inventoryKey,
-  searchDelayMs,
-  useInventory,
-  useInventoryWrite,
-} from './useInventory'
+import { inventoryKey, useInventory, useInventoryWrite } from './useInventory'
+import { useDebouncedSearch } from '../../components/useDebouncedSearch'
 
 type Opened =
   | { kind: 'create' }
@@ -118,7 +114,7 @@ function ItemCard({
             aria-label={t('editItem', name)}
             onClick={(event) => open('edit', event.currentTarget)}
           >
-            {t('edit')}
+            {t('common:edit')}
           </Button>
           <Button
             aria-label={t('historyItem', name)}
@@ -183,7 +179,7 @@ function DeleteDialog({
         </Stack>
       </DialogContent>
       <DialogActions>
-        <Button onClick={onClose}>{t('cancel')}</Button>
+        <Button onClick={onClose}>{t('common:cancel')}</Button>
         <Button
           color="error"
           variant="contained"
@@ -210,24 +206,14 @@ export function InventoryPage({ userId }: { userId: string }) {
   // A link may open the page on a search (`?search=`), as the project
   // materials do for one item.
   const [params] = useSearchParams()
-  const linked = params.get('search')?.trim().slice(0, 100) ?? ''
-  const [searchText, setSearchText] = useState(linked)
-  const [search, setSearch] = useState(linked)
+  const [searchText, setSearchText] = useState(() => params.get('search') ?? '')
+  // A new search starts again from the first page; an unchanged one (the
+  // first render, spaces added) leaves the page alone.
+  const [search, setSearch] = useDebouncedSearch(searchText, () => setPage(1))
   const [opened, setOpened] = useState<Opened | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   // The button that opened the delete dialog, for a cancellation.
   const opener = useRef<HTMLElement | null>(null)
-  // A new search starts again from the first page; an unchanged one (the
-  // first render, spaces added) leaves the page alone.
-  useEffect(() => {
-    const next = searchText.trim()
-    if (next === search) return
-    const timer = setTimeout(() => {
-      setSearch(next)
-      setPage(1)
-    }, searchDelayMs)
-    return () => clearTimeout(timer)
-  }, [searchText, search])
   useEffect(() => {
     document.title = `${t('title')} · ${t('common:brand')}`
   }, [t])
@@ -305,7 +291,7 @@ export function InventoryPage({ userId }: { userId: string }) {
             label={t('search')}
             value={searchText}
             onChange={(event) => setSearchText(event.target.value)}
-            slotProps={{ htmlInput: { maxLength: 100 } }}
+            slotProps={{ htmlInput: { maxLength: maxInventorySearch } }}
           />
           <NativeSelectField
             label={t('category')}

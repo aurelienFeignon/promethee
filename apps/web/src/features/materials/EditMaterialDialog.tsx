@@ -9,16 +9,13 @@ import {
   Stack,
   TextField,
 } from '@mui/material'
-import { useMutation } from '@tanstack/react-query'
-import { ConflictError, maxInventoryQuantity } from '@promethee/api-client'
+import { maxInventoryQuantity } from '@promethee/api-client'
 import type { ProjectMaterial } from '@promethee/api-client'
 import { QueryState } from '../../components/QueryState'
 import { useFullScreenDialog } from '../../components/useFullScreenDialog'
-import {
-  plannedQuantity,
-  useMaterials,
-  useRefreshMaterials,
-} from './useMaterials'
+import { useVersionedWrite } from '../../components/useVersionedWrite'
+import { parseWholeNumber } from '../../components/wholeNumber'
+import { useBillCache, useMaterials } from './useMaterials'
 
 /**
  * Changes the planned quantity and the note of a line. The write carries
@@ -40,30 +37,31 @@ export function EditMaterialDialog({
 }) {
   const { t, client, quantity } = useMaterials()
   const fullScreen = useFullScreenDialog()
-  const refresh = useRefreshMaterials(userId, projectId)
-  const [line, setLine] = useState(initial)
+  const cache = useBillCache(userId, projectId)
   const [amount, setAmount] = useState(String(initial.quantity))
   const [note, setNote] = useState(initial.note ?? '')
-  const value = plannedQuantity(amount, maxInventoryQuantity)
-  const save = useMutation({
-    mutationFn: () =>
+  const value = parseWholeNumber(amount, 1, maxInventoryQuantity)
+  const write = useVersionedWrite<ProjectMaterial, void, ProjectMaterial>({
+    write: () =>
       client.updateProjectMaterial(projectId, line.id, {
         version: line.version,
         quantity: value!,
         note,
       }),
-    onSuccess: onSaved,
-    onError(error) {
-      if (!(error instanceof ConflictError)) return
-      // The client checked it against the conflict schema of the route.
-      const current = error.current as ProjectMaterial
-      setLine(current)
+    onSuccess(saved) {
+      cache.put(saved)
+      onSaved(saved)
+    },
+    // The form shows the newer values: the person makes the change again.
+    onConflict(current) {
       setAmount(String(current.quantity))
       setNote(current.note ?? '')
     },
-    onSettled: refresh,
+    onSettled: cache.settle,
   })
-  const conflict = save.error instanceof ConflictError
+  // The line edited, or its newer state after a conflict.
+  const line: ProjectMaterial = write.current ?? initial
+  const save = write.mutation
 
   return (
     <Dialog
@@ -85,7 +83,7 @@ export function EditMaterialDialog({
         </DialogTitle>
         <DialogContent dividers>
           <Stack spacing={4}>
-            {conflict && (
+            {write.conflict && (
               <Alert severity="warning" role="alert">
                 {t('editConflict')}
               </Alert>
@@ -107,26 +105,26 @@ export function EditMaterialDialog({
               slotProps={{ htmlInput: { inputMode: 'numeric' } }}
             />
             <TextField
-              label={t('note')}
+              label={t('common:note')}
               value={note}
               onChange={(event) => setNote(event.target.value)}
               slotProps={{ htmlInput: { maxLength: 500 } }}
             />
             <QueryState
-              error={conflict ? null : save.error}
+              error={write.error}
               fetching={save.isPending}
               retry={() => save.mutate()}
             />
           </Stack>
         </DialogContent>
         <DialogActions>
-          <Button onClick={onClose}>{t('cancel')}</Button>
+          <Button onClick={onClose}>{t('common:cancel')}</Button>
           <Button
             type="submit"
             variant="contained"
             disabled={!value || save.isPending}
           >
-            {t(save.isPending ? 'saving' : 'save')}
+            {t(save.isPending ? 'common:saving' : 'common:save')}
           </Button>
         </DialogActions>
       </form>

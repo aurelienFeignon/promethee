@@ -13,8 +13,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material'
-import { useMutation } from '@tanstack/react-query'
-import { ConflictError, InsufficientStockError } from '@promethee/api-client'
+import { InsufficientStockError } from '@promethee/api-client'
 import type {
   BillOfMaterials,
   MaterialShortage,
@@ -22,13 +21,14 @@ import type {
 } from '@promethee/api-client'
 import { QueryState } from '../../components/QueryState'
 import { useFullScreenDialog } from '../../components/useFullScreenDialog'
-import { useMaterials, useRefreshMaterials } from './useMaterials'
+import { useVersionedWrite } from '../../components/useVersionedWrite'
+import { useBillCache, useMaterials } from './useMaterials'
 
 /** Lines the stock covers: the only ones offered for use. */
 const coverable = (
   lines: ProjectMaterial[],
-  blocked: ReadonlyMap<string, number>,
-) => lines.filter(({ id, status }) => status !== 'short' && !blocked.has(id))
+  blocked?: ReadonlyMap<string, MaterialShortage>,
+) => lines.filter(({ id, status }) => status !== 'short' && !blocked?.has(id))
 
 /**
  * Uses the planned quantity of the ticked lines, all or nothing. The
@@ -54,18 +54,21 @@ export function ConsumeDialog({
 }) {
   const { t, client, quantity } = useMaterials()
   const fullScreen = useFullScreenDialog()
-  const refresh = useRefreshMaterials(userId, projectId)
+  const cache = useBillCache(userId, projectId)
   const [lines, setLines] = useState(initial)
-  // Lines refused for lack of stock, with what they lack, until the
+  // Lines refused for lack of stock, with the detail of the API, until the
   // current bill is read again.
-  const [blocked, setBlocked] = useState<ReadonlyMap<string, number>>(new Map())
-  const [selected, setSelected] = useState<ReadonlySet<string>>(
-    () => new Set(coverable(initial, blocked).map(({ id }) => id)),
+  const [blocked, setBlocked] = useState<ReadonlyMap<string, MaterialShortage>>(
+    new Map(),
   )
-  const [refused, setRefused] = useState<MaterialShortage[]>([])
+  const [selected, setSelected] = useState<ReadonlySet<string>>(
+    () => new Set(coverable(initial).map(({ id }) => id)),
+  )
   const chosen = coverable(lines, blocked).filter(({ id }) => selected.has(id))
-  const consumption = useMutation({
-    mutationFn: () =>
+  const keep = (still: (id: string) => boolean) =>
+    setSelected((previous) => new Set([...previous].filter(still)))
+  const write = useVersionedWrite<BillOfMaterials, void, BillOfMaterials>({
+    write: () =>
       client.consumeProjectMaterials(projectId, {
         materials: chosen.map(({ id, version, item }) => ({
           id,
@@ -73,37 +76,32 @@ export function ConsumeDialog({
           itemVersion: item.version,
         })),
       }),
-    onMutate: () => setRefused([]),
-    onSuccess: () => onConsumed(chosen.length),
-    onError(error) {
-      if (error instanceof ConflictError) {
-        // The client checked it against the conflict schema of the route.
-        const { entries } = error.current as BillOfMaterials
-        setLines(entries)
-        setBlocked(new Map())
-        const still = new Set(coverable(entries, new Map()).map(({ id }) => id))
-        setSelected(
-          (previous) => new Set([...previous].filter((id) => still.has(id))),
-        )
-      } else if (error instanceof InsufficientStockError) {
-        setRefused(error.shortages)
+    onSuccess(bill) {
+      cache.set(bill)
+      onConsumed(chosen.length)
+    },
+    onConflict(current) {
+      cache.set(current)
+      setLines(current.entries)
+      setBlocked(new Map())
+      const still = new Set(coverable(current.entries).map(({ id }) => id))
+      keep((id) => still.has(id))
+    },
+    onSettled(error) {
+      if (error instanceof InsufficientStockError) {
         const missing = new Map(
-          error.shortages.map(({ materialId, shortage }) => [
-            materialId,
-            shortage,
-          ]),
+          error.shortages.map((shortage) => [shortage.materialId, shortage]),
         )
         setBlocked((previous) => new Map([...previous, ...missing]))
-        setSelected(
-          (previous) => new Set([...previous].filter((id) => !missing.has(id))),
-        )
+        keep((id) => !missing.has(id))
+        void cache.invalidate()
       }
+      // A use changes the stocks; a refusal tells they changed.
+      void cache.invalidateInventory()
     },
-    onSettled: refresh,
   })
-  const conflict = consumption.error instanceof ConflictError
-  const handled =
-    conflict || consumption.error instanceof InsufficientStockError
+  const consumption = write.mutation
+  const refused = [...blocked.values()]
   const toggle = (id: string, checked: boolean) =>
     setSelected((previous) => {
       const next = new Set(previous)
@@ -128,7 +126,7 @@ export function ConsumeDialog({
       <DialogContent dividers>
         <Stack spacing={3}>
           <DialogContentText>{t('consumeIntro')}</DialogContentText>
-          {conflict && (
+          {write.conflict && (
             <Alert severity="warning" role="alert">
               {t('consumeConflict')}
             </Alert>
@@ -159,7 +157,9 @@ export function ConsumeDialog({
               {lines.map((line) => {
                 const { item } = line
                 const shortage =
-                  line.status === 'short' ? line.shortage : blocked.get(line.id)
+                  line.status === 'short'
+                    ? line.shortage
+                    : blocked.get(line.id)?.shortage
                 const available = shortage === undefined
                 return (
                   <FormControlLabel
@@ -206,14 +206,16 @@ export function ConsumeDialog({
             {t('consumeSummary', { count: chosen.length })}
           </Typography>
           <QueryState
-            error={handled ? null : consumption.error}
+            error={
+              write.error instanceof InsufficientStockError ? null : write.error
+            }
             fetching={consumption.isPending}
             retry={() => consumption.mutate()}
           />
         </Stack>
       </DialogContent>
       <DialogActions>
-        <Button onClick={onClose}>{t('cancel')}</Button>
+        <Button onClick={onClose}>{t('common:cancel')}</Button>
         <Button
           variant="contained"
           disabled={chosen.length === 0 || consumption.isPending}
