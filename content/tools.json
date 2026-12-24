@@ -1,0 +1,56 @@
+{
+  "tools": [
+    {
+      "id": "freecad",
+      "name": "FreeCAD",
+      "source": { "type": "github", "repository": "FreeCAD/FreeCAD" },
+      "validatedVersion": null,
+      "validatedOn": null,
+      "courses": [
+        "freecad",
+        "custom-object",
+        "3d-printing",
+        "3d-printer-start",
+        "my-first-print",
+        "microbit-night-light"
+      ],
+      "note": "À valider : aucune version de FreeCAD n’est relevée dans les parcours."
+    },
+    {
+      "id": "orcaslicer",
+      "name": "OrcaSlicer",
+      "source": { "type": "github", "repository": "OrcaSlicer/OrcaSlicer" },
+      "validatedVersion": null,
+      "validatedOn": null,
+      "courses": [
+        "3d-printing",
+        "3d-printer-start",
+        "my-first-print",
+        "custom-object",
+        "freecad"
+      ],
+      "note": "À valider : les parcours citent la v2.5.4, mais leurs vérifications à l’écran restent ouvertes (README de my-first-print et de 3d-printer-start)."
+    },
+    {
+      "id": "elegooslicer",
+      "name": "ElegooSlicer",
+      "source": {
+        "type": "github",
+        "repository": "elegooofficial/ElegooSlicer"
+      },
+      "validatedVersion": null,
+      "validatedOn": null,
+      "courses": ["3d-printer-start", "my-first-print", "custom-object"],
+      "note": "À valider : aucune version d’ElegooSlicer n’est relevée dans les parcours."
+    },
+    {
+      "id": "solidcraft",
+      "name": "SolidCraft",
+      "source": { "type": "github", "repository": "tangency-labs/solidcraft" },
+      "validatedVersion": null,
+      "validatedOn": null,
+      "courses": [],
+      "note": "À valider : étude du 23 décembre 2026 sur la v0.70.0, aucun parcours publié."
+    }
+  ]
+}

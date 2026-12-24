@@ -1,6 +1,6 @@
 import { readdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { courseSourceSchema } from '@promethee/contracts'
+import { courseSourceSchema, toolsManifestSchema } from '@promethee/contracts'
 import { describe, expect, it } from 'vitest'
 import { readRepoJson } from '../../scripts/cli.js'
 
@@ -78,4 +78,20 @@ describe('adult-operated printer courses safety frame', () => {
       }
     },
   )
+})
+
+describe('taught tools manifest', () => {
+  it('lists only courses provided in content/', async () => {
+    const { tools } = await readRepoJson(
+      'content/tools.json',
+      toolsManifestSchema,
+    )
+    const unknown = tools.flatMap(({ id, courses }) =>
+      courses
+        .filter((slug) => !folders.includes(slug))
+        .map((slug) => `${id}: ${slug}`),
+    )
+
+    expect(unknown).toEqual([])
+  })
 })
