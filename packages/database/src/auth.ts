@@ -196,7 +196,15 @@ export function createAuthRepository(client: PrismaClient) {
           where: { id: found.id, pendingTokenHash: tokenHash, revokedAt: null },
           data: { tokenHash, pendingTokenHash: null, lastUsedAt: now },
         })
-        if (promoted.count !== 1) return null
+        // A concurrent request with the same key may have promoted it
+        // first: the key is then the device's, and still valid.
+        if (
+          promoted.count !== 1 &&
+          !(await client.deviceToken.count({
+            where: { id: found.id, tokenHash, revokedAt: null },
+          }))
+        )
+          return null
       } else if (now.getTime() - found.lastUsedAt.getTime() >= deviceTouchMs)
         await client.deviceToken.updateMany({
           where: { id: found.id, revokedAt: null },

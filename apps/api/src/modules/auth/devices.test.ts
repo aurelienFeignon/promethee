@@ -319,6 +319,23 @@ describe('device keys', () => {
     expect((await rotate(bearer(next.token))).statusCode).toBe(401)
   })
 
+  it('accepts concurrent first uses of the new key', async () => {
+    const { token } = await newDevice('louve@example.com')
+    const rotated = await harness.app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/devices/current/token',
+      headers: bearer(token),
+    })
+    const next = rotated.json<{ token: string }>().token
+    const replies = await Promise.all([
+      get('/me', bearer(next)),
+      get('/me/progress', bearer(next)),
+      get('/auth/devices', bearer(next)),
+    ])
+    expect(replies.map((reply) => reply.statusCode)).toEqual([200, 200, 200])
+    expect((await get('/me', bearer(token))).statusCode).toBe(401)
+  })
+
   it('refuses the rotation of a key replaced meanwhile', async () => {
     const { token, device } = await newDevice('louve@example.com')
     const { auth } = harness.database
