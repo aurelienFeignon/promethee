@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { QueryClient } from '@tanstack/react-query'
-import { ApiError } from '@promethee/api-client'
+import { errorCode } from '@promethee/api-client'
 import type { DeviceSignIn, Profile } from '@promethee/api-client'
 import { accessExpired, accessExpiry } from '../access'
 import { createMobileClient } from '../api'
@@ -15,15 +15,11 @@ import type { AccessPass, DeviceCredentials } from '../storage'
 export type Phase =
   | { name: 'loading' }
   | { name: 'access'; expired: boolean }
-  | { name: 'unreachable'; code: string }
+  | { name: 'unreachable'; error: unknown }
   | { name: 'signIn' }
   | { name: 'home' }
 
 export const profileKey = ['profile'] as const
-
-function codeOf(error: unknown) {
-  return error instanceof ApiError ? error.code : 'INTERNAL_ERROR'
-}
 
 /**
  * State of the connection to the workshop at `server`. The secrets live in
@@ -70,8 +66,8 @@ export function useSession(server: string, getLanguage: () => string) {
     try {
       await client.getInfo()
     } catch (error) {
-      if (codeOf(error) === 'ACCESS_REQUIRED') return reopenAccess()
-      return setPhase({ name: 'unreachable', code: codeOf(error) })
+      if (errorCode(error) === 'ACCESS_REQUIRED') return reopenAccess()
+      return setPhase({ name: 'unreachable', error })
     }
     const key = device.current
     if (key && Date.now() - key.issuedAt >= deviceKeyRotationMs) {
@@ -130,10 +126,8 @@ export function useSession(server: string, getLanguage: () => string) {
     },
     retry: () => setPhase({ name: 'loading' }),
     async signIn(payload: DeviceSignIn, queries: QueryClient) {
-      const result = await client.signInDevice(payload).catch(async (error) => {
-        if (codeOf(error) === 'ACCESS_REQUIRED') await reopenAccess()
-        throw error
-      })
+      // Its errors reach handleError through the mutation cache.
+      const result = await client.signInDevice(payload)
       device.current = {
         id: result.device.id,
         token: result.token,
@@ -151,7 +145,7 @@ export function useSession(server: string, getLanguage: () => string) {
           await client.revokeDevice(key.id)
         } catch (error) {
           // Already revoked: the key is useless, forget it anyway.
-          if (!['UNAUTHENTICATED', 'NOT_FOUND'].includes(codeOf(error)))
+          if (!['UNAUTHENTICATED', 'NOT_FOUND'].includes(errorCode(error)))
             throw error
         }
       }
@@ -159,7 +153,7 @@ export function useSession(server: string, getLanguage: () => string) {
     },
     /** Errors of the workshop requests that end the Access pass or the key. */
     async handleError(error: unknown, queries: QueryClient) {
-      const code = codeOf(error)
+      const code = errorCode(error)
       if (code === 'ACCESS_REQUIRED') await reopenAccess()
       else if (code === 'UNAUTHENTICATED' && device.current)
         await forgetDevice(queries)

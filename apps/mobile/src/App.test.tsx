@@ -276,6 +276,19 @@ it('waits for an unreachable server and forgets a key revoked elsewhere', async 
   await waitFor(() => expect(stored('device')).toBeUndefined())
 })
 
+it('keeps the parameters of the errors of the Access check and of the start', async () => {
+  const limit = apiError('MATERIAL_LIMIT', 409, { limit: 7 })
+  mockApi({ 'GET /info': limit })
+  const { unmount } = await render(<App server={server} retry={false} />)
+  await passAccess()
+  expect(await screen.findByRole('alert')).toHaveTextContent(/déjà 7 articles/)
+  await unmount()
+  signedIn()
+  mockApi({ 'GET /info': limit })
+  await render(<App server={server} retry={false} />)
+  expect(await screen.findByRole('alert')).toHaveTextContent(/déjà 7 articles/)
+})
+
 it('refuses to start without a configured server address', async () => {
   const calls = mockApi({})
   await render(<App server={null} retry={false} />)

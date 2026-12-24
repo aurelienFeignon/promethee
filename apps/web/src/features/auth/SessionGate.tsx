@@ -11,7 +11,7 @@ import {
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { ApiError, createApiClient } from '@promethee/api-client'
+import { createApiClient, errorCode } from '@promethee/api-client'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { LibraryPage } from '../library/LibraryPage'
 import { ProgressPage, progressPaths } from '../curriculum/ProgressPage'
@@ -41,10 +41,6 @@ const LessonPlayerPage = lazy(() =>
 
 const sessionKey = ['session'] as const
 
-function errorCode(error: unknown) {
-  return error instanceof ApiError ? error.code : 'INTERNAL_ERROR'
-}
-
 export function SessionGate() {
   const { t, i18n } = useTranslation(['auth', 'common', 'errors'])
   const queryClient = useQueryClient()
@@ -66,8 +62,7 @@ export function SessionGate() {
         if (!signal.aborted) setHadSession(true)
         return profile
       } catch (error) {
-        if (error instanceof ApiError && error.code === 'UNAUTHENTICATED')
-          return null
+        if (errorCode(error) === 'UNAUTHENTICATED') return null
         throw error
       }
     },

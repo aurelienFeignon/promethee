@@ -15,7 +15,6 @@ export function normalizeServerUrl(value: string | undefined): string | null {
  * app built without it shows an error instead of guessing a server.
  */
 export const configuredServer = {
-  raw: process.env.EXPO_PUBLIC_API_URL,
   url: normalizeServerUrl(process.env.EXPO_PUBLIC_API_URL),
 }
 

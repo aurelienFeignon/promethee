@@ -12,6 +12,7 @@ import type { TextInputProps } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { StatusBar } from 'expo-status-bar'
 import { useTranslation } from 'react-i18next'
+import { ApiError } from '@promethee/api-client'
 import { locales, resolveLocale } from '@promethee/i18n'
 import { radius, space, touchSize, usePalette } from '../theme'
 
@@ -231,6 +232,18 @@ export function Message({
         {children}
       </Text>
     </View>
+  )
+}
+
+/** Translated error of a request with its parameters, announced at once. */
+export function RequestError({ error }: { error: unknown }) {
+  const { t } = useTranslation('errors')
+  return (
+    <Message tone="error">
+      {error instanceof ApiError
+        ? t(error.code, { ...error.params })
+        : t('INTERNAL_ERROR')}
+    </Message>
   )
 }
 

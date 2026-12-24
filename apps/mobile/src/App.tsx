@@ -9,10 +9,17 @@ import {
   QueryClient,
   QueryClientProvider,
 } from '@tanstack/react-query'
-import { resolveLocale } from '@promethee/i18n'
-import { Body, Button, Message, Panel, Screen } from './components/ui'
+import { createI18n, resolveLocale } from '@promethee/i18n'
+import {
+  Body,
+  Button,
+  Message,
+  Panel,
+  RequestError,
+  Screen,
+} from './components/ui'
 import { configuredServer } from './config'
-import { createI18n, initialLocale } from './i18n'
+import { initialLocale } from './i18n'
 import { AccessScreen } from './screens/AccessScreen'
 import { HomeScreen } from './screens/HomeScreen'
 import { SignInScreen } from './screens/SignInScreen'
@@ -76,7 +83,7 @@ function Workshop({
       return (
         <Page title={t('common:workshop')}>
           <Panel>
-            <Message tone="error">{t(`errors:${phase.code}`)}</Message>
+            <RequestError error={phase.error} />
             <Body muted>{server}</Body>
             <Button label={t('common:retry')} onPress={session.retry} />
           </Panel>

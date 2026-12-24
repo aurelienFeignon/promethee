@@ -103,12 +103,21 @@ export {
   maxInventorySearch,
   maxProjectMaterials,
   audienceIncludes,
+  deviceTokenSchema,
   maxArtifactPageSize,
+  maxDeviceNameLength,
+  maxEmailLength,
+  maxPasswordLength,
   maxProfilePhotoBytes,
   maxProjectArtifacts,
   realtimeEventSchema,
   taskStatuses,
 } from '@promethee/contracts'
+
+/** Error code of a failed request, INTERNAL_ERROR when it is unexpected. */
+export function errorCode(error: unknown): ApiErrorCode {
+  return error instanceof ApiError ? error.code : 'INTERNAL_ERROR'
+}
 
 export class ApiError extends Error {
   readonly code: ApiErrorCode

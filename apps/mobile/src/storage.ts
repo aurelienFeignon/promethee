@@ -1,4 +1,5 @@
 import * as SecureStore from 'expo-secure-store'
+import { deviceTokenSchema } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import type { Locale } from '@promethee/i18n'
 
@@ -60,7 +61,7 @@ export async function loadState(): Promise<StoredState> {
       device ?? null,
       (key) =>
         typeof key.id === 'string' &&
-        /^[a-f0-9]{64}$/.test(key.token) &&
+        deviceTokenSchema.safeParse(key.token).success &&
         typeof key.issuedAt === 'number',
     ),
     language: language ? resolveLocale(language) : null,

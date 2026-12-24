@@ -1,23 +1,10 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { ApiError } from '@promethee/api-client'
 import type { MobileClient } from '../api'
-import { Body, Button, Message, Panel } from '../components/ui'
+import { Body, Button, Message, Panel, RequestError } from '../components/ui'
 import { profileKey } from '../session/useSession'
 import { space, usePalette } from '../theme'
-
-/** Translated error of a request, announced at once. */
-function RequestError({ error }: { error: unknown }) {
-  const { t } = useTranslation('errors')
-  return (
-    <Message tone="error">
-      {error instanceof ApiError
-        ? t(error.code, { ...error.params })
-        : t('INTERNAL_ERROR')}
-    </Message>
-  )
-}
 
 /**
  * First home of the app: the profile and the « Reprendre » card prove the

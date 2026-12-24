@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { Alert, Box, Button, Chip, Stack, Typography } from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { ApiError, createApiClient } from '@promethee/api-client'
+import { createApiClient, errorCode } from '@promethee/api-client'
 import type { Device } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { QueryState } from '../../components/QueryState'
@@ -34,8 +34,7 @@ export function DevicesPanel({ userId }: { userId: string }) {
     // A device already revoked elsewhere is gone too: refresh either way.
     onSettled: () => queryClient.invalidateQueries({ queryKey }),
   })
-  const revokeError =
-    revoke.error instanceof ApiError ? revoke.error.code : 'INTERNAL_ERROR'
+  const revokeError = errorCode(revoke.error)
 
   return (
     <Stack component="section" spacing={2} aria-labelledby={titleId}>

@@ -47,16 +47,20 @@ export const usernameSchema = z
   .trim()
   .toLowerCase()
   .regex(/^[a-z0-9][a-z0-9_-]{2,31}$/)
+/** Longest email, password and device name accepted at sign-in. */
+export const maxEmailLength = 254
+export const maxPasswordLength = 256
+export const maxDeviceNameLength = 64
 export const accountEmailSchema = z
   .string()
   .trim()
   .toLowerCase()
-  .max(254)
+  .max(maxEmailLength)
   .pipe(z.email())
 export const loginSchema = z
   .object({
     email: accountEmailSchema,
-    password: z.string().min(1).max(256),
+    password: z.string().min(1).max(maxPasswordLength),
   })
   .strict()
 export const profileSchema = z.object({
@@ -88,7 +92,11 @@ export const maxDevicesPerAccount = 20
 /** Opaque device key: 32 random bytes in hexadecimal, shown only once. */
 export const deviceTokenSchema = z.string().regex(/^[a-f0-9]{64}$/)
 
-export const deviceNameSchema = z.string().trim().min(1).max(64)
+export const deviceNameSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(maxDeviceNameLength)
 
 /** Sign-in of a mobile device: the account password and a device name. */
 export const deviceSignInSchema = loginSchema

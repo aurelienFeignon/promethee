@@ -8,7 +8,7 @@ import {
   accessProbeUrl,
   readAccessMessage,
 } from '../access'
-import { Body, Button, Message, Panel } from '../components/ui'
+import { Body, Button, Message, Panel, RequestError } from '../components/ui'
 import { radius } from '../theme'
 
 /**
@@ -26,8 +26,11 @@ export function AccessScreen({
 }) {
   const { t } = useTranslation(['mobile', 'errors'])
   const [attempt, setAttempt] = useState(0)
-  const [state, setState] = useState<'login' | 'checking' | 'failed'>('login')
-  const [failure, setFailure] = useState<string | null>(null)
+  const [state, setState] = useState<
+    | { name: 'login' }
+    | { name: 'checking' }
+    | { name: 'failed'; error: ApiError | null }
+  >({ name: 'login' })
   return (
     <>
       <Panel>
@@ -36,7 +39,7 @@ export function AccessScreen({
         )}
         <Body muted>{t('accessHelp')}</Body>
       </Panel>
-      {state === 'login' && (
+      {state.name === 'login' && (
         <View
           style={{ height: 560, borderRadius: radius.card, overflow: 'hidden' }}
         >
@@ -55,32 +58,33 @@ export function AccessScreen({
                 server,
               )
               if (!message) return
-              setState('checking')
-              onPassed(message.token).catch((error: unknown) => {
-                setFailure(error instanceof ApiError ? error.code : null)
-                setState('failed')
-              })
+              setState({ name: 'checking' })
+              onPassed(message.token).catch((error: unknown) =>
+                setState({
+                  name: 'failed',
+                  error: error instanceof ApiError ? error : null,
+                }),
+              )
             }}
           />
         </View>
       )}
-      {state === 'checking' && <Message>{t('accessChecking')}</Message>}
-      {state === 'failed' && (
-        <Message tone="error">
-          {failure && failure !== 'ACCESS_REQUIRED'
-            ? t(`errors:${failure}`)
-            : t('accessFailed')}
-        </Message>
-      )}
-      {state === 'failed' && (
-        <Button
-          label={t('accessRetry')}
-          onPress={() => {
-            setAttempt((value) => value + 1)
-            setFailure(null)
-            setState('login')
-          }}
-        />
+      {state.name === 'checking' && <Message>{t('accessChecking')}</Message>}
+      {state.name === 'failed' && (
+        <>
+          {state.error && state.error.code !== 'ACCESS_REQUIRED' ? (
+            <RequestError error={state.error} />
+          ) : (
+            <Message tone="error">{t('accessFailed')}</Message>
+          )}
+          <Button
+            label={t('accessRetry')}
+            onPress={() => {
+              setAttempt((value) => value + 1)
+              setState({ name: 'login' })
+            }}
+          />
+        </>
       )}
     </>
   )

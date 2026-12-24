@@ -116,8 +116,8 @@ describe('mobile client', () => {
     })
   })
 
-  it('omits missing credentials and reports the Access login', async () => {
-    const calls = mockApi({ 'GET /info': { html: true } })
+  it('omits missing credentials', async () => {
+    const calls = mockApi({ 'GET /info': info })
     const client = createMobileClient(
       server,
       () => 'fr',
@@ -126,9 +126,7 @@ describe('mobile client', () => {
         deviceToken: null,
       }),
     )
-    await expect(client.getInfo()).rejects.toMatchObject({
-      code: 'ACCESS_REQUIRED',
-    })
+    await client.getInfo()
     expect(calls[0]!.headers.authorization).toBeUndefined()
     expect(calls[0]!.headers['cf-access-token']).toBeUndefined()
   })

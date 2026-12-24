@@ -1,8 +1,13 @@
 import { useState } from 'react'
+import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { ApiError } from '@promethee/api-client'
+import {
+  maxDeviceNameLength,
+  maxEmailLength,
+  maxPasswordLength,
+} from '@promethee/api-client'
 import type { DeviceSignIn } from '@promethee/api-client'
-import { Body, Button, Field, Message, Panel } from '../components/ui'
+import { Body, Button, Field, Panel, RequestError } from '../components/ui'
 
 /** Account sign-in that gives this device its own revocable key. */
 export function SignInScreen({
@@ -10,20 +15,18 @@ export function SignInScreen({
 }: {
   onSignIn: (payload: DeviceSignIn) => Promise<void>
 }) {
-  const { t } = useTranslation(['mobile', 'auth', 'errors'])
+  const { t } = useTranslation(['mobile', 'auth'])
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [deviceName, setDeviceName] = useState(() => t('defaultDeviceName'))
-  const [pending, setPending] = useState(false)
-  const [error, setError] = useState<ApiError | null>(null)
+  const signIn = useMutation({
+    mutationFn: onSignIn,
+    onError: () => setPassword(''),
+  })
   return (
     <Panel>
       <Body muted>{t('signInHelp')}</Body>
-      {error && (
-        <Message tone="error">
-          {t(`errors:${error.code}`, { ...error.params })}
-        </Message>
-      )}
+      {signIn.isError && <RequestError error={signIn.error} />}
       <Field
         label={t('auth:email')}
         value={email}
@@ -31,7 +34,7 @@ export function SignInScreen({
         autoCapitalize="none"
         autoComplete="email"
         keyboardType="email-address"
-        maxLength={254}
+        maxLength={maxEmailLength}
       />
       <Field
         label={t('auth:password')}
@@ -39,31 +42,18 @@ export function SignInScreen({
         onChangeText={setPassword}
         secureTextEntry
         autoComplete="current-password"
-        maxLength={256}
+        maxLength={maxPasswordLength}
       />
       <Field
         label={t('deviceName')}
         value={deviceName}
         onChangeText={setDeviceName}
-        maxLength={64}
+        maxLength={maxDeviceNameLength}
       />
       <Button
-        label={t(pending ? 'auth:signingIn' : 'auth:signIn')}
-        disabled={pending || !email || !password || !deviceName.trim()}
-        onPress={() => {
-          setPending(true)
-          setError(null)
-          onSignIn({ email, password, deviceName })
-            .catch((reason: unknown) => {
-              setPassword('')
-              setError(
-                reason instanceof ApiError
-                  ? reason
-                  : new ApiError('INTERNAL_ERROR'),
-              )
-            })
-            .finally(() => setPending(false))
-        }}
+        label={t(signIn.isPending ? 'auth:signingIn' : 'auth:signIn')}
+        disabled={signIn.isPending || !email || !password || !deviceName.trim()}
+        onPress={() => signIn.mutate({ email, password, deviceName })}
       />
     </Panel>
   )

@@ -4,6 +4,7 @@ import {
   ApiError,
   ConflictError,
   createApiClient,
+  errorCode,
   InsufficientStockError,
 } from './index'
 
@@ -1004,5 +1005,13 @@ describe('bill of materials errors', () => {
     const invalid = await consume().catch((reason: unknown) => reason)
     expect(invalid).not.toBeInstanceOf(InsufficientStockError)
     expect(invalid).toMatchObject({ code: 'INVALID_REQUEST', status: 400 })
+  })
+})
+
+describe('errorCode', () => {
+  it('reads the code of an API error, else INTERNAL_ERROR', () => {
+    expect(errorCode(new ApiError('DEVICE_LIMIT', 409))).toBe('DEVICE_LIMIT')
+    expect(errorCode(new TypeError('offline'))).toBe('INTERNAL_ERROR')
+    expect(errorCode(null)).toBe('INTERNAL_ERROR')
   })
 })

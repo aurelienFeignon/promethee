@@ -192,19 +192,17 @@ export function createAuthRepository(client: PrismaClient) {
       })
       if (!found) return null
       if (found.pendingTokenHash === tokenHash) {
+        // Idempotent: a concurrent request with the same key may have
+        // promoted it first, which leaves it the device's key.
         const promoted = await client.deviceToken.updateMany({
-          where: { id: found.id, pendingTokenHash: tokenHash, revokedAt: null },
+          where: {
+            id: found.id,
+            revokedAt: null,
+            OR: [{ pendingTokenHash: tokenHash }, { tokenHash }],
+          },
           data: { tokenHash, pendingTokenHash: null, lastUsedAt: now },
         })
-        // A concurrent request with the same key may have promoted it
-        // first: the key is then the device's, and still valid.
-        if (
-          promoted.count !== 1 &&
-          !(await client.deviceToken.count({
-            where: { id: found.id, tokenHash, revokedAt: null },
-          }))
-        )
-          return null
+        if (promoted.count !== 1) return null
       } else if (now.getTime() - found.lastUsedAt.getTime() >= deviceTouchMs)
         await client.deviceToken.updateMany({
           where: { id: found.id, revokedAt: null },
@@ -233,17 +231,21 @@ export function createAuthRepository(client: PrismaClient) {
      * the device's (revoked, or replaced by a concurrent rotation).
      */
     rotateDevice: (id: string, tokenHash: string, next: string, now: Date) =>
-      client.$transaction(async (transaction) => {
-        const result = await transaction.deviceToken.updateMany({
+      client.deviceToken
+        .update({
           where: { id, tokenHash, ...usableDevice(now) },
           data: { pendingTokenHash: next },
-        })
-        if (result.count !== 1) return null
-        return transaction.deviceToken.findUniqueOrThrow({
-          where: { id },
           select: device,
         })
-      }),
+        .catch((error: unknown) => {
+          if (
+            error instanceof Error &&
+            'code' in error &&
+            error.code === 'P2025'
+          )
+            return null
+          throw error
+        }),
   }
 }
 
