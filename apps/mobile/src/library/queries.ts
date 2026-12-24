@@ -1,12 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import type { Query } from '@tanstack/react-query'
 import * as DocumentPicker from 'expo-document-picker'
 import {
   ApiError,
   maxArtifactBytes,
   maxArtifactPageSize,
 } from '@promethee/api-client'
-import type { MobileClient } from '../api'
+import { deadline, uploadTimeoutMs } from '../api'
+import { paged } from '../cache'
 import { useExclusive } from '../exclusive'
 import { shared } from '../focus'
 import type { Learner } from '../learning/queries'
@@ -16,9 +16,6 @@ import type { Learner } from '../learning/queries'
  * (`apps/web/src/features/library`): the STL files of the whole workshop,
  * page by page, and the learner's own, offered as a lesson realization.
  */
-type Artifacts = Awaited<ReturnType<MobileClient['listArtifacts']>>
-type Artifact = Artifacts['entries'][number]
-
 export const artifactsKey = (userId: string) => ['artifacts', userId]
 
 /** Files of a library page, as the site's: the API's default size. */
@@ -58,42 +55,35 @@ async function readFile({ uri }: PickedFile) {
   }
 }
 
-/**
- * Puts a file just uploaded at the top of a cached list, newest first as
- * the API sorts, and keeps the page at its size.
- */
-export function prependArtifact(
-  list: Artifacts,
-  artifact: Artifact,
-  size: number,
-): Artifacts {
-  const entries = [
-    artifact,
-    ...list.entries.filter(({ id }) => id !== artifact.id),
-  ]
-  return {
-    entries: entries.slice(0, size),
-    hasMore: list.hasMore || entries.length > size,
-  }
-}
-
-const hasData = (query: Query) => query.state.data !== undefined
-
 /** Library files are shared by the workshop: read again when shown. */
 export function useArtifacts({ client, userId }: Learner, page: number) {
   return useQuery({
     queryKey: [...artifactsKey(userId), page],
     queryFn: ({ signal }) =>
       client.listArtifacts(page, signal, { size: libraryPageSize }),
+    ...paged,
     ...shared,
+  })
+}
+
+/** The learner's latest STL files, offered as a lesson realization. */
+export function useMyArtifacts({ client, userId }: Learner) {
+  return useQuery({
+    queryKey: [...artifactsKey(userId), 'mine'],
+    queryFn: ({ signal }) =>
+      client.listArtifacts(1, signal, {
+        size: maxArtifactPageSize,
+        mine: true,
+      }),
+    staleTime: 60_000,
   })
 }
 
 /**
  * Uploads a file chosen on the phone. A file over 5 Mio is refused before
- * it is read. The file sent back joins the first page of the library and
- * the learner's own files, so that a lesson may attach it at once; the
- * other pages are read again when shown.
+ * it is read. The upload waits up to `uploadTimeoutMs`, longer than a
+ * read. Then, as on the site, every list of files is read again: the
+ * one shown at once, the others when shown, the lesson's included.
  */
 export function useUploadArtifact({ client, userId }: Learner) {
   const queryClient = useQueryClient()
@@ -102,34 +92,20 @@ export function useUploadArtifact({ client, userId }: Learner) {
       mutationFn: async (file: PickedFile) => {
         if (file.size !== null && file.size > maxArtifactBytes)
           throw new ApiError('ARTIFACT_TOO_LARGE')
-        return client.uploadArtifact(file.name, await readFile(file))
+        const content = await readFile(file)
+        const signal = deadline(uploadTimeoutMs)
+        try {
+          return await client.uploadArtifact(file.name, content, signal)
+        } catch (error) {
+          // Past its deadline, the upload failed as a lost network.
+          if (signal.aborted) throw new ApiError('NETWORK_ERROR')
+          throw error
+        }
       },
-      async onSuccess(artifact) {
-        const prefix = artifactsKey(userId)
-        // A list still on its first read is not cancelled: it would stay
-        // without data. Only the lists already shown take the file.
-        const shown = { queryKey: prefix, predicate: hasData }
-        await queryClient.cancelQueries(shown)
-        const lists = [
-          [1, libraryPageSize],
-          ['mine', maxArtifactPageSize],
-        ] as const
-        for (const [page, size] of lists)
-          queryClient.setQueryData<Artifacts>([...prefix, page], (list) =>
-            list ? prependArtifact(list, artifact, size) : list,
-          )
-        void queryClient.invalidateQueries({
-          queryKey: prefix,
-          refetchType: 'none',
-        })
-        // A first read sent before the upload may miss the file: it starts
-        // again.
-        void queryClient.refetchQueries({
-          queryKey: prefix,
-          type: 'active',
-          predicate: (query) => !hasData(query),
-        })
-      },
+      // Not awaited: a list on its first read keeps that read, which the
+      // upload would otherwise wait for.
+      onSuccess: () =>
+        void queryClient.invalidateQueries({ queryKey: artifactsKey(userId) }),
     }),
   )
 }

@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { PracticalStage } from '@promethee/api-client'
 import type { MobileClient } from '../api'
+import { editCache, paged } from '../cache'
 import { useExclusive } from '../exclusive'
 import { useLanguage } from '../learning/queries'
 import type { Learner } from '../learning/queries'
@@ -27,6 +28,7 @@ export function useLearningHistory({ client, userId }: Learner, page: number) {
   return useQuery({
     queryKey: ['learning-history', userId, page, language],
     queryFn: ({ signal }) => client.getLearningHistory(page, signal),
+    ...paged,
   })
 }
 
@@ -50,15 +52,12 @@ export function useConfirmReview({ client, userId }: Learner) {
     useMutation({
       mutationFn: ({ id, stage }: { id: string; stage: PracticalStage }) =>
         client.confirmPracticalReview(id, true, stage),
-      async onSuccess(review, { id }) {
-        const queryKey = candidatesKey(userId)
-        await queryClient.cancelQueries({ queryKey })
-        queryClient.setQueryData<Candidates>(queryKey, (current) =>
+      onSuccess: (review, { id }) =>
+        editCache<Candidates>(queryClient, candidatesKey(userId), (current) =>
           current?.map((candidate) =>
             candidate.id === id ? { ...candidate, ...review } : candidate,
           ),
-        )
-      },
+        ),
     }),
   )
 }

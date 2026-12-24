@@ -35,25 +35,28 @@ function reply({ status = 200, body, html = false }: Reply) {
   }
 }
 
-/**
- * Reads that most tests leave aside, empty unless a test gives its own:
- * the published courses and the last lesson completed of the home, the
- * photo and the devices of the account.
- */
-const defaultReads: Record<string, Route> = {
+/** Reads of the home beyond the resume card, empty: tests spread them. */
+export const homeReads = {
   'GET /paths': { body: [] },
   'GET /me/learning-history': { body: { entries: [], hasMore: false } },
+  'GET /me/rewards': { body: { lessons: 0, points: 0, badges: [] } },
+} satisfies Record<string, Route>
+
+/** Reads of « Mon compte », without photo nor other device. */
+export const accountReads = {
   'GET /me/photo': { body: { image: null } },
   'GET /auth/devices': { body: [] },
-}
+} satisfies Record<string, Route>
+
+/** Requests no route answered, failed by `jest.setup.ts` after each test. */
+export const unexpectedRequests: string[] = []
 
 /**
  * Replaces fetch with a router keyed by "METHOD /path" below /api/v1; a
  * route ending in `/:id` answers any identifier the exact routes leave.
- * Unknown requests fail the test with a clear message.
+ * Unknown requests fail the test with a clear message once it ends.
  */
-export function mockApi(given: Record<string, Route>) {
-  const routes = { ...defaultReads, ...given }
+export function mockApi(routes: Record<string, Route>) {
   const calls: Sent[] = []
   globalThis.fetch = jest.fn(async (input: unknown, init?: RequestInit) => {
     const url = String(input)
@@ -74,7 +77,12 @@ export function mockApi(given: Record<string, Route>) {
     const route =
       routes[`${method} ${path}`] ??
       routes[`${method} ${path.replace(/\/[0-9a-f-]{36}$/, '/:id')}`]
-    if (!route) throw new Error(`Unexpected request: ${method} ${path}`)
+    if (!route) {
+      // The client turns a failed fetch into an error the screen shows:
+      // the test fails after it ends.
+      unexpectedRequests.push(`${method} ${path}`)
+      throw new Error(`Unexpected request: ${method} ${path}`)
+    }
     return reply(typeof route === 'function' ? await route(sent) : route)
   }) as unknown as typeof fetch
   return calls

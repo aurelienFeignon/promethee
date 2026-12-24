@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { errorCode, taskStatuses } from '@promethee/api-client'
 import type { ProjectTask } from '@promethee/api-client'
@@ -14,6 +14,7 @@ import {
   QueryState,
   RequestError,
   SectionTitle,
+  Title,
 } from '../components/ui'
 import { radius, space, usePalette } from '../theme'
 import type { ProjectBoardState, TaskChange } from './queries'
@@ -106,12 +107,7 @@ function TaskCard({
         backgroundColor: palette.raised,
       }}
     >
-      <Text
-        accessibilityRole="header"
-        style={{ color: palette.text, fontSize: 18, fontWeight: '700' }}
-      >
-        {task.title}
-      </Text>
+      <Title size="small">{task.title}</Title>
       <Body muted>
         {t('assignee')} · {assignee?.displayName ?? t('unassigned')}
       </Body>

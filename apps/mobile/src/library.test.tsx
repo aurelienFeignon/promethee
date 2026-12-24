@@ -2,7 +2,6 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native'
 import * as DocumentPicker from 'expo-document-picker'
 import { maxArtifactBytes } from '@promethee/api-client'
 import { App } from './App'
-import { prependArtifact } from './library/queries'
 import {
   apiError,
   info,
@@ -14,6 +13,7 @@ import {
   sentTo,
   server,
   storeSession,
+  homeReads,
 } from './test/api'
 import type { Sent } from './test/api'
 import { appState } from './test/screen'
@@ -54,6 +54,7 @@ function libraryServer(
   const calls = mockApi({
     'GET /info': info,
     'GET /me': { body: profile },
+    ...homeReads,
     'GET /me/resume': resume,
     'GET /artifacts': ({ url }: Sent) => {
       const query = new URL(url).searchParams
@@ -148,7 +149,8 @@ it('uploads a file chosen on the phone at the top of the first page', async () =
   expect(headers.indexOf('support.stl')).toBeLessThan(
     headers.indexOf('piece-1.stl'),
   )
-  expect(sentTo(calls, 'GET', '/artifacts')).toHaveLength(1)
+  // As on the site, the page shown is read again.
+  expect(sentTo(calls, 'GET', '/artifacts')).toHaveLength(2)
   expect(await chooseButton()).toBeEnabled()
   expect(screen.getByRole('button', { name: 'Déposer' })).toBeDisabled()
 })
@@ -248,16 +250,4 @@ it('tells an upload refused by the API, and a picker closed', async () => {
   ).toBeOnTheScreen()
   // The file stays chosen, to try again.
   expect(await chooseButton('cube.stl')).toBeOnTheScreen()
-})
-
-it('keeps a page at its size when a file joins it', () => {
-  const list = { entries: [file(1), file(2)], hasMore: false }
-  expect(prependArtifact(list, file(3), 2)).toEqual({
-    entries: [file(3), file(1)],
-    hasMore: true,
-  })
-  expect(prependArtifact(list, file(2), 3)).toEqual({
-    entries: [file(2), file(1)],
-    hasMore: false,
-  })
 })

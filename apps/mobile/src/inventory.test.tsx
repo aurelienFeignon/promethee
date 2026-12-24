@@ -554,6 +554,9 @@ itAcrossScreens(
   async () => {
     const { state } = await start([spool, screws], {
       [`PATCH ${spoolPath}`]: apiError('NOT_FOUND', 404),
+      [`GET ${spoolPath}/adjustments`]: {
+        body: { entries: [], hasMore: false },
+      },
     })
     await openSpool()
     state.items = [screws]

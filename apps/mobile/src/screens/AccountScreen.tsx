@@ -14,6 +14,7 @@ import {
   QueryState,
   RequestError,
   SectionTitle,
+  Title,
 } from '../components/ui'
 import {
   useDevices,
@@ -111,12 +112,7 @@ function ProfileCard({
           </View>
         )}
         <View style={{ flex: 1 }}>
-          <Text
-            accessibilityRole="header"
-            style={{ color: palette.text, fontSize: 20, fontWeight: '700' }}
-          >
-            {profile.displayName}
-          </Text>
+          <Title>{profile.displayName}</Title>
           <Body muted>{t(profile.role)}</Body>
         </View>
       </View>

@@ -31,6 +31,18 @@ export type Route =
 
 export type Navigate = (route: Route) => void
 
+/** Route of a lesson, from its slugs only. */
+export const lessonRoute = ({
+  courseSlug,
+  moduleSlug,
+  lessonSlug,
+}: LessonSlugs): Route => ({
+  name: 'lesson',
+  courseSlug,
+  moduleSlug,
+  lessonSlug,
+})
+
 /**
  * Pushes a route. Opening home goes back to the root, and opening a route
  * already in the stack returns to it instead of piling up a loop.

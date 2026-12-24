@@ -11,6 +11,7 @@ import {
   Wrap,
   useScrollToView,
   type ViewRef,
+  Title,
 } from '../components/ui'
 import {
   BeginnerHelp,
@@ -197,12 +198,7 @@ function LessonHero({
           </Text>
         )}
       </View>
-      <Text
-        accessibilityRole="header"
-        style={{ color: palette.text, fontSize: 24, fontWeight: '800' }}
-      >
-        {title}
-      </Text>
+      <Title size="large">{title}</Title>
       <Body muted>{summary}</Body>
       <Wrap>
         <MetaLabel>{t('duration', { minutes })}</MetaLabel>

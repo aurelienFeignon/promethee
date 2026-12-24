@@ -14,7 +14,8 @@ import {
 } from '../components/ui'
 import type { Navigate } from '../navigation'
 import { space } from '../theme'
-import { useMyArtifacts, useRealization, useRewards } from './queries'
+import { useMyArtifacts } from '../library/queries'
+import { useRealization, useRewards } from './queries'
 import type { LessonRef, useCompleteLesson, useCompletion } from './queries'
 
 /**

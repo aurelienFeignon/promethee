@@ -15,29 +15,37 @@ export const requestTimeoutMs = 15_000
  */
 export const uploadTimeoutMs = 120_000
 
+/** Signals that bound a request by a deadline of their own. */
+const deadlines = new WeakSet<AbortSignal>()
+
+/**
+ * Signal that gives up after `timeoutMs`, in place of the timeout of a
+ * request: an upload passes it to wait longer.
+ */
+export function deadline(timeoutMs: number) {
+  const signal = AbortSignal.timeout(timeoutMs)
+  deadlines.add(signal)
+  return signal
+}
+
 /**
  * Fetch that gives up after `timeoutMs`: a phone may keep a request
- * hanging on a lost network. The caller's signal still aborts it. React
- * Native provides `AbortSignal.timeout` and `AbortSignal.any`.
+ * hanging on a lost network. The caller's signal still aborts it, and a
+ * `deadline` replaces the timeout. React Native provides
+ * `AbortSignal.timeout` and `AbortSignal.any`.
  */
 export const timeoutFetch =
   (timeoutMs: number): typeof fetch =>
   (input, init = {}) => {
-    const timeout = AbortSignal.timeout(timeoutMs)
     // Read when called: the tests replace the global fetch.
+    if (init.signal && deadlines.has(init.signal))
+      return globalThis.fetch(input, init)
+    const timeout = AbortSignal.timeout(timeoutMs)
     return globalThis.fetch(input, {
       ...init,
       signal: init.signal ? AbortSignal.any([init.signal, timeout]) : timeout,
     })
   }
-
-/** Timeout of a request: a file body is an upload, JSON is not. */
-const clientFetch: typeof fetch = (input, init) =>
-  timeoutFetch(
-    init?.body == null || typeof init.body === 'string'
-      ? requestTimeoutMs
-      : uploadTimeoutMs,
-  )(input, init)
 
 /**
  * Client of the workshop API for the app: the device key in
@@ -54,7 +62,7 @@ export function createMobileClient(
     getLanguage,
     behindAccess: true,
     // A request past its timeout fails as a network error.
-    fetch: clientFetch,
+    fetch: timeoutFetch(requestTimeoutMs),
     // The WebView and the app share their cookies on Android: an HttpOnly
     // CF_Authorization cookie then still reaches Cloudflare.
     credentials: 'include',

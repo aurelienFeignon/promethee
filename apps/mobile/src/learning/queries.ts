@@ -1,9 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { QueryClient, QueryKey } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { maxArtifactPageSize } from '@promethee/api-client'
 import type { ExerciseChoice } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
+import { editCache } from '../cache'
 import type { MobileClient } from '../api'
 import { useExclusive } from '../exclusive'
 import type { LessonSlugs } from '../navigation'
@@ -57,8 +57,7 @@ async function applyWrite(
   data: unknown,
   stale: string[],
 ) {
-  await queryClient.cancelQueries({ queryKey })
-  queryClient.setQueryData(queryKey, data)
+  await editCache(queryClient, queryKey, data)
   for (const key of stale)
     void queryClient.invalidateQueries({ queryKey: [key, userId] })
 }
@@ -203,19 +202,6 @@ export function useExercise(lesson: LessonRef) {
     }),
   )
   return { exercise, answer }
-}
-
-/** The learner's latest STL files, offered as a lesson realization. */
-export function useMyArtifacts({ client, userId }: Learner) {
-  return useQuery({
-    queryKey: ['artifacts', userId, 'mine'],
-    queryFn: ({ signal }) =>
-      client.listArtifacts(1, signal, {
-        size: maxArtifactPageSize,
-        mine: true,
-      }),
-    staleTime: 60_000,
-  })
 }
 
 export function useRealization(lesson: LessonRef) {

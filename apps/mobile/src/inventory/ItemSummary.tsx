@@ -1,9 +1,9 @@
 import { Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import type { InventoryItem } from '@promethee/api-client'
-import { Body, MetaLabel, Wrap } from '../components/ui'
+import { Body, MetaLabel, Wrap, Title } from '../components/ui'
 import { monoFont, space, usePalette } from '../theme'
-import { useQuantity } from './format'
+import { useQuantity } from '../format'
 
 /** Category, low stock, name, stock, threshold, location and note. */
 export function ItemSummary({
@@ -23,16 +23,7 @@ export function ItemSummary({
         <MetaLabel tone="info">{t(`category${item.category}`)}</MetaLabel>
         {item.lowStock && <MetaLabel tone="warning">{t('lowStock')}</MetaLabel>}
       </Wrap>
-      <Text
-        accessibilityRole="header"
-        style={{
-          color: palette.text,
-          fontSize: page ? 24 : 20,
-          fontWeight: page ? '800' : '700',
-        }}
-      >
-        {item.name}
-      </Text>
+      <Title size={page ? 'large' : 'medium'}>{item.name}</Title>
       <Text style={{ color: palette.primary, fontSize: 20, fontWeight: '700' }}>
         {t('inStock', { quantity: quantity(item.unit, item.quantity) })}
       </Text>

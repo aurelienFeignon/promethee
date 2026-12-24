@@ -29,9 +29,8 @@ import { routeEntry } from './routes'
 import { AccessScreen } from './screens/AccessScreen'
 import { SignInScreen } from './screens/SignInScreen'
 import { profileKey, useProfile, useSession } from './session/useSession'
-import { applyTheme, space, ThemeChoice } from './theme'
-import { loadState, saveTheme } from './storage'
-import type { ThemeMode } from './storage'
+import { space, ThemeChoice, useThemeState } from './theme'
+import { loadState } from './storage'
 
 type ErrorHandler = { current: (error: unknown) => void }
 
@@ -188,7 +187,7 @@ export function App({
   retry?: number | false
 }) {
   const [i18n, setI18n] = useState<I18n | null>(null)
-  const [theme, setTheme] = useState<ThemeMode>('system')
+  const { choice: theme, restore: restoreTheme } = useThemeState()
   const onError = useRef<ErrorHandler['current']>(() => {})
   const [queries] = useState(() => {
     const report = (error: unknown) => onError.current(error)
@@ -206,28 +205,18 @@ export function App({
   useEffect(() => {
     void loadState()
       .then(({ language, theme: stored }) => {
-        setTheme(stored)
-        if (stored !== 'system') applyTheme(stored)
+        restoreTheme(stored)
         return createI18n(initialLocale(language))
       })
       .then(setI18n)
-  }, [])
+  }, [restoreTheme])
   useEffect(() => () => queries.clear(), [queries])
   useAppFocus()
   if (!i18n) return null
   return (
     <SafeAreaProvider>
       <I18nextProvider i18n={i18n}>
-        <ThemeChoice.Provider
-          value={{
-            mode: theme,
-            choose: (mode) => {
-              setTheme(mode)
-              applyTheme(mode)
-              void saveTheme(mode)
-            },
-          }}
-        >
+        <ThemeChoice.Provider value={theme}>
           <QueryClientProvider client={queries}>
             {server ? (
               <Workshop server={server} queries={queries} onError={onError} />

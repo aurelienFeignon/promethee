@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { errorCode } from '@promethee/api-client'
 import type { ProjectTask } from '@promethee/api-client'
+import { editCache } from '../cache'
 import type { MobileClient } from '../api'
 import { useExclusive } from '../exclusive'
 import { shared } from '../focus'
@@ -86,8 +87,8 @@ export function useProjectBoard(
     task: ProjectTask,
     place: (tasks: ProjectTask[]) => ProjectTask[],
   ) => {
-    await queryClient.cancelQueries({ queryKey })
-    queryClient.setQueryData<Board>(
+    await editCache<Board>(
+      queryClient,
       queryKey,
       (board) => board && { ...board, tasks: place(board.tasks) },
     )

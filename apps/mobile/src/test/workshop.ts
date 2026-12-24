@@ -1,6 +1,6 @@
 import { fireEvent, screen, within } from '@testing-library/react-native'
 import type { InventoryItem, ProjectMaterial } from '@promethee/api-client'
-import { apiError, info, mockApi, profile, resume } from './api'
+import { apiError, info, mockApi, profile, resume, homeReads } from './api'
 import type { Sent } from './api'
 
 /** Identifiers of the workshop fixtures, valid UUIDs. */
@@ -77,6 +77,7 @@ export function workshopServer(
   const calls = mockApi({
     'GET /info': info,
     'GET /me': { body: profile },
+    ...homeReads,
     'GET /me/resume': resume,
     'GET /projects': { body: { entries: [robot], hasMore: false } },
     [`GET ${projectPath}`]: { body: robot },

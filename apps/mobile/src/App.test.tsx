@@ -17,6 +17,8 @@ import {
   secureStore,
   sentTo,
   server,
+  homeReads,
+  accountReads,
 } from './test/api'
 
 const token = accessToken(Math.floor(Date.now() / 1000) + 3600)
@@ -57,6 +59,8 @@ it('connects a device from the first launch to the resume card, then signs out',
       status: 201,
       body: { device, token: deviceToken, profile },
     },
+    ...homeReads,
+    ...accountReads,
     'GET /me/resume': resume,
     [`DELETE /auth/devices/${device.id}`]: { status: 204 },
   })
@@ -133,6 +137,8 @@ it('resumes a stored connection and rotates an old key', async () => {
     'GET /info': info,
     'POST /auth/devices/current/token': { body: { device, token: next } },
     'GET /me': { body: profile },
+    ...homeReads,
+    ...accountReads,
     'GET /me/resume': { body: { resume: null } },
   })
   await render(<App server={server} retry={false} />)
@@ -153,6 +159,8 @@ it('keeps the old key when the rotation reply is lost', async () => {
       throw new TypeError('connection reset')
     },
     'GET /me': { body: profile },
+    ...homeReads,
+    ...accountReads,
     'GET /me/resume': { body: { resume: null } },
   })
   await render(<App server={server} retry={false} />)
@@ -170,6 +178,8 @@ it('reopens Access when its token expired or the API asks for it', async () => {
   mockApi({
     'GET /info': info,
     'GET /me': { body: profile },
+    ...homeReads,
+    ...accountReads,
     'GET /me/resume': { body: { resume: null } },
     [`DELETE /auth/devices/${device.id}`]: { html: true },
   })
@@ -245,6 +255,8 @@ it('keeps the device signed in when the revocation fails', async () => {
   mockApi({
     'GET /info': info,
     'GET /me': { body: profile },
+    ...homeReads,
+    ...accountReads,
     'GET /me/resume': { body: { resume: null } },
     [`DELETE /auth/devices/${device.id}`]: apiError(
       'DATABASE_UNAVAILABLE',
@@ -270,6 +282,8 @@ it('signs out from home while the profile cannot be read', async () => {
   const calls = mockApi({
     'GET /info': info,
     'GET /me': apiError('INTERNAL_ERROR', 500),
+    ...homeReads,
+    ...accountReads,
     'GET /me/resume': { body: { resume: null } },
     [`DELETE /auth/devices/${device.id}`]: { status: 204 },
   })

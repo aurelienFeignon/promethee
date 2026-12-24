@@ -1,9 +1,4 @@
-import {
-  keepPreviousData,
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { QueryClient } from '@tanstack/react-query'
 import { errorCode } from '@promethee/api-client'
 import type {
@@ -12,6 +7,7 @@ import type {
   InventoryItemInput,
 } from '@promethee/api-client'
 import { conflictCurrent } from '../api'
+import { paged } from '../cache'
 import type { MobileClient } from '../api'
 import { useExclusive } from '../exclusive'
 import { shared } from '../focus'
@@ -90,8 +86,7 @@ export function useInventoryList(
   return useQuery({
     queryKey: [...inventoryKey(userId), 'list', page, filters],
     queryFn: ({ signal }) => client.listInventory(page, filters, signal),
-    // The previous results stay while a filter loads, without flashing.
-    placeholderData: keepPreviousData,
+    ...paged,
     ...shared,
   })
 }

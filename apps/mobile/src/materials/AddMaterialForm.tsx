@@ -20,7 +20,7 @@ import {
   WriteError,
 } from '../components/ui'
 import { conflictCurrent } from '../api'
-import { useQuantity } from '../inventory/format'
+import { useQuantity } from '../format'
 import type { Learner } from '../learning/queries'
 import type { Navigate } from '../navigation'
 import { useDebouncedSearch } from '../search'

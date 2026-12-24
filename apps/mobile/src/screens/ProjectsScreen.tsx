@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import {
   Body,
@@ -12,12 +12,13 @@ import {
   RequestError,
   SectionTitle,
   useScrollToView,
+  Title,
 } from '../components/ui'
 import type { ViewRef } from '../components/ui'
 import type { Learner } from '../learning/queries'
 import type { Navigate } from '../navigation'
 import { useCreateProject, useProjects } from '../projects/queries'
-import { space, usePalette } from '../theme'
+import { space } from '../theme'
 
 /**
  * « Nos projets »: the projects shared by the whole workshop with their
@@ -31,7 +32,6 @@ export function ProjectsScreen({
   navigate: Navigate
 }) {
   const { t } = useTranslation('projects')
-  const palette = usePalette()
   const [page, setPage] = useState(1)
   const list = useProjects(learner, page)
   const form = useRef<ViewRef>(null)
@@ -55,12 +55,7 @@ export function ProjectsScreen({
       {list.data?.entries.map((project) => (
         <Panel key={project.id}>
           <View style={{ gap: space(2) }}>
-            <Text
-              accessibilityRole="header"
-              style={{ color: palette.text, fontSize: 20, fontWeight: '700' }}
-            >
-              {project.title}
-            </Text>
+            <Title>{project.title}</Title>
             <Body muted>{t('createdBy', { name: project.createdBy })}</Body>
           </View>
           <Button

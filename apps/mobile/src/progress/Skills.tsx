@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import {
   Badge,
@@ -14,32 +14,21 @@ import {
   RequestError,
   SectionTitle,
   Wrap,
+  Title,
 } from '../components/ui'
 import { useDate } from '../format'
 import { useRewards } from '../learning/queries'
 import type { Learner } from '../learning/queries'
+import { lessonRoute } from '../navigation'
 import type { Navigate } from '../navigation'
 import { radius, space, usePalette } from '../theme'
 import { useConfirmReview, usePracticalCandidates, useSkills } from './queries'
-
-/** Title of a block inside a panel, as the site's level 3 headings. */
-function Subtitle({ children }: { children: ReactNode }) {
-  const palette = usePalette()
-  return (
-    <Text
-      accessibilityRole="header"
-      style={{ color: palette.text, fontSize: 17, fontWeight: '700' }}
-    >
-      {children}
-    </Text>
-  )
-}
 
 /** A titled block of a skill: its date once reached, else its criterion. */
 function Evidence({ title, children }: { title: string; children: ReactNode }) {
   return (
     <View style={{ gap: space(1) }}>
-      <Subtitle>{title}</Subtitle>
+      <Title size="small">{title}</Title>
       {children}
     </View>
   )
@@ -50,7 +39,7 @@ function Evidence({ title, children }: { title: string; children: ReactNode }) {
  * every badge, earned with its date or to come with its progress, as the
  * site's rewards panel.
  */
-export function RewardsPanel({ learner }: { learner: Learner }) {
+function RewardsPanel({ learner }: { learner: Learner }) {
   const { t } = useTranslation('skills')
   const palette = usePalette()
   const date = useDate()
@@ -100,7 +89,7 @@ export function RewardsPanel({ learner }: { learner: Learner }) {
                     {earnedAt ? '✓' : '★'}
                   </Badge>
                   <View style={{ flex: 1 }}>
-                    <Subtitle>{label}</Subtitle>
+                    <Title size="small">{label}</Title>
                   </View>
                 </View>
                 <Body muted>{t(`rewards.${id}.criterion`)}</Body>
@@ -200,14 +189,7 @@ export function SkillsPanel({
             <Button
               variant="outlined"
               label={evidence.title}
-              onPress={() =>
-                navigate({
-                  name: 'lesson',
-                  courseSlug: evidence.courseSlug,
-                  moduleSlug: evidence.moduleSlug,
-                  lessonSlug: evidence.lessonSlug,
-                })
-              }
+              onPress={() => navigate(lessonRoute(evidence))}
             />
           </Panel>
         ),
@@ -233,7 +215,7 @@ function PracticalReviewPanel({ learner }: { learner: Learner }) {
       {candidates.data?.length === 0 && <Body>{t('reviewEmpty')}</Body>}
       {candidates.data?.map(({ id, displayName, reviewedAt, masteredAt }) => (
         <View key={id} style={{ gap: space(2) }}>
-          <Subtitle>{displayName}</Subtitle>
+          <Title size="small">{displayName}</Title>
           {reviewedAt && (
             <Body muted>{t('reviewedOn', { date: date(reviewedAt) })}</Body>
           )}
@@ -244,8 +226,13 @@ function PracticalReviewPanel({ learner }: { learner: Learner }) {
               // A new stage starts unticked.
               key={reviewedAt ?? 'autonomy'}
               stage={reviewedAt ? 'MASTERY' : 'AUTONOMY'}
-              busy={confirm.busy}
-              saving={confirm.busy && confirm.variables?.id === id}
+              sending={
+                confirm.busy
+                  ? confirm.variables?.id === id
+                    ? 'this'
+                    : 'other'
+                  : null
+              }
               error={confirm.variables?.id === id ? confirm.error : null}
               onConfirm={(stage) => {
                 confirm.reset()
@@ -261,16 +248,13 @@ function PracticalReviewPanel({ learner }: { learner: Learner }) {
 
 function ConfirmReview({
   stage,
-  busy,
-  saving,
+  sending,
   error,
   onConfirm,
 }: {
   stage: 'AUTONOMY' | 'MASTERY'
-  /** A confirmation is being sent, for this learner or another. */
-  busy: boolean
-  /** The confirmation being sent is this one. */
-  saving: boolean
+  /** The confirmation being sent: this one, another learner's, or none. */
+  sending: 'this' | 'other' | null
   error: unknown
   onConfirm: (stage: 'AUTONOMY' | 'MASTERY') => void
 }) {
@@ -285,19 +269,19 @@ function ConfirmReview({
           stage === 'MASTERY' ? 'masteryAttestation' : 'reviewAttestation',
         )}
         checked={observed}
-        disabled={busy}
+        disabled={sending !== null}
         onPress={() => setObserved(!observed)}
       />
       {error != null && <RequestError error={error} />}
       <Button
         label={t(
-          saving
+          sending === 'this'
             ? 'approving'
             : stage === 'MASTERY'
               ? 'approveMastery'
               : 'approve',
         )}
-        disabled={!observed || busy}
+        disabled={!observed || sending !== null}
         onPress={() => onConfirm(stage)}
       />
     </View>

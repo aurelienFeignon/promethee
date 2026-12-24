@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { Device } from '@promethee/api-client'
+import { editCache } from '../cache'
 import { useExclusive } from '../exclusive'
 import type { Learner } from '../learning/queries'
 
@@ -37,12 +38,10 @@ export function useRevokeDevice({ client, userId }: Learner) {
         await client.revokeDevice(device.id)
         return device
       },
-      async onSuccess({ id }) {
-        await queryClient.cancelQueries({ queryKey })
-        queryClient.setQueryData<Device[]>(queryKey, (devices) =>
+      onSuccess: ({ id }) =>
+        editCache<Device[]>(queryClient, queryKey, (devices) =>
           devices?.filter((device) => device.id !== id),
-        )
-      },
+        ),
       onError: () => queryClient.invalidateQueries({ queryKey }),
     }),
   )

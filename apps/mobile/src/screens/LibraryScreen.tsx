@@ -10,6 +10,7 @@ import {
   QueryState,
   RequestError,
   SectionTitle,
+  Title,
 } from '../components/ui'
 import { pickFile, useArtifacts, useUploadArtifact } from '../library/queries'
 import type { PickedFile } from '../library/queries'
@@ -24,7 +25,6 @@ import { space, usePalette } from '../theme'
  */
 export function LibraryScreen({ learner }: { learner: Learner }) {
   const { t } = useTranslation(['library', 'mobile'])
-  const palette = usePalette()
   const [page, setPage] = useState(1)
   const files = useArtifacts(learner, page)
   return (
@@ -39,12 +39,7 @@ export function LibraryScreen({ learner }: { learner: Learner }) {
       )}
       {files.data?.entries.map((artifact) => (
         <Panel key={artifact.id}>
-          <Text
-            accessibilityRole="header"
-            style={{ color: palette.text, fontSize: 20, fontWeight: '700' }}
-          >
-            {artifact.filename}
-          </Text>
+          <Title>{artifact.filename}</Title>
           <View style={{ gap: space(1) }}>
             <Body muted>
               {t('metadata', {

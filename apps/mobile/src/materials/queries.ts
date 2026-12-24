@@ -1,12 +1,8 @@
-import {
-  keepPreviousData,
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { errorCode } from '@promethee/api-client'
 import type { BillOfMaterials, ProjectMaterial } from '@promethee/api-client'
 import { conflictCurrent } from '../api'
+import { editCache, paged } from '../cache'
 import type { MobileClient } from '../api'
 import { useExclusive } from '../exclusive'
 import { shared } from '../focus'
@@ -45,8 +41,8 @@ export function useProjectMaterials(
   const change = async (
     edit: (entries: ProjectMaterial[]) => ProjectMaterial[],
   ) => {
-    await queryClient.cancelQueries({ queryKey })
-    queryClient.setQueryData<BillOfMaterials>(
+    await editCache<BillOfMaterials>(
+      queryClient,
       queryKey,
       (current) => current && { entries: edit(current.entries) },
     )
@@ -71,10 +67,8 @@ export function useProjectMaterials(
     if (missing) void staleInventory(queryClient, userId)
   }
   /** The whole bill returned by a use or a 409, with the new stocks. */
-  const store = async (current: BillOfMaterials) => {
-    await queryClient.cancelQueries({ queryKey })
-    queryClient.setQueryData(queryKey, current)
-  }
+  const store = (current: BillOfMaterials) =>
+    editCache(queryClient, queryKey, current)
 
   const add = useExclusive(
     useMutation({
@@ -141,7 +135,7 @@ export function useItemChoices(
     queryKey: [...inventoryPickerKey(userId), search],
     queryFn: ({ signal }) => client.listInventory(1, { search }, signal),
     enabled,
-    placeholderData: keepPreviousData,
+    ...paged,
     ...shared,
   })
 }

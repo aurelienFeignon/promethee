@@ -19,6 +19,7 @@ import {
   sentTo,
   server,
   storeSession,
+  homeReads,
 } from './test/api'
 import type { Sent } from './test/api'
 import { appState, pullControl, pullToRefresh } from './test/screen'
@@ -82,6 +83,7 @@ function projectServer(overrides: Record<string, unknown> = {}) {
   const calls = mockApi({
     'GET /info': info,
     'GET /me': { body: profile },
+    ...homeReads,
     'GET /me/resume': resume,
     'GET /projects': ({ url }: Sent) => {
       const page = Number(new URL(url).searchParams.get('page'))

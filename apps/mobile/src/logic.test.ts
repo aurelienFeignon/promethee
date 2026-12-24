@@ -6,6 +6,7 @@ import {
 } from './access'
 import {
   createMobileClient,
+  deadline,
   requestTimeoutMs,
   timeoutFetch,
   uploadTimeoutMs,
@@ -172,18 +173,23 @@ describe('mobile client', () => {
     timeout.mockRestore()
   })
 
-  it('waits longer for an upload than for a request', async () => {
-    blockedFetch()
-    const deadline = new AbortController()
+  it('lets a deadline replace the timeout of a request', async () => {
+    const fetch = blockedFetch()
+    const expiry = new AbortController()
     const timeout = jest
       .spyOn(AbortSignal, 'timeout')
-      .mockReturnValue(deadline.signal)
-    const upload = anonymous().uploadArtifact('plaque.stl', {
-      size: 1200,
-    } as Blob)
+      .mockReturnValue(expiry.signal)
+    const signal = deadline(uploadTimeoutMs)
+    const upload = anonymous().uploadArtifact(
+      'plaque.stl',
+      { size: 1200 } as Blob,
+      signal,
+    )
+    expect(timeout).toHaveBeenCalledTimes(1)
     expect(timeout).toHaveBeenCalledWith(uploadTimeoutMs)
-    deadline.abort()
-    await expect(upload).rejects.toMatchObject({ code: 'NETWORK_ERROR' })
+    expect(fetch.mock.calls[0]![1]!.signal).toBe(signal)
+    expiry.abort()
+    await expect(upload).rejects.toMatchObject({ name: 'AbortError' })
     timeout.mockRestore()
   })
 

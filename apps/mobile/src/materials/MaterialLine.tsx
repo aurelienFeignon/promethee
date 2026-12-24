@@ -14,10 +14,11 @@ import {
   Message,
   MetaLabel,
   WriteError,
+  Title,
 } from '../components/ui'
 import type { Tone } from '../components/ui'
 import { conflictCurrent } from '../api'
-import { useQuantity } from '../inventory/format'
+import { useQuantity } from '../format'
 import { monoFont, radius, space, usePalette } from '../theme'
 import type { ProjectMaterialsState } from './queries'
 
@@ -73,12 +74,7 @@ export function MaterialLine({
         backgroundColor: palette.raised,
       }}
     >
-      <Text
-        accessibilityRole="header"
-        style={{ color: palette.text, fontSize: 18, fontWeight: '700' }}
-      >
-        {item.name}
-      </Text>
+      <Title size="small">{item.name}</Title>
       <MetaLabel tone={statusTone[line.status]}>
         {t(`status${line.status}`, {
           quantity: quantity(item.unit, line.shortage),

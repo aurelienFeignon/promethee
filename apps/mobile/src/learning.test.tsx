@@ -21,6 +21,7 @@ import {
   sentTo,
   server,
   storeSession,
+  homeReads,
 } from './test/api'
 import type { Sent } from './test/api'
 import { appState, pullToRefresh } from './test/screen'
@@ -58,6 +59,7 @@ function lessonServer(overrides: Record<string, unknown> = {}) {
   const calls = mockApi({
     'GET /info': info,
     'GET /me': { body: profile },
+    ...homeReads,
     'GET /me/resume': firstSketchResume,
     'GET /me/progress': { body: learning.progress },
     'GET /me/rewards': {
@@ -170,7 +172,13 @@ afterEach(() => jest.restoreAllMocks())
 it(
   'browses the catalogue, a course and a lesson, then comes back',
   async () => {
-    const { calls } = lessonServer()
+    const pad = '/paths/freecad/modules/parts/lessons/pad'
+    const { calls } = lessonServer({
+      // The next lesson is only opened, then left.
+      [`GET ${pad}`]: apiError('NOT_FOUND', 404),
+      [`GET ${pad}/bookmark`]: apiError('NOT_FOUND', 404),
+      [`GET ${pad}/completion`]: apiError('NOT_FOUND', 404),
+    })
     const back = hardwareBack()
     await render(<App server={server} retry={false} />)
     await fireEvent.press(
@@ -508,7 +516,6 @@ it(
     const [sent] = sentTo(calls, 'POST', '/artifacts')
     expect(sent!.headers['x-artifact-name']).toBe('support.stl')
     expect(sent!.body).toEqual({ size: 2048 })
-    // The file sent back joins the list without reading it again.
     expect(
       screen.getByRole('header', { name: 'support.stl' }),
     ).toBeOnTheScreen()

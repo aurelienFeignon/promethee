@@ -12,14 +12,25 @@ import {
   RequestError,
   SectionTitle,
   Wrap,
+  Title,
 } from '../components/ui'
-import { useCatalog, useLearningResume } from '../learning/queries'
+import { useCatalog, useLearningResume, useRewards } from '../learning/queries'
 import type { Learner } from '../learning/queries'
 import { useExclusive } from '../exclusive'
-import type { Navigate } from '../navigation'
+import { lessonRoute } from '../navigation'
+import type { Navigate, Route } from '../navigation'
 import { useLearningHistory } from '../progress/queries'
 import type { useProfile } from '../session/useSession'
 import { space, usePalette } from '../theme'
+
+/** Destinations of the site, then the account, by their labels. */
+const destinations: [string, Route][] = [
+  ['dashboard:explore', { name: 'catalog' }],
+  ['navigation:projects', { name: 'projects' }],
+  ['navigation:library', { name: 'library' }],
+  ['navigation:progress', { name: 'progress', view: 'skills' }],
+  ['navigation:account', { name: 'account' }],
+]
 
 /**
  * Home of the app, as the site's: the profile, the « Reprendre » card that
@@ -49,7 +60,6 @@ export function HomeScreen({
     'curriculum',
     'navigation',
   ])
-  const palette = usePalette()
   const signOut = useExclusive(useMutation({ mutationFn: onSignOut }))
 
   return (
@@ -76,12 +86,9 @@ export function HomeScreen({
         )}
         {profile.data && (
           <>
-            <Text
-              accessibilityRole="header"
-              style={{ color: palette.text, fontSize: 20, fontWeight: '700' }}
-            >
+            <Title>
               {t('auth:welcome', { name: profile.data.displayName })}
-            </Text>
+            </Title>
             <Body muted>{t(`auth:${profile.data.role}`)}</Body>
           </>
         )}
@@ -89,35 +96,15 @@ export function HomeScreen({
       </Panel>
       {learner && <ResumeCard learner={learner} navigate={navigate} />}
       {learner && <RecentCard learner={learner} navigate={navigate} />}
-      {learner && (
-        <>
+      {learner &&
+        destinations.map(([label, route]) => (
           <Button
+            key={label}
             variant="outlined"
-            label={t('dashboard:explore')}
-            onPress={() => navigate({ name: 'catalog' })}
+            label={t(label)}
+            onPress={() => navigate(route)}
           />
-          <Button
-            variant="outlined"
-            label={t('navigation:projects')}
-            onPress={() => navigate({ name: 'projects' })}
-          />
-          <Button
-            variant="outlined"
-            label={t('navigation:library')}
-            onPress={() => navigate({ name: 'library' })}
-          />
-          <Button
-            variant="outlined"
-            label={t('navigation:progress')}
-            onPress={() => navigate({ name: 'progress', view: 'skills' })}
-          />
-          <Button
-            variant="outlined"
-            label={t('navigation:account')}
-            onPress={() => navigate({ name: 'account' })}
-          />
-        </>
-      )}
+        ))}
     </>
   )
 }
@@ -134,7 +121,9 @@ function RecentCard({
   navigate: Navigate
 }) {
   const { t } = useTranslation(['dashboard', 'curriculum'])
+  // Cached as published content and shared with the courses screen.
   const catalog = useCatalog(learner)
+  const rewards = useRewards(learner, true)
   const recent = useLearningHistory(learner, 1)
   const latest = recent.data?.entries[0]
   return (
@@ -145,11 +134,9 @@ function RecentCard({
             {`${t('metric', { count: catalog.data.length })} · ${t('published')}`}
           </MetaLabel>
         )}
-        {recent.data && (
+        {rewards.data && (
           <MetaLabel tone="info">
-            {`${t(recent.data.hasMore ? 'metricMore' : 'metric', {
-              count: recent.data.entries.length,
-            })} · ${t('completed')}`}
+            {`${t('metric', { count: rewards.data.lessons })} · ${t('completed')}`}
           </MetaLabel>
         )}
       </Wrap>
@@ -162,14 +149,7 @@ function RecentCard({
         <Button
           variant="text"
           label={latest.title}
-          onPress={() =>
-            navigate({
-              name: 'lesson',
-              courseSlug: latest.courseSlug,
-              moduleSlug: latest.moduleSlug,
-              lessonSlug: latest.lessonSlug,
-            })
-          }
+          onPress={() => navigate(lessonRoute(latest))}
         />
       )}
       {recent.data && !latest && (
@@ -244,12 +224,13 @@ function ResumeCard({
           <Button
             label={t(step ? 'resumeAction' : 'resumeStart')}
             onPress={() =>
-              navigate({
-                name: 'lesson',
-                courseSlug: next.course.slug,
-                moduleSlug: next.module.slug,
-                lessonSlug: next.lesson.slug,
-              })
+              navigate(
+                lessonRoute({
+                  courseSlug: next.course.slug,
+                  moduleSlug: next.module.slug,
+                  lessonSlug: next.lesson.slug,
+                }),
+              )
             }
           />
         </>

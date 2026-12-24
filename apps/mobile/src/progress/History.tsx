@@ -9,6 +9,7 @@ import {
 } from '../components/ui'
 import { useDate } from '../format'
 import type { Learner } from '../learning/queries'
+import { lessonRoute } from '../navigation'
 import type { Navigate } from '../navigation'
 import { useLearningHistory } from './queries'
 
@@ -27,7 +28,7 @@ export function HistoryPanel({
   const { t } = useTranslation('curriculum')
   const [page, setPage] = useState(1)
   const history = useLearningHistory(learner, page)
-  const date = useDate({ dateStyle: 'medium', timeStyle: 'short' })
+  const date = useDate(true)
   const entries = history.data?.entries ?? []
   return (
     <>
@@ -50,14 +51,7 @@ export function HistoryPanel({
               ]
                 .filter(Boolean)
                 .join(' · ')}
-              onPress={() =>
-                navigate({
-                  name: 'lesson',
-                  courseSlug: entry.courseSlug,
-                  moduleSlug: entry.moduleSlug,
-                  lessonSlug: entry.lessonSlug,
-                })
-              }
+              onPress={() => navigate(lessonRoute(entry))}
             />
           ))}
         </Panel>

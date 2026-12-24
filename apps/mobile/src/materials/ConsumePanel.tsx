@@ -13,7 +13,7 @@ import {
   WriteError,
 } from '../components/ui'
 import { conflictCurrent } from '../api'
-import { useQuantity } from '../inventory/format'
+import { useQuantity } from '../format'
 import { space } from '../theme'
 import type { ProjectMaterialsState } from './queries'
 

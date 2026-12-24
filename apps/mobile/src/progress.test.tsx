@@ -3,7 +3,6 @@ import { App } from './App'
 import {
   apiError,
   info,
-  lessonPath,
   learning,
   mockApi,
   profile,
@@ -12,6 +11,7 @@ import {
   sentTo,
   server,
   storeSession,
+  homeReads,
 } from './test/api'
 import type { Sent } from './test/api'
 import { id, multiScreen } from './test/workshop'
@@ -62,11 +62,26 @@ const entry = (n: number, realization: string | null = null) => ({
   realization,
 })
 
+/** Reads of a lesson opened from the progress, its course included. */
+const lessonReads = (lessonSlug: string) => {
+  const path = `/paths/freecad/modules/discovery/lessons/${lessonSlug}`
+  return {
+    'GET /paths/freecad': { body: learning.course },
+    [`GET ${path}`]: { body: { ...learning.lesson, slug: lessonSlug } },
+    [`GET ${path}/bookmark`]: { body: { step: null, furthestStep: null } },
+    [`GET ${path}/completion`]: { body: { completedAt: day } },
+    [`GET ${path}/exercise`]: { body: learning.exercise },
+    [`GET ${path}/realization`]: { body: { realization: null } },
+    'GET /artifacts': { body: learning.artifacts },
+  }
+}
+
 /** A server of the progress of the learner, or of the administrator. */
 function progressServer(overrides: Record<string, unknown> = {}) {
   return mockApi({
     'GET /info': info,
     'GET /me': { body: profile },
+    ...homeReads,
     'GET /me/resume': resume,
     'GET /me/rewards': { body: rewards },
     'GET /me/skills': { body: [skill] },
@@ -79,7 +94,8 @@ function progressServer(overrides: Record<string, unknown> = {}) {
             : { entries: [entry(3)], hasMore: false },
       }
     },
-    [`GET ${lessonPath}`]: { body: learning.lesson },
+    ...lessonReads('first-sketch'),
+    ...lessonReads('lesson-1'),
     ...overrides,
   } as Parameters<typeof mockApi>[0])
 }
@@ -210,7 +226,7 @@ it(
     })
     await render(<App server={server} retry={false} />)
     expect(await screen.findByText('2 · Parcours publiés')).toBeOnTheScreen()
-    expect(await screen.findByText('2+ · Leçons terminées')).toBeOnTheScreen()
+    expect(await screen.findByText('3 · Leçons terminées')).toBeOnTheScreen()
     await fireEvent.press(screen.getByRole('button', { name: 'Leçon 1' }))
     expect(
       await screen.findByRole('header', { name: 'Parcours' }),

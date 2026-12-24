@@ -1,7 +1,7 @@
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import type { CourseProgress, CourseSummary } from '@promethee/api-client'
-import { Body, Button, Panel, QueryState } from '../components/ui'
+import { Body, Button, Panel, QueryState, Title } from '../components/ui'
 import {
   useCatalog,
   useLanguage,
@@ -15,7 +15,7 @@ import {
   LessonProgress,
 } from '../learning/parts'
 import type { Navigate } from '../navigation'
-import { space, usePalette } from '../theme'
+import { space } from '../theme'
 
 /** Published courses with the learner's progress, as the site's catalogue. */
 export function CatalogScreen({
@@ -70,17 +70,11 @@ function CourseCard({
 }) {
   const { t } = useTranslation('curriculum')
   const language = useLanguage()
-  const palette = usePalette()
   return (
     <Panel>
       <CourseArt slug={course.slug} />
       <View style={{ gap: space(2) }}>
-        <Text
-          accessibilityRole="header"
-          style={{ color: palette.text, fontSize: 20, fontWeight: '700' }}
-        >
-          {course.title}
-        </Text>
+        <Title>{course.title}</Title>
         <Body muted>{course.summary}</Body>
       </View>
       <CourseAudience audience={course.audience} learnerAge={learnerAge} />

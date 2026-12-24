@@ -12,6 +12,8 @@ import {
   sentTo,
   server,
   storeSession,
+  homeReads,
+  accountReads,
 } from './test/api'
 import { id } from './test/workshop'
 
@@ -35,6 +37,8 @@ function accountServer(overrides: Record<string, unknown> = {}) {
   return mockApi({
     'GET /info': info,
     'GET /me': { body: profile },
+    ...homeReads,
+    ...accountReads,
     'GET /me/resume': resume,
     'GET /auth/devices': { body: [device, tablet] },
     [`DELETE /auth/devices/${tablet.id}`]: { status: 204 },

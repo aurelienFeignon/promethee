@@ -157,6 +157,32 @@ export function Screen({
   )
 }
 
+/** Sizes of the titles: a page's subject, a card, an item in a card. */
+const titleSizes = {
+  large: { fontSize: 24, fontWeight: '800' },
+  medium: { fontSize: 20, fontWeight: '700' },
+  small: { fontSize: 18, fontWeight: '700' },
+} as const
+
+/** Heading of a page subject, a card or an item, in the text colour. */
+export function Title({
+  children,
+  size = 'medium',
+}: {
+  children: ReactNode
+  size?: keyof typeof titleSizes
+}) {
+  const palette = usePalette()
+  return (
+    <Text
+      accessibilityRole="header"
+      style={{ color: palette.text, flexShrink: 1, ...titleSizes[size] }}
+    >
+      {children}
+    </Text>
+  )
+}
+
 /** Card on the canvas, one step up as in the web panels. */
 export function Panel({ children }: { children: ReactNode }) {
   const palette = usePalette()

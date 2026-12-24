@@ -1,6 +1,13 @@
-import { createContext, useContext } from 'react'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from 'react'
 import { Appearance, useColorScheme } from 'react-native'
 import { designTokens } from '@promethee/design-tokens'
+import { saveTheme } from './storage'
 import type { ThemeMode } from './storage'
 
 export type Palette = (typeof designTokens)['dark' | 'light']
@@ -22,18 +29,42 @@ export const monoFont = 'monospace'
  */
 export const labelText = { letterSpacing: 0.4 } as const
 
-/**
- * Applies the colour scheme chosen in « Mon compte » to the whole app, as
- * the site's theme preference: `system` follows the device again.
- */
-export function applyTheme(mode: ThemeMode) {
+/** Applies a colour scheme to the whole app: `system` follows the device. */
+function applyTheme(mode: ThemeMode) {
   Appearance.setColorScheme(mode === 'system' ? 'unspecified' : mode)
 }
 
-/** The colour scheme chosen, and how to change it. */
-export const ThemeChoice = createContext<{
-  mode: ThemeMode
-  choose: (mode: ThemeMode) => void
-}>({ mode: 'system', choose: applyTheme })
+/**
+ * Colour scheme chosen in « Mon compte », as the site's theme preference.
+ * `restore` applies the scheme kept at launch, `choose` applies and keeps
+ * a new one.
+ */
+export function useThemeState() {
+  const [mode, setMode] = useState<ThemeMode>('system')
+  const restore = useCallback((next: ThemeMode) => {
+    setMode(next)
+    applyTheme(next)
+  }, [])
+  const choice = useMemo(
+    () => ({
+      mode,
+      choose: (next: ThemeMode) => {
+        restore(next)
+        void saveTheme(next)
+      },
+    }),
+    [mode, restore],
+  )
+  return { choice, restore }
+}
 
-export const useThemeChoice = () => useContext(ThemeChoice)
+type ThemeChoiceValue = ReturnType<typeof useThemeState>['choice']
+
+/** The colour scheme chosen, and how to change it; set by the app root. */
+export const ThemeChoice = createContext<ThemeChoiceValue | null>(null)
+
+export function useThemeChoice() {
+  const choice = useContext(ThemeChoice)
+  if (!choice) throw new Error('useThemeChoice needs a ThemeChoice provider')
+  return choice
+}

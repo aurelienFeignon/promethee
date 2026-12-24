@@ -10,7 +10,7 @@ import {
   SectionTitle,
 } from '../components/ui'
 import { conflictCurrent } from '../api'
-import { useQuantity } from '../inventory/format'
+import { useQuantity } from '../format'
 import { useOpenItem } from '../inventory/queries'
 import { useLanguage } from '../learning/queries'
 import type { Learner } from '../learning/queries'

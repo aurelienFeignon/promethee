@@ -372,7 +372,8 @@ export function createApiClient(options: ClientOptions) {
       noContent(
         request(projectArtifactPath(project, artifact), { method: 'DELETE' }),
       ),
-    async uploadArtifact(filename: string, file: Blob) {
+    /** `signal` may bound the upload, which takes longer than a read. */
+    async uploadArtifact(filename: string, file: Blob, signal?: AbortSignal) {
       if (file.size > maxArtifactBytes) throw new ApiError('ARTIFACT_TOO_LARGE')
       const name = artifactFilenameSchema.safeParse(filename)
       if (!name.success) throw new ApiError('INVALID_ARTIFACT')
@@ -380,6 +381,7 @@ export function createApiClient(options: ClientOptions) {
         request('/artifacts', {
           method: 'POST',
           upload: { filename: name.data, file },
+          signal,
         }),
         artifactSchema,
       )

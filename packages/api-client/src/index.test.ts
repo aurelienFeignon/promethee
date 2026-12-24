@@ -360,6 +360,17 @@ describe('artifacts', () => {
     )
   })
 
+  it('bounds an upload by the signal of the caller', async () => {
+    respond(artifact, 201)
+    const deadline = new AbortController()
+    await client().uploadArtifact(
+      'part.stl',
+      new Blob([new Uint8Array(134)]),
+      deadline.signal,
+    )
+    expect(lastRequest().init.signal).toBe(deadline.signal)
+  })
+
   it.each([
     [
       'too large files',

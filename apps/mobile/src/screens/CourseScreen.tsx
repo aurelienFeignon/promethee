@@ -10,6 +10,7 @@ import {
   QueryState,
   SectionTitle,
   toneColor,
+  Title,
 } from '../components/ui'
 import {
   useCourse,
@@ -24,6 +25,7 @@ import {
   LessonProgress,
 } from '../learning/parts'
 import { statusTone } from '../learning/presentation'
+import { lessonRoute } from '../navigation'
 import type { Navigate } from '../navigation'
 import { radius, space, usePalette } from '../theme'
 
@@ -62,12 +64,7 @@ export function CourseScreen({
             >
               {t('catalog').toUpperCase()}
             </Text>
-            <Text
-              accessibilityRole="header"
-              style={{ color: palette.text, fontSize: 24, fontWeight: '800' }}
-            >
-              {course.title}
-            </Text>
+            <Title size="large">{course.title}</Title>
             <Body muted>{course.summary}</Body>
             <CourseAudience audience={course.audience} />
             {courseProgress && <LessonProgress progress={courseProgress} />}
@@ -140,12 +137,7 @@ function ModulePath({
                   : t('moduleNumber', { position: index + 1 })
                 ).toUpperCase()}
               </Text>
-              <Text
-                accessibilityRole="header"
-                style={{ color: palette.text, fontSize: 20, fontWeight: '700' }}
-              >
-                {module.title}
-              </Text>
+              <Title>{module.title}</Title>
               {state && (
                 <MetaLabel tone={tone}>
                   {t('lessonsProgress', {
@@ -171,12 +163,13 @@ function ModulePath({
                   title={lesson.title}
                   detail={t('duration', { minutes: lesson.minutes })}
                   onPress={() =>
-                    navigate({
-                      name: 'lesson',
-                      courseSlug: course.slug,
-                      moduleSlug: module.slug,
-                      lessonSlug: lesson.slug,
-                    })
+                    navigate(
+                      lessonRoute({
+                        courseSlug: course.slug,
+                        moduleSlug: module.slug,
+                        lessonSlug: lesson.slug,
+                      }),
+                    )
                   }
                 />
               ))}

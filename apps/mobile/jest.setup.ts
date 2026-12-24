@@ -1,4 +1,5 @@
 import { configure } from '@testing-library/react-native'
+import { unexpectedRequests } from './src/test/api'
 
 // Native modules replaced for the tests: an in-memory secure store, a
 // French device, a file picker and a WebView stand-in that the tests drive.
@@ -43,3 +44,9 @@ jest.mock(
 
 // The CI runner and the shared server can be slow: wait up to 5 s.
 configure({ asyncUtilTimeout: 5000 })
+
+// A request without a route fails its test, even when the screen copes.
+afterEach(() => {
+  const unexpected = unexpectedRequests.splice(0)
+  expect(unexpected).toEqual([])
+})

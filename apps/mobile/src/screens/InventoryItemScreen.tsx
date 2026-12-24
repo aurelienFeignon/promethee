@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import {
@@ -23,7 +23,7 @@ import {
   WriteError,
 } from '../components/ui'
 import { conflictCurrent } from '../api'
-import { useQuantity } from '../inventory/format'
+import { useDate, useQuantity } from '../format'
 import { ItemForm } from '../inventory/ItemForm'
 import { ItemSummary } from '../inventory/ItemSummary'
 import {
@@ -31,7 +31,6 @@ import {
   useItemHistory,
   useItemWrites,
 } from '../inventory/queries'
-import { useLanguage } from '../learning/queries'
 import type { Learner } from '../learning/queries'
 import type { Navigate } from '../navigation'
 import { radius, space, usePalette } from '../theme'
@@ -344,17 +343,9 @@ function HistoryPanel({
   const { t } = useTranslation('inventory')
   const palette = usePalette()
   const quantity = useQuantity()
-  const language = useLanguage()
   const [page, setPage] = useState(1)
   const history = useItemHistory(learner, item.id, page)
-  const dates = useMemo(
-    () =>
-      new Intl.DateTimeFormat(language, {
-        dateStyle: 'medium',
-        timeStyle: 'short',
-      }),
-    [language],
-  )
+  const date = useDate(true)
   return (
     <Panel>
       <SectionTitle>{t('historyTitle', { name: item.name })}</SectionTitle>
@@ -388,7 +379,7 @@ function HistoryPanel({
           <Body muted>
             {t('historyBy', {
               name: entry.author ?? t('deletedProfile'),
-              date: dates.format(new Date(entry.createdAt)),
+              date: date(entry.createdAt),
             })}
           </Body>
           {entry.note && <Body>{entry.note}</Body>}
