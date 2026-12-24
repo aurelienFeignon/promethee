@@ -13,6 +13,10 @@ import {
   inventoryCategories,
   inventoryUnits,
   maxInventoryQuantity,
+  maxItemLocationLength,
+  maxItemNameLength,
+  maxItemNoteLength,
+  parseWholeNumber,
 } from '@promethee/api-client'
 import type {
   InventoryCategory,
@@ -21,7 +25,6 @@ import type {
 } from '@promethee/api-client'
 import { NativeSelectField } from '../../components/NativeSelectField'
 import { QueryState } from '../../components/QueryState'
-import { parseWholeNumber } from '../../components/wholeNumber'
 import { useFullScreenDialog } from '../../components/useFullScreenDialog'
 import { useInventory, useInventoryWrite } from './useInventory'
 
@@ -140,7 +143,7 @@ export function ItemFormDialog({
               autoFocus
               error={Boolean(errors.name)}
               helperText={errors.name?.message}
-              slotProps={{ htmlInput: { maxLength: 100 } }}
+              slotProps={{ htmlInput: { maxLength: maxItemNameLength } }}
             />
             <NativeSelectField {...field('category')} label={t('category')}>
               {inventoryCategories.map((category) => (
@@ -187,14 +190,14 @@ export function ItemFormDialog({
               {...field('location')}
               label={t('locationLabel')}
               helperText={t('locationHelp')}
-              slotProps={{ htmlInput: { maxLength: 100 } }}
+              slotProps={{ htmlInput: { maxLength: maxItemLocationLength } }}
             />
             <TextField
               {...field('note')}
               label={t('common:note')}
               multiline
               minRows={2}
-              slotProps={{ htmlInput: { maxLength: 1000 } }}
+              slotProps={{ htmlInput: { maxLength: maxItemNoteLength } }}
             />
             <QueryState
               error={write.error}

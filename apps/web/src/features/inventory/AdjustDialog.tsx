@@ -12,11 +12,15 @@ import {
   ToggleButtonGroup,
   Typography,
 } from '@mui/material'
-import { adjustmentReasons, maxInventoryQuantity } from '@promethee/api-client'
+import {
+  adjustmentReasons,
+  maxAdjustmentNoteLength,
+  maxInventoryQuantity,
+  parseWholeNumber,
+} from '@promethee/api-client'
 import type { AdjustmentReason, InventoryItem } from '@promethee/api-client'
 import { NativeSelectField } from '../../components/NativeSelectField'
 import { QueryState } from '../../components/QueryState'
-import { parseWholeNumber } from '../../components/wholeNumber'
 import { useFullScreenDialog } from '../../components/useFullScreenDialog'
 import { useInventory, useInventoryWrite } from './useInventory'
 
@@ -158,7 +162,7 @@ export function AdjustDialog({
               label={t('common:note')}
               value={note}
               onChange={(event) => setNote(event.target.value)}
-              slotProps={{ htmlInput: { maxLength: 500 } }}
+              slotProps={{ htmlInput: { maxLength: maxAdjustmentNoteLength } }}
             />
             <QueryState
               error={write.error}

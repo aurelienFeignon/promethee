@@ -26,8 +26,16 @@ export const adjustmentReasons = [
 /** Upper bound of a stock and of one adjustment: a million units. */
 export const maxInventoryQuantity = 1_000_000
 export const inventoryPageSize = 50
+/** Longest name of an item. */
+export const maxItemNameLength = 100
 /** Longest search of the inventory list, as long as an item name. */
-export const maxInventorySearch = 100
+export const maxInventorySearch = maxItemNameLength
+/** Longest location of an item. */
+export const maxItemLocationLength = 100
+/** Longest note of an item. */
+export const maxItemNoteLength = 1000
+/** Longest note of an adjustment. */
+export const maxAdjustmentNoteLength = 500
 export const adjustmentPageSize = 20
 
 export const inventoryCategorySchema = z.enum(inventoryCategories)
@@ -37,11 +45,11 @@ export const adjustmentReasonSchema = z.enum(adjustmentReasons)
 const quantitySchema = z.number().int().min(0).max(maxInventoryQuantity)
 
 const metadataShape = {
-  name: z.string().trim().min(1).max(maxInventorySearch),
+  name: z.string().trim().min(1).max(maxItemNameLength),
   category: inventoryCategorySchema,
   lowStockThreshold: quantitySchema.nullable(),
-  location: optionalText(100),
-  note: optionalText(1000),
+  location: optionalText(maxItemLocationLength),
+  note: optionalText(maxItemNoteLength),
 }
 
 /**
@@ -88,7 +96,7 @@ export const inventoryAdjustmentInputSchema = z
       .max(maxInventoryQuantity)
       .refine((value) => value !== 0),
     reason: adjustmentReasonSchema,
-    note: optionalText(500),
+    note: optionalText(maxAdjustmentNoteLength),
   })
   .strict()
 
@@ -150,3 +158,21 @@ export type InventoryAdjustment = z.infer<typeof inventoryAdjustmentSchema>
 export type InventoryFilters = Partial<
   Omit<z.output<typeof inventoryListQuerySchema>, 'page'>
 >
+
+/** Translation of a quantity: `inventory:quantity<UNIT>` with a count. */
+type QuantityText = (key: string, values: { count: number }) => string
+
+/**
+ * Quantity in its unit, from the `inventory` catalogue: « 12 pièces »,
+ * « 750 g ». A signed change keeps its sign (« −50 g »).
+ */
+export function formatQuantity(
+  t: QuantityText,
+  unit: InventoryUnit,
+  value: number,
+  signed = false,
+) {
+  const text = t(`inventory:quantity${unit}`, { count: Math.abs(value) })
+  if (!signed) return text
+  return `${value < 0 ? '−' : '+'}${text}`
+}

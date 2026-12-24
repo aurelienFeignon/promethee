@@ -10,12 +10,16 @@ import {
 } from '@mui/material'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
-import { maxInventoryQuantity, maxInventorySearch } from '@promethee/api-client'
+import {
+  maxInventoryQuantity,
+  maxInventorySearch,
+  maxMaterialNoteLength,
+  parseWholeNumber,
+} from '@promethee/api-client'
 import type { InventoryItem, ProjectMaterial } from '@promethee/api-client'
 import { QueryState } from '../../components/QueryState'
 import { useDebouncedSearch } from '../../components/useDebouncedSearch'
 import { useVersionedWrite } from '../../components/useVersionedWrite'
-import { parseWholeNumber } from '../../components/wholeNumber'
 import { inventoryPickerKey } from '../inventory/useInventory'
 import { useBillCache, useMaterials } from './useMaterials'
 
@@ -169,7 +173,7 @@ export function AddMaterialForm({
           label={t('common:note')}
           value={note}
           onChange={(event) => setNote(event.target.value)}
-          slotProps={{ htmlInput: { maxLength: 500 } }}
+          slotProps={{ htmlInput: { maxLength: maxMaterialNoteLength } }}
           sx={{ gridColumn: { md: '1 / -1' } }}
         />
         <Stack spacing={2} sx={{ gridColumn: { md: '1 / -1' } }}>

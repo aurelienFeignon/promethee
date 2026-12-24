@@ -732,6 +732,13 @@ const operations: {
     response: { entries: [], hasMore: false },
   },
   {
+    name: 'getInventoryItem',
+    call: (api, signal) => api.getInventoryItem('i/1', signal),
+    method: 'GET',
+    url: '/inventory/i%2F1',
+    response: item,
+  },
+  {
     name: 'createInventoryItem',
     call: (api) =>
       api.createInventoryItem({

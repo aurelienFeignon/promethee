@@ -9,12 +9,15 @@ import {
   Stack,
   TextField,
 } from '@mui/material'
-import { maxInventoryQuantity } from '@promethee/api-client'
+import {
+  maxInventoryQuantity,
+  maxMaterialNoteLength,
+  parseWholeNumber,
+} from '@promethee/api-client'
 import type { ProjectMaterial } from '@promethee/api-client'
 import { QueryState } from '../../components/QueryState'
 import { useFullScreenDialog } from '../../components/useFullScreenDialog'
 import { useVersionedWrite } from '../../components/useVersionedWrite'
-import { parseWholeNumber } from '../../components/wholeNumber'
 import { useBillCache, useMaterials } from './useMaterials'
 
 /**
@@ -108,7 +111,7 @@ export function EditMaterialDialog({
               label={t('common:note')}
               value={note}
               onChange={(event) => setNote(event.target.value)}
-              slotProps={{ htmlInput: { maxLength: 500 } }}
+              slotProps={{ htmlInput: { maxLength: maxMaterialNoteLength } }}
             />
             <QueryState
               error={write.error}

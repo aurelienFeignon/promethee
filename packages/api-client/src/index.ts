@@ -99,9 +99,17 @@ export {
   adjustmentReasons,
   inventoryCategories,
   inventoryUnits,
+  coverable,
+  formatQuantity,
+  maxAdjustmentNoteLength,
   maxInventoryQuantity,
   maxInventorySearch,
+  maxItemLocationLength,
+  maxItemNameLength,
+  maxItemNoteLength,
+  maxMaterialNoteLength,
   maxProjectMaterials,
+  parseWholeNumber,
   audienceIncludes,
   choiceIds,
   deviceTokenSchema,
@@ -556,6 +564,8 @@ export function createApiClient(options: ClientOptions) {
         inventoryItemsSchema,
       )
     },
+    getInventoryItem: (item: string, signal?: AbortSignal) =>
+      parse(request(inventoryPath(item), { signal }), inventoryItemSchema),
     createInventoryItem: (payload: InventoryItemInput) =>
       parse(
         request('/inventory', { method: 'POST', payload }),

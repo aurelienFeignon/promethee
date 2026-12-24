@@ -13,7 +13,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material'
-import { InsufficientStockError } from '@promethee/api-client'
+import { coverable, InsufficientStockError } from '@promethee/api-client'
 import type {
   BillOfMaterials,
   MaterialShortage,
@@ -23,12 +23,6 @@ import { QueryState } from '../../components/QueryState'
 import { useFullScreenDialog } from '../../components/useFullScreenDialog'
 import { useVersionedWrite } from '../../components/useVersionedWrite'
 import { useBillCache, useMaterials } from './useMaterials'
-
-/** Lines the stock covers: the only ones offered for use. */
-const coverable = (
-  lines: ProjectMaterial[],
-  blocked?: ReadonlyMap<string, MaterialShortage>,
-) => lines.filter(({ id, status }) => status !== 'short' && !blocked?.has(id))
 
 /**
  * Uses the planned quantity of the ticked lines, all or nothing. The

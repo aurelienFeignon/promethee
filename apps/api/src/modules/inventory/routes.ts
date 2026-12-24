@@ -82,6 +82,26 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
     },
   )
 
+  app.get(
+    '/inventory/:id',
+    {
+      schema: {
+        params,
+        response: {
+          200: inventoryItemSchema,
+          400: errorSchema,
+          401: errorSchema,
+          404: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const item = await repository.get(request.params.id)
+      if (!item) return notFound(reply)
+      return reply.status(200).send(serializeItem(item))
+    },
+  )
+
   app.post(
     '/inventory',
     {

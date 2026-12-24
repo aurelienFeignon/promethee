@@ -27,3 +27,10 @@ export const paged = <T extends z.ZodType>(entry: T) =>
 /** 409 body of a versioned write: `current` is the newer state. */
 export const conflictSchema = <T extends z.ZodType>(current: T) =>
   z.object({ error: z.object({ code: z.literal('CONFLICT') }), current })
+
+/** A whole number typed in a field, from `min` to `max`; null otherwise. */
+export function parseWholeNumber(text: string, min: number, max: number) {
+  if (!/^\d+$/.test(text)) return null
+  const value = Number(text)
+  return value >= min && value <= max ? value : null
+}

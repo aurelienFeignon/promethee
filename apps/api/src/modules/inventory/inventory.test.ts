@@ -77,6 +77,7 @@ describe('inventory access', () => {
     const created = (await create({ ...filament, name: 'Origin' })).json()
     const item = `${endpoint}/${created.id}`
     expect((await harness.app.inject(endpoint)).statusCode).toBe(401)
+    expect((await harness.app.inject(item)).statusCode).toBe(401)
     expect(
       (
         await harness.app.inject({
@@ -128,6 +129,7 @@ describe('inventory items', () => {
     })
     // Another profile of the household reads the same item.
     expect(await listed(item.id)).toEqual(item)
+    expect((await get(`${endpoint}/${item.id}`)).json()).toEqual(item)
     expect((await get(`${endpoint}/${item.id}/adjustments`)).json()).toEqual({
       entries: [
         {
@@ -166,6 +168,10 @@ describe('inventory items', () => {
     expect((await get(`${endpoint}/not-an-id/adjustments`)).statusCode).toBe(
       400,
     )
+    expect((await get(`${endpoint}/not-an-id`)).statusCode).toBe(400)
+    expect((await get(`${endpoint}/${unknownId}`)).json()).toEqual({
+      error: { code: 'NOT_FOUND' },
+    })
     expect((await get(`${endpoint}/${unknownId}/adjustments`)).statusCode).toBe(
       404,
     )

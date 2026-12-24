@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { createApiClient } from '@promethee/api-client'
+import { createApiClient, formatQuantity } from '@promethee/api-client'
 import type { InventoryItem, InventoryUnit } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { useVersionedWrite } from '../../components/useVersionedWrite'
@@ -10,11 +10,8 @@ export function useInventory() {
   const { t, i18n } = useTranslation(['inventory', 'common', 'errors'])
   const language = resolveLocale(i18n.resolvedLanguage)
   /** "12 pièces", "750 g"; a signed change keeps its sign ("−50 g"). */
-  const quantity = (unit: InventoryUnit, value: number, signed = false) => {
-    const text = t(`inventory:quantity${unit}`, { count: Math.abs(value) })
-    if (!signed) return text
-    return `${value < 0 ? '−' : '+'}${text}`
-  }
+  const quantity = (unit: InventoryUnit, value: number, signed = false) =>
+    formatQuantity(t, unit, value, signed)
   return {
     t,
     language,

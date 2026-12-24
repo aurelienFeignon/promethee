@@ -13,8 +13,11 @@ export const maxProjectMaterials = 100
 export const materialStatuses = ['ok', 'short', 'low'] as const
 export const materialStatusSchema = z.enum(materialStatuses)
 
+/** Longest note of a line of the bill. */
+export const maxMaterialNoteLength = 500
+
 const plannedQuantitySchema = z.number().int().min(1).max(maxInventoryQuantity)
-const noteSchema = optionalText(500)
+const noteSchema = optionalText(maxMaterialNoteLength)
 
 export const projectMaterialInputSchema = z
   .object({
@@ -118,3 +121,12 @@ export type ProjectMaterialUpdateData = z.output<
   typeof projectMaterialUpdateSchema
 >
 export type ConsumptionData = z.output<typeof consumptionInputSchema>
+
+/**
+ * Lines the stock covers, the only ones offered for use; `blocked` leaves
+ * out the lines a refused use reported short.
+ */
+export const coverable = (
+  lines: ProjectMaterial[],
+  blocked?: ReadonlyMap<string, unknown>,
+) => lines.filter(({ id, status }) => status !== 'short' && !blocked?.has(id))
