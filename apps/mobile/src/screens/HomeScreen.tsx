@@ -1,4 +1,4 @@
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import {
@@ -13,6 +13,8 @@ import {
   SectionTitle,
   Wrap,
   Title,
+  Text,
+  Overline,
 } from '../components/ui'
 import { useCatalog, useLearningResume, useRewards } from '../learning/queries'
 import type { Learner } from '../learning/queries'
@@ -190,12 +192,9 @@ function ResumeCard({
     : null
   return (
     <Panel>
-      <Text
-        accessibilityRole="header"
-        style={{ color: palette.primary, fontWeight: '700', fontSize: 14 }}
-      >
-        {t('resumeTitle').toUpperCase()}
-      </Text>
+      <Overline tone="primary" header>
+        {t('resumeTitle')}
+      </Overline>
       <QueryState query={query} loadingText={t('resumeLoading')} />
       {next && (
         <>
@@ -203,11 +202,7 @@ function ResumeCard({
             <Text style={{ color: palette.info }}>
               {next.course.title} · {next.module.title}
             </Text>
-            <Text
-              style={{ color: palette.text, fontSize: 20, fontWeight: '700' }}
-            >
-              {next.lesson.title}
-            </Text>
+            <Title>{next.lesson.title}</Title>
             <Body muted>
               {step?.label ?? t('resumeNext')} ·{' '}
               {t('curriculum:duration', { minutes: next.lesson.minutes })}

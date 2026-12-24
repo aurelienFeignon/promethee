@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import {
   adjustmentReasons,
@@ -21,6 +21,7 @@ import {
   SectionTitle,
   Wrap,
   WriteError,
+  Text,
 } from '../components/ui'
 import { conflictCurrent } from '../api'
 import { useDate, useQuantity } from '../format'

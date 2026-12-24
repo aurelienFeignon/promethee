@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import {
   Body,
@@ -11,6 +11,7 @@ import {
   RequestError,
   SectionTitle,
   Title,
+  Text,
 } from '../components/ui'
 import { pickFile, useArtifacts, useUploadArtifact } from '../library/queries'
 import type { PickedFile } from '../library/queries'

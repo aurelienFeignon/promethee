@@ -461,6 +461,10 @@ it('tells where to upload when the learner has no file', async () => {
   expect(
     await screen.findByRole('header', { name: 'Déposer un fichier STL' }),
   ).toBeOnTheScreen()
+  // The library reads its own list, empty too.
+  expect(
+    await screen.findByText('Aucun fichier STL dans l’atelier.'),
+  ).toBeOnTheScreen()
 })
 
 it(

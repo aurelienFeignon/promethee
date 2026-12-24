@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Image, Text, View } from 'react-native'
+import { Image, View } from 'react-native'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import type { Profile } from '@promethee/api-client'
@@ -15,6 +15,7 @@ import {
   RequestError,
   SectionTitle,
   Title,
+  Text,
 } from '../components/ui'
 import {
   useDevices,
@@ -24,7 +25,7 @@ import {
 import { useExclusive } from '../exclusive'
 import type { Learner } from '../learning/queries'
 import { themeModes } from '../storage'
-import { radius, space, useThemeChoice, usePalette } from '../theme'
+import { fonts, radius, space, useThemeChoice, usePalette } from '../theme'
 
 /**
  * « Mon compte », as the account dialog of the site: the profile and its
@@ -100,8 +101,11 @@ function ProfileCard({
               backgroundColor: palette.primary,
             }}
           >
+            {/* Decorative initial in a disc of fixed size: it does not scale. */}
             <Text
+              allowFontScaling={false}
               style={{
+                fontFamily: fonts.heading,
                 color: palette.onPrimary,
                 fontSize: 26,
                 fontWeight: '800',

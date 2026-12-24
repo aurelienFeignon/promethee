@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { choiceIds } from '@promethee/api-client'
 import type { ExerciseChoice } from '@promethee/api-client'
@@ -12,6 +12,7 @@ import {
   QueryState,
   RequestError,
   SectionTitle,
+  Text,
 } from '../components/ui'
 import { space, usePalette } from '../theme'
 import { FallbackNotice } from './parts'

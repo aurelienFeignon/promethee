@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Pressable, Text, View } from 'react-native'
+import { Pressable, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { Body, MetaLabel, Panel, SectionTitle } from '../components/ui'
-import { monoFont, radius, space, touchSize, usePalette } from '../theme'
+import { Body, MetaLabel, Panel, SectionTitle, Text } from '../components/ui'
+import { fonts, radius, space, touchSize, usePalette } from '../theme'
 
 /**
  * Dimensioned drawing of the first FreeCAD sketch, drawn with views as the
@@ -14,8 +14,8 @@ export function SketchDiagram() {
   const palette = usePalette()
   const dimension = {
     color: palette.info,
-    fontFamily: monoFont,
-    fontWeight: '600',
+    fontFamily: fonts.mono,
+    fontWeight: '500',
     fontSize: 14,
   } as const
   return (

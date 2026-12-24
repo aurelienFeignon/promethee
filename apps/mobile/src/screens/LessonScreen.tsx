@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Pressable, Text, View } from 'react-native'
+import { Pressable, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import {
   Body,
@@ -12,6 +12,7 @@ import {
   useScrollToView,
   type ViewRef,
   Title,
+  Text,
 } from '../components/ui'
 import {
   BeginnerHelp,
@@ -177,6 +178,7 @@ function LessonHero({
       >
         <Pressable
           accessibilityRole="link"
+          accessibilityLabel={courseTitle ?? t('backToCourse')}
           onPress={onCourse}
           style={{ minHeight: touchSize, justifyContent: 'center' }}
         >

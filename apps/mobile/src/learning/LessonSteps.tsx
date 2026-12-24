@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Pressable, Text, View } from 'react-native'
+import { Pressable, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import type { createApiClient } from '@promethee/api-client'
 import {
@@ -12,8 +12,10 @@ import {
   Panel,
   RequestError,
   SectionTitle,
+  Title,
   Wrap,
   type ViewRef,
+  Text,
 } from '../components/ui'
 import { radius, space, touchSize, usePalette } from '../theme'
 import type { useSaveBookmark } from './queries'
@@ -111,19 +113,11 @@ export function LessonSteps({
               >
                 {isDone && !isBookmarked ? '✓' : number}
               </Badge>
-              <Text
-                accessibilityRole="header"
-                style={{
-                  flex: 1,
-                  color: palette.text,
-                  fontSize: 18,
-                  fontWeight: '700',
-                }}
-              >
+              <Title size="small">
                 {t('playerProgress', { step: number, count: steps.length })}
                 {' · '}
                 {step.title}
-              </Text>
+              </Title>
             </View>
             {step.instruction.split('\n\n').map((paragraph, at) => (
               <Body key={at} muted>

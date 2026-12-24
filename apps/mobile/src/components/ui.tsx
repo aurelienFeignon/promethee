@@ -6,23 +6,44 @@ import {
   RefreshControl,
   ScrollView,
   StyleSheet,
-  Text,
+  Text as NativeText,
   TextInput,
   View,
 } from 'react-native'
-import type { TextInputProps } from 'react-native'
+import type { TextInputProps, TextProps } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { StatusBar } from 'expo-status-bar'
 import { useTranslation } from 'react-i18next'
 import { ApiError, ConflictError } from '@promethee/api-client'
 import { locales, resolveLocale } from '@promethee/i18n'
-import { labelText, radius, space, touchSize, usePalette } from '../theme'
+import {
+  fonts,
+  labelText,
+  radius,
+  space,
+  touchSize,
+  usePalette,
+} from '../theme'
 import type { Palette } from '../theme'
 
 /** Scrolling content of the current page, for in-page links. */
 type ScrollViewRef = ComponentRef<typeof ScrollView>
 /** Host view instance, to measure or scroll to. */
 export type ViewRef = ComponentRef<typeof View>
+
+/** Body face of the app, under any style that names another. */
+const bodyFont = { fontFamily: fonts.body } as const
+/** Heading face, for the brand and the titles. */
+const headingFont = { fontFamily: fonts.heading } as const
+
+/**
+ * Text of the app, in the body face: screens import it in place of the
+ * React Native one, so that no screen names a face. It scales with the
+ * system font size, as every text of the app.
+ */
+export function Text({ style, ...props }: TextProps) {
+  return <NativeText {...props} style={[bodyFont, style]} />
+}
 
 const PageScroll = createContext<RefObject<ScrollViewRef | null> | null>(null)
 
@@ -107,7 +128,13 @@ export function Screen({
       >
         <View style={styles.header}>
           <Text
-            style={{ color: palette.primary, fontSize: 20, fontWeight: '800' }}
+            style={{
+              ...headingFont,
+              flexShrink: 1,
+              color: palette.primary,
+              fontSize: 20,
+              fontWeight: '800',
+            }}
           >
             {t('common:brand')}
           </Text>
@@ -147,7 +174,12 @@ export function Screen({
         </View>
         <Text
           accessibilityRole="header"
-          style={{ color: palette.text, fontSize: 26, fontWeight: '800' }}
+          style={{
+            ...headingFont,
+            color: palette.text,
+            fontSize: 26,
+            fontWeight: '800',
+          }}
         >
           {title}
         </Text>
@@ -176,7 +208,12 @@ export function Title({
   return (
     <Text
       accessibilityRole="header"
-      style={{ color: palette.text, flexShrink: 1, ...titleSizes[size] }}
+      style={{
+        ...headingFont,
+        color: palette.text,
+        flexShrink: 1,
+        ...titleSizes[size],
+      }}
     >
       {children}
     </Text>
@@ -240,7 +277,7 @@ export function Button({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
@@ -455,8 +492,10 @@ export function RequestError({ error }: { error: unknown }) {
 const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     justifyContent: 'space-between',
     alignItems: 'center',
+    gap: space(2),
   },
   row: { flexDirection: 'row', gap: space(2) },
   wrap: {
@@ -506,6 +545,8 @@ export function SectionTitle({
       <Text
         accessibilityRole="header"
         style={{
+          ...headingFont,
+          flexShrink: 1,
           color: palette[tone],
           fontSize: 20,
           fontWeight: '700',
@@ -515,6 +556,37 @@ export function SectionTitle({
       </Text>
       {aside}
     </View>
+  )
+}
+
+/**
+ * Overline above a title, in capitals as the mockups. Screen readers get
+ * the words as written, which they read better than capitals.
+ */
+export function Overline({
+  children,
+  tone,
+  header = false,
+}: {
+  children: string
+  /** Colour of the words; without one, the muted text. */
+  tone?: Tone
+  header?: boolean
+}) {
+  const palette = usePalette()
+  return (
+    <Text
+      accessibilityRole={header ? 'header' : undefined}
+      accessibilityLabel={children}
+      style={{
+        ...labelText,
+        color: toneColor(palette, tone),
+        fontSize: 13,
+        fontWeight: '700',
+      }}
+    >
+      {children.toUpperCase()}
+    </Text>
   )
 }
 
@@ -609,8 +681,9 @@ export function Badge({
       importantForAccessibility="no-hide-descendants"
       accessibilityElementsHidden
       style={{
-        width: 32,
-        height: 32,
+        minWidth: 32,
+        minHeight: 32,
+        paddingHorizontal: space(1),
         borderRadius: radius.base,
         alignItems: 'center',
         justifyContent: 'center',
@@ -817,7 +890,7 @@ export function Tabs<T extends string>({
               style={{
                 color: selected ? palette.primary : palette.muted,
                 fontSize: 16,
-                fontWeight: selected ? '700' : '500',
+                fontWeight: selected ? '700' : '400',
                 textAlign: 'center',
               }}
             >

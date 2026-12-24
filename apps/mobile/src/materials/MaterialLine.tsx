@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import {
   maxInventoryQuantity,
@@ -15,11 +15,12 @@ import {
   MetaLabel,
   WriteError,
   Title,
+  Text,
 } from '../components/ui'
 import type { Tone } from '../components/ui'
 import { conflictCurrent } from '../api'
 import { useQuantity } from '../format'
-import { monoFont, radius, space, usePalette } from '../theme'
+import { fonts, radius, space, usePalette } from '../theme'
 import type { ProjectMaterialsState } from './queries'
 
 /** The status is always written; the colour only reinforces it. */
@@ -62,7 +63,7 @@ export function MaterialLine({
   const quantity = useQuantity()
   const { item } = line
   const name = { name: item.name }
-  const meta = { color: palette.muted, fontFamily: monoFont }
+  const meta = { color: palette.muted, fontFamily: fonts.mono }
   return (
     <View
       style={{

@@ -1,8 +1,16 @@
-import { Text } from 'react-native'
+import { StyleSheet, Text } from 'react-native'
 import { act, render, screen } from '@testing-library/react-native'
 import { I18nextProvider } from 'react-i18next'
+import { designTokens } from '@promethee/design-tokens'
 import { createI18n } from '@promethee/i18n'
-import { maxRefreshMs, Screen } from './components/ui'
+import {
+  Text as AppText,
+  maxRefreshMs,
+  Overline,
+  Screen,
+  SectionTitle,
+  Title,
+} from './components/ui'
 import { pullControl, pullToRefresh } from './test/screen'
 
 afterEach(() => {
@@ -71,4 +79,28 @@ it('stops the spinner timer when the page goes away', async () => {
   const clear = jest.spyOn(globalThis, 'clearTimeout')
   await unmount()
   expect(clear).toHaveBeenCalledWith(timer)
+})
+
+it('sets the titles in the heading face and any other text in the body face', async () => {
+  const i18n = await createI18n('fr')
+  await render(
+    <I18nextProvider i18n={i18n}>
+      <Screen title="Projets" onLanguage={() => {}}>
+        <Title>Robot</Title>
+        <SectionTitle>Matériel</SectionTitle>
+        <AppText style={{ fontWeight: '700' }}>Trois vis</AppText>
+        <Overline tone="primary">Reprendre</Overline>
+      </Screen>
+    </I18nextProvider>,
+  )
+  const face = (text: string) =>
+    StyleSheet.flatten(screen.getByText(text).props.style).fontFamily
+  expect(['Prométhée', 'Projets', 'Robot', 'Matériel'].map(face)).toEqual(
+    Array(4).fill(designTokens.font.heading),
+  )
+  expect(face('Trois vis')).toBe(designTokens.font.body)
+  expect(screen.getByText('Trois vis')).toHaveStyle({ fontWeight: '700' })
+  // An overline shows capitals but reads the words as written.
+  expect(screen.getByLabelText('Reprendre')).toHaveTextContent('REPRENDRE')
+  expect(face('REPRENDRE')).toBe(designTokens.font.body)
 })

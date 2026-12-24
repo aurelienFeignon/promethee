@@ -20,14 +20,21 @@ export function usePalette(): Palette {
 export const { radius, touchSize } = designTokens
 /** Spacing unit of the tokens, in density-independent pixels. */
 export const space = (steps: number) => steps * designTokens.spacing
-/** Monospace face of real code and technical drawings; Android names it so. */
-export const monoFont = 'monospace'
 /**
- * Labels, pills and badges: the system face with the slight tracking of
- * the « label » style of the mockups (0.02 to 0.04 em), until the brand
- * faces are bundled. Android's monospace reads as a typewriter.
+ * Brand faces of the site: Manrope for the titles, Inter for the text and
+ * JetBrains Mono for the dimensions and technical values. The expo-font
+ * plugin (app.json) embeds their static weights in the APK and registers
+ * each family with its weights, so `fontWeight` picks the face. Without
+ * them, as in Expo Go, Android draws the system face.
  */
-export const labelText = { letterSpacing: 0.4 } as const
+export const fonts = designTokens.font
+/**
+ * Labels, pills and badges: the body face with the slight tracking of the
+ * « label » style of the mockups (0.02 to 0.04 em). The site sets them in
+ * JetBrains Mono; the app keeps it for the dimensions, as a mono label
+ * wraps sooner on a phone.
+ */
+export const labelText = { fontFamily: fonts.body, letterSpacing: 0.4 } as const
 
 /** Applies a colour scheme to the whole app: `system` follows the device. */
 function applyTheme(mode: ThemeMode) {

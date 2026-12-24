@@ -1,8 +1,8 @@
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import type { InventoryItem } from '@promethee/api-client'
-import { Body, MetaLabel, Wrap, Title } from '../components/ui'
-import { monoFont, space, usePalette } from '../theme'
+import { Body, MetaLabel, Wrap, Title, Text } from '../components/ui'
+import { fonts, space, usePalette } from '../theme'
 import { useQuantity } from '../format'
 
 /** Category, low stock, name, stock, threshold, location and note. */
@@ -29,14 +29,14 @@ export function ItemSummary({
       </Text>
       <View style={{ gap: space(1) }}>
         {item.lowStockThreshold !== null && (
-          <Text style={{ color: palette.muted, fontFamily: monoFont }}>
+          <Text style={{ color: palette.muted, fontFamily: fonts.mono }}>
             {t('threshold', {
               quantity: quantity(item.unit, item.lowStockThreshold),
             })}
           </Text>
         )}
         {item.location && (
-          <Text style={{ color: palette.muted, fontFamily: monoFont }}>
+          <Text style={{ color: palette.muted, fontFamily: fonts.mono }}>
             {t('location', { location: item.location })}
           </Text>
         )}

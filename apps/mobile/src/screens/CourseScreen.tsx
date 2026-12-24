@@ -1,4 +1,4 @@
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import type { Course, CourseProgress } from '@promethee/api-client'
 import {
@@ -9,8 +9,8 @@ import {
   ProgressBar,
   QueryState,
   SectionTitle,
-  toneColor,
   Title,
+  Overline,
 } from '../components/ui'
 import {
   useCourse,
@@ -40,7 +40,6 @@ export function CourseScreen({
   navigate: Navigate
 }) {
   const { t } = useTranslation('curriculum')
-  const palette = usePalette()
   const query = useCourse(learner, courseSlug)
   const progress = useLearningProgress(learner)
   const course = query.data
@@ -55,15 +54,7 @@ export function CourseScreen({
         <>
           <Panel>
             <CourseArt slug={course.slug} />
-            <Text
-              style={{
-                color: palette.primary,
-                fontWeight: '700',
-                fontSize: 13,
-              }}
-            >
-              {t('catalog').toUpperCase()}
-            </Text>
+            <Overline tone="primary">{t('catalog')}</Overline>
             <Title size="large">{course.title}</Title>
             <Body muted>{course.summary}</Body>
             <CourseAudience audience={course.audience} />
@@ -122,21 +113,14 @@ function ModulePath({
             }}
           >
             <Panel>
-              <Text
-                style={{
-                  color: toneColor(palette, tone),
-                  fontWeight: '700',
-                  fontSize: 13,
-                }}
-              >
-                {(state
+              <Overline tone={tone}>
+                {state
                   ? t('moduleStatus', {
                       position: index + 1,
                       status: state.status,
                     })
-                  : t('moduleNumber', { position: index + 1 })
-                ).toUpperCase()}
-              </Text>
+                  : t('moduleNumber', { position: index + 1 })}
+              </Overline>
               <Title>{module.title}</Title>
               {state && (
                 <MetaLabel tone={tone}>

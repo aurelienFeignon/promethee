@@ -17,6 +17,48 @@
       },
       "allowBackup": false
     },
-    "plugins": ["expo-secure-store", "expo-localization"]
+    "plugins": [
+      "expo-secure-store",
+      "expo-localization",
+      [
+        "expo-font",
+        {
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Manrope",
+                "fontDefinitions": [
+                  { "path": "./assets/fonts/manrope_bold.ttf", "weight": 700 },
+                  {
+                    "path": "./assets/fonts/manrope_extrabold.ttf",
+                    "weight": 800
+                  }
+                ]
+              },
+              {
+                "fontFamily": "Inter",
+                "fontDefinitions": [
+                  { "path": "./assets/fonts/inter_regular.ttf", "weight": 400 },
+                  {
+                    "path": "./assets/fonts/inter_semibold.ttf",
+                    "weight": 600
+                  },
+                  { "path": "./assets/fonts/inter_bold.ttf", "weight": 700 }
+                ]
+              },
+              {
+                "fontFamily": "JetBrains Mono",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/jetbrainsmono_medium.ttf",
+                    "weight": 500
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    ]
   }
 }
