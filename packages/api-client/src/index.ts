@@ -23,6 +23,9 @@ import {
   learningResumeSchema,
   bookmarkSchema,
   courseSchema,
+  deviceKeySchema,
+  deviceSignInResultSchema,
+  devicesSchema,
   lessonSchema,
   errorSchema,
   infoSchema,
@@ -44,6 +47,7 @@ import type {
   ApiErrorBody,
   ApiErrorCode,
   ConsumptionInput,
+  DeviceSignIn,
   ExerciseChoice,
   MaterialShortage,
   ProjectMaterialInput,
@@ -63,6 +67,10 @@ import type {
 } from '@promethee/contracts'
 export type {
   Audience,
+  Device,
+  DeviceKey,
+  DeviceSignIn,
+  DeviceSignInResult,
   Profile,
   RealtimeEvent,
   CourseSummary,
@@ -155,8 +163,29 @@ type Schema<T> = {
 interface ClientOptions {
   baseUrl?: string
   getLanguage: () => string
+  /** Extra headers of each request, such as a device key (mobile). */
   getHeaders?: () => HeadersInit
   credentials?: RequestCredentials
+  /**
+   * The API sits behind Cloudflare Access (mobile): a reply that is not
+   * the API's, an HTML page or a redirection elsewhere, means the Access
+   * token is missing or expired and throws ACCESS_REQUIRED.
+   */
+  behindAccess?: boolean
+}
+
+/** Scheme and host of an absolute URL; React Native has no full URL API. */
+function originOf(url: string) {
+  return /^https?:\/\/[^/?#]+/i.exec(url)?.[0].toLowerCase()
+}
+
+/** The reply comes from the Access login and not from the API. */
+function isAccessChallenge(response: Response, prefix: string) {
+  const type = response.headers.get('Content-Type') ?? ''
+  return (
+    type.startsWith('text/html') ||
+    (response.redirected && originOf(response.url) !== originOf(prefix))
+  )
 }
 
 export function createApiClient(options: ClientOptions) {
@@ -207,6 +236,8 @@ export function createApiClient(options: ClientOptions) {
       if (signal?.aborted) throw error
       throw new ApiError('NETWORK_ERROR')
     }
+    if (options.behindAccess && isAccessChallenge(response, prefix))
+      throw new ApiError('ACCESS_REQUIRED', response.status)
     let body: unknown
     try {
       body =
@@ -613,5 +644,25 @@ export function createApiClient(options: ClientOptions) {
     login: (payload: Login) =>
       parse(request('/auth/login', { method: 'POST', payload }), profileSchema),
     logout: () => noContent(request('/auth/logout', { method: 'POST' })),
+    /** Signs a mobile device in; the key is in this reply only. */
+    signInDevice: (payload: DeviceSignIn) =>
+      parse(
+        request('/auth/devices', { method: 'POST', payload }),
+        deviceSignInResultSchema,
+      ),
+    listDevices: (signal?: AbortSignal) =>
+      parse(request('/auth/devices', { signal }), devicesSchema),
+    revokeDevice: (id: string) =>
+      noContent(
+        request(`/auth/devices/${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+        }),
+      ),
+    /** Replaces the key of the calling device; the old one stops working. */
+    rotateDeviceKey: () =>
+      parse(
+        request('/auth/devices/current/token', { method: 'POST' }),
+        deviceKeySchema,
+      ),
   }
 }

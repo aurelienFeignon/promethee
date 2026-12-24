@@ -73,6 +73,13 @@ const material = {
   shortage: 0,
 }
 const materials = { entries: [material] }
+const device = {
+  id,
+  name: 'Pixel',
+  createdAt: at,
+  lastUsedAt: at,
+  current: true,
+}
 const lesson = '/paths/free%20cad/modules/d%2Fx/lessons/s%3F1'
 
 let fetchMock: ReturnType<typeof vi.fn<typeof fetch>>
@@ -137,6 +144,54 @@ describe('request', () => {
     expect(init.body).toBeUndefined()
     expect(headers.has('content-type')).toBe(false)
     expect(headers.get('accept-language')).toBe('fr')
+  })
+
+  it('reports the Cloudflare Access login as ACCESS_REQUIRED behind Access', async () => {
+    const accessPage = () => {
+      const page = new Response('<html></html>', {
+        status: 200,
+        headers: { 'Content-Type': 'text/html; charset=utf-8' },
+      })
+      return page
+    }
+    const behind = client({
+      baseUrl: 'https://atelier.example',
+      behindAccess: true,
+    })
+    fetchMock.mockResolvedValueOnce(accessPage())
+    await expect(behind.getInfo()).rejects.toMatchObject({
+      code: 'ACCESS_REQUIRED',
+      status: 200,
+    })
+    const redirected = Response.json({ ok: true })
+    Object.defineProperties(redirected, {
+      redirected: { value: true },
+      url: { value: 'https://team.cloudflareaccess.com/cdn-cgi/access/login' },
+    })
+    fetchMock.mockResolvedValueOnce(redirected)
+    await expect(behind.getInfo()).rejects.toMatchObject({
+      code: 'ACCESS_REQUIRED',
+    })
+    // Same-origin redirections and API errors keep their meaning.
+    const local = Response.json({ name: 'Prométhée', apiVersion: 1 })
+    Object.defineProperties(local, {
+      redirected: { value: true },
+      url: { value: 'https://atelier.example/api/v1/info' },
+    })
+    fetchMock.mockResolvedValueOnce(local)
+    await expect(behind.getInfo()).resolves.toEqual({
+      name: 'Prométhée',
+      apiVersion: 1,
+    })
+    respond({ error: { code: 'UNAUTHENTICATED' } }, 401)
+    await expect(behind.getProfile()).rejects.toMatchObject({
+      code: 'UNAUTHENTICATED',
+    })
+    // Without the option, the web client keeps its previous errors.
+    fetchMock.mockResolvedValueOnce(accessPage())
+    await expect(client().getInfo()).rejects.toMatchObject({
+      code: 'INVALID_RESPONSE',
+    })
   })
 
   it('keeps a base URL without trailing slash unchanged', () => {
@@ -336,6 +391,10 @@ describe('no-content operations', () => {
     [
       'deleteInventoryItem',
       (api: ReturnType<typeof client>) => api.deleteInventoryItem('i/1', 2),
+    ],
+    [
+      'revokeDevice',
+      (api: ReturnType<typeof client>) => api.revokeDevice('d/1'),
     ],
     [
       'removeRealization',
@@ -783,6 +842,37 @@ const operations: {
     method: 'GET',
     url: '/users',
     response: [profile],
+  },
+  {
+    name: 'signInDevice',
+    call: (api) =>
+      api.signInDevice({
+        email: 'louve@example.com',
+        password: 'secret',
+        deviceName: 'Pixel',
+      }),
+    method: 'POST',
+    url: '/auth/devices',
+    payload: {
+      email: 'louve@example.com',
+      password: 'secret',
+      deviceName: 'Pixel',
+    },
+    response: { device, token: 'a'.repeat(64), profile },
+  },
+  {
+    name: 'listDevices',
+    call: (api, signal) => api.listDevices(signal),
+    method: 'GET',
+    url: '/auth/devices',
+    response: [device],
+  },
+  {
+    name: 'rotateDeviceKey',
+    call: (api) => api.rotateDeviceKey(),
+    method: 'POST',
+    url: '/auth/devices/current/token',
+    response: { device, token: 'b'.repeat(64) },
   },
 ]
 
