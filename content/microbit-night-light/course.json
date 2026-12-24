@@ -1,0 +1,1155 @@
+{
+  "slug": "microbit-night-light",
+  "translations": {
+    "fr": {
+      "title": "micro:bit : ma veilleuse",
+      "summary": "Programme une carte micro:bit dans ton navigateur pour qu’elle s’allume toute seule quand la pièce devient sombre. Tu dessines avec ses LED, tu mesures la lumière de ta chambre le jour et le soir, tu choisis ton seuil et tu écris ta première condition « si … sinon ». Ensuite, la carte part sur deux piles AAA dans un boîtier en PLA clair, dessiné par un adulte et imprimé avec lui. Tu la personnalises, puis tu la présentes à la personne de ton choix. La veilleuse sert le soir, avec un adulte, et on l’éteint au coucher. L’éditeur MakeCode s’utilise sans compte. Pour l’impression, il est conseillé d’avoir suivi « Ma première impression » : l’adulte est l’opérateur et tu es le copilote."
+    },
+    "en": {
+      "title": "micro:bit: my night light",
+      "summary": "Program a micro:bit board in your browser so that it switches on by itself when the room gets dark. You draw with its LEDs, measure the light in your bedroom by day and in the evening, choose your threshold and write your first “if … else” condition. Then the board runs on two AAA batteries inside a light-coloured PLA case, designed by an adult and printed with them. You personalise it, then present it to the person of your choice. The night light is for the evening, with an adult, and it is switched off at bedtime. The MakeCode editor works without an account. For printing, it is a good idea to have done “My first print”: the adult is the operator and you are the co-pilot."
+    }
+  },
+  "audience": {
+    "minAge": 10
+  },
+  "modules": [
+    {
+      "slug": "get-to-know-the-board",
+      "translations": {
+        "fr": {
+          "title": "Faire connaissance"
+        },
+        "en": {
+          "title": "Getting to know the board"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "meet-the-board",
+          "minutes": 10,
+          "translations": {
+            "fr": {
+              "title": "Découvrir la carte",
+              "summary": "Repère les boutons A et B, les 25 LED, la prise USB et le connecteur des piles de la carte micro:bit, et découvre que ses LED sentent aussi la lumière.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : le matériel et la fiche d’urgence",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nMatériel : une carte micro:bit V2 en pack Go (vérifiez le contenu de la boîte : en principe la carte, un câble USB, un boîtier pour 2 piles AAA et 2 piles AAA), deux piles AAA alcalines de rechange, un ordinateur avec Chrome ou Edge, le carnet d’atelier en papier et un crayon. La Fondation micro:bit demande des piles alcalines ou zinc, jamais rechargeables ; ici, alcalines. Si vous en achetez un, préférez un boîtier à piles avec interrupteur.\n\nMakeCode (makecode.microbit.org) est un service en ligne qui fonctionne sans compte : l’enfant ne clique ni sur « Se connecter » ni sur « Partager », qui met le projet sur Internet. Les projets restent dans le navigateur de cet ordinateur. Aucune donnée personnelle de l’enfant n’est demandée.\n\nLa carte n’est pas un jouet : la Fondation demande de la garder hors de portée des enfants de moins de 8 ans et de ne pas la laisser branchée sans surveillance. Dans ce parcours, la veilleuse sert le soir en votre présence, et on l’éteint au coucher, piles débranchées ou interrupteur sur OFF.\n\nLes leçons « Dessiner avec les LED », « Envoyer sur la carte », « Faire marcher la carte sur piles », « Lire la lumière », « S’il fait noir, j’allume », « Monter ma veilleuse », « Régler ma veilleuse », « Personnaliser ma veilleuse » et « Présenter ma veilleuse » peuvent faire clignoter les LED, moins de 2 fois par seconde (le voyant jaune de copie : fréquence à vérifier). Si votre enfant ou une personne présente a une épilepsie, en particulier sensible à la lumière, demandez l’avis de son médecin avant ces leçons. Arrêtez la séance en cas de malaise, de vision trouble ou de mouvements inhabituels. Rien n’est enregistré dans Prométhée.\n\nSi un incident arrive avec la carte ou les piles :\n- Carte, pile ou fil qui chauffe, sent bizarre ou fume : débranchez en pinçant le connecteur, ou mettez l’interrupteur sur OFF, sans tirer sur les fils et sans vous brûler. Posez l’ensemble sur une surface dure, loin du lit et des tissus, et laissez refroidir. Si la fumée continue ou si une flamme apparaît, suivez la ligne « Flammes » de la fiche d’urgence. Ne réutilisez ni la carte ni les piles.\n- Pile qui a coulé : mettez des gants de ménage, glissez la pile et le boîtier abîmé dans un sachet fermé pour la collecte, puis lavez-vous les mains. Peau touchée : rincer à l’eau tiède au moins 15 minutes, puis savon ; consultez si la peau reste rouge ou douloureuse. Œil touché : rincer au moins 15 minutes, paupières ouvertes, comme le dit la ligne « Produit dans l’œil » de la fiche d’urgence, puis demandez tout de suite un avis médical (centre antipoison ou 15), même sans douleur.\n- Pile avalée, quelle qu’elle soit : appelez le 15 immédiatement, rien à boire ni à manger, ne faites pas vomir, gardez l’emballage.\nAprès un incident, la séance s’arrête ; on reprend à une autre séance, avec une carte et des piles en bon état.\n\nLa fiche d’urgence des parcours imprimante sert ici et à la leçon « Imprimer le boîtier ». Si elle existe grâce à « Ma première impression », vérifiez qu’elle est à jour et affichée. Sinon, préparez-la avec le texte de l’étape « Pour l’adulte, avant la séance : la fiche d’urgence » de la leçon « Faire connaissance avec l’imprimante ». On ne la recopie pas ici."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : reconnaître les parties de la carte micro:bit, un petit ordinateur d’environ 5 × 4 cm. À la fin du parcours, elle sera une veilleuse qui s’allume toute seule quand la pièce devient sombre.\n\nPour l’adulte : laissez l’enfant chercher lui-même. Posez une question : « À ton avis, à quoi sert ce bouton ? »"
+                },
+                {
+                  "title": "Sécurité : la carte par les bords",
+                  "instruction": "Avant de prendre la carte, touche un objet en métal, comme un pied de table : tu enlèves l’électricité statique de tes mains, une petite étincelle qui peut abîmer la carte. Tiens-la par les bords, sans toucher les petites pièces noires. Quand elle est allumée, touche-la le moins possible, toujours par les bords. Jamais avec les mains mouillées, ni près d’un verre d’eau. Ne pose jamais d’objet en métal sur la carte (clé, trombone, pièce) : la Fondation micro:bit dit que ça peut brûler ou mettre le feu. Quand tu ne t’en sers pas, elle reste dans son sachet antistatique, un sachet qui la protège de l’électricité statique.\n\nPas de piles aujourd’hui : la carte reste éteinte.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Repérer les parties",
+                  "instruction": "Pose la carte à plat, les 25 petites lumières vers toi. Ce sont des LED, des lampes minuscules, rangées en carré de 5 sur 5 : c’est l’écran de la carte. Repère le bouton A à gauche de l’écran et le bouton B à droite.\n\nRetourne la carte. Repère la prise USB en haut et le petit connecteur des piles à côté.\n\nNote dans ton carnet : « boutons A et B, 25 LED, prise USB, connecteur des piles »."
+                },
+                {
+                  "title": "L’écran sert aussi d’œil",
+                  "instruction": "Les LED ont un deuxième métier : elles sentent la lumière. La carte s’en sert comme capteur de lumière. Un capteur est une pièce qui mesure quelque chose autour d’elle. Ta veilleuse l’utilisera pour savoir s’il fait noir.\n\nÉcris : « capteur de lumière = les LED »."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Invente un nom pour ta future veilleuse, sans ton prénom, et écris-le en haut de la page du carnet."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Ton carnet contient les quatre parties et le nom de ta veilleuse. Range la carte dans son sachet antistatique, puis dans sa boîte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton carnet nomme les boutons A et B, les 25 LED, la prise USB et le connecteur des piles, et dit que les LED servent aussi de capteur de lumière. La carte est rangée dans son sachet.\n\nRaconte à l’adulte, si tu veux : quelle partie t’a le plus surpris ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Discover the board",
+              "summary": "Find buttons A and B, the 25 LEDs, the USB socket and the battery connector on the micro:bit board, and discover that its LEDs also sense light.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the equipment and the emergency sheet",
+                  "instruction": "For the adult. Read this step on your own, before the session: it does not count in the lesson time.\n\nEquipment: a micro:bit V2 board in a Go pack (check what is in the box: normally the board, a USB cable, a holder for 2 AAA batteries and 2 AAA batteries), two spare alkaline AAA batteries, a computer with Chrome or Edge, the paper workshop notebook and a pencil. The Micro:bit Foundation asks for alkaline or zinc batteries, never rechargeable ones; here, alkaline. If you buy one, prefer a battery holder with a switch.\n\nMakeCode (makecode.microbit.org) is an online service that works without an account: the child clicks neither “Sign in” nor “Share”, which puts the project on the Internet. Projects stay in this computer’s browser. No personal data about the child is asked for.\n\nThe board is not a toy: the Foundation asks you to keep it out of reach of children under 8 and not to leave it plugged in unsupervised. In this course, the night light is used in the evening while you are there, and it is switched off at bedtime, batteries unplugged or switch set to OFF.\n\nThe lessons “Draw with the LEDs”, “Send to the board”, “Run the board on batteries”, “Read the light”, “If it is dark, light up”, “Assemble my night light”, “Tune my night light”, “Personalise my night light” and “Present my night light” can make the LEDs blink, less than twice per second (the yellow copy light: frequency to be checked). If your child or someone present has epilepsy, especially light-sensitive epilepsy, ask their doctor before these lessons. Stop the session if they feel unwell, have blurred vision or make unusual movements. Nothing is recorded in Prométhée.\n\nIf an incident happens with the board or the batteries:\n- Board, battery or wire getting hot, smelling strange or smoking: unplug by pinching the connector, or set the switch to OFF, without pulling the wires and without burning yourself. Put everything on a hard surface, away from the bed and from fabric, and let it cool. If the smoke goes on or a flame appears, follow the “Flames” line of the emergency sheet. Do not use the board or the batteries again.\n- Leaking battery: put on household gloves, slip the battery and the damaged holder into a closed bag for collection, then wash your hands. Skin contact: rinse with lukewarm water for at least 15 minutes, then soap; see a doctor if the skin stays red or painful. Eye contact: rinse for at least 15 minutes with the eyelids open, as the “Chemical in the eye” line of the emergency sheet says, then get medical advice straight away (poison centre or 15), even without pain.\n- Swallowed battery, of any kind: call 15 straight away, nothing to drink or eat, do not make the child vomit, keep the packaging.\nAfter an incident, the session stops; you start again at another session, with a board and batteries in good condition.\n\nThe emergency sheet from the printer courses is used here and in the lesson “Print the case”. If it exists thanks to “My first print”, check that it is up to date and posted. Otherwise, prepare it with the text of the step “For the adult, before the session: the emergency sheet” in the lesson “Say hello to the printer”. It is not copied here."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: recognise the parts of the micro:bit board, a small computer of about 5 × 4 cm. At the end of the course, it will be a night light that switches on by itself when the room gets dark.\n\nFor the adult: let the child search on their own. Ask one question: “What do you think this button is for?”"
+                },
+                {
+                  "title": "Safety: the board by its edges",
+                  "instruction": "Before you pick up the board, touch a metal object, such as a table leg: this removes the static electricity from your hands, a tiny spark that can damage the board. Hold it by the edges, without touching the small black parts. When it is switched on, touch it as little as possible, always by the edges. Never with wet hands, and never near a glass of water. Never put a metal object on the board (key, paper clip, coin): the Micro:bit Foundation says it can cause a burn or a fire. When you are not using it, it stays in its anti-static bag, a bag that protects it from static electricity.\n\nNo batteries today: the board stays switched off.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault."
+                },
+                {
+                  "title": "Find the parts",
+                  "instruction": "Lay the board flat, with the 25 small lights facing you. These are LEDs, tiny lamps, arranged in a square of 5 by 5: this is the board’s display. Find button A on the left of the display and button B on the right.\n\nTurn the board over. Find the USB socket at the top and the small battery connector next to it.\n\nWrite in your notebook: “buttons A and B, 25 LEDs, USB socket, battery connector”."
+                },
+                {
+                  "title": "The display is also an eye",
+                  "instruction": "The LEDs have a second job: they sense light. The board uses them as a light sensor. A sensor is a part that measures something around it. Your night light will use it to know whether it is dark.\n\nWrite: “light sensor = the LEDs”."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Make up a name for your future night light, without your first name, and write it at the top of the notebook page."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Your notebook holds the four parts and the name of your night light. Put the board in its anti-static bag, then in its box."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your notebook names buttons A and B, the 25 LEDs, the USB socket and the battery connector, and says that the LEDs also work as a light sensor. The board is put away in its bag.\n\nTell the adult, if you like: which part surprised you the most?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "open-makecode",
+          "minutes": 10,
+          "translations": {
+            "fr": {
+              "title": "Ouvrir MakeCode et son simulateur",
+              "summary": "Ouvre l’éditeur MakeCode dans le navigateur, sans compte, découvre son simulateur et affiche l’icône de ton choix.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : ouvrir l’éditeur MakeCode et faire tourner ton premier programme dans le simulateur. Un programme est une liste d’instructions que l’ordinateur suit dans l’ordre. La vraie carte reste rangée.\n\nPour l’adulte : restez à côté, mais laissez l’enfant cliquer lui-même."
+                },
+                {
+                  "title": "Sécurité : l’écran et Internet",
+                  "instruction": "Assieds-toi le dos contre le dossier, l’écran à environ une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre : tes yeux se reposent.\n\nSi tu programmes le soir, arrête l’écran au moins une heure avant d’aller te coucher : la lumière d’un écran juste avant de dormir peut retarder le sommeil.\n\nTu n’as pas besoin de compte : ne clique pas sur « Se connecter ». Ne clique pas non plus sur « Partager » : ce bouton met ton projet sur Internet."
+                },
+                {
+                  "title": "Ouvrir MakeCode",
+                  "instruction": "Dans Chrome ou Edge, va sur makecode.microbit.org. MakeCode est l’éditeur : le logiciel où tu emboîtes des blocs, comme des pièces de puzzle. Si la page est en anglais, clique sur la roue dentée en haut à droite, puis sur Language, et choisis Français.\n\nClique sur Nouveau projet. Nomme-le veilleuse, sans ton prénom, puis clique sur Créer."
+                },
+                {
+                  "title": "Découvrir l’éditeur",
+                  "instruction": "À gauche, le simulateur : une carte dessinée qui fait tourner ton programme sans la vraie carte. Au milieu, les catégories de blocs : Base, Entrée, LED, Logique… À droite, deux blocs : « au démarrage », ce que la carte fait une fois en s’allumant, et « toujours », ce qu’elle répète sans arrêt. Une répétition sans fin s’appelle une boucle."
+                },
+                {
+                  "title": "Essayer le simulateur",
+                  "instruction": "Dans Base, fais glisser « montrer l’icône » à l’intérieur de « au démarrage », jusqu’à ce qu’il s’y colle. Un cœur s’affiche sur le simulateur."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Clique sur le petit triangle du bloc : une liste d’icônes s’ouvre. Essaie-en plusieurs, puis garde celle que tu préfères."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Dessine l’icône choisie dans le carnet, sur une grille de 5 × 5 cases. MakeCode enregistre le projet tout seul. Ferme l’onglet."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le projet veilleuse existe dans MakeCode, sans compte, et le simulateur affiche ton icône. Si rien ne s’affiche, vérifie que le bloc est collé dans « au démarrage ».\n\nRaconte à l’adulte, si tu veux : quelle icône as-tu gardée, et pourquoi ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Open MakeCode and its simulator",
+              "summary": "Open the MakeCode editor in the browser, without an account, discover its simulator and show the icon of your choice.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: open the MakeCode editor and run your first program in the simulator. A program is a list of instructions that the computer follows in order. The real board stays put away.\n\nFor the adult: stay nearby, but let the child click on their own."
+                },
+                {
+                  "title": "Safety: the screen and the Internet",
+                  "instruction": "Sit with your back against the chair, the screen about an arm’s length away. At the end of the session, stand up and look far away through the window: your eyes get a rest.\n\nIf you program in the evening, stop using the screen at least one hour before going to bed: the light of a screen just before sleep can delay falling asleep.\n\nYou do not need an account: do not click “Sign in”. Do not click “Share” either: this button puts your project on the Internet."
+                },
+                {
+                  "title": "Open MakeCode",
+                  "instruction": "In Chrome or Edge, go to makecode.microbit.org. MakeCode is the editor: the software where you fit blocks together, like puzzle pieces. If the page is not in English, click the gear wheel at the top right, then Language, and choose English.\n\nClick New Project. Name it nightlight, without your first name, then click Create."
+                },
+                {
+                  "title": "Discover the editor",
+                  "instruction": "On the left, the simulator: a drawn board that runs your program without the real board. In the middle, the block categories: Basic, Input, LED, Logic… On the right, two blocks: “on start”, what the board does once when it switches on, and “forever”, what it repeats non-stop. An endless repetition is called a loop."
+                },
+                {
+                  "title": "Try the simulator",
+                  "instruction": "In Basic, drag “show icon” inside “on start”, until it snaps into place. A heart appears on the simulator."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Click the small triangle on the block: a list of icons opens. Try several, then keep the one you like best."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Draw the icon you chose in the notebook, on a grid of 5 × 5 squares. MakeCode saves the project by itself. Close the tab."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The nightlight project exists in MakeCode, without an account, and the simulator shows your icon. If nothing shows, check that the block is snapped inside “on start”.\n\nTell the adult, if you like: which icon did you keep, and why?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "draw-with-leds",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Dessiner avec les LED",
+              "summary": "Dessine ton propre motif avec le bloc « montrer LEDs », fais-le clignoter avec « toujours », « effacer l’écran » et « pause (ms) », et regarde le résultat dans le simulateur.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : afficher ton propre dessin dans le simulateur, puis le faire clignoter.\n\nPour l’adulte : ne corrigez pas le dessin. Demandez plutôt à l’enfant de lire son programme à voix haute, bloc par bloc."
+                },
+                {
+                  "title": "Sécurité : l’écran par petites séances",
+                  "instruction": "Assieds-toi le dos contre le dossier, l’écran à environ une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre : tes yeux se reposent.\n\nSi tu programmes le soir, arrête l’écran au moins une heure avant d’aller te coucher : la lumière d’un écran juste avant de dormir peut retarder le sommeil."
+                },
+                {
+                  "title": "Dessiner",
+                  "instruction": "Ouvre le projet veilleuse dans Mes projets. Retire « montrer l’icône » en le faisant glisser sur la liste des catégories.\n\nDans Base, fais glisser « montrer LEDs » dans « toujours ». Clique sur une case pour l’allumer, reclique pour l’éteindre. Dessine une lune, par exemple."
+                },
+                {
+                  "title": "Faire clignoter",
+                  "instruction": "Sous « montrer LEDs », ajoute « effacer l’écran », puis « pause (ms) » avec 500. Les deux sont dans Base.\n\n1 000 ms (millisecondes) font 1 seconde. « montrer LEDs » attend déjà 400 ms tout seul. Ton dessin s’allume et s’éteint sans arrêt."
+                },
+                {
+                  "title": "Lire ton programme",
+                  "instruction": "Lis-le à voix haute : « Toujours : montrer mon dessin, effacer l’écran, attendre une demi-seconde, et recommencer. » Si l’ordre n’est pas celui-là, déplace les blocs."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Dessine ce que tu veux : une étoile, un animal, un symbole inventé. Choisis aussi la vitesse : une pause entre 200 et 1 000 ms."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Recopie ton dessin sur une grille de 5 × 5 cases et note ta pause. Ferme l’onglet."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Dans le simulateur, ton dessin s’allume et s’éteint en boucle, au rythme de ta pause. Ton dessin et ta pause sont dans le carnet.\n\nRaconte à l’adulte, si tu veux : que se passerait-il sans « pause (ms) » ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Draw with the LEDs",
+              "summary": "Draw your own pattern with the “show leds” block, make it blink with “forever”, “clear screen” and “pause (ms)”, and watch the result in the simulator.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: show your own drawing in the simulator, then make it blink.\n\nFor the adult: do not correct the drawing. Instead, ask the child to read their program out loud, block by block."
+                },
+                {
+                  "title": "Safety: the screen in short sessions",
+                  "instruction": "Sit with your back against the chair, the screen about an arm’s length away. At the end of the session, stand up and look far away through the window: your eyes get a rest.\n\nIf you program in the evening, stop using the screen at least one hour before going to bed: the light of a screen just before sleep can delay falling asleep."
+                },
+                {
+                  "title": "Draw",
+                  "instruction": "Open the nightlight project in My Projects. Remove “show icon” by dragging it onto the list of categories.\n\nIn Basic, drag “show leds” into “forever”. Click a square to switch it on, click again to switch it off. Draw a moon, for example."
+                },
+                {
+                  "title": "Make it blink",
+                  "instruction": "Under “show leds”, add “clear screen”, then “pause (ms)” set to 500. Both are in Basic.\n\n1,000 ms (milliseconds) make 1 second. “show leds” already waits 400 ms by itself. Your drawing switches on and off non-stop."
+                },
+                {
+                  "title": "Read your program",
+                  "instruction": "Read it out loud: “Forever: show my drawing, clear the screen, wait half a second, and start again.” If the order is different, move the blocks."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Draw whatever you like: a star, an animal, a symbol you make up. Choose the speed too: a pause between 200 and 1,000 ms."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Copy your drawing onto a grid of 5 × 5 squares and write down your pause. Close the tab."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. In the simulator, your drawing switches on and off in a loop, at the speed of your pause. Your drawing and your pause are in the notebook.\n\nTell the adult, if you like: what would happen without “pause (ms)”?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "send-to-the-board",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Envoyer sur la carte",
+              "summary": "Branche la carte en USB et envoie ton programme en direct depuis le navigateur, associé une fois avec l’adulte. Si ça ne marche pas, passe par le fichier .hex copié sur le lecteur MICROBIT.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : faire clignoter ton dessin sur la vraie carte, branchée à l’ordinateur.\n\nPour l’adulte : faites l’association avec l’enfant la première fois ; le premier transfert hésite souvent. Branchez la carte sur un port USB de l’ordinateur, pas sur un port USB de charge (souvent marqué d’un éclair ou « SS ») ni sur une batterie portable : la Fondation micro:bit les déconseille."
+                },
+                {
+                  "title": "Sécurité : la carte branchée",
+                  "instruction": "Touche d’abord un objet en métal, comme à la première leçon. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre."
+                },
+                {
+                  "title": "Brancher la carte",
+                  "instruction": "Branche le câble USB sur la carte, puis sur l’ordinateur. Au dos, une lumière rouge s’allume. Sur l’ordinateur, un lecteur MICROBIT apparaît, comme une clé USB."
+                },
+                {
+                  "title": "Associer la carte, avec l’adulte",
+                  "instruction": "Dans le projet veilleuse, clique sur Télécharger, en bas à gauche. MakeCode propose d’envoyer le programme en direct : c’est WebUSB.\n\nAvec l’adulte : clique sur Suivant, puis sur Associer. Choisis « BBC micro:bit CMSIS-DAP », puis clique sur Connexion (ou « Connecter » : vérifie sur ton écran). Quand « Connecté à micro:bit » apparaît, clique sur Télécharger."
+                },
+                {
+                  "title": "Regarder le transfert",
+                  "instruction": "Une lumière jaune clignote au dos pendant la copie, puis ton dessin clignote. Le lecteur MICROBIT peut disparaître puis revenir : c’est normal. Les fois suivantes, un clic sur Télécharger suffit."
+                },
+                {
+                  "title": "Si ça ne marche pas : le fichier .hex",
+                  "instruction": "Si la liste est vide ou si MakeCode affiche « Échec de connexion », clique sur le petit menu à droite de Télécharger, puis sur « Télécharger en tant que fichier ». Fais glisser le fichier .hex reçu sur le lecteur MICROBIT."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis ce que la carte affichera jusqu’à la prochaine leçon : ton dessin, un nouveau dessin ou une icône. Envoie-le avec Télécharger."
+                },
+                {
+                  "title": "Débrancher le câble",
+                  "instruction": "Demande à l’adulte d’éjecter le lecteur MICROBIT. Débranche le câble en tenant la prise, pas le fil. Ton programme reste dans la carte, même sans courant."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note la méthode qui a marché : direct ou fichier. Range la carte dans son sachet antistatique, puis dans sa boîte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ce que tu as choisi s’affiche sur la vraie carte branchée en USB. Le carnet dit quelle méthode a marché. Le câble est débranché et la carte rangée.\n\nRaconte à l’adulte, si tu veux : pourquoi le programme reste-t-il dans la carte débranchée, à ton avis ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Send to the board",
+              "summary": "Plug the board in with USB and send your program directly from the browser, paired once with the adult. If that does not work, use the .hex file copied to the MICROBIT drive.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: make your drawing blink on the real board, plugged into the computer.\n\nFor the adult: do the pairing with the child the first time; the first transfer often hesitates. Plug the board into a USB port on the computer, not into a USB charging port (often marked with a lightning bolt or “SS”) or a portable power bank: the Micro:bit Foundation advises against them."
+                },
+                {
+                  "title": "Safety: the board plugged in",
+                  "instruction": "Touch a metal object first, as in the first lesson. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window."
+                },
+                {
+                  "title": "Plug in the board",
+                  "instruction": "Plug the USB cable into the board, then into the computer. On the back, a red light comes on. On the computer, a MICROBIT drive appears, like a USB stick."
+                },
+                {
+                  "title": "Pair the board, with the adult",
+                  "instruction": "In the nightlight project, click Download, at the bottom left. MakeCode offers to send the program directly: this is WebUSB.\n\nWith the adult: click Next, then Pair. Choose “BBC micro:bit CMSIS-DAP”, then click Connect (the label may differ: check on your screen). When “Connected to micro:bit” appears, click Download."
+                },
+                {
+                  "title": "Watch the transfer",
+                  "instruction": "A yellow light blinks on the back during the copy, then your drawing blinks. The MICROBIT drive may disappear and come back: that is normal. The next times, one click on Download is enough."
+                },
+                {
+                  "title": "If it does not work: the .hex file",
+                  "instruction": "If the list is empty or MakeCode shows “Connection failed”, click the small menu to the right of Download, then “Download as File”. Drag the .hex file you get onto the MICROBIT drive."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose what the board will show until the next lesson: your drawing, a new drawing or an icon. Send it with Download."
+                },
+                {
+                  "title": "Unplug the cable",
+                  "instruction": "Ask the adult to eject the MICROBIT drive. Unplug the cable by holding the plug, not the wire. Your program stays in the board, even without power."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write down the method that worked: direct or file. Put the board in its anti-static bag, then in its box."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. What you chose shows on the real board plugged in with USB. The notebook says which method worked. The cable is unplugged and the board put away.\n\nTell the adult, if you like: why do you think the program stays in the unplugged board?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "run-on-batteries",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Faire marcher la carte sur piles",
+              "summary": "Avec l’adulte à côté, pose deux piles AAA dans le bon sens, branche-les à la carte, puis débranche-les en pinçant le connecteur. Ta carte marche sans ordinateur.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : faire marcher ta carte sur deux piles AAA, sans ordinateur.\n\nPour l’adulte : restez à côté pendant que l’enfant pose les piles la première fois, puis vérifiez leur sens. Relisez avant la séance la conduite en cas d’incident de la leçon « Découvrir la carte ». En résumé : pile avalée, quelle qu’elle soit, appelez le 15 immédiatement, rien à boire ni à manger, ne faites pas vomir, gardez l’emballage ; pile qui coule, gants de ménage et sachet fermé ; carte ou pile qui chauffe, débranchez sans tirer sur les fils, posez sur une surface dure loin des tissus et ne réutilisez rien."
+                },
+                {
+                  "title": "Sécurité : les piles AAA",
+                  "instruction": "Ce projet utilise seulement deux piles AAA, les piles fines et longues, et aucune pile bouton. Une pile bouton est petite et brillante, et un enfant plus jeune pourrait l’avaler : c’est pour ça qu’il n’y en a aucune ici.\n\n- Jamais une pile à la bouche, même une seconde : une pile avalée peut brûler à l’intérieur du corps.\n- Jamais une pile au feu : la chaleur peut la faire éclater ou couler.\n- La Fondation micro:bit demande des piles alcalines ou zinc, jamais rechargeables ; ici, alcalines. On ne recharge jamais une pile normale.\n- Jamais une pile neuve avec une usée : elles peuvent couler.\n- Pas d’objet en métal sur les deux bouts d’une pile : elle peut chauffer.\n\nPas de prise de courant : la carte marche avec le câble USB branché à l’ordinateur, ou avec ses piles, jamais sur le secteur ni sur un chargeur. L’électricité du secteur est dangereuse.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nTouche d’abord un objet en métal, comme à la première leçon. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu.\n\nPour l’adulte : vous changez les deux piles ensemble, avec deux piles de la même sorte, et vous rapportez les usées à un point de collecte, jamais à la poubelle. Si la carte ne sert pas pendant plusieurs jours, retirez les piles du boîtier."
+                },
+                {
+                  "title": "Mettre les piles",
+                  "instruction": "Avec l’adulte à côté, regarde les signes + et – dans le boîtier à piles. Pose chaque pile en suivant ces signes : le bout plat, le –, va contre le ressort."
+                },
+                {
+                  "title": "Brancher les piles à la carte",
+                  "instruction": "Le câble USB est débranché. Branche le connecteur des piles au dos de la carte. Il n’entre que dans un sens : ne force pas. La carte s’allume et affiche ton choix de la leçon précédente."
+                },
+                {
+                  "title": "Débrancher les piles",
+                  "instruction": "Pince le connecteur entre tes doigts et tire doucement, comme le demande la Fondation micro:bit. Ne tire jamais sur les fils : tu pourrais les abîmer. Avec un interrupteur, tu peux aussi le mettre sur OFF.\n\nRetiens : avant de brancher le câble USB, on débranche toujours les piles."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Rebranche les piles et choisis à qui tu montres ta carte allumée, dans la maison. Marche, ne cours pas, ne monte sur rien. Puis débranche les piles."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note : « carte sur piles : oui ». Range la carte dans son sachet antistatique, puis dans sa boîte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. La carte s’allume sur deux piles AAA posées selon les signes + et –, sans ordinateur. Tu as débranché le connecteur en le pinçant.\n\nRaconte à l’adulte, si tu veux : pourquoi aucune pile bouton dans ce projet ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Run the board on batteries",
+              "summary": "With the adult next to you, put two AAA batteries in the right way round, plug them into the board, then unplug them by pinching the connector. Your board runs without a computer.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: make your board run on two AAA batteries, without a computer.\n\nFor the adult: stay next to the child while they put in the batteries the first time, then check their direction. Before the session, read again the incident procedure in the lesson “Discover the board”. In short: swallowed battery, of any kind, call 15 straight away, nothing to drink or eat, do not make the child vomit, keep the packaging; leaking battery, household gloves and a closed bag; board or battery getting hot, unplug without pulling the wires, put it on a hard surface away from fabric and do not use anything again."
+                },
+                {
+                  "title": "Safety: AAA batteries",
+                  "instruction": "This project uses only two AAA batteries, the thin long ones, and no button battery. A button battery is small and shiny, and a younger child could swallow it: that is why there are none here.\n\n- Never put a battery in your mouth, not even for a second: a swallowed battery can burn the inside of the body.\n- Never put a battery in a fire: the heat can make it burst or leak.\n- The Micro:bit Foundation asks for alkaline or zinc batteries, never rechargeable ones; here, alkaline. Never recharge a normal battery.\n- Never a new battery with a used one: they can leak.\n- No metal object across both ends of a battery: it can heat up.\n\nNo mains socket: the board runs with the USB cable plugged into the computer, or with its batteries, never on the mains or on a charger. Mains electricity is dangerous.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nTouch a metal object first, as in the first lesson. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire.\n\nFor the adult: you change both batteries together, with two batteries of the same kind, and take the used ones to a collection point, never to the bin. If the board will not be used for several days, take the batteries out of the holder."
+                },
+                {
+                  "title": "Put in the batteries",
+                  "instruction": "With the adult next to you, look at the + and – signs in the battery holder. Put each battery in following these signs: the flat end, the –, goes against the spring."
+                },
+                {
+                  "title": "Plug the batteries into the board",
+                  "instruction": "The USB cable is unplugged. Plug the battery connector into the back of the board. It only goes in one way: do not force it. The board switches on and shows your choice from the last lesson."
+                },
+                {
+                  "title": "Unplug the batteries",
+                  "instruction": "Pinch the connector between your fingers and pull gently, as the Micro:bit Foundation asks. Never pull on the wires: you could damage them. With a switch, you can also set it to OFF.\n\nRemember: before plugging in the USB cable, always unplug the batteries."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Plug the batteries back in and choose who in the house you show your lit board to. Walk, do not run, do not climb on anything. Then unplug the batteries."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write: “board on batteries: yes”. Put the board in its anti-static bag, then in its box."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The board switches on with two AAA batteries placed following the + and – signs, without a computer. You unplugged the connector by pinching it.\n\nTell the adult, if you like: why no button battery in this project?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "sense-the-light",
+      "translations": {
+        "fr": {
+          "title": "Sentir la lumière"
+        },
+        "en": {
+          "title": "Sensing light"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "read-the-light",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Lire la lumière",
+              "summary": "Affiche le niveau de lumière, un nombre de 0 à 255, d’abord dans le simulateur puis sur la carte sur piles, et regarde-le changer quand tu caches ou éclaires l’écran.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : afficher le niveau d’intensité lumineuse mesuré par la carte, de 0 (noir complet) à 255 (lumière très forte), et le voir changer.\n\nPour l’adulte : avant chaque essai, demandez à l’enfant de prédire : « Le nombre va-t-il monter ou baisser ? »"
+                },
+                {
+                  "title": "Sécurité : la carte, les piles et la lumière",
+                  "instruction": "Touche d’abord un objet en métal, comme à la première leçon. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nÉclaire la carte avec la lumière de la pièce ou d’une fenêtre fermée. Près d’une lampe, sans toucher l’ampoule ni l’abat-jour : une ampoule allumée peut être très chaude. Ne regarde jamais le soleil ni une lampe de près.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre."
+                },
+                {
+                  "title": "Créer le programme de mesure",
+                  "instruction": "Crée un Nouveau projet nommé mesure-lumiere. Dans Base, mets « montrer nombre » dans « toujours ». Dans Entrée, prends « niveau d’intensité lumineuse » et dépose-le à la place du 0."
+                },
+                {
+                  "title": "Essayer dans le simulateur",
+                  "instruction": "Fais glisser le réglage de lumière qui apparaît sur le simulateur. Le nombre change entre 0 et 255. Les grands nombres défilent : attends la fin pour les lire."
+                },
+                {
+                  "title": "Envoyer sur la carte",
+                  "instruction": "Envoie le programme en USB, débranche le câble, puis branche les piles. Le tout premier nombre peut être 0 : regarde les suivants."
+                },
+                {
+                  "title": "Faire varier la lumière",
+                  "instruction": "Prédis, puis essaie : ta main au-dessus de l’écran, sans le toucher ; puis la carte près d’une fenêtre fermée. Note les deux nombres à côté de tes prédictions."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis trois endroits de la maison, sans sortir et sans monter sur rien. Pour chacun, prédis puis mesure."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Fais un tableau : endroit, prédiction, nombre mesuré. Débranche les piles en pinçant le connecteur. Range la carte dans son sachet antistatique, puis dans sa boîte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. La carte sur piles affiche un nombre qui baisse sous ta main et monte près de la fenêtre. Le tableau compte trois endroits. Le programme mesure-lumiere reste dans la carte pour la prochaine leçon.\n\nRaconte à l’adulte, si tu veux : quelle mesure t’a le plus étonné ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Read the light",
+              "summary": "Show the light level, a number from 0 to 255, first in the simulator and then on the board on batteries, and watch it change when you cover or light up the display.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: show the light level measured by the board, from 0 (total darkness) to 255 (very strong light), and watch it change.\n\nFor the adult: before each try, ask the child to predict: “Will the number go up or down?”"
+                },
+                {
+                  "title": "Safety: the board, the batteries and the light",
+                  "instruction": "Touch a metal object first, as in the first lesson. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nLight the board with the light of the room or of a closed window. Near a lamp, without touching the bulb or the lampshade: a lit bulb can be very hot. Never look at the sun or at a lamp up close.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window."
+                },
+                {
+                  "title": "Create the measuring program",
+                  "instruction": "Create a New Project named light-meter. In Basic, put “show number” in “forever”. In Input, take “light level” and drop it in place of the 0."
+                },
+                {
+                  "title": "Try it in the simulator",
+                  "instruction": "Drag the light control that appears on the simulator. The number changes between 0 and 255. Big numbers scroll: wait until the end to read them."
+                },
+                {
+                  "title": "Send it to the board",
+                  "instruction": "Send the program with USB, unplug the cable, then plug in the batteries. The very first number may be 0: look at the next ones."
+                },
+                {
+                  "title": "Change the light",
+                  "instruction": "Predict, then try: your hand over the display, without touching it; then the board near a closed window. Write both numbers next to your predictions."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose three places in the house, without going outside and without climbing on anything. For each one, predict and then measure."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Make a table: place, prediction, number measured. Unplug the batteries by pinching the connector. Put the board in its anti-static bag, then in its box."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The board on batteries shows a number that goes down under your hand and up near the window. The table has three places. The light-meter program stays in the board for the next lesson.\n\nTell the adult, if you like: which measurement surprised you the most?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "choose-my-threshold",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Mesurer ma chambre et choisir mon seuil",
+              "summary": "Mesure la lumière de ta chambre le jour, puis le soir lumière éteinte, avec la carte sur piles, et choisis entre les deux le nombre qui décidera quand ta veilleuse s’allume.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : choisir ton seuil à partir de tes mesures. Un seuil est une limite : en dessous, il fait « noir » pour ta veilleuse ; au-dessus, il fait « clair ». Une mesure de jour, une mesure le soir, sans ordinateur.\n\nPour l’adulte : accompagnez la mesure du soir, environ 2 minutes. Ne proposez pas de nombre : demandez « Pourquoi celui-là ? »"
+                },
+                {
+                  "title": "Sécurité : la mesure du soir, sans écran",
+                  "instruction": "Pas d’ordinateur dans ta chambre le soir : la carte marche sur piles. Dans le noir, reste assis ou debout sans te déplacer ; l’adulte garde une lampe à portée de main.\n\nTouche d’abord un objet en métal, comme à la première leçon. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Après chaque mesure, débranche les piles en pinçant le connecteur.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Mesurer le jour",
+                  "instruction": "Le jour, pose la carte là où tu poseras ta veilleuse le soir : table de nuit ou étagère, surface dure, écran vers le haut. Branche les piles. Attends trois nombres et note le dernier : « jour : … ». Débranche les piles.\n\nSi la carte n’affiche pas de nombres, renvoie mesure-lumiere avec l’ordinateur."
+                },
+                {
+                  "title": "Mesurer le soir",
+                  "instruction": "Le soir, avec l’adulte, ferme les volets ou les rideaux. Même endroit, piles branchées, lumière éteinte. Note le troisième nombre : « nuit : … ». Rallume, puis débranche les piles."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis ton seuil : plus grand que ta mesure de nuit, plus petit que ta mesure de jour. Près de la nuit, la veilleuse attendra le vrai noir ; plus haut, elle s’allumera dès que le soir tombe. C’est toi qui décides."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Écris : « jour : …, nuit : …, mon seuil : … », puis « J’ai choisi … parce que … ». Range la carte dans son sachet antistatique, puis dans sa boîte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le carnet donne tes deux mesures et ton seuil, entre les deux, avec ta phrase. Les piles sont débranchées.\n\nSi les deux mesures sont presque pareilles, refais celle du soir plus sombre.\n\nRaconte à l’adulte, si tu veux : qu’est-ce qui éclaire encore ta chambre le soir ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Measure my bedroom and choose my threshold",
+              "summary": "Measure the light in your bedroom during the day, then in the evening with the light off, with the board on batteries, and choose between the two the number that will decide when your night light switches on.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: choose your threshold from your measurements. A threshold is a limit: below it, it is “dark” for your night light; above it, it is “light”. One measurement by day, one in the evening, without a computer.\n\nFor the adult: be there for the evening measurement, about 2 minutes. Do not suggest a number: ask “Why that one?”"
+                },
+                {
+                  "title": "Safety: the evening measurement, no screen",
+                  "instruction": "No computer in your bedroom in the evening: the board runs on batteries. In the dark, stay sitting or standing without moving around; the adult keeps a lamp within reach.\n\nTouch a metal object first, as in the first lesson. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. After each measurement, unplug the batteries by pinching the connector.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault."
+                },
+                {
+                  "title": "Measure in the daytime",
+                  "instruction": "During the day, put the board where you will put your night light in the evening: bedside table or shelf, hard surface, display facing up. Plug in the batteries. Wait for three numbers and write down the last one: “day: …”. Unplug the batteries.\n\nIf the board does not show numbers, send light-meter again with the computer."
+                },
+                {
+                  "title": "Measure in the evening",
+                  "instruction": "In the evening, with the adult, close the shutters or curtains. Same place, batteries plugged in, light off. Write down the third number: “night: …”. Switch the light back on, then unplug the batteries."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose your threshold: bigger than your night measurement, smaller than your day measurement. Close to night, the night light will wait for real darkness; higher up, it will switch on as soon as evening comes. You decide."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write: “day: …, night: …, my threshold: …”, then “I chose … because …”. Put the board in its anti-static bag, then in its box."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The notebook gives your two measurements and your threshold, between them, with your sentence. The batteries are unplugged.\n\nIf the two measurements are almost the same, do the evening one again, darker.\n\nTell the adult, if you like: what still lights up your bedroom in the evening?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "if-dark-then-light",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "S’il fait noir, j’allume",
+              "summary": "Écris ta première condition avec « si … alors … sinon » : toutes les LED s’allument quand la lumière passe sous ton seuil, et l’écran s’efface quand elle repasse au-dessus.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : écrire le programme de ta veilleuse avec une condition, une question à laquelle la carte répond oui ou non.\n\nPour l’adulte : faites dire la phrase du programme avant de le construire. S’il bloque, relisez la phrase ensemble plutôt que de montrer les blocs."
+                },
+                {
+                  "title": "Sécurité : l’écran et la carte",
+                  "instruction": "Dos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre.\n\nTouche d’abord un objet en métal, comme à la première leçon. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB. À la fin, débranche le câble : la carte ne reste pas branchée sans surveillance.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Dire le programme",
+                  "instruction": "Dis : « Toujours : si la lumière est plus petite que mon seuil, alors j’allume toutes les LED, sinon j’efface l’écran. Puis j’attends une seconde. » Le signe < veut dire « plus petit que » : 3 < 10 est vrai, 50 < 10 est faux."
+                },
+                {
+                  "title": "Poser la condition",
+                  "instruction": "Ouvre veilleuse et vide « toujours ». Dans Logique, mets « si vrai alors … sinon » dans « toujours », puis le bloc « 0 < 0 » à la place de « vrai »."
+                },
+                {
+                  "title": "Remplir la comparaison",
+                  "instruction": "Dans Entrée, prends « niveau d’intensité lumineuse » pour le premier 0. Tape ton seuil à la place du deuxième. Vérifie le signe <."
+                },
+                {
+                  "title": "Allumer, éteindre, attendre",
+                  "instruction": "Dans Base : « montrer LEDs » sous « alors », avec les 25 cases allumées ; « effacer l’écran » sous « sinon ». Sous le bloc « si … sinon », ajoute « pause (ms) » avec 1000 : la carte vérifie la lumière une fois par seconde, et la veilleuse ne clignote pas autour du seuil."
+                },
+                {
+                  "title": "Tester",
+                  "instruction": "Dans le simulateur, descends le réglage de lumière sous ton seuil : les LED s’allument. Remonte-le : l’écran s’efface.\n\nPuis envoie le programme en USB. Fais de l’ombre avec tes mains au-dessus de l’écran, sans le toucher : les LED s’allument. Retire tes mains : elles s’éteignent."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Garde ton seuil, ou change-le : baisse-le si la veilleuse s’allume trop facilement, monte-le si elle ne s’allume presque jamais. Renvoie le programme après chaque changement."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Écris ton seuil final et la phrase du programme. Débranche le câble. Range la carte dans son sachet antistatique, puis dans sa boîte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Les 25 LED s’allument quand tes mains font de l’ombre sur l’écran et s’éteignent quand tu les retires. Ton seuil final est noté.\n\nRaconte à l’adulte, si tu veux : que se passerait-il avec un seuil de 0 ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "If it is dark, light up",
+              "summary": "Write your first condition with “if … then … else”: all the LEDs switch on when the light drops below your threshold, and the display clears when it goes back above it.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: write your night light program with a condition, a question the board answers with yes or no.\n\nFor the adult: have the child say the program’s sentence before building it. If they get stuck, read the sentence again together rather than pointing at the blocks."
+                },
+                {
+                  "title": "Safety: the screen and the board",
+                  "instruction": "Back against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window.\n\nTouch a metal object first, as in the first lesson. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable. At the end, unplug the cable: the board does not stay plugged in unsupervised.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault."
+                },
+                {
+                  "title": "Say the program",
+                  "instruction": "Say: “Forever: if the light is smaller than my threshold, then I switch on all the LEDs, else I clear the screen. Then I wait one second.” The sign < means “smaller than”: 3 < 10 is true, 50 < 10 is false."
+                },
+                {
+                  "title": "Set up the condition",
+                  "instruction": "Open nightlight and empty “forever”. In Logic, put “if true then … else” in “forever”, then the “0 < 0” block in place of “true”."
+                },
+                {
+                  "title": "Fill in the comparison",
+                  "instruction": "In Input, take “light level” for the first 0. Type your threshold in place of the second. Check the < sign."
+                },
+                {
+                  "title": "Switch on, switch off, wait",
+                  "instruction": "In Basic: “show leds” under “then”, with all 25 squares on; “clear screen” under “else”. Under the “if … else” block, add “pause (ms)” set to 1000: the board checks the light once per second, and the night light does not blink around the threshold."
+                },
+                {
+                  "title": "Test",
+                  "instruction": "In the simulator, move the light control below your threshold: the LEDs switch on. Move it back up: the display clears.\n\nThen send the program with USB. Make shade with your hands over the display, without touching it: the LEDs switch on. Take your hands away: they switch off."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Keep your threshold, or change it: lower it if the night light switches on too easily, raise it if it hardly ever switches on. Send the program again after each change."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write your final threshold and the program’s sentence. Unplug the cable. Put the board in its anti-static bag, then in its box."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The 25 LEDs switch on when your hands shade the display and switch off when you take them away. Your final threshold is written down.\n\nTell the adult, if you like: what would happen with a threshold of 0?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "my-night-light",
+      "translations": {
+        "fr": {
+          "title": "Ma veilleuse"
+        },
+        "en": {
+          "title": "My night light"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "print-the-case",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Imprimer le boîtier",
+              "summary": "Avec l’adulte aux commandes de l’imprimante, regarde le boîtier qu’il a dessiné et essayé, confirme la couleur du PLA clair, tranche et regarde la première couche. Il est conseillé d’avoir suivi « Ma première impression ».",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : le fichier du boîtier et l’imprimante",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nLe fichier du boîtier n’est pas fourni par Prométhée. Dessinez-le dans FreeCAD, en mesurant votre carte et votre boîtier à piles :\n- intérieur d’au moins 56 × 46 mm pour la carte, qui mesure 51,6 × 42 mm ;\n- un logement pour le boîtier à piles, à ses mesures réelles ;\n- un passage pour le fil, sans arête vive ;\n- un dessus d’environ 1,2 mm au-dessus des LED, pour que la lumière passe ;\n- quelques aérations ;\n- le connecteur des piles, ou l’interrupteur, accessible sans sortir la carte alimentée.\nImprimez-le une première fois et vérifiez que la carte, les piles et le fil entrent sans forcer. Déposez ensuite le fichier boitier-veilleuse.stl dans la bibliothèque de l’atelier. Sans ce fichier vérifié, ne faites pas cette leçon.\n\nCette leçon suppose aussi le parcours « Ma première impression » : trancheur réglé (Centauri Carbon 2, PLA, plaque PEI texturée), envoi par clé USB ou réseau local, cadre « adulte opérateur, enfant copilote ». Si l’enfant ne l’a pas suivi, faites d’abord ce parcours.\n\nVérifiez que la fiche d’urgence est affichée près de la machine et à jour. Demandez à l’enfant, avant la séance, de choisir entre le PLA blanc et le PLA naturel, et chargez cette bobine. Le changement de bobine est un geste d’adulte : voir la leçon « Charger et décharger le PLA » du parcours « Premiers pas avec l’imprimante 3D — Centauri Carbon 2 ».\n\nPar précaution, si l’enfant est asthmatique, demandez l’avis de son médecin avant d’imprimer ; pendant l’impression et l’aération, il attend dans une autre pièce."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : lancer avec l’adulte l’impression du boîtier, qui protège la carte et adoucit sa lumière comme un abat-jour. La carte reste rangée, loin de l’imprimante.\n\nPour l’adulte : vous êtes l’opérateur et l’enfant est copilote, comme dans « Ma première impression ». Vous ouvrez la porte, lancez et arrêtez la machine. Le montage se fait à la séance suivante, machine froide. À la fin, notez dans le carnet que vous avez lancé l’impression avec l’enfant."
+                },
+                {
+                  "title": "Sécurité : porte fermée, l’adulte aux commandes",
+                  "instruction": "Tu appuies sur un bouton seulement quand l’adulte t’y invite. Lis à voix haute avec lui les règles de l’atelier :\n1. Porte fermée, mains dehors, pendant que la machine chauffe ou imprime : elle brûle et elle bouge. C’est l’adulte qui ouvre la porte.\n2. Je lis l’écran avant de toucher : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C. Une machine éteinte peut encore être chaude.\n3. Fumée, odeur de brûlé ou bruit bizarre : je sors de la pièce et j’appelle l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance.\n\nEt aussi :\n- Je me brûle ou j’ai quelque chose dans l’œil : je le dis tout de suite. Ce n’est jamais une faute.\n- 20 premières minutes : pas le nez devant, la machine rejette alors le plus de poussières. Après, on aère.\n- Pas d’impression la nuit ni sans adulte à la maison.\n\nMontre du doigt la fiche d’urgence."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Écris la couleur choisie avec l’adulte, blanc ou naturel, et ta prédiction : avec le boîtier, la veilleuse s’allumera-t-elle plus tôt ou plus tard le soir ?"
+                },
+                {
+                  "title": "Regarder et trancher",
+                  "instruction": "L’adulte importe boitier-veilleuse.stl dans le trancheur. Fais tourner le modèle : où iront la carte, les piles et le fil ? Vérifiez ensemble les réglages du porte-clés : Centauri Carbon 2, PLA, plaque PEI texturée. Tranchez et note la durée prévue."
+                },
+                {
+                  "title": "Envoyer et lancer",
+                  "instruction": "Avant de lancer, vérifiez ensemble : buse sous 45 °C, plateau sous 40 °C, tôle propre, face texturée vers le haut et bien à plat, porte fermée, mains dehors, et un adulte devant la machine. Alors seulement, l’adulte t’invite à appuyer sur le bouton de lancement.\n\nPour l’adulte : envoyez le fichier comme dans « Lancer et regarder la première couche » de « Ma première impression ». Si l’impression démarre seule à l’envoi ou si la première couche se décolle, arrêtez-la depuis l’écran et suivez la conduite de cette leçon ; s’il y a du plastique collé autour de la buse, on ne relance rien aujourd’hui. Avant toute relance, refaites toute la liste : buse sous 45 °C, plateau sous 40 °C, tôle propre, face texturée vers le haut et bien à plat, porte fermée, mains dehors, et un adulte devant la machine."
+                },
+                {
+                  "title": "Pendant l’impression",
+                  "instruction": "Regarde la première couche un court moment à travers la vitre, sans coller ton visage, puis éloigne-toi. Une bonne première couche est continue et bien collée. Un adulte reste à la maison jusqu’à la fin ; le boîtier refroidit porte fermée, et on aère."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note la couleur, l’heure de début, la durée prévue et ta prédiction."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le boîtier est lancé après la liste complète, et sa première couche est continue. Si l’impression a raté, le carnet dit pourquoi : ça arrive à tout le monde.\n\nRaconte à l’adulte, si tu veux : pourquoi un plastique clair plutôt que noir ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Print the case",
+              "summary": "With the adult at the printer’s controls, look at the case they designed and tried, confirm the colour of the light PLA, slice and watch the first layer. It is a good idea to have done “My first print”.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the case file and the printer",
+                  "instruction": "For the adult. Read this step on your own, before the session: it does not count in the lesson time.\n\nThe case file is not provided by Prométhée. Design it in FreeCAD, measuring your board and your battery holder:\n- inside at least 56 × 46 mm for the board, which measures 51.6 × 42 mm;\n- a recess for the battery holder, to its real measurements;\n- a passage for the wire, with no sharp edge;\n- a top about 1.2 mm thick above the LEDs, so that the light gets through;\n- a few vents;\n- the battery connector, or the switch, reachable without taking out the powered board.\nPrint it once and check that the board, the batteries and the wire fit without forcing. Then put the file boitier-veilleuse.stl in the workshop library. Without this checked file, do not do this lesson.\n\nThis lesson also assumes the course “My first print”: slicer set up (Centauri Carbon 2, PLA, textured PEI plate), sending by USB stick or local network, the “adult operator, child co-pilot” framework. If the child has not done it, do that course first.\n\nCheck that the emergency sheet is posted near the machine and up to date. Before the session, ask the child to choose between white PLA and natural PLA, and load that spool. Changing the spool is an adult task: see the lesson “Load and unload PLA” in the course “First steps with the 3D printer — Centauri Carbon 2”.\n\nAs a precaution, if the child has asthma, ask their doctor before printing; during the print and the airing, they wait in another room."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: start the print of the case with the adult; it protects the board and softens its light like a lampshade. The board stays put away, far from the printer.\n\nFor the adult: you are the operator and the child is the co-pilot, as in “My first print”. You open the door, start and stop the machine. Assembly happens in the next session, with the machine cold. At the end, write in the notebook that you started the print with the child."
+                },
+                {
+                  "title": "Safety: door closed, the adult at the controls",
+                  "instruction": "You press a button only when the adult invites you to. Read the workshop rules aloud with them:\n1. Door closed, hands out, while the machine heats up or prints: it burns and it moves. The adult opens the door.\n2. I read the screen before touching: no print running, nozzle below 45 °C, bed below 40 °C. A machine that is switched off can still be hot.\n3. Smoke, a burning smell or a strange noise: I leave the room and call the adult. They unplug the machine at the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade. After that, nothing is restarted during the session.\n\nAnd also:\n- I burn myself or something gets in my eye: I say so straight away. It is never my fault.\n- First 20 minutes: no nose in front, the machine gives off the most dust then. Afterwards, we air the room.\n- No printing at night or without an adult at home.\n\nPoint to the emergency sheet."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Write the colour you chose with the adult, white or natural, and your prediction: with the case, will the night light switch on earlier or later in the evening?"
+                },
+                {
+                  "title": "Look and slice",
+                  "instruction": "The adult imports boitier-veilleuse.stl into the slicer. Rotate the model: where will the board, the batteries and the wire go? Check the keychain settings together: Centauri Carbon 2, PLA, textured PEI plate. Slice and write down the planned time."
+                },
+                {
+                  "title": "Send and start",
+                  "instruction": "Before starting, check together: nozzle below 45 °C, bed below 40 °C, clean sheet, textured side up and lying flat, door closed, hands out, and an adult in front of the machine. Only then does the adult invite you to press the start button.\n\nFor the adult: send the file as in “Start and watch the first layer” of “My first print”. If the print starts by itself when sent or the first layer comes loose, stop it from the screen and follow that lesson’s procedure; if there is plastic stuck around the nozzle, nothing is restarted today. Before any restart, go through the whole list again: nozzle below 45 °C, bed below 40 °C, clean sheet, textured side up and lying flat, door closed, hands out, and an adult in front of the machine."
+                },
+                {
+                  "title": "During the print",
+                  "instruction": "Watch the first layer for a short moment through the glass, without pressing your face against it, then move away. A good first layer is continuous and well stuck down. An adult stays at home until the end; the case cools with the door closed, and the room is aired."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write down the colour, the start time, the planned time and your prediction."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The case is started after the whole list, and its first layer is continuous. If the print failed, the notebook says why: it happens to everyone.\n\nTell the adult, if you like: why a light-coloured plastic rather than a black one?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "assemble-my-night-light",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Monter ma veilleuse",
+              "summary": "Une fois le boîtier froid et décollé par l’adulte, installe la carte et ses piles dedans, essaie la veilleuse dans la pièce assombrie et choisis où elle vivra.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : monter ta veilleuse et l’essayer dans la pièce assombrie.\n\nPour l’adulte : ouvrez la porte de l’imprimante après avoir lu les températures avec l’enfant. Laissez-le monter la carte lui-même."
+                },
+                {
+                  "title": "Sécurité : attendre le froid, puis la carte et les piles",
+                  "instruction": "On n’ouvre la porte qu’après avoir lu l’écran : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C. C’est l’adulte qui ouvre et décolle le boîtier, comme dans « Décoller et découvrir mon objet » de « Ma première impression ». Le grattoir et la pince coupante restent dans ses mains. Quand il coupe une bavure, il porte des lunettes de protection, et toi aussi si tu es à côté ; sinon, garde ton visage à distance. Les chutes vont à la poubelle, hors de portée des enfants de moins de 3 ans.\n\nTouche d’abord un objet en métal, comme à la première leçon. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Le fil des piles ne doit être ni écrasé ni coincé : un fil pincé peut s’abîmer et chauffer. Si la carte n’entre pas, ne force pas. La veilleuse marche seulement sur piles, jamais sur une prise de courant.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Sortir le boîtier",
+                  "instruction": "Lis l’écran avec l’adulte et note les deux températures. Sinon, attends et relis. L’adulte ouvre, décolle le boîtier hors de la machine, remet la tôle et ferme la porte. Aérez la pièce."
+                },
+                {
+                  "title": "Monter la veilleuse",
+                  "instruction": "La carte contient ton programme veilleuse. Pose la carte dans le boîtier, l’écran de LED tourné vers le dessus, puis branche les piles. Range le boîtier à piles à sa place, fil libre, sans le plier fort."
+                },
+                {
+                  "title": "Essayer dans le noir",
+                  "instruction": "Assombris la pièce : les LED s’allument-elles à travers le plastique ? Rallume : s’éteignent-elles ? Note « oui » ou « non » pour chaque question. Le réglage viendra à la prochaine leçon."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis où ta veilleuse vivra le soir : une table de nuit ou une étagère, sur une surface dure, loin des rideaux et du verre d’eau. Montre l’endroit à l’adulte."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note tes réponses et l’endroit choisi. Débranche les piles en pinçant le connecteur.\n\nPour l’adulte : si l’enfant le souhaite, photographiez la veilleuse allumée, seule, sans visage, sans prénom ni élément qui permette de reconnaître la chambre. La photo reste sur votre appareil."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. La carte et ses piles sont dans le boîtier, fil libre. Le carnet donne les températures lues, tes deux réponses et l’endroit choisi. Les piles sont débranchées.\n\nRaconte à l’adulte, si tu veux : qu’est-ce qui a changé avec le boîtier ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Assemble my night light",
+              "summary": "Once the case is cold and removed by the adult, fit the board and its batteries inside, try the night light in the darkened room and choose where it will live.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: assemble your night light and try it in the darkened room.\n\nFor the adult: open the printer door after reading the temperatures with the child. Let them fit the board themselves."
+                },
+                {
+                  "title": "Safety: wait for the cold, then the board and the batteries",
+                  "instruction": "The door is opened only after reading the screen: no print running, nozzle below 45 °C, bed below 40 °C. The adult opens it and removes the case, as in “Remove and discover my object” of “My first print”. The scraper and the cutting pliers stay in the adult’s hands. When they cut a rough bit, they wear safety glasses, and so do you if you are next to them; otherwise, keep your face away. Scraps go in the bin, out of reach of children under 3.\n\nTouch a metal object first, as in the first lesson. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. The battery wire must be neither squashed nor trapped: a pinched wire can get damaged and heat up. If the board does not fit, do not force it. The night light runs only on batteries, never on a mains socket.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault."
+                },
+                {
+                  "title": "Take out the case",
+                  "instruction": "Read the screen with the adult and write down both temperatures. If not low enough, wait and read again. The adult opens the door, removes the case outside the machine, puts the sheet back and closes the door. Air the room."
+                },
+                {
+                  "title": "Assemble the night light",
+                  "instruction": "The board holds your nightlight program. Put the board in the case, LED display facing the top, then plug in the batteries. Put the battery holder in its place, wire free, without bending it sharply."
+                },
+                {
+                  "title": "Try it in the dark",
+                  "instruction": "Darken the room: do the LEDs switch on through the plastic? Switch the light back on: do they switch off? Write “yes” or “no” for each question. Tuning comes in the next lesson."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose where your night light will live in the evening: a bedside table or a shelf, on a hard surface, away from curtains and from the glass of water. Show the place to the adult."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write down your answers and the place you chose. Unplug the batteries by pinching the connector.\n\nFor the adult: if the child wishes, photograph the lit night light on its own, with no face, no first name and nothing that would let someone recognise the bedroom. The photo stays on your device."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The board and its batteries are in the case, wire free. The notebook gives the temperatures you read, your two answers and the place you chose. The batteries are unplugged.\n\nTell the adult, if you like: what changed with the case?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "tune-my-night-light",
+          "minutes": 10,
+          "translations": {
+            "fr": {
+              "title": "Régler ma veilleuse",
+              "summary": "Ajuste ton seuil à l’essai, à travers le boîtier, et choisis si tu veux une lumière plus douce avec « spécifier la luminosité ».",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : régler ta veilleuse pour qu’elle s’allume dans le noir et s’éteigne à la lumière, à travers le boîtier.\n\nPour l’adulte : laissez l’enfant décider du nouveau seuil à partir de ses essais."
+                },
+                {
+                  "title": "Sécurité : la carte, les piles et l’écran",
+                  "instruction": "Touche d’abord un objet en métal, comme à la première leçon. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "D’après tes réponses de la leçon précédente :\n- elle s’allume aussi à la lumière : baisse ton seuil ;\n- elle reste éteinte dans le noir : monte-le ;\n- elle marche bien : garde-le.\n\nSi tu veux une lumière plus douce, ajoute dans « au démarrage » le bloc « spécifier la luminosité » (LED, partie … plus), entre 1 et 255. À 0, l’écran s’éteint. Le simulateur ne montre pas la luminosité : essaie-la sur la carte."
+                },
+                {
+                  "title": "Reprogrammer",
+                  "instruction": "Débranche les piles, puis sors la carte du boîtier. Fais ton changement dans veilleuse et envoie-le en USB. Débranche le câble, remets la carte dans le boîtier, puis rebranche les piles."
+                },
+                {
+                  "title": "Réessayer dans le noir",
+                  "instruction": "Assombris la pièce, puis rallume. Si la veilleuse s’allume et s’éteint toute seule dans le noir, la lumière des LED rebondit peut-être dans le boîtier : baisse encore un peu ton seuil."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note ton nouveau seuil et ta luminosité si tu l’as changée. Débranche les piles."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Dans la pièce assombrie, les LED s’allument à travers le plastique ; à la lumière, elles s’éteignent. Le nouveau seuil est noté.\n\nRaconte à l’adulte, si tu veux : pourquoi as-tu dû changer ton seuil avec le boîtier ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Tune my night light",
+              "summary": "Adjust your threshold by testing, through the case, and choose whether you want a softer light with “set brightness”.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: tune your night light so that it switches on in the dark and off in the light, through the case.\n\nFor the adult: let the child decide on the new threshold from their tests."
+                },
+                {
+                  "title": "Safety: the board, the batteries and the screen",
+                  "instruction": "Touch a metal object first, as in the first lesson. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "From your answers in the last lesson:\n- it also switches on in the light: lower your threshold;\n- it stays off in the dark: raise it;\n- it works well: keep it.\n\nIf you want a softer light, add the “set brightness” block (LED, … more section) to “on start”, between 1 and 255. At 0, the display switches off. The simulator does not show the brightness: try it on the board."
+                },
+                {
+                  "title": "Reprogram",
+                  "instruction": "Unplug the batteries, then take the board out of the case. Make your change in nightlight and send it with USB. Unplug the cable, put the board back in the case, then plug the batteries back in."
+                },
+                {
+                  "title": "Try again in the dark",
+                  "instruction": "Darken the room, then switch the light back on. If the night light switches on and off by itself in the dark, the light of the LEDs may be bouncing inside the case: lower your threshold a little more."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write down your new threshold and your brightness if you changed it. Unplug the batteries."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. In the darkened room, the LEDs switch on through the plastic; in the light, they switch off. The new threshold is written down.\n\nTell the adult, if you like: why did you have to change your threshold with the case?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "make-it-mine",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Personnaliser ma veilleuse",
+              "summary": "Change ce que tu veux dans ta veilleuse : son motif, sa luminosité, son seuil ou une idée à toi, teste-le dans le simulateur puis sur la carte.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : faire de cette veilleuse la tienne.\n\nPour l’adulte : cette leçon est libre. Ne proposez pas d’idée tant que l’enfant n’en a pas cherché une. La Fondation micro:bit demande de ne pas laisser la carte branchée sans surveillance et ne prévoit pas d’usage la nuit : dans ce parcours, la veilleuse s’allume le soir en votre présence et s’éteint au coucher, piles débranchées ou interrupteur sur OFF. Posez-la sur une surface dure et dégagée, loin des rideaux, du radiateur, de la fenêtre au soleil et des boissons. Touchez le boîtier les premières fois : s’il est tiède, retirez les piles et ne l’utilisez plus."
+                },
+                {
+                  "title": "Sécurité : l’écran, la carte et les piles",
+                  "instruction": "Dos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre.\n\nSi tu programmes le soir, arrête l’écran au moins une heure avant d’aller te coucher : la lumière d’un écran juste avant de dormir peut retarder le sommeil.\n\nTouche d’abord un objet en métal, comme à la première leçon. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis un ou deux changements :\n- le motif : une lune, une étoile ou ton dessin au lieu des 25 LED ;\n- la luminosité : si la lumière te gêne le soir, baisse-la ;\n- le seuil ;\n- ton idée, par exemple : quand on appuie sur le bouton A, la carte montre le niveau de lumière. Le bloc « lorsque le bouton A est pressé » est dans Entrée ; mets-y « montrer nombre » avec « niveau d’intensité lumineuse ».\n\nÉcris ton choix avant de programmer."
+                },
+                {
+                  "title": "Programmer ton idée",
+                  "instruction": "Fais ton changement dans veilleuse. Garde la « pause (ms) » à 1000 à la fin de « toujours ». Teste d’abord dans le simulateur."
+                },
+                {
+                  "title": "Envoyer et essayer",
+                  "instruction": "Débranche les piles, puis sors la carte du boîtier. Envoie le programme en USB et débranche le câble. Remets la carte dans le boîtier, puis rebranche les piles. Essaie dans la pièce assombrie. Si ça ne marche pas, lis ton programme à voix haute, bloc par bloc."
+                },
+                {
+                  "title": "Où vit ta veilleuse",
+                  "instruction": "Ta veilleuse sert le soir, avec l’adulte. Au coucher, on l’éteint : l’adulte et toi débranchez les piles, ou mettez l’interrupteur sur OFF. Pose-la sur une table de nuit ou une étagère, sur une surface dure, loin des rideaux, du radiateur, de la fenêtre au soleil et de ton verre d’eau, jamais dans le lit ni sous la couette. Elle reste sur piles, jamais sur une prise de courant."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note ce que tu as changé et pourquoi. Débranche les piles en pinçant le connecteur."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ta veilleuse contient au moins un changement choisi par toi et s’allume toujours dans la pièce assombrie. Le carnet dit ce que tu as changé.\n\nRaconte à l’adulte, si tu veux : quel changement as-tu préféré ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Personalise my night light",
+              "summary": "Change whatever you like in your night light: its pattern, its brightness, its threshold or an idea of your own, test it in the simulator and then on the board.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: make this night light your own.\n\nFor the adult: this lesson is open. Do not suggest an idea until the child has looked for one. The Micro:bit Foundation asks you not to leave the board plugged in unsupervised and does not plan for use at night: in this course, the night light is switched on in the evening while you are there and switched off at bedtime, batteries unplugged or switch set to OFF. Put it on a hard, clear surface, away from curtains, the radiator, the sunny window and drinks. Touch the case the first few times: if it is warm, take out the batteries and do not use it again."
+                },
+                {
+                  "title": "Safety: the screen, the board and the batteries",
+                  "instruction": "Back against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window.\n\nIf you program in the evening, stop using the screen at least one hour before going to bed: the light of a screen just before sleep can delay falling asleep.\n\nTouch a metal object first, as in the first lesson. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose one or two changes:\n- the pattern: a moon, a star or your drawing instead of the 25 LEDs;\n- the brightness: if the light bothers you in the evening, lower it;\n- the threshold;\n- your idea, for example: when button A is pressed, the board shows the light level. The “on button A pressed” block is in Input; put “show number” with “light level” inside it.\n\nWrite your choice before programming."
+                },
+                {
+                  "title": "Program your idea",
+                  "instruction": "Make your change in nightlight. Keep the “pause (ms)” at 1000 at the end of “forever”. Test it first in the simulator."
+                },
+                {
+                  "title": "Send and try",
+                  "instruction": "Unplug the batteries, then take the board out of the case. Send the program with USB and unplug the cable. Put the board back in the case, then plug the batteries back in. Try it in the darkened room. If it does not work, read your program out loud, block by block."
+                },
+                {
+                  "title": "Where your night light lives",
+                  "instruction": "Your night light is for the evening, with the adult. At bedtime, it is switched off: you and the adult unplug the batteries, or set the switch to OFF. Put it on a bedside table or a shelf, on a hard surface, away from curtains, the radiator, the sunny window and your glass of water, never in the bed or under the duvet. It stays on batteries, never on a mains socket."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write down what you changed and why. Unplug the batteries by pinching the connector."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your night light holds at least one change you chose and still switches on in the darkened room. The notebook says what you changed.\n\nTell the adult, if you like: which change did you like best?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "present-my-night-light",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Présenter ma veilleuse",
+              "summary": "Prépare trois phrases sur l’entrée, la condition et la sortie, puis montre ta veilleuse à la personne de ton choix en expliquant comment elle décide de s’allumer.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : expliquer comment ta veilleuse fonctionne, avec la vraie veilleuse. Pas d’ordinateur aujourd’hui.\n\nPour l’adulte : écoutez, puis dites ce que vous avez compris, sans noter. À la fin, retirez les piles si la veilleuse ne sert pas le soir même."
+                },
+                {
+                  "title": "Sécurité : la veilleuse et ses piles",
+                  "instruction": "Ta veilleuse sert le soir, avec l’adulte. Au coucher, on l’éteint : l’adulte et toi débranchez les piles, ou mettez l’interrupteur sur OFF. Pose-la sur une table de nuit ou une étagère, sur une surface dure, loin des rideaux, du radiateur, de la fenêtre au soleil et de ton verre d’eau, jamais dans le lit ni sous la couette. Elle reste sur piles, jamais sur une prise de courant.\n\nTouche d’abord un objet en métal, comme à la première leçon. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour l’adulte : vous changez les deux piles ensemble, avec deux piles de la même sorte, et vous rapportez les usées à un point de collecte, jamais à la poubelle. Si la carte ne sert pas pendant plusieurs jours, retirez les piles du boîtier."
+                },
+                {
+                  "title": "Préparer ta présentation",
+                  "instruction": "Écris trois phrases avec tes mots :\n- l’entrée, ce que la carte mesure : la lumière, avec ses LED ;\n- la condition, la question qu’elle se pose : « la lumière est-elle plus petite que mon seuil ? » ;\n- la sortie, ce qu’elle fait : allumer ou éteindre l’écran de LED."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis à qui tu montres ta veilleuse : quelqu’un de la maison, ou seulement l’adulte. Choisis aussi ce que tu montres en premier : le noir, ton motif ou ton carnet."
+                },
+                {
+                  "title": "Présenter",
+                  "instruction": "Branche les piles. Assombris la pièce : la veilleuse s’allume. Rallume : elle s’éteint. Dis tes trois phrases et réponds aux questions. Personne ne note."
+                },
+                {
+                  "title": "Ranger",
+                  "instruction": "Si la veilleuse sert ce soir, pose-la à sa place avec l’adulte. Sinon, demande à l’adulte de retirer les piles."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note à qui tu as présenté ta veilleuse et ce qu’on t’a demandé."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu as expliqué l’entrée, la condition et la sortie à la personne que tu as choisie, avec la vraie veilleuse. Le carnet contient tes trois phrases. La veilleuse est à sa place pour ce soir, ou ses piles sont retirées.\n\nRaconte à l’adulte, si tu veux : quelle amélioration aimerais-tu essayer un jour ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Present my night light",
+              "summary": "Prepare three sentences about the input, the condition and the output, then show your night light to the person of your choice and explain how it decides to switch on.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: explain how your night light works, with the real night light. No computer today.\n\nFor the adult: listen, then say what you understood, without grading. At the end, take out the batteries if the night light is not used that same evening."
+                },
+                {
+                  "title": "Safety: the night light and its batteries",
+                  "instruction": "Your night light is for the evening, with the adult. At bedtime, it is switched off: you and the adult unplug the batteries, or set the switch to OFF. Put it on a bedside table or a shelf, on a hard surface, away from curtains, the radiator, the sunny window and your glass of water, never in the bed or under the duvet. It stays on batteries, never on a mains socket.\n\nTouch a metal object first, as in the first lesson. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nFor the adult: you change both batteries together, with two batteries of the same kind, and take the used ones to a collection point, never to the bin. If the board will not be used for several days, take the batteries out of the holder."
+                },
+                {
+                  "title": "Prepare your presentation",
+                  "instruction": "Write three sentences in your own words:\n- the input, what the board measures: the light, with its LEDs;\n- the condition, the question it asks itself: “is the light smaller than my threshold?”;\n- the output, what it does: switch the LED display on or off."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose who you show your night light to: someone at home, or only the adult. Choose too what you show first: the dark, your pattern or your notebook."
+                },
+                {
+                  "title": "Present",
+                  "instruction": "Plug in the batteries. Darken the room: the night light switches on. Switch the light back on: it switches off. Say your three sentences and answer questions. Nobody grades you."
+                },
+                {
+                  "title": "Put it away",
+                  "instruction": "If the night light is used this evening, put it in its place with the adult. Otherwise, ask the adult to take out the batteries."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write down who you presented your night light to and what you were asked."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You explained the input, the condition and the output to the person you chose, with the real night light. The notebook holds your three sentences. The night light is in its place for this evening, or its batteries have been taken out.\n\nTell the adult, if you like: what improvement would you like to try one day?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
