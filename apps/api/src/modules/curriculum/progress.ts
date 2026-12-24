@@ -15,7 +15,9 @@ function latest(dates: (Date | null | undefined)[]) {
 
 const isCompleted = (lesson: ProgressLesson) => lesson.completions.length > 0
 
+/** Latest activity of a lesson. Reviewing a finished lesson does not count. */
 function lessonActivity(lesson: ProgressLesson) {
+  if (isCompleted(lesson)) return lesson.completions[0]!.completedAt
   return latest([
     lesson.completions[0]?.completedAt,
     lesson.bookmarks[0]?.updatedAt,

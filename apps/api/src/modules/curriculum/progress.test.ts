@@ -467,6 +467,22 @@ describe('progress rules', () => {
     ).toEqual({ lessonId: 'x', step: 1 })
   })
 
+  it('ignores reviews of finished lessons when ranking courses', () => {
+    const doneA = lesson('a1', { completions: [{ completedAt: at(5) }] })
+    const reviewed = lesson('b1', {
+      completions: [{ completedAt: at(1) }],
+      bookmarks: [{ step: 1, updatedAt: at(6) }],
+    })
+    const doneC = lesson('c1', { completions: [{ completedAt: at(3) }] })
+    expect(
+      findResume([
+        course('a', [doneA]),
+        course('b', [reviewed, lesson('b2')]),
+        course('c', [doneC, lesson('c2')]),
+      ]),
+    ).toEqual({ lessonId: 'c2', step: null })
+  })
+
   it('places bookmarks saved before their date was recorded after dated ones', () => {
     const legacy = (id: string, step: number) =>
       lesson(id, { bookmarks: [{ step, updatedAt: null }] })
