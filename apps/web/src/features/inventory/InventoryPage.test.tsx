@@ -225,6 +225,10 @@ it('pages through a long inventory', async () => {
   await card('Article 1')
   await user.click(screen.getByRole('button', { name: 'Page suivante' }))
   await card('Article 2')
+  // No search typed: the search delay must not bring back page 1.
+  await new Promise((resolve) => setTimeout(resolve, 400))
+  expect(screen.getByText('Page 2')).toBeTruthy()
+  expect(screen.queryByRole('heading', { name: 'Article 1' })).toBeNull()
 })
 
 it('creates an item after checking the form', async () => {

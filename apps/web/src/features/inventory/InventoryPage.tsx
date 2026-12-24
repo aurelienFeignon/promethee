@@ -211,13 +211,17 @@ export function InventoryPage({ userId }: { userId: string }) {
   const [notice, setNotice] = useState<string | null>(null)
   // The button that opened the delete dialog, for a cancellation.
   const opener = useRef<HTMLElement | null>(null)
+  // A new search starts again from the first page; an unchanged one (the
+  // first render, spaces added) leaves the page alone.
   useEffect(() => {
+    const next = searchText.trim()
+    if (next === search) return
     const timer = setTimeout(() => {
-      setSearch(searchText.trim())
+      setSearch(next)
       setPage(1)
     }, searchDelayMs)
     return () => clearTimeout(timer)
-  }, [searchText])
+  }, [searchText, search])
   useEffect(() => {
     document.title = `${t('title')} · ${t('common:brand')}`
   }, [t])
