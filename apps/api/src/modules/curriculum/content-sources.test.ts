@@ -48,6 +48,18 @@ describe('adult-operated printer courses safety frame', () => {
 
       expect(source.audience).toEqual({ minAge: 10 })
       expect(lessons[0]?.slug).toBe(firstLesson)
+      // The nozzle limit is 45 °C: the screen reads a probe, not the surface.
+      expect(JSON.stringify(source)).not.toMatch(/(?<!\d)50 °C/)
+      expect(
+        lessons[0]?.translations.fr.steps.some(({ title }) =>
+          title.includes('fiche d’urgence'),
+        ),
+      ).toBe(true)
+      expect(
+        lessons[0]?.translations.en?.steps.some(({ title }) =>
+          title.includes('emergency sheet'),
+        ),
+      ).toBe(true)
       for (const { slug, minutes, translations } of lessons) {
         const steps = translations.fr.steps
         expect(minutes, slug).toBeLessThanOrEqual(maxMinutes)

@@ -43,11 +43,11 @@
                 },
                 {
                   "title": "Nommer les parties de la machine",
-                  "instruction": "Avec l’adulte, nomme chaque partie et écris son nom dans le carnet :\n\n- la buse, le petit embout chaud d’où sort le plastique fondu ;\n- le plateau, sur lequel la pièce est fabriquée ;\n- la tôle flexible posée sur le plateau. Elle a deux faces : une face texturée (PEI, un plastique rugueux sur lequel le PLA accroche bien) et une face lisse prévue pour le PLA ;\n- la porte vitrée et l’écran tactile ;\n- la prise et l’interrupteur, à l’arrière.\n\nCherche l’interrupteur avec l’adulte, près de la prise. Vérifie son emplacement exact sur ta machine et note-le : c’est lui qu’on coupe en cas d’urgence."
+                  "instruction": "Avec l’adulte, nomme chaque partie et écris son nom dans le carnet :\n\n- la buse, le petit embout chaud d’où sort le plastique fondu ;\n- le plateau, sur lequel la pièce est fabriquée ;\n- la tôle flexible posée sur le plateau. Elle a deux faces : une face texturée (PEI, un plastique rugueux sur lequel le PLA accroche bien) et une face lisse prévue pour le PLA ;\n- la porte vitrée et l’écran tactile ;\n- la prise et l’interrupteur, à l’arrière.\n\nCherche l’interrupteur avec l’adulte, près de la prise. Vérifie son emplacement exact sur ta machine et note-le : En cas d’urgence, l’adulte coupe plutôt le courant à la prise murale ou à la multiprise, sans passer le bras au-dessus de la machine."
                 },
                 {
                   "title": "Choisir l’emplacement",
-                  "instruction": "Choisissez ensemble la place de l’imprimante. Coche chaque point dans le carnet :\n\n- une table stable et solide : la machine pèse 17,5 kg, et environ 19,4 kg en version Combo ;\n- une prise murale reliée à la terre, sans multiprise bon marché : la machine consomme jusqu’à 1 100 W ;\n- l’adulte atteint l’interrupteur et la prise sans passer le bras au-dessus de la machine ;\n- une pièce que l’on peut aérer, entre 5 et 40 °C ;\n- pas ta chambre : la machine va dans une pièce où tu n’es jamais seul avec elle."
+                  "instruction": "Choisissez ensemble la place de l’imprimante. Coche chaque point dans le carnet :\n\n- une table stable et solide : la machine pèse 17,5 kg, et environ 19,4 kg en version Combo ;\n- une prise murale reliée à la terre, sans multiprise bon marché : la machine consomme jusqu’à 1 100 W ;\n- l’adulte atteint l’interrupteur et la prise sans passer le bras au-dessus de la machine ;\n- une pièce que l’on peut aérer, entre 5 et 40 °C ;\n- pas ta chambre : la machine va dans une pièce où tu n’es jamais seul avec elle ;\n- un détecteur de fumée dans le logement, testé chaque mois, et un autre près de l’atelier ;\n- rien qui brûle facilement sur la machine ni autour (papier, tissu, rideaux)."
                 },
                 {
                   "title": "Si tu as le module CANVAS",
@@ -55,7 +55,11 @@
                 },
                 {
                   "title": "Écrire les règles de l’atelier",
-                  "instruction": "Recopie ces six règles dans le carnet :\n\n1. L’adulte branche, allume, lance et arrête la machine. Tu appuies sur un bouton seulement quand il t’y invite.\n2. Porte fermée pendant toute l’impression, mains dehors.\n3. On ne met pas la main dans la machine tant que l’écran affiche une buse au-dessus de 50 °C ou un plateau au-dessus de 40 °C. Ce sont les seuils de notre atelier.\n4. On sort la tôle et on décolle la pièce hors de la machine, une fois tout refroidi.\n5. Pas d’impression la nuit ni sans adulte à la maison.\n6. Fumée, odeur de brûlé ou bruit anormal : tu t’éloignes et tu préviens l’adulte, qui coupe l’interrupteur. On aère la pièce après chaque impression.\n\nAjoute : les outils coupants (grattoir, aiguille, pince) sont rangés et manipulés par l’adulte. Signez les règles tous les deux."
+                  "instruction": "Recopie ces six règles dans le carnet :\n\n1. L’adulte branche, allume, lance et arrête la machine. Tu appuies sur un bouton seulement quand il t’y invite.\n2. Porte fermée pendant toute l’impression, mains dehors.\n3. Pas de main dans la machine tant que l’écran affiche une buse au-dessus de 45 °C ou un plateau au-dessus de 40 °C.\n4. On sort la tôle et on décolle la pièce hors de la machine, une fois tout refroidi.\n5. Pas d’impression la nuit ni sans adulte à la maison.\n6. Fumée, odeur de brûlé ou bruit anormal : tu t’éloignes et tu préviens l’adulte, qui débranche la machine à la prise murale ou à la multiprise. Si tu te brûles, même un peu, ou si quelque chose entre dans ton œil, tu le dis tout de suite à l’adulte : ce n’est jamais une faute.\n\nRecopie aussi ces mots-clés : « Outils coupants : l’adulte », « Lunettes pour couper », « 20 min : pas le nez devant », « On aère », « Petites pièces rangées ».\n\nLis avec l’adulte, sans recopier :\n- 45 °C et 40 °C sont les seuils de notre atelier. Pour la buse, l’écran affiche la température d’une sonde, un petit capteur caché dans le bloc qui chauffe la buse, et pas celle de la surface. La surface peut avoir quelques degrés d’écart : on garde une marge.\n- Les outils coupants (grattoir, aiguille, pince) sont rangés et manipulés par l’adulte. Pour couper le filament, l’adulte porte des lunettes de protection, et toi aussi si tu es à côté ; sinon, tu gardes ton visage à distance.\n- Pendant les 20 premières minutes d’une impression, la machine rejette le plus de fines poussières de plastique : on ne reste pas le nez devant.\n- Un filtre comme celui de la machine retient une grande partie des poussières, beaucoup moins les vapeurs, et seulement s’il est en place et en bon état : c’est pour cela qu’on aère après chaque impression.\n- Les petites pièces, la purge et les chutes de plastique se rangent hors de portée des enfants de moins de 3 ans, qui pourraient les avaler.\n- Après une fumée, une odeur de brûlé ou un bruit anormal, on ne relance rien pendant la séance : l’adulte cherche d’abord la cause avec la leçon « Lire un défaut et entretenir sa machine ». Quand il rallume la machine, l’écran peut proposer de reprendre l’impression coupée : il refuse. Vérifie sur ton écran ce qu’il affiche.\n- Si quelqu’un de la maison a de l’asthme ou respire mal, l’adulte demande l’avis de son médecin avant que cette personne participe. Par prudence, elle n’attend pas dans la pièce pendant l’impression. C’est une précaution, pas une règle médicale officielle.\n\nSignez les règles tous les deux."
+                },
+                {
+                  "title": "Pour l’adulte : la fiche d’urgence",
+                  "instruction": "Pour l’adulte, avant la séance. Préparez la fiche avant la séance. Complétez l’emplacement de l’interrupteur et de la prise après le choix de la place, ou à la leçon de montage. Écrivez-la à la main, sur papier : on ne l’écrit pas dans Prométhée. Recopiez-y :\n- en haut : 18 pompiers, 15 SAMU, 112 tous secours, 114 par SMS pour les personnes sourdes ou malentendantes. Une case à remplir avec le numéro du centre antipoison de votre région, car il n’existe pas de numéro national unique. L’adresse du logement, l’endroit de l’interrupteur de la machine et celui de la prise murale ou de la multiprise à débrancher ;\n- flammes : tout le monde sort de la pièce. L’adulte ferme la porte sans la verrouiller et appelle le 18 ou le 112. Pas d’eau sur la machine. Ne revenez rien chercher. Débranchez la prise murale ou la multiprise seulement si vous pouvez le faire sans approcher du feu ;\n- fumée ou odeur de brûlé, sans flamme : l’enfant sort de la pièce. L’adulte débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue : on sort, on ferme la porte sans la verrouiller et on appelle le 18. Aérez la pièce et attendez que la machine ait refroidi avant de l’ouvrir. Ensuite, on ne relance rien pendant la séance : l’adulte cherche d’abord la cause avec la leçon « Lire un défaut et entretenir sa machine ». Au rallumage, si l’écran propose de reprendre l’impression coupée, il refuse ;\n- quelque chose dans l’œil : ne pas frotter. Se laver les mains, retirer les lentilles, puis faire couler doucement de l’eau tiède sur l’œil. Ni coton-tige, ni pince, aucun objet rigide. Si ça ne sort pas, si ça fait mal, si l’enfant voit flou ou en cas de doute : urgences ophtalmologiques. Objet planté dans l’œil : ne rien retirer, ne pas rincer, appeler le 15. Produit dans l’œil : rincer à l’eau tout de suite, l’œil ouvert, au moins 15 minutes ; retirer les lentilles seulement si ça vient facilement, sans retarder le rinçage. Puis consulter : appeler le centre antipoison ou le 15, avec l’emballage du produit ;\n- brûlure : tout de suite sous l’eau du robinet, ni glacée ni chaude, pendant 10 minutes, en gardant l’enfant au chaud. Ni glace, ni corps gras (crème, beurre, huile), ni dentifrice, et on ne perce pas les cloques. Appelez le 15 sans hésiter, et toujours s’il y a une cloque, une brûlure au visage, à la bouche ou aux mains, une brûlure électrique ou en cas de doute. Si la brûlure est étendue, appelez pendant l’arrosage : le 15 dira la suite ;\n- pile bouton avalée, ou peut-être avalée : appeler le 15 immédiatement, même si la pile est usée et même si l’enfant va bien. Ne rien donner à boire ni à manger, ne pas faire vomir, garder l’emballage ;\n- gêne pour respirer ou toux qui ne passe pas : sortir de la pièce, à l’air frais. Une personne asthmatique prend son traitement de secours habituel. Si ça ne passe pas vite : appeler le 15.\n\nToi, lis la fiche avec l’adulte. Affichez-la près de la machine, à un endroit que tu vois sans monter sur rien."
                 },
                 {
                   "title": "Fiche atelier : la machine",
@@ -79,7 +83,7 @@
                 },
                 {
                   "title": "Vérifier le résultat",
-                  "instruction": "Résultat attendu. Les quatre cases de la fiche atelier sont remplies. Les six règles sont signées par l’adulte et par toi.\n\nMontre à l’adulte les trois zones à risque et l’interrupteur d’urgence, puis récite la règle « porte fermée, mains dehors ». Si une case reste vide, laisse un point d’interrogation et complète-la à la leçon suivante, en ouvrant le carton."
+                  "instruction": "Résultat attendu. Les quatre cases de la fiche atelier sont remplies. Les six règles sont signées par l’adulte et par toi. La fiche d’urgence est affichée près de la machine.\n\nMontre à l’adulte les trois zones à risque et la prise à débrancher en cas d’urgence, puis récite la règle « porte fermée, mains dehors ». Si une case reste vide, laisse un point d’interrogation et complète-la à la leçon suivante, en ouvrant le carton."
                 }
               ]
             },
@@ -97,11 +101,11 @@
                 },
                 {
                   "title": "Name the parts of the machine",
-                  "instruction": "With the adult, name each part and write it in the notebook:\n\n- the nozzle, the small hot tip where melted plastic comes out;\n- the bed, where the part is built;\n- the flexible sheet on the bed. It has two sides: a textured side (PEI, a rough plastic that PLA sticks to well) and a smooth side meant for PLA;\n- the glass door and the touch screen;\n- the power socket and the switch, at the back.\n\nLook for the switch with the adult, near the socket. Check exactly where it is on your machine and write it down: this is what you turn off in an emergency."
+                  "instruction": "With the adult, name each part and write it in the notebook:\n\n- the nozzle, the small hot tip where melted plastic comes out;\n- the bed, where the part is built;\n- the flexible sheet on the bed. It has two sides: a textured side (PEI, a rough plastic that PLA sticks to well) and a smooth side meant for PLA;\n- the glass door and the touch screen;\n- the power socket and the switch, at the back.\n\nLook for the switch with the adult, near the socket. Check exactly where it is on your machine and write it down: In an emergency, the adult rather cuts the power at the wall socket or power strip, without reaching over the machine."
                 },
                 {
                   "title": "Choose the location",
-                  "instruction": "Choose the printer’s place together. Tick each point in the notebook:\n\n- a stable, sturdy table: the machine weighs 17.5 kg, and about 19.4 kg for the Combo;\n- an earthed wall socket, without a cheap power strip: the machine uses up to 1,100 W;\n- the adult can reach the switch and the plug without reaching over the machine;\n- a room you can air out, between 5 and 40 °C;\n- not your bedroom: the machine goes in a room where you are never alone with it."
+                  "instruction": "Choose the printer’s place together. Tick each point in the notebook:\n\n- a stable, sturdy table: the machine weighs 17.5 kg, and about 19.4 kg for the Combo;\n- an earthed wall socket, without a cheap power strip: the machine uses up to 1,100 W;\n- the adult can reach the switch and the plug without reaching over the machine;\n- a room you can air out, between 5 and 40 °C;\n- not your bedroom: the machine goes in a room where you are never alone with it;\n- a smoke alarm in the home, tested every month, and another one near the workshop;\n- nothing that burns easily on or around the machine (paper, fabric, curtains)."
                 },
                 {
                   "title": "If you have the CANVAS module",
@@ -109,7 +113,11 @@
                 },
                 {
                   "title": "Write the workshop rules",
-                  "instruction": "Copy these six rules into the notebook:\n\n1. The adult plugs in, switches on, starts and stops the machine. You press a button only when they invite you to.\n2. Door closed for the whole print, hands out.\n3. No hand inside the machine while the screen shows the nozzle above 50 °C or the bed above 40 °C. These are our workshop limits.\n4. Take the sheet out and remove the part outside the machine, once everything has cooled.\n5. No printing at night or without an adult at home.\n6. Smoke, a burning smell or an unusual noise: you move away and tell the adult, who turns off the switch. Air the room after every print.\n\nAdd: sharp tools (scraper, needle, cutters) are stored away and handled by the adult. Both of you sign the rules."
+                  "instruction": "Copy these six rules into the notebook:\n\n1. The adult plugs in, switches on, starts and stops the machine. You press a button only when they invite you to.\n2. Door closed for the whole print, hands out.\n3. No hand inside the machine while the screen shows the nozzle above 45 °C or the bed above 40 °C.\n4. Take the sheet out and remove the part outside the machine, once everything has cooled.\n5. No printing at night or without an adult at home.\n6. Smoke, a burning smell or an unusual noise: you move away and tell the adult, who unplugs the machine at the wall socket or power strip. If you burn yourself, even a little, or if something gets in your eye, you tell the adult straight away: it is never your fault.\n\nAlso copy these keywords: “Sharp tools: the adult”, “Glasses for cutting”, “20 min: no nose in front”, “We air the room”, “Small parts put away”.\n\nRead with the adult, without copying:\n- 45 °C and 40 °C are our workshop limits. For the nozzle, the screen shows the temperature of a probe, a small sensor hidden in the block that heats the nozzle, not the temperature of the surface. The surface can be a few degrees different, so we keep a margin.\n- Sharp tools (scraper, needle, cutters) are stored away and handled by the adult. To cut the filament, the adult wears safety glasses, and so do you if you are next to them; otherwise, you keep your face away.\n- During the first 20 minutes of a print, the machine gives off the most fine plastic dust: we do not keep our nose in front of it.\n- A filter like the machine’s catches a large part of the dust, much less of the vapours, and only if it is in place and in good condition: that is why we air the room after every print.\n- Small parts, purge waste and plastic scraps are put away out of reach of children under 3, who could swallow them.\n- After smoke, a burning smell or an unusual noise, nothing is restarted during the session: the adult first looks for the cause with the “Read a defect and maintain the machine” lesson. When they switch the machine back on, the screen may offer to resume the interrupted print: they refuse. Check on your screen what it shows.\n- If someone at home has asthma or breathing problems, the adult asks their doctor for advice before that person takes part. To be careful, they do not wait in the room during the print. This is a precaution, not an official medical rule.\n\nBoth of you sign the rules."
+                },
+                {
+                  "title": "For the adult: the emergency sheet",
+                  "instruction": "For the adult, before the session. Prepare the sheet before the session. Fill in where the power switch and the socket are after choosing the place, or in the assembly lesson. Write it by hand, on paper: it is not written in Prométhée. Copy onto it:\n- at the top: 18 fire brigade, 15 SAMU (emergency medical service), 112 all emergencies, 114 by text message for deaf or hard-of-hearing people. A box to fill in with your regional poison control centre’s number, as there is no single national number. The home address, where the machine’s power switch is and where the wall socket or power strip to unplug is;\n- flames: everyone leaves the room. The adult closes the door without locking it and calls 18 or 112. No water on the machine. Do not go back for anything. Unplug the wall socket or power strip only if you can do it without going near the fire;\n- smoke or a burning smell, without flames: the child leaves the room. The adult unplugs the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on: everyone leaves, closes the door without locking it and calls 18. Air the room and wait until the machine has cooled before opening it. After that, nothing is restarted during the session: the adult first looks for the cause with the “Read a defect and maintain the machine” lesson. When switching back on, if the screen offers to resume the interrupted print, they refuse;\n- something in the eye: do not rub. Wash your hands, remove contact lenses, then gently run lukewarm water over the eye. No cotton bud, no tweezers, no rigid object. If it does not come out, if it hurts, if the child’s sight is blurred or if in doubt: eye emergency department. Object stuck in the eye: remove nothing, do not rinse, call 15. Product in the eye: rinse with water straight away, eye open, for at least 15 minutes; remove contact lenses only if they come out easily, without delaying the rinsing. Then get medical advice: call the poison control centre or 15, with the product’s packaging;\n- burn: straight under tap water, neither ice-cold nor hot, for 10 minutes, keeping the child warm. No ice, no grease (cream, butter, oil), no toothpaste, and do not pop blisters. Call 15 without hesitating, and always if there is a blister, a burn on the face, mouth or hands, an electrical burn or if in doubt. If the burn is large, call while rinsing: 15 will tell you what to do next;\n- button battery swallowed, or maybe swallowed: call 15 immediately, even if the battery is used and even if the child seems fine. Give nothing to drink or eat, do not make the child vomit, keep the packaging;\n- difficulty breathing or a cough that does not stop: leave the room, into fresh air. A person with asthma takes their usual reliever treatment. If it does not pass quickly: call 15.\n\nYou, read the sheet with the adult. Put it up near the machine, somewhere you can see it without climbing on anything."
                 },
                 {
                   "title": "Setup card: the machine",
@@ -133,7 +141,7 @@
                 },
                 {
                   "title": "Check the result",
-                  "instruction": "Expected result. All four boxes of the setup card are filled in. The six rules are signed by the adult and by you.\n\nShow the adult the three risk zones and the emergency switch, then say the rule “door closed, hands out”. If a box is still empty, put a question mark and fill it in during the next lesson, when you open the box."
+                  "instruction": "Expected result. All four boxes of the setup card are filled in. The six rules are signed by the adult and by you. The emergency sheet is put up near the machine.\n\nShow the adult the three risk zones and the socket to unplug in an emergency, then say the rule “door closed, hands out”. If a box is still empty, put a question mark and fill it in during the next lesson, when you open the box."
                 }
               ]
             }
@@ -149,7 +157,7 @@
               "steps": [
                 {
                   "title": "Sécurité : machine débranchée, deux adultes pour porter",
-                  "instruction": "La machine reste débranchée pendant tout le montage. Elle pèse 17,5 kg, et environ 19,4 kg en version Combo : deux adultes la sortent du carton et la posent sur la table. Toi, tu ne la portes pas.\n\nLes outils pointus de la trousse (aiguille de débouchage, lame de grattoir) restent dans les mains de l’adulte."
+                  "instruction": "La machine reste débranchée pendant tout le montage. Elle pèse 17,5 kg, et environ 19,4 kg en version Combo : deux adultes la sortent du carton et la posent sur la table. Toi, tu ne la portes pas.\n\nLes outils pointus de la trousse (aiguille de débouchage, lame de grattoir) restent dans les mains de l’adulte. Les vis de transport et les petites pièces sont rangées hors de portée des enfants de moins de 3 ans."
                 },
                 {
                   "title": "Cocher le contenu de la boîte",
@@ -177,7 +185,7 @@
                 },
                 {
                   "title": "Vérifier le résultat",
-                  "instruction": "Résultat attendu. Le sachet contient 3 vis de transport. L’écran est verrouillé. Aucune mousse ne reste dans l’enceinte. La liste du contenu est cochée. CC2 simple : le porte-bobine est fixé et le câble du capteur est branché.\n\nSi tu as fait la visite sur les schémas à la leçon « Les règles et la fiche de l’atelier », refais-la maintenant sur la vraie machine, toujours débranchée."
+                  "instruction": "Résultat attendu. Le sachet contient 3 vis de transport. L’écran est verrouillé. Aucune mousse ne reste dans l’enceinte. La liste du contenu est cochée. La fiche d’urgence indique l’emplacement exact de l’interrupteur et de la prise à débrancher. CC2 simple : le porte-bobine est fixé et le câble du capteur est branché.\n\nSi tu as fait la visite sur les schémas à la leçon « Les règles et la fiche de l’atelier », refais-la maintenant sur la vraie machine, toujours débranchée."
                 }
               ]
             },
@@ -187,7 +195,7 @@
               "steps": [
                 {
                   "title": "Safety: machine unplugged, two adults to lift",
-                  "instruction": "The machine stays unplugged for the whole assembly. It weighs 17.5 kg, and about 19.4 kg for the Combo: two adults take it out of the box and put it on the table. You do not carry it.\n\nThe pointed tools in the kit (unclogging needle, scraper blade) stay in the adult’s hands."
+                  "instruction": "The machine stays unplugged for the whole assembly. It weighs 17.5 kg, and about 19.4 kg for the Combo: two adults take it out of the box and put it on the table. You do not carry it.\n\nThe pointed tools in the kit (unclogging needle, scraper blade) stay in the adult’s hands. Transport screws and small parts are stored out of reach of children under 3."
                 },
                 {
                   "title": "Tick the box contents",
@@ -215,7 +223,7 @@
                 },
                 {
                   "title": "Check the result",
-                  "instruction": "Expected result. The bag holds 3 shipping screws. The screen is locked. No foam is left inside. The contents list is ticked. Standard CC2: the spool holder is fixed and the sensor cable is connected.\n\nIf you did the tour on the drawings in the “Workshop rules and setup card” lesson, do it again now on the real machine, still unplugged."
+                  "instruction": "Expected result. The bag holds 3 shipping screws. The screen is locked. No foam is left inside. The contents list is ticked. The emergency sheet shows exactly where the power switch and the socket to unplug are. Standard CC2: the spool holder is fixed and the sensor cable is connected.\n\nIf you did the tour on the drawings in the “Workshop rules and setup card” lesson, do it again now on the real machine, still unplugged."
                 }
               ]
             }
@@ -235,7 +243,7 @@
                 },
                 {
                   "title": "Sécurité : l’adulte en hauteur, toi au sol",
-                  "instruction": "La machine reste débranchée. Le CANVAS et le chapeau se montent en haut de la machine : l’adulte travaille sur un escabeau stable si c’est trop haut pour lui. Toi, tu restes au sol.\n\nTon rôle : lire le manuel Combo à voix haute, passer les pièces et contrôler les numéros. Range les petites vis dans des bols pour ne pas les perdre."
+                  "instruction": "La machine reste débranchée. Le CANVAS et le chapeau se montent en haut de la machine : l’adulte travaille sur un escabeau stable si c’est trop haut pour lui. Toi, tu restes au sol.\n\nTon rôle : lire le manuel Combo à voix haute, passer les pièces et contrôler les numéros. Range les petites vis dans des bols pour ne pas les perdre, hors de portée des enfants de moins de 3 ans."
                 },
                 {
                   "title": "Trier les vis",
@@ -285,7 +293,7 @@
                 },
                 {
                   "title": "Safety: the adult up high, you on the floor",
-                  "instruction": "The machine stays unplugged. The CANVAS and the top cover go on top of the machine: the adult works on a stable step stool if it is too high for them. You stay on the floor.\n\nYour job: read the Combo manual aloud, hand over the parts and check the numbers. Put the small screws in bowls so they do not get lost."
+                  "instruction": "The machine stays unplugged. The CANVAS and the top cover go on top of the machine: the adult works on a stable step stool if it is too high for them. You stay on the floor.\n\nYour job: read the Combo manual aloud, hand over the parts and check the numbers. Put the small screws in bowls so they do not get lost, out of reach of children under 3."
                 },
                 {
                   "title": "Sort the screws",
@@ -337,7 +345,7 @@
               "steps": [
                 {
                   "title": "Sécurité : la machine bouge et chauffe seule",
-                  "instruction": "Pendant la calibration, la machine bouge seule, vite, et chauffe. La porte reste fermée et les mains restent dehors. Tu observes à travers la vitre.\n\nSi tu entends un bruit anormal ou sens une odeur de brûlé, préviens l’adulte : il coupe l’alimentation à l’interrupteur."
+                  "instruction": "Pendant la calibration, la machine bouge seule, vite, et chauffe. La porte reste fermée et les mains restent dehors. Tu observes à travers la vitre.\n\nSi tu entends un bruit anormal ou sens une odeur de brûlé, préviens l’adulte : il coupe le courant en débranchant la prise murale ou la multiprise. La conduite à tenir est sur la fiche d’urgence affichée près de la machine."
                 },
                 {
                   "title": "Mettre sous tension",
@@ -391,7 +399,7 @@
               "steps": [
                 {
                   "title": "Safety: the machine moves and heats by itself",
-                  "instruction": "During calibration, the machine moves by itself, fast, and heats up. The door stays closed and hands stay out. You watch through the glass.\n\nIf you hear an unusual noise or smell burning, tell the adult: they turn the power off at the switch."
+                  "instruction": "During calibration, the machine moves by itself, fast, and heats up. The door stays closed and hands stay out. You watch through the glass.\n\nIf you hear an unusual noise or smell burning, tell the adult: they cut the power by unplugging at the wall socket or power strip. What to do is on the emergency sheet near the machine."
                 },
                 {
                   "title": "Power on",
@@ -468,7 +476,7 @@
                 },
                 {
                   "title": "Sécurité : buse chaude et purge",
-                  "instruction": "Pendant le chargement, la buse chauffe : lis sa température à l’écran. Elle pousse ensuite un peu de plastique fondu pour vider l’ancien : c’est la purge.\n\nPorte fermée pendant la purge. Ne touche pas le plastique purgé tant qu’il est chaud. La pince coupante reste dans les mains de l’adulte."
+                  "instruction": "Pendant le chargement, la buse chauffe : lis sa température à l’écran. Elle pousse ensuite un peu de plastique fondu pour vider l’ancien : c’est la purge.\n\nPorte fermée pendant la purge. Ne touche pas le plastique purgé tant qu’il est chaud. La pince coupante reste dans les mains de l’adulte. Quand il coupe le filament, l’adulte porte des lunettes de protection, et toi aussi si tu es à côté ; sinon, tu gardes ton visage à distance : le petit bout coupé peut sauter. Le bout coupé et la purge vont à la poubelle, hors de portée des enfants de moins de 3 ans."
                 },
                 {
                   "title": "Lire l’étiquette de la bobine",
@@ -480,7 +488,7 @@
                 },
                 {
                   "title": "Couper le bout du filament",
-                  "instruction": "L’adulte coupe proprement le bout du filament avec la pince coupante, pour qu’il entre sans accrocher.\n\nTiens la bobine pendant ce temps : le filament ne doit pas se dérouler tout seul."
+                  "instruction": "Tu tiens la bobine, donc tu es à côté : l’adulte et toi mettez vos lunettes de protection. Puis l’adulte coupe proprement le bout du filament avec la pince coupante, pour qu’il entre sans accrocher.\n\nTiens la bobine pendant ce temps : le filament ne doit pas se dérouler tout seul."
                 },
                 {
                   "title": "Si tu as la CC2 simple : insérer le filament",
@@ -522,7 +530,7 @@
                 },
                 {
                   "title": "Safety: hot nozzle and purge",
-                  "instruction": "During loading, the nozzle heats up: read its temperature on the screen. It then pushes out some melted plastic to clear the old one: this is the purge.\n\nDoor closed during the purge. Do not touch the purged plastic while it is hot. The cutters stay in the adult’s hands."
+                  "instruction": "During loading, the nozzle heats up: read its temperature on the screen. It then pushes out some melted plastic to clear the old one: this is the purge.\n\nDoor closed during the purge. Do not touch the purged plastic while it is hot. The cutters stay in the adult’s hands. When they cut the filament, the adult wears safety glasses, and so do you if you are next to them; otherwise, you keep your face away: the small cut-off end can fly off. The cut-off end and the purge go in the bin, out of reach of children under 3."
                 },
                 {
                   "title": "Read the spool label",
@@ -534,7 +542,7 @@
                 },
                 {
                   "title": "Cut the filament end",
-                  "instruction": "The adult cuts the end of the filament cleanly with the cutters, so it goes in without catching.\n\nHold the spool meanwhile: the filament must not unwind by itself."
+                  "instruction": "You hold the spool, so you are next to them: the adult and you put on your safety glasses. Then the adult cuts the end of the filament cleanly with the cutters, so it goes in without catching.\n\nHold the spool meanwhile: the filament must not unwind by itself."
                 },
                 {
                   "title": "If you have the standard CC2: insert the filament",
@@ -578,11 +586,11 @@
               "steps": [
                 {
                   "title": "Sécurité : porte fermée jusqu’à la fin",
-                  "instruction": "La porte reste fermée pendant toute l’impression et les mains restent dehors.\n\nSi la pièce se décolle ou si une boule de plastique se forme autour de la buse, préviens l’adulte : il met en pause ou arrête l’impression. On ne retire jamais une pièce ratée pendant que la machine tourne."
+                  "instruction": "La porte reste fermée pendant toute l’impression et les mains restent dehors. Pendant les 20 premières minutes, la machine rejette le plus de fines poussières de plastique : on ne reste pas le nez devant.\n\nOn ne retire jamais une pièce ratée pendant que la machine tourne : suis l’étape « Si la pièce se décolle ou si une boule se forme ».\n\nFumée, odeur de brûlé ou bruit anormal : tu t’éloignes et l’adulte débranche la machine à la prise murale ou à la multiprise. Après une fumée, une odeur de brûlé ou un bruit anormal, on ne relance rien pendant la séance : l’adulte cherche d’abord la cause avec la leçon « Lire un défaut et entretenir sa machine ». Quand il rallume la machine, l’écran peut proposer de reprendre l’impression coupée : il refuse. Vérifie sur ton écran ce qu’il affiche."
                 },
                 {
                   "title": "Préparer la tôle",
-                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 50 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nVérifie que la tôle est propre et posée bien à plat sur le plateau. Tiens-la par les bords : les traces de doigts gênent l’accroche.\n\nNote quelle face est en haut : la face texturée (PEI) ou la face lisse PLA. Un test publié signale que la face lisse accroche moins : si la pièce se décolle, essaie l’autre face la prochaine fois."
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nVérifie que la tôle est propre et posée bien à plat sur le plateau. Tiens-la par les bords : les traces de doigts gênent l’accroche.\n\nNote quelle face est en haut : la face texturée (PEI) ou la face lisse PLA. Un test publié signale que la face lisse accroche moins : si la pièce se décolle, essaie l’autre face la prochaine fois."
                 },
                 {
                   "title": "Choisir le fichier",
@@ -602,15 +610,19 @@
                 },
                 {
                   "title": "Lancer l’impression",
-                  "instruction": "L’adulte vérifie que la porte est fermée, puis t’invite à appuyer sur le bouton de lancement. Son nom exact est à vérifier sur ton écran.\n\nLa machine peut d’abord chauffer et se préparer avant de déposer la première ligne. Patiente."
+                  "instruction": "L’adulte vérifie que la tôle est en place, que la porte est fermée et que les mains sont dehors, et il reste devant la machine. Puis il t’invite à appuyer sur le bouton de lancement. Son nom exact est à vérifier sur ton écran.\n\nLa machine peut d’abord chauffer et se préparer avant de déposer la première ligne. Patiente en restant à distance."
                 },
                 {
                   "title": "Observer la première couche",
-                  "instruction": "Regarde à travers la vitre. La buse trace d’abord le contour de la pièce, puis remplit l’intérieur. Si tu as fait le parcours « Impression 3D — OrcaSlicer », compare avec l’aperçu de la première couche.\n\nUne bonne première couche est continue, bien collée, sans fil qui traîne."
+                  "instruction": "Regarde à travers la vitre, un court moment, puis éloigne-toi de la machine. La buse trace d’abord le contour de la pièce, puis remplit l’intérieur. Si tu as fait le parcours « Impression 3D — OrcaSlicer », compare avec l’aperçu de la première couche.\n\nUne bonne première couche est continue, bien collée, sans fil qui traîne."
+                },
+                {
+                  "title": "Si la pièce se décolle ou si une boule se forme",
+                  "instruction": "Si la pièce se décolle ou si une boule de plastique se forme, préviens l’adulte : il arrête l’impression depuis l’écran. Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte, sort la tôle et retire le plastique raté, hors de la machine. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui. Sinon, avant de relancer : tôle propre remise à plat, porte fermée, mains dehors, et un adulte devant la machine."
                 },
                 {
                   "title": "Laisser finir",
-                  "instruction": "Tu n’as pas besoin de rester devant toute l’impression. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps.\n\nÀ la fin, note l’heure dans le carnet. Laisse la pièce sur le plateau : elle refroidit jusqu’à la leçon suivante."
+                  "instruction": "Tu n’as pas besoin de rester devant toute l’impression. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps.\n\nÀ la fin, note l’heure dans le carnet. Laisse la pièce sur le plateau : elle refroidit jusqu’à la leçon suivante. Aérez la pièce."
                 },
                 {
                   "title": "Vérifier le résultat",
@@ -624,11 +636,11 @@
               "steps": [
                 {
                   "title": "Safety: door closed until the end",
-                  "instruction": "The door stays closed for the whole print and hands stay out.\n\nIf the part comes loose or a blob of plastic forms around the nozzle, tell the adult: they pause or stop the print. Never remove a failed part while the machine is running."
+                  "instruction": "The door stays closed for the whole print and hands stay out. During the first 20 minutes, the machine gives off the most fine plastic dust: we do not keep our nose in front of it.\n\nNever remove a failed part while the machine is running: follow the “If the part comes loose or a blob forms” step.\n\nSmoke, a burning smell or an unusual noise: you move away and the adult unplugs the machine at the wall socket or power strip. After smoke, a burning smell or an unusual noise, nothing is restarted during the session: the adult first looks for the cause with the “Read a defect and maintain the machine” lesson. When they switch the machine back on, the screen may offer to resume the interrupted print: they refuse. Check on your screen what it shows."
                 },
                 {
                   "title": "Prepare the sheet",
-                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 50 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nCheck that the sheet is clean and lies flat on the bed. Hold it by the edges: fingerprints reduce grip.\n\nWrite down which side faces up: the textured side (PEI) or the smooth PLA side. A published test reports that the smooth side grips less: if the part comes loose, try the other side next time."
+                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nCheck that the sheet is clean and lies flat on the bed. Hold it by the edges: fingerprints reduce grip.\n\nWrite down which side faces up: the textured side (PEI) or the smooth PLA side. A published test reports that the smooth side grips less: if the part comes loose, try the other side next time."
                 },
                 {
                   "title": "Choose the file",
@@ -648,15 +660,19 @@
                 },
                 {
                   "title": "Start the print",
-                  "instruction": "The adult checks that the door is closed, then invites you to press the start button. Check its exact name on your screen.\n\nThe machine may heat up and get ready before laying down the first line. Be patient."
+                  "instruction": "The adult checks that the sheet is in place, that the door is closed and that hands are out, and stays in front of the machine. Then they invite you to press the start button. Check its exact name on your screen.\n\nThe machine may heat up and get ready before laying down the first line. Be patient and keep your distance."
                 },
                 {
                   "title": "Watch the first layer",
-                  "instruction": "Look through the glass. The nozzle first traces the part’s outline, then fills the inside. If you have done the “3D Printing — OrcaSlicer” course, compare with the first-layer preview.\n\nA good first layer is continuous, well stuck, with no loose strands."
+                  "instruction": "Look through the glass for a short moment, then move away from the machine. The nozzle first traces the part’s outline, then fills the inside. If you have done the “3D Printing — OrcaSlicer” course, compare with the first-layer preview.\n\nA good first layer is continuous, well stuck, with no loose strands."
+                },
+                {
+                  "title": "If the part comes loose or a blob forms",
+                  "instruction": "If the part comes loose or a blob of plastic forms, tell the adult: they stop the print from the screen. Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door, take out the sheet and remove the failed plastic, outside the machine. If they see plastic stuck around the nozzle, nothing is restarted today. Otherwise, before restarting: clean sheet put back flat, door closed, hands out, and an adult in front of the machine."
                 },
                 {
                   "title": "Let it finish",
-                  "instruction": "You do not need to stay in front of the whole print. An adult stays in the house until the end and checks on the machine from time to time.\n\nAt the end, write the time in the notebook. Leave the part on the bed: it cools until the next lesson."
+                  "instruction": "You do not need to stay in front of the whole print. An adult stays in the house until the end and checks on the machine from time to time.\n\nAt the end, write the time in the notebook. Leave the part on the bed: it cools until the next lesson. Air the room."
                 },
                 {
                   "title": "Check the result",
@@ -676,11 +692,11 @@
               "steps": [
                 {
                   "title": "Sécurité : attendre que tout refroidisse",
-                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 50 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nL’adulte éteint la machine avant de vider les déchets de purge.\n\nNe plie pas la tôle trop fort. Pas de grattoir ni de brosse métallique sur la face PEI."
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nL’adulte éteint la machine avant de vider les déchets de purge.\n\nNe plie pas la tôle trop fort. Pas de grattoir ni de brosse métallique sur la face PEI."
                 },
                 {
                   "title": "Lire les températures",
-                  "instruction": "Lis à l’écran la température de la buse et celle du plateau, et note-les. Si la buse dépasse 50 °C ou le plateau 40 °C, attends et relis-les toutes les quelques minutes."
+                  "instruction": "Lis à l’écran la température de la buse et celle du plateau, et note-les. Si la buse dépasse 45 °C ou le plateau 40 °C, attends et relis-les toutes les quelques minutes."
                 },
                 {
                   "title": "Sortir la tôle",
@@ -700,15 +716,15 @@
                 },
                 {
                   "title": "Si tu as le module CANVAS",
-                  "instruction": "Avant d’éteindre, ouvre l’écran CANVAS et vérifie l’état du filament : il doit être revenu en position d’attente. Vérifie sur ton écran ce qu’il affiche et note-le.\n\nTourne doucement chaque bobine à la main : elle doit tourner librement."
+                  "instruction": "Avant d’éteindre, ouvre l’écran CANVAS et vérifie l’état du filament : il doit être revenu en position d’attente. Vérifie sur ton écran ce qu’il affiche et note-le.\n\nTourne doucement chaque bobine à la main, sans monter sur rien : elle doit tourner librement. Si tu ne les atteins pas debout, l’adulte le fait."
                 },
                 {
                   "title": "Si tu as la CC2 simple",
-                  "instruction": "Si la prochaine séance est dans plusieurs jours, déchargez le filament et rangez la bobine dans un sac fermé avec un sachet déshydratant. Un filament humide fait des fils pendant l’impression.\n\nCoince le bout du filament dans un trou du bord de la bobine."
+                  "instruction": "Si la prochaine séance est dans plusieurs jours, l’adulte lance le déchargement depuis l’écran, porte fermée, comme à la leçon « Charger et décharger le PLA ». Puis rangez la bobine dans un sac fermé avec un sachet déshydratant. Un filament humide fait des fils pendant l’impression.\n\nCoince le bout du filament dans un trou du bord de la bobine."
                 },
                 {
                   "title": "Vider la purge",
-                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : buse sous 50 °C et plateau sous 40 °C. Si tu viens de décharger le filament, la buse a chauffé : attends qu’elle refroidisse. Ensuite seulement, l’adulte éteint la machine. Cherchez ensemble où tombe le plastique purgé sur ta machine, et note l’endroit dans le carnet.\n\nVide ces déchets à la poubelle."
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : buse sous 45 °C et plateau sous 40 °C. Si tu viens de décharger le filament, la buse a chauffé : attends qu’elle refroidisse. Ensuite seulement, l’adulte éteint la machine. Cherchez ensemble où tombe le plastique purgé sur ta machine, et note l’endroit dans le carnet.\n\nVide ces déchets à la poubelle, hors de portée des enfants de moins de 3 ans."
                 },
                 {
                   "title": "Vérifier le résultat",
@@ -722,11 +738,11 @@
               "steps": [
                 {
                   "title": "Safety: wait until everything has cooled",
-                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 50 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nThe adult switches the machine off before emptying the purge waste.\n\nDo not bend the sheet too much. No metal scraper or brush on the PEI side."
+                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nThe adult switches the machine off before emptying the purge waste.\n\nDo not bend the sheet too much. No metal scraper or brush on the PEI side."
                 },
                 {
                   "title": "Read the temperatures",
-                  "instruction": "Read the nozzle and bed temperatures on the screen and write them down. If the nozzle is above 50 °C or the bed above 40 °C, wait and read them again every few minutes."
+                  "instruction": "Read the nozzle and bed temperatures on the screen and write them down. If the nozzle is above 45 °C or the bed above 40 °C, wait and read them again every few minutes."
                 },
                 {
                   "title": "Take the sheet out",
@@ -746,15 +762,15 @@
                 },
                 {
                   "title": "If you have the CANVAS module",
-                  "instruction": "Before switching off, open the CANVAS screen and check the filament status: it should be back in the waiting position. Check what your screen shows and write it down.\n\nGently turn each spool by hand: it should turn freely."
+                  "instruction": "Before switching off, open the CANVAS screen and check the filament status: it should be back in the waiting position. Check what your screen shows and write it down.\n\nGently turn each spool by hand, without climbing on anything: it should turn freely. If you cannot reach them standing, the adult does it."
                 },
                 {
                   "title": "If you have the standard CC2",
-                  "instruction": "If the next session is several days away, unload the filament and store the spool in a sealed bag with a desiccant pack. Damp filament makes strings while printing.\n\nTuck the filament end into a hole in the spool’s rim."
+                  "instruction": "If the next session is several days away, the adult starts unloading from the screen, door closed, as in the “Load and unload PLA” lesson. Then store the spool in a sealed bag with a desiccant pack. Damp filament makes strings while printing.\n\nTuck the filament end into a hole in the spool’s rim."
                 },
                 {
                   "title": "Empty the purge waste",
-                  "instruction": "Before putting your hands in the machine, read the screen: nozzle below 50 °C and bed below 40 °C. If you have just unloaded the filament, the nozzle has heated up: wait for it to cool down. Only then does the adult switch the machine off. Find together where the purged plastic falls on your machine, and write the place in the notebook.\n\nThrow this waste in the bin."
+                  "instruction": "Before putting your hands in the machine, read the screen: nozzle below 45 °C and bed below 40 °C. If you have just unloaded the filament, the nozzle has heated up: wait for it to cool down. Only then does the adult switch the machine off. Find together where the purged plastic falls on your machine, and write the place in the notebook.\n\nThrow this waste in the bin, out of reach of children under 3."
                 },
                 {
                   "title": "Check the result",
@@ -901,11 +917,11 @@
               "steps": [
                 {
                   "title": "Sécurité : mêmes règles, adulte présent",
-                  "instruction": "Les règles des leçons précédentes s’appliquent : porte fermée, mains dehors, plateau sous 40 °C avant d’y toucher. On lance une impression à distance seulement si un adulte est devant la machine.\n\nOn ne mesure qu’une pièce froide."
+                  "instruction": "Les règles des leçons précédentes s’appliquent : porte fermée, mains dehors, buse sous 45 °C et plateau sous 40 °C avant d’y toucher. Pendant les 20 premières minutes, pas le nez devant la machine, et on aère la pièce après l’impression. On lance une impression à distance seulement si un adulte est devant la machine.\n\nOn ne mesure qu’une pièce froide."
                 },
                 {
                   "title": "Préparer la machine",
-                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 50 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nVérifie que la tôle est propre et à plat, et que le PLA est chargé.\n\nAvec l’adulte, compare les trois correspondances : la bobine réelle, ce qu’affiche l’écran et le profil du trancheur."
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nVérifie que la tôle est propre et à plat, et que le PLA est chargé.\n\nAvec l’adulte, compare les trois correspondances : la bobine réelle, ce qu’affiche l’écran et le profil du trancheur."
                 },
                 {
                   "title": "Si tu imprimes par clé USB",
@@ -913,7 +929,7 @@
                 },
                 {
                   "title": "Si tu utilises le réseau local ou le cloud",
-                  "instruction": "L’adulte envoie le fichier depuis le trancheur, par exemple avec le bouton Print d’ElegooSlicer. Avec OrcaSlicer, Elegoo ne documente pas l’envoi par le cloud : utilise la clé USB.\n\nLe bouton Print peut lancer l’impression tout de suite. Avant de cliquer : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine. Vérifie sur ton écran si une confirmation est demandée et note-le.\n\nLis le nom du fichier sur l’écran de la machine : ce doit être ton cube. S’il y a une erreur d’envoi, utilise la clé USB."
+                  "instruction": "L’adulte envoie le fichier depuis le trancheur, par exemple avec le bouton Print d’ElegooSlicer. Avec OrcaSlicer, Elegoo ne documente pas l’envoi par le cloud : utilise la clé USB.\n\nLe bouton Print peut lancer l’impression tout de suite. Avant de cliquer : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine. Si l’ordinateur n’est pas à côté de la machine, l’adulte envoie seulement le fichier, sans lancer (il décoche Upload and Print si la case existe), puis lance depuis l’écran de la machine, comme avec la clé. Vérifie sur ton écran ce que propose la fenêtre. Note-le.\n\nLis le nom du fichier sur l’écran de la machine : ce doit être ton cube. S’il y a une erreur d’envoi, utilise la clé USB."
                 },
                 {
                   "title": "Si tu as le module CANVAS",
@@ -921,15 +937,15 @@
                 },
                 {
                   "title": "Lancer et observer",
-                  "instruction": "Si l’impression n’a pas déjà démarré avec le bouton Print, l’adulte vérifie que la porte est fermée et lance le fichier depuis l’écran. Observe la première couche comme à la leçon « Imprimer un modèle préchargé ».\n\nNote l’heure de début et la durée prévue. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps."
+                  "instruction": "Si l’impression n’a pas déjà démarré avec le bouton Print, l’adulte vérifie que la tôle est en place, que la porte est fermée et que les mains sont dehors, et il reste devant la machine. Puis il lance le fichier depuis l’écran. Observe la première couche un court moment, comme à la leçon « Imprimer un modèle préchargé », puis éloigne-toi de la machine.\n\nNote l’heure de début et la durée prévue. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps."
                 },
                 {
                   "title": "Refroidir et décoller",
-                  "instruction": "Après l’impression, attends que l’écran affiche une buse sous 50 °C et un plateau sous 40 °C. Sors la tôle et décolle le cube comme à la leçon « Retirer, nettoyer et ranger ».\n\nSi la séance se termine avant, fais la mesure à la séance suivante."
+                  "instruction": "Après l’impression, attends que l’écran affiche une buse sous 45 °C et un plateau sous 40 °C. Sors la tôle et décolle le cube comme à la leçon « Retirer, nettoyer et ranger ».\n\nSi la séance se termine avant, fais la mesure à la séance suivante."
                 },
                 {
                   "title": "Mesurer X, Y et Z",
-                  "instruction": "Avec le pied à coulisse, mesure les trois côtés du cube : la largeur (X), la profondeur (Y) et la hauteur (Z). Note chaque mesure au dixième de millimètre près.\n\nCalcule l’écart avec 20 mm pour chaque côté. Exemple : 20,1 mm donne un écart de +0,1 mm."
+                  "instruction": "Avec le pied à coulisse, mesure les trois côtés du cube : la largeur (X), la profondeur (Y) et la hauteur (Z). Note chaque mesure au dixième de millimètre près. Un pied à coulisse électronique contient une pile bouton : elle reste dans l’appareil fermé, rangé hors de portée des petits. Pile avalée : on appelle le 15 immédiatement.\n\nCalcule l’écart avec 20 mm pour chaque côté. Exemple : 20,1 mm donne un écart de +0,1 mm."
                 },
                 {
                   "title": "Observer la face du dessous",
@@ -947,11 +963,11 @@
               "steps": [
                 {
                   "title": "Safety: same rules, adult present",
-                  "instruction": "The rules from the previous lessons apply: door closed, hands out, bed below 40 °C before touching it. A print is started remotely only if an adult is in front of the machine.\n\nOnly measure a cold part."
+                  "instruction": "The rules from the previous lessons apply: door closed, hands out, nozzle below 45 °C and bed below 40 °C before touching. No nose in front of the machine during the first 20 minutes, and we air the room after the print. A print is started remotely only if an adult is in front of the machine.\n\nOnly measure a cold part."
                 },
                 {
                   "title": "Prepare the machine",
-                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 50 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nCheck that the sheet is clean and flat, and that PLA is loaded.\n\nWith the adult, compare the three matches: the real spool, what the screen shows and the slicer profile."
+                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nCheck that the sheet is clean and flat, and that PLA is loaded.\n\nWith the adult, compare the three matches: the real spool, what the screen shows and the slicer profile."
                 },
                 {
                   "title": "If you print from a USB stick",
@@ -959,7 +975,7 @@
                 },
                 {
                   "title": "If you use the local network or the cloud",
-                  "instruction": "The adult sends the file from the slicer, for example with ElegooSlicer’s Print button. With OrcaSlicer, Elegoo does not document sending through the cloud: use the USB stick.\n\nThe Print button can start the print straight away. Before clicking: sheet checked, door closed, hands out, and an adult in front of the machine. Check on your screen whether a confirmation is asked for and write it down.\n\nRead the file name on the machine’s screen: it must be your cube. If sending fails, use the USB stick."
+                  "instruction": "The adult sends the file from the slicer, for example with ElegooSlicer’s Print button. With OrcaSlicer, Elegoo does not document sending through the cloud: use the USB stick.\n\nThe Print button can start the print straight away. Before clicking: sheet checked, door closed, hands out, and an adult in front of the machine. If the computer is not next to the machine, the adult only sends the file, without starting it (they untick Upload and Print if the box exists), then starts from the machine’s screen, as with the USB stick. Check on your screen what the window offers. Write it down.\n\nRead the file name on the machine’s screen: it must be your cube. If sending fails, use the USB stick."
                 },
                 {
                   "title": "If you have the CANVAS module",
@@ -967,15 +983,15 @@
                 },
                 {
                   "title": "Start and watch",
-                  "instruction": "If the print has not already started with the Print button, the adult checks that the door is closed and starts the file from the screen. Watch the first layer as in the “Print a preloaded model” lesson.\n\nWrite down the start time and the estimated time. An adult stays in the house until the end and checks on the machine from time to time."
+                  "instruction": "If the print has not already started with the Print button, the adult checks that the sheet is in place, that the door is closed and that hands are out, and stays in front of the machine. Then they start the file from the screen. Watch the first layer for a short moment, as in the “Print a preloaded model” lesson, then move away from the machine.\n\nWrite down the start time and the estimated time. An adult stays in the house until the end and checks on the machine from time to time."
                 },
                 {
                   "title": "Cool down and remove",
-                  "instruction": "After printing, wait until the screen shows the nozzle below 50 °C and the bed below 40 °C. Take the sheet out and remove the cube as in the “Remove, clean and tidy up” lesson.\n\nIf the session ends before that, measure in the next session."
+                  "instruction": "After printing, wait until the screen shows the nozzle below 45 °C and the bed below 40 °C. Take the sheet out and remove the cube as in the “Remove, clean and tidy up” lesson.\n\nIf the session ends before that, measure in the next session."
                 },
                 {
                   "title": "Measure X, Y and Z",
-                  "instruction": "With the callipers, measure the cube’s three sides: width (X), depth (Y) and height (Z). Write each measurement to a tenth of a millimetre.\n\nWork out the difference from 20 mm for each side. Example: 20.1 mm gives a difference of +0.1 mm."
+                  "instruction": "With the callipers, measure the cube’s three sides: width (X), depth (Y) and height (Z). Write each measurement to a tenth of a millimetre. An electronic calliper holds a button battery: it stays inside the closed tool, stored out of reach of little ones. Swallowed battery: call 15 immediately.\n\nWork out the difference from 20 mm for each side. Example: 20.1 mm gives a difference of +0.1 mm."
                 },
                 {
                   "title": "Look at the bottom face",
@@ -999,7 +1015,7 @@
               "steps": [
                 {
                   "title": "Sécurité : bords coupants et purge chaude",
-                  "instruction": "Les bords d’une pièce imprimée et la bordure éventuelle peuvent couper. On les ébavure avec l’adulte, jamais au cutter par toi.\n\nAvec le CANVAS, chaque changement de couleur produit de la purge chaude : on ne la ramasse pas avant qu’elle ait refroidi."
+                  "instruction": "Les bords d’une pièce imprimée et la bordure éventuelle peuvent couper. On les ébavure avec l’adulte, jamais au cutter par toi. Quand on coupe à la pince, l’adulte porte des lunettes de protection, et toi aussi si tu es à côté ; sinon, tu gardes ton visage à distance.\n\nAvec le CANVAS, chaque changement de couleur produit de la purge chaude : on ne la ramasse pas avant qu’elle ait refroidi, puis on la jette hors de portée des enfants de moins de 3 ans.\n\nPendant les 20 premières minutes, pas le nez devant la machine. On aère la pièce après l’impression."
                 },
                 {
                   "title": "Choisir la plaque",
@@ -1015,7 +1031,7 @@
                 },
                 {
                   "title": "Si tu as le module CANVAS, deux PLA et ElegooSlicer",
-                  "instruction": "Charge deux couleurs de PLA dans deux emplacements. Dans ElegooSlicer, ajoute un deuxième filament avec « + » et choisis sa matière et sa couleur.\n\nSélectionne la plaque, puis Color painting (touche N). Choisis l’outil Height Range, qui colorie par hauteur. Avec la touche 2, colorie seulement le dernier millimètre du haut dans la deuxième couleur : de 4 à 5 mm de hauteur pour une plaque de 5 mm. Ctrl+Z annule une erreur. Puis Slice plate."
+                  "instruction": "Avec l’adulte, charge deux couleurs de PLA dans deux emplacements, comme à la leçon « Charger et décharger le PLA » : lunettes pour couper le filament, porte fermée pendant la purge, et l’adulte fait les gestes en hauteur. Dans ElegooSlicer, ajoute un deuxième filament avec « + » et choisis sa matière et sa couleur.\n\nSélectionne la plaque, puis Color painting (touche N). Choisis l’outil Height Range, qui colorie par hauteur. Avec la touche 2, colorie seulement le dernier millimètre du haut dans la deuxième couleur : de 4 à 5 mm de hauteur pour une plaque de 5 mm. Ctrl+Z annule une erreur. Puis Slice plate."
                 },
                 {
                   "title": "Si tu as le module CANVAS : lire le coût de la couleur",
@@ -1031,11 +1047,11 @@
                 },
                 {
                   "title": "Envoyer et imprimer",
-                  "instruction": "Envoie le fichier selon ta fiche : export sur la clé USB, ou bouton Print en réseau local ou en cloud.\n\nLe bouton Print peut lancer l’impression tout de suite. Avant de cliquer : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine. Vérifie sur ton écran si une confirmation est demandée et note-le.\n\nL’adulte vérifie le nom du fichier et le profil sur l’écran. Si l’impression n’a pas déjà démarré, il la lance, porte fermée. Note l’heure de début et la durée prévue. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps."
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. L’adulte ouvre la porte : la pièce précédente est retirée, la tôle est propre et à plat, puis il referme la porte. L’adulte envoie ensuite le fichier selon ta fiche : clé USB, ou bouton Print en réseau local ou en cloud.\n\nLe bouton Print peut lancer l’impression tout de suite. Avant le clic : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine. Si l’ordinateur n’est pas à côté de la machine, l’adulte envoie seulement le fichier, sans lancer (il décoche Upload and Print si la case existe), puis lance depuis l’écran de la machine, comme avec la clé. Vérifie sur ton écran ce que propose la fenêtre. Note-le.\n\nL’adulte vérifie le nom du fichier et le profil sur l’écran. Si l’impression n’a pas déjà démarré, il la lance, porte fermée. Note l’heure de début et la durée prévue. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps."
                 },
                 {
                   "title": "Contrôler la plaque",
-                  "instruction": "Après l’impression, attends buse sous 50 °C et plateau sous 40 °C, puis décolle la plaque comme à la leçon « Retirer, nettoyer et ranger ». Si la séance se termine avant, contrôle-la à la séance suivante.\n\nMesure sa longueur et sa largeur au pied à coulisse. Pour la plaque FreeCAD, vise 60 × 30 mm à 0,2 mm près. Pour la plaque d’exercice, qui n’a pas de trou, vise 40 × 25 mm à 0,2 mm près. Le porte-clés demande la plaque FreeCAD.\n\nPlaque FreeCAD : regarde à travers les trous, ils doivent être débouchants. Passe un anneau de porte-clés dans un trou."
+                  "instruction": "Après l’impression, attends buse sous 45 °C et plateau sous 40 °C, puis décolle la plaque comme à la leçon « Retirer, nettoyer et ranger ». Si la séance se termine avant, contrôle-la à la séance suivante.\n\nMesure sa longueur et sa largeur au pied à coulisse. Pour la plaque FreeCAD, vise 60 × 30 mm à 0,2 mm près. Pour la plaque d’exercice, qui n’a pas de trou, vise 40 × 25 mm à 0,2 mm près. Le porte-clés demande la plaque FreeCAD.\n\nPlaque FreeCAD : regarde à travers les trous, ils doivent être débouchants. Passe un anneau de porte-clés dans un trou."
                 },
                 {
                   "title": "Vérifier le résultat",
@@ -1049,7 +1065,7 @@
               "steps": [
                 {
                   "title": "Safety: sharp edges and hot purge",
-                  "instruction": "The edges of a printed part and any brim can be sharp. They are trimmed with the adult, never with a craft knife by you.\n\nWith the CANVAS, each colour change makes hot purge waste: do not pick it up before it has cooled."
+                  "instruction": "The edges of a printed part and any brim can be sharp. They are trimmed with the adult, never with a craft knife by you. When cutting with the cutters, the adult wears safety glasses, and so do you if you are next to them; otherwise, you keep your face away.\n\nWith the CANVAS, each colour change makes hot purge waste: do not pick it up before it has cooled, then throw it away out of reach of children under 3.\n\nNo nose in front of the machine during the first 20 minutes. Air the room after the print."
                 },
                 {
                   "title": "Choose the plate",
@@ -1065,7 +1081,7 @@
                 },
                 {
                   "title": "If you have the CANVAS module, two PLAs and ElegooSlicer",
-                  "instruction": "Load two PLA colours into two slots. In ElegooSlicer, add a second filament with “+” and choose its material and colour.\n\nSelect the plate, then Color painting (key N). Choose the Height Range tool, which paints by height. With key 2, paint only the top millimetre in the second colour: from 4 to 5 mm high for a 5 mm plate. Ctrl+Z undoes a mistake. Then Slice plate."
+                  "instruction": "With the adult, load two PLA colours into two slots, as in the “Load and unload PLA” lesson: glasses for cutting the filament, door closed during the purge, and the adult does anything up high. In ElegooSlicer, add a second filament with “+” and choose its material and colour.\n\nSelect the plate, then Color painting (key N). Choose the Height Range tool, which paints by height. With key 2, paint only the top millimetre in the second colour: from 4 to 5 mm high for a 5 mm plate. Ctrl+Z undoes a mistake. Then Slice plate."
                 },
                 {
                   "title": "If you have the CANVAS module: read the cost of colour",
@@ -1081,11 +1097,11 @@
                 },
                 {
                   "title": "Send and print",
-                  "instruction": "Send the file according to your card: export to the USB stick, or the Print button on the local network or cloud.\n\nThe Print button can start the print straight away. Before clicking: sheet checked, door closed, hands out, and an adult in front of the machine. Check on your screen whether a confirmation is asked for and write it down.\n\nThe adult checks the file name and the profile on the screen. If the print has not already started, they start it, door closed. Write down the start time and the estimated time. An adult stays in the house until the end and checks on the machine from time to time."
+                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. The adult opens the door: the previous part is removed, the sheet is clean and flat, then they close the door. The adult then sends the file according to your card: USB stick, or the Print button on the local network or cloud.\n\nThe Print button can start the print straight away. Before the click: sheet checked, door closed, hands out, and an adult in front of the machine. If the computer is not next to the machine, the adult only sends the file, without starting it (they untick Upload and Print if the box exists), then starts from the machine’s screen, as with the USB stick. Check on your screen what the window offers. Write it down.\n\nThe adult checks the file name and the profile on the screen. If the print has not already started, they start it, door closed. Write down the start time and the estimated time. An adult stays in the house until the end and checks on the machine from time to time."
                 },
                 {
                   "title": "Check the plate",
-                  "instruction": "After printing, wait for the nozzle below 50 °C and the bed below 40 °C, then remove the plate as in the “Remove, clean and tidy up” lesson. If the session ends before that, check it in the next session.\n\nMeasure its length and width with the callipers. For the FreeCAD plate, aim for 60 × 30 mm within 0.2 mm. For the practice plate, which has no hole, aim for 40 × 25 mm within 0.2 mm. The key ring needs the FreeCAD plate.\n\nFreeCAD plate: look through the holes, they must go right through. Put a key ring through one hole."
+                  "instruction": "After printing, wait for the nozzle below 45 °C and the bed below 40 °C, then remove the plate as in the “Remove, clean and tidy up” lesson. If the session ends before that, check it in the next session.\n\nMeasure its length and width with the callipers. For the FreeCAD plate, aim for 60 × 30 mm within 0.2 mm. For the practice plate, which has no hole, aim for 40 × 25 mm within 0.2 mm. The key ring needs the FreeCAD plate.\n\nFreeCAD plate: look through the holes, they must go right through. Put a key ring through one hole."
                 },
                 {
                   "title": "Check the result",
@@ -1118,7 +1134,7 @@
               "steps": [
                 {
                   "title": "Sécurité : machine éteinte et débranchée",
-                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 50 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte. Une machine éteinte et débranchée n’est pas forcément froide : lis l’écran avant que l’adulte l’éteigne.\n\nPour le nettoyage, l’adulte éteint et débranche ensuite la machine.\n\nRéservé à l’adulte : déboucher la buse (gants thermiques, porte fermée, tête hors de l’enceinte, comme l’indique Elegoo) et retirer une boule de plastique. Graisser les tiges, retendre les courroies et démonter le hub se font machine éteinte et débranchée."
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte. Une machine éteinte et débranchée n’est pas forcément froide : lis l’écran avant que l’adulte l’éteigne.\n\nPour le nettoyage, l’adulte éteint et débranche ensuite la machine.\n\nRéservé à l’adulte : déboucher la buse (gants thermiques, porte fermée, tête hors de l’enceinte, comme l’indique Elegoo) et retirer une boule de plastique. Graisser les tiges, retendre les courroies et démonter le hub se font machine éteinte et débranchée."
                 },
                 {
                   "title": "Rassembler les pièces ratées",
@@ -1142,7 +1158,7 @@
                 },
                 {
                   "title": "Si tu as le module CANVAS",
-                  "instruction": "Vérifie que chaque porte-bobine porte toujours le même numéro que sa place sur le châssis. Tourne chaque bobine : elle doit tourner librement, sans filament emmêlé.\n\nAjoute un défaut à ton tableau : couleur au mauvais endroit. Cause : la couleur choisie dans le trancheur ne correspond pas au bon emplacement du CANVAS. Correction : vérifier l’association avant l’impression."
+                  "instruction": "Vérifie que chaque porte-bobine porte toujours le même numéro que sa place sur le châssis. Tourne chaque bobine, sans monter sur rien : elle doit tourner librement, sans filament emmêlé. Si tu ne les atteins pas debout, l’adulte le fait.\n\nAjoute un défaut à ton tableau : couleur au mauvais endroit. Cause : la couleur choisie dans le trancheur ne correspond pas au bon emplacement du CANVAS. Correction : vérifier l’association avant l’impression."
                 },
                 {
                   "title": "Si ta bobine vient d’une autre marque",
@@ -1150,7 +1166,7 @@
                 },
                 {
                   "title": "Faire l’entretien de la semaine",
-                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 50 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nEnsuite, machine éteinte et débranchée :\n\n1. Lave la tôle à l’eau tiède et au liquide vaisselle, sèche-la avec un chiffon non pelucheux.\n2. Vide les déchets de purge.\n3. Enlève la poussière autour de la machine avec un chiffon sec.\n4. Essuie doucement la lentille de la caméra avec un chiffon doux.\n\nCoche chaque point sur une page d’entretien datée."
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nEnsuite, machine éteinte et débranchée :\n\n1. Lave la tôle à l’eau tiède et au liquide vaisselle, sèche-la avec un chiffon non pelucheux.\n2. Vide les déchets de purge.\n3. Enlève la poussière autour de la machine avec un chiffon sec.\n4. Essuie doucement la lentille de la caméra avec un chiffon doux.\n5. L’adulte regarde l’état du filtre de la machine. Il combine un filtre HEPA, qui retient les fines poussières, et du charbon actif, qui retient une partie des vapeurs. C’est une pièce d’usure, vendue en rechange par Elegoo. Elegoo ne donne pas de durée officielle avant de le changer : notez la date de sa mise en place et son état, et demandez à Elegoo quand le remplacer. Son emplacement est à vérifier dans le manuel. Si le filtre manque ou est abîmé, on n’imprime pas avant de l’avoir remplacé.\n\nCoche chaque point sur une page d’entretien datée."
                 },
                 {
                   "title": "Si tu imprimes par clé USB",
@@ -1162,7 +1178,7 @@
                 },
                 {
                   "title": "Vérifier le résultat",
-                  "instruction": "Résultat attendu. Trois défauts sont associés à la bonne cause et à la bonne correction. La page d’entretien est datée et cochée. La tôle est propre. Les étapes « Si… » de ta fiche sont cochées.\n\nBravo : tu sais préparer, lancer, contrôler et entretenir une impression avec l’adulte."
+                  "instruction": "Résultat attendu. Trois défauts sont associés à la bonne cause et à la bonne correction. La page d’entretien est datée et cochée, avec l’état du filtre. La tôle est propre. Les étapes « Si… » de ta fiche sont cochées.\n\nBravo : tu sais préparer, lancer, contrôler et entretenir une impression avec l’adulte."
                 }
               ]
             },
@@ -1172,7 +1188,7 @@
               "steps": [
                 {
                   "title": "Safety: machine off and unplugged",
-                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 50 °C and bed below 40 °C. Otherwise, wait. The adult opens the door. A machine that is off and unplugged is not necessarily cold: read the screen before the adult switches it off.\n\nFor cleaning, the adult then switches the machine off and unplugs it.\n\nAdult only: unclogging the nozzle (heat-resistant gloves, door closed, head kept out of the enclosure, as Elegoo says) and removing a plastic blob. Greasing the rods, tightening the belts and taking the hub apart are done with the machine off and unplugged."
+                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait. The adult opens the door. A machine that is off and unplugged is not necessarily cold: read the screen before the adult switches it off.\n\nFor cleaning, the adult then switches the machine off and unplugs it.\n\nAdult only: unclogging the nozzle (heat-resistant gloves, door closed, head kept out of the enclosure, as Elegoo says) and removing a plastic blob. Greasing the rods, tightening the belts and taking the hub apart are done with the machine off and unplugged."
                 },
                 {
                   "title": "Gather the failed parts",
@@ -1196,7 +1212,7 @@
                 },
                 {
                   "title": "If you have the CANVAS module",
-                  "instruction": "Check that each spool holder still has the same number as its place on the frame. Turn each spool: it should turn freely, with no tangled filament.\n\nAdd a defect to your table: colour in the wrong place. Cause: the colour chosen in the slicer does not match the right CANVAS slot. Fix: check the match before printing."
+                  "instruction": "Check that each spool holder still has the same number as its place on the frame. Turn each spool, without climbing on anything: it should turn freely, with no tangled filament. If you cannot reach them standing, the adult does it.\n\nAdd a defect to your table: colour in the wrong place. Cause: the colour chosen in the slicer does not match the right CANVAS slot. Fix: check the match before printing."
                 },
                 {
                   "title": "If your spool is from another brand",
@@ -1204,7 +1220,7 @@
                 },
                 {
                   "title": "Do the weekly maintenance",
-                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 50 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nThen, with the machine off and unplugged:\n\n1. Wash the sheet in warm water with washing-up liquid, dry it with a lint-free cloth.\n2. Empty the purge waste.\n3. Dust around the machine with a dry cloth.\n4. Gently wipe the camera lens with a soft cloth.\n\nTick each point on a dated maintenance page."
+                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nThen, with the machine off and unplugged:\n\n1. Wash the sheet in warm water with washing-up liquid, dry it with a lint-free cloth.\n2. Empty the purge waste.\n3. Dust around the machine with a dry cloth.\n4. Gently wipe the camera lens with a soft cloth.\n5. The adult checks the state of the machine’s filter. It combines a HEPA filter, which catches fine dust, and activated carbon, which catches part of the vapours. It is a wear part, sold as a spare by Elegoo. Elegoo gives no official time before replacing it: write down the date it was fitted and its state, and ask Elegoo when to replace it. Check its location in the manual. If the filter is missing or damaged, nothing is printed until it has been replaced.\n\nTick each point on a dated maintenance page."
                 },
                 {
                   "title": "If you print from a USB stick",
@@ -1216,7 +1232,7 @@
                 },
                 {
                   "title": "Check the result",
-                  "instruction": "Expected result. Three defects are matched with the right cause and fix. The maintenance page is dated and ticked. The sheet is clean. The “If…” steps from your card are ticked.\n\nWell done: you can prepare, start, check and maintain a print with the adult."
+                  "instruction": "Expected result. Three defects are matched with the right cause and fix. The maintenance page is dated and ticked, with the state of the filter. The sheet is clean. The “If…” steps from your card are ticked.\n\nWell done: you can prepare, start, check and maintain a print with the adult."
                 }
               ]
             }
