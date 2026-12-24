@@ -18,7 +18,7 @@ Le schéma est `toolsManifestSchema` dans `packages/contracts/src/tools.ts`. Vit
 
 Le workflow `.github/workflows/tool-releases.yaml` tourne chaque lundi à 06:17 UTC. On peut aussi le lancer à la main depuis l’onglet Actions (« Veille des versions d’outils », « Run workflow »). Il exécute `node scripts/check-tool-releases.ts --sync-issues` avec le `GITHUB_TOKEN` du dépôt, limité à `contents: read` et `issues: write`.
 
-Pour chaque dépôt GitHub, le script lit les cent dernières publications et retient la plus haute version stable. Il ignore les brouillons, les publications marquées comme pré-versions et les étiquettes qui ne sont pas un simple numéro (`v2.5.0-rc`, `26.3rc3`, `weekly-2026.12.23`, `nightly-builds`). Il la compare à `validatedVersion` et écrit un rapport en markdown dans le résumé de l’exécution.
+Pour chaque dépôt GitHub, le script lit d’abord la publication que GitHub désigne comme la dernière (`releases/latest`). Si elle n’existe pas ou que son étiquette n’est pas un simple numéro, il parcourt au plus cinq pages de cent publications et retient la plus haute version stable. Il ignore les brouillons, les publications marquées comme pré-versions et les étiquettes qui ne sont pas un simple numéro (`v2.5.0-rc`, `26.3rc3`, `weekly-2026.12.23`, `nightly-builds`). Il la compare à `validatedVersion` et écrit un rapport en markdown dans le résumé de l’exécution.
 
 | État                         | Signification                                                          | Issue                                                    |
 | ---------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------- |
@@ -28,7 +28,7 @@ Pour chaque dépôt GitHub, le script lit les cent dernières publications et re
 | Suivi manuel                 | Source hors GitHub : consulter la page indiquée                        | aucune                                                   |
 | Erreur                       | Dépôt injoignable, réponse inattendue ou aucune version stable         | aucune, l’exécution échoue                               |
 
-Le workflow garde une seule issue ouverte par logiciel. Il la retrouve grâce au marqueur caché `<!-- tool-release-watch:<id> -->` placé dans son texte. Si une version plus récente sort avant la fin de la validation, il met à jour le titre et le texte de l’issue ouverte. Tant que le titre ne change pas, il n’y touche pas, et les cases déjà cochées restent cochées. Une issue fermée alors que le manifeste n’a pas été mis à jour est rouverte sous la forme d’une nouvelle issue la semaine suivante.
+Le workflow garde une seule issue ouverte par logiciel. Il ne considère que les issues ouvertes portant le label `tool-release-watch` et créées par `github-actions[bot]`, et reconnaît le logiciel au marqueur caché `<!-- tool-release-watch:<id> -->` placé dans leur texte. Il crée le label au premier besoin. Si une version plus récente sort avant la fin de la validation, il met à jour le titre et le texte de l’issue ouverte. Tant que le titre ne change pas, il n’y touche pas, et les cases déjà cochées restent cochées. Une issue fermée alors que le manifeste n’a pas été mis à jour est rouverte sous la forme d’une nouvelle issue la semaine suivante.
 
 En local, `pnpm tools:check` affiche le même rapport sans toucher aux issues.
 

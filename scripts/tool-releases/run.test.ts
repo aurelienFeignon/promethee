@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { runReleaseCheck, type RunOptions } from './run.ts'
 import { fakeGithub, json, release, tool } from './test/fake-github.ts'
 
-const releasesPath = 'GET /repos/FreeCAD/FreeCAD/releases?per_page=100'
+const releasesPath = 'GET /repos/FreeCAD/FreeCAD/releases/latest'
 const manifest = JSON.stringify({ tools: [tool()] })
 
 function options(overrides: Partial<RunOptions> = {}) {
@@ -10,7 +10,7 @@ function options(overrides: Partial<RunOptions> = {}) {
   const run: RunOptions = {
     argv: [],
     env: {},
-    fetch: fakeGithub({ [releasesPath]: () => json([release('26.3')]) }),
+    fetch: fakeGithub({ [releasesPath]: () => json(release('26.3')) }),
     readManifest: () => Promise.resolve(manifest),
     write: (text) => output.push(text),
     appendSummary: vi.fn(() => Promise.resolve()),
@@ -36,9 +36,10 @@ describe('runReleaseCheck', () => {
       argv: ['--sync-issues'],
       env: { GITHUB_TOKEN: 't', GITHUB_REPOSITORY: 'family/promethee' },
       fetch: fakeGithub({
-        [releasesPath]: () => json([release('26.3')]),
-        'GET /repos/family/promethee/issues?state=open&per_page=100&page=1':
+        [releasesPath]: () => json(release('26.3')),
+        'GET /repos/family/promethee/issues?state=open&labels=tool-release-watch&per_page=100&page=1':
           () => json([]),
+        'POST /repos/family/promethee/labels': () => json({}, 201),
         'POST /repos/family/promethee/issues': () => json({ number: 12 }, 201),
       }),
     })

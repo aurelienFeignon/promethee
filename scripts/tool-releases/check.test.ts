@@ -7,7 +7,9 @@ import {
 } from './check.ts'
 import { fakeGithub, json, release, tool } from './test/fake-github.ts'
 
-const releasesPath = 'GET /repos/FreeCAD/FreeCAD/releases?per_page=100'
+const latestPath = 'GET /repos/FreeCAD/FreeCAD/releases/latest'
+const page = (number: number) =>
+  `GET /repos/FreeCAD/FreeCAD/releases?per_page=100&page=${number}`
 
 describe('parseStableVersion', () => {
   it.each([
@@ -42,18 +44,8 @@ describe('compareVersions', () => {
 })
 
 describe('checkTool', () => {
-  it('flags a newer stable release and ignores drafts and pre-releases', async () => {
-    const fetch = fakeGithub({
-      [releasesPath]: () =>
-        json([
-          release('weekly-2026.12.23', { prerelease: true }),
-          release('27.0', { draft: true }),
-          release('26.4', { prerelease: true }),
-          release('26.3'),
-          // A later maintenance release of an older line must not win.
-          { ...release('1.0.3'), published_at: null },
-        ]),
-    })
+  it('takes the release GitHub marks as latest when it is stable', async () => {
+    const fetch = fakeGithub({ [latestPath]: () => json(release('26.3')) })
 
     const check = await checkTool({ fetch, token: 'secret' }, tool())
 
@@ -67,9 +59,10 @@ describe('checkTool', () => {
         publishedOn: '2026-12-03',
       },
     })
+    expect(fetch).toHaveBeenCalledTimes(1)
     const [url, init] = fetch.mock.calls[0]!
     expect(url).toBe(
-      'https://api.github.com/repos/FreeCAD/FreeCAD/releases?per_page=100',
+      'https://api.github.com/repos/FreeCAD/FreeCAD/releases/latest',
     )
     expect(init.headers).toMatchObject({
       authorization: 'Bearer secret',
@@ -78,10 +71,52 @@ describe('checkTool', () => {
     expect(init.signal).toBeInstanceOf(AbortSignal)
   })
 
-  it('reports the validated release as up to date without a token', async () => {
+  it('pages through the releases when the latest one has no version number', async () => {
+    const weeklies = Array.from({ length: 100 }, (_, index) =>
+      release(`weekly-2026.${index}`, { prerelease: true }),
+    )
     const fetch = fakeGithub({
-      [releasesPath]: () => json([release('v1.0.2'), release('1.0.1')]),
+      [latestPath]: () => json(release('nightly-builds')),
+      [page(1)]: () => json(weeklies),
+      [page(2)]: () =>
+        json([
+          release('27.0', { draft: true }),
+          release('26.4', { prerelease: true }),
+          release('26.3'),
+          // A later maintenance release of an older line must not win.
+          { ...release('1.0.3'), published_at: null },
+        ]),
     })
+
+    expect(await checkTool({ fetch }, tool())).toMatchObject({
+      status: 'update',
+      latest: { version: '26.3', tag: '26.3' },
+    })
+    expect(fetch).toHaveBeenCalledTimes(3)
+  })
+
+  it('gives up after five pages of pre-releases', async () => {
+    const weeklies = Array.from({ length: 100 }, () =>
+      release('26.4rc1', { prerelease: true }),
+    )
+    const fetch = fakeGithub({
+      [latestPath]: () => json({ message: 'Not Found' }, 404),
+      [page(1)]: () => json(weeklies),
+      [page(2)]: () => json(weeklies),
+      [page(3)]: () => json(weeklies),
+      [page(4)]: () => json(weeklies),
+      [page(5)]: () => json(weeklies),
+    })
+
+    expect(await checkTool({ fetch }, tool())).toMatchObject({
+      status: 'error',
+      message: 'aucune version stable parmi les 500 dernières publications',
+    })
+    expect(fetch).toHaveBeenCalledTimes(6)
+  })
+
+  it('reports the validated release as up to date without a token', async () => {
+    const fetch = fakeGithub({ [latestPath]: () => json(release('v1.0.2')) })
 
     const check = await checkTool({ fetch }, tool())
 
@@ -90,7 +125,7 @@ describe('checkTool', () => {
   })
 
   it('asks for a validation when no version is validated yet', async () => {
-    const fetch = fakeGithub({ [releasesPath]: () => json([release('26.3')]) })
+    const fetch = fakeGithub({ [latestPath]: () => json(release('26.3')) })
 
     const check = await checkTool(
       { fetch },
@@ -103,37 +138,28 @@ describe('checkTool', () => {
     })
   })
 
-  it('reports a tool that only publishes pre-releases', async () => {
-    const fetch = fakeGithub({
-      [releasesPath]: () => json([release('26.4rc1', { prerelease: true })]),
-    })
-
-    expect(await checkTool({ fetch }, tool())).toMatchObject({
-      status: 'error',
-      message: 'aucune version stable parmi les 100 dernières publications',
-    })
-  })
-
   it.each([
     ['a network failure', () => Promise.reject(new TypeError('fetch failed'))],
-    ['an HTTP error', () => json({ message: 'Not Found' }, 404)],
+    ['an HTTP error', () => json({ message: 'Server Error' }, 500)],
     ['an unexpected body', () => json({ releases: [] })],
     ['a non-error rejection', () => Promise.reject('offline')],
   ])('turns %s into an error result', async (_, answer) => {
-    const check = await checkTool(
-      { fetch: fakeGithub({ [releasesPath]: answer }) },
-      tool(),
-    )
+    const fetch = fakeGithub({ [latestPath]: answer })
 
-    expect(check.status).toBe('error')
+    expect((await checkTool({ fetch }, tool())).status).toBe('error')
+    // Only a 404 falls back to the release list.
+    expect(fetch).toHaveBeenCalledTimes(1)
   })
 
   it('names the request in an HTTP error', async () => {
-    const fetch = fakeGithub({ [releasesPath]: () => json({}, 503) })
+    const fetch = fakeGithub({
+      [latestPath]: () => json({}, 404),
+      [page(1)]: () => json({}, 503),
+    })
 
     expect(await checkTool({ fetch }, tool())).toMatchObject({
       message:
-        'GitHub GET /repos/FreeCAD/FreeCAD/releases?per_page=100 : HTTP 503',
+        'GitHub GET /repos/FreeCAD/FreeCAD/releases?per_page=100&page=1 : HTTP 503',
     })
   })
 
@@ -155,8 +181,8 @@ describe('checkTool', () => {
 describe('checkTools', () => {
   it('checks every tool, one failure not hiding the others', async () => {
     const fetch = fakeGithub({
-      [releasesPath]: () => json([release('26.3')]),
-      'GET /repos/OrcaSlicer/OrcaSlicer/releases?per_page=100': () =>
+      [latestPath]: () => json(release('26.3')),
+      'GET /repos/OrcaSlicer/OrcaSlicer/releases/latest': () =>
         Promise.reject(new TypeError('fetch failed')),
     })
     const orca = tool({

@@ -7,6 +7,16 @@ export interface GithubAccess {
   token?: string
 }
 
+/** Refusal of a request by GitHub, with its HTTP status. */
+export class GithubError extends Error {
+  readonly status: number
+
+  constructor(message: string, status: number) {
+    super(message)
+    this.status = status
+  }
+}
+
 const apiRoot = 'https://api.github.com'
 const timeoutMs = 20_000
 
@@ -31,7 +41,10 @@ export async function githubRequest(
     signal: AbortSignal.timeout(timeoutMs),
   })
   if (!response.ok) {
-    throw new Error(`GitHub ${method} ${path} : HTTP ${response.status}`)
+    throw new GithubError(
+      `GitHub ${method} ${path} : HTTP ${response.status}`,
+      response.status,
+    )
   }
   return response.json()
 }

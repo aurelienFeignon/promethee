@@ -6,7 +6,10 @@ import { fakeGithub, json, tool } from './test/fake-github.ts'
 
 const repository = 'family/promethee'
 const listPage = (page: number) =>
-  `GET /repos/${repository}/issues?state=open&per_page=100&page=${page}`
+  `GET /repos/${repository}/issues?state=open&labels=tool-release-watch&per_page=100&page=${page}`
+const createLabel = `POST /repos/${repository}/labels`
+const createIssue = `POST /repos/${repository}/issues`
+const bot = { login: 'github-actions[bot]' }
 const latest: Release = {
   version: '26.3',
   tag: '26.3',
@@ -22,16 +25,27 @@ const orca: ToolCheck = {
 const freecadIssue = issueFor(freecad)!
 
 describe('syncIssues', () => {
-  it('opens one issue per tool to validate', async () => {
+  it('opens one labelled issue per tool to validate, creating the label once', async () => {
+    const labels: unknown[] = []
     const created: unknown[] = []
     const fetch = fakeGithub({
       [listPage(1)]: () =>
         json([
           // A pull request carrying the marker is not an issue.
-          { number: 3, title: 'PR', body: freecadIssue.body, pull_request: {} },
-          { number: 4, title: 'Autre sujet', body: null },
+          {
+            number: 3,
+            title: 'PR',
+            body: freecadIssue.body,
+            user: bot,
+            pull_request: {},
+          },
+          { number: 4, title: 'Autre sujet', body: null, user: null },
         ]),
-      [`POST /repos/${repository}/issues`]: (body) => {
+      [createLabel]: (body) => {
+        labels.push(body)
+        return json({}, 201)
+      },
+      [createIssue]: (body) => {
         created.push(body)
         return json({ number: 10 + created.length }, 201)
       },
@@ -47,7 +61,34 @@ describe('syncIssues', () => {
       { toolId: 'freecad', action: 'created', number: 11 },
       { toolId: 'orcaslicer', action: 'created', number: 12 },
     ])
-    expect(created).toEqual([freecadIssue, issueFor(orca)])
+    expect(labels).toEqual([
+      expect.objectContaining({ name: 'tool-release-watch' }),
+    ])
+    expect(created).toEqual([
+      { ...freecadIssue, labels: ['tool-release-watch'] },
+      { ...issueFor(orca), labels: ['tool-release-watch'] },
+    ])
+  })
+
+  it('ignores an issue carrying the marker that the workflow did not open', async () => {
+    const fetch = fakeGithub({
+      [listPage(1)]: () =>
+        json([
+          {
+            number: 7,
+            title: freecadIssue.title,
+            body: freecadIssue.body,
+            user: { login: 'someone' },
+          },
+        ]),
+      // The label already exists: GitHub answers 422.
+      [createLabel]: () => json({ message: 'Validation Failed' }, 422),
+      [createIssue]: () => json({ number: 8 }, 201),
+    })
+
+    expect(await syncIssues({ fetch }, repository, [freecad])).toEqual([
+      { toolId: 'freecad', action: 'created', number: 8 },
+    ])
   })
 
   it('updates the open issue of a tool instead of opening another', async () => {
@@ -59,6 +100,7 @@ describe('syncIssues', () => {
             number: 7,
             title: 'Nouvelle version de FreeCAD (26.2) : revalider …',
             body: '<!-- tool-release-watch:freecad -->\nancienne version',
+            user: bot,
           },
         ]),
       [`PATCH /repos/${repository}/issues/7`]: (body) => {
@@ -86,6 +128,7 @@ describe('syncIssues', () => {
               '- [ ] `freecad`',
               '- [x] `freecad`',
             ),
+            user: bot,
           },
         ]),
     })
@@ -103,12 +146,18 @@ describe('syncIssues', () => {
       number: 100 + index,
       title: 'Autre sujet',
       body: '',
+      user: bot,
     }))
     const fetch = fakeGithub({
       [listPage(1)]: () => json(fullPage),
       [listPage(2)]: () =>
         json([
-          { number: 7, title: freecadIssue.title, body: freecadIssue.body },
+          {
+            number: 7,
+            title: freecadIssue.title,
+            body: freecadIssue.body,
+            user: bot,
+          },
         ]),
     })
 
@@ -128,14 +177,19 @@ describe('syncIssues', () => {
     expect(fetch).not.toHaveBeenCalled()
   })
 
-  it('fails when GitHub refuses the write', async () => {
+  it.each([
+    [createLabel, 'GitHub POST /repos/family/promethee/labels : HTTP 403'],
+    [createIssue, 'GitHub POST /repos/family/promethee/issues : HTTP 403'],
+  ])('fails when GitHub refuses %s', async (refused, message) => {
     const fetch = fakeGithub({
       [listPage(1)]: () => json([]),
-      [`POST /repos/${repository}/issues`]: () => json({}, 403),
+      [createLabel]: () => json({}, 201),
+      [createIssue]: () => json({ number: 8 }, 201),
+      [refused]: () => json({}, 403),
     })
 
     await expect(syncIssues({ fetch }, repository, [freecad])).rejects.toThrow(
-      'GitHub POST /repos/family/promethee/issues : HTTP 403',
+      message,
     )
   })
 })

@@ -1,8 +1,10 @@
 import {
+  githubReleaseSchema,
   githubReleasesSchema,
+  type GithubRelease,
   type Tool,
 } from '../../packages/contracts/src/tools.ts'
-import { githubRequest, type GithubAccess } from './github.ts'
+import { GithubError, githubRequest, type GithubAccess } from './github.ts'
 
 export interface Release {
   version: string
@@ -40,31 +42,61 @@ export function compareVersions(left: string, right: string): number {
   return 0
 }
 
+const pageSize = 100
+const maxPages = 5
+
+function stableRelease(release: GithubRelease): Release | null {
+  const version = parseStableVersion(release.tag_name)
+  if (release.draft || release.prerelease || version === null) return null
+  return {
+    version,
+    tag: release.tag_name,
+    url: release.html_url,
+    publishedOn: release.published_at?.slice(0, 10) ?? null,
+  }
+}
+
 /**
- * Highest stable release among the latest hundred: drafts, releases flagged
- * as pre-releases and tags that are not plain version numbers are skipped.
+ * Latest stable release. GitHub's `releases/latest` answers first; when it
+ * has none (404) or names a tag that is not a plain version number, the
+ * highest stable release among the latest five hundred is kept instead:
+ * drafts, pre-releases and tags such as `weekly-2026.12.23` are skipped.
  */
 export async function fetchLatestStableRelease(
   access: GithubAccess,
   repository: string,
 ): Promise<Release | null> {
-  const releases = githubReleasesSchema.parse(
-    await githubRequest(access, `/repos/${repository}/releases?per_page=100`),
-  )
-  let latest: Release | null = null
-  for (const release of releases) {
-    const version = parseStableVersion(release.tag_name)
-    if (release.draft || release.prerelease || version === null) continue
-    if (latest === null || compareVersions(version, latest.version) > 0) {
-      latest = {
-        version,
-        tag: release.tag_name,
-        url: release.html_url,
-        publishedOn: release.published_at?.slice(0, 10) ?? null,
+  try {
+    const latest = stableRelease(
+      githubReleaseSchema.parse(
+        await githubRequest(access, `/repos/${repository}/releases/latest`),
+      ),
+    )
+    if (latest) return latest
+  } catch (error) {
+    if (!(error instanceof GithubError) || error.status !== 404) throw error
+  }
+  let highest: Release | null = null
+  for (let page = 1; page <= maxPages; page++) {
+    const releases = githubReleasesSchema.parse(
+      await githubRequest(
+        access,
+        `/repos/${repository}/releases?per_page=${pageSize}&page=${page}`,
+      ),
+    )
+    for (const release of releases) {
+      const candidate = stableRelease(release)
+      if (
+        candidate &&
+        (highest === null ||
+          compareVersions(candidate.version, highest.version) > 0)
+      ) {
+        highest = candidate
       }
     }
+    if (releases.length < pageSize) break
   }
-  return latest
+  return highest
 }
 
 export async function checkTool(
@@ -83,7 +115,7 @@ export async function checkTool(
       return {
         tool,
         status: 'error',
-        message: 'aucune version stable parmi les 100 dernières publications',
+        message: 'aucune version stable parmi les 500 dernières publications',
       }
     }
     const status =

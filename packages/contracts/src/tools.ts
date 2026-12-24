@@ -59,20 +59,20 @@ export type ToolsManifest = z.infer<typeof toolsManifestSchema>
 
 // GitHub REST responses read by scripts/check-tool-releases.ts. Only the
 // fields the release watch uses are kept.
-export const githubReleasesSchema = z.array(
-  z.object({
-    tag_name: z.string(),
-    html_url: z.url(),
-    published_at: z.iso.datetime().nullable(),
-    draft: z.boolean(),
-    prerelease: z.boolean(),
-  }),
-)
+export const githubReleaseSchema = z.object({
+  tag_name: z.string(),
+  html_url: z.url(),
+  published_at: z.iso.datetime().nullable(),
+  draft: z.boolean(),
+  prerelease: z.boolean(),
+})
+export const githubReleasesSchema = z.array(githubReleaseSchema)
 export const githubIssuesSchema = z.array(
   z.object({
     number: z.number().int().positive(),
     title: z.string(),
     body: z.string().nullable(),
+    user: z.object({ login: z.string() }).nullable(),
     pull_request: z.object({}).optional(),
   }),
 )
@@ -80,5 +80,5 @@ export const githubIssueSchema = z.object({
   number: z.number().int().positive(),
 })
 
-export type GithubRelease = z.infer<typeof githubReleasesSchema>[number]
+export type GithubRelease = z.infer<typeof githubReleaseSchema>
 export type GithubIssue = z.infer<typeof githubIssuesSchema>[number]
