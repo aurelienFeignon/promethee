@@ -937,7 +937,7 @@
                 },
                 {
                   "title": "Réessayer dans le noir",
-                  "instruction": "Assombris la pièce, puis rallume. Si la veilleuse s’allume et s’éteint toute seule dans le noir, la lumière des LED rebondit peut-être dans le boîtier : baisse la luminosité, puis reprogramme comme à l’étape précédente, piles débranchées avant le câble USB. Refais l’essai et regarde quelques secondes à chaque fois : dans le noir, elle reste allumée ; à la lumière, elle reste éteinte. Si elle clignote encore, demande de l’aide à l’adulte.\n\nPour l’adulte : la lumière des LED renvoyée par le boîtier fait monter la mesure. Si l’enfant le souhaite, proposez-lui d’essayer un seuil plus haut, par pas d’environ 10, en reprogrammant comme à l’étape « Reprogrammer » (piles débranchées avant le câble USB) et en vérifiant à chaque fois quelques secondes dans le noir puis à la lumière ; c’est lui qui choisit. Si rien ne marche aujourd’hui, on s’arrête là : piles débranchées, la veilleuse attend un boîtier réimprimé plus épais ou plus opaque. Notez-le dans le carnet ; ce n’est pas un échec de l’enfant."
+                  "instruction": "Assombris la pièce, puis rallume. Si la veilleuse s’allume et s’éteint toute seule dans le noir, la lumière des LED rebondit peut-être dans le boîtier : baisse la luminosité, puis reprogramme comme à l’étape précédente, piles débranchées avant le câble USB. Refais l’essai et regarde quelques secondes à chaque fois : dans le noir, elle reste allumée ; à la lumière, elle reste éteinte. Si elle clignote encore, demande de l’aide à l’adulte.\n\nPour l’adulte : la lumière des LED renvoyée par le boîtier fait monter la mesure. Si l’enfant le souhaite, proposez-lui d’essayer un seuil plus haut, par pas d’environ 10, en reprogrammant comme à l’étape « Reprogrammer » (piles débranchées avant le câble USB) et en vérifiant à chaque fois quelques secondes dans le noir puis à la lumière ; c’est lui qui choisit. Si rien ne marche aujourd’hui, on s’arrête là, piles débranchées, et vous ne marquez pas la leçon comme terminée. Écrivez « boîtier à réimprimer » dans le carnet : ce n’est pas un échec de l’enfant. Épaississez le dessus du fichier du boîtier, refaites « Imprimer le boîtier » puis « Monter ma veilleuse », et reprenez cette leçon."
                 },
                 {
                   "title": "Garder la preuve",
@@ -945,7 +945,7 @@
                 },
                 {
                   "title": "Vérifier le résultat",
-                  "instruction": "Résultat attendu. Dans la pièce assombrie, les LED s’allument à travers le plastique ; à la lumière, elles s’éteignent. Le nouveau seuil est noté.\n\nSi l’adulte a arrêté la séance à cause du reflet : ton carnet note « boîtier à réimprimer », les piles sont débranchées, et tu reprendras cette leçon avec le nouveau boîtier avant « Personnaliser ma veilleuse ». Ce n’est pas un échec.\n\nRaconte à l’adulte, si tu veux : pourquoi as-tu dû changer ton seuil avec le boîtier ?"
+                  "instruction": "Résultat attendu. Dans la pièce assombrie, les LED s’allument à travers le plastique ; à la lumière, elles s’éteignent. Le nouveau seuil est noté.\n\nRaconte à l’adulte, si tu veux : pourquoi as-tu dû changer ton seuil avec le boîtier ?"
                 }
               ]
             },
@@ -971,7 +971,7 @@
                 },
                 {
                   "title": "Try again in the dark",
-                  "instruction": "Darken the room, then switch the light back on. If the night light switches on and off by itself in the dark, the light of the LEDs may be bouncing inside the case: lower the brightness, then reprogram as in the previous step, batteries unplugged before the USB cable. Test again and watch for a few seconds each time: in the dark, it stays on; in the light, it stays off. If it still flickers, ask the adult for help.\n\nFor the adult: the LED light bouncing back from the case raises the reading. If the child wishes, suggest trying a higher threshold, in steps of about 10, reprogramming as in the “Reprogram” step (batteries unplugged before the USB cable) and checking each time for a few seconds in the dark, then in the light; the child chooses. If nothing works today, stop there: batteries unplugged, the night light waits for a case reprinted thicker or more opaque. Note it in the notebook; it is not the child's failure."
+                  "instruction": "Darken the room, then switch the light back on. If the night light switches on and off by itself in the dark, the light of the LEDs may be bouncing inside the case: lower the brightness, then reprogram as in the previous step, batteries unplugged before the USB cable. Test again and watch for a few seconds each time: in the dark, it stays on; in the light, it stays off. If it still flickers, ask the adult for help.\n\nFor the adult: the LED light bouncing back from the case raises the reading. If the child wishes, suggest trying a higher threshold, in steps of about 10, reprogramming as in the “Reprogram” step (batteries unplugged before the USB cable) and checking each time for a few seconds in the dark, then in the light; the child chooses. If nothing works today, stop there, batteries unplugged, and do not mark the lesson as done. Write “case to reprint” in the notebook: it is not the child’s failure. Make the top of the case file thicker, redo “Print the case” then “Assemble my night light”, and come back to this lesson."
                 },
                 {
                   "title": "Keep the proof",
@@ -979,7 +979,7 @@
                 },
                 {
                   "title": "Check the result",
-                  "instruction": "Expected result. In the darkened room, the LEDs switch on through the plastic; in the light, they switch off. The new threshold is written down.\n\nIf the adult stopped the session because of the reflection: your notebook says “case to reprint”, the batteries are unplugged, and you will do this lesson again with the new case before “Personalise my night light”. It is not a failure.\n\nTell the adult, if you like: why did you have to change your threshold with the case?"
+                  "instruction": "Expected result. In the darkened room, the LEDs switch on through the plastic; in the light, they switch off. The new threshold is written down.\n\nTell the adult, if you like: why did you have to change your threshold with the case?"
                 }
               ]
             }
