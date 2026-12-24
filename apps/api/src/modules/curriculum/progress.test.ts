@@ -375,6 +375,32 @@ describe('progress rules', () => {
     })
   })
 
+  it('resumes the bookmarked lesson of the active course before a skipped one', () => {
+    const skipped = lesson('skipped')
+    const working = lesson('working', {
+      bookmarks: [{ step: 3, updatedAt: at(1) }],
+      exercise: { results: [{ answeredAt: at(2) }] },
+    })
+    expect(findResume([course('a', [skipped, working])])).toEqual({
+      reason: 'BOOKMARK',
+      lessonId: 'working',
+      step: 3,
+    })
+    const later = lesson('later', { completions: [{ completedAt: at(4) }] })
+    expect(findResume([course('a', [skipped, working, later])])).toEqual({
+      reason: 'BOOKMARK',
+      lessonId: 'working',
+      step: 3,
+    })
+    // Among several bookmarks of that course, the most recent one wins.
+    const legacy = lesson('legacy', {
+      bookmarks: [{ step: 1, updatedAt: null }],
+    })
+    expect(
+      findResume([course('a', [skipped, legacy, working, later])]),
+    ).toEqual({ reason: 'BOOKMARK', lessonId: 'working', step: 3 })
+  })
+
   it('places bookmarks saved before their date was recorded after dated ones', () => {
     const legacy = (id: string, step: number) =>
       lesson(id, { bookmarks: [{ step, updatedAt: null }] })

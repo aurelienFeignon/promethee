@@ -63,8 +63,9 @@ export function summarizeProgress(courses: ProgressCourse[]): LearningProgress {
 /**
  * Lesson to resume. The most recently moved bookmark of an unfinished lesson
  * wins when it is the latest activity of the account. Otherwise it is the
- * first unfinished lesson of the most recently active course that still has
- * one, with its bookmark if any. A bookmark saved before its date was
+ * lesson of the most recently active course that still has an unfinished
+ * one: its most recently bookmarked unfinished lesson, or else its first
+ * unfinished lesson. A bookmark saved before its date was
  * recorded is older than any dated activity and is only kept when nothing
  * else applies. Ties keep the catalogue order.
  */
@@ -103,7 +104,18 @@ export function findResume(courses: ProgressCourse[]) {
   )
     return resume(bookmarked)
   for (const { course } of active) {
-    const next = courseLessons(course).find((lesson) => !isCompleted(lesson))
+    const unfinished = courseLessons(course).filter(
+      (lesson) => !isCompleted(lesson),
+    )
+    // The lesson the learner is working on comes before one they skipped.
+    const marked = unfinished
+      .filter((lesson) => lesson.bookmarks[0])
+      .sort(
+        (a, b) =>
+          (b.bookmarks[0]!.updatedAt?.getTime() ?? -1) -
+          (a.bookmarks[0]!.updatedAt?.getTime() ?? -1),
+      )[0]
+    const next = marked ?? unfinished[0]
     if (next) return resume(next)
   }
   return bookmarked ? resume(bookmarked) : null
