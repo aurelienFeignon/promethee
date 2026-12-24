@@ -245,22 +245,32 @@ export function Button({
   )
 }
 
-/** Labelled text field of at least 48 dp. */
+/**
+ * Labelled text field of at least 48 dp. `help` is read after the label;
+ * `error` replaces it, in the error colour, and is announced politely.
+ */
 export function Field({
   label,
+  help,
+  error,
   ...input
-}: { label: string } & Omit<TextInputProps, 'accessibilityLabel' | 'style'>) {
+}: { label: string; help?: string; error?: string | null } & Omit<
+  TextInputProps,
+  'accessibilityLabel' | 'accessibilityHint' | 'style'
+>) {
   const palette = usePalette()
+  const hint = error || help
   return (
     <View style={{ gap: space(1) }}>
       <Text style={{ color: palette.text, fontWeight: '600' }}>{label}</Text>
       <TextInput
         accessibilityLabel={label}
+        accessibilityHint={hint || undefined}
         placeholderTextColor={palette.muted}
         style={{
           minHeight: touchSize,
           borderWidth: 1,
-          borderColor: palette.field,
+          borderColor: error ? palette.error : palette.field,
           borderRadius: radius.base,
           paddingHorizontal: space(3),
           color: palette.text,
@@ -269,6 +279,87 @@ export function Field({
         }}
         {...input}
       />
+      {hint ? (
+        <Text
+          accessibilityLiveRegion="polite"
+          style={{ color: error ? palette.error : palette.muted, fontSize: 14 }}
+        >
+          {hint}
+        </Text>
+      ) : null}
+    </View>
+  )
+}
+
+/**
+ * Pill of at least 48 dp for a short option: a radio button in a group, or
+ * a checkbox on its own, as the filters of a list.
+ */
+export function Chip({
+  label,
+  checked,
+  onPress,
+  role = 'radio',
+  disabled = false,
+}: {
+  label: string
+  checked: boolean
+  onPress: () => void
+  role?: 'radio' | 'checkbox'
+  disabled?: boolean
+}) {
+  const palette = usePalette()
+  return (
+    <Pressable
+      accessibilityRole={role}
+      accessibilityLabel={label}
+      accessibilityState={{ checked, disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        minHeight: touchSize,
+        justifyContent: 'center',
+        paddingHorizontal: space(4),
+        borderRadius: radius.pill,
+        borderWidth: 1,
+        borderColor: checked ? palette.primary : palette.outline,
+        backgroundColor: checked ? palette.primary : palette.raised,
+        opacity: disabled ? 0.5 : 1,
+        transform: [{ scale: pressed ? 0.98 : 1 }],
+      })}
+    >
+      <Text
+        style={{
+          color: checked ? palette.onPrimary : palette.text,
+          fontSize: 16,
+          fontWeight: '600',
+        }}
+      >
+        {checked && role === 'checkbox' ? `✓ ${label}` : label}
+      </Text>
+    </Pressable>
+  )
+}
+
+/** Group of chips named for screen readers, wrapping on narrow screens. */
+export function ChipGroup({
+  label,
+  children,
+}: {
+  label: string
+  children: ReactNode
+}) {
+  const palette = usePalette()
+  return (
+    <View style={{ gap: space(2) }}>
+      <Text style={{ color: palette.text, fontWeight: '600' }}>{label}</Text>
+      <View
+        accessibilityRole="radiogroup"
+        accessibilityLabel={label}
+        style={styles.wrap}
+      >
+        {children}
+      </View>
     </View>
   )
 }
@@ -349,7 +440,8 @@ const styles = StyleSheet.create({
   },
 })
 
-export type Tone = 'primary' | 'secondary' | 'info' | 'success' | 'warning'
+export type Tone =
+  'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'error'
 
 /** Colour of an optional tone; without one, the muted text. */
 export const toneColor = (palette: Palette, tone: Tone | undefined) =>
@@ -507,18 +599,25 @@ export function Choice({
   checked,
   onPress,
   disabled = false,
+  role = 'radio',
+  detail,
 }: {
   label: string
   badge: string
   checked: boolean
   onPress: () => void
   disabled?: boolean
+  /** A checkbox among others, rather than one answer of a group. */
+  role?: 'radio' | 'checkbox'
+  /** Second line, in the muted colour, read after the label. */
+  detail?: string
 }) {
   const palette = usePalette()
   return (
     <Pressable
-      accessibilityRole="radio"
+      accessibilityRole={role}
       accessibilityLabel={label}
+      accessibilityHint={detail}
       accessibilityState={{ checked, disabled }}
       disabled={disabled}
       onPress={onPress}
@@ -540,11 +639,16 @@ export function Choice({
       <Badge fill={checked ? 'primary' : undefined}>
         {checked ? '✓' : badge}
       </Badge>
-      <Text
-        style={{ flex: 1, color: palette.text, fontSize: 16, lineHeight: 24 }}
-      >
-        {label}
-      </Text>
+      <View style={{ flex: 1 }}>
+        <Text style={{ color: palette.text, fontSize: 16, lineHeight: 24 }}>
+          {label}
+        </Text>
+        {detail !== undefined && (
+          <Text style={{ color: palette.muted, fontSize: 14, lineHeight: 20 }}>
+            {detail}
+          </Text>
+        )}
+      </View>
     </Pressable>
   )
 }

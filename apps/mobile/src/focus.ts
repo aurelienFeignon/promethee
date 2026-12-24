@@ -17,3 +17,10 @@ export function useAppFocus() {
     return () => subscription.remove()
   }, [])
 }
+
+/**
+ * Options of the queries of data shared by the whole workshop (projects,
+ * inventory, materials): they change often, from other accounts, and are
+ * read again when the app comes back to the foreground.
+ */
+export const shared = { refetchOnWindowFocus: true } as const

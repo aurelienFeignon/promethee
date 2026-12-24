@@ -41,6 +41,11 @@ export function ProjectsScreen({
       <Body muted>{t('eyebrow')}</Body>
       {/* The form stays on the page: the action leads to it. */}
       <Button label={t('newProject')} onPress={() => scrollTo(form.current)} />
+      <Button
+        variant="outlined"
+        label={t('inventory')}
+        onPress={() => navigate({ name: 'inventory' })}
+      />
       <QueryState query={list} loadingText={t('loading')} />
       {list.data?.entries.length === 0 && (
         <Panel>

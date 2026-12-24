@@ -6,6 +6,8 @@ import type { Navigate, Route } from './navigation'
 import { CatalogScreen } from './screens/CatalogScreen'
 import { CourseScreen } from './screens/CourseScreen'
 import { HomeScreen } from './screens/HomeScreen'
+import { InventoryItemScreen } from './screens/InventoryItemScreen'
+import { InventoryScreen } from './screens/InventoryScreen'
 import { LessonScreen } from './screens/LessonScreen'
 import { ProjectScreen } from './screens/ProjectScreen'
 import { ProjectsScreen } from './screens/ProjectsScreen'
@@ -113,6 +115,24 @@ export const routes: RouteTable = {
       <ProjectScreen
         learner={learner}
         projectId={projectId}
+        navigate={navigate}
+      />
+    )),
+  },
+  inventory: {
+    title: 'inventory:title',
+    key: () => 'inventory',
+    render: withLearner((_route, { learner, navigate }) => (
+      <InventoryScreen learner={learner} navigate={navigate} />
+    )),
+  },
+  inventoryItem: {
+    title: 'inventory:title',
+    key: ({ itemId }) => `inventory/${itemId}`,
+    render: withLearner(({ itemId }, { learner, navigate }) => (
+      <InventoryItemScreen
+        learner={learner}
+        itemId={itemId}
         navigate={navigate}
       />
     )),

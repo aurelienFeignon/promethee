@@ -1,0 +1,163 @@
+import { fireEvent, screen, within } from '@testing-library/react-native'
+import { info, mockApi, profile, resume } from './api'
+import type { Sent } from './api'
+
+/** Identifiers of the workshop fixtures, valid UUIDs. */
+export const id = (n: number) =>
+  `7c1e0b6a-4d2f-4a1b-9c3e-${String(n).padStart(12, '0')}`
+
+const at = '2026-12-20T10:00:00.000Z'
+
+export type Item = {
+  id: string
+  name: string
+  category: string
+  unit: 'PIECE' | 'GRAM' | 'METER'
+  quantity: number
+  lowStockThreshold: number | null
+  lowStock: boolean
+  location: string | null
+  note: string | null
+  version: number
+  createdAt: string
+  updatedAt: string
+}
+
+export type Line = {
+  id: string
+  item: Item
+  quantity: number
+  note: string | null
+  version: number
+  status: 'ok' | 'low' | 'short'
+  shortage: number
+}
+
+export function item(n: number, fields: Partial<Item>): Item {
+  return {
+    id: id(n),
+    name: `Article ${n}`,
+    category: 'OTHER',
+    unit: 'PIECE',
+    quantity: 0,
+    lowStockThreshold: null,
+    lowStock: false,
+    location: null,
+    note: null,
+    version: 1,
+    createdAt: at,
+    updatedAt: at,
+    ...fields,
+  }
+}
+
+/** Status of a line against the stock, as the API derives it. */
+export function line(n: number, of: Item, quantity: number, version = 1): Line {
+  const short = of.quantity < quantity
+  const left = of.quantity - quantity
+  return {
+    id: id(n),
+    item: of,
+    quantity,
+    note: null,
+    version,
+    status: short
+      ? 'short'
+      : of.lowStockThreshold !== null && left <= of.lowStockThreshold
+        ? 'low'
+        : 'ok',
+    shortage: short ? quantity - of.quantity : 0,
+  }
+}
+
+export const robot = {
+  id: id(1),
+  title: 'Construire notre robot',
+  description: '',
+  createdAt: at,
+  createdBy: 'Papa',
+}
+export const projectPath = `/projects/${robot.id}`
+export const materialsPath = `${projectPath}/materials`
+
+/** The response of a 409 with the newer state. */
+export const conflict = (current: unknown) => ({
+  status: 409,
+  body: { error: { code: 'CONFLICT' }, current },
+})
+
+/**
+ * A server keeping the inventory and the bill of the robot project. The
+ * list filters as the API does; `overrides` replace any route.
+ */
+export function workshopServer(
+  items: Item[],
+  lines: Line[] = [],
+  overrides: Record<string, unknown> = {},
+) {
+  const state = { items, lines }
+  const calls = mockApi({
+    'GET /info': info,
+    'GET /me': { body: profile },
+    'GET /me/resume': resume,
+    'GET /projects': { body: { entries: [robot], hasMore: false } },
+    [`GET ${projectPath}`]: { body: robot },
+    [`GET ${projectPath}/tasks`]: { body: { tasks: [], assignees: [] } },
+    [`GET ${materialsPath}`]: () => ({ body: { entries: state.lines } }),
+    'GET /inventory': ({ url }: Sent) => {
+      const query = new URL(url).searchParams
+      const search = query.get('search')?.toLowerCase()
+      const entries = state.items.filter(
+        (entry) =>
+          (!query.get('category') ||
+            entry.category === query.get('category')) &&
+          (query.get('lowStock') !== 'true' || entry.lowStock) &&
+          (!search || entry.name.toLowerCase().includes(search)),
+      )
+      const page = Number(query.get('page'))
+      return {
+        body: {
+          entries: entries.slice((page - 1) * 50, page * 50),
+          hasMore: entries.length > page * 50,
+        },
+      }
+    },
+    'POST /inventory': ({ body }: Sent) => {
+      const created = item(99, body as Partial<Item>)
+      state.items = [...state.items, created]
+      return { status: 201, body: created }
+    },
+    ...overrides,
+  } as Parameters<typeof mockApi>[0])
+  return { calls, state }
+}
+
+/** Opens the inventory from home, by the projects. */
+export async function openInventory() {
+  await fireEvent.press(await screen.findByRole('button', { name: 'Projets' }))
+  await fireEvent.press(
+    await screen.findByRole('button', { name: 'Inventaire de l’atelier' }),
+  )
+}
+
+/** Opens the robot project from home. */
+export async function openRobot() {
+  await fireEvent.press(await screen.findByRole('button', { name: 'Projets' }))
+  await fireEvent.press(
+    await screen.findByRole('button', {
+      name: 'Voir le projet · Construire notre robot',
+    }),
+  )
+  await screen.findByRole('header', { name: 'Matériel' })
+}
+
+/** The card holding a header, up to the first ancestor with this button. */
+export function cardOf(title: string, button: RegExp) {
+  let node = screen.getByRole('header', { name: title }).parent
+  while (node && !within(node).queryByRole('button', { name: button }))
+    node = node.parent
+  return within(node!)
+}
+
+/** Delay of the tests that walk across several screens. */
+export const multiScreen = 20_000

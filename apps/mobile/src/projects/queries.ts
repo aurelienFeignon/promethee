@@ -3,6 +3,7 @@ import { errorCode } from '@promethee/api-client'
 import type { ProjectTask } from '@promethee/api-client'
 import type { MobileClient } from '../api'
 import { useExclusive } from '../exclusive'
+import { shared } from '../focus'
 import type { Learner } from '../learning/queries'
 
 type ProjectInput = Parameters<MobileClient['createProject']>[0]
@@ -14,7 +15,6 @@ type Board = Awaited<ReturnType<MobileClient['getProjectBoard']>>
  * workshop and change often: they are never kept fresh, so opening or
  * coming back to a screen, or to the app, reads them again.
  */
-const shared = { refetchOnWindowFocus: true } as const
 export const projectsKey = (userId: string) => ['projects', userId]
 export const projectKey = (userId: string, projectId: string) => [
   'project',
