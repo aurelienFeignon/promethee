@@ -72,7 +72,7 @@ export const inventoryDeleteQuerySchema = z.object({
   version: z.coerce.number().pipe(versionSchema),
 })
 
-/** Filters of the list; the page trims the search before sending it. */
+/** Filters of the list; the API trims the search, whatever the client sent. */
 export const inventoryListQuerySchema = z.object({
   page: pageQuerySchema,
   category: inventoryCategorySchema.optional(),
@@ -80,7 +80,7 @@ export const inventoryListQuerySchema = z.object({
     .enum(['true', 'false'])
     .default('false')
     .transform((value) => value === 'true'),
-  search: z.string().max(100).optional(),
+  search: z.string().trim().max(100).optional(),
 })
 
 export const inventoryAdjustmentInputSchema = z

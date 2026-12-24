@@ -299,7 +299,7 @@ describe('inventory list', () => {
       expect(await list('?lowStock=true&category=FILAMENT')).toEqual([
         'PLA blanc',
       ])
-      expect(await list('?search=pla')).toEqual(['PLA blanc'])
+      expect(await list('?search=%20pla%20')).toEqual(['PLA blanc'])
       expect(await list('?search=zzz')).toEqual([])
       const invalid = await scoped.app.inject({
         url: endpoint + '?category=FOOD',
