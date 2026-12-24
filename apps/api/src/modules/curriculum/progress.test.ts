@@ -451,7 +451,7 @@ describe('progress rules', () => {
     )
   })
 
-  it('counts a revisit of a finished lesson as activity of its course', () => {
+  it('keeps the lesson in progress when a finished lesson is reviewed', () => {
     const revisited = lesson('l1', {
       completions: [{ completedAt: at(1) }],
       bookmarks: [{ step: 2, updatedAt: at(3) }],
@@ -464,7 +464,7 @@ describe('progress rules', () => {
         course('a', [revisited, lesson('l2')]),
         course('b', [elsewhere]),
       ]),
-    ).toEqual({ lessonId: 'l2', step: null })
+    ).toEqual({ lessonId: 'x', step: 1 })
   })
 
   it('places bookmarks saved before their date was recorded after dated ones', () => {

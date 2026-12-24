@@ -74,7 +74,8 @@ export function summarizeProgress(courses: ProgressCourse[]): LearningProgress {
  * if any. When it finished a lesson, the next unfinished lesson of that
  * course follows, else its most recently started unfinished lesson, else its
  * first unfinished one, then the other courses by activity. A bookmark saved before its date was recorded only counts when
- * nothing else applies. Ties keep the catalogue order.
+ * nothing else applies. Reviewing a finished lesson does not move the
+ * resume away from work in progress. Ties keep the catalogue order.
  */
 export function findResume(courses: ProgressCourse[]) {
   const resume = (lesson: ProgressLesson) => ({
@@ -89,7 +90,7 @@ export function findResume(courses: ProgressCourse[]) {
   for (const course of courses)
     courseLessons(course).forEach((lesson, index) => {
       if (isCompleted(lesson)) {
-        const at = lessonActivity(lesson)!
+        const at = lesson.completions[0]!.completedAt
         if (!finished || at > finished.at) finished = { course, index, at }
         return
       }
