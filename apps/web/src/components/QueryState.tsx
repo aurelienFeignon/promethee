@@ -5,15 +5,16 @@ import Stack from '@mui/material/Stack'
 import { useTranslation } from 'react-i18next'
 import { ApiError } from '@promethee/api-client'
 
+/** Loading, error and retry of a query; without `loading`, the error only. */
 export function QueryState({
-  loading,
+  loading = false,
   loadingText,
   error,
   retry,
   fetching,
 }: {
-  loading: boolean
-  loadingText: string
+  loading?: boolean
+  loadingText?: string
   error: unknown
   retry: () => void
   fetching: boolean

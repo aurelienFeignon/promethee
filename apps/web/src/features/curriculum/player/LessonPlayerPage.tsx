@@ -5,21 +5,14 @@ import {
   useState,
   type CSSProperties,
 } from 'react'
-import {
-  Alert,
-  Box,
-  Button,
-  LinearProgress,
-  Paper,
-  Stack,
-  Typography,
-} from '@mui/material'
+import { Alert, Box, Button, Paper, Stack, Typography } from '@mui/material'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { QueryState } from '../../../components/QueryState'
 import { WorkshopIcon } from '../../../components/WorkshopIcon'
 import { monoFontFamily } from '../../../theme'
 import { LessonStepContent } from '../LessonSteps'
+import { percent, StepProgress } from '../ProgressBars'
 import { useLessonExercise } from '../LessonExercise'
 import { useCourseQuery, useLessonQuery } from '../curriculumQueries'
 import { bookmarkedStep, useBookmark, type LessonRef } from '../ReadingBookmark'
@@ -153,6 +146,10 @@ function LessonPlayer({
   }, [position, count, schedule, flush])
 
   const step = position <= count ? lesson.steps[position - 1] : undefined
+  const progressLabel =
+    position <= count
+      ? t('playerProgress', { step: position, count })
+      : t('playerQuizProgress')
   return (
     <Stack
       spacing={5}
@@ -181,7 +178,6 @@ function LessonPlayer({
           </Button>
           {position < end && (
             <Typography
-              id="player-progress"
               sx={{
                 fontFamily: monoFontFamily,
                 fontWeight: 600,
@@ -189,25 +185,21 @@ function LessonPlayer({
                 color: 'text.secondary',
               }}
             >
-              {position <= count
-                ? t('playerProgress', { step: position, count })
-                : t('playerQuizProgress')}
+              {progressLabel}
             </Typography>
           )}
         </Stack>
         {position < end && (
-          <LinearProgress
-            variant="determinate"
-            value={Math.round(Math.min(position / count, 1) * 100)}
-            aria-labelledby="player-progress"
-            sx={{ height: 12 }}
+          <StepProgress
+            label={progressLabel}
+            value={percent(Math.min(position, count), count)}
           />
         )}
         <Typography
           component="h1"
           variant="overline"
           lang={lesson.locale}
-          sx={{ color: 'primary.main', lineHeight: 1.6 }}
+          sx={{ color: 'primary.main' }}
         >
           {lesson.title}
         </Typography>

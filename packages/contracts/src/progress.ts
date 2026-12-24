@@ -1,5 +1,10 @@
 import { z } from 'zod'
-import { contentLocaleSchema, slugSchema, titleSchema } from './curriculum.js'
+import {
+  bookmarkInputSchema,
+  lessonSummarySchema,
+  localizedTitleSchema,
+  slugSchema,
+} from './curriculum.js'
 
 /**
  * NOT_STARTED: nothing recorded yet. IN_PROGRESS: a lesson was started or
@@ -23,37 +28,28 @@ export const learningProgressSchema = z.object({
   courses: z.array(
     z.object({
       ...progressCounts,
-      /** Latest completion, bookmark move or exercise answer. */
-      lastActivityAt: z.iso.datetime().nullable(),
       modules: z.array(z.object(progressCounts)),
     }),
   ),
 })
 
-const localizedEntry = z.object({
-  slug: slugSchema,
-  title: titleSchema,
-  locale: contentLocaleSchema,
-})
+const localizedEntry = localizedTitleSchema.extend({ slug: slugSchema })
 
 /**
- * Lesson to resume: BOOKMARK when it has a bookmark (the latest activity, or
- * the next lesson of the most recently active course), NEXT_LESSON for the
- * first unfinished lesson of that course without one. `stepCount` counts the
- * French steps the bookmark is checked against.
+ * Lesson to resume, chosen from the latest activity of the account.
+ * `stepCount` counts the French steps the bookmark is checked against and
+ * `step` never exceeds it.
  */
 export const learningResumeSchema = z.object({
   resume: z
     .object({
-      reason: z.enum(['BOOKMARK', 'NEXT_LESSON']),
       course: localizedEntry,
       module: localizedEntry,
-      lesson: localizedEntry.extend({
-        minutes: z.number().int().positive().max(240),
+      lesson: lessonSummarySchema.extend({
         stepCount: z.number().int().min(1).max(30),
       }),
       /** Bookmarked step, null when the lesson has none. */
-      step: z.number().int().min(1).max(30).nullable(),
+      step: bookmarkInputSchema.shape.step.nullable(),
     })
     .nullable(),
 })
@@ -61,4 +57,3 @@ export const learningResumeSchema = z.object({
 export type ProgressStatus = z.infer<typeof progressStatusSchema>
 export type LearningProgress = z.infer<typeof learningProgressSchema>
 export type CourseProgress = LearningProgress['courses'][number]
-export type LearningResume = z.infer<typeof learningResumeSchema>['resume']

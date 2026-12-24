@@ -1,4 +1,5 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import type { QueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
@@ -63,4 +64,16 @@ export function useLearningResume(userId: string | undefined) {
     enabled: Boolean(userId),
     retry: false,
   })
+}
+
+/**
+ * Marks the progress and the lesson to resume as stale after the learner
+ * completed a lesson, moved a bookmark or answered an exercise.
+ */
+export function invalidateLearnerActivity(
+  queryClient: QueryClient,
+  userId: string,
+) {
+  for (const key of ['learning-progress', 'learning-resume'])
+    void queryClient.invalidateQueries({ queryKey: [key, userId] })
 }

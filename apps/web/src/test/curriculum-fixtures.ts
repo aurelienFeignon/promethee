@@ -3,6 +3,8 @@
  * tests. Every value satisfies the Zod schemas of @promethee/contracts.
  */
 
+import type { ProgressStatus } from '@promethee/api-client'
+
 export const lessonApi = '/paths/freecad/modules/discovery/lessons/first-sketch'
 export const lessonPattern =
   '/paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug'
@@ -131,19 +133,17 @@ export function savedBookmark(body: unknown, furthest = 0) {
   return { body: { step, furthestStep: Math.max(step, furthest) } }
 }
 
-type Status = 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED'
-
 /** Progress of one course in the shape of `GET /me/progress`. */
 export function courseProgress(
   slug: string,
   completedLessons: number,
   totalLessons: number,
-  status: Status,
+  status: ProgressStatus,
   modules: {
     slug: string
     completedLessons: number
     totalLessons: number
-    status: Status
+    status: ProgressStatus
   }[] = [],
 ) {
   return {
@@ -151,7 +151,6 @@ export function courseProgress(
     completedLessons,
     totalLessons,
     status,
-    lastActivityAt: status === 'NOT_STARTED' ? null : completedAt,
     modules,
   }
 }
@@ -160,7 +159,6 @@ export function courseProgress(
 export function resumeBody(step: number | null = 2) {
   return {
     resume: {
-      reason: step ? ('BOOKMARK' as const) : ('NEXT_LESSON' as const),
       step,
       course: { slug: 'freecad', title: 'FreeCAD', locale: 'fr' as const },
       module: {

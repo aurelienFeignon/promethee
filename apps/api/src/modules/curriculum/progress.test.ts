@@ -76,7 +76,7 @@ it('reports the progress and the lesson to resume of the signed-in learner only'
       })
     const progress = async (cookie = learner) =>
       (await get('progress', cookie)).json<{
-        courses: { slug: string; lastActivityAt: string | null }[]
+        courses: { slug: string }[]
       }>()
     const resume = async (cookie = learner) =>
       (await get('resume', cookie)).json<{ resume: unknown }>().resume
@@ -106,12 +106,10 @@ it('reports the progress and the lesson to resume of the signed-in learner only'
       courses: [
         {
           ...notStarted('alpha', 3),
-          lastActivityAt: null,
           modules: [notStarted('first', 2), notStarted('second', 1)],
         },
         {
           ...notStarted('beta', 1),
-          lastActivityAt: null,
           modules: [notStarted('only', 1)],
         },
       ],
@@ -130,12 +128,10 @@ it('reports the progress and the lesson to resume of the signed-in learner only'
         notStarted('second', 1),
       ],
     })
-    expect(Date.parse(started.courses[0]!.lastActivityAt!)).not.toBeNaN()
     const next = await get('resume', learner)
     expect(next.headers['content-language']).toBe('en')
     expect(next.json()).toEqual({
       resume: {
-        reason: 'NEXT_LESSON',
         step: null,
         course: { slug: 'alpha', title: 'Alpha path', locale: 'en' },
         module: { slug: 'first', title: 'First', locale: 'en' },
@@ -160,7 +156,6 @@ it('reports the progress and the lesson to resume of the signed-in learner only'
     expect(fallback.headers['content-language']).toBe('fr')
     expect(fallback.json()).toMatchObject({
       resume: {
-        reason: 'BOOKMARK',
         step: 1,
         course: { slug: 'beta', title: 'Parcours bêta', locale: 'fr' },
         lesson: { slug: 'solo', title: 'FR solo', stepCount: 2 },
@@ -170,7 +165,6 @@ it('reports the progress and the lesson to resume of the signed-in learner only'
     await sleep(5)
     await bookmark(three, 2)
     expect(await resume()).toMatchObject({
-      reason: 'BOOKMARK',
       step: 2,
       lesson: { slug: 'three' },
     })
@@ -179,7 +173,6 @@ it('reports the progress and the lesson to resume of the signed-in learner only'
     await sleep(5)
     await complete(three)
     expect(await resume()).toMatchObject({
-      reason: 'NEXT_LESSON',
       step: null,
       lesson: { slug: 'two' },
     })
@@ -192,12 +185,8 @@ it('reports the progress and the lesson to resume of the signed-in learner only'
       status: 'COMPLETED',
       modules: [{ slug: 'only', status: 'COMPLETED' }],
     })
-    expect(
-      done.courses[1]!.lastActivityAt! >= done.courses[0]!.lastActivityAt!,
-    ).toBe(true)
     // Beta is the latest active course but has nothing left: alpha follows.
     expect(await resume()).toMatchObject({
-      reason: 'NEXT_LESSON',
       lesson: { slug: 'two' },
     })
 
@@ -206,11 +195,10 @@ it('reports the progress and the lesson to resume of the signed-in learner only'
     expect(await resume(admin)).toBeNull()
     await bookmark(two, 3, admin)
     expect(await resume(admin)).toMatchObject({
-      reason: 'BOOKMARK',
       step: 3,
       lesson: { slug: 'two' },
     })
-    expect(await resume()).toMatchObject({ reason: 'NEXT_LESSON', step: null })
+    expect(await resume()).toMatchObject({ step: null })
 
     // A revision keeps the lessons; an extension adds to the totals.
     const revised = structuredClone(alpha)
@@ -296,6 +284,36 @@ it('counts the French steps of the resumed lesson and stays within them', async 
   }
 })
 
+it('resumes nothing when the chosen lesson disappears meanwhile', async () => {
+  // The lesson can be withdrawn between the progress read and its texts.
+  const harness = await createHarness((database) => ({
+    curriculum: {
+      ...database.curriculum,
+      getResumeLesson: () => null as never,
+    },
+  }))
+  const { app, database } = harness
+  try {
+    await database.curriculum.publish(beta, courseDigest(beta))
+    const learner = await harness.signIn('LEARNER')
+    const lesson = await database.curriculum.findPublishedLessonId(
+      'beta',
+      'only',
+      'solo',
+      new Date(),
+    )
+    await database.curriculum.saveBookmark(learner.id, lesson!.id, 1)
+    const response = await app.inject({
+      url: '/api/v1/me/resume',
+      headers: { cookie: learner.cookie },
+    })
+    expect(response.statusCode).toBe(200)
+    expect(response.json()).toEqual({ resume: null })
+  } finally {
+    await harness.close()
+  }
+})
+
 describe('progress rules', () => {
   type Lesson = Parameters<
     typeof summarizeProgress
@@ -329,14 +347,8 @@ describe('progress rules', () => {
           untouched,
         ]),
         course('done', [answered]),
-      ]).courses.map(({ status, lastActivityAt }) => ({
-        status,
-        lastActivityAt,
-      })),
-    ).toEqual([
-      { status: 'IN_PROGRESS', lastActivityAt: at(3).toISOString() },
-      { status: 'COMPLETED', lastActivityAt: at(9).toISOString() },
-    ])
+      ]).courses.map(({ status }) => status),
+    ).toEqual(['IN_PROGRESS', 'COMPLETED'])
     expect(
       findResume([
         course('quiz', [
@@ -345,7 +357,7 @@ describe('progress rules', () => {
         ]),
         course('done', [answered]),
       ]),
-    ).toEqual({ reason: 'NEXT_LESSON', lessonId: 'first', step: null })
+    ).toEqual({ lessonId: 'first', step: null })
   })
 
   it('prefers the course active since an older bookmark', () => {
@@ -356,20 +368,18 @@ describe('progress rules', () => {
       bookmarks: [{ step: 3, updatedAt: null }],
     })
     expect(findResume([course('a', [old]), course('b', [done, next])])).toEqual(
-      { reason: 'NEXT_LESSON', lessonId: 'next', step: null },
+      { lessonId: 'next', step: null },
     )
     expect(
       findResume([course('a', [legacy]), course('b', [done, next])]),
-    ).toEqual({ reason: 'NEXT_LESSON', lessonId: 'next', step: null })
+    ).toEqual({ lessonId: 'next', step: null })
     // Nothing else is left: the undated bookmark is still offered.
     expect(findResume([course('a', [legacy]), course('b', [done])])).toEqual({
-      reason: 'BOOKMARK',
       lessonId: 'legacy',
       step: 3,
     })
     // The next lesson of the active course keeps its own bookmark.
     expect(findResume([course('b', [done, old])])).toEqual({
-      reason: 'BOOKMARK',
       lessonId: 'old',
       step: 2,
     })
@@ -382,13 +392,11 @@ describe('progress rules', () => {
       exercise: { results: [{ answeredAt: at(2) }] },
     })
     expect(findResume([course('a', [skipped, working])])).toEqual({
-      reason: 'BOOKMARK',
       lessonId: 'working',
       step: 3,
     })
     const later = lesson('later', { completions: [{ completedAt: at(4) }] })
     expect(findResume([course('a', [skipped, working, later])])).toEqual({
-      reason: 'BOOKMARK',
       lessonId: 'working',
       step: 3,
     })
@@ -398,7 +406,7 @@ describe('progress rules', () => {
     })
     expect(
       findResume([course('a', [skipped, legacy, working, later])]),
-    ).toEqual({ reason: 'BOOKMARK', lessonId: 'working', step: 3 })
+    ).toEqual({ lessonId: 'working', step: 3 })
   })
 
   it('follows the latest activity of the account', () => {
@@ -408,7 +416,6 @@ describe('progress rules', () => {
       exercise: { results: [{ answeredAt: at(9) }] },
     })
     expect(findResume([course('a', [old, answered, lesson('z')])])).toEqual({
-      reason: 'NEXT_LESSON',
       lessonId: 'y',
       step: null,
     })
@@ -419,7 +426,7 @@ describe('progress rules', () => {
     const done = lesson('done', { completions: [{ completedAt: at(4) }] })
     expect(
       findResume([course('a', [lesson('skipped'), legacy, done])]),
-    ).toEqual({ reason: 'NEXT_LESSON', lessonId: 'skipped', step: null })
+    ).toEqual({ lessonId: 'skipped', step: null })
     // After moving on, the lesson following the last finished one comes next.
     const abandoned = lesson('l2', {
       bookmarks: [{ step: 1, updatedAt: at(1) }],
@@ -431,7 +438,7 @@ describe('progress rules', () => {
       findResume([
         course('a', [lesson('l1'), abandoned, ...finished, lesson('l6')]),
       ]),
-    ).toEqual({ reason: 'NEXT_LESSON', lessonId: 'l6', step: null })
+    ).toEqual({ lessonId: 'l6', step: null })
   })
 
   it('places bookmarks saved before their date was recorded after dated ones', () => {
@@ -439,7 +446,7 @@ describe('progress rules', () => {
       lesson(id, { bookmarks: [{ step, updatedAt: null }] })
     expect(
       findResume([course('old', [legacy('a', 1), legacy('b', 2)])]),
-    ).toEqual({ reason: 'BOOKMARK', lessonId: 'a', step: 1 })
+    ).toEqual({ lessonId: 'a', step: 1 })
     expect(
       findResume([
         course('mixed', [
@@ -449,6 +456,6 @@ describe('progress rules', () => {
           legacy('d', 4),
         ]),
       ]),
-    ).toEqual({ reason: 'BOOKMARK', lessonId: 'b', step: 2 })
+    ).toEqual({ lessonId: 'b', step: 2 })
   })
 })

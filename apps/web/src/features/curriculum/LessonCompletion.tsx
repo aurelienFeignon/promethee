@@ -6,6 +6,7 @@ import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
+import { invalidateLearnerActivity } from './curriculumQueries'
 import { WorkshopIcon } from '../../components/WorkshopIcon'
 
 interface Props {
@@ -62,8 +63,7 @@ export function LessonCompletion(props: Props) {
       void queryClient.invalidateQueries({
         queryKey: ['learning-history', userId],
       })
-      for (const key of ['learning-progress', 'learning-resume'])
-        void queryClient.invalidateQueries({ queryKey: [key, userId] })
+      invalidateLearnerActivity(queryClient, userId)
     },
   })
 

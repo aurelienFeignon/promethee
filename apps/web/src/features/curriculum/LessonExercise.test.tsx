@@ -48,7 +48,9 @@ it('checks answers and explains the result', async () => {
       return { body: result }
     },
   })
-  await renderWithProviders(<LessonExercise {...props} />)
+  const { client } = await renderWithProviders(<LessonExercise {...props} />)
+  client.setQueryData(['learning-progress', learner.id], { courses: [] })
+  client.setQueryData(['learning-resume', learner.id, 'fr'], { resume: null })
 
   const group = await screen.findByRole('radiogroup', {
     name: 'Quel plan choisir pour la première esquisse ?',
@@ -73,6 +75,12 @@ it('checks answers and explains the result', async () => {
 
   const feedback = await screen.findByRole('status')
   expect(feedback.textContent).toBe('Essaie encoreXZ est vertical.')
+  // The catalog progress and the resume card are fetched again.
+  for (const key of [
+    ['learning-progress', learner.id],
+    ['learning-resume', learner.id, 'fr'],
+  ])
+    expect(client.getQueryState(key)?.isInvalidated).toBe(true)
   // The panel heading keeps the state of the last checked answer.
   expect(screen.getByText('À revoir')).toBeTruthy()
   expect(api.calls.find(({ method }) => method === 'POST')?.body).toEqual({

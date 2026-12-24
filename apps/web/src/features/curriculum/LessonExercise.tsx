@@ -11,6 +11,7 @@ import { SurfacePanel } from '../../components/SurfacePanel'
 import { SectionTitle, MetaLabel } from '../../components/SectionTitle'
 import { ExerciseQuestion } from './ExerciseQuestion'
 import { FallbackNotice } from './FallbackNotice'
+import { invalidateLearnerActivity } from './curriculumQueries'
 
 interface Props {
   userId: string
@@ -49,6 +50,7 @@ export function useLessonExercise({
         queryClient.setQueryData(key, { ...exercise.data, result })
       void queryClient.invalidateQueries({ queryKey: key.slice(0, -1) })
       void queryClient.invalidateQueries({ queryKey: ['skills', userId] })
+      invalidateLearnerActivity(queryClient, userId)
     },
   })
   return { exercise, submit, language }

@@ -354,14 +354,8 @@ export function createCurriculumRepository(client: PrismaClient) {
       const [, , bookmark] = await client.$transaction([
         client.lessonBookmark.upsert({
           where,
-          create: {
-            userId,
-            lessonId,
-            step,
-            furthestStep: step,
-            updatedAt: new Date(),
-          },
-          update: { step, updatedAt: new Date() },
+          create: { userId, lessonId, step, furthestStep: step },
+          update: { step },
         }),
         client.lessonBookmark.updateMany({
           where: { userId, lessonId, furthestStep: { lt: step } },

@@ -1,21 +1,24 @@
-import { LinearProgress, Stack, Typography } from '@mui/material'
+import { Stack, Typography } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import type { ProgressStatus } from '@promethee/api-client'
 import type { WorkshopIconName } from '../../components/WorkshopIcon'
-import { monoFontFamily } from '../../theme'
+import { monoMetaSx } from '../../theme'
 import { MetaLabel, type SectionTone } from '../../components/SectionTitle'
+import { LessonsBar } from './ProgressBars'
 
-export const statusPresentation: Record<
-  ProgressStatus,
-  { icon: WorkshopIconName; tone?: SectionTone }
-> = {
+export interface StatusPresentation {
+  icon: WorkshopIconName
+  tone?: SectionTone
+}
+
+export const statusPresentation: Record<ProgressStatus, StatusPresentation> = {
   NOT_STARTED: { icon: 'paths' },
   IN_PROGRESS: { icon: 'play', tone: 'primary' },
   COMPLETED: { icon: 'check', tone: 'success' },
 }
 
 /** Status chip: the text carries the state, the tint only reinforces it. */
-export function ProgressStatusLabel({ status }: { status: ProgressStatus }) {
+function ProgressStatusLabel({ status }: { status: ProgressStatus }) {
   const { t } = useTranslation('curriculum')
   return (
     <MetaLabel {...statusPresentation[status]}>
@@ -45,21 +48,15 @@ export function LessonProgress({ progress }: { progress: Counts }) {
         <ProgressStatusLabel status={progress.status} />
         <Typography
           component="span"
-          sx={{
-            fontFamily: monoFontFamily,
-            fontSize: '0.8125rem',
-            fontWeight: 600,
-            color: 'text.secondary',
-          }}
+          sx={{ ...monoMetaSx, color: 'text.secondary' }}
         >
           {t('lessonsProgress', { completed, total })}
         </Typography>
       </Stack>
-      <LinearProgress
-        variant="determinate"
-        value={Math.round((completed / Math.max(total, 1)) * 100)}
-        aria-label={t('lessonsProgressLabel', { completed, total })}
-        color={progress.status === 'COMPLETED' ? 'success' : 'primary'}
+      <LessonsBar
+        completed={completed}
+        total={total}
+        done={progress.status === 'COMPLETED'}
       />
     </Stack>
   )

@@ -1,12 +1,14 @@
-import { Button, LinearProgress, Paper, Stack, Typography } from '@mui/material'
+import { Button, Stack, Typography } from '@mui/material'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { QueryState } from '../../components/QueryState'
+import { SurfacePanel } from '../../components/SurfacePanel'
 import { WorkshopIcon } from '../../components/WorkshopIcon'
-import { monoFontFamily } from '../../theme'
+import { monoMetaSx } from '../../theme'
 import { useLearningResume } from './curriculumQueries'
 import { IconTile, MetaLabel } from '../../components/SectionTitle'
 import { lessonPlayPath } from './lessonPath'
+import { percent, StepProgress } from './ProgressBars'
 
 /**
  * « Reprendre mon apprentissage » card of the dashboard: the lesson chosen
@@ -16,12 +18,17 @@ export function ResumeCard({ userId }: { userId: string }) {
   const { t } = useTranslation(['dashboard', 'curriculum'])
   const query = useLearningResume(userId)
   const resume = query.data?.resume
+  const step = resume?.step
+    ? {
+        label: t('curriculum:playerProgress', {
+          step: resume.step,
+          count: resume.lesson.stepCount,
+        }),
+        value: percent(resume.step, resume.lesson.stepCount),
+      }
+    : null
   return (
-    <Paper
-      component="section"
-      aria-labelledby="resume-title"
-      sx={{ p: { xs: 4, sm: 6 } }}
-    >
+    <SurfacePanel labelId="resume-title">
       <Stack spacing={4}>
         <Stack direction="row" spacing={3} sx={{ alignItems: 'center' }}>
           <IconTile icon="bookmark" tone="primary" />
@@ -30,7 +37,6 @@ export function ResumeCard({ userId }: { userId: string }) {
             component="h2"
             variant="overline"
             color="primary.main"
-            sx={{ lineHeight: 1.6 }}
           >
             {t('resumeTitle')}
           </Typography>
@@ -45,14 +51,7 @@ export function ResumeCard({ userId }: { userId: string }) {
         {resume && (
           <>
             <Stack spacing={1}>
-              <Typography
-                sx={{
-                  fontFamily: monoFontFamily,
-                  fontSize: '0.8125rem',
-                  fontWeight: 600,
-                  color: 'info.main',
-                }}
-              >
+              <Typography sx={{ ...monoMetaSx, color: 'info.main' }}>
                 <span lang={resume.course.locale}>{resume.course.title}</span>
                 {' · '}
                 <span lang={resume.module.locale}>{resume.module.title}</span>
@@ -72,30 +71,13 @@ export function ResumeCard({ userId }: { userId: string }) {
               sx={{ flexWrap: 'wrap' }}
             >
               <MetaLabel icon="steps" tone="primary">
-                {resume.step
-                  ? t('curriculum:playerProgress', {
-                      step: resume.step,
-                      count: resume.lesson.stepCount,
-                    })
-                  : t('resumeNext')}
+                {step?.label ?? t('resumeNext')}
               </MetaLabel>
               <MetaLabel icon="clock">
                 {t('curriculum:duration', { minutes: resume.lesson.minutes })}
               </MetaLabel>
             </Stack>
-            {resume.step && (
-              <LinearProgress
-                variant="determinate"
-                value={Math.round(
-                  Math.min(resume.step / resume.lesson.stepCount, 1) * 100,
-                )}
-                aria-label={t('curriculum:playerProgress', {
-                  step: resume.step,
-                  count: resume.lesson.stepCount,
-                })}
-                sx={{ height: 12 }}
-              />
-            )}
+            {step && <StepProgress {...step} />}
             <Button
               component={Link}
               to={lessonPlayPath(
@@ -107,7 +89,7 @@ export function ResumeCard({ userId }: { userId: string }) {
               endIcon={<WorkshopIcon icon="next" />}
               sx={{ alignSelf: { sm: 'flex-start' } }}
             >
-              {resume.step ? t('resumeAction') : t('resumeStart')}
+              {step ? t('resumeAction') : t('resumeStart')}
             </Button>
           </>
         )}
@@ -120,6 +102,6 @@ export function ResumeCard({ userId }: { userId: string }) {
           </Stack>
         )}
       </Stack>
-    </Paper>
+    </SurfacePanel>
   )
 }

@@ -35,7 +35,7 @@ export const audienceSourceSchema = z
     path: ['maxAge'],
   })
 
-const localizedTitleSchema = z.object({
+export const localizedTitleSchema = z.object({
   title: titleSchema,
   locale: contentLocaleSchema,
 })
@@ -45,7 +45,7 @@ export const courseSummarySchema = localizedTitleSchema.extend({
   audience: audienceSchema.nullable(),
 })
 export const catalogSchema = z.array(courseSummarySchema)
-const lessonSummarySchema = localizedTitleSchema.extend({
+export const lessonSummarySchema = localizedTitleSchema.extend({
   slug: slugSchema,
   minutes: z.number().int().positive().max(240),
 })
@@ -121,6 +121,7 @@ export const courseSourceSchema = z
 export type ContentLocale = z.infer<typeof contentLocaleSchema>
 export type CourseSource = z.infer<typeof courseSourceSchema>
 export type CourseSummary = z.infer<typeof courseSummarySchema>
+export type Course = z.infer<typeof courseSchema>
 export type Audience = z.infer<typeof audienceSchema>
 
 /** Whether an age falls within a course audience; false when either is unknown. */

@@ -45,14 +45,22 @@ function counts(slug: string, lessons: ProgressLesson[]) {
 const courseLessons = (course: ProgressCourse) =>
   course.modules.flatMap((module) => module.lessons)
 
-/** Lesson and module counts of each course, with its latest activity. */
+/** Latest completion, bookmark move or exercise answer in a course. */
+const courseActivity = (course: ProgressCourse) =>
+  latest(courseLessons(course).map(lessonActivity))
+
+/** Most recent first, entries without a date left out. */
+function byLatest<T extends { at: Date | null }>(entries: T[]) {
+  return entries
+    .filter((entry): entry is T & { at: Date } => entry.at !== null)
+    .sort((a, b) => b.at.getTime() - a.at.getTime())
+}
+
+/** Lesson and module counts of each course and of its modules. */
 export function summarizeProgress(courses: ProgressCourse[]): LearningProgress {
   return {
     courses: courses.map((course) => ({
       ...counts(course.slug, courseLessons(course)),
-      lastActivityAt:
-        latest(courseLessons(course).map(lessonActivity))?.toISOString() ??
-        null,
       modules: course.modules.map((module) =>
         counts(module.slug, module.lessons),
       ),
@@ -69,14 +77,10 @@ export function summarizeProgress(courses: ProgressCourse[]): LearningProgress {
  * nothing else applies. Ties keep the catalogue order.
  */
 export function findResume(courses: ProgressCourse[]) {
-  const resume = (lesson: ProgressLesson) => {
-    const step = lesson.bookmarks[0]?.step ?? null
-    return {
-      reason: step === null ? ('NEXT_LESSON' as const) : ('BOOKMARK' as const),
-      lessonId: lesson.id,
-      step,
-    }
-  }
+  const resume = (lesson: ProgressLesson) => ({
+    lessonId: lesson.id,
+    step: lesson.bookmarks[0]?.step ?? null,
+  })
   const unfinishedIn = (course: ProgressCourse) =>
     courseLessons(course).filter((lesson) => !isCompleted(lesson))
 
@@ -100,21 +104,19 @@ export function findResume(courses: ProgressCourse[]) {
     const after = lessons
       .slice(finished.index + 1)
       .find((lesson) => !isCompleted(lesson))
-    const started = unfinishedIn(finished.course)
-      .map((lesson) => ({ lesson, at: lessonActivity(lesson) }))
-      .filter(({ at }) => at)
-      .sort((a, b) => b.at!.getTime() - a.at!.getTime())[0]?.lesson
+    const started = byLatest(
+      unfinishedIn(finished.course).map((lesson) => ({
+        lesson,
+        at: lessonActivity(lesson),
+      })),
+    )[0]?.lesson
     const next = after ?? started ?? unfinishedIn(finished.course)[0]
     if (next) return resume(next)
   }
   if (current) return resume(current.lesson)
-  const active = courses
-    .map((course) => ({
-      course,
-      activity: latest(courseLessons(course).map(lessonActivity)),
-    }))
-    .filter(({ activity }) => activity)
-    .sort((a, b) => b.activity!.getTime() - a.activity!.getTime())
+  const active = byLatest(
+    courses.map((course) => ({ course, at: courseActivity(course) })),
+  )
   for (const { course } of active) {
     const next = unfinishedIn(course)[0]
     if (next) return resume(next)

@@ -78,6 +78,11 @@ function selectText<T extends { locale: string }>(
   return { ...value, locale: contentLocaleSchema.parse(value.locale) }
 }
 
+/** Bookmarks are checked against the French steps, the reference text. */
+function frenchStepCount(translations: { locale: string; steps: unknown }[]) {
+  return stepsSchema.parse(selectText(translations, 'fr').steps).length
+}
+
 function exerciseText(source: ExerciseSource, language: ContentLocale) {
   return language === 'en' && source.en
     ? { text: source.en, locale: 'en' as const }
@@ -277,26 +282,22 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       const target = findResume(
         await repository.listProgress(profile.id, new Date()),
       )
-      const lesson =
-        target && (await repository.getResumeLesson(target.lessonId))
-      if (!target || !lesson) return reply.status(200).send({ resume: null })
+      if (!target) return { resume: null }
+      const lesson = await repository.getResumeLesson(target.lessonId)
+      if (!lesson) return { resume: null }
       const language = resolveLocale(request.headers['accept-language'])
       const text = selectText(lesson.translations, language)
       const moduleText = selectText(lesson.module.translations, language)
       const courseText = selectText(lesson.module.course.translations, language)
-      // Bookmarks are checked against the French steps: count the same ones,
-      // and never point past the last step.
-      const stepCount = stepsSchema.parse(
-        selectText(lesson.translations, 'fr').steps,
-      ).length
+      const stepCount = frenchStepCount(lesson.translations)
       setContentLanguage(reply, [
         text.locale,
         moduleText.locale,
         courseText.locale,
       ])
-      return reply.status(200).send({
+      return {
         resume: {
-          reason: target.reason,
+          // The bookmark never points past the last step.
           step: target.step && Math.min(target.step, stepCount),
           course: {
             slug: lesson.module.course.slug,
@@ -316,7 +317,7 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
             stepCount,
           },
         },
-      })
+      }
     },
   )
 
@@ -615,9 +616,7 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       const lesson = await publishedLesson(request.params)
       if (!lesson)
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
-      const french = selectText(lesson.translations, 'fr')
-      const steps = stepsSchema.parse(french.steps)
-      if (request.body.step > steps.length)
+      if (request.body.step > frenchStepCount(lesson.translations))
         return reply.status(400).send({ error: { code: 'INVALID_REQUEST' } })
       return reply
         .status(200)

@@ -26,24 +26,26 @@ function useCurriculum() {
   }
 }
 
-/** Progress query of the signed-in learner and its error state. */
-function useProgressOf(userId: string | undefined) {
-  const { t } = useTranslation('curriculum')
-  const progress = useLearningProgress(userId)
-  const courses = new Map(
-    progress.data?.courses.map((course) => [course.slug, course]),
-  )
-  const state = (
+/** Error of the progress query, with a retry: the page stays readable. */
+function ProgressError({
+  progress,
+}: {
+  progress: ReturnType<typeof useLearningProgress>
+}) {
+  return (
     <QueryState
-      loading={false}
-      loadingText={t('loadingCompletion')}
       error={progress.error}
       fetching={progress.isFetching}
       retry={() => void progress.refetch()}
     />
   )
-  return { courses, state }
 }
+
+/** Progress of a course once loaded. */
+const progressOf = (
+  progress: ReturnType<typeof useLearningProgress>,
+  slug: string,
+) => progress.data?.courses.find((course) => course.slug === slug)
 
 export function CatalogPage({
   learnerAge = null,
@@ -60,7 +62,7 @@ export function CatalogPage({
     queryFn: ({ signal }) => client.getCatalog(signal),
     retry: false,
   })
-  const progress = useProgressOf(userId)
+  const progress = useLearningProgress(userId)
   const featured = featuredCourse(query.data)
   return (
     <Stack component="main" spacing={5} sx={{ py: 2 }}>
@@ -72,7 +74,7 @@ export function CatalogPage({
         fetching={query.isFetching}
         retry={() => void query.refetch()}
       />
-      {progress.state}
+      <ProgressError progress={progress} />
       {query.data?.length === 0 && (
         <EmptyState icon="paths" title={t('empty')} />
       )}
@@ -81,7 +83,7 @@ export function CatalogPage({
           course={featured}
           language={language}
           learnerAge={learnerAge}
-          progress={progress.courses.get(featured.slug)}
+          progress={progressOf(progress, featured.slug)}
           featured
         />
       )}
@@ -102,7 +104,7 @@ export function CatalogPage({
               course={course}
               language={language}
               learnerAge={learnerAge}
-              progress={progress.courses.get(course.slug)}
+              progress={progressOf(progress, course.slug)}
             />
           ))}
       </Box>
@@ -114,9 +116,9 @@ export function CoursePage({ userId }: { userId?: string }) {
   const { courseSlug = '' } = useParams()
   const { t, language } = useCurriculum()
   const query = useCourseQuery(courseSlug)
-  const progress = useProgressOf(userId)
+  const progress = useLearningProgress(userId)
   const course = query.data
-  const courseProgress = progress.courses.get(courseSlug)
+  const courseProgress = progressOf(progress, courseSlug)
   const art = courseArt.get(courseSlug)
   return (
     <Stack component="main" spacing={4} sx={{ py: 2 }}>
@@ -189,7 +191,7 @@ export function CoursePage({ userId }: { userId?: string }) {
               )
             }
           />
-          {progress.state}
+          <ProgressError progress={progress} />
           <ModulePath course={course} progress={courseProgress} />
         </>
       )}

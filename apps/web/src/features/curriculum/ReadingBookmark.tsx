@@ -14,6 +14,7 @@ import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { SectionTitle } from '../../components/SectionTitle'
 import { NativeSelectField } from '../../components/NativeSelectField'
+import { invalidateLearnerActivity } from './curriculumQueries'
 
 export interface LessonRef {
   userId: string
@@ -107,6 +108,7 @@ export function useSaveBookmark(lesson: LessonRef) {
         // Applied before the next write is sent, to keep the answers in order.
         await queryClient.cancelQueries({ queryKey: key })
         queryClient.setQueryData(key, data)
+        invalidateLearnerActivity(queryClient, lesson.userId)
         return data
       }),
   })

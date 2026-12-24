@@ -1,33 +1,23 @@
 import {
   Box,
-  LinearProgress,
   List,
   ListItem,
   ListItemButton,
   ListItemText,
-  Paper,
   Stack,
   Typography,
 } from '@mui/material'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import type { CourseProgress } from '@promethee/api-client'
+import type { Course, CourseProgress } from '@promethee/api-client'
 import { designTokens } from '@promethee/design-tokens'
+import { SurfacePanel } from '../../components/SurfacePanel'
 import { WorkshopIcon } from '../../components/WorkshopIcon'
-import { glow, monoFontFamily, toneTint } from '../../theme'
-import { statusPresentation } from './CourseProgress'
+import { glow, monoMetaSx, toneTint } from '../../theme'
+import { statusPresentation, type StatusPresentation } from './CourseProgress'
 import { SectionTitle, MetaLabel } from '../../components/SectionTitle'
 import { lessonPath } from './lessonPath'
-
-interface PathCourse {
-  slug: string
-  modules: {
-    slug: string
-    title: string
-    locale: string
-    lessons: { slug: string; title: string; locale: string; minutes: number }[]
-  }[]
-}
+import { LessonsBar } from './ProgressBars'
 
 const marker = 28
 const indent = 10
@@ -41,7 +31,7 @@ export function ModulePath({
   course,
   progress,
 }: {
-  course: PathCourse
+  course: Course
   progress?: CourseProgress
 }) {
   const { t } = useTranslation('curriculum')
@@ -74,9 +64,9 @@ export function ModulePath({
       >
         {course.modules.map((module, index) => {
           const state = modules.get(module.slug)
-          const { icon, tone } = state
-            ? statusPresentation[state.status]
-            : { icon: undefined, tone: undefined }
+          const { icon, tone }: Partial<StatusPresentation> =
+            (state && statusPresentation[state.status]) ?? {}
+          const toneColor = tone ? `${tone}.main` : 'text.secondary'
           const current = state?.status === 'IN_PROGRESS'
           const headingId = `module-${module.slug}`
           return (
@@ -92,29 +82,27 @@ export function ModulePath({
                   borderRadius: '50%',
                   display: 'grid',
                   placeItems: 'center',
-                  fontFamily: monoFontFamily,
-                  fontSize: '0.8125rem',
-                  fontWeight: 700,
-                  color: tone ? `${tone}.main` : 'text.secondary',
+                  ...monoMetaSx,
+                  color: toneColor,
                   bgcolor: tone ? toneTint(tone, 20) : 'background.raised',
                   border: 2,
-                  borderColor: tone ? `${tone}.main` : 'divider',
+                  borderColor: tone ? toneColor : 'divider',
                   '& .MuiSvgIcon-root': { fontSize: '1rem' },
                 }}
               >
                 {icon ? <WorkshopIcon icon={icon} /> : index + 1}
               </Box>
-              <Paper
-                component="section"
-                aria-labelledby={headingId}
-                sx={{
-                  p: { xs: 4, sm: 6 },
-                  // A flame contour and halo mark the module in progress.
-                  ...(current && {
-                    borderColor: 'primary.main',
-                    boxShadow: `0 0 20px -4px ${glow(35)}`,
-                  }),
-                }}
+              <SurfacePanel
+                labelId={headingId}
+                // A flame contour and halo mark the module in progress.
+                sx={
+                  current
+                    ? {
+                        borderColor: 'primary.main',
+                        boxShadow: `0 0 20px -4px ${glow(35)}`,
+                      }
+                    : undefined
+                }
               >
                 <Stack
                   direction="row"
@@ -127,13 +115,7 @@ export function ModulePath({
                   }}
                 >
                   <Stack spacing={1} sx={{ minWidth: 0, flex: '1 1 14rem' }}>
-                    <Typography
-                      variant="overline"
-                      sx={{
-                        lineHeight: 1.6,
-                        color: tone ? `${tone}.main` : 'text.secondary',
-                      }}
-                    >
+                    <Typography variant="overline" sx={{ color: toneColor }}>
                       {state
                         ? t('moduleStatus', {
                             position: index + 1,
@@ -160,15 +142,9 @@ export function ModulePath({
                   )}
                 </Stack>
                 {current && (
-                  <LinearProgress
-                    variant="determinate"
-                    value={Math.round(
-                      (state.completedLessons / state.totalLessons) * 100,
-                    )}
-                    aria-label={t('lessonsProgressLabel', {
-                      completed: state.completedLessons,
-                      total: state.totalLessons,
-                    })}
+                  <LessonsBar
+                    completed={state.completedLessons}
+                    total={state.totalLessons}
                     sx={{ mt: 3, height: 6 }}
                   />
                 )}
@@ -196,7 +172,7 @@ export function ModulePath({
                     </ListItem>
                   ))}
                 </List>
-              </Paper>
+              </SurfacePanel>
             </Box>
           )
         })}

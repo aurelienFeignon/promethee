@@ -34,7 +34,9 @@ it('saves the first step when no bookmark exists yet', async () => {
     [`GET ${lessonApi}/bookmark`]: { body: { step: null, furthestStep: null } },
     [`POST ${lessonApi}/bookmark`]: ({ body }) => savedBookmark(body),
   })
-  await renderWithProviders(<ReadingBookmark {...props} />)
+  const { client } = await renderWithProviders(<ReadingBookmark {...props} />)
+  client.setQueryData(['learning-progress', learner.id], { courses: [] })
+  client.setQueryData(['learning-resume', learner.id, 'fr'], { resume: null })
   expect(screen.getByRole('status').textContent).toBe(
     'Chargement de ta progression…',
   )
@@ -49,6 +51,12 @@ it('saves the first step when no bookmark exists yet', async () => {
     'Repère enregistré.',
   )
   expect(api.calls.at(-1)?.body).toEqual({ step: 1 })
+  // The catalog progress and the resume card are fetched again.
+  for (const key of [
+    ['learning-progress', learner.id],
+    ['learning-resume', learner.id, 'fr'],
+  ])
+    expect(client.getQueryState(key)?.isInvalidated).toBe(true)
   expect(
     screen
       .getByRole('link', { name: 'Reprendre à l’étape 1' })

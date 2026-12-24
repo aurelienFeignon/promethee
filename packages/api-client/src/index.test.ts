@@ -390,7 +390,6 @@ const operations: {
           completedLessons: 1,
           totalLessons: 2,
           status: 'IN_PROGRESS',
-          lastActivityAt: '2026-12-23T10:00:00.000Z',
           modules: [
             {
               slug: 'discovery',
@@ -410,7 +409,6 @@ const operations: {
     url: '/me/resume',
     response: {
       resume: {
-        reason: 'BOOKMARK',
         step: 2,
         course: { slug: 'freecad', title: 'FreeCAD', locale: 'fr' },
         module: { slug: 'discovery', title: 'Découverte', locale: 'fr' },

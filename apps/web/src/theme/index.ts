@@ -42,6 +42,13 @@ const headingFontFamily = `"${designTokens.font.heading} Variable", system-ui, s
 /** Technical labels: local JetBrains Mono, then the system monospace. */
 export const monoFontFamily = `"${designTokens.font.mono} Variable", "${designTokens.font.mono}", ui-monospace, monospace`
 
+/** Monospace metadata line, as `font-label-md` in the Stitch exports. */
+export const monoMetaSx = {
+  fontFamily: monoFontFamily,
+  fontSize: '0.8125rem',
+  fontWeight: 600,
+} as const
+
 /** A palette colour laid over the background at `percent` % opacity. */
 export function toneTint(
   tone: 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'error',
