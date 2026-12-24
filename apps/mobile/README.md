@@ -22,7 +22,7 @@ L’icône reprend la flamme de la marque du site (symbole `local_fire_departmen
 
 ## APK de test
 
-Le job `mobile` de GitHub Actions compile un APK release pour arm64 et le publie en artefact `promethee-android-apk`. Il sert aux essais familiaux et ne doit pas être diffusé publiquement.
+Le job `mobile` de GitHub Actions compile un APK release pour arm64 et le publie en artefact `promethee-android-apk`. Il sert aux essais familiaux. Le dépôt étant public, l’artefact est téléchargeable par tout compte GitHub (choix d’Aurélien) : l’app ne sert à rien sans franchir Cloudflare Access.
 
 L’APK est signé par la clé stable de l’app, un magasin PKCS12 conservé dans trois secrets du dépôt :
 
