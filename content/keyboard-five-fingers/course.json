@@ -1,0 +1,1022 @@
+{
+  "slug": "keyboard-five-fingers",
+  "translations": {
+    "fr": {
+      "title": "Clavier : cinq doigts",
+      "summary": "Avec un adulte qui apprend à côté de toi, prends en main un clavier. Tu te repères sur les touches, tu improvises sur les touches noires, tu poses tes cinq doigts sur do, ré, mi, fa, sol et tu joues la mélodie de ton choix. Tu composes la tienne, puis tu accompagnes des chansons traditionnelles avec un bourdon, puis avec deux accords. Tu finis par un duo et un petit concert en famille. Le parcours « Premiers pas en musique » est conseillé avant, sans être obligatoire. Rien n’est noté : Prométhée n’écoute pas ton jeu."
+    },
+    "en": {
+      "title": "Keyboard: five fingers",
+      "summary": "With an adult who learns alongside you, get started on a keyboard. You find your way around the keys, improvise on the black keys, place your five fingers on C, D, E, F, G and play the melody of your choice. You compose your own, then accompany traditional songs with a drone, then with two chords. You finish with a duet and a short family concert. The “First steps in music” course is recommended first, but not required. Nothing is graded: Prométhée does not listen to your playing."
+    }
+  },
+  "audience": {
+    "minAge": 8,
+    "maxAge": 12
+  },
+  "modules": [
+    {
+      "slug": "discover-the-keyboard",
+      "translations": {
+        "fr": {
+          "title": "Découvrir le clavier"
+        },
+        "en": {
+          "title": "Discover the keyboard"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "keyboard-landscape",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Le paysage du clavier",
+              "summary": "Installe-toi au clavier avec l’adulte, repère le grave et l’aigu, les groupes de touches noires et tous les do. Choisis ton son préféré.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation (10 minutes) : posez le clavier sur une table stable ou sur un stand, comme le disent les rappels ci-après. Réglez la hauteur pour que les coudes de l’enfant assis soient à peu près au niveau du clavier et que ses épaules, ses bras et ses poignets restent relâchés : c’est un repère de professeur, pas une mesure médicale. Poignets ni trop hauts ni trop bas, souples. Prenez une chaise stable, sans roulettes. Pieds posés au sol ou sur un support solide, marchepied ou grosse boîte : l’enfant y pose les pieds, il ne monte pas dessus. Volume au minimum, branchez l’adaptateur vous-même (mains sèches, prise murale, sans multiprise : voir les rappels ci-après), allumez, puis réglez le volume des haut-parleurs : vous devez pouvoir vous parler sans élever la voix. Vous n’avez pas besoin d’être musicien. Prométhée n’écoute pas et ne note pas le jeu de l’enfant.\n\nVotre rôle : jouer au jeu des do et regarder la posture (épaules, bras et poignets relâchés, pieds posés). C’est ce que vous voyez et qu’aucun micro ne voit.\n\nLe bouton des sons s’appelle souvent « Voice » ; la notice le montre. Revérifiez le volume à chaque nouveau son. Certains claviers ont des fonctions de leçon qui donnent des étoiles ou une note : ce parcours ne les utilise pas.\n\nPiles : si le clavier peut aussi marcher sur piles, c’est vous qui les mettez et les retirez, et vous les rangez hors de portée des plus petits."
+                },
+                {
+                  "title": "Pour l’adulte : rappels pour toute la séance",
+                  "instruction": "- Une leçon par séance, sans en enchaîner deux.\n- Alimentation : c’est vous qui branchez et débranchez l’adaptateur, les mains sèches, en tenant la fiche. Utilisez seulement l’adaptateur indiqué par la notice, branché directement sur une prise murale proche, sans multiprise. Rien ne doit être posé sur le câble ni l’écraser ; il passe au sol, le long du mur, hors du passage.\n- Fin de séance : éteignez le clavier et débranchez-le. C’est notre règle, plus stricte que la notice, qui demande de le débrancher s’il reste longtemps sans servir ou pendant un orage.\n- Orage : s’il est annoncé ou commence, débranchez avant, ou dès le premier grondement ; pas de séance de clavier tant qu’il dure.\n- Anomalie : si le clavier ou l’adaptateur sent le brûlé, fume, grésille ou devient très chaud, ou si le câble ou la fiche sont abîmés, l’enfant s’éloigne ; éteignez et débranchez à la prise, les mains sèches. Si une flamme apparaît ou si la fumée continue : tout le monde sort, fermez la porte et appelez le 18 ou le 112. Ne rallumez pas le clavier avant qu’un réparateur l’ait vérifié.\n- Boissons : rien à boire sur le clavier ni sur son support ; la gourde fermée reste par terre, loin du clavier et de la prise. Une goutte sur le dessus : essuyez-la avec un chiffon sec. Si du liquide entre dans le clavier : éteignez-le, débranchez-le à la prise les mains sèches, puis ne l’utilisez plus avant qu’un réparateur ou le service après-vente l’ait vérifié. Si de l’eau a atteint la prise ou le sol autour, ne touchez pas la fiche : coupez d’abord le courant au tableau électrique.\n- Support : table stable, ou stand bien de niveau, de préférence celui que recommande la notice, réglé et verrouillé par vous, pas au cran le plus haut. Les articulations peuvent pincer : doigts et pieds de l’enfant à distance pendant le réglage. Avant chaque séance, appuyez sur le clavier : s’il bouge, on ne joue pas. On ne s’appuie pas dessus et on n’y grimpe pas.\n- Volume : remettez-le au minimum avant de brancher un casque, puis réglez-le. Revérifiez-le à chaque changement de son, avant que l’enfant joue : certains sons sont plus forts. Casque : la moitié du volume au plus, une règle de la maison plus stricte que les 60 % conseillés par l’OMS. Si l’enfant entend moins bien, a des vertiges ou mal à la tête, médecin le jour même ; si ça siffle encore le lendemain, médecin.\n- Douleur : poignet, main, épaule, bras, cou ou dos qui font mal : on s’arrête pour aujourd’hui. Médecin si la douleur revient à chaque séance, ou en cas de gonflement, d’engourdissement, de fourmillements ou de faiblesse de la main.\n- Reprendre après un arrêt (douleur, son trop fort, clavier qui a bougé, goutte essuyée, orage terminé) : un autre jour, ou après avoir tout revérifié ensemble. Clavier sec ; câble et fiche intacts ; support verrouillé et immobile ; volume remis au minimum puis réglé ; vous êtes là ; l’enfant dit comment vont ses mains, ses poignets, ses épaules et ses oreilles. Après une douleur, seulement quand ça ne fait plus mal. Après du liquide entré dans le clavier, une odeur de brûlé, de la fumée, un grésillement, une forte chaleur ou un câble abîmé : pas de reprise avant qu’un réparateur ou le service après-vente l’ait vérifié.\n- Pause des mains au milieu de la leçon. Si l’enfant a un suivi pour ses mains, ses poignets, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : clavier, prise et posture",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes mains, tes poignets et tes épaules.\n\nL’adulte branche et débranche le clavier : ne touche ni la prise ni le câble, ne marche pas dessus. Orage : on ne joue pas, l’adulte débranche. Pas de boisson sur le clavier : ta gourde reste fermée, par terre. Ne t’appuie pas sur le clavier ni sur son support ; s’il bouge, arrête et dis-le. Le clavier ou l’adaptateur sent le brûlé, fume ou grésille, ou de l’eau coule dessus : ne touche plus à rien, recule et appelle l’adulte.\n\nSi ton poignet, ta main, ton épaule, ton cou ou ton dos font mal, arrête et dis-le : on s’arrête pour aujourd’hui. Tu rejoueras quand ça ne fera plus mal.\n\nCasque : l’adulte règle le volume avant. Tiens-le à bout de bras : si tu entends nettement la musique, c’est trop fort. Un son fait mal : enlève le casque et dis-le. Tes oreilles sifflent encore après une pause : plus de casque aujourd’hui. Enlève le casque avant de te lever : son câble peut tirer le clavier.\n\nAu milieu de la leçon, pause : lâche les touches et secoue doucement les mains. Après un arrêt, on reprend seulement avec l’adulte, quand tout a été revérifié. S’arrêter n’est pas un échec."
+                },
+                {
+                  "title": "T’installer",
+                  "instruction": "Assieds-toi au bord d’une chaise stable, face au milieu du clavier, pieds posés. Avec l’adulte, vérifie : coudes à peu près au niveau du clavier, épaules, bras et poignets relâchés. Cette posture aide à ne pas avoir mal."
+                },
+                {
+                  "title": "Écouter le grave et l’aigu",
+                  "instruction": "Joue une touche tout à gauche : le son est grave, bas comme un ours. Puis tout à droite : il est aigu, haut comme un oiseau.\n\nAppuie doucement, puis plus fort : tes touches sont dynamiques, le son suit la force de ton doigt. Ne tape pas, poignet souple."
+                },
+                {
+                  "title": "Repérer les touches noires",
+                  "instruction": "Les touches noires vont par groupes de 2 et de 3. Montre-en 3 de chaque à l’adulte."
+                },
+                {
+                  "title": "Trouver tous les do",
+                  "instruction": "Do est la touche blanche juste à gauche d’un groupe de 2 touches noires. Trouve tous les do, de gauche à droite. Sur un clavier de 61 touches, il y en a 6 (8 sur un piano de 88 touches).\n\nLe troisième do en partant de la gauche est le do du milieu (le quatrième sur 88 touches). Joue-le. Puis l’adulte dit « grave » ou « aigu », et tu joues un do de ce côté."
+                },
+                {
+                  "title": "À toi : choisir ton son",
+                  "instruction": "Ton clavier a plusieurs sons : piano, orgue, vibraphone… L’adulte te montre le bouton et règle le volume à chaque nouveau son. Essaie-en 3, choisis ton préféré et écris son nom dans le carnet, avec la date."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : quel son t’a surpris ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu es bien installé. Tu montres le grave, l’aigu, les groupes de touches noires et tous les do, dont le do du milieu. Ton son préféré est dans le carnet.\n\nTes mains, tes poignets et tes épaules vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "The keyboard landscape",
+              "summary": "Settle at the keyboard with the adult, find low and high, the groups of black keys and every C. Choose your favourite sound.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation (10 minutes): put the keyboard on a steady table or a stand, as the reminders below say. Set the height so that the seated child’s elbows are roughly level with the keyboard and their shoulders, arms and wrists stay relaxed: this is a teacher’s guideline, not a medical measurement. Wrists neither too high nor too low, loose. Use a steady chair without wheels. Feet flat on the floor or on a solid support, a step or a sturdy box: the child rests their feet on it, they do not stand on it. With the volume at minimum, plug in the adapter yourself (dry hands, wall socket, no power strip: see the reminders below), switch on, then set the loudspeaker volume: you should be able to talk without raising your voice. You do not need to be a musician. Prométhée does not listen to or grade the child’s playing.\n\nYour role: play the C game and watch the posture (shoulders, arms and wrists relaxed, feet flat). This is what you can see and no microphone can.\n\nThe sound button is often called “Voice”; the manual shows it. Check the volume again at every new sound. Some keyboards have lesson functions that give stars or a score: this course does not use them.\n\nBatteries: if the keyboard can also run on batteries, you put them in and take them out, and you store them out of reach of younger children."
+                },
+                {
+                  "title": "For the adult: reminders for the whole session",
+                  "instruction": "- One lesson per session, without running two together.\n- Power: you plug in and unplug the adapter, with dry hands, holding the plug. Use only the adapter named in the manual, plugged straight into a nearby wall socket, not a power strip. Nothing should rest on or pinch the cable; it runs along the floor, by the wall, out of the way.\n- End of session: switch the keyboard off and unplug it. This is our rule, stricter than the manual, which asks you to unplug it if it stays unused for a long time or during a thunderstorm.\n- Thunderstorm: if one is forecast or starts, unplug before, or at the first rumble; no keyboard session while it lasts.\n- Something wrong: if the keyboard or adapter smells of burning, smokes, crackles or gets very hot, or if the cable or plug is damaged, the child moves away; switch off and unplug at the socket, with dry hands. If a flame appears or the smoke goes on: everyone leaves, close the door and call 18 or 112 (in France). Do not switch the keyboard on again before a repair shop has checked it.\n- Drinks: nothing to drink on the keyboard or its stand; the closed water bottle stays on the floor, away from the keyboard and the socket. A drop on top: wipe it with a dry cloth. If liquid gets inside: switch it off, unplug it at the socket with dry hands, and don’t use it again until a repair shop or the maker’s service has checked it. If water has reached the socket or the floor around it, don’t touch the plug: first switch off the power at the fuse box.\n- Stand: a steady table, or a level stand, preferably the one the manual recommends, adjusted and locked by you, not at its highest notch. The joints can pinch: keep the child’s fingers and feet away while you adjust it. Before each session, press on the keyboard: if it moves, no playing. Nobody leans on it or climbs on it.\n- Volume: turn it to minimum before plugging in headphones, then set it. Check it again at every change of sound, before the child plays: some sounds are louder. Headphones: half the volume at most, a house rule stricter than the 60% advised by the WHO. If the child hears less well, feels dizzy or has a headache, see a doctor the same day; if the ringing is still there the next day, see a doctor.\n- Pain: a wrist, hand, shoulder, arm, neck or back that hurts: stop for today. See a doctor if the pain comes back at every session, or if there is swelling, numbness, tingling or weakness in the hand.\n- Starting again after a stop (pain, sound too loud, keyboard that moved, a drop wiped off, thunderstorm over): another day, or after checking everything again together. Keyboard dry; cable and plug intact; stand locked and steady; volume back to minimum then set; you are there; the child says how their hands, wrists, shoulders and ears feel. After pain, only once it no longer hurts. After liquid got inside the keyboard, a burning smell, smoke, crackling, strong heat or a damaged cable: no restart until a repair shop or the maker’s service has checked it.\n- Hand break halfway through the lesson. If the child is receiving care for their hands, wrists, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: keyboard, plug and posture",
+                  "instruction": "Before playing, tell the adult how your hands, wrists and shoulders feel.\n\nThe adult plugs in and unplugs the keyboard: don’t touch the plug or the cable, don’t step on it. Thunderstorm: no playing, the adult unplugs. No drinks on the keyboard: your water bottle stays closed, on the floor. Don’t lean on the keyboard or its stand; if it moves, stop and say so. The keyboard or adapter smells of burning, smokes or crackles, or water spills on it: don’t touch anything, step back and call the adult.\n\nIf your wrist, hand, shoulder, neck or back hurts, stop and say so: we stop for today. You will play again once it no longer hurts.\n\nHeadphones: the adult sets the volume first. Hold them at arm’s length: if you can clearly hear the music, it is too loud. A sound hurts: take the headphones off and say so. Your ears are still ringing after a break: no more headphones today. Take the headphones off before you stand up: their cable can pull the keyboard.\n\nHalfway through the lesson, break: let go of the keys and gently shake your hands. After a stop, we start again only with the adult, once everything has been checked again. Stopping is not a failure."
+                },
+                {
+                  "title": "Get settled",
+                  "instruction": "Sit on the front of a steady chair, facing the middle of the keyboard, feet flat. With the adult, check: elbows roughly level with the keyboard, shoulders, arms and wrists relaxed. This posture helps you not to get sore."
+                },
+                {
+                  "title": "Hear low and high",
+                  "instruction": "Play a key at the far left: the sound is low, like a bear. Then at the far right: it is high, like a bird.\n\nPress gently, then harder: your keys are touch-sensitive, the sound follows the strength of your finger. Don’t hit, wrist loose."
+                },
+                {
+                  "title": "Spot the black keys",
+                  "instruction": "The black keys come in groups of 2 and 3. Point out 3 of each to the adult."
+                },
+                {
+                  "title": "Find every C",
+                  "instruction": "C is the white key just to the left of a group of 2 black keys. Find every C, from left to right. On a 61-key keyboard, there are 6 (8 on an 88-key piano).\n\nThe third C from the left is middle C (the fourth on 88 keys). Play it. Then the adult says “low” or “high”, and you play a C on that side."
+                },
+                {
+                  "title": "Your turn: choose your sound",
+                  "instruction": "Your keyboard has several sounds: piano, organ, vibraphone… The adult shows you the button and sets the volume at every new sound. Try 3, choose your favourite and write its name in your notebook, with the date."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: which sound surprised you?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You are well settled. You show low, high, the groups of black keys and every C, including middle C. Your favourite sound is in your notebook.\n\nYour hands, wrists and shoulders feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "black-keys",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Improviser sur les touches noires",
+              "summary": "Sur les touches noires, aucune note ne sonne faux. Pendant que l’adulte tient un bourdon, invente une musique sur l’humeur de ton choix, douce ou forte.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation : votre rôle est de tenir le bourdon, une note répétée sous la musique de l’enfant. Vous n’avez pas besoin d’être musicien. Prométhée n’écoute pas et ne note pas le jeu de l’enfant.\n\nLe bourdon : trouvez le deuxième groupe de 3 touches noires en partant de la gauche. Sa première touche, à gauche, est fa dièse. La première touche noire du groupe de 2 juste à sa droite est do dièse. Appuyez ces 2 touches ensemble, doucement, une fois toutes les deux secondes environ, comme un cœur qui bat lentement. Fa dièse seul suffit aussi. Asseyez-vous à la gauche de l’enfant, sans le serrer : chacun garde la place de ses coudes.\n\nQuestions-réponses : vous frappez un petit rythme dans vos mains, l’enfant répond au clavier. Après l’improvisation, dites une chose que vous avez entendue, sans corriger.\n\nEnregistrement facultatif : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud). Ne le gardez que si l’enfant est d’accord, sur votre téléphone, et ne l’envoyez à personne. Vérifiez le nom du fichier : certaines applications y mettent le lieu. Réécoute : haut-parleur à volume moyen, ou casque à la moitié au plus avec le limiteur de volume du téléphone."
+                },
+                {
+                  "title": "Pour l’adulte : rappels pour toute la séance",
+                  "instruction": "- Une leçon par séance, sans en enchaîner deux.\n- Alimentation : c’est vous qui branchez et débranchez l’adaptateur, les mains sèches, en tenant la fiche. Utilisez seulement l’adaptateur indiqué par la notice, branché directement sur une prise murale proche, sans multiprise. Rien ne doit être posé sur le câble ni l’écraser ; il passe au sol, le long du mur, hors du passage.\n- Fin de séance : éteignez le clavier et débranchez-le. C’est notre règle, plus stricte que la notice, qui demande de le débrancher s’il reste longtemps sans servir ou pendant un orage.\n- Orage : s’il est annoncé ou commence, débranchez avant, ou dès le premier grondement ; pas de séance de clavier tant qu’il dure.\n- Anomalie : si le clavier ou l’adaptateur sent le brûlé, fume, grésille ou devient très chaud, ou si le câble ou la fiche sont abîmés, l’enfant s’éloigne ; éteignez et débranchez à la prise, les mains sèches. Si une flamme apparaît ou si la fumée continue : tout le monde sort, fermez la porte et appelez le 18 ou le 112. Ne rallumez pas le clavier avant qu’un réparateur l’ait vérifié.\n- Boissons : rien à boire sur le clavier ni sur son support ; la gourde fermée reste par terre, loin du clavier et de la prise. Une goutte sur le dessus : essuyez-la avec un chiffon sec. Si du liquide entre dans le clavier : éteignez-le, débranchez-le à la prise les mains sèches, puis ne l’utilisez plus avant qu’un réparateur ou le service après-vente l’ait vérifié. Si de l’eau a atteint la prise ou le sol autour, ne touchez pas la fiche : coupez d’abord le courant au tableau électrique.\n- Support : table stable, ou stand bien de niveau, de préférence celui que recommande la notice, réglé et verrouillé par vous, pas au cran le plus haut. Les articulations peuvent pincer : doigts et pieds de l’enfant à distance pendant le réglage. Avant chaque séance, appuyez sur le clavier : s’il bouge, on ne joue pas. On ne s’appuie pas dessus et on n’y grimpe pas.\n- Volume : remettez-le au minimum avant de brancher un casque, puis réglez-le. Revérifiez-le à chaque changement de son, avant que l’enfant joue : certains sons sont plus forts. Casque : la moitié du volume au plus, une règle de la maison plus stricte que les 60 % conseillés par l’OMS. Si l’enfant entend moins bien, a des vertiges ou mal à la tête, médecin le jour même ; si ça siffle encore le lendemain, médecin.\n- Douleur : poignet, main, épaule, bras, cou ou dos qui font mal : on s’arrête pour aujourd’hui. Médecin si la douleur revient à chaque séance, ou en cas de gonflement, d’engourdissement, de fourmillements ou de faiblesse de la main.\n- Reprendre après un arrêt (douleur, son trop fort, clavier qui a bougé, goutte essuyée, orage terminé) : un autre jour, ou après avoir tout revérifié ensemble. Clavier sec ; câble et fiche intacts ; support verrouillé et immobile ; volume remis au minimum puis réglé ; vous êtes là ; l’enfant dit comment vont ses mains, ses poignets, ses épaules et ses oreilles. Après une douleur, seulement quand ça ne fait plus mal. Après du liquide entré dans le clavier, une odeur de brûlé, de la fumée, un grésillement, une forte chaleur ou un câble abîmé : pas de reprise avant qu’un réparateur ou le service après-vente l’ait vérifié.\n- Pause des mains au milieu de la leçon. Si l’enfant a un suivi pour ses mains, ses poignets, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : clavier, posture et oreilles",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes mains, tes poignets et tes épaules.\n\nL’adulte branche et débranche le clavier : ne touche ni la prise ni le câble, ne marche pas dessus. Orage : on ne joue pas, l’adulte débranche. Pas de boisson sur le clavier : ta gourde reste fermée, par terre. Ne t’appuie pas sur le clavier ni sur son support ; s’il bouge, arrête et dis-le. Le clavier ou l’adaptateur sent le brûlé, fume ou grésille, ou de l’eau coule dessus : ne touche plus à rien, recule et appelle l’adulte.\n\nSi ton poignet, ta main, ton épaule, ton cou ou ton dos font mal, arrête et dis-le : on s’arrête pour aujourd’hui. Tu rejoueras quand ça ne fera plus mal.\n\nCasque : l’adulte règle le volume avant. Tiens-le à bout de bras : si tu entends nettement la musique, c’est trop fort. Un son fait mal : enlève le casque et dis-le. Tes oreilles sifflent encore après une pause : plus de casque aujourd’hui. Enlève le casque avant de te lever : son câble peut tirer le clavier.\n\nAu milieu de la leçon, pause : lâche les touches et secoue doucement les mains. Après un arrêt, on reprend seulement avec l’adulte, quand tout a été revérifié. S’arrêter n’est pas un échec."
+                },
+                {
+                  "title": "T’installer",
+                  "instruction": "Assieds-toi face au do du milieu, pieds posés : coudes à peu près au niveau du clavier, poignets souples, épaules relâchées."
+                },
+                {
+                  "title": "Jouer les cinq touches noires",
+                  "instruction": "Improviser, c’est inventer la musique en la jouant. Les touches noires forment une gamme de 5 notes, dite pentatonique (« penta » = cinq) : ses notes ne sonnent jamais faux ensemble. Autour du do du milieu, joue-les une par une, en montant puis en descendant."
+                },
+                {
+                  "title": "Répondre à l’adulte",
+                  "instruction": "L’adulte frappe un petit rythme dans ses mains. Tu réponds avec 4 touches noires. Faites 4 questions-réponses."
+                },
+                {
+                  "title": "Jouer doux, jouer fort",
+                  "instruction": "Les nuances, c’est jouer doux ou fort. Joue très doucement, comme une pluie fine, puis plus fort, comme un orage, sans taper."
+                },
+                {
+                  "title": "À toi : improviser une humeur",
+                  "instruction": "Un bourdon est une note tenue ou répétée sous la musique, comme une abeille qui bourdonne. L’adulte le joue à ta gauche.\n\nChoisis une humeur (la pluie, un dragon, une berceuse ou ton idée), ta nuance et ton son. Improvise environ 30 secondes sur les touches noires. Termine sur fa dièse, la première touche d’un groupe de 3, et laisse le son s’éteindre. Écris ton titre dans le carnet."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Annonce ton titre, puis joue ton improvisation.\n\nSi tu veux, l’adulte t’enregistre, le son seulement. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : comment as-tu fait entendre ton humeur ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu joues les touches noires en montant et en descendant, doux puis fort. Tu as improvisé environ 30 secondes sur le bourdon et terminé sur fa dièse. Le titre est dans le carnet.\n\nTes mains, tes poignets et tes épaules vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "Improvise on the black keys",
+              "summary": "On the black keys, no note sounds wrong. While the adult holds a drone, make up music on the mood of your choice, soft or loud.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation: your role is to hold the drone, a repeated note under the child’s music. You do not need to be a musician. Prométhée does not listen to or grade the child’s playing.\n\nThe drone: find the second group of 3 black keys from the left. Its first key, on the left, is F sharp. The first black key of the group of 2 just to its right is C sharp. Press these 2 keys together, gently, about once every two seconds, like a slow heartbeat. F sharp alone is also fine. Sit on the child’s left without crowding them: each of you keeps room for your elbows.\n\nQuestion and answer: you clap a short rhythm, the child answers on the keyboard. After the improvisation, say one thing you heard, without correcting.\n\nOptional recording: check first that the app does not save it online (cloud sync). Keep it only if the child agrees, on your phone, and send it to no one. Check the file name: some apps put the location in it. Listening back: loudspeaker at medium volume, or headphones at half at most with the phone’s volume limiter on."
+                },
+                {
+                  "title": "For the adult: reminders for the whole session",
+                  "instruction": "- One lesson per session, without running two together.\n- Power: you plug in and unplug the adapter, with dry hands, holding the plug. Use only the adapter named in the manual, plugged straight into a nearby wall socket, not a power strip. Nothing should rest on or pinch the cable; it runs along the floor, by the wall, out of the way.\n- End of session: switch the keyboard off and unplug it. This is our rule, stricter than the manual, which asks you to unplug it if it stays unused for a long time or during a thunderstorm.\n- Thunderstorm: if one is forecast or starts, unplug before, or at the first rumble; no keyboard session while it lasts.\n- Something wrong: if the keyboard or adapter smells of burning, smokes, crackles or gets very hot, or if the cable or plug is damaged, the child moves away; switch off and unplug at the socket, with dry hands. If a flame appears or the smoke goes on: everyone leaves, close the door and call 18 or 112 (in France). Do not switch the keyboard on again before a repair shop has checked it.\n- Drinks: nothing to drink on the keyboard or its stand; the closed water bottle stays on the floor, away from the keyboard and the socket. A drop on top: wipe it with a dry cloth. If liquid gets inside: switch it off, unplug it at the socket with dry hands, and don’t use it again until a repair shop or the maker’s service has checked it. If water has reached the socket or the floor around it, don’t touch the plug: first switch off the power at the fuse box.\n- Stand: a steady table, or a level stand, preferably the one the manual recommends, adjusted and locked by you, not at its highest notch. The joints can pinch: keep the child’s fingers and feet away while you adjust it. Before each session, press on the keyboard: if it moves, no playing. Nobody leans on it or climbs on it.\n- Volume: turn it to minimum before plugging in headphones, then set it. Check it again at every change of sound, before the child plays: some sounds are louder. Headphones: half the volume at most, a house rule stricter than the 60% advised by the WHO. If the child hears less well, feels dizzy or has a headache, see a doctor the same day; if the ringing is still there the next day, see a doctor.\n- Pain: a wrist, hand, shoulder, arm, neck or back that hurts: stop for today. See a doctor if the pain comes back at every session, or if there is swelling, numbness, tingling or weakness in the hand.\n- Starting again after a stop (pain, sound too loud, keyboard that moved, a drop wiped off, thunderstorm over): another day, or after checking everything again together. Keyboard dry; cable and plug intact; stand locked and steady; volume back to minimum then set; you are there; the child says how their hands, wrists, shoulders and ears feel. After pain, only once it no longer hurts. After liquid got inside the keyboard, a burning smell, smoke, crackling, strong heat or a damaged cable: no restart until a repair shop or the maker’s service has checked it.\n- Hand break halfway through the lesson. If the child is receiving care for their hands, wrists, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: keyboard, posture and ears",
+                  "instruction": "Before playing, tell the adult how your hands, wrists and shoulders feel.\n\nThe adult plugs in and unplugs the keyboard: don’t touch the plug or the cable, don’t step on it. Thunderstorm: no playing, the adult unplugs. No drinks on the keyboard: your water bottle stays closed, on the floor. Don’t lean on the keyboard or its stand; if it moves, stop and say so. The keyboard or adapter smells of burning, smokes or crackles, or water spills on it: don’t touch anything, step back and call the adult.\n\nIf your wrist, hand, shoulder, neck or back hurts, stop and say so: we stop for today. You will play again once it no longer hurts.\n\nHeadphones: the adult sets the volume first. Hold them at arm’s length: if you can clearly hear the music, it is too loud. A sound hurts: take the headphones off and say so. Your ears are still ringing after a break: no more headphones today. Take the headphones off before you stand up: their cable can pull the keyboard.\n\nHalfway through the lesson, break: let go of the keys and gently shake your hands. After a stop, we start again only with the adult, once everything has been checked again. Stopping is not a failure."
+                },
+                {
+                  "title": "Get settled",
+                  "instruction": "Sit facing middle C, feet flat: elbows roughly level with the keyboard, wrists loose, shoulders relaxed."
+                },
+                {
+                  "title": "Play the five black keys",
+                  "instruction": "To improvise is to make up music while you play it. The black keys form a scale of 5 notes, called pentatonic (“penta” = five): its notes never sound wrong together. Around middle C, play them one by one, going up then going down."
+                },
+                {
+                  "title": "Answer the adult",
+                  "instruction": "The adult claps a short rhythm. You answer with 4 black keys. Do 4 questions and answers."
+                },
+                {
+                  "title": "Play soft, play loud",
+                  "instruction": "Dynamics means playing soft or loud. Play very gently, like light rain, then louder, like a storm, without hitting."
+                },
+                {
+                  "title": "Your turn: improvise a mood",
+                  "instruction": "A drone is a note held or repeated under the music, like a buzzing bee. The adult plays it on your left.\n\nChoose a mood (rain, a dragon, a lullaby or your own idea), your dynamics and your sound. Improvise for about 30 seconds on the black keys. End on F sharp, the first key of a group of 3, and let the sound fade. Write your title in your notebook."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Announce your title, then play your improvisation.\n\nIf you want, the adult records you, sound only. Don’t say your first name, your school or where you live. Prométhée does not receive the recording."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: how did you make your mood heard?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You play the black keys up and down, soft then loud. You improvised for about 30 seconds over the drone and ended on F sharp. The title is in your notebook.\n\nYour hands, wrists and shoulders feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "c-position",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "La position de do",
+              "summary": "Pose tes cinq doigts sur do, ré, mi, fa, sol. Répète des motifs en écho, joue le début d’« Au clair de la lune » et invente ta réponse.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation : votre rôle est de jouer des échos de 3 notes avec un seul doigt, puis d’écouter. Les motifs sont écrits dans la leçon : do ré mi, mi ré do, do mi do, sol fa mi. Do est le do du milieu : l’enfant vous le montre. Ré, mi, fa et sol sont les touches blanches suivantes, vers la droite. Jouez lentement ; faites-en au moins 2. Si l’enfant ne retrouve pas un motif, rejouez-le, sans dire « faux ». S’il a suivi le parcours ukulélé : là-bas, l’index porte le numéro 1 ; au clavier, c’est le pouce. Vous n’avez pas besoin d’être musicien. Prométhée n’écoute pas et ne note pas le jeu de l’enfant.\n\nQuand l’enfant est assis, au début de la séance, vérifiez la posture avec l’enfant : assis face au do du milieu, pieds posés, coudes à peu près au niveau du clavier, poignets souples, épaules relâchées.\n\nEnregistrement facultatif : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud). Ne le gardez que si l’enfant est d’accord, sur votre téléphone, et ne l’envoyez à personne. Vérifiez le nom du fichier : certaines applications y mettent le lieu. Réécoute : haut-parleur à volume moyen, ou casque à la moitié au plus avec le limiteur de volume du téléphone."
+                },
+                {
+                  "title": "Pour l’adulte : rappels pour toute la séance",
+                  "instruction": "- Une leçon par séance, sans en enchaîner deux.\n- Alimentation : c’est vous qui branchez et débranchez l’adaptateur, les mains sèches, en tenant la fiche. Utilisez seulement l’adaptateur indiqué par la notice, branché directement sur une prise murale proche, sans multiprise. Rien ne doit être posé sur le câble ni l’écraser ; il passe au sol, le long du mur, hors du passage.\n- Fin de séance : éteignez le clavier et débranchez-le. C’est notre règle, plus stricte que la notice, qui demande de le débrancher s’il reste longtemps sans servir ou pendant un orage.\n- Orage : s’il est annoncé ou commence, débranchez avant, ou dès le premier grondement ; pas de séance de clavier tant qu’il dure.\n- Anomalie : si le clavier ou l’adaptateur sent le brûlé, fume, grésille ou devient très chaud, ou si le câble ou la fiche sont abîmés, l’enfant s’éloigne ; éteignez et débranchez à la prise, les mains sèches. Si une flamme apparaît ou si la fumée continue : tout le monde sort, fermez la porte et appelez le 18 ou le 112. Ne rallumez pas le clavier avant qu’un réparateur l’ait vérifié.\n- Boissons : rien à boire sur le clavier ni sur son support ; la gourde fermée reste par terre, loin du clavier et de la prise. Une goutte sur le dessus : essuyez-la avec un chiffon sec. Si du liquide entre dans le clavier : éteignez-le, débranchez-le à la prise les mains sèches, puis ne l’utilisez plus avant qu’un réparateur ou le service après-vente l’ait vérifié. Si de l’eau a atteint la prise ou le sol autour, ne touchez pas la fiche : coupez d’abord le courant au tableau électrique.\n- Support : table stable, ou stand bien de niveau, de préférence celui que recommande la notice, réglé et verrouillé par vous, pas au cran le plus haut. Les articulations peuvent pincer : doigts et pieds de l’enfant à distance pendant le réglage. Avant chaque séance, appuyez sur le clavier : s’il bouge, on ne joue pas. On ne s’appuie pas dessus et on n’y grimpe pas.\n- Volume : remettez-le au minimum avant de brancher un casque, puis réglez-le. Revérifiez-le à chaque changement de son, avant que l’enfant joue : certains sons sont plus forts. Casque : la moitié du volume au plus, une règle de la maison plus stricte que les 60 % conseillés par l’OMS. Si l’enfant entend moins bien, a des vertiges ou mal à la tête, médecin le jour même ; si ça siffle encore le lendemain, médecin.\n- Douleur : poignet, main, épaule, bras, cou ou dos qui font mal : on s’arrête pour aujourd’hui. Médecin si la douleur revient à chaque séance, ou en cas de gonflement, d’engourdissement, de fourmillements ou de faiblesse de la main.\n- Reprendre après un arrêt (douleur, son trop fort, clavier qui a bougé, goutte essuyée, orage terminé) : un autre jour, ou après avoir tout revérifié ensemble. Clavier sec ; câble et fiche intacts ; support verrouillé et immobile ; volume remis au minimum puis réglé ; vous êtes là ; l’enfant dit comment vont ses mains, ses poignets, ses épaules et ses oreilles. Après une douleur, seulement quand ça ne fait plus mal. Après du liquide entré dans le clavier, une odeur de brûlé, de la fumée, un grésillement, une forte chaleur ou un câble abîmé : pas de reprise avant qu’un réparateur ou le service après-vente l’ait vérifié.\n- Pause des mains au milieu de la leçon. Si l’enfant a un suivi pour ses mains, ses poignets, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : mains et posture",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes mains, tes poignets et tes épaules.\n\nL’adulte branche le clavier : toi, tu ne touches ni la prise ni le câble, et tu ne marches pas dessus. Pas de boisson sur le clavier. Ne t’appuie pas sur le clavier ; s’il bouge, arrête et dis-le. Le clavier ou l’adaptateur sent le brûlé, fume ou grésille, ou de l’eau coule dessus : ne touche plus à rien, recule et appelle l’adulte.\n\nMal au poignet, à la main, à l’épaule, au cou ou au dos : arrête, dis-le, on s’arrête pour aujourd’hui. Casque : l’adulte règle le volume avant ; si un son fait mal, enlève le casque et dis-le. Enlève-le avant de te lever : son câble peut tirer le clavier.\n\nAu milieu de la leçon, pause : lâche les touches et secoue doucement les mains. Après un arrêt, on reprend seulement avec l’adulte, quand tout a été revérifié. S’arrêter n’est pas un échec."
+                },
+                {
+                  "title": "Poser la position de do",
+                  "instruction": "Au clavier, les doigts ont un numéro, sur les deux mains : pouce 1, index 2, majeur 3, annulaire 4, petit doigt 5.\n\nPose ton pouce droit (1) sur le do du milieu, puis ré (2), mi (3), fa (4), sol (5) sur les touches blanches suivantes : c’est la position de do, un doigt par touche. Doigts arrondis. Joue do ré mi fa sol en montant, puis en descendant, lentement."
+                },
+                {
+                  "title": "Répéter en écho",
+                  "instruction": "L’adulte joue un motif de 3 notes. Écoute, chante-le sur « la » si tu veux, puis joue-le. Faites-en au moins 2. Ce n’est pas un test : si ça ne vient pas, l’adulte rejoue."
+                },
+                {
+                  "title": "Jouer « Au clair de la lune »",
+                  "instruction": "« Au clair de la lune », chanson traditionnelle du XVIIIe siècle, commence avec 3 notes : do (1), ré (2), mi (3). La pulsation est le battement régulier de la musique. Chaque tiret « – » tient la note une pulsation de plus. Une barre « / » sépare les mesures, des groupes de 4 pulsations.\n\n« Au clair de la lu-ne » : do do do ré / mi– ré–\n« mon a-mi Pier-rot » : do mi ré ré / do–––\n\nJoue chaque ligne 2 fois lentement, puis les deux à la suite."
+                },
+                {
+                  "title": "À toi : inventer une réponse",
+                  "instruction": "Invente une réponse de 5 notes à la mélodie. Une idée : finis sur do, la note où la musique se repose. Choisis ta nuance. Écris ta réponse dans le carnet."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Joue le début d’« Au clair de la lune », puis ta réponse.\n\nSi tu veux, l’adulte t’enregistre, le son seulement. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : quel doigt est le plus difficile à lever seul ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu poses tes 5 doigts sur do, ré, mi, fa, sol. Tu répètes au moins 2 motifs en écho et tu joues le début d’« Au clair de la lune ». Ta réponse est dans le carnet.\n\nTes mains, tes poignets et tes épaules vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "The C position",
+              "summary": "Place your five fingers on C, D, E, F, G. Echo short patterns, play the start of “Au clair de la lune” and make up your answer.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation: your role is to play 3-note echoes with one finger, then listen. The patterns are written in the lesson: C D E, E D C, C E C, G F E. C is middle C: the child shows it to you. D, E, F and G are the next white keys to the right. Play slowly; do at least 2. If the child cannot find a pattern, play it again, without saying “wrong”. If they took the ukulele course: there, the index finger is number 1; at the keyboard, it is the thumb. You do not need to be a musician. Prométhée does not listen to or grade the child’s playing.\n\nOnce the child is seated, at the start of the session, check the posture with the child: seated facing middle C, feet flat, elbows roughly level with the keyboard, wrists loose, shoulders relaxed.\n\nOptional recording: check first that the app does not save it online (cloud sync). Keep it only if the child agrees, on your phone, and send it to no one. Check the file name: some apps put the location in it. Listening back: loudspeaker at medium volume, or headphones at half at most with the phone’s volume limiter on."
+                },
+                {
+                  "title": "For the adult: reminders for the whole session",
+                  "instruction": "- One lesson per session, without running two together.\n- Power: you plug in and unplug the adapter, with dry hands, holding the plug. Use only the adapter named in the manual, plugged straight into a nearby wall socket, not a power strip. Nothing should rest on or pinch the cable; it runs along the floor, by the wall, out of the way.\n- End of session: switch the keyboard off and unplug it. This is our rule, stricter than the manual, which asks you to unplug it if it stays unused for a long time or during a thunderstorm.\n- Thunderstorm: if one is forecast or starts, unplug before, or at the first rumble; no keyboard session while it lasts.\n- Something wrong: if the keyboard or adapter smells of burning, smokes, crackles or gets very hot, or if the cable or plug is damaged, the child moves away; switch off and unplug at the socket, with dry hands. If a flame appears or the smoke goes on: everyone leaves, close the door and call 18 or 112 (in France). Do not switch the keyboard on again before a repair shop has checked it.\n- Drinks: nothing to drink on the keyboard or its stand; the closed water bottle stays on the floor, away from the keyboard and the socket. A drop on top: wipe it with a dry cloth. If liquid gets inside: switch it off, unplug it at the socket with dry hands, and don’t use it again until a repair shop or the maker’s service has checked it. If water has reached the socket or the floor around it, don’t touch the plug: first switch off the power at the fuse box.\n- Stand: a steady table, or a level stand, preferably the one the manual recommends, adjusted and locked by you, not at its highest notch. The joints can pinch: keep the child’s fingers and feet away while you adjust it. Before each session, press on the keyboard: if it moves, no playing. Nobody leans on it or climbs on it.\n- Volume: turn it to minimum before plugging in headphones, then set it. Check it again at every change of sound, before the child plays: some sounds are louder. Headphones: half the volume at most, a house rule stricter than the 60% advised by the WHO. If the child hears less well, feels dizzy or has a headache, see a doctor the same day; if the ringing is still there the next day, see a doctor.\n- Pain: a wrist, hand, shoulder, arm, neck or back that hurts: stop for today. See a doctor if the pain comes back at every session, or if there is swelling, numbness, tingling or weakness in the hand.\n- Starting again after a stop (pain, sound too loud, keyboard that moved, a drop wiped off, thunderstorm over): another day, or after checking everything again together. Keyboard dry; cable and plug intact; stand locked and steady; volume back to minimum then set; you are there; the child says how their hands, wrists, shoulders and ears feel. After pain, only once it no longer hurts. After liquid got inside the keyboard, a burning smell, smoke, crackling, strong heat or a damaged cable: no restart until a repair shop or the maker’s service has checked it.\n- Hand break halfway through the lesson. If the child is receiving care for their hands, wrists, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: hands and posture",
+                  "instruction": "Before playing, tell the adult how your hands, wrists and shoulders feel.\n\nThe adult plugs in the keyboard: you don’t touch the plug or the cable, and you don’t step on it. No drinks on the keyboard. Don’t lean on the keyboard; if it moves, stop and say so. The keyboard or adapter smells of burning, smokes or crackles, or water spills on it: don’t touch anything, step back and call the adult.\n\nPain in your wrist, hand, shoulder, neck or back: stop, say so, we stop for today. Headphones: the adult sets the volume first; if a sound hurts, take them off and say so. Take them off before you stand up: their cable can pull the keyboard.\n\nHalfway through the lesson, break: let go of the keys and gently shake your hands. After a stop, we start again only with the adult, once everything has been checked again. Stopping is not a failure."
+                },
+                {
+                  "title": "Place the C position",
+                  "instruction": "At the keyboard, fingers have a number, on both hands: thumb 1, index 2, middle 3, ring 4, little finger 5.\n\nPut your right thumb (1) on middle C, then D (2), E (3), F (4), G (5) on the next white keys: this is the C position, one finger per key. Fingers curved. Play C D E F G going up, then going down, slowly."
+                },
+                {
+                  "title": "Echo back",
+                  "instruction": "The adult plays a 3-note pattern. Listen, sing it on “la” if you want, then play it. Do at least 2. It is not a test: if it doesn’t come, the adult plays it again."
+                },
+                {
+                  "title": "Play “Au clair de la lune”",
+                  "instruction": "“Au clair de la lune” (“By the light of the moon”), a traditional French song from the 18th century, starts with 3 notes: C (1), D (2), E (3). The beat is the steady pulse of the music. Each dash “–” holds the note one more beat. A slash “/” separates the bars, groups of 4 beats.\n\n“Au clair de la lu-ne”: C C C D / E– D–\n“mon a-mi Pier-rot”: C E D D / C–––\n\nPlay each line twice slowly, then both in a row."
+                },
+                {
+                  "title": "Your turn: make up an answer",
+                  "instruction": "Make up a 5-note answer to the tune. An idea: end on C, the note where the music rests. Choose your dynamics. Write your answer in your notebook."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Play the start of “Au clair de la lune”, then your answer.\n\nIf you want, the adult records you, sound only. Don’t say your first name, your school or where you live. Prométhée does not receive the recording."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: which finger is the hardest to lift on its own?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You place your 5 fingers on C, D, E, F, G. You echo at least 2 patterns and play the start of “Au clair de la lune”. Your answer is in your notebook.\n\nYour hands, wrists and shoulders feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "one-melody",
+      "translations": {
+        "fr": {
+          "title": "Une mélodie"
+        },
+        "en": {
+          "title": "One melody"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "my-melody",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Ma mélodie au choix",
+              "summary": "Choisis une mélodie parmi trois, toutes jouables en position de do, et apprends-la groupe par groupe. Tu décides de son caractère : berceuse ou marche.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation : votre rôle est d’écouter et de rappeler la pause. L’enfant lit les noms de notes dans la leçon. Si une mélodie lui est inconnue, il peut en choisir une autre. Les trois tiennent dans la position de do, sans déplacer la main. Vous n’avez pas besoin d’être musicien. Prométhée n’écoute pas et ne note pas le jeu de l’enfant.\n\nQuand l’enfant est assis, au début de la séance, vérifiez la posture avec l’enfant : assis face au do du milieu, pieds posés, coudes à peu près au niveau du clavier, poignets souples, épaules relâchées.\n\nQuand l’enfant bute, proposez de rejouer seulement le groupe difficile, lentement. Ne comptez pas les erreurs.\n\nEnregistrement facultatif : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud). Ne le gardez que si l’enfant est d’accord, sur votre téléphone, et ne l’envoyez à personne. Vérifiez le nom du fichier : certaines applications y mettent le lieu. Réécoute : haut-parleur à volume moyen, ou casque à la moitié au plus avec le limiteur de volume du téléphone."
+                },
+                {
+                  "title": "Pour l’adulte : rappels pour toute la séance",
+                  "instruction": "- Une leçon par séance, sans en enchaîner deux.\n- Alimentation : c’est vous qui branchez et débranchez l’adaptateur, les mains sèches, en tenant la fiche. Utilisez seulement l’adaptateur indiqué par la notice, branché directement sur une prise murale proche, sans multiprise. Rien ne doit être posé sur le câble ni l’écraser ; il passe au sol, le long du mur, hors du passage.\n- Fin de séance : éteignez le clavier et débranchez-le. C’est notre règle, plus stricte que la notice, qui demande de le débrancher s’il reste longtemps sans servir ou pendant un orage.\n- Orage : s’il est annoncé ou commence, débranchez avant, ou dès le premier grondement ; pas de séance de clavier tant qu’il dure.\n- Anomalie : si le clavier ou l’adaptateur sent le brûlé, fume, grésille ou devient très chaud, ou si le câble ou la fiche sont abîmés, l’enfant s’éloigne ; éteignez et débranchez à la prise, les mains sèches. Si une flamme apparaît ou si la fumée continue : tout le monde sort, fermez la porte et appelez le 18 ou le 112. Ne rallumez pas le clavier avant qu’un réparateur l’ait vérifié.\n- Boissons : rien à boire sur le clavier ni sur son support ; la gourde fermée reste par terre, loin du clavier et de la prise. Une goutte sur le dessus : essuyez-la avec un chiffon sec. Si du liquide entre dans le clavier : éteignez-le, débranchez-le à la prise les mains sèches, puis ne l’utilisez plus avant qu’un réparateur ou le service après-vente l’ait vérifié. Si de l’eau a atteint la prise ou le sol autour, ne touchez pas la fiche : coupez d’abord le courant au tableau électrique.\n- Support : table stable, ou stand bien de niveau, de préférence celui que recommande la notice, réglé et verrouillé par vous, pas au cran le plus haut. Les articulations peuvent pincer : doigts et pieds de l’enfant à distance pendant le réglage. Avant chaque séance, appuyez sur le clavier : s’il bouge, on ne joue pas. On ne s’appuie pas dessus et on n’y grimpe pas.\n- Volume : remettez-le au minimum avant de brancher un casque, puis réglez-le. Revérifiez-le à chaque changement de son, avant que l’enfant joue : certains sons sont plus forts. Casque : la moitié du volume au plus, une règle de la maison plus stricte que les 60 % conseillés par l’OMS. Si l’enfant entend moins bien, a des vertiges ou mal à la tête, médecin le jour même ; si ça siffle encore le lendemain, médecin.\n- Douleur : poignet, main, épaule, bras, cou ou dos qui font mal : on s’arrête pour aujourd’hui. Médecin si la douleur revient à chaque séance, ou en cas de gonflement, d’engourdissement, de fourmillements ou de faiblesse de la main.\n- Reprendre après un arrêt (douleur, son trop fort, clavier qui a bougé, goutte essuyée, orage terminé) : un autre jour, ou après avoir tout revérifié ensemble. Clavier sec ; câble et fiche intacts ; support verrouillé et immobile ; volume remis au minimum puis réglé ; vous êtes là ; l’enfant dit comment vont ses mains, ses poignets, ses épaules et ses oreilles. Après une douleur, seulement quand ça ne fait plus mal. Après du liquide entré dans le clavier, une odeur de brûlé, de la fumée, un grésillement, une forte chaleur ou un câble abîmé : pas de reprise avant qu’un réparateur ou le service après-vente l’ait vérifié.\n- Pause des mains au milieu de la leçon. Si l’enfant a un suivi pour ses mains, ses poignets, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : mains et posture",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes mains, tes poignets et tes épaules.\n\nL’adulte branche le clavier : toi, tu ne touches ni la prise ni le câble, et tu ne marches pas dessus. Pas de boisson sur le clavier. Ne t’appuie pas sur le clavier ; s’il bouge, arrête et dis-le. Le clavier ou l’adaptateur sent le brûlé, fume ou grésille, ou de l’eau coule dessus : ne touche plus à rien, recule et appelle l’adulte.\n\nMal au poignet, à la main, à l’épaule, au cou ou au dos : arrête, dis-le, on s’arrête pour aujourd’hui. Casque : l’adulte règle le volume avant ; si un son fait mal, enlève le casque et dis-le. Enlève-le avant de te lever : son câble peut tirer le clavier.\n\nAu milieu de la leçon, pause : lâche les touches et secoue doucement les mains. Après un arrêt, on reprend seulement avec l’adulte, quand tout a été revérifié. S’arrêter n’est pas un échec."
+                },
+                {
+                  "title": "Choisir ta mélodie",
+                  "instruction": "Joue le début de chaque mélodie, puis choisis. Rappel : un tiret « – » tient la note une pulsation de plus ; une barre « / » ouvre une nouvelle mesure.\n\n1. « Au clair de la lune », les 4 premiers vers : la même ligne deux fois.\ndo do do ré / mi– ré– / do mi ré ré / do–––\n\n2. « L’Ode à la joie », mélodie de Beethoven (1824) :\nmi mi fa sol / sol fa mi ré / do do ré mi / mi ré ré–\nmi mi fa sol / sol fa mi ré / do do ré mi / ré do do–\n\n3. « Mary Had a Little Lamb » (« Marie avait un petit agneau »), air américain du XIXe siècle :\nmi ré do ré / mi mi mi– / ré ré ré– / mi sol sol–\nmi ré do ré / mi mi mi mi / ré ré mi ré / do–––"
+                },
+                {
+                  "title": "Jouer groupe par groupe",
+                  "instruction": "Un groupe, ce sont les notes entre deux barres « / ». Joue le premier groupe 2 fois, lentement, puis le deuxième, puis enchaîne-les. Continue ainsi jusqu’à la fin. Si un groupe accroche, rejoue-le seul, plus lentement."
+                },
+                {
+                  "title": "À toi : choisir le caractère",
+                  "instruction": "Choisis le caractère : doux et lent comme une berceuse, ou fort et marqué comme une marche. Choisis ton son. Note tes choix dans le carnet, à côté du titre."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Annonce ta mélodie, puis joue-la du début à la fin. Si tu t’arrêtes, reprends au groupe où tu étais.\n\nSi tu veux, l’adulte t’enregistre, le son seulement. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : quel groupe était le plus difficile, et qu’est-ce qui t’a aidé ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu joues ta mélodie du début à la fin en position de do, même avec des arrêts. Son titre, son caractère et ton son sont dans le carnet.\n\nTes mains, tes poignets et tes épaules vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "My chosen melody",
+              "summary": "Choose one of three melodies, all playable in the C position, and learn it group by group. You decide its character: lullaby or march.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation: your role is to listen and to remind the child of the break. The child reads the note names in the lesson. If a melody is unknown to them, they can choose another one. All three fit in the C position, without moving the hand. You do not need to be a musician. Prométhée does not listen to or grade the child’s playing.\n\nOnce the child is seated, at the start of the session, check the posture with the child: seated facing middle C, feet flat, elbows roughly level with the keyboard, wrists loose, shoulders relaxed.\n\nWhen the child stumbles, suggest replaying only the hard group, slowly. Do not count mistakes.\n\nOptional recording: check first that the app does not save it online (cloud sync). Keep it only if the child agrees, on your phone, and send it to no one. Check the file name: some apps put the location in it. Listening back: loudspeaker at medium volume, or headphones at half at most with the phone’s volume limiter on."
+                },
+                {
+                  "title": "For the adult: reminders for the whole session",
+                  "instruction": "- One lesson per session, without running two together.\n- Power: you plug in and unplug the adapter, with dry hands, holding the plug. Use only the adapter named in the manual, plugged straight into a nearby wall socket, not a power strip. Nothing should rest on or pinch the cable; it runs along the floor, by the wall, out of the way.\n- End of session: switch the keyboard off and unplug it. This is our rule, stricter than the manual, which asks you to unplug it if it stays unused for a long time or during a thunderstorm.\n- Thunderstorm: if one is forecast or starts, unplug before, or at the first rumble; no keyboard session while it lasts.\n- Something wrong: if the keyboard or adapter smells of burning, smokes, crackles or gets very hot, or if the cable or plug is damaged, the child moves away; switch off and unplug at the socket, with dry hands. If a flame appears or the smoke goes on: everyone leaves, close the door and call 18 or 112 (in France). Do not switch the keyboard on again before a repair shop has checked it.\n- Drinks: nothing to drink on the keyboard or its stand; the closed water bottle stays on the floor, away from the keyboard and the socket. A drop on top: wipe it with a dry cloth. If liquid gets inside: switch it off, unplug it at the socket with dry hands, and don’t use it again until a repair shop or the maker’s service has checked it. If water has reached the socket or the floor around it, don’t touch the plug: first switch off the power at the fuse box.\n- Stand: a steady table, or a level stand, preferably the one the manual recommends, adjusted and locked by you, not at its highest notch. The joints can pinch: keep the child’s fingers and feet away while you adjust it. Before each session, press on the keyboard: if it moves, no playing. Nobody leans on it or climbs on it.\n- Volume: turn it to minimum before plugging in headphones, then set it. Check it again at every change of sound, before the child plays: some sounds are louder. Headphones: half the volume at most, a house rule stricter than the 60% advised by the WHO. If the child hears less well, feels dizzy or has a headache, see a doctor the same day; if the ringing is still there the next day, see a doctor.\n- Pain: a wrist, hand, shoulder, arm, neck or back that hurts: stop for today. See a doctor if the pain comes back at every session, or if there is swelling, numbness, tingling or weakness in the hand.\n- Starting again after a stop (pain, sound too loud, keyboard that moved, a drop wiped off, thunderstorm over): another day, or after checking everything again together. Keyboard dry; cable and plug intact; stand locked and steady; volume back to minimum then set; you are there; the child says how their hands, wrists, shoulders and ears feel. After pain, only once it no longer hurts. After liquid got inside the keyboard, a burning smell, smoke, crackling, strong heat or a damaged cable: no restart until a repair shop or the maker’s service has checked it.\n- Hand break halfway through the lesson. If the child is receiving care for their hands, wrists, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: hands and posture",
+                  "instruction": "Before playing, tell the adult how your hands, wrists and shoulders feel.\n\nThe adult plugs in the keyboard: you don’t touch the plug or the cable, and you don’t step on it. No drinks on the keyboard. Don’t lean on the keyboard; if it moves, stop and say so. The keyboard or adapter smells of burning, smokes or crackles, or water spills on it: don’t touch anything, step back and call the adult.\n\nPain in your wrist, hand, shoulder, neck or back: stop, say so, we stop for today. Headphones: the adult sets the volume first; if a sound hurts, take them off and say so. Take them off before you stand up: their cable can pull the keyboard.\n\nHalfway through the lesson, break: let go of the keys and gently shake your hands. After a stop, we start again only with the adult, once everything has been checked again. Stopping is not a failure."
+                },
+                {
+                  "title": "Choose your melody",
+                  "instruction": "Play the beginning of each melody, then choose. Reminder: a dash “–” holds the note one more beat; a slash “/” starts a new bar.\n\n1. “Au clair de la lune”, the first 4 lines: the same line twice.\nC C C D / E– D– / C E D D / C–––\n\n2. “Ode to Joy”, a melody by Beethoven (1824):\nE E F G / G F E D / C C D E / E D D–\nE E F G / G F E D / C C D E / D C C–\n\n3. “Mary Had a Little Lamb”, an American tune from the 19th century:\nE D C D / E E E– / D D D– / E G G–\nE D C D / E E E E / D D E D / C–––"
+                },
+                {
+                  "title": "Play group by group",
+                  "instruction": "A group is the notes between two slashes “/”. Play the first group twice, slowly, then the second, then join them. Carry on like this to the end. If a group gets stuck, play it again on its own, more slowly."
+                },
+                {
+                  "title": "Your turn: choose the character",
+                  "instruction": "Choose the character: soft and slow like a lullaby, or loud and well marked like a march. Choose your sound. Write your choices in your notebook, next to the title."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Announce your melody, then play it from start to end. If you stop, pick up at the group where you were.\n\nIf you want, the adult records you, sound only. Don’t say your first name, your school or where you live. Prométhée does not receive the recording."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: which group was the hardest, and what helped you?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You play your melody from start to end in the C position, even with stops. Its title, character and your sound are in your notebook.\n\nYour hands, wrists and shoulders feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "five-finger-routine",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Routine des cinq doigts",
+              "summary": "Échauffe tes cinq doigts aux deux mains, rejoue ta mélodie, puis transpose-la : même mélodie, mêmes doigts, en partant de sol.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation : votre rôle est de regarder les épaules, les bras et les poignets, et de dire ce que vous voyez, par exemple « ton poignet reste souple ». Vous n’avez pas besoin d’être musicien. Prométhée n’écoute pas et ne note pas le jeu de l’enfant.\n\nQuand l’enfant est assis, au début de la séance, vérifiez la posture avec l’enfant : assis face au do du milieu, pieds posés, coudes à peu près au niveau du clavier, poignets souples, épaules relâchées.\n\nSi l’enfant a envie de refaire l’échauffement un autre jour, c’est avec vous, clavier branché par vous, sans obligation ni calendrier.\n\nEnregistrement facultatif : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud). Ne le gardez que si l’enfant est d’accord, sur votre téléphone, et ne l’envoyez à personne. Vérifiez le nom du fichier : certaines applications y mettent le lieu. Réécoute : haut-parleur à volume moyen, ou casque à la moitié au plus avec le limiteur de volume du téléphone."
+                },
+                {
+                  "title": "Pour l’adulte : rappels pour toute la séance",
+                  "instruction": "- Une leçon par séance, sans en enchaîner deux.\n- Alimentation : c’est vous qui branchez et débranchez l’adaptateur, les mains sèches, en tenant la fiche. Utilisez seulement l’adaptateur indiqué par la notice, branché directement sur une prise murale proche, sans multiprise. Rien ne doit être posé sur le câble ni l’écraser ; il passe au sol, le long du mur, hors du passage.\n- Fin de séance : éteignez le clavier et débranchez-le. C’est notre règle, plus stricte que la notice, qui demande de le débrancher s’il reste longtemps sans servir ou pendant un orage.\n- Orage : s’il est annoncé ou commence, débranchez avant, ou dès le premier grondement ; pas de séance de clavier tant qu’il dure.\n- Anomalie : si le clavier ou l’adaptateur sent le brûlé, fume, grésille ou devient très chaud, ou si le câble ou la fiche sont abîmés, l’enfant s’éloigne ; éteignez et débranchez à la prise, les mains sèches. Si une flamme apparaît ou si la fumée continue : tout le monde sort, fermez la porte et appelez le 18 ou le 112. Ne rallumez pas le clavier avant qu’un réparateur l’ait vérifié.\n- Boissons : rien à boire sur le clavier ni sur son support ; la gourde fermée reste par terre, loin du clavier et de la prise. Une goutte sur le dessus : essuyez-la avec un chiffon sec. Si du liquide entre dans le clavier : éteignez-le, débranchez-le à la prise les mains sèches, puis ne l’utilisez plus avant qu’un réparateur ou le service après-vente l’ait vérifié. Si de l’eau a atteint la prise ou le sol autour, ne touchez pas la fiche : coupez d’abord le courant au tableau électrique.\n- Support : table stable, ou stand bien de niveau, de préférence celui que recommande la notice, réglé et verrouillé par vous, pas au cran le plus haut. Les articulations peuvent pincer : doigts et pieds de l’enfant à distance pendant le réglage. Avant chaque séance, appuyez sur le clavier : s’il bouge, on ne joue pas. On ne s’appuie pas dessus et on n’y grimpe pas.\n- Volume : remettez-le au minimum avant de brancher un casque, puis réglez-le. Revérifiez-le à chaque changement de son, avant que l’enfant joue : certains sons sont plus forts. Casque : la moitié du volume au plus, une règle de la maison plus stricte que les 60 % conseillés par l’OMS. Si l’enfant entend moins bien, a des vertiges ou mal à la tête, médecin le jour même ; si ça siffle encore le lendemain, médecin.\n- Douleur : poignet, main, épaule, bras, cou ou dos qui font mal : on s’arrête pour aujourd’hui. Médecin si la douleur revient à chaque séance, ou en cas de gonflement, d’engourdissement, de fourmillements ou de faiblesse de la main.\n- Reprendre après un arrêt (douleur, son trop fort, clavier qui a bougé, goutte essuyée, orage terminé) : un autre jour, ou après avoir tout revérifié ensemble. Clavier sec ; câble et fiche intacts ; support verrouillé et immobile ; volume remis au minimum puis réglé ; vous êtes là ; l’enfant dit comment vont ses mains, ses poignets, ses épaules et ses oreilles. Après une douleur, seulement quand ça ne fait plus mal. Après du liquide entré dans le clavier, une odeur de brûlé, de la fumée, un grésillement, une forte chaleur ou un câble abîmé : pas de reprise avant qu’un réparateur ou le service après-vente l’ait vérifié.\n- Pause des mains au milieu de la leçon. Si l’enfant a un suivi pour ses mains, ses poignets, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : mains et posture",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes mains, tes poignets et tes épaules.\n\nL’adulte branche le clavier : toi, tu ne touches ni la prise ni le câble, et tu ne marches pas dessus. Pas de boisson sur le clavier. Ne t’appuie pas sur le clavier ; s’il bouge, arrête et dis-le. Le clavier ou l’adaptateur sent le brûlé, fume ou grésille, ou de l’eau coule dessus : ne touche plus à rien, recule et appelle l’adulte.\n\nMal au poignet, à la main, à l’épaule, au cou ou au dos : arrête, dis-le, on s’arrête pour aujourd’hui. Casque : l’adulte règle le volume avant ; si un son fait mal, enlève le casque et dis-le. Enlève-le avant de te lever : son câble peut tirer le clavier.\n\nAu milieu de la leçon, pause : lâche les touches et secoue doucement les mains. Après un arrêt, on reprend seulement avec l’adulte, quand tout a été revérifié. S’arrêter n’est pas un échec."
+                },
+                {
+                  "title": "Échauffer la main droite",
+                  "instruction": "Position de do. Joue do ré mi fa sol, puis redescends, 2 fois, lentement. Chaque doigt appuie seul ; les autres restent posés, sans appuyer."
+                },
+                {
+                  "title": "Échauffer la main gauche",
+                  "instruction": "Petit doigt gauche (5) sur le do juste à gauche du do du milieu ; les autres suivent vers la droite : ré 4, mi 3, fa 2, sol 1 (le pouce). Joue do ré mi fa sol, puis redescends. Fais-le 2 fois, lentement."
+                },
+                {
+                  "title": "Rejouer ta mélodie",
+                  "instruction": "Main droite en position de do, rejoue ta mélodie de la dernière leçon, avec le caractère que tu avais choisi."
+                },
+                {
+                  "title": "Transposer en position de sol",
+                  "instruction": "Pose ton pouce droit là où était ton petit doigt : sur sol. Tes doigts sont sur sol (1), la (2), si (3), do (4), ré (5), toutes des touches blanches.\n\nJoue ta mélodie avec les mêmes numéros de doigts. Elle sonne plus aigu, mais c’est la même mélodie : tu l’as transposée. Par exemple, « Au clair de la lune » devient : sol sol sol la / si– la– / sol si la la / sol–––."
+                },
+                {
+                  "title": "À toi : choisir ton tempo",
+                  "instruction": "Le tempo, c’est l’allure de la pulsation. Choisis le tien, lent comme un escargot ou entraînant comme une marche, et ta position, do ou sol. Note tes choix dans le carnet."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Joue ta mélodie dans la position et au tempo que tu as choisis.\n\nSi tu veux, l’adulte t’enregistre, le son seulement. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : qu’est-ce qui change quand tu transposes, et qu’est-ce qui reste pareil ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu joues do ré mi fa sol en montant et en descendant avec chaque main. Tu joues ta mélodie en position de do, puis de sol, avec les mêmes doigts. Tes choix sont dans le carnet.\n\nTes mains, tes poignets et tes épaules vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "Five-finger routine",
+              "summary": "Warm up your five fingers on both hands, play your melody again, then transpose it: same melody, same fingers, starting on G.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation: your role is to watch the shoulders, arms and wrists, and to say what you see, for example “your wrist stays loose”. You do not need to be a musician. Prométhée does not listen to or grade the child’s playing.\n\nOnce the child is seated, at the start of the session, check the posture with the child: seated facing middle C, feet flat, elbows roughly level with the keyboard, wrists loose, shoulders relaxed.\n\nIf the child wants to do the warm-up again another day, it is with you, with the keyboard plugged in by you, with no obligation and no schedule.\n\nOptional recording: check first that the app does not save it online (cloud sync). Keep it only if the child agrees, on your phone, and send it to no one. Check the file name: some apps put the location in it. Listening back: loudspeaker at medium volume, or headphones at half at most with the phone’s volume limiter on."
+                },
+                {
+                  "title": "For the adult: reminders for the whole session",
+                  "instruction": "- One lesson per session, without running two together.\n- Power: you plug in and unplug the adapter, with dry hands, holding the plug. Use only the adapter named in the manual, plugged straight into a nearby wall socket, not a power strip. Nothing should rest on or pinch the cable; it runs along the floor, by the wall, out of the way.\n- End of session: switch the keyboard off and unplug it. This is our rule, stricter than the manual, which asks you to unplug it if it stays unused for a long time or during a thunderstorm.\n- Thunderstorm: if one is forecast or starts, unplug before, or at the first rumble; no keyboard session while it lasts.\n- Something wrong: if the keyboard or adapter smells of burning, smokes, crackles or gets very hot, or if the cable or plug is damaged, the child moves away; switch off and unplug at the socket, with dry hands. If a flame appears or the smoke goes on: everyone leaves, close the door and call 18 or 112 (in France). Do not switch the keyboard on again before a repair shop has checked it.\n- Drinks: nothing to drink on the keyboard or its stand; the closed water bottle stays on the floor, away from the keyboard and the socket. A drop on top: wipe it with a dry cloth. If liquid gets inside: switch it off, unplug it at the socket with dry hands, and don’t use it again until a repair shop or the maker’s service has checked it. If water has reached the socket or the floor around it, don’t touch the plug: first switch off the power at the fuse box.\n- Stand: a steady table, or a level stand, preferably the one the manual recommends, adjusted and locked by you, not at its highest notch. The joints can pinch: keep the child’s fingers and feet away while you adjust it. Before each session, press on the keyboard: if it moves, no playing. Nobody leans on it or climbs on it.\n- Volume: turn it to minimum before plugging in headphones, then set it. Check it again at every change of sound, before the child plays: some sounds are louder. Headphones: half the volume at most, a house rule stricter than the 60% advised by the WHO. If the child hears less well, feels dizzy or has a headache, see a doctor the same day; if the ringing is still there the next day, see a doctor.\n- Pain: a wrist, hand, shoulder, arm, neck or back that hurts: stop for today. See a doctor if the pain comes back at every session, or if there is swelling, numbness, tingling or weakness in the hand.\n- Starting again after a stop (pain, sound too loud, keyboard that moved, a drop wiped off, thunderstorm over): another day, or after checking everything again together. Keyboard dry; cable and plug intact; stand locked and steady; volume back to minimum then set; you are there; the child says how their hands, wrists, shoulders and ears feel. After pain, only once it no longer hurts. After liquid got inside the keyboard, a burning smell, smoke, crackling, strong heat or a damaged cable: no restart until a repair shop or the maker’s service has checked it.\n- Hand break halfway through the lesson. If the child is receiving care for their hands, wrists, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: hands and posture",
+                  "instruction": "Before playing, tell the adult how your hands, wrists and shoulders feel.\n\nThe adult plugs in the keyboard: you don’t touch the plug or the cable, and you don’t step on it. No drinks on the keyboard. Don’t lean on the keyboard; if it moves, stop and say so. The keyboard or adapter smells of burning, smokes or crackles, or water spills on it: don’t touch anything, step back and call the adult.\n\nPain in your wrist, hand, shoulder, neck or back: stop, say so, we stop for today. Headphones: the adult sets the volume first; if a sound hurts, take them off and say so. Take them off before you stand up: their cable can pull the keyboard.\n\nHalfway through the lesson, break: let go of the keys and gently shake your hands. After a stop, we start again only with the adult, once everything has been checked again. Stopping is not a failure."
+                },
+                {
+                  "title": "Warm up the right hand",
+                  "instruction": "C position. Play C D E F G, then come back down, twice, slowly. Each finger presses on its own; the others stay resting, without pressing."
+                },
+                {
+                  "title": "Warm up the left hand",
+                  "instruction": "Left little finger (5) on the C just to the left of middle C; the others follow to the right: D 4, E 3, F 2, G 1 (the thumb). Play C D E F G, then come back down. Do it twice, slowly."
+                },
+                {
+                  "title": "Play your melody again",
+                  "instruction": "Right hand in the C position, play your melody from the last lesson again, with the character you chose."
+                },
+                {
+                  "title": "Transpose to the G position",
+                  "instruction": "Put your right thumb where your little finger was: on G. Your fingers are on G (1), A (2), B (3), C (4), D (5), all white keys.\n\nPlay your melody with the same finger numbers. It sounds higher, but it is the same melody: you have transposed it. For example, “Au clair de la lune” becomes: G G G A / B– A– / G B A A / G–––."
+                },
+                {
+                  "title": "Your turn: choose your tempo",
+                  "instruction": "The tempo is the pace of the beat. Choose yours, slow like a snail or lively like a march, and your position, C or G. Write your choices in your notebook."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Play your melody in the position and at the tempo you chose.\n\nIf you want, the adult records you, sound only. Don’t say your first name, your school or where you live. Prométhée does not receive the recording."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: what changes when you transpose, and what stays the same?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You play C D E F G up and down with each hand. You play your melody in the C position, then the G position, with the same fingers. Your choices are in your notebook.\n\nYour hands, wrists and shoulders feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "compose-four-bars",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Ma mélodie de 4 mesures",
+              "summary": "Compose ta propre mélodie de 4 mesures sur do, ré, mi, fa, sol. Écris-la, donne-lui un titre et joue-la par cœur si tu veux.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation : votre rôle est de frapper la pulsation en comptant « 1, 2, 3, 4 », lentement, puis d’écouter la mélodie de l’enfant. Ne proposez pas de corrections : c’est sa mélodie. Vous n’avez pas besoin d’être musicien. Prométhée n’écoute pas et ne note pas le jeu de l’enfant.\n\nQuand l’enfant est assis, au début de la séance, vérifiez la posture avec l’enfant : assis face au do du milieu, pieds posés, coudes à peu près au niveau du clavier, poignets souples, épaules relâchées.\n\nEnregistrement facultatif : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud). Ne le gardez que si l’enfant est d’accord, sur votre téléphone, et ne l’envoyez à personne. Vérifiez le nom du fichier : certaines applications y mettent le lieu. Réécoute : haut-parleur à volume moyen, ou casque à la moitié au plus avec le limiteur de volume du téléphone."
+                },
+                {
+                  "title": "Pour l’adulte : rappels pour toute la séance",
+                  "instruction": "- Une leçon par séance, sans en enchaîner deux.\n- Alimentation : c’est vous qui branchez et débranchez l’adaptateur, les mains sèches, en tenant la fiche. Utilisez seulement l’adaptateur indiqué par la notice, branché directement sur une prise murale proche, sans multiprise. Rien ne doit être posé sur le câble ni l’écraser ; il passe au sol, le long du mur, hors du passage.\n- Fin de séance : éteignez le clavier et débranchez-le. C’est notre règle, plus stricte que la notice, qui demande de le débrancher s’il reste longtemps sans servir ou pendant un orage.\n- Orage : s’il est annoncé ou commence, débranchez avant, ou dès le premier grondement ; pas de séance de clavier tant qu’il dure.\n- Anomalie : si le clavier ou l’adaptateur sent le brûlé, fume, grésille ou devient très chaud, ou si le câble ou la fiche sont abîmés, l’enfant s’éloigne ; éteignez et débranchez à la prise, les mains sèches. Si une flamme apparaît ou si la fumée continue : tout le monde sort, fermez la porte et appelez le 18 ou le 112. Ne rallumez pas le clavier avant qu’un réparateur l’ait vérifié.\n- Boissons : rien à boire sur le clavier ni sur son support ; la gourde fermée reste par terre, loin du clavier et de la prise. Une goutte sur le dessus : essuyez-la avec un chiffon sec. Si du liquide entre dans le clavier : éteignez-le, débranchez-le à la prise les mains sèches, puis ne l’utilisez plus avant qu’un réparateur ou le service après-vente l’ait vérifié. Si de l’eau a atteint la prise ou le sol autour, ne touchez pas la fiche : coupez d’abord le courant au tableau électrique.\n- Support : table stable, ou stand bien de niveau, de préférence celui que recommande la notice, réglé et verrouillé par vous, pas au cran le plus haut. Les articulations peuvent pincer : doigts et pieds de l’enfant à distance pendant le réglage. Avant chaque séance, appuyez sur le clavier : s’il bouge, on ne joue pas. On ne s’appuie pas dessus et on n’y grimpe pas.\n- Volume : remettez-le au minimum avant de brancher un casque, puis réglez-le. Revérifiez-le à chaque changement de son, avant que l’enfant joue : certains sons sont plus forts. Casque : la moitié du volume au plus, une règle de la maison plus stricte que les 60 % conseillés par l’OMS. Si l’enfant entend moins bien, a des vertiges ou mal à la tête, médecin le jour même ; si ça siffle encore le lendemain, médecin.\n- Douleur : poignet, main, épaule, bras, cou ou dos qui font mal : on s’arrête pour aujourd’hui. Médecin si la douleur revient à chaque séance, ou en cas de gonflement, d’engourdissement, de fourmillements ou de faiblesse de la main.\n- Reprendre après un arrêt (douleur, son trop fort, clavier qui a bougé, goutte essuyée, orage terminé) : un autre jour, ou après avoir tout revérifié ensemble. Clavier sec ; câble et fiche intacts ; support verrouillé et immobile ; volume remis au minimum puis réglé ; vous êtes là ; l’enfant dit comment vont ses mains, ses poignets, ses épaules et ses oreilles. Après une douleur, seulement quand ça ne fait plus mal. Après du liquide entré dans le clavier, une odeur de brûlé, de la fumée, un grésillement, une forte chaleur ou un câble abîmé : pas de reprise avant qu’un réparateur ou le service après-vente l’ait vérifié.\n- Pause des mains au milieu de la leçon. Si l’enfant a un suivi pour ses mains, ses poignets, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : mains, posture et oreilles",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes mains, tes poignets et tes épaules.\n\nL’adulte branche le clavier : toi, tu ne touches ni la prise ni le câble, et tu ne marches pas dessus. Pas de boisson sur le clavier. Ne t’appuie pas sur le clavier ; s’il bouge, arrête et dis-le. Le clavier ou l’adaptateur sent le brûlé, fume ou grésille, ou de l’eau coule dessus : ne touche plus à rien, recule et appelle l’adulte.\n\nMal au poignet, à la main, à l’épaule, au cou ou au dos : arrête, dis-le, on s’arrête pour aujourd’hui. Casque : l’adulte règle le volume avant ; si un son fait mal, enlève le casque et dis-le. Enlève-le avant de te lever : son câble peut tirer le clavier.\n\nAu milieu de la leçon, pause : lâche les touches et secoue doucement les mains. Après un arrêt, on reprend seulement avec l’adulte, quand tout a été revérifié. S’arrêter n’est pas un échec.\n\nSi tu réécoutes ton enregistrement, c’est au haut-parleur, pas fort."
+                },
+                {
+                  "title": "Compter les mesures",
+                  "instruction": "Rappel : la pulsation est le battement régulier de la musique. Une mesure, ici, c’est un groupe de 4 pulsations. L’adulte frappe la pulsation en comptant « 1, 2, 3, 4 ». Joue do sur chaque pulsation, pendant 4 mesures."
+                },
+                {
+                  "title": "Lire les règles",
+                  "instruction": "Ta mélodie a 4 mesures de 4 pulsations, sur do, ré, mi, fa, sol. Elle commence sur do et finit sur do, une note longue. Une note longue dure 2 ou 4 pulsations : écris-la avec des tirets, un par pulsation en plus.\n\nUn exemple : do ré mi ré / mi fa sol– / sol fa mi ré / do–––"
+                },
+                {
+                  "title": "À toi : composer",
+                  "instruction": "Compose ta mélodie. Essaie, change, recommence : c’est toi qui décides. Choisis ton son et ta nuance.\n\nQuand elle te plaît, écris-la dans le carnet, une mesure entre deux barres « / », avec des tirets pour les notes longues. Donne-lui un titre."
+                },
+                {
+                  "title": "La mémoriser",
+                  "instruction": "Joue ta mélodie 3 fois en lisant le carnet. Puis, si tu veux, une fois sans le regarder."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Annonce ton titre, puis joue ta mélodie.\n\nSi tu veux, l’adulte t’enregistre, le son seulement. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement.\n\nEnsuite, réécoutez-la ensemble au haut-parleur, pas fort."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : qu’as-tu changé dans ta mélodie avant qu’elle te plaise ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ta mélodie de 4 mesures commence et finit sur do. Elle est écrite dans le carnet avec son titre. Tu la joues en entier, en lisant ou par cœur.\n\nTes mains, tes poignets et tes épaules vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "My 4-bar melody",
+              "summary": "Compose your own 4-bar melody on C, D, E, F, G. Write it down, give it a title and play it from memory if you want.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation: your role is to clap the beat while counting “1, 2, 3, 4”, slowly, then to listen to the child’s melody. Do not suggest corrections: it is their melody. You do not need to be a musician. Prométhée does not listen to or grade the child’s playing.\n\nOnce the child is seated, at the start of the session, check the posture with the child: seated facing middle C, feet flat, elbows roughly level with the keyboard, wrists loose, shoulders relaxed.\n\nOptional recording: check first that the app does not save it online (cloud sync). Keep it only if the child agrees, on your phone, and send it to no one. Check the file name: some apps put the location in it. Listening back: loudspeaker at medium volume, or headphones at half at most with the phone’s volume limiter on."
+                },
+                {
+                  "title": "For the adult: reminders for the whole session",
+                  "instruction": "- One lesson per session, without running two together.\n- Power: you plug in and unplug the adapter, with dry hands, holding the plug. Use only the adapter named in the manual, plugged straight into a nearby wall socket, not a power strip. Nothing should rest on or pinch the cable; it runs along the floor, by the wall, out of the way.\n- End of session: switch the keyboard off and unplug it. This is our rule, stricter than the manual, which asks you to unplug it if it stays unused for a long time or during a thunderstorm.\n- Thunderstorm: if one is forecast or starts, unplug before, or at the first rumble; no keyboard session while it lasts.\n- Something wrong: if the keyboard or adapter smells of burning, smokes, crackles or gets very hot, or if the cable or plug is damaged, the child moves away; switch off and unplug at the socket, with dry hands. If a flame appears or the smoke goes on: everyone leaves, close the door and call 18 or 112 (in France). Do not switch the keyboard on again before a repair shop has checked it.\n- Drinks: nothing to drink on the keyboard or its stand; the closed water bottle stays on the floor, away from the keyboard and the socket. A drop on top: wipe it with a dry cloth. If liquid gets inside: switch it off, unplug it at the socket with dry hands, and don’t use it again until a repair shop or the maker’s service has checked it. If water has reached the socket or the floor around it, don’t touch the plug: first switch off the power at the fuse box.\n- Stand: a steady table, or a level stand, preferably the one the manual recommends, adjusted and locked by you, not at its highest notch. The joints can pinch: keep the child’s fingers and feet away while you adjust it. Before each session, press on the keyboard: if it moves, no playing. Nobody leans on it or climbs on it.\n- Volume: turn it to minimum before plugging in headphones, then set it. Check it again at every change of sound, before the child plays: some sounds are louder. Headphones: half the volume at most, a house rule stricter than the 60% advised by the WHO. If the child hears less well, feels dizzy or has a headache, see a doctor the same day; if the ringing is still there the next day, see a doctor.\n- Pain: a wrist, hand, shoulder, arm, neck or back that hurts: stop for today. See a doctor if the pain comes back at every session, or if there is swelling, numbness, tingling or weakness in the hand.\n- Starting again after a stop (pain, sound too loud, keyboard that moved, a drop wiped off, thunderstorm over): another day, or after checking everything again together. Keyboard dry; cable and plug intact; stand locked and steady; volume back to minimum then set; you are there; the child says how their hands, wrists, shoulders and ears feel. After pain, only once it no longer hurts. After liquid got inside the keyboard, a burning smell, smoke, crackling, strong heat or a damaged cable: no restart until a repair shop or the maker’s service has checked it.\n- Hand break halfway through the lesson. If the child is receiving care for their hands, wrists, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: hands, posture and ears",
+                  "instruction": "Before playing, tell the adult how your hands, wrists and shoulders feel.\n\nThe adult plugs in the keyboard: you don’t touch the plug or the cable, and you don’t step on it. No drinks on the keyboard. Don’t lean on the keyboard; if it moves, stop and say so. The keyboard or adapter smells of burning, smokes or crackles, or water spills on it: don’t touch anything, step back and call the adult.\n\nPain in your wrist, hand, shoulder, neck or back: stop, say so, we stop for today. Headphones: the adult sets the volume first; if a sound hurts, take them off and say so. Take them off before you stand up: their cable can pull the keyboard.\n\nHalfway through the lesson, break: let go of the keys and gently shake your hands. After a stop, we start again only with the adult, once everything has been checked again. Stopping is not a failure.\n\nIf you listen to your recording, use the loudspeaker, not loud."
+                },
+                {
+                  "title": "Count the bars",
+                  "instruction": "Reminder: the beat is the steady pulse of the music. A bar, here, is a group of 4 beats. The adult claps the beat while counting “1, 2, 3, 4”. Play C on every beat, for 4 bars."
+                },
+                {
+                  "title": "Read the rules",
+                  "instruction": "Your melody has 4 bars of 4 beats, on C, D, E, F, G. It starts on C and ends on C, a long note. A long note lasts 2 or 4 beats: write it with dashes, one per extra beat.\n\nAn example: C D E D / E F G– / G F E D / C–––"
+                },
+                {
+                  "title": "Your turn: compose",
+                  "instruction": "Compose your melody. Try, change, start again: you decide. Choose your sound and your dynamics.\n\nWhen you like it, write it in your notebook, one bar between two slashes “/”, with dashes for long notes. Give it a title."
+                },
+                {
+                  "title": "Memorise it",
+                  "instruction": "Play your melody 3 times while reading your notebook. Then, if you want, once without looking at it."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Announce your title, then play your melody.\n\nIf you want, the adult records you, sound only. Don’t say your first name, your school or where you live. Prométhée does not receive the recording.\n\nThen listen to it together on the loudspeaker, not loud."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: what did you change in your melody before you liked it?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your 4-bar melody starts and ends on C. It is written in your notebook with its title. You play it all the way through, reading or from memory.\n\nYour hands, wrists and shoulders feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "accompany",
+      "translations": {
+        "fr": {
+          "title": "Accompagner"
+        },
+        "en": {
+          "title": "Accompany"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "left-hand-drone",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Le bourdon de la main gauche",
+              "summary": "Tiens un bourdon do-sol à la main gauche pendant que l’adulte chante « Frère Jacques ». Puis l’adulte tient le bourdon, et tu improvises à la main droite.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation : votre rôle est de chanter « Frère Jacques » lentement, puis de tenir le bourdon. Vous n’avez pas besoin d’être musicien. Prométhée n’écoute pas et ne note pas le jeu de l’enfant.\n\nQuand l’enfant est assis, au début de la séance, vérifiez la posture avec l’enfant : assis face au do du milieu, pieds posés, coudes à peu près au niveau du clavier, poignets souples, épaules relâchées.\n\nChanter : l’enfant vous montre le do du milieu et le joue ; chantez « Frère » sur cette note. Chantez lentement, une syllabe par pulsation, en attendant sa main gauche. Pas besoin de chanter juste à la perfection.\n\nBourdon : appuyez ensemble 2 touches blanches, le do juste à gauche du do du milieu et le sol 4 touches blanches plus à droite, une fois toutes les quatre pulsations environ. Asseyez-vous à la gauche de l’enfant, chacun avec la place de ses coudes.\n\nVoix : gourde fermée par terre, loin du clavier ; proposez à l’enfant de boire un peu au début. Pas de chant si la voix est enrouée. Voix enrouée plus de deux semaines sans rhume : parlez-en au médecin. Si l’enfant a du mal à respirer, appelez le 15 ou le 112.\n\nEnregistrement facultatif : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud). Ne le gardez que si l’enfant est d’accord, sur votre téléphone, et ne l’envoyez à personne. Vérifiez le nom du fichier : certaines applications y mettent le lieu. Réécoute : haut-parleur à volume moyen, ou casque à la moitié au plus avec le limiteur de volume du téléphone."
+                },
+                {
+                  "title": "Pour l’adulte : rappels pour toute la séance",
+                  "instruction": "- Une leçon par séance, sans en enchaîner deux.\n- Alimentation : c’est vous qui branchez et débranchez l’adaptateur, les mains sèches, en tenant la fiche. Utilisez seulement l’adaptateur indiqué par la notice, branché directement sur une prise murale proche, sans multiprise. Rien ne doit être posé sur le câble ni l’écraser ; il passe au sol, le long du mur, hors du passage.\n- Fin de séance : éteignez le clavier et débranchez-le. C’est notre règle, plus stricte que la notice, qui demande de le débrancher s’il reste longtemps sans servir ou pendant un orage.\n- Orage : s’il est annoncé ou commence, débranchez avant, ou dès le premier grondement ; pas de séance de clavier tant qu’il dure.\n- Anomalie : si le clavier ou l’adaptateur sent le brûlé, fume, grésille ou devient très chaud, ou si le câble ou la fiche sont abîmés, l’enfant s’éloigne ; éteignez et débranchez à la prise, les mains sèches. Si une flamme apparaît ou si la fumée continue : tout le monde sort, fermez la porte et appelez le 18 ou le 112. Ne rallumez pas le clavier avant qu’un réparateur l’ait vérifié.\n- Boissons : rien à boire sur le clavier ni sur son support ; la gourde fermée reste par terre, loin du clavier et de la prise. Une goutte sur le dessus : essuyez-la avec un chiffon sec. Si du liquide entre dans le clavier : éteignez-le, débranchez-le à la prise les mains sèches, puis ne l’utilisez plus avant qu’un réparateur ou le service après-vente l’ait vérifié. Si de l’eau a atteint la prise ou le sol autour, ne touchez pas la fiche : coupez d’abord le courant au tableau électrique.\n- Support : table stable, ou stand bien de niveau, de préférence celui que recommande la notice, réglé et verrouillé par vous, pas au cran le plus haut. Les articulations peuvent pincer : doigts et pieds de l’enfant à distance pendant le réglage. Avant chaque séance, appuyez sur le clavier : s’il bouge, on ne joue pas. On ne s’appuie pas dessus et on n’y grimpe pas.\n- Volume : remettez-le au minimum avant de brancher un casque, puis réglez-le. Revérifiez-le à chaque changement de son, avant que l’enfant joue : certains sons sont plus forts. Casque : la moitié du volume au plus, une règle de la maison plus stricte que les 60 % conseillés par l’OMS. Si l’enfant entend moins bien, a des vertiges ou mal à la tête, médecin le jour même ; si ça siffle encore le lendemain, médecin.\n- Douleur : poignet, main, épaule, bras, cou ou dos qui font mal : on s’arrête pour aujourd’hui. Médecin si la douleur revient à chaque séance, ou en cas de gonflement, d’engourdissement, de fourmillements ou de faiblesse de la main.\n- Reprendre après un arrêt (douleur, son trop fort, clavier qui a bougé, goutte essuyée, orage terminé) : un autre jour, ou après avoir tout revérifié ensemble. Clavier sec ; câble et fiche intacts ; support verrouillé et immobile ; volume remis au minimum puis réglé ; vous êtes là ; l’enfant dit comment vont ses mains, ses poignets, ses épaules et ses oreilles. Après une douleur, seulement quand ça ne fait plus mal. Après du liquide entré dans le clavier, une odeur de brûlé, de la fumée, un grésillement, une forte chaleur ou un câble abîmé : pas de reprise avant qu’un réparateur ou le service après-vente l’ait vérifié.\n- Pause des mains au milieu de la leçon. Si l’enfant a un suivi pour ses mains, ses poignets, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : mains, posture et voix",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes mains, tes poignets et tes épaules.\n\nL’adulte branche le clavier : toi, tu ne touches ni la prise ni le câble, et tu ne marches pas dessus. Pas de boisson sur le clavier. Ne t’appuie pas sur le clavier ; s’il bouge, arrête et dis-le. Le clavier ou l’adaptateur sent le brûlé, fume ou grésille, ou de l’eau coule dessus : ne touche plus à rien, recule et appelle l’adulte.\n\nMal au poignet, à la main, à l’épaule, au cou ou au dos : arrête, dis-le, on s’arrête pour aujourd’hui. Casque : l’adulte règle le volume avant ; si un son fait mal, enlève le casque et dis-le. Enlève-le avant de te lever : son câble peut tirer le clavier.\n\nAu milieu de la leçon, pause : lâche les touches et secoue doucement les mains. Après un arrêt, on reprend seulement avec l’adulte, quand tout a été revérifié. S’arrêter n’est pas un échec.\n\nNe chante pas si ta voix est enrouée : joue sans chanter. Voix légère ; pendant la mue, chante plus bas."
+                },
+                {
+                  "title": "Poser la quinte do-sol",
+                  "instruction": "Main gauche : petit doigt (5) sur le do juste à gauche du do du milieu, pouce (1) sur le sol, 4 touches blanches plus à droite. Ensemble, ces deux notes forment une quinte, un son large et calme : un bon bourdon. Joue-les ensemble, doucement, et laisse-les sonner en comptant « 1, 2, 3, 4 ». Recommence 4 fois."
+                },
+                {
+                  "title": "Accompagner « Frère Jacques »",
+                  "instruction": "« Frère Jacques » est une chanson traditionnelle : on demande à frère Jacques s’il dort, et on lui dit de sonner les matines, les cloches de la prière du matin.\n\nL’adulte chante lentement. Joue ta quinte sur chaque syllabe en majuscules, au début de chaque mesure :\nFRÈ-re Jacques, FRÈ-re Jacques,\nDOR-mez-vous ? DOR-mez-vous ?\nSON-nez les matines, SON-nez les matines,\nDING, dang, dong ! DING, dang, dong !\n\nSi tu veux, chante avec l’adulte."
+                },
+                {
+                  "title": "À toi : improviser sur le bourdon",
+                  "instruction": "Maintenant, l’adulte joue le bourdon. Toi, main droite, improvise au-dessus du do du milieu avec do, ré, mi, sol et la ; ta main peut se déplacer. Évite fa et si : rien ne frotte avec le bourdon. Choisis ton son et ta nuance, improvise environ 30 secondes et termine sur do. Écris un titre dans le carnet."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Annonce ton titre, puis joue ton improvisation sur le bourdon de l’adulte.\n\nSi tu veux, l’adulte t’enregistre, le son seulement. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : qu’est-ce qui change quand c’est l’adulte qui tient le bourdon ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu tiens la quinte do-sol avec les doigts 5 et 1 de la main gauche, au début de chaque mesure de « Frère Jacques ». Tu as improvisé environ 30 secondes sur le bourdon, en finissant sur do. Le titre est dans le carnet.\n\nTes mains, tes poignets et tes épaules vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "The left-hand drone",
+              "summary": "Hold a C-G drone with your left hand while the adult sings “Frère Jacques”. Then the adult holds the drone, and you improvise with your right hand.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation: your role is to sing “Frère Jacques” slowly, then to hold the drone. You do not need to be a musician. Prométhée does not listen to or grade the child’s playing.\n\nOnce the child is seated, at the start of the session, check the posture with the child: seated facing middle C, feet flat, elbows roughly level with the keyboard, wrists loose, shoulders relaxed.\n\nSinging: the child shows you middle C and plays it; sing “Frère” on that note. Sing slowly, one syllable per beat, waiting for their left hand. No need to sing perfectly in tune.\n\nDrone: press 2 white keys together, the C just to the left of middle C and the G 4 white keys further right, about once every four beats. Sit on the child’s left, each with room for your elbows.\n\nVoice: closed water bottle on the floor, away from the keyboard; offer the child a sip at the start. No singing if the voice is hoarse. Voice hoarse for more than two weeks without a cold: talk to a doctor. If the child has trouble breathing, call 15 or 112 (in France).\n\nOptional recording: check first that the app does not save it online (cloud sync). Keep it only if the child agrees, on your phone, and send it to no one. Check the file name: some apps put the location in it. Listening back: loudspeaker at medium volume, or headphones at half at most with the phone’s volume limiter on."
+                },
+                {
+                  "title": "For the adult: reminders for the whole session",
+                  "instruction": "- One lesson per session, without running two together.\n- Power: you plug in and unplug the adapter, with dry hands, holding the plug. Use only the adapter named in the manual, plugged straight into a nearby wall socket, not a power strip. Nothing should rest on or pinch the cable; it runs along the floor, by the wall, out of the way.\n- End of session: switch the keyboard off and unplug it. This is our rule, stricter than the manual, which asks you to unplug it if it stays unused for a long time or during a thunderstorm.\n- Thunderstorm: if one is forecast or starts, unplug before, or at the first rumble; no keyboard session while it lasts.\n- Something wrong: if the keyboard or adapter smells of burning, smokes, crackles or gets very hot, or if the cable or plug is damaged, the child moves away; switch off and unplug at the socket, with dry hands. If a flame appears or the smoke goes on: everyone leaves, close the door and call 18 or 112 (in France). Do not switch the keyboard on again before a repair shop has checked it.\n- Drinks: nothing to drink on the keyboard or its stand; the closed water bottle stays on the floor, away from the keyboard and the socket. A drop on top: wipe it with a dry cloth. If liquid gets inside: switch it off, unplug it at the socket with dry hands, and don’t use it again until a repair shop or the maker’s service has checked it. If water has reached the socket or the floor around it, don’t touch the plug: first switch off the power at the fuse box.\n- Stand: a steady table, or a level stand, preferably the one the manual recommends, adjusted and locked by you, not at its highest notch. The joints can pinch: keep the child’s fingers and feet away while you adjust it. Before each session, press on the keyboard: if it moves, no playing. Nobody leans on it or climbs on it.\n- Volume: turn it to minimum before plugging in headphones, then set it. Check it again at every change of sound, before the child plays: some sounds are louder. Headphones: half the volume at most, a house rule stricter than the 60% advised by the WHO. If the child hears less well, feels dizzy or has a headache, see a doctor the same day; if the ringing is still there the next day, see a doctor.\n- Pain: a wrist, hand, shoulder, arm, neck or back that hurts: stop for today. See a doctor if the pain comes back at every session, or if there is swelling, numbness, tingling or weakness in the hand.\n- Starting again after a stop (pain, sound too loud, keyboard that moved, a drop wiped off, thunderstorm over): another day, or after checking everything again together. Keyboard dry; cable and plug intact; stand locked and steady; volume back to minimum then set; you are there; the child says how their hands, wrists, shoulders and ears feel. After pain, only once it no longer hurts. After liquid got inside the keyboard, a burning smell, smoke, crackling, strong heat or a damaged cable: no restart until a repair shop or the maker’s service has checked it.\n- Hand break halfway through the lesson. If the child is receiving care for their hands, wrists, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: hands, posture and voice",
+                  "instruction": "Before playing, tell the adult how your hands, wrists and shoulders feel.\n\nThe adult plugs in the keyboard: you don’t touch the plug or the cable, and you don’t step on it. No drinks on the keyboard. Don’t lean on the keyboard; if it moves, stop and say so. The keyboard or adapter smells of burning, smokes or crackles, or water spills on it: don’t touch anything, step back and call the adult.\n\nPain in your wrist, hand, shoulder, neck or back: stop, say so, we stop for today. Headphones: the adult sets the volume first; if a sound hurts, take them off and say so. Take them off before you stand up: their cable can pull the keyboard.\n\nHalfway through the lesson, break: let go of the keys and gently shake your hands. After a stop, we start again only with the adult, once everything has been checked again. Stopping is not a failure.\n\nDon’t sing if your voice is hoarse: play without singing. Light voice; while your voice is breaking, sing lower."
+                },
+                {
+                  "title": "Place the C-G fifth",
+                  "instruction": "Left hand: little finger (5) on the C just to the left of middle C, thumb (1) on the G, 4 white keys further right. Together, these two notes make a fifth, a wide, calm sound: a good drone. Play them together, gently, and let them ring while counting “1, 2, 3, 4”. Do it 4 times."
+                },
+                {
+                  "title": "Accompany “Frère Jacques”",
+                  "instruction": "“Frère Jacques” is a traditional French song: it asks Brother John if he is sleeping, and tells him to ring the matins, the bells for morning prayer.\n\nThe adult sings slowly. Play your fifth on each syllable in capitals, at the start of each bar:\nFRÈ-re Jacques, FRÈ-re Jacques,\nDOR-mez-vous? DOR-mez-vous?\nSON-nez les matines, SON-nez les matines,\nDING, dang, dong! DING, dang, dong!\n\nIf you want, sing along with the adult."
+                },
+                {
+                  "title": "Your turn: improvise over the drone",
+                  "instruction": "Now the adult plays the drone. You, with your right hand, improvise above middle C with C, D, E, G and A; your hand can move. Avoid F and B: nothing clashes with the drone. Choose your sound and your dynamics, improvise for about 30 seconds and end on C. Write a title in your notebook."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Announce your title, then play your improvisation over the adult’s drone.\n\nIf you want, the adult records you, sound only. Don’t say your first name, your school or where you live. Prométhée does not receive the recording."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: what changes when the adult holds the drone?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You hold the C-G fifth with fingers 5 and 1 of your left hand, at the start of each bar of “Frère Jacques”. You improvised for about 30 seconds over the drone, ending on C. The title is in your notebook.\n\nYour hands, wrists and shoulders feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "two-chords",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Deux accords : do et sol7",
+              "summary": "Joue tes deux premiers accords à la main gauche, do et sol7, en bougeant à peine. Enchaîne-les en comptant, puis compose ta propre suite.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation : votre rôle est de compter « 1, 2, 3, 4 » lentement, puis de jouer aux devinettes : la suite d’accords de l’enfant sonne-t-elle « finie » ou « suspendue » ? Il n’y a pas de mauvaise réponse. Si sa main tire sur sol7, il arrête sol7 pour aujourd’hui et joue do seul. Vous n’avez pas besoin d’être musicien. Prométhée n’écoute pas et ne note pas le jeu de l’enfant.\n\nQuand l’enfant est assis, au début de la séance, vérifiez la posture avec l’enfant : assis face au do du milieu, pieds posés, coudes à peu près au niveau du clavier, poignets souples, épaules relâchées.\n\nEnregistrement facultatif : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud). Ne le gardez que si l’enfant est d’accord, sur votre téléphone, et ne l’envoyez à personne. Vérifiez le nom du fichier : certaines applications y mettent le lieu. Réécoute : haut-parleur à volume moyen, ou casque à la moitié au plus avec le limiteur de volume du téléphone."
+                },
+                {
+                  "title": "Pour l’adulte : rappels pour toute la séance",
+                  "instruction": "- Une leçon par séance, sans en enchaîner deux.\n- Alimentation : c’est vous qui branchez et débranchez l’adaptateur, les mains sèches, en tenant la fiche. Utilisez seulement l’adaptateur indiqué par la notice, branché directement sur une prise murale proche, sans multiprise. Rien ne doit être posé sur le câble ni l’écraser ; il passe au sol, le long du mur, hors du passage.\n- Fin de séance : éteignez le clavier et débranchez-le. C’est notre règle, plus stricte que la notice, qui demande de le débrancher s’il reste longtemps sans servir ou pendant un orage.\n- Orage : s’il est annoncé ou commence, débranchez avant, ou dès le premier grondement ; pas de séance de clavier tant qu’il dure.\n- Anomalie : si le clavier ou l’adaptateur sent le brûlé, fume, grésille ou devient très chaud, ou si le câble ou la fiche sont abîmés, l’enfant s’éloigne ; éteignez et débranchez à la prise, les mains sèches. Si une flamme apparaît ou si la fumée continue : tout le monde sort, fermez la porte et appelez le 18 ou le 112. Ne rallumez pas le clavier avant qu’un réparateur l’ait vérifié.\n- Boissons : rien à boire sur le clavier ni sur son support ; la gourde fermée reste par terre, loin du clavier et de la prise. Une goutte sur le dessus : essuyez-la avec un chiffon sec. Si du liquide entre dans le clavier : éteignez-le, débranchez-le à la prise les mains sèches, puis ne l’utilisez plus avant qu’un réparateur ou le service après-vente l’ait vérifié. Si de l’eau a atteint la prise ou le sol autour, ne touchez pas la fiche : coupez d’abord le courant au tableau électrique.\n- Support : table stable, ou stand bien de niveau, de préférence celui que recommande la notice, réglé et verrouillé par vous, pas au cran le plus haut. Les articulations peuvent pincer : doigts et pieds de l’enfant à distance pendant le réglage. Avant chaque séance, appuyez sur le clavier : s’il bouge, on ne joue pas. On ne s’appuie pas dessus et on n’y grimpe pas.\n- Volume : remettez-le au minimum avant de brancher un casque, puis réglez-le. Revérifiez-le à chaque changement de son, avant que l’enfant joue : certains sons sont plus forts. Casque : la moitié du volume au plus, une règle de la maison plus stricte que les 60 % conseillés par l’OMS. Si l’enfant entend moins bien, a des vertiges ou mal à la tête, médecin le jour même ; si ça siffle encore le lendemain, médecin.\n- Douleur : poignet, main, épaule, bras, cou ou dos qui font mal : on s’arrête pour aujourd’hui. Médecin si la douleur revient à chaque séance, ou en cas de gonflement, d’engourdissement, de fourmillements ou de faiblesse de la main.\n- Reprendre après un arrêt (douleur, son trop fort, clavier qui a bougé, goutte essuyée, orage terminé) : un autre jour, ou après avoir tout revérifié ensemble. Clavier sec ; câble et fiche intacts ; support verrouillé et immobile ; volume remis au minimum puis réglé ; vous êtes là ; l’enfant dit comment vont ses mains, ses poignets, ses épaules et ses oreilles. Après une douleur, seulement quand ça ne fait plus mal. Après du liquide entré dans le clavier, une odeur de brûlé, de la fumée, un grésillement, une forte chaleur ou un câble abîmé : pas de reprise avant qu’un réparateur ou le service après-vente l’ait vérifié.\n- Pause des mains au milieu de la leçon. Si l’enfant a un suivi pour ses mains, ses poignets, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : mains, posture et accords",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes mains, tes poignets et tes épaules.\n\nL’adulte branche le clavier : toi, tu ne touches ni la prise ni le câble, et tu ne marches pas dessus. Pas de boisson sur le clavier. Ne t’appuie pas sur le clavier ; s’il bouge, arrête et dis-le. Le clavier ou l’adaptateur sent le brûlé, fume ou grésille, ou de l’eau coule dessus : ne touche plus à rien, recule et appelle l’adulte.\n\nMal au poignet, à la main, à l’épaule, au cou ou au dos : arrête, dis-le, on s’arrête pour aujourd’hui. Casque : l’adulte règle le volume avant ; si un son fait mal, enlève le casque et dis-le. Enlève-le avant de te lever : son câble peut tirer le clavier.\n\nAu milieu de la leçon, pause : lâche les touches et secoue doucement les mains. Après un arrêt, on reprend seulement avec l’adulte, quand tout a été revérifié. S’arrêter n’est pas un échec.\n\nSi ta main tire sur sol7, arrête sol7 pour aujourd’hui et joue do seul."
+                },
+                {
+                  "title": "Jouer l’accord de do",
+                  "instruction": "Un accord, ce sont plusieurs notes jouées ensemble. Main gauche : petit doigt (5) sur le do juste à gauche du do du milieu, majeur (3) sur mi, pouce (1) sur sol. Appuie les 3 touches ensemble, doucement : c’est l’accord de do. Joue-le 4 fois."
+                },
+                {
+                  "title": "Jouer l’accord de sol7",
+                  "instruction": "Depuis l’accord de do, bouge seulement deux doigts :\n- le petit doigt (5) glisse sur si, la touche blanche juste à gauche de do ;\n- le majeur (3) se lève, et l’index (2) se pose sur fa, juste à droite de mi ;\n- le pouce (1) reste sur sol.\n\nSi, fa, sol : c’est l’accord de sol7, simplifié. Joue-le 4 fois."
+                },
+                {
+                  "title": "Enchaîner do et sol7",
+                  "instruction": "L’adulte compte « 1, 2, 3, 4 ». Joue do sur le 1 et laisse sonner jusqu’au 4, puis sol7 sur le 1 suivant. Fais 4 fois « do, sol7 » sans t’arrêter de compter, puis termine sur do. Si ta main arrive en retard, rejoue l’accord sur le 1 suivant."
+                },
+                {
+                  "title": "À toi : fini ou suspendu ?",
+                  "instruction": "Compose une suite de 4 accords, do ou sol7, dans l’ordre que tu veux, un par mesure. Choisis ton son. Joue-la à l’adulte : sonne-t-elle « finie » ou « suspendue », comme une question ? Écris ta suite préférée dans le carnet, avec un titre."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Joue « do, sol7 » 4 fois en finissant sur do, puis ta suite préférée.\n\nSi tu veux, l’adulte t’enregistre, le son seulement. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : avec quel accord une suite sonne-t-elle finie ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu joues do (do, mi, sol) et sol7 (si, fa, sol) à la main gauche, ou do seul si ta main tirait. Tu enchaînes 4 fois « do, sol7 » en comptant et tu finis sur do. Ta suite est dans le carnet.\n\nTes mains, tes poignets et tes épaules vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "Two chords: C and G7",
+              "summary": "Play your first two chords with your left hand, C and G7, barely moving. Join them while counting, then compose your own sequence.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation: your role is to count “1, 2, 3, 4” slowly, then to play a guessing game: does the child’s chord sequence sound “finished” or “hanging”? There is no wrong answer. If their hand strains on G7, they stop G7 for today and play C alone. You do not need to be a musician. Prométhée does not listen to or grade the child’s playing.\n\nOnce the child is seated, at the start of the session, check the posture with the child: seated facing middle C, feet flat, elbows roughly level with the keyboard, wrists loose, shoulders relaxed.\n\nOptional recording: check first that the app does not save it online (cloud sync). Keep it only if the child agrees, on your phone, and send it to no one. Check the file name: some apps put the location in it. Listening back: loudspeaker at medium volume, or headphones at half at most with the phone’s volume limiter on."
+                },
+                {
+                  "title": "For the adult: reminders for the whole session",
+                  "instruction": "- One lesson per session, without running two together.\n- Power: you plug in and unplug the adapter, with dry hands, holding the plug. Use only the adapter named in the manual, plugged straight into a nearby wall socket, not a power strip. Nothing should rest on or pinch the cable; it runs along the floor, by the wall, out of the way.\n- End of session: switch the keyboard off and unplug it. This is our rule, stricter than the manual, which asks you to unplug it if it stays unused for a long time or during a thunderstorm.\n- Thunderstorm: if one is forecast or starts, unplug before, or at the first rumble; no keyboard session while it lasts.\n- Something wrong: if the keyboard or adapter smells of burning, smokes, crackles or gets very hot, or if the cable or plug is damaged, the child moves away; switch off and unplug at the socket, with dry hands. If a flame appears or the smoke goes on: everyone leaves, close the door and call 18 or 112 (in France). Do not switch the keyboard on again before a repair shop has checked it.\n- Drinks: nothing to drink on the keyboard or its stand; the closed water bottle stays on the floor, away from the keyboard and the socket. A drop on top: wipe it with a dry cloth. If liquid gets inside: switch it off, unplug it at the socket with dry hands, and don’t use it again until a repair shop or the maker’s service has checked it. If water has reached the socket or the floor around it, don’t touch the plug: first switch off the power at the fuse box.\n- Stand: a steady table, or a level stand, preferably the one the manual recommends, adjusted and locked by you, not at its highest notch. The joints can pinch: keep the child’s fingers and feet away while you adjust it. Before each session, press on the keyboard: if it moves, no playing. Nobody leans on it or climbs on it.\n- Volume: turn it to minimum before plugging in headphones, then set it. Check it again at every change of sound, before the child plays: some sounds are louder. Headphones: half the volume at most, a house rule stricter than the 60% advised by the WHO. If the child hears less well, feels dizzy or has a headache, see a doctor the same day; if the ringing is still there the next day, see a doctor.\n- Pain: a wrist, hand, shoulder, arm, neck or back that hurts: stop for today. See a doctor if the pain comes back at every session, or if there is swelling, numbness, tingling or weakness in the hand.\n- Starting again after a stop (pain, sound too loud, keyboard that moved, a drop wiped off, thunderstorm over): another day, or after checking everything again together. Keyboard dry; cable and plug intact; stand locked and steady; volume back to minimum then set; you are there; the child says how their hands, wrists, shoulders and ears feel. After pain, only once it no longer hurts. After liquid got inside the keyboard, a burning smell, smoke, crackling, strong heat or a damaged cable: no restart until a repair shop or the maker’s service has checked it.\n- Hand break halfway through the lesson. If the child is receiving care for their hands, wrists, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: hands, posture and chords",
+                  "instruction": "Before playing, tell the adult how your hands, wrists and shoulders feel.\n\nThe adult plugs in the keyboard: you don’t touch the plug or the cable, and you don’t step on it. No drinks on the keyboard. Don’t lean on the keyboard; if it moves, stop and say so. The keyboard or adapter smells of burning, smokes or crackles, or water spills on it: don’t touch anything, step back and call the adult.\n\nPain in your wrist, hand, shoulder, neck or back: stop, say so, we stop for today. Headphones: the adult sets the volume first; if a sound hurts, take them off and say so. Take them off before you stand up: their cable can pull the keyboard.\n\nHalfway through the lesson, break: let go of the keys and gently shake your hands. After a stop, we start again only with the adult, once everything has been checked again. Stopping is not a failure.\n\nIf your hand strains on G7, stop G7 for today and play C alone."
+                },
+                {
+                  "title": "Play the C chord",
+                  "instruction": "A chord is several notes played together. Left hand: little finger (5) on the C just to the left of middle C, middle finger (3) on E, thumb (1) on G. Press the 3 keys together, gently: this is the C chord. Play it 4 times."
+                },
+                {
+                  "title": "Play the G7 chord",
+                  "instruction": "From the C chord, move only two fingers:\n- the little finger (5) slides to B, the white key just to the left of C;\n- the middle finger (3) lifts, and the index finger (2) goes down on F, just to the right of E;\n- the thumb (1) stays on G.\n\nB, F, G: this is G7, simplified. Play it 4 times."
+                },
+                {
+                  "title": "Join C and G7",
+                  "instruction": "The adult counts “1, 2, 3, 4”. Play C on 1 and let it ring until 4, then G7 on the next 1. Do “C, G7” 4 times without stopping counting, then end on C. If your hand is late, play the chord on the next 1."
+                },
+                {
+                  "title": "Your turn: finished or hanging?",
+                  "instruction": "Compose 4 chords, C or G7, in any order, one per bar. Choose your sound. Play it to the adult: does it sound “finished” or “hanging”, like a question? Write your favourite sequence in your notebook, with a title."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Play “C, G7” 4 times ending on C, then your favourite sequence.\n\nIf you want, the adult records you, sound only. Don’t say your first name, your school or where you live. Prométhée does not receive the recording."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: which chord makes a sequence sound finished?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You play C (C, E, G) and G7 (B, F, G) with your left hand, or C alone if your hand strained. You join “C, G7” 4 times while counting and end on C. Your sequence is in your notebook.\n\nYour hands, wrists and shoulders feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "accompany-a-song",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Accompagner une chanson",
+              "summary": "Choisis une chanson et accompagne l’adulte qui la chante, avec l’accord de do, ou avec do et sol7. Tu choisis le son et la nuance de ton accompagnement.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation : votre rôle est de chanter, ou de fredonner sur « la » pour l’« Ode à la joie », lentement, pendant que l’enfant joue les accords. Vous n’avez pas besoin d’être musicien. Prométhée n’écoute pas et ne note pas le jeu de l’enfant.\n\nQuand l’enfant est assis, au début de la séance, vérifiez la posture avec l’enfant : assis face au do du milieu, pieds posés, coudes à peu près au niveau du clavier, poignets souples, épaules relâchées.\n\nNote de départ : l’enfant vous montre le do du milieu et le joue ; commencez sur cette note pour « Frère Jacques » et « Au clair de la lune ». Pour l’« Ode à la joie », commencez sur mi, la deuxième touche blanche à droite du do du milieu. Chantez au rythme de ses accords et attendez sa main aux changements. Pas besoin de chanter juste à la perfection.\n\nVoix : gourde fermée par terre, loin du clavier ; proposez à l’enfant de boire un peu au début. Pas de chant si la voix est enrouée. Voix enrouée plus de deux semaines sans rhume : parlez-en au médecin. Si l’enfant a du mal à respirer, appelez le 15 ou le 112.\n\nEnregistrement facultatif : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud). Ne le gardez que si l’enfant est d’accord, sur votre téléphone, et ne l’envoyez à personne. Vérifiez le nom du fichier : certaines applications y mettent le lieu. Réécoute : haut-parleur à volume moyen, ou casque à la moitié au plus avec le limiteur de volume du téléphone."
+                },
+                {
+                  "title": "Pour l’adulte : rappels pour toute la séance",
+                  "instruction": "- Une leçon par séance, sans en enchaîner deux.\n- Alimentation : c’est vous qui branchez et débranchez l’adaptateur, les mains sèches, en tenant la fiche. Utilisez seulement l’adaptateur indiqué par la notice, branché directement sur une prise murale proche, sans multiprise. Rien ne doit être posé sur le câble ni l’écraser ; il passe au sol, le long du mur, hors du passage.\n- Fin de séance : éteignez le clavier et débranchez-le. C’est notre règle, plus stricte que la notice, qui demande de le débrancher s’il reste longtemps sans servir ou pendant un orage.\n- Orage : s’il est annoncé ou commence, débranchez avant, ou dès le premier grondement ; pas de séance de clavier tant qu’il dure.\n- Anomalie : si le clavier ou l’adaptateur sent le brûlé, fume, grésille ou devient très chaud, ou si le câble ou la fiche sont abîmés, l’enfant s’éloigne ; éteignez et débranchez à la prise, les mains sèches. Si une flamme apparaît ou si la fumée continue : tout le monde sort, fermez la porte et appelez le 18 ou le 112. Ne rallumez pas le clavier avant qu’un réparateur l’ait vérifié.\n- Boissons : rien à boire sur le clavier ni sur son support ; la gourde fermée reste par terre, loin du clavier et de la prise. Une goutte sur le dessus : essuyez-la avec un chiffon sec. Si du liquide entre dans le clavier : éteignez-le, débranchez-le à la prise les mains sèches, puis ne l’utilisez plus avant qu’un réparateur ou le service après-vente l’ait vérifié. Si de l’eau a atteint la prise ou le sol autour, ne touchez pas la fiche : coupez d’abord le courant au tableau électrique.\n- Support : table stable, ou stand bien de niveau, de préférence celui que recommande la notice, réglé et verrouillé par vous, pas au cran le plus haut. Les articulations peuvent pincer : doigts et pieds de l’enfant à distance pendant le réglage. Avant chaque séance, appuyez sur le clavier : s’il bouge, on ne joue pas. On ne s’appuie pas dessus et on n’y grimpe pas.\n- Volume : remettez-le au minimum avant de brancher un casque, puis réglez-le. Revérifiez-le à chaque changement de son, avant que l’enfant joue : certains sons sont plus forts. Casque : la moitié du volume au plus, une règle de la maison plus stricte que les 60 % conseillés par l’OMS. Si l’enfant entend moins bien, a des vertiges ou mal à la tête, médecin le jour même ; si ça siffle encore le lendemain, médecin.\n- Douleur : poignet, main, épaule, bras, cou ou dos qui font mal : on s’arrête pour aujourd’hui. Médecin si la douleur revient à chaque séance, ou en cas de gonflement, d’engourdissement, de fourmillements ou de faiblesse de la main.\n- Reprendre après un arrêt (douleur, son trop fort, clavier qui a bougé, goutte essuyée, orage terminé) : un autre jour, ou après avoir tout revérifié ensemble. Clavier sec ; câble et fiche intacts ; support verrouillé et immobile ; volume remis au minimum puis réglé ; vous êtes là ; l’enfant dit comment vont ses mains, ses poignets, ses épaules et ses oreilles. Après une douleur, seulement quand ça ne fait plus mal. Après du liquide entré dans le clavier, une odeur de brûlé, de la fumée, un grésillement, une forte chaleur ou un câble abîmé : pas de reprise avant qu’un réparateur ou le service après-vente l’ait vérifié.\n- Pause des mains au milieu de la leçon. Si l’enfant a un suivi pour ses mains, ses poignets, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : mains, posture et voix",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes mains, tes poignets et tes épaules.\n\nL’adulte branche le clavier : toi, tu ne touches ni la prise ni le câble, et tu ne marches pas dessus. Pas de boisson sur le clavier. Ne t’appuie pas sur le clavier ; s’il bouge, arrête et dis-le. Le clavier ou l’adaptateur sent le brûlé, fume ou grésille, ou de l’eau coule dessus : ne touche plus à rien, recule et appelle l’adulte.\n\nMal au poignet, à la main, à l’épaule, au cou ou au dos : arrête, dis-le, on s’arrête pour aujourd’hui. Casque : l’adulte règle le volume avant ; si un son fait mal, enlève le casque et dis-le. Enlève-le avant de te lever : son câble peut tirer le clavier.\n\nAu milieu de la leçon, pause : lâche les touches et secoue doucement les mains. Après un arrêt, on reprend seulement avec l’adulte, quand tout a été revérifié. S’arrêter n’est pas un échec.\n\nNe chante pas si ta voix est enrouée : joue sans chanter. Voix légère ; pendant la mue, chante plus bas."
+                },
+                {
+                  "title": "Choisir ta chanson",
+                  "instruction": "Choisis une chanson. Joue chaque accord sur la syllabe qui suit son nom, et laisse-le sonner jusqu’au suivant.\n\n1. « Frère Jacques » : seulement l’accord de do, au début de chaque mesure, comme ton bourdon.\n\n2. « Au clair de la lune », les 4 premiers vers. Ici, l’accord change plus souvent : joue lentement.\n[do] Au clair de la lu-[sol7]ne, [do] mon a-[sol7]mi Pier-[do]rot,\n[do] prête-moi ta plu-[sol7]me, [do] pour é-[sol7]crire un [do] mot.\n\n3. « L’Ode à la joie », fredonnée par l’adulte : un accord par mesure de 4 pulsations.\ndo / sol7 / do / sol7 / do / sol7 / do / do"
+                },
+                {
+                  "title": "Accompagner l’adulte",
+                  "instruction": "L’adulte chante ta chanson lentement, et tu l’accompagnes. Si tu te perds, garde l’accord de do et attends le début du vers suivant pour reprendre. Jouez-la 2 fois."
+                },
+                {
+                  "title": "À toi : ton accompagnement",
+                  "instruction": "Choisis le son de ton accompagnement : piano, orgue, cordes, ou un autre. Choisis ta nuance : doux pour une berceuse, plus fort pour une fête. Si tu veux, chante ou fredonne en jouant. Note tes choix dans le carnet."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Annonce ta chanson, puis accompagne l’adulte du début à la fin.\n\nSi tu veux, l’adulte t’enregistre, le son seulement. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : qu’est-ce qui était le plus dur, changer d’accord, écouter l’adulte ou garder la pulsation ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu as accompagné ta chanson du début à la fin pendant que l’adulte chantait, avec l’accord de do, ou avec do et sol7. Ton son et ta nuance sont dans le carnet.\n\nTes mains, tes poignets et tes épaules vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "Accompany a song",
+              "summary": "Choose a song and accompany the adult singing it, with the C chord, or with C and G7. You choose the sound and dynamics of your accompaniment.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation: your role is to sing, or to hum on “la” for “Ode to Joy”, slowly, while the child plays the chords. You do not need to be a musician. Prométhée does not listen to or grade the child’s playing.\n\nOnce the child is seated, at the start of the session, check the posture with the child: seated facing middle C, feet flat, elbows roughly level with the keyboard, wrists loose, shoulders relaxed.\n\nStarting note: the child shows you middle C and plays it; start on that note for “Frère Jacques” and “Au clair de la lune”. For “Ode to Joy”, start on E, the second white key to the right of middle C. Sing at the pace of their chords and wait for their hand at the changes. No need to sing perfectly in tune.\n\nVoice: closed water bottle on the floor, away from the keyboard; offer the child a sip at the start. No singing if the voice is hoarse. Voice hoarse for more than two weeks without a cold: talk to a doctor. If the child has trouble breathing, call 15 or 112 (in France).\n\nOptional recording: check first that the app does not save it online (cloud sync). Keep it only if the child agrees, on your phone, and send it to no one. Check the file name: some apps put the location in it. Listening back: loudspeaker at medium volume, or headphones at half at most with the phone’s volume limiter on."
+                },
+                {
+                  "title": "For the adult: reminders for the whole session",
+                  "instruction": "- One lesson per session, without running two together.\n- Power: you plug in and unplug the adapter, with dry hands, holding the plug. Use only the adapter named in the manual, plugged straight into a nearby wall socket, not a power strip. Nothing should rest on or pinch the cable; it runs along the floor, by the wall, out of the way.\n- End of session: switch the keyboard off and unplug it. This is our rule, stricter than the manual, which asks you to unplug it if it stays unused for a long time or during a thunderstorm.\n- Thunderstorm: if one is forecast or starts, unplug before, or at the first rumble; no keyboard session while it lasts.\n- Something wrong: if the keyboard or adapter smells of burning, smokes, crackles or gets very hot, or if the cable or plug is damaged, the child moves away; switch off and unplug at the socket, with dry hands. If a flame appears or the smoke goes on: everyone leaves, close the door and call 18 or 112 (in France). Do not switch the keyboard on again before a repair shop has checked it.\n- Drinks: nothing to drink on the keyboard or its stand; the closed water bottle stays on the floor, away from the keyboard and the socket. A drop on top: wipe it with a dry cloth. If liquid gets inside: switch it off, unplug it at the socket with dry hands, and don’t use it again until a repair shop or the maker’s service has checked it. If water has reached the socket or the floor around it, don’t touch the plug: first switch off the power at the fuse box.\n- Stand: a steady table, or a level stand, preferably the one the manual recommends, adjusted and locked by you, not at its highest notch. The joints can pinch: keep the child’s fingers and feet away while you adjust it. Before each session, press on the keyboard: if it moves, no playing. Nobody leans on it or climbs on it.\n- Volume: turn it to minimum before plugging in headphones, then set it. Check it again at every change of sound, before the child plays: some sounds are louder. Headphones: half the volume at most, a house rule stricter than the 60% advised by the WHO. If the child hears less well, feels dizzy or has a headache, see a doctor the same day; if the ringing is still there the next day, see a doctor.\n- Pain: a wrist, hand, shoulder, arm, neck or back that hurts: stop for today. See a doctor if the pain comes back at every session, or if there is swelling, numbness, tingling or weakness in the hand.\n- Starting again after a stop (pain, sound too loud, keyboard that moved, a drop wiped off, thunderstorm over): another day, or after checking everything again together. Keyboard dry; cable and plug intact; stand locked and steady; volume back to minimum then set; you are there; the child says how their hands, wrists, shoulders and ears feel. After pain, only once it no longer hurts. After liquid got inside the keyboard, a burning smell, smoke, crackling, strong heat or a damaged cable: no restart until a repair shop or the maker’s service has checked it.\n- Hand break halfway through the lesson. If the child is receiving care for their hands, wrists, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: hands, posture and voice",
+                  "instruction": "Before playing, tell the adult how your hands, wrists and shoulders feel.\n\nThe adult plugs in the keyboard: you don’t touch the plug or the cable, and you don’t step on it. No drinks on the keyboard. Don’t lean on the keyboard; if it moves, stop and say so. The keyboard or adapter smells of burning, smokes or crackles, or water spills on it: don’t touch anything, step back and call the adult.\n\nPain in your wrist, hand, shoulder, neck or back: stop, say so, we stop for today. Headphones: the adult sets the volume first; if a sound hurts, take them off and say so. Take them off before you stand up: their cable can pull the keyboard.\n\nHalfway through the lesson, break: let go of the keys and gently shake your hands. After a stop, we start again only with the adult, once everything has been checked again. Stopping is not a failure.\n\nDon’t sing if your voice is hoarse: play without singing. Light voice; while your voice is breaking, sing lower."
+                },
+                {
+                  "title": "Choose your song",
+                  "instruction": "Choose a song. Play each chord on the syllable that follows its name, and let it ring until the next one.\n\n1. “Frère Jacques”: only the C chord, at the start of each bar, like your drone.\n\n2. “Au clair de la lune”, the first 4 lines (“By the light of the moon, my friend Pierrot, lend me your pen to write a word”). Here, the chord changes more often: play slowly.\n[C] Au clair de la lu-[G7]ne, [C] mon a-[G7]mi Pier-[C]rot,\n[C] prête-moi ta plu-[G7]me, [C] pour é-[G7]crire un [C] mot.\n\n3. “Ode to Joy”, hummed by the adult: one chord per bar of 4 beats.\nC / G7 / C / G7 / C / G7 / C / C"
+                },
+                {
+                  "title": "Accompany the adult",
+                  "instruction": "The adult sings your song slowly, and you accompany them. If you get lost, keep the C chord and wait for the start of the next line to pick up again. Play it twice."
+                },
+                {
+                  "title": "Your turn: your accompaniment",
+                  "instruction": "Choose the sound of your accompaniment: piano, organ, strings, or another one. Choose your dynamics: soft for a lullaby, louder for a party. If you want, sing or hum while you play. Write your choices in your notebook."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Announce your song, then accompany the adult from start to end.\n\nIf you want, the adult records you, sound only. Don’t say your first name, your school or where you live. Prométhée does not receive the recording."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: what was hardest, changing chords, listening to the adult or keeping the beat?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You accompanied your song from start to end while the adult sang, with the C chord, or with C and G7. Your sound and dynamics are in your notebook.\n\nYour hands, wrists and shoulders feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "duo-concert",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Duo et concert en famille",
+              "summary": "Choisis ton programme et ton public, prépare un duo avec l’adulte, puis donne un petit concert en famille. Le concert est facultatif, et personne ne filme.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation : grands-parents à distance par appel audio, lancé par vous. La vidéo, seulement si vous le décidez, et sans capture d’écran. Le public ne filme pas. Vous n’avez pas besoin d’être musicien. Prométhée n’écoute pas et ne note pas le jeu de l’enfant.\n\nQuand l’enfant est assis, au début de la séance, vérifiez la posture avec l’enfant : assis face au do du milieu, pieds posés, coudes à peu près au niveau du clavier, poignets souples, épaules relâchées.\n\nVotre rôle dans le duo : pour la mélodie de l’enfant, appuyez le do juste à gauche du do du milieu au début de chaque mesure, comme un bourdon ; une seule note répétée suffit. Pour la chanson accompagnée, chantez pendant que l’enfant joue les accords. Après le concert, dites avec des mots ce que vous avez observé, par exemple « tes poignets sont restés souples », « tu as repris sans t’arrêter ».\n\nVoix : gourde fermée par terre, loin du clavier ; proposez à l’enfant de boire un peu au début. Pas de chant si la voix est enrouée. Voix enrouée plus de deux semaines sans rhume : parlez-en au médecin. Si l’enfant a du mal à respirer, appelez le 15 ou le 112.\n\nEnregistrement facultatif : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud). Ne le gardez que si l’enfant est d’accord, sur votre téléphone, et ne l’envoyez à personne. Vérifiez le nom du fichier : certaines applications y mettent le lieu. Réécoute : haut-parleur à volume moyen, ou casque à la moitié au plus avec le limiteur de volume du téléphone."
+                },
+                {
+                  "title": "Pour l’adulte : rappels pour toute la séance",
+                  "instruction": "- Une leçon par séance, sans en enchaîner deux.\n- Alimentation : c’est vous qui branchez et débranchez l’adaptateur, les mains sèches, en tenant la fiche. Utilisez seulement l’adaptateur indiqué par la notice, branché directement sur une prise murale proche, sans multiprise. Rien ne doit être posé sur le câble ni l’écraser ; il passe au sol, le long du mur, hors du passage.\n- Fin de séance : éteignez le clavier et débranchez-le. C’est notre règle, plus stricte que la notice, qui demande de le débrancher s’il reste longtemps sans servir ou pendant un orage.\n- Orage : s’il est annoncé ou commence, débranchez avant, ou dès le premier grondement ; pas de séance de clavier tant qu’il dure.\n- Anomalie : si le clavier ou l’adaptateur sent le brûlé, fume, grésille ou devient très chaud, ou si le câble ou la fiche sont abîmés, l’enfant s’éloigne ; éteignez et débranchez à la prise, les mains sèches. Si une flamme apparaît ou si la fumée continue : tout le monde sort, fermez la porte et appelez le 18 ou le 112. Ne rallumez pas le clavier avant qu’un réparateur l’ait vérifié.\n- Boissons : rien à boire sur le clavier ni sur son support ; la gourde fermée reste par terre, loin du clavier et de la prise. Une goutte sur le dessus : essuyez-la avec un chiffon sec. Si du liquide entre dans le clavier : éteignez-le, débranchez-le à la prise les mains sèches, puis ne l’utilisez plus avant qu’un réparateur ou le service après-vente l’ait vérifié. Si de l’eau a atteint la prise ou le sol autour, ne touchez pas la fiche : coupez d’abord le courant au tableau électrique.\n- Support : table stable, ou stand bien de niveau, de préférence celui que recommande la notice, réglé et verrouillé par vous, pas au cran le plus haut. Les articulations peuvent pincer : doigts et pieds de l’enfant à distance pendant le réglage. Avant chaque séance, appuyez sur le clavier : s’il bouge, on ne joue pas. On ne s’appuie pas dessus et on n’y grimpe pas.\n- Volume : remettez-le au minimum avant de brancher un casque, puis réglez-le. Revérifiez-le à chaque changement de son, avant que l’enfant joue : certains sons sont plus forts. Casque : la moitié du volume au plus, une règle de la maison plus stricte que les 60 % conseillés par l’OMS. Si l’enfant entend moins bien, a des vertiges ou mal à la tête, médecin le jour même ; si ça siffle encore le lendemain, médecin.\n- Douleur : poignet, main, épaule, bras, cou ou dos qui font mal : on s’arrête pour aujourd’hui. Médecin si la douleur revient à chaque séance, ou en cas de gonflement, d’engourdissement, de fourmillements ou de faiblesse de la main.\n- Reprendre après un arrêt (douleur, son trop fort, clavier qui a bougé, goutte essuyée, orage terminé) : un autre jour, ou après avoir tout revérifié ensemble. Clavier sec ; câble et fiche intacts ; support verrouillé et immobile ; volume remis au minimum puis réglé ; vous êtes là ; l’enfant dit comment vont ses mains, ses poignets, ses épaules et ses oreilles. Après une douleur, seulement quand ça ne fait plus mal. Après du liquide entré dans le clavier, une odeur de brûlé, de la fumée, un grésillement, une forte chaleur ou un câble abîmé : pas de reprise avant qu’un réparateur ou le service après-vente l’ait vérifié.\n- Pause des mains au milieu de la leçon. Si l’enfant a un suivi pour ses mains, ses poignets, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : clavier, voix, images et trac",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes mains, tes poignets et tes épaules.\n\nL’adulte branche le clavier : toi, tu ne touches ni la prise ni le câble, et tu ne marches pas dessus. Pas de boisson sur le clavier. Ne t’appuie pas sur le clavier ; s’il bouge, arrête et dis-le. Le clavier ou l’adaptateur sent le brûlé, fume ou grésille, ou de l’eau coule dessus : ne touche plus à rien, recule et appelle l’adulte.\n\nMal au poignet, à la main, à l’épaule, au cou ou au dos : arrête, dis-le, on s’arrête pour aujourd’hui. Casque : l’adulte règle le volume avant ; si un son fait mal, enlève le casque et dis-le. Enlève-le avant de te lever : son câble peut tirer le clavier.\n\nAu milieu de la leçon, pause : lâche les touches et secoue doucement les mains. Après un arrêt, on reprend seulement avec l’adulte, quand tout a été revérifié. S’arrêter n’est pas un échec.\n\nNe chante pas si ta voix est enrouée : joue sans chanter. Voix légère ; pendant la mue, chante plus bas.\n\nPersonne ne filme. Un souvenir sonore se garde seulement si tu es d’accord, dans la famille.\n\nLe trac, le cœur qui bat fort avant de jouer, est normal : respire lentement 3 fois. Si quelque chose fait mal, on s’arrête là."
+                },
+                {
+                  "title": "Choisir ton programme et ton public",
+                  "instruction": "Choisis 2 morceaux, 2 minutes environ en tout : ta mélodie au choix, ta mélodie de 4 mesures, ta chanson accompagnée ou une improvisation. Si tu veux, ajoute un final improvisé sur les touches noires. Écris ton programme dans le carnet.\n\nChoisis ton public : ta famille, un ours en peluche, ou les grands-parents au téléphone. Le concert est facultatif : pour l’adulte seul, ou un autre jour, ça va aussi."
+                },
+                {
+                  "title": "Répéter le duo",
+                  "instruction": "Un duo, c’est deux musiciens qui jouent ensemble. Pour ta mélodie, jouée en position de do, l’adulte joue un do grave au début de chaque mesure. Pour ta chanson, tu joues les accords et l’adulte chante. Asseyez-vous côte à côte, chacun avec la place de ses coudes, et jouez votre programme une fois, sans public."
+                },
+                {
+                  "title": "Jouer le concert",
+                  "instruction": "Annonce chaque morceau par son titre, puis joue-le. Si tu te trompes, continue ou reprends : ça arrive aussi aux musiciens.\n\nSi tu veux, l’adulte t’enregistre, le son seulement. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement."
+                },
+                {
+                  "title": "Écouter ton public",
+                  "instruction": "Chaque personne te dit une chose qu’elle a aimée. Il n’y a ni note ni classement. L’adulte te dit avec des mots ce qu’il a observé."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : de quoi es-tu fier ou fière ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton programme de 2 morceaux est dans le carnet. Tu l’as répété en duo, puis joué pour le public de ton choix, ou gardé pour un autre jour. L’adulte t’a dit ce qu’il a observé. Personne n’a filmé.\n\nTes mains, tes poignets et tes épaules vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "Duet and family concert",
+              "summary": "Choose your programme and your audience, prepare a duet with the adult, then give a short family concert. The concert is optional, and nobody films.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation: grandparents at a distance by audio call, started by you. Video only if you decide so, and without screenshots. The audience does not film. You do not need to be a musician. Prométhée does not listen to or grade the child’s playing.\n\nOnce the child is seated, at the start of the session, check the posture with the child: seated facing middle C, feet flat, elbows roughly level with the keyboard, wrists loose, shoulders relaxed.\n\nYour role in the duet: for the child’s melody, press the C just to the left of middle C at the start of each bar, like a drone; one repeated note is enough. For the accompanied song, sing while the child plays the chords. After the concert, say in words what you observed, for example “your wrists stayed loose”, “you picked up without stopping”.\n\nVoice: closed water bottle on the floor, away from the keyboard; offer the child a sip at the start. No singing if the voice is hoarse. Voice hoarse for more than two weeks without a cold: talk to a doctor. If the child has trouble breathing, call 15 or 112 (in France).\n\nOptional recording: check first that the app does not save it online (cloud sync). Keep it only if the child agrees, on your phone, and send it to no one. Check the file name: some apps put the location in it. Listening back: loudspeaker at medium volume, or headphones at half at most with the phone’s volume limiter on."
+                },
+                {
+                  "title": "For the adult: reminders for the whole session",
+                  "instruction": "- One lesson per session, without running two together.\n- Power: you plug in and unplug the adapter, with dry hands, holding the plug. Use only the adapter named in the manual, plugged straight into a nearby wall socket, not a power strip. Nothing should rest on or pinch the cable; it runs along the floor, by the wall, out of the way.\n- End of session: switch the keyboard off and unplug it. This is our rule, stricter than the manual, which asks you to unplug it if it stays unused for a long time or during a thunderstorm.\n- Thunderstorm: if one is forecast or starts, unplug before, or at the first rumble; no keyboard session while it lasts.\n- Something wrong: if the keyboard or adapter smells of burning, smokes, crackles or gets very hot, or if the cable or plug is damaged, the child moves away; switch off and unplug at the socket, with dry hands. If a flame appears or the smoke goes on: everyone leaves, close the door and call 18 or 112 (in France). Do not switch the keyboard on again before a repair shop has checked it.\n- Drinks: nothing to drink on the keyboard or its stand; the closed water bottle stays on the floor, away from the keyboard and the socket. A drop on top: wipe it with a dry cloth. If liquid gets inside: switch it off, unplug it at the socket with dry hands, and don’t use it again until a repair shop or the maker’s service has checked it. If water has reached the socket or the floor around it, don’t touch the plug: first switch off the power at the fuse box.\n- Stand: a steady table, or a level stand, preferably the one the manual recommends, adjusted and locked by you, not at its highest notch. The joints can pinch: keep the child’s fingers and feet away while you adjust it. Before each session, press on the keyboard: if it moves, no playing. Nobody leans on it or climbs on it.\n- Volume: turn it to minimum before plugging in headphones, then set it. Check it again at every change of sound, before the child plays: some sounds are louder. Headphones: half the volume at most, a house rule stricter than the 60% advised by the WHO. If the child hears less well, feels dizzy or has a headache, see a doctor the same day; if the ringing is still there the next day, see a doctor.\n- Pain: a wrist, hand, shoulder, arm, neck or back that hurts: stop for today. See a doctor if the pain comes back at every session, or if there is swelling, numbness, tingling or weakness in the hand.\n- Starting again after a stop (pain, sound too loud, keyboard that moved, a drop wiped off, thunderstorm over): another day, or after checking everything again together. Keyboard dry; cable and plug intact; stand locked and steady; volume back to minimum then set; you are there; the child says how their hands, wrists, shoulders and ears feel. After pain, only once it no longer hurts. After liquid got inside the keyboard, a burning smell, smoke, crackling, strong heat or a damaged cable: no restart until a repair shop or the maker’s service has checked it.\n- Hand break halfway through the lesson. If the child is receiving care for their hands, wrists, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: keyboard, voice, pictures and stage fright",
+                  "instruction": "Before playing, tell the adult how your hands, wrists and shoulders feel.\n\nThe adult plugs in the keyboard: you don’t touch the plug or the cable, and you don’t step on it. No drinks on the keyboard. Don’t lean on the keyboard; if it moves, stop and say so. The keyboard or adapter smells of burning, smokes or crackles, or water spills on it: don’t touch anything, step back and call the adult.\n\nPain in your wrist, hand, shoulder, neck or back: stop, say so, we stop for today. Headphones: the adult sets the volume first; if a sound hurts, take them off and say so. Take them off before you stand up: their cable can pull the keyboard.\n\nHalfway through the lesson, break: let go of the keys and gently shake your hands. After a stop, we start again only with the adult, once everything has been checked again. Stopping is not a failure.\n\nDon’t sing if your voice is hoarse: play without singing. Light voice; while your voice is breaking, sing lower.\n\nNobody films. A sound keepsake is kept only if you agree, within the family.\n\nStage fright, your heart beating hard before you play, is normal: breathe slowly 3 times. If something hurts, we stop there."
+                },
+                {
+                  "title": "Choose your programme and audience",
+                  "instruction": "Choose 2 pieces, about 2 minutes in all: your chosen melody, your 4-bar melody, your accompanied song or an improvisation. If you want, add an improvised finale on the black keys. Write your programme in your notebook.\n\nChoose your audience: your family, a teddy bear, or the grandparents on the phone. The concert is optional: playing for the adult alone, or on another day, is fine too."
+                },
+                {
+                  "title": "Rehearse the duet",
+                  "instruction": "A duet is two musicians playing together. For your melody, played in the C position, the adult plays a low C at the start of each bar. For your song, you play the chords and the adult sings. Sit side by side, each with room for your elbows, and play your programme once, without an audience."
+                },
+                {
+                  "title": "Play the concert",
+                  "instruction": "Announce each piece by its title, then play it. If you make a mistake, carry on or start again: it happens to musicians too.\n\nIf you want, the adult records you, sound only. Don’t say your first name, your school or where you live. Prométhée does not receive the recording."
+                },
+                {
+                  "title": "Listen to your audience",
+                  "instruction": "Each person tells you one thing they liked. There is no score and no ranking. The adult tells you in words what they observed."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: what are you proud of?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your 2-piece programme is in your notebook. You rehearsed it as a duet, then played it for the audience of your choice, or kept it for another day. The adult told you what they observed. Nobody filmed.\n\nYour hands, wrists and shoulders feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
