@@ -8,7 +8,7 @@ Client Android en React Native avec Expo SDK 58. Les décisions figurent dans `d
 
 ## Écrans et navigation
 
-Une fois l’appareil connecté, l’app ouvre l’accueil : profil, carte « Reprendre mon apprentissage » et accès aux parcours. Les écrans reprennent ceux du site (`apps/web/src/features/curriculum`) avec les mêmes routes de l’API, les mêmes clés de requête TanStack Query et les catalogues `@promethee/i18n` :
+Une fois l’appareil connecté, l’app ouvre l’accueil : profil, carte « Reprendre mon apprentissage », accès aux parcours et aux projets. Les écrans reprennent ceux du site (`apps/web/src/features/curriculum`) avec les mêmes routes de l’API, les mêmes clés de requête TanStack Query et les catalogues `@promethee/i18n` :
 
 - **Parcours** : cartes des parcours publiés, âge visé, « Adapté à ton âge » et progression ;
 - **Parcours détaillé** : en-tête, progression et chemin pédagogique, module par module, avec ses leçons ;
@@ -16,7 +16,16 @@ Une fois l’appareil connecté, l’app ouvre l’accueil : profil, carte « Re
 
 Cocher une étape enregistre le repère à l’étape suivante, ce qui la compte comme faite, comme lorsque le lecteur pas à pas du site avance. Cocher la dernière étape termine la leçon. Une étape faite ne se décoche pas, car l’API ne fait jamais reculer l’étape la plus avancée. La réalisation se choisit parmi les fichiers STL déjà déposés ; le dépôt et l’aperçu 3D restent sur le site.
 
-La navigation est une pile d’états (`src/navigation.ts`), sans routeur : chaque écran a sa page, remise en haut, et le bouton retour d’Android dépile jusqu’à l’accueil. La table `src/routes.tsx` donne pour chaque route son titre, sa clé et son écran ; un nouvel écran y ajoute son entrée. Le contenu publié (catalogue, parcours, leçon) et le profil restent en cache 5 minutes ; les données de l’apprenant sont rafraîchies par les écritures. Une bibliothèque comme React Navigation n’apporterait rien à quatre écrans et alourdirait l’APK. Les composants partagés (`src/components/ui.tsx`) respectent la cible tactile de 48 dp, 56 dp pour les réponses, et suivent le thème clair ou sombre du système avec `@promethee/design-tokens`.
+Les projets reprennent `apps/web/src/features/projects`, avec les mêmes routes et les mêmes clés (`projects`, `project`, `project-board`) :
+
+- **Nos projets** : projets partagés par tout l’atelier avec leur auteur, page par page, et formulaire « Nouveau projet » en bas de page, que le bouton du haut fait défiler à l’écran. Le nom est obligatoire (100 caractères au plus), la description facultative (2 000 au plus). Le projet créé s’ouvre aussitôt ;
+- **Projet** : nom, auteur, description et tableau des tâches, lu colonne par colonne (« À faire », « En cours », « Terminé »). Sans glisser-déposer, chaque carte porte un bouton « Déplacer vers… » par autre colonne, et « Modifier » ouvre la liste des personnes à qui l’attribuer. Chaque changement s’enregistre aussitôt avec la version lue ; une seule écriture à la fois. Si un autre compte a modifié la carte entre-temps, l’API répond 409, l’app l’annonce sur la carte et recharge le tableau. Le formulaire du bas ajoute une tâche, avec son attribution.
+
+Le site ne permet ni de modifier un projet ni de lui donner un statut, et l’API ne le prévoit pas : l’app non plus. Le matériel (BOM), l’inventaire et les fichiers rattachés restent sur le site.
+
+Le site suit les changements des autres comptes par le flux SSE de l’API. React Native n’a pas d’`EventSource`, et brancher ce flux demanderait une dépendance ou un client de flux maison derrière Access. L’app relit donc les projets sans cache : à chaque ouverture d’écran, au retour par « Retour », quand l’app revient au premier plan (`AppState` relié au `focusManager` de TanStack Query, `src/focus.ts`) et quand on tire la page vers le bas, ce qui relit toutes les requêtes de l’écran.
+
+La navigation est une pile d’états (`src/navigation.ts`), sans routeur : chaque écran a sa page, remise en haut, et le bouton retour d’Android dépile jusqu’à l’accueil. La table `src/routes.tsx` donne pour chaque route son titre, sa clé et son écran ; un nouvel écran y ajoute son entrée. Le contenu publié (catalogue, parcours, leçon) et le profil restent en cache 5 minutes ; les données de l’apprenant sont rafraîchies par les écritures, et les projets ne sont jamais gardés frais. Une bibliothèque comme React Navigation n’apporterait rien à six écrans et alourdirait l’APK. Les composants partagés (`src/components/ui.tsx`), dont `PageControls` pour les listes paginées, respectent la cible tactile de 48 dp, 56 dp pour les réponses, et suivent le thème clair ou sombre du système avec `@promethee/design-tokens`.
 
 ## Commandes
 

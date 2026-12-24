@@ -18,7 +18,7 @@ import { space, usePalette } from '../theme'
 
 /**
  * Home of the app: the profile, the « Reprendre » card that opens the
- * lesson, the way to the courses and the sign-out.
+ * lesson, the ways to the courses and the projects, and the sign-out.
  */
 export function HomeScreen({
   server,
@@ -77,6 +77,13 @@ export function HomeScreen({
           variant="outlined"
           label={t('dashboard:explore')}
           onPress={() => navigate({ name: 'catalog' })}
+        />
+      )}
+      {learner && (
+        <Button
+          variant="outlined"
+          label={t('navigation:projects')}
+          onPress={() => navigate({ name: 'projects' })}
         />
       )}
       <Panel>

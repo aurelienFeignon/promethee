@@ -9,6 +9,7 @@ import {
   QueryCache,
   QueryClient,
   QueryClientProvider,
+  useQueryClient,
 } from '@tanstack/react-query'
 import { createI18n, resolveLocale } from '@promethee/i18n'
 import {
@@ -22,6 +23,7 @@ import {
 import { configuredServer } from './config'
 import { initialLocale } from './i18n'
 import type { MobileClient } from './api'
+import { useAppFocus } from './focus'
 import { useNavigator } from './navigation'
 import { routeEntry } from './routes'
 import { AccessScreen } from './screens/AccessScreen'
@@ -33,11 +35,20 @@ import { loadState, saveLanguage } from './storage'
 type ErrorHandler = { current: (error: unknown) => void }
 
 /** Page frame with the language switch, shared by every step. */
-function Page({ title, children }: { title: string; children: ReactNode }) {
+function Page({
+  title,
+  children,
+  onRefresh,
+}: {
+  title: string
+  children: ReactNode
+  onRefresh?: () => Promise<unknown>
+}) {
   const { i18n } = useTranslation()
   return (
     <Screen
       title={title}
+      onRefresh={onRefresh}
       onLanguage={(language) => {
         const locale = resolveLocale(language)
         void saveLanguage(locale)
@@ -126,12 +137,18 @@ function SignedIn({
   onSignOut: () => Promise<void>
 }) {
   const { t } = useTranslation(['mobile', 'common', 'navigation'])
+  const queries = useQueryClient()
   const { route, navigate, back, canGoBack } = useNavigator()
   const profile = useProfile(client)
   const learner = profile.data && { client, userId: profile.data.id }
   const entry = routeEntry(route)
   return (
-    <Page key={entry.key(route)} title={t(entry.title)}>
+    <Page
+      key={entry.key(route)}
+      title={t(entry.title)}
+      // Pulling down reloads what the screen shows, published content too.
+      onRefresh={() => queries.refetchQueries({ type: 'active' })}
+    >
       {canGoBack && (
         <View style={{ flexDirection: 'row', gap: space(2), flexWrap: 'wrap' }}>
           <Button variant="outlined" label={t('back')} onPress={back} />
@@ -184,6 +201,7 @@ export function App({
       .then(setI18n)
   }, [])
   useEffect(() => () => queries.clear(), [queries])
+  useAppFocus()
   if (!i18n) return null
   return (
     <SafeAreaProvider>

@@ -1,8 +1,9 @@
-import { createContext, useContext, useRef } from 'react'
+import { createContext, useContext, useRef, useState } from 'react'
 import type { ComponentRef, ReactNode, RefObject } from 'react'
 import {
   ActivityIndicator,
   Pressable,
+  RefreshControl,
   ScrollView,
   StyleSheet,
   Text,
@@ -41,20 +42,32 @@ export function useScrollToView() {
   }
 }
 
-/** Page of the app: safe areas, brand, language and scrolling content. */
+/**
+ * Page of the app: safe areas, brand, language and scrolling content.
+ * With `onRefresh`, pulling the page down reloads it.
+ */
 export function Screen({
   title,
   children,
   onLanguage,
+  onRefresh,
 }: {
   title: string
   children: ReactNode
   onLanguage: (language: string) => void
+  onRefresh?: () => Promise<unknown>
 }) {
   const palette = usePalette()
   const { t, i18n } = useTranslation(['common', 'navigation'])
   const current = resolveLocale(i18n.resolvedLanguage)
   const scroll = useRef<ScrollViewRef>(null)
+  const [refreshing, setRefreshing] = useState(false)
+  const refresh =
+    onRefresh &&
+    (() => {
+      setRefreshing(true)
+      void onRefresh().finally(() => setRefreshing(false))
+    })
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.canvas }}>
       <StatusBar style="auto" />
@@ -62,6 +75,16 @@ export function Screen({
         ref={scroll}
         contentContainerStyle={{ padding: space(4), gap: space(5) }}
         keyboardShouldPersistTaps="handled"
+        refreshControl={
+          refresh && (
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={refresh}
+              colors={[palette.primary]}
+              progressBackgroundColor={palette.panel}
+            />
+          )
+        }
       >
         <View style={styles.header}>
           <Text
@@ -538,4 +561,37 @@ export function QueryState({
       </View>
     )
   return query.isPending ? <Message busy>{loadingText}</Message> : null
+}
+
+/** Previous and next page of a paged list, hidden when there is one page. */
+export function PageControls({
+  page,
+  hasMore,
+  onPageChange,
+}: {
+  page: number
+  hasMore: boolean
+  onPageChange: (page: number) => void
+}) {
+  const { t } = useTranslation('common')
+  if (page === 1 && !hasMore) return null
+  return (
+    <View style={[styles.wrap, { justifyContent: 'space-between' }]}>
+      <Button
+        variant="text"
+        label={t('previousPage')}
+        disabled={page === 1}
+        onPress={() => onPageChange(page - 1)}
+      />
+      <View accessible accessibilityLiveRegion="polite">
+        <Body>{t('currentPage', { page })}</Body>
+      </View>
+      <Button
+        variant="text"
+        label={t('nextPage')}
+        disabled={!hasMore}
+        onPress={() => onPageChange(page + 1)}
+      />
+    </View>
+  )
 }

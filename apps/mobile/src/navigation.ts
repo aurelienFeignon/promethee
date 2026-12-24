@@ -18,6 +18,8 @@ export type Route =
   | { name: 'catalog' }
   | { name: 'course'; courseSlug: string }
   | ({ name: 'lesson' } & LessonSlugs)
+  | { name: 'projects' }
+  | { name: 'project'; projectId: string }
 
 export type Navigate = (route: Route) => void
 

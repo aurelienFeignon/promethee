@@ -7,6 +7,8 @@ import { CatalogScreen } from './screens/CatalogScreen'
 import { CourseScreen } from './screens/CourseScreen'
 import { HomeScreen } from './screens/HomeScreen'
 import { LessonScreen } from './screens/LessonScreen'
+import { ProjectScreen } from './screens/ProjectScreen'
+import { ProjectsScreen } from './screens/ProjectsScreen'
 import type { useProfile } from './session/useSession'
 
 /** What every screen of the signed-in app may use. */
@@ -95,6 +97,24 @@ export const routes: RouteTable = {
       `lesson/${courseSlug}/${moduleSlug}/${lessonSlug}`,
     render: withLearner((route, { learner, navigate }) => (
       <LessonScreen learner={learner} slugs={route} navigate={navigate} />
+    )),
+  },
+  projects: {
+    title: 'projects:title',
+    key: () => 'projects',
+    render: withLearner((_route, { learner, navigate }) => (
+      <ProjectsScreen learner={learner} navigate={navigate} />
+    )),
+  },
+  project: {
+    title: 'navigation:projects',
+    key: ({ projectId }) => `project/${projectId}`,
+    render: withLearner(({ projectId }, { learner, navigate }) => (
+      <ProjectScreen
+        learner={learner}
+        projectId={projectId}
+        navigate={navigate}
+      />
     )),
   },
 }
