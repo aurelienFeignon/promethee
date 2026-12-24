@@ -26,6 +26,21 @@ export function useInventory() {
 /** Every query of the inventory starts with this key. */
 export const inventoryKey = (userId: string) => ['inventory', userId] as const
 
+/** The item selector of the project materials, read apart from the lists. */
+export const inventoryPickerKey = (userId: string) =>
+  ['inventory-picker', userId] as const
+
+/** Reads the lists and the item selector again after a stock change. */
+export function useInvalidateInventory(userId: string) {
+  const queryClient = useQueryClient()
+  return () =>
+    Promise.all(
+      [inventoryKey(userId), inventoryPickerKey(userId)].map((queryKey) =>
+        queryClient.invalidateQueries({ queryKey }),
+      ),
+    )
+}
+
 /**
  * A write of the inventory: a versioned write whose newer state is an
  * item. Every write refreshes the lists, whatever its outcome.
@@ -41,12 +56,11 @@ export function useInventoryWrite<T, V = void>({
   onSuccess: (result: T) => void
   onConflict?: (current: InventoryItem) => void
 }) {
-  const queryClient = useQueryClient()
+  const invalidate = useInvalidateInventory(userId)
   return useVersionedWrite<T, V, InventoryItem>({
     write,
     onSuccess,
     onConflict,
-    onSettled: () =>
-      queryClient.invalidateQueries({ queryKey: inventoryKey(userId) }),
+    onSettled: invalidate,
   })
 }

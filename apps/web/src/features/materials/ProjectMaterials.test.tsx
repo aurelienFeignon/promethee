@@ -641,3 +641,47 @@ it('shows the current bill after a conflict, then the shortages of a refusal', a
     { materials: [{ id: wheel.id, version: 1, itemVersion: 2 }] },
   ])
 })
+
+it('reads the item selector again after a use and after a missing item', async () => {
+  const covered = { ...pla, status: 'ok' as const }
+  const gone = item(5, { name: 'Vis M3' })
+  const api = mockApi({
+    [`GET ${billPath}`]: bill(covered),
+    'GET /inventory': inventory(gone),
+    [`POST ${billPath}/consumption`]: { status: 201, body: bill(covered).body },
+    [`POST ${billPath}`]: apiError('NOT_FOUND', 404),
+  })
+  const reads = (path: string) =>
+    api.calls.filter((call) => call.method === 'GET' && call.path === path)
+      .length
+  await renderSection()
+  await lineOf('PLA blanc')
+  const picker = screen.getByRole('combobox', {
+    name: /Article de l’inventaire/,
+  })
+  await userEvent.click(picker)
+  await screen.findByRole('option', { name: /Vis M3/ })
+  await userEvent.keyboard('{Escape}')
+  expect(reads('/inventory')).toBe(1)
+
+  // A use changes the stocks the selector shows.
+  await userEvent.click(
+    screen.getByRole('button', { name: 'Consommer pour ce projet' }),
+  )
+  await userEvent.click(
+    within(await screen.findByRole('dialog')).getByRole('button', {
+      name: 'Confirmer la consommation',
+    }),
+  )
+  await waitFor(() => expect(reads('/inventory')).toBe(2))
+
+  // An item deleted elsewhere: the bill and the selector are read again.
+  await userEvent.click(picker)
+  await userEvent.click(await screen.findByRole('option', { name: /Vis M3/ }))
+  await userEvent.click(
+    screen.getByRole('button', { name: 'Ajouter au projet' }),
+  )
+  expect(await screen.findByText('La ressource est introuvable.')).toBeTruthy()
+  await waitFor(() => expect(reads('/inventory')).toBe(3))
+  expect(reads(billPath)).toBe(2)
+})

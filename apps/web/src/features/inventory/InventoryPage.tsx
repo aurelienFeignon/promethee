@@ -206,7 +206,10 @@ export function InventoryPage({ userId }: { userId: string }) {
   // A link may open the page on a search (`?search=`), as the project
   // materials do for one item.
   const [params] = useSearchParams()
-  const [searchText, setSearchText] = useState(() => params.get('search') ?? '')
+  // Bounded as the API bounds a search.
+  const [searchText, setSearchText] = useState(() =>
+    (params.get('search') ?? '').slice(0, maxInventorySearch),
+  )
   // A new search starts again from the first page; an unchanged one (the
   // first render, spaces added) leaves the page alone.
   const [search, setSearch] = useDebouncedSearch(searchText, () => setPage(1))

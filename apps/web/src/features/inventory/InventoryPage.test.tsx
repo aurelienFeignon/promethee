@@ -683,6 +683,38 @@ it('opens on the search of a link from the project materials', async () => {
   ])
 })
 
+it('bounds a linked search to the length the API accepts', async () => {
+  const api = mockApi({ 'GET /inventory': page() })
+  await renderWithProviders(<InventoryPage userId={learner.id} />, {
+    route: `/workshop/inventory?search=${'a'.repeat(150)}`,
+  })
+  await screen.findByText('Aucun article ne correspond à ces filtres.')
+  expect(api.calls.map(({ url }) => url.searchParams.get('search'))).toEqual([
+    'a'.repeat(100),
+  ])
+})
+
+it('marks the item selector of the materials stale after a write', async () => {
+  mockApi({
+    'GET /inventory': page(item(1, { name: 'Pince' })),
+    [`DELETE /inventory/${uuid(1)}`]: { status: 204 },
+  })
+  const { client } = await renderPage()
+  const pickerKey = ['inventory-picker', learner.id, '']
+  client.setQueryData(pickerKey, page(item(1, { name: 'Pince' })).body)
+  await userEvent.click(
+    (await card('Pince')).getByRole('button', { name: 'Supprimer Pince' }),
+  )
+  await userEvent.click(
+    within(await screen.findByRole('dialog')).getByRole('button', {
+      name: 'Supprimer l’article',
+    }),
+  )
+  await waitFor(() =>
+    expect(client.getQueryState(pickerKey)?.isInvalidated).toBe(true),
+  )
+})
+
 it('goes back one page when the last item of a later page is deleted', async () => {
   const user = userEvent.setup()
   let deleted = false

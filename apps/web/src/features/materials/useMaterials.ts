@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { ApiError, ConflictError } from '@promethee/api-client'
 import type { BillOfMaterials, ProjectMaterial } from '@promethee/api-client'
-import { inventoryKey, useInventory } from '../inventory/useInventory'
+import { useInvalidateInventory, useInventory } from '../inventory/useInventory'
 
 /** The bill of materials of a project, as cached for a profile. */
 export const materialsKey = (userId: string, projectId: string) =>
@@ -24,6 +24,7 @@ export function useBillCache(userId: string, projectId: string) {
   const queryClient = useQueryClient()
   const key = materialsKey(userId, projectId)
   const invalidate = () => queryClient.invalidateQueries({ queryKey: key })
+  const invalidateInventory = useInvalidateInventory(userId)
   return {
     set: (bill: BillOfMaterials) => queryClient.setQueryData(key, bill),
     update: (change: (entries: ProjectMaterial[]) => ProjectMaterial[]) =>
@@ -47,14 +48,12 @@ export function useBillCache(userId: string, projectId: string) {
     invalidate,
     /** After a line write: read the bill again if it was stale. */
     settle: (error: Error | null) => {
-      if (
-        error instanceof ConflictError ||
-        (error instanceof ApiError && error.code === 'NOT_FOUND')
-      )
-        void invalidate()
+      const missing = error instanceof ApiError && error.code === 'NOT_FOUND'
+      if (missing || error instanceof ConflictError) void invalidate()
+      // The item may have left the inventory: the selector reads it again.
+      if (missing) void invalidateInventory()
     },
     /** After a use: the stocks of the inventory changed. */
-    invalidateInventory: () =>
-      queryClient.invalidateQueries({ queryKey: inventoryKey(userId) }),
+    invalidateInventory,
   }
 }

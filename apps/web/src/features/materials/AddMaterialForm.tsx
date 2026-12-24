@@ -16,6 +16,7 @@ import { QueryState } from '../../components/QueryState'
 import { useDebouncedSearch } from '../../components/useDebouncedSearch'
 import { useVersionedWrite } from '../../components/useVersionedWrite'
 import { parseWholeNumber } from '../../components/wholeNumber'
+import { inventoryPickerKey } from '../inventory/useInventory'
 import { useBillCache, useMaterials } from './useMaterials'
 
 /**
@@ -48,7 +49,7 @@ export function AddMaterialForm({
   const [submitted, setSubmitted] = useState(false)
   const choices = useQuery({
     // Out of the inventory key: the writes of the inventory leave it be.
-    queryKey: ['inventory-picker', userId, search],
+    queryKey: [...inventoryPickerKey(userId), search],
     queryFn: ({ signal }) => client.listInventory(1, { search }, signal),
     enabled: active,
     placeholderData: keepPreviousData,
