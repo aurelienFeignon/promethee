@@ -3,7 +3,12 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   test: {
     include: ['**/*.test.{ts,tsx}'],
-    exclude: ['**/node_modules/**', '**/dist/**'],
+    exclude: [
+      '**/node_modules/**',
+      '**/dist/**',
+      '.pnpm-store/**',
+      '.claude/**',
+    ],
     globalSetup: ['./vitest.global-setup.ts'],
     coverage: {
       provider: 'v8',

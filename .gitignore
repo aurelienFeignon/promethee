@@ -17,3 +17,4 @@ backups/
 coverage/
 .claude/settings.local.json
 .claude/worktrees/
+.pnpm-store/
