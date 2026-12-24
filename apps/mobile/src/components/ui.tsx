@@ -172,37 +172,33 @@ export function Screen({
             ))}
           </View>
         </View>
-        <Text
-          accessibilityRole="header"
-          style={{
-            ...headingFont,
-            color: palette.text,
-            fontSize: 26,
-            fontWeight: '800',
-          }}
-        >
-          {title}
-        </Text>
+        <Title size="page">{title}</Title>
         <PageScroll.Provider value={scroll}>{children}</PageScroll.Provider>
       </ScrollView>
     </SafeAreaView>
   )
 }
 
-/** Sizes of the titles: a page's subject, a card, an item in a card. */
+/**
+ * Sizes of the titles: the page, its subject, a card, an item in a card.
+ */
 const titleSizes = {
+  page: { fontSize: 26, fontWeight: '800' },
   large: { fontSize: 24, fontWeight: '800' },
   medium: { fontSize: 20, fontWeight: '700' },
   small: { fontSize: 18, fontWeight: '700' },
 } as const
 
-/** Heading of a page subject, a card or an item, in the text colour. */
+/** Heading of a page, a subject, a card or an item, in the heading face. */
 export function Title({
   children,
   size = 'medium',
+  tone = 'text',
 }: {
   children: ReactNode
   size?: keyof typeof titleSizes
+  /** Colour of the title: the text colour by default. */
+  tone?: Tone | 'text' | 'onPrimary'
 }) {
   const palette = usePalette()
   return (
@@ -210,7 +206,7 @@ export function Title({
       accessibilityRole="header"
       style={{
         ...headingFont,
-        color: palette.text,
+        color: palette[tone],
         flexShrink: 1,
         ...titleSizes[size],
       }}
@@ -331,6 +327,7 @@ export function Field({
         accessibilityHint={hint || undefined}
         placeholderTextColor={palette.muted}
         style={{
+          ...bodyFont,
           minHeight: touchSize,
           borderWidth: 1,
           borderColor: error ? palette.error : palette.field,
@@ -539,21 +536,9 @@ export function SectionTitle({
   tone?: Tone
   aside?: ReactNode
 }) {
-  const palette = usePalette()
   return (
     <View style={[styles.wrap, { justifyContent: 'space-between' }]}>
-      <Text
-        accessibilityRole="header"
-        style={{
-          ...headingFont,
-          flexShrink: 1,
-          color: palette[tone],
-          fontSize: 20,
-          fontWeight: '700',
-        }}
-      >
-        {children}
-      </Text>
+      <Title tone={tone}>{children}</Title>
       {aside}
     </View>
   )

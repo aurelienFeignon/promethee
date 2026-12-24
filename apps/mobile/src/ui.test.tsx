@@ -4,6 +4,7 @@ import { I18nextProvider } from 'react-i18next'
 import { designTokens } from '@promethee/design-tokens'
 import { createI18n } from '@promethee/i18n'
 import {
+  Field,
   Text as AppText,
   maxRefreshMs,
   Overline,
@@ -90,6 +91,7 @@ it('sets the titles in the heading face and any other text in the body face', as
         <SectionTitle>Matériel</SectionTitle>
         <AppText style={{ fontWeight: '700' }}>Trois vis</AppText>
         <Overline tone="primary">Reprendre</Overline>
+        <Field label="Nom" value="Robot" />
       </Screen>
     </I18nextProvider>,
   )
@@ -103,4 +105,7 @@ it('sets the titles in the heading face and any other text in the body face', as
   // An overline shows capitals but reads the words as written.
   expect(screen.getByLabelText('Reprendre')).toHaveTextContent('REPRENDRE')
   expect(face('REPRENDRE')).toBe(designTokens.font.body)
+  expect(screen.getByLabelText('Nom')).toHaveStyle({
+    fontFamily: designTokens.font.body,
+  })
 })

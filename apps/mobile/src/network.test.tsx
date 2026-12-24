@@ -1,4 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react-native'
+import { QueryClient } from '@tanstack/react-query'
 import { ApiError, ConflictError } from '@promethee/api-client'
 import { App } from './App'
 import { createNetworkStatus } from './network'
@@ -82,19 +83,28 @@ it(
     network.online = false
     await pullToRefresh()
     expect(await screen.findByText(offlineNotice)).toBeOnTheScreen()
-    // Still offline: the notice stays after the probe.
+    const alerts = screen.getAllByRole('alert').length
+    // Still offline: the notice stays after the probe, sent outside the
+    // cache. The profile already read stays, without an error of its own.
+    const probes = sentTo(calls, 'GET', '/info').length
     const profileReads = sentTo(calls, 'GET', '/me').length
     await comeBack()
     await waitFor(() =>
-      expect(sentTo(calls, 'GET', '/me')).toHaveLength(profileReads + 1),
+      expect(sentTo(calls, 'GET', '/info')).toHaveLength(probes + 1),
     )
     expect(screen.getByText(offlineNotice)).toBeOnTheScreen()
+    expect(sentTo(calls, 'GET', '/me')).toHaveLength(profileReads)
+    expect(screen.getAllByRole('alert')).toHaveLength(alerts)
+    expect(screen.queryByRole('button', { name: 'Se déconnecter' })).toBeNull()
+    expect(
+      screen.getByRole('header', { name: 'Bonjour Louve !' }),
+    ).toBeOnTheScreen()
 
     network.online = true
     await comeBack()
     await waitFor(() => expect(screen.queryByText(offlineNotice)).toBeNull())
     // The resume card that failed was read again.
-    expect(sentTo(calls, 'GET', '/me/resume').length).toBeGreaterThanOrEqual(3)
+    await waitFor(() => expect(screen.queryByRole('alert')).toBeNull())
   },
   multiScreen,
 )
@@ -104,18 +114,67 @@ describe('network status', () => {
     const network = createNetworkStatus()
     const changes = jest.fn()
     network.subscribe(changes)
-    network.settled(new ApiError('NETWORK_ERROR'))
+    network.settled(network.start(), new ApiError('NETWORK_ERROR'))
     expect(network.isOffline()).toBe(true)
     // A file refused on the phone tells nothing about the network.
-    network.settled(new ApiError('INVALID_ARTIFACT'))
-    network.settled(new Error('bug'))
+    network.settled(network.start(), new ApiError('INVALID_ARTIFACT'))
+    network.settled(network.start(), new Error('bug'))
     expect(network.isOffline()).toBe(true)
     // An error from the API is a reply: the workshop answers.
-    network.settled(new ConflictError({}))
+    network.settled(network.start(), new ConflictError({}))
     expect(network.isOffline()).toBe(false)
-    network.settled(new ApiError('NETWORK_ERROR'))
-    network.settled()
+    network.settled(network.start(), new ApiError('NETWORK_ERROR'))
+    network.settled(network.start())
     expect(network.isOffline()).toBe(false)
     expect(changes).toHaveBeenCalledTimes(4)
+  })
+
+  it('ignores the late failure of a request sent before the last reply', async () => {
+    const network = createNetworkStatus()
+    const queries = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    })
+    network.watch(queries)
+    let fail: (error: Error) => void = () => {}
+    const slow = queries.fetchQuery({
+      queryKey: ['slow'],
+      queryFn: () => new Promise((_resolve, reject) => (fail = reject)),
+    })
+    // Sent after the slow read, a write and a read get their replies.
+    await queries
+      .getMutationCache()
+      .build(queries, { mutationFn: async () => 'saved' })
+      .execute(undefined)
+    await queries.fetchQuery({ queryKey: ['fast'], queryFn: async () => 1 })
+    expect(network.isOffline()).toBe(false)
+    fail(new ApiError('NETWORK_ERROR'))
+    await expect(slow).rejects.toThrow('NETWORK_ERROR')
+    expect(network.isOffline()).toBe(false)
+    // A write of the app in the cache is no reply.
+    await expect(
+      queries.fetchQuery({
+        queryKey: ['lost'],
+        queryFn: () => Promise.reject(new ApiError('NETWORK_ERROR')),
+      }),
+    ).rejects.toThrow()
+    queries.setQueryData(['lost'], 2)
+    expect(network.isOffline()).toBe(true)
+    // A failed write sent after the last reply tells the network is lost.
+    network.settled(network.start())
+    await expect(
+      queries
+        .getMutationCache()
+        .build(queries, {
+          mutationFn: () => Promise.reject(new ApiError('NETWORK_ERROR')),
+        })
+        .execute(undefined),
+    ).rejects.toThrow()
+    expect(network.isOffline()).toBe(true)
+    // The probe answers.
+    await network.probe(async () => 'info')
+    expect(network.isOffline()).toBe(false)
+    await network.probe(() => Promise.reject(new ApiError('NETWORK_ERROR')))
+    expect(network.isOffline()).toBe(true)
+    queries.clear()
   })
 })

@@ -25,6 +25,28 @@ export default tseslint.config(
     languageOptions: { globals: globals.jest },
   },
   {
+    // Screens take the Text of the app, in the body face (components/ui).
+    files: ['apps/mobile/src/**/*.{ts,tsx}'],
+    ignores: [
+      'apps/mobile/src/components/ui.tsx',
+      'apps/mobile/src/ui.test.tsx',
+    ],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'react-native',
+              importNames: ['Text'],
+              message: 'Import Text from components/ui, in the body face.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     // CommonJS configuration read by Expo, Metro and Jest.
     files: ['apps/mobile/*.js'],
     languageOptions: { sourceType: 'commonjs' },

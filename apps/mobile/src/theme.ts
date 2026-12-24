@@ -29,12 +29,14 @@ export const space = (steps: number) => steps * designTokens.spacing
  */
 export const fonts = designTokens.font
 /**
- * Labels, pills and badges: the body face with the slight tracking of the
- * « label » style of the mockups (0.02 to 0.04 em). The site sets them in
- * JetBrains Mono; the app keeps it for the dimensions, as a mono label
- * wraps sooner on a phone.
+ * Labels, pills and badges: the body face of `Text` with the slight
+ * tracking of the « label » style of the mockups (0.02 to 0.04 em). The
+ * site sets them in JetBrains Mono; the app keeps it for the dimensions,
+ * as a mono label wraps sooner on a phone.
  */
-export const labelText = { fontFamily: fonts.body, letterSpacing: 0.4 } as const
+export const labelText = { letterSpacing: 0.4 } as const
+/** Dimensions of a drawing and technical values, such as a stock. */
+export const monoText = { fontFamily: fonts.mono } as const
 
 /** Applies a colour scheme to the whole app: `system` follows the device. */
 function applyTheme(mode: ThemeMode) {

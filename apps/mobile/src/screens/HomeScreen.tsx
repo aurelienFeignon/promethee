@@ -68,7 +68,8 @@ export function HomeScreen({
     <>
       <Panel>
         {profile.isPending && <Message busy>{t('mobile:loading')}</Message>}
-        {profile.isError && (
+        {/* A failed reload keeps the profile already read. */}
+        {profile.isError && !profile.data && (
           <>
             <RequestError error={profile.error} />
             <Button

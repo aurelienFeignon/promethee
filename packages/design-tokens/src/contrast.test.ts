@@ -1,4 +1,5 @@
-import { designTokens } from '@promethee/design-tokens'
+import { describe, expect, it } from 'vitest'
+import { designTokens } from './index.js'
 
 /** Relative luminance of a #rrggbb colour, as WCAG 2.2 defines it. */
 function luminance(hex: string) {

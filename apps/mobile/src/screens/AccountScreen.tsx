@@ -25,7 +25,7 @@ import {
 import { useExclusive } from '../exclusive'
 import type { Learner } from '../learning/queries'
 import { themeModes } from '../storage'
-import { fonts, radius, space, useThemeChoice, usePalette } from '../theme'
+import { radius, space, useThemeChoice, usePalette } from '../theme'
 
 /**
  * « Mon compte », as the account dialog of the site: the profile and its
@@ -101,18 +101,9 @@ function ProfileCard({
               backgroundColor: palette.primary,
             }}
           >
-            {/* Decorative initial in a disc of fixed size: it does not scale. */}
-            <Text
-              allowFontScaling={false}
-              style={{
-                fontFamily: fonts.heading,
-                color: palette.onPrimary,
-                fontSize: 26,
-                fontWeight: '800',
-              }}
-            >
+            <Title size="page" tone="onPrimary">
               {profile.displayName.slice(0, 1).toUpperCase()}
-            </Text>
+            </Title>
           </View>
         )}
         <View style={{ flex: 1 }}>

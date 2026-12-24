@@ -20,7 +20,7 @@ import {
 import type { Tone } from '../components/ui'
 import { conflictCurrent } from '../api'
 import { useQuantity } from '../format'
-import { fonts, radius, space, usePalette } from '../theme'
+import { monoText, radius, space, usePalette } from '../theme'
 import type { ProjectMaterialsState } from './queries'
 
 /** The status is always written; the colour only reinforces it. */
@@ -63,7 +63,7 @@ export function MaterialLine({
   const quantity = useQuantity()
   const { item } = line
   const name = { name: item.name }
-  const meta = { color: palette.muted, fontFamily: fonts.mono }
+  const meta = { ...monoText, color: palette.muted }
   return (
     <View
       style={{

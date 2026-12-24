@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { i18n as I18n } from 'i18next'
 import { I18nextProvider, useTranslation } from 'react-i18next'
@@ -133,6 +133,9 @@ function SignedIn({
   const queries = useQueryClient()
   const { route, navigate, back, canGoBack } = useNavigator()
   const profile = useProfile(client)
+  // Sent back in the foreground while offline, outside the cache: a failed
+  // read of the profile would turn home into its error.
+  const probe = useCallback(() => client.getInfo(), [client])
   const learner = profile.data && { client, userId: profile.data.id }
   const entry = routeEntry(route)
   return (
@@ -151,7 +154,7 @@ function SignedIn({
         )
       }
     >
-      <OfflineNotice />
+      <OfflineNotice probe={probe} />
       {canGoBack && (
         <View style={{ flexDirection: 'row', gap: space(2), flexWrap: 'wrap' }}>
           <Button variant="outlined" label={t('back')} onPress={back} />
@@ -193,17 +196,10 @@ export function App({
   const onError = useRef<ErrorHandler['current']>(() => {})
   const [network] = useState(createNetworkStatus)
   const [queries] = useState(() => {
-    const report = (error: unknown) => {
-      network.settled(error)
-      onError.current(error)
-    }
-    const reached = () => network.settled()
-    return new QueryClient({
-      queryCache: new QueryCache({ onError: report, onSuccess: reached }),
-      mutationCache: new MutationCache({
-        onError: report,
-        onSuccess: reached,
-      }),
+    const report = (error: unknown) => onError.current(error)
+    const client = new QueryClient({
+      queryCache: new QueryCache({ onError: report }),
+      mutationCache: new MutationCache({ onError: report }),
       defaultOptions: {
         // Coming back to the foreground reloads only the queries that ask
         // for it (the projects): a lesson keeps what it shows.
@@ -211,6 +207,8 @@ export function App({
         mutations: { retry: false },
       },
     })
+    network.watch(client)
+    return client
   })
   useEffect(() => {
     void loadState()
