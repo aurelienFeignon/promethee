@@ -44,7 +44,11 @@ jobs:
       mobile: ${{ github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' || steps.filter.outputs.mobile == 'true' }}
     steps:
       - uses: actions/checkout@v6
+        if: github.event_name != 'workflow_dispatch' && github.ref != 'refs/heads/main'
+      # Not needed when the output is forced: a failing diff (force-push)
+      # must not cost main its APK.
       - id: filter
+        if: github.event_name != 'workflow_dispatch' && github.ref != 'refs/heads/main'
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         with:
           filters: |
