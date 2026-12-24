@@ -3,8 +3,8 @@ import type { Page } from '@playwright/test'
 
 async function signIn(page: Page) {
   await page.goto('/')
-  await page.getByLabel('Adresse e-mail').fill('tester@example.com')
-  await page.getByLabel('Mot de passe').fill('test-only-password')
+  await page.getByLabel('Adresse e-mail').fill('maker@example.com')
+  await page.getByLabel('Mot de passe').fill('maker-test-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()
 }
@@ -130,7 +130,7 @@ test('plans the materials of a project, then uses them from the stock', async ({
   await expect(history).toHaveCount(2)
   await expect(history.first()).toContainText('−120 g · Utilisation')
   await expect(history.first()).toContainText('Projet : Robot BOM e2e')
-  await expect(history.first()).toContainText('Par Test Learner')
+  await expect(history.first()).toContainText('Par Test Maker')
   await page.keyboard.press('Escape')
 
   // An item listed by a project cannot be deleted.

@@ -30,6 +30,15 @@ const seed = spawnSync(
 )
 if (seed.status !== 0) process.exit(seed.status ?? 1)
 
+// A learner of its own for the project materials, so that its projects
+// never show up in the other specs, which run in parallel.
+const seedMaker = spawnSync(
+  'pnpm',
+  ['user:create', 'LEARNER', 'maker@example.com', 'Test Maker', '--born', born],
+  { env, input: 'maker-test-password', stdio: ['pipe', 'inherit', 'inherit'] },
+)
+if (seedMaker.status !== 0) process.exit(seedMaker.status ?? 1)
+
 const seedAdmin = spawnSync(
   'pnpm',
   ['user:create', 'ADMIN', 'reviewer@example.com', 'Test Admin'],
