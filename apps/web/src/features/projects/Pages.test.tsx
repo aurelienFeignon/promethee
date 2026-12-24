@@ -22,7 +22,7 @@ const emptyDetailRoutes = (id: string) => ({
   [`GET /projects/${id}/tasks`]: { body: { tasks: [], assignees: [] } },
   [`GET /projects/${id}/artifacts`]: { body: { entries: [] } },
   'GET /artifacts': { body: { entries: [], hasMore: false } },
-  [`GET /projects/${id}/materials`]: { body: { entries: [], shortLines: 0 } },
+  [`GET /projects/${id}/materials`]: { body: { entries: [] } },
   'GET /inventory': { body: { entries: [], hasMore: false } },
 })
 

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { inventoryItemSchema, maxInventoryQuantity } from './inventory.js'
-import { conflictSchema, versionSchema } from './shared.js'
+import { conflictSchema, optionalText, versionSchema } from './shared.js'
 
 /** Upper bound of the lines of one bill of materials, read in one page. */
 export const maxProjectMaterials = 100
@@ -14,12 +14,7 @@ export const materialStatuses = ['ok', 'short', 'low'] as const
 export const materialStatusSchema = z.enum(materialStatuses)
 
 const plannedQuantitySchema = z.number().int().min(1).max(maxInventoryQuantity)
-const noteSchema = z
-  .string()
-  .trim()
-  .max(500)
-  .nullable()
-  .transform((value) => value || null)
+const noteSchema = optionalText(500)
 
 export const projectMaterialInputSchema = z
   .object({
@@ -56,8 +51,6 @@ export const projectMaterialSchema = z.object({
 
 export const billOfMaterialsSchema = z.object({
   entries: z.array(projectMaterialSchema).max(maxProjectMaterials),
-  /** Number of lines whose stock does not cover the planned quantity. */
-  shortLines: z.number().int().min(0),
 })
 
 /**

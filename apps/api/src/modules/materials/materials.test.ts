@@ -132,10 +132,7 @@ describe('bill of materials access', () => {
 describe('bill of materials lines', () => {
   it('lists each line with the current stock and its status', async () => {
     const { id } = await project()
-    expect((await get(bill(id))).json()).toEqual({
-      entries: [],
-      shortLines: 0,
-    })
+    expect((await get(bill(id))).json()).toEqual({ entries: [] })
     const servos = await item()
     const pla = await item(filament)
     const created = await send('POST', bill(id), {
@@ -164,7 +161,6 @@ describe('bill of materials lines', () => {
     })
     // Another profile reads the same bill, in the order of the additions.
     const listed = (await get(bill(id))).json()
-    expect(listed.shortLines).toBe(1)
     expect(
       listed.entries.map(
         ({ item, status }: { item: { name: string }; status: string }) => [
@@ -184,7 +180,6 @@ describe('bill of materials lines', () => {
       note: null,
     })
     expect((await get(bill(id))).json()).toMatchObject({
-      shortLines: 0,
       entries: [
         { status: 'ok', shortage: 0, item: { quantity: 13 } },
         { status: 'low' },
@@ -325,7 +320,6 @@ describe('consumption for a project', () => {
     const response = await consume(id, lines.slice(0, 2).map(chosen))
     expect(response.statusCode).toBe(201)
     expect(response.json()).toMatchObject({
-      shortLines: 1,
       entries: [
         { item: { quantity: 1, version: 2 }, status: 'short', shortage: 1 },
         { item: { quantity: 380, version: 2 }, status: 'ok' },

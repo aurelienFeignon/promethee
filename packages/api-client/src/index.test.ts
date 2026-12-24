@@ -72,7 +72,7 @@ const material = {
   status: 'ok',
   shortage: 0,
 }
-const materials = { entries: [material], shortLines: 0 }
+const materials = { entries: [material] }
 const lesson = '/paths/free%20cad/modules/d%2Fx/lessons/s%3F1'
 
 let fetchMock: ReturnType<typeof vi.fn<typeof fetch>>

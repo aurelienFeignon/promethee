@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import {
   conflictSchema,
+  optionalText,
   pageQuerySchema,
   paged,
   versionSchema,
@@ -25,6 +26,8 @@ export const adjustmentReasons = [
 /** Upper bound of a stock and of one adjustment: a million units. */
 export const maxInventoryQuantity = 1_000_000
 export const inventoryPageSize = 50
+/** Longest search of the inventory list, as long as an item name. */
+export const maxInventorySearch = 100
 export const adjustmentPageSize = 20
 
 export const inventoryCategorySchema = z.enum(inventoryCategories)
@@ -32,17 +35,9 @@ export const inventoryUnitSchema = z.enum(inventoryUnits)
 export const adjustmentReasonSchema = z.enum(adjustmentReasons)
 
 const quantitySchema = z.number().int().min(0).max(maxInventoryQuantity)
-/** Optional text: blank is stored as null. */
-const optionalText = (max: number) =>
-  z
-    .string()
-    .trim()
-    .max(max)
-    .nullable()
-    .transform((value) => value || null)
 
 const metadataShape = {
-  name: z.string().trim().min(1).max(100),
+  name: z.string().trim().min(1).max(maxInventorySearch),
   category: inventoryCategorySchema,
   lowStockThreshold: quantitySchema.nullable(),
   location: optionalText(100),
@@ -80,7 +75,7 @@ export const inventoryListQuerySchema = z.object({
     .enum(['true', 'false'])
     .default('false')
     .transform((value) => value === 'true'),
-  search: z.string().trim().max(100).optional(),
+  search: z.string().trim().max(maxInventorySearch).optional(),
 })
 
 export const inventoryAdjustmentInputSchema = z

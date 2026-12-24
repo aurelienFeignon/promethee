@@ -1,4 +1,5 @@
 import type {
+  AdjustmentReason,
   InventoryAdjustmentData,
   InventoryFilters,
   InventoryItemData,
@@ -36,6 +37,43 @@ async function conflictOrMissing(reader: Reader, id: string) {
   return current
     ? ({ reason: 'CONFLICT', current } as const)
     : ({ reason: 'NOT_FOUND' } as const)
+}
+
+/**
+ * The only write of the journal: changes the stock of the version given,
+ * within the bounds of a stock, and records the adjustment that explains
+ * it. Null when the version is stale or the bounds refuse the change.
+ */
+export async function applyAdjustment(
+  transaction: Prisma.TransactionClient,
+  item: { id: string; version: number },
+  delta: number,
+  reason: AdjustmentReason,
+  note: string | null,
+  authorId: string,
+) {
+  const [written] = await transaction.inventoryItem.updateManyAndReturn({
+    where: {
+      id: item.id,
+      version: item.version,
+      quantity: { gte: -delta, lte: maxInventoryQuantity - delta },
+    },
+    data: { quantity: { increment: delta }, version: { increment: 1 } },
+  })
+  if (!written) return null
+  const adjustment = await transaction.inventoryAdjustment.create({
+    data: {
+      itemId: item.id,
+      itemVersion: written.version,
+      delta,
+      quantityAfter: written.quantity,
+      reason,
+      note,
+      authorId,
+    },
+    select: adjustmentFields,
+  })
+  return { item: written, adjustment: withAuthor(adjustment) }
 }
 
 export function createInventoryRepository(client: PrismaClient) {
@@ -101,38 +139,23 @@ export function createInventoryRepository(client: PrismaClient) {
       { version, delta, reason, note }: InventoryAdjustmentData,
     ) =>
       client.$transaction(async (transaction) => {
-        // One guard: the version and the bounds of the resulting quantity.
-        const [item] = await transaction.inventoryItem.updateManyAndReturn({
-          where: {
-            id,
-            version,
-            quantity: { gte: -delta, lte: maxInventoryQuantity - delta },
-          },
-          data: { quantity: { increment: delta }, version: { increment: 1 } },
-        })
-        if (!item) {
-          // Only a refused write reads the item, to tell why.
-          const current = await find(transaction, id)
-          if (!current) return { reason: 'NOT_FOUND' } as const
-          if (current.version !== version)
-            return { reason: 'CONFLICT', current } as const
-          if (current.quantity + delta < 0)
-            return { reason: 'INSUFFICIENT_STOCK', current } as const
-          return { reason: 'TOO_LARGE' } as const
-        }
-        const adjustment = await transaction.inventoryAdjustment.create({
-          data: {
-            itemId: id,
-            itemVersion: item.version,
-            delta,
-            quantityAfter: item.quantity,
-            reason,
-            note,
-            authorId,
-          },
-          select: adjustmentFields,
-        })
-        return { item, adjustment: withAuthor(adjustment) } as const
+        const written = await applyAdjustment(
+          transaction,
+          { id, version },
+          delta,
+          reason,
+          note,
+          authorId,
+        )
+        if (written) return written
+        // Only a refused write reads the item, to tell why.
+        const current = await find(transaction, id)
+        if (!current) return { reason: 'NOT_FOUND' } as const
+        if (current.version !== version)
+          return { reason: 'CONFLICT', current } as const
+        if (current.quantity + delta < 0)
+          return { reason: 'INSUFFICIENT_STOCK', current } as const
+        return { reason: 'TOO_LARGE' } as const
       }),
     /**
      * Deletes the version the client knows, with its journal. An item that

@@ -77,12 +77,7 @@ const pla = line(2, {
 })
 const wheel = line(3, { item: item(3, { name: 'Roue' }), quantity: 2 })
 
-const bill = (...entries: ProjectMaterial[]) => ({
-  body: {
-    entries,
-    shortLines: entries.filter(({ status }) => status === 'short').length,
-  },
-})
+const bill = (...entries: ProjectMaterial[]) => ({ body: { entries } })
 const inventory = (...entries: InventoryItem[]) => ({
   body: { entries, hasMore: false },
 })

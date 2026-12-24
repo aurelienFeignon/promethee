@@ -5,6 +5,7 @@ import type {
 } from '@promethee/contracts'
 import { maxProjectMaterials } from '@promethee/contracts'
 import type { Prisma, PrismaClient } from '../generated/prisma/client.js'
+import { applyAdjustment } from './inventory.js'
 
 const materialFields = {
   id: true,
@@ -15,6 +16,15 @@ const materialFields = {
 } as const
 
 type Reader = Pick<Prisma.TransactionClient, 'projectMaterial'>
+
+const lineOrder = [{ createdAt: 'asc' }, { id: 'asc' }] as const
+
+/** The project with the fields selected, or null when it does not exist. */
+const findProject = <S extends Prisma.ProjectSelect>(
+  reader: Pick<Prisma.TransactionClient, 'project'>,
+  id: string,
+  select: S,
+) => reader.project.findUnique({ where: { id }, select })
 
 const findLine = (reader: Reader, projectId: string, id: string) =>
   reader.projectMaterial.findFirst({
@@ -27,7 +37,7 @@ const listLines = (reader: Reader, projectId: string) =>
   reader.projectMaterial.findMany({
     where: { projectId },
     select: materialFields,
-    orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+    orderBy: [...lineOrder],
     take: maxProjectMaterials,
   })
 
@@ -51,23 +61,21 @@ async function conflictOrMissing(
 export function createMaterialsRepository(client: PrismaClient) {
   return {
     /** The bill, or null when the project does not exist. */
-    list: (projectId: string) =>
-      client.$transaction(async (transaction) =>
-        (await transaction.project.findUnique({
-          where: { id: projectId },
-          select: { id: true },
-        }))
-          ? listLines(transaction, projectId)
-          : null,
-      ),
+    list: async (projectId: string) =>
+      (
+        await findProject(client, projectId, {
+          materials: {
+            select: materialFields,
+            orderBy: [...lineOrder],
+            take: maxProjectMaterials,
+          },
+        })
+      )?.materials ?? null,
     /** A line per item: adding an item already listed returns that line. */
     add: (projectId: string, { itemId, quantity, note }: ProjectMaterialData) =>
       client.$transaction(async (transaction) => {
         const [project, item, existing, count] = await Promise.all([
-          transaction.project.findUnique({
-            where: { id: projectId },
-            select: { id: true },
-          }),
+          findProject(transaction, projectId, { id: true }),
           transaction.inventoryItem.findUnique({
             where: { id: itemId },
             select: { id: true },
@@ -124,9 +132,8 @@ export function createMaterialsRepository(client: PrismaClient) {
       note: (project: { title: string }) => string,
     ) =>
       client.$transaction(async (transaction) => {
-        const project = await transaction.project.findUnique({
-          where: { id: projectId },
-          select: { title: true },
+        const project = await findProject(transaction, projectId, {
+          title: true,
         })
         if (!project) return { reason: 'NOT_FOUND' } as const
         const lines = await transaction.projectMaterial.findMany({
@@ -153,26 +160,17 @@ export function createMaterialsRepository(client: PrismaClient) {
           return { reason: 'INSUFFICIENT_STOCK', shortages } as const
         const text = note(project)
         for (const { item, quantity } of checked) {
-          // The versions were just read in this transaction: the guard
-          // only repeats them.
-          const [used] = await transaction.inventoryItem.updateManyAndReturn({
-            where: { id: item.id, version: item.version },
-            data: {
-              quantity: { decrement: quantity },
-              version: { increment: 1 },
-            },
-          })
-          await transaction.inventoryAdjustment.create({
-            data: {
-              itemId: item.id,
-              itemVersion: used!.version,
-              delta: -quantity,
-              quantityAfter: used!.quantity,
-              reason: 'USE',
-              note: text,
-              authorId,
-            },
-          })
+          // The versions and stocks were just checked in this transaction:
+          // a refusal here would be a bug, and undoes the whole use.
+          const used = await applyAdjustment(
+            transaction,
+            item,
+            -quantity,
+            'USE',
+            text,
+            authorId,
+          )
+          if (!used) throw new Error(`Stock of ${item.id} changed mid-use`)
         }
         return { materials: await listLines(transaction, projectId) } as const
       }),

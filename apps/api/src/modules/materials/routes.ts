@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify'
+import type { FastifyPluginAsync, FastifyRequest } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import {
   billOfMaterialsConflictSchema,
@@ -24,6 +24,7 @@ import type { MaterialsRepository } from '@promethee/database'
 import { resolveLocale } from '@promethee/i18n/locales'
 import { requireProfile } from '../auth/require-profile.js'
 import { serializeItem } from '../inventory/serialize.js'
+import { conflict, missed, notFound } from '../replies.js'
 
 interface Options {
   repository: MaterialsRepository
@@ -54,13 +55,9 @@ function serializeLine({ item, ...line }: LineRecord): ProjectMaterial {
   }
 }
 
-function serializeBill(lines: LineRecord[]): BillOfMaterials {
-  const entries = lines.map(serializeLine)
-  return {
-    entries,
-    shortLines: entries.filter(({ status }) => status === 'short').length,
-  }
-}
+const serializeBill = (lines: LineRecord[]): BillOfMaterials => ({
+  entries: lines.map(serializeLine),
+})
 
 /** The note of a consumption adjustment, in the language of its author. */
 const consumptionNote = (request: FastifyRequest) => {
@@ -71,20 +68,6 @@ const consumptionNote = (request: FastifyRequest) => {
 
 const params = z.object({ id: z.uuid() })
 const lineParams = params.extend({ materialId: z.uuid() })
-const notFound = (reply: FastifyReply) =>
-  reply.status(404).send({ error: { code: 'NOT_FOUND' } })
-/** A versioned write that matched nothing: the line changed or is gone. */
-const missed = (
-  reply: FastifyReply,
-  result: { reason: 'CONFLICT'; current: LineRecord } | { reason: 'NOT_FOUND' },
-) =>
-  result.reason === 'CONFLICT'
-    ? reply.status(409).send({
-        error: { code: 'CONFLICT' },
-        current: serializeLine(result.current),
-      })
-    : notFound(reply)
-
 /**
  * Bill of materials of a project, read against the shared inventory. Every
  * signed-in profile reads and writes it; writes carry the version the
@@ -145,7 +128,7 @@ export const materialsRoutes: FastifyPluginAsync<Options> = async (
             params: { limit: maxProjectMaterials },
           },
         })
-      if (result.reason) return missed(reply, result)
+      if (result.reason) return missed(reply, result, serializeLine)
       return reply.status(201).send(serializeLine(result.material))
     },
   )
@@ -172,7 +155,7 @@ export const materialsRoutes: FastifyPluginAsync<Options> = async (
       const result = await repository.update(id, materialId, request.body)
       if ('material' in result)
         return reply.status(200).send(serializeLine(result.material))
-      return missed(reply, result)
+      return missed(reply, result, serializeLine)
     },
   )
 
@@ -200,7 +183,7 @@ export const materialsRoutes: FastifyPluginAsync<Options> = async (
         request.query.version,
       )
       if ('deleted' in result) return reply.status(204).send()
-      return missed(reply, result)
+      return missed(reply, result, serializeLine)
     },
   )
 
@@ -232,10 +215,7 @@ export const materialsRoutes: FastifyPluginAsync<Options> = async (
         case 'NOT_FOUND':
           return notFound(reply)
         case 'CONFLICT':
-          return reply.status(409).send({
-            error: { code: 'CONFLICT' },
-            current: serializeBill(result.current),
-          })
+          return conflict(reply, result.current, serializeBill)
         case 'INSUFFICIENT_STOCK':
           return reply.status(400).send({
             error: {

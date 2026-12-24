@@ -3,6 +3,15 @@ import { z } from 'zod'
 /** Version sent back by a client to protect a write against concurrent ones. */
 export const versionSchema = z.number().int().positive().max(2147483646)
 
+/** Optional text: blank is stored as null. */
+export const optionalText = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .nullable()
+    .transform((value) => value || null)
+
 /** Page number of a paginated list, first page by default. */
 export const pageQuerySchema = z.coerce
   .number()
