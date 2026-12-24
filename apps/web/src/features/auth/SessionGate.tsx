@@ -16,6 +16,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { LibraryPage } from '../library/LibraryPage'
 import { ProgressPage, progressPaths } from '../curriculum/ProgressPage'
 import { ProjectsPage, ProjectPage } from '../projects/Pages'
+import { InventoryPage } from '../inventory/InventoryPage'
 import { WorkshopLayout } from '../../layouts/WorkshopLayout'
 import { CatalogPage, CoursePage } from '../curriculum/Pages'
 import { LessonPage } from '../curriculum/LessonPage'
@@ -149,6 +150,10 @@ export function SessionGate() {
           <Route
             path="projects/:projectId"
             element={<ProjectPage userId={profile.id} />}
+          />
+          <Route
+            path="workshop/inventory"
+            element={<InventoryPage key={profile.id} userId={profile.id} />}
           />
           {(['skills', 'history'] as const).map((view) => (
             <Route

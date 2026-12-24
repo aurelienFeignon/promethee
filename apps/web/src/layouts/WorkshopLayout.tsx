@@ -11,7 +11,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material'
-import { NavLink, useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Preferences } from '../components/Preferences'
 import { WorkshopBrand } from '../components/WorkshopBrand'
@@ -49,14 +49,18 @@ const ellipsisSx = {
   lineHeight: 1.3,
 } as const
 
-// Five destinations: the bottom bar of small screens holds no more.
+// Five destinations: the bottom bar of small screens holds no more. The
+// workshop inventory belongs to the projects, which lead to it.
 const sections = [
-  ['/', 'navigation:home', 'home'],
-  ['/paths', 'navigation:paths', 'paths'],
-  ['/projects', 'navigation:projects', 'projects'],
-  ['/library', 'navigation:library', 'library'],
-  ['/progress', 'navigation:progress', 'skills'],
+  ['/', 'navigation:home', 'home', []],
+  ['/paths', 'navigation:paths', 'paths', []],
+  ['/projects', 'navigation:projects', 'projects', ['/workshop']],
+  ['/library', 'navigation:library', 'library', []],
+  ['/progress', 'navigation:progress', 'skills', []],
 ] as const
+
+const within = (pathname: string, url: string) =>
+  pathname === url || pathname.startsWith(url + '/')
 
 export function WorkshopLayout({
   children,
@@ -86,11 +90,17 @@ export function WorkshopLayout({
   }, [pathname])
   // The lesson player keeps the bottom of small screens for its own actions.
   const focused = pathname.endsWith('/play')
-  const current = sections.find(([url]) =>
+  const current = sections.find(([url, , , aliases]) =>
     url === '/'
       ? pathname === '/'
-      : pathname === url || pathname.startsWith(url + '/'),
+      : [url, ...aliases].some((prefix) => within(pathname, prefix)),
   )
+  const link = (section: (typeof sections)[number]) => ({
+    component: Link,
+    to: section[0],
+    'aria-current': section === current ? ('page' as const) : undefined,
+    className: section === current ? 'active' : undefined,
+  })
   return (
     <Box
       sx={{
@@ -119,13 +129,11 @@ export function WorkshopLayout({
       >
         <WorkshopBrand />
         <Stack component="nav" aria-label={t('navigation')} spacing={2}>
-          {sections.map(([to, label, icon]) => (
+          {sections.map((section) => (
             <Button
-              key={to}
-              component={NavLink}
-              to={to}
-              end={to === '/'}
-              startIcon={<WorkshopIcon icon={icon} />}
+              key={section[0]}
+              {...link(section)}
+              startIcon={<WorkshopIcon icon={section[2]} />}
               sx={{
                 justifyContent: 'flex-start',
                 color: 'text.secondary',
@@ -139,7 +147,7 @@ export function WorkshopLayout({
                 },
               }}
             >
-              {t(label)}
+              {t(section[1])}
             </Button>
           ))}
         </Stack>
@@ -264,12 +272,10 @@ export function WorkshopLayout({
             pb: 'env(safe-area-inset-bottom)',
           }}
         >
-          {sections.map(([to, label, icon]) => (
+          {sections.map((section) => (
             <Button
-              key={to}
-              component={NavLink}
-              to={to}
-              end={to === '/'}
+              key={section[0]}
+              {...link(section)}
               sx={{
                 p: '8px 2px',
                 gap: 1,
@@ -302,8 +308,8 @@ export function WorkshopLayout({
                 },
               }}
             >
-              <WorkshopIcon icon={icon} fontSize="medium" />
-              {t(label)}
+              <WorkshopIcon icon={section[2]} fontSize="medium" />
+              {t(section[1])}
             </Button>
           ))}
         </Box>

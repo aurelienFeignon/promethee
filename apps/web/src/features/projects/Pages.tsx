@@ -112,14 +112,29 @@ export function ProjectsPage({ userId }: { userId: string }) {
         eyebrow={t('eyebrow')}
         title={t('title')}
         action={
-          // The form stays on the page: the action leads to its first field.
-          <Button
-            variant="contained"
-            startIcon={<WorkshopIcon icon="add" />}
-            onClick={() => document.getElementById(titleId)?.focus()}
+          <Stack
+            direction="row"
+            spacing={2}
+            useFlexGap
+            sx={{ flexWrap: 'wrap' }}
           >
-            {t('newProject')}
-          </Button>
+            <Button
+              component={Link}
+              to="/workshop/inventory"
+              variant="outlined"
+              startIcon={<WorkshopIcon icon="inventory" />}
+            >
+              {t('inventory')}
+            </Button>
+            {/* The form stays on the page: the action leads to its first field. */}
+            <Button
+              variant="contained"
+              startIcon={<WorkshopIcon icon="add" />}
+              onClick={() => document.getElementById(titleId)?.focus()}
+            >
+              {t('newProject')}
+            </Button>
+          </Stack>
         }
       />
       <QueryState

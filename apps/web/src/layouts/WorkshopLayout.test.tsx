@@ -91,6 +91,8 @@ it.each([
   ['/paths/freecad/modules/discovery/lessons/first-sketch', 'Parcours'],
   ['/progress/history', 'Progrès'],
   ['/projects/42', 'Projets'],
+  // The inventory is reached from the projects.
+  ['/workshop/inventory', 'Projets'],
 ])('marks the section of %s as current', async (route, section) => {
   await renderLayout(route)
   for (const nav of navigations())

@@ -16,6 +16,7 @@ import FlagOutlined from '@mui/icons-material/FlagOutlined'
 import HistoryOutlined from '@mui/icons-material/HistoryOutlined'
 import HomeOutlined from '@mui/icons-material/HomeOutlined'
 import InboxOutlined from '@mui/icons-material/InboxOutlined'
+import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined'
 import LightbulbOutlined from '@mui/icons-material/LightbulbOutlined'
 import LocalFireDepartment from '@mui/icons-material/LocalFireDepartment'
 import MilitaryTechOutlined from '@mui/icons-material/MilitaryTechOutlined'
@@ -24,6 +25,7 @@ import QuizOutlined from '@mui/icons-material/QuizOutlined'
 import RocketLaunchOutlined from '@mui/icons-material/RocketLaunchOutlined'
 import ScheduleOutlined from '@mui/icons-material/ScheduleOutlined'
 import ViewInArOutlined from '@mui/icons-material/ViewInArOutlined'
+import WarningAmberOutlined from '@mui/icons-material/WarningAmberOutlined'
 
 /** Material Symbols of the Stitch screens, by role in the application. */
 const icons = {
@@ -50,6 +52,8 @@ const icons = {
   next: ArrowForward,
   play: PlayArrow,
   close: Close,
+  inventory: Inventory2Outlined,
+  warning: WarningAmberOutlined,
 } satisfies Record<string, ComponentType<SvgIconProps>>
 
 export type WorkshopIconName = keyof typeof icons

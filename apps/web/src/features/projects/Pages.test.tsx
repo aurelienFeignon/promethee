@@ -66,6 +66,12 @@ it('titles the page and leads its heading action to the creation form', async ()
   const header = screen.getByRole('heading', { level: 1, name: 'Nos projets' })
     .parentElement!.parentElement!
   expect(header.textContent).toContain('Chantiers et créations')
+  // The workshop inventory is reached from the projects.
+  expect(
+    screen
+      .getByRole('link', { name: 'Inventaire de l’atelier' })
+      .getAttribute('href'),
+  ).toBe('/workshop/inventory')
   await userEvent.click(screen.getByRole('button', { name: 'Nouveau projet' }))
   expect(document.activeElement).toBe(screen.getByLabelText(/Nom du projet/))
 })

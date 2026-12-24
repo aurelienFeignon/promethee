@@ -44,5 +44,6 @@
   "attaching": "Attaching…",
   "emptyLibrary": "The library does not contain any files yet.",
   "openLibrary": "Upload a file to the library",
-  "eyebrow": "Builds and creations"
+  "eyebrow": "Builds and creations",
+  "inventory": "Workshop inventory"
 }

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ReactNode, Ref } from 'react'
 import Box from '@mui/material/Box'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
@@ -20,6 +20,7 @@ export function PageHeading({
   action,
   language,
   hero = false,
+  headingRef,
 }: {
   title: string
   summary?: string
@@ -28,6 +29,8 @@ export function PageHeading({
   language?: string
   /** Welcome banners use the larger Stitch headline. */
   hero?: boolean
+  /** Lets the page move the focus to its title, after a deletion say. */
+  headingRef?: Ref<HTMLHeadingElement>
 }) {
   return (
     <Stack
@@ -46,6 +49,8 @@ export function PageHeading({
           lang={language}
           component="h1"
           variant="h1"
+          ref={headingRef}
+          tabIndex={headingRef ? -1 : undefined}
           sx={hero ? heroSx : undefined}
         >
           {title}
