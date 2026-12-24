@@ -9,6 +9,7 @@ import {
 } from '../learning/queries'
 import type { Learner } from '../learning/queries'
 import {
+  CourseArt,
   CourseAudience,
   FallbackNotice,
   LessonProgress,
@@ -72,6 +73,7 @@ function CourseCard({
   const palette = usePalette()
   return (
     <Panel>
+      <CourseArt slug={course.slug} />
       <View style={{ gap: space(2) }}>
         <Text
           accessibilityRole="header"

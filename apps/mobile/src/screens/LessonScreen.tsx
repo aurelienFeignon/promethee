@@ -40,7 +40,7 @@ import {
 } from '../learning/queries'
 import type { Learner } from '../learning/queries'
 import type { LessonSlugs, Navigate } from '../navigation'
-import { monoFont, space, touchSize, usePalette } from '../theme'
+import { labelText, space, touchSize, usePalette } from '../theme'
 
 /**
  * A lesson as on the site's lesson page: objective, steps to tick, diagram
@@ -166,7 +166,7 @@ function LessonHero({
 }) {
   const { t } = useTranslation('curriculum')
   const palette = usePalette()
-  const crumb = { fontFamily: monoFont, fontSize: 13 } as const
+  const crumb = { ...labelText, fontSize: 13 } as const
   return (
     <Panel>
       <View

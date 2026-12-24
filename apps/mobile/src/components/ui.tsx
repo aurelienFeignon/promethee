@@ -16,7 +16,7 @@ import { StatusBar } from 'expo-status-bar'
 import { useTranslation } from 'react-i18next'
 import { ApiError } from '@promethee/api-client'
 import { locales, resolveLocale } from '@promethee/i18n'
-import { monoFont, radius, space, touchSize, usePalette } from '../theme'
+import { labelText, radius, space, touchSize, usePalette } from '../theme'
 import type { Palette } from '../theme'
 
 /** Scrolling content of the current page, for in-page links. */
@@ -383,7 +383,7 @@ export function SectionTitle({
   )
 }
 
-/** Small monospace label on a tinted pill, such as « 15 minutes ». */
+/** Small label on a tinted pill, such as « 15 minutes ». */
 export function MetaLabel({
   children,
   tone,
@@ -405,9 +405,7 @@ export function MetaLabel({
         paddingVertical: space(1),
       }}
     >
-      <Text
-        style={{ color, fontFamily: monoFont, fontSize: 13, fontWeight: '600' }}
-      >
+      <Text style={{ ...labelText, color, fontSize: 13, fontWeight: '600' }}>
         {children}
       </Text>
     </View>
@@ -488,8 +486,8 @@ export function Badge({
     >
       <Text
         style={{
+          ...labelText,
           color: fill ? palette.onPrimary : palette.muted,
-          fontFamily: monoFont,
           fontWeight: '700',
         }}
       >

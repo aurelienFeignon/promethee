@@ -10,8 +10,8 @@ Client Android en React Native avec Expo SDK 58. Les décisions figurent dans `d
 
 Une fois l’appareil connecté, l’app ouvre l’accueil : profil, carte « Reprendre mon apprentissage », accès aux parcours et aux projets. Les écrans reprennent ceux du site (`apps/web/src/features/curriculum`) avec les mêmes routes de l’API, les mêmes clés de requête TanStack Query et les catalogues `@promethee/i18n` :
 
-- **Parcours** : cartes des parcours publiés, âge visé, « Adapté à ton âge » et progression ;
-- **Parcours détaillé** : en-tête, progression et chemin pédagogique, module par module, avec ses leçons ;
+- **Parcours** : cartes des parcours publiés, illustration, âge visé, « Adapté à ton âge » et progression ;
+- **Parcours détaillé** : en-tête illustré, progression et chemin pédagogique, module par module, avec ses leçons ;
 - **Leçon** : fil d’Ariane, objectif, durée et nombre d’étapes, étapes à cocher, schéma coté et aide « Je suis bloqué » pour la première esquisse FreeCAD, repère de lecture, QCM, réalisation, fin de leçon et leçons voisines.
 
 Cocher une étape enregistre le repère à l’étape suivante, ce qui la compte comme faite, comme lorsque le lecteur pas à pas du site avance. Cocher la dernière étape termine la leçon. Une étape faite ne se décoche pas, car l’API ne fait jamais reculer l’étape la plus avancée. La réalisation se choisit parmi les fichiers STL déjà déposés ; le dépôt et l’aperçu 3D restent sur le site.
@@ -28,6 +28,12 @@ Le site suit les changements des autres comptes par le flux SSE de l’API. Reac
 Toutes les écritures de l’app (projets, leçon, connexion et déconnexion) passent par `useExclusive` (`src/exclusive.ts`) : un drapeau posé avant l’envoi fait ignorer un double appui, puis tombe quand l’écriture se termine.
 
 La navigation est une pile d’états (`src/navigation.ts`), sans routeur : chaque écran a sa page, remise en haut, et le bouton retour d’Android dépile jusqu’à l’accueil. La table `src/routes.tsx` donne pour chaque route son titre, sa clé et son écran ; un nouvel écran y ajoute son entrée. Le contenu publié (catalogue, parcours, leçon) et le profil restent en cache 5 minutes ; les données de l’apprenant sont rafraîchies par les écritures, et les projets ne sont jamais gardés frais. Une bibliothèque comme React Navigation n’apporterait rien à six écrans et alourdirait l’APK. Les composants partagés (`src/components/ui.tsx`), dont `PageControls` pour les listes paginées, respectent la cible tactile de 48 dp, 56 dp pour les réponses, et suivent le thème clair ou sombre du système avec `@promethee/design-tokens`.
+
+## Illustrations et police
+
+Les cartes du catalogue et l’en-tête d’un parcours portent l’illustration Stitch du site, décorative et masquée aux lecteurs d’écran. `courseArt` (`src/learning/presentation.ts`) reprend la correspondance de `apps/web/src/features/curriculum/coursePresentation.ts`. Les images sont des copies de `apps/web/src/assets/stitch` dans `assets/stitch/` (512 × 279, moins de 45 Ko chacune), car une app n’importe pas les sources d’une autre. La maquette mobile de connexion n’a pas d’illustration : l’écran de connexion n’en a pas.
+
+Les pastilles, badges et le fil d’Ariane utilisent la police système avec un léger espacement des lettres (`labelText`, `src/theme.ts`), comme le style « label » des maquettes, jusqu’à l’intégration des polices de marque. La police `monospace` d’Android reste réservée au code et aux cotes du schéma.
 
 ## Intl sous Hermes
 

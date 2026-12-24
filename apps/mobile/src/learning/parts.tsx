@@ -1,10 +1,10 @@
-import { View } from 'react-native'
+import { Image, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { audienceIncludes } from '@promethee/api-client'
 import type { Audience, ProgressStatus } from '@promethee/api-client'
 import { Message, MetaLabel, ProgressBar, Wrap } from '../components/ui'
-import { space } from '../theme'
-import { audienceLabel, statusTone } from './presentation'
+import { radius, space } from '../theme'
+import { audienceLabel, courseArt, statusTone } from './presentation'
 
 /** Audience of a course, and a marker when it suits the learner's age. */
 export function CourseAudience({
@@ -59,4 +59,29 @@ export function LessonProgress({
 export function FallbackNotice() {
   const { t } = useTranslation('curriculum')
   return <Message>{t('frenchFallback')}</Message>
+}
+
+/**
+ * Illustration of a course from the Stitch mockups, across the top of its
+ * panel (`Panel`, padding of 4 steps). Decorative, as on the site.
+ */
+export function CourseArt({ slug }: { slug: string }) {
+  const art = courseArt.get(slug)
+  if (art === undefined) return null
+  return (
+    <Image
+      testID={`course-art-${slug}`}
+      source={art}
+      accessible={false}
+      importantForAccessibility="no"
+      resizeMode="cover"
+      style={{
+        height: 180,
+        margin: -space(4),
+        marginBottom: 0,
+        borderTopLeftRadius: radius.card,
+        borderTopRightRadius: radius.card,
+      }}
+    />
+  )
 }

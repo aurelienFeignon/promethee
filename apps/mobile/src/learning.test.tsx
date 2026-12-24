@@ -7,6 +7,7 @@ import {
   waitFor,
 } from '@testing-library/react-native'
 import { App } from './App'
+import { CourseArt } from './learning/parts'
 import {
   apiError,
   info,
@@ -186,6 +187,14 @@ it(
     expect(
       screen.getByRole('progressbar', { name: '1 leçon terminée sur 3' }),
     ).toBeOnTheScreen()
+    expect(screen.getByText('1/3 leçons')).toBeOnTheScreen()
+    // The Stitch illustrations of the courses, hidden from screen readers.
+    for (const slug of ['freecad', 'electronics']) {
+      expect(screen.getByTestId(`course-art-${slug}`)).toHaveProp(
+        'accessible',
+        false,
+      )
+    }
     expect(
       screen.getByText('Ce contenu est disponible en français.'),
     ).toBeOnTheScreen()
@@ -202,6 +211,7 @@ it(
     expect(screen.getByText('MODULE 1 · EN COURS')).toBeOnTheScreen()
     expect(screen.getByText('MODULE 2 · À DÉCOUVRIR')).toBeOnTheScreen()
     expect(screen.getByText('1/2 leçons')).toBeOnTheScreen()
+    expect(screen.getByTestId('course-art-freecad')).toBeOnTheScreen()
 
     await fireEvent.press(
       screen.getByRole('link', { name: 'Première esquisse, 20 minutes' }),
@@ -583,4 +593,9 @@ it('keeps the lesson usable when the network is lost on return', async () => {
   expect(
     screen.getByText('Quelle contrainte fixe une longueur ?'),
   ).toBeOnTheScreen()
+})
+
+it('draws no illustration for a course without one', async () => {
+  await render(<CourseArt slug="woodwork" />)
+  expect(screen.queryByTestId('course-art-woodwork')).toBeNull()
 })

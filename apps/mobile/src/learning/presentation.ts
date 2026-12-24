@@ -2,6 +2,20 @@ import type { TFunction } from 'i18next'
 import type { Audience, Course, ProgressStatus } from '@promethee/api-client'
 import type { Tone } from '../components/ui'
 import type { LessonSlugs } from '../navigation'
+import freecadArt from '../../assets/stitch/freecad.jpg'
+import printingArt from '../../assets/stitch/3d-printing.jpg'
+import electronicsArt from '../../assets/stitch/electronics.jpg'
+
+/**
+ * Illustrations of the courses, by slug, as `courseArt` of the site
+ * (`apps/web/src/features/curriculum/coursePresentation.ts`). The files are
+ * copies of `apps/web/src/assets/stitch`: an app does not import another.
+ */
+export const courseArt = new Map([
+  ['freecad', freecadArt],
+  ['3d-printing', printingArt],
+  ['electronics', electronicsArt],
+])
 
 /** Localized label of a course audience, such as « Dès 9 ans ». */
 export function audienceLabel(t: TFunction, { minAge, maxAge }: Audience) {

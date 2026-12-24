@@ -17,6 +17,7 @@ import {
 } from '../learning/queries'
 import type { Learner } from '../learning/queries'
 import {
+  CourseArt,
   CourseAudience,
   FallbackNotice,
   LessonProgress,
@@ -50,6 +51,7 @@ export function CourseScreen({
       {course && (
         <>
           <Panel>
+            <CourseArt slug={course.slug} />
             <Text
               style={{
                 color: palette.primary,
