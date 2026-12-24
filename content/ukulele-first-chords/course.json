@@ -1,0 +1,926 @@
+{
+  "slug": "ukulele-first-chords",
+  "translations": {
+    "fr": {
+      "title": "Ukulélé ou guitare : premiers accords",
+      "summary": "Avec un adulte qui apprend à côté de toi, prends en main un ukulélé ou une guitare classique 3/4. Tu accordes ton instrument avec l’adulte, tu poses tes premiers accords, do, puis sol7, puis fa, et tu accompagnes des chansons traditionnelles. Tu choisis ta chanson, tu improvises sur un bourdon et tu donnes un petit concert en famille. Le parcours « Premiers pas en musique » est conseillé avant, sans être obligatoire. Rien n’est noté : Prométhée n’écoute pas ton jeu."
+    },
+    "en": {
+      "title": "Ukulele or guitar: first chords",
+      "summary": "With an adult who learns alongside you, get started on a ukulele or a 3/4 classical guitar. You tune your instrument with the adult, place your first chords, C, then G7, then F, and accompany traditional songs. You choose your song, improvise over a drone and give a short family concert. The “First steps in music” course is recommended first, but not required. Nothing is graded: Prométhée does not listen to your playing."
+    }
+  },
+  "audience": {
+    "minAge": 8,
+    "maxAge": 12
+  },
+  "modules": [
+    {
+      "slug": "hold-the-instrument",
+      "translations": {
+        "fr": {
+          "title": "Prendre en main"
+        },
+        "en": {
+          "title": "Getting started"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "discover-and-tune",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Découvrir et accorder",
+              "summary": "Découvre les parties de ton instrument, installe-toi sans tension et vérifie l’accordage avec l’adulte.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation (10 minutes) : installez sur votre téléphone une application d’accordeur gratuite, ou prenez un accordeur à pince. Accordez l’instrument avant la séance : des cordes neuves demandent souvent plusieurs passages. Vous n’avez pas besoin d’être musicien. Prométhée n’écoute pas et ne note pas le jeu de l’enfant.\n\nLire l’accordeur : il affiche la note en lettres. C = do, D = ré, E = mi, F = fa, G = sol, A = la, B = si. Le « # » (dièse) indique une note entre deux lettres. Si l’accordeur affiche la lettre juste avant la note visée (B pour C), la corde est trop basse : tendez-la. S’il affiche la lettre juste après (D pour C), elle est trop haute : détendez-la. Réglez l’accordeur sur « ukulélé », « guitare » ou « chromatique ».\n\nPile bouton : un accordeur à pince contient souvent une pile bouton (par exemple une CR2032). Si un jeune enfant vit à la maison, rangez l’accordeur et les piles, même usées, hors de sa portée, et changez la pile vous-même, hors de sa vue. Une pile usée reste dangereuse. Pile avalée, ou peut-être avalée : appelez le 15 (ou le 112) immédiatement, même en cas de doute. Ne donnez rien à boire ni à manger, ne faites pas vomir, et gardez l’emballage.\n\nRappels pour toute la séance :\n- Une leçon par séance, sans en enchaîner deux.\n- Dans tout ce parcours, c’est vous qui tournez les clés. Suivez la corde jusqu’à sa clé avant de tourner. Un petit quart de tour à la fois, jamais plus d’un tour sans regarder l’accordeur. Si la note ne se rapproche pas, arrêtez et vérifiez la clé. Lisez l’accordeur vous-même, ou posez le téléphone sur la table.\n- Corde cassée : l’enfant pose l’instrument et ne change pas la corde. Si la corde a touché l’œil, on ne frotte pas et on n’appuie pas. Posez une compresse propre et fraîche sans appuyer, et montrez l’œil à un médecin dans la journée, même après un coup léger. Appelez le 15 (ou le 112) si l’œil saigne ou semble coupé, si l’enfant voit flou ou double, s’il a très mal ou envie de vomir. Si l’œil a été touché, on ne rejoue pas aujourd’hui, même sans douleur. Avant de rejouer : corde changée par vous, instrument réaccordé, plus aucune douleur. Sinon, on s’arrête pour aujourd’hui.\n- Douleur : une douleur vive arrête la séance pour aujourd’hui. On reprend quand la peau est refermée. Consultez un médecin si la douleur revient à chaque séance, ou si un doigt, la main ou le poignet restent douloureux, gonflés ou engourdis.\n- Rappelez la pause des mains au milieu de la leçon.\n- Si l’enfant a un suivi pour ses mains, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : doigts, posture et cordes",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes doigts.\n\nLes premières semaines, tes bouts de doigts peuvent être un peu sensibles, le temps que la peau s’épaississe. Appuie juste assez pour que la corde sonne. Une douleur vive, c’est l’arrêt pour aujourd’hui : tu lâches et tu le dis. Si la peau se fend ou fait une cloque, ne joue plus avec ce doigt jusqu’à ce que la peau soit refermée.\n\nSi ton poignet, ton bras, ton cou ou ton dos font mal, pose l’instrument, dis-le, et on s’arrête.\n\nAu milieu de la leçon, pause : pose l’instrument et secoue doucement les mains. S’arrêter n’est pas un échec."
+                },
+                {
+                  "title": "Découvrir ton instrument",
+                  "instruction": "Suis la version de ton instrument : ukulélé ou guitare classique. Montre chaque partie à l’adulte en la nommant :\n- la caisse, le corps creux qui résonne ;\n- le manche, où tu appuies sur les cordes ;\n- la tête et ses clés, qui tendent les cordes ;\n- les frettes, les barrettes de métal ;\n- les cases, entre deux frettes (la case 1 est la plus proche de la tête) ;\n- le chevalet, où les cordes sont attachées.\n\nTes doigts ont un numéro : index 1, majeur 2, annulaire 3, auriculaire 4."
+                },
+                {
+                  "title": "T’installer",
+                  "instruction": "Assieds-toi au bord d’une chaise sans accoudoirs, pieds au sol, épaules basses. Ta main d’écriture gratte ; l’autre appuie sur les cordes, pouce derrière le manche sans serrer, poignet presque droit. Une bonne posture aide à ne pas avoir mal au cou, au dos ou aux poignets.\n\nNomme les cordes, de la plus proche de ton menton à la plus proche de tes genoux :\n- ukulélé : sol, do, mi, la ;\n- guitare : mi grave (la plus grosse), la, ré, sol, si, mi aigu (la plus fine)."
+                },
+                {
+                  "title": "Vérifier l’accordage avec l’adulte",
+                  "instruction": "Accorder, c’est régler chaque corde sur sa note. L’adulte l’a fait avant la séance : vous vérifiez. Pince chaque corde à vide, c’est-à-dire sans appuyer sur le manche : tire-la doucement avec un doigt, puis lâche-la. L’adulte lit l’accordeur et tourne les clés, un petit quart de tour à la fois.\n\nGarde ton visage et tes yeux loin du chevalet et des cordes : une corde trop tendue peut casser et fouetter. Corde cassée : pose l’instrument, dis-le, ne la change pas. Visage ou œil touché : ne frotte pas, dis-le tout de suite."
+                },
+                {
+                  "title": "À toi : nommer ton instrument",
+                  "instruction": "Donne un nom à ton instrument, comme à un compagnon. Écris-le dans le carnet avec la date."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : quelle partie de l’instrument t’a surpris ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu nommes 5 parties de l’instrument et ses cordes dans l’ordre. Tu es bien installé. Chaque corde à vide est au milieu de l’accordeur. Le nom de ton instrument est dans le carnet.\n\nTes doigts vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "Discover and tune",
+              "summary": "Discover the parts of your instrument, settle in without tension and check the tuning with the adult.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation (10 minutes): install a free tuner app on your phone, or get a clip-on tuner. Tune the instrument before the session: new strings often need several rounds. You do not need to be a musician. Prométhée does not listen to or grade the child’s playing.\n\nReading the tuner: it shows the note as a letter: C, D, E, F, G, A, B. A “#” (sharp) means a note between two letters. If the tuner shows the letter just before the target note (B for C), the string is too low: tighten it. If it shows the letter just after (D for C), it is too high: loosen it. Set the tuner to “ukulele”, “guitar” or “chromatic”.\n\nButton battery: a clip-on tuner often holds a button battery (for example a CR2032). If a young child lives in the home, keep the tuner and batteries, even used ones, out of reach, and change the battery yourself, out of their sight. A used battery is still dangerous. Battery swallowed, or maybe swallowed: call 15 (112 in Europe) immediately, even if in doubt. Give nothing to eat or drink, do not make the child vomit, and keep the packaging.\n\nReminders for the whole session:\n- One lesson per session, without running two together.\n- Throughout this course, you are the one who turns the pegs. Follow the string to its peg before turning. A small quarter turn at a time, never more than one full turn without looking at the tuner. If the note does not get closer, stop and check the peg. Read the tuner yourself, or put the phone on the table.\n- Broken string: the child puts the instrument down and does not change the string. If the string has hit the eye, nobody rubs it or presses on it. Place a clean, cool compress without pressing, and have a doctor look at the eye the same day, even after a light hit. Call 15 (112 in Europe) if the eye is bleeding or looks cut, if the child sees blurred or double, has strong pain or feels sick. If the eye was hit, no more playing today, even without pain. Before playing again: string changed by you, instrument retuned, no pain left. Otherwise, stop for today.\n- Pain: sharp pain ends the session for today. Start again once the skin has closed. See a doctor if the pain comes back at every session, or if a finger, the hand or the wrist stays painful, swollen or numb.\n- Remind the child of the hand break halfway through the lesson.\n- If the child is receiving care for their hands, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: fingers, posture and strings",
+                  "instruction": "Before playing, tell the adult how your fingers feel.\n\nFor the first few weeks, your fingertips may feel a little sore while the skin gets thicker. Press just hard enough for the string to ring. Sharp pain means stop for today: let go and say so. If the skin splits or blisters, don’t play with that finger until the skin has closed.\n\nIf your wrist, arm, neck or back hurts, put the instrument down, say so, and we stop.\n\nHalfway through the lesson, break: put the instrument down and gently shake your hands. Stopping is not a failure."
+                },
+                {
+                  "title": "Discover your instrument",
+                  "instruction": "Follow the version for your instrument: ukulele or classical guitar. Point to each part for the adult and name it:\n- the body, the hollow part that resonates;\n- the neck, where you press the strings;\n- the head and its pegs, which tighten the strings;\n- the frets, the metal bars;\n- the fret spaces, between two frets (fret 1 is the closest to the head);\n- the bridge, where the strings are attached.\n\nYour fingers have a number: index 1, middle 2, ring 3, little finger 4."
+                },
+                {
+                  "title": "Settle in",
+                  "instruction": "Sit on the edge of a chair without armrests, feet on the floor, shoulders low. Your writing hand strums; the other presses the strings, thumb behind the neck without squeezing, wrist almost straight. Good posture helps keep your neck, back and wrists from hurting.\n\nName the strings, from the one closest to your chin to the one closest to your knees:\n- ukulele: G, C, E, A;\n- guitar: low E (the thickest), A, D, G, B, high E (the thinnest)."
+                },
+                {
+                  "title": "Check the tuning with the adult",
+                  "instruction": "Tuning means setting each string to its note. The adult did it before the session: you check together. Pluck each open string, that is, without pressing on the neck: pull it gently with a finger, then let go. The adult reads the tuner and turns the pegs, a small quarter turn at a time.\n\nKeep your face and eyes away from the bridge and the strings: an over-tightened string can snap and whip. Broken string: put the instrument down, say so, don’t change it. Face or eye hit: don’t rub, say so straight away."
+                },
+                {
+                  "title": "Your turn: name your instrument",
+                  "instruction": "Give your instrument a name, as if it were a companion. Write it in the notebook with the date."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: which part of the instrument surprised you?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You name 5 parts of the instrument and its strings in order. You are settled in well. Each open string is in the middle of the tuner. Your instrument’s name is in the notebook.\n\nYour fingers feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "strum-and-rhythm",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Gratter et inventer un rythme",
+              "summary": "Accorde ton instrument avec l’adulte, gratte les cordes à vide en rythme, puis invente un rythme de 4 temps que l’adulte répète.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation : si vous avez une application de métronome, réglez-la sur 60, soit un clic par seconde. Sinon, frappez doucement dans vos mains. Votre rôle aujourd’hui : frapper la pulsation et répéter le rythme de l’enfant.\n\nMétronome ou application de piano : sur le haut-parleur, pas fort et sans casque. Vous devez pouvoir vous parler sans élever la voix.\n\nRappels pour toute la séance :\n- Une leçon par séance, sans en enchaîner deux.\n- Dans tout ce parcours, c’est vous qui tournez les clés. Suivez la corde jusqu’à sa clé avant de tourner. Un petit quart de tour à la fois, jamais plus d’un tour sans regarder l’accordeur. Si la note ne se rapproche pas, arrêtez et vérifiez la clé. Lisez l’accordeur vous-même, ou posez le téléphone sur la table.\n- Corde cassée : l’enfant pose l’instrument et ne change pas la corde. Si la corde a touché l’œil, on ne frotte pas et on n’appuie pas. Posez une compresse propre et fraîche sans appuyer, et montrez l’œil à un médecin dans la journée, même après un coup léger. Appelez le 15 (ou le 112) si l’œil saigne ou semble coupé, si l’enfant voit flou ou double, s’il a très mal ou envie de vomir. Si l’œil a été touché, on ne rejoue pas aujourd’hui, même sans douleur. Avant de rejouer : corde changée par vous, instrument réaccordé, plus aucune douleur. Sinon, on s’arrête pour aujourd’hui.\n- Douleur : une douleur vive arrête la séance pour aujourd’hui. On reprend quand la peau est refermée. Consultez un médecin si la douleur revient à chaque séance, ou si un doigt, la main ou le poignet restent douloureux, gonflés ou engourdis.\n- Rappelez la pause des mains au milieu de la leçon.\n- Si l’enfant a un suivi pour ses mains, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : doigts, posture et cordes",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes doigts.\n\nLes premières semaines, tes bouts de doigts peuvent être un peu sensibles, le temps que la peau s’épaississe. Appuie juste assez pour que la corde sonne. Une douleur vive, c’est l’arrêt pour aujourd’hui : tu lâches et tu le dis. Si la peau se fend ou fait une cloque, ne joue plus avec ce doigt jusqu’à ce que la peau soit refermée.\n\nSi ton poignet, ton bras, ton cou ou ton dos font mal, pose l’instrument, dis-le, et on s’arrête.\n\nAu milieu de la leçon, pause : pose l’instrument et secoue doucement les mains. S’arrêter n’est pas un échec."
+                },
+                {
+                  "title": "Accorder avec l’adulte",
+                  "instruction": "Accorde avec l’adulte, comme à la première leçon. L’adulte tourne les clés, un petit quart de tour à la fois ; toi, tu pinces la corde et tu gardes ton visage et tes yeux loin du chevalet et des cordes : une corde trop tendue peut casser et fouetter. Les cordes en nylon se détendent : réaccorder à chaque séance est normal.\n\nCorde cassée : pose l’instrument, dis-le, ne la change pas. Visage ou œil touché : ne frotte pas, dis-le tout de suite."
+                },
+                {
+                  "title": "Gratter les cordes à vide",
+                  "instruction": "Assieds-toi dans ta posture. Gratte vers le bas, 4 coups lents et réguliers, en comptant « 1, 2, 3, 4 ». Joue 4 fois 4 coups.\n\nUkulélé : gratte les 4 cordes avec l’ongle de l’index, là où le manche rejoint la caisse.\n\nGuitare classique : gratte avec le pouce seulement les 3 cordes les plus fines (sol, si, mi aigu). Pose le pouce sur la corde de sol pour partir.\n\nL’adulte frappe avec toi la pulsation, le battement régulier de la musique."
+                },
+                {
+                  "title": "À toi : invente ton rythme",
+                  "instruction": "Invente un rythme de 4 temps sur les cordes à vide : des coups longs, des coups courts, un silence si tu veux. Par exemple : « long, long, court-court, long ». Donne-lui un nom.\n\nJoue-le 2 fois. L’adulte le répète en frappant dans ses mains. Il n’y a pas de mauvais rythme."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Joue 4 fois 4 coups réguliers, puis ton rythme 2 fois.\n\nPour l’adulte : dites ce que vous voyez, avec des mots. Par exemple : « tes coups sont réguliers »."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : qu’est-ce qui te plaît dans ton rythme ? Écris son nom dans le carnet."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton instrument est accordé. Tu grattes 4 fois 4 coups réguliers sur les cordes à vide (ukulélé : 4 cordes ; guitare : les 3 plus fines). Ton rythme de 4 temps est joué 2 fois et son nom est dans le carnet.\n\nTes doigts vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "Strum and make up a rhythm",
+              "summary": "Tune your instrument with the adult, strum the open strings in rhythm, then make up a 4-beat rhythm that the adult repeats.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation: if you have a metronome app, set it to 60, that is one click per second. Otherwise, clap your hands softly. Your role today: clap the beat and repeat the child’s rhythm.\n\nMetronome or piano app: on the loudspeaker, not loud and without headphones. You should be able to talk without raising your voice.\n\nReminders for the whole session:\n- One lesson per session, without running two together.\n- Throughout this course, you are the one who turns the pegs. Follow the string to its peg before turning. A small quarter turn at a time, never more than one full turn without looking at the tuner. If the note does not get closer, stop and check the peg. Read the tuner yourself, or put the phone on the table.\n- Broken string: the child puts the instrument down and does not change the string. If the string has hit the eye, nobody rubs it or presses on it. Place a clean, cool compress without pressing, and have a doctor look at the eye the same day, even after a light hit. Call 15 (112 in Europe) if the eye is bleeding or looks cut, if the child sees blurred or double, has strong pain or feels sick. If the eye was hit, no more playing today, even without pain. Before playing again: string changed by you, instrument retuned, no pain left. Otherwise, stop for today.\n- Pain: sharp pain ends the session for today. Start again once the skin has closed. See a doctor if the pain comes back at every session, or if a finger, the hand or the wrist stays painful, swollen or numb.\n- Remind the child of the hand break halfway through the lesson.\n- If the child is receiving care for their hands, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: fingers, posture and strings",
+                  "instruction": "Before playing, tell the adult how your fingers feel.\n\nFor the first few weeks, your fingertips may feel a little sore while the skin gets thicker. Press just hard enough for the string to ring. Sharp pain means stop for today: let go and say so. If the skin splits or blisters, don’t play with that finger until the skin has closed.\n\nIf your wrist, arm, neck or back hurts, put the instrument down, say so, and we stop.\n\nHalfway through the lesson, break: put the instrument down and gently shake your hands. Stopping is not a failure."
+                },
+                {
+                  "title": "Tune with the adult",
+                  "instruction": "Tune with the adult, as in the first lesson. The adult turns the pegs, a small quarter turn at a time; you pluck the string and keep your face and eyes away from the bridge and the strings: an over-tightened string can snap and whip. Nylon strings stretch: retuning at every session is normal.\n\nBroken string: put the instrument down, say so, don’t change it. Face or eye hit: don’t rub, say so straight away."
+                },
+                {
+                  "title": "Strum the open strings",
+                  "instruction": "Settle into your posture. Strum downwards, 4 slow, steady strums, counting “1, 2, 3, 4”. Play 4 strums 4 times.\n\nUkulele: strum the 4 strings with the nail of your index finger, where the neck meets the body.\n\nClassical guitar: strum with your thumb only the 3 thinnest strings (G, B, high E). Rest your thumb on the G string to start.\n\nThe adult claps the beat with you, the steady pulse of the music."
+                },
+                {
+                  "title": "Your turn: make up your rhythm",
+                  "instruction": "Make up a 4-beat rhythm on the open strings: long strums, short strums, a silence if you like. For example: “long, long, short-short, long”. Give it a name.\n\nPlay it twice. The adult repeats it by clapping. There is no wrong rhythm."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Play 4 steady strums 4 times, then your rhythm twice.\n\nFor the adult: say what you see, in words. For example: “your strums are steady”."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: what do you like about your rhythm? Write its name in the notebook."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your instrument is in tune. You strum 4 steady strums 4 times on the open strings (ukulele: 4 strings; guitar: the 3 thinnest). Your 4-beat rhythm is played twice and its name is in the notebook.\n\nYour fingers feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "first-chord-c",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Le premier accord : do",
+              "summary": "Pose ton premier accord, do, fais sonner chaque corde, puis accompagne « Frère Jacques » chanté par l’adulte.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation : métronome réglé sur 60 si vous en avez un. Votre rôle : chanter « Frère Jacques » lentement.\n\nNote de départ des chansons : avant de chanter, fredonnez le do joué par l’enfant (ukulélé : corde de do à vide ; guitare : corde de si appuyée en case 1) et commencez sur cette note. Chantez lentement, au rythme de ses coups, et attendez ses doigts aux changements d’accord. Vous n’avez pas besoin de chanter juste à la perfection.\n\nMétronome ou application de piano : sur le haut-parleur, pas fort et sans casque. Vous devez pouvoir vous parler sans élever la voix.\n\nVoix : posez une gourde ou une bouteille d’eau fermée à portée de main, loin du téléphone, et proposez à l’enfant de boire un peu au début. Pas de chant si la voix est enrouée. Si la voix reste enrouée plus de deux semaines sans rhume, parlez-en au médecin. Si l’enfant a du mal à respirer, appelez le 15 (ou le 112).\n\nEnregistrement facultatif : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud). Ne le gardez que si l’enfant est d’accord, sur votre téléphone, et ne l’envoyez à personne. Vérifiez aussi le nom du fichier : certaines applications y mettent le lieu.\n\nRappels pour toute la séance :\n- Une leçon par séance, sans en enchaîner deux.\n- Dans tout ce parcours, c’est vous qui tournez les clés. Suivez la corde jusqu’à sa clé avant de tourner. Un petit quart de tour à la fois, jamais plus d’un tour sans regarder l’accordeur. Si la note ne se rapproche pas, arrêtez et vérifiez la clé. Lisez l’accordeur vous-même, ou posez le téléphone sur la table.\n- Corde cassée : l’enfant pose l’instrument et ne change pas la corde. Si la corde a touché l’œil, on ne frotte pas et on n’appuie pas. Posez une compresse propre et fraîche sans appuyer, et montrez l’œil à un médecin dans la journée, même après un coup léger. Appelez le 15 (ou le 112) si l’œil saigne ou semble coupé, si l’enfant voit flou ou double, s’il a très mal ou envie de vomir. Si l’œil a été touché, on ne rejoue pas aujourd’hui, même sans douleur. Avant de rejouer : corde changée par vous, instrument réaccordé, plus aucune douleur. Sinon, on s’arrête pour aujourd’hui.\n- Douleur : une douleur vive arrête la séance pour aujourd’hui. On reprend quand la peau est refermée. Consultez un médecin si la douleur revient à chaque séance, ou si un doigt, la main ou le poignet restent douloureux, gonflés ou engourdis.\n- Rappelez la pause des mains au milieu de la leçon.\n- Si l’enfant a un suivi pour ses mains, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : doigts et voix",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes doigts : une peau fendue doit d’abord être refermée. Appuie juste assez. Douleur vive aux doigts, ou mal au poignet, au bras, au cou ou au dos : pose l’instrument, dis-le, on s’arrête pour aujourd’hui. Pause des mains au milieu de la leçon. S’arrêter n’est pas un échec.\n\nNe chante pas si ta voix est enrouée : joue sans chanter. Voix légère ; pendant la mue, chante plus bas."
+                },
+                {
+                  "title": "Accorder avec l’adulte",
+                  "instruction": "Accorde avec l’adulte, comme à la première leçon. L’adulte tourne les clés, un petit quart de tour à la fois ; toi, tu pinces la corde et tu gardes ton visage et tes yeux loin du chevalet et des cordes : une corde trop tendue peut casser et fouetter. Les cordes en nylon se détendent : réaccorder à chaque séance est normal.\n\nCorde cassée : pose l’instrument, dis-le, ne la change pas. Visage ou œil touché : ne frotte pas, dis-le tout de suite."
+                },
+                {
+                  "title": "Poser l’accord de do",
+                  "instruction": "Un accord, c’est plusieurs notes qui sonnent ensemble. Appuie du bout du doigt, arrondi, juste à côté de la frette, côté caisse.\n\nUkulélé : annulaire (doigt 3), case 3, corde de la, la plus proche de tes genoux. Tu grattes les 4 cordes.\n\nGuitare classique : index (doigt 1), case 1, corde de si. Tu grattes seulement les 3 cordes les plus fines : c’est un do simplifié.\n\nPince chaque corde de l’accord : chaque note doit sonner clair. Si une corde frise (« bzzz ») ou sonne étouffée : rapproche le doigt de la frette, ou arrondis-le pour qu’il ne touche pas la corde voisine."
+                },
+                {
+                  "title": "Accompagner « Frère Jacques »",
+                  "instruction": "Chanson traditionnelle : on réveille frère Jacques, un moine, pour sonner les matines, les cloches de la prière du matin.\n\nL’adulte chante lentement. Tu grattes do, un coup sur « Frè- », le suivant sur « Jac- », et ainsi de suite. Un seul accord suffit.\n\n« Frère Jacques, frère Jacques,\nDormez-vous ? Dormez-vous ?\nSonnez les matines, sonnez les matines,\nDing, ding, dong ! Ding, ding, dong ! »"
+                },
+                {
+                  "title": "À toi : fredonner sur do",
+                  "instruction": "Gratte do doucement et fredonne par-dessus un air inventé. Sur un seul accord, il n’y a pas de fausse note."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Accompagne « Frère Jacques » une fois.\n\nSi tu veux, l’adulte t’enregistre, le son seulement. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : quelle corde était la plus difficile ?\n\nDessine do dans le carnet : la corde et la case."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu poses do et chaque corde jouée sonne clair. Tu accompagnes « Frère Jacques » du début à la fin. Do est dessiné dans le carnet.\n\nTes doigts vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "The first chord: C",
+              "summary": "Place your first chord, C, make every string ring, then accompany “Frère Jacques” sung by the adult.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation: metronome set to 60 if you have one. Your role: sing “Frère Jacques” slowly.\n\nStarting note of the songs: before singing, hum the C played by the child (ukulele: open C string; guitar: B string pressed at fret 1) and start on that note. Sing slowly, in time with their strums, and wait for their fingers at chord changes. You do not need to sing perfectly in tune.\n\nMetronome or piano app: on the loudspeaker, not loud and without headphones. You should be able to talk without raising your voice.\n\nVoice: put a water bottle, closed, within reach and away from the phone, and offer the child a little to drink at the start. No singing if the voice is hoarse. If the voice stays hoarse for more than two weeks without a cold, talk to a doctor. If the child has trouble breathing, call 15 (112 in Europe).\n\nOptional recording: check beforehand that the app does not back it up online (cloud sync). Keep it only if the child agrees, on your phone, and do not send it to anyone. Also check the file name: some apps put the location in it.\n\nReminders for the whole session:\n- One lesson per session, without running two together.\n- Throughout this course, you are the one who turns the pegs. Follow the string to its peg before turning. A small quarter turn at a time, never more than one full turn without looking at the tuner. If the note does not get closer, stop and check the peg. Read the tuner yourself, or put the phone on the table.\n- Broken string: the child puts the instrument down and does not change the string. If the string has hit the eye, nobody rubs it or presses on it. Place a clean, cool compress without pressing, and have a doctor look at the eye the same day, even after a light hit. Call 15 (112 in Europe) if the eye is bleeding or looks cut, if the child sees blurred or double, has strong pain or feels sick. If the eye was hit, no more playing today, even without pain. Before playing again: string changed by you, instrument retuned, no pain left. Otherwise, stop for today.\n- Pain: sharp pain ends the session for today. Start again once the skin has closed. See a doctor if the pain comes back at every session, or if a finger, the hand or the wrist stays painful, swollen or numb.\n- Remind the child of the hand break halfway through the lesson.\n- If the child is receiving care for their hands, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: fingers and voice",
+                  "instruction": "Before playing, tell the adult how your fingers feel: split skin must close first. Press just hard enough. Sharp pain in your fingers, or pain in your wrist, arm, neck or back: put the instrument down, say so, we stop for today. Hand break halfway through the lesson. Stopping is not a failure.\n\nDon’t sing if your voice is hoarse: play without singing. Light voice; while your voice is breaking, sing lower."
+                },
+                {
+                  "title": "Tune with the adult",
+                  "instruction": "Tune with the adult, as in the first lesson. The adult turns the pegs, a small quarter turn at a time; you pluck the string and keep your face and eyes away from the bridge and the strings: an over-tightened string can snap and whip. Nylon strings stretch: retuning at every session is normal.\n\nBroken string: put the instrument down, say so, don’t change it. Face or eye hit: don’t rub, say so straight away."
+                },
+                {
+                  "title": "Place the C chord",
+                  "instruction": "A chord is several notes that sound together. Press with your fingertip, curved, just next to the fret, on the body side.\n\nUkulele: ring finger (finger 3), fret 3, A string, the one closest to your knees. You strum all 4 strings.\n\nClassical guitar: index finger (finger 1), fret 1, B string. You strum only the 3 thinnest strings: this is a simplified C.\n\nPluck each string of the chord: each note should ring clearly. If a string buzzes (“bzzz”) or sounds muffled: move your finger closer to the fret, or curve it so it does not touch the next string."
+                },
+                {
+                  "title": "Accompany “Frère Jacques”",
+                  "instruction": "A traditional song: someone wakes Brother Jacques, a monk, to ring the matins, the bells for morning prayer.\n\nThe adult sings slowly. You strum C, one strum on “Frè-”, the next on “Jac-”, and so on. A single chord is enough.\n\n“Frère Jacques, frère Jacques,\nDormez-vous ? Dormez-vous ?\nSonnez les matines, sonnez les matines,\nDing, ding, dong ! Ding, ding, dong !”"
+                },
+                {
+                  "title": "Your turn: hum over C",
+                  "instruction": "Strum C softly and hum a made-up tune over it. Over a single chord, there is no wrong note."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Accompany “Frère Jacques” once.\n\nIf you like, the adult records you, sound only. Do not say your first name, your school or where you live. Prométhée does not receive the recording."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: which string was the hardest?\n\nDraw C in the notebook: the string and the fret."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You place C and every string you play rings clearly. You accompany “Frère Jacques” from start to finish. C is drawn in the notebook.\n\nYour fingers feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "two-then-three-chords",
+      "translations": {
+        "fr": {
+          "title": "Deux accords, puis trois"
+        },
+        "en": {
+          "title": "Two chords, then three"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "c-and-g7",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Do et sol7, deux accords",
+              "summary": "Pose l’accord de sol7, enchaîne do et sol7 en rythme sans t’arrêter de compter, puis fais deviner à l’adulte si ta musique est finie ou suspendue.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation : métronome sur 60 si vous en avez un. Votre rôle : compter avec l’enfant, puis deviner « fini » ou « suspendu ». Si les changements sont trop serrés, passez à 8 coups par accord.\n\nMétronome ou application de piano : sur le haut-parleur, pas fort et sans casque. Vous devez pouvoir vous parler sans élever la voix.\n\nEnregistrement facultatif : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud). Ne le gardez que si l’enfant est d’accord, sur votre téléphone, et ne l’envoyez à personne. Vérifiez aussi le nom du fichier : certaines applications y mettent le lieu.\n\nRappels pour toute la séance :\n- Une leçon par séance, sans en enchaîner deux.\n- Dans tout ce parcours, c’est vous qui tournez les clés. Suivez la corde jusqu’à sa clé avant de tourner. Un petit quart de tour à la fois, jamais plus d’un tour sans regarder l’accordeur. Si la note ne se rapproche pas, arrêtez et vérifiez la clé. Lisez l’accordeur vous-même, ou posez le téléphone sur la table.\n- Corde cassée : l’enfant pose l’instrument et ne change pas la corde. Si la corde a touché l’œil, on ne frotte pas et on n’appuie pas. Posez une compresse propre et fraîche sans appuyer, et montrez l’œil à un médecin dans la journée, même après un coup léger. Appelez le 15 (ou le 112) si l’œil saigne ou semble coupé, si l’enfant voit flou ou double, s’il a très mal ou envie de vomir. Si l’œil a été touché, on ne rejoue pas aujourd’hui, même sans douleur. Avant de rejouer : corde changée par vous, instrument réaccordé, plus aucune douleur. Sinon, on s’arrête pour aujourd’hui.\n- Douleur : une douleur vive arrête la séance pour aujourd’hui. On reprend quand la peau est refermée. Consultez un médecin si la douleur revient à chaque séance, ou si un doigt, la main ou le poignet restent douloureux, gonflés ou engourdis.\n- Rappelez la pause des mains au milieu de la leçon.\n- Si l’enfant a un suivi pour ses mains, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : doigts",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes doigts : une peau fendue doit d’abord être refermée. Appuie juste assez. Douleur vive aux doigts, ou mal au poignet, au bras, au cou ou au dos : pose l’instrument, dis-le, on s’arrête pour aujourd’hui. Pause des mains au milieu de la leçon. S’arrêter n’est pas un échec. Sol7 demande plus de doigts au ukulélé : si ta main tire, arrête sol7 pour aujourd’hui et joue do seul."
+                },
+                {
+                  "title": "Accorder avec l’adulte",
+                  "instruction": "Accorde avec l’adulte, comme à la première leçon. L’adulte tourne les clés, un petit quart de tour à la fois ; toi, tu pinces la corde et tu gardes ton visage et tes yeux loin du chevalet et des cordes : une corde trop tendue peut casser et fouetter. Les cordes en nylon se détendent : réaccorder à chaque séance est normal.\n\nCorde cassée : pose l’instrument, dis-le, ne la change pas. Visage ou œil touché : ne frotte pas, dis-le tout de suite."
+                },
+                {
+                  "title": "Poser l’accord de sol7",
+                  "instruction": "Ukulélé : index (doigt 1), case 1, corde de mi ; majeur (doigt 2), case 2, corde de do ; annulaire (doigt 3), case 2, corde de la. Sol reste à vide.\n\nGuitare classique : index (doigt 1), case 1, corde de mi aigu, la plus fine. Gratte les 3 cordes fines.\n\nPince chaque corde."
+                },
+                {
+                  "title": "Passer de do à sol7",
+                  "instruction": "Ukulélé : l’annulaire reste sur la corde de la et glisse de la case 3 à la case 2. Pose ensuite l’index et le majeur.\nGuitare classique : l’index reste en case 1 et passe de la corde de si à la corde de mi aigu.\n\nFais le passage 8 fois sans gratter. Puis gratte 4 coups sur do, 4 sur sol7, 4 fois, en comptant. Doigts pas prêts ? Gratte quand même : la pulsation continue."
+                },
+                {
+                  "title": "À toi : fini ou suspendu ?",
+                  "instruction": "L’adulte ferme les yeux. Joue do et sol7 dans l’ordre que tu veux et arrête-toi sur l’un des deux. L’adulte dit si ça sonne « fini » ou « suspendu », comme une question. Fais-le 3 fois.\n\nSi tu veux, apprends ensuite sol7 à l’adulte sur ton instrument."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Joue 4 fois « 4 coups do, 4 coups sol7 » et termine sur do.\n\nSi tu veux, l’adulte t’enregistre, le son seulement. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : sol7 te fait penser à quoi ?\n\nDessine sol7 dans le carnet."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu poses sol7. Tu enchaînes 4 fois « 4 coups do, 4 coups sol7 » sans t’arrêter de compter et tu termines sur do. Sol7 est dans le carnet.\n\nTes doigts vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "C and G7, two chords",
+              "summary": "Place the G7 chord, switch between C and G7 in rhythm without stopping counting, then let the adult guess whether your music sounds finished or suspended.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation: metronome at 60 if you have one. Your role: count with the child, then guess “finished” or “suspended”. If the changes are too tight, switch to 8 strums per chord.\n\nMetronome or piano app: on the loudspeaker, not loud and without headphones. You should be able to talk without raising your voice.\n\nOptional recording: check beforehand that the app does not back it up online (cloud sync). Keep it only if the child agrees, on your phone, and do not send it to anyone. Also check the file name: some apps put the location in it.\n\nReminders for the whole session:\n- One lesson per session, without running two together.\n- Throughout this course, you are the one who turns the pegs. Follow the string to its peg before turning. A small quarter turn at a time, never more than one full turn without looking at the tuner. If the note does not get closer, stop and check the peg. Read the tuner yourself, or put the phone on the table.\n- Broken string: the child puts the instrument down and does not change the string. If the string has hit the eye, nobody rubs it or presses on it. Place a clean, cool compress without pressing, and have a doctor look at the eye the same day, even after a light hit. Call 15 (112 in Europe) if the eye is bleeding or looks cut, if the child sees blurred or double, has strong pain or feels sick. If the eye was hit, no more playing today, even without pain. Before playing again: string changed by you, instrument retuned, no pain left. Otherwise, stop for today.\n- Pain: sharp pain ends the session for today. Start again once the skin has closed. See a doctor if the pain comes back at every session, or if a finger, the hand or the wrist stays painful, swollen or numb.\n- Remind the child of the hand break halfway through the lesson.\n- If the child is receiving care for their hands, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: fingers",
+                  "instruction": "Before playing, tell the adult how your fingers feel: split skin must close first. Press just hard enough. Sharp pain in your fingers, or pain in your wrist, arm, neck or back: put the instrument down, say so, we stop for today. Hand break halfway through the lesson. Stopping is not a failure. G7 needs more fingers on the ukulele: if your hand feels strained, stop G7 for today and play C on its own."
+                },
+                {
+                  "title": "Tune with the adult",
+                  "instruction": "Tune with the adult, as in the first lesson. The adult turns the pegs, a small quarter turn at a time; you pluck the string and keep your face and eyes away from the bridge and the strings: an over-tightened string can snap and whip. Nylon strings stretch: retuning at every session is normal.\n\nBroken string: put the instrument down, say so, don’t change it. Face or eye hit: don’t rub, say so straight away."
+                },
+                {
+                  "title": "Place the G7 chord",
+                  "instruction": "Ukulele: index finger (finger 1), fret 1, E string; middle finger (finger 2), fret 2, C string; ring finger (finger 3), fret 2, A string. G stays open.\n\nClassical guitar: index finger (finger 1), fret 1, high E string, the thinnest. Strum the 3 thin strings.\n\nPluck each string."
+                },
+                {
+                  "title": "Going from C to G7",
+                  "instruction": "Ukulele: the ring finger stays on the A string and slides from fret 3 to fret 2. Then place the index and middle fingers.\nClassical guitar: the index finger stays at fret 1 and moves from the B string to the high E string.\n\nMake the change 8 times without strumming. Then strum 4 times on C, 4 on G7, 4 times, counting. Fingers not ready? Strum anyway: the beat goes on."
+                },
+                {
+                  "title": "Your turn: finished or suspended?",
+                  "instruction": "The adult closes their eyes. Play C and G7 in any order and stop on one of the two. The adult says whether it sounds “finished” or “suspended”, like a question. Do it 3 times.\n\nIf you like, then teach G7 to the adult on your instrument."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Play “4 strums C, 4 strums G7” 4 times and end on C.\n\nIf you like, the adult records you, sound only. Do not say your first name, your school or where you live. Prométhée does not receive the recording."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: what does G7 make you think of?\n\nDraw G7 in the notebook."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You place G7. You link “4 strums C, 4 strums G7” 4 times without stopping counting and end on C. G7 is in the notebook.\n\nYour fingers feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "two-chord-song",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Ma chanson à deux accords",
+              "summary": "Écoute trois chansons traditionnelles, choisis la tienne, trouve à l’oreille où passer de do à sol7 et accompagne les lignes chantées par l’adulte.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation (5 minutes) : relisez les débuts des trois chansons. Votre rôle : chanter lentement, et vous arrêter sur les mots où la voix et l’instrument frottent. Essayez les deux accords et gardez celui que vous préférez tous les deux. S’il y a un désaccord, chacun garde son idée : il n’y a pas de mauvaise oreille.\n\nGrille de secours, à valider par un musicien, à n’utiliser que si vous êtes bloqués (l’accord change sur la syllabe qui suit le crochet) :\n- « [do] Alouette, gentille a-[sol7] louette, [do] alouette, je te [sol7] plume-[do] rai. »\n- « Sur le [do] pont d’A-[sol7] vignon, l’on y [do] danse, l’on y [sol7] danse, sur le [do] pont d’A-[sol7] vignon, l’on y danse tout en [do] rond. »\n- « [do] Savez-vous planter les choux à la [sol7] mode, à la [do] mode, savez-vous planter les choux à la [sol7] mode de chez [do] nous ? »\n\nNote de départ des chansons : avant de chanter, fredonnez le do joué par l’enfant (ukulélé : corde de do à vide ; guitare : corde de si appuyée en case 1) et commencez sur cette note. Chantez lentement, au rythme de ses coups, et attendez ses doigts aux changements d’accord. Vous n’avez pas besoin de chanter juste à la perfection.\n\nVoix : posez une gourde ou une bouteille d’eau fermée à portée de main, loin du téléphone, et proposez à l’enfant de boire un peu au début. Pas de chant si la voix est enrouée. Si la voix reste enrouée plus de deux semaines sans rhume, parlez-en au médecin. Si l’enfant a du mal à respirer, appelez le 15 (ou le 112).\n\nEnregistrement facultatif : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud). Ne le gardez que si l’enfant est d’accord, sur votre téléphone, et ne l’envoyez à personne. Vérifiez aussi le nom du fichier : certaines applications y mettent le lieu.\n\nRappels pour toute la séance :\n- Une leçon par séance, sans en enchaîner deux.\n- Dans tout ce parcours, c’est vous qui tournez les clés. Suivez la corde jusqu’à sa clé avant de tourner. Un petit quart de tour à la fois, jamais plus d’un tour sans regarder l’accordeur. Si la note ne se rapproche pas, arrêtez et vérifiez la clé. Lisez l’accordeur vous-même, ou posez le téléphone sur la table.\n- Corde cassée : l’enfant pose l’instrument et ne change pas la corde. Si la corde a touché l’œil, on ne frotte pas et on n’appuie pas. Posez une compresse propre et fraîche sans appuyer, et montrez l’œil à un médecin dans la journée, même après un coup léger. Appelez le 15 (ou le 112) si l’œil saigne ou semble coupé, si l’enfant voit flou ou double, s’il a très mal ou envie de vomir. Si l’œil a été touché, on ne rejoue pas aujourd’hui, même sans douleur. Avant de rejouer : corde changée par vous, instrument réaccordé, plus aucune douleur. Sinon, on s’arrête pour aujourd’hui.\n- Douleur : une douleur vive arrête la séance pour aujourd’hui. On reprend quand la peau est refermée. Consultez un médecin si la douleur revient à chaque séance, ou si un doigt, la main ou le poignet restent douloureux, gonflés ou engourdis.\n- Rappelez la pause des mains au milieu de la leçon.\n- Si l’enfant a un suivi pour ses mains, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : doigts et voix",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes doigts : une peau fendue doit d’abord être refermée. Appuie juste assez. Douleur vive aux doigts, ou mal au poignet, au bras, au cou ou au dos : pose l’instrument, dis-le, on s’arrête pour aujourd’hui. Pause des mains au milieu de la leçon. S’arrêter n’est pas un échec.\n\nNe chante pas si ta voix est enrouée : joue sans chanter. Voix légère ; pendant la mue, chante plus bas."
+                },
+                {
+                  "title": "Accorder avec l’adulte",
+                  "instruction": "Accorde avec l’adulte, comme à la première leçon. L’adulte tourne les clés, un petit quart de tour à la fois ; toi, tu pinces la corde et tu gardes ton visage et tes yeux loin du chevalet et des cordes : une corde trop tendue peut casser et fouetter. Les cordes en nylon se détendent : réaccorder à chaque séance est normal.\n\nCorde cassée : pose l’instrument, dis-le, ne la change pas. Visage ou œil touché : ne frotte pas, dis-le tout de suite."
+                },
+                {
+                  "title": "Écouter les trois chansons",
+                  "instruction": "L’adulte chante le début de ces chansons traditionnelles. Frappe la pulsation sur tes genoux.\n\n« Alouette », chanson canadienne-française pour rire : on menace de plumer un oiseau, partie par partie.\n« Alouette, gentille alouette, / Alouette, je te plumerai. »\n\n« Sur le pont d’Avignon » : on danse en rond sur un pont.\n« Sur le pont d’Avignon, / L’on y danse, l’on y danse… »\n\n« Savez-vous planter les choux ? » : on mime comment planter des choux.\n« Savez-vous planter les choux / À la mode, à la mode… »"
+                },
+                {
+                  "title": "Choisir ta chanson",
+                  "instruction": "Choisis ta chanson, ou garde « Frère Jacques ». Écris son titre dans le carnet. Tu pourras changer d’avis."
+                },
+                {
+                  "title": "Trouver où changer d’accord",
+                  "instruction": "Ces chansons commencent et finissent sur do. Trouve à l’oreille où passer à sol7 :\n\n1. L’adulte chante une ligne très lentement. Tu grattes do.\n2. Quand la voix et l’instrument frottent, c’est-à-dire sonnent mal ensemble, l’adulte s’arrête sur ce mot.\n3. Essaie sol7. Si ça sonne mieux, garde-le.\n4. Quand la chanson se repose, reviens à do.\n\nÉcris seulement les accords de chaque ligne, par exemple « do, sol7, do » : c’est ta grille."
+                },
+                {
+                  "title": "Montrer à l’adulte : ta chanson",
+                  "instruction": "L’adulte chante les lignes qu’il a chantées au début de la leçon. Tu les accompagnes avec ta grille, jusqu’au dernier do.\n\nSi tu veux, l’adulte t’enregistre, le son seulement. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : comment as-tu su qu’il fallait changer d’accord ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ta chanson et sa grille sont dans le carnet. Tu accompagnes les lignes chantées par l’adulte au début de la leçon.\n\nTes doigts et ta gorge vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "My two-chord song",
+              "summary": "Listen to three traditional songs, choose yours, find by ear where to switch from C to G7 and accompany the lines sung by the adult.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation (5 minutes): read through the beginnings of the three songs. Your role: sing slowly, and stop on the words where the voice and the instrument clash. Try both chords and keep the one you both prefer. If you disagree, each keeps their own idea: there is no bad ear.\n\nBackup chord chart, to be checked by a musician, to use only if you are stuck (the chord changes on the syllable after the bracket):\n- “[C] Alouette, gentille a-[G7] louette, [C] alouette, je te [G7] plume-[C] rai.”\n- “Sur le [C] pont d’A-[G7] vignon, l’on y [C] danse, l’on y [G7] danse, sur le [C] pont d’A-[G7] vignon, l’on y danse tout en [C] rond.”\n- “[C] Savez-vous planter les choux à la [G7] mode, à la [C] mode, savez-vous planter les choux à la [G7] mode de chez [C] nous ?”\n\nStarting note of the songs: before singing, hum the C played by the child (ukulele: open C string; guitar: B string pressed at fret 1) and start on that note. Sing slowly, in time with their strums, and wait for their fingers at chord changes. You do not need to sing perfectly in tune.\n\nVoice: put a water bottle, closed, within reach and away from the phone, and offer the child a little to drink at the start. No singing if the voice is hoarse. If the voice stays hoarse for more than two weeks without a cold, talk to a doctor. If the child has trouble breathing, call 15 (112 in Europe).\n\nOptional recording: check beforehand that the app does not back it up online (cloud sync). Keep it only if the child agrees, on your phone, and do not send it to anyone. Also check the file name: some apps put the location in it.\n\nReminders for the whole session:\n- One lesson per session, without running two together.\n- Throughout this course, you are the one who turns the pegs. Follow the string to its peg before turning. A small quarter turn at a time, never more than one full turn without looking at the tuner. If the note does not get closer, stop and check the peg. Read the tuner yourself, or put the phone on the table.\n- Broken string: the child puts the instrument down and does not change the string. If the string has hit the eye, nobody rubs it or presses on it. Place a clean, cool compress without pressing, and have a doctor look at the eye the same day, even after a light hit. Call 15 (112 in Europe) if the eye is bleeding or looks cut, if the child sees blurred or double, has strong pain or feels sick. If the eye was hit, no more playing today, even without pain. Before playing again: string changed by you, instrument retuned, no pain left. Otherwise, stop for today.\n- Pain: sharp pain ends the session for today. Start again once the skin has closed. See a doctor if the pain comes back at every session, or if a finger, the hand or the wrist stays painful, swollen or numb.\n- Remind the child of the hand break halfway through the lesson.\n- If the child is receiving care for their hands, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: fingers and voice",
+                  "instruction": "Before playing, tell the adult how your fingers feel: split skin must close first. Press just hard enough. Sharp pain in your fingers, or pain in your wrist, arm, neck or back: put the instrument down, say so, we stop for today. Hand break halfway through the lesson. Stopping is not a failure.\n\nDon’t sing if your voice is hoarse: play without singing. Light voice; while your voice is breaking, sing lower."
+                },
+                {
+                  "title": "Tune with the adult",
+                  "instruction": "Tune with the adult, as in the first lesson. The adult turns the pegs, a small quarter turn at a time; you pluck the string and keep your face and eyes away from the bridge and the strings: an over-tightened string can snap and whip. Nylon strings stretch: retuning at every session is normal.\n\nBroken string: put the instrument down, say so, don’t change it. Face or eye hit: don’t rub, say so straight away."
+                },
+                {
+                  "title": "Listen to the three songs",
+                  "instruction": "The adult sings the beginning of these traditional songs. Tap the beat on your knees.\n\n“Alouette”, a funny French-Canadian song: someone threatens to pluck a bird, part by part.\n“Alouette, gentille alouette, / Alouette, je te plumerai.”\n\n“Sur le pont d’Avignon”: people dance in a circle on a bridge.\n“Sur le pont d’Avignon, / L’on y danse, l’on y danse…”\n\n“Savez-vous planter les choux ?”: people mime how to plant cabbages.\n“Savez-vous planter les choux / À la mode, à la mode…”"
+                },
+                {
+                  "title": "Choose your song",
+                  "instruction": "Choose your song, or keep “Frère Jacques”. Write its title in the notebook. You can change your mind."
+                },
+                {
+                  "title": "Find where to change chords",
+                  "instruction": "These songs start and end on C. Find by ear where to switch to G7:\n\n1. The adult sings one line very slowly. You strum C.\n2. When the voice and the instrument clash, that is, sound wrong together, the adult stops on that word.\n3. Try G7. If it sounds better, keep it.\n4. When the song comes to rest, go back to C.\n\nWrite only the chords of each line, for example “C, G7, C”: this is your chord chart."
+                },
+                {
+                  "title": "Show the adult: your song",
+                  "instruction": "The adult sings the lines they sang at the beginning of the lesson. You accompany them with your chart, up to the last C.\n\nIf you like, the adult records you, sound only. Do not say your first name, your school or where you live. Prométhée does not receive the recording."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: how did you know you had to change chord?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your song and its chart are in the notebook. You accompany the lines sung by the adult at the beginning of the lesson.\n\nYour fingers and throat feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "f-chord",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Fa, le troisième accord",
+              "summary": "Pose l’accord de fa, passe de do à fa, accompagne le début de « Ah ! vous dirai-je, maman » avec trois accords, puis compose ta suite d’accords.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation : votre rôle est de chanter lentement « Ah ! vous dirai-je, maman », un coup de l’enfant par syllabe, en attendant ses doigts aux changements. L’objectif est les deux premières lignes ; la suite est facultative. Le placement des accords est à valider par un musicien. Guitare : si la petite barre du fa sonne mal, aidez l’enfant à rouler un peu l’index sur son côté.\n\nNote de départ des chansons : avant de chanter, fredonnez le do joué par l’enfant (ukulélé : corde de do à vide ; guitare : corde de si appuyée en case 1) et commencez sur cette note. Chantez lentement, au rythme de ses coups, et attendez ses doigts aux changements d’accord. Vous n’avez pas besoin de chanter juste à la perfection.\n\nVoix : posez une gourde ou une bouteille d’eau fermée à portée de main, loin du téléphone, et proposez à l’enfant de boire un peu au début. Pas de chant si la voix est enrouée. Si la voix reste enrouée plus de deux semaines sans rhume, parlez-en au médecin. Si l’enfant a du mal à respirer, appelez le 15 (ou le 112).\n\nEnregistrement facultatif : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud). Ne le gardez que si l’enfant est d’accord, sur votre téléphone, et ne l’envoyez à personne. Vérifiez aussi le nom du fichier : certaines applications y mettent le lieu.\n\nRappels pour toute la séance :\n- Une leçon par séance, sans en enchaîner deux.\n- Dans tout ce parcours, c’est vous qui tournez les clés. Suivez la corde jusqu’à sa clé avant de tourner. Un petit quart de tour à la fois, jamais plus d’un tour sans regarder l’accordeur. Si la note ne se rapproche pas, arrêtez et vérifiez la clé. Lisez l’accordeur vous-même, ou posez le téléphone sur la table.\n- Corde cassée : l’enfant pose l’instrument et ne change pas la corde. Si la corde a touché l’œil, on ne frotte pas et on n’appuie pas. Posez une compresse propre et fraîche sans appuyer, et montrez l’œil à un médecin dans la journée, même après un coup léger. Appelez le 15 (ou le 112) si l’œil saigne ou semble coupé, si l’enfant voit flou ou double, s’il a très mal ou envie de vomir. Si l’œil a été touché, on ne rejoue pas aujourd’hui, même sans douleur. Avant de rejouer : corde changée par vous, instrument réaccordé, plus aucune douleur. Sinon, on s’arrête pour aujourd’hui.\n- Douleur : une douleur vive arrête la séance pour aujourd’hui. On reprend quand la peau est refermée. Consultez un médecin si la douleur revient à chaque séance, ou si un doigt, la main ou le poignet restent douloureux, gonflés ou engourdis.\n- Rappelez la pause des mains au milieu de la leçon.\n- Si l’enfant a un suivi pour ses mains, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : doigts et voix",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes doigts : une peau fendue doit d’abord être refermée. Appuie juste assez. Douleur vive aux doigts, ou mal au poignet, au bras, au cou ou au dos : pose l’instrument, dis-le, on s’arrête pour aujourd’hui. Pause des mains au milieu de la leçon. S’arrêter n’est pas un échec.\n\nFa demande plus d’effort : si ta main tire, ou au bout de 5 minutes sur fa, arrête fa pour aujourd’hui et joue ta chanson à deux accords.\n\nNe chante pas si ta voix est enrouée : joue sans chanter. Voix légère ; pendant la mue, chante plus bas."
+                },
+                {
+                  "title": "Accorder avec l’adulte",
+                  "instruction": "Accorde avec l’adulte, comme à la première leçon. L’adulte tourne les clés, un petit quart de tour à la fois ; toi, tu pinces la corde et tu gardes ton visage et tes yeux loin du chevalet et des cordes : une corde trop tendue peut casser et fouetter. Les cordes en nylon se détendent : réaccorder à chaque séance est normal.\n\nCorde cassée : pose l’instrument, dis-le, ne la change pas. Visage ou œil touché : ne frotte pas, dis-le tout de suite."
+                },
+                {
+                  "title": "Poser fa et passer de do à fa",
+                  "instruction": "Ukulélé : index (doigt 1), case 1, corde de mi ; majeur (doigt 2), case 2, corde de sol.\n\nGuitare classique, le « petit fa » : index couché en case 1 sur si et mi aigu (une petite barre) ; majeur (doigt 2), case 2, corde de sol. Gratte les 3 cordes fines.\n\nPasse de do à fa 8 fois sans gratter, puis gratte 4 coups sur chacun, 2 fois."
+                },
+                {
+                  "title": "Jouer « Ah ! vous dirai-je, maman »",
+                  "instruction": "Chanson traditionnelle : un enfant préfère les bonbons à la raison.\n\nGratte un coup lent par syllabe. L’accord change sur la syllabe qui suit le crochet. L’adulte attend tes doigts.\n\n« [do] Ah ! vous di-rai-[fa] je, ma-[do] man,\n[fa] Ce qui [do] cau-se [sol7] mon tour-[do] ment ?\n[do] Pa-pa [sol7] veut que [do] je rai-[sol7] sonne\n[do] Comme u-[sol7] ne gran-[do] de per-[sol7] sonne.\nMoi je dis que les bonbons / Valent mieux que la raison. » (mêmes accords que les lignes 1 et 2)\n\nCommence par les deux premières lignes."
+                },
+                {
+                  "title": "À toi : ta suite d’accords",
+                  "instruction": "Compose une suite de 4 accords avec do, fa et sol7, 4 coups par accord. Donne-lui un nom et écris-la dans le carnet."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Joue les deux premières lignes avec l’adulte, puis ta suite.\n\nSi tu veux, l’adulte t’enregistre, le son seulement. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : quel est ton accord préféré ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu poses fa. Tu accompagnes les deux premières lignes avec do, fa et sol7. Ta suite et son nom sont dans le carnet.\n\nTes doigts vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "F, the third chord",
+              "summary": "Place the F chord, go from C to F, accompany the beginning of “Ah ! vous dirai-je, maman” with three chords, then compose your chord sequence.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation: your role is to sing “Ah ! vous dirai-je, maman” slowly, one strum from the child per syllable, waiting for their fingers at the changes. The goal is the first two lines; the rest is optional. The chord placement is to be checked by a musician. Guitar: if the small barre of the F sounds bad, help the child roll their index finger slightly onto its side.\n\nStarting note of the songs: before singing, hum the C played by the child (ukulele: open C string; guitar: B string pressed at fret 1) and start on that note. Sing slowly, in time with their strums, and wait for their fingers at chord changes. You do not need to sing perfectly in tune.\n\nVoice: put a water bottle, closed, within reach and away from the phone, and offer the child a little to drink at the start. No singing if the voice is hoarse. If the voice stays hoarse for more than two weeks without a cold, talk to a doctor. If the child has trouble breathing, call 15 (112 in Europe).\n\nOptional recording: check beforehand that the app does not back it up online (cloud sync). Keep it only if the child agrees, on your phone, and do not send it to anyone. Also check the file name: some apps put the location in it.\n\nReminders for the whole session:\n- One lesson per session, without running two together.\n- Throughout this course, you are the one who turns the pegs. Follow the string to its peg before turning. A small quarter turn at a time, never more than one full turn without looking at the tuner. If the note does not get closer, stop and check the peg. Read the tuner yourself, or put the phone on the table.\n- Broken string: the child puts the instrument down and does not change the string. If the string has hit the eye, nobody rubs it or presses on it. Place a clean, cool compress without pressing, and have a doctor look at the eye the same day, even after a light hit. Call 15 (112 in Europe) if the eye is bleeding or looks cut, if the child sees blurred or double, has strong pain or feels sick. If the eye was hit, no more playing today, even without pain. Before playing again: string changed by you, instrument retuned, no pain left. Otherwise, stop for today.\n- Pain: sharp pain ends the session for today. Start again once the skin has closed. See a doctor if the pain comes back at every session, or if a finger, the hand or the wrist stays painful, swollen or numb.\n- Remind the child of the hand break halfway through the lesson.\n- If the child is receiving care for their hands, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: fingers and voice",
+                  "instruction": "Before playing, tell the adult how your fingers feel: split skin must close first. Press just hard enough. Sharp pain in your fingers, or pain in your wrist, arm, neck or back: put the instrument down, say so, we stop for today. Hand break halfway through the lesson. Stopping is not a failure.\n\nF takes more effort: if your hand feels strained, or after 5 minutes on F, stop F for today and play your two-chord song.\n\nDon’t sing if your voice is hoarse: play without singing. Light voice; while your voice is breaking, sing lower."
+                },
+                {
+                  "title": "Tune with the adult",
+                  "instruction": "Tune with the adult, as in the first lesson. The adult turns the pegs, a small quarter turn at a time; you pluck the string and keep your face and eyes away from the bridge and the strings: an over-tightened string can snap and whip. Nylon strings stretch: retuning at every session is normal.\n\nBroken string: put the instrument down, say so, don’t change it. Face or eye hit: don’t rub, say so straight away."
+                },
+                {
+                  "title": "Place F and go from C to F",
+                  "instruction": "Ukulele: index finger (finger 1), fret 1, E string; middle finger (finger 2), fret 2, G string.\n\nClassical guitar, the “little F”: index finger laid flat at fret 1 across B and high E (a small barre); middle finger (finger 2), fret 2, G string. Strum the 3 thin strings.\n\nGo from C to F 8 times without strumming, then strum 4 times on each, twice."
+                },
+                {
+                  "title": "Play “Ah ! vous dirai-je, maman”",
+                  "instruction": "A traditional song: a child prefers sweets to being sensible.\n\nStrum one slow strum per syllable. The chord changes on the syllable after the bracket. The adult waits for your fingers.\n\n“[C] Ah ! vous di-rai-[F] je, ma-[C] man,\n[F] Ce qui [C] cau-se [G7] mon tour-[C] ment ?\n[C] Pa-pa [G7] veut que [C] je rai-[G7] sonne\n[C] Comme u-[G7] ne gran-[C] de per-[G7] sonne.\nMoi je dis que les bonbons / Valent mieux que la raison.” (same chords as lines 1 and 2)\n\nStart with the first two lines."
+                },
+                {
+                  "title": "Your turn: your chord sequence",
+                  "instruction": "Compose a sequence of 4 chords with C, F and G7, 4 strums per chord. Give it a name and write it in the notebook."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Play the first two lines with the adult, then your sequence.\n\nIf you like, the adult records you, sound only. Do not say your first name, your school or where you live. Prométhée does not receive the recording."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: what is your favourite chord?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You place F. You accompany the first two lines with C, F and G7. Your sequence and its name are in the notebook.\n\nYour fingers feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "a-song-of-mine",
+      "translations": {
+        "fr": {
+          "title": "Une chanson à moi"
+        },
+        "en": {
+          "title": "A song of my own"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "drone-improvisation",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Improviser sur un bourdon",
+              "summary": "Trouve les cinq notes de la gamme pentatonique sur ton instrument, puis invente ta musique sur un bourdon tenu par l’adulte, sans fausse note possible.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation : votre rôle est de tenir le bourdon. Fredonnez « mmm » doucement sur le do joué par l’enfant (ukulélé : corde de do à vide ; guitare : corde de si, case 1), sans forcer la voix, en reprenant votre souffle quand vous voulez. Vous pouvez aussi rejouer le do à chaque pulsation sur une application de piano. Aucune compétence musicale n’est demandée. Après l’improvisation, dites une chose entendue, sans corriger.\n\nMétronome ou application de piano : sur le haut-parleur, pas fort et sans casque. Vous devez pouvoir vous parler sans élever la voix.\n\nOreilles : pour réécouter, haut-parleur à volume moyen. Avec un casque, réglez le volume à la moitié au plus, une règle de la maison plus stricte que les 60 % conseillés par l’OMS, et activez le limiteur de volume du téléphone. Si l’enfant entend moins bien, a des vertiges ou mal à la tête, consultez un médecin le jour même. Si ça siffle encore le lendemain, consultez un médecin.\n\nEnregistrement facultatif : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud). Ne le gardez que si l’enfant est d’accord, sur votre téléphone, et ne l’envoyez à personne. Vérifiez aussi le nom du fichier : certaines applications y mettent le lieu.\n\nRappels pour toute la séance :\n- Une leçon par séance, sans en enchaîner deux.\n- Dans tout ce parcours, c’est vous qui tournez les clés. Suivez la corde jusqu’à sa clé avant de tourner. Un petit quart de tour à la fois, jamais plus d’un tour sans regarder l’accordeur. Si la note ne se rapproche pas, arrêtez et vérifiez la clé. Lisez l’accordeur vous-même, ou posez le téléphone sur la table.\n- Corde cassée : l’enfant pose l’instrument et ne change pas la corde. Si la corde a touché l’œil, on ne frotte pas et on n’appuie pas. Posez une compresse propre et fraîche sans appuyer, et montrez l’œil à un médecin dans la journée, même après un coup léger. Appelez le 15 (ou le 112) si l’œil saigne ou semble coupé, si l’enfant voit flou ou double, s’il a très mal ou envie de vomir. Si l’œil a été touché, on ne rejoue pas aujourd’hui, même sans douleur. Avant de rejouer : corde changée par vous, instrument réaccordé, plus aucune douleur. Sinon, on s’arrête pour aujourd’hui.\n- Douleur : une douleur vive arrête la séance pour aujourd’hui. On reprend quand la peau est refermée. Consultez un médecin si la douleur revient à chaque séance, ou si un doigt, la main ou le poignet restent douloureux, gonflés ou engourdis.\n- Rappelez la pause des mains au milieu de la leçon.\n- Si l’enfant a un suivi pour ses mains, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : doigts et oreilles",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes doigts : une peau fendue doit d’abord être refermée. Appuie juste assez. Douleur vive aux doigts, ou mal au poignet, au bras, au cou ou au dos : pose l’instrument, dis-le, on s’arrête pour aujourd’hui. Pause des mains au milieu de la leçon. S’arrêter n’est pas un échec.\n\nSi tu réécoutes ton enregistrement, c’est au haut-parleur, pas fort."
+                },
+                {
+                  "title": "Accorder avec l’adulte",
+                  "instruction": "Accorde avec l’adulte, comme à la première leçon. L’adulte tourne les clés, un petit quart de tour à la fois ; toi, tu pinces la corde et tu gardes ton visage et tes yeux loin du chevalet et des cordes : une corde trop tendue peut casser et fouetter. Les cordes en nylon se détendent : réaccorder à chaque séance est normal.\n\nCorde cassée : pose l’instrument, dis-le, ne la change pas. Visage ou œil touché : ne frotte pas, dis-le tout de suite."
+                },
+                {
+                  "title": "Trouver tes cinq notes",
+                  "instruction": "Improviser, c’est inventer la musique en la jouant. La gamme pentatonique de do a 5 notes : do, ré, mi, sol, la. Pince-les une par une.\n\nUkulélé : sol, do, mi et la sont les 4 cordes à vide ; ré est sur la corde de do, case 2.\n\nGuitare classique : mi, la, ré et sol sont des cordes à vide (mi grave ou mi aigu) ; do est sur la corde de si, case 1. Évite seulement la corde de si à vide : le si n’est pas dans la gamme."
+                },
+                {
+                  "title": "Jouer avec le bourdon",
+                  "instruction": "Un bourdon est une note tenue sous la musique, comme une abeille qui bourdonne. Joue do pour l’adulte : il le fredonne et le tient.\n\nL’adulte frappe un petit rythme, tu réponds avec 4 notes de ta gamme. Faites 4 questions-réponses. Sur ce bourdon, aucune de tes 5 notes ne frotte."
+                },
+                {
+                  "title": "À toi : improviser",
+                  "instruction": "Sur le bourdon, joue ta musique pendant environ 30 secondes. Lent, doux, avec des silences : tu choisis. Termine sur do. Donne un titre à ton improvisation et écris-le dans le carnet."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Annonce ton titre, puis joue ton improvisation.\n\nSi tu veux, l’adulte t’enregistre, le son seulement. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : qu’est-ce que ça fait de jouer sans fausse note possible ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu joues do, ré, mi, sol et la sur ton instrument. Tu as improvisé environ 30 secondes sur le bourdon de l’adulte, en terminant sur do. Le titre est dans le carnet.\n\nTes doigts vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "Improvise over a drone",
+              "summary": "Find the five notes of the pentatonic scale on your instrument, then make up your own music over a drone held by the adult, with no wrong note possible.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation: your role is to hold the drone. Hum “mmm” softly on the C played by the child (ukulele: open C string; guitar: B string, fret 1), without straining your voice, taking a breath whenever you want. You can also replay the C on every beat on a piano app. No musical skill is needed. After the improvisation, say one thing you heard, without correcting.\n\nMetronome or piano app: on the loudspeaker, not loud and without headphones. You should be able to talk without raising your voice.\n\nEars: to listen back, loudspeaker at medium volume. With headphones, set the volume to half at most, a house rule stricter than the 60% advised by the WHO, and turn on the phone’s volume limit. If the child hears less well, feels dizzy or has a headache, see a doctor the same day. If the ringing is still there the next day, see a doctor.\n\nOptional recording: check beforehand that the app does not back it up online (cloud sync). Keep it only if the child agrees, on your phone, and do not send it to anyone. Also check the file name: some apps put the location in it.\n\nReminders for the whole session:\n- One lesson per session, without running two together.\n- Throughout this course, you are the one who turns the pegs. Follow the string to its peg before turning. A small quarter turn at a time, never more than one full turn without looking at the tuner. If the note does not get closer, stop and check the peg. Read the tuner yourself, or put the phone on the table.\n- Broken string: the child puts the instrument down and does not change the string. If the string has hit the eye, nobody rubs it or presses on it. Place a clean, cool compress without pressing, and have a doctor look at the eye the same day, even after a light hit. Call 15 (112 in Europe) if the eye is bleeding or looks cut, if the child sees blurred or double, has strong pain or feels sick. If the eye was hit, no more playing today, even without pain. Before playing again: string changed by you, instrument retuned, no pain left. Otherwise, stop for today.\n- Pain: sharp pain ends the session for today. Start again once the skin has closed. See a doctor if the pain comes back at every session, or if a finger, the hand or the wrist stays painful, swollen or numb.\n- Remind the child of the hand break halfway through the lesson.\n- If the child is receiving care for their hands, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: fingers and ears",
+                  "instruction": "Before playing, tell the adult how your fingers feel: split skin must close first. Press just hard enough. Sharp pain in your fingers, or pain in your wrist, arm, neck or back: put the instrument down, say so, we stop for today. Hand break halfway through the lesson. Stopping is not a failure.\n\nIf you listen back to your recording, use the loudspeaker, not loud."
+                },
+                {
+                  "title": "Tune with the adult",
+                  "instruction": "Tune with the adult, as in the first lesson. The adult turns the pegs, a small quarter turn at a time; you pluck the string and keep your face and eyes away from the bridge and the strings: an over-tightened string can snap and whip. Nylon strings stretch: retuning at every session is normal.\n\nBroken string: put the instrument down, say so, don’t change it. Face or eye hit: don’t rub, say so straight away."
+                },
+                {
+                  "title": "Find your five notes",
+                  "instruction": "Improvising means making up music as you play it. The C pentatonic scale has 5 notes: C, D, E, G, A. Pluck them one by one.\n\nUkulele: G, C, E and A are the 4 open strings; D is on the C string, fret 2.\n\nClassical guitar: E, A, D and G are open strings (low E or high E); C is on the B string, fret 1. Only avoid the open B string: B is not in the scale."
+                },
+                {
+                  "title": "Play with the drone",
+                  "instruction": "A drone is a note held under the music, like a buzzing bee. Play C for the adult: they hum it and hold it.\n\nThe adult claps a short rhythm, you answer with 4 notes from your scale. Do 4 questions and answers. Over this drone, none of your 5 notes clashes."
+                },
+                {
+                  "title": "Your turn: improvise",
+                  "instruction": "Over the drone, play your music for about 30 seconds. Slow, soft, with silences: you choose. End on C. Give your improvisation a title and write it in the notebook."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Announce your title, then play your improvisation.\n\nIf you like, the adult records you, sound only. Do not say your first name, your school or where you live. Prométhée does not receive the recording."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: what does it feel like to play with no wrong note possible?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You play C, D, E, G and A on your instrument. You improvised for about 30 seconds over the adult’s drone, ending on C. The title is in the notebook.\n\nYour fingers feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "strum-and-sing",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Gratter et chanter",
+              "summary": "Choisis ta chanson et ton rythme de grattage, accompagne l’adulte, chante en jouant, puis invente un couplet à toi.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation : votre rôle est de chanter, puis de frapper la pulsation quand l’enfant chante. Les paroles inventées restent dans la famille.\n\nNote de départ des chansons : avant de chanter, fredonnez le do joué par l’enfant (ukulélé : corde de do à vide ; guitare : corde de si appuyée en case 1) et commencez sur cette note. Chantez lentement, au rythme de ses coups, et attendez ses doigts aux changements d’accord. Vous n’avez pas besoin de chanter juste à la perfection.\n\nVoix : posez une gourde ou une bouteille d’eau fermée à portée de main, loin du téléphone, et proposez à l’enfant de boire un peu au début. Pas de chant si la voix est enrouée. Si la voix reste enrouée plus de deux semaines sans rhume, parlez-en au médecin. Si l’enfant a du mal à respirer, appelez le 15 (ou le 112).\n\nEnregistrement facultatif : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud). Ne le gardez que si l’enfant est d’accord, sur votre téléphone, et ne l’envoyez à personne. Vérifiez aussi le nom du fichier : certaines applications y mettent le lieu.\n\nRappels pour toute la séance :\n- Une leçon par séance, sans en enchaîner deux.\n- Dans tout ce parcours, c’est vous qui tournez les clés. Suivez la corde jusqu’à sa clé avant de tourner. Un petit quart de tour à la fois, jamais plus d’un tour sans regarder l’accordeur. Si la note ne se rapproche pas, arrêtez et vérifiez la clé. Lisez l’accordeur vous-même, ou posez le téléphone sur la table.\n- Corde cassée : l’enfant pose l’instrument et ne change pas la corde. Si la corde a touché l’œil, on ne frotte pas et on n’appuie pas. Posez une compresse propre et fraîche sans appuyer, et montrez l’œil à un médecin dans la journée, même après un coup léger. Appelez le 15 (ou le 112) si l’œil saigne ou semble coupé, si l’enfant voit flou ou double, s’il a très mal ou envie de vomir. Si l’œil a été touché, on ne rejoue pas aujourd’hui, même sans douleur. Avant de rejouer : corde changée par vous, instrument réaccordé, plus aucune douleur. Sinon, on s’arrête pour aujourd’hui.\n- Douleur : une douleur vive arrête la séance pour aujourd’hui. On reprend quand la peau est refermée. Consultez un médecin si la douleur revient à chaque séance, ou si un doigt, la main ou le poignet restent douloureux, gonflés ou engourdis.\n- Rappelez la pause des mains au milieu de la leçon.\n- Si l’enfant a un suivi pour ses mains, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : voix et doigts",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes doigts : une peau fendue doit d’abord être refermée. Appuie juste assez. Douleur vive aux doigts, ou mal au poignet, au bras, au cou ou au dos : pose l’instrument, dis-le, on s’arrête pour aujourd’hui. Pause des mains au milieu de la leçon. S’arrêter n’est pas un échec.\n\nNe chante pas si ta voix est enrouée : joue sans chanter. Voix légère ; pendant la mue, chante plus bas. Bois un peu d’eau avant de commencer."
+                },
+                {
+                  "title": "Accorder et choisir ta chanson",
+                  "instruction": "Accorde avec l’adulte, comme à la première leçon. L’adulte tourne les clés, un petit quart de tour à la fois ; toi, tu pinces la corde et tu gardes ton visage et tes yeux loin du chevalet et des cordes : une corde trop tendue peut casser et fouetter. Les cordes en nylon se détendent : réaccorder à chaque séance est normal.\n\nCorde cassée : pose l’instrument, dis-le, ne la change pas. Visage ou œil touché : ne frotte pas, dis-le tout de suite.\n\nPuis choisis ta chanson : celle à deux accords, « Ah ! vous dirai-je, maman » ou « Frère Jacques »."
+                },
+                {
+                  "title": "Choisir ton rythme de grattage",
+                  "instruction": "Essaie ces deux rythmes sur do, 4 fois chacun :\n- A : bas, bas, bas, bas ;\n- B : bas, bas-haut, bas, bas-haut.\n\n« Haut », c’est gratter vers le haut, plus doucement : même doigt au ukulélé, index à la guitare. Choisis ton rythme : le A va très bien."
+                },
+                {
+                  "title": "Jouer, puis chanter en jouant",
+                  "instruction": "L’adulte chante ta chanson, tu l’accompagnes. Ensuite, c’est toi qui chantes en jouant, et l’adulte frappe la pulsation.\n\nC’est difficile au début. Si c’est trop, fredonne, ou chante seulement le dernier mot de chaque ligne."
+                },
+                {
+                  "title": "À toi : inventer un couplet",
+                  "instruction": "Invente un couplet sur l’air de ta chanson, même nombre de syllabes par ligne. Par exemple : « On les plante en pyjama ». N’y mets ni ton prénom, ni ton école, ni où tu habites. Écris-le dans le carnet."
+                },
+                {
+                  "title": "Montrer à l’adulte",
+                  "instruction": "Joue ta chanson du début à la fin, en chantant ou pendant que l’adulte chante. Ajoute ton couplet si tu veux.\n\nSi tu veux, l’adulte t’enregistre, le son seulement. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : qu’est-ce qui était le plus dur, chanter, changer d’accord ou garder le rythme ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu as accompagné ta chanson du début à la fin, une fois pendant que l’adulte chantait, une fois en chantant ou en fredonnant. Ton couplet est dans le carnet.\n\nTes doigts et ta gorge vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "Strum and sing",
+              "summary": "Choose your song and your strumming pattern, accompany the adult, sing while you play, then make up a verse of your own.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation: your role is to sing, then to clap the beat when the child sings. Made-up words stay within the family.\n\nStarting note of the songs: before singing, hum the C played by the child (ukulele: open C string; guitar: B string pressed at fret 1) and start on that note. Sing slowly, in time with their strums, and wait for their fingers at chord changes. You do not need to sing perfectly in tune.\n\nVoice: put a water bottle, closed, within reach and away from the phone, and offer the child a little to drink at the start. No singing if the voice is hoarse. If the voice stays hoarse for more than two weeks without a cold, talk to a doctor. If the child has trouble breathing, call 15 (112 in Europe).\n\nOptional recording: check beforehand that the app does not back it up online (cloud sync). Keep it only if the child agrees, on your phone, and do not send it to anyone. Also check the file name: some apps put the location in it.\n\nReminders for the whole session:\n- One lesson per session, without running two together.\n- Throughout this course, you are the one who turns the pegs. Follow the string to its peg before turning. A small quarter turn at a time, never more than one full turn without looking at the tuner. If the note does not get closer, stop and check the peg. Read the tuner yourself, or put the phone on the table.\n- Broken string: the child puts the instrument down and does not change the string. If the string has hit the eye, nobody rubs it or presses on it. Place a clean, cool compress without pressing, and have a doctor look at the eye the same day, even after a light hit. Call 15 (112 in Europe) if the eye is bleeding or looks cut, if the child sees blurred or double, has strong pain or feels sick. If the eye was hit, no more playing today, even without pain. Before playing again: string changed by you, instrument retuned, no pain left. Otherwise, stop for today.\n- Pain: sharp pain ends the session for today. Start again once the skin has closed. See a doctor if the pain comes back at every session, or if a finger, the hand or the wrist stays painful, swollen or numb.\n- Remind the child of the hand break halfway through the lesson.\n- If the child is receiving care for their hands, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: voice and fingers",
+                  "instruction": "Before playing, tell the adult how your fingers feel: split skin must close first. Press just hard enough. Sharp pain in your fingers, or pain in your wrist, arm, neck or back: put the instrument down, say so, we stop for today. Hand break halfway through the lesson. Stopping is not a failure.\n\nDon’t sing if your voice is hoarse: play without singing. Light voice; while your voice is breaking, sing lower. Drink a little water before you start."
+                },
+                {
+                  "title": "Tune and choose your song",
+                  "instruction": "Tune with the adult, as in the first lesson. The adult turns the pegs, a small quarter turn at a time; you pluck the string and keep your face and eyes away from the bridge and the strings: an over-tightened string can snap and whip. Nylon strings stretch: retuning at every session is normal.\n\nBroken string: put the instrument down, say so, don’t change it. Face or eye hit: don’t rub, say so straight away.\n\nThen choose your song: your two-chord one, “Ah ! vous dirai-je, maman” or “Frère Jacques”."
+                },
+                {
+                  "title": "Choose your strumming pattern",
+                  "instruction": "Try these two patterns on C, 4 times each:\n- A: down, down, down, down;\n- B: down, down-up, down, down-up.\n\n“Up” means strumming upwards, more softly: same finger on the ukulele, index finger on the guitar. Choose your pattern: A is perfectly fine."
+                },
+                {
+                  "title": "Play, then sing while playing",
+                  "instruction": "The adult sings your song, you accompany them. Then you sing while you play, and the adult claps the beat.\n\nIt is hard at first. If it is too much, hum, or sing only the last word of each line."
+                },
+                {
+                  "title": "Your turn: make up a verse",
+                  "instruction": "Make up a verse to the tune of your song, same number of syllables per line. For example: “On les plante en pyjama” (we plant them in pyjamas). Do not put your first name, your school or where you live in it. Write it in the notebook."
+                },
+                {
+                  "title": "Show the adult",
+                  "instruction": "Play your song from start to finish, singing or while the adult sings. Add your verse if you like.\n\nIf you like, the adult records you, sound only. Do not say your first name, your school or where you live. Prométhée does not receive the recording."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: what was hardest, singing, changing chords or keeping the rhythm?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You accompanied your song from start to finish, once while the adult sang, once singing or humming. Your verse is in the notebook.\n\nYour fingers and throat feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "strings-concert",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Concert en famille",
+              "summary": "Choisis ton programme et ton public, accorde avec l’adulte, puis joue ton concert de 2 à 3 minutes.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation : grands-parents à distance par appel audio, lancé par vous. La vidéo, seulement si vous le décidez, et sans capture d’écran. Le public ne filme pas. Votre rôle : chanter, tenir le bourdon ou frapper la pulsation selon le programme, puis dire avec des mots ce que vous avez observé, par exemple « tu changes d’accord sans t’arrêter de compter », « tes cordes sonnent clair ».\n\nVoix : posez une gourde ou une bouteille d’eau fermée à portée de main, loin du téléphone, et proposez à l’enfant de boire un peu au début. Pas de chant si la voix est enrouée. Si la voix reste enrouée plus de deux semaines sans rhume, parlez-en au médecin. Si l’enfant a du mal à respirer, appelez le 15 (ou le 112).\n\nOreilles : pour réécouter, haut-parleur à volume moyen. Avec un casque, réglez le volume à la moitié au plus, une règle de la maison plus stricte que les 60 % conseillés par l’OMS, et activez le limiteur de volume du téléphone. Si l’enfant entend moins bien, a des vertiges ou mal à la tête, consultez un médecin le jour même. Si ça siffle encore le lendemain, consultez un médecin.\n\nEnregistrement facultatif : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud). Ne le gardez que si l’enfant est d’accord, sur votre téléphone, et ne l’envoyez à personne. Vérifiez aussi le nom du fichier : certaines applications y mettent le lieu.\n\nRappels pour toute la séance :\n- Une leçon par séance, sans en enchaîner deux.\n- Dans tout ce parcours, c’est vous qui tournez les clés. Suivez la corde jusqu’à sa clé avant de tourner. Un petit quart de tour à la fois, jamais plus d’un tour sans regarder l’accordeur. Si la note ne se rapproche pas, arrêtez et vérifiez la clé. Lisez l’accordeur vous-même, ou posez le téléphone sur la table.\n- Corde cassée : l’enfant pose l’instrument et ne change pas la corde. Si la corde a touché l’œil, on ne frotte pas et on n’appuie pas. Posez une compresse propre et fraîche sans appuyer, et montrez l’œil à un médecin dans la journée, même après un coup léger. Appelez le 15 (ou le 112) si l’œil saigne ou semble coupé, si l’enfant voit flou ou double, s’il a très mal ou envie de vomir. Si l’œil a été touché, on ne rejoue pas aujourd’hui, même sans douleur. Avant de rejouer : corde changée par vous, instrument réaccordé, plus aucune douleur. Sinon, on s’arrête pour aujourd’hui.\n- Douleur : une douleur vive arrête la séance pour aujourd’hui. On reprend quand la peau est refermée. Consultez un médecin si la douleur revient à chaque séance, ou si un doigt, la main ou le poignet restent douloureux, gonflés ou engourdis.\n- Rappelez la pause des mains au milieu de la leçon.\n- Si l’enfant a un suivi pour ses mains, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : doigts, voix, images et trac",
+                  "instruction": "Avant de jouer, dis à l’adulte comment vont tes doigts : une peau fendue doit d’abord être refermée. Appuie juste assez. Douleur vive aux doigts, ou mal au poignet, au bras, au cou ou au dos : pose l’instrument, dis-le, on s’arrête pour aujourd’hui. Pause des mains au milieu de la leçon. S’arrêter n’est pas un échec.\n\nNe chante pas si ta voix est enrouée : joue sans chanter. Voix légère ; pendant la mue, chante plus bas.\n\nPersonne ne filme. Un souvenir sonore se garde seulement si tu es d’accord, dans la famille.\n\nLe trac, le cœur qui bat fort avant de jouer, est normal : respire lentement 3 fois. Si quelque chose fait mal, on s’arrête là."
+                },
+                {
+                  "title": "Choisir ton programme et ton public",
+                  "instruction": "Choisis 2 morceaux (2 à 3 minutes en tout) : ta chanson, « Frère Jacques », ton improvisation, ta suite ou ton couplet. Écris-les dans le carnet, dans l’ordre.\n\nChoisis ton public : ta famille, un ours en peluche, ou les grands-parents au téléphone. Le concert est facultatif : pour l’adulte seul, ou un autre jour, ça va aussi."
+                },
+                {
+                  "title": "Accorder et répéter une fois",
+                  "instruction": "Accorde avec l’adulte, comme à la première leçon. L’adulte tourne les clés, un petit quart de tour à la fois ; toi, tu pinces la corde et tu gardes ton visage et tes yeux loin du chevalet et des cordes : une corde trop tendue peut casser et fouetter. Les cordes en nylon se détendent : réaccorder à chaque séance est normal.\n\nCorde cassée : pose l’instrument, dis-le, ne la change pas. Visage ou œil touché : ne frotte pas, dis-le tout de suite.\n\nJoue ton programme une fois avec l’adulte, sans public."
+                },
+                {
+                  "title": "Jouer le concert",
+                  "instruction": "Annonce chaque morceau par son titre, puis joue-le. Si tu te trompes, continue ou reprends : ça arrive aussi aux musiciens.\n\nSi tu veux, l’adulte t’enregistre, le son seulement. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement."
+                },
+                {
+                  "title": "Écouter ton public",
+                  "instruction": "Chaque personne te dit une chose qu’elle a aimée. Il n’y a ni note ni classement. L’adulte te dit avec des mots ce qu’il a observé."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute : de quoi es-tu fier ou fière ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton programme de 2 morceaux est dans le carnet. Tu l’as joué pour le public de ton choix, ou tu l’as gardé pour un autre jour. L’adulte t’a dit ce qu’il a observé. Personne n’a filmé.\n\nTes doigts vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "Family concert",
+              "summary": "Choose your programme and your audience, tune with the adult, then play your 2 to 3 minute concert.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation: grandparents far away join by audio call, started by you. Video only if you decide so, and no screenshots. The audience does not film. Your role: sing, hold the drone or clap the beat as the programme needs, then say in words what you observed, for example “you change chords without stopping counting”, “your strings ring clearly”.\n\nVoice: put a water bottle, closed, within reach and away from the phone, and offer the child a little to drink at the start. No singing if the voice is hoarse. If the voice stays hoarse for more than two weeks without a cold, talk to a doctor. If the child has trouble breathing, call 15 (112 in Europe).\n\nEars: to listen back, loudspeaker at medium volume. With headphones, set the volume to half at most, a house rule stricter than the 60% advised by the WHO, and turn on the phone’s volume limit. If the child hears less well, feels dizzy or has a headache, see a doctor the same day. If the ringing is still there the next day, see a doctor.\n\nOptional recording: check beforehand that the app does not back it up online (cloud sync). Keep it only if the child agrees, on your phone, and do not send it to anyone. Also check the file name: some apps put the location in it.\n\nReminders for the whole session:\n- One lesson per session, without running two together.\n- Throughout this course, you are the one who turns the pegs. Follow the string to its peg before turning. A small quarter turn at a time, never more than one full turn without looking at the tuner. If the note does not get closer, stop and check the peg. Read the tuner yourself, or put the phone on the table.\n- Broken string: the child puts the instrument down and does not change the string. If the string has hit the eye, nobody rubs it or presses on it. Place a clean, cool compress without pressing, and have a doctor look at the eye the same day, even after a light hit. Call 15 (112 in Europe) if the eye is bleeding or looks cut, if the child sees blurred or double, has strong pain or feels sick. If the eye was hit, no more playing today, even without pain. Before playing again: string changed by you, instrument retuned, no pain left. Otherwise, stop for today.\n- Pain: sharp pain ends the session for today. Start again once the skin has closed. See a doctor if the pain comes back at every session, or if a finger, the hand or the wrist stays painful, swollen or numb.\n- Remind the child of the hand break halfway through the lesson.\n- If the child is receiving care for their hands, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: fingers, voice, images and stage fright",
+                  "instruction": "Before playing, tell the adult how your fingers feel: split skin must close first. Press just hard enough. Sharp pain in your fingers, or pain in your wrist, arm, neck or back: put the instrument down, say so, we stop for today. Hand break halfway through the lesson. Stopping is not a failure.\n\nDon’t sing if your voice is hoarse: play without singing. Light voice; while your voice is breaking, sing lower.\n\nNobody films. An audio keepsake is kept only if you agree, within the family.\n\nStage fright, your heart pounding before you play, is normal: breathe slowly 3 times. If something hurts, we stop there."
+                },
+                {
+                  "title": "Choose your programme and your audience",
+                  "instruction": "Choose 2 pieces (2 to 3 minutes in all): your song, “Frère Jacques”, your improvisation, your sequence or your verse. Write them in the notebook, in order.\n\nChoose your audience: your family, a teddy bear, or the grandparents on the phone. The concert is optional: just for the adult, or another day, is fine too."
+                },
+                {
+                  "title": "Tune and rehearse once",
+                  "instruction": "Tune with the adult, as in the first lesson. The adult turns the pegs, a small quarter turn at a time; you pluck the string and keep your face and eyes away from the bridge and the strings: an over-tightened string can snap and whip. Nylon strings stretch: retuning at every session is normal.\n\nBroken string: put the instrument down, say so, don’t change it. Face or eye hit: don’t rub, say so straight away.\n\nPlay your programme once with the adult, without an audience."
+                },
+                {
+                  "title": "Play the concert",
+                  "instruction": "Announce each piece by its title, then play it. If you make a mistake, carry on or start again: it happens to musicians too.\n\nIf you like, the adult records you, sound only. Do not say your first name, your school or where you live. Prométhée does not receive the recording."
+                },
+                {
+                  "title": "Listen to your audience",
+                  "instruction": "Each person tells you one thing they liked. There are no marks and no rankings. The adult tells you in words what they observed."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud: what are you proud of?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your 2-piece programme is in the notebook. You played it for the audience of your choice, or kept it for another day. The adult told you what they observed. Nobody filmed.\n\nYour fingers feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "listen-back",
+          "minutes": 10,
+          "translations": {
+            "fr": {
+              "title": "Réécouter le chemin",
+              "summary": "Leçon facultative : réécoute tes enregistrements, dis ce qui a changé depuis ton premier accord, choisis de les garder ou de les effacer, puis note la chanson que tu aimerais apprendre.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance",
+                  "instruction": "Préparation : retrouvez sur votre téléphone les enregistrements que l’enfant a choisi de garder. S’il n’y en a pas, préparez un souvenir de sa première leçon : comment il tenait l’instrument, ce qui était difficile. Si vous effacez des enregistrements, videz aussi le dossier des enregistrements supprimés récemment, s’il existe.\n\nOreilles : pour réécouter, haut-parleur à volume moyen. Avec un casque, réglez le volume à la moitié au plus, une règle de la maison plus stricte que les 60 % conseillés par l’OMS, et activez le limiteur de volume du téléphone. Si l’enfant entend moins bien, a des vertiges ou mal à la tête, consultez un médecin le jour même. Si ça siffle encore le lendemain, consultez un médecin.\n\nRappels pour toute la séance :\n- Une leçon par séance, sans en enchaîner deux.\n- Dans tout ce parcours, c’est vous qui tournez les clés. Suivez la corde jusqu’à sa clé avant de tourner. Un petit quart de tour à la fois, jamais plus d’un tour sans regarder l’accordeur. Si la note ne se rapproche pas, arrêtez et vérifiez la clé. Lisez l’accordeur vous-même, ou posez le téléphone sur la table.\n- Corde cassée : l’enfant pose l’instrument et ne change pas la corde. Si la corde a touché l’œil, on ne frotte pas et on n’appuie pas. Posez une compresse propre et fraîche sans appuyer, et montrez l’œil à un médecin dans la journée, même après un coup léger. Appelez le 15 (ou le 112) si l’œil saigne ou semble coupé, si l’enfant voit flou ou double, s’il a très mal ou envie de vomir. Si l’œil a été touché, on ne rejoue pas aujourd’hui, même sans douleur. Avant de rejouer : corde changée par vous, instrument réaccordé, plus aucune douleur. Sinon, on s’arrête pour aujourd’hui.\n- Douleur : une douleur vive arrête la séance pour aujourd’hui. On reprend quand la peau est refermée. Consultez un médecin si la douleur revient à chaque séance, ou si un doigt, la main ou le poignet restent douloureux, gonflés ou engourdis.\n- Rappelez la pause des mains au milieu de la leçon.\n- Si l’enfant a un suivi pour ses mains, ses oreilles ou sa voix, suivez d’abord ce suivi."
+                },
+                {
+                  "title": "Sécurité : oreilles",
+                  "instruction": "Tes oreilles se fatiguent sans prévenir : on règle le son avant d’écouter. Préfère le haut-parleur à volume moyen : vous devez pouvoir vous parler sans crier. Avec un casque, l’adulte règle le volume à la moitié au plus avant que tu le mettes. Tiens le casque à bout de bras : si tu entends nettement la musique, c’est trop fort.\n\nSi un son te fait mal, enlève le casque, fais une pause et dis-le. Si tes oreilles sifflent encore après la pause, plus de casque aujourd’hui. S’arrêter n’est pas un échec."
+                },
+                {
+                  "title": "Réécouter",
+                  "instruction": "Réécoute un enregistrement d’une des premières leçons, puis celui de ton concert ou de ta chanson. Sans enregistrement, l’adulte te raconte ce dont il se souvient de ta première leçon."
+                },
+                {
+                  "title": "Dire ce qui a changé",
+                  "instruction": "Dis une chose qui a changé : tes cordes qui sonnent, tes changements d’accord, ta voix, ton rythme, ou autre chose que tu entends."
+                },
+                {
+                  "title": "Garder ou effacer",
+                  "instruction": "Choisis avec l’adulte : garder les enregistrements sur son téléphone ou les effacer. Les deux choix vont bien. Prométhée ne les a jamais reçus."
+                },
+                {
+                  "title": "À toi : la chanson suivante",
+                  "instruction": "Choisis une chanson que tu aimerais apprendre et écris son titre dans le carnet. Tu pourras chercher ses accords à l’oreille avec l’adulte, comme pour ta chanson à deux accords. Prométhée ne fournit ni les paroles ni les accords des chansons récentes, protégées par le droit d’auteur."
+                },
+                {
+                  "title": "Raconter",
+                  "instruction": "Réponds à voix haute :\n- De quel progrès es-tu le plus content ou la plus contente ?\n- Pourquoi as-tu choisi cette chanson suivante ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu as réécouté un enregistrement, ou écouté le souvenir de l’adulte, et tu as dit une chose qui a changé depuis ta première leçon. Les enregistrements sont gardés ou effacés, comme tu l’as choisi. La chanson suivante est dans le carnet.\n\nTes oreilles vont bien, ou tu l’as dit à l’adulte."
+                }
+              ]
+            },
+            "en": {
+              "title": "Listen back to the journey",
+              "summary": "Optional lesson: listen back to your recordings, say what has changed since your first chord, choose to keep or delete them, then write down the song you would like to learn.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session",
+                  "instruction": "Preparation: find on your phone the recordings the child chose to keep. If there are none, prepare a memory of their first lesson: how they held the instrument, what was hard. If you delete recordings, also empty the recently deleted recordings folder, if there is one.\n\nEars: to listen back, loudspeaker at medium volume. With headphones, set the volume to half at most, a house rule stricter than the 60% advised by the WHO, and turn on the phone’s volume limit. If the child hears less well, feels dizzy or has a headache, see a doctor the same day. If the ringing is still there the next day, see a doctor.\n\nReminders for the whole session:\n- One lesson per session, without running two together.\n- Throughout this course, you are the one who turns the pegs. Follow the string to its peg before turning. A small quarter turn at a time, never more than one full turn without looking at the tuner. If the note does not get closer, stop and check the peg. Read the tuner yourself, or put the phone on the table.\n- Broken string: the child puts the instrument down and does not change the string. If the string has hit the eye, nobody rubs it or presses on it. Place a clean, cool compress without pressing, and have a doctor look at the eye the same day, even after a light hit. Call 15 (112 in Europe) if the eye is bleeding or looks cut, if the child sees blurred or double, has strong pain or feels sick. If the eye was hit, no more playing today, even without pain. Before playing again: string changed by you, instrument retuned, no pain left. Otherwise, stop for today.\n- Pain: sharp pain ends the session for today. Start again once the skin has closed. See a doctor if the pain comes back at every session, or if a finger, the hand or the wrist stays painful, swollen or numb.\n- Remind the child of the hand break halfway through the lesson.\n- If the child is receiving care for their hands, ears or voice, follow that advice first."
+                },
+                {
+                  "title": "Safety: ears",
+                  "instruction": "Your ears get tired without warning: that is why we set the sound before listening. Prefer the loudspeaker at medium volume: you should be able to talk without shouting. With headphones, the adult sets the volume to half at most before you put them on. Hold the headphones at arm’s length: if you can clearly hear the music, it is too loud.\n\nIf a sound hurts, take the headphones off, take a break and say so. If your ears are still ringing after the break, no more headphones today. Stopping is not a failure."
+                },
+                {
+                  "title": "Listen back",
+                  "instruction": "Listen back to a recording from one of the first lessons, then to the one from your concert or your song. Without a recording, the adult tells you what they remember from your first lesson."
+                },
+                {
+                  "title": "Say what has changed",
+                  "instruction": "Say one thing that has changed: your strings ringing, your chord changes, your voice, your rhythm, or something else you hear."
+                },
+                {
+                  "title": "Keep or delete",
+                  "instruction": "Choose with the adult: keep the recordings on their phone or delete them. Both choices are fine. Prométhée never received them."
+                },
+                {
+                  "title": "Your turn: the next song",
+                  "instruction": "Choose a song you would like to learn and write its title in the notebook. You can look for its chords by ear with the adult, as for your two-chord song. Prométhée does not provide the words or chords of recent songs, which are protected by copyright."
+                },
+                {
+                  "title": "Talk about it",
+                  "instruction": "Answer out loud:\n- Which progress are you happiest about?\n- Why did you choose this next song?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You listened back to a recording, or to the adult’s memory, and said one thing that has changed since your first lesson. The recordings are kept or deleted, as you chose. The next song is in the notebook.\n\nYour ears feel fine, or you told the adult."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
