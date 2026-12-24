@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { taskStatuses } from '@promethee/api-client'
+import { errorCode, taskStatuses } from '@promethee/api-client'
 import type { ProjectTask } from '@promethee/api-client'
 import {
   Body,
@@ -15,42 +15,23 @@ import {
   RequestError,
   SectionTitle,
 } from '../components/ui'
-import type { Learner } from '../learning/queries'
 import { radius, space, usePalette } from '../theme'
-import { isConflict, useProjectBoard } from './queries'
-import type { TaskChange } from './queries'
+import type { ProjectBoardState, TaskChange } from './queries'
 
 type Assignee = { id: string; displayName: string }
 
 /**
  * Task board of a project, read column by column. Without drag and drop on
  * the phone, each card has a button towards each other column, and its
- * assignee is chosen in a list. One write at a time: the cards wait while
- * a change is saved and the board reloaded.
+ * assignee is chosen in a list. One change at a time: the cards wait
+ * while a change is saved. The screen reads the board with the project.
  */
-export function ProjectBoard({
-  learner,
-  projectId,
-}: {
-  learner: Learner
-  projectId: string
-}) {
+export function ProjectBoard({ board, create, update }: ProjectBoardState) {
   const { t } = useTranslation('projects')
-  const { board, create, update } = useProjectBoard(learner, projectId)
-  const [notice, setNotice] = useState(false)
   // Kept on the board: moving a card remounts it in another column.
   const [editing, setEditing] = useState<string | null>(null)
-  // Set before the next render: a second tap would send the same version.
-  const writing = useRef(false)
-  const change = (value: TaskChange) => {
-    if (writing.current) return
-    writing.current = true
-    setNotice(false)
-    update.mutate(value, {
-      onSuccess: () => setNotice(true),
-      onSettled: () => (writing.current = false),
-    })
-  }
+  // The last write tells its success; starting one clears the other's.
+  const notice = update.isSuccess || create.isSuccess
   const failed = update.isError ? update.variables?.task.id : undefined
   return (
     <>
@@ -76,10 +57,10 @@ export function ProjectBoard({
                   key={task.id}
                   task={task}
                   assignees={board.data.assignees}
-                  busy={update.isPending}
+                  busy={update.busy}
                   editing={editing === task.id}
                   onEdit={(open) => setEditing(open ? task.id : null)}
-                  onChange={(changes) => change({ task, changes })}
+                  onChange={(changes) => update.run({ task, changes })}
                   error={failed === task.id ? update.error : null}
                 />
               ))}
@@ -87,12 +68,7 @@ export function ProjectBoard({
           )
         })}
       {board.data && (
-        <NewTaskForm
-          assignees={board.data.assignees}
-          creation={create}
-          onCreated={() => setNotice(true)}
-          onStart={() => setNotice(false)}
-        />
+        <NewTaskForm assignees={board.data.assignees} creation={create} />
       )}
     </>
   )
@@ -117,6 +93,7 @@ function TaskCard({
 }) {
   const { t } = useTranslation(['projects', 'common', 'errors'])
   const palette = usePalette()
+  const toggle = t(editing ? 'common:close' : 'common:edit')
   const assignee = assignees.find(({ id }) => id === task.assigneeId)
   return (
     <View
@@ -155,8 +132,8 @@ function TaskCard({
         })}
       <Button
         variant="text"
-        label={t(editing ? 'common:close' : 'common:edit')}
-        accessibilityLabel={`${t(editing ? 'common:close' : 'common:edit')} · ${task.title}`}
+        label={toggle}
+        accessibilityLabel={`${toggle} · ${task.title}`}
         onPress={() => onEdit(!editing)}
       />
       {editing && (
@@ -167,7 +144,7 @@ function TaskCard({
           onChange={(assigneeId) => onChange({ assigneeId })}
         />
       )}
-      {isConflict(error) ? (
+      {errorCode(error) === 'CONFLICT' ? (
         <Message tone="warning">{t('errors:CONFLICT')}</Message>
       ) : (
         error != null && <RequestError error={error} />
@@ -224,33 +201,22 @@ function AssigneeChoices({
 function NewTaskForm({
   assignees,
   creation,
-  onStart,
-  onCreated,
 }: {
   assignees: Assignee[]
-  creation: ReturnType<typeof useProjectBoard>['create']
-  onStart: () => void
-  onCreated: () => void
+  creation: ProjectBoardState['create']
 }) {
   const { t } = useTranslation('projects')
   const [title, setTitle] = useState('')
   const [assigneeId, setAssigneeId] = useState<string | null>(null)
-  // Set before the next render: a second tap would add the task twice.
-  const sending = useRef(false)
-  const ready = title.trim() !== '' && !creation.isPending
   function submit() {
-    if (!ready || sending.current) return
-    sending.current = true
-    onStart()
-    creation.mutate(
+    if (!title.trim()) return
+    creation.run(
       { title, assigneeId },
       {
         onSuccess() {
           setTitle('')
           setAssigneeId(null)
-          onCreated()
         },
-        onSettled: () => (sending.current = false),
       },
     )
   }
@@ -261,20 +227,20 @@ function NewTaskForm({
         label={t('taskTitle')}
         value={title}
         maxLength={100}
-        editable={!creation.isPending}
+        editable={!creation.busy}
         onChangeText={setTitle}
         onSubmitEditing={submit}
       />
       <AssigneeChoices
         assignees={assignees}
         value={assigneeId}
-        disabled={creation.isPending}
+        disabled={creation.busy}
         onChange={setAssigneeId}
       />
       {creation.isError && <RequestError error={creation.error} />}
       <Button
-        label={t(creation.isPending ? 'addingTask' : 'addTask')}
-        disabled={!ready}
+        label={t(creation.busy ? 'addingTask' : 'addTask')}
+        disabled={!title.trim() || creation.busy}
         onPress={submit}
       />
     </Panel>

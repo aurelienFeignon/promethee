@@ -5,7 +5,10 @@ import { createI18n } from '@promethee/i18n'
 import { maxRefreshMs, Screen } from './components/ui'
 import { pullControl, pullToRefresh } from './test/screen'
 
-afterEach(() => jest.useRealTimers())
+afterEach(() => {
+  jest.useRealTimers()
+  jest.restoreAllMocks()
+})
 
 it('stops the pull-to-refresh spinner of a reload that does not end', async () => {
   const i18n = await createI18n('fr')
@@ -26,4 +29,46 @@ it('stops the pull-to-refresh spinner of a reload that does not end', async () =
   await act(async () => jest.advanceTimersByTime(1))
   expect(pullControl().props.refreshing).toBe(false)
   expect(screen.getByText('Contenu')).toBeOnTheScreen()
+})
+
+it('ignores a pull while the previous reload runs', async () => {
+  const i18n = await createI18n('fr')
+  jest.useFakeTimers()
+  const reload = jest.fn(() => new Promise<never>(() => {}))
+  await render(
+    <I18nextProvider i18n={i18n}>
+      <Screen title="Projets" onLanguage={() => {}} onRefresh={reload}>
+        <Text>Contenu</Text>
+      </Screen>
+    </I18nextProvider>,
+  )
+  await pullToRefresh()
+  await act(async () => jest.advanceTimersByTime(maxRefreshMs))
+  // The spinner is gone, yet the reload still runs: no second one.
+  await pullToRefresh()
+  expect(reload).toHaveBeenCalledTimes(1)
+  expect(pullControl().props.refreshing).toBe(false)
+})
+
+it('stops the spinner timer when the page goes away', async () => {
+  const i18n = await createI18n('fr')
+  jest.useFakeTimers()
+  const { unmount } = await render(
+    <I18nextProvider i18n={i18n}>
+      <Screen
+        title="Projets"
+        onLanguage={() => {}}
+        onRefresh={() => new Promise<never>(() => {})}
+      >
+        <Text>Contenu</Text>
+      </Screen>
+    </I18nextProvider>,
+  )
+  const set = jest.spyOn(globalThis, 'setTimeout')
+  await pullToRefresh()
+  const call = set.mock.calls.findIndex(([, delay]) => delay === maxRefreshMs)
+  const timer = set.mock.results[call]!.value as unknown
+  const clear = jest.spyOn(globalThis, 'clearTimeout')
+  await unmount()
+  expect(clear).toHaveBeenCalledWith(timer)
 })

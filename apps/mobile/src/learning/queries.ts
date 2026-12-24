@@ -5,6 +5,7 @@ import { maxArtifactPageSize } from '@promethee/api-client'
 import type { ExerciseChoice } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import type { MobileClient } from '../api'
+import { useExclusive } from '../exclusive'
 import type { LessonSlugs } from '../navigation'
 
 /**
@@ -123,23 +124,25 @@ export function useBookmark(lesson: LessonRef) {
 
 /**
  * Moves the reading bookmark. The lesson screen sends one write at a time,
- * its bookmark controls being disabled while any is pending, so the site's
+ * its bookmark controls being disabled while any is running, so the site's
  * write queue is not needed here.
  */
 export function useSaveBookmark(lesson: LessonRef) {
   const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: (step: number) =>
-      lesson.client.saveBookmark(...slugs(lesson), step),
-    onSuccess: (data) =>
-      applyWrite(
-        queryClient,
-        lesson.userId,
-        learnerLessonKey('lesson-bookmark', lesson),
-        data,
-        activityKeys,
-      ),
-  })
+  return useExclusive(
+    useMutation({
+      mutationFn: (step: number) =>
+        lesson.client.saveBookmark(...slugs(lesson), step),
+      onSuccess: (data) =>
+        applyWrite(
+          queryClient,
+          lesson.userId,
+          learnerLessonKey('lesson-bookmark', lesson),
+          data,
+          activityKeys,
+        ),
+    }),
+  )
 }
 
 export function useCompletion(lesson: LessonRef) {
@@ -152,17 +155,19 @@ export function useCompletion(lesson: LessonRef) {
 
 export function useCompleteLesson(lesson: LessonRef) {
   const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: () => lesson.client.completeLesson(...slugs(lesson)),
-    onSuccess: (data) =>
-      applyWrite(
-        queryClient,
-        lesson.userId,
-        learnerLessonKey('lesson-completion', lesson),
-        data,
-        ['skills', 'learning-rewards', 'learning-history', ...activityKeys],
-      ),
-  })
+  return useExclusive(
+    useMutation({
+      mutationFn: () => lesson.client.completeLesson(...slugs(lesson)),
+      onSuccess: (data) =>
+        applyWrite(
+          queryClient,
+          lesson.userId,
+          learnerLessonKey('lesson-completion', lesson),
+          data,
+          ['skills', 'learning-rewards', 'learning-history', ...activityKeys],
+        ),
+    }),
+  )
 }
 
 /** The exercise of a lesson with the last answer, and its answer mutation. */
@@ -176,25 +181,27 @@ export function useExercise(lesson: LessonRef) {
     queryFn: ({ signal }) =>
       lesson.client.getExercise(...slugs(lesson), signal),
   })
-  const answer = useMutation({
-    mutationFn: (selected: ExerciseChoice) =>
-      lesson.client.answerExercise(...slugs(lesson), selected),
-    async onSuccess(result) {
-      await applyWrite(
-        queryClient,
-        lesson.userId,
-        queryKey,
-        exercise.data && { ...exercise.data, result },
-        ['skills', ...activityKeys],
-      )
-      // The other languages keep the previous answer until reloaded; the
-      // current one was just written.
-      void queryClient.invalidateQueries({
-        queryKey: prefix,
-        predicate: ({ queryKey: key }) => key.at(-1) !== language,
-      })
-    },
-  })
+  const answer = useExclusive(
+    useMutation({
+      mutationFn: (selected: ExerciseChoice) =>
+        lesson.client.answerExercise(...slugs(lesson), selected),
+      async onSuccess(result) {
+        await applyWrite(
+          queryClient,
+          lesson.userId,
+          queryKey,
+          exercise.data && { ...exercise.data, result },
+          ['skills', ...activityKeys],
+        )
+        // The other languages keep the previous answer until reloaded; the
+        // current one was just written.
+        void queryClient.invalidateQueries({
+          queryKey: prefix,
+          predicate: ({ queryKey: key }) => key.at(-1) !== language,
+        })
+      },
+    }),
+  )
   return { exercise, answer }
 }
 
@@ -221,14 +228,18 @@ export function useRealization(lesson: LessonRef) {
   })
   const refresh = (data: NonNullable<typeof current.data>) =>
     applyWrite(queryClient, lesson.userId, queryKey, data, ['learning-history'])
-  const save = useMutation({
-    mutationFn: (artifactId: string) =>
-      lesson.client.saveRealization(...slugs(lesson), artifactId),
-    onSuccess: refresh,
-  })
-  const remove = useMutation({
-    mutationFn: () => lesson.client.removeRealization(...slugs(lesson)),
-    onSuccess: () => refresh({ realization: null }),
-  })
+  const save = useExclusive(
+    useMutation({
+      mutationFn: (artifactId: string) =>
+        lesson.client.saveRealization(...slugs(lesson), artifactId),
+      onSuccess: refresh,
+    }),
+  )
+  const remove = useExclusive(
+    useMutation({
+      mutationFn: () => lesson.client.removeRealization(...slugs(lesson)),
+      onSuccess: () => refresh({ realization: null }),
+    }),
+  )
   return { current, save, remove }
 }

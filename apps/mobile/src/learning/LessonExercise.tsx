@@ -71,19 +71,17 @@ export function LessonExercise({ lesson }: { lesson: LessonRef }) {
                 badge={choice.toUpperCase()}
                 label={data.choices[choice]}
                 checked={selected === choice}
-                disabled={answer.isPending}
+                disabled={answer.busy}
                 onPress={() => setSelection(choice)}
               />
             ))}
           </View>
           <Button
-            label={t(answer.isPending ? 'savingCompletion' : 'submitAnswer')}
-            disabled={
-              !selected || selected === result?.selected || answer.isPending
-            }
+            label={t(answer.busy ? 'savingCompletion' : 'submitAnswer')}
+            disabled={!selected || selected === result?.selected || answer.busy}
             onPress={() =>
               selected &&
-              answer.mutate(selected, { onSuccess: () => setSelection(null) })
+              answer.run(selected, { onSuccess: () => setSelection(null) })
             }
           />
           {answer.isError && <RequestError error={answer.error} />}

@@ -4,10 +4,13 @@ import { Body, Button, Panel, QueryState } from '../components/ui'
 import type { Learner } from '../learning/queries'
 import type { Navigate } from '../navigation'
 import { ProjectBoard } from '../projects/ProjectBoard'
-import { useProject } from '../projects/queries'
+import { useProject, useProjectBoard } from '../projects/queries'
 import { usePalette } from '../theme'
 
-/** A project of the workshop: title, author, description and task board. */
+/**
+ * A project of the workshop: title, author, description and task board.
+ * The board is read along with the project, not after it.
+ */
 export function ProjectScreen({
   learner,
   projectId,
@@ -20,6 +23,7 @@ export function ProjectScreen({
   const { t } = useTranslation('projects')
   const palette = usePalette()
   const project = useProject(learner, projectId)
+  const board = useProjectBoard(learner, projectId)
   return (
     <>
       <Button
@@ -42,7 +46,7 @@ export function ProjectScreen({
               <Body>{project.data.description}</Body>
             </Panel>
           )}
-          <ProjectBoard learner={learner} projectId={projectId} />
+          <ProjectBoard {...board} />
         </>
       )}
     </>

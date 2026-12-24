@@ -94,21 +94,16 @@ function NewProjectForm({
   const [description, setDescription] = useState('')
   const [missingTitle, setMissingTitle] = useState(false)
   const creation = useCreateProject(learner)
-  // Set before the next render: a second tap would create a duplicate.
-  const sending = useRef(false)
   function submit() {
-    if (sending.current) return
     if (!title.trim()) {
       setMissingTitle(true)
       return
     }
-    sending.current = true
-    creation.mutate(
+    creation.run(
       { title, description },
       {
         onSuccess: (project) =>
           navigate({ name: 'project', projectId: project.id }),
-        onSettled: () => (sending.current = false),
       },
     )
   }
@@ -119,7 +114,7 @@ function NewProjectForm({
         label={t('titleLabel')}
         value={title}
         maxLength={100}
-        editable={!creation.isPending}
+        editable={!creation.busy}
         onChangeText={(value) => {
           setTitle(value)
           if (value.trim()) setMissingTitle(false)
@@ -134,13 +129,13 @@ function NewProjectForm({
         multiline
         numberOfLines={3}
         textAlignVertical="top"
-        editable={!creation.isPending}
+        editable={!creation.busy}
         onChangeText={setDescription}
       />
       {creation.isError && <RequestError error={creation.error} />}
       <Button
-        label={t(creation.isPending ? 'creating' : 'create')}
-        disabled={creation.isPending}
+        label={t(creation.busy ? 'creating' : 'create')}
+        disabled={creation.busy}
         onPress={submit}
       />
     </Panel>

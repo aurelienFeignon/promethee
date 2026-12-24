@@ -28,7 +28,7 @@ import { useNavigator } from './navigation'
 import { routeEntry } from './routes'
 import { AccessScreen } from './screens/AccessScreen'
 import { SignInScreen } from './screens/SignInScreen'
-import { useProfile, useSession } from './session/useSession'
+import { profileKey, useProfile, useSession } from './session/useSession'
 import { space } from './theme'
 import { loadState, saveLanguage } from './storage'
 
@@ -146,9 +146,16 @@ function SignedIn({
     <Page
       key={entry.key(route)}
       title={t(entry.title)}
-      // Pulling down reloads what the screen shows, published content too.
+      // Pulling down reloads what the screen shows, published content too,
+      // but not the profile of the session.
       onRefresh={() =>
-        queries.refetchQueries({ type: 'active' }, { throwOnError: false })
+        queries.refetchQueries(
+          {
+            type: 'active',
+            predicate: ({ queryKey }) => queryKey[0] !== profileKey[0],
+          },
+          { throwOnError: false },
+        )
       }
     >
       {canGoBack && (

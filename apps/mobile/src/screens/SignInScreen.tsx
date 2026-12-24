@@ -8,6 +8,7 @@ import {
 } from '@promethee/api-client'
 import type { DeviceSignIn } from '@promethee/api-client'
 import { Body, Button, Field, Panel, RequestError } from '../components/ui'
+import { useExclusive } from '../exclusive'
 
 /** Account sign-in that gives this device its own revocable key. */
 export function SignInScreen({
@@ -19,10 +20,12 @@ export function SignInScreen({
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [deviceName, setDeviceName] = useState(() => t('defaultDeviceName'))
-  const signIn = useMutation({
-    mutationFn: onSignIn,
-    onError: () => setPassword(''),
-  })
+  const signIn = useExclusive(
+    useMutation({
+      mutationFn: onSignIn,
+      onError: () => setPassword(''),
+    }),
+  )
   return (
     <Panel>
       <Body muted>{t('signInHelp')}</Body>
@@ -51,9 +54,9 @@ export function SignInScreen({
         maxLength={maxDeviceNameLength}
       />
       <Button
-        label={t(signIn.isPending ? 'auth:signingIn' : 'auth:signIn')}
-        disabled={signIn.isPending || !email || !password || !deviceName.trim()}
-        onPress={() => signIn.mutate({ email, password, deviceName })}
+        label={t(signIn.busy ? 'auth:signingIn' : 'auth:signIn')}
+        disabled={signIn.busy || !email || !password || !deviceName.trim()}
+        onPress={() => signIn.run({ email, password, deviceName })}
       />
     </Panel>
   )

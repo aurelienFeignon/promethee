@@ -61,6 +61,10 @@ export function mockApi(routes: Record<string, Route>) {
   return calls
 }
 
+/** Requests sent with this method to this path. */
+export const sentTo = (calls: Sent[], method: string, path: string) =>
+  calls.filter((call) => call.method === method && call.path === path)
+
 export function apiError(code: string, status: number, params?: object) {
   return { status, body: { error: { code, ...(params && { params }) } } }
 }

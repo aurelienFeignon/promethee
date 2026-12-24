@@ -16,6 +16,7 @@ import {
   profile,
   resume,
   secureStore,
+  sentTo,
   server,
   storeSession,
 } from './test/api'
@@ -130,9 +131,6 @@ function lessonServer(overrides: Record<string, unknown> = {}) {
   } as Parameters<typeof mockApi>[0])
   return { calls, state }
 }
-
-const sentTo = (calls: Sent[], method: string, path: string) =>
-  calls.filter((call) => call.method === method && call.path === path)
 
 async function openLessonFromResume() {
   await render(<App server={server} retry={false} />)
@@ -475,6 +473,20 @@ it('invites to choose a course when there is nothing to resume', async () => {
   )
   expect(
     await screen.findByText('Aucun parcours publié pour le moment.'),
+  ).toBeOnTheScreen()
+})
+
+it('keeps the empty resume card when its reload fails', async () => {
+  lessonServer({ 'GET /me/resume': { body: { resume: null } } })
+  await render(<App server={server} retry={false} />)
+  await screen.findByRole('button', { name: 'Choisir un parcours' })
+  globalThis.fetch = jest.fn(async () => {
+    throw new TypeError('Network request failed')
+  }) as unknown as typeof fetch
+  await pullToRefresh()
+  expect(await screen.findByRole('alert')).toBeOnTheScreen()
+  expect(
+    screen.getByRole('button', { name: 'Choisir un parcours' }),
   ).toBeOnTheScreen()
 })
 

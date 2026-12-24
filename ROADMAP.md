@@ -119,4 +119,5 @@ Suites prévues pour le mobile :
 - déclarer dans le contenu de la leçon le schéma et l’aide « première esquisse », au lieu du slug codé en dur dans le web et le mobile ;
 - n’avoir qu’un seul écrivain du repère (file d’écriture) ou un endpoint « étape faite », avant le lecteur pas à pas mobile ;
 - garder la pile de navigation après la mort du processus Android.
+- un composant de titre commun (`Heading`) pour les titres de cartes et de sections, dans une tranche de finitions ;
 - recevoir le flux temps réel des projets (SSE) sur le mobile, avec un client de flux derrière Access, si le rafraîchissement à l’ouverture et au tirer-pour-rafraîchir ne suffit pas à l’usage.

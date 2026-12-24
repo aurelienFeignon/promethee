@@ -12,6 +12,7 @@ import {
 } from '../components/ui'
 import { useLearningResume } from '../learning/queries'
 import type { Learner } from '../learning/queries'
+import { useExclusive } from '../exclusive'
 import type { Navigate } from '../navigation'
 import type { useProfile } from '../session/useSession'
 import { space, usePalette } from '../theme'
@@ -42,7 +43,7 @@ export function HomeScreen({
     'navigation',
   ])
   const palette = usePalette()
-  const signOut = useMutation({ mutationFn: onSignOut })
+  const signOut = useExclusive(useMutation({ mutationFn: onSignOut }))
 
   return (
     <>
@@ -91,9 +92,9 @@ export function HomeScreen({
         {signOut.isError && <RequestError error={signOut.error} />}
         <Button
           variant="outlined"
-          label={t(signOut.isPending ? 'auth:signingOut' : 'auth:signOut')}
-          disabled={signOut.isPending}
-          onPress={() => signOut.mutate()}
+          label={t(signOut.busy ? 'auth:signingOut' : 'auth:signOut')}
+          disabled={signOut.busy}
+          onPress={() => signOut.run()}
         />
       </Panel>
     </>
@@ -170,7 +171,7 @@ function ResumeCard({
           />
         </>
       )}
-      {query.isSuccess && !next && (
+      {query.data && !next && (
         <>
           <Body>{t('resumeEmpty')}</Body>
           <Button

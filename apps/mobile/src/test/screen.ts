@@ -1,5 +1,5 @@
 import { AppState } from 'react-native'
-import { act, fireEvent, screen } from '@testing-library/react-native'
+import { act, screen } from '@testing-library/react-native'
 
 /** Pull-to-refresh control of the page, held by its scroll view. */
 export function pullControl() {
@@ -31,27 +31,4 @@ export function appState() {
     await send('background')
     await send('active')
   }
-}
-
-type Fiber = {
-  memoizedProps?: { onPress?: unknown }
-  return: Fiber | null
-}
-
-/**
- * Two taps before the screen renders again, as a hurried finger: the
- * `onPress` of the pressable runs twice in the same act.
- */
-export async function doubleTap(
-  element: Parameters<typeof fireEvent.press>[0],
-) {
-  let fiber = (element as unknown as { unstable_fiber: Fiber | null })
-    .unstable_fiber
-  while (fiber && typeof fiber.memoizedProps?.onPress !== 'function')
-    fiber = fiber.return
-  const onPress = fiber!.memoizedProps!.onPress as () => void
-  await act(async () => {
-    onPress()
-    onPress()
-  })
 }

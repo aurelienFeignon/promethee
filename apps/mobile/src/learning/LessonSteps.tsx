@@ -201,9 +201,9 @@ export function ReadingBookmark({
       </View>
       <Button
         variant="outlined"
-        label={t(save.isPending ? 'savingCompletion' : 'saveBookmark')}
+        label={t(save.busy ? 'savingCompletion' : 'saveBookmark')}
         disabled={busy || step === current}
-        onPress={() => save.mutate(step, { onSuccess: () => setEdited(null) })}
+        onPress={() => save.run(step, { onSuccess: () => setEdited(null) })}
       />
       {save.isError && <RequestError error={save.error} />}
       {save.isSuccess && <Message tone="success">{t('bookmarkSaved')}</Message>}

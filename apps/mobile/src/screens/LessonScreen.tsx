@@ -79,13 +79,13 @@ export function LessonScreen({
   const firstSketch = isFirstFreeCADLesson(slugs)
   // One write of the lesson at a time, so that the bookmark shown stays
   // the server's one.
-  const writing = tick.isPending || move.isPending || complete.isPending
+  const writing = tick.busy || move.busy || complete.busy
   const onTick = (step: number) => {
     const action = tickStep(step, count)
-    if ('bookmark' in action) tick.mutate(action.bookmark)
+    if ('bookmark' in action) tick.run(action.bookmark)
     // A completed lesson is not completed again: the answer would carry
     // the first completion date and list old badges as just unlocked.
-    else if (!completed) complete.mutate()
+    else if (!completed) complete.run()
   }
   return (
     <>

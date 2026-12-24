@@ -1,4 +1,4 @@
-import { createContext, useContext, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import type { ComponentRef, ReactNode, RefObject } from 'react'
 import {
   ActivityIndicator,
@@ -42,7 +42,12 @@ export function useScrollToView() {
   }
 }
 
-/** Longest time the pull-to-refresh spinner stays shown. */
+/**
+ * Longest time the pull-to-refresh spinner stays shown. Each request ends
+ * within its network timeout, but the retries of a failed one wait between
+ * attempts and pause while the app is in the background: the reload may
+ * go on, the spinner does not.
+ */
 export const maxRefreshMs = 10_000
 
 /**
@@ -65,16 +70,21 @@ export function Screen({
   const current = resolveLocale(i18n.resolvedLanguage)
   const scroll = useRef<ScrollViewRef>(null)
   const [refreshing, setRefreshing] = useState(false)
+  // A pull while the previous reload runs is ignored.
+  const pulling = useRef(false)
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => () => clearTimeout(timer.current), [])
   const refresh =
     onRefresh &&
     (() => {
+      if (pulling.current) return
+      pulling.current = true
       setRefreshing(true)
-      // Retries may wait, or pause in the background: the spinner does not.
-      const stop = () => setRefreshing(false)
-      const timer = setTimeout(stop, maxRefreshMs)
+      timer.current = setTimeout(() => setRefreshing(false), maxRefreshMs)
       void onRefresh().finally(() => {
-        clearTimeout(timer)
-        stop()
+        pulling.current = false
+        clearTimeout(timer.current)
+        setRefreshing(false)
       })
     })
   return (
@@ -542,8 +552,12 @@ export function Choice({
 }
 
 /**
- * Loading and error states of a query, with a retry. Nothing is shown once
- * the data is there.
+ * Loading and error states of a query, with a retry. Nothing else is shown
+ * once the data is there.
+ *
+ * Data already read stays usable after a failed reload, shown with its
+ * error: a screen tests `query.data`, never `query.isSuccess`, which turns
+ * false as soon as a reload fails.
  */
 export function QueryState({
   query,

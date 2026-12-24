@@ -1,5 +1,6 @@
 import { ScrollView, View } from 'react-native'
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -15,11 +16,12 @@ import {
   profile,
   resume,
   secureStore,
+  sentTo,
   server,
   storeSession,
 } from './test/api'
 import type { Sent } from './test/api'
-import { appState, doubleTap, pullControl, pullToRefresh } from './test/screen'
+import { appState, pullControl, pullToRefresh } from './test/screen'
 
 beforeEach(() => {
   secureStore.clear()
@@ -126,9 +128,6 @@ function projectServer(overrides: Record<string, unknown> = {}) {
   } as Parameters<typeof mockApi>[0])
   return { calls, state }
 }
-
-const sentTo = (calls: Sent[], method: string, path: string) =>
-  calls.filter((call) => call.method === method && call.path === path)
 
 async function openProjects() {
   await render(<App server={server} retry={false} />)
@@ -270,6 +269,7 @@ itAcrossScreens('checks the name of a new project, then opens it', async () => {
     screen.getByLabelText('Description'),
     'Pour les mésanges.',
   )
+  const listReads = sentTo(calls, 'GET', '/projects').length
   await fireEvent.press(create)
 
   expect(
@@ -281,6 +281,9 @@ itAcrossScreens('checks the name of a new project, then opens it', async () => {
     description: 'Pour les mésanges.',
   })
   expect(await screen.findAllByText('Aucune tâche.')).toHaveLength(3)
+  // The new project opens as received, and the list waits to be shown.
+  expect(sentTo(calls, 'GET', `/projects/${id(3)}`)).toHaveLength(0)
+  expect(sentTo(calls, 'GET', '/projects')).toHaveLength(listReads)
 })
 
 itAcrossScreens('shows why a project cannot be created', async () => {
@@ -300,6 +303,7 @@ itAcrossScreens(
     const { calls } = projectServer()
     await openRobot()
     const patches = () => sentTo(calls, 'PATCH', `${tasksPath}/${id(10)}`)
+    const boardReads = sentTo(calls, 'GET', tasksPath).length
 
     // Each other column has its button; the card's own column has none.
     const draw = card('Dessiner le châssis')
@@ -359,14 +363,17 @@ itAcrossScreens(
     expect(
       card('Dessiner le châssis').queryByRole('radio', { name: 'Papa' }),
     ).toBeNull()
+    // The saved task takes its place: the board is not read again.
+    expect(sentTo(calls, 'GET', tasksPath)).toHaveLength(boardReads)
   },
 )
 
 itAcrossScreens(
   'reloads the board when another account changed the card first',
   async () => {
-    const { state } = projectServer()
+    const { calls, state } = projectServer()
     await openRobot()
+    const boardReads = sentTo(calls, 'GET', tasksPath).length
     // Another account moved the card meanwhile.
     Object.assign(state.tasks[0]!, { status: 'DONE', version: 2 })
     await fireEvent.press(
@@ -385,6 +392,7 @@ itAcrossScreens(
       }),
     ).toBeOnTheScreen()
     expect(screen.queryByText('Tâche enregistrée.')).toBeNull()
+    expect(sentTo(calls, 'GET', tasksPath)).toHaveLength(boardReads + 1)
   },
 )
 
@@ -408,6 +416,7 @@ itAcrossScreens('adds a task to the board', async () => {
   await openRobot()
   const add = screen.getByRole('button', { name: 'Ajouter la tâche' })
   expect(add).toBeDisabled()
+  const boardReads = sentTo(calls, 'GET', tasksPath).length
   await fireEvent.changeText(
     screen.getByLabelText('Nom de la tâche'),
     'Souder les moteurs',
@@ -419,6 +428,14 @@ itAcrossScreens('adds a task to the board', async () => {
     await screen.findByRole('header', { name: 'Souder les moteurs' }),
   ).toBeOnTheScreen()
   expect(screen.getByText('Tâche enregistrée.')).toBeOnTheScreen()
+  // The new task goes last, as the API sorts them, without a new read.
+  const titles = screen
+    .getAllByRole('header')
+    .map((header) => header.props.children as unknown)
+  expect(titles.indexOf('Souder les moteurs')).toBe(
+    titles.indexOf('Dessiner le châssis') + 1,
+  )
+  expect(sentTo(calls, 'GET', tasksPath)).toHaveLength(boardReads)
   expect(sentTo(calls, 'POST', tasksPath)[0]!.body).toEqual({
     title: 'Souder les moteurs',
     assigneeId: admin.id,
@@ -465,6 +482,7 @@ itAcrossScreens(
     await openRobot()
     const boardReads = () => sentTo(calls, 'GET', tasksPath).length
     const before = boardReads()
+    const profileReads = sentTo(calls, 'GET', '/me').length
 
     state.tasks[0]!.title = 'Dessiner la coque'
     await pullToRefresh()
@@ -472,6 +490,8 @@ itAcrossScreens(
       await screen.findByRole('header', { name: 'Dessiner la coque' }),
     ).toBeOnTheScreen()
     expect(boardReads()).toBe(before + 1)
+    // The profile of the session is not read again.
+    expect(sentTo(calls, 'GET', '/me')).toHaveLength(profileReads)
     await waitFor(() => expect(pullControl().props.refreshing).toBe(false))
 
     // Back to the foreground, the projects board is read again.
@@ -481,44 +501,24 @@ itAcrossScreens(
   },
 )
 
-itAcrossScreens('sends one change and one task for a double tap', async () => {
-  const { calls } = projectServer()
-  await openRobot()
-  const patches = () => sentTo(calls, 'PATCH', `${tasksPath}/${id(10)}`)
-
-  await doubleTap(
+itAcrossScreens('reads the board along with the project', async () => {
+  let showProject = () => {}
+  const { calls } = projectServer({
+    [`GET ${projectPath}`]: () =>
+      new Promise((resolve) => {
+        showProject = () => resolve({ body: robot })
+      }),
+  })
+  await openProjects()
+  await fireEvent.press(
     screen.getByRole('button', {
-      name: 'Déplacer vers « En cours » · Dessiner le châssis',
+      name: 'Voir le projet · Construire notre robot',
     }),
   )
-  expect(await screen.findByText('Tâche enregistrée.')).toBeOnTheScreen()
-  expect(patches()).toHaveLength(1)
-
-  await fireEvent.press(
-    screen.getByRole('button', { name: 'Modifier · Dessiner le châssis' }),
-  )
-  await doubleTap(
-    card('Dessiner le châssis').getByRole('radio', { name: 'Papa' }),
-  )
-  await waitFor(() =>
-    expect(
-      card('Dessiner le châssis').getByText('Attribuée à · Papa'),
-    ).toBeOnTheScreen(),
-  )
-  expect(patches()).toHaveLength(2)
-  expect(screen.queryByText(/Cette tâche a changé/)).toBeNull()
-
-  await fireEvent.changeText(screen.getByLabelText('Nom de la tâche'), 'Vis')
-  await doubleTap(screen.getByRole('button', { name: 'Ajouter la tâche' }))
-  expect(await screen.findByRole('header', { name: 'Vis' })).toBeOnTheScreen()
-  expect(sentTo(calls, 'POST', tasksPath)).toHaveLength(1)
-})
-
-itAcrossScreens('creates one project for a double tap', async () => {
-  const { calls } = projectServer()
-  await openProjects()
-  await fireEvent.changeText(screen.getByLabelText('Nom du projet'), 'Lampe')
-  await doubleTap(screen.getByRole('button', { name: 'Créer le projet' }))
-  expect(await screen.findByRole('header', { name: 'Lampe' })).toBeOnTheScreen()
-  expect(sentTo(calls, 'POST', '/projects')).toHaveLength(1)
+  await waitFor(() => expect(sentTo(calls, 'GET', tasksPath)).toHaveLength(1))
+  expect(screen.queryByText('Un robot qui suit une ligne.')).toBeNull()
+  await act(async () => showProject())
+  expect(
+    await screen.findByRole('header', { name: 'Dessiner le châssis' }),
+  ).toBeOnTheScreen()
 })

@@ -54,11 +54,9 @@ export function LessonCompletion({
           <>
             {complete.isError && <RequestError error={complete.error} />}
             <Button
-              label={t(
-                complete.isPending ? 'savingCompletion' : 'markComplete',
-              )}
-              disabled={complete.isPending}
-              onPress={() => complete.mutate()}
+              label={t(complete.busy ? 'savingCompletion' : 'markComplete')}
+              disabled={complete.busy}
+              onPress={() => complete.run()}
             />
           </>
         )
@@ -81,7 +79,7 @@ export function LessonRealization({ lesson }: { lesson: LessonRef }) {
   const realization = current.data?.realization ?? null
   const candidates =
     mine.data?.entries.filter(({ id }) => id !== realization?.id) ?? []
-  const busy = save.isPending || remove.isPending
+  const busy = save.busy || remove.busy
   return (
     <Panel>
       <SectionTitle tone="success">{t('realizationTitle')}</SectionTitle>
@@ -102,7 +100,7 @@ export function LessonRealization({ lesson }: { lesson: LessonRef }) {
             disabled={busy}
             onPress={() => {
               setNotice(null)
-              remove.mutate(undefined, {
+              remove.run(undefined, {
                 onSuccess: () => setNotice('removed'),
               })
             }}
@@ -144,7 +142,7 @@ export function LessonRealization({ lesson }: { lesson: LessonRef }) {
               </Body>
               <Button
                 label={t(
-                  save.isPending
+                  save.busy
                     ? 'savingRealization'
                     : realization
                       ? 'replaceRealization'
@@ -153,7 +151,7 @@ export function LessonRealization({ lesson }: { lesson: LessonRef }) {
                 disabled={!choice || busy}
                 onPress={() => {
                   setNotice(null)
-                  save.mutate(choice!, {
+                  save.run(choice!, {
                     onSuccess: () => {
                       setNotice('saved')
                       setChoice(null)
