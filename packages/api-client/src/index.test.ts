@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { maxArtifactBytes } from '@promethee/contracts'
-import { ApiError, createApiClient } from './index'
+import { ApiError, InventoryConflictError, createApiClient } from './index'
 
 const id = '00000000-0000-4000-8000-000000000001'
 const other = '00000000-0000-4000-8000-000000000002'
@@ -34,6 +34,29 @@ const task = {
   assigneeId: null,
   status: 'TODO',
   version: 1,
+}
+const item = {
+  id,
+  name: 'PETG',
+  category: 'FILAMENT',
+  unit: 'GRAM',
+  quantity: 750,
+  lowStockThreshold: 200,
+  lowStock: false,
+  location: null,
+  note: null,
+  version: 1,
+  createdAt: at,
+  updatedAt: at,
+}
+const adjustment = {
+  id: other,
+  delta: -50,
+  quantityAfter: 700,
+  reason: 'USE',
+  note: null,
+  createdAt: at,
+  author: null,
 }
 const lesson = '/paths/free%20cad/modules/d%2Fx/lessons/s%3F1'
 
@@ -294,6 +317,10 @@ describe('no-content operations', () => {
     [
       'detachProjectArtifact',
       (api: ReturnType<typeof client>) => api.detachProjectArtifact(id, other),
+    ],
+    [
+      'deleteInventoryItem',
+      (api: ReturnType<typeof client>) => api.deleteInventoryItem('i/1'),
     ],
     [
       'removeRealization',
@@ -593,6 +620,111 @@ const operations: {
     response: { ...task, status: 'DONE', version: 2, assigneeId: id },
   },
   {
+    name: 'listInventory',
+    call: (api, signal) => api.listInventory(2, {}, signal),
+    method: 'GET',
+    url: '/inventory?page=2',
+    response: { entries: [item], hasMore: false },
+  },
+  {
+    name: 'listInventory with filters',
+    call: (api, signal) =>
+      api.listInventory(
+        1,
+        { category: 'FILAMENT', lowStock: true, search: ' pla ' },
+        signal,
+      ),
+    method: 'GET',
+    url: '/inventory?page=1&category=FILAMENT&lowStock=true&search=pla',
+    response: { entries: [], hasMore: true },
+  },
+  {
+    name: 'listInventory with a blank search',
+    call: (api, signal) =>
+      api.listInventory(1, { lowStock: false, search: '  ' }, signal),
+    method: 'GET',
+    url: '/inventory?page=1',
+    response: { entries: [], hasMore: false },
+  },
+  {
+    name: 'getInventoryItem',
+    call: (api, signal) => api.getInventoryItem('i/1', signal),
+    method: 'GET',
+    url: '/inventory/i%2F1',
+    response: item,
+  },
+  {
+    name: 'createInventoryItem',
+    call: (api) =>
+      api.createInventoryItem({
+        name: 'PETG',
+        category: 'FILAMENT',
+        unit: 'GRAM',
+        quantity: 750,
+        lowStockThreshold: 200,
+        location: null,
+        note: null,
+      }),
+    method: 'POST',
+    url: '/inventory',
+    payload: {
+      name: 'PETG',
+      category: 'FILAMENT',
+      unit: 'GRAM',
+      quantity: 750,
+      lowStockThreshold: 200,
+      location: null,
+      note: null,
+    },
+    response: item,
+  },
+  {
+    name: 'updateInventoryItem',
+    call: (api) =>
+      api.updateInventoryItem('i/1', {
+        name: 'PETG',
+        category: 'FILAMENT',
+        unit: 'GRAM',
+        lowStockThreshold: null,
+        location: null,
+        note: null,
+        version: 1,
+      }),
+    method: 'PATCH',
+    url: '/inventory/i%2F1',
+    payload: {
+      name: 'PETG',
+      category: 'FILAMENT',
+      unit: 'GRAM',
+      lowStockThreshold: null,
+      location: null,
+      note: null,
+      version: 1,
+    },
+    response: { ...item, version: 2 },
+  },
+  {
+    name: 'adjustInventoryItem',
+    call: (api) =>
+      api.adjustInventoryItem('i/1', {
+        version: 1,
+        delta: -50,
+        reason: 'USE',
+        note: null,
+      }),
+    method: 'POST',
+    url: '/inventory/i%2F1/adjustments',
+    payload: { version: 1, delta: -50, reason: 'USE', note: null },
+    response: { item: { ...item, quantity: 700, version: 2 }, adjustment },
+  },
+  {
+    name: 'listInventoryAdjustments',
+    call: (api, signal) => api.listInventoryAdjustments('i/1', 3, signal),
+    method: 'GET',
+    url: '/inventory/i%2F1/adjustments?page=3',
+    response: { entries: [adjustment], hasMore: false },
+  },
+  {
     name: 'getProfile',
     call: (api, signal) => api.getProfile(signal),
     method: 'GET',
@@ -624,4 +756,47 @@ describe('endpoints', () => {
       if (method === 'GET') expect(init.signal).toBe(signal)
     },
   )
+})
+
+describe('inventory conflicts', () => {
+  const adjust = (api: Client) =>
+    api.adjustInventoryItem(id, {
+      version: 1,
+      delta: 1,
+      reason: 'PURCHASE',
+      note: null,
+    })
+
+  it('carries the newer state of the item', async () => {
+    const current = { ...item, quantity: 12, version: 4 }
+    respond({ error: { code: 'CONFLICT' }, current }, 409)
+    const error = await adjust(client()).catch((reason: unknown) => reason)
+    expect(error).toBeInstanceOf(InventoryConflictError)
+    expect(error).toMatchObject({ code: 'CONFLICT', status: 409, current })
+  })
+
+  it('keeps other errors, and a conflict without state, unchanged', async () => {
+    respond({ error: { code: 'CONFLICT' } }, 409)
+    const conflict = await adjust(client()).catch((reason: unknown) => reason)
+    expect(conflict).not.toBeInstanceOf(InventoryConflictError)
+    expect(conflict).toMatchObject({ code: 'CONFLICT', status: 409 })
+    respond(
+      { error: { code: 'INSUFFICIENT_STOCK', params: { quantity: 3 } } },
+      400,
+    )
+    await expect(
+      client().updateInventoryItem(id, {
+        name: 'PETG',
+        category: 'FILAMENT',
+        unit: 'GRAM',
+        lowStockThreshold: null,
+        location: null,
+        note: null,
+        version: 1,
+      }),
+    ).rejects.toMatchObject({
+      code: 'INSUFFICIENT_STOCK',
+      params: { quantity: 3 },
+    })
+  })
 })

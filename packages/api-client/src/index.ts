@@ -26,6 +26,11 @@ import {
   lessonSchema,
   errorSchema,
   infoSchema,
+  inventoryAdjustmentResultSchema,
+  inventoryAdjustmentsSchema,
+  inventoryConflictSchema,
+  inventoryItemSchema,
+  inventoryItemsSchema,
   profileSchema,
   profilePhotoSchema,
   profilesSchema,
@@ -34,6 +39,11 @@ import type {
   ApiErrorBody,
   ApiErrorCode,
   ExerciseChoice,
+  InventoryAdjustmentInput,
+  InventoryFilters,
+  InventoryItem,
+  InventoryItemInput,
+  InventoryItemUpdate,
   Login,
 } from '@promethee/contracts'
 
@@ -55,9 +65,21 @@ export type {
   ProjectTask,
   ProjectArtifact,
   PracticalStage,
+  AdjustmentReason,
+  InventoryAdjustment,
+  InventoryAdjustmentInput,
+  InventoryCategory,
+  InventoryFilters,
+  InventoryItem,
+  InventoryItemInput,
+  InventoryUnit,
 } from '@promethee/contracts'
 
 export {
+  adjustmentReasons,
+  inventoryCategories,
+  inventoryUnits,
+  maxInventoryQuantity,
   audienceIncludes,
   maxArtifactPageSize,
   maxProfilePhotoBytes,
@@ -70,17 +92,32 @@ export class ApiError extends Error {
   readonly code: ApiErrorCode
   readonly status?: number
   readonly params?: ApiErrorBody['error']['params']
+  /** Whole error body, for the routes that add details to the code. */
+  readonly body?: unknown
 
   constructor(
     code: ApiErrorCode,
     status?: number,
     params?: ApiErrorBody['error']['params'],
+    body?: unknown,
   ) {
     super(code)
     this.name = 'ApiError'
     this.code = code
     this.status = status
     this.params = params
+    this.body = body
+  }
+}
+
+/** 409 of an inventory write: the item changed, `current` is its state. */
+export class InventoryConflictError extends ApiError {
+  readonly current: InventoryItem
+
+  constructor(current: InventoryItem) {
+    super('CONFLICT', 409)
+    this.name = 'InventoryConflictError'
+    this.current = current
   }
 }
 
@@ -150,6 +187,7 @@ export function createApiClient(options: ClientOptions) {
         result.success ? result.data.error.code : 'INVALID_RESPONSE',
         response.status,
         result.success ? result.data.error.params : undefined,
+        body,
       )
     }
     return { body, status: response.status }
@@ -167,6 +205,25 @@ export function createApiClient(options: ClientOptions) {
     const result = schema.safeParse(body)
     if (!result.success) throw new ApiError('INVALID_RESPONSE', status)
     return result.data
+  }
+
+  /** Turns the 409 of an inventory write into its newer state. */
+  async function inventoryWrite<T>(pending: Promise<T>) {
+    try {
+      return await pending
+    } catch (error) {
+      const conflict =
+        error instanceof ApiError && error.code === 'CONFLICT'
+          ? inventoryConflictSchema.safeParse(error.body)
+          : undefined
+      if (conflict?.success)
+        throw new InventoryConflictError(conflict.data.current)
+      throw error
+    }
+  }
+
+  function inventoryPath(item: string) {
+    return `/inventory/${encodeURIComponent(item)}`
   }
 
   async function noContent(pending: ReturnType<typeof request>) {
@@ -411,6 +468,55 @@ export function createApiClient(options: ClientOptions) {
           { method: 'PATCH', payload },
         ),
         taskSchema,
+      ),
+    listInventory: (
+      page: number,
+      { category, lowStock, search }: InventoryFilters = {},
+      signal?: AbortSignal,
+    ) => {
+      const query = new URLSearchParams({ page: String(page) })
+      if (category) query.set('category', category)
+      if (lowStock) query.set('lowStock', 'true')
+      if (search?.trim()) query.set('search', search.trim())
+      return parse(
+        request(`/inventory?${query}`, { signal }),
+        inventoryItemsSchema,
+      )
+    },
+    getInventoryItem: (item: string, signal?: AbortSignal) =>
+      parse(request(inventoryPath(item), { signal }), inventoryItemSchema),
+    createInventoryItem: (payload: InventoryItemInput) =>
+      parse(
+        request('/inventory', { method: 'POST', payload }),
+        inventoryItemSchema,
+      ),
+    updateInventoryItem: (item: string, payload: InventoryItemUpdate) =>
+      inventoryWrite(
+        parse(
+          request(inventoryPath(item), { method: 'PATCH', payload }),
+          inventoryItemSchema,
+        ),
+      ),
+    deleteInventoryItem: (item: string) =>
+      noContent(request(inventoryPath(item), { method: 'DELETE' })),
+    adjustInventoryItem: (item: string, payload: InventoryAdjustmentInput) =>
+      inventoryWrite(
+        parse(
+          request(inventoryPath(item) + '/adjustments', {
+            method: 'POST',
+            payload,
+          }),
+          inventoryAdjustmentResultSchema,
+        ),
+      ),
+    listInventoryAdjustments: (
+      item: string,
+      page: number,
+      signal?: AbortSignal,
+    ) =>
+      parse(
+        request(`${inventoryPath(item)}/adjustments?page=${page}`, { signal }),
+        inventoryAdjustmentsSchema,
       ),
     getInfo: (signal?: AbortSignal) =>
       parse(request('/info', { signal }), infoSchema),
