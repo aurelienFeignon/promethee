@@ -62,11 +62,17 @@ jobs:
               - .github/workflows/ci.yaml
 
   # Android client (ADR 0004): its tests, then a release APK built on the
-  # runner and published as an artifact. No EAS, no store. Lint and
-  # typecheck of the app run in validate.
+  # runner, signed by the stable key of the repository secrets and published
+  # as an artifact. No EAS, no store. Lint and typecheck of the app run in
+  # validate. Pull requests from forks have no access to the key, and those
+  # of this repository are covered by the push of their branch: the job
+  # only runs on push and workflow_dispatch in this repository.
   mobile:
     needs: changes
-    if: needs.changes.outputs.mobile == 'true'
+    if: >-
+      needs.changes.outputs.mobile == 'true' &&
+      github.event_name != 'pull_request' &&
+      github.repository == 'aurelienFeignon/promethee'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -79,6 +85,20 @@ jobs:
             echo "::error::La variable de dépôt EXPO_PUBLIC_API_URL est absente (Settings › Secrets and variables › Actions › Variables). Elle donne l’origine HTTPS du site, par exemple https://atelier.example.test." >&2
             exit 1
           fi
+      - name: Vérifier la clé de signature
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          missing=0
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Le secret de dépôt $name est absent (Settings › Secrets and variables › Actions › Secrets). L’APK doit être signé par la clé stable de l’ADR 0004." >&2
+              missing=1
+            fi
+          done
+          exit "$missing"
       - uses: actions/checkout@v6
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@v6
@@ -97,27 +117,26 @@ jobs:
       - name: Générer le projet Android
         working-directory: apps/mobile
         run: pnpm exec expo prebuild --platform android --no-install --clean
-      - name: Compiler l’APK release signé par une clé de test
+      - name: Compiler l’APK release signé par la clé stable
         working-directory: apps/mobile/android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
           set -euo pipefail
-          # Throwaway key of this run: the APK is for family testing only,
-          # never for public distribution (ADR 0004).
-          password="$(openssl rand -hex 24)"
-          echo "::add-mask::$password"
-          keystore="$RUNNER_TEMP/promethee-test.p12"
-          keytool -genkeypair -noprompt -storetype PKCS12 \
-            -keystore "$keystore" -alias promethee-test \
-            -keyalg RSA -keysize 3072 -validity 365 \
-            -storepass "$password" -keypass "$password" \
-            -dname 'CN=Promethee test build, O=Promethee'
+          # Same key on every run, so an update installs over the previous
+          # APK (ADR 0004). The keystore lives in the runner's temporary
+          # directory only for the build.
+          keystore="$RUNNER_TEMP/promethee-release.p12"
+          trap 'rm -f "$keystore"' EXIT
+          (umask 077 && printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore")
           ./gradlew assembleRelease --no-daemon \
             -PreactNativeArchitectures=arm64-v8a \
             -Pandroid.injected.signing.store.file="$keystore" \
-            -Pandroid.injected.signing.store.password="$password" \
-            -Pandroid.injected.signing.key.alias=promethee-test \
-            -Pandroid.injected.signing.key.password="$password"
-          rm -f "$keystore"
+            -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$ANDROID_KEYSTORE_PASSWORD"
           apk=app/build/outputs/apk/release/app-release.apk
           apksigner="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner"
           "$apksigner" verify --print-certs "$apk"
