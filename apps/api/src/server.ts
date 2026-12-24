@@ -10,6 +10,7 @@ const app = await createApp({
     curriculum: database.curriculum,
     projects: database.projects,
     inventory: database.inventory,
+    materials: database.materials,
     artifacts: {
       repository: database.artifacts,
       directory: environment.ARTIFACTS_DIR,

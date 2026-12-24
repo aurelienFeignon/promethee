@@ -17,34 +17,20 @@ import {
   inventoryPageSize,
   pageQuerySchema,
 } from '@promethee/contracts'
-import type { InventoryItem, Profile } from '@promethee/contracts'
+import type { Profile } from '@promethee/contracts'
 import type { InventoryRepository } from '@promethee/database'
 import { requireProfile } from '../auth/require-profile.js'
+import { serializeItem } from './serialize.js'
+import type { ItemRecord } from './serialize.js'
 
 interface Options {
   repository: InventoryRepository
   getProfile: (request: FastifyRequest) => Promise<Profile | null>
 }
 
-type ItemRecord = NonNullable<Awaited<ReturnType<InventoryRepository['get']>>>
 type AdjustmentRecord = Awaited<
   ReturnType<InventoryRepository['history']>
 >[number]
-
-function serializeItem({
-  createdAt,
-  updatedAt,
-  ...item
-}: ItemRecord): InventoryItem {
-  return {
-    ...item,
-    lowStock:
-      item.lowStockThreshold !== null &&
-      item.quantity <= item.lowStockThreshold,
-    createdAt: createdAt.toISOString(),
-    updatedAt: updatedAt.toISOString(),
-  }
-}
 
 function serializeAdjustment({ createdAt, ...adjustment }: AdjustmentRecord) {
   return { ...adjustment, createdAt: createdAt.toISOString() }
@@ -162,7 +148,8 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
           401: errorSchema,
           403: errorSchema,
           404: errorSchema,
-          409: inventoryConflictSchema,
+          // A newer version, or an item still listed by a bill of materials.
+          409: z.union([inventoryConflictSchema, errorSchema]),
         },
       },
     },
@@ -172,6 +159,10 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
         request.query.version,
       )
       if ('deleted' in result) return reply.status(204).send()
+      if (result.reason === 'IN_USE')
+        return reply.status(409).send({
+          error: { code: 'ITEM_IN_USE', params: { count: result.projects } },
+        })
       return missed(reply, result)
     },
   )

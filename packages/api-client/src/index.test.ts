@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { maxArtifactBytes } from '@promethee/contracts'
-import { ApiError, ConflictError, createApiClient } from './index'
+import {
+  ApiError,
+  ConflictError,
+  createApiClient,
+  InsufficientStockError,
+} from './index'
 
 const id = '00000000-0000-4000-8000-000000000001'
 const other = '00000000-0000-4000-8000-000000000002'
@@ -58,6 +63,16 @@ const adjustment = {
   createdAt: at,
   author: null,
 }
+const material = {
+  id: other,
+  item,
+  quantity: 100,
+  note: null,
+  version: 1,
+  status: 'ok',
+  shortage: 0,
+}
+const materials = { entries: [material], shortLines: 0 }
 const lesson = '/paths/free%20cad/modules/d%2Fx/lessons/s%3F1'
 
 let fetchMock: ReturnType<typeof vi.fn<typeof fetch>>
@@ -716,6 +731,46 @@ const operations: {
     response: { entries: [adjustment], hasMore: false },
   },
   {
+    name: 'listProjectMaterials',
+    call: (api, signal) => api.listProjectMaterials('p/1', signal),
+    method: 'GET',
+    url: '/projects/p%2F1/materials',
+    response: materials,
+  },
+  {
+    name: 'addProjectMaterial',
+    call: (api) =>
+      api.addProjectMaterial('p/1', { itemId: id, quantity: 100, note: null }),
+    method: 'POST',
+    url: '/projects/p%2F1/materials',
+    payload: { itemId: id, quantity: 100, note: null },
+    response: material,
+  },
+  {
+    name: 'updateProjectMaterial',
+    call: (api) =>
+      api.updateProjectMaterial('p/1', 'm/2', {
+        version: 1,
+        quantity: 120,
+        note: 'Bras',
+      }),
+    method: 'PATCH',
+    url: '/projects/p%2F1/materials/m%2F2',
+    payload: { version: 1, quantity: 120, note: 'Bras' },
+    response: { ...material, quantity: 120, note: 'Bras', version: 2 },
+  },
+  {
+    name: 'consumeProjectMaterials',
+    call: (api) =>
+      api.consumeProjectMaterials('p/1', {
+        materials: [{ id: other, version: 1, itemVersion: 1 }],
+      }),
+    method: 'POST',
+    url: '/projects/p%2F1/materials/consumption',
+    payload: { materials: [{ id: other, version: 1, itemVersion: 1 }] },
+    response: materials,
+  },
+  {
     name: 'getProfile',
     call: (api, signal) => api.getProfile(signal),
     method: 'GET',
@@ -800,5 +855,64 @@ describe('inventory conflicts', () => {
       code: 'INSUFFICIENT_STOCK',
       params: { quantity: 3 },
     })
+  })
+})
+
+describe('bill of materials errors', () => {
+  const consume = () =>
+    client().consumeProjectMaterials(id, {
+      materials: [{ id: other, version: 1, itemVersion: 1 }],
+    })
+
+  it('removes a line with its known version and returns the newer line', async () => {
+    respond(undefined, 204)
+    await client().removeProjectMaterial('p/1', 'm/2', 3)
+    expect(lastRequest().url).toBe(
+      '/api/v1/projects/p%2F1/materials/m%2F2?version=3',
+    )
+    expect(lastRequest().init.method).toBe('DELETE')
+    const current = { ...material, version: 4 }
+    respond({ error: { code: 'CONFLICT' }, current }, 409)
+    await expect(
+      client().removeProjectMaterial('p/1', 'm/2', 3),
+    ).rejects.toMatchObject({ current })
+  })
+
+  it('carries the shortages of a refused consumption', async () => {
+    const shortage = {
+      materialId: other,
+      itemId: id,
+      name: 'PETG',
+      unit: 'GRAM',
+      required: 800,
+      available: 750,
+      shortage: 50,
+    }
+    respond(
+      {
+        error: { code: 'INSUFFICIENT_STOCK', params: { count: 1 } },
+        shortages: [shortage],
+      },
+      400,
+    )
+    const error = await consume().catch((reason: unknown) => reason)
+    expect(error).toBeInstanceOf(InsufficientStockError)
+    expect(error).toMatchObject({
+      code: 'INSUFFICIENT_STOCK',
+      status: 400,
+      params: { count: 1 },
+      shortages: [shortage],
+    })
+  })
+
+  it('carries the current bill of a stale consumption, and keeps other errors', async () => {
+    respond({ error: { code: 'CONFLICT' }, current: materials }, 409)
+    const error = await consume().catch((reason: unknown) => reason)
+    expect(error).toBeInstanceOf(ConflictError)
+    expect(error).toMatchObject({ current: materials })
+    respond({ error: { code: 'INVALID_REQUEST' } }, 400)
+    const invalid = await consume().catch((reason: unknown) => reason)
+    expect(invalid).not.toBeInstanceOf(InsufficientStockError)
+    expect(invalid).toMatchObject({ code: 'INVALID_REQUEST', status: 400 })
   })
 })

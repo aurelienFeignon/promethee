@@ -134,14 +134,21 @@ export function createInventoryRepository(client: PrismaClient) {
         })
         return { item, adjustment: withAuthor(adjustment) } as const
       }),
-    /** Deletes the version the client knows, with its journal. */
+    /**
+     * Deletes the version the client knows, with its journal. An item that
+     * a bill of materials uses stays: `IN_USE` tells how many projects.
+     */
     remove: (id: string, version: number) =>
       client.$transaction(async (transaction) => {
         const { count } = await transaction.inventoryItem.deleteMany({
-          where: { id, version },
+          where: { id, version, materials: { none: {} } },
         })
-        return count > 0
-          ? ({ deleted: true } as const)
+        if (count > 0) return { deleted: true } as const
+        const projects = await transaction.projectMaterial.count({
+          where: { itemId: id, item: { version } },
+        })
+        return projects > 0
+          ? ({ reason: 'IN_USE', projects } as const)
           : conflictOrMissing(transaction, id)
       }),
     /** Newest first: the item version orders adjustments of the same instant. */

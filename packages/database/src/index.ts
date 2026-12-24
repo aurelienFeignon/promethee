@@ -11,6 +11,8 @@ export type { ArtifactsRepository } from './artifacts.js'
 import { createProjectsRepository } from './projects.js'
 import { createInventoryRepository } from './inventory.js'
 export type { InventoryRepository } from './inventory.js'
+import { createMaterialsRepository } from './materials.js'
+export type { MaterialsRepository } from './materials.js'
 export type { ProjectsRepository } from './projects.js'
 export { courseDigest } from './curriculum.js'
 export type { CurriculumRepository } from './curriculum.js'
@@ -57,6 +59,7 @@ export async function createDatabase(url: string) {
     projects: createProjectsRepository(queued),
     artifacts: createArtifactsRepository(queued),
     inventory: createInventoryRepository(queued),
+    materials: createMaterialsRepository(queued),
     close: () => client.$disconnect(),
   }
 }

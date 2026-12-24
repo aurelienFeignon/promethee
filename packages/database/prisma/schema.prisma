@@ -188,6 +188,7 @@ model Project {
   createdBy   User          @relation(fields: [createdById], references: [id], onDelete: Restrict)
   tasks       ProjectTask[]
   artifacts   ProjectArtifact[]
+  materials   ProjectMaterial[]
 
   @@index([createdAt, id])
   @@index([createdById])
@@ -314,6 +315,7 @@ model InventoryItem {
   createdAt         DateTime              @default(now())
   updatedAt         DateTime              @updatedAt
   adjustments       InventoryAdjustment[]
+  materials         ProjectMaterial[]
 
   // Default list order (name, id) and the category filter with that order.
   @@index([name, id])
@@ -340,4 +342,26 @@ model InventoryAdjustment {
   @@unique([itemId, itemVersion])
   // Deleting a profile looks its adjustments up to set the author to null.
   @@index([authorId])
+}
+
+/// A line of a project's bill of materials: an inventory item and the
+/// quantity the project plans to use. An item used by a bill of materials
+/// cannot be deleted (Restrict): the API refuses it with ITEM_IN_USE.
+model ProjectMaterial {
+  id        String        @id @default(uuid())
+  projectId String
+  itemId    String
+  /// Planned quantity, in the unit of the item; always above zero.
+  quantity  Int
+  note      String?
+  /// Incremented by every write: the client sends the version it knows.
+  version   Int           @default(1)
+  createdAt DateTime      @default(now())
+  project   Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  item      InventoryItem @relation(fields: [itemId], references: [id], onDelete: Restrict)
+
+  // One line per item and project; also reads the bill of a project.
+  @@unique([projectId, itemId])
+  // Deleting an item looks up the bills that use it.
+  @@index([itemId])
 }

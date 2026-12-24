@@ -31,6 +31,11 @@ import {
   inventoryConflictSchema,
   inventoryItemSchema,
   inventoryItemsSchema,
+  billOfMaterialsConflictSchema,
+  billOfMaterialsSchema,
+  consumptionRefusalSchema,
+  projectMaterialConflictSchema,
+  projectMaterialSchema,
   profileSchema,
   profilePhotoSchema,
   profilesSchema,
@@ -38,7 +43,11 @@ import {
 import type {
   ApiErrorBody,
   ApiErrorCode,
+  ConsumptionInput,
   ExerciseChoice,
+  MaterialShortage,
+  ProjectMaterialInput,
+  ProjectMaterialUpdate,
   InventoryAdjustmentInput,
   InventoryFilters,
   InventoryItemInput,
@@ -72,6 +81,10 @@ export type {
   InventoryItem,
   InventoryItemInput,
   InventoryUnit,
+  BillOfMaterials,
+  MaterialShortage,
+  MaterialStatus,
+  ProjectMaterial,
 } from '@promethee/contracts'
 
 export {
@@ -79,6 +92,7 @@ export {
   inventoryCategories,
   inventoryUnits,
   maxInventoryQuantity,
+  maxProjectMaterials,
   audienceIncludes,
   maxArtifactPageSize,
   maxProfilePhotoBytes,
@@ -119,6 +133,20 @@ export class ConflictError<T = unknown> extends ApiError {
   }
 }
 
+/**
+ * 400 of a consumption refused as a whole: `shortages` lists the lines the
+ * stock does not cover.
+ */
+export class InsufficientStockError extends ApiError {
+  readonly shortages: MaterialShortage[]
+
+  constructor(shortages: MaterialShortage[]) {
+    super('INSUFFICIENT_STOCK', 400, { count: shortages.length })
+    this.name = 'InsufficientStockError'
+    this.shortages = shortages
+  }
+}
+
 type Schema<T> = {
   safeParse: (body: unknown) => { success: true; data: T } | { success: false }
 }
@@ -141,6 +169,7 @@ export function createApiClient(options: ClientOptions) {
       upload,
       binary = false,
       conflict,
+      refusal,
     }: {
       signal?: AbortSignal
       method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
@@ -149,6 +178,8 @@ export function createApiClient(options: ClientOptions) {
       binary?: boolean
       /** 409 body of a versioned write, carrying the newer state. */
       conflict?: Schema<{ current: unknown }>
+      /** 400 body of a refused consumption, carrying the shortages. */
+      refusal?: Schema<{ shortages: MaterialShortage[] }>
     } = {},
   ): Promise<{ body: unknown; status: number }> {
     const headers = new Headers(options.getHeaders?.())
@@ -189,6 +220,9 @@ export function createApiClient(options: ClientOptions) {
     if (!response.ok) {
       const newer = response.status === 409 && conflict?.safeParse(body)
       if (newer && newer.success) throw new ConflictError(newer.data.current)
+      const refused = response.status === 400 && refusal?.safeParse(body)
+      if (refused && refused.success)
+        throw new InsufficientStockError(refused.data.shortages)
       const result = errorSchema.safeParse(body)
       throw new ApiError(
         result.success ? result.data.error.code : 'INVALID_RESPONSE',
@@ -216,6 +250,11 @@ export function createApiClient(options: ClientOptions) {
   async function noContent(pending: ReturnType<typeof request>) {
     const { status } = await pending
     if (status !== 204) throw new ApiError('INVALID_RESPONSE', status)
+  }
+
+  function materialsPath(project: string, material?: string) {
+    const path = `/projects/${encodeURIComponent(project)}/materials`
+    return material ? `${path}/${encodeURIComponent(material)}` : path
   }
 
   function projectArtifactPath(project: string, artifact: string) {
@@ -511,6 +550,58 @@ export function createApiClient(options: ClientOptions) {
       parse(
         request(`${inventoryPath(item)}/adjustments?page=${page}`, { signal }),
         inventoryAdjustmentsSchema,
+      ),
+    listProjectMaterials: (project: string, signal?: AbortSignal) =>
+      parse(request(materialsPath(project), { signal }), billOfMaterialsSchema),
+    /** Throws ConflictError<ProjectMaterial> when the item is already listed. */
+    addProjectMaterial: (project: string, payload: ProjectMaterialInput) =>
+      parse(
+        request(materialsPath(project), {
+          method: 'POST',
+          payload,
+          conflict: projectMaterialConflictSchema,
+        }),
+        projectMaterialSchema,
+      ),
+    /** Throws ConflictError<ProjectMaterial> when the version is stale. */
+    updateProjectMaterial: (
+      project: string,
+      material: string,
+      payload: ProjectMaterialUpdate,
+    ) =>
+      parse(
+        request(materialsPath(project, material), {
+          method: 'PATCH',
+          payload,
+          conflict: projectMaterialConflictSchema,
+        }),
+        projectMaterialSchema,
+      ),
+    /** Throws ConflictError<ProjectMaterial> when the version is stale. */
+    removeProjectMaterial: (
+      project: string,
+      material: string,
+      version: number,
+    ) =>
+      noContent(
+        request(`${materialsPath(project, material)}?version=${version}`, {
+          method: 'DELETE',
+          conflict: projectMaterialConflictSchema,
+        }),
+      ),
+    /**
+     * Throws ConflictError<BillOfMaterials> when a version is stale and
+     * InsufficientStockError when the stock does not cover a line.
+     */
+    consumeProjectMaterials: (project: string, payload: ConsumptionInput) =>
+      parse(
+        request(materialsPath(project) + '/consumption', {
+          method: 'POST',
+          payload,
+          conflict: billOfMaterialsConflictSchema,
+          refusal: consumptionRefusalSchema,
+        }),
+        billOfMaterialsSchema,
       ),
     getInfo: (signal?: AbortSignal) =>
       parse(request('/info', { signal }), infoSchema),
