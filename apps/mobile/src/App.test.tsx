@@ -138,6 +138,22 @@ it('resumes a stored connection and rotates an old key', async () => {
   expect(stored('device')).toMatchObject({ token: next })
 })
 
+it('keeps the old key when the rotation reply is lost', async () => {
+  signedIn(Date.now() - 31 * 24 * 60 * 60 * 1000)
+  const calls = mockApi({
+    'GET /info': info,
+    'POST /auth/devices/current/token': () => {
+      throw new TypeError('connection reset')
+    },
+    'GET /me': { body: profile },
+    'GET /me/resume': { body: { resume: null } },
+  })
+  await render(<App server={server} retry={false} />)
+  expect(await screen.findByText('Bonjour Louve !')).toBeOnTheScreen()
+  expect(calls.at(-1)!.headers.authorization).toBe(`Bearer ${deviceToken}`)
+  expect(stored('device')).toMatchObject({ token: deviceToken })
+})
+
 it('reopens Access when its token expired or the API asks for it', async () => {
   signedIn()
   secureStore.set(

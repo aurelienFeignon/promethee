@@ -77,15 +77,17 @@ export function useSession(server: string, getLanguage: () => string) {
     if (key && Date.now() - key.issuedAt >= deviceKeyRotationMs) {
       try {
         const next = await client.rotateDeviceKey()
-        device.current = {
+        const renewed = {
           id: next.device.id,
           token: next.token,
           issuedAt: Date.now(),
         }
-        await saveDevice(device.current)
+        // Stored before its first use, which retires the old key.
+        await saveDevice(renewed)
+        device.current = renewed
       } catch {
-        // The old key stays in use until the next start; if it was
-        // revoked, the profile query leads back to the sign-in.
+        // The server keeps the old key until the new one is used: a lost
+        // reply or a failed save leaves this device signed in with it.
       }
     }
     setPhase(device.current ? { name: 'home' } : { name: 'signIn' })
