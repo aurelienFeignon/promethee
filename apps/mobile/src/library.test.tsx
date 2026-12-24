@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react-native'
+import { act, fireEvent, render, screen } from '@testing-library/react-native'
 import * as DocumentPicker from 'expo-document-picker'
 import { maxArtifactBytes } from '@promethee/api-client'
 import { App } from './App'
@@ -151,6 +151,37 @@ it('uploads a file chosen on the phone at the top of the first page', async () =
   expect(sentTo(calls, 'GET', '/artifacts')).toHaveLength(1)
   expect(await chooseButton()).toBeEnabled()
   expect(screen.getByRole('button', { name: 'Déposer' })).toBeDisabled()
+})
+
+it('shows the list once an upload ends during its first read', async () => {
+  let release = () => {}
+  const slow = new Promise<void>((resolve) => (release = resolve))
+  let reads = 0
+  const { state } = libraryServer([file(1)])
+  const route = (globalThis.fetch as jest.Mock).getMockImplementation()!
+  // The first read of the list waits until the upload has ended.
+  globalThis.fetch = jest.fn(async (input: unknown, init?: RequestInit) => {
+    if (String(input).includes('/artifacts?') && ++reads === 1) await slow
+    return route(input, init)
+  }) as unknown as typeof fetch
+  await openLibrary()
+  expect(
+    await screen.findByText('Chargement de la bibliothèque…'),
+  ).toBeOnTheScreen()
+  pick('support.stl')
+  await fireEvent.press(await chooseButton())
+  await fireEvent.press(await chooseButton('support.stl'))
+  await fireEvent.press(screen.getByRole('button', { name: 'Déposer' }))
+  expect(
+    await screen.findByText('support.stl est déposé dans la bibliothèque.'),
+  ).toBeOnTheScreen()
+  expect(state.entries).toHaveLength(2)
+  await act(async () => release())
+  expect(
+    await screen.findByRole('header', { name: 'support.stl' }),
+  ).toBeOnTheScreen()
+  expect(screen.getByRole('header', { name: 'piece-1.stl' })).toBeOnTheScreen()
+  expect(screen.queryByText('Chargement de la bibliothèque…')).toBeNull()
 })
 
 it('refuses a file too large before reading it', async () => {

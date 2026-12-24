@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import type { Query } from '@tanstack/react-query'
 import * as DocumentPicker from 'expo-document-picker'
 import {
   ApiError,
@@ -76,6 +77,8 @@ export function prependArtifact(
   }
 }
 
+const hasData = (query: Query) => query.state.data !== undefined
+
 /** Library files are shared by the workshop: read again when shown. */
 export function useArtifacts({ client, userId }: Learner, page: number) {
   return useQuery({
@@ -103,7 +106,10 @@ export function useUploadArtifact({ client, userId }: Learner) {
       },
       async onSuccess(artifact) {
         const prefix = artifactsKey(userId)
-        await queryClient.cancelQueries({ queryKey: prefix })
+        // A list still on its first read is not cancelled: it would stay
+        // without data. Only the lists already shown take the file.
+        const shown = { queryKey: prefix, predicate: hasData }
+        await queryClient.cancelQueries(shown)
         const lists = [
           [1, libraryPageSize],
           ['mine', maxArtifactPageSize],
@@ -115,6 +121,13 @@ export function useUploadArtifact({ client, userId }: Learner) {
         void queryClient.invalidateQueries({
           queryKey: prefix,
           refetchType: 'none',
+        })
+        // A first read sent before the upload may miss the file: it starts
+        // again.
+        void queryClient.refetchQueries({
+          queryKey: prefix,
+          type: 'active',
+          predicate: (query) => !hasData(query),
         })
       },
     }),

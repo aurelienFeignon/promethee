@@ -1,4 +1,5 @@
 import { Text, View } from 'react-native'
+import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import {
   Body,
@@ -14,6 +15,7 @@ import {
 } from '../components/ui'
 import { useCatalog, useLearningResume } from '../learning/queries'
 import type { Learner } from '../learning/queries'
+import { useExclusive } from '../exclusive'
 import type { Navigate } from '../navigation'
 import { useLearningHistory } from '../progress/queries'
 import type { useProfile } from '../session/useSession'
@@ -23,18 +25,22 @@ import { space, usePalette } from '../theme'
  * Home of the app, as the site's: the profile, the « Reprendre » card that
  * opens the lesson, the last lesson completed, and the ways to the five
  * destinations of the site and to the account, which holds the sign-out.
+ * While the profile cannot be read, the account cannot open: the sign-out
+ * stays here, beside the error, to revoke or forget the key.
  */
 export function HomeScreen({
   server,
   profile,
   learner,
   navigate,
+  onSignOut,
 }: {
   server: string
   profile: ReturnType<typeof useProfile>
   /** The signed-in learner, once the profile is loaded. */
   learner: Learner | undefined
   navigate: Navigate
+  onSignOut: () => Promise<void>
 }) {
   const { t } = useTranslation([
     'mobile',
@@ -44,6 +50,7 @@ export function HomeScreen({
     'navigation',
   ])
   const palette = usePalette()
+  const signOut = useExclusive(useMutation({ mutationFn: onSignOut }))
 
   return (
     <>
@@ -56,6 +63,14 @@ export function HomeScreen({
               variant="outlined"
               label={t('common:retry')}
               onPress={() => void profile.refetch()}
+            />
+            <Body muted>{t('mobile:signOutHelp')}</Body>
+            {signOut.isError && <RequestError error={signOut.error} />}
+            <Button
+              variant="outlined"
+              label={t(signOut.busy ? 'auth:signingOut' : 'auth:signOut')}
+              disabled={signOut.busy}
+              onPress={() => signOut.run()}
             />
           </>
         )}

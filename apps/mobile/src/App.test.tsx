@@ -15,6 +15,7 @@ import {
   profile,
   resume,
   secureStore,
+  sentTo,
   server,
 } from './test/api'
 
@@ -262,6 +263,25 @@ it('keeps the device signed in when the revocation fails', async () => {
   )
   expect(screen.getByRole('header', { name: 'Mon compte' })).toBeOnTheScreen()
   expect(stored('device')).toMatchObject({ id: device.id })
+})
+
+it('signs out from home while the profile cannot be read', async () => {
+  signedIn()
+  const calls = mockApi({
+    'GET /info': info,
+    'GET /me': apiError('INTERNAL_ERROR', 500),
+    'GET /me/resume': { body: { resume: null } },
+    [`DELETE /auth/devices/${device.id}`]: { status: 204 },
+  })
+  await render(<App server={server} retry={false} />)
+  expect(await screen.findByRole('alert')).toBeOnTheScreen()
+  expect(screen.queryByRole('button', { name: 'Mon compte' })).toBeNull()
+  await fireEvent.press(screen.getByRole('button', { name: 'Se déconnecter' }))
+  expect(
+    await screen.findByRole('header', { name: 'Connecter cet appareil' }),
+  ).toBeOnTheScreen()
+  expect(sentTo(calls, 'DELETE', `/auth/devices/${device.id}`)).toHaveLength(1)
+  expect(stored('device')).toBeUndefined()
 })
 
 it('waits for an unreachable server and forgets a key revoked elsewhere', async () => {

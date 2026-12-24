@@ -64,12 +64,13 @@ export const routes: RouteTable = {
   home: {
     title: 'common:workshop',
     key: () => 'home',
-    render: (_route, { server, navigate, profile, learner }) => (
+    render: (_route, { server, navigate, onSignOut, profile, learner }) => (
       <HomeScreen
         server={server}
         profile={profile}
         learner={learner}
         navigate={navigate}
+        onSignOut={onSignOut}
       />
     ),
   },
