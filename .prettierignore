@@ -7,3 +7,7 @@ test-results
 playwright-report
 data
 backups
+apps/mobile/android
+apps/mobile/ios
+apps/mobile/.expo
+coverage

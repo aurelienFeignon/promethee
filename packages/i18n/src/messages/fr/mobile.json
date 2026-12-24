@@ -1,0 +1,15 @@
+{
+  "loading": "Chargement…",
+  "accessTitle": "Contrôle d’accès",
+  "accessHelp": "L’atelier est protégé par Cloudflare Access, comme sur le navigateur. Connecte-toi ci-dessous : l’application reprend la main ensuite.",
+  "accessChecking": "Vérification de l’accès…",
+  "accessFailed": "L’accès n’a pas pu être vérifié. Réessaie.",
+  "accessRetry": "Recommencer",
+  "signInTitle": "Connecter cet appareil",
+  "signInHelp": "Utilise le compte de l’atelier. L’appareil reçoit une clé que tu pourras révoquer dans les réglages du site.",
+  "deviceName": "Nom de cet appareil",
+  "defaultDeviceName": "Téléphone Android",
+  "connectedTo": "Connecté à {server}",
+  "signOutHelp": "La déconnexion révoque la clé de cet appareil.",
+  "serverMissing": "Cette version de l’application ne connaît pas l’adresse de l’atelier. Elle doit être compilée avec une adresse valide dans EXPO_PUBLIC_API_URL."
+}

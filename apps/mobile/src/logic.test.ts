@@ -1,0 +1,167 @@
+import {
+  accessCookieScript,
+  accessExpired,
+  accessExpiry,
+  readAccessMessage,
+} from './access'
+import { createMobileClient } from './api'
+import { normalizeServerUrl } from './config'
+import { loadState, saveAccess, saveDevice } from './storage'
+import {
+  accessToken,
+  deviceToken,
+  info,
+  mockApi,
+  secureStore,
+  server,
+} from './test/api'
+
+beforeEach(() => secureStore.clear())
+
+describe('server address', () => {
+  it.each([
+    [' https://Atelier.Example/ ', 'https://atelier.example'],
+    ['https://atelier.example:8443', 'https://atelier.example:8443'],
+    ['http://10.0.2.2:5173', 'http://10.0.2.2:5173'],
+    ['http://atelier.example', null],
+    ['https://atelier', null],
+    ['https://atelier.example/path', null],
+    ['ftp://atelier.example', null],
+    ['', null],
+    [undefined, null],
+  ])('normalizes %j to %j', (value, expected) => {
+    expect(normalizeServerUrl(value)).toBe(expected)
+  })
+})
+
+describe('Cloudflare Access', () => {
+  const token = accessToken(1_900_000_000)
+
+  it('reads the token posted by the workshop page only', () => {
+    const data = JSON.stringify({ accessToken: token })
+    expect(readAccessMessage(data, server + '/api/v1/info', server)).toEqual({
+      token,
+    })
+    expect(
+      readAccessMessage(
+        JSON.stringify({ accessToken: null }),
+        server + '/api/v1/info',
+        server,
+      ),
+    ).toEqual({ token: null })
+    for (const [message, page] of [
+      [data, 'https://team.cloudflareaccess.com/login'],
+      [data, server + '.evil.example/api/v1/info'],
+      ['not json', server + '/'],
+      ['null', server],
+      [JSON.stringify({ accessToken: 'not a jwt' }), server],
+      [JSON.stringify({}), server],
+    ] as const)
+      expect(readAccessMessage(message, page, server)).toBeUndefined()
+  })
+
+  it('posts the cookie from the workshop origin only', () => {
+    const post = jest.fn()
+    const run = (origin: string, cookie: string) =>
+      new Function('window', 'document', accessCookieScript(server))(
+        { location: { origin }, ReactNativeWebView: { postMessage: post } },
+        { cookie },
+      )
+    run('https://team.cloudflareaccess.com', `CF_Authorization=${token}`)
+    expect(post).not.toHaveBeenCalled()
+    run(server, `theme=dark; CF_Authorization=${token}; other=1`)
+    run(server, 'theme=dark')
+    expect(post.mock.calls).toEqual([
+      [JSON.stringify({ accessToken: token })],
+      [JSON.stringify({ accessToken: null })],
+    ])
+  })
+
+  it('plans the next login from the expiry of the token', () => {
+    expect(accessExpiry(token)).toBe(1_900_000_000_000)
+    expect(accessExpiry('a.b.c')).toBeNull()
+    expect(accessExpiry(accessToken('soon' as unknown as number))).toBeNull()
+    const pass = { token, expiresAt: 1_900_000_000_000 }
+    expect(accessExpired(pass, 1_899_999_000_000)).toBe(false)
+    expect(accessExpired(pass, 1_899_999_950_000)).toBe(true)
+    expect(accessExpired({ token: null, expiresAt: null }, Date.now())).toBe(
+      false,
+    )
+  })
+})
+
+describe('mobile client', () => {
+  it('sends the device key and the Access token, never an Origin', async () => {
+    const calls = mockApi({ 'GET /info': info })
+    const client = createMobileClient(
+      server,
+      () => 'en',
+      () => ({
+        accessToken: 'access.jwt.token',
+        deviceToken,
+      }),
+    )
+    await client.getInfo()
+    expect(calls[0]).toMatchObject({
+      url: server + '/api/v1/info',
+      headers: {
+        authorization: `Bearer ${deviceToken}`,
+        'cf-access-token': 'access.jwt.token',
+        'accept-language': 'en',
+      },
+    })
+    expect(calls[0]!.headers.origin).toBeUndefined()
+    expect(jest.mocked(fetch).mock.calls[0]![1]).toMatchObject({
+      credentials: 'include',
+    })
+  })
+
+  it('omits missing credentials and reports the Access login', async () => {
+    const calls = mockApi({ 'GET /info': { html: true } })
+    const client = createMobileClient(
+      server,
+      () => 'fr',
+      () => ({
+        accessToken: null,
+        deviceToken: null,
+      }),
+    )
+    await expect(client.getInfo()).rejects.toMatchObject({
+      code: 'ACCESS_REQUIRED',
+    })
+    expect(calls[0]!.headers.authorization).toBeUndefined()
+    expect(calls[0]!.headers['cf-access-token']).toBeUndefined()
+  })
+})
+
+describe('secure storage', () => {
+  it('keeps the Access pass and the device key', async () => {
+    expect(await loadState()).toEqual({
+      access: null,
+      device: null,
+      language: null,
+    })
+    const device = { id: 'd', token: deviceToken, issuedAt: 1 }
+    await saveAccess({ token: null, expiresAt: null })
+    await saveDevice(device)
+    expect(await loadState()).toMatchObject({
+      access: { token: null, expiresAt: null },
+      device,
+    })
+    await saveDevice(null)
+    expect((await loadState()).device).toBeNull()
+  })
+
+  it('drops corrupted entries', async () => {
+    secureStore.set('promethee.access', '{broken')
+    secureStore.set('promethee.device', JSON.stringify({ id: 'd', token: 'x' }))
+    secureStore.set('promethee.language', 'de')
+    expect(await loadState()).toEqual({
+      access: null,
+      device: null,
+      language: 'fr',
+    })
+    secureStore.set('promethee.access', '42')
+    expect((await loadState()).access).toBeNull()
+  })
+})

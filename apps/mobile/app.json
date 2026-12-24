@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Prométhée",
+    "slug": "promethee",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#0b1326",
+    "android": {
+      "package": "com.aurelienfeignon.promethee",
+      "versionCode": 1,
+      "allowBackup": false
+    },
+    "plugins": ["expo-secure-store", "expo-localization"]
+  }
+}

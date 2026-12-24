@@ -1,0 +1,166 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { QueryClient } from '@tanstack/react-query'
+import { ApiError } from '@promethee/api-client'
+import type { DeviceSignIn, Profile } from '@promethee/api-client'
+import { accessExpired, accessExpiry } from '../access'
+import { createMobileClient } from '../api'
+import { deviceKeyRotationMs } from '../config'
+import { loadState, saveAccess, saveDevice } from '../storage'
+import type { AccessPass, DeviceCredentials } from '../storage'
+
+/**
+ * Steps of the app: pass Cloudflare Access, sign the device in, then use
+ * the workshop. `unreachable` waits for the network.
+ */
+export type Phase =
+  | { name: 'loading' }
+  | { name: 'access'; expired: boolean }
+  | { name: 'unreachable'; code: string }
+  | { name: 'signIn' }
+  | { name: 'home' }
+
+export const profileKey = ['profile'] as const
+
+function codeOf(error: unknown) {
+  return error instanceof ApiError ? error.code : 'INTERNAL_ERROR'
+}
+
+/**
+ * State of the connection to the workshop at `server`. The secrets live in
+ * the secure store; this hook keeps a copy in memory for the headers.
+ */
+export function useSession(server: string, getLanguage: () => string) {
+  const [phase, setPhase] = useState<Phase>({ name: 'loading' })
+  const [restored, setRestored] = useState(false)
+  const access = useRef<AccessPass | null>(null)
+  const device = useRef<DeviceCredentials | null>(null)
+  const language = useRef(getLanguage)
+  useEffect(() => {
+    language.current = getLanguage
+  })
+
+  const client = useMemo(
+    () =>
+      createMobileClient(
+        server,
+        () => language.current(),
+        () => ({
+          accessToken: access.current?.token ?? null,
+          deviceToken: device.current?.token ?? null,
+        }),
+      ),
+    [server],
+  )
+
+  const forgetDevice = useCallback(async (queries: QueryClient) => {
+    device.current = null
+    await saveDevice(null)
+    queries.clear()
+    setPhase({ name: 'signIn' })
+  }, [])
+
+  const reopenAccess = useCallback(async () => {
+    access.current = null
+    await saveAccess(null)
+    setPhase({ name: 'access', expired: true })
+  }, [])
+
+  /** Reaches the API, renews an old key, then opens home or sign-in. */
+  const probe = useCallback(async () => {
+    try {
+      await client.getInfo()
+    } catch (error) {
+      if (codeOf(error) === 'ACCESS_REQUIRED') return reopenAccess()
+      return setPhase({ name: 'unreachable', code: codeOf(error) })
+    }
+    const key = device.current
+    if (key && Date.now() - key.issuedAt >= deviceKeyRotationMs) {
+      try {
+        const next = await client.rotateDeviceKey()
+        device.current = {
+          id: next.device.id,
+          token: next.token,
+          issuedAt: Date.now(),
+        }
+        await saveDevice(device.current)
+      } catch {
+        // The old key stays in use until the next start; if it was
+        // revoked, the profile query leads back to the sign-in.
+      }
+    }
+    setPhase(device.current ? { name: 'home' } : { name: 'signIn' })
+  }, [client, reopenAccess])
+
+  // Restores the stored Access pass and device key once, at start.
+  useEffect(() => {
+    let active = true
+    void loadState().then((state) => {
+      if (!active) return
+      access.current = state.access
+      device.current = state.device
+      setRestored(true)
+      if (!state.access || accessExpired(state.access, Date.now()))
+        setPhase({ name: 'access', expired: state.access !== null })
+    })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  useEffect(() => {
+    if (restored && phase.name === 'loading') void probe()
+  }, [restored, phase.name, probe])
+
+  return {
+    phase,
+    client,
+    /** The WebView reached the workshop: checks the API with the token. */
+    async accessPassed(token: string | null) {
+      access.current = { token, expiresAt: token ? accessExpiry(token) : null }
+      try {
+        await client.getInfo()
+      } catch (error) {
+        access.current = null
+        throw error
+      }
+      await saveAccess(access.current)
+      setPhase(device.current ? { name: 'home' } : { name: 'signIn' })
+    },
+    retry: () => setPhase({ name: 'loading' }),
+    async signIn(payload: DeviceSignIn, queries: QueryClient) {
+      const result = await client.signInDevice(payload).catch(async (error) => {
+        if (codeOf(error) === 'ACCESS_REQUIRED') await reopenAccess()
+        throw error
+      })
+      device.current = {
+        id: result.device.id,
+        token: result.token,
+        issuedAt: Date.now(),
+      }
+      await saveDevice(device.current)
+      queries.setQueryData<Profile>(profileKey, result.profile)
+      setPhase({ name: 'home' })
+    },
+    /** Revokes the key of this device, then forgets it. */
+    async signOut(queries: QueryClient) {
+      const key = device.current
+      if (key) {
+        try {
+          await client.revokeDevice(key.id)
+        } catch (error) {
+          // Already revoked: the key is useless, forget it anyway.
+          if (!['UNAUTHENTICATED', 'NOT_FOUND'].includes(codeOf(error)))
+            throw error
+        }
+      }
+      await forgetDevice(queries)
+    },
+    /** Errors of the workshop requests that end the Access pass or the key. */
+    async handleError(error: unknown, queries: QueryClient) {
+      const code = codeOf(error)
+      if (code === 'ACCESS_REQUIRED') await reopenAccess()
+      else if (code === 'UNAUTHENTICATED' && device.current)
+        await forgetDevice(queries)
+    },
+  }
+}

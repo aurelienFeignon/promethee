@@ -10,3 +10,5 @@
 data
 *.db*
 backups
+# The Android client is built by the CI, never in the server images.
+apps/mobile

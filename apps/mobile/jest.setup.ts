@@ -1,0 +1,40 @@
+import { configure } from '@testing-library/react-native'
+
+// Native modules replaced for the tests: an in-memory secure store, a
+// French device and a WebView stand-in that the tests drive.
+jest.mock('expo-secure-store', () => {
+  const store = new Map<string, string>()
+  return {
+    WHEN_UNLOCKED_THIS_DEVICE_ONLY: 6,
+    __store: store,
+    getItemAsync: jest.fn(async (key: string) => store.get(key) ?? null),
+    setItemAsync: jest.fn(async (key: string, value: string) => {
+      store.set(key, value)
+    }),
+    deleteItemAsync: jest.fn(async (key: string) => {
+      store.delete(key)
+    }),
+  }
+})
+
+jest.mock('expo-localization', () => ({
+  getLocales: () => [{ languageTag: 'fr-FR' }],
+}))
+
+jest.mock('react-native-webview', () => {
+  const { View } = jest.requireActual('react-native')
+  const { createElement } = jest.requireActual('react')
+  return {
+    WebView: (props: Record<string, unknown>) =>
+      createElement(View, { ...props, testID: props.testID }),
+  }
+})
+
+// Without native insets the provider renders nothing: use its mock.
+jest.mock(
+  'react-native-safe-area-context',
+  () => jest.requireActual('react-native-safe-area-context/jest/mock').default,
+)
+
+// The CI runner and the shared server can be slow: wait up to 5 s.
+configure({ asyncUtilTimeout: 5000 })

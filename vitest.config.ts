@@ -8,6 +8,8 @@ export default defineConfig({
       '**/dist/**',
       '.pnpm-store/**',
       '.claude/**',
+      // The app runs its own tests with jest-expo.
+      'apps/mobile/**',
     ],
     globalSetup: ['./vitest.global-setup.ts'],
     coverage: {
@@ -26,6 +28,8 @@ export default defineConfig({
         'apps/api/src/server.ts',
         'apps/web/src/main.tsx',
         'scripts/check-tool-releases.ts',
+        // Covered by jest-expo with its own thresholds (apps/mobile).
+        'apps/mobile/**',
       ],
       reporter: ['text-summary', 'text'],
       thresholds: {

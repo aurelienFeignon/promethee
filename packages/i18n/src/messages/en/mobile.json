@@ -1,0 +1,15 @@
+{
+  "loading": "Loading…",
+  "accessTitle": "Access check",
+  "accessHelp": "The workshop is protected by Cloudflare Access, as in the browser. Sign in below: the app takes over afterwards.",
+  "accessChecking": "Checking access…",
+  "accessFailed": "Access could not be checked. Try again.",
+  "accessRetry": "Start again",
+  "signInTitle": "Connect this device",
+  "signInHelp": "Use your workshop account. The device receives a key that you can revoke in the website settings.",
+  "deviceName": "Name of this device",
+  "defaultDeviceName": "Android phone",
+  "connectedTo": "Connected to {server}",
+  "signOutHelp": "Signing out revokes the key of this device.",
+  "serverMissing": "This build of the app does not know the workshop address. It must be built with a valid address in EXPO_PUBLIC_API_URL."
+}

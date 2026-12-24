@@ -120,6 +120,23 @@ Dans une leçon, l’encart **Ma réalisation** rattache un STL déposé par le 
 
 Une fois connecté, le navigateur ouvre `GET /api/v1/events`, un flux Server-Sent Events. Après chaque création de projet, création ou modification de tâche, rattachement ou retrait de fichier, l’API y publie un avis qui ne contient que des identifiants, la version de la tâche et l’auteur. Le client relit alors les données concernées par les routes habituelles. Après une coupure, il recharge les requêtes affichées. Si l’API refuse le flux, le client vérifie la session puis réessaie après 5 secondes, en doublant le délai jusqu’à 5 minutes. Une erreur passagère de vérification de session ne ferme pas le flux. Le flux exige une session, se ferme au plus 25 secondes après la déconnexion ou l’expiration de celle-ci et se limite à cinq connexions par compte (`429 TOO_MANY_STREAMS` au-delà). Les avis restent en mémoire : l’API doit tourner en une seule instance (ADR 0002).
 
+## Application mobile
+
+`apps/mobile` est le client Android en React Native avec Expo SDK 58 (ADR 0004). Il utilise la même API, les contrats, le client et les traductions partagés. Cette première tranche couvre le passage par Cloudflare Access, la connexion de l’appareil, un accueil avec le profil et la carte « Reprendre », et la déconnexion.
+
+L’adresse du serveur est fixée à la compilation par `EXPO_PUBLIC_API_URL` : l’origine du site qui sert `/api/v1`, en HTTPS, sans chemin ni barre finale (HTTP n’est accepté que pour `localhost`, `127.0.0.1` et l’hôte de l’émulateur `10.0.2.2`). L’app n’a pas d’écran pour la changer ni de valeur par défaut : sans adresse valide, elle affiche une erreur. Expo lit la variable dans le shell ou dans `apps/mobile/.env`, comme le décrit `.env.example`. Les variables `EXPO_PUBLIC_` sont incluses en clair dans l’application : n’y mettre aucun secret.
+
+```sh
+export EXPO_PUBLIC_API_URL=https://atelier.example.test
+pnpm --filter @promethee/mobile typecheck
+pnpm --filter @promethee/mobile test:coverage
+pnpm --filter @promethee/mobile start
+```
+
+Au premier lancement, la page de l’API s’ouvre dans une WebView protégée par Cloudflare Access. Une fois Access passé, l’app lit le cookie `CF_Authorization` de la page et l’envoie dans l’en-tête `cf-access-token` de chaque requête. Si le cookie est `HttpOnly`, Android partage les cookies de la WebView avec les requêtes de l’app et Access les reçoit quand même. À l’expiration, l’app rouvre Access. La connexion de l’appareil demande l’adresse e-mail et le mot de passe du compte, puis l’API délivre une clé d’appareil conservée dans le Keystore Android par `expo-secure-store` et envoyée en `Authorization: Bearer`. La déconnexion révoque la clé. Les réglages du site (« Mon compte », section « Appareils connectés ») listent et révoquent les appareils.
+
+Les tests du mobile tournent avec jest-expo et Testing Library, hors de Vitest. Leurs seuils de couverture figurent dans `apps/mobile/jest.config.js`. Aucun SDK Android n’est installé sur le serveur : le job `mobile` de GitHub Actions génère le projet natif (`expo prebuild`), compile un APK release pour arm64 avec Gradle et le publie en artefact `promethee-android-apk`. Il lit l’adresse dans la variable de dépôt `EXPO_PUBLIC_API_URL` (Settings › Secrets and variables › Actions › Variables) et échoue sans elle. L’APK est signé par une clé de test générée à chaque exécution : il sert aux essais familiaux, ne doit pas être diffusé publiquement, et chaque nouvel APK exige de désinstaller le précédent tant qu’une clé stable n’est pas décidée.
+
 ## Contrôles
 
 ```sh

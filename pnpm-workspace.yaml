@@ -7,3 +7,5 @@ allowBuilds:
   better-sqlite3: true
   '@prisma/engines': true
   prisma: true
+  # Expo CLI file watcher: prebuilt binaries, no build needed.
+  '@parcel/watcher': false
