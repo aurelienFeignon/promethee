@@ -29,6 +29,10 @@ Toutes les écritures de l’app (projets, leçon, connexion et déconnexion) pa
 
 La navigation est une pile d’états (`src/navigation.ts`), sans routeur : chaque écran a sa page, remise en haut, et le bouton retour d’Android dépile jusqu’à l’accueil. La table `src/routes.tsx` donne pour chaque route son titre, sa clé et son écran ; un nouvel écran y ajoute son entrée. Le contenu publié (catalogue, parcours, leçon) et le profil restent en cache 5 minutes ; les données de l’apprenant sont rafraîchies par les écritures, et les projets ne sont jamais gardés frais. Une bibliothèque comme React Navigation n’apporterait rien à six écrans et alourdirait l’APK. Les composants partagés (`src/components/ui.tsx`), dont `PageControls` pour les listes paginées, respectent la cible tactile de 48 dp, 56 dp pour les réponses, et suivent le thème clair ou sombre du système avec `@promethee/design-tokens`.
 
+## Intl sous Hermes
+
+Hermes fournit sur Android `Intl.NumberFormat`, `Intl.DateTimeFormat`, `Intl.Collator` et `Intl.getCanonicalLocales`, mais ni `Intl.PluralRules` ni `Intl.Locale` ([doc Hermes](https://github.com/facebook/hermes/blob/main/doc/IntlAPIs.md)). Sans règles de pluriel, intl-messageformat ne sait pas formater `{count, plural, …}` et i18next-icu affiche le message ICU brut. `src/intl.ts`, importé en premier par `index.ts`, charge `@formatjs/intl-pluralrules` avec les données `fr` et `en`, soit environ 100 Ko de bytecode Hermes. Le polyfill ne s’installe que si le moteur n’a pas de règles de pluriel. `Intl.Locale` n’est pas nécessaire : intl-messageformat s’en passe et le polyfill aussi. `src/intl.test.ts` retire les deux API de Node, comme sur le téléphone, et formate tous les messages des catalogues.
+
 ## Commandes
 
 ```sh

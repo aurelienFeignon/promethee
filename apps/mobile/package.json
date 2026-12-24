@@ -11,6 +11,7 @@
     "icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
+    "@formatjs/intl-pluralrules": "^8.0.0",
     "@promethee/api-client": "workspace:*",
     "@promethee/design-tokens": "workspace:*",
     "@promethee/i18n": "workspace:*",
@@ -29,11 +30,11 @@
   },
   "devDependencies": {
     "@babel/core": "^7.29.0",
-    "babel-preset-expo": "~58.0.32",
     "@react-native/jest-preset": "0.88.2",
     "@testing-library/react-native": "^14.1.1",
     "@types/jest": "^30.0.0",
     "@types/react": "~19.3.0",
+    "babel-preset-expo": "~58.0.32",
     "jest": "^30.5.2",
     "jest-expo": "~58.0.18",
     "test-renderer": "1.3.0",
