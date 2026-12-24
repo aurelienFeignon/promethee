@@ -82,7 +82,7 @@ Noms de notes en do fixe. Doigtés du clavier : pouce 1, index 2, majeur 3, annu
 - **Repères.** Do = la touche blanche juste à gauche d’un groupe de 2 touches noires. Un clavier de 61 touches va de do à do : il a 6 do, et le do du milieu est le 3e en partant de la gauche ; un piano de 88 touches en a 8, le do du milieu étant le 4e (la notice Yamaha PSR-E373, clavier de 61 touches, donne le do du milieu comme note 060, nommée C3 chez Yamaha).
 - **Position de do, main droite** : do 1, ré 2, mi 3, fa 4, sol 5, pouce sur le do du milieu. **Position de sol** : sol 1, la 2, si 3, do 4, ré 5, toutes touches blanches (contrôlé : la gamme de sol majeur sur 5 notes n’a pas de dièse).
 - **Main gauche** : petit doigt (5) sur le do juste à gauche du do du milieu, puis ré 4, mi 3, fa 2, sol 1. Quinte do-sol : doigts 5 et 1. Accord de do : do-mi-sol, doigts 5-3-1. Sol7 simplifié : si-fa-sol, doigts 5-2-1 (le 5 descend d’une touche, le 2 remplace le 3 une touche au-dessus de mi, le pouce ne bouge pas). Contrôle par calcul : si, fa et sol appartiennent à sol7 (sol-si-ré-fa) ; la fondamentale n’est pas à la basse, c’est le renversement courant des méthodes pour débutants.
-- **Bourdon des touches noires (adulte)** : fa dièse (première touche du deuxième groupe de 3 en partant de la gauche) et do dièse (première touche du groupe de 2 juste à droite). L’improvisation de l’enfant finit sur fa dièse, la tonique. Contrôle : 7 demi-tons, une quinte juste. Les touches noires forment la pentatonique de fa dièse majeur (fa#, sol#, la#, do#, ré#) ; le bourdon sur sa tonique et sa quinte ne frotte avec aucune.
+- **Bourdon des touches noires (adulte)** : fa dièse (première touche du deuxième groupe de 3 en partant du do du milieu vers la gauche, soit fa dièse 2 sur 61 touches, sous les mains de l’enfant) et do dièse (première touche du groupe de 2 juste à droite). L’improvisation de l’enfant finit sur fa dièse, la tonique. Contrôle : 7 demi-tons, une quinte juste. Les touches noires forment la pentatonique de fa dièse majeur (fa#, sol#, la#, do#, ré#) ; le bourdon sur sa tonique et sa quinte ne frotte avec aucune.
 - **Improvisation sur le bourdon do-sol** : do, ré, mi, sol, la (pentatonique de do) ; fa et si évités.
 - **Notation** : chaque tiret « – » tient la note une pulsation de plus ; une barre « / » par mesure de 4 pulsations (définis dans `c-position`, repris dans `my-melody` et `compose-four-bars`). Dans `my-melody`, un « groupe » est une mesure.
 
@@ -163,7 +163,7 @@ Par un musicien :
 
 1. Les accompagnements d’« Au clair de la lune » et de l’« Ode à la joie » en do et sol7 (mi sur sol7 à la mesure 4, ré sur do au début de la mesure 8).
 2. Le rythme simplifié de l’Ode (noire, noire, blanche au lieu de noire pointée, croche, blanche).
-3. Le bourdon fa dièse-do dièse dans le deuxième groupe de 3 touches noires, et la fin sur fa dièse.
+3. Le bourdon fa dièse-do dièse dans le deuxième groupe de 3 touches noires à gauche du do du milieu, et la fin sur fa dièse.
 4. Les notes de départ chantées (do du milieu, mi pour l’Ode) dans la voix de l’enfant et de l’adulte.
 5. La durée réelle, surtout `c-position` et `five-finger-routine`, malgré les répétitions réduites.
 
