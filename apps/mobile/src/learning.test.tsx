@@ -143,6 +143,9 @@ async function openLessonFromResume() {
   ).toBeOnTheScreen()
 }
 
+/** Walking through several screens, each waiting up to 5 s. */
+const multiScreen = 20_000
+
 /** Android back button: the handlers the app registered, latest last. */
 function hardwareBack() {
   type Handler = Parameters<typeof BackHandler.addEventListener>[1]
@@ -163,79 +166,85 @@ function hardwareBack() {
 
 afterEach(() => jest.restoreAllMocks())
 
-it('browses the catalogue, a course and a lesson, then comes back', async () => {
-  const { calls } = lessonServer()
-  const back = hardwareBack()
-  await render(<App server={server} retry={false} />)
-  await fireEvent.press(
-    await screen.findByRole('button', { name: 'Explorer les parcours' }),
-  )
+it(
+  'browses the catalogue, a course and a lesson, then comes back',
+  async () => {
+    const { calls } = lessonServer()
+    const back = hardwareBack()
+    await render(<App server={server} retry={false} />)
+    await fireEvent.press(
+      await screen.findByRole('button', { name: 'Explorer les parcours' }),
+    )
 
-  // Catalogue: audience, the learner's age, progress and the French notice.
-  expect(
-    await screen.findByRole('header', { name: 'FreeCAD' }),
-  ).toBeOnTheScreen()
-  expect(screen.getByText('Dès 9 ans')).toBeOnTheScreen()
-  expect(screen.getByText('Adapté à ton âge')).toBeOnTheScreen()
-  expect(screen.getByText('12–14 ans')).toBeOnTheScreen()
-  expect(await screen.findByText('En cours')).toBeOnTheScreen()
-  expect(
-    screen.getByRole('progressbar', { name: '1 leçon terminée sur 3' }),
-  ).toBeOnTheScreen()
-  expect(
-    screen.getByText('Ce contenu est disponible en français.'),
-  ).toBeOnTheScreen()
-  expect(
-    calls.find(({ path }) => path === '/paths')!.headers['accept-language'],
-  ).toBe('fr')
-
-  await fireEvent.press(
-    screen.getByRole('button', { name: 'Voir le parcours · FreeCAD' }),
-  )
-  expect(
-    await screen.findByRole('header', { name: 'Chemin pédagogique' }),
-  ).toBeOnTheScreen()
-  expect(screen.getByText('MODULE 1 · EN COURS')).toBeOnTheScreen()
-  expect(screen.getByText('MODULE 2 · À DÉCOUVRIR')).toBeOnTheScreen()
-  expect(screen.getByText('1/2 leçons')).toBeOnTheScreen()
-
-  await fireEvent.press(
-    screen.getByRole('link', { name: 'Première esquisse, 20 minutes' }),
-  )
-  expect(
-    await screen.findByRole('header', { name: 'Première esquisse' }),
-  ).toBeOnTheScreen()
-  expect(await screen.findByText(/Leçon 2 sur 2/)).toBeOnTheScreen()
-
-  // The next lesson follows across modules; back returns to this one.
-  await fireEvent.press(
-    screen.getByRole('button', { name: 'Leçon suivante · Protrusion' }),
-  )
-  await waitFor(() =>
+    // Catalogue: audience, the learner's age, progress and the French notice.
     expect(
-      sentTo(calls, 'GET', '/paths/freecad/modules/parts/lessons/pad'),
-    ).toHaveLength(1),
-  )
-  await fireEvent.press(screen.getByRole('button', { name: 'Retour' }))
-  expect(
-    await screen.findByRole('header', { name: 'Première esquisse' }),
-  ).toBeOnTheScreen()
+      await screen.findByRole('header', { name: 'FreeCAD' }),
+    ).toBeOnTheScreen()
+    expect(screen.getByText('Dès 9 ans')).toBeOnTheScreen()
+    expect(screen.getByText('Adapté à ton âge')).toBeOnTheScreen()
+    expect(screen.getByText('12–14 ans')).toBeOnTheScreen()
+    expect(await screen.findByText('En cours')).toBeOnTheScreen()
+    expect(
+      screen.getByRole('progressbar', { name: '1 leçon terminée sur 3' }),
+    ).toBeOnTheScreen()
+    expect(
+      screen.getByText('Ce contenu est disponible en français.'),
+    ).toBeOnTheScreen()
+    expect(
+      calls.find(({ path }) => path === '/paths')!.headers['accept-language'],
+    ).toBe('fr')
 
-  // The Android back button returns to the course, then the catalogue.
-  await back.press()
-  expect(
-    await screen.findByRole('header', { name: 'Chemin pédagogique' }),
-  ).toBeOnTheScreen()
-  await back.press()
-  expect(
-    await screen.findByRole('button', { name: 'Voir le parcours · FreeCAD' }),
-  ).toBeOnTheScreen()
-  await fireEvent.press(screen.getByRole('button', { name: 'Accueil' }))
-  expect(await screen.findByText('Bonjour Louve !')).toBeOnTheScreen()
-  expect(screen.queryByRole('button', { name: 'Retour' })).toBeNull()
-  // From home, the back button leaves the app to Android.
-  expect(back.count()).toBe(0)
-})
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Voir le parcours · FreeCAD' }),
+    )
+    expect(
+      await screen.findByRole('header', { name: 'Chemin pédagogique' }),
+    ).toBeOnTheScreen()
+    expect(screen.getByText('MODULE 1 · EN COURS')).toBeOnTheScreen()
+    expect(screen.getByText('MODULE 2 · À DÉCOUVRIR')).toBeOnTheScreen()
+    expect(screen.getByText('1/2 leçons')).toBeOnTheScreen()
+
+    await fireEvent.press(
+      screen.getByRole('link', { name: 'Première esquisse, 20 minutes' }),
+    )
+    expect(
+      await screen.findByRole('header', { name: 'Première esquisse' }),
+    ).toBeOnTheScreen()
+    expect(await screen.findByText(/Leçon 2 sur 2/)).toBeOnTheScreen()
+
+    // The next lesson follows across modules; back returns to this one.
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Leçon suivante · Protrusion' }),
+    )
+    await waitFor(() =>
+      expect(
+        sentTo(calls, 'GET', '/paths/freecad/modules/parts/lessons/pad'),
+      ).toHaveLength(1),
+    )
+    await fireEvent.press(screen.getByRole('button', { name: 'Retour' }))
+    expect(
+      await screen.findByRole('header', { name: 'Première esquisse' }),
+    ).toBeOnTheScreen()
+    // Published content is kept: moving between lessons reloads no course.
+    expect(sentTo(calls, 'GET', '/paths/freecad')).toHaveLength(1)
+
+    // The Android back button returns to the course, then the catalogue.
+    await back.press()
+    expect(
+      await screen.findByRole('header', { name: 'Chemin pédagogique' }),
+    ).toBeOnTheScreen()
+    await back.press()
+    expect(
+      await screen.findByRole('button', { name: 'Voir le parcours · FreeCAD' }),
+    ).toBeOnTheScreen()
+    await fireEvent.press(screen.getByRole('button', { name: 'Accueil' }))
+    expect(await screen.findByText('Bonjour Louve !')).toBeOnTheScreen()
+    expect(screen.queryByRole('button', { name: 'Retour' })).toBeNull()
+    // From home, the back button leaves the app to Android.
+    expect(back.count()).toBe(0)
+  },
+  multiScreen,
+)
 
 it('opens the lesson of the resume card with its objective, diagram and help', async () => {
   lessonServer()
@@ -509,12 +518,18 @@ it('writes the bookmark once at a time and waits for the completion', async () =
   await waitFor(() => expect(tracer).toBeEnabled())
 
   await fireEvent.press(tracer)
-  await fireEvent.press(screen.getByRole('radio', { name: 'Ouvrir Sketcher' }))
+  // While the tick is saved, the bookmark cannot move.
+  await waitFor(() =>
+    expect(
+      screen.getByRole('radio', { name: 'Ouvrir Sketcher' }),
+    ).toBeDisabled(),
+  )
   expect(
     screen.getByRole('button', { name: 'Enregistrer le repère' }),
   ).toBeDisabled()
   await act(async () => release())
   expect(await screen.findByText('2 / 3 faites')).toBeOnTheScreen()
+  await fireEvent.press(screen.getByRole('radio', { name: 'Ouvrir Sketcher' }))
   expect(
     screen.getByRole('button', { name: 'Enregistrer le repère' }),
   ).toBeEnabled()

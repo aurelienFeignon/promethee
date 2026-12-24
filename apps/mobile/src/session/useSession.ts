@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import type { QueryClient } from '@tanstack/react-query'
 import { errorCode } from '@promethee/api-client'
 import type { DeviceSignIn, Profile } from '@promethee/api-client'
 import { accessExpired, accessExpiry } from '../access'
 import { createMobileClient } from '../api'
+import type { MobileClient } from '../api'
 import { deviceKeyRotationMs } from '../config'
+import { contentStaleTime } from '../learning/queries'
 import { loadState, saveAccess, saveDevice } from '../storage'
 import type { AccessPass, DeviceCredentials } from '../storage'
 
@@ -20,6 +23,15 @@ export type Phase =
   | { name: 'home' }
 
 export const profileKey = ['profile'] as const
+
+/** Profile of the signed-in account, kept 5 minutes like published content. */
+export function useProfile(client: MobileClient) {
+  return useQuery({
+    queryKey: profileKey,
+    queryFn: ({ signal }) => client.getProfile(signal),
+    staleTime: contentStaleTime,
+  })
+}
 
 /**
  * State of the connection to the workshop at `server`. The secrets live in

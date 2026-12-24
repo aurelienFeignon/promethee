@@ -16,7 +16,7 @@ Une fois l’appareil connecté, l’app ouvre l’accueil : profil, carte « Re
 
 Cocher une étape enregistre le repère à l’étape suivante, ce qui la compte comme faite, comme lorsque le lecteur pas à pas du site avance. Cocher la dernière étape termine la leçon. Une étape faite ne se décoche pas, car l’API ne fait jamais reculer l’étape la plus avancée. La réalisation se choisit parmi les fichiers STL déjà déposés ; le dépôt et l’aperçu 3D restent sur le site.
 
-La navigation est une pile d’états (`src/navigation.ts`), sans routeur : chaque écran a sa page, remise en haut, et le bouton retour d’Android dépile jusqu’à l’accueil. Une bibliothèque comme React Navigation n’apporterait rien à quatre écrans et alourdirait l’APK. Les composants partagés (`src/components/ui.tsx`) respectent la cible tactile de 48 dp, 56 dp pour les réponses, et suivent le thème clair ou sombre du système avec `@promethee/design-tokens`.
+La navigation est une pile d’états (`src/navigation.ts`), sans routeur : chaque écran a sa page, remise en haut, et le bouton retour d’Android dépile jusqu’à l’accueil. La table `src/routes.tsx` donne pour chaque route son titre, sa clé et son écran ; un nouvel écran y ajoute son entrée. Le contenu publié (catalogue, parcours, leçon) et le profil restent en cache 5 minutes ; les données de l’apprenant sont rafraîchies par les écritures. Une bibliothèque comme React Navigation n’apporterait rien à quatre écrans et alourdirait l’APK. Les composants partagés (`src/components/ui.tsx`) respectent la cible tactile de 48 dp, 56 dp pour les réponses, et suivent le thème clair ou sombre du système avec `@promethee/design-tokens`.
 
 ## Commandes
 

@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { resolveLocale } from '@promethee/i18n'
 import {
   Body,
   Button,
@@ -35,6 +34,7 @@ import {
   useCompleteLesson,
   useCompletion,
   useCourse,
+  useLanguage,
   useLesson,
   useSaveBookmark,
 } from '../learning/queries'
@@ -56,7 +56,8 @@ export function LessonScreen({
   slugs: LessonSlugs
   navigate: Navigate
 }) {
-  const { t, i18n } = useTranslation('curriculum')
+  const { t } = useTranslation('curriculum')
+  const language = useLanguage()
   const lessonRef = { ...learner, ...slugs }
   const query = useLesson(lessonRef)
   // The course only places the lesson; the screen stays usable without it.
@@ -76,6 +77,9 @@ export function LessonScreen({
   const current = bookmarkedStep(bookmark.data?.step, count)
   const completed = Boolean(status.data?.completedAt)
   const firstSketch = isFirstFreeCADLesson(slugs)
+  // One write of the lesson at a time, so that the bookmark shown stays
+  // the server's one.
+  const writing = tick.isPending || move.isPending || complete.isPending
   const onTick = (step: number) => {
     const action = tickStep(step, count)
     if ('bookmark' in action) tick.mutate(action.bookmark)
@@ -99,9 +103,7 @@ export function LessonScreen({
               navigate({ name: 'course', courseSlug: slugs.courseSlug })
             }
           />
-          <FallbackNotice
-            visible={lesson.locale !== resolveLocale(i18n.resolvedLanguage)}
-          />
+          {lesson.locale !== language && <FallbackNotice />}
           {firstSketch && <BeginnerIntro />}
           {firstSketch && <SketchDiagram />}
           <QueryState query={bookmark} loadingText={t('loadingCompletion')} />
@@ -110,13 +112,7 @@ export function LessonScreen({
             steps={lesson.steps}
             bookmarked={current}
             done={doneSteps(bookmark.data?.furthestStep, count, completed)}
-            pending={
-              tick.isPending ||
-              move.isPending ||
-              complete.isPending ||
-              !bookmark.isSuccess ||
-              !status.isSuccess
-            }
+            busy={writing || !bookmark.isSuccess || !status.isSuccess}
             onTick={onTick}
             stepRef={(step, view) => {
               if (view) steps.current.set(step, view)
@@ -129,7 +125,7 @@ export function LessonScreen({
               titles={lesson.steps.map(({ title }) => title)}
               current={current}
               save={move}
-              busy={tick.isPending || complete.isPending}
+              busy={writing}
               onResume={(step) => scrollTo(steps.current.get(step) ?? null)}
             />
           )}
@@ -229,14 +225,7 @@ function LessonNeighbours({
     <Button
       variant="outlined"
       label={`${label} · ${target.title}`}
-      onPress={() =>
-        navigate({
-          name: 'lesson',
-          courseSlug: target.courseSlug,
-          moduleSlug: target.moduleSlug,
-          lessonSlug: target.lessonSlug,
-        })
-      }
+      onPress={() => navigate({ name: 'lesson', ...target })}
     />
   )
   return (

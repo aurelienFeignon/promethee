@@ -7,7 +7,8 @@ import {
   locateLesson,
   tickStep,
 } from './learning/presentation'
-import { pop, push, routeKey } from './navigation'
+import { pop, push } from './navigation'
+import { routeKey } from './routes'
 import type { Route } from './navigation'
 import { learning } from './test/api'
 

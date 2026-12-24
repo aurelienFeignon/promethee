@@ -10,8 +10,6 @@
 module.exports = {
   preset: 'jest-expo',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
-  // A test walks through several screens, each waiting up to 5 s.
-  testTimeout: 20000,
   moduleNameMapper: { '^(\\.{1,2}/.*)\\.js$': '$1' },
   transformIgnorePatterns: [
     'node_modules/(?!(?:\\.pnpm/[^/]+/node_modules/)?(?:(?:jest-)?react-native|@react-native(?:-community)?|expo(?:nent)?|@expo(?:nent)?/.*|react-native-webview|react-native-safe-area-context|intl-messageformat|@formatjs/.*|i18next-icu))',

@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
-const choiceIds = ['a', 'b', 'c'] as const
+/** Answers of a multiple-choice exercise, in display order. */
+export const choiceIds = ['a', 'b', 'c'] as const
 const labels = z.string().trim().min(1).max(300)
 const exerciseText = z
   .object({

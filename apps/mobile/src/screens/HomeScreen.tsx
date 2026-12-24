@@ -1,7 +1,6 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation } from '@tanstack/react-query'
 import { Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import type { MobileClient } from '../api'
 import {
   Body,
   Button,
@@ -14,7 +13,7 @@ import {
 import { useLearningResume } from '../learning/queries'
 import type { Learner } from '../learning/queries'
 import type { Navigate } from '../navigation'
-import { profileKey } from '../session/useSession'
+import type { useProfile } from '../session/useSession'
 import { space, usePalette } from '../theme'
 
 /**
@@ -22,13 +21,16 @@ import { space, usePalette } from '../theme'
  * lesson, the way to the courses and the sign-out.
  */
 export function HomeScreen({
-  client,
   server,
+  profile,
+  learner,
   navigate,
   onSignOut,
 }: {
-  client: MobileClient
   server: string
+  profile: ReturnType<typeof useProfile>
+  /** The signed-in learner, once the profile is loaded. */
+  learner: Learner | undefined
   navigate: Navigate
   onSignOut: () => Promise<void>
 }) {
@@ -40,16 +42,12 @@ export function HomeScreen({
     'navigation',
   ])
   const palette = usePalette()
-  const profile = useQuery({
-    queryKey: profileKey,
-    queryFn: ({ signal }) => client.getProfile(signal),
-  })
   const signOut = useMutation({ mutationFn: onSignOut })
 
   return (
     <>
       <Panel>
-        {profile.isPending && <Message>{t('mobile:loading')}</Message>}
+        {profile.isPending && <Message busy>{t('mobile:loading')}</Message>}
         {profile.isError && (
           <>
             <RequestError error={profile.error} />
@@ -73,13 +71,8 @@ export function HomeScreen({
         )}
         <Body muted>{t('mobile:connectedTo', { server })}</Body>
       </Panel>
-      {profile.data && (
-        <ResumeCard
-          learner={{ client, userId: profile.data.id }}
-          navigate={navigate}
-        />
-      )}
-      {profile.data && (
+      {learner && <ResumeCard learner={learner} navigate={navigate} />}
+      {learner && (
         <Button
           variant="outlined"
           label={t('dashboard:explore')}
@@ -116,10 +109,13 @@ function ResumeCard({
   const query = useLearningResume(learner)
   const next = query.data?.resume
   const step = next?.step
-    ? t('curriculum:playerProgress', {
-        step: next.step,
-        count: next.lesson.stepCount,
-      })
+    ? {
+        label: t('curriculum:playerProgress', {
+          step: next.step,
+          count: next.lesson.stepCount,
+        }),
+        value: next.step,
+      }
     : null
   return (
     <Panel>
@@ -142,14 +138,14 @@ function ResumeCard({
               {next.lesson.title}
             </Text>
             <Body muted>
-              {step ?? t('resumeNext')} ·{' '}
+              {step?.label ?? t('resumeNext')} ·{' '}
               {t('curriculum:duration', { minutes: next.lesson.minutes })}
             </Body>
           </View>
-          {step && next.step && (
+          {step && (
             <ProgressBar
-              label={step}
-              value={next.step}
+              label={step.label}
+              value={step.value}
               max={next.lesson.stepCount}
               height={12}
             />

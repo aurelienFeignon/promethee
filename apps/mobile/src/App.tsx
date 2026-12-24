@@ -9,7 +9,6 @@ import {
   QueryCache,
   QueryClient,
   QueryClientProvider,
-  useQuery,
 } from '@tanstack/react-query'
 import { createI18n, resolveLocale } from '@promethee/i18n'
 import {
@@ -17,21 +16,17 @@ import {
   Button,
   Message,
   Panel,
-  QueryState,
   RequestError,
   Screen,
 } from './components/ui'
 import { configuredServer } from './config'
 import { initialLocale } from './i18n'
 import type { MobileClient } from './api'
-import { routeKey, useNavigator } from './navigation'
+import { useNavigator } from './navigation'
+import { routeEntry } from './routes'
 import { AccessScreen } from './screens/AccessScreen'
-import { CatalogScreen } from './screens/CatalogScreen'
-import { CourseScreen } from './screens/CourseScreen'
-import { HomeScreen } from './screens/HomeScreen'
-import { LessonScreen } from './screens/LessonScreen'
 import { SignInScreen } from './screens/SignInScreen'
-import { profileKey, useSession } from './session/useSession'
+import { useProfile, useSession } from './session/useSession'
 import { space } from './theme'
 import { loadState, saveLanguage } from './storage'
 
@@ -75,7 +70,7 @@ function Workshop({
     case 'loading':
       return (
         <Page title={t('common:workshop')}>
-          <Message>{t('loading')}</Message>
+          <Message busy>{t('loading')}</Message>
         </Page>
       )
     case 'access':
@@ -130,50 +125,13 @@ function SignedIn({
   server: string
   onSignOut: () => Promise<void>
 }) {
-  const { t } = useTranslation(['mobile', 'common', 'navigation', 'curriculum'])
+  const { t } = useTranslation(['mobile', 'common', 'navigation'])
   const { route, navigate, back, canGoBack } = useNavigator()
-  const profile = useQuery({
-    queryKey: profileKey,
-    queryFn: ({ signal }) => client.getProfile(signal),
-  })
+  const profile = useProfile(client)
   const learner = profile.data && { client, userId: profile.data.id }
-  let content: ReactNode
-  if (route.name === 'home')
-    content = (
-      <HomeScreen
-        client={client}
-        server={server}
-        navigate={navigate}
-        onSignOut={onSignOut}
-      />
-    )
-  else if (!learner)
-    content = <QueryState query={profile} loadingText={t('loading')} />
-  else if (route.name === 'catalog')
-    content = (
-      <CatalogScreen
-        learner={learner}
-        learnerAge={profile.data?.age ?? null}
-        navigate={navigate}
-      />
-    )
-  else if (route.name === 'course')
-    content = (
-      <CourseScreen
-        learner={learner}
-        courseSlug={route.courseSlug}
-        navigate={navigate}
-      />
-    )
-  else
-    content = (
-      <LessonScreen learner={learner} slugs={route} navigate={navigate} />
-    )
+  const entry = routeEntry(route)
   return (
-    <Page
-      key={routeKey(route)}
-      title={t(route.name === 'home' ? 'common:workshop' : 'navigation:paths')}
-    >
+    <Page key={entry.key(route)} title={t(entry.title)}>
       {canGoBack && (
         <View style={{ flexDirection: 'row', gap: space(2), flexWrap: 'wrap' }}>
           <Button variant="outlined" label={t('back')} onPress={back} />
@@ -184,7 +142,7 @@ function SignedIn({
           />
         </View>
       )}
-      {content}
+      {entry.render(route, { server, navigate, onSignOut, profile, learner })}
     </Page>
   )
 }

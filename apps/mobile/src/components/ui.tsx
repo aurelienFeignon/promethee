@@ -231,13 +231,18 @@ export function Field({
   )
 }
 
-/** Error announced at once, or a status announced politely. */
+/**
+ * Message in a bordered box: an error announced at once, or a status
+ * announced politely. `busy` adds a spinner while something loads.
+ */
 export function Message({
   children,
-  tone = 'status',
+  tone = 'info',
+  busy = false,
 }: {
   children: ReactNode
-  tone?: 'status' | 'error'
+  tone?: 'info' | 'success' | 'warning' | 'error'
+  busy?: boolean
 }) {
   const palette = usePalette()
   const error = tone === 'error'
@@ -248,13 +253,10 @@ export function Message({
       accessibilityLiveRegion={error ? 'assertive' : 'polite'}
       style={[
         styles.message,
-        {
-          borderColor: error ? palette.error : palette.info,
-          backgroundColor: palette.raised,
-        },
+        { borderColor: palette[tone], backgroundColor: palette.raised },
       ]}
     >
-      {!error && <ActivityIndicator color={palette.info} />}
+      {busy && <ActivityIndicator color={palette.info} />}
       <Text style={{ color: palette.text, flexShrink: 1, fontSize: 16 }}>
         {children}
       </Text>
@@ -307,7 +309,8 @@ const styles = StyleSheet.create({
 
 export type Tone = 'primary' | 'secondary' | 'info' | 'success' | 'warning'
 
-const toneColor = (palette: Palette, tone: Tone | undefined) =>
+/** Colour of an optional tone; without one, the muted text. */
+export const toneColor = (palette: Palette, tone: Tone | undefined) =>
   tone ? palette[tone] : palette.muted
 
 /** Title of a panel, coloured by its tone. */
@@ -326,7 +329,7 @@ export function SectionTitle({
       <Text
         accessibilityRole="header"
         style={{
-          color: toneColor(palette, tone),
+          color: palette[tone],
           fontSize: 20,
           fontWeight: '700',
         }}
@@ -414,26 +417,40 @@ export function ProgressBar({
   )
 }
 
-/** Confirmation or information, announced politely, without a spinner. */
-export function Notice({
+/**
+ * Square pastille of 32 dp with a letter, a number or a check, filled with
+ * a tone once selected or done.
+ */
+export function Badge({
   children,
-  tone = 'info',
+  fill,
 }: {
-  children: ReactNode
-  tone?: 'info' | 'success' | 'warning'
+  children?: ReactNode
+  fill?: 'primary' | 'success'
 }) {
   const palette = usePalette()
   return (
     <View
-      accessible
-      accessibilityRole="text"
-      accessibilityLiveRegion="polite"
-      style={[
-        styles.message,
-        { borderColor: palette[tone], backgroundColor: palette.raised },
-      ]}
+      importantForAccessibility="no-hide-descendants"
+      accessibilityElementsHidden
+      style={{
+        width: 32,
+        height: 32,
+        borderRadius: radius.base,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderWidth: 1,
+        borderColor: fill ? palette[fill] : palette.outline,
+        backgroundColor: fill ? palette[fill] : palette.panel,
+      }}
     >
-      <Text style={{ color: palette.text, flexShrink: 1, fontSize: 16 }}>
+      <Text
+        style={{
+          color: fill ? palette.onPrimary : palette.muted,
+          fontFamily: monoFont,
+          fontWeight: '700',
+        }}
+      >
         {children}
       </Text>
     </View>
@@ -441,33 +458,27 @@ export function Notice({
 }
 
 /**
- * Pressable answer tile of at least 56 dp: a radio button or a checkbox,
- * with a lettered or numbered badge replaced by a check once selected.
+ * Pressable answer tile of at least 56 dp, as a radio button, with a
+ * lettered or numbered badge replaced by a check once selected.
  */
 export function Choice({
   label,
   badge,
   checked,
   onPress,
-  role = 'radio',
   disabled = false,
-  accessibilityLabel,
-  children,
 }: {
   label: string
   badge: string
   checked: boolean
   onPress: () => void
-  role?: 'radio' | 'checkbox'
   disabled?: boolean
-  accessibilityLabel?: string
-  children?: ReactNode
 }) {
   const palette = usePalette()
   return (
     <Pressable
-      accessibilityRole={role}
-      accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityRole="radio"
+      accessibilityLabel={label}
       accessibilityState={{ checked, disabled }}
       disabled={disabled}
       onPress={onPress}
@@ -486,34 +497,14 @@ export function Choice({
         transform: [{ scale: pressed ? 0.98 : 1 }],
       })}
     >
-      <View
-        style={{
-          width: 32,
-          height: 32,
-          borderRadius: radius.base,
-          alignItems: 'center',
-          justifyContent: 'center',
-          borderWidth: 1,
-          borderColor: checked ? palette.primary : palette.outline,
-          backgroundColor: checked ? palette.primary : palette.panel,
-        }}
+      <Badge fill={checked ? 'primary' : undefined}>
+        {checked ? '✓' : badge}
+      </Badge>
+      <Text
+        style={{ flex: 1, color: palette.text, fontSize: 16, lineHeight: 24 }}
       >
-        <Text
-          style={{
-            color: checked ? palette.onPrimary : palette.muted,
-            fontFamily: monoFont,
-            fontWeight: '700',
-          }}
-        >
-          {checked ? '✓' : badge}
-        </Text>
-      </View>
-      <View style={{ flex: 1, gap: space(1) }}>
-        <Text style={{ color: palette.text, fontSize: 16, lineHeight: 24 }}>
-          {label}
-        </Text>
-        {children}
-      </View>
+        {label}
+      </Text>
     </Pressable>
   )
 }
@@ -546,5 +537,5 @@ export function QueryState({
         />
       </View>
     )
-  return query.isPending ? <Message>{loadingText}</Message> : null
+  return query.isPending ? <Message busy>{loadingText}</Message> : null
 }

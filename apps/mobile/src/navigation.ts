@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { BackHandler } from 'react-native'
+import { routeKey } from './routes'
 
 /** Slugs that name a published lesson. */
 export interface LessonSlugs {
@@ -19,19 +20,6 @@ export type Route =
   | ({ name: 'lesson' } & LessonSlugs)
 
 export type Navigate = (route: Route) => void
-
-/** Stable key of a route, to give each screen a fresh scroll position. */
-export function routeKey(route: Route) {
-  switch (route.name) {
-    case 'home':
-    case 'catalog':
-      return route.name
-    case 'course':
-      return `course/${route.courseSlug}`
-    case 'lesson':
-      return `lesson/${route.courseSlug}/${route.moduleSlug}/${route.lessonSlug}`
-  }
-}
 
 /**
  * Pushes a route. Opening home goes back to the root, and opening a route

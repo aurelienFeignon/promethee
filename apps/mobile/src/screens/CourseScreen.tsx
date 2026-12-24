@@ -1,6 +1,5 @@
 import { Pressable, Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { resolveLocale } from '@promethee/i18n'
 import type { Course, CourseProgress } from '@promethee/api-client'
 import {
   Body,
@@ -9,8 +8,13 @@ import {
   ProgressBar,
   QueryState,
   SectionTitle,
+  toneColor,
 } from '../components/ui'
-import { useCourse, useLearningProgress } from '../learning/queries'
+import {
+  useCourse,
+  useLanguage,
+  useLearningProgress,
+} from '../learning/queries'
 import type { Learner } from '../learning/queries'
 import {
   CourseAudience,
@@ -31,7 +35,7 @@ export function CourseScreen({
   courseSlug: string
   navigate: Navigate
 }) {
-  const { t, i18n } = useTranslation('curriculum')
+  const { t } = useTranslation('curriculum')
   const palette = usePalette()
   const query = useCourse(learner, courseSlug)
   const progress = useLearningProgress(learner)
@@ -39,7 +43,7 @@ export function CourseScreen({
   const courseProgress = progress.data?.courses.find(
     ({ slug }) => slug === courseSlug,
   )
-  const language = resolveLocale(i18n.resolvedLanguage)
+  const language = useLanguage()
   return (
     <>
       <QueryState query={query} loadingText={t('loading')} />
@@ -65,16 +69,12 @@ export function CourseScreen({
             <CourseAudience audience={course.audience} />
             {courseProgress && <LessonProgress progress={courseProgress} />}
           </Panel>
-          <FallbackNotice
-            visible={
-              course.locale !== language ||
-              course.modules.some(
-                (module) =>
-                  module.locale !== language ||
-                  module.lessons.some((lesson) => lesson.locale !== language),
-              )
-            }
-          />
+          {(course.locale !== language ||
+            course.modules.some(
+              (module) =>
+                module.locale !== language ||
+                module.lessons.some((lesson) => lesson.locale !== language),
+            )) && <FallbackNotice />}
           {progress.isError && (
             <QueryState query={progress} loadingText={t('loading')} />
           )}
@@ -124,7 +124,7 @@ function ModulePath({
             <Panel>
               <Text
                 style={{
-                  color: tone ? palette[tone] : palette.muted,
+                  color: toneColor(palette, tone),
                   fontWeight: '700',
                   fontSize: 13,
                 }}

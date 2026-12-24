@@ -2,7 +2,7 @@ import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { audienceIncludes } from '@promethee/api-client'
 import type { Audience, ProgressStatus } from '@promethee/api-client'
-import { MetaLabel, Notice, ProgressBar, Wrap } from '../components/ui'
+import { Message, MetaLabel, ProgressBar, Wrap } from '../components/ui'
 import { space } from '../theme'
 import { audienceLabel, statusTone } from './presentation'
 
@@ -56,7 +56,7 @@ export function LessonProgress({
 }
 
 /** Says that the content shown is the French version. */
-export function FallbackNotice({ visible }: { visible: boolean }) {
+export function FallbackNotice() {
   const { t } = useTranslation('curriculum')
-  return visible && <Notice>{t('frenchFallback')}</Notice>
+  return <Message>{t('frenchFallback')}</Message>
 }

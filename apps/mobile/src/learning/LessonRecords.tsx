@@ -1,20 +1,19 @@
 import { useState } from 'react'
 import { View } from 'react-native'
-import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { maxArtifactPageSize } from '@promethee/api-client'
 import {
   Body,
   Button,
   Choice,
-  Notice,
+  Message,
   Panel,
   QueryState,
   RequestError,
   SectionTitle,
 } from '../components/ui'
 import { space } from '../theme'
-import { useMyArtifacts, useRealization } from './queries'
+import { useMyArtifacts, useRealization, useRewards } from './queries'
 import type { LessonRef, useCompleteLesson, useCompletion } from './queries'
 
 /**
@@ -32,11 +31,7 @@ export function LessonCompletion({
 }) {
   const { t } = useTranslation(['curriculum', 'skills'])
   const completedAt = complete.data?.completedAt
-  const rewards = useQuery({
-    queryKey: ['learning-rewards', lesson.userId],
-    queryFn: ({ signal }) => lesson.client.getRewards(signal),
-    enabled: Boolean(completedAt),
-  })
+  const rewards = useRewards(lesson, Boolean(completedAt))
   const unlocked =
     rewards.data?.badges.filter(({ earnedAt }) => earnedAt === completedAt) ??
     []
@@ -45,13 +40,13 @@ export function LessonCompletion({
       <QueryState query={status} loadingText={t('loadingCompletion')} />
       {status.data?.completedAt ? (
         <>
-          <Notice tone="success">{t('finished')}</Notice>
+          <Message tone="success">{t('finished')}</Message>
           {unlocked.map(({ id }) => (
-            <Notice key={id} tone="success">
+            <Message key={id} tone="success">
               {t('skills:badgeUnlocked', {
                 badge: t(`skills:rewards.${id}.title`),
               })}
-            </Notice>
+            </Message>
           ))}
         </>
       ) : (
@@ -93,9 +88,9 @@ export function LessonRealization({ lesson }: { lesson: LessonRef }) {
       <Body muted>{t('realizationHelp')}</Body>
       <QueryState query={current} loadingText={t('realizationLoading')} />
       {notice && (
-        <Notice tone="success">
+        <Message tone="success">
           {t(notice === 'saved' ? 'realizationSaved' : 'realizationRemoved')}
-        </Notice>
+        </Message>
       )}
       {current.isSuccess && !realization && (
         <Body>{t('realizationEmpty')}</Body>

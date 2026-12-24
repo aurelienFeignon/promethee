@@ -1,20 +1,22 @@
 import { useState } from 'react'
-import { Text, View } from 'react-native'
+import { Pressable, Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import type { createApiClient } from '@promethee/api-client'
 import {
+  Badge,
   Body,
   Button,
   Choice,
   MetaLabel,
-  Notice,
+  Message,
   Panel,
   RequestError,
   SectionTitle,
   Wrap,
   type ViewRef,
 } from '../components/ui'
-import { monoFont, radius, space, usePalette } from '../theme'
+import { radius, space, touchSize, usePalette } from '../theme'
+import type { useSaveBookmark } from './queries'
 
 type Lesson = Awaited<
   ReturnType<ReturnType<typeof createApiClient>['getLesson']>
@@ -29,7 +31,7 @@ export function LessonSteps({
   steps,
   bookmarked,
   done,
-  pending,
+  busy,
   onTick,
   stepRef,
 }: {
@@ -38,8 +40,8 @@ export function LessonSteps({
   bookmarked: number | undefined
   /** Number of leading steps done. */
   done: number
-  /** A tick is being saved: the others wait. */
-  pending: boolean
+  /** A write is running or the lesson state is loading: ticks wait. */
+  busy: boolean
   onTick: (step: number) => void
   /** Receives each step tile, for the bookmark to scroll to it. */
   stepRef: (step: number, view: ViewRef | null) => void
@@ -104,33 +106,11 @@ export function LessonSteps({
                 gap: space(3),
               }}
             >
-              <View
-                importantForAccessibility="no-hide-descendants"
-                accessibilityElementsHidden
-                style={{
-                  width: 32,
-                  height: 32,
-                  borderRadius: radius.base,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  backgroundColor: isBookmarked
-                    ? palette.primary
-                    : isDone
-                      ? palette.success
-                      : palette.panel,
-                }}
+              <Badge
+                fill={isBookmarked ? 'primary' : isDone ? 'success' : undefined}
               >
-                <Text
-                  style={{
-                    fontFamily: monoFont,
-                    fontWeight: '700',
-                    color:
-                      isBookmarked || isDone ? palette.onPrimary : palette.text,
-                  }}
-                >
-                  {isDone && !isBookmarked ? '✓' : number}
-                </Text>
-              </View>
+                {isDone && !isBookmarked ? '✓' : number}
+              </Badge>
               <Text
                 accessibilityRole="header"
                 style={{
@@ -150,15 +130,28 @@ export function LessonSteps({
                 {paragraph}
               </Body>
             ))}
-            <Choice
-              role="checkbox"
-              badge=""
-              label={t('stepDone')}
+            <Pressable
+              accessibilityRole="checkbox"
               accessibilityLabel={`${t('stepDone')} · ${step.title}`}
-              checked={isDone}
-              disabled={isDone || pending}
+              accessibilityState={{ checked: isDone, disabled: isDone || busy }}
+              disabled={isDone || busy}
               onPress={() => onTick(number)}
-            />
+              style={({ pressed }) => ({
+                minHeight: touchSize,
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: space(3),
+                opacity: busy && !isDone ? 0.6 : 1,
+                transform: [{ scale: pressed ? 0.98 : 1 }],
+              })}
+            >
+              <Badge fill={isDone ? 'success' : undefined}>
+                {isDone ? '✓' : null}
+              </Badge>
+              <Text style={{ color: palette.text, fontSize: 16 }}>
+                {t('stepDone')}
+              </Text>
+            </Pressable>
           </View>
         )
       })}
@@ -179,14 +172,9 @@ export function ReadingBookmark({
 }: {
   titles: string[]
   current: number | undefined
-  /** Another write of the bookmark is running: wait for it. */
+  /** A write of the lesson is running, this one or another: wait. */
   busy: boolean
-  save: {
-    mutate: (step: number, options?: { onSuccess?: () => void }) => void
-    isPending: boolean
-    isSuccess: boolean
-    error: unknown
-  }
+  save: ReturnType<typeof useSaveBookmark>
   onResume: (step: number) => void
 }) {
   const { t } = useTranslation('curriculum')
@@ -206,7 +194,7 @@ export function ReadingBookmark({
             badge={String(index + 1)}
             label={title}
             checked={step === index + 1}
-            disabled={save.isPending}
+            disabled={busy}
             onPress={() => setEdited(index + 1)}
           />
         ))}
@@ -214,11 +202,11 @@ export function ReadingBookmark({
       <Button
         variant="outlined"
         label={t(save.isPending ? 'savingCompletion' : 'saveBookmark')}
-        disabled={save.isPending || busy || step === current}
+        disabled={busy || step === current}
         onPress={() => save.mutate(step, { onSuccess: () => setEdited(null) })}
       />
-      {Boolean(save.error) && <RequestError error={save.error} />}
-      {save.isSuccess && <Notice tone="success">{t('bookmarkSaved')}</Notice>}
+      {save.isError && <RequestError error={save.error} />}
+      {save.isSuccess && <Message tone="success">{t('bookmarkSaved')}</Message>}
       {current && (
         <Button
           variant="text"

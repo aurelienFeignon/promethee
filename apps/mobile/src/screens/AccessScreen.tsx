@@ -69,7 +69,9 @@ export function AccessScreen({
           />
         </View>
       )}
-      {state.name === 'checking' && <Message>{t('accessChecking')}</Message>}
+      {state.name === 'checking' && (
+        <Message busy>{t('accessChecking')}</Message>
+      )}
       {state.name === 'failed' && (
         <>
           {state.error && state.error.code !== 'ACCESS_REQUIRED' ? (

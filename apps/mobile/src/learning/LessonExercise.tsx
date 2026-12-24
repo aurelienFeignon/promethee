@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
+import { choiceIds } from '@promethee/api-client'
 import type { ExerciseChoice } from '@promethee/api-client'
 import {
   Button,
   Choice,
   MetaLabel,
-  Notice,
+  Message,
   Panel,
   QueryState,
   RequestError,
@@ -14,10 +15,8 @@ import {
 } from '../components/ui'
 import { space, usePalette } from '../theme'
 import { FallbackNotice } from './parts'
-import { useExercise } from './queries'
+import { useExercise, useLanguage } from './queries'
 import type { LessonRef } from './queries'
-
-const choices = ['a', 'b', 'c'] as const
 
 /**
  * Multiple-choice question of the lesson. The API checks each answer and
@@ -27,13 +26,12 @@ export function LessonExercise({ lesson }: { lesson: LessonRef }) {
   const { t } = useTranslation('curriculum')
   const palette = usePalette()
   const [selection, setSelection] = useState<ExerciseChoice | null>(null)
-  const { exercise, answer, language } = useExercise(lesson)
+  const language = useLanguage()
+  const { exercise, answer } = useExercise(lesson)
   if (exercise.isSuccess && !exercise.data) return null
   const data = exercise.data
   const result = data?.result
   const selected = selection ?? result?.selected ?? null
-  const submit = (choice: ExerciseChoice) =>
-    answer.mutate(choice, { onSuccess: () => setSelection(null) })
   return (
     <Panel>
       <SectionTitle
@@ -51,7 +49,7 @@ export function LessonExercise({ lesson }: { lesson: LessonRef }) {
       <QueryState query={exercise} loadingText={t('loadingExercise')} />
       {data && (
         <>
-          <FallbackNotice visible={data.locale !== language} />
+          {data.locale !== language && <FallbackNotice />}
           <Text
             style={{
               color: palette.text,
@@ -67,7 +65,7 @@ export function LessonExercise({ lesson }: { lesson: LessonRef }) {
             accessibilityLabel={data.prompt}
             style={{ gap: space(2) }}
           >
-            {choices.map((choice) => (
+            {choiceIds.map((choice) => (
               <Choice
                 key={choice}
                 badge={choice.toUpperCase()}
@@ -83,18 +81,21 @@ export function LessonExercise({ lesson }: { lesson: LessonRef }) {
             disabled={
               !selected || selected === result?.selected || answer.isPending
             }
-            onPress={() => selected && submit(selected)}
+            onPress={() =>
+              selected &&
+              answer.mutate(selected, { onSuccess: () => setSelection(null) })
+            }
           />
           {answer.isError && <RequestError error={answer.error} />}
           {result && selected === result.selected && (
             // Amber rather than red: a wrong answer is a step, not a fault.
-            <Notice tone={result.correct ? 'success' : 'warning'}>
+            <Message tone={result.correct ? 'success' : 'warning'}>
               <Text style={{ fontWeight: '700' }}>
                 {t(result.correct ? 'correctAnswer' : 'incorrectAnswer')}
               </Text>
               {'\n'}
               {result.explanation}
-            </Notice>
+            </Message>
           )}
         </>
       )}

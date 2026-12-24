@@ -1,9 +1,12 @@
 import { Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { resolveLocale } from '@promethee/i18n'
 import type { CourseProgress, CourseSummary } from '@promethee/api-client'
 import { Body, Button, Panel, QueryState } from '../components/ui'
-import { useCatalog, useLearningProgress } from '../learning/queries'
+import {
+  useCatalog,
+  useLanguage,
+  useLearningProgress,
+} from '../learning/queries'
 import type { Learner } from '../learning/queries'
 import {
   CourseAudience,
@@ -64,7 +67,8 @@ function CourseCard({
   progress: CourseProgress | undefined
   onOpen: () => void
 }) {
-  const { t, i18n } = useTranslation('curriculum')
+  const { t } = useTranslation('curriculum')
+  const language = useLanguage()
   const palette = usePalette()
   return (
     <Panel>
@@ -78,9 +82,7 @@ function CourseCard({
         <Body muted>{course.summary}</Body>
       </View>
       <CourseAudience audience={course.audience} learnerAge={learnerAge} />
-      <FallbackNotice
-        visible={course.locale !== resolveLocale(i18n.resolvedLanguage)}
-      />
+      {course.locale !== language && <FallbackNotice />}
       {progress && <LessonProgress progress={progress} />}
       <Button
         variant="outlined"

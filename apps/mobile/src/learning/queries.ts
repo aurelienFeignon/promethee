@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import type { QueryClient } from '@tanstack/react-query'
+import type { QueryClient, QueryKey } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { maxArtifactPageSize } from '@promethee/api-client'
 import type { ExerciseChoice } from '@promethee/api-client'
@@ -19,7 +19,15 @@ export interface Learner {
 
 export type LessonRef = Learner & LessonSlugs
 
-function useLanguage() {
+/**
+ * Published content changes only with a new publication: it is kept for
+ * 5 minutes, so that moving between lessons does not reload the course.
+ * Learner data stays fresh, refreshed by the mutations below.
+ */
+export const contentStaleTime = 5 * 60_000
+
+/** Language of the interface, which is also the language asked to the API. */
+export function useLanguage() {
   const { i18n } = useTranslation()
   return resolveLocale(i18n.resolvedLanguage)
 }
@@ -27,11 +35,39 @@ function useLanguage() {
 const slugs = ({ courseSlug, moduleSlug, lessonSlug }: LessonSlugs) =>
   [courseSlug, moduleSlug, lessonSlug] as const
 
+/** Key of a learner's data about one lesson, as on the site. */
+export const learnerLessonKey = (name: string, lesson: LessonRef) => [
+  name,
+  lesson.userId,
+  ...slugs(lesson),
+]
+
+/** Learner data that every activity in a lesson makes stale. */
+const activityKeys = ['learning-progress', 'learning-resume']
+
+/**
+ * Stores the answer of a write in place of the cached read, once any read
+ * in flight is cancelled, then marks the learner data it changes as stale.
+ */
+async function applyWrite(
+  queryClient: QueryClient,
+  userId: string,
+  queryKey: QueryKey,
+  data: unknown,
+  stale: string[],
+) {
+  await queryClient.cancelQueries({ queryKey })
+  queryClient.setQueryData(queryKey, data)
+  for (const key of stale)
+    void queryClient.invalidateQueries({ queryKey: [key, userId] })
+}
+
 export function useCatalog({ client }: Learner) {
   const language = useLanguage()
   return useQuery({
     queryKey: ['catalog', language],
     queryFn: ({ signal }) => client.getCatalog(signal),
+    staleTime: contentStaleTime,
   })
 }
 
@@ -40,6 +76,7 @@ export function useCourse({ client }: Learner, courseSlug: string) {
   return useQuery({
     queryKey: ['course', courseSlug, language],
     queryFn: ({ signal }) => client.getCourse(courseSlug, signal),
+    staleTime: contentStaleTime,
   })
 }
 
@@ -58,13 +95,13 @@ export function useLearningResume({ client, userId }: Learner) {
   })
 }
 
-/** Progress and lesson to resume are stale after any learner activity. */
-export function invalidateLearnerActivity(
-  queryClient: QueryClient,
-  userId: string,
-) {
-  for (const key of ['learning-progress', 'learning-resume'])
-    void queryClient.invalidateQueries({ queryKey: [key, userId] })
+/** Badges and their dates, read once a completion may have earned some. */
+export function useRewards({ client, userId }: Learner, enabled: boolean) {
+  return useQuery({
+    queryKey: ['learning-rewards', userId],
+    queryFn: ({ signal }) => client.getRewards(signal),
+    enabled,
+  })
 }
 
 export function useLesson(lesson: LessonRef) {
@@ -72,51 +109,42 @@ export function useLesson(lesson: LessonRef) {
   return useQuery({
     queryKey: ['lesson', ...slugs(lesson), language],
     queryFn: ({ signal }) => lesson.client.getLesson(...slugs(lesson), signal),
+    staleTime: contentStaleTime,
   })
 }
 
-const bookmarkKey = (lesson: LessonRef) => [
-  'lesson-bookmark',
-  lesson.userId,
-  ...slugs(lesson),
-]
-
 export function useBookmark(lesson: LessonRef) {
   return useQuery({
-    queryKey: bookmarkKey(lesson),
+    queryKey: learnerLessonKey('lesson-bookmark', lesson),
     queryFn: ({ signal }) =>
       lesson.client.getBookmark(...slugs(lesson), signal),
   })
 }
 
 /**
- * Moves the reading bookmark. The screen sends one write at a time, its
- * controls being disabled while it is pending, so the site's write queue
- * is not needed here.
+ * Moves the reading bookmark. The lesson screen sends one write at a time,
+ * its bookmark controls being disabled while any is pending, so the site's
+ * write queue is not needed here.
  */
 export function useSaveBookmark(lesson: LessonRef) {
   const queryClient = useQueryClient()
-  const queryKey = bookmarkKey(lesson)
   return useMutation({
     mutationFn: (step: number) =>
       lesson.client.saveBookmark(...slugs(lesson), step),
-    async onSuccess(data) {
-      await queryClient.cancelQueries({ queryKey })
-      queryClient.setQueryData(queryKey, data)
-      invalidateLearnerActivity(queryClient, lesson.userId)
-    },
+    onSuccess: (data) =>
+      applyWrite(
+        queryClient,
+        lesson.userId,
+        learnerLessonKey('lesson-bookmark', lesson),
+        data,
+        activityKeys,
+      ),
   })
 }
 
-const completionKey = (lesson: LessonRef) => [
-  'lesson-completion',
-  lesson.userId,
-  ...slugs(lesson),
-]
-
 export function useCompletion(lesson: LessonRef) {
   return useQuery({
-    queryKey: completionKey(lesson),
+    queryKey: learnerLessonKey('lesson-completion', lesson),
     queryFn: ({ signal }) =>
       lesson.client.getLessonCompletion(...slugs(lesson), signal),
   })
@@ -124,18 +152,16 @@ export function useCompletion(lesson: LessonRef) {
 
 export function useCompleteLesson(lesson: LessonRef) {
   const queryClient = useQueryClient()
-  const queryKey = completionKey(lesson)
   return useMutation({
     mutationFn: () => lesson.client.completeLesson(...slugs(lesson)),
-    async onSuccess(data) {
-      await queryClient.cancelQueries({ queryKey })
-      queryClient.setQueryData(queryKey, data)
-      for (const key of ['skills', 'learning-rewards', 'learning-history'])
-        void queryClient.invalidateQueries({
-          queryKey: [key, lesson.userId],
-        })
-      invalidateLearnerActivity(queryClient, lesson.userId)
-    },
+    onSuccess: (data) =>
+      applyWrite(
+        queryClient,
+        lesson.userId,
+        learnerLessonKey('lesson-completion', lesson),
+        data,
+        ['skills', 'learning-rewards', 'learning-history', ...activityKeys],
+      ),
   })
 }
 
@@ -143,7 +169,8 @@ export function useCompleteLesson(lesson: LessonRef) {
 export function useExercise(lesson: LessonRef) {
   const language = useLanguage()
   const queryClient = useQueryClient()
-  const queryKey = ['exercise', lesson.userId, ...slugs(lesson), language]
+  const prefix = learnerLessonKey('exercise', lesson)
+  const queryKey = [...prefix, language]
   const exercise = useQuery({
     queryKey,
     queryFn: ({ signal }) =>
@@ -153,18 +180,22 @@ export function useExercise(lesson: LessonRef) {
     mutationFn: (selected: ExerciseChoice) =>
       lesson.client.answerExercise(...slugs(lesson), selected),
     async onSuccess(result) {
-      await queryClient.cancelQueries({ queryKey })
-      if (exercise.data)
-        queryClient.setQueryData(queryKey, { ...exercise.data, result })
-      // The other language keeps the previous answer until reloaded.
-      void queryClient.invalidateQueries({ queryKey: queryKey.slice(0, -1) })
+      await applyWrite(
+        queryClient,
+        lesson.userId,
+        queryKey,
+        exercise.data && { ...exercise.data, result },
+        ['skills', ...activityKeys],
+      )
+      // The other languages keep the previous answer until reloaded; the
+      // current one was just written.
       void queryClient.invalidateQueries({
-        queryKey: ['skills', lesson.userId],
+        queryKey: prefix,
+        predicate: ({ queryKey: key }) => key.at(-1) !== language,
       })
-      invalidateLearnerActivity(queryClient, lesson.userId)
     },
   })
-  return { exercise, answer, language }
+  return { exercise, answer }
 }
 
 /** The learner's latest STL files, offered as a lesson realization. */
@@ -182,19 +213,14 @@ export function useMyArtifacts({ client, userId }: Learner) {
 
 export function useRealization(lesson: LessonRef) {
   const queryClient = useQueryClient()
-  const queryKey = ['lesson-realization', lesson.userId, ...slugs(lesson)]
+  const queryKey = learnerLessonKey('lesson-realization', lesson)
   const current = useQuery({
     queryKey,
     queryFn: ({ signal }) =>
       lesson.client.getRealization(...slugs(lesson), signal),
   })
-  const refresh = async (data: NonNullable<typeof current.data>) => {
-    await queryClient.cancelQueries({ queryKey })
-    queryClient.setQueryData(queryKey, data)
-    void queryClient.invalidateQueries({
-      queryKey: ['learning-history', lesson.userId],
-    })
-  }
+  const refresh = (data: NonNullable<typeof current.data>) =>
+    applyWrite(queryClient, lesson.userId, queryKey, data, ['learning-history'])
   const save = useMutation({
     mutationFn: (artifactId: string) =>
       lesson.client.saveRealization(...slugs(lesson), artifactId),
