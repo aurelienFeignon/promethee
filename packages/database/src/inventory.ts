@@ -17,6 +17,14 @@ const adjustmentFields = {
   author: { select: { displayName: true } },
 } as const
 
+/** The author's name, or null once the profile has been deleted. */
+function withAuthor<T extends { author: { displayName: string } | null }>({
+  author,
+  ...adjustment
+}: T) {
+  return { ...adjustment, author: author?.displayName ?? null }
+}
+
 export function createInventoryRepository(client: PrismaClient) {
   const items = client.inventoryItem
   const find = (id: string) => items.findUnique({ where: { id } })
@@ -111,19 +119,21 @@ export function createInventoryRepository(client: PrismaClient) {
           },
           select: adjustmentFields,
         })
-        return { item: updated, adjustment } as const
+        return { item: updated, adjustment: withAuthor(adjustment) } as const
       })
     },
     remove: (id: string) => items.deleteMany({ where: { id } }),
     /** Newest first: the item version orders adjustments of the same instant. */
-    history: (itemId: string, skip: number, take: number) =>
-      client.inventoryAdjustment.findMany({
-        where: { itemId },
-        skip,
-        take,
-        orderBy: { itemVersion: 'desc' },
-        select: adjustmentFields,
-      }),
+    history: async (itemId: string, skip: number, take: number) =>
+      (
+        await client.inventoryAdjustment.findMany({
+          where: { itemId },
+          skip,
+          take,
+          orderBy: { itemVersion: 'desc' },
+          select: adjustmentFields,
+        })
+      ).map(withAuthor),
   }
 }
 

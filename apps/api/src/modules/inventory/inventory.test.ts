@@ -12,7 +12,7 @@ const filament = {
   lowStockThreshold: 200,
   location: '  Armoire 2  ',
   note: '',
-}
+} as const
 
 let harness: Harness
 let learner: string

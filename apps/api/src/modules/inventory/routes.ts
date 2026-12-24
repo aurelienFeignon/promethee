@@ -44,16 +44,8 @@ function serializeItem({
   }
 }
 
-function serializeAdjustment({
-  createdAt,
-  author,
-  ...adjustment
-}: AdjustmentRecord) {
-  return {
-    ...adjustment,
-    createdAt: createdAt.toISOString(),
-    author: author?.displayName ?? null,
-  }
+function serializeAdjustment({ createdAt, ...adjustment }: AdjustmentRecord) {
+  return { ...adjustment, createdAt: createdAt.toISOString() }
 }
 
 const page = z.coerce.number().int().min(1).max(100000).default(1)
