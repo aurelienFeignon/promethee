@@ -145,18 +145,28 @@ jobs:
           keystore="$RUNNER_TEMP/promethee-release.p12"
           trap 'rm -f "$keystore"' EXIT
           (umask 077 && printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore")
-          # The passwords reach Gradle through its environment, never on
-          # its command line, where the process list would show them.
-          env \
-            "ORG_GRADLE_PROJECT_android.injected.signing.store.password=$ANDROID_KEYSTORE_PASSWORD" \
-            "ORG_GRADLE_PROJECT_android.injected.signing.key.password=$ANDROID_KEYSTORE_PASSWORD" \
-            ./gradlew assembleRelease --no-daemon \
+          # Gradle ignores the signing passwords given through its
+          # environment and then signs with the debug key: they go on its
+          # command line, masked in the logs, on an ephemeral runner.
+          ./gradlew assembleRelease --no-daemon \
             -PreactNativeArchitectures=arm64-v8a \
             -Pandroid.injected.signing.store.file="$keystore" \
-            -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS"
+            -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$ANDROID_KEYSTORE_PASSWORD"
           apk=app/build/outputs/apk/release/app-release.apk
           apksigner="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner"
           "$apksigner" verify --print-certs "$apk"
+          # The APK must carry the stable key, never a fallback one.
+          expected="$(keytool -list -v -storetype PKCS12 -keystore "$keystore" \
+            -alias "$ANDROID_KEY_ALIAS" -storepass:env ANDROID_KEYSTORE_PASSWORD \
+            | sed -n 's/^[[:space:]]*SHA256: //p' | tr -d ':' | tr 'A-F' 'a-f')"
+          actual="$("$apksigner" verify --print-certs "$apk" \
+            | sed -n 's/^.*[Ss]igner.* certificate SHA-256 digest: //p' | head -n 1)"
+          if [[ -z "$expected" || "$expected" != "$actual" ]]; then
+            echo "::error::L’APK n’est pas signé par la clé stable (attendu $expected, obtenu $actual)." >&2
+            exit 1
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: promethee-android-apk
