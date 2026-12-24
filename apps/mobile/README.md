@@ -32,7 +32,7 @@ L’APK est signé par la clé stable de l’app, un magasin PKCS12 conservé da
 | `ANDROID_KEYSTORE_PASSWORD` | Mot de passe commun du magasin et de la clé |
 | `ANDROID_KEY_ALIAS`         | Alias de la clé, `promethee`                |
 
-Le job décode le magasin dans le dossier temporaire du runner le temps de la compilation, puis le supprime. Il échoue si un secret manque et affiche les certificats de l’APK avec `apksigner verify --print-certs`. Il ne tourne que sur `push` et `workflow_dispatch` du dépôt : une pull request venue d’un fork n’a pas accès aux secrets, et celles du dépôt sont déjà couvertes par le `push` de leur branche.
+Le job décode le magasin dans le dossier temporaire du runner le temps de la compilation, puis le supprime. Il échoue si un secret manque et affiche les certificats de l’APK avec `apksigner verify --print-certs`. Il ne tourne que sur `main` du dépôt, en `push` ou `workflow_dispatch` : une branche, un fork ou une pull request ne reçoit jamais la clé, donc seul du code relu peut s’installer par-dessus l’app. Les tests jest tournent à part, dans le job `mobile-test`, sur chaque changement de l’app, pull requests comprises.
 
 Comme la clé ne change pas, un nouvel APK s’installe par-dessus le précédent, sans désinstaller l’app : la clé d’appareil et la connexion sont conservées. Seul le passage d’un ancien APK, signé par une clé jetable, à la clé stable exige une dernière désinstallation suivie de la révocation de l’ancien appareil. Le `versionCode` de `app.json` ne doit pas baisser, sinon Android refuse la mise à jour.
 

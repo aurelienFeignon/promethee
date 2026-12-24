@@ -33,8 +33,8 @@ jobs:
       - run: pnpm test:e2e
       - run: docker compose config --quiet
 
-  # The APK is built on main, on demand, and when the app or what it
-  # bundles changes; otherwise the mobile job is skipped, not failed.
+  # The app is tested on main, on demand, and when the app or what it
+  # bundles changes; otherwise the mobile jobs are skipped, not failed.
   changes:
     runs-on: ubuntu-latest
     permissions:
@@ -61,16 +61,31 @@ jobs:
               - pnpm-lock.yaml
               - .github/workflows/ci.yaml
 
-  # Android client (ADR 0004): its tests, then a release APK built on the
-  # runner, signed by the stable key of the repository secrets and published
-  # as an artifact. No EAS, no store. Lint and typecheck of the app run in
-  # validate. Pull requests from forks have no access to the key, and those
-  # of this repository are covered by the push of their branch: the job
-  # only runs on push and workflow_dispatch in this repository.
-  mobile:
+  # Android client (ADR 0004): its jest tests, on every change of the app,
+  # pull requests included. They use no secret.
+  mobile-test:
     needs: changes
+    if: needs.changes.outputs.mobile == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @promethee/mobile test:coverage
+
+  # The release APK, built on the runner, signed by the stable key of the
+  # repository secrets and published as an artifact. No EAS, no store. Only
+  # main of this repository is signed: a branch, a fork or a pull request
+  # never gets the key, so only reviewed code can install over the app.
+  mobile:
+    needs: mobile-test
     if: >-
-      needs.changes.outputs.mobile == 'true' &&
+      github.ref == 'refs/heads/main' &&
       github.event_name != 'pull_request' &&
       github.repository == 'aurelienFeignon/promethee'
     runs-on: ubuntu-latest
@@ -106,7 +121,6 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @promethee/mobile test:coverage
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
@@ -131,12 +145,15 @@ jobs:
           keystore="$RUNNER_TEMP/promethee-release.p12"
           trap 'rm -f "$keystore"' EXIT
           (umask 077 && printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore")
-          ./gradlew assembleRelease --no-daemon \
+          # The passwords reach Gradle through its environment, never on
+          # its command line, where the process list would show them.
+          env \
+            "ORG_GRADLE_PROJECT_android.injected.signing.store.password=$ANDROID_KEYSTORE_PASSWORD" \
+            "ORG_GRADLE_PROJECT_android.injected.signing.key.password=$ANDROID_KEYSTORE_PASSWORD" \
+            ./gradlew assembleRelease --no-daemon \
             -PreactNativeArchitectures=arm64-v8a \
             -Pandroid.injected.signing.store.file="$keystore" \
-            -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
-            -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
-            -Pandroid.injected.signing.key.password="$ANDROID_KEYSTORE_PASSWORD"
+            -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS"
           apk=app/build/outputs/apk/release/app-release.apk
           apksigner="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner"
           "$apksigner" verify --print-certs "$apk"
