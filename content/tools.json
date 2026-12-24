@@ -49,8 +49,8 @@
       "source": { "type": "github", "repository": "tangency-labs/solidcraft" },
       "validatedVersion": null,
       "validatedOn": null,
-      "courses": [],
-      "note": "À valider : étude du 23 décembre 2026 sur la v0.70.0, aucun parcours publié."
+      "courses": ["solidcraft-first-steps"],
+      "note": "À valider : étude du 23 décembre 2026 sur la v0.70.0."
     }
   ]
 }
