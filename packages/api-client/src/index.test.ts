@@ -320,7 +320,7 @@ describe('no-content operations', () => {
     ],
     [
       'deleteInventoryItem',
-      (api: ReturnType<typeof client>) => api.deleteInventoryItem('i/1'),
+      (api: ReturnType<typeof client>) => api.deleteInventoryItem('i/1', 2),
     ],
     [
       'removeRealization',
@@ -684,7 +684,6 @@ const operations: {
       api.updateInventoryItem('i/1', {
         name: 'PETG',
         category: 'FILAMENT',
-        unit: 'GRAM',
         lowStockThreshold: null,
         location: null,
         note: null,
@@ -695,7 +694,6 @@ const operations: {
     payload: {
       name: 'PETG',
       category: 'FILAMENT',
-      unit: 'GRAM',
       lowStockThreshold: null,
       location: null,
       note: null,
@@ -775,6 +773,18 @@ describe('inventory conflicts', () => {
     expect(error).toMatchObject({ code: 'CONFLICT', status: 409, current })
   })
 
+  it('sends the known version with a deletion and returns the newer state', async () => {
+    const current = { ...item, version: 3 }
+    respond({ error: { code: 'CONFLICT' }, current }, 409)
+    const error = await client()
+      .deleteInventoryItem('i/1', 2)
+      .catch((reason: unknown) => reason)
+    expect(lastRequest().url).toBe('/api/v1/inventory/i%2F1?version=2')
+    expect(lastRequest().init.method).toBe('DELETE')
+    expect(error).toBeInstanceOf(InventoryConflictError)
+    expect(error).toMatchObject({ current })
+  })
+
   it('keeps other errors, and a conflict without state, unchanged', async () => {
     respond({ error: { code: 'CONFLICT' } }, 409)
     const conflict = await adjust(client()).catch((reason: unknown) => reason)
@@ -788,7 +798,6 @@ describe('inventory conflicts', () => {
       client().updateInventoryItem(id, {
         name: 'PETG',
         category: 'FILAMENT',
-        unit: 'GRAM',
         lowStockThreshold: null,
         location: null,
         note: null,

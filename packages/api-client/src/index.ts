@@ -497,8 +497,14 @@ export function createApiClient(options: ClientOptions) {
           inventoryItemSchema,
         ),
       ),
-    deleteInventoryItem: (item: string) =>
-      noContent(request(inventoryPath(item), { method: 'DELETE' })),
+    deleteInventoryItem: (item: string, version: number) =>
+      inventoryWrite(
+        noContent(
+          request(`${inventoryPath(item)}?version=${version}`, {
+            method: 'DELETE',
+          }),
+        ),
+      ),
     adjustInventoryItem: (item: string, payload: InventoryAdjustmentInput) =>
       inventoryWrite(
         parse(

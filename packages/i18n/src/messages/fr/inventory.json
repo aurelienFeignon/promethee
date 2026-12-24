@@ -87,5 +87,7 @@
   "deleteTitle": "Supprimer {name} ?",
   "deleteBody": "L’article et tout son historique seront supprimés. Cette action est définitive.",
   "confirmDelete": "Supprimer l’article",
-  "deleting": "Suppression…"
+  "deleting": "Suppression…",
+  "unitFixed": "L’unité ne change plus après la création : elle donne son sens au stock et à tout l’historique.",
+  "deleteConflict": "Un autre profil vient de modifier cet article : il en reste maintenant {quantity}. Vérifie-le, puis confirme à nouveau la suppression."
 }

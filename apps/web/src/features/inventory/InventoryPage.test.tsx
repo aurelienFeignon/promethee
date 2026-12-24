@@ -321,6 +321,14 @@ it('shows the newer values when another profile edited the item first', async ()
   ).toBeNull()
   const threshold = dialog.getByRole('textbox', { name: 'Seuil de stock bas' })
   expect((threshold as HTMLInputElement).value).toBe('10')
+  // The unit is fixed once the item exists, and the field says why.
+  const unit = dialog.getByRole('combobox', { name: 'Unité' })
+  expect((unit as HTMLSelectElement).disabled).toBe(true)
+  expect(unit.getAttribute('aria-describedby')).toBeTruthy()
+  expect(
+    document.getElementById(unit.getAttribute('aria-describedby')!)
+      ?.textContent,
+  ).toMatch(/L’unité ne change plus après la création/)
   await user.type(dialog.getByRole('textbox', { name: 'Note' }), 'Boîte rouge')
   await user.click(dialog.getByRole('button', { name: 'Enregistrer' }))
 
@@ -346,7 +354,6 @@ it('shows the newer values when another profile edited the item first', async ()
     {
       name: 'Vis M3',
       category: 'HARDWARE',
-      unit: 'PIECE',
       lowStockThreshold: 10,
       location: '',
       note: 'Boîte rouge',
@@ -355,7 +362,6 @@ it('shows the newer values when another profile edited the item first', async ()
     {
       name: 'Vis M3 inox',
       category: 'HARDWARE',
-      unit: 'PIECE',
       lowStockThreshold: 10,
       location: '',
       note: 'Boîte rouge',
@@ -563,11 +569,20 @@ it('deletes an item after confirmation and moves the focus to the title', async 
   let deleted = false
   let attempts = 0
   const removal = deferred<void>()
-  mockApi({
+  const api = mockApi({
     'GET /inventory': () =>
       deleted ? page() : page(item(1, { name: 'Pince' })),
     [`DELETE /inventory/${uuid(1)}`]: async () => {
       if (++attempts === 1) return apiError('NETWORK_ERROR', 503)
+      // Another profile adjusted the item meanwhile.
+      if (attempts === 2)
+        return {
+          status: 409,
+          body: {
+            error: { code: 'CONFLICT' },
+            current: item(1, { name: 'Pince', quantity: 5, version: 2 }),
+          },
+        }
       await removal.promise
       deleted = true
       return { status: 204 }
@@ -590,6 +605,10 @@ it('deletes an item after confirmation and moves the focus to the title', async 
   await user.click(dialog.getByRole('button', { name: 'Supprimer l’article' }))
   expect(await dialog.findByText('Impossible de joindre l’API.')).toBeTruthy()
   await user.click(dialog.getByRole('button', { name: 'Réessayer' }))
+  expect((await dialog.findByRole('alert')).textContent).toBe(
+    'Un autre profil vient de modifier cet article : il en reste maintenant 5 pièces. Vérifie-le, puis confirme à nouveau la suppression.',
+  )
+  await user.click(dialog.getByRole('button', { name: 'Supprimer l’article' }))
   expect(
     await dialog.findByRole('button', { name: 'Suppression…' }),
   ).toBeTruthy()
@@ -607,7 +626,55 @@ it('deletes an item after confirmation and moves the focus to the title', async 
     ),
   )
   expect(await screen.findByText('L’inventaire est vide.')).toBeTruthy()
+  expect(
+    api.calls
+      .filter(({ method }) => method === 'DELETE')
+      .map(({ url }) => url.search),
+  ).toEqual(['?version=1', '?version=1', '?version=2'])
   // The notice can be dismissed.
   await user.click(screen.getByRole('button', { name: /Close|Fermer/ }))
   expect(screen.queryByText('Pince supprimé avec son historique.')).toBeNull()
+})
+
+it('goes back one page when the last item of a later page is deleted', async () => {
+  const user = userEvent.setup()
+  let deleted = false
+  const api = mockApi({
+    'GET /inventory': ({ url }) =>
+      url.searchParams.get('page') === '1'
+        ? { body: { entries: [item(1)], hasMore: true } }
+        : deleted
+          ? page()
+          : page(item(2)),
+    [`DELETE /inventory/${uuid(2)}`]: () => {
+      deleted = true
+      return { status: 204 }
+    },
+  })
+  await renderPage()
+  await card('Article 1')
+  await user.click(screen.getByRole('button', { name: 'Page suivante' }))
+  await user.click(
+    (await card('Article 2')).getByRole('button', {
+      name: 'Supprimer Article 2',
+    }),
+  )
+  await user.click(
+    within(await screen.findByRole('dialog')).getByRole('button', {
+      name: 'Supprimer l’article',
+    }),
+  )
+  // Refresh of page 2, then page 1: give the two requests time under load.
+  expect(
+    await screen.findByRole(
+      'heading',
+      { name: 'Article 1', level: 2 },
+      { timeout: 5000 },
+    ),
+  ).toBeTruthy()
+  expect(screen.queryByText('L’inventaire est vide.')).toBeNull()
+  expect(screen.getByText('Page 1')).toBeTruthy()
+  expect(
+    api.calls.filter(({ url }) => url.search === '?page=2').length,
+  ).toBeGreaterThanOrEqual(2)
 })

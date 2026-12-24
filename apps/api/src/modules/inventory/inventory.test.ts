@@ -66,7 +66,7 @@ describe('inventory access', () => {
     const writes = await Promise.all([
       send('POST', endpoint, filament, elsewhere),
       send('PATCH', item, { ...filament, version: 1 }, elsewhere),
-      send('DELETE', item, undefined, elsewhere),
+      send('DELETE', item + '?version=1', undefined, elsewhere),
       send(
         'POST',
         item + '/adjustments',
@@ -149,7 +149,6 @@ describe('inventory items', () => {
     const metadata = {
       name: 'Vis M3 × 12',
       category: 'HARDWARE',
-      unit: 'PIECE',
       lowStockThreshold: null,
       location: null,
       note: '  Inox  ',
@@ -159,15 +158,17 @@ describe('inventory items', () => {
     expect(updated.json()).toMatchObject({
       ...metadata,
       note: 'Inox',
+      unit: 'GRAM',
       quantity: 750,
       version: 2,
       lowStock: false,
     })
-    // The quantity is not part of the metadata.
-    expect(
-      (await send('PATCH', url, { ...metadata, version: 2, quantity: 1 }))
-        .statusCode,
-    ).toBe(400)
+    // Neither the quantity nor the unit is part of the metadata.
+    for (const field of [{ quantity: 1 }, { unit: 'PIECE' }])
+      expect(
+        (await send('PATCH', url, { ...metadata, version: 2, ...field }))
+          .statusCode,
+      ).toBe(400)
     const stale = await send(
       'PATCH',
       url,
@@ -202,13 +203,25 @@ describe('inventory items', () => {
         })
       ).statusCode,
     ).toBe(201)
+    // The deletion carries the version known: version 1 is stale.
+    expect((await send('DELETE', url)).statusCode).toBe(400)
+    const stale = await send('DELETE', url + '?version=1', undefined, {
+      cookie: admin,
+    })
+    expect(stale.statusCode).toBe(409)
+    expect(stale.json()).toMatchObject({
+      error: { code: 'CONFLICT' },
+      current: { id: item.id, quantity: 700, version: 2 },
+    })
+    expect((await get(url)).statusCode).toBe(200)
     expect(
-      (await send('DELETE', url, undefined, { cookie: admin })).statusCode,
+      (await send('DELETE', url + '?version=2', undefined, { cookie: admin }))
+        .statusCode,
     ).toBe(204)
     expect((await get(url)).statusCode).toBe(404)
     expect((await get(url + '/adjustments')).statusCode).toBe(404)
     expect(await harness.database.inventory.history(item.id, 0, 10)).toEqual([])
-    expect((await send('DELETE', url)).statusCode).toBe(404)
+    expect((await send('DELETE', url + '?version=2')).statusCode).toBe(404)
   })
 })
 
@@ -463,5 +476,74 @@ describe('inventory adjustments', () => {
     const loser = outcomes.find(({ statusCode }) => statusCode === 409)!.json()
     expect(loser.current).toEqual(winner.item)
     expect((await get(`${endpoint}/${item.id}`)).json()).toEqual(winner.item)
+  })
+})
+
+describe('interleaved writes', () => {
+  const statuses = (responses: { statusCode: number }[]) =>
+    responses.map(({ statusCode }) => statusCode).sort()
+
+  it('orders an adjustment and a metadata edit of the same version', async () => {
+    for (let round = 0; round < 5; round++) {
+      const item = (await create({ ...filament, quantity: 10 })).json()
+      const url = `${endpoint}/${item.id}`
+      const outcomes = await Promise.all([
+        adjust(item.id, { version: 1, delta: -3, reason: 'USE', note: null }),
+        send(
+          'PATCH',
+          url,
+          {
+            name: 'Renamed',
+            category: 'FILAMENT',
+            lowStockThreshold: null,
+            location: null,
+            note: null,
+            version: 1,
+          },
+          { cookie: admin },
+        ),
+      ])
+      // One write wins, the other gets the newer state: never a 500.
+      expect(statuses(outcomes)).toEqual(
+        outcomes[0].statusCode === 201 ? [201, 409] : [200, 409],
+      )
+      const final = (await get(url)).json()
+      expect(final.version).toBe(2)
+      const loser = outcomes.find(({ statusCode }) => statusCode === 409)!
+      expect(loser.json().current).toEqual(final)
+      const journal = (await get(url + '/adjustments')).json().entries
+      // The journal holds the adjustment only when it won.
+      expect(journal.length).toBe(outcomes[0].statusCode === 201 ? 2 : 1)
+      expect(final.quantity).toBe(outcomes[0].statusCode === 201 ? 7 : 10)
+    }
+  })
+
+  it('orders an adjustment and a deletion of the same version', async () => {
+    for (let round = 0; round < 5; round++) {
+      const item = (await create({ ...filament, quantity: 10 })).json()
+      const url = `${endpoint}/${item.id}`
+      const [adjusted, deleted] = await Promise.all([
+        adjust(item.id, {
+          version: 1,
+          delta: 2,
+          reason: 'PURCHASE',
+          note: null,
+        }),
+        send('DELETE', url + '?version=1', undefined, { cookie: admin }),
+      ])
+      if (deleted.statusCode === 204) {
+        // The deletion went first: the adjustment finds nothing.
+        expect(adjusted.statusCode).toBe(404)
+        expect((await get(url)).statusCode).toBe(404)
+      } else {
+        expect(adjusted.statusCode).toBe(201)
+        expect(deleted.statusCode).toBe(409)
+        expect(deleted.json().current).toEqual(adjusted.json().item)
+        expect((await get(url)).json()).toMatchObject({
+          quantity: 12,
+          version: 2,
+        })
+      }
+    }
   })
 })

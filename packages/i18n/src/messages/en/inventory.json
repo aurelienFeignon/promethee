@@ -87,5 +87,7 @@
   "deleteTitle": "Delete {name}?",
   "deleteBody": "The item and its whole history will be deleted. This cannot be undone.",
   "confirmDelete": "Delete the item",
-  "deleting": "Deleting…"
+  "deleting": "Deleting…",
+  "unitFixed": "The unit cannot change after creation: it gives its meaning to the stock and to the whole history.",
+  "deleteConflict": "Another profile just changed this item: {quantity} left now. Check it, then confirm the deletion again."
 }

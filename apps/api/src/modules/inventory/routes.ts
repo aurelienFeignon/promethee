@@ -9,6 +9,7 @@ import {
   inventoryAdjustmentsSchema,
   inventoryCategorySchema,
   inventoryConflictSchema,
+  inventoryDeleteQuerySchema,
   inventoryItemInputSchema,
   inventoryItemSchema,
   inventoryItemsSchema,
@@ -52,6 +53,11 @@ const page = z.coerce.number().int().min(1).max(100000).default(1)
 const params = z.object({ id: z.uuid() })
 const notFound = (reply: FastifyReply) =>
   reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+/** 409 with the newer state: the client shows it, then writes again. */
+const conflict = (reply: FastifyReply, current: ItemRecord) =>
+  reply
+    .status(409)
+    .send({ error: { code: 'CONFLICT' }, current: serializeItem(current) })
 
 /**
  * Shared stock of the household workshop: every signed-in profile reads and
@@ -157,11 +163,7 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
     async (request, reply) => {
       const result = await repository.update(request.params.id, request.body)
       if (result.reason === 'NOT_FOUND') return notFound(reply)
-      if (result.reason === 'CONFLICT')
-        return reply.status(409).send({
-          error: { code: 'CONFLICT' },
-          current: serializeItem(result.current),
-        })
+      if (result.reason === 'CONFLICT') return conflict(reply, result.current)
       return reply.status(200).send(serializeItem(result.item))
     },
   )
@@ -171,18 +173,24 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
     {
       schema: {
         params,
+        querystring: inventoryDeleteQuerySchema,
         response: {
           204: z.undefined(),
           400: errorSchema,
           401: errorSchema,
           403: errorSchema,
           404: errorSchema,
+          409: inventoryConflictSchema,
         },
       },
     },
     async (request, reply) => {
-      const { count } = await repository.remove(request.params.id)
-      if (count === 0) return notFound(reply)
+      const result = await repository.remove(
+        request.params.id,
+        request.query.version,
+      )
+      if (result.reason === 'NOT_FOUND') return notFound(reply)
+      if (result.reason === 'CONFLICT') return conflict(reply, result.current)
       return reply.status(204).send()
     },
   )
@@ -214,10 +222,7 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
         case 'NOT_FOUND':
           return notFound(reply)
         case 'CONFLICT':
-          return reply.status(409).send({
-            error: { code: 'CONFLICT' },
-            current: serializeItem(result.current),
-          })
+          return conflict(reply, result.current)
         case 'INSUFFICIENT_STOCK':
           return reply.status(400).send({
             error: {

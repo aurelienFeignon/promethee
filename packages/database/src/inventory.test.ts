@@ -6,6 +6,7 @@ import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
 import { afterAll, beforeAll, expect, it } from 'vitest'
 import { PrismaClient } from '../generated/prisma/client.js'
 import { createDatabase } from './index'
+import { createInventoryRepository } from './inventory'
 
 let folder: string
 let database: Awaited<ReturnType<typeof createDatabase>>
@@ -67,7 +68,7 @@ it('keeps the journal of a deleted profile and drops it with its item', async ()
     quantity: 36,
   })
 
-  await database.inventory.remove(created.id)
+  await database.inventory.remove(created.id, 2)
   expect(
     await raw.inventoryAdjustment.count({ where: { itemId: created.id } }),
   ).toBe(0)
@@ -114,4 +115,56 @@ it('refuses a negative stock or an empty adjustment at the database level', asyn
       },
     }),
   ).rejects.toThrow()
+})
+
+it('keeps a write out of a transaction opened on the shared connection', async () => {
+  // Same connection as the repository: the adapter serialises its
+  // transactions, and a write outside one would run inside the open one.
+  const repository = createInventoryRepository(raw)
+  const author = await database.auth.createAccount({
+    email: 'interleave@example.com',
+    displayName: 'Interleave',
+    role: 'ADMIN',
+    passwordHash: 'unused',
+  })
+  for (const write of ['update', 'remove'] as const) {
+    const created = await repository.create(author.id, item)
+    let release = () => {}
+    let opened = () => {}
+    const ready = new Promise<void>((resolve) => (opened = resolve))
+    // Another request's transaction that will roll back.
+    const held = raw
+      .$transaction(async (transaction) => {
+        await transaction.inventoryItem.findUnique({
+          where: { id: created.id },
+        })
+        opened()
+        await new Promise<void>((resolve) => (release = resolve))
+        throw new Error('rolled back')
+      })
+      .catch(() => undefined)
+    await ready
+    const pending =
+      write === 'update'
+        ? repository.update(created.id, {
+            name: 'Renamed',
+            category: 'HARDWARE',
+            lowStockThreshold: null,
+            location: null,
+            note: null,
+            version: 1,
+          })
+        : repository.remove(created.id, 1)
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    release()
+    await held
+    // The write ran after the rollback and was not undone by it.
+    expect(await pending).not.toHaveProperty('reason')
+    const after = await raw.inventoryItem.findUnique({
+      where: { id: created.id },
+    })
+    if (write === 'update')
+      expect(after).toMatchObject({ name: 'Renamed', version: 2 })
+    else expect(after).toBeNull()
+  }
 })

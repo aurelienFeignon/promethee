@@ -39,21 +39,33 @@ const optionalText = (max: number) =>
 const metadataShape = {
   name: z.string().trim().min(1).max(100),
   category: inventoryCategorySchema,
-  unit: inventoryUnitSchema,
   lowStockThreshold: quantitySchema.nullable(),
   location: optionalText(100),
   note: optionalText(1000),
 }
 
-/** Creation: the initial quantity is recorded as a first correction. */
+/**
+ * Creation: the initial quantity is recorded as a first correction. The
+ * unit is fixed from then on, as it gives its meaning to the stock and to
+ * every adjustment of the journal.
+ */
 export const inventoryItemInputSchema = z
-  .object({ ...metadataShape, quantity: quantitySchema })
+  .object({
+    ...metadataShape,
+    unit: inventoryUnitSchema,
+    quantity: quantitySchema,
+  })
   .strict()
 
-/** Metadata only: the quantity changes through an adjustment. */
+/** Metadata only: the quantity changes through an adjustment, the unit never. */
 export const inventoryItemUpdateSchema = z
   .object({ ...metadataShape, version: versionSchema })
   .strict()
+
+/** The version the client knows, required to delete an item. */
+export const inventoryDeleteQuerySchema = z.object({
+  version: z.coerce.number().int().positive().max(2147483646),
+})
 
 export const inventoryAdjustmentInputSchema = z
   .object({

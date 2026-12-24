@@ -22,7 +22,10 @@ import {
   useQueryClient,
 } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
-import { inventoryCategories } from '@promethee/api-client'
+import {
+  InventoryConflictError,
+  inventoryCategories,
+} from '@promethee/api-client'
 import type { InventoryCategory, InventoryItem } from '@promethee/api-client'
 import { EmptyState } from '../../components/EmptyState'
 import { NativeSelectField } from '../../components/NativeSelectField'
@@ -143,7 +146,7 @@ function ItemCard({
 
 function DeleteDialog({
   userId,
-  item,
+  item: initial,
   onClose,
   onDeleted,
 }: {
@@ -152,13 +155,22 @@ function DeleteDialog({
   onClose: () => void
   onDeleted: () => void
 }) {
-  const { t, client } = useInventory()
+  const { t, client, quantity } = useInventory()
   const queryClient = useQueryClient()
+  // The version confirmed; a conflict moves it to the newer state shown.
+  const [item, setItem] = useState(initial)
+  const [conflict, setConflict] = useState(false)
   const removal = useMutation({
-    mutationFn: () => client.deleteInventoryItem(item.id),
+    mutationFn: () => client.deleteInventoryItem(item.id, item.version),
     onSuccess() {
       void queryClient.invalidateQueries({ queryKey: inventoryKey(userId) })
       onDeleted()
+    },
+    onError(error) {
+      if (!(error instanceof InventoryConflictError)) return
+      setItem(error.current)
+      setConflict(true)
+      void queryClient.invalidateQueries({ queryKey: inventoryKey(userId) })
     },
   })
   return (
@@ -168,9 +180,20 @@ function DeleteDialog({
       </DialogTitle>
       <DialogContent>
         <Stack spacing={3}>
+          {conflict && (
+            <Alert severity="warning" role="alert">
+              {t('deleteConflict', {
+                quantity: quantity(item.unit, item.quantity),
+              })}
+            </Alert>
+          )}
           <DialogContentText>{t('deleteBody')}</DialogContentText>
           <QueryState
-            error={removal.error}
+            error={
+              removal.error instanceof InventoryConflictError
+                ? null
+                : removal.error
+            }
             fetching={removal.isPending}
             retry={() => removal.mutate()}
           />
@@ -182,7 +205,10 @@ function DeleteDialog({
           color="error"
           variant="contained"
           disabled={removal.isPending}
-          onClick={() => removal.mutate()}
+          onClick={() => {
+            setConflict(false)
+            removal.mutate()
+          }}
         >
           {t(removal.isPending ? 'deleting' : 'confirmDelete')}
         </Button>
@@ -235,6 +261,11 @@ export function InventoryPage({ userId }: { userId: string }) {
     setNotice(message)
   }
   const entries = list.data?.entries
+  // Deleting the last item of a later page leaves it empty: go back one.
+  const emptyPage = page > 1 && !list.isPlaceholderData && entries?.length === 0
+  useEffect(() => {
+    if (emptyPage) setPage((current) => current - 1)
+  }, [emptyPage])
 
   return (
     <Stack component="main" spacing={4} sx={{ py: 2 }}>
@@ -333,6 +364,7 @@ export function InventoryPage({ userId }: { userId: string }) {
         </Typography>
       )}
       {entries?.length === 0 &&
+        !emptyPage &&
         (filtered ? (
           <EmptyState
             icon="inventory"

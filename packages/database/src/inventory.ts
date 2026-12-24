@@ -5,7 +5,7 @@ import type {
   InventoryItemUpdateData,
 } from '@promethee/contracts'
 import { maxInventoryQuantity } from '@promethee/contracts'
-import type { PrismaClient } from '../generated/prisma/client.js'
+import type { Prisma, PrismaClient } from '../generated/prisma/client.js'
 
 const adjustmentFields = {
   id: true,
@@ -24,6 +24,9 @@ function withAuthor<T extends { author: { displayName: string } | null }>({
 }: T) {
   return { ...adjustment, author: author?.displayName ?? null }
 }
+
+const currentItem = (transaction: Prisma.TransactionClient, id: string) =>
+  transaction.inventoryItem.findUnique({ where: { id } })
 
 export function createInventoryRepository(client: PrismaClient) {
   const items = client.inventoryItem
@@ -72,27 +75,29 @@ export function createInventoryRepository(client: PrismaClient) {
               : undefined,
         },
       }),
-    async update(id: string, { version, ...input }: InventoryItemUpdateData) {
-      const [item] = await items.updateManyAndReturn({
-        where: { id, version },
-        data: { ...input, version: { increment: 1 } },
-      })
-      if (item) return { item } as const
-      // Tell a stale version from a missing item.
-      const current = await find(id)
-      return current
-        ? ({ reason: 'CONFLICT', current } as const)
-        : ({ reason: 'NOT_FOUND' } as const)
-    },
-    async adjust(
+    // Every write runs in a transaction: the adapter shares one SQLite
+    // connection, and only its transaction lock keeps a write from landing
+    // inside another request's transaction. A write that matches no row
+    // (stale version) answers CONFLICT with the current state, never 500.
+    update: (id: string, { version, ...input }: InventoryItemUpdateData) =>
+      client.$transaction(async (transaction) => {
+        const [item] = await transaction.inventoryItem.updateManyAndReturn({
+          where: { id, version },
+          data: { ...input, version: { increment: 1 } },
+        })
+        if (item) return { item } as const
+        const current = await currentItem(transaction, id)
+        return current
+          ? ({ reason: 'CONFLICT', current } as const)
+          : ({ reason: 'NOT_FOUND' } as const)
+      }),
+    adjust: (
       id: string,
       authorId: string,
       { version, delta, reason, note }: InventoryAdjustmentData,
-    ) {
-      return client.$transaction(async (transaction) => {
-        const item = await transaction.inventoryItem.findUnique({
-          where: { id },
-        })
+    ) =>
+      client.$transaction(async (transaction) => {
+        const item = await currentItem(transaction, id)
         if (!item) return { reason: 'NOT_FOUND' } as const
         if (item.version !== version)
           return { reason: 'CONFLICT', current: item } as const
@@ -101,12 +106,18 @@ export function createInventoryRepository(client: PrismaClient) {
           return { reason: 'INSUFFICIENT_STOCK', current: item } as const
         if (quantity > maxInventoryQuantity)
           return { reason: 'TOO_LARGE' } as const
-        // SQLite runs one write transaction at a time; the version in the
-        // condition still makes any concurrent write fail instead of merging.
-        const updated = await transaction.inventoryItem.update({
+        // The version in the condition keeps a write that slipped in since
+        // the read from being merged: it becomes a conflict.
+        const [updated] = await transaction.inventoryItem.updateManyAndReturn({
           where: { id, version },
           data: { quantity, version: { increment: 1 } },
         })
+        if (!updated) {
+          const current = await currentItem(transaction, id)
+          return current
+            ? ({ reason: 'CONFLICT', current } as const)
+            : ({ reason: 'NOT_FOUND' } as const)
+        }
         const adjustment = await transaction.inventoryAdjustment.create({
           data: {
             itemId: id,
@@ -120,9 +131,19 @@ export function createInventoryRepository(client: PrismaClient) {
           select: adjustmentFields,
         })
         return { item: updated, adjustment: withAuthor(adjustment) } as const
-      })
-    },
-    remove: (id: string) => items.deleteMany({ where: { id } }),
+      }),
+    /** Deletes the version the client knows, with its journal. */
+    remove: (id: string, version: number) =>
+      client.$transaction(async (transaction) => {
+        const { count } = await transaction.inventoryItem.deleteMany({
+          where: { id, version },
+        })
+        if (count > 0) return { deleted: true } as const
+        const current = await currentItem(transaction, id)
+        return current
+          ? ({ reason: 'CONFLICT', current } as const)
+          : ({ reason: 'NOT_FOUND' } as const)
+      }),
     /** Newest first: the item version orders adjustments of the same instant. */
     history: async (itemId: string, skip: number, take: number) =>
       (

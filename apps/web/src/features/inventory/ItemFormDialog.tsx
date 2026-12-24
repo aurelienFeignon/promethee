@@ -97,7 +97,6 @@ export function ItemFormDialog({
       const metadata = {
         name: values.name,
         category: values.category,
-        unit: values.unit,
         lowStockThreshold:
           values.lowStockThreshold === ''
             ? null
@@ -109,6 +108,7 @@ export function ItemFormDialog({
         ? client.updateInventoryItem(item.id, { ...metadata, version })
         : client.createInventoryItem({
             ...metadata,
+            unit: values.unit,
             quantity: Number(values.quantity),
           })
     },
@@ -164,7 +164,13 @@ export function ItemFormDialog({
                 </option>
               ))}
             </NativeSelectField>
-            <NativeSelectField {...field('unit')} label={t('unit')}>
+            {/* The unit gives its meaning to the stock and the journal. */}
+            <NativeSelectField
+              {...field('unit')}
+              label={t('unit')}
+              disabled={Boolean(item)}
+              helperText={item ? t('unitFixed') : undefined}
+            >
               {inventoryUnits.map((unit) => (
                 <option key={unit} value={unit}>
                   {t(`unit${unit}`)}
