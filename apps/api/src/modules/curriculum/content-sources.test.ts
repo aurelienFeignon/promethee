@@ -37,6 +37,7 @@ describe('adult-operated printer courses safety frame', () => {
       maxMinutes: 20,
     },
     { folder: 'my-first-print', firstLesson: 'hello-printer', maxMinutes: 15 },
+    { folder: 'custom-object', firstLesson: 'read-a-calliper', maxMinutes: 15 },
   ])(
     'keeps a safety step and a checkable result in every short lesson of $folder',
     async ({ folder, firstLesson, maxMinutes }) => {

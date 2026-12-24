@@ -1,0 +1,1277 @@
+{
+  "slug": "custom-object",
+  "translations": {
+    "fr": {
+      "title": "Mesurer, dessiner, imprimer : mon objet sur mesure",
+      "summary": "Choisis un objet à toi, mesure-le au pied à coulisse, dessine et cote un support, teste-le en papier, modélise-le dans FreeCAD, puis imprime-le avec un adulte : d’abord une éprouvette pour régler le jeu, ensuite le support entier. Il est conseillé d’avoir suivi « Ma première impression » et, dans le parcours FreeCAD, les leçons « Créer sa première esquisse », « Donner du volume à une esquisse », « Dessiner un cercle coté », « Percer une plaque de part en part », « Placer un trou par ses coordonnées » et « Préparer un STL depuis FreeCAD ». Pour l’imprimante, l’adulte est l’opérateur et tu es le copilote."
+    },
+    "en": {
+      "title": "Measure, draw, print: my made-to-measure object",
+      "summary": "Choose an object of your own, measure it with a calliper, draw and dimension a holder, test it in paper, model it in FreeCAD, then print it with an adult: first a test piece to set the clearance, then the whole holder. It is a good idea to have done “My first print” and, in the FreeCAD course, the lessons “Create your first sketch”, “Give a sketch volume”, “Draw a dimensioned circle”, “Cut a through-hole”, “Locate a hole with coordinates” and “Prepare an STL from FreeCAD”. For the printer, the adult is the operator and you are the co-pilot."
+    }
+  },
+  "audience": {
+    "minAge": 10
+  },
+  "modules": [
+    {
+      "slug": "measure-the-world",
+      "translations": {
+        "fr": {
+          "title": "Mesurer le monde"
+        },
+        "en": {
+          "title": "Measure the world"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "read-a-calliper",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Lire un pied à coulisse",
+              "summary": "Découvre le pied à coulisse et lis une mesure au dixième de millimètre : une pièce de 1 €, un crayon, un dé, puis un objet que tu choisis.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : lire une mesure au pied à coulisse, au dixième de millimètre près. Un dixième de millimètre, c’est à peu près l’épaisseur d’une feuille de papier. Un pied à coulisse est un outil qui mesure en serrant doucement un objet entre deux becs.\n\nPrépare un pied à coulisse, une règle graduée, un crayon de bois, une pièce de 1 €, un dé à jouer et ton carnet d’atelier en papier.\n\nPour l’adulte : laissez l’enfant manipuler et lire lui-même. Posez-lui deux questions : « Où lis-tu les millimètres ? » et « Comment sais-tu que les becs touchent bien ? ». Ne lisez pas la mesure à sa place."
+                },
+                {
+                  "title": "Sécurité : les becs pointus et la pile",
+                  "instruction": "Le pied à coulisse a des becs : ce sont les mâchoires qui serrent l’objet. Les petits becs du haut sont pointus : ils peuvent piquer la peau et rayer une table. Au bout de la règle, une fine tige sort quand tu ouvres l’outil : c’est la jauge de profondeur.\n\n- Tu tiens l’outil par la règle, jamais par les becs. Tu ne le pointes vers personne. Avant de le poser, tu refermes les becs : la tige rentre et les pointes se cachent, parce qu’elles piquent et rayent.\n- Tu ne mesures jamais une partie du corps.\n- Tu ne mesures ni une prise, ni un appareil branché, ni une machine qui chauffe ou qui bouge.\n- Un pied numérique contient une pile bouton : son couvercle reste fermé. Une pile bouton avalée est une urgence : on appelle le 15 tout de suite.\n\nLa pièce et le dé sont petits : on les range ensuite hors de portée des enfants de moins de 3 ans, qui pourraient les avaler. Par précaution, la pièce de 1 € contient du nickel : si tu es allergique au nickel, l’adulte la manipule à ta place, ou vous mesurez un autre objet. Cela ne change rien à la leçon."
+                },
+                {
+                  "title": "Pour l’adulte : la fiche d’urgence",
+                  "instruction": "Pour l’adulte, avant la séance. Si vous avez préparé la fiche d’urgence papier avec « Ma première impression », relisez-la avec l’enfant. Sinon, préparez-la maintenant avec l’étape « Pour l’adulte : la fiche d’urgence » de la leçon « Faire connaissance avec l’imprimante ». Elle s’écrit à la main, jamais dans Prométhée. Vérifiez qu’elle contient :\n- l’emplacement de la prise murale ou de la multiprise de la machine ;\n- fumée ou odeur de brûlé : l’enfant s’éloigne, l’adulte coupe le courant et aère ; flammes : tout le monde quitte la pièce et on appelle le 18 ou le 112 ;\n- brûlure : eau du robinet, ni glacée ni chaude, pendant 10 minutes, en gardant l’enfant au chaud ; ni glace ni corps gras, cloques non percées ; appelez le 15 sans hésiter, et pendant l’arrosage si la brûlure est étendue : il dira la suite ;\n- projection dans l’œil : ne pas frotter, rincer à l’eau claire, consulter si ça ne sort pas, si ça fait mal ou si la vue se trouble ;\n- ajoutez cette ligne pour ce parcours : pile bouton avalée, ou peut-être avalée : appelez le 15 ou le centre antipoison tout de suite, même en cas de doute ; l’enfant reste à jeun, ne le faites pas vomir, gardez l’emballage. Une pile déchargée reste dangereuse ;\n- les numéros : 15, 18, 112, 114 par SMS, et le centre antipoison de votre région.\n\nToi, lis la fiche avec l’adulte et montre-la du doigt : elle est affichée près de la machine, à un endroit que tu vois sans monter sur rien."
+                },
+                {
+                  "title": "Découvrir l’outil",
+                  "instruction": "Repère les parties : la règle fixe, graduée en millimètres ; le curseur, qui glisse ; les grands becs du bas, pour mesurer l’extérieur d’un objet ; les petits becs du haut, pour mesurer l’intérieur d’un trou ; la jauge de profondeur, au bout.\n\nFerme complètement les becs. Pied numérique : vérifie que l’écran affiche mm et non in (pouces), puis appuie sur le bouton de mise à zéro, souvent marqué ZERO ou ORIGIN. L’écran doit afficher 0,00. Pied à vernier : le vernier est la petite règle graduée sur le curseur. Son trait 0 doit tomber pile en face du 0 de la grande règle. Sinon, préviens l’adulte : l’outil est peut-être sale ou abîmé."
+                },
+                {
+                  "title": "Lire une mesure",
+                  "instruction": "Pose la pièce de 1 € à plat entre les grands becs. Fais glisser le curseur jusqu’à ce que les becs touchent la pièce, sans serrer fort. Ils doivent être droits sur la pièce, pas de travers. Tu mesures son diamètre : la largeur d’un rond, en passant par son centre.\n\n- Pied numérique : lis le nombre sur l’écran.\n- Pied à vernier : lis d’abord les millimètres entiers sur la grande règle, juste avant le trait 0 du vernier. Cherche ensuite le trait du vernier exactement aligné avec un trait de la grande règle. Son numéro donne les dixièmes. Si le trait aligné est entre deux numéros, prends le numéro juste avant. Exemple : 23 mm sur la règle et le trait 2 aligné, cela fait 23,2 mm.\n\nLa Banque centrale européenne donne 23,25 mm pour le diamètre de la pièce de 1 €. Tu dois lire entre 23,1 et 23,4 mm."
+                },
+                {
+                  "title": "Mesurer le crayon et le dé",
+                  "instruction": "Mesure l’épaisseur du crayon, puis un côté du dé. Note chaque mesure dans le carnet, avec son unité : par exemple « dé : 16,0 mm ».\n\nMesure aussi l’épaisseur de la pièce. La Banque centrale européenne donne 2,33 mm. Si tu lis une valeur très différente, ferme les becs et vérifie le zéro."
+                },
+                {
+                  "title": "Avec une règle",
+                  "instruction": "Si vous n’avez pas de pied à coulisse, mesure avec la règle. Pose le 0 bien au bord de l’objet, puis lis le trait en face de l’autre bord, en regardant bien d’au-dessus. Une règle se lit au millimètre près, pas au dixième : note par exemple « environ 23 mm ». Ce n’est pas grave : tu en tiendras compte dans la leçon sur le jeu."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis un quatrième objet à mesurer, celui que tu veux : une gomme, un bouchon, une bille, une figurine… Décide ce que tu mesures : sa longueur, sa largeur, son épaisseur ou son diamètre. Note le nom de l’objet, ce que tu as mesuré et la valeur."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Dans le carnet, tu as quatre lignes : pièce, crayon, dé et ton objet. Entoure le diamètre de la pièce de 1 € : c’est la preuve de ta lecture. Referme le pied à coulisse et range-le dans sa boîte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le diamètre de la pièce de 1 € noté dans le carnet est entre 23,1 et 23,4 mm, ou environ 23 mm à la règle. Le carnet contient aussi le crayon, le dé et ton objet, chacun avec son unité. La fiche d’urgence est affichée près de la machine. Le pied à coulisse est fermé et rangé.\n\nSi ta mesure de la pièce sort de cette plage, recommence en vérifiant le zéro et la position des becs : ça arrive souvent la première fois.\n\nRaconte à l’adulte, si tu veux : quelle mesure était la plus difficile à lire, et pourquoi ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Read a calliper",
+              "summary": "Discover the calliper and read a measurement to a tenth of a millimetre: a 1 € coin, a pencil, a die, then an object you choose.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: read a measurement with a calliper, to the nearest tenth of a millimetre. A tenth of a millimetre is about the thickness of a sheet of paper. A calliper is a tool that measures by gently squeezing an object between two jaws.\n\nGet a calliper, a ruler, a wooden pencil, a 1 € coin, a die and your paper workshop notebook.\n\nFor the adult: let the child handle the tool and read it themselves. Ask two questions: “Where do you read the millimetres?” and “How do you know the jaws are touching properly?”. Do not read the measurement for them."
+                },
+                {
+                  "title": "Safety: the pointed jaws and the battery",
+                  "instruction": "The calliper has jaws: they squeeze the object. The small upper jaws are pointed: they can prick the skin and scratch a table. At the end of the ruler, a thin rod comes out when you open the tool: it is the depth gauge.\n\n- Hold the tool by the ruler, never by the jaws. Never point it at anyone. Before putting it down, close the jaws: the rod slides back in and the points are hidden, because they prick and scratch.\n- Never measure a part of the body.\n- Never measure a socket, a plugged-in device, or a machine that is hot or moving.\n- A digital calliper holds a button battery: its cover stays closed. A swallowed button battery is an emergency: call 15 straight away.\n\nThe coin and the die are small: put them away afterwards out of reach of children under 3, who could swallow them. As a precaution, the 1 € coin contains nickel: if you are allergic to nickel, the adult handles it for you, or you measure another object. It changes nothing in the lesson."
+                },
+                {
+                  "title": "For the adult: the emergency sheet",
+                  "instruction": "For the adult, before the session. If you prepared the paper emergency sheet with “My first print”, read it again with the child. Otherwise, prepare it now with the step “For the adult: the emergency sheet” in the lesson “Get to know the printer”. It is handwritten, never stored in Prométhée. Check that it contains:\n- where the machine’s wall socket or power strip is;\n- smoke or a burning smell: the child moves away, the adult cuts the power and airs the room; flames: everyone leaves the room and you call 18 or 112;\n- burn: tap water, neither ice-cold nor hot, for 10 minutes, keeping the child warm; no ice and no grease, do not burst blisters; call 15 without hesitating, and during the rinsing if the burn is large: they will say what to do next;\n- something in the eye: do not rub, rinse with clean water, see a doctor if it does not come out, if it hurts or if vision is blurred;\n- add this line for this course: button battery swallowed, or maybe swallowed: call 15 or the poison centre straight away, even if in doubt; the child has nothing to eat or drink, do not make them vomit, keep the packaging. A flat battery is still dangerous;\n- the numbers: 15, 18, 112, 114 by text message, and your regional poison centre.\n\nYou, read the sheet with the adult and point to it: it is posted near the machine, somewhere you can see it without climbing on anything."
+                },
+                {
+                  "title": "Discover the tool",
+                  "instruction": "Find the parts: the fixed ruler, marked in millimetres; the slider, which moves; the large lower jaws, to measure the outside of an object; the small upper jaws, to measure the inside of a hole; the depth gauge, at the end.\n\nClose the jaws completely. Digital calliper: check that the screen shows mm and not in (inches), then press the zero button, often marked ZERO or ORIGIN. The screen should show 0.00. Vernier calliper: the vernier is the small scale on the slider. Its 0 line should sit exactly opposite the 0 of the large ruler. Otherwise, tell the adult: the tool may be dirty or damaged."
+                },
+                {
+                  "title": "Read a measurement",
+                  "instruction": "Lay the 1 € coin flat between the large jaws. Slide the slider until the jaws touch the coin, without squeezing hard. They should sit straight on the coin, not crooked. You are measuring its diameter: the width of a circle, passing through its centre.\n\n- Digital calliper: read the number on the screen.\n- Vernier calliper: first read the whole millimetres on the large ruler, just before the 0 line of the vernier. Then find the vernier line that lines up exactly with a line of the large ruler. Its number gives the tenths. If the lined-up mark is between two numbers, take the number just before. Example: 23 mm on the ruler and line 2 lined up makes 23.2 mm.\n\nThe European Central Bank gives 23.25 mm for the diameter of the 1 € coin. You should read between 23.1 and 23.4 mm."
+                },
+                {
+                  "title": "Measure the pencil and the die",
+                  "instruction": "Measure the thickness of the pencil, then one side of the die. Write each measurement in the notebook, with its unit: for example “die: 16.0 mm”.\n\nAlso measure the thickness of the coin. The European Central Bank gives 2.33 mm. If you read a very different value, close the jaws and check the zero."
+                },
+                {
+                  "title": "With a ruler",
+                  "instruction": "If you do not have a calliper, measure with the ruler. Put the 0 right at the edge of the object, then read the line opposite the other edge, looking straight from above. A ruler reads to the nearest millimetre, not the tenth: write for example “about 23 mm”. That is fine: you will take it into account in the lesson about clearance."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose a fourth object to measure, whichever you like: an eraser, a bottle cap, a marble, a figurine… Decide what you measure: its length, its width, its thickness or its diameter. Write down the name of the object, what you measured and the value."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "In the notebook, you have four lines: coin, pencil, die and your object. Circle the diameter of the 1 € coin: it is the proof of your reading. Close the calliper and put it back in its case."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The diameter of the 1 € coin written in the notebook is between 23.1 and 23.4 mm, or about 23 mm with a ruler. The notebook also has the pencil, the die and your object, each with its unit. The emergency sheet is posted near the machine. The calliper is closed and put away.\n\nIf your coin measurement is outside this range, try again, checking the zero and the position of the jaws: it often happens the first time.\n\nTell the adult, if you like: which measurement was the hardest to read, and why?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "measure-three-times",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Mesurer trois fois",
+              "summary": "Mesure trois fois le même crayon, observe que les valeurs changent un peu, découvre la tolérance et choisis la valeur que tu gardes en expliquant pourquoi.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : comprendre qu’une mesure peut changer un peu d’une fois à l’autre, et choisir la valeur la plus utile. Prépare le pied à coulisse ou la règle, le même crayon que la dernière fois et ton carnet.\n\nPour l’adulte : il n’y a pas une seule bonne valeur à garder. Ce qui compte, c’est que l’enfant explique son choix. Demandez-lui : « Pourquoi les trois mesures ne sont-elles pas pareilles ? »"
+                },
+                {
+                  "title": "Sécurité : becs fermés avant de poser",
+                  "instruction": "Mêmes règles que la leçon précédente. Tu tiens l’outil par la règle, jamais par les becs. Tu ne le pointes vers personne. Avant de le poser, tu refermes les becs : la tige rentre et les pointes se cachent, parce qu’elles piquent et rayent. Le couvercle de la pile reste fermé.\n\nFais le zéro, becs fermés, avant de commencer."
+                },
+                {
+                  "title": "Trois mesures",
+                  "instruction": "Mesure l’épaisseur du crayon à trois endroits : près de la pointe, au milieu, près du bout. Rouvre les becs entre deux mesures. Note les trois valeurs dans le carnet, sans les corriger."
+                },
+                {
+                  "title": "Comparer",
+                  "instruction": "Compare les trois nombres. Ils sont peut-être un peu différents, de quelques dixièmes. C’est normal. Les causes possibles : tu serres plus ou moins fort, les becs sont un peu de travers, ou le crayon n’est pas pareil partout (peinture, bosse, usure).\n\nÉcris dans le carnet l’écart : la plus grande valeur moins la plus petite."
+                },
+                {
+                  "title": "La tolérance",
+                  "instruction": "Une machine ne fabrique jamais exactement la cote demandée. Une cote est une dimension écrite avec son unité, par exemple 7,2 mm. La tolérance, c’est l’écart qu’on accepte entre la cote voulue et la cote réelle. Une imprimante 3D se trompe souvent de quelques dixièmes de millimètre. Ta mesure aussi a un petit écart : tu viens de le voir avec le crayon."
+                },
+                {
+                  "title": "Tourner le crayon",
+                  "instruction": "Ton crayon a six côtés ? Mesure-le une fois d’un côté plat à l’autre, puis une fois d’un coin à l’autre. La mesure entre deux coins est plus grande. Pour qu’un objet entre dans un trou, c’est sa plus grande largeur qui compte."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis la valeur que tu gardes pour ce crayon. Tu peux garder celle qui revient le plus, la moyenne, ou la plus grande. Écris-la, puis écris en une phrase pourquoi tu l’as choisie. Il n’y a pas de mauvaise réponse si tu sais l’expliquer."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Le carnet montre les trois valeurs, l’écart, la valeur choisie et ta phrase. Referme le pied à coulisse et range-le."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le carnet contient trois mesures du même crayon, l’écart entre la plus grande et la plus petite, la valeur gardée et la raison de ce choix. Tu sais dire avec tes mots ce qu’est la tolérance.\n\nRaconte à l’adulte, si tu veux : pour fabriquer une boîte où le crayon doit entrer, quelle valeur prendrais-tu ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Measure three times",
+              "summary": "Measure the same pencil three times, notice that the values change a little, discover tolerance and choose the value you keep, explaining why.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: understand that a measurement can change a little from one time to the next, and choose the most useful value. Get the calliper or the ruler, the same pencil as last time and your notebook.\n\nFor the adult: there is no single right value to keep. What matters is that the child explains their choice. Ask: “Why are the three measurements not the same?”"
+                },
+                {
+                  "title": "Safety: jaws closed before putting it down",
+                  "instruction": "Same rules as the previous lesson. Hold the tool by the ruler, never by the jaws. Never point it at anyone. Before putting it down, close the jaws: the rod slides back in and the points are hidden, because they prick and scratch. The battery cover stays closed.\n\nSet the zero, jaws closed, before you start."
+                },
+                {
+                  "title": "Three measurements",
+                  "instruction": "Measure the thickness of the pencil in three places: near the tip, in the middle, near the end. Open the jaws again between two measurements. Write the three values in the notebook, without correcting them."
+                },
+                {
+                  "title": "Compare",
+                  "instruction": "Compare the three numbers. They may be a little different, by a few tenths. That is normal. Possible causes: you squeeze more or less hard, the jaws are a little crooked, or the pencil is not the same everywhere (paint, bump, wear).\n\nWrite the spread in the notebook: the largest value minus the smallest."
+                },
+                {
+                  "title": "Tolerance",
+                  "instruction": "A machine never makes exactly the dimension you ask for. A dimension is a size written with its unit, for example 7.2 mm. Tolerance is the difference you accept between the intended dimension and the real one. A 3D printer is often off by a few tenths of a millimetre. Your measurement also has a small difference: you have just seen it with the pencil."
+                },
+                {
+                  "title": "Turn the pencil",
+                  "instruction": "Does your pencil have six sides? Measure it once from one flat side to the other, then once from one corner to the other. The measurement between two corners is larger. For an object to fit in a hole, its largest width is what counts."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose the value you keep for this pencil. You can keep the one that comes up most, the average, or the largest. Write it down, then write one sentence saying why you chose it. There is no wrong answer if you can explain it."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "The notebook shows the three values, the spread, the chosen value and your sentence. Close the calliper and put it away."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The notebook has three measurements of the same pencil, the spread between the largest and the smallest, the value kept and the reason for that choice. You can say in your own words what tolerance is.\n\nTell the adult, if you like: to make a box the pencil has to fit in, which value would you take?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "choose-my-object",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Choisir mon objet",
+              "summary": "Choisis l’objet réel que ton support va accueillir, écris ton besoin en une phrase et mesure l’objet.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : choisir un objet à toi et dire ce que ton support doit faire. Ce support sera imprimé : un bloc avec un creux, le logement, où ton objet vient se poser ou se ranger.\n\nPour l’adulte : proposez deux ou trois idées si l’enfant hésite, mais laissez-le choisir. Vérifiez seulement que l’objet respecte les limites du projet. Ne remplacez pas son idée par une idée « plus facile »."
+                },
+                {
+                  "title": "Sécurité : chercher sans grimper",
+                  "instruction": "Cherche ton objet à ta hauteur : on ne monte ni sur une chaise ni sur une étagère, parce qu’on peut tomber.\n\nOn ne choisit ni un objet branché, ni un téléphone en charge, ni une pile, ni un aimant, ni un objet coupant ou chaud, ni un médicament, ni un produit ménager. Un plastique imprimé peut se déformer près d’une source de chaleur, il ne protège pas d’une lame, et les piles comme les aimants sont dangereux s’ils sont avalés.\n\nLe support ne touche pas la nourriture : un objet imprimé garde de petits creux entre les couches, difficiles à laver."
+                },
+                {
+                  "title": "Les limites du projet",
+                  "instruction": "Pour un premier projet, on garde un objet qui :\n- se pose à plat, ou entre debout dans un creux ;\n- fait moins de 8 cm de long et de large à sa base ;\n- n’a pas besoin d’eau : un support imprimé peut fuir entre les couches.\n\nPlus le support est grand, plus l’impression est longue. Si ton objet est plus grand, parles-en avec l’adulte : on peut faire un socle pour une partie seulement de l’objet."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Regarde dans ta chambre ou à l’atelier : qu’est-ce qui traîne, tombe ou se perd ? Voici des idées : un range-feutres, un socle pour une figurine, un socle pour un coquillage ou un caillou, une place pour une gomme et un taille-crayon, un porte-cartes. Choisis-en une, ou invente la tienne. Tu peux aussi garder ton idée pour plus tard et en prendre une autre."
+                },
+                {
+                  "title": "Écrire mon besoin",
+                  "instruction": "Écris dans le carnet une phrase qui commence par « Je veux que… ». Par exemple : « Je veux que mes trois feutres tiennent debout sur mon bureau. » ou « Je veux que ma figurine ne tombe plus. » Un besoin dit ce que l’objet doit faire, pas encore sa forme."
+                },
+                {
+                  "title": "Mesurer l’objet",
+                  "instruction": "Avec le pied à coulisse, mesure la partie de ton objet qui entrera dans le logement : sa longueur, la plus grande dimension, et sa largeur, ou son diamètre s’il est rond. Mesure aussi sa hauteur.\n\nMesure chaque cote trois fois, comme pour le crayon, et garde la plus grande : c’est elle qui doit entrer. Note les cotes dans le carnet."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Si l’adulte est d’accord, photographie ton objet seul, posé sur la table, avec la règle à côté. Pas de visage, pas de prénom, rien de ta chambre qui permette de te reconnaître. La photo reste sur l’appareil de l’adulte : on ne la met ni dans Prométhée ni en ligne.\n\nRange l’objet près de ton carnet : tu en auras besoin à chaque leçon."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le carnet contient le nom de ton objet, ta phrase « Je veux que… » et ses cotes : longueur et largeur, ou diamètre, et hauteur, chacune avec son unité. L’objet respecte les limites du projet.\n\nRaconte à l’adulte, si tu veux : pourquoi as-tu choisi cet objet ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Choose my object",
+              "summary": "Choose the real object your holder will hold, write your need in one sentence and measure the object.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: choose an object of your own and say what your holder must do. This holder will be printed: a block with a hollow, the recess, where your object sits or is stored.\n\nFor the adult: suggest two or three ideas if the child hesitates, but let them choose. Only check that the object fits the project limits. Do not replace their idea with an “easier” one."
+                },
+                {
+                  "title": "Safety: search without climbing",
+                  "instruction": "Look for your object at your own height: do not climb on a chair or a shelf, because you could fall.\n\nDo not choose a plugged-in object, a phone on charge, a battery, a magnet, a sharp or hot object, a medicine or a cleaning product. Printed plastic can bend out of shape near a source of heat, it does not protect from a blade, and batteries and magnets are dangerous if swallowed.\n\nThe holder does not touch food: a printed object keeps tiny gaps between its layers, which are hard to wash."
+                },
+                {
+                  "title": "The project limits",
+                  "instruction": "For a first project, keep an object that:\n- sits flat, or stands upright in a hollow;\n- is less than 8 cm long and wide at its base;\n- does not need water: a printed holder can leak between its layers.\n\nThe bigger the holder, the longer the print. If your object is bigger, talk to the adult about it: you can make a base for just one part of the object."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Look around your room or the workshop: what lies around, falls over or gets lost? Here are some ideas: a marker holder, a stand for a figurine, a stand for a shell or a pebble, a place for an eraser and a sharpener, a card holder. Pick one, or invent your own. You can also keep your idea for later and take another one."
+                },
+                {
+                  "title": "Write my need",
+                  "instruction": "Write a sentence in the notebook that starts with “I want…”. For example: “I want my three markers to stand up on my desk.” or “I want my figurine to stop falling over.” A need says what the object must do, not yet its shape."
+                },
+                {
+                  "title": "Measure the object",
+                  "instruction": "With the calliper, measure the part of your object that will go into the recess: its length, the largest dimension, and its width, or its diameter if it is round. Also measure its height.\n\nMeasure each dimension three times, as for the pencil, and keep the largest: that is the one that has to fit. Write the dimensions in the notebook."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "If the adult agrees, take a photo of your object alone, lying on the table, with the ruler next to it. No face, no first name, nothing from your room that could identify you. The photo stays on the adult’s device: it goes neither into Prométhée nor online.\n\nKeep the object near your notebook: you will need it in every lesson."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The notebook has the name of your object, your “I want…” sentence and its dimensions: length and width, or diameter, and height, each with its unit. The object fits the project limits.\n\nTell the adult, if you like: why did you choose this object?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "sketch-before-modelling",
+      "translations": {
+        "fr": {
+          "title": "Dessiner avant de modéliser"
+        },
+        "en": {
+          "title": "Draw before modelling"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "freehand-sketch",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Croquis à main levée",
+              "summary": "Dessine à main levée ton objet et le support imaginé, vu de dessus et vu de face, sur du papier quadrillé.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : dessiner deux vues simples de ton support, de dessus et de face. Un croquis est un dessin simple, à main levée. Il sert à réfléchir avant de construire. Prépare du papier quadrillé, un crayon, une gomme, ton objet et ton carnet.\n\nPour l’adulte : un croquis n’a pas besoin d’être beau. Encouragez l’enfant à recommencer autant qu’il veut. Demandez-lui : « Où est ton objet sur ce dessin ? »"
+                },
+                {
+                  "title": "Sécurité : une table dégagée",
+                  "instruction": "Cette leçon se fait sans outil coupant. Pour tailler ton crayon, utilise un taille-crayon, jamais un cutter. Range le pied à coulisse fermé dans sa boîte : ses becs pointus piquent et tu n’en as pas besoin pour dessiner. Assieds-toi le dos droit, la feuille bien éclairée."
+                },
+                {
+                  "title": "Vue de dessus",
+                  "instruction": "Pose l’objet à côté de la feuille et regarde-le d’au-dessus. Dessine son contour comme tu le vois : un rectangle, un rond ou une autre forme simple. Dessine autour un deuxième contour : c’est le bord de ton support.\n\nEntre les deux, il reste une bande : la paroi, le mur de plastique qui entoure le logement."
+                },
+                {
+                  "title": "Vue de face",
+                  "instruction": "Dessine maintenant le support vu de face, comme si tes yeux étaient au ras de la table. On voit le bloc, et l’objet qui dépasse en haut. Ce qui est caché à l’intérieur se dessine en pointillés : le fond en bas du logement, les parois sur les côtés, et la partie de l’objet enfoncée dans le logement."
+                },
+                {
+                  "title": "Aligner les vues",
+                  "instruction": "Place les deux vues l’une au-dessus de l’autre, alignées : la longueur du support tombe au même endroit sur les deux dessins. Les carreaux t’aident : compte-les. Les plans techniques sont organisés ainsi, avec des vues alignées."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "La forme du support est libre : carré, rond, plus haut que large, avec des coins arrondis, avec une encoche pour attraper l’objet… Dessine au moins deux idées, puis entoure celle que tu préfères.\n\nDans FreeCAD, ce parcours construit un bloc droit, rectangulaire ou rond, avec un creux. Une forme plus compliquée peut rester une idée pour un prochain projet : note-la dans le carnet."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Écris sous le croquis le nom de l’objet et la date, sans ton prénom. Si l’adulte est d’accord, photographie le croquis seul. La photo reste sur l’appareil de l’adulte. Range la feuille dans le carnet."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. La feuille montre la vue de dessus et la vue de face, alignées. On voit le logement, les parois et le fond. Tu as entouré l’idée choisie.\n\nRaconte à l’adulte, si tu veux : qu’est-ce qui a changé entre ta première et ta deuxième idée ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Freehand sketch",
+              "summary": "Draw your object and the holder you imagine by hand, seen from above and from the front, on squared paper.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: draw two simple views of your holder, from above and from the front. A sketch is a simple drawing, made by hand. It helps you think before building. Get squared paper, a pencil, an eraser, your object and your notebook.\n\nFor the adult: a sketch does not need to be beautiful. Encourage the child to start again as often as they like. Ask: “Where is your object in this drawing?”"
+                },
+                {
+                  "title": "Safety: a clear table",
+                  "instruction": "This lesson needs no cutting tool. To sharpen your pencil, use a sharpener, never a craft knife. Put the closed calliper back in its case: its pointed jaws prick and you do not need it to draw. Sit up straight, with the sheet well lit."
+                },
+                {
+                  "title": "Top view",
+                  "instruction": "Put the object next to the sheet and look at it from above. Draw its outline as you see it: a rectangle, a circle or another simple shape. Draw a second outline around it: it is the edge of your holder.\n\nBetween the two, there is a band: the wall, the plastic wall around the recess."
+                },
+                {
+                  "title": "Front view",
+                  "instruction": "Now draw the holder seen from the front, as if your eyes were level with the table. You see the block, and the object sticking out at the top. What is hidden inside is drawn with dotted lines: the floor at the bottom of the recess, the walls on the sides, and the part of the object sitting in the recess."
+                },
+                {
+                  "title": "Line up the views",
+                  "instruction": "Place the two views one above the other, lined up: the length of the holder falls in the same place on both drawings. The squares help you: count them. Technical drawings are organised this way, with lined-up views."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "The shape of the holder is up to you: square, round, taller than wide, with rounded corners, with a notch to grab the object… Draw at least two ideas, then circle the one you prefer.\n\nIn FreeCAD, this course builds a straight block, rectangular or round, with a hollow. A more complicated shape can stay an idea for a future project: write it in the notebook."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write the name of the object and the date under the sketch, without your first name. If the adult agrees, take a photo of the sketch alone. The photo stays on the adult’s device. Put the sheet in the notebook."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The sheet shows the top view and the front view, lined up. You can see the recess, the walls and the floor. You have circled the chosen idea.\n\nTell the adult, if you like: what changed between your first and your second idea?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "dimension-the-sketch",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Coter le croquis",
+              "summary": "Découvre le jeu, calcule les cotes du logement et du support, et écris-les sur ton croquis.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : écrire sur le croquis les cotes utiles, en ajoutant du jeu. Coter, c’est écrire les dimensions sur un dessin. Prépare ton croquis, ton carnet avec les cotes de ton objet, et un crayon de couleur.\n\nPour l’adulte : faites le premier calcul ensemble à voix haute, puis laissez l’enfant faire les suivants. Si un calcul est faux, demandez-lui de le refaire plutôt que de le corriger vous-même."
+                },
+                {
+                  "title": "Sécurité : relire avant de fabriquer",
+                  "instruction": "Une erreur de calcul sur papier ne coûte rien. Une erreur découverte après l’impression coûte du plastique et du temps de machine, et oblige à rouvrir l’imprimante une fois de plus. C’est pour cela que l’adulte relit les cotes avec toi avant chaque impression.\n\nPas d’outil coupant dans cette leçon. Le pied à coulisse reste fermé quand tu ne mesures pas."
+                },
+                {
+                  "title": "Le jeu",
+                  "instruction": "Tu as vu la tolérance dans « Mesurer trois fois » : ni ta mesure ni l’imprimante ne sont parfaites. Si le logement a exactement la cote de l’objet, l’objet risque de ne pas entrer. Le jeu, c’est un petit espace qu’on laisse exprès autour de l’objet pour qu’il entre sans forcer. Comme une main dans un gant : le gant est un peu plus grand que la main.\n\nDans ce parcours, on commence avec 0,5 mm de jeu de chaque côté. Il y a deux côtés : le logement fait donc 1 mm de plus que l’objet. Si tu as mesuré à la règle, au millimètre près, prends 1 mm de chaque côté, donc 2 mm de plus. L’éprouvette, une petite pièce d’essai imprimée plus tard, dira si c’est assez."
+                },
+                {
+                  "title": "Calculer le logement",
+                  "instruction": "Pour la longueur et la largeur de la base de l’objet, calcule : cote de l’objet + 1 mm (ou + 2 mm à la règle). Exemple : un objet de 40,0 mm de long et 20,0 mm de large donne un logement de 41,0 × 21,0 mm. Un objet rond de 30,0 mm de diamètre donne un logement de 31,0 mm de diamètre. Écris le calcul dans le carnet."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis trois nombres :\n- l’épaisseur de la paroi, entre 2 et 4 mm ;\n- l’épaisseur du fond, sous le logement, entre 2 et 4 mm ;\n- la profondeur du logement. Environ un tiers de la hauteur de l’objet est un bon début.\n\nChoisis aussi le style : sobre ou avec une arête arrondie. Plus c’est épais, plus c’est solide, mais plus l’impression est longue."
+                },
+                {
+                  "title": "Calculer le support",
+                  "instruction": "Calcule :\n- longueur du support = longueur du logement + 2 × paroi ;\n- largeur du support = largeur du logement + 2 × paroi ;\n- hauteur du support = profondeur du logement + fond.\n\nExemple avec une paroi de 3 mm, un fond de 3 mm et un logement de 41,0 × 21,0 mm, profond de 22 mm : le support mesure 47,0 mm de long, 27,0 mm de large et 25 mm de haut. Pour un logement rond de 31 mm, le support rond fait 31 + 2 × 3 = 37 mm de diamètre."
+                },
+                {
+                  "title": "Écrire les cotes",
+                  "instruction": "Sur la vue de dessus, écris la longueur et la largeur du logement et du support. Sur la vue de face, écris la hauteur du support, la profondeur du logement et l’épaisseur du fond. Écris en couleur la cote principale : celle du logement, jeu compris."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Dans le carnet, recopie la cote principale, par exemple « logement : 41,0 × 21,0 mm (objet 40,0 × 20,0 + 1 mm de jeu) ». Si l’adulte est d’accord, photographie le croquis coté, sans prénom. La photo reste sur l’appareil de l’adulte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le croquis porte les cotes du logement et du support, la profondeur, le fond et la hauteur. La cote du logement vaut la cote de l’objet plus 1 mm, ou plus 2 mm à la règle. La longueur du support vaut celle du logement plus deux parois, et sa hauteur vaut la profondeur plus le fond. L’adulte a relu les calculs avec toi.\n\nRaconte à l’adulte, si tu veux : avec tes mots, quelle est la différence entre la tolérance et le jeu ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Dimension the sketch",
+              "summary": "Discover clearance, work out the dimensions of the recess and the holder, and write them on your sketch.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: write the useful dimensions on the sketch, adding clearance. Dimensioning means writing the sizes on a drawing. Get your sketch, your notebook with your object’s dimensions, and a coloured pencil.\n\nFor the adult: do the first calculation together out loud, then let the child do the next ones. If a calculation is wrong, ask them to redo it rather than correcting it yourself."
+                },
+                {
+                  "title": "Safety: check before making",
+                  "instruction": "A calculation mistake on paper costs nothing. A mistake found after printing costs plastic and machine time, and means opening the printer one more time. That is why the adult checks the dimensions with you before every print.\n\nNo cutting tool in this lesson. The calliper stays closed when you are not measuring."
+                },
+                {
+                  "title": "Clearance",
+                  "instruction": "You saw tolerance in “Measure three times”: neither your measurement nor the printer is perfect. If the recess has exactly the object’s dimension, the object may not fit. Clearance is a small space left on purpose around the object so that it goes in without forcing. Like a hand in a glove: the glove is a little bigger than the hand.\n\nIn this course, start with 0.5 mm of clearance on each side. There are two sides: so the recess is 1 mm bigger than the object. If you measured with a ruler, to the nearest millimetre, take 1 mm on each side, so 2 mm more. The test piece, a small trial part printed later, will tell you if that is enough."
+                },
+                {
+                  "title": "Work out the recess",
+                  "instruction": "For the length and width of the object’s base, work out: object dimension + 1 mm (or + 2 mm with a ruler). Example: an object 40.0 mm long and 20.0 mm wide gives a recess of 41.0 × 21.0 mm. A round object with a 30.0 mm diameter gives a recess with a 31.0 mm diameter. Write the calculation in the notebook."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose three numbers:\n- the wall thickness, between 2 and 4 mm;\n- the floor thickness, under the recess, between 2 and 4 mm;\n- the depth of the recess. About one third of the object’s height is a good start.\n\nAlso choose the style: plain or with a rounded edge. The thicker it is, the stronger it is, but the longer the print."
+                },
+                {
+                  "title": "Work out the holder",
+                  "instruction": "Work out:\n- holder length = recess length + 2 × wall;\n- holder width = recess width + 2 × wall;\n- holder height = recess depth + floor.\n\nExample with a 3 mm wall, a 3 mm floor and a recess of 41.0 × 21.0 mm, 22 mm deep: the holder is 47.0 mm long, 27.0 mm wide and 25 mm tall. For a 31 mm round recess, the round holder has a diameter of 31 + 2 × 3 = 37 mm."
+                },
+                {
+                  "title": "Write the dimensions",
+                  "instruction": "On the top view, write the length and width of the recess and of the holder. On the front view, write the height of the holder, the depth of the recess and the floor thickness. Write the main dimension in colour: the recess’s, clearance included."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "In the notebook, copy the main dimension, for example “recess: 41.0 × 21.0 mm (object 40.0 × 20.0 + 1 mm clearance)”. If the adult agrees, take a photo of the dimensioned sketch, without a first name. The photo stays on the adult’s device."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The sketch shows the dimensions of the recess and of the holder, the depth, the floor and the height. The recess dimension equals the object dimension plus 1 mm, or plus 2 mm with a ruler. The holder length equals the recess length plus two walls, and its height equals the depth plus the floor. The adult has checked the calculations with you.\n\nTell the adult, if you like: in your own words, what is the difference between tolerance and clearance?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "paper-test",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Le test papier",
+              "summary": "Découpe un gabarit en papier à la taille du logement et vérifie que ton objet y passe, avant de modéliser quoi que ce soit.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : vérifier ton croquis sans imprimer. Un gabarit est un modèle en papier, à taille réelle, qui sert à tester une forme. Prépare une feuille de papier quadrillé ou un carton fin (une boîte de céréales), une règle, un crayon, des ciseaux à bouts ronds, ton objet et ton croquis coté.\n\nPour l’adulte : laissez l’enfant découvrir lui-même si l’objet passe. Un gabarit raté est une bonne nouvelle : l’erreur coûte une feuille, pas une impression."
+                },
+                {
+                  "title": "Sécurité : les ciseaux",
+                  "instruction": "Utilise des ciseaux à bouts ronds. Coupe en gardant tes doigts loin de la lame : l’autre main tient la feuille à côté de la ligne, pas devant. Pour passer les ciseaux à quelqu’un, ferme-les, tiens les lames fermées dans ta main et présente les anneaux à l’autre personne.\n\nPas de cutter dans cette leçon : une lame de cutter glisse facilement sur le carton et coupe profond. Elle demande un apprentissage à part, avec un adulte à côté."
+                },
+                {
+                  "title": "Tracer le logement",
+                  "instruction": "Sur la feuille, trace à la règle un rectangle aux cotes du logement, jeu compris, par exemple 41 × 21 mm. Pour un objet rond, trace simplement un carré dont le côté vaut le diamètre du logement, par exemple 31 mm.\n\nMesure ton tracé : il doit avoir les cotes du croquis, à 0,5 mm près."
+                },
+                {
+                  "title": "Découper une fenêtre",
+                  "instruction": "Plie la feuille en deux : le pli passe au milieu du tracé. Découpe la moitié du tracé en partant du pli, puis déplie. Tu obtiens une fenêtre : un trou à la taille du logement. Mesure-la : à la main, on la découpe à 1 mm près."
+                },
+                {
+                  "title": "Essayer l’objet",
+                  "instruction": "Passe la base de ton objet dans la fenêtre, sans forcer ni déchirer. Observe :\n- il passe et bouge à peine : le jeu a l’air bon ;\n- il ne passe pas ou déchire le papier : le logement est trop petit ;\n- il flotte beaucoup : le logement est trop grand.\n\nLe papier est souple : ce test donne une idée, pas la réponse définitive. L’éprouvette imprimée dira le reste."
+                },
+                {
+                  "title": "Tracer le bord du support",
+                  "instruction": "Autour de la fenêtre, trace le bord du support, à la distance de la paroi choisie, par exemple 3 mm de chaque côté. Pose le gabarit à la place prévue, sur ton bureau ou ton étagère. La place qu’il prend te convient-elle ?"
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Tu décides : garder tes cotes, ou les corriger. Si tu corriges, change le croquis et refais un gabarit. Tu peux aussi changer la place ou la taille du support. Écris ta décision dans le carnet, avec sa raison."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Glisse le gabarit dans le carnet, à côté du croquis. Note « l’objet passe » ou « l’objet ne passe pas », et les cotes finales du logement. Range les ciseaux fermés et jette les chutes de papier."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le tracé a les cotes du logement à 0,5 mm près, la fenêtre découpée à 1 mm près, et ton objet y passe sans forcer. Si tu as corrigé une cote, le croquis montre la nouvelle valeur. Les ciseaux sont rangés.\n\nRaconte à l’adulte, si tu veux : qu’as-tu appris avec ce gabarit que le croquis ne montrait pas ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "The paper test",
+              "summary": "Cut a paper template the size of the recess and check that your object goes through it, before modelling anything.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: check your sketch without printing. A template is a full-size paper model used to test a shape. Get a sheet of squared paper or thin card (a cereal box), a ruler, a pencil, round-tipped scissors, your object and your dimensioned sketch.\n\nFor the adult: let the child find out for themselves whether the object goes through. A failed template is good news: the mistake costs a sheet of paper, not a print."
+                },
+                {
+                  "title": "Safety: scissors",
+                  "instruction": "Use round-tipped scissors. Cut with your fingers away from the blade: your other hand holds the sheet beside the line, not in front of it. To hand the scissors to someone, close them, hold the closed blades in your hand and offer the handles to the other person.\n\nNo craft knife in this lesson: a craft knife blade slips easily on card and cuts deep. It needs separate training, with an adult beside you."
+                },
+                {
+                  "title": "Draw the recess",
+                  "instruction": "On the sheet, use the ruler to draw a rectangle with the recess dimensions, clearance included, for example 41 × 21 mm. For a round object, simply draw a square whose side equals the recess diameter, for example 31 mm.\n\nMeasure your drawing: it should have the sketch dimensions, within 0.5 mm."
+                },
+                {
+                  "title": "Cut a window",
+                  "instruction": "Fold the sheet in two: the fold goes through the middle of the drawing. Cut out half of the drawing starting from the fold, then unfold. You get a window: a hole the size of the recess. Measure it: by hand, you cut it within 1 mm."
+                },
+                {
+                  "title": "Try the object",
+                  "instruction": "Push the base of your object through the window, without forcing or tearing. Look:\n- it goes through and barely moves: the clearance looks right;\n- it does not go through or tears the paper: the recess is too small;\n- it wobbles a lot: the recess is too big.\n\nPaper is soft: this test gives you an idea, not the final answer. The printed test piece will tell you the rest."
+                },
+                {
+                  "title": "Draw the holder’s edge",
+                  "instruction": "Around the window, draw the edge of the holder, at the distance of the chosen wall, for example 3 mm on each side. Put the template where you plan to use it, on your desk or shelf. Are you happy with the space it takes up?"
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "You decide: keep your dimensions, or correct them. If you correct them, change the sketch and make another template. You can also change the place or the size of the holder. Write your decision in the notebook, with its reason."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Slip the template into the notebook, next to the sketch. Write “the object goes through” or “the object does not go through”, and the final recess dimensions. Put the closed scissors away and throw away the paper scraps."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The drawing has the recess dimensions within 0.5 mm, the cut window within 1 mm, and your object goes through without forcing. If you corrected a dimension, the sketch shows the new value. The scissors are put away.\n\nTell the adult, if you like: what did this template teach you that the sketch did not show?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "model-and-print",
+      "translations": {
+        "fr": {
+          "title": "Modéliser et imprimer"
+        },
+        "en": {
+          "title": "Model and print"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "base-sketch",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Esquisse de la base",
+              "summary": "Reporte ton croquis coté dans FreeCAD : une esquisse contrainte aux cotes du support, puis une protrusion à la hauteur calculée.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : construire le bloc de ton support dans FreeCAD, aux cotes de ton croquis. Prépare l’ordinateur avec FreeCAD, une souris, ton croquis coté et ton carnet. Tu as déjà tracé un rectangle coté et fait une protrusion dans le parcours FreeCAD : on reprend ces gestes.\n\nPour l’adulte : restez à côté pour lire les cotes à voix haute, mais ne prenez pas la souris. Ce module suppose les leçons du parcours FreeCAD : « Créer sa première esquisse », « Donner du volume à une esquisse », « Dessiner un cercle coté », « Percer une plaque de part en part », « Placer un trou par ses coordonnées », « Adoucir une arête » et « Préparer un STL depuis FreeCAD ». Si l’enfant bloque, renvoyez-le à la leçon concernée."
+                },
+                {
+                  "title": "Sécurité : l’écran et les noms de fichiers",
+                  "instruction": "Assieds-toi le dos contre le dossier, les pieds posés, l’écran à environ une longueur de bras. Après 15 minutes d’écran, fais une pause : lève-toi et regarde au loin. Les yeux et le dos fatiguent sans prévenir.\n\nNomme tes fichiers sans ton prénom, par exemple support.FCStd. Le fichier FCStd reste sur l’ordinateur. Seul le STL peut aller dans la bibliothèque de l’atelier, partagée entre les comptes de la maison."
+                },
+                {
+                  "title": "Nouvelle esquisse",
+                  "instruction": "Dans FreeCAD, clique sur Fichier → Nouveau, puis choisis l’atelier Part Design. Dans le menu Esquisse, clique sur Créer une esquisse, choisis Plan XY, puis OK. Les axes se croisent au centre : c’est l’origine, le point de départ des cotes."
+                },
+                {
+                  "title": "Si ton support est rectangulaire",
+                  "instruction": "Choisis Créer un rectangle (G puis R). Clique d’abord à l’origine, au croisement des axes, puis plus haut et à droite. Appuie sur Échap pour quitter l’outil.\n\nClique sur le milieu d’un côté horizontal et applique la distance horizontale (L) : saisis la longueur du support, par exemple 47 mm. Clique sur le milieu d’un côté vertical et applique la distance verticale (I) : saisis sa largeur, par exemple 27 mm."
+                },
+                {
+                  "title": "Si ton support est rond",
+                  "instruction": "Choisis le cercle par centre. Survole l’origine et attends l’indicateur de coïncidence avant de cliquer. Clique ensuite un peu plus loin, puis appuie sur Échap.\n\nSélectionne le bord rond et applique la contrainte de diamètre, dans le menu des contraintes : saisis le diamètre du support, par exemple 37 mm."
+                },
+                {
+                  "title": "Vérifier l’esquisse",
+                  "instruction": "Compare les cotes affichées avec le croquis. Le panneau doit indiquer zéro degré de liberté : la forme ne peut plus bouger. Si une forme bouge encore, vérifie que son coin ou son centre est bien attaché à l’origine. Clique sur Fermer."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "La hauteur du support vaut la profondeur du logement plus le fond, par exemple 22 + 3 = 25 mm. Garde celle du croquis, ou change la profondeur si tu as une nouvelle idée, puis recalcule. Sélectionne l’esquisse dans l’arbre, lance Protrusion et saisis la hauteur. Regarde l’aperçu, puis valide.\n\nSi tu changes d’avis plus tard, double-clique sur la protrusion pour changer la valeur : tu n’as rien à redessiner. Note la hauteur choisie dans le carnet."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Clique sur Fichier → Enregistrer sous et nomme le fichier support.FCStd. Note dans le carnet les trois cotes du bloc : longueur, largeur et hauteur, ou diamètre et hauteur. Ce fichier est ta preuve : tu le rouvres à la prochaine leçon."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. support.FCStd s’ouvre et montre un bloc plein aux cotes du croquis, par exemple 47 × 27 × 25 mm ou Ø 37 × 25 mm. L’esquisse a zéro degré de liberté.\n\nSi une cote est fausse, double-clique sur l’esquisse dans l’arbre et corrige-la : se tromper puis corriger fait partie du métier.\n\nRaconte à l’adulte, si tu veux : quelle cote du croquis as-tu utilisée en premier, et pourquoi ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Base sketch",
+              "summary": "Transfer your dimensioned sketch into FreeCAD: a sketch constrained to the holder’s dimensions, then a pad to the calculated height.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: build the block of your holder in FreeCAD, with the dimensions of your sketch. Get the computer with FreeCAD, a mouse, your dimensioned sketch and your notebook. You have already drawn a dimensioned rectangle and made a pad in the FreeCAD course: we reuse those moves.\n\nFor the adult: stay beside the child to read the dimensions out loud, but do not take the mouse. This module assumes the lessons from the FreeCAD course: “Create your first sketch”, “Give a sketch volume”, “Draw a dimensioned circle”, “Cut a through-hole”, “Locate a hole with coordinates”, “Round an edge” and “Prepare an STL from FreeCAD”. If the child gets stuck, point them to the matching lesson."
+                },
+                {
+                  "title": "Safety: the screen and file names",
+                  "instruction": "Sit with your back against the chair, feet on the floor, the screen about an arm’s length away. After 15 minutes of screen time, take a break: stand up and look into the distance. Eyes and back get tired without warning.\n\nName your files without your first name, for example holder.FCStd. The FCStd file stays on the computer. Only the STL may go into the workshop library, shared between the household’s accounts."
+                },
+                {
+                  "title": "New sketch",
+                  "instruction": "In FreeCAD, click File → New, then choose the Part Design workbench. In the Sketch menu, click Create sketch, choose XY Plane, then OK. The axes cross in the middle: this is the origin, the starting point of the dimensions."
+                },
+                {
+                  "title": "If your holder is rectangular",
+                  "instruction": "Choose Create rectangle (G then R). Click first on the origin, where the axes cross, then higher up and to the right. Press Esc to leave the tool.\n\nClick the middle of a horizontal side and apply the horizontal distance (L): enter the holder length, for example 47 mm. Click the middle of a vertical side and apply the vertical distance (I): enter its width, for example 27 mm."
+                },
+                {
+                  "title": "If your holder is round",
+                  "instruction": "Choose the centre-and-rim circle tool. Hover over the origin until the coincidence indicator appears, then click. Click a little further away, then press Esc.\n\nSelect the circular edge and apply the diameter constraint, from the constraints menu: enter the holder diameter, for example 37 mm."
+                },
+                {
+                  "title": "Check the sketch",
+                  "instruction": "Compare the dimensions shown with the sketch. The panel should show zero degrees of freedom: the shape can no longer move. If a shape can still move, check that its corner or centre is attached to the origin. Click Close."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "The holder height equals the recess depth plus the floor, for example 22 + 3 = 25 mm. Keep the one from the sketch, or change the depth if you have a new idea, then work it out again. Select the sketch in the tree, start Pad and enter the height. Look at the preview, then confirm.\n\nIf you change your mind later, double-click the pad to change the value: you do not have to redraw anything. Write the chosen height in the notebook."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Click File → Save As and name the file holder.FCStd. Write the three dimensions of the block in the notebook: length, width and height, or diameter and height. This file is your proof: you open it again in the next lesson."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. holder.FCStd opens and shows a solid block with the sketch dimensions, for example 47 × 27 × 25 mm or Ø 37 × 25 mm. The sketch has zero degrees of freedom.\n\nIf a dimension is wrong, double-click the sketch in the tree and correct it: making a mistake and fixing it is part of the job.\n\nTell the adult, if you like: which dimension from the sketch did you use first, and why?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "dig-the-recess",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Creuser le logement",
+              "summary": "Creuse dans le bloc le logement de ton objet, aux cotes du croquis, en gardant un fond.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : creuser le logement de ton objet aux bonnes cotes, en gardant un fond. Dans FreeCAD, l’outil Cavité enlève de la matière à un solide. Prépare support.FCStd, ton croquis coté et ton carnet.\n\nPour l’adulte : ce qui compte, c’est que l’enfant retrouve sur son croquis chaque nombre qu’il saisit. Demandez-lui : « D’où vient ce nombre ? » La méthode de placement est celle de « Placer un trou par ses coordonnées »."
+                },
+                {
+                  "title": "Sécurité : l’écran et les fichiers",
+                  "instruction": "Assieds-toi le dos contre le dossier, les pieds posés, l’écran à environ une longueur de bras. Après 15 minutes d’écran, fais une pause : lève-toi et regarde au loin. Les yeux et le dos fatiguent sans prévenir.\n\nNomme tes fichiers sans ton prénom, par exemple support.FCStd. Le fichier FCStd reste sur l’ordinateur. Seul le STL peut aller dans la bibliothèque de l’atelier, partagée entre les comptes de la maison."
+                },
+                {
+                  "title": "Dessiner sur la face du dessus",
+                  "instruction": "Ouvre support.FCStd. Affiche la vue de dessus, clique dans la face du dessus du bloc, puis sur Créer une esquisse. Vérifie que les axes se croisent au coin en bas à gauche du bloc, ou en son centre s’il est rond.\n\nSi les axes ne se croisent pas à cet endroit, ferme l’esquisse, supprime-la et appelle l’adulte."
+                },
+                {
+                  "title": "Si ton logement est rectangulaire",
+                  "instruction": "Trace un rectangle entièrement à l’intérieur du bloc. Cote sa longueur à l’horizontale et sa largeur à la verticale avec les cotes du logement, par exemple 41 × 21 mm.\n\nClique sur son coin en bas à gauche et applique la distance horizontale (L) : saisis l’épaisseur de la paroi, par exemple 3 mm. Reclique sur ce coin et applique la distance verticale (I) : 3 mm. Le panneau doit indiquer zéro degré de liberté."
+                },
+                {
+                  "title": "Si ton logement est rond",
+                  "instruction": "Trace un cercle par centre à l’intérieur du bloc et donne-lui le diamètre du logement, par exemple 31 mm. Si ton bloc est rond, sélectionne le centre du cercle et l’origine avec Ctrl, puis applique la coïncidence : le logement est au milieu. Si ton bloc est rectangulaire, place le centre avec une distance horizontale et une distance verticale égales à paroi + rayon, par exemple 3 + 15,5 = 18,5 mm. Le panneau doit indiquer zéro degré de liberté."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis la profondeur finale du logement : celle du croquis, par exemple 22 mm, ou une autre si l’essai papier t’a donné une idée. Elle doit laisser au moins 2 mm de fond sous le logement. Note-la dans le carnet."
+                },
+                {
+                  "title": "Creuser",
+                  "instruction": "Ferme l’esquisse et sélectionne-la dans l’arbre. Lance Cavité, laisse le type Dimension et saisis la profondeur choisie. Elle doit être plus petite que la hauteur du bloc : c’est ce qui garde un fond. Regarde l’aperçu, puis valide. En vue de dessous, le bloc ne doit montrer aucun trou."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Enregistre support.FCStd. Dans le carnet, note la cote du logement et la profondeur saisies dans FreeCAD."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Dans FreeCAD, le bloc a un logement ouvert vers le haut, aux cotes du croquis, entouré de parois et posé sur un fond sans trou. support.FCStd est enregistré.\n\nRaconte à l’adulte, si tu veux : si l’objet n’entre pas, quel nombre changeras-tu dans FreeCAD ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Hollow out the recess",
+              "summary": "Hollow out the recess for your object in the block, with the sketch dimensions, keeping a floor.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: hollow out your object’s recess with the right dimensions, keeping a floor. In FreeCAD, the Pocket tool removes material from a solid. Get holder.FCStd, your dimensioned sketch and your notebook.\n\nFor the adult: what matters is that the child finds every number they type on their sketch. Ask: “Where does this number come from?” The placing method is the one from “Locate a hole with coordinates”."
+                },
+                {
+                  "title": "Safety: the screen and the files",
+                  "instruction": "Sit with your back against the chair, feet on the floor, the screen about an arm’s length away. After 15 minutes of screen time, take a break: stand up and look into the distance. Eyes and back get tired without warning.\n\nName your files without your first name, for example holder.FCStd. The FCStd file stays on the computer. Only the STL may go into the workshop library, shared between the household’s accounts."
+                },
+                {
+                  "title": "Draw on the top face",
+                  "instruction": "Open holder.FCStd. Show the top view, click inside the top face of the block, then click Create sketch. Check that the axes cross at the bottom-left corner of the block, or at its centre if it is round.\n\nIf the axes do not cross at that spot, close the sketch, delete it and call the adult."
+                },
+                {
+                  "title": "If your recess is rectangular",
+                  "instruction": "Draw a rectangle fully inside the block. Set its length horizontally and its width vertically to the recess dimensions, for example 41 × 21 mm.\n\nClick its bottom-left corner and apply the horizontal distance (L): enter the wall thickness, for example 3 mm. Click that corner again and apply the vertical distance (I): 3 mm. The panel should show zero degrees of freedom."
+                },
+                {
+                  "title": "If your recess is round",
+                  "instruction": "Draw a centre-and-rim circle inside the block and give it the recess diameter, for example 31 mm. If your block is round, Ctrl-select the circle centre and the origin, then apply coincidence: the recess is in the middle. If your block is rectangular, place the centre with a horizontal and a vertical distance equal to wall + radius, for example 3 + 15.5 = 18.5 mm. The panel should show zero degrees of freedom."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose the final depth of the recess: the one from the sketch, for example 22 mm, or another if the paper test gave you an idea. It must leave at least 2 mm of floor under the recess. Write it in the notebook."
+                },
+                {
+                  "title": "Hollow out",
+                  "instruction": "Close the sketch and select it in the tree. Start Pocket, keep the Dimension type and enter the chosen depth. It must be smaller than the block height: that is what keeps a floor. Look at the preview, then confirm. In the bottom view, the block should show no hole."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Save holder.FCStd. In the notebook, write the recess dimension and the depth you typed in FreeCAD."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. In FreeCAD, the block has a recess open at the top, with the sketch dimensions, surrounded by walls and sitting on a floor with no hole. holder.FCStd is saved.\n\nTell the adult, if you like: if the object does not fit, which number will you change in FreeCAD?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "finish-and-export",
+          "minutes": 10,
+          "translations": {
+            "fr": {
+              "title": "Finition et export",
+              "summary": "Relis ton modèle, ajoute un arrondi si tu veux, puis exporte ton support en STL.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : relire ton modèle, le finir à ton goût et l’exporter en STL. Un fichier STL décrit seulement la forme en 3D : c’est lui qui va au trancheur. Prépare support.FCStd et ton carnet.\n\nPour l’adulte : c’est le geste de « Préparer un STL depuis FreeCAD ». Demandez à l’enfant quel fichier il rouvrira si une cote change."
+                },
+                {
+                  "title": "Sécurité : l’écran et les fichiers",
+                  "instruction": "Assieds-toi le dos contre le dossier, les pieds posés, l’écran à environ une longueur de bras. Après 15 minutes d’écran, fais une pause : lève-toi et regarde au loin. Les yeux et le dos fatiguent sans prévenir.\n\nNomme tes fichiers sans ton prénom, par exemple support.FCStd. Le fichier FCStd reste sur l’ordinateur. Seul le STL peut aller dans la bibliothèque de l’atelier, partagée entre les comptes de la maison."
+                },
+                {
+                  "title": "Relire le modèle",
+                  "instruction": "Ouvre support.FCStd. Retrouve dans l’arbre la protrusion et la cavité. Double-clique sur chaque esquisse et compare ses cotes au croquis, puis ferme sans rien changer. En vue de dessous, vérifie que le fond n’a aucun trou."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Tu peux laisser ton support tel quel, ou adoucir une arête extérieure du haut avec un congé de 1 mm (Congé), comme dans « Adoucir une arête ». Un congé est un arrondi sur une arête. Sobre ou arrondi : choisis ce qui te plaît, et note ton choix dans le carnet."
+                },
+                {
+                  "title": "Exporter le STL",
+                  "instruction": "Enregistre support.FCStd. Sélectionne le corps (Body) dans l’arbre, puis clique sur Fichier → Exporter. Choisis le type STL et, si l’option est proposée, le format binaire. Nomme le fichier support.stl. C’est le fichier FCStd que tu modifies si une cote change."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Tu as deux fichiers : support.FCStd, qui reste sur l’ordinateur, et support.stl. Tu pourras déposer le STL dans la bibliothèque de l’atelier à la leçon « Essayer mon support ». Note dans le carnet ton choix de finition."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Les cotes des esquisses correspondent au croquis, le fond n’a aucun trou, et support.FCStd et support.stl sont enregistrés.\n\nRaconte à l’adulte, si tu veux : pourquoi garder deux fichiers différents ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Finish and export",
+              "summary": "Check your model, add a rounded edge if you like, then export your holder as an STL file.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: check your model, finish it the way you like and export it as an STL file. An STL file only describes the 3D shape: it is the one that goes to the slicer. Get holder.FCStd and your notebook.\n\nFor the adult: this is the move from “Prepare an STL from FreeCAD”. Ask the child which file they will open again if a dimension changes."
+                },
+                {
+                  "title": "Safety: the screen and the files",
+                  "instruction": "Sit with your back against the chair, feet on the floor, the screen about an arm’s length away. After 15 minutes of screen time, take a break: stand up and look into the distance. Eyes and back get tired without warning.\n\nName your files without your first name, for example holder.FCStd. The FCStd file stays on the computer. Only the STL may go into the workshop library, shared between the household’s accounts."
+                },
+                {
+                  "title": "Check the model",
+                  "instruction": "Open holder.FCStd. Find the Pad and the Pocket in the tree. Double-click each sketch and compare its dimensions with the sketch on paper, then close without changing anything. In the bottom view, check that the floor has no hole."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "You can leave your holder as it is, or soften an outer top edge with a 1 mm fillet (Fillet), as in “Round an edge”. A fillet is a rounded edge. Plain or rounded: choose what you like, and write your choice in the notebook."
+                },
+                {
+                  "title": "Export the STL",
+                  "instruction": "Save holder.FCStd. Select the body (Body) in the tree, then click File → Export. Choose the STL type and, if the option is offered, the binary format. Name the file holder.stl. The FCStd file is the one you edit if a dimension changes."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "You have two files: holder.FCStd, which stays on the computer, and holder.stl. You can put the STL in the workshop library in the lesson “Try my holder”. Write your finishing choice in the notebook."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The sketch dimensions match the paper sketch, the floor has no hole, and holder.FCStd and holder.stl are saved.\n\nTell the adult, if you like: why keep two different files?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "start-test-piece",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Préparer et lancer l’éprouvette",
+              "summary": "Prépare une tranche de 3 mm de ton support, une éprouvette, et lance son impression avec l’adulte aux commandes.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : préparer une petite impression d’essai et la lancer avec l’adulte. Une éprouvette est une petite pièce d’essai. Ici, c’est un cadre de 3 mm d’épaisseur qui a le contour exact du logement. Elle s’imprime en peu de temps et utilise peu de plastique.\n\nPour l’adulte : vous êtes l’opérateur de l’imprimante et l’enfant est copilote, comme dans « Ma première impression ». Vous ouvrez la porte, lancez et arrêtez la machine. La leçon s’arrête au lancement : la mesure se fait à la séance suivante, une fois la machine refroidie. Par précaution, si l’enfant est asthmatique, demandez l’avis de son médecin avant d’imprimer ; pendant l’impression et l’aération, il attend dans une autre pièce."
+                },
+                {
+                  "title": "Sécurité : porte fermée, l’adulte aux commandes",
+                  "instruction": "Pour l’imprimante, l’adulte est l’opérateur et toi le copilote, comme dans « Ma première impression ». L’adulte ouvre la porte, lance et arrête la machine. Tu appuies sur un bouton seulement quand il t’y invite.\n\nRedis les trois règles de l’atelier avec l’adulte :\n1. Porte fermée, mains dehors, pendant que la machine chauffe ou imprime.\n2. Je lis l’écran avant de toucher : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Pourquoi ? Le métal brûle la peau en une minute dès 51 °C. Et l’écran donne la température d’une sonde, un petit capteur caché, pas celle de la surface : on garde une marge. Une machine éteinte n’est pas forcément froide.\n3. Fumée, odeur de brûlé ou bruit bizarre : tu t’éloignes et l’adulte coupe le courant. S’il y a des flammes, tout le monde quitte la pièce et on appelle le 18 ou le 112.\n\nPendant les 20 premières minutes d’une impression, la machine rejette le plus de fines poussières : on ne reste pas le nez devant. On aère la pièce après l’impression. Pas d’impression la nuit ni sans adulte à la maison. Une caméra est dans la machine : ne colle pas ton visage à la vitre.\n\nSi quelqu’un se brûle : eau du robinet, ni glacée ni chaude, pendant 10 minutes, en gardant l’enfant au chaud. Ni glace ni crème. L’adulte appelle le 15 sans hésiter, et pendant l’arrosage si la brûlure est étendue : le 15 dira la suite. Montre du doigt la fiche d’urgence affichée près de la machine avant de commencer."
+                },
+                {
+                  "title": "Créer l’éprouvette",
+                  "instruction": "Dans FreeCAD, ouvre support.FCStd, puis clique sur Fichier → Enregistrer sous et nomme la copie eprouvette.FCStd. Double-clique sur la protrusion et mets 3 mm. Double-clique sur la cavité et choisis le type À travers tout. Tu obtiens un cadre plat, troué à la forme du logement. Si un congé bloque, supprime-le dans cette copie.\n\nSélectionne le corps et exporte eprouvette.stl, en binaire si l’option est proposée. Dos droit, et une pause si tu es devant l’écran depuis 15 minutes."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Tu choisis : imprimer une seule éprouvette avec ton jeu, ou deux côte à côte pour comparer. Pour la deuxième, enregistre une autre copie, eprouvette-large.FCStd, ajoute 0,4 mm aux cotes de l’esquisse de la cavité, soit 0,2 mm de plus de chaque côté, et exporte eprouvette-large.stl. Note ton choix et ta prédiction : l’objet entrera-t-il ?"
+                },
+                {
+                  "title": "Trancher avec l’adulte",
+                  "instruction": "L’adulte ouvre le trancheur du porte-clés, OrcaSlicer ou ElegooSlicer, et importe le ou les fichiers de l’éprouvette. Vérifiez ensemble les mêmes réglages que pour le porte-clés : imprimante Centauri Carbon 2, PLA, plaque PEI texturée. Les cadres sont posés à plat sur le plateau.\n\nTranchez, puis lis la durée prévue et note-la dans le carnet."
+                },
+                {
+                  "title": "Envoyer et lancer",
+                  "instruction": "Pour l’adulte : envoyez le fichier comme pour le porte-clés, par clé USB ou en réseau local. En réseau local, décochez Envoyer & Imprimer (Upload and Print) et Timelapse à chaque envoi : une case restée cochée lance l’impression dès l’envoi, et la caméra filmerait. On lance ensuite depuis l’écran de la machine.\n\nAvant de lancer : tôle propre, face texturée vers le haut et bien à plat, porte fermée, mains dehors, et un adulte devant la machine. Alors seulement, l’adulte t’invite à ouvrir l’icône Fichiers sur l’écran, onglet USB ou Local, à choisir eprouvette et à appuyer sur le bouton de lancement.\n\nSi l’impression a démarré toute seule à l’envoi, l’adulte l’arrête depuis l’écran. Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte, sort la tôle et retire le plastique déjà posé, hors de la machine. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui. Sinon, il remet la tôle propre, face texturée vers le haut et bien à plat, décoche les cases d’envoi, et vous refaites les vérifications : tôle, porte fermée, mains dehors, un adulte devant la machine."
+                },
+                {
+                  "title": "Pendant l’impression",
+                  "instruction": "Regarde la première couche un court moment à travers la vitre, sans coller ton visage, puis recule d’un pas. Une bonne première couche est continue et bien collée.\n\nSi elle se décolle, préviens l’adulte. Ça arrive à tout le monde. L’adulte l’arrête depuis l’écran. Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte, sort la tôle et retire le plastique déjà posé, hors de la machine. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui. Sinon, il remet la tôle propre, face texturée vers le haut et bien à plat, décoche les cases d’envoi, et vous refaites les vérifications : tôle, porte fermée, mains dehors, un adulte devant la machine.\n\nSinon, fais une pause loin de la machine, porte fermée. Un adulte reste dans la maison jusqu’à la fin. À la fin, l’éprouvette refroidit sur le plateau, porte fermée, et on aère la pièce."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note dans le carnet : l’heure de début, la durée prévue, ton choix d’une ou deux éprouvettes et ta prédiction. L’adulte écrit à côté qu’il a lancé l’impression avec toi."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. L’éprouvette est lancée après la vérification de la tôle, de la porte, des mains et de la présence de l’adulte, et sa première couche est continue. Le carnet donne l’heure de début, la durée prévue et ta prédiction. Si l’impression a raté, le carnet dit pourquoi et ce que l’adulte a vérifié.\n\nRaconte à l’adulte, si tu veux : pourquoi tester une tranche plutôt que le support entier ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Prepare and start the test piece",
+              "summary": "Prepare a 3 mm slice of your holder, a test piece, and start printing it with the adult at the controls.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: prepare a small trial print and start it with the adult. A test piece is a small trial part. Here, it is a 3 mm thick frame with the exact outline of the recess. It prints in a short time and uses little plastic.\n\nFor the adult: you are the printer’s operator and the child is the co-pilot, as in “My first print”. You open the door, start and stop the machine. The lesson stops at the start: measuring happens in the next session, once the machine has cooled. As a precaution, if the child has asthma, ask their doctor before printing; during the print and the airing, they wait in another room."
+                },
+                {
+                  "title": "Safety: door closed, the adult at the controls",
+                  "instruction": "For the printer, the adult is the operator and you are the co-pilot, as in “My first print”. The adult opens the door, starts and stops the machine. You press a button only when the adult invites you to.\n\nSay the three workshop rules again with the adult:\n1. Door closed, hands out, while the machine heats up or prints.\n2. I read the screen before touching: no print running, nozzle below 45 °C and bed below 40 °C. Why? Metal burns the skin in one minute from 51 °C. And the screen shows the temperature of a probe, a small hidden sensor, not the temperature of the surface: we keep a margin. A machine that is switched off is not necessarily cold.\n3. Smoke, a burning smell or a strange noise: you move away and the adult cuts the power. If there are flames, everyone leaves the room and you call 18 or 112.\n\nDuring the first 20 minutes of a print, the machine gives off the most fine dust: do not stay with your nose in front of it. Air the room after printing. No printing at night or without an adult at home. There is a camera in the machine: do not press your face to the glass.\n\nIf someone gets burnt: tap water, neither ice-cold nor hot, for 10 minutes, keeping the child warm. No ice and no cream. The adult calls 15 without hesitating, and during the rinsing if the burn is large: 15 will say what to do next. Point to the emergency sheet posted near the machine before you start."
+                },
+                {
+                  "title": "Make the test piece",
+                  "instruction": "In FreeCAD, open holder.FCStd, then click File → Save As and name the copy testpiece.FCStd. Double-click the pad and set 3 mm. Double-click the Pocket feature and choose the Through all type. You get a flat frame with a hole shaped like the recess. If a fillet gets in the way, delete it in this copy.\n\nSelect the body and export testpiece.stl, as binary if the option is offered. Sit up straight, and take a break if you have been at the screen for 15 minutes."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "You choose: print a single test piece with your clearance, or two side by side to compare. For the second one, save another copy, testpiece-wide.FCStd, add 0.4 mm to the dimensions of the Pocket sketch, that is 0.2 mm more on each side, and export testpiece-wide.stl. Write your choice and your prediction: will the object fit?"
+                },
+                {
+                  "title": "Slice with the adult",
+                  "instruction": "The adult opens the keychain’s slicer, OrcaSlicer or ElegooSlicer, and imports the test piece file or files. Check together the same settings as for the keychain: Centauri Carbon 2 printer, PLA, textured PEI plate. The frames lie flat on the bed.\n\nSlice, then read the estimated time and write it in the notebook."
+                },
+                {
+                  "title": "Send and start",
+                  "instruction": "For the adult: send the file as for the keychain, by USB stick or over the local network. On the local network, untick Upload and Print and Time-lapse every time: a box left ticked starts the print as soon as it is sent, and the camera would film. You then start from the machine’s screen.\n\nBefore starting: clean sheet, textured side up and lying flat, door closed, hands out, and an adult in front of the machine. Only then does the adult invite you to open the Files icon on the screen, USB or Local tab, choose testpiece and press the start button.\n\nIf the print started by itself when sent, the adult stops it from the screen. Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door, take out the sheet and remove the plastic already laid, outside the machine. If they see plastic stuck around the nozzle, nothing is restarted today. Otherwise, they put the sheet back clean, textured side up and lying flat, untick the sending boxes, and you redo the checks: sheet, door closed, hands out, an adult in front of the machine."
+                },
+                {
+                  "title": "During the print",
+                  "instruction": "Watch the first layer for a short moment through the glass, without pressing your face to it, then step back. A good first layer is continuous and well stuck.\n\nIf it comes loose, tell the adult. It happens to everyone. The adult stops it from the screen. Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door, take out the sheet and remove the plastic already laid, outside the machine. If they see plastic stuck around the nozzle, nothing is restarted today. Otherwise, they put the sheet back clean, textured side up and lying flat, untick the sending boxes, and you redo the checks: sheet, door closed, hands out, an adult in front of the machine.\n\nOtherwise, take a break away from the machine, door closed. An adult stays in the house until the end. At the end, the test piece cools on the bed, door closed, and the room is aired."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write in the notebook: the start time, the estimated time, your choice of one or two test pieces and your prediction. The adult writes next to it that they started the print with you."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The test piece was started after checking the sheet, the door, the hands and the adult’s presence, and its first layer is continuous. The notebook gives the start time, the estimated time and your prediction. If the print failed, the notebook says why and what the adult checked.\n\nTell the adult, if you like: why test a slice rather than the whole holder?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "measure-test-piece",
+          "minutes": 10,
+          "translations": {
+            "fr": {
+              "title": "Mesurer l’éprouvette et décider",
+              "summary": "Sors l’éprouvette refroidie, mesure-la, essaie ton objet dedans et décide du jeu à garder.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : mesurer l’éprouvette, essayer ton objet et décider du jeu. Prépare le pied à coulisse, ton objet et ton carnet.\n\nPour l’adulte : vous ouvrez la porte après avoir lu les températures avec l’enfant. Laissez-le mesurer et décider seul, puis demandez-lui d’expliquer sa décision."
+                },
+                {
+                  "title": "Sécurité : attendre le froid",
+                  "instruction": "On n’ouvre la porte qu’après avoir lu l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, on attend : le métal brûle la peau en une minute dès 51 °C, et l’écran lit une sonde, pas la surface. C’est l’adulte qui ouvre la porte.\n\nAvant l’ébavurage, les bords d’un objet imprimé peuvent un peu couper. Montre les bavures à l’adulte : c’est lui qui les retire, lunettes sur le nez, et tu gardes ton visage à distance, car un petit bout de plastique peut sauter. Le grattoir et la pince coupante restent dans ses mains. Les chutes vont à la poubelle, hors de portée des enfants de moins de 3 ans.\n\nSi quelqu’un se brûle : eau du robinet, ni glacée ni chaude, pendant 10 minutes, en gardant l’enfant au chaud. Ni glace ni crème. L’adulte appelle le 15 sans hésiter, et pendant l’arrosage si la brûlure est étendue : le 15 dira la suite."
+                },
+                {
+                  "title": "Sortir l’éprouvette",
+                  "instruction": "Lis l’écran avec l’adulte : impression terminée, buse sous 45 °C, plateau sous 40 °C. Sinon, attends et relis toutes les quelques minutes. Note les deux valeurs dans le carnet.\n\nL’adulte ouvre la porte. Retire la tôle en la tenant par les bords et pose-la sur la table, hors de la machine. Courbe-la doucement, comme une page qu’on plie à peine : l’éprouvette se décolle. S’il résiste, courbe dans l’autre sens plutôt que de forcer. Ne plie jamais la tôle trop fort. Remets la tôle propre et bien à plat, puis l’adulte ferme la porte. Aérez la pièce."
+                },
+                {
+                  "title": "Mesurer",
+                  "instruction": "Avec les petits becs du haut, mesure l’intérieur du cadre dans les deux sens, ou son diamètre. Compare avec la cote prévue, par exemple 41,0 mm, et écris la différence. Un creux imprimé sort souvent un peu différent de la cote : c’est l’écart. C’est pour lui qu’on a prévu du jeu."
+                },
+                {
+                  "title": "Essayer l’objet",
+                  "instruction": "Essaie l’objet par le dessus du cadre, sans forcer. S’il ne bloque que sur la face qui touchait la tôle, c’est la première couche, un peu écrasée : garde ton jeu. Si tu as imprimé deux éprouvettes, essaie les deux."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Trois cas possibles :\n- l’objet entre sans forcer et bouge à peine : tu gardes ton jeu ;\n- l’objet force ou n’entre pas : augmente le jeu, par exemple de 0,2 mm de chaque côté, donc 0,4 mm de plus sur la cote ;\n- l’objet flotte beaucoup : diminue le jeu de la même façon.\n\nC’est toi qui décides. Si tu changes beaucoup, tu peux refaire une éprouvette une autre fois. Un premier essai raté est normal : c’est justement à ça que sert une éprouvette."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note dans le carnet : les températures lues avant d’ouvrir, la cote prévue, la cote mesurée, ce que fait l’objet, et la nouvelle cote du logement si tu la changes. Compare avec ta prédiction. Garde l’éprouvette avec ton carnet, hors de portée des enfants de moins de 3 ans."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. L’éprouvette est décollée à froid. Le carnet donne les températures lues, la cote prévue, la cote mesurée à l’intérieur du cadre et ta décision sur le jeu. L’objet a été essayé par le dessus du cadre. La tôle est en place, la porte fermée et la pièce aérée.\n\nRaconte à l’adulte, si tu veux : ta prédiction était-elle juste ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Measure the test piece and decide",
+              "summary": "Take out the cooled test piece, measure it, try your object in it and decide which clearance to keep.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: measure the test piece, try your object and decide on the clearance. Get the calliper, your object and your notebook.\n\nFor the adult: you open the door after reading the temperatures with the child. Let them measure and decide alone, then ask them to explain their decision."
+                },
+                {
+                  "title": "Safety: wait for it to cool",
+                  "instruction": "The door is opened only after reading the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait: metal burns the skin in one minute from 51 °C, and the screen reads a probe, not the surface. The adult opens the door.\n\nBefore deburring, the edges of a printed object can be a little sharp. Show the burrs to the adult: they remove them, safety glasses on, and you keep your face away, because a small bit of plastic can fly off. The scraper and the cutting pliers stay in their hands. Scraps go in the bin, out of reach of children under 3.\n\nIf someone gets burnt: tap water, neither ice-cold nor hot, for 10 minutes, keeping the child warm. No ice and no cream. The adult calls 15 without hesitating, and during the rinsing if the burn is large: 15 will say what to do next."
+                },
+                {
+                  "title": "Take out the test piece",
+                  "instruction": "Read the screen with the adult: print finished, nozzle below 45 °C, bed below 40 °C. Otherwise, wait and read again every few minutes. Write both values in the notebook.\n\nThe adult opens the door. Take out the sheet holding it by the edges and lay it on the table, outside the machine. Bend it gently, like a page you barely fold: the test piece comes off. If it resists, bend the other way instead of forcing. Never bend the sheet too hard. Put the sheet back clean and flat, then the adult closes the door. Air the room."
+                },
+                {
+                  "title": "Measure",
+                  "instruction": "With the small upper jaws, measure the inside of the frame in both directions, or its diameter. Compare with the planned dimension, for example 41.0 mm, and write down the difference. A printed hollow often comes out a little different from the dimension: that is the deviation. It is because of it that we planned clearance."
+                },
+                {
+                  "title": "Try the object",
+                  "instruction": "Try the object from the top of the frame, without forcing. If it only sticks on the face that touched the sheet, it is the first layer, slightly squashed: keep your clearance. If you printed two test pieces, try both."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Three possible cases:\n- the object goes in without forcing and barely moves: keep your clearance;\n- the object is tight or does not go in: increase the clearance, for example by 0.2 mm on each side, so 0.4 mm more on the dimension;\n- the object wobbles a lot: reduce the clearance the same way.\n\nYou decide. If you change a lot, you can make another test piece another time. A first try that fails is normal: that is exactly what a test piece is for."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write in the notebook: the temperatures read before opening, the planned dimension, the measured dimension, what the object does, and the new recess dimension if you change it. Compare with your prediction. Keep the test piece with your notebook, out of reach of children under 3."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The test piece was removed once cold. The notebook gives the temperatures read, the planned dimension, the dimension measured inside the frame and your decision about the clearance. The object was tried from the top of the frame. The sheet is in place, the door closed and the room aired.\n\nTell the adult, if you like: was your prediction right?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "start-full-print",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Préparer et lancer le support",
+              "summary": "Corrige la cote si l’éprouvette l’a demandé, choisis ta couleur et lance l’impression du support entier avec l’adulte.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : préparer ton support corrigé et lancer son impression avec l’adulte. Prépare support.FCStd, ton carnet avec ta décision sur le jeu, et ton objet.\n\nPour l’adulte : vous restez l’opérateur de l’imprimante. L’impression peut durer plusieurs heures : lancez-la quand un adulte reste à la maison jusqu’à la fin, jamais la nuit. L’essai de l’objet se fait à une autre séance, une fois la machine refroidie. Par précaution, si l’enfant est asthmatique, demandez l’avis de son médecin avant d’imprimer ; pendant l’impression et l’aération, il attend dans une autre pièce."
+                },
+                {
+                  "title": "Sécurité : porte fermée, l’adulte aux commandes",
+                  "instruction": "Pour l’imprimante, l’adulte est l’opérateur et toi le copilote, comme dans « Ma première impression ». L’adulte ouvre la porte, lance et arrête la machine. Tu appuies sur un bouton seulement quand il t’y invite.\n\nRedis les trois règles de l’atelier avec l’adulte :\n1. Porte fermée, mains dehors, pendant que la machine chauffe ou imprime.\n2. Je lis l’écran avant de toucher : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Pourquoi ? Le métal brûle la peau en une minute dès 51 °C. Et l’écran donne la température d’une sonde, un petit capteur caché, pas celle de la surface : on garde une marge. Une machine éteinte n’est pas forcément froide.\n3. Fumée, odeur de brûlé ou bruit bizarre : tu t’éloignes et l’adulte coupe le courant. S’il y a des flammes, tout le monde quitte la pièce et on appelle le 18 ou le 112.\n\nPendant les 20 premières minutes d’une impression, la machine rejette le plus de fines poussières : on ne reste pas le nez devant. On aère la pièce après l’impression. Pas d’impression la nuit ni sans adulte à la maison. Une caméra est dans la machine : ne colle pas ton visage à la vitre.\n\nSi quelqu’un se brûle : eau du robinet, ni glacée ni chaude, pendant 10 minutes, en gardant l’enfant au chaud. Ni glace ni crème. L’adulte appelle le 15 sans hésiter, et pendant l’arrosage si la brûlure est étendue : le 15 dira la suite. Montre du doigt la fiche d’urgence affichée près de la machine avant de commencer."
+                },
+                {
+                  "title": "Corriger la cote",
+                  "instruction": "Ouvre support.FCStd. Si tu as changé le jeu, double-clique sur l’esquisse du logement et remplace les cotes, par exemple 41,0 par 41,4 mm. Une paroi devient juste un peu plus fine : pour un petit changement, ce n’est pas un problème. Ferme l’esquisse, vérifie le modèle et enregistre.\n\nExporte de nouveau support.stl en remplaçant l’ancien, en binaire si l’option est proposée. Si tu n’as rien changé, garde les fichiers tels quels. Dos droit, et une pause si tu es devant l’écran depuis 15 minutes."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis la couleur du PLA parmi les bobines de l’atelier. Si ce n’est pas celle qui est chargée, c’est l’adulte qui change le filament, avec la leçon « Charger et décharger le PLA » du parcours « Premiers pas avec l’imprimante 3D — Centauri Carbon 2 » : le changement chauffe la buse. Tu regardes de loin, et la porte reste fermée pendant la purge, quand la buse pousse un peu de plastique pour se vider."
+                },
+                {
+                  "title": "Trancher et lire la durée",
+                  "instruction": "L’adulte importe support.stl dans le trancheur, avec les mêmes réglages que pour l’éprouvette. Le fond est posé sur le plateau et le logement est ouvert vers le haut : ainsi, il n’y a besoin d’aucun support d’impression, ces petites colonnes provisoires que le trancheur ajoute sous les parties en l’air.\n\nTranchez. Lis la durée prévue et la quantité de filament, et note-les. Si la durée vous paraît trop longue, vous pouvez revenir à FreeCAD pour réduire la profondeur : c’est votre choix."
+                },
+                {
+                  "title": "Envoyer et lancer",
+                  "instruction": "Pour l’adulte : envoyez le fichier comme pour le porte-clés, par clé USB ou en réseau local. En réseau local, décochez Envoyer & Imprimer (Upload and Print) et Timelapse à chaque envoi : une case restée cochée lance l’impression dès l’envoi, et la caméra filmerait. On lance ensuite depuis l’écran de la machine.\n\nAvant de lancer : tôle propre, face texturée vers le haut et bien à plat, porte fermée, mains dehors, et un adulte devant la machine. Alors seulement, l’adulte t’invite à ouvrir l’icône Fichiers sur l’écran, onglet USB ou Local, à choisir support et à appuyer sur le bouton de lancement.\n\nSi l’impression a démarré toute seule à l’envoi, l’adulte l’arrête depuis l’écran. Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte, sort la tôle et retire le plastique déjà posé, hors de la machine. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui. Sinon, il remet la tôle propre, face texturée vers le haut et bien à plat, décoche les cases d’envoi, et vous refaites les vérifications : tôle, porte fermée, mains dehors, un adulte devant la machine."
+                },
+                {
+                  "title": "Pendant l’impression",
+                  "instruction": "Regarde la première couche un court moment à travers la vitre, sans coller ton visage, puis recule d’un pas. Une bonne première couche est continue et bien collée.\n\nSi elle se décolle, préviens l’adulte. Ça arrive à tout le monde. L’adulte l’arrête depuis l’écran. Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte, sort la tôle et retire le plastique déjà posé, hors de la machine. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui. Sinon, il remet la tôle propre, face texturée vers le haut et bien à plat, décoche les cases d’envoi, et vous refaites les vérifications : tôle, porte fermée, mains dehors, un adulte devant la machine.\n\nSinon, tu n’as pas besoin de rester devant. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps. À la fin, le support refroidit sur le plateau, porte fermée, et on aère la pièce."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note dans le carnet : la cote du logement utilisée, la couleur, l’heure de début, la durée prévue et la quantité de filament. L’adulte écrit à côté qu’il a lancé l’impression avec toi."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le support est lancé après la vérification de la tôle, de la porte, des mains et de la présence de l’adulte, et sa première couche est continue. Le carnet donne la cote utilisée, l’heure de début et la durée prévue. Si l’impression a raté, le carnet dit pourquoi et ce que l’adulte a vérifié.\n\nRaconte à l’adulte, si tu veux : qu’as-tu changé grâce à l’éprouvette ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Prepare and start the holder",
+              "summary": "Correct the dimension if the test piece asked for it, choose your colour and start printing the whole holder with the adult.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: prepare your corrected holder and start printing it with the adult. Get holder.FCStd, your notebook with your clearance decision, and your object.\n\nFor the adult: you remain the printer’s operator. The print can take several hours: start it when an adult stays at home until the end, never at night. Trying the object happens in another session, once the machine has cooled. As a precaution, if the child has asthma, ask their doctor before printing; during the print and the airing, they wait in another room."
+                },
+                {
+                  "title": "Safety: door closed, the adult at the controls",
+                  "instruction": "For the printer, the adult is the operator and you are the co-pilot, as in “My first print”. The adult opens the door, starts and stops the machine. You press a button only when the adult invites you to.\n\nSay the three workshop rules again with the adult:\n1. Door closed, hands out, while the machine heats up or prints.\n2. I read the screen before touching: no print running, nozzle below 45 °C and bed below 40 °C. Why? Metal burns the skin in one minute from 51 °C. And the screen shows the temperature of a probe, a small hidden sensor, not the temperature of the surface: we keep a margin. A machine that is switched off is not necessarily cold.\n3. Smoke, a burning smell or a strange noise: you move away and the adult cuts the power. If there are flames, everyone leaves the room and you call 18 or 112.\n\nDuring the first 20 minutes of a print, the machine gives off the most fine dust: do not stay with your nose in front of it. Air the room after printing. No printing at night or without an adult at home. There is a camera in the machine: do not press your face to the glass.\n\nIf someone gets burnt: tap water, neither ice-cold nor hot, for 10 minutes, keeping the child warm. No ice and no cream. The adult calls 15 without hesitating, and during the rinsing if the burn is large: 15 will say what to do next. Point to the emergency sheet posted near the machine before you start."
+                },
+                {
+                  "title": "Correct the dimension",
+                  "instruction": "Open holder.FCStd. If you changed the clearance, double-click the recess sketch and replace the dimensions, for example 41.0 with 41.4 mm. One wall gets just a little thinner: for a small change, that is not a problem. Close the sketch, check the model and save.\n\nExport holder.stl again, replacing the old one, as binary if the option is offered. If you changed nothing, keep the files as they are. Sit up straight, and take a break if you have been at the screen for 15 minutes."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose the PLA colour from the workshop’s spools. If it is not the one loaded, the adult changes the filament, with the lesson “Load and unload PLA” in the course “First steps with the 3D printer — Centauri Carbon 2”: changing it heats the nozzle. You watch from a distance, and the door stays closed during the purge, when the nozzle pushes out a little plastic to empty itself."
+                },
+                {
+                  "title": "Slice and read the time",
+                  "instruction": "The adult imports holder.stl into the slicer, with the same settings as for the test piece. The floor lies on the bed and the recess opens upwards: this way, no print supports are needed, those small temporary columns the slicer adds under parts hanging in the air.\n\nSlice. Read the estimated time and the amount of filament, and write them down. If the time seems too long to you, you can go back to FreeCAD to reduce the depth: it is your choice."
+                },
+                {
+                  "title": "Send and start",
+                  "instruction": "For the adult: send the file as for the keychain, by USB stick or over the local network. On the local network, untick Upload and Print and Time-lapse every time: a box left ticked starts the print as soon as it is sent, and the camera would film. You then start from the machine’s screen.\n\nBefore starting: clean sheet, textured side up and lying flat, door closed, hands out, and an adult in front of the machine. Only then does the adult invite you to open the Files icon on the screen, USB or Local tab, choose holder and press the start button.\n\nIf the print started by itself when sent, the adult stops it from the screen. Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door, take out the sheet and remove the plastic already laid, outside the machine. If they see plastic stuck around the nozzle, nothing is restarted today. Otherwise, they put the sheet back clean, textured side up and lying flat, untick the sending boxes, and you redo the checks: sheet, door closed, hands out, an adult in front of the machine."
+                },
+                {
+                  "title": "During the print",
+                  "instruction": "Watch the first layer for a short moment through the glass, without pressing your face to it, then step back. A good first layer is continuous and well stuck.\n\nIf it comes loose, tell the adult. It happens to everyone. The adult stops it from the screen. Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door, take out the sheet and remove the plastic already laid, outside the machine. If they see plastic stuck around the nozzle, nothing is restarted today. Otherwise, they put the sheet back clean, textured side up and lying flat, untick the sending boxes, and you redo the checks: sheet, door closed, hands out, an adult in front of the machine.\n\nOtherwise, you do not need to stay in front of it. An adult stays in the house until the end and checks on the machine from time to time. At the end, the holder cools on the bed, door closed, and the room is aired."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write in the notebook: the recess dimension used, the colour, the start time, the estimated time and the amount of filament. The adult writes next to it that they started the print with you."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The holder was started after checking the sheet, the door, the hands and the adult’s presence, and its first layer is continuous. The notebook gives the dimension used, the start time and the estimated time. If the print failed, the notebook says why and what the adult checked.\n\nTell the adult, if you like: what did you change thanks to the test piece?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "try-my-holder",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Essayer mon support",
+              "summary": "Sors le support refroidi, pose ton objet dedans, mesure le résultat et décide de la suite.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : vérifier que ton objet entre dans ton support comme prévu, et mesurer le résultat. Prépare le pied à coulisse, ton objet et ton carnet.\n\nPour l’adulte : si le support ne convient pas, aidez l’enfant à trouver la cote à changer, sans la changer à sa place."
+                },
+                {
+                  "title": "Sécurité : attendre le froid",
+                  "instruction": "On n’ouvre la porte qu’après avoir lu l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, on attend : le métal brûle la peau en une minute dès 51 °C, et l’écran lit une sonde, pas la surface. C’est l’adulte qui ouvre la porte.\n\nAvant l’ébavurage, les bords d’un objet imprimé peuvent un peu couper. Montre les bavures à l’adulte : c’est lui qui les retire, lunettes sur le nez, et tu gardes ton visage à distance, car un petit bout de plastique peut sauter. Le grattoir et la pince coupante restent dans ses mains. Les chutes vont à la poubelle, hors de portée des enfants de moins de 3 ans.\n\nSi quelqu’un se brûle : eau du robinet, ni glacée ni chaude, pendant 10 minutes, en gardant l’enfant au chaud. Ni glace ni crème. L’adulte appelle le 15 sans hésiter, et pendant l’arrosage si la brûlure est étendue : le 15 dira la suite."
+                },
+                {
+                  "title": "Sortir le support",
+                  "instruction": "Lis l’écran avec l’adulte : impression terminée, buse sous 45 °C, plateau sous 40 °C. Sinon, attends et relis toutes les quelques minutes. Note les deux valeurs dans le carnet.\n\nL’adulte ouvre la porte. Retire la tôle en la tenant par les bords et pose-la sur la table, hors de la machine. Courbe-la doucement, comme une page qu’on plie à peine : le support se décolle. S’il résiste, courbe dans l’autre sens plutôt que de forcer. Ne plie jamais la tôle trop fort. Remets la tôle propre et bien à plat, puis l’adulte ferme la porte. Aérez la pièce."
+                },
+                {
+                  "title": "Essayer et mesurer",
+                  "instruction": "Pose ton objet dans le logement. Avec les petits becs du haut, mesure l’intérieur du logement. Avec la jauge de profondeur, mesure sa profondeur : pose le bout de la règle sur le bord du support et fais descendre la tige jusqu’au fond. Note les cotes réelles à côté des cotes prévues."
+                },
+                {
+                  "title": "Si ça ne va pas",
+                  "instruction": "L’objet force, flotte, ou le support se renverse ? Ce n’est pas un échec : c’est une information. Écris ce qui ne va pas et la cote que tu changerais. Tu pourras modifier support.FCStd et réimprimer une autre fois, quand vous le déciderez ensemble. Les ingénieurs font souvent plusieurs essais avant la bonne version."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis où ton support va vivre : sur ton bureau, une étagère, ou ailleurs. Tu peux aussi le décorer, avec des autocollants ou un feutre, ou le garder tel quel."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Si l’adulte est d’accord, photographie ton objet dans son support : sans visage, sans prénom, et sans rien de ta chambre qui permette de te reconnaître. La photo reste sur l’appareil de l’adulte.\n\nDans Prométhée, l’encart « Ma réalisation » est facultatif : il rattache à la leçon un fichier STL déposé dans la bibliothèque de l’atelier. Tu peux y déposer support.stl s’il ne porte ni prénom ni initiales. Le fichier FCStd reste sur l’ordinateur."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le support est décollé à froid. Ton objet est posé dans le logement, ou le carnet dit ce qui l’en empêche et quelle cote changer. Le carnet donne les cotes prévues et les cotes mesurées. La tôle est en place, la porte fermée et la pièce aérée.\n\nRaconte à l’adulte, si tu veux : est-ce que ton support répond à ta phrase « Je veux que… » ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Try my holder",
+              "summary": "Take out the cooled holder, put your object in it, measure the result and decide what comes next.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: check that your object fits in your holder as planned, and measure the result. Get the calliper, your object and your notebook.\n\nFor the adult: if the holder does not work, help the child find the dimension to change, without changing it for them."
+                },
+                {
+                  "title": "Safety: wait for it to cool",
+                  "instruction": "The door is opened only after reading the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait: metal burns the skin in one minute from 51 °C, and the screen reads a probe, not the surface. The adult opens the door.\n\nBefore deburring, the edges of a printed object can be a little sharp. Show the burrs to the adult: they remove them, safety glasses on, and you keep your face away, because a small bit of plastic can fly off. The scraper and the cutting pliers stay in their hands. Scraps go in the bin, out of reach of children under 3.\n\nIf someone gets burnt: tap water, neither ice-cold nor hot, for 10 minutes, keeping the child warm. No ice and no cream. The adult calls 15 without hesitating, and during the rinsing if the burn is large: 15 will say what to do next."
+                },
+                {
+                  "title": "Take out the holder",
+                  "instruction": "Read the screen with the adult: print finished, nozzle below 45 °C, bed below 40 °C. Otherwise, wait and read again every few minutes. Write both values in the notebook.\n\nThe adult opens the door. Take out the sheet holding it by the edges and lay it on the table, outside the machine. Bend it gently, like a page you barely fold: the holder comes off. If it resists, bend the other way instead of forcing. Never bend the sheet too hard. Put the sheet back clean and flat, then the adult closes the door. Air the room."
+                },
+                {
+                  "title": "Try and measure",
+                  "instruction": "Put your object in the recess. With the small upper jaws, measure the inside of the recess. With the depth gauge, measure its depth: rest the end of the ruler on the edge of the holder and lower the rod to the bottom. Write the real dimensions next to the planned ones."
+                },
+                {
+                  "title": "If it does not work",
+                  "instruction": "Is the object tight, wobbly, or does the holder tip over? It is not a failure: it is information. Write down what is wrong and the dimension you would change. You can edit holder.FCStd and print again another time, when you decide together. Engineers often make several tries before the right version."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose where your holder will live: on your desk, a shelf, or somewhere else. You can also decorate it, with stickers or a marker, or keep it as it is."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "If the adult agrees, take a photo of your object in its holder: no face, no first name, and nothing from your room that could identify you. The photo stays on the adult’s device.\n\nIn Prométhée, the “My creation” box is optional: it links an STL file from the workshop library to the lesson. You can add holder.stl if it carries no first name or initials. The FCStd file stays on the computer."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The holder was removed once cold. Your object sits in the recess, or the notebook says what stops it and which dimension to change. The notebook gives the planned and the measured dimensions. The sheet is in place, the door closed and the room aired.\n\nTell the adult, if you like: does your holder meet your “I want…” sentence?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "tell-my-object",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Raconter mon objet",
+              "summary": "Rédige une fiche d’une page sur ton objet : le besoin, le croquis, la cote corrigée, le résultat et ce que tu changerais la prochaine fois.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : raconter ton objet sur une fiche d’une page, pour que quelqu’un d’autre puisse le refaire. Documenter, c’est garder la trace de ce qu’on a fait et pourquoi. Prépare une feuille, ton carnet, ton croquis, ton gabarit, ton éprouvette et ton support.\n\nPour l’adulte : c’est l’enfant qui écrit. Aidez-le à retrouver les étapes en posant des questions, sans dicter. L’orthographe ne compte pas ici."
+                },
+                {
+                  "title": "Sécurité : ranger l’atelier",
+                  "instruction": "Referme le pied à coulisse et range-le dans sa boîte : ses becs pointus piquent, et sa pile reste à l’intérieur, couvercle fermé. Les chutes de plastique et de papier vont à la poubelle. L’éprouvette, la pièce de 1 € et le dé restent hors de portée des enfants de moins de 3 ans, qui pourraient les avaler.\n\nLa fiche reste sur papier. Si tu veux montrer l’objet, dessine-le : une photo resterait sur l’appareil de l’adulte."
+                },
+                {
+                  "title": "Le besoin",
+                  "instruction": "En haut de la fiche, écris le nom de l’objet et ta phrase « Je veux que… »."
+                },
+                {
+                  "title": "Le croquis et les cotes",
+                  "instruction": "Recopie en petit la vue de dessus et la vue de face. Écris la cote de l’objet, le jeu choisi et la cote du logement."
+                },
+                {
+                  "title": "La cote corrigée",
+                  "instruction": "Écris ce que l’éprouvette t’a appris : la cote prévue, la cote mesurée, et la cote finalement utilisée. Si tu n’as rien changé, écris pourquoi."
+                },
+                {
+                  "title": "Le résultat",
+                  "instruction": "Dessine le support fini avec l’objet dedans. Écris une phrase : est-ce qu’il répond à ton besoin ?"
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Écris ce que tu changerais la prochaine fois : une cote, la forme, la couleur, une encoche, un autre objet… C’est ta fiche : ajoute ce que tu veux, un titre, un dessin, un conseil pour un autre enfant."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Montre ta fiche à l’adulte et explique-la avec tes mots. Range-la dans le carnet avec le croquis, le gabarit et l’éprouvette."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. La fiche d’une page contient le besoin, le croquis coté, la cote prévue et la cote corrigée, le résultat et ce que tu changerais. Quelqu’un qui la lit sait quelle cote mesurer et quel jeu ajouter. L’atelier est rangé.\n\nRaconte à l’adulte, si tu veux : de quoi es-tu le plus fier dans ce projet ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Tell the story of my object",
+              "summary": "Write a one-page sheet about your object: the need, the sketch, the corrected dimension, the result and what you would change next time.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: tell the story of your object on a one-page sheet, so that someone else could make it again. Documenting means keeping track of what you did and why. Get a sheet of paper, your notebook, your sketch, your template, your test piece and your holder.\n\nFor the adult: the child does the writing. Help them remember the steps by asking questions, without dictating. Spelling does not matter here."
+                },
+                {
+                  "title": "Safety: tidy the workshop",
+                  "instruction": "Close the calliper and put it back in its case: its pointed jaws prick, and its battery stays inside, cover closed. Plastic and paper scraps go in the bin. The test piece, the 1 € coin and the die stay out of reach of children under 3, who could swallow them.\n\nThe sheet stays on paper. If you want to show the object, draw it: a photo would stay on the adult’s device."
+                },
+                {
+                  "title": "The need",
+                  "instruction": "At the top of the sheet, write the name of the object and your “I want…” sentence."
+                },
+                {
+                  "title": "The sketch and the dimensions",
+                  "instruction": "Copy the top view and the front view in small. Write the object dimension, the chosen clearance and the recess dimension."
+                },
+                {
+                  "title": "The corrected dimension",
+                  "instruction": "Write what the test piece taught you: the planned dimension, the measured dimension, and the dimension you finally used. If you changed nothing, write why."
+                },
+                {
+                  "title": "The result",
+                  "instruction": "Draw the finished holder with the object in it. Write one sentence: does it meet your need?"
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Write what you would change next time: a dimension, the shape, the colour, a notch, another object… It is your sheet: add whatever you like, a title, a drawing, a tip for another child."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Show your sheet to the adult and explain it in your own words. Put it in the notebook with the sketch, the template and the test piece."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The one-page sheet has the need, the dimensioned sketch, the planned and the corrected dimension, the result and what you would change. Someone reading it knows which dimension to measure and how much clearance to add. The workshop is tidy.\n\nTell the adult, if you like: what are you proudest of in this project?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

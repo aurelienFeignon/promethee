@@ -1,0 +1,115 @@
+# Parcours Mesurer, dessiner, imprimer : mon objet sur mesure
+
+Brouillon non publié, hors du dépôt (`drafts/custom-object/`). Révision 2 du 24 décembre 2026 : elle intègre la relecture sécurité (`relecture-securite.md`, B1, B2, C1 à C9, S1 à S5, S7), la relecture pédagogique et la vérification de la fiche d’urgence (`fiche-urgence-verification.md`). Slug `custom-object` (la carte des contenus proposait `made-to-measure`).
+
+Quatorze leçons de 10 à 15 minutes. L’enfant choisit un objet réel à lui, le mesure, dessine et cote un support, le teste en papier, le modélise dans FreeCAD, puis l’imprime avec un adulte : d’abord une éprouvette pour régler le jeu, ensuite le support entier. Le parcours ferme la boucle FreeCAD → imprimante CC2 sur un besoin réel.
+
+## Public
+
+- Âge du profil apprenant visé : **10 ans**, donné dans la commande de rédaction. À confirmer par la valeur `age` de `GET /api/v1/me` pour le compte enfant avant toute publication.
+- `audience` retenue : `{ "minAge": 10 }`, sans `maxAge`. L’âge minimal est affiché, jamais verrouillé.
+- Lecture : phrases courtes, un verbe d’action par étape, termes définis à leur première apparition (pied à coulisse, bec, vernier, diamètre, cote, tolérance, jeu, logement, paroi, gabarit, éprouvette, cavité, congé, purge, support d’impression). En anglais, le logement se dit _recess_ ; _Pocket_ désigne seulement l’outil FreeCAD.
+
+## Prérequis conseillés, sans blocage
+
+Le modèle de contenu ne gère pas de prérequis entre parcours. Le résumé du parcours et la note pour l’adulte de `base-sketch` les citent en toutes lettres :
+
+- parcours `my-first-print` (« Ma première impression ») : trancheur installé, réglages CC2/PLA/plaque PEI texturée, envoi par clé USB ou réseau local, cadre « adulte opérateur, enfant copilote », fiche d’urgence ;
+- parcours `freecad` : `first-sketch` (« Créer sa première esquisse »), `first-pad` (« Donner du volume à une esquisse »), `circle-diameter` (« Dessiner un cercle coté »), `through-hole` (« Percer une plaque de part en part »), `locate-hole` (« Placer un trou par ses coordonnées »), `export-part` (« Préparer un STL depuis FreeCAD ») et, pour l’arrondi facultatif, `finish-edges` (« Adoucir une arête »).
+
+Les modules 1 et 2 (mesure, croquis, gabarit) se suivent sans ces prérequis.
+
+## Plan
+
+| Module                      | Leçon                                                  |  Durée | Objectif observable                                                                                             | Liberté                                                         | Preuve                                                           |
+| --------------------------- | ------------------------------------------------------ | -----: | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Mesurer le monde            | `read-a-calliper` — Lire un pied à coulisse            | 15 min | Lire au dixième de mm : pièce de 1 € entre 23,1 et 23,4 mm (23,25 mm selon la BCE) ; fiche d’urgence affichée   | Quatrième objet et grandeur mesurée                             | Mesure dans le carnet                                            |
+|                             | `measure-three-times` — Mesurer trois fois             | 15 min | Constater la variation, définir la tolérance, choisir et justifier la valeur gardée                             | Valeur gardée                                                   | Trois valeurs, écart, choix                                      |
+|                             | `choose-my-object` — Choisir mon objet                 | 15 min | Écrire un besoin (« Je veux que… ») et mesurer l’objet (longueur = plus grande dimension)                       | Choix du projet                                                 | Cotes, photo facultative de l’objet seul                         |
+| Dessiner avant de modéliser | `freehand-sketch` — Croquis à main levée               | 15 min | Deux vues alignées                                                                                              | Forme du support                                                | Croquis                                                          |
+|                             | `dimension-the-sketch` — Coter le croquis              | 15 min | Jeu ; logement = objet + 1 mm (+ 2 mm à la règle) ; support = logement + 2 parois ; hauteur = profondeur + fond | Paroi, fond, profondeur (≈ 1/3 de la hauteur de l’objet), style | Cote principale                                                  |
+|                             | `paper-test` — Le test papier                          | 15 min | Tracé à 0,5 mm près, fenêtre découpée à 1 mm près ; l’objet passe                                               | Garder ou corriger                                              | Gabarit                                                          |
+| Modéliser et imprimer       | `base-sketch` — Esquisse de la base                    | 15 min | Esquisse à zéro degré de liberté (longueur 47 à l’horizontale, largeur 27 à la verticale), protrusion           | Profondeur, donc hauteur                                        | `support.FCStd`                                                  |
+|                             | `dig-the-recess` — Creuser le logement                 | 15 min | Cavité `Dimension` placée par distances, fond conservé                                                          | Profondeur finale (fond ≥ 2 mm)                                 | `support.FCStd`                                                  |
+|                             | `finish-and-export` — Finition et export               | 10 min | Relire les esquisses, exporter le STL (binaire si proposé)                                                      | Congé de 1 mm ou non                                            | `support.stl`                                                    |
+|                             | `start-test-piece` — Préparer et lancer l’éprouvette   | 15 min | Cadre de 3 mm, tranchage, lancement avec l’adulte                                                               | Une éprouvette ou deux (jeu + 0,2 mm par côté) ; prédiction     | Heure, durée, mention de l’adulte                                |
+|                             | `measure-test-piece` — Mesurer l’éprouvette et décider | 10 min | Décollage à froid, mesure intérieure, essai par le dessus (patte d’éléphant), décision                          | Garder, augmenter ou diminuer le jeu                            | Températures lues, mesures, décision                             |
+|                             | `start-full-print` — Préparer et lancer le support     | 15 min | Corriger la cote, trancher, lancer                                                                              | Couleur du PLA                                                  | Cote utilisée, heure, durée, mention de l’adulte                 |
+|                             | `try-my-holder` — Essayer mon support                  | 15 min | Décollage à froid, essai, mesure du logement et de la profondeur                                                | Où le poser, décoration                                         | Mesures, photo facultative, « Ma réalisation » (STL sans prénom) |
+|                             | `tell-my-object` — Raconter mon objet                  | 15 min | Fiche d’une page                                                                                                | Ce qu’on changerait, contenu libre                              | Fiche papier                                                     |
+
+Environ 3 h 20 de séances, réparties en 14 séances courtes. Le refroidissement jusqu’à 40 °C sépare le lancement et la mesure : l’éprouvette (quelques minutes à mesurer au tranchage) et le support (durée selon la taille) s’impriment entre deux séances.
+
+Chaque leçon suit la même forme : « Objectif » (avec la note « Pour l’adulte », au vouvoiement), une étape « Sécurité : … », l’activité, « À toi de choisir », « Garder la preuve », puis « Vérifier le résultat », dont la consigne commence par « Résultat attendu. » et finit par une question « Raconte » non notée. `read-a-calliper` porte en plus l’étape « Pour l’adulte : la fiche d’urgence » en troisième position (`steps[2]`).
+
+Exemple chiffré suivi d’un bout à l’autre : objet de 40,0 mm de long et 20,0 mm de large, jeu de 0,5 mm par côté, logement de 41,0 × 21,0 mm profond de 22 mm, paroi et fond de 3 mm, support de 47,0 × 27,0 × 25 mm ; version ronde : objet Ø 30, logement Ø 31, support Ø 37 mm.
+
+## Matériel et coût
+
+| Matériel                                                                                  | Coût indicatif                                                        | Remarque                                                                                                                      |
+| ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Pied à coulisse (numérique ou à vernier)                                                  | 10 à 20 €                                                             | Ordre de grandeur, à revérifier. Le numérique contient une pile bouton. Une règle suffit en repli (jeu porté à 1 mm par côté) |
+| Règle, crayon, gomme, papier quadrillé, crayon de couleur                                 | déjà à la maison                                                      |                                                                                                                               |
+| Carton fin (boîte de céréales)                                                            | récupération                                                          | Facultatif                                                                                                                    |
+| Ciseaux à bouts ronds                                                                     | déjà à la maison                                                      |                                                                                                                               |
+| Pièce de 1 €, dé, crayon de bois                                                          | déjà à la maison                                                      | Objets de référence                                                                                                           |
+| PLA                                                                                       | quelques grammes pour l’éprouvette, quelques dizaines pour le support | Masse lue au tranchage                                                                                                        |
+| Ordinateur avec FreeCAD, trancheur (OrcaSlicer ou ElegooSlicer), Elegoo Centauri Carbon 2 | existants                                                             |                                                                                                                               |
+| Carnet d’atelier papier, fiche d’urgence papier                                           | existants                                                             | Ceux de `my-first-print`                                                                                                      |
+
+Coût neuf du parcours : le pied à coulisse, soit 10 à 20 €.
+
+## Sécurité
+
+- **Fiche d’urgence** (B1) : étape « Pour l’adulte : la fiche d’urgence » en `steps[2]` de `read-a-calliper`. L’adulte relit la fiche préparée avec `my-first-print` ou la prépare avec son étape, et y ajoute la ligne pile bouton. L’enfant la montre sans monter sur rien. Le résultat attendu de la leçon le vérifie.
+- **Brûlure** (vérification de la fiche) : eau du robinet, ni glacée ni chaude, pendant 10 minutes, en gardant l’enfant au chaud ; appeler le 15 sans hésiter, et pendant l’arrosage si la brûlure est étendue. Les anciennes formules « 20 minutes si possible » et « 15 à 25 °C » ont disparu.
+- **Pile bouton** (C2, fiche) : celle du pied numérique, couvercle fermé. Si elle est avalée ou peut-être avalée : 15 ou centre antipoison tout de suite, même en cas de doute, enfant à jeun, ne pas faire vomir, garder l’emballage. Une pile déchargée reste dangereuse.
+- **Imprimante** : cadre « adulte opérateur, enfant copilote » de `my-first-print`, dans `start-test-piece` et `start-full-print`. Les trois règles portent leur pourquoi : seuils de 45 °C pour la buse et de 40 °C pour le plateau, le métal brûle dès 51 °C, l’écran lit une sonde. La règle 3 inclut les flammes (on quitte la pièce, 18 ou 112, S2). Pas le nez devant pendant 20 minutes, aération, caméra : ne pas coller son visage à la vitre (S1).
+- **Relance après incident et départ automatique** (B2) : même conduite dans « Envoyer et lancer » et « Pendant l’impression ». L’adulte arrête depuis l’écran et attend 45/40 °C, puis sort la tôle et retire le plastique hors de la machine. Plastique collé autour de la buse : rien n’est relancé le jour même. Sinon : tôle propre face texturée à plat, cases d’envoi décochées, nouvelle vérification (tôle, porte, mains, adulte devant).
+- **Décollage** (C4, C5) : `measure-test-piece` et `try-my-holder` commencent par « Sécurité : attendre le froid ». L’enfant lit l’écran et l’adulte ouvre. Les bords non ébavurés peuvent couper : l’enfant montre les bavures à l’adulte, qui les retire avec des lunettes. On aère à la fin, et on ne plie jamais la tôle trop fort.
+- **Changement de filament** (S3) : geste de l’adulte, avec la leçon « Charger et décharger le PLA » du parcours « Premiers pas avec l’imprimante 3D — Centauri Carbon 2 ». L’enfant regarde de loin, et la porte reste fermée pendant la purge.
+- **Pied à coulisse** : becs pointus et jauge, refermé avant d’être posé. On ne mesure ni le corps, ni une prise, ni une machine chaude ou en mouvement.
+- **Ciseaux** (C3) : bouts ronds ; pour les passer, on les ferme, on tient les lames fermées dans sa main et on présente les anneaux. Pas de cutter.
+- **Choix de l’objet** (C1, S5) : à sa hauteur, sans grimper. Exclus : objet branché, téléphone en charge, pile, aimant, objet coupant ou chaud, médicament, produit ménager. Pas de contact alimentaire, pas d’eau. La télécommande a été remplacée par un coquillage ou un caillou.
+- **Petites pièces** : pièce, dé, éprouvette et chutes hors de portée des moins de 3 ans.
+- **Écran** : posture et pause dans toutes les leçons FreeCAD, y compris les étapes FreeCAD des leçons d’impression (S7).
+- **Vie privée** (C7, C9) : fichiers sans prénom. Le FCStd reste sur l’ordinateur, seul le STL peut aller dans la bibliothèque. Photos facultatives sans visage, sans prénom ni élément de la chambre, gardées sur l’appareil de l’adulte.
+- **Pas de mécanique addictive** : ni points, ni séries, ni compte à rebours, ni comparaison. Le premier essai raté est normal. Les mots « sûr » et « safe » sont absents.
+
+### Précautions à confirmer
+
+- **Asthme** (C6) : par précaution, avis du médecin avant d’imprimer, puis l’enfant reste dans une autre pièce pendant l’impression et l’aération. C’est écrit dans la note pour l’adulte de `start-test-piece` et `start-full-print`, et non sur la fiche d’urgence. La vérification ne trouve pas de recommandation officielle propre aux asthmatiques (INRS et American Lung Association seulement).
+- **Nickel** (S4) : la pièce de 1 € contient du nickel ; un enfant allergique laisse l’adulte la manipuler ou mesure un autre objet. La teneur et le risque au simple contact restent à sourcer.
+
+## Contrôles faits
+
+Script Python (`check_course.py`) : JSON valide (`python3 -m json.tool`) ; limites de `courseSourceSchema` (titres ≤ 160, résumés ≤ 1 000, consignes ≤ 4 000 caractères, 1 à 30 étapes, slugs uniques, clés strictes) ; parité FR/EN du nombre d’étapes et des nombres cités, étape par étape ; durée ≤ 15 min ; présence de « Objectif », « Sécurité… », « À toi de choisir », « Garder la preuve » ; dernière consigne commençant par « Résultat attendu. » ou « Expected result. » ; fiche d’urgence avec la ligne pile bouton en `steps[2]` de la première leçon ; absence de « 50 °C », de l’ancienne conduite brûlure, de « sûr »/« safe », du vocabulaire de pression, de _pocket_ pour le logement en anglais, de l’adulte tutoyé et de la télécommande. La validation Zod de la révision 1 a été faite par le coordinateur. Il faut la refaire sur cette révision avec `promethee-pn`, que je n’ai pas lancé (consigne : ni dépôt ni Docker).
+
+## Points à vérifier
+
+1. **Âge** : confirmer `age` = 10 dans `GET /api/v1/me`.
+2. **Origine de l’esquisse sur la face du dessus** (`dig-the-recess`) : coin inférieur gauche d’un bloc rectangulaire (affirmé par le parcours FreeCAD) ; **centre d’une face ronde, à tester sur la version installée**. La leçon prévoit un repli : fermer, supprimer l’esquisse, appeler l’adulte.
+3. **Raccourcis et libellés FreeCAD** (G puis R, L, I ; `Cavité`, `Dimension`, `À travers tout`, `Congé`, option binaire de l’export STL) : repris du parcours FreeCAD, à vérifier sur la version installée.
+4. **Jeu de départ de 0,5 mm par côté** : choix prudent. Prusa conseille au moins 0,3 mm pour des pièces mobiles ; il n’existe pas de valeur Elegoo. Le 1 mm par côté en mesure à la règle n’est pas sourcé.
+5. **Durées réelles** : celle de l’éprouvette (une ou deux) et du support, à relever au premier tranchage. Les leçons de lancement sont estimées à 15 minutes avec une première couche observée ; à vérifier en séance.
+6. **Patte d’éléphant** : la première couche écrasée est un phénomène courant en impression par dépôt de fil, non sourcé ici.
+7. **Contact alimentaire et étanchéité** : bonnes pratiques courantes, non sourcées.
+8. **Bouton de mise à zéro** « ZERO ou ORIGIN » : selon les modèles. **Vernier au 1/20** : la consigne « prends le numéro juste avant » donne une lecture au dixième ; ajouter une phrase si l’atelier en possède un.
+9. **Limite de 8 cm à la base** : choix pédagogique (volume de la machine : 256 × 256 × 256 mm).
+10. **Fiche d’urgence** : toujours à faire relire par un professionnel de santé. La ligne pile bouton doit aussi entrer dans `my-first-print`.
+11. **Test du dépôt** : à l’entrée dans `content/`, ajouter `{ folder: 'custom-object', firstLesson: 'read-a-calliper', maxMinutes: 15 }` au test `adult-operated printer courses safety frame` de `content-sources.test.ts`. La première leçon a désormais une étape dont le titre contient « fiche d’urgence ».
+12. **Publication** : elle dépend de la décision 3 (cadre de l’imprimante), de la publication préalable de `my-first-print` et de la relecture par `pedagogy-reviewer`.
+13. **Schéma v2** : les champs `mode`, `adultNotes`, `reflect`, prérequis et preuves typées n’existent pas encore. Les étapes « Envoyer et lancer » et « Sortir… » sont à annoter en `adult-does` ou `adult-near` lors de la migration.
+
+## Sources
+
+Internes : carte des contenus maker (section 4.4), synthèse pédagogique, vérification de sécurité, `fiche-urgence-verification.md`, `relecture-securite.md` ; parcours `content/my-first-print` et `content/freecad`.
+
+Externes :
+
+- [BCE, pièces en euros](https://www.ecb.europa.eu/euro/coins/common/html/index.en.html) : pièce de 1 €, 23,25 mm de diamètre et 2,33 mm d’épaisseur.
+- [Wikipédia, Pied à coulisse](https://fr.wikipedia.org/wiki/Pied_%C3%A0_coulisse) et [Vernier (mesure)](<https://fr.wikipedia.org/wiki/Vernier_(mesure)>) : parties de l’outil, lecture au 1/10.
+- [Prusa, Modeling with 3D printing in mind](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135) : tolérance entre pièces, au moins 0,3 mm pour des pièces mobiles, précision d’au moins 0,2 mm.
+- [FreeCAD, PartDesign Pocket](https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/PartDesign_Pocket.md) : types `Dimension` et `Through all`.
+- Premiers secours (via `fiche-urgence-verification.md`) : [Croix-Rouge, brûlure](https://www.croix-rouge.fr/les-gestes-de-premiers-secours/que-faire-en-cas-de-brulure), [sante.fr, brûlure](https://www.sante.fr/brulure), [HAS, pile bouton](https://has-sante.fr/jcms/p_3316737/fr/que-faire-quand-un-enfant-a-ingere-une-pile-bouton), [ministère de la Santé, piles bouton](https://sante.gouv.fr/piles-bouton-prevention-des-risques-dingestion-par-les-jeunes-enfants), [American Lung Association, imprimantes 3D](https://www.lung.org/clean-air/indoor-air/indoor-air-pollutants/3d-printers).
+- Sécurité de l’imprimante : mêmes sources que `content/my-first-print/README.md` (Guide CENELEC 29 / ISO 13732-1, UL Chemical Insights, INRS, manuels Elegoo CC2).
