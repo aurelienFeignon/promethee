@@ -79,6 +79,7 @@ import type {
   SignUp,
   NewCredential,
   CredentialReplacement,
+  AgentContext,
   AgentMessage,
   AgentSettings,
   AgentStreamEvent,
@@ -92,8 +93,11 @@ import type {
   TaskUpdate,
 } from '@promethee/contracts'
 export type {
+  AgentContext,
   AgentConversation,
   AgentConversationSummary,
+  AgentMissing,
+  AgentToolCall,
   AgentConversationDetail,
   AgentFailure,
   AgentMessage,
@@ -456,13 +460,19 @@ export function createApiClient(options: ClientOptions) {
     {
       signal,
       onEvent,
-    }: { signal?: AbortSignal; onEvent: (event: AgentStreamEvent) => void },
+      context,
+    }: {
+      signal?: AbortSignal
+      onEvent: (event: AgentStreamEvent) => void
+      /** The lesson or the project the panel was opened on. */
+      context?: AgentContext
+    },
   ): Promise<AgentMessage | null> {
     const response = await fetchApi(`${agentPath(conversation)}/messages`, {
       signal,
       method: 'POST',
       accept: 'text/event-stream',
-      body: JSON.stringify({ content }),
+      body: JSON.stringify(context ? { content, context } : { content }),
       contentType: 'application/json',
     })
     if (!response.ok)

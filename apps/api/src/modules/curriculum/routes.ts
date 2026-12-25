@@ -19,7 +19,6 @@ import {
   bookmarkInputSchema,
   courseSchema,
   lessonSchema,
-  contentLocaleSchema,
   slugSchema,
   stepsSchema,
   errorSchema,
@@ -37,6 +36,7 @@ import type {
 import type { CurriculumRepository } from '@promethee/database'
 import { resolveLocale } from '@promethee/i18n/locales'
 import { learningRewards } from './rewards.js'
+import { readCatalog, readCourse, readLesson, selectText } from './read.js'
 import { findResume, summarizeProgress } from './progress.js'
 import { serializeAttachedArtifact } from '../artifacts/serialize.js'
 
@@ -72,17 +72,6 @@ const firstSketch = {
 type LessonParams = z.infer<typeof lessonParams>
 const lessonRoute = '/paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug'
 
-function selectText<T extends { locale: string }>(
-  values: T[],
-  language: ContentLocale,
-) {
-  const value =
-    values.find(({ locale }) => locale === language) ??
-    values.find(({ locale }) => locale === 'fr')
-  if (!value) throw new Error('Published curriculum has no French translation')
-  return { ...value, locale: contentLocaleSchema.parse(value.locale) }
-}
-
 /** Bookmarks are checked against the French steps, the reference text. */
 function frenchStepCount(translations: { locale: string; steps: unknown }[]) {
   return stepsSchema.parse(selectText(translations, 'fr').steps).length
@@ -104,12 +93,6 @@ function evaluate(
     correct: selected === source.correct,
     explanation: exerciseText(source, language).text.explanation,
   }
-}
-
-function audienceOf(course: { minAge: number | null; maxAge: number | null }) {
-  return course.minAge === null
-    ? null
-    : { minAge: course.minAge, maxAge: course.maxAge }
 }
 
 function setContentLanguage(reply: FastifyReply, locales: ContentLocale[]) {
@@ -375,27 +358,12 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
     '/paths',
     { schema: { response: { 200: catalogSchema, 401: errorSchema } } },
     async (request, reply) => {
-      const language = resolveLocale(request.headers['accept-language'])
-      const response = (await repository.listPublished(new Date())).map(
-        (course) => {
-          const { title, summary, locale } = selectText(
-            course.translations,
-            language,
-          )
-          return {
-            slug: course.slug,
-            title,
-            summary,
-            locale,
-            audience: audienceOf(course),
-          }
-        },
+      const catalog = await readCatalog(
+        repository,
+        resolveLocale(request.headers['accept-language']),
       )
-      setContentLanguage(
-        reply,
-        response.map(({ locale }) => locale),
-      )
-      return reply.status(200).send(response)
+      setContentLanguage(reply, catalog.locales)
+      return reply.status(200).send(catalog.value)
     },
   )
 
@@ -408,41 +376,15 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const language = resolveLocale(request.headers['accept-language'])
-      const course = await repository.getPublished(
+      const course = await readCourse(
+        repository,
         request.params.courseSlug,
-        new Date(),
+        resolveLocale(request.headers['accept-language']),
       )
       if (!course)
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
-      const { title, summary, locale } = selectText(
-        course.translations,
-        language,
-      )
-      const locales = [locale]
-      const modules = course.modules.map((module) => {
-        const text = selectText(module.translations, language)
-        locales.push(text.locale)
-        return {
-          slug: module.slug,
-          title: text.title,
-          locale: text.locale,
-          lessons: module.lessons.map((lesson) => {
-            const { title, locale } = selectText(lesson.translations, language)
-            locales.push(locale)
-            return { slug: lesson.slug, minutes: lesson.minutes, title, locale }
-          }),
-        }
-      })
-      setContentLanguage(reply, locales)
-      return reply.status(200).send({
-        slug: course.slug,
-        title,
-        summary,
-        locale,
-        audience: audienceOf(course),
-        modules,
-      })
+      setContentLanguage(reply, course.locales)
+      return reply.status(200).send(course.value)
     },
   )
 
@@ -455,26 +397,15 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const { courseSlug, moduleSlug } = request.params
-      const lesson = await publishedLesson(request.params)
+      const lesson = await readLesson(
+        repository,
+        request.params,
+        resolveLocale(request.headers['accept-language']),
+      )
       if (!lesson)
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
-      const language = resolveLocale(request.headers['accept-language'])
-      const { title, summary, locale, steps } = selectText(
-        lesson.translations,
-        language,
-      )
-      setContentLanguage(reply, [locale])
-      return reply.status(200).send({
-        courseSlug,
-        moduleSlug,
-        slug: lesson.slug,
-        minutes: lesson.minutes,
-        title,
-        summary,
-        locale,
-        steps: stepsSchema.parse(steps),
-      })
+      setContentLanguage(reply, lesson.locales)
+      return reply.status(200).send(lesson.value)
     },
   )
   app.route({

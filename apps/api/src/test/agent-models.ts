@@ -131,3 +131,27 @@ export function simulatedModels() {
     },
   }
 }
+
+/** A step of the model that calls tools, each `[name, input, id?]`. */
+export const toolCallParts = (
+  ...calls: [name: string, input: unknown, id?: string][]
+): Part[] => [
+  { type: 'stream-start', warnings: [] },
+  ...calls.map(([toolName, input, id], index) => ({
+    type: 'tool-call' as const,
+    toolCallId: id ?? `call-${index + 1}`,
+    toolName,
+    input: JSON.stringify(input),
+  })),
+  {
+    type: 'finish',
+    finishReason: { unified: 'tool-calls', raw: 'tool_use' },
+    usage: usage(5, 2),
+  },
+]
+
+/** A whole step of text, opened and ended. */
+export const answerParts = (...pieces: string[]): Part[] => [
+  ...textParts(...pieces),
+  ...finishParts(),
+]

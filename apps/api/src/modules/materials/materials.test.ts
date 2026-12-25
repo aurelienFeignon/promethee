@@ -3,7 +3,7 @@ import { maxProjectMaterials } from '@promethee/contracts'
 import type { RealtimeEvent } from '@promethee/contracts'
 import { createHarness, origin } from '../../test/harness'
 import { createEventBus } from '../events/bus'
-import { materialStatus } from './routes'
+import { materialStatus } from './bill'
 
 type Harness = Awaited<ReturnType<typeof createHarness>>
 const unknownId = 'e34ef71b-69df-449b-bdd3-b3e21d199d03'

@@ -34,7 +34,7 @@ export interface AgentOptions {
 interface Options
   extends
     AgentOptions,
-    Pick<AgentServiceOptions, 'credentials' | 'sealer' | 'notify'> {
+    Pick<AgentServiceOptions, 'credentials' | 'sealer' | 'notify' | 'tools'> {
   authOf: (request: FastifyRequest) => Authenticated
   /** The account read again, null once its session or key is gone. */
   currentActor: (request: FastifyRequest) => Promise<Actor | null>
@@ -58,6 +58,7 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
     credentials,
     sealer,
     models,
+    tools,
     notify,
     authOf,
     currentActor,
@@ -72,6 +73,7 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
     credentials,
     sealer,
     models,
+    tools,
     notify,
     log: instance.log,
     turnTimeoutMs,
@@ -177,7 +179,11 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
         actor,
         request.params.id,
         request.body.content,
-        { locale: resolveLocale(request.headers['accept-language']) },
+        {
+          locale: resolveLocale(request.headers['accept-language']),
+          context: request.body.context,
+          readActor: () => currentActor(request),
+        },
       )
       if (isRefusal(turn)) return fail(reply, turn)
 
@@ -198,7 +204,7 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
         userMessage: turn.userMessage,
         assistantMessage: turn.assistantMessage,
       })
-      turn.listen((text) => send({ type: 'delta', text }))
+      turn.listen(send)
       // The final message, or the turn told interrupted when its end
       // could not be stored.
       const message = await turn.done

@@ -105,6 +105,40 @@ export const assistantTiers = [
   { tier: 5, codes: ['ai.stl', 'ai.print.prepare'] },
 ] as const
 
+export type AssistantPrivilegeCode = (typeof assistantPrivilegeCodes)[number]
+
+/**
+ * Codes an assistant code needs besides itself (ADR 0006, « code
+ * sous-jacent exigé »): `ai.chat`, which carries the mode, and the
+ * workshop code of the route the tool stands for.
+ */
+export const assistantRequirements: Record<
+  AssistantPrivilegeCode,
+  readonly PrivilegeCode[]
+> = {
+  'ai.chat': [],
+  'ai.lessons.read': ['ai.chat', 'courses.read'],
+  'ai.inventory.read': ['ai.chat', 'inventory.read'],
+  'ai.projects.read': ['ai.chat', 'projects.read'],
+  'ai.electronics.check': ['ai.chat', 'projects.read'],
+  'ai.plan.propose': ['ai.chat', 'projects.read'],
+  'ai.bom.propose': ['ai.chat', 'projects.read', 'inventory.read'],
+  'ai.stl': ['ai.chat', 'library.upload'],
+  'ai.print.prepare': ['ai.chat', 'library.read'],
+}
+
+/**
+ * Codes of the assistant open to an approved adult (ADR 0006): the
+ * conversation (T3) and the read tools (T4). The other tiers come with
+ * their slices; a child holds none before T5.
+ */
+export const adultAssistantCodes = [
+  'ai.chat',
+  'ai.lessons.read',
+  'ai.inventory.read',
+  'ai.projects.read',
+] as const satisfies readonly AssistantPrivilegeCode[]
+
 /** Codes a feature switch shows as granted: all of its `codes`. */
 export function featureEnabled(
   feature: WorkshopFeature,
@@ -135,7 +169,8 @@ export const isPrivilegeCode = (code: string): code is PrivilegeCode =>
   knownCodes.has(code)
 
 /** A code of the assistant, closed until it exists (ADR 0006). */
-export const isAssistantCode = (code: string) => assistantCodes.has(code)
+export const isAssistantCode = (code: string): code is AssistantPrivilegeCode =>
+  assistantCodes.has(code)
 
 /** The feature whose main switch holds `code`. */
 export const featureOf = (code: string) =>

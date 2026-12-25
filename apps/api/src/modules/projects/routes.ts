@@ -19,21 +19,18 @@ import type { ProjectsRepository } from '@promethee/database'
 import { serializeAttachedArtifact } from '../artifacts/serialize.js'
 import { notifier } from '../events/bus.js'
 import type { EventBus } from '../events/bus.js'
+import {
+  listProjects,
+  readBoard,
+  readProject,
+  serializeProject,
+} from './read.js'
 
 interface Options {
   repository: ProjectsRepository
   /** Profile the access hook authenticated for the request. */
   profileOf: (request: FastifyRequest) => Profile
   events: EventBus
-}
-
-type Record = NonNullable<Awaited<ReturnType<ProjectsRepository['get']>>>
-function serialize({ createdAt, createdBy, ...project }: Record) {
-  return {
-    ...project,
-    createdAt: createdAt.toISOString(),
-    createdBy: createdBy.displayName,
-  }
 }
 
 function serializeAttachment({
@@ -65,17 +62,10 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
         response: { 200: projectsSchema, 400: errorSchema, 401: errorSchema },
       },
     },
-    async (request, reply) => {
-      const size = 20
-      const records = await repository.list(
-        (request.query.page - 1) * size,
-        size + 1,
-      )
-      return reply.status(200).send({
-        entries: records.slice(0, size).map(serialize),
-        hasMore: records.length > size,
-      })
-    },
+    async (request, reply) =>
+      reply
+        .status(200)
+        .send(await listProjects(repository, request.query.page)),
   )
 
   app.get(
@@ -92,10 +82,10 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const project = await repository.get(request.params.id)
+      const project = await readProject(repository, request.params.id)
       if (!project)
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
-      return reply.status(200).send(serialize(project))
+      return reply.status(200).send(project)
     },
   )
 
@@ -118,7 +108,7 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
       const project = await repository.create(profile.id, request.body)
       notify(request, { type: 'project.created', projectId: project.id })
       reply.header('Location', `/api/v1/projects/${project.id}`)
-      return reply.status(201).send(serialize(project))
+      return reply.status(201).send(serializeProject(project))
     },
   )
   const boardParams = z.object({ id: z.uuid() })
@@ -139,14 +129,10 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const { id } = request.params
-      if (!(await repository.get(id)))
+      const board = await readBoard(repository, request.params.id)
+      if (!board)
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
-      const [tasks, assignees] = await Promise.all([
-        repository.listTasks(id),
-        repository.listAssignees(),
-      ])
-      return reply.status(200).send({ tasks, assignees })
+      return reply.status(200).send(board)
     },
   )
 

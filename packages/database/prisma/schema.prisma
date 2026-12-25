@@ -257,6 +257,9 @@ model AgentMessage {
   failure        String?
   inputTokens    Int?
   outputTokens   Int?
+  /// The tools called during the turn, as JSON: name, status and size of
+  /// each call, never its result (ADR 0006, T4).
+  toolCalls      String             @default("[]")
   createdAt      DateTime
   conversation   AgentConversation  @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 
@@ -273,6 +276,8 @@ model AgentUsage {
   model          String
   inputTokens    Int      @default(0)
   outputTokens   Int      @default(0)
+  /// Tools called during the turn, counted, without any name nor result.
+  toolCalls      Int      @default(0)
   createdAt      DateTime
   owner          User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
 

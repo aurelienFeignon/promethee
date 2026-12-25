@@ -448,6 +448,11 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       ...agent,
       credentials: keyring.repository,
       sealer: keyring.sealer,
+      // The read tools read through the same functions as the routes.
+      tools:
+        curriculum && projects && inventory && materials
+          ? { curriculum, projects, inventory, materials }
+          : undefined,
       notify: (notice) =>
         events.publish({ type: 'agent.message.completed', ...notice }),
       authOf,

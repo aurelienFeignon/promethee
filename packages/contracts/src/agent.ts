@@ -1,8 +1,11 @@
 import { z } from 'zod'
+import { slugSchema } from './curriculum.js'
+import { inventoryUnitSchema } from './inventory.js'
+import { materialStatusSchema, maxProjectMaterials } from './materials.js'
 
 /**
- * Conversation of an adult with the assistant (ADR 0006, T3): no tools, a
- * stream of text per turn, read again by REST after a cut.
+ * Conversation of an adult with the assistant (ADR 0006): a stream of text
+ * per turn, read again by REST after a cut (T3), and read-only tools (T4).
  */
 
 /**
@@ -55,12 +58,51 @@ export const agentFailureSchema = z.enum([
 export type AgentMessageStatus = z.infer<typeof agentMessageStatusSchema>
 export type AgentFailure = z.infer<typeof agentFailureSchema>
 
+/**
+ * Tools of the assistant (ADR 0006, T4), all of them reads. Names follow
+ * the providers' rule (letters, digits, `_` and `-`). A write, a use of
+ * the stock, a progress, a validation or a badge never enters this list
+ * (« Ce que l'agent ne fait jamais »).
+ */
+export const agentToolNames = [
+  'lessons_search',
+  'lesson_read',
+  'inventory_search',
+  'projects_list',
+  'project_read',
+  'project_missing',
+] as const
+export type AgentToolName = (typeof agentToolNames)[number]
+export const isAgentToolName = (name: string): name is AgentToolName =>
+  (agentToolNames as readonly string[]).includes(name)
+/**
+ * How a call ended: `refused` by `can()`, `error` for a call the API could
+ * not run (unknown tool, invalid input, element not found).
+ */
+export const agentToolStatusSchema = z.enum(['ok', 'refused', 'error'])
+/** A name outside the list, made up by the model, is kept as `unknown`. */
+export const agentToolCallNameSchema = z.enum([...agentToolNames, 'unknown'])
+/** Calls kept per message: 8 steps of a few calls each. */
+export const maxAgentToolCalls = 40
+
+/**
+ * A call of a tool, as the message keeps it: its name, its end and the
+ * size of its result in bytes, never the result itself.
+ */
+export const agentToolCallSchema = z.object({
+  name: agentToolCallNameSchema,
+  status: agentToolStatusSchema,
+  size: z.number().int().min(0),
+})
+
 export const agentMessageSchema = z.object({
   id: z.uuid(),
   role: agentMessageRoleSchema,
   content: z.string(),
   status: agentMessageStatusSchema,
   failure: agentFailureSchema.nullable(),
+  /** The tools called during the turn, in order. */
+  toolCalls: z.array(agentToolCallSchema).max(maxAgentToolCalls).default([]),
   inputTokens: z.number().int().min(0).nullable(),
   outputTokens: z.number().int().min(0).nullable(),
   createdAt: z.iso.datetime(),
@@ -92,9 +134,26 @@ export const agentConversationDetailSchema = agentConversationSchema.extend({
 export const newAgentConversationSchema = z
   .object({ credentialId: z.uuid(), model: agentModelSchema })
   .strict()
+/**
+ * What the panel was opened on: a published lesson or a project. The API
+ * checks it with `can()` and gives the model its identifiers only.
+ */
+export const agentContextSchema = z.discriminatedUnion('kind', [
+  z
+    .object({
+      kind: z.literal('lesson'),
+      courseSlug: slugSchema,
+      moduleSlug: slugSchema,
+      lessonSlug: slugSchema,
+    })
+    .strict(),
+  z.object({ kind: z.literal('project'), projectId: z.uuid() }).strict(),
+])
+
 export const agentMessageInputSchema = z
   .object({
     content: z.string().trim().min(1).max(maxAgentMessageLength),
+    context: agentContextSchema.optional(),
   })
   .strict()
 
@@ -111,9 +170,40 @@ export const agentSettingsSchema = z
   .strict()
 
 /**
+ * A line of « what is missing », as `project_missing` computes it: the
+ * status comes from the API (`materialStatus`), never from the model.
+ */
+export const agentMissingLineSchema = z.object({
+  name: z.string(),
+  unit: inventoryUnitSchema,
+  required: z.number().int().positive(),
+  available: z.number().int().min(0),
+  shortage: z.number().int().min(0),
+  status: materialStatusSchema,
+})
+export const agentMissingSchema = z.object({
+  projectId: z.uuid(),
+  lines: z.array(agentMissingLineSchema).max(maxProjectMaterials),
+})
+
+/**
+ * A tool call as the stream tells it: `running` once the model asked for
+ * it, then its end. `missing` carries the structured result of
+ * `project_missing`, which the panel shows as chips; the stored message
+ * keeps only the name, the end and the size of each call.
+ */
+export const agentToolEventSchema = z.object({
+  type: z.literal('tool'),
+  id: z.string().min(1).max(200),
+  name: agentToolCallNameSchema,
+  status: z.union([z.literal('running'), agentToolStatusSchema]),
+  missing: agentMissingSchema.optional(),
+})
+
+/**
  * Events of the stream of one turn (`text/event-stream`, one JSON object
- * per `data:` line): the messages stored, the text as it comes, then the
- * final assistant message.
+ * per `data:` line): the messages stored, the text as it comes and the
+ * tools called, then the final assistant message.
  */
 export const agentStreamEventSchema = z.discriminatedUnion('type', [
   z.object({
@@ -122,10 +212,16 @@ export const agentStreamEventSchema = z.discriminatedUnion('type', [
     assistantMessage: agentMessageSchema,
   }),
   z.object({ type: z.literal('delta'), text: z.string() }),
+  agentToolEventSchema,
   z.object({ type: z.literal('end'), message: agentMessageSchema }),
 ])
 
 export type AgentMessage = z.infer<typeof agentMessageSchema>
+export type AgentToolCall = z.infer<typeof agentToolCallSchema>
+export type AgentToolStatus = z.infer<typeof agentToolStatusSchema>
+export type AgentContext = z.infer<typeof agentContextSchema>
+export type AgentMissing = z.infer<typeof agentMissingSchema>
+export type AgentMissingLine = z.infer<typeof agentMissingLineSchema>
 export type AgentConversation = z.infer<typeof agentConversationSchema>
 export type AgentConversationSummary = z.infer<
   typeof agentConversationSummarySchema

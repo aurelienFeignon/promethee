@@ -126,6 +126,7 @@ export type ContentLocale = z.infer<typeof contentLocaleSchema>
 export type CourseSource = z.infer<typeof courseSourceSchema>
 export type CourseSummary = z.infer<typeof courseSummarySchema>
 export type Course = z.infer<typeof courseSchema>
+export type Lesson = z.infer<typeof lessonSchema>
 export type Audience = z.infer<typeof audienceSchema>
 
 /** Whether an age falls within a course audience; false when either is unknown. */

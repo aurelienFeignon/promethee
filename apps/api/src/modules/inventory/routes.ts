@@ -22,6 +22,7 @@ import type { InventoryRepository } from '@promethee/database'
 import { notifier } from '../events/bus.js'
 import type { EventBus } from '../events/bus.js'
 import { conflict, missed, notFound } from '../replies.js'
+import { listItems } from './read.js'
 import { serializeItem } from './serialize.js'
 
 interface Options {
@@ -69,15 +70,12 @@ export const inventoryRoutes: FastifyPluginAsync<Options> = async (
     },
     async (request, reply) => {
       const { page, ...filters } = request.query
-      const records = await repository.list(
-        filters,
-        (page - 1) * inventoryPageSize,
-        inventoryPageSize + 1,
+      return reply.status(200).send(
+        await listItems(repository, filters, {
+          page,
+          size: inventoryPageSize,
+        }),
       )
-      return reply.status(200).send({
-        entries: records.slice(0, inventoryPageSize).map(serializeItem),
-        hasMore: records.length > inventoryPageSize,
-      })
     },
   )
 

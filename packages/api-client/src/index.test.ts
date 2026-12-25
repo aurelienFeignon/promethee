@@ -140,6 +140,7 @@ const agentMessage = {
   failure: null,
   inputTokens: 3,
   outputTokens: 2,
+  toolCalls: [],
   createdAt: at,
 }
 
@@ -1427,6 +1428,54 @@ describe('sendAgentMessage', () => {
     expect(init.method).toBe('POST')
     expect(init.body).toBe(JSON.stringify({ content: 'Bonjour' }))
     expect(new Headers(init.headers).get('Accept')).toBe('text/event-stream')
+  })
+
+  it('sends the context of the panel and reads the tool calls', async () => {
+    const projectId = '0b0e4a5e-7d2c-4d5c-9b9a-3f1a2b3c4d5e'
+    const tool = {
+      type: 'tool',
+      id: 'call-1',
+      name: 'project_missing',
+      status: 'ok',
+      missing: {
+        projectId,
+        lines: [
+          {
+            name: 'LED',
+            unit: 'PIECE',
+            required: 2,
+            available: 0,
+            shortage: 2,
+            status: 'short',
+          },
+        ],
+      },
+    }
+    const final = {
+      ...agentMessage,
+      toolCalls: [{ name: 'project_missing', status: 'ok', size: 120 }],
+    }
+    fetchMock.mockResolvedValueOnce(
+      streamOf(
+        frame(start),
+        frame(tool),
+        frame({ type: 'end', message: final }),
+      ),
+    )
+    const events: unknown[] = []
+    await expect(
+      client().sendAgentMessage('c1', 'Il manque quoi ?', {
+        context: { kind: 'project', projectId },
+        onEvent: (event) => void events.push(event),
+      }),
+    ).resolves.toEqual(final)
+    expect(events[1]).toEqual(tool)
+    expect(lastRequest().init.body).toBe(
+      JSON.stringify({
+        content: 'Il manque quoi ?',
+        context: { kind: 'project', projectId },
+      }),
+    )
   })
 
   it('returns null when the stream ends before its last event', async () => {

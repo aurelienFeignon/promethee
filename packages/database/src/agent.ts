@@ -18,6 +18,7 @@ const messageFields = {
   failure: true,
   inputTokens: true,
   outputTokens: true,
+  toolCalls: true,
   createdAt: true,
 } as const
 
@@ -178,6 +179,8 @@ export function createAgentRepository(client: PrismaClient) {
       failure: string | null
       inputTokens: number | null
       outputTokens: number | null
+      /** Name, status and size of each call, never its result. */
+      toolCalls: readonly { name: string; status: string; size: number }[]
       now: Date
     }) =>
       client.$transaction(async (transaction) => {
@@ -187,7 +190,7 @@ export function createAgentRepository(client: PrismaClient) {
         }
         await transaction.agentUsage.updateMany({
           where: { id: end.usageId },
-          data: tokens,
+          data: { ...tokens, toolCalls: end.toolCalls.length },
         })
         const updated = await transaction.agentMessage.updateMany({
           where: { id: end.messageId },
@@ -197,6 +200,13 @@ export function createAgentRepository(client: PrismaClient) {
             failure: end.failure,
             inputTokens: end.inputTokens,
             outputTokens: end.outputTokens,
+            toolCalls: JSON.stringify(
+              end.toolCalls.map(({ name, status, size }) => ({
+                name,
+                status,
+                size,
+              })),
+            ),
           },
         })
         if (updated.count === 0) return null

@@ -94,7 +94,8 @@ beforeAll(async () => {
         ids.papa,
         new Date(Date.now() + 3_600_000).toISOString(),
       )
-    await apply(sqlite, (name) => name === target)
+    // T3's migration, then T4's (the calls of the tools), on the same base.
+    await apply(sqlite, (name) => name >= target)
   } finally {
     sqlite.close()
   }
@@ -183,21 +184,40 @@ describe('agent repository', () => {
       role: 'ASSISTANT',
       content: 'Bon',
     })
+    const [usage] = await raw.agentUsage.findMany({
+      where: { conversationId: created.id },
+    })
     const finished = await database.agent.finishTurn({
       messageId: begun.assistantMessage.id,
-      usageId: randomUUID(),
+      usageId: usage!.id,
       conversationId: created.id,
       content: 'Bonjour à toi',
       status: 'COMPLETE',
       failure: null,
       inputTokens: 3,
       outputTokens: 4,
+      // Whatever the caller adds, only the name, status and size are kept.
+      toolCalls: [
+        { name: 'inventory_search', status: 'ok', size: 120 },
+        { name: 'unknown', status: 'error', size: 40, output: 'secret' },
+      ] as { name: string; status: string; size: number }[],
       now: new Date(),
     })
     expect(finished).toMatchObject({
       content: 'Bonjour à toi',
       outputTokens: 4,
     })
+    expect(JSON.parse(finished!.toolCalls)).toEqual([
+      { name: 'inventory_search', status: 'ok', size: 120 },
+      { name: 'unknown', status: 'error', size: 40 },
+    ])
+    // The usage journal counts the calls, without their names.
+    expect(
+      await raw.agentUsage.findMany({
+        where: { conversationId: created.id },
+        select: { toolCalls: true },
+      }),
+    ).toEqual([{ toolCalls: 2 }])
     // Saving after the end changes nothing.
     await database.agent.saveProgress(begun.assistantMessage.id, 'Bon')
     expect((await database.agent.messages(created.id))[1]?.content).toBe(
@@ -217,6 +237,7 @@ describe('agent repository', () => {
         failure: null,
         inputTokens: null,
         outputTokens: null,
+        toolCalls: [],
         now: new Date(),
       }),
     ).toBeNull()

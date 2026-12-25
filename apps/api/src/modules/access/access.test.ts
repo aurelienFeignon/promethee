@@ -40,9 +40,17 @@ describe('can', () => {
       record({ role: 'PARENT', guardians: [], privileges: [] }),
     )
     expect(can(adult, 'materials.consume')).toBe(true)
-    // The 13 workshop codes and the conversation with the assistant.
-    expect(heldPrivileges(adult)).toHaveLength(14)
-    expect(heldPrivileges(adult)).toContain('ai.chat')
+    // The 13 workshop codes, the conversation with the assistant and its
+    // three read tools.
+    expect(heldPrivileges(adult)).toHaveLength(17)
+    expect(heldPrivileges(adult)).toEqual(
+      expect.arrayContaining([
+        'ai.chat',
+        'ai.lessons.read',
+        'ai.inventory.read',
+        'ai.projects.read',
+      ]),
+    )
     expect(
       can(toActor(record({ status: 'PENDING_CLAIM' })), 'courses.read'),
     ).toBe(false)
@@ -52,20 +60,44 @@ describe('can', () => {
     )
   })
 
-  it('opens the conversation to an approved adult only, and no tool', () => {
+  it('opens the conversation and the read tools to an approved adult only', () => {
+    const tier2 = [
+      'ai.lessons.read',
+      'ai.inventory.read',
+      'ai.projects.read',
+    ] as const
+    // Even granted with every workshop code, a child holds no ai.* before T5.
     const child = toActor(
-      record({ privileges: [{ code: 'ai.chat', mode: 'AUTONOMOUS' }] }),
+      record({
+        privileges: [
+          'ai.chat',
+          ...tier2,
+          'courses.read',
+          'inventory.read',
+          'projects.read',
+        ].map((code) => ({ code, mode: 'AUTONOMOUS' as const })),
+      }),
     )
-    expect(can(child, 'ai.chat')).toBe(false)
+    expect(can(child, 'courses.read')).toBe(true)
+    for (const code of ['ai.chat', ...tier2] as const)
+      expect(can(child, code)).toBe(false)
     const adult = toActor(record({ role: 'PARENT' }))
     expect(can(adult, 'ai.chat')).toBe(true)
-    expect(can(adult, 'ai.inventory.read')).toBe(false)
-    expect(
-      can(
-        toActor(record({ role: 'PARENT', status: 'PENDING_APPROVAL' })),
-        'ai.chat',
-      ),
-    ).toBe(false)
+    for (const code of tier2) expect(can(adult, code)).toBe(true)
+    // The tiers above stay closed until their slices.
+    for (const code of [
+      'ai.electronics.check',
+      'ai.plan.propose',
+      'ai.bom.propose',
+      'ai.stl',
+      'ai.print.prepare',
+    ] as const)
+      expect(can(adult, code)).toBe(false)
+    const pending = toActor(
+      record({ role: 'PARENT', status: 'PENDING_APPROVAL' }),
+    )
+    for (const code of ['ai.chat', ...tier2] as const)
+      expect(can(pending, code)).toBe(false)
   })
 })
 

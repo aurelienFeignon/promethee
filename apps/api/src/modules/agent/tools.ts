@@ -1,0 +1,441 @@
+import { tool } from 'ai'
+import type { ToolSet } from 'ai'
+import { z } from 'zod'
+import {
+  agentToolNames,
+  inventoryCategorySchema,
+  maxInventorySearch,
+  maxProjectMaterials,
+  slugSchema,
+} from '@promethee/contracts'
+import type {
+  AgentMissing,
+  AgentToolName,
+  AgentToolStatus,
+  PrivilegeCode,
+} from '@promethee/contracts'
+import type {
+  CurriculumRepository,
+  InventoryRepository,
+  MaterialsRepository,
+  ProjectsRepository,
+} from '@promethee/database'
+import { can } from '../access/access.js'
+import type { Actor } from '../access/access.js'
+import { readCatalog, readCourse, readLesson } from '../curriculum/read.js'
+import { listItems } from '../inventory/read.js'
+import { readBill } from '../materials/bill.js'
+import { listProjects, readBoard, readProject } from '../projects/read.js'
+
+/**
+ * Read-only tools of the assistant (ADR 0006, T4). Each one reads through
+ * the same function as its REST route, with the caller's account, and
+ * gives a bounded result: a page, cut texts, the useful fields only. Every
+ * text written by a person (a title, a note, a description) goes as
+ * `{ source, text }`, data the instructions tell the model never to obey.
+ */
+
+/** The repositories the tools read, as the routes do. */
+export interface ToolSources {
+  curriculum: Pick<
+    CurriculumRepository,
+    'listPublished' | 'getPublished' | 'getPublishedLesson'
+  >
+  inventory: Pick<InventoryRepository, 'list'>
+  projects: Pick<
+    ProjectsRepository,
+    'list' | 'get' | 'listTasks' | 'listAssignees'
+  >
+  materials: Pick<MaterialsRepository, 'list'>
+}
+
+/** Items of a page of `inventory_search`, fewer than the route's 50. */
+export const toolInventoryPageSize = 20
+/** Lessons `lessons_search` gives at most. */
+export const toolLessonResults = 20
+/** Tasks `project_read` gives at most. */
+export const toolProjectTasks = 50
+/** Tool executions of one turn: past them, a call answers `LIMIT`. */
+export const maxToolExecutions = 40
+/** Highest page a tool reads. */
+const maxToolPage = 50
+
+/** Longest texts sent to the model, in characters. */
+export const textLimits = {
+  title: 160,
+  summary: 600,
+  instruction: 3000,
+  name: 100,
+  location: 100,
+  note: 300,
+  description: 1500,
+} as const
+
+/** A text cut to `max` characters, an ellipsis marking the cut. */
+export function cut(text: string, max: number) {
+  const characters = Array.from(text)
+  return characters.length > max
+    ? characters.slice(0, max - 1).join('') + '…'
+    : text
+}
+
+/** A text written by a person, given to the model as data with its source. */
+export function untrusted(source: string, text: string, max: number) {
+  return { source, text: cut(text, max) }
+}
+const optionalUntrusted = (source: string, text: string | null, max: number) =>
+  text === null ? null : untrusted(source, text, max)
+
+/** The error a tool answers; the turn goes on. */
+export type ToolError = {
+  error: {
+    code:
+      'FORBIDDEN' | 'NOT_FOUND' | 'INVALID_REQUEST' | 'LIMIT' | 'UNAVAILABLE'
+  }
+}
+const failure = (code: ToolError['error']['code']): ToolError => ({
+  error: { code },
+})
+export const isToolError = (output: unknown): output is ToolError =>
+  typeof output === 'object' && output !== null && 'error' in output
+
+/** The end of a call, as the message records it. */
+export const toolStatusOf = (output: unknown): AgentToolStatus =>
+  !isToolError(output)
+    ? 'ok'
+    : output.error.code === 'FORBIDDEN'
+      ? 'refused'
+      : 'error'
+
+/** Size of a result in bytes, recorded instead of the result. */
+export const resultSize = (output: unknown) =>
+  Buffer.byteLength(JSON.stringify(output ?? null))
+
+const page = z.number().int().min(1).max(maxToolPage).optional()
+const uuidInput = z.object({ projectId: z.uuid() }).strict()
+
+/** Lowercase and without accents, for a search by title. */
+const folded = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+
+interface Run {
+  sources: ToolSources
+  locale: 'fr' | 'en'
+  /** The account read again at this execution. */
+  actor: Actor
+}
+
+interface Definition<Input extends z.ZodType> {
+  /** Codes `can()` must grant, at the registry and at each execution. */
+  codes: readonly PrivilegeCode[]
+  description: string
+  input: Input
+  run: (input: z.output<Input>, context: Run) => Promise<object>
+}
+
+const define = <Input extends z.ZodType>(definition: Definition<Input>) =>
+  definition
+
+/** The structured result of `project_missing`. */
+export interface MissingResult {
+  projectId: string
+  lines: {
+    name: { source: string; text: string }
+    unit: 'PIECE' | 'GRAM' | 'METER'
+    required: number
+    available: number
+    shortage: number
+    status: 'ok' | 'low' | 'short'
+  }[]
+  counts: { ok: number; low: number; short: number }
+}
+
+/**
+ * The definitions, by name. The list is closed: a read only, never a
+ * write, a use of the stock, a progress, a validation or a badge.
+ */
+export const toolDefinitions = {
+  lessons_search: define({
+    codes: ['ai.lessons.read'],
+    description:
+      'Search the published lessons of the workshop by words of their title, their module or their course. Without a query, lists them in order. Gives the slugs to read a lesson with lesson_read.',
+    input: z
+      .object({ query: z.string().trim().max(maxInventorySearch).optional() })
+      .strict(),
+    async run({ query }, { sources, locale }) {
+      const wanted = query ? folded(query) : ''
+      const catalog = await readCatalog(sources.curriculum, locale)
+      const lessons = []
+      for (const summary of catalog.value) {
+        const course = await readCourse(
+          sources.curriculum,
+          summary.slug,
+          locale,
+        )
+        for (const module of course?.value.modules ?? [])
+          for (const lesson of module.lessons)
+            if (
+              !wanted ||
+              [summary.title, module.title, lesson.title].some((title) =>
+                folded(title).includes(wanted),
+              )
+            )
+              lessons.push({
+                courseSlug: summary.slug,
+                moduleSlug: module.slug,
+                lessonSlug: lesson.slug,
+                minutes: lesson.minutes,
+                course: untrusted(
+                  'course.title',
+                  summary.title,
+                  textLimits.title,
+                ),
+                module: untrusted(
+                  'module.title',
+                  module.title,
+                  textLimits.title,
+                ),
+                title: untrusted(
+                  'lesson.title',
+                  lesson.title,
+                  textLimits.title,
+                ),
+              })
+      }
+      return {
+        lessons: lessons.slice(0, toolLessonResults),
+        hasMore: lessons.length > toolLessonResults,
+      }
+    },
+  }),
+  lesson_read: define({
+    codes: ['ai.lessons.read'],
+    description:
+      'Read a published lesson: its title, its summary, the titles of its steps and the instruction of one step (the first by default). Never gives the answers of its exercises.',
+    input: z
+      .object({
+        courseSlug: slugSchema,
+        moduleSlug: slugSchema,
+        lessonSlug: slugSchema,
+        step: z.number().int().min(1).max(30).optional(),
+      })
+      .strict(),
+    async run({ step = 1, ...ref }, { sources, locale }) {
+      const lesson = await readLesson(sources.curriculum, ref, locale)
+      const chosen = lesson?.value.steps[step - 1]
+      if (!lesson || !chosen) return failure('NOT_FOUND')
+      const { title, summary, minutes, steps } = lesson.value
+      return {
+        ...ref,
+        minutes,
+        title: untrusted('lesson.title', title, textLimits.title),
+        summary: untrusted('lesson.summary', summary, textLimits.summary),
+        stepCount: steps.length,
+        stepTitles: steps.map((entry) =>
+          untrusted('lesson.step.title', entry.title, textLimits.title),
+        ),
+        step: {
+          number: step,
+          title: untrusted('lesson.step.title', chosen.title, textLimits.title),
+          instruction: untrusted(
+            'lesson.step.instruction',
+            chosen.instruction,
+            textLimits.instruction,
+          ),
+        },
+      }
+    },
+  }),
+  inventory_search: define({
+    codes: ['ai.inventory.read'],
+    description:
+      'Search the shared inventory of the workshop by a part of a name, a category or the items low in stock. Gives each item with its quantity, its unit and its low-stock flag, 20 a page.',
+    input: z
+      .object({
+        search: z.string().trim().max(maxInventorySearch).optional(),
+        category: inventoryCategorySchema.optional(),
+        lowStock: z.boolean().optional(),
+        page,
+      })
+      .strict(),
+    async run({ page = 1, lowStock = false, ...filters }, { sources }) {
+      const items = await listItems(
+        sources.inventory,
+        { ...filters, lowStock, search: filters.search || undefined },
+        { page, size: toolInventoryPageSize },
+      )
+      return {
+        page,
+        hasMore: items.hasMore,
+        items: items.entries.map((item) => ({
+          id: item.id,
+          name: untrusted('inventory.name', item.name, textLimits.name),
+          category: item.category,
+          unit: item.unit,
+          quantity: item.quantity,
+          lowStockThreshold: item.lowStockThreshold,
+          lowStock: item.lowStock,
+          location: optionalUntrusted(
+            'inventory.location',
+            item.location,
+            textLimits.location,
+          ),
+          note: optionalUntrusted('inventory.note', item.note, textLimits.note),
+        })),
+      }
+    },
+  }),
+  projects_list: define({
+    codes: ['ai.projects.read'],
+    description:
+      'List the projects of the workshop, newest first, 20 a page, with their identifier and title.',
+    input: z.object({ page }).strict(),
+    async run({ page = 1 }, { sources }) {
+      const projects = await listProjects(sources.projects, page)
+      return {
+        page,
+        hasMore: projects.hasMore,
+        projects: projects.entries.map((project) => ({
+          id: project.id,
+          title: untrusted('project.title', project.title, textLimits.name),
+          createdAt: project.createdAt,
+        })),
+      }
+    },
+  }),
+  project_read: define({
+    codes: ['ai.projects.read'],
+    description:
+      'Read a project: its title, its description, its tasks with their status and, with the inventory, the materials it needs.',
+    input: uuidInput,
+    async run({ projectId }, { sources, actor }) {
+      const [project, board] = await Promise.all([
+        readProject(sources.projects, projectId),
+        readBoard(sources.projects, projectId),
+      ])
+      if (!project || !board) return failure('NOT_FOUND')
+      // The materials read the stock: they need the inventory's code too.
+      const bill = can(actor, 'ai.inventory.read')
+        ? await readBill(sources.materials, projectId)
+        : null
+      return {
+        id: project.id,
+        title: untrusted('project.title', project.title, textLimits.name),
+        description: untrusted(
+          'project.description',
+          project.description,
+          textLimits.description,
+        ),
+        createdAt: project.createdAt,
+        taskCount: board.tasks.length,
+        // Who a task goes to stays out: the title and the status suffice.
+        tasks: board.tasks.slice(0, toolProjectTasks).map((task) => ({
+          title: untrusted('task.title', task.title, textLimits.title),
+          status: task.status,
+        })),
+        materials:
+          bill?.entries.slice(0, maxProjectMaterials).map((line) => ({
+            name: untrusted('inventory.name', line.item.name, textLimits.name),
+            unit: line.item.unit,
+            required: line.quantity,
+          })) ?? null,
+      }
+    },
+  }),
+  project_missing: define({
+    codes: ['ai.projects.read', 'ai.inventory.read'],
+    description:
+      'Compare the bill of materials of a project to the inventory. Gives each line with its required and available quantities and its status computed by the workshop: ok (covered), low (covered, but the stock would fall to its low threshold) or short (missing, with the shortage). Repeat these statuses as they are.',
+    input: uuidInput,
+    async run({ projectId }, { sources }): Promise<MissingResult | ToolError> {
+      const bill = await readBill(sources.materials, projectId)
+      if (!bill) return failure('NOT_FOUND')
+      const lines = bill.entries.map((line) => ({
+        name: untrusted('inventory.name', line.item.name, textLimits.name),
+        unit: line.item.unit,
+        required: line.quantity,
+        available: line.item.quantity,
+        shortage: line.shortage,
+        status: line.status,
+      }))
+      const count = (status: string) =>
+        lines.filter((line) => line.status === status).length
+      return {
+        projectId,
+        lines,
+        counts: { ok: count('ok'), low: count('low'), short: count('short') },
+      }
+    },
+  }),
+} satisfies Record<AgentToolName, Definition<z.ZodType>>
+
+/** What the panel shows of a `project_missing` result: chips, not text. */
+export function missingDisplay(output: unknown): AgentMissing | undefined {
+  if (isToolError(output) || !output || typeof output !== 'object') return
+  const { projectId, lines } = output as MissingResult
+  return {
+    projectId,
+    lines: lines.map(({ name, ...line }) => ({ ...line, name: name.text })),
+  }
+}
+
+export interface RegistryOptions {
+  sources: ToolSources
+  locale: 'fr' | 'en'
+  /** The account read again, null once its session is gone. */
+  readActor: () => Promise<Actor | null>
+  log: { warn: (details: Record<string, unknown>, message: string) => void }
+}
+
+/**
+ * The tools `actor` may use now, filtered by `can()` before any call to
+ * the model: a tool it may not use is absent from the request. Each
+ * execution reads the account again and asks `can()` once more; a refusal
+ * or a failure is a result the turn goes on with, never an exception.
+ */
+export function toolRegistry(actor: Actor, options: RegistryOptions): ToolSet {
+  let executions = 0
+  const entries = agentToolNames
+    .filter((name) =>
+      toolDefinitions[name].codes.every((code) => can(actor, code)),
+    )
+    .map((name) => {
+      const definition: Definition<z.ZodType> = toolDefinitions[name]
+      return [
+        name,
+        tool({
+          description: definition.description,
+          inputSchema: definition.input,
+          async execute(input: unknown) {
+            if (++executions > maxToolExecutions) return failure('LIMIT')
+            const current = await options.readActor().catch(() => null)
+            if (
+              !current ||
+              !definition.codes.every((code) => can(current, code))
+            )
+              return failure('FORBIDDEN')
+            // Validated by `ai` already, and once more here.
+            const parsed = definition.input.safeParse(input)
+            if (!parsed.success) return failure('INVALID_REQUEST')
+            try {
+              return await definition.run(parsed.data, {
+                sources: options.sources,
+                locale: options.locale,
+                actor: current,
+              })
+            } catch (error) {
+              options.log.warn(
+                { tool: name, cause: (error as Error).name },
+                'Assistant tool failed',
+              )
+              return failure('UNAVAILABLE')
+            }
+          },
+        }),
+      ] as const
+    })
+  return Object.fromEntries(entries)
+}

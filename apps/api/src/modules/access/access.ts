@@ -1,4 +1,9 @@
-import { isAssistantCode, privilegeCodes } from '@promethee/contracts'
+import {
+  adultAssistantCodes,
+  assistantRequirements,
+  isAssistantCode,
+  privilegeCodes,
+} from '@promethee/contracts'
 import type {
   AccountStatus,
   ApiErrorCode,
@@ -66,25 +71,35 @@ export interface AccessContext {
 export const isAdult = (actor: Actor) =>
   actor.role === 'PARENT' && actor.status === 'ACTIVE'
 
+const openToAdults = new Set<string>(adultAssistantCodes)
+
 /**
  * Whether `actor` may use `code` now. A pending account holds nothing. An
- * approved adult holds the workshop, and the conversation with the
- * assistant (`ai.chat`, T3) but none of its tools yet. A child holds a
- * code only with an ACTIVE link and a grant whose mode the session
- * satisfies; no code of the assistant opens to it before T5 (ADR 0006).
+ * approved adult holds the workshop, the conversation with the assistant
+ * (`ai.chat`, T3) and its read tools (T4), each with the codes it
+ * requires (`assistantRequirements`). A child holds a code only with an
+ * ACTIVE link and a grant whose mode the session satisfies; no code of
+ * the assistant opens to it before T5 (ADR 0006).
  */
 export function can(
   actor: Actor,
   code: PrivilegeCode,
-  { adultPresent = false }: AccessContext = {},
-) {
+  context: AccessContext = {},
+): boolean {
   if (actor.status !== 'ACTIVE') return false
   if (isAssistantCode(code))
-    return code === 'ai.chat' && actor.role === 'PARENT'
+    return (
+      actor.role === 'PARENT' &&
+      openToAdults.has(code) &&
+      assistantRequirements[code].every((needed) => can(actor, needed, context))
+    )
   if (actor.role === 'PARENT') return true
   if (actor.role !== 'CHILD' || actor.guardianIds.length === 0) return false
   const mode = actor.grants.get(code)
-  return mode === 'AUTONOMOUS' || (mode === 'WITH_ADULT' && adultPresent)
+  return (
+    mode === 'AUTONOMOUS' ||
+    (mode === 'WITH_ADULT' && context.adultPresent === true)
+  )
 }
 
 /** The codes `actor` may use now, for its profile. */

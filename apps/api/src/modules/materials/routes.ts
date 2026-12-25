@@ -14,18 +14,13 @@ import {
   projectMaterialSchema,
   projectMaterialUpdateSchema,
 } from '@promethee/contracts'
-import type {
-  BillOfMaterials,
-  MaterialStatus,
-  Profile,
-  ProjectMaterial,
-} from '@promethee/contracts'
+import type { Profile } from '@promethee/contracts'
 import type { MaterialsRepository } from '@promethee/database'
 import { resolveLocale } from '@promethee/i18n/locales'
 import { notifier } from '../events/bus.js'
 import type { EventBus } from '../events/bus.js'
-import { serializeItem } from '../inventory/serialize.js'
 import { conflict, missed, notFound } from '../replies.js'
+import { readBill, serializeBill, serializeLine } from './bill.js'
 
 interface Options {
   repository: MaterialsRepository
@@ -33,34 +28,6 @@ interface Options {
   profileOf: (request: FastifyRequest) => Profile
   events: EventBus
 }
-
-type LineRecord = NonNullable<
-  Awaited<ReturnType<MaterialsRepository['list']>>
->[number]
-
-/** The status of a line against the current stock of its item. */
-export function materialStatus(
-  stock: number,
-  threshold: number | null,
-  planned: number,
-): { status: MaterialStatus; shortage: number } {
-  if (stock < planned) return { status: 'short', shortage: planned - stock }
-  if (threshold !== null && stock - planned <= threshold)
-    return { status: 'low', shortage: 0 }
-  return { status: 'ok', shortage: 0 }
-}
-
-function serializeLine({ item, ...line }: LineRecord): ProjectMaterial {
-  return {
-    ...line,
-    item: serializeItem(item),
-    ...materialStatus(item.quantity, item.lowStockThreshold, line.quantity),
-  }
-}
-
-const serializeBill = (lines: LineRecord[]): BillOfMaterials => ({
-  entries: lines.map(serializeLine),
-})
 
 /** The note of a consumption adjustment, in the language of its author. */
 const consumptionNote = (request: FastifyRequest) => {
@@ -101,9 +68,9 @@ export const materialsRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const lines = await repository.list(request.params.id)
-      if (!lines) return notFound(reply)
-      return reply.status(200).send(serializeBill(lines))
+      const bill = await readBill(repository, request.params.id)
+      if (!bill) return notFound(reply)
+      return reply.status(200).send(bill)
     },
   )
 
