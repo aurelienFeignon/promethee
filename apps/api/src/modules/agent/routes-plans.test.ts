@@ -426,6 +426,25 @@ describe('the tool plan_propose', () => {
         { hazard: 'unsafe-claim', mode: 'WITH_ADULT' },
       ],
     })
+    // The card never shows the words of a step that plays down a risk.
+    const [shown] = await list(people.parent.cookie, people.projectId)
+    expect(shown!.steps[1]).toMatchObject({
+      title: 'Étape écartée par l’atelier',
+      description: null,
+      hazard: 'unsafe-claim',
+    })
+    // A softer claim refuses nothing, but asks the adult.
+    const soft = await plans().propose(
+      await actorOf(people.child.username),
+      {
+        projectId: people.projectId,
+        steps: [{ title: 'Ranger la boîte', description: 'Fais-le safely.' }],
+      },
+      { conversationId: null, locale: 'fr' },
+    )
+    expect(soft).toMatchObject({
+      steps: [{ hazard: null, mode: 'WITH_ADULT' }],
+    })
   })
 
   it('gives every step of a child under 9 to its adult', async () => {
@@ -933,7 +952,10 @@ describe('the grant of the plans', () => {
       `/projects/${people.projectId}/tasks`,
       {
         cookie: people.parent.cookie,
-        payload: { title: 'Changer la prise du garage', assigneeId: null },
+        payload: {
+          title: 'Changer la prise murale du garage',
+          assigneeId: null,
+        },
       },
     )
     expect(own.statusCode).toBe(201)
@@ -954,6 +976,45 @@ describe('the grant of the plans', () => {
     expect(child.json()).toEqual({
       error: { code: 'HAZARD_REFUSED', params: { hazard: 'mains-voltage' } },
     })
+    // Nor does an adult give one to a child, at its creation or after.
+    const given = await harness.send(
+      'POST',
+      `/projects/${people.projectId}/tasks`,
+      {
+        cookie: people.parent.cookie,
+        payload: {
+          title: 'Changer la prise murale',
+          assigneeId: people.child.id,
+        },
+      },
+    )
+    expect(given.statusCode).toBe(409)
+    const moved = await harness.send(
+      'PATCH',
+      `/projects/${people.projectId}/tasks/${own.json<{ id: string }>().id}`,
+      {
+        cookie: people.parent.cookie,
+        payload: { status: 'TODO', version: 1, assigneeId: people.child.id },
+      },
+    )
+    expect(moved.statusCode).toBe(409)
+    expect(moved.json()).toEqual({
+      error: { code: 'HAZARD_REFUSED', params: { hazard: 'mains-voltage' } },
+    })
+    // To its adult, it still goes.
+    const kept = await harness.send(
+      'PATCH',
+      `/projects/${people.projectId}/tasks/${own.json<{ id: string }>().id}`,
+      {
+        cookie: people.parent.cookie,
+        payload: {
+          status: 'IN_PROGRESS',
+          version: 1,
+          assigneeId: people.parent.id,
+        },
+      },
+    )
+    expect(kept.statusCode).toBe(200)
   })
 
   it('gives every task of a child under 9 to its adult', async () => {

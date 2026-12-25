@@ -128,22 +128,30 @@ export function createProjectsRepository(client: PrismaClient) {
             where: { id: { in: [...ids] } },
             select: { id: true, role: true, birthYear: true, birthMonth: true },
           }),
+    /**
+     * Changes a task at its version. `hazardFree` (a task given to a
+     * child, T6) keeps a task that names a hazard from being changed.
+     */
     async updateTask(
       projectId: string,
       id: string,
       { version, status, assigneeId }: TaskUpdate,
+      { hazardFree = false }: { hazardFree?: boolean } = {},
     ) {
       const [task] = await client.projectTask.updateManyAndReturn({
-        where: { projectId, id, version },
+        where: { projectId, id, version, ...(hazardFree && { hazard: null }) },
         data: { status, assigneeId, version: { increment: 1 } },
         select: taskFields,
       })
       if (task) return { task } as const
       const existing = await client.projectTask.findUnique({
         where: { id, projectId },
-        select: { id: true },
+        select: { hazard: true },
       })
-      return { reason: existing ? 'CONFLICT' : 'NOT_FOUND' } as const
+      if (!existing) return { reason: 'NOT_FOUND' } as const
+      return hazardFree && existing.hazard
+        ? ({ reason: 'HAZARD', hazard: existing.hazard } as const)
+        : ({ reason: 'CONFLICT' } as const)
     },
     /**
      * The published lessons `ids` names, with their slugs and titles, and

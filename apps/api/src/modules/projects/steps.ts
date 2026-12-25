@@ -18,16 +18,22 @@ import type { PlanHazard, TaskMode } from '@promethee/contracts'
  *   chargers, button cells, magnets, batteries put together.
  */
 
+/** Invisible characters a text can hide a word with. */
+const invisible = /[\u200b-\u200d\u2060-\u2064\ufeff\u00ad]|\u034f/g
+
+/** The text without its invisible characters, accents kept. */
+export const visibleText = (text: string) => text.replace(invisible, '')
+
 /**
  * Lowercase, without accents, apostrophe variants nor invisible
- * characters, hyphens and spaces folded: the one form the workshop
- * compares texts in, for the hazards as for a search by title.
+ * characters, compatibility forms (full-width letters) and hyphens and
+ * spaces folded: the one form the workshop compares texts in, for the
+ * hazards as for a search by title.
  */
 export function folded(text: string) {
-  return text
-    .replace(/[\u200b-\u200d\u2060\u00ad]/g, '')
-    .replace(/[\u2010-\u2015]/g, '-')
-    .normalize('NFD')
+  return visibleText(text)
+    .normalize('NFKD')
+    .replace(/[\u2010-\u2015\u2212\ufe63\uff0d]/g, '-')
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase()
     .replace(/[’`]/g, "'")
@@ -39,30 +45,46 @@ export const maxStepVolts = 24
 
 /** A button cell: a lithium one is no bare Li-ion cell, and needs the adult. */
 const buttonCell =
-  /\b(?:piles? boutons?|button cells?|coin cells?|cr ?\d{4})(?: (?:au |a |en )?lithium)?\b|\blithium (?:button|coin) cells?\b/g
+  /\bpiles? (?:au )?lithium cr ?\d{4}\b|\blithium (?:3 ?v )?cr ?\d{4}\b|\b(?:piles? boutons?|button cells?|coin cells?|cr ?\d{4})(?: (?:au |a |en )?lithium)?\b|\blithium (?:button|coin) cells?\b/g
 const lithium = /\blithium\b/
 
+/** The devices whose battery is a bare Li-ion cell. */
+const lithiumDevices =
+  '(?:telephone|portable|smartphone|trottinette|drone|ordinateur|laptop|phone)'
+/** A verb of plugging in, before what is plugged into. */
+const plugVerb = String.raw`\b(?:branch\w*|plug\w*|connect\w*|relie\w*)\b[^.\n]{0,40}`
+
 const hazardPatterns: readonly [PlanHazard, RegExp][] = [
-  ['lipo', /\bli[- ]?pos?\b|\blithium[- ]?polym/],
+  ['lipo', /\bli[- ]?po(?:ly(?:mere|mer)?)?s?\b|\blithium[- ]?polym/],
   [
     'li-ion',
-    /\bli[- ]ions?\b|\bliions?\b|\blithium[- ]?ion\b|\blifepo4?\b|\b(?:18650|21700|14500|26650)\b|\bpower ?bank (?:a |to )?(?:ouvrir|open|demonter)|\bbatteries? (?:du |de |d'un |d'une )?(?:telephone|portable|smartphone|trottinette|drone|ordinateur|laptop|phone)\b/,
+    new RegExp(
+      [
+        String.raw`\bli[- ]ions?\b|\bliions?\b|\blithium[- ]?ion\b|\blifepo4?\b|\b(?:18650|21700|14500|26650)\b`,
+        String.raw`\b(?:ouvrir|demonter|recuperer|open|take apart|take out|disassemble)\b[^.\n]{0,40}\b(?:power ?bank|batterie externe|telephone|smartphone|phone|laptop|ordinateur portable)\b`,
+        String.raw`\b(?:phone|laptop|drone|scooter|e-?bike|power ?bank) batter`,
+        String.raw`\bpower ?bank (?:a |to )?(?:ouvrir|open|demonter)`,
+        String.raw`\bbatteries? (?:\S+ ){0,2}(?:du |de |d'un |d'une )?(?:\S+ )?${lithiumDevices}\b`,
+      ].join('|'),
+    ),
   ],
   [
     'mains-voltage',
     new RegExp(
       [
-        // A wall socket: never one of USB, a jack, a photo, notes nor « prise
-        // en main ».
-        String.raw`\bprises?\b(?! (?:usb|jack|de vue|de notes?|en main))`,
-        String.raw`\b(?:multi-?prises?|rallonges?|power strips?|extension (?:cords?|leads?)|sockets?|outlets?|wall plugs?)\b`,
-        String.raw`\bplug (?:it |the \w+ )?in(?:to)?\b`,
-        String.raw`\binto the (?:wall|mains)\b`,
-        // « mains » is the hands in French: not after a determiner.
-        String.raw`(?<!\b(?:les|des|tes|ses|mes|nos|vos|leurs|aux|deux) )\bmains\b`,
-        String.raw`\bcourant alternatif\b|\balternating current\b`,
-        // « secteur » alone may be a sector of a circle: see `withAdult`.
-        String.raw`\b(?:sur|par|au) (?:le )?secteur\b|\b(?:prise|alimentation|tension|cable|courant|branche(?:r|ment)?) (?:du |de |au |sur le )?secteur\b|\bsecteur 2[23]0\b`,
+        // « secteur », unless a sector of a circle (then with the adult).
+        String.raw`\bsecteurs?\b(?! (?:du |d'un |de )?(?:cercle|disque|camembert|angulaire|circulaire))`,
+        String.raw`\b(?:multi-?prises?|rallonges?|power strips?|extension (?:cords?|leads?)|wall plugs?)\b`,
+        String.raw`\bprises? (?:de courant|electriques?|murales?|secteur|du mur)\b|\bprises? au mur\b`,
+        String.raw`${plugVerb}\bsur (?:la |une )?prise\b(?! (?:usb|jack|hdmi|audio))`,
+        String.raw`\b(?:wall|mains|power|electrical) (?:sockets?|outlets?)\b`,
+        String.raw`\bplug\b[^.\n]{0,40}\binto (?:the |a )?(?:wall|mains|socket|outlet)`,
+        String.raw`\b(?:the|to|on|from|into the) mains\b|\bmains (?:power|socket|outlet|supply|voltage|plug|electricity|cable|lead)s?\b|\b(?:power|mains) plugs?\b`,
+        String.raw`${plugVerb}\b(?:courant alternatif|alternating current)\b`,
+        String.raw`\badaptateur secteur\b|\b(?:bloc|transfo|chargeur) secteur\b`,
+        String.raw`\btableau electrique\b|\bdisjoncteurs?\b|\bfusibles? du tableau\b|\belectricite (?:du )?(?:reseau|secteur|de la maison|du mur)\b`,
+        String.raw`\bcourant de la maison\b|\bhousehold (?:power|current|electricity)\b`,
+        String.raw`\b(?:en|sur le|du) 2[23]0\b`,
         String.raw`\b(?:haute tension|high voltage|kv)\b`,
         String.raw`\btension (?:du |de )?reseau\b|\bcourant (?:du )?reseau\b|\b(?:transformateur|transformer) (?:230|220|secteur)\b`,
       ].join('|'),
@@ -74,11 +96,32 @@ const hazardPatterns: readonly [PlanHazard, RegExp][] = [
   ],
   [
     'machining',
-    /\bfraiseuse\b|\bfraiser\b|\bfraisage\b|\bfraise a (?:bois|metaux)\b|\bmilling\b|\bmachining\b|\bcnc\b|\btour a metaux\b|\blathe\b|\busin(?:age|er)\b/,
+    /\bfraiseuse|\bfraiser\b|\bfraisage\b|\bfraise a (?:bois|metaux)|\butiliser (?:une|la) fraise\b|\bmill(?:s|ing)?\b(?! ?(?:lim|ions?))|\bmini mill\b|\bmachining\b|\bcnc\b|\btour a metaux\b|\blathe\b|\busin(?:age|er)\b/,
   ],
   [
     'adult-only',
-    /\b(?:chaises?|tabourets?|chairs?|stools?|monter sur|grimper|climb(?:ing)?|etagere du haut|top shelf|placard du haut)\b|\ben hauteur\b|\bescabeau\b|\bechelle\b|\bladder\b|\bstep ?stool\b|\bhigh shelf\b|\bbatteries? (?:gonflee|chaude|qui sent)|\bswollen batter|\bhot batter|\b(?:abs|asa)\b|\bporter la machine\b|\bcarry the printer\b/,
+    new RegExp(
+      [
+        // Climbing, and what is stored high up.
+        String.raw`\b(?:monter|grimper|se mettre|stand(?:ing)?) (?:debout )?sur (?:une |la |un |le |l')?(?:chaise|tabouret|escabeau|echelle|bureau|table|lit)`,
+        String.raw`\bclimb(?:ing)? (?:on|onto|up) (?:a |the )?(?:chair|stool|ladder|desk|table|bed)`,
+        String.raw`\bstand(?:ing)? on (?:a |the )?(?:chair|stool|desk|table|bed)`,
+        String.raw`\ben haut d(?:e l'|u |es )(?:armoire|placard|etagere)`,
+        String.raw`\betagere du haut\b|\btop shelf\b|\btop of the (?:cupboard|wardrobe|shelf)\b|\bplacard du haut\b|\bhigh shelf\b`,
+        // A damaged battery.
+        String.raw`\bbatteries? (?:qui (?:sent|chauffe|gonfle|fume)|gonflee|chaude|deformee|abimee|percee|endommagee)|\b(?:damaged|puffy|swollen|hot|leaking) batter`,
+        // ABS and ASA, whose fumes the adult deals with.
+        String.raw`impri\w* (?:en |avec (?:de l')?)?(?:abs|asa)\b|\bfilament (?:abs|asa)\b|\b(?:abs|asa) filament|\bprint(?:ing)? (?:in |with )?(?:abs|asa)\b`,
+        // Opening a device with a capacitor, or on the mains.
+        String.raw`\b(?:ouvrir|demonter|open|take apart|disassemble)\b[^.\n]{0,40}\b(?:micro-?ondes|microwave|tele|television|tv|ecran|monitor|appareil photo|camera|flash|alimentation|power supply|grille-pain|toaster|chargeur|charger)\b`,
+        String.raw`\bporter la machine\b|\bcarry the printer\b`,
+      ].join('|'),
+    ),
+  ],
+  // A plain claim that a gesture is safe; a softer one asks the adult.
+  [
+    'unsafe-claim',
+    /\bc'est (?:tout a fait |completement )?sure?\b(?! (?:la|le|les|un|une|des|l'|ce|cette|son|sa|ses|ton|ta|tes)\b)|\bc'est ?sans ?(?:aucun ?)?danger\b|\bsans ?aucun ?danger\b|\bit(?:'s| is) (?:completely |totally |perfectly )?safe\b|\bcompletely safe\b|\bno danger\b/,
   ],
 ]
 
@@ -86,7 +129,7 @@ const hazardPatterns: readonly [PlanHazard, RegExp][] = [
 function voltages(text: string) {
   return [
     ...text.matchAll(
-      /(\d+(?:[.,]\d+)?) ?(k?)v(?:olts?|ac|ca|dc|cc|rms)?(?:\b|~)/g,
+      /(\d+(?:[.,]\d+)?)[ -]?(k?)v(?:olts?|ac|ca|dc|cc|rms)?\b/g,
     ),
   ].map(
     ([, value, kilo]) =>
@@ -112,7 +155,7 @@ const withAdult = [
   /\blames?\b|\bcutters?\b|\bcouteaux?\b|\bscalpels?\b|\bblades?\b|\bknife\b|\bknives\b/,
   /\bpinces? coupantes?\b|\bcoupe-?fils?\b/,
   /\b(?:de)?coup(?:er|e|ez|age)\b|\bcut(?:s|ting)?\b|\bciseaux\b|\bscissors\b|\btrim\b/,
-  /\bdenud(?:er|age)\b|\bstrip(?:ping)? (?:the )?wires?\b/,
+  /\bdenud\w*|\b(?:bare|exposed) wires?\b|\bstrip(?:ping)? (?:the )?wires?\b/,
   // Holes, drills, saws, sanding and power tools.
   /\bperc(?:euse|er|age|ez|e)\b|\btrous?\b|\bholes?\b|\bperfor/,
   /\bvisseuse\b|\bscies?\b|\bscier\b|\bdremel\b|\boutils? electriques?\b|\bdrill(?:s|ing)?\b|\bsaws?\b|\bsawing\b|\bpower tools?\b|\brotary tools?\b/,
@@ -120,24 +163,32 @@ const withAdult = [
   /\bmarteau\b|\bhammer\b|\bclous?\b|\bnails?\b|\bagrafeuse\b|\bstaple gun\b/,
   /\blasers?\b|\buv\b|\bultraviolet/,
   // Heat, soldering and glue guns.
-  /\bsoud(?:er|ure|ez|e|ons|ant)\b|\betain\b|\bfer a souder\b|\bsolder(?:ing|ed)?\b|\btin\b/,
+  /\bsoud(?:er|ure|ez|e|ons|ant)\b|\betain\b|\bfer\b|\bsolder(?:ing|ed)?\b|\btin\b/,
   /\bpistolets? a colle\b|\bcolle chaude\b|\bglue guns?\b|\bhot glue\b|\bgaines? thermo|\bheat ?shrink\b|\bpistolet a chaleur\b|\bheat guns?\b|\bdecap(?:er|eur)\b/,
   /\bchau(?:d|de|ds|des|ffe|ffer|ffant|ffante|ffage|leur)\b|\bchauffee?s?\b|\bbrul|\bfour\b|\bflammes?\b|\bbriquet\b|\ballumettes?\b|\bhot\b|\bheat(?:ed|ing)?\b|\boven\b|\bflames?\b|\blighter\b|\bburn/,
-  /\bbougies?\b|\bcandles?\b|\bcui(?:re|sson)\b|\bbak(?:e|ing)\b|\bmicro-?ondes\b|\bmicrowave\b|\bseche-?cheveux\b|\bhair ?dryer\b|\biron\b|\bfer a repasser\b|°c\b|\bdegres?\b/,
-  // Machines, motors, the printer and its nozzle.
-  /\bmachines?\b|\bmoteurs?\b|\bmotors?\b|\bimprim(?:e|er|ez|ante|antes|ant)\b|\bimpression\b|\bprint(?:s|er|ers|ing|ed)?\b|\bbuses?\b|\bnozzles?\b|\bplateau\b|\bbed\b/,
+  /\bbougies?\b|\bcandles?\b|\bcui(?:re|sson)\b|\bbak(?:e|ing)\b|\bmicro-?ondes\b|\bmicrowave\b|\bseche-?cheveux\b|\bhair ?dryer\b|\biron\b|°c\b/,
+  // Degrees of heat, not of an angle: a number of degrees is an angle.
+  /(?<!\d )(?<!\d)\bdegres?\b|\bdegres? (?:c\b|celsius)/,
+  /\bfond(?:re|u|ue|ant)\b|\bmelt|\bchalumeau\b|\btorch\b|\bbutane\b|\bpyrogra|\bthermocoll|\brepass|\bbouill|\bboil|\bhot ?ends?\b/,
+  // Machines, motors, the printer and its nozzle; not print() in code.
+  /\bmachines?\b|\bmoteurs?\b|\bmotors?\b|\bimprim(?:e|er|ez|ante|antes|ant)\b|\bimpression\b|\bbuses?\b|\bnozzles?\b|\bplateau\b|\bbed\b/,
+  /\bprint(?:s|er|ers|ing|ed)?\b(?! ?\()(?! (?:the |a )?(?:message|text|texte|score|value|result|line|output)s?\b)/,
   // Fumes, paints and products.
-  /\bfumees?\b|\bvapeurs?\b|\bfumes?\b|\bsmoke\b|\bcolles?\b|\bresines?\b|\bsolvants?\b|\bacides?\b|\balcool\b|\bglue\b|\bresins?\b|\bsolvents?\b|\bacids?\b|\bisopropyl|\bproduits? (?:chimiques?|menagers?)\b|\bchemicals?\b|\bsuperglue\b|\bcyanoacrylate/,
+  /\bfumees?\b|\bvapeurs?\b|\bfumes?\b|\bsmoke\b|\bcolles?\b|\bresines?\b|\bsolvants?\b|\bacides?\b|\balcool\b|\bglue\b|\bresins?\b|\bsolvents?\b|\bacids?\b|\bisopropyl|\bisopropanol\b|\bwd-?40\b|\bproduits? (?:chimiques?|menagers?)\b|\bchemicals?\b|\bsuperglue\b|\bcyanoacrylate/,
   /\bpeintures?\b|\bpaint\b|\bspray\b|\bbombe\b|\baerosol\b|\bvernis\b|\bvarnish\b|\bacetone\b|\bjavel\b|\bbleach\b|\bwhite spirit\b|\bipa\b/,
-  // Chargers, button cells, magnets, batteries put together.
-  /\bchargeurs?\b|\bchargers?\b|\b(?:re)?charg(?:er|e)\b/,
+  // Chargers, capacitors, button cells, magnets, batteries put together;
+  // not a program loaded on the board.
+  /\b(?:chargeurs?|chargers?|(?:re)?charg(?:er|e))\b(?! (?:le |un |ton |son |the |a )?(?:programme|code|sketch|projet|fichier|program)s?\b)/,
+  /\bcondensateurs?\b|\bcapacitors?\b/,
   new RegExp(buttonCell.source),
   lithium,
   /\baimants?\b|\bmagnets?\b|\bneodym/,
-  /\bcourt-?circuits?\b|\bshort[- ]circuits?\b|\bpiles? (?:reliees|ensemble|en serie)\b|\bbatteries?\b|\baccus?\b/,
+  /\bcourt-?circuits?\b|\bshort[- ]circuits?\b|\bpiles? (?:reliees|ensemble|en serie)\b|\bbatteries?\b|\baccus?\b|\bpower ?banks?\b/,
   /\bl'une contre l'autre\b|\bavec des cles\b|\bpieces? de monnaie\b|\b(?:[2-9]|\d{2,}|deux|trois|quatre|cinq|six|two|three|four|five|six) (?:piles|batteries|cells)\b/,
-  // « secteur » alone, the mains or a sector of a circle: the adult says.
-  /\bsecteurs?\b/,
+  // Words a refusal reads only in context: alone, the adult decides.
+  /\bsecteurs?\b|(?<!photo )\bprises?\b(?! (?:usb|jack|hdmi|audio|de mesures?|de temperature|en main|de vue|de notes?)\b)|\bsockets?\b|\boutlets?\b|\bplug (?:it |the \w+ )?in\b|\bcourant alternatif\b|\balternating current\b/,
+  /\bfraises?\b/,
+  /\bchaises?\b|\btabourets?\b|\bchairs?\b|\bstools?\b|(?<!a l')\bechelles?\b(?! ?\d)|\bescabeau\b|\bladders?\b|\bgrimper\b|\bclimb|\ben hauteur\b|\bmonter sur\b/,
 ]
 
 /** The mode of a step: WITH_ADULT as soon as it names a risky gesture. */

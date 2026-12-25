@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { FastifyPluginAsync, FastifyRequest } from 'fastify'
+import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import {
   errorSchema,
@@ -29,6 +29,17 @@ import {
   youngChildren,
 } from './read.js'
 import { stepHazard, stepMode, stepText } from './steps.js'
+
+/** Whether one of `ids` is a child's account. */
+const childrenAmong = async (
+  repository: Pick<ProjectsRepository, 'birthsOf'>,
+  ids: readonly string[],
+) => (await repository.birthsOf(ids)).some(({ role }) => role === 'CHILD')
+
+const refuseHazard = (reply: FastifyReply, hazard: string) =>
+  reply
+    .status(409)
+    .send({ error: { code: 'HAZARD_REFUSED' as const, params: { hazard } } })
 
 interface Options {
   repository: ProjectsRepository
@@ -177,14 +188,17 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
       const profile = profileOf(request)
       const text = stepText(request.body)
       const hazard = stepHazard(text)
-      if (hazard && profile.role === 'CHILD')
-        return reply
-          .status(409)
-          .send({ error: { code: 'HAZARD_REFUSED', params: { hazard } } })
-      const young = await youngChildren(repository, [
+      const people = [
         profile.id,
         ...(request.body.assigneeId ? [request.body.assigneeId] : []),
-      ])
+      ]
+      if (
+        hazard &&
+        (profile.role === 'CHILD' ||
+          (await childrenAmong(repository, people.slice(1))))
+      )
+        return refuseHazard(reply, hazard)
+      const young = await youngChildren(repository, people)
       const record = await repository.createTask(id, request.body, {
         mode: young.size > 0 ? 'WITH_ADULT' : stepMode(text),
         hazard,
@@ -228,10 +242,16 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
       ) {
         return reply.status(400).send({ error: { code: 'INVALID_REQUEST' } })
       }
+      // A task that names a hazard never goes to a child (T6).
       const result = await repository.updateTask(
         request.params.id,
         request.params.taskId,
         request.body,
+        {
+          hazardFree:
+            request.body.assigneeId !== null &&
+            (await childrenAmong(repository, [request.body.assigneeId])),
+        },
       )
       if (result.task) {
         notify(request, {
@@ -249,6 +269,7 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
       }
       if (result.reason === 'NOT_FOUND')
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      if (result.reason === 'HAZARD') return refuseHazard(reply, result.hazard)
       return reply.status(409).send({ error: { code: 'CONFLICT' } })
     },
   )

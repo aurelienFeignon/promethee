@@ -28,7 +28,12 @@ import { can, isAdult, toActor } from '../access/access.js'
 import type { AccessContext, Actor } from '../access/access.js'
 import { autonomyAllowed } from '../auth/age.js'
 import { serializeTasks, toTaskLesson } from '../projects/read.js'
-import { stepHazard, stepMode, stepText } from '../projects/steps.js'
+import {
+  stepHazard,
+  stepMode,
+  stepText,
+  visibleText,
+} from '../projects/steps.js'
 import { affirmsSafety, ageRangeOf, maskPersonalData } from './child.js'
 import { refuse } from './refusal.js'
 import type { Refusal } from './refusal.js'
@@ -77,17 +82,18 @@ const isYoungChild = (actor: Actor, now: Date) =>
 
 /**
  * The mode and the hazard of a step, from its text only: a text that
- * claims a gesture is safe is refused too, and a step for a young child
- * is always done with the adult.
+ * plainly claims a gesture is safe is refused (`stepHazard`), a softer
+ * claim (« safely », « pas de risque ») asks the adult, and a step for a
+ * young child is always done with the adult.
  */
 export function classifyStep(
   step: { title: string; description?: string | null; phase?: string | null },
   young = false,
 ): { mode: TaskMode; hazard: PlanHazard | null } {
   const text = stepText(step)
-  const hazard =
-    stepHazard(text) ?? (affirmsSafety(text) ? 'unsafe-claim' : null)
-  return { mode: young || hazard ? 'WITH_ADULT' : stepMode(text), hazard }
+  const hazard = stepHazard(text)
+  const careful = young || hazard !== null || affirmsSafety(visibleText(text))
+  return { mode: careful ? 'WITH_ADULT' : stepMode(text), hazard }
 }
 
 /**
@@ -140,6 +146,12 @@ function adultRequired(
     !childSelfApplies(viewer, now) ||
     !can(viewer, 'projects.tasks.write', {})
   )
+}
+
+/** The title an `unsafe-claim` step is shown with, instead of its own. */
+const setAside = {
+  fr: 'Étape écartée par l’atelier',
+  en: 'Step set aside by the workshop',
 }
 
 const parseSteps = (json: string) => storedStepsSchema.parse(JSON.parse(json))
@@ -299,11 +311,13 @@ export function createPlanService({
             const lesson: TaskLesson | null = found
               ? toTaskLesson(found, locale, learner)
               : null
+            // A step that plays down a risk never shows its own words.
+            const hidden = step.hazard === 'unsafe-claim'
             return {
               id: step.id,
-              title: step.title,
-              description: step.description,
-              phase: step.phase,
+              title: hidden ? setAside[locale] : step.title,
+              description: hidden ? null : step.description,
+              phase: hidden ? null : step.phase,
               position: step.position,
               mode: step.mode,
               hazard: step.hazard,

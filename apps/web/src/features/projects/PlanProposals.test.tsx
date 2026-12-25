@@ -290,10 +290,12 @@ it('shows the mode, the phase and « Apprendre d’abord » on a task of the boa
   const plug = within(screen.getByRole('region', { name: 'Changer la prise' }))
   expect(
     plug.getByText(
-      'Refusée par l’atelier : plus de 24 V, prise de courant ou secteur (230 V).',
+      'Geste réservé à l’adulte : plus de 24 V, prise de courant ou secteur (230 V). L’enfant ne le fait pas.',
     ),
   ).toBeTruthy()
   expect(plug.getByText(/Avant de commencer, ton adulte/)).toBeTruthy()
+  // A step done alone has its own stop rule.
+  expect(draw.getByText(/tu arrêtes et tu appelles ton adulte/)).toBeTruthy()
   // A task from before T6 shows none of it.
   const old = within(screen.getByRole('region', { name: 'Ancienne tâche' }))
   expect(old.queryByRole('link')).toBeNull()

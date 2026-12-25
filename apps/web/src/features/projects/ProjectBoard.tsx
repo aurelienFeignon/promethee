@@ -86,8 +86,9 @@ export function TaskModeChip({ mode }: { mode: TaskMode }) {
 }
 
 /**
- * The stop rule of a step done with the adult and without a lesson to
- * tell it (T6): the adult checks first, and the child stops at any sign.
+ * The stop rule of a step (T6): with the adult and without a lesson to
+ * tell it, the adult checks first and again before starting over; alone,
+ * the child stops at any sign and calls its adult.
  */
 export function TaskStopRule({
   step,
@@ -95,6 +96,8 @@ export function TaskStopRule({
   step: Pick<ProjectTask, 'mode' | 'lesson'>
 }) {
   const { t } = useTranslation('projects')
+  if (step.mode === 'SOLO')
+    return <Alert severity="info">{t('taskStopRuleSolo')}</Alert>
   if (step.mode !== 'WITH_ADULT' || step.lesson) return null
   return <Alert severity="info">{t('taskStopRule')}</Alert>
 }
@@ -193,7 +196,7 @@ function TaskCard({
           </Typography>
         )}
         {task.hazard && (
-          <Alert severity="warning">{t(`proposalHazard_${task.hazard}`)}</Alert>
+          <Alert severity="warning">{t(`taskHazard_${task.hazard}`)}</Alert>
         )}
         <TaskStopRule step={task} />
         {task.lesson && <TaskLessonLink lesson={task.lesson} />}
