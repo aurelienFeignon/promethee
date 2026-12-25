@@ -124,6 +124,12 @@ export const routePrivileges: Readonly<Record<string, AccessRule>> = {
   'POST /api/v1/projects': codes('projects.write'),
   'POST /api/v1/projects/:id/tasks': codes('projects.tasks.write'),
   'PATCH /api/v1/projects/:id/tasks/:taskId': codes('projects.tasks.write'),
+  // The card « À valider » of a project (ADR 0006, T6): the service shows
+  // a proposal to its author and to the adults, and checks again, for a
+  // decision, `projects.tasks.write`, the mode and the adult's presence.
+  'GET /api/v1/projects/:id/proposals': codes('projects.read'),
+  'POST /api/v1/projects/:id/proposals/:proposalId/decision':
+    codes('projects.read'),
   'GET /api/v1/projects/:id/artifacts': codes('projects.read', 'library.read'),
   'PUT /api/v1/projects/:id/artifacts/:artifactId': codes(
     'projects.write',

@@ -262,3 +262,18 @@ Dans « Famille et droits », chaque carte d’enfant a une section « Assistant
 - « Ouvrir l’assistant ».
 
 Ouverte, la section montre un résumé (mode, palier, clé, dates des deux accords) et les boutons « Modifier » et « Fermer l’assistant ». « Conversations de l’assistant » liste les séances. Chacune se lit dans une boîte de dialogue en Markdown restreint et se supprime après confirmation. Le panneau « Code parent » est en haut de la page. `ReconfirmDialog` est rendu hors du formulaire d’octroi : son envoi traverserait sinon le portail React et soumettrait l’octroi une seconde fois.
+
+### Plans de projet (T6)
+
+Aucun nouvel écran Stitch. La carte « À valider » est une section de la page du projet, au-dessus des tâches, cachée tant qu’aucune proposition n’attend. Son titre est un `SectionTitle` (pictogramme `steps`, ton secondaire), suivi d’une ligne d’aide. Chaque proposition est un `SurfacePanel` nommé « Proposé par l’assistant de … ». Ses étapes sont des éléments étagés (`raisedSx`). Chaque étape a :
+
+- une case « Ajouter « … » », décochée au départ ;
+- la puce contour du mode, toujours écrite : « Je fais seul » en vert (`check`), « Avec un adulte à côté » en orange (`warning`) ;
+- la phase et la description en texte secondaire, et « Avec ton adulte » quand la présence de l’adulte est exigée ;
+- le lien « Apprendre d’abord : … ».
+
+Une étape refusée par l’atelier garde sa case désactivée et une alerte d’avertissement qui nomme le refus. Le champ « Code parent » (mot de passe, pavé numérique) n’apparaît que si une étape cochée exige l’adulte. « Valider ma sélection » est plein en accent. « Écarter la proposition » est en texte rouge. Un 409 de tableau affiche une alerte d’avertissement et ne laisse qu’« Écarter ». Le résultat (« 1 tâche ajoutée au projet. ») est annoncé en `role="status"`.
+
+Dans le Kanban, une carte de tâche reprend la puce du mode, la phase, la description et le lien « Apprendre d’abord : … », en gras tant que la leçon n’est pas faite, puis « Leçon liée : … ». Une tâche d’avant T6 ne montre rien de plus.
+
+Dans le panneau de l’assistant, la bulle qui suit `plan_propose` ajoute une alerte d’information : « N étapes attendent dans la carte « À valider » du projet. Rien n’est ajouté sans un clic. », les étapes refusées, et le lien « Ouvrir le projet ». Comme les puces de « il manque X », elle n’est pas conservée après rechargement. Dans « Famille et droits », la case « Palier 4 · Proposer des plans de projet » n’est active qu’au palier 2. La sous-case « Je fais seul » est désactivée avant 9 ans.

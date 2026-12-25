@@ -42,5 +42,8 @@
   "SESSION_CLOSED": "The session stops here. It is not your fault. Go and see your adult: you can start again later.",
   "AUTONOMY_AGE": "Before 9, the assistant opens with an adult only.",
   "BIRTH_REQUIRED": "First give the child’s birth month and year.",
-  "NOTICE_OUTDATED": "The information text changed. Reload the page and read it again before you agree."
+  "NOTICE_OUTDATED": "The information text changed. Reload the page and read it again before you agree.",
+  "PROPOSAL_CLOSED": "This proposal is no longer waiting: it was already handled, or the assistant’s right was removed.",
+  "HAZARD_REFUSED": "The workshop refuses this step: it involves a gesture kept for the adult or forbidden here. Untick it.",
+  "ADULT_REQUIRED": "Your adult must type their parent code to add these steps with you."
 }

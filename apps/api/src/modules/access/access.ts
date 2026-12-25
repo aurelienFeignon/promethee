@@ -40,6 +40,11 @@ export interface Actor {
   assistant: AssistantGrant | null
   /** Birth year and month, never the day; null when unknown. */
   birth: { year: number; month: number } | null
+  /**
+   * The parent let the child add alone the steps « Je fais seul » of a
+   * plan (`config` of `ai.plan.propose`, T6).
+   */
+  planSelfApply?: boolean
 }
 
 /** The `ai.chat` of a child: its key, its mode and the two accords. */
@@ -75,6 +80,16 @@ export function credentialOf(config: unknown) {
       ? config.credentialId
       : null
   return typeof id === 'string' && uuid.test(id) ? id : null
+}
+
+/** The `selfApply` of the `config` of an `ai.plan.propose` (T6). */
+export function selfApplyOf(config: unknown) {
+  return Boolean(
+    config &&
+    typeof config === 'object' &&
+    'selfApply' in config &&
+    config.selfApply === true,
+  )
 }
 
 function assistantOf(rows: readonly GrantRecord[]): AssistantGrant | null {
@@ -124,6 +139,9 @@ export function toActor(account: ActorRecord): Actor {
       ]),
     ),
     assistant: assistantOf(account.privileges),
+    planSelfApply: selfApplyOf(
+      account.privileges.find(({ code }) => code === 'ai.plan.propose')?.config,
+    ),
     birth:
       account.birthYear == null || account.birthMonth == null
         ? null
@@ -149,10 +167,10 @@ const openToAdults = new Set<string>(adultAssistantCodes)
 const openToChildren = new Set<string>(childAssistantCodes)
 
 /**
- * A child's code of the assistant, mode aside (ADR 0006, T5): tiers 1 and
- * 2 only, granted by a guardian still linked ACTIVE; `ai.chat` with a key
- * and both accords to the current notice, a read with `ai.chat` and its
- * workshop code (`assistantRequirements`).
+ * A child's code of the assistant, mode aside (ADR 0006, T5 and T6):
+ * tiers 1 and 2 and the plans of tier 4 only, granted by a guardian still
+ * linked ACTIVE; `ai.chat` with a key and both accords to the current
+ * notice, another code with the codes it requires (`assistantRequirements`).
  */
 function childAssistantHolds(
   actor: Actor,
@@ -173,11 +191,11 @@ function childAssistantHolds(
 /**
  * Whether `actor` may use `code` now. A pending account holds nothing. An
  * approved adult holds the workshop, the conversation with the assistant
- * (`ai.chat`, T3) and its read tools (T4), each with the codes it
- * requires (`assistantRequirements`). A child holds a code only with an
- * ACTIVE link and a grant whose mode the session satisfies; a code of the
- * assistant also needs `childAssistantHolds` (T5). Tiers 3 to 5 stay
- * closed to everyone.
+ * (`ai.chat`, T3), its read tools (T4) and its plans (T6), each with the
+ * codes it requires (`assistantRequirements`). A child holds a code only
+ * with an ACTIVE link and a grant whose mode the session satisfies; a
+ * code of the assistant also needs `childAssistantHolds` (T5). Tiers 3,
+ * 5 and the bill of materials stay closed to everyone.
  */
 export function can(
   actor: Actor,

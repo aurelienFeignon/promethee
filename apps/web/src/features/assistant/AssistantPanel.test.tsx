@@ -827,6 +827,74 @@ describe('assistant tools', () => {
     ).toBeTruthy()
     stream.close()
   })
+
+  it('sends a proposal of steps to the card « À valider », and tells the refused ones', async () => {
+    const stream = turnStream()
+    const { calls } = api({ messages: () => stream.response })
+    await renderWithProviders(
+      <AssistantSubjectProvider>
+        <AssistantAction userId={parent.id} context="Bibliothèque" />
+      </AssistantSubjectProvider>,
+    )
+    const panel = await openPanel()
+    await userEvent.type(
+      within(panel).getByLabelText('Ta question'),
+      'Un plan pour la veilleuse ?{Enter}',
+    )
+    await waitFor(() =>
+      expect(calls.some(({ path }) => path.endsWith('/messages'))).toBe(true),
+    )
+    stream.send({
+      type: 'start',
+      userMessage: question,
+      assistantMessage: message(),
+    })
+    stream.send({
+      type: 'tool',
+      id: 'c1',
+      name: 'plan_propose',
+      status: 'ok',
+      proposal: {
+        projectId: conversationId,
+        proposalId: conversationId,
+        pending: 2,
+        refused: 1,
+      },
+    })
+    expect(
+      await within(panel).findByText(
+        '2 étapes attendent dans la carte « À valider » du projet. Rien n’est ajouté sans un clic.',
+      ),
+    ).toBeTruthy()
+    expect(
+      within(panel).getByText('1 étape refusée par l’atelier.'),
+    ).toBeTruthy()
+    expect(
+      within(panel)
+        .getByRole('link', { name: 'Ouvrir le projet' })
+        .getAttribute('href'),
+    ).toBe(`/projects/${conversationId}`)
+    // Every step refused: nothing waits, no link.
+    stream.send({
+      type: 'tool',
+      id: 'c2',
+      name: 'plan_propose',
+      status: 'ok',
+      proposal: {
+        projectId: conversationId,
+        proposalId: null,
+        pending: 0,
+        refused: 2,
+      },
+    })
+    expect(
+      await within(panel).findByText('2 étapes refusées par l’atelier.'),
+    ).toBeTruthy()
+    expect(
+      within(panel).getAllByRole('link', { name: 'Ouvrir le projet' }),
+    ).toHaveLength(1)
+    stream.close()
+  })
 })
 
 describe('assistant subject', () => {

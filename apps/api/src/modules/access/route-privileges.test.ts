@@ -21,6 +21,7 @@ beforeAll(async () => {
     },
     agent: {
       repository: database.agent,
+      plans: database.plans,
       models: {
         model: () => {
           throw new Error('No model is called by these checks')

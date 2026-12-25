@@ -212,5 +212,11 @@
   "parentCodeMismatch": "The two codes differ.",
   "parentCodeSave": "Save the code",
   "parentCodeSaved": "Parent code saved.",
-  "parentCodeReconfirm": "Changing the parent code needs your password. It stays confirmed for 10 minutes."
+  "parentCodeReconfirm": "Changing the parent code needs your password. It stays confirmed for 10 minutes.",
+  "grantPlan": "Tier 4 · Suggest project plans",
+  "grantPlanHelp": "The assistant proposes steps. They wait in the card “To validate” of the project: you alone add them, except what follows. It needs tier 2.",
+  "grantPlanSelfApply": "They may add alone the steps “I do it alone” whose lesson is done",
+  "grantPlanSelfApplyAge": "Before 9, each step is added with you.",
+  "grantSummaryPlan": "Project plans: open",
+  "grantSummaryPlanSelf": "Project plans: open, steps “I do it alone” added by the child"
 }

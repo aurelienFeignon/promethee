@@ -20,6 +20,7 @@ afterEach(() => {
 
 const emptyDetailRoutes = (id: string) => ({
   [`GET /projects/${id}/tasks`]: { body: { tasks: [], assignees: [] } },
+  [`GET /projects/${id}/proposals`]: { body: { proposals: [] } },
   [`GET /projects/${id}/artifacts`]: { body: { entries: [] } },
   'GET /artifacts': { body: { entries: [], hasMore: false } },
   [`GET /projects/${id}/materials`]: { body: { entries: [] } },

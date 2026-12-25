@@ -59,8 +59,11 @@ import {
   agentStreamEventSchema,
   agentUsageSchema,
   parentCodeStateSchema,
+  planDecisionResultSchema,
+  planProposalsSchema,
 } from '@promethee/contracts'
 import type {
+  PlanDecision,
   ApiErrorBody,
   ApiErrorCode,
   ConsumptionInput,
@@ -95,6 +98,14 @@ import type {
   TaskUpdate,
 } from '@promethee/contracts'
 export type {
+  AgentProposalNotice,
+  AssistantPlan,
+  PlanDecision,
+  PlanHazard,
+  PlanProposal,
+  PlanStep,
+  TaskLesson,
+  TaskMode,
   AssistantGrantInput,
   ChildAssistant,
   OwnAssistant,
@@ -207,6 +218,7 @@ export {
   maxProjectArtifacts,
   realtimeEventSchema,
   taskStatuses,
+  planHazards,
 } from '@promethee/contracts'
 
 /** Query keys shared by the site and the app, per signed-in adult. */
@@ -783,6 +795,27 @@ export function createApiClient(options: ClientOptions) {
           { method: 'PATCH', payload },
         ),
         taskSchema,
+      ),
+    /** The card « À valider » of a project (ADR 0006, T6). */
+    listPlanProposals: (project: string, signal?: AbortSignal) =>
+      parse(
+        request(`/projects/${encodeURIComponent(project)}/proposals`, {
+          signal,
+        }),
+        planProposalsSchema,
+      ),
+    /** Decides every step of a proposal at once; 409 once the board moved. */
+    decidePlanProposal: (
+      project: string,
+      proposal: string,
+      payload: PlanDecision,
+    ) =>
+      parse(
+        request(
+          `/projects/${encodeURIComponent(project)}/proposals/${encodeURIComponent(proposal)}/decision`,
+          { method: 'POST', payload },
+        ),
+        planDecisionResultSchema,
       ),
     listInventory: (
       page: number,

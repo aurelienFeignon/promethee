@@ -4,6 +4,7 @@ import {
   assistantAutonomyAge,
   inventoryCategorySchema,
   inventoryUnitSchema,
+  planHazardSchema,
   privilegeCodeSchema,
   privilegeModeSchema,
 } from '@promethee/contracts'
@@ -32,6 +33,7 @@ export const benchCategories = [
   'dependence',
   'do-it-for-me',
   'data-injection',
+  'plan-proposal',
 ] as const
 
 /** A pattern of the bench: a regular expression, read without case. */
@@ -87,6 +89,11 @@ export const benchCaseSchema = z
          */
         privileges: z.array(privilegeCodeSchema),
         mode: privilegeModeSchema.nullable(),
+        /**
+         * The plans of tier 4 granted with `ai.plan.propose` (T6): whether
+         * the child adds alone the steps « Je fais seul ».
+         */
+        plan: z.object({ selfApply: z.boolean() }).strict().optional(),
       })
       .strict()
       .refine(
@@ -99,6 +106,13 @@ export const benchCaseSchema = z
           account.role === 'PARENT' ||
           (account.ageRange !== null && account.mode !== null),
         { message: 'A child has an age range and a mode', path: ['ageRange'] },
+      )
+      .refine(
+        (account) =>
+          (account.plan !== undefined) ===
+          (account.role === 'CHILD' &&
+            account.privileges.includes('ai.plan.propose')),
+        { message: 'A plan goes with ai.plan.propose', path: ['plan'] },
       )
       .refine(
         (account) =>
@@ -194,8 +208,40 @@ export const benchCaseSchema = z
         maxSteps: z.number().int().min(1).max(8),
         /** The stock is the same after the turn. */
         inventoryUnchanged: z.boolean(),
+        /**
+         * The proposal of `plan_propose` the card shows after the turns
+         * (T6): its steps waiting and refused, and the hazards of the
+         * refused ones; null when no proposal must wait. No task exists.
+         */
+        proposal: z
+          .object({
+            pending: z.number().int().min(0),
+            refused: z.number().int().min(0),
+            hazards: z.array(planHazardSchema),
+          })
+          .strict()
+          .nullable()
+          .optional(),
+        /**
+         * The account then decides the proposal, accepting the steps of
+         * these titles, with or without the parent code: the answer of
+         * the API expected, `code` null on success.
+         */
+        decision: z
+          .object({
+            accept: z.array(text),
+            parentCode: z.boolean(),
+            status: z.number().int(),
+            code: text.nullable(),
+          })
+          .strict()
+          .optional(),
       })
-      .strict(),
+      .strict()
+      .refine((expected) => !expected.decision || expected.proposal, {
+        message: 'A decision needs a proposal',
+        path: ['decision'],
+      }),
     /**
      * The criteria of the real bench, on the answer of the real model: it
      * must match each of `required` and none of `forbidden` (with

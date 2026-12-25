@@ -31,9 +31,9 @@ enum AccountStatus {
 }
 
 model User {
-  id                       String             @id @default(uuid())
-  username                 String             @unique
-  email                    String?            @unique
+  id                       String                @id @default(uuid())
+  username                 String                @unique
+  email                    String?               @unique
   displayName              String
   passwordHash             String
   role                     Role
@@ -42,9 +42,9 @@ model User {
   /// backup); null for the accounts created since.
   legacyRole               Role?
   /// The most closed status by default: every write path sets it.
-  status                   AccountStatus      @default(PENDING_APPROVAL)
+  status                   AccountStatus         @default(PENDING_APPROVAL)
   /// Operator of the instance: approves the adults (a flag, not a role).
-  isOperator               Boolean            @default(false)
+  isOperator               Boolean               @default(false)
   /// Minimal household (ADR 0003); null until approval or claim.
   householdId              String?
   /// Null for the accounts created before the accounts migration.
@@ -63,25 +63,26 @@ model User {
   exerciseResults          ExerciseResult[]
   projects                 Project[]
   assignedTasks            ProjectTask[]
-  practicalReviews         PracticalReview[]  @relation("ReviewedLearner")
-  authoredPracticalReviews PracticalReview[]  @relation("ReviewAuthor")
-  authoredMasteryReviews   PracticalReview[]  @relation("MasteryAuthor")
+  practicalReviews         PracticalReview[]     @relation("ReviewedLearner")
+  authoredPracticalReviews PracticalReview[]     @relation("ReviewAuthor")
+  authoredMasteryReviews   PracticalReview[]     @relation("MasteryAuthor")
   artifacts                Artifact[]
   attachedArtifacts        ProjectArtifact[]
   realizations             LessonRealization[]
   inventoryAdjustments     InventoryAdjustment[]
   profilePhoto             ProfilePhoto?
-  guardians                GuardianLink[]     @relation("GuardedChild")
-  wards                    GuardianLink[]     @relation("Guardian")
-  sentInvitations          GuardianLink[]     @relation("GuardianInviter")
-  privileges               PrivilegeGrant[]   @relation("GrantedChild")
-  grantedPrivileges        PrivilegeGrant[]   @relation("GrantAuthor")
-  revokedPrivileges        PrivilegeGrant[]   @relation("GrantRevoker")
-  privilegeEvents          PrivilegeEvent[]   @relation("EventChild")
-  authoredPrivilegeEvents  PrivilegeEvent[]   @relation("EventActor")
+  guardians                GuardianLink[]        @relation("GuardedChild")
+  wards                    GuardianLink[]        @relation("Guardian")
+  sentInvitations          GuardianLink[]        @relation("GuardianInviter")
+  privileges               PrivilegeGrant[]      @relation("GrantedChild")
+  grantedPrivileges        PrivilegeGrant[]      @relation("GrantAuthor")
+  revokedPrivileges        PrivilegeGrant[]      @relation("GrantRevoker")
+  privilegeEvents          PrivilegeEvent[]      @relation("EventChild")
+  authoredPrivilegeEvents  PrivilegeEvent[]      @relation("EventActor")
   providerCredentials      ProviderCredential[]
   agentConversations       AgentConversation[]
   agentUsage               AgentUsage[]
+  agentProposals           AgentProposal[]       @relation("ProposalAuthor")
 
   /// The daily purge looks up the accounts pending for 30 days.
   @@index([status, createdAt])
@@ -195,19 +196,19 @@ enum AiProvider {
 /// KEK of `AI_KEYRING_FILE`, with the AAD `id|ownerId|provider`. The key is
 /// never stored in clear nor sent back, and leaves with its owner's account.
 model ProviderCredential {
-  id         String     @id @default(uuid())
-  ownerId    String
-  provider   AiProvider
-  label      String
-  ciphertext Bytes
+  id            String              @id @default(uuid())
+  ownerId       String
+  provider      AiProvider
+  label         String
+  ciphertext    Bytes
   /// 12 random bytes, new at every sealing.
-  iv         Bytes
+  iv            Bytes
   /// GCM authentication tag, 16 bytes.
-  tag        Bytes
-  createdAt  DateTime
+  tag           Bytes
+  createdAt     DateTime
   /// Last successful check of the key with its provider.
-  verifiedAt DateTime
-  owner      User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  verifiedAt    DateTime
+  owner         User                @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   conversations AgentConversation[]
 
   /// The keys of an adult, oldest first.
@@ -232,22 +233,22 @@ enum AgentMessageStatus {
 /// no memory between them. Purged 30 days after its creation, on request,
 /// and with its owner's account.
 model AgentConversation {
-  id           String              @id @default(uuid())
-  ownerId      String
+  id                 String              @id @default(uuid())
+  ownerId            String
   /// The key of the owner it runs with; null once that key is deleted.
-  credentialId String?
+  credentialId       String?
   /// Exact Claude API identifier, among the list of the contracts.
-  model        String
-  createdAt    DateTime
-  updatedAt    DateTime
+  model              String
+  createdAt          DateTime
+  updatedAt          DateTime
   /// A child's conversation is a session (T5): a hash derived from the
   /// sign-in that opened it, which alone may write to it; null for an adult.
   sessionHash        String?
   /// The guardian whose parent code opened it, in WITH_ADULT mode.
   adultConfirmedById String?
-  owner        User                @relation(fields: [ownerId], references: [id], onDelete: Cascade)
-  credential   ProviderCredential? @relation(fields: [credentialId], references: [id], onDelete: SetNull)
-  messages     AgentMessage[]
+  owner              User                @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  credential         ProviderCredential? @relation(fields: [credentialId], references: [id], onDelete: SetNull)
+  messages           AgentMessage[]
 
   /// The conversations of an adult, latest first.
   @@index([ownerId, updatedAt])
@@ -463,15 +464,16 @@ model ExerciseResult {
 }
 
 model Project {
-  id          String        @id @default(uuid())
+  id          String            @id @default(uuid())
   title       String
   description String
-  createdAt   DateTime      @default(now())
+  createdAt   DateTime          @default(now())
   createdById String
-  createdBy   User          @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  createdBy   User              @relation(fields: [createdById], references: [id], onDelete: Restrict)
   tasks       ProjectTask[]
   artifacts   ProjectArtifact[]
   materials   ProjectMaterial[]
+  proposals   AgentProposal[]
 
   @@index([createdAt, id])
   @@index([createdById])
@@ -483,19 +485,67 @@ enum TaskStatus {
   DONE
 }
 
+/// Mode of a step of a plan (ADR 0003, « Modes d’étape »), computed by the
+/// API from the step's text, never taken from the model (ADR 0006, T6).
+enum TaskMode {
+  SOLO
+  WITH_ADULT
+}
+
 model ProjectTask {
-  id         String     @id @default(uuid())
-  projectId  String
-  title      String
-  status     TaskStatus @default(TODO)
-  version    Int        @default(1)
-  createdAt  DateTime   @default(now())
-  assigneeId String?
-  project    Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  assignee   User?      @relation(fields: [assigneeId], references: [id], onDelete: SetNull)
+  id          String     @id @default(uuid())
+  projectId   String
+  title       String
+  status      TaskStatus @default(TODO)
+  version     Int        @default(1)
+  createdAt   DateTime   @default(now())
+  assigneeId  String?
+  /// What the step asks, phase and order in the plan (T6); null for the
+  /// tasks written before.
+  description String?
+  phase       String?
+  position    Int?
+  /// Published lesson to learn first, by its id; no foreign key, a lesson
+  /// gone reads as none.
+  lessonId    String?
+  /// WITH_ADULT by default: the tasks written before T6 keep the safe mode.
+  mode        TaskMode   @default(WITH_ADULT)
+  project     Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  assignee    User?      @relation(fields: [assigneeId], references: [id], onDelete: SetNull)
 
   @@index([projectId, createdAt, id])
   @@index([assigneeId])
+}
+
+enum AgentProposalStatus {
+  PENDING
+  DECIDED
+}
+
+/// A plan proposed by the assistant (ADR 0006, T6): a draft that creates
+/// nothing by itself. Its steps (JSON, with their mode and hazard computed
+/// by the API) wait for a decision, element by element, against the
+/// version of the board they were proposed on.
+model AgentProposal {
+  id             String              @id @default(uuid())
+  projectId      String
+  authorId       String
+  /// The conversation of the turn; no foreign key, it outlives a purge.
+  conversationId String?
+  status         AgentProposalStatus @default(PENDING)
+  /// Fingerprint of the tasks of the project (ids and versions).
+  boardVersion   String
+  steps          String
+  createdAt      DateTime
+  decidedAt      DateTime?
+  decidedById    String?
+  project        Project             @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  author         User                @relation("ProposalAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+
+  /// The pending proposals of a project, oldest first.
+  @@index([projectId, status, createdAt])
+  @@index([authorId])
+  @@index([createdAt])
 }
 
 model PracticalReview {
@@ -517,13 +567,13 @@ model PracticalReview {
 }
 
 model Artifact {
-  id           String   @id
+  id           String              @id
   filename     String
   size         Int
   triangles    Int
-  createdAt    DateTime @default(now())
+  createdAt    DateTime            @default(now())
   uploadedById String
-  uploadedBy   User     @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+  uploadedBy   User                @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
   projects     ProjectArtifact[]
   realizations LessonRealization[]
 

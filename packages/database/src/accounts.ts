@@ -469,6 +469,11 @@ export function createAccountsRepository(client: PrismaClient) {
         credentialId: string
         mode: PrivilegeMode
         reads: readonly PrivilegeCode[]
+        /**
+         * The plans of tier 4 (T6): `ai.plan.propose` with its `config`,
+         * opened with the read of the projects only; null revokes it.
+         */
+        plan?: { selfApply: boolean } | null
         noticeVersion: string
         /** Whether the child's birth month allows the mode AUTONOMOUS. */
         autonomyAllowed: (birth: BirthMonth) => boolean
@@ -487,8 +492,9 @@ export function createAccountsRepository(client: PrismaClient) {
           })
           if (child.birthYear === null || child.birthMonth === null)
             return { result: 'birth' }
+          // Adding steps alone is autonomy too (A3).
           if (
-            grant.mode === 'AUTONOMOUS' &&
+            (grant.mode === 'AUTONOMOUS' || grant.plan?.selfApply) &&
             !grant.autonomyAllowed({
               year: child.birthYear,
               month: child.birthMonth,
@@ -520,8 +526,15 @@ export function createAccountsRepository(client: PrismaClient) {
                 (needed) => needed === 'ai.chat' || holds(needed),
               ),
           )
+          // The plans need the read of the projects by the assistant.
+          const plan =
+            grant.plan && reads.includes('ai.projects.read') ? grant.plan : null
           const guardians = await guardianIds(transaction, childId)
-          const wanted = ['ai.chat', ...reads]
+          const wanted = [
+            'ai.chat',
+            ...reads,
+            ...(plan ? ['ai.plan.propose'] : []),
+          ]
           const blocked = wanted.find((code) =>
             blockedFor(byCode.get(code), actorId, guardians),
           )
@@ -534,9 +547,9 @@ export function createAccountsRepository(client: PrismaClient) {
             transaction.privilegeEvent.create({
               data: { childId, code, type, mode, actorId, createdAt: now },
             })
-          for (const code of childReadCodes) {
+          for (const code of [...childReadCodes, 'ai.plan.propose']) {
             const row = byCode.get(code)
-            if (reads.includes(code) || !row || row.revokedAt) continue
+            if (wanted.includes(code) || !row || row.revokedAt) continue
             await transaction.privilegeGrant.update({
               where: { childId_code: { childId, code } },
               data: { revokedAt: now, revokedById: actorId },
@@ -602,6 +615,36 @@ export function createAccountsRepository(client: PrismaClient) {
                   },
             })
             await journal(code, held ? 'CHANGED' : 'GRANTED', grant.mode)
+          }
+          if (plan) {
+            const held = holds('ai.plan.propose')
+            const data = {
+              mode: grant.mode,
+              config: { selfApply: plan.selfApply },
+              grantedById: actorId,
+            }
+            await transaction.privilegeGrant.upsert({
+              where: { childId_code: { childId, code: 'ai.plan.propose' } },
+              create: {
+                childId,
+                code: 'ai.plan.propose',
+                ...data,
+                grantedAt: now,
+              },
+              update: held
+                ? data
+                : {
+                    ...data,
+                    grantedAt: now,
+                    revokedAt: null,
+                    revokedById: null,
+                  },
+            })
+            await journal(
+              'ai.plan.propose',
+              held ? 'CHANGED' : 'GRANTED',
+              grant.mode,
+            )
           }
           return { result: 'saved' }
         },

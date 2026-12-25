@@ -8,6 +8,7 @@ import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { ProjectArtifacts } from './ProjectArtifacts'
 import { ProjectBoard } from './ProjectBoard'
+import { PlanProposals } from './PlanProposals'
 import { ProjectMaterials } from '../materials/ProjectMaterials'
 import { PageControls } from '../../components/PageControls'
 import { PageHeading } from '../../components/PageHeading'
@@ -239,6 +240,11 @@ export function ProjectPage({ userId }: { userId: string }) {
               </Typography>
             </SurfacePanel>
           )}
+          <PlanProposals
+            key={`${userId}/${projectId}/proposals`}
+            userId={userId}
+            projectId={projectId}
+          />
           <ProjectBoard
             key={`${userId}/${projectId}`}
             userId={userId}

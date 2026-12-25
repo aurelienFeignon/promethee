@@ -7,6 +7,13 @@ import { createAuthRepository } from './auth.js'
 import { createAccountsRepository } from './accounts.js'
 import { createCredentialsRepository } from './credentials.js'
 import { createAgentRepository } from './agent.js'
+import { createPlansRepository } from './plans.js'
+export type { PlansRepository, PlannedTask } from './plans.js'
+export {
+  boardVersion,
+  decidedProposalRetentionMs,
+  pendingProposalRetentionMs,
+} from './plans.js'
 export type { AgentRepository } from './agent.js'
 export { conversationRetentionMs, usageRetentionMs } from './agent.js'
 export type { CredentialsRepository, SealedKey } from './credentials.js'
@@ -75,6 +82,7 @@ export async function createDatabase(url: string) {
     materials: createMaterialsRepository(queued),
     credentials: createCredentialsRepository(queued),
     agent: createAgentRepository(queued),
+    plans: createPlansRepository(queued),
     close: () => client.$disconnect(),
   }
 }

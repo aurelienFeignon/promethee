@@ -34,6 +34,7 @@ const app = await createApp({
     },
     agent: {
       repository: database.agent,
+      plans: database.plans,
       models:
         environment.PROMETHEE_TEST_AGENT_MODEL === 'echo'
           ? echoModels()

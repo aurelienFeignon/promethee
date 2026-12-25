@@ -259,6 +259,7 @@ describe('grant of the assistant by a parent', () => {
       mode: 'WITH_ADULT',
       tier: 1,
       reads: [],
+      plan: null,
       grantedBy: people.parent.displayName,
       mine: true,
       credentialId: people.credentialId,
@@ -630,8 +631,11 @@ describe('turns of a child', () => {
     const names = (models.calls.at(-1)!.options.tools ?? []).map(
       (tool) => tool.name,
     )
-    // The six reads of tier 2, nothing of the tiers above.
-    expect(names.sort()).toEqual([...agentToolNames].sort())
+    // The six reads of tier 2, nothing of the tiers above: the plans of
+    // tier 4 were not opened (T6).
+    expect(names.sort()).toEqual(
+      agentToolNames.filter((name) => name !== 'plan_propose').sort(),
+    )
   })
 
   it('stops a child’s turn after 4 steps, tool calls included', async () => {

@@ -3,6 +3,7 @@ import { slugSchema } from './curriculum.js'
 import { inventoryUnitSchema } from './inventory.js'
 import { maxParentCodeInput } from './accounts.js'
 import { materialStatusSchema, maxProjectMaterials } from './materials.js'
+import { agentProposalNoticeSchema } from './plans.js'
 
 /**
  * Conversation of an adult with the assistant (ADR 0006): a stream of text
@@ -70,9 +71,10 @@ export type AgentMessageStatus = z.infer<typeof agentMessageStatusSchema>
 export type AgentFailure = z.infer<typeof agentFailureSchema>
 
 /**
- * Tools of the assistant (ADR 0006, T4), all of them reads. Names follow
- * the providers' rule (letters, digits, `_` and `-`). A write, a use of
- * the stock, a progress, a validation or a badge never enters this list
+ * Tools of the assistant (ADR 0006): the reads (T4), and the proposal of a
+ * plan (T6), a draft that creates nothing by itself. Names follow the
+ * providers' rule (letters, digits, `_` and `-`). A write, a use of the
+ * stock, a progress, a validation or a badge never enters this list
  * (« Ce que l'agent ne fait jamais »).
  */
 export const agentToolNames = [
@@ -82,6 +84,7 @@ export const agentToolNames = [
   'projects_list',
   'project_read',
   'project_missing',
+  'plan_propose',
 ] as const
 export type AgentToolName = (typeof agentToolNames)[number]
 export const isAgentToolName = (name: string): name is AgentToolName =>
@@ -230,6 +233,8 @@ export const agentToolEventSchema = z.object({
   name: agentToolCallNameSchema,
   status: z.union([z.literal('running'), agentToolStatusSchema]),
   missing: agentMissingSchema.optional(),
+  /** What `plan_propose` stored, for a link to the card « À valider ». */
+  proposal: agentProposalNoticeSchema.optional(),
 })
 
 /**

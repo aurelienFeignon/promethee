@@ -218,7 +218,9 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   const signUps = createAttemptLimiter({ limit: attemptLimit, windowMs })
   startPurge(
     instance,
-    agent ? [accounts, agent.repository] : [accounts],
+    agent
+      ? [accounts, agent.repository, ...(agent.plans ? [agent.plans] : [])]
+      : [accounts],
     purgeIntervalMs,
   )
 
@@ -484,6 +486,12 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       authOf,
       currentActor,
       onAccessChange: (listener) => void accessListeners.push(listener),
+      notifyTask: (request, task) =>
+        events.publish({
+          type: 'task.changed',
+          ...task,
+          by: profileOf(request).id,
+        }),
     })
 
   app.post(

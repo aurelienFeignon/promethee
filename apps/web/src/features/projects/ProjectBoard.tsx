@@ -1,14 +1,26 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Alert, Box, Button, Stack, TextField, Typography } from '@mui/material'
+import {
+  Alert,
+  Box,
+  Button,
+  Chip,
+  Link as MuiLink,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { ApiError, createApiClient, taskStatuses } from '@promethee/api-client'
-import type { ProjectTask } from '@promethee/api-client'
+import type { ProjectTask, TaskLesson, TaskMode } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { NativeSelectField } from '../../components/NativeSelectField'
+import { WorkshopIcon } from '../../components/WorkshopIcon'
 import { raisedSx } from '../../theme'
+import { lessonPath } from '../curriculum/lessonPath'
 
 const isConflict = (error: unknown) =>
   error instanceof ApiError && error.code === 'CONFLICT'
@@ -44,6 +56,40 @@ function AssigneeField({
         </option>
       ))}
     </NativeSelectField>
+  )
+}
+
+/**
+ * The mode of a step, computed by the API (ADR 0006, T6): always written,
+ * the colour only reinforces it.
+ */
+export function TaskModeChip({ mode }: { mode: TaskMode }) {
+  const { t } = useTranslation('projects')
+  return (
+    <Chip
+      size="small"
+      variant="outlined"
+      color={mode === 'SOLO' ? 'success' : 'warning'}
+      icon={<WorkshopIcon icon={mode === 'SOLO' ? 'check' : 'warning'} />}
+      label={t(`mode_${mode}`)}
+      sx={{ alignSelf: 'flex-start' }}
+    />
+  )
+}
+
+/** The lesson linked to a step: « Apprendre d’abord » until it is done. */
+export function TaskLessonLink({ lesson }: { lesson: TaskLesson }) {
+  const { t } = useTranslation('projects')
+  return (
+    <MuiLink
+      component={Link}
+      to={lessonPath(lesson.courseSlug, lesson.moduleSlug, lesson.lessonSlug)}
+      sx={{ alignSelf: 'flex-start', fontWeight: lesson.completed ? 400 : 700 }}
+    >
+      {t(lesson.completed ? 'lessonDone' : 'learnFirst', {
+        title: lesson.title,
+      })}
+    </MuiLink>
   )
 }
 
@@ -104,6 +150,27 @@ function TaskCard({
         >
           {task.title}
         </Typography>
+        {(task.mode || task.phase) && (
+          <Stack
+            direction="row"
+            spacing={2}
+            useFlexGap
+            sx={{ flexWrap: 'wrap', alignItems: 'center' }}
+          >
+            {task.mode && <TaskModeChip mode={task.mode} />}
+            {task.phase && (
+              <Typography variant="body2" color="text.secondary">
+                {t('taskPhase', { phase: task.phase })}
+              </Typography>
+            )}
+          </Stack>
+        )}
+        {task.description && (
+          <Typography color="text.secondary" sx={{ whiteSpace: 'pre-wrap' }}>
+            {task.description}
+          </Typography>
+        )}
+        {task.lesson && <TaskLessonLink lesson={task.lesson} />}
         <NativeSelectField
           id={`${id}-status`}
           label={t('taskStatus')}

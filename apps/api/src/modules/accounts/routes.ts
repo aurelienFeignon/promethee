@@ -33,7 +33,7 @@ import {
 } from '@promethee/contracts'
 import type { Device } from '@promethee/contracts'
 import type { AccountsRepository, AuthRepository } from '@promethee/database'
-import { credentialOf } from '../access/access.js'
+import { credentialOf, selfApplyOf } from '../access/access.js'
 import {
   accountAge,
   autonomyAllowed,
@@ -107,11 +107,13 @@ function serializeAssistant(child: ChildRecord, viewerId: string, now: Date) {
     .filter((code) => (childReadCodes as readonly string[]).includes(code))
     .filter(isPrivilegeCode)
   const mine = chat.grantedById === viewerId
+  const plan = held.find(({ code }) => code === 'ai.plan.propose')
   return {
     // The mode it works in now (A3), not the one stored.
     mode: effectiveMode(chat.mode, birthOf(child), now),
     tier: tierOf(reads) as 1 | 2,
     reads,
+    plan: plan ? { selfApply: selfApplyOf(plan.config) } : null,
     grantedBy: chat.grantedBy?.displayName ?? null,
     mine,
     credentialId: mine ? credentialOf(chat.config) : null,
@@ -532,7 +534,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
     async (request, reply) => {
       const { childId } = request.params
       const { actor, credential } = authOf(request)
-      const { credentialId, mode, tier, noticeVersion } = request.body
+      const { credentialId, mode, tier, plan, noticeVersion } = request.body
       if (!reconfirmations.isFresh(credential))
         return reply.status(403).send({ error: { code: 'REAUTH_REQUIRED' } })
       if (noticeVersion !== assistantNoticeVersion)
@@ -547,6 +549,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
           credentialId,
           mode,
           reads,
+          plan: plan ?? null,
           noticeVersion,
           autonomyAllowed: (birth) => autonomyAllowed(birth, new Date()),
         },

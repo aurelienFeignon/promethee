@@ -139,6 +139,15 @@ function GrantSummary({
             label: t(`tier_${assistant.tier}`),
           })}
         </Typography>
+        {assistant.plan && (
+          <Typography color="text.secondary">
+            {t(
+              assistant.plan.selfApply
+                ? 'grantSummaryPlanSelf'
+                : 'grantSummaryPlan',
+            )}
+          </Typography>
+        )}
         <Typography color="text.secondary">
           {assistant.credentialId === null
             ? t('grantKeyGone')
@@ -205,6 +214,12 @@ function GrantForm({
     young ? 'WITH_ADULT' : (assistant?.mode ?? 'WITH_ADULT'),
   )
   const [tier, setTier] = useState<1 | 2>(assistant?.tier ?? 1)
+  // The plans of tier 4 (T6), over tier 2 only; « Je fais seul » from 9.
+  const [plan, setPlan] = useState(Boolean(assistant?.plan))
+  const [selfApply, setSelfApply] = useState(
+    !young && (assistant?.plan?.selfApply ?? false),
+  )
+  const planOpen = tier === 2 && plan
   const [consent, setConsent] = useState(false)
   const [waiting, setWaiting] = useState<AssistantGrantInput | null>(null)
   const grant = useMutation({
@@ -273,6 +288,7 @@ function GrantForm({
             credentialId: keyValue,
             mode,
             tier,
+            plan: planOpen ? { selfApply: selfApply && !young } : null,
             noticeVersion: assistantNoticeVersion,
             consent: true,
           })
@@ -345,6 +361,40 @@ function GrantForm({
             })}
           </RadioGroup>
         </FormControl>
+        <Stack spacing={1}>
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={planOpen}
+                disabled={tier !== 2}
+                onChange={(_event, checked) => setPlan(checked)}
+              />
+            }
+            label={t('grantPlan')}
+          />
+          <Typography variant="body2" color="text.secondary">
+            {t('grantPlanHelp')}
+          </Typography>
+          {planOpen && (
+            <Box sx={{ pl: 4 }}>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={selfApply && !young}
+                    disabled={young}
+                    onChange={(_event, checked) => setSelfApply(checked)}
+                  />
+                }
+                label={t('grantPlanSelfApply')}
+              />
+              {young && (
+                <Typography variant="body2" color="text.secondary">
+                  {t('grantPlanSelfApplyAge')}
+                </Typography>
+              )}
+            </Box>
+          )}
+        </Stack>
         <Box sx={{ ...raisedSx, p: 3 }}>
           <Stack spacing={2}>
             <Typography component="h4" variant="subtitle1">

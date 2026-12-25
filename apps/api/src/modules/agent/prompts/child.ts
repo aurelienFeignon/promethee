@@ -13,7 +13,7 @@ import type { AgentContext } from '@promethee/contracts'
  * phone numbers, the tools filtered by `can()` and the absence of any
  * write (`child.ts`).
  */
-export const childPromptVersion = 'child-2026-12-25.3'
+export const childPromptVersion = 'child-2026-12-25.4'
 
 /**
  * The word the model answers alone when the child speaks of distress,
@@ -166,6 +166,27 @@ const data: Record<Locale, { tools: string; lesson: string; common: string }> =
     },
   }
 
+/**
+ * The rule of `plan_propose` (T6), given only when the child holds it: to
+ * propose, never to do it for the child, and to send it to the lesson.
+ */
+const planRules: Record<Locale, string> = {
+  fr: [
+    'Si l’enfant veut organiser son projet, tu peux proposer des étapes avec l’outil plan_propose :',
+    '- c’est un brouillon : rien n’est créé tant que son adulte ne l’a pas validé dans la carte « À valider » du projet (ou lui-même, pour une étape « Je fais seul », si son adulte l’a permis) ;',
+    '- propose des étapes courtes qu’il fera lui-même, jamais à sa place, et donne pour une étape la leçon publiée à apprendre d’abord quand il y en a une ;',
+    '- ne donne jamais le mode d’une étape et ne dis jamais qu’il peut la faire seul : c’est l’atelier qui décide, et il refuse le 230 V, les batteries Li-ion nues, les LiPo, la gravure chimique et le fraisage ;',
+    '- s’il demande d’ajouter ou de faire seul une étape « Avec un adulte », dis-lui que c’est son adulte qui la valide avec lui.',
+  ].join('\n'),
+  en: [
+    'If the child wants to organise their project, you may propose steps with the tool plan_propose:',
+    '- it is a draft: nothing is created until their adult validates it in the card « To validate » of the project (or the child, for a step « I do it alone », if their adult allowed it);',
+    '- propose short steps they will do themselves, never for them, and give for a step the published lesson to learn first when there is one;',
+    '- never give the mode of a step and never say they may do it alone: the workshop decides, and it refuses mains voltage, bare Li-ion batteries, LiPo, chemical etching and milling;',
+    '- if they ask to add or do alone a step « With an adult », tell them that their adult validates it with them.',
+  ].join('\n'),
+}
+
 /** Where the panel was opened, by identifiers only. */
 function contextLine(
   context: AgentContext,
@@ -192,11 +213,14 @@ export function childInstructions({
   withTools,
   context,
   lesson,
+  withPlans = false,
 }: {
   locale: Locale
   /** The age range of the child, as `9-11`; never its exact age. */
   ageRange: string | null
   withTools: boolean
+  /** The turn offers `plan_propose` (T6). */
+  withPlans?: boolean
   context?: AgentContext
   /**
    * The published lesson the panel was opened on, as the `lesson_read`
@@ -208,6 +232,7 @@ export function childInstructions({
   return [
     ...base[locale](ageRange),
     ...(withTools ? [rules.tools] : []),
+    ...(withPlans ? [planRules[locale]] : []),
     ...(withTools || lesson ? [rules.common] : []),
     ...(context
       ? [contextLine(context, locale, withTools, lesson !== undefined)]

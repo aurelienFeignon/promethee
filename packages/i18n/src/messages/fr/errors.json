@@ -42,5 +42,8 @@
   "SESSION_CLOSED": "La séance s’arrête ici. Ce n’est pas de ta faute. Va voir ton adulte : tu pourras reprendre plus tard.",
   "AUTONOMY_AGE": "Avant 9 ans, l’assistant s’ouvre seulement avec un adulte.",
   "BIRTH_REQUIRED": "Indique d’abord le mois et l’année de naissance de l’enfant.",
-  "NOTICE_OUTDATED": "Le texte d’information a changé. Recharge la page et relis-le avant de donner ton accord."
+  "NOTICE_OUTDATED": "Le texte d’information a changé. Recharge la page et relis-le avant de donner ton accord.",
+  "PROPOSAL_CLOSED": "Cette proposition n’attend plus : elle a déjà été traitée, ou le droit de l’assistant a été retiré.",
+  "HAZARD_REFUSED": "L’atelier refuse cette étape : elle touche un geste réservé à l’adulte ou interdit ici. Décoche-la.",
+  "ADULT_REQUIRED": "Ton adulte doit taper son code parent pour ajouter ces étapes avec toi."
 }

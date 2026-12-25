@@ -19,7 +19,14 @@ import {
 } from '../../test/agent-models'
 import { toActor } from '../access/access'
 import { createSealer } from '../keyring/sealing'
-import { echoAnswer, echoMissingAnswer, echoModels, echoStep } from './echo'
+import {
+  echoAnswer,
+  echoMissingAnswer,
+  echoModels,
+  echoPlanAnswer,
+  echoPlanSteps,
+  echoStep,
+} from './echo'
 import { anthropicFailure, anthropicModels } from './models'
 import { createAgentService, dayStart, isRefusal } from './service'
 import type { AgentServiceOptions } from './service'
@@ -543,5 +550,26 @@ describe('echo model', () => {
         tools,
       ),
     ).toEqual({ type: 'text', pieces: echoAnswer })
+    // Asked for a plan, it proposes its steps on the project named (T6),
+    // only when plan_propose is offered.
+    const projectId = randomUUID()
+    const listed = result('projects_list', {
+      projects: [{ id: projectId, title: { text: 'Veilleuse' } }],
+    })
+    const plan = ask('Un plan pour la Veilleuse ?')
+    expect(echoStep([plan], tools)).toMatchObject({ name: 'projects_list' })
+    expect(echoStep([plan, listed], [...tools, 'plan_propose'])).toEqual({
+      type: 'tool',
+      name: 'plan_propose',
+      input: { projectId, steps: echoPlanSteps },
+    })
+    expect(echoStep([plan, listed], tools)).toEqual({
+      type: 'text',
+      pieces: echoAnswer,
+    })
+    expect(echoStep([plan, result('plan_propose', {})], tools)).toEqual({
+      type: 'text',
+      pieces: echoPlanAnswer,
+    })
   })
 })

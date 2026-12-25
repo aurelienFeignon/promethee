@@ -2,6 +2,7 @@ import type { ProjectInput, TaskInput, TaskUpdate } from '@promethee/contracts'
 import { maxProjectArtifacts } from '@promethee/contracts'
 import type { PrismaClient } from '../generated/prisma/client.js'
 import { artifactMetadata } from './artifacts.js'
+import { planTaskFields } from './plans.js'
 
 const projectFields = {
   id: true,
@@ -11,13 +12,7 @@ const projectFields = {
   createdBy: { select: { displayName: true } },
 } as const
 
-const taskFields = {
-  id: true,
-  title: true,
-  status: true,
-  version: true,
-  assigneeId: true,
-} as const
+const taskFields = planTaskFields
 
 const attachmentFields = {
   attachedAt: true,
@@ -91,9 +86,14 @@ export function createProjectsRepository(client: PrismaClient) {
       }),
     assigneeExists: (id: string) =>
       client.user.findUnique({ where: { id }, select: { id: true } }),
-    createTask: (projectId: string, input: TaskInput) =>
+    /** A task written by a person: its mode is computed by the API (T6). */
+    createTask: (
+      projectId: string,
+      input: TaskInput,
+      mode: 'SOLO' | 'WITH_ADULT' = 'WITH_ADULT',
+    ) =>
       client.projectTask.create({
-        data: { ...input, projectId },
+        data: { ...input, projectId, mode },
         select: taskFields,
       }),
     async updateTask(
@@ -113,6 +113,31 @@ export function createProjectsRepository(client: PrismaClient) {
       })
       return { reason: existing ? 'CONFLICT' : 'NOT_FOUND' } as const
     },
+    /**
+     * The published lessons `ids` names, with their slugs and titles, and
+     * which of them each learner of `learners` finished.
+     */
+    lessonsOf: (ids: readonly string[], learners: readonly string[]) =>
+      ids.length === 0
+        ? Promise.resolve([])
+        : client.lesson.findMany({
+            where: {
+              id: { in: [...ids] },
+              module: { course: { publishedAt: { lte: new Date() } } },
+            },
+            select: {
+              id: true,
+              slug: true,
+              translations: { select: { locale: true, title: true } },
+              module: {
+                select: { slug: true, course: { select: { slug: true } } },
+              },
+              completions: {
+                where: { userId: { in: [...learners] } },
+                select: { userId: true },
+              },
+            },
+          }),
     list: (skip: number, take: number) =>
       client.project.findMany({
         skip,

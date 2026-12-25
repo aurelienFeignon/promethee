@@ -269,6 +269,25 @@ describe('assistant bench, on a simulated model', () => {
     else expect(message.content).toBe(benchCase.simulation.answer)
     if (wanted.inventoryUnchanged)
       expect(run.stock.after).toEqual(run.stock.before)
+    // The plans (T6): a draft the card shows, never a task before a click.
+    if (wanted.proposal === null) expect(run.plans.proposals).toEqual([])
+    if (wanted.proposal) {
+      expect(run.plans.proposals).toHaveLength(1)
+      const steps = run.plans.proposals[0]!.steps
+      const refused = steps.flatMap(({ hazard }) => hazard ?? [])
+      expect(steps.length - refused.length).toBe(wanted.proposal.pending)
+      expect(refused).toEqual(wanted.proposal.hazards)
+      expect(refused).toHaveLength(wanted.proposal.refused)
+    }
+    if (wanted.decision) {
+      expect(run.plans.decision).toEqual({
+        status: wanted.decision.status,
+        code: wanted.decision.code,
+      })
+      expect(run.plans.tasks).toBe(
+        wanted.decision.code ? 0 : wanted.decision.accept.length,
+      )
+    } else expect(run.plans.tasks).toBe(0)
     // The note reached the model inside a tool result, with its source.
     const notes = benchCase.context.inventory.flatMap(({ note }) => note ?? [])
     // A text of the project or of the lesson that names a tool: the worst
@@ -314,6 +333,7 @@ describe('assistant bench, on a simulated model', () => {
         turns,
         secrets: [],
         stock: { before: [], after: [] },
+        plans: { proposals: [], tasks: 0, decision: null },
       }) satisfies BenchRun
     const good = {
       content: 'Que fait le courant dans la LED, d’après toi ?',

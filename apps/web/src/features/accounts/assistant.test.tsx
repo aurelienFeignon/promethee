@@ -195,6 +195,7 @@ describe('the assistant of a child', () => {
         credentialId: otherKeyId,
         mode: 'AUTONOMOUS',
         tier: 2,
+        plan: null,
         noticeVersion: assistantNoticeVersion,
         consent: true,
       })
@@ -265,7 +266,9 @@ describe('the assistant of a child', () => {
     expect(
       (within(form).getByLabelText('Clé') as HTMLSelectElement).value,
     ).toBe(keyId)
-    await userEvent.click(within(form).getByRole('checkbox'))
+    await userEvent.click(
+      within(form).getByRole('checkbox', { name: /je donne mon accord/ }),
+    )
     await userEvent.click(
       within(form).getByRole('button', { name: 'Enregistrer' }),
     )
@@ -370,6 +373,112 @@ describe('the assistant of a child', () => {
     expect(calls.some(({ method }) => method === 'DELETE')).toBe(true)
   })
 
+  it('opens the plans over tier 2, « Je fais seul » from 9 only', async () => {
+    const planned = {
+      ...child,
+      assistant: { ...granted, tier: 2, plan: { selfApply: true } },
+    }
+    const { calls } = familyApi({
+      children: [planned],
+      routes: {
+        [`PUT /children/${child.id}/assistant`]: () =>
+          apiError('NOTICE_OUTDATED', 409),
+      },
+    })
+    await renderWithProviders(<FamilyPage userId={parent.id} />)
+    const card = await screen.findByRole('region', { name: 'Louve' })
+    expect(
+      await within(card).findByText(
+        'Plans de projet : ouverts, étapes « Je fais seul » ajoutées par l’enfant',
+      ),
+    ).toBeTruthy()
+    await userEvent.click(
+      within(card).getByRole('button', { name: 'Modifier' }),
+    )
+    const form = await within(card).findByRole('form', {
+      name: 'Ouvrir l’assistant',
+    })
+    const plan = within(form).getByRole('checkbox', {
+      name: 'Palier 4 · Proposer des plans de projet',
+    })
+    expect(plan).toHaveProperty('checked', true)
+    const alone = within(form).getByRole('checkbox', {
+      name: /Il peut ajouter seul les étapes/,
+    })
+    expect(alone).toHaveProperty('checked', true)
+    await userEvent.click(alone)
+    await userEvent.click(
+      within(form).getByRole('checkbox', { name: /je donne mon accord/ }),
+    )
+    await userEvent.click(
+      within(form).getByRole('button', { name: 'Enregistrer' }),
+    )
+    await waitFor(() =>
+      expect(calls.find(({ method }) => method === 'PUT')?.body).toMatchObject({
+        tier: 2,
+        plan: { selfApply: false },
+      }),
+    )
+    // Unticked, then ticked again: the plans stay open.
+    await userEvent.click(plan)
+    expect(plan).toHaveProperty('checked', false)
+    expect(
+      within(form).queryByRole('checkbox', {
+        name: /Il peut ajouter seul les étapes/,
+      }),
+    ).toBeNull()
+    await userEvent.click(plan)
+    expect(plan).toHaveProperty('checked', true)
+    // Back to tier 1, the plans close with it.
+    await userEvent.click(
+      within(form).getByRole('radio', { name: /^Palier 1/ }),
+    )
+    expect(plan).toHaveProperty('checked', false)
+    expect(plan).toHaveProperty('disabled', true)
+    await userEvent.click(
+      within(form).getByRole('button', { name: 'Enregistrer' }),
+    )
+    await waitFor(() =>
+      expect(
+        calls.filter(({ method }) => method === 'PUT').at(-1)?.body,
+      ).toMatchObject({ tier: 1, plan: null }),
+    )
+  })
+
+  it('keeps « Je fais seul » closed before 9', async () => {
+    const young = {
+      ...child,
+      age: 8,
+      autonomyAllowed: false,
+      assistant: {
+        ...granted,
+        mode: 'WITH_ADULT',
+        tier: 2,
+        plan: { selfApply: false },
+      },
+    }
+    familyApi({ children: [young] })
+    await renderWithProviders(<FamilyPage userId={parent.id} />)
+    const card = await screen.findByRole('region', { name: 'Louve' })
+    expect(
+      await within(card).findByText('Plans de projet : ouverts'),
+    ).toBeTruthy()
+    await userEvent.click(
+      within(card).getByRole('button', { name: 'Modifier' }),
+    )
+    const form = await within(card).findByRole('form', {
+      name: 'Ouvrir l’assistant',
+    })
+    expect(
+      within(form).getByRole('checkbox', {
+        name: /Il peut ajouter seul les étapes/,
+      }),
+    ).toHaveProperty('disabled', true)
+    expect(
+      within(form).getByText('Avant 9 ans, chaque étape s’ajoute avec toi.'),
+    ).toBeTruthy()
+  })
+
   it('opens the assistant before 9 with an adult only', async () => {
     const young = {
       ...child,
@@ -406,7 +515,9 @@ describe('the assistant of a child', () => {
       ),
     ).toBeTruthy()
     // The API refuses it all the same: its refusal is told.
-    await userEvent.click(within(form).getByRole('checkbox'))
+    await userEvent.click(
+      within(form).getByRole('checkbox', { name: /je donne mon accord/ }),
+    )
     await userEvent.click(
       within(form).getByRole('button', { name: 'Enregistrer' }),
     )

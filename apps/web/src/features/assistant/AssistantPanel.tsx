@@ -47,6 +47,7 @@ import type {
   AgentConversation,
   AgentConversationDetail,
   AgentMissing,
+  AgentProposalNotice,
   ApiError,
   ProviderCredential,
   AgentMessage,
@@ -59,7 +60,7 @@ import { NativeSelectField } from '../../components/NativeSelectField'
 import { QueryState } from '../../components/QueryState'
 import { monoFontFamily, raisedSx } from '../../theme'
 import { Markdown } from './Markdown'
-import { MissingList, ToolCalls } from './ToolActivity'
+import { MissingList, ProposalNotice, ToolCalls } from './ToolActivity'
 import { sessionKey } from '../auth/sessionKey'
 import {
   AssentCard,
@@ -129,12 +130,13 @@ export function streamingPoll(messages: AgentMessage[], now: number) {
 
 /**
  * What the stream told of the tools of an answer: its calls as they go,
- * by identifier, and the results of `project_missing`, which REST never
- * gives back.
+ * by identifier, and the results of `project_missing` and `plan_propose`,
+ * which REST never gives back.
  */
 export interface LiveTools {
   calls: (ShownCall & { id: string })[]
   missing: AgentMissing[]
+  proposals?: AgentProposalNotice[]
 }
 
 /** The tools of a turn after one more event of its stream. */
@@ -142,13 +144,14 @@ function withToolEvent(
   live: LiveTools | undefined,
   event: Extract<AgentStreamEvent, { type: 'tool' }>,
 ): LiveTools {
-  const { calls = [], missing = [] } = live ?? {}
+  const { calls = [], missing = [], proposals = [] } = live ?? {}
   const call = { id: event.id, name: event.name, status: event.status }
   return {
     calls: calls.some(({ id }) => id === event.id)
       ? calls.map((known) => (known.id === event.id ? call : known))
       : [...calls, call],
     missing: event.missing ? [...missing, event.missing] : missing,
+    proposals: event.proposal ? [...proposals, event.proposal] : proposals,
   }
 }
 
@@ -207,6 +210,11 @@ const MessageBubble = memo(function MessageBubble({
         {live?.missing.map((missing, index) => (
           <Box key={index} sx={{ mt: 3 }}>
             <MissingList missing={missing} />
+          </Box>
+        ))}
+        {live?.proposals?.map((notice, index) => (
+          <Box key={index} sx={{ mt: 3 }}>
+            <ProposalNotice notice={notice} />
           </Box>
         ))}
       </Box>
@@ -406,12 +414,17 @@ export function AssistantPanel({
       const final = await client.sendAgentMessage(conversationId, text, {
         context: subject,
         onEvent: (event) => {
-          if (event.type === 'tool')
+          if (event.type === 'tool') {
             setLive((known) => ({
               ...known,
               [answer]: withToolEvent(known[answer], event),
             }))
-          else if (event.type === 'start') {
+            // The card « À valider » of the project shows the new draft.
+            if (event.proposal)
+              void queryClient.invalidateQueries({
+                queryKey: ['plan-proposals'],
+              })
+          } else if (event.type === 'start') {
             answer = event.assistantMessage.id
             patch(conversationId, (messages) =>
               upsert(messages, event.userMessage, event.assistantMessage),

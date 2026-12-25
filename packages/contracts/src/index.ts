@@ -59,6 +59,9 @@ export const errorCodeSchema = z.enum([
   'BIRTH_REQUIRED',
   'NOTICE_OUTDATED',
   'AUTONOMY_AGE',
+  'PROPOSAL_CLOSED',
+  'HAZARD_REFUSED',
+  'ADULT_REQUIRED',
 ])
 export const errorSchema = z.object({
   error: z.object({
@@ -253,5 +256,7 @@ export * from './tools.js'
 export * from './keyring.js'
 
 export * from './agent.js'
+
+export * from './plans.js'
 
 export * from './assistant-notice.js'

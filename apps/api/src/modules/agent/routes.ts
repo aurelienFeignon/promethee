@@ -9,9 +9,12 @@ import {
   agentSettingsSchema,
   agentUsageSchema,
   newAgentConversationSchema,
+  planDecisionResultSchema,
+  planDecisionSchema,
+  planProposalsSchema,
 } from '@promethee/contracts'
 import type { AgentStreamEvent } from '@promethee/contracts'
-import type { AgentRepository } from '@promethee/database'
+import type { AgentRepository, PlansRepository } from '@promethee/database'
 import { resolveLocale } from '@promethee/i18n/locales'
 import type { Actor } from '../access/access.js'
 import type { Authenticated } from '../auth/routes.js'
@@ -20,6 +23,7 @@ import { errorResponses, sendError } from '../replies.js'
 import type { Refusal } from './service.js'
 import { createAgentService, isRefusal } from './service.js'
 import type { AgentServiceOptions } from './service.js'
+import { createPlanService, isPlanRefusal } from './plans.js'
 
 /** What the API gives the assistant, besides the keyring. */
 export interface AgentOptions {
@@ -29,6 +33,8 @@ export interface AgentOptions {
   flushMs?: number
   /** Delay between two comments, and checks of the session, of a stream. */
   heartbeatMs?: number
+  /** The proposals of plans (T6); without them, no plan is proposed. */
+  plans?: PlansRepository
 }
 
 interface Options
@@ -46,6 +52,11 @@ interface Options
    * under way are checked again at once (T5).
    */
   onAccessChange?: (listener: (accountId?: string) => void) => void
+  /** Publishes `task.changed` for a task a decision on a plan created. */
+  notifyTask?: (
+    request: FastifyRequest,
+    task: { projectId: string; taskId: string; version: number },
+  ) => void
 }
 
 const fail = (
@@ -77,6 +88,8 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
     authOf,
     currentActor,
     onAccessChange,
+    notifyTask,
+    plans,
     turnTimeoutMs,
     flushMs,
     heartbeatMs = 25_000,
@@ -89,7 +102,7 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
     accounts,
     sealer,
     models,
-    tools,
+    tools: tools && plans ? { ...tools, plans } : tools,
     notify,
     log: instance.log,
     turnTimeoutMs,
@@ -305,5 +318,79 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     (request) => service.setDailyLimit(request.body.dailyMessages),
+  )
+
+  // The card « À valider » of a project (ADR 0006, T6): the proposals of
+  // plans waiting for the viewer, and their decision, all at once.
+  if (!plans || !tools) return
+  const planService = createPlanService({
+    sources: { plans, projects: tools.projects, curriculum: tools.curriculum },
+  })
+  const projectParams = z.object({ id: z.uuid() })
+  const localeOf = (request: FastifyRequest) =>
+    resolveLocale(request.headers['accept-language'])
+
+  app.get(
+    '/projects/:id/proposals',
+    {
+      schema: {
+        params: projectParams,
+        response: { 200: planProposalsSchema, ...refusals },
+      },
+    },
+    async (request, reply) => {
+      const { id } = request.params
+      if (!(await tools.projects.get(id)))
+        return sendError(reply, 404, 'NOT_FOUND')
+      return {
+        proposals: await planService.list(
+          actorOf(request),
+          id,
+          localeOf(request),
+        ),
+      }
+    },
+  )
+
+  app.post(
+    '/projects/:id/proposals/:proposalId/decision',
+    {
+      bodyLimit: 8192,
+      schema: {
+        params: projectParams.extend({ proposalId: z.uuid() }),
+        body: planDecisionSchema,
+        response: { 200: planDecisionResultSchema, ...refusals },
+      },
+    },
+    async (request, reply) => {
+      const { id, proposalId } = request.params
+      const actor = actorOf(request)
+      const decided = await planService.decide(
+        actor,
+        id,
+        proposalId,
+        request.body,
+        {
+          locale: localeOf(request),
+          // The parent code of a guardian, under the limits of T5.
+          confirmAdult: async (code) => {
+            const confirmed = await service.checkParentCode(
+              actor,
+              code,
+              sessionOf(request),
+            )
+            return isRefusal(confirmed) ? confirmed : null
+          },
+        },
+      )
+      if (isPlanRefusal(decided)) return fail(reply, decided)
+      for (const task of decided.created)
+        notifyTask?.(request, {
+          projectId: id,
+          taskId: task.id,
+          version: task.version,
+        })
+      return decided
+    },
   )
 }

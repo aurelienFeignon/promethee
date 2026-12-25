@@ -121,5 +121,11 @@
   "aiData_limits_title": "Ce que l’assistant ne fait pas",
   "aiData_limits_body": "Il pose des questions et donne des indices. Il n’évalue jamais l’enfant, ne fait pas les exercices à sa place et ne modifie rien dans l’atelier. Il a pour consigne de ne jamais dire qu’un geste est sûr. Un filtre remplace les phrases de ce genre qu’il reconnaît par un renvoi vers l’adulte, mais il peut en laisser passer. Il peut se tromper. Pour la sécurité, c’est l’adulte qui décide.",
   "aiData_law_title": "Le cadre",
-  "aiData_law_body": "Prométhée est une instance familiale, auto-hébergée. En France, avant 15 ans, le traitement des données d’un enfant demande l’accord de l’enfant et de son parent (loi Informatique et Libertés, art. 45, qui applique l’art. 8 du RGPD) : c’est pourquoi un parent ouvre l’assistant et donne son accord, puis l’enfant le sien. Les règles d’Anthropic pour les applications utilisées par des mineurs s’appliquent : information sur l’IA et garde-fous adaptés. Prométhée garde en plus l’assistant fermé par défaut."
+  "aiData_law_body": "Prométhée est une instance familiale, auto-hébergée. En France, avant 15 ans, le traitement des données d’un enfant demande l’accord de l’enfant et de son parent (loi Informatique et Libertés, art. 45, qui applique l’art. 8 du RGPD) : c’est pourquoi un parent ouvre l’assistant et donne son accord, puis l’enfant le sien. Les règles d’Anthropic pour les applications utilisées par des mineurs s’appliquent : information sur l’IA et garde-fous adaptés. Prométhée garde en plus l’assistant fermé par défaut.",
+  "tool_plan_propose_running": "Propose des étapes…",
+  "tool_plan_propose_ok": "A proposé des étapes",
+  "toolTarget_plan_propose": "la proposition d’étapes",
+  "proposalPending": "{count, plural, one {# étape attend} other {# étapes attendent}} dans la carte « À valider » du projet. Rien n’est ajouté sans un clic.",
+  "proposalRefused": "{count, plural, one {# étape refusée} other {# étapes refusées}} par l’atelier.",
+  "proposalOpen": "Ouvrir le projet"
 }

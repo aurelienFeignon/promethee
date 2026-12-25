@@ -1,9 +1,13 @@
-import { Box, Chip, Stack, Typography } from '@mui/material'
+import { Alert, Box, Chip, Link, Stack, Typography } from '@mui/material'
 import BlockOutlined from '@mui/icons-material/BlockOutlined'
 import ManageSearchOutlined from '@mui/icons-material/ManageSearchOutlined'
 import { useTranslation } from 'react-i18next'
 import { formatQuantity } from '@promethee/api-client'
-import type { AgentMissing, AgentToolEvent } from '@promethee/api-client'
+import type {
+  AgentMissing,
+  AgentProposalNotice,
+  AgentToolEvent,
+} from '@promethee/api-client'
 import { monoFontFamily, raisedSx } from '../../theme'
 
 /** A call as the panel shows it: under way, or ended. */
@@ -137,5 +141,31 @@ export function MissingList({ missing }: { missing: AgentMissing }) {
         )
       })}
     </Stack>
+  )
+}
+
+/**
+ * What `plan_propose` left (ADR 0006, T6): the steps waiting in the card
+ * « À valider » of the project, and those the workshop refused. Nothing
+ * exists before a click there.
+ */
+export function ProposalNotice({ notice }: { notice: AgentProposalNotice }) {
+  const { t } = useTranslation('assistant')
+  return (
+    <Alert severity={notice.pending ? 'info' : 'warning'} role="status">
+      <Stack spacing={1}>
+        {notice.pending > 0 && (
+          <span>{t('proposalPending', { count: notice.pending })}</span>
+        )}
+        {notice.refused > 0 && (
+          <span>{t('proposalRefused', { count: notice.refused })}</span>
+        )}
+        {notice.proposalId && (
+          <Link href={`/projects/${encodeURIComponent(notice.projectId)}`}>
+            {t('proposalOpen')}
+          </Link>
+        )}
+      </Stack>
+    </Alert>
   )
 }

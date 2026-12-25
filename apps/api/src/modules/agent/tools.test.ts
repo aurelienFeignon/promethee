@@ -141,6 +141,7 @@ beforeAll(async () => {
     inventory: database.inventory,
     projects: database.projects,
     materials: database.materials,
+    plans: database.plans,
   }
   const owner = await database.auth.createAccount({
     email: `${randomUUID()}@example.com`,
@@ -237,9 +238,10 @@ const execute = (tools: ToolSet, name: string, input: unknown) =>
   ) as Promise<Record<string, unknown>>
 
 describe('registry', () => {
-  it('lists read tools only, a closed list', () => {
+  it('lists read tools and the draft of a plan only, a closed list', () => {
     // A tool that writes, uses the stock, records a progress, validates or
-    // awards a badge must never enter this list (ADR 0006).
+    // awards a badge must never enter this list (ADR 0006); the plan is a
+    // draft that creates nothing (T6).
     expect([...agentToolNames]).toEqual([
       'lessons_search',
       'lesson_read',
@@ -247,6 +249,7 @@ describe('registry', () => {
       'projects_list',
       'project_read',
       'project_missing',
+      'plan_propose',
     ])
     expect(Object.keys(toolDefinitions).sort()).toEqual(
       [...agentToolNames].sort(),
@@ -255,9 +258,11 @@ describe('registry', () => {
       expect(name).not.toMatch(
         /write|create|update|delete|remove|consume|adjust|progress|complete|validate|badge|order|print|accept/i,
       )
-    for (const definition of Object.values(toolDefinitions))
+    for (const [name, definition] of Object.entries(toolDefinitions))
       for (const code of definition.codes)
-        expect(code).toMatch(/^ai\..+\.read$/)
+        expect(code).toMatch(
+          name === 'plan_propose' ? /^ai\.plan\.propose$/ : /^ai\..+\.read$/,
+        )
   })
 
   it('gives every read tool to an approved adult, none to a child or a pending adult', () => {
@@ -516,6 +521,55 @@ describe('projects', () => {
   })
 })
 
+describe('plan_propose', () => {
+  it('is absent without the plans, and unavailable if run without them', async () => {
+    const withoutPlans: ToolSources = {
+      curriculum: sources.curriculum,
+      inventory: sources.inventory,
+      projects: sources.projects,
+      materials: sources.materials,
+    }
+    const tools = toolRegistry(adult, {
+      sources: withoutPlans,
+      locale: 'fr',
+      readActor: async () => adult,
+      log,
+    })
+    expect(Object.keys(tools)).not.toContain('plan_propose')
+    expect(
+      await toolDefinitions.plan_propose.run(
+        { projectId: ids.night, steps: [{ title: 'Dessiner' }] },
+        {
+          sources: withoutPlans,
+          locale: 'fr',
+          actor: adult,
+          access: {},
+          conversationId: null,
+        },
+      ),
+    ).toEqual({ error: { code: 'UNAVAILABLE' } })
+    // Its display: the steps waiting and refused, once it answered.
+    expect(
+      toolDisplay('plan_propose', 'ok', {
+        projectId: ids.night,
+        proposalId: null,
+        status: 'refused',
+        steps: [{ hazard: 'lipo' }],
+      }),
+    ).toEqual({
+      proposal: {
+        projectId: ids.night,
+        proposalId: null,
+        pending: 0,
+        refused: 1,
+      },
+    })
+    expect(
+      toolDisplay('plan_propose', 'ok', { error: { code: 'LIMIT' } }),
+    ).toBeUndefined()
+  })
+})
+
 describe('project_missing', () => {
   it('gives the statuses the API computes: ok, low and short', async () => {
     const tools = registry(adult)
@@ -559,7 +613,7 @@ describe('project_missing', () => {
       (missing.lines as { status: string }[]).map(({ status }) => status),
     ).toEqual(bill!.entries.map(({ status }) => status))
     // What the panel shows: plain names and the API's statuses.
-    expect(toolDisplay('project_missing', 'ok', missing)).toEqual({
+    expect(toolDisplay('project_missing', 'ok', missing)?.missing).toEqual({
       projectId: ids.night,
       lines: [
         expect.objectContaining({ name: 'Résistance 220 Ω', status: 'ok' }),
@@ -576,8 +630,7 @@ describe('project_missing', () => {
   it('shows chips for project_missing only, once it answered', () => {
     const output = { projectId: ids.night, lines: [], counts: {} }
     expect(toolDisplay('project_missing', 'ok', output)).toEqual({
-      projectId: ids.night,
-      lines: [],
+      missing: { projectId: ids.night, lines: [] },
     })
     expect(toolDisplay('project_missing', 'error', output)).toBeUndefined()
     expect(

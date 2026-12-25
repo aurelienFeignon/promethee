@@ -50,6 +50,19 @@ const seedBuilder = spawnSync(
 )
 if (seedBuilder.status !== 0) process.exit(seedBuilder.status ?? 1)
 
+// An adult of its own for the plans of projects (T6): its proposals and
+// its board never show up in the other specs.
+const seedPlanner = spawnSync(
+  'pnpm',
+  ['user:create', 'PARENT', 'planner@example.com', 'Test Planner'],
+  {
+    env,
+    input: 'planner-test-password',
+    stdio: ['pipe', 'inherit', 'inherit'],
+  },
+)
+if (seedPlanner.status !== 0) process.exit(seedPlanner.status ?? 1)
+
 // A parent and a child of their own for the child's assistant: the grant
 // and its revocation never touch the other specs, which run in parallel.
 const seedGuardian = spawnSync(

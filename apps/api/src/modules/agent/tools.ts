@@ -7,13 +7,15 @@ import {
   isAgentToolName,
   maxAgentToolCalls,
   maxInventorySearch,
+  planProposeInputSchema,
   slugSchema,
 } from '@promethee/contracts'
 import type {
   AgentContext,
-  AgentMissing,
   AgentMissingLine,
+  AgentProposalNotice,
   AgentToolCall,
+  AgentToolEvent,
   AgentToolName,
   AgentToolStatus,
   ApiErrorCode,
@@ -23,6 +25,7 @@ import type {
   CurriculumRepository,
   InventoryRepository,
   MaterialsRepository,
+  PlansRepository,
   ProjectsRepository,
 } from '@promethee/database'
 import { can } from '../access/access.js'
@@ -31,24 +34,35 @@ import { readCatalog, readCourse, readLesson } from '../curriculum/read.js'
 import { listItems } from '../inventory/read.js'
 import { readBill } from '../materials/bill.js'
 import { listProjects, readProject } from '../projects/read.js'
+import { createPlanService } from './plans.js'
 
 /**
- * Read-only tools of the assistant (ADR 0006, T4). Each one reads through
- * the same function as its REST route, with the caller's account, and
- * gives a bounded result: a page, cut texts, the useful fields only. Every
- * text written by a person (a title, a note, a description) goes as
- * `{ source, text }`, data the instructions tell the model never to obey.
+ * Tools of the assistant (ADR 0006): the reads of T4, each through the
+ * same function as its REST route, with the caller's account, and the
+ * proposal of a plan of T6, a draft that creates nothing. Each gives a
+ * bounded result: a page, cut texts, the useful fields only. Every text
+ * written by a person or by a model (a title, a note, a description) goes
+ * as `{ source, text }`, data the instructions tell the model never to
+ * obey.
  */
 
 /** The repositories the tools read, as the routes do. */
 export interface ToolSources {
   curriculum: Pick<
     CurriculumRepository,
-    'listPublished' | 'getPublished' | 'getPublishedLesson'
+    | 'listPublished'
+    | 'getPublished'
+    | 'getPublishedLesson'
+    | 'findPublishedLessonId'
   >
   inventory: Pick<InventoryRepository, 'list'>
-  projects: Pick<ProjectsRepository, 'list' | 'get' | 'listTasks'>
+  projects: Pick<ProjectsRepository, 'list' | 'get' | 'listTasks' | 'lessonsOf'>
   materials: Pick<MaterialsRepository, 'list'>
+  /** The proposals of plans (T6); without it, `plan_propose` is absent. */
+  plans?: Pick<
+    PlansRepository,
+    'board' | 'pendingCount' | 'create' | 'listPending' | 'find' | 'decide'
+  >
 }
 
 /** Items of a page of `inventory_search`, fewer than the route's 50. */
@@ -136,7 +150,12 @@ interface Run {
   actor: Actor
   /** The session's presence of the adult, for a child (T5). */
   access: AccessContext
+  /** The conversation of the turn, which a proposal names (T6). */
+  conversationId: string | null
 }
+
+/** What the panel shows of a result besides its status, if anything. */
+type ToolDisplay = Partial<Pick<AgentToolEvent, 'missing' | 'proposal'>>
 
 interface Definition<Input extends z.ZodType> {
   /** Codes `can()` must grant, at the registry and at each execution. */
@@ -145,7 +164,7 @@ interface Definition<Input extends z.ZodType> {
   input: Input
   run: (input: z.output<Input>, context: Run) => Promise<object>
   /** What the panel shows of a result besides its status, if anything. */
-  display?: (output: unknown) => AgentMissing | undefined
+  display?: (output: unknown) => ToolDisplay | undefined
 }
 
 const define = <Input extends z.ZodType>(definition: Definition<Input>) =>
@@ -377,16 +396,75 @@ export const toolDefinitions = {
     },
     display: missingDisplay,
   }),
+  plan_propose: define({
+    codes: ['ai.plan.propose'],
+    description:
+      'Propose a plan of steps to add to an existing project, as a draft: it creates nothing. Each step has a short title, and may have a description, a phase (such as « Préparer », « Fabriquer ») and a published lesson to learn first, by the slugs lessons_search gives. Never give a mode: the workshop computes it and refuses any step beyond extra-low voltage, with a bare Li-ion cell, a LiPo, chemical etching or machining. The steps wait in the card « À valider » of the project, where the adult accepts or refuses each of them.',
+    input: planProposeInputSchema,
+    async run({ projectId, steps }, { sources, actor, conversationId }) {
+      if (!sources.plans) return failure('UNAVAILABLE')
+      const proposed = await createPlanService({
+        sources: {
+          plans: sources.plans,
+          projects: sources.projects,
+          curriculum: sources.curriculum,
+        },
+      }).propose(actor, { projectId, steps }, conversationId)
+      if (!proposed.ok) return failure(proposed.error)
+      return {
+        projectId,
+        proposalId: proposed.proposalId,
+        // Nothing exists yet: the adult decides in the card.
+        status: proposed.proposalId ? 'waiting-for-the-adult' : 'refused',
+        steps: proposed.steps.map((step, index) => ({
+          title: untrusted('plan.step.title', step.title, textLimits.title),
+          mode: step.mode,
+          hazard: step.hazard,
+          lesson: proposed.lessons[index],
+        })),
+      } satisfies PlanResult
+    },
+    display: proposalDisplay,
+  }),
 } satisfies Record<AgentToolName, Definition<z.ZodType>>
 
+/** The result of `plan_propose`, as the model reads it. */
+export interface PlanResult {
+  projectId: string
+  proposalId: string | null
+  status: 'waiting-for-the-adult' | 'refused'
+  steps: {
+    title: ReturnType<typeof untrusted>
+    mode: 'SOLO' | 'WITH_ADULT'
+    hazard: string | null
+    lesson: unknown
+  }[]
+}
+
 /** What the panel shows of a `project_missing` result: chips, not text. */
-function missingDisplay(output: unknown): AgentMissing | undefined {
+function missingDisplay(output: unknown): ToolDisplay | undefined {
   if (isToolError(output) || !output || typeof output !== 'object') return
   const { projectId, lines } = output as MissingResult
   return {
-    projectId,
-    lines: lines.map(({ name, ...line }) => ({ ...line, name: name.text })),
+    missing: {
+      projectId,
+      lines: lines.map(({ name, ...line }) => ({ ...line, name: name.text })),
+    },
   }
+}
+
+/** What the panel shows of a `plan_propose` result: a link to the card. */
+function proposalDisplay(output: unknown): ToolDisplay | undefined {
+  if (isToolError(output) || !output || typeof output !== 'object') return
+  const { projectId, proposalId, steps } = output as PlanResult
+  const refused = steps.filter(({ hazard }) => hazard !== null).length
+  const proposal: AgentProposalNotice = {
+    projectId,
+    proposalId,
+    pending: steps.length - refused,
+    refused,
+  }
+  return { proposal }
 }
 
 /** What the panel shows of the result of `name`, besides its status. */
@@ -394,7 +472,7 @@ export function toolDisplay(
   name: AgentToolCall['name'],
   status: AgentToolStatus,
   output: unknown,
-): AgentMissing | undefined {
+): ToolDisplay | undefined {
   if (name === 'unknown' || status !== 'ok') return
   const definition: Definition<z.ZodType> = toolDefinitions[name]
   return definition.display?.(output)
@@ -448,7 +526,7 @@ export async function lessonForChild(
   const { courseSlug, moduleSlug, lessonSlug } = context
   const lesson = await toolDefinitions.lesson_read.run(
     { courseSlug, moduleSlug, lessonSlug },
-    { sources, locale, actor, access },
+    { sources, locale, actor, access, conversationId: null },
   )
   return isToolError(lesson) ? null : lesson
 }
@@ -461,6 +539,8 @@ export interface RegistryOptions {
   log: { warn: (details: Record<string, unknown>, message: string) => void }
   /** The session's presence of the adult, for a child (T5). */
   access?: AccessContext
+  /** The conversation of the turn, which a proposal names (T6). */
+  conversationId?: string
 }
 
 /**
@@ -473,8 +553,11 @@ export function toolRegistry(actor: Actor, options: RegistryOptions): ToolSet {
   let executions = 0
   const access = options.access ?? {}
   const entries = agentToolNames
-    .filter((name) =>
-      toolDefinitions[name].codes.every((code) => can(actor, code, access)),
+    .filter(
+      (name) =>
+        toolDefinitions[name].codes.every((code) => can(actor, code, access)) &&
+        // A proposal needs somewhere to be stored.
+        (name !== 'plan_propose' || options.sources.plans !== undefined),
     )
     .map((name) => {
       const definition: Definition<z.ZodType> = toolDefinitions[name]
@@ -500,6 +583,7 @@ export function toolRegistry(actor: Actor, options: RegistryOptions): ToolSet {
                 locale: options.locale,
                 actor: current,
                 access,
+                conversationId: options.conversationId ?? null,
               })
             } catch (error) {
               options.log.warn(

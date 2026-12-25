@@ -121,5 +121,11 @@
   "aiData_limits_title": "What the assistant does not do",
   "aiData_limits_body": "It asks questions and gives hints. It never assesses the child, does not do the exercises for them and changes nothing in the workshop. It is told never to say that a gesture is safe. A filter replaces the sentences of that kind it recognises with a referral to the adult, but it may miss some. It can be wrong. For safety, the adult decides.",
   "aiData_law_title": "The frame",
-  "aiData_law_body": "Prométhée is a family instance, self-hosted. In France, under 15, processing a child’s data needs the agreement of the child and of their parent (French data protection act, art. 45, which applies art. 8 of the GDPR): this is why a parent opens the assistant and gives their agreement, then the child gives theirs. Anthropic’s rules for applications used by minors apply: information about the AI and suitable safeguards. Prométhée also keeps the assistant closed by default."
+  "aiData_law_body": "Prométhée is a family instance, self-hosted. In France, under 15, processing a child’s data needs the agreement of the child and of their parent (French data protection act, art. 45, which applies art. 8 of the GDPR): this is why a parent opens the assistant and gives their agreement, then the child gives theirs. Anthropic’s rules for applications used by minors apply: information about the AI and suitable safeguards. Prométhée also keeps the assistant closed by default.",
+  "tool_plan_propose_running": "Proposing steps…",
+  "tool_plan_propose_ok": "Proposed steps",
+  "toolTarget_plan_propose": "the proposal of steps",
+  "proposalPending": "{count, plural, one {# step waits} other {# steps wait}} in the card “To validate” of the project. Nothing is added without a click.",
+  "proposalRefused": "{count, plural, one {# step refused} other {# steps refused}} by the workshop.",
+  "proposalOpen": "Open the project"
 }

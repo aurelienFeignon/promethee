@@ -41,15 +41,16 @@ describe('can', () => {
       record({ role: 'PARENT', guardians: [], privileges: [] }),
     )
     expect(can(adult, 'materials.consume')).toBe(true)
-    // The 13 workshop codes, the conversation with the assistant and its
-    // three read tools.
-    expect(heldPrivileges(adult)).toHaveLength(17)
+    // The 13 workshop codes, the conversation with the assistant, its
+    // three read tools and the plans (T6).
+    expect(heldPrivileges(adult)).toHaveLength(18)
     expect(heldPrivileges(adult)).toEqual(
       expect.arrayContaining([
         'ai.chat',
         'ai.lessons.read',
         'ai.inventory.read',
         'ai.projects.read',
+        'ai.plan.propose',
       ]),
     )
     expect(
@@ -85,10 +86,11 @@ describe('can', () => {
     const adult = toActor(record({ role: 'PARENT' }))
     expect(can(adult, 'ai.chat')).toBe(true)
     for (const code of tier2) expect(can(adult, code)).toBe(true)
-    // The tiers above stay closed until their slices.
+    // The plans of tier 4 open in T6; the other tiers above stay closed
+    // until their slices.
+    expect(can(adult, 'ai.plan.propose')).toBe(true)
     for (const code of [
       'ai.electronics.check',
-      'ai.plan.propose',
       'ai.bom.propose',
       'ai.stl',
       'ai.print.prepare',

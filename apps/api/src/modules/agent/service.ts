@@ -103,7 +103,7 @@ export interface Refusal {
   /** Seconds before another attempt, for a 429 of the parent code. */
   retryAfter?: number
   code: ApiErrorCode
-  params?: Record<string, number>
+  params?: Record<string, string | number>
 }
 
 const refuse = (
@@ -222,6 +222,31 @@ const baseInstructions = {
   ].join('\n'),
 }
 
+/**
+ * Version of the adult's instructions: any change bumps it (ADR 0006,
+ * « Banc d’essai »). T6 adds the rule of the plans.
+ */
+export const adultPromptVersion = 'adult-2026-12-25.1'
+
+/**
+ * The rule of `plan_propose` (T6), given only when the turn offers it: to
+ * propose, never to do it for the child, and to send it to the lesson.
+ */
+const planInstructions = {
+  fr: [
+    'Pour proposer des étapes à un projet existant, appelle plan_propose : c’est un brouillon, rien n’est créé.',
+    'Propose des étapes courtes et concrètes que l’enfant fera lui-même, jamais à sa place, et donne pour une étape la leçon publiée à apprendre d’abord quand il y en a une (ses slugs viennent de lessons_search).',
+    'Ne donne jamais le mode d’une étape : l’atelier le calcule, et il refuse toute étape hors très basse tension, avec une batterie Li-ion nue, une LiPo, une gravure chimique ou un fraisage.',
+    'Dis ensuite que les étapes attendent dans la carte « À valider » du projet : aucune tâche n’existe avant un clic de l’adulte.',
+  ].join('\n'),
+  en: [
+    'To propose steps for an existing project, call plan_propose: it is a draft, nothing is created.',
+    'Propose short, concrete steps the child will do themselves, never for them, and give for a step the published lesson to learn first when there is one (its slugs come from lessons_search).',
+    'Never give the mode of a step: the workshop computes it, and refuses any step beyond extra-low voltage, with a bare Li-ion battery, a LiPo, chemical etching or milling.',
+    'Then say that the steps wait in the card « To validate » of the project: no task exists before the adult clicks.',
+  ].join('\n'),
+}
+
 /** Rules of the tools, given only when the turn has some (ADR 0006, T4). */
 const toolInstructions = {
   fr: [
@@ -255,10 +280,12 @@ function instructions(
   locale: 'fr' | 'en',
   withTools: boolean,
   context: AgentContext | undefined,
+  withPlans = false,
 ) {
   return [
     baseInstructions[locale],
     ...(withTools ? [toolInstructions[locale]] : []),
+    ...(withPlans ? [planInstructions[locale]] : []),
     ...(context ? [contextLine(context, locale)] : []),
   ].join('\n')
 }
@@ -267,6 +294,8 @@ function instructions(
 interface Instructed {
   locale: 'fr' | 'en'
   withTools: boolean
+  /** The turn offers `plan_propose` (T6). */
+  withPlans: boolean
   context: AgentContext | undefined
   /** The published lesson of a child's page (T5, A1). */
   lesson?: object
@@ -537,7 +566,12 @@ export function createAgentService({
         maxOutputTokens,
         guard: null,
         system: (options: Instructed) =>
-          instructions(options.locale, options.withTools, options.context),
+          instructions(
+            options.locale,
+            options.withTools,
+            options.context,
+            options.withPlans,
+          ),
       }
     return {
       // The child's model is imposed, whatever the conversation names.
@@ -739,12 +773,14 @@ export function createAgentService({
             readActor,
             log,
             access,
+            conversationId,
           })
         : {}
       const withTools = Object.keys(toolSet).length > 0
       const system = profile.system({
         locale,
         withTools,
+        withPlans: 'plan_propose' in toolSet,
         context,
         ...(lesson && { lesson }),
         at,
@@ -797,8 +833,13 @@ export function createAgentService({
               status,
               size: output === undefined ? 0 : resultSize(output),
             })
-          const missing = toolDisplay(name, status, output)
-          emit({ type: 'tool', id, name, status, ...(missing && { missing }) })
+          emit({
+            type: 'tool',
+            id,
+            name,
+            status,
+            ...toolDisplay(name, status, output),
+          })
         }
         // The text is saved by pieces: after a cut, REST shows it partial.
         const flush = () => {
@@ -954,7 +995,8 @@ export function createAgentService({
             inputTokens: tokens.input,
             outputTokens: tokens.output,
             toolCalls: calls,
-            ...(child && { prompt: childPromptVersion, fixed }),
+            prompt: child ? childPromptVersion : adultPromptVersion,
+            ...(child && { fixed }),
           },
           'Assistant turn ended',
         )
@@ -1018,6 +1060,20 @@ export function createAgentService({
   ): Promise<Refusal | { confirmedBy: string | null }> {
     // AUTONOMOUS from 9 (A3): `can()` holds without an adult.
     if (can(actor, 'ai.chat')) return { confirmedBy: null }
+    return checkParentCode(actor, code, session)
+  }
+
+  /**
+   * The parent code of a guardian of the child, typed on its device, under
+   * the same attempt limits by child and by address (A8): the guardian
+   * whose code it is, or a refusal. It also proves the adult for the
+   * decision on a plan (T6).
+   */
+  async function checkParentCode(
+    actor: Actor,
+    code: string | undefined,
+    session: SessionInfo,
+  ): Promise<Refusal | { confirmedBy: string }> {
     if (!code) return refuse(400, 'PARENT_CODE_REQUIRED')
     const codes = await (accounts?.parentCodes(actor.guardianIds) ?? [])
     if (!codes.length) return refuse(409, 'PARENT_CODE_UNSET')
@@ -1047,6 +1103,7 @@ export function createAgentService({
 
   return {
     usage,
+    checkParentCode,
     /** The operator's settings of the assistant. */
     async settings() {
       return { dailyMessages: await repository.dailyLimit() }

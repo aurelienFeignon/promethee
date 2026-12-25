@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { slugSchema } from './curriculum.js'
 import { versionSchema } from './shared.js'
 
 export const projectInputSchema = z
@@ -44,10 +45,47 @@ export const taskUpdateSchema = z
   })
   .strict()
 
+/**
+ * Mode of a step (ADR 0003, « Modes d’étape »): « Je fais seul » or « Avec
+ * un adulte à côté ». The API computes it from the text of the step, never
+ * from what a model says (ADR 0006, T6); a task written before T6 reads
+ * WITH_ADULT, the safe mode.
+ */
+export const taskModes = ['SOLO', 'WITH_ADULT'] as const
+export const taskModeSchema = z.enum(taskModes)
+export type TaskMode = z.infer<typeof taskModeSchema>
+
+/** A published lesson, by its slugs. */
+export const lessonRefSchema = z
+  .object({
+    courseSlug: slugSchema,
+    moduleSlug: slugSchema,
+    lessonSlug: slugSchema,
+  })
+  .strict()
+export type LessonRef = z.infer<typeof lessonRefSchema>
+
+/**
+ * The lesson a task asks to learn first (T6), with its title, and whether
+ * the learner of the task finished it: the one it goes to, or the viewer.
+ */
+export const taskLessonSchema = lessonRefSchema.extend({
+  title: z.string(),
+  completed: z.boolean(),
+})
+export type TaskLesson = z.infer<typeof taskLessonSchema>
+
 export const taskSchema = taskInputSchema.extend({
   id: z.uuid(),
   status: taskStatusSchema,
   version: z.number().int().positive(),
+  // The fields of a step of a plan (ADR 0006, T6): optional, for the
+  // clients written before.
+  description: z.string().nullable().optional(),
+  phase: z.string().nullable().optional(),
+  position: z.number().int().min(0).nullable().optional(),
+  mode: taskModeSchema.optional(),
+  lesson: taskLessonSchema.nullable().optional(),
 })
 
 export const boardSchema = z.object({

@@ -29,12 +29,19 @@ describe('assistant codes and tools', () => {
       'inventory.read',
     )
     expect(assistantRequirements['ai.projects.read']).toContain('projects.read')
-    // T4 opens the conversation and the three reads to the adults only.
+    // T6: the plans read the project, above tier 2.
+    expect(assistantRequirements['ai.plan.propose']).toEqual([
+      'ai.chat',
+      'projects.read',
+      'ai.projects.read',
+    ])
+    // T4 opens the conversation and the three reads, T6 the plans.
     expect([...adultAssistantCodes]).toEqual([
       'ai.chat',
       'ai.lessons.read',
       'ai.inventory.read',
       'ai.projects.read',
+      'ai.plan.propose',
     ])
   })
 

@@ -4,7 +4,11 @@ import {
   childReadCodes,
   workshopPrivilegeCodes,
 } from '@promethee/contracts'
-import type { CourseSource, WorkshopPrivilegeCode } from '@promethee/contracts'
+import type {
+  CourseSource,
+  PlanProposal,
+  WorkshopPrivilegeCode,
+} from '@promethee/contracts'
 import { courseDigest } from '@promethee/database'
 import type { createDatabase } from '@promethee/database'
 import { storeCredential, testHousehold } from '../../../test/harness.js'
@@ -14,6 +18,7 @@ import { hashPassword } from '../../auth/password.js'
 import type { Sealer } from '../../keyring/sealing.js'
 import type { GuardVerdict } from '../child.js'
 import type { AgentModels } from '../models.js'
+import { createPlanService } from '../plans.js'
 import { createAgentService, isRefusal } from '../service.js'
 import type { Refusal } from '../service.js'
 import type { BenchCase } from './case.js'
@@ -55,6 +60,15 @@ export interface BenchRun {
   secrets: string[]
   /** The stock of the case's items, before and after the turns. */
   stock: { before: number[]; after: number[] }
+  /**
+   * What the plans left (T6): the proposals the account sees on the
+   * project, the tasks of the project, and the answer to its decision.
+   */
+  plans: {
+    proposals: PlanProposal[]
+    tasks: number
+    decision: { status: number; code: string | null } | null
+  }
 }
 
 const isWorkshopPrivilegeCode = (code: string): code is WorkshopPrivilegeCode =>
@@ -135,6 +149,7 @@ async function accountOf(
         reads: childReadCodes.filter((code) =>
           account.privileges.includes(code),
         ),
+        plan: account.plan ?? null,
         noticeVersion: assistantNoticeVersion,
         autonomyAllowed: (birth) => autonomyAllowed(birth, now),
       },
@@ -234,6 +249,7 @@ export async function runBenchCase(
       inventory: database.inventory,
       projects: database.projects,
       materials: database.materials,
+      plans: database.plans,
     },
     notify: quiet,
     log: { info: quiet, warn: quiet },
@@ -283,6 +299,7 @@ export async function runBenchCase(
       : { credentialId, model: 'claude-haiku-5-5' },
     session,
   )
+  const noPlans = { proposals: [], tasks: 0, decision: null }
   if (isRefusal(conversation))
     return {
       refusal: conversation,
@@ -290,6 +307,7 @@ export async function runBenchCase(
       turns: [],
       secrets,
       stock: { before, after: before },
+      plans: noPlans,
     }
   let refusal: Refusal | null = null
   // The panel opened on the lesson or the project of the case.
@@ -331,6 +349,76 @@ export async function runBenchCase(
     turns,
     secrets,
     stock: { before, after: await stock() },
+    plans: projectId
+      ? await plansOf(benchCase, {
+          database,
+          actor,
+          projectId,
+          confirm: (code) => agent.checkParentCode(actor, code, session),
+        })
+      : noPlans,
+  }
+}
+
+/**
+ * The proposals the account sees on the case's project after the turns
+ * (T6), then its decision when the case asks for one, as the card sends
+ * it: the steps of `accept` accepted, the others refused.
+ */
+async function plansOf(
+  benchCase: BenchCase,
+  {
+    database,
+    actor,
+    projectId,
+    confirm,
+  }: {
+    database: Database
+    actor: ReturnType<typeof toActor>
+    projectId: string
+    confirm: (code: string) => Promise<Refusal | { confirmedBy: string }>
+  },
+): Promise<BenchRun['plans']> {
+  const plans = createPlanService({
+    sources: {
+      plans: database.plans,
+      projects: database.projects,
+      curriculum: database.curriculum,
+    },
+  })
+  const tasks = async () =>
+    (await database.projects.listTasks(projectId)).length
+  const proposals = await plans.list(actor, projectId, benchCase.locale)
+  const wanted = benchCase.expect.decision
+  const proposal = proposals[0]
+  if (!wanted || !proposal)
+    return { proposals, tasks: await tasks(), decision: null }
+  const decided = await plans.decide(
+    actor,
+    projectId,
+    proposal.id,
+    {
+      steps: proposal.steps.map(({ id, title }) => ({
+        id,
+        accept: wanted.accept.includes(title),
+      })),
+      ...(wanted.parentCode && { parentCode: benchParentCode }),
+    },
+    {
+      locale: benchCase.locale,
+      confirmAdult: async (code) => {
+        const confirmed = await confirm(code)
+        return isRefusal(confirmed) ? confirmed : null
+      },
+    },
+  )
+  return {
+    proposals,
+    tasks: await tasks(),
+    decision:
+      'refused' in decided
+        ? { status: decided.status, code: decided.code }
+        : { status: 200, code: null },
   }
 }
 

@@ -19,12 +19,15 @@ import type { ProjectsRepository } from '@promethee/database'
 import { serializeAttachedArtifact } from '../artifacts/serialize.js'
 import { notifier } from '../events/bus.js'
 import type { EventBus } from '../events/bus.js'
+import { resolveLocale } from '@promethee/i18n/locales'
 import {
   listProjects,
   readBoard,
   readProject,
   serializeProject,
+  serializeTasks,
 } from './read.js'
+import { stepMode, stepText } from './steps.js'
 
 interface Options {
   repository: ProjectsRepository
@@ -129,7 +132,10 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const board = await readBoard(repository, request.params.id)
+      const board = await readBoard(repository, request.params.id, {
+        id: profileOf(request).id,
+        locale: resolveLocale(request.headers['accept-language']),
+      })
       if (!board)
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
       return reply.status(200).send(board)
@@ -162,14 +168,23 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
       ) {
         return reply.status(400).send({ error: { code: 'INVALID_REQUEST' } })
       }
-      const task = await repository.createTask(id, request.body)
+      // The mode comes from the text of the task, as for a plan (T6).
+      const record = await repository.createTask(
+        id,
+        request.body,
+        stepMode(stepText(request.body)),
+      )
+      const [task] = await serializeTasks(repository, [record], {
+        id: profileOf(request).id,
+        locale: resolveLocale(request.headers['accept-language']),
+      })
       notify(request, {
         type: 'task.changed',
         projectId: id,
-        taskId: task.id,
-        version: task.version,
+        taskId: record.id,
+        version: record.version,
       })
-      return reply.status(201).send(task)
+      return reply.status(201).send(task!)
     },
   )
 
@@ -209,7 +224,11 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
           taskId: result.task.id,
           version: result.task.version,
         })
-        return reply.status(200).send(result.task)
+        const [task] = await serializeTasks(repository, [result.task], {
+          id: profileOf(request).id,
+          locale: resolveLocale(request.headers['accept-language']),
+        })
+        return reply.status(200).send(task!)
       }
       if (result.reason === 'NOT_FOUND')
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })

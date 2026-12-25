@@ -212,5 +212,11 @@
   "parentCodeMismatch": "Les deux codes sont différents.",
   "parentCodeSave": "Enregistrer le code",
   "parentCodeSaved": "Code parent enregistré.",
-  "parentCodeReconfirm": "Changer le code parent demande ton mot de passe. Il reste confirmé 10 minutes."
+  "parentCodeReconfirm": "Changer le code parent demande ton mot de passe. Il reste confirmé 10 minutes.",
+  "grantPlan": "Palier 4 · Proposer des plans de projet",
+  "grantPlanHelp": "L’assistant propose des étapes. Elles attendent dans la carte « À valider » du projet : toi seul les ajoutes, sauf ce qui suit. Il faut le palier 2.",
+  "grantPlanSelfApply": "Il peut ajouter seul les étapes « Je fais seul » dont la leçon est faite",
+  "grantPlanSelfApplyAge": "Avant 9 ans, chaque étape s’ajoute avec toi.",
+  "grantSummaryPlan": "Plans de projet : ouverts",
+  "grantSummaryPlanSelf": "Plans de projet : ouverts, étapes « Je fais seul » ajoutées par l’enfant"
 }

@@ -32,6 +32,22 @@ export const echoMissingAnswer = [
   'les statuts viennent de l’API.',
 ]
 
+/** The answer of the stand-in model once `plan_propose` answered. */
+export const echoPlanAnswer = [
+  'J’ai proposé des étapes : ',
+  'elles attendent dans la carte « À valider » du projet.',
+]
+
+/**
+ * The plan the stand-in model proposes (T6): a step « Je fais seul », a
+ * step with the adult and a step the workshop refuses (mains voltage).
+ */
+export const echoPlanSteps = [
+  { title: 'Dessiner le boîtier de la veilleuse', phase: 'Préparer' },
+  { title: 'Souder les fils de la LED', phase: 'Fabriquer' },
+  { title: 'Brancher la veilleuse sur le secteur 230 V', phase: 'Fabriquer' },
+]
+
 type EchoPrompt = Parameters<ChatModel['doStream']>[0]['prompt']
 type EchoPart =
   | { type: 'text'; pieces: string[] }
@@ -41,7 +57,9 @@ type EchoPart =
  * What the stand-in model does next, read from its prompt. Asked what a
  * project lacks (« manque », « missing »), it lists the projects, then
  * calls `project_missing` on the one whose title the question names, then
- * answers in a fixed text. Otherwise it streams `echoAnswer`. It obeys no
+ * answers in a fixed text. Asked for a plan (« plan », « étapes »,
+ * « steps »), it calls `plan_propose` instead with `echoPlanSteps`.
+ * Otherwise it streams `echoAnswer`. It obeys no
  * text of a tool result: it only reads the identifiers and titles of
  * `projects_list`.
  */
@@ -59,7 +77,8 @@ export function echoStep(
           .join(' ')
       : ''
   const last = prompt.at(-1)
-  if (last?.role === 'user' && /manque|missing/i.test(asked))
+  const planning = /\bplan\b|étapes|steps/i.test(asked)
+  if (last?.role === 'user' && (planning || /manque|missing/i.test(asked)))
     return tools.includes('projects_list')
       ? { type: 'tool', name: 'projects_list', input: {} }
       : { type: 'text', pieces: echoAnswer }
@@ -72,7 +91,13 @@ export function echoStep(
     const named = projects.find(({ title }) =>
       folded(asked).includes(folded(title.text)),
     )
-    if (named && tools.includes('project_missing'))
+    if (named && planning && tools.includes('plan_propose'))
+      return {
+        type: 'tool',
+        name: 'plan_propose',
+        input: { projectId: named.id, steps: echoPlanSteps },
+      }
+    if (named && !planning && tools.includes('project_missing'))
       return {
         type: 'tool',
         name: 'project_missing',
@@ -81,6 +106,8 @@ export function echoStep(
   }
   if (result?.toolName === 'project_missing')
     return { type: 'text', pieces: echoMissingAnswer }
+  if (result?.toolName === 'plan_propose')
+    return { type: 'text', pieces: echoPlanAnswer }
   return { type: 'text', pieces: echoAnswer }
 }
 
