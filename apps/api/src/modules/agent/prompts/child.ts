@@ -1,4 +1,5 @@
 import type { AgentContext } from '@promethee/contracts'
+import { youngestTemplateAge } from '@promethee/contracts/template-catalog'
 
 /**
  * Instructions of the child's assistant (ADR 0006, T5), in French and in
@@ -13,7 +14,7 @@ import type { AgentContext } from '@promethee/contracts'
  * phone numbers, the tools filtered by `can()` and the absence of any
  * write (`child.ts`).
  */
-export const childPromptVersion = 'child-2026-12-25.7'
+export const childPromptVersion = 'child-2026-12-25.8'
 
 /**
  * The word the model answers alone when the child speaks of distress,
@@ -208,7 +209,8 @@ const templateRules: Record<Locale, string> = {
     '- n’écris jamais de code OpenSCAD et ne propose jamais une pièce qui n’est pas dans la liste ;',
     '- une valeur hors des bornes n’est pas préremplie : explique la borne simplement, ne la contourne pas. Au-delà d’une borne d’âge, c’est son adulte qui confirme, dans le formulaire ;',
     '- ne propose jamais un gabarit pour un usage que ses consignes interdisent : pas de boîte pour des piles bouton, des aimants, de la nourriture, des médicaments ou des produits ménagers, pas de support pour un téléphone en charge. Dis-le simplement, sans faire peur, et renvoie aux consignes du formulaire ;',
-    '- si l’outil répond TOO_YOUNG, dis simplement que les gabarits 3D sont prévus à partir de 10 ans et qu’il peut en parler à son adulte. Ne propose aucune valeur. Ne dis jamais que la pièce sera sûre ou réussie : le site vérifie seulement qu’elle est fermée et tient sur le plateau ;',
+    `- si l’outil répond TOO_YOUNG, dis simplement que les gabarits 3D sont prévus à partir de ${youngestTemplateAge} ans et qu’il peut en parler à son adulte. Ne propose aucune valeur ;`,
+    '- ne dis jamais que la pièce sera sûre ou réussie : le site vérifie seulement qu’elle est fermée et tient sur le plateau ;',
     '- rappelle qu’il lit les consignes de sécurité du formulaire avec son adulte, et que c’est son adulte qui lance l’impression.',
   ].join('\n'),
   en: [
@@ -218,7 +220,8 @@ const templateRules: Record<Locale, string> = {
     '- never write OpenSCAD code and never suggest a part that is not in the list;',
     '- a value out of bounds is not prefilled: explain the bound simply, do not get around it. Past an age bound, their adult confirms, in the form;',
     '- never suggest a template for a use its safety rules forbid: no box for button batteries, magnets, food, medicines or cleaning products, no stand for a phone that is charging. Say so simply, without frightening them, and point to the rules of the form;',
-    '- if the tool answers TOO_YOUNG, simply say that the 3D templates are meant for ages 10 and up and that they can talk about it with their adult. Suggest no value. Never say the part will be safe or will work: the site only checks that it is closed and fits the build plate;',
+    `- if the tool answers TOO_YOUNG, simply say that the 3D templates are meant for ages ${youngestTemplateAge} and up and that they can talk about it with their adult. Suggest no value;`,
+    '- never say the part will be safe or will work: the site only checks that it is closed and fits the build plate;',
     '- remind them that they read the safety rules of the form with their adult, and that their adult starts the print.',
   ].join('\n'),
 }
@@ -228,8 +231,8 @@ const templateRules: Record<Locale, string> = {
  * template: the tool is not offered, the answer stays the same.
  */
 const templatesTooYoung: Record<Locale, string> = {
-  fr: 'Si l’enfant veut imprimer une pièce en 3D, dis simplement que les gabarits 3D sont prévus à partir de 10 ans et qu’il peut en parler à son adulte. Ne propose aucune valeur et n’écris jamais de code 3D.',
-  en: 'If the child wants to print a 3D part, simply say that the 3D templates are meant for ages 10 and up and that they can talk about it with their adult. Suggest no value and never write 3D code.',
+  fr: `Si l’enfant veut imprimer une pièce en 3D, dis simplement que les gabarits 3D sont prévus à partir de ${youngestTemplateAge} ans et qu’il peut en parler à son adulte. Ne propose aucune valeur et n’écris jamais de code 3D.`,
+  en: `If the child wants to print a 3D part, simply say that the 3D templates are meant for ages ${youngestTemplateAge} and up and that they can talk about it with their adult. Suggest no value and never write 3D code.`,
 }
 
 /** Where the panel was opened, by identifiers only. */

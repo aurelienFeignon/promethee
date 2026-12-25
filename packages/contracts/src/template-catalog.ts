@@ -13,3 +13,8 @@ export const templateSources = [box, stand].map((sheet) =>
 
 export const templateSource = (slug: string | undefined) =>
   templateSources.find((source) => source.slug === slug)
+
+/** The youngest audience of the templates: below it, no template. */
+export const youngestTemplateAge = Math.min(
+  ...templateSources.map(({ audience }) => audience.minAge),
+)

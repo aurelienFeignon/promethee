@@ -46,6 +46,7 @@ import { ageAt } from '../auth/age.js'
 import {
   templateSource,
   templateSources,
+  youngestTemplateAge,
 } from '@promethee/contracts/template-catalog'
 import type { PlanService } from './plans.js'
 
@@ -508,11 +509,6 @@ export const toolDefinitions = {
     display: templateDisplay,
   }),
 } satisfies Record<AgentToolName, Definition<z.ZodType>>
-
-/** The youngest audience of the templates: below it, no template. */
-const youngestTemplateAge = Math.min(
-  ...templateSources.map(({ audience }) => audience.minAge),
-)
 
 /** A child of unknown age, or younger than `minAge`. */
 const tooYoung = (actor: Actor, minAge: number) => {

@@ -159,24 +159,31 @@ describe('the bounded check of the API', () => {
   })
 
   it('cuts a check under way at its time, then checks the next one', async () => {
-    const timed = async (stl: Buffer) => {
-      const logs: { ms: number }[] = []
-      await createMeshChecker(undefined, (details) =>
-        logs.push(details as { ms: number }),
-      ).check(bytes(stl))
-      return logs[0]!.ms
-    }
-    const heavy = cubesStl(8000)
-    const small = await timed(cubeStl(20))
-    const long = await timed(heavy)
-    // Long enough for a whole small check: the heavy one was under way.
-    const timeoutMs = Math.round((small + long) / 2)
-    const checker = createMeshChecker({ ...meshCheckLimits, timeoutMs })
-    const [cut, next] = await Promise.all([
-      checker.check(bytes(heavy)),
+    // A small check measures the start of a thread on this machine.
+    const logs: Record<string, unknown>[] = []
+    await createMeshChecker(undefined, (details) => logs.push(details)).check(
+      bytes(cubeStl(20)),
+    )
+    const start = logs[0]!.ms as number
+    // The heaviest file allowed: its check takes seconds past the start.
+    const heavy = bytes(cubesStl(Math.floor(maxStlTriangles / 12)))
+    const timeoutMs = Math.round(start * 1.5) + 250
+    const cut: Record<string, unknown>[] = []
+    const checker = createMeshChecker(
+      { ...meshCheckLimits, timeoutMs },
+      (details) => cut.push(details),
+    )
+    const [result, next] = await Promise.all([
+      checker.check(heavy),
       checker.check(bytes(cubeStl(20))),
     ])
-    expect(cut).toEqual({ ok: false, code: 'CHECK_FAILED', reason: 'timeout' })
+    expect(result).toEqual({
+      ok: false,
+      code: 'CHECK_FAILED',
+      reason: 'timeout',
+    })
+    // The thread had begun the check: terminate() cut it under way.
+    expect(cut[0]).toMatchObject({ code: 'CHECK_FAILED', began: true })
     expect(next).toMatchObject({ ok: true })
   })
 })

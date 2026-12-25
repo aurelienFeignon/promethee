@@ -14,6 +14,8 @@ const heap = capWasmHeap((workerData as { heapBytes: number }).heapBytes)
 const kernel = await Module()
 kernel.setup()
 parentPort!.once('message', (stl: Uint8Array) => {
+  // Told first: a timeout after it cut a check under way.
+  parentPort!.postMessage({ began: true })
   try {
     heap.assertWithin()
     const result = checkStlMesh(kernel as unknown as MeshKernel, stl)

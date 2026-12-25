@@ -59,6 +59,8 @@ export function createMeshChecker(
         resourceLimits: { maxOldGenerationSizeMb: limits.threadHeapMb },
       })
       let settled = false
+      // The thread loaded its kernel and began the check itself.
+      let began = false
       const finish = async (result: ServerMeshCheck, peakBytes = 0) => {
         if (settled) return
         settled = true
@@ -69,6 +71,7 @@ export function createMeshChecker(
           ok: result.ok,
           code: result.ok ? null : result.code,
           ms: Math.round(performance.now() - started),
+          began,
           peakBytes,
         })
         resolve(result)
@@ -78,19 +81,25 @@ export function createMeshChecker(
           void finish({ ok: false, code: 'CHECK_FAILED', reason: 'timeout' }),
         limits.timeoutMs,
       )
-      worker.once(
+      worker.on(
         'message',
-        ({
-          result,
-          peakBytes,
-        }: {
-          result: MeshCheck | null
-          peakBytes: number
-        }) =>
+        (
+          message:
+            { began: true } | { result: MeshCheck | null; peakBytes: number },
+        ) => {
+          if ('began' in message) {
+            began = true
+            return
+          }
           void finish(
-            result ?? { ok: false, code: 'CHECK_FAILED', reason: 'memory' },
-            peakBytes,
-          ),
+            message.result ?? {
+              ok: false,
+              code: 'CHECK_FAILED',
+              reason: 'memory',
+            },
+            message.peakBytes,
+          )
+        },
       )
       // A thread that dies (its own heap limit) refuses the mesh too.
       const died = () =>
