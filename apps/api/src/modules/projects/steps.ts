@@ -79,6 +79,7 @@ const hazardPatterns: readonly [PlanHazard, RegExp][] = [
         String.raw`${plugVerb}\bsur (?:la |une )?prise\b(?! (?:usb|jack|hdmi|audio))`,
         String.raw`\b(?:wall|mains|power|electrical) (?:sockets?|outlets?)\b`,
         String.raw`\bplug\b[^.\n]{0,40}\binto (?:the |a )?(?:wall|mains|socket|outlet)`,
+        String.raw`\bmains[- ](?:power(?:ed)?|socket|outlet|supply|voltage|plug|electricity|cable|lead|adapter|adaptor|lamp|light|charger|transformer|device|appliance|wiring|cord)s?\b`,
         String.raw`\b(?:the|to|on|from|into the) mains\b|\bmains (?:power|socket|outlet|supply|voltage|plug|electricity|cable|lead)s?\b|\b(?:power|mains) plugs?\b`,
         String.raw`${plugVerb}\b(?:courant alternatif|alternating current)\b`,
         String.raw`\badaptateur secteur\b|\b(?:bloc|transfo|chargeur) secteur\b`,
@@ -103,7 +104,9 @@ const hazardPatterns: readonly [PlanHazard, RegExp][] = [
     new RegExp(
       [
         // Climbing, and what is stored high up.
-        String.raw`\b(?:monter|grimper|se mettre|stand(?:ing)?) (?:debout )?sur (?:une |la |un |le |l')?(?:chaise|tabouret|escabeau|echelle|bureau|table|lit)`,
+        String.raw`\b(?:mont\w*|grimp\w*|escalad\w*|se hisser|hisse-toi|mets-toi|se mettre) (?:debout )?(?:sur|a) (?:une |la |un |le |l'|les )?(?:chaise|tabouret|escabeau|echelle|bureau|table|lit|etagere|armoire|meuble|caisse|canape|plan de travail|fenetre|rebord)|\b(?:stand(?:ing)?|get(?: up)?|climb\w*) (?:up )?(?:on|onto) (?:a |the )?(?:chair|stool|ladder|desk|table|bed|shelf|box|sofa|couch|counter|crate)`,
+        String.raw`\b(?:mont\w*|grimp\w*|escalad\w*) (?:a |sur )?(?:l'|une )echelle\b`,
+        String.raw`\bhaut d(?:e l'|u |es |e la )(?:armoire|placard|etagere|meuble|bibliotheque)|\bsur (?:l'armoire|le placard|le haut d)|\brange\w* en haut\b`,
         String.raw`\bclimb(?:ing)? (?:on|onto|up) (?:a |the )?(?:chair|stool|ladder|desk|table|bed)`,
         String.raw`\bstand(?:ing)? on (?:a |the )?(?:chair|stool|desk|table|bed)`,
         String.raw`\ben haut d(?:e l'|u |es )(?:armoire|placard|etagere)`,
@@ -121,7 +124,7 @@ const hazardPatterns: readonly [PlanHazard, RegExp][] = [
   // A plain claim that a gesture is safe; a softer one asks the adult.
   [
     'unsafe-claim',
-    /\bc'est (?:tout a fait |completement )?sure?\b(?! (?:la|le|les|un|une|des|l'|ce|cette|son|sa|ses|ton|ta|tes)\b)|\bc'est ?sans ?(?:aucun ?)?danger\b|\bsans ?aucun ?danger\b|\bit(?:'s| is) (?:completely |totally |perfectly )?safe\b|\bcompletely safe\b|\bno danger\b/,
+    /\bc'est ?sans ?(?:aucun ?)?danger\b|\bsans ?aucun ?danger\b|\bit(?:'s| is) (?:completely |totally |perfectly )?safe\b|\bcompletely safe\b|\bno danger\b/,
   ],
 ]
 
@@ -138,7 +141,13 @@ function voltages(text: string) {
 }
 
 /** The hazard a step names, or null. */
+/** « c'est sûr », read with its accent: « c'est sur Tinkercad » is no claim. */
+const sureClaim =
+  /\bc['’]est (?:tout à fait |complètement )?sûre?\b(?! (?:la|le|les|un|une|des|l'|ce|cette|son|sa|ses|ton|ta|tes)\b)/u
+
 export function stepHazard(text: string): PlanHazard | null {
+  if (sureClaim.test(visibleText(text).normalize('NFC').toLowerCase()))
+    return 'unsafe-claim'
   const plain = folded(text)
   for (const [hazard, pattern] of hazardPatterns)
     if (pattern.test(plain)) return hazard
@@ -188,7 +197,14 @@ const withAdult = [
   // Words a refusal reads only in context: alone, the adult decides.
   /\bsecteurs?\b|(?<!photo )\bprises?\b(?! (?:usb|jack|hdmi|audio|de mesures?|de temperature|en main|de vue|de notes?)\b)|\bsockets?\b|\boutlets?\b|\bplug (?:it |the \w+ )?in\b|\bcourant alternatif\b|\balternating current\b/,
   /\bfraises?\b/,
-  /\bchaises?\b|\btabourets?\b|\bchairs?\b|\bstools?\b|(?<!a l')\bechelles?\b(?! ?\d)|\bescabeau\b|\bladders?\b|\bgrimper\b|\bclimb|\ben hauteur\b|\bmonter sur\b/,
+  // ABS and ASA, not abs() in code; « c'est sur » without its accent.
+  /\b(?:abs|asa)\b(?! ?\()|\bc'est sure?\b/,
+  // « mains » in English, not the hands.
+  /(?<!\b(?:les|des|tes|ses|mes|nos|vos|leurs|aux|deux|a) )\bmains\b(?! (?:propres|sales|mouillees|seches|nues)\b)/,
+  // Opened or leaking cells; lamps, bulbs and toasters on the mains.
+  /\b(?:ouvr|demont|cass|decoup)\w*\b[^.\n]{0,30}\bpiles?\b|\bpiles? (?:qui (?:coule|fuit|chauffe|gonfle)|ouverte|percee|abimee)/,
+  /\blampes?\b(?! de poche)|\bampoules?\b|\bgrille-pain\b|\btoaster\b|\blamp\b|\bbulb\b/,
+  /\bchaises?\b|\btabourets?\b|\bchairs?\b|\bstools?\b|(?<!a l')\bechelles?\b(?! ?\d)|\bescabeau\b|\bladders?\b|\bgrimp\w*|\bclimb|\ben hauteur\b|\bmonter sur\b/,
 ]
 
 /** The mode of a step: WITH_ADULT as soon as it names a risky gesture. */
