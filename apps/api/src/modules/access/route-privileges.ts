@@ -74,6 +74,8 @@ export const routePrivileges: Readonly<Record<string, AccessRule>> = {
   'POST /api/v1/me/assistant/assent': child,
   'GET /api/v1/me/parent-code': adult,
   'PUT /api/v1/me/parent-code': adult,
+  // A template past its age bounds, confirmed by the child's adult (T7).
+  'POST /api/v1/me/parent-code/check': child,
   'GET /api/v1/children/:childId/agent/conversations': guardian,
   'GET /api/v1/children/:childId/agent/conversations/:id': guardian,
   'DELETE /api/v1/children/:childId/agent/conversations/:id': guardian,

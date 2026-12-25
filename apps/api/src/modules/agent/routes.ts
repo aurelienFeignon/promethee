@@ -8,6 +8,7 @@ import {
   agentMessageInputSchema,
   agentSettingsSchema,
   agentUsageSchema,
+  maxParentCodeInput,
   newAgentConversationSchema,
   planDecisionResultSchema,
   planDecisionSchema,
@@ -336,6 +337,31 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     (request) => service.setDailyLimit(request.body.dailyMessages),
+  )
+
+  // The adult of a child confirms a template past its age bounds (T7):
+  // its parent code, under the limits of T5. Nothing is kept: the form
+  // of the site opens these bounds for the page it is on.
+  app.post(
+    '/me/parent-code/check',
+    {
+      bodyLimit: 1024,
+      schema: {
+        body: z
+          .object({ code: z.string().min(1).max(maxParentCodeInput) })
+          .strict(),
+        response: { 204: z.null(), ...refusals },
+      },
+    },
+    async (request, reply) => {
+      const checked = await service.checkParentCode(
+        actorOf(request),
+        request.body.code,
+        sessionOf(request),
+      )
+      if (isRefusal(checked)) return fail(reply, checked)
+      return reply.status(204).send(null)
+    },
   )
 
   // The card « À valider » of a project (ADR 0006, T6): the proposals of

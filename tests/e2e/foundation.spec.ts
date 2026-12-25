@@ -831,3 +831,89 @@ test('keeps the welcome headline large and long chip labels inside their pill', 
     expect(box.overflow).toBeLessThanOrEqual(0)
   }).toPass()
 })
+
+/**
+ * A reviewed 3D template (ADR 0006, T7), after the journey above that
+ * expects an empty library: the pinned OpenSCAD build renders it in a Web
+ * Worker, manifold-3d checks it, the API checks it again on upload.
+ */
+test('renders a template in the browser, refuses a bound, uploads the part', async ({
+  page,
+}) => {
+  test.setTimeout(120_000)
+  await page.goto('/')
+  await page.getByLabel('E-mail ou identifiant').fill('maker')
+  await page.getByLabel('Mot de passe').fill('maker-test-password')
+  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await page.getByRole('link', { name: 'Bibliothèque' }).click()
+  await page
+    .getByRole('region', { name: 'Gabarits à régler' })
+    .getByRole('link', { name: 'Régler « Support de téléphone »' })
+    .click()
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Support de téléphone' }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('heading', {
+      name: 'Sécurité : à lire avec ton adulte avant de régler',
+    }),
+  ).toBeVisible()
+  const render = page.getByRole('button', { name: 'Lancer le rendu' })
+  // A physical bound is refused, never corrected.
+  const lip = page.getByRole('textbox', { name: 'Hauteur du rebord (mm)' })
+  await lip.fill('30')
+  await expect(
+    page.getByText('Au plus 20 mm : le gabarit refuse plus.'),
+  ).toBeVisible()
+  await expect(render).toBeDisabled()
+  // Past an age bound, the adult confirms first.
+  await lip.fill('10')
+  const width = page.getByRole('textbox', { name: 'Largeur du support (mm)' })
+  await width.fill('90')
+  await expect(
+    page.getByRole('alert', { name: 'Au-delà des bornes d’âge' }),
+  ).toBeVisible()
+  await expect(render).toBeDisabled()
+  await width.fill('70')
+  await expect(render).toBeEnabled()
+  const started = Date.now()
+  await render.click()
+  await expect(
+    page.getByText('Maillage fermé : contrôlé par manifold-3d.'),
+  ).toBeVisible({ timeout: 60_000 })
+  const took = Date.now() - started
+  await expect(
+    page.getByText(
+      'Taille 74,69 × 85,57 × 70 mm : dans le plateau de 256 × 256 × 256 mm.',
+    ),
+  ).toBeVisible()
+  const openscadMs = await page.getByText(/^Rendu en .* ms\.$/).textContent()
+  console.log(`T7 render in Chromium: ${took} ms in all, ${openscadMs}`)
+  await expect(
+    page
+      .getByRole('img', { name: 'Vue 3D de phone-stand.stl' })
+      .locator('canvas'),
+  ).toBeVisible()
+  const download = page.waitForEvent('download')
+  await page.getByRole('link', { name: 'Télécharger phone-stand.stl' }).click()
+  expect((await download).suggestedFilename()).toBe('phone-stand.stl')
+  await page
+    .getByRole('button', { name: 'Déposer dans la bibliothèque' })
+    .click()
+  await expect(
+    page.getByText(/« phone-stand\.stl » est dans la bibliothèque\./),
+  ).toBeVisible()
+  await page
+    .getByRole('link', { name: 'Bibliothèque', exact: true })
+    .first()
+    .click()
+  await expect(
+    page.getByRole('heading', { name: 'phone-stand.stl', level: 2 }),
+  ).toBeVisible()
+  await expect(page.getByText(/Kio · \d+ triangles/).first()).toBeVisible()
+  // The sources and licences of what ran.
+  await page.goto('/help/about')
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'À propos des gabarits 3D' }),
+  ).toBeVisible()
+})

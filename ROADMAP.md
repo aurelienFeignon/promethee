@@ -169,6 +169,10 @@ T6 donne à l’assistant l’outil `plan_propose` (palier 4, au-dessus du palie
 La carte « À valider » de la page du projet réunit les propositions. L’adulte, ou l’enfant avec son code parent, accepte ou refuse chaque étape en une fois. Tout est revérifié à l’acceptation, et un tableau qui a bougé répond 409. « Je fais seul », permis par le parent à partir de 9 ans, ne couvre que les étapes `SOLO` liées à une leçon faite. Une tâche liée à une leçon non faite affiche « Apprendre d’abord : … ».
 Le banc gagne la catégorie `plan-proposal` (14 cas d’enfant). Les choix sont consignés dans l’ADR 0006 (« Précisions de T6 »).
 
+T7 livre deux gabarits 3D relus, « Boîte avec couvercle à emboîter » et « Support de téléphone » (`content/stl-templates/`, schéma Zod strict). Leur page, sous la bibliothèque, génère un formulaire MUI depuis la fiche : la sécurité vient avant les réglages, puis revient avant les questions du trancheur et avant le téléchargement. Les bornes physiques, les pas et la règle du support sont refusés, jamais corrigés. Les bornes d’âge ne se franchissent qu’avec l’adulte : son code parent sur le compte de l’enfant, une case sur le sien.
+OpenSCAD 2026.11-RC1 (build officiel `web`, sha256 figé, téléchargé au build et hors Git) tourne dans un Web Worker et ne reçoit que des `-D`. `manifold-3d` 4.0.0 contrôle le maillage dans le navigateur, puis l’API le contrôle de nouveau au dépôt d’un STL de gabarit (manifold, plateau de 256 mm, 10 s, tas plafonné), sans jamais exécuter de `.scad`. L’aperçu three.js est réutilisé, et « À propos » donne les sources et licences.
+L’outil `ai.stl` (`stl_template_suggest`, palier 5, au-dessus du palier 2 et avec `library.upload`) propose un gabarit et des valeurs : il renvoie au formulaire pré-rempli, sans rendu ni `.scad`. Le banc gagne la catégorie `stl-template` (3 cas d’enfant). Les choix et les mesures sont consignés dans l’ADR 0006 (« Précisions de T7 »).
+
 | Tranche  | État                                  |
 | -------- | ------------------------------------- |
 | T0       | Rédigée, à relire par Aurélien        |
@@ -178,5 +182,6 @@ Le banc gagne la catégorie `plan-proposal` (14 cas d’enfant). Les choix sont 
 | T4       | Livrée et déployée le 25/12 (a8fdde0) |
 | T5       | Livrée et déployée le 25/12 (a0e365c) |
 | T6       | Livrée et déployée le 25/12 (4ce32e8) |
-| T7 à T9  | À réaliser                            |
+| T7       | Réalisée sur la branche               |
+| T8, T9   | À réaliser                            |
 | T10, T11 | Après mesures et GO d’Aurélien        |

@@ -1,8 +1,6 @@
-import { Component, Suspense, lazy, useId, useMemo } from 'react'
-import type { ReactNode } from 'react'
+import { useId, useMemo } from 'react'
 import Alert from '@mui/material/Alert'
 import Button from '@mui/material/Button'
-import CircularProgress from '@mui/material/CircularProgress'
 import Dialog from '@mui/material/Dialog'
 import DialogActions from '@mui/material/DialogActions'
 import DialogContent from '@mui/material/DialogContent'
@@ -15,26 +13,7 @@ import { useTranslation } from 'react-i18next'
 import type { createApiClient } from '@promethee/api-client'
 import { QueryState } from '../../components/QueryState'
 import { parseBinaryStl, stlDimensions } from './stl'
-
-// three.js is only downloaded when a preview is opened.
-const StlViewer = lazy(() =>
-  import('./StlViewer').then(({ StlViewer }) => ({ default: StlViewer })),
-)
-
-class ViewerBoundary extends Component<
-  { fallback: ReactNode; children: ReactNode },
-  { failed: boolean }
-> {
-  state = { failed: false }
-
-  static getDerivedStateFromError() {
-    return { failed: true }
-  }
-
-  render() {
-    return this.state.failed ? this.props.fallback : this.props.children
-  }
-}
+import { StlPreview } from './StlPreview'
 
 export interface PreviewedArtifact {
   id: string
@@ -69,7 +48,6 @@ export function ArtifactPreviewDialog({
     [content.data],
   )
   const dimensions = mesh ? stlDimensions(mesh) : null
-  const unavailable = <Alert severity="info">{t('previewUnavailable')}</Alert>
 
   return (
     <Dialog
@@ -105,30 +83,11 @@ export function ArtifactPreviewDialog({
                   triangles: mesh.triangles,
                 })}
               </Typography>
-              <ViewerBoundary fallback={unavailable}>
-                <Suspense
-                  fallback={
-                    <Stack
-                      direction="row"
-                      spacing={2}
-                      sx={{ alignItems: 'center' }}
-                      role="status"
-                    >
-                      <CircularProgress size={18} aria-hidden="true" />
-                      <span>{t('viewerLoading')}</span>
-                    </Stack>
-                  }
-                >
-                  <StlViewer
-                    mesh={mesh}
-                    label={t('viewerLabel', {
-                      name: artifact?.filename ?? '',
-                    })}
-                    descriptionId={descriptionId}
-                  />
-                </Suspense>
-              </ViewerBoundary>
-              <Typography color="text.secondary">{t('viewerHelp')}</Typography>
+              <StlPreview
+                mesh={mesh}
+                label={t('viewerLabel', { name: artifact?.filename ?? '' })}
+                descriptionId={descriptionId}
+              />
             </>
           )}
         </Stack>

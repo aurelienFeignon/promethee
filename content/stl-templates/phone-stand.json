@@ -1,0 +1,288 @@
+{
+  "formatVersion": 1,
+  "slug": "phone-stand",
+  "version": 1,
+  "file": "phone-stand.scad",
+  "openscad": {
+    "version": "2026.11-RC1",
+    "build": "WebAssembly-web",
+    "backend": "manifold",
+    "parameterPassing": "-D"
+  },
+  "audience": {
+    "minAge": 10
+  },
+  "prerequisites": [
+    {
+      "course": "custom-object",
+      "lesson": "measure-three-times",
+      "title": {
+        "fr": "« Mesurer trois fois » (Mesurer, dessiner, imprimer : mon objet sur mesure)",
+        "en": "“Measure three times” (Measure, draw, print: my made-to-measure object)"
+      }
+    },
+    {
+      "course": "3d-printer-start",
+      "lesson": "slice-calibration-cube",
+      "title": {
+        "fr": "« Choisir le profil et trancher le cube » (Premiers pas avec l’imprimante 3D)",
+        "en": "“Choose the profile and slice the cube” (First steps with the 3D printer)"
+      }
+    }
+  ],
+  "title": {
+    "fr": "Support de téléphone",
+    "en": "Phone stand"
+  },
+  "summary": {
+    "fr": "Un support vu de côté : une semelle, un rebord avant, un dossier penché et une jambe arrière. Il s’imprime couché sur le côté. Avant : « Mesurer trois fois » (Objet sur mesure) et « Choisir le profil et trancher le cube » (Premiers pas avec l’imprimante 3D).",
+    "en": "A stand seen from the side: a base, a front lip, a tilted backrest and a back leg. It is printed lying on its side. Before this: “Measure three times” (Made-to-measure object) and “Choose the profile and slice the cube” (First steps with the 3D printer)."
+  },
+  "learningGoal": {
+    "fr": "Mesurer un objet réel pour régler une pièce qui doit l’accueillir. Comprendre qu’on choisit le sens d’impression pour rendre une pièce solide : deux couches se décollent plus facilement qu’un trait ne se casse.",
+    "en": "Measure a real object to set up a part that must hold it. Understand that you choose the print direction to make a part strong: two layers come apart more easily than a line breaks."
+  },
+  "printOrientation": {
+    "fr": "Tel quel : couché sur le côté. Chaque couche dessine tout le profil du support, vu de côté. Le dossier et la jambe sont donc faits de traits continus, d’un bout à l’autre : le support est plus solide. Debout, le dossier serait une pile de couches collées les unes sur les autres : sous le poids du téléphone, elles pourraient se décoller.",
+    "en": "As it is: lying on its side. Each layer draws the whole profile of the stand, seen from the side. So the backrest and the leg are made of continuous lines, from end to end: the stand is stronger. Standing up, the backrest would be a stack of layers stuck on top of each other: under the phone’s weight, they could come apart."
+  },
+  "parameters": [
+    {
+      "name": "tilt_angle",
+      "type": "number",
+      "unit": "°",
+      "default": 65,
+      "min": 55,
+      "max": 75,
+      "step": 5,
+      "ageBounds": {
+        "min": 55,
+        "max": 75
+      },
+      "label": {
+        "fr": "Inclinaison",
+        "en": "Tilt"
+      },
+      "description": {
+        "fr": "Angle du téléphone par rapport à la table, en degrés. À 90°, il serait tout droit : la table et le téléphone feraient un angle droit, comme le coin d’une feuille. De 55 à 75°.",
+        "en": "Angle of the phone from the table, in degrees. At 90°, it would stand straight up: the table and the phone would make a right angle, like the corner of a sheet of paper. From 55 to 75°."
+      },
+      "learns": {
+        "fr": "Change l’angle et regarde l’aperçu de Prométhée : le dossier se couche ou se redresse, et la semelle s’allonge ou raccourcit pour aider le support à tenir. Pour l’essayer, pose le support au milieu de la table, loin du bord. Pose le téléphone dedans en gardant la main tout près, puis appuie doucement sur l’écran. S’il penche ou glisse, retire le téléphone : ce n’est pas un échec, note-le et change l’angle ou le rebord.",
+        "en": "Change the angle and look at the Prométhée preview: the backrest leans back or straightens up, and the base gets longer or shorter to help the stand stay up. To try it, put the stand in the middle of the table, away from the edge. Put the phone in it with your hand close by, then press gently on the screen. If it tips or slides, take the phone out: it is not a failure, write it down and change the angle or the lip."
+      }
+    },
+    {
+      "name": "phone_thickness",
+      "type": "number",
+      "unit": "mm",
+      "default": 12,
+      "min": 7,
+      "max": 16,
+      "step": 0.5,
+      "ageBounds": {
+        "min": 7,
+        "max": 16
+      },
+      "label": {
+        "fr": "Épaisseur du téléphone",
+        "en": "Phone thickness"
+      },
+      "description": {
+        "fr": "Épaisseur de ton téléphone avec sa coque, en millimètres. De 7 à 16 mm. Débranche d’abord le téléphone, puis mesure-le au pied à coulisse ou à la règle. Le pied à coulisse électronique a une pile bouton : relis sa consigne de sécurité plus haut.",
+        "en": "Thickness of your phone with its case, in millimetres. From 7 to 16 mm. Unplug the phone first, then measure it with a calliper or a ruler. An electronic calliper has a button battery: read its safety rule above again."
+      },
+      "learns": {
+        "fr": "La fente est un peu plus large que la place prise par ton téléphone penché : le gabarit ajoute 1,5 mm de jeu. Sans jeu, le téléphone risquerait de ne pas entrer, car une impression n’est pas exacte au dixième de millimètre près.",
+        "en": "The slot is a little wider than the space your tilted phone takes up: the template adds 1.5 mm of clearance. Without clearance, the phone might not fit, because a print is not exact to a tenth of a millimetre."
+      }
+    },
+    {
+      "name": "stand_width",
+      "type": "number",
+      "unit": "mm",
+      "default": 70,
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "ageBounds": {
+        "min": 40,
+        "max": 80
+      },
+      "label": {
+        "fr": "Largeur du support",
+        "en": "Stand width"
+      },
+      "description": {
+        "fr": "Largeur du support, en millimètres. De 40 à 100 mm. Comme il s’imprime couché, c’est aussi la hauteur de l’impression.",
+        "en": "Width of the stand, in millimetres. From 40 to 100 mm. Because it is printed lying down, this is also the height of the print."
+      },
+      "learns": {
+        "fr": "Une couche fait 0,2 mm : 5 couches font 1 mm. Calcule combien de couches pour ta largeur, puis compare avec le trancheur.",
+        "en": "One layer is 0.2 mm: 5 layers make 1 mm. Work out how many layers for your width, then compare with the slicer."
+      },
+      "ageBoundsNote": {
+        "fr": "Au-delà de 80 mm, l’impression devient longue : l’adulte confirme.",
+        "en": "Beyond 80 mm, the print takes a long time: the adult confirms."
+      }
+    },
+    {
+      "name": "lip_height",
+      "type": "number",
+      "unit": "mm",
+      "default": 10,
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "ageBounds": {
+        "min": 5,
+        "max": 20
+      },
+      "label": {
+        "fr": "Hauteur du rebord",
+        "en": "Lip height"
+      },
+      "description": {
+        "fr": "Hauteur du rebord avant, mesurée depuis le fond de la fente, en millimètres. De 5 à 20 mm. Le gabarit refuse un rebord trop bas pour ton téléphone et ton angle.",
+        "en": "Height of the front lip, measured from the bottom of the slot, in millimetres. From 5 to 20 mm. The template refuses a lip that is too low for your phone and your angle."
+      },
+      "learns": {
+        "fr": "Le rebord empêche le bas du téléphone de glisser vers l’avant. Trop bas, le téléphone peut passer par-dessus : le gabarit le refuse. Trop haut, il cache le bas de l’écran ou un bouton. Mesure à la règle, sur ton téléphone, la distance entre son bord du bas et le début de l’écran : un rebord moins haut que cette mesure ne cache pas l’écran.",
+        "en": "The lip stops the bottom of the phone from sliding forward. Too low, the phone can slip over it: the template refuses it. Too high, it hides the bottom of the screen or a button. With a ruler, measure on your phone the distance from its bottom edge to where the screen starts: a lip lower than this measurement does not hide the screen."
+      }
+    },
+    {
+      "name": "bar_thickness",
+      "type": "number",
+      "unit": "mm",
+      "default": 4,
+      "min": 3,
+      "max": 6,
+      "step": 0.5,
+      "ageBounds": {
+        "min": 3,
+        "max": 6
+      },
+      "label": {
+        "fr": "Épaisseur des barres",
+        "en": "Bar thickness"
+      },
+      "description": {
+        "fr": "Épaisseur de la semelle, du rebord, du dossier et de la jambe, en millimètres. De 3 à 6 mm.",
+        "en": "Thickness of the base, the lip, the backrest and the leg, in millimetres. From 3 to 6 mm."
+      },
+      "learns": {
+        "fr": "Avec des barres plus épaisses, le support plie moins, mais il demande plus de filament. Compare la quantité de filament de deux réglages.",
+        "en": "With thicker bars, the stand bends less, but it uses more filament. Compare the amount of filament for two settings."
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "rule": "lip_height >= phone_thickness * cos(tilt_angle°) + 2 - 1e-9",
+      "angleUnit": "deg",
+      "min": "ceil(phone_thickness * cos(tilt_angle°) + 2)",
+      "message": {
+        "fr": "Rebord trop bas pour ce téléphone à cet angle : mets au moins {min} mm, ou choisis un angle plus droit.",
+        "en": "Lip too low for this phone at this angle: set at least {min} mm, or choose a more upright angle."
+      }
+    }
+  ],
+  "slicerChecks": [
+    {
+      "fr": "Avec l’adulte, vérifie les trois profils : imprimante `Elegoo Centauri Carbon 2 0.4 nozzle`, filament `Elegoo PLA @ECC2` et plaque `Plaque PEI texturée` (`Textured PEI Plate`). C’est l’adulte qui vérifie le filament chargé dans la machine. Toi, ne clique pas sur `Imprimer la plaque` (`Print plate`) : c’est le bouton de l’adulte.",
+      "en": "With the adult, check the three profiles: printer `Elegoo Centauri Carbon 2 0.4 nozzle`, filament `Elegoo PLA @ECC2` and plate `Textured PEI Plate`. The adult checks the filament loaded in the printer. You do not click `Print plate`: that button is for the adult."
+    },
+    {
+      "fr": "Le support est-il couché, son profil à plat sur le plateau ? S’il était debout, comment seraient empilées les couches du dossier ? Où pourrait-il casser ?",
+      "en": "Is the stand lying down, its profile flat on the build plate? If it stood upright, how would the backrest layers be stacked? Where could it break?"
+    },
+    {
+      "fr": "Dans les réglages, `Activer les supports` (`Enable support`) est-il décoché ? Les supports d’impression sont de petites colonnes que le trancheur ajoute sous les parties dans le vide : rien à voir avec ton support de téléphone. Clique sur `Découper la plaque` (`Slice plate`), puis ouvre `Aperçu` (`Preview`). Vois-tu des supports d’impression ?",
+      "en": "In the settings, is `Enable support` unticked? Print supports are small columns the slicer adds under parts that hang in the air: nothing to do with your phone stand. Click `Slice plate`, then open `Preview`. Can you see any print supports?"
+    },
+    {
+      "fr": "Combien de couches compte l’aperçu ? Compare avec ton calcul.",
+      "en": "How many layers does the preview show? Compare with your calculation."
+    },
+    {
+      "fr": "Descends le curseur des couches au milieu de la pièce. Que vois-tu à l’intérieur des barres ? Lis la `Densité de remplissage` (`Sparse infill density`) du profil.",
+      "en": "Move the layer slider down to the middle of the part. What do you see inside the bars? Read the profile’s `Sparse infill density`."
+    },
+    {
+      "fr": "La pièce est haute et ne touche le plateau que par des barres fines. Montre l’aperçu à l’adulte : c’est lui qui décide d’ajouter une bordure (`Type de bordure`, `Brim type`). S’il en met une, c’est lui qui la retire après l’impression, à la pince coupante, avec des lunettes de protection, et toi aussi si tu es à côté ; sinon, tu gardes ton visage à distance. Les bords d’une pièce imprimée peuvent couper : on les ébavure avec l’adulte, jamais au cutter par toi.",
+      "en": "The part is tall and only touches the build plate through thin bars. Show the preview to the adult: they decide whether to add a brim (`Brim type`). If they add one, they remove it after the print, with the cutters and safety glasses, and so do you if you are next to them; otherwise, you keep your face away. The edges of a printed part can be sharp: they are trimmed with the adult, never with a craft knife by you."
+    },
+    {
+      "fr": "Lis le temps estimé et la quantité de filament. Note-les dans ton carnet.",
+      "en": "Read the estimated time and the amount of filament. Write them in your notebook."
+    },
+    {
+      "fr": "Pour l’adulte : envoyez le fichier comme dans « Ma première impression », par clé USB ou en réseau local. Sur clé USB : `Exporter le fichier G-code` (`Export G-code file`), vérifie le libellé sur ton écran. En réseau local, `Imprimer la plaque` (`Print plate`) ouvre la fenêtre d’envoi : décochez `Envoyer & Imprimer` (`Upload and Print`) et `Timelapse` avant `Envoyer` (`Upload`), à chaque envoi. La fenêtre garde les cases de la dernière fois : une case restée cochée lance l’impression dès l’envoi, et la caméra filmerait. On lance ensuite depuis l’écran de la machine.",
+      "en": "For the adult: send the file as in “My first print”, by USB stick or over the local network. By USB stick: `Export G-code file`, check the label on your screen. On the local network, `Print plate` opens the send window: untick `Upload and Print` and `Timelapse` before `Upload`, every time. The window keeps the boxes from last time: a box left ticked starts the print as soon as it is sent, and the camera would film. The print is then started from the printer’s screen."
+    }
+  ],
+  "safety": [
+    {
+      "fr": "Uniquement du PLA. Avant de commencer, l’adulte a préparé l’atelier avec le parcours « Premiers pas avec l’imprimante 3D » : la fiche d’urgence est affichée près de la machine.",
+      "en": "PLA only. Before you start, the adult has prepared the workshop with the “First steps with the 3D printer” course: the emergency sheet is on display next to the printer."
+    },
+    {
+      "fr": "Pas d’impression la nuit ni sans adulte à la maison jusqu’à la fin. Lis le temps estimé dans le trancheur avant de choisir quand imprimer.",
+      "en": "No printing at night or without an adult at home until the end. Read the estimated time in the slicer before choosing when to print."
+    },
+    {
+      "fr": "C’est l’adulte qui lance l’impression, sur l’écran de la machine. Toi, tu regardes.",
+      "en": "The adult starts the print, on the printer’s screen. You watch."
+    },
+    {
+      "fr": "Porte fermée, mains dehors, pendant que la machine chauffe ou imprime : elle brûle et elle bouge. C’est l’adulte qui ouvre la porte.",
+      "en": "Door closed, hands out, while the printer heats up or prints: it burns and it moves. The adult opens the door."
+    },
+    {
+      "fr": "Pendant les 20 premières minutes, pas le nez devant la machine. Après l’impression, on aère.",
+      "en": "For the first 20 minutes, keep your nose away from the printer. After the print, air the room."
+    },
+    {
+      "fr": "Avant de toucher, lis l’écran avec l’adulte : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C. Ce sont les règles de l’atelier. Une machine éteinte peut encore être chaude. On décolle la pièce hors de la machine.",
+      "en": "Before touching, read the screen with the adult: no print running, nozzle below 45 °C, bed below 40 °C. These are the workshop rules. A printer that is switched off can still be hot. The part is removed outside the printer."
+    },
+    {
+      "fr": "Fumée, odeur de brûlé ou bruit bizarre : tu sors de la pièce et tu préviens l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Flamme ou fumée qui continue : tout le monde sort, l’adulte ferme la porte de la pièce sans la verrouiller et appelle le 18. Personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance : l’adulte cherche d’abord la cause avec la leçon « Lire un défaut et entretenir sa machine ». Tu as bien fait de prévenir.",
+      "en": "Smoke, a burning smell or a strange noise: you leave the room and tell the adult. They unplug the wall socket or the power strip, without opening the printer door. A flame or smoke that keeps going: everyone leaves, the adult closes the room door without locking it and calls 18. Nobody goes back into the room before the fire brigade arrives. After that, nothing is restarted during the session: the adult first looks for the cause with the “Read a defect and maintain the machine” lesson. You were right to tell."
+    },
+    {
+      "fr": "La pièce se décolle, bouge ou des fils de plastique partent dans tous les sens : préviens l’adulte. Il arrête l’impression depuis l’écran. Attendez buse sous 45 °C et plateau sous 40 °C : alors seulement, l’adulte ouvre la porte et retire le plastique raté, hors de la machine. Ça arrive à tout le monde. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui. Sinon, avant de relancer : machine refroidie, tôle propre remise à plat, porte fermée, mains dehors, et un adulte devant la machine.",
+      "en": "The part comes loose, moves, or plastic strands go everywhere: tell the adult. They stop the print from the screen. Wait for nozzle below 45 °C and bed below 40 °C: only then does the adult open the door and remove the failed plastic, outside the printer. It happens to everyone. If they see plastic stuck around the nozzle, nothing is restarted today. Otherwise, before restarting: printer cooled down, clean sheet put back flat, door closed, hands out, and an adult in front of the printer."
+    },
+    {
+      "fr": "Tu te brûles ou tu as quelque chose dans l’œil : dis-le tout de suite. Ce n’est jamais une faute. L’adulte suit la fiche d’urgence affichée près de la machine. Le grattoir et la pince coupante restent dans les mains de l’adulte. Il porte des lunettes de protection, et toi aussi si tu es à côté ; sinon, tu gardes ton visage à distance.",
+      "en": "You burn yourself or get something in your eye: say so straight away. It is never your fault. The adult follows the emergency sheet on display next to the printer. The scraper and the cutters stay in the adult’s hands. They wear safety glasses, and so do you if you are next to them; otherwise, you keep your face away."
+    },
+    {
+      "fr": "Ne pose pas le téléphone en charge sur le support : en charge, il chauffe, et le plastique imprimé ramollit à la chaleur.",
+      "en": "Do not charge the phone on the stand: when charging, it gets warm, and printed plastic softens with heat."
+    },
+    {
+      "fr": "Un pied à coulisse électronique contient une pile bouton : elle reste dans l’outil fermé, rangé hors de portée des petits. Pile avalée, ou peut-être avalée : on appelle le 15 immédiatement, même si la pile est usée. Tiens l’outil par la règle, jamais par les becs : ils piquent. Ferme-les doucement sur le téléphone, ils peuvent rayer la coque.",
+      "en": "An electronic calliper contains a button battery: it stays inside the closed tool, put away out of reach of young children. A battery swallowed, or maybe swallowed: call 15 straight away, even if the battery is used. Hold the tool by the rule, never by the jaws: they are sharp. Close them gently on the phone, they can scratch the case."
+    }
+  ],
+  "adultNotes": [
+    {
+      "fr": "Si l’enfant est asthmatique, demandez l’avis de son médecin avant d’imprimer. Pendant l’impression et l’aération, il attend dans une autre pièce.",
+      "en": "If the child has asthma, ask their doctor before printing. During the print and the airing, they wait in another room."
+    },
+    {
+      "fr": "Le PLA ramollit vers 55 à 60 °C : ne laissez pas le support au soleil derrière une vitre ni dans une voiture.",
+      "en": "PLA softens at around 55 to 60 °C: do not leave the stand in the sun behind a window or in a car."
+    }
+  ],
+  "displayOrder": {
+    "safety": ["beforeParameters", "beforeSlicerChecks", "beforeDownload"],
+    "note": {
+      "fr": "Le bloc commun de 9 consignes, dans l’ordre, est affiché avant le formulaire de paramètres, puis rappelé avant `slicerChecks` et avant le bouton de téléchargement.",
+      "en": "The common block of 9 instructions, in order, is shown before the parameter form, then repeated before `slicerChecks` and before the download button."
+    }
+  }
+}

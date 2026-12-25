@@ -71,8 +71,9 @@ export type AgentMessageStatus = z.infer<typeof agentMessageStatusSchema>
 export type AgentFailure = z.infer<typeof agentFailureSchema>
 
 /**
- * Tools of the assistant (ADR 0006): the reads (T4), and the proposal of a
- * plan (T6), a draft that creates nothing by itself. Names follow the
+ * Tools of the assistant (ADR 0006): the reads (T4), the proposal of a
+ * plan (T6), a draft that creates nothing by itself, and the suggestion
+ * of a reviewed 3D template (T7), a link to a form the child fills in. Names follow the
  * providers' rule (letters, digits, `_` and `-`). A write, a use of the
  * stock, a progress, a validation or a badge never enters this list
  * (« Ce que l'agent ne fait jamais »).
@@ -85,6 +86,7 @@ export const agentToolNames = [
   'project_read',
   'project_missing',
   'plan_propose',
+  'stl_template_suggest',
 ] as const
 export type AgentToolName = (typeof agentToolNames)[number]
 export const isAgentToolName = (name: string): name is AgentToolName =>
@@ -222,6 +224,20 @@ export const agentMissingSchema = z.object({
 })
 
 /**
+ * The template `stl_template_suggest` suggests (T7): the path of its form
+ * on the site, with the values to prefill. Nothing is rendered nor checked
+ * before the child sets them and asks for the render.
+ */
+export const agentTemplateNoticeSchema = z.object({
+  slug: slugSchema,
+  path: z
+    .string()
+    .max(500)
+    .regex(/^\/library\/templates\/[a-z0-9-]+(\?[a-z0-9_=.&-]*)?$/),
+})
+export type AgentTemplateNotice = z.infer<typeof agentTemplateNoticeSchema>
+
+/**
  * A tool call as the stream tells it: `running` once the model asked for
  * it, then its end. `missing` carries the structured result of
  * `project_missing`, which the panel shows as chips; the stored message
@@ -235,6 +251,8 @@ export const agentToolEventSchema = z.object({
   missing: agentMissingSchema.optional(),
   /** What `plan_propose` stored, for a link to the card « À valider ». */
   proposal: agentProposalNoticeSchema.optional(),
+  /** The form `stl_template_suggest` links to, prefilled, not checked. */
+  template: agentTemplateNoticeSchema.optional(),
 })
 
 /**

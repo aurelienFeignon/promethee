@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { maxArtifactBytes } from '@promethee/contracts'
 import { expect, it } from 'vitest'
 import { createHarness, origin } from '../../test/harness'
+import { binaryStl, cubeStl } from '../../test/stl'
 
 it('validates uploads and shares STL downloads only within the authenticated workshop', async () => {
   const harness = await createHarness((database, folder) => ({
@@ -78,6 +79,94 @@ it('validates uploads and shares STL downloads only within the authenticated wor
     expect(downloaded.headers['cache-control']).toBe('no-store')
     expect(downloaded.headers['x-content-type-options']).toBe('nosniff')
     expect(downloaded.rawPayload).toEqual(stl)
+  } finally {
+    await harness.close()
+  }
+})
+
+it('checks the STL of a template again, manifold and inside the plate, before keeping it', async () => {
+  const harness = await createHarness((database, folder) => ({
+    artifacts: {
+      directory: join(folder, 'files'),
+      repository: database.artifacts,
+    },
+  }))
+  const { app } = harness
+  try {
+    const learner = (await harness.signIn('CHILD')).cookie
+    const upload = (payload: Buffer, template?: string | string[]) =>
+      app.inject({
+        method: 'POST',
+        url: '/api/v1/artifacts',
+        headers: {
+          cookie: learner,
+          origin,
+          'content-type': 'application/octet-stream',
+          'x-artifact-name': 'box-with-lid.stl',
+          ...(template !== undefined && { 'x-artifact-template': template }),
+        },
+        payload,
+      })
+    const triangle = binaryStl([[0, 0, 0, 20, 0, 0, 0, 20, 0]])
+    // Without the header, the library takes any binary STL, as before.
+    expect((await upload(triangle)).statusCode).toBe(201)
+    expect((await upload(triangle, 'box-with-lid')).json()).toEqual({
+      error: { code: 'MESH_NOT_MANIFOLD', params: { reason: 'NotManifold' } },
+    })
+    expect((await upload(cubeStl(300), 'phone-stand')).json()).toEqual({
+      error: { code: 'MESH_OUT_OF_BED', params: { x: 300, y: 300, z: 300 } },
+    })
+    for (const unknown of ['text-keychain', ['box-with-lid', 'phone-stand']])
+      expect((await upload(cubeStl(20), unknown)).json()).toEqual({
+        error: { code: 'INVALID_ARTIFACT' },
+      })
+    const kept = await upload(cubeStl(20), 'box-with-lid')
+    expect(kept.statusCode).toBe(201)
+    expect(kept.json()).toMatchObject({
+      filename: 'box-with-lid.stl',
+      triangles: 12,
+    })
+    // Refused files are not kept.
+    expect(await readdir(join(harness.folder, 'files'))).toHaveLength(2)
+  } finally {
+    await harness.close()
+  }
+})
+
+it('refuses a template part whose check fails or whose file is not an STL', async () => {
+  const answers = [
+    { ok: false, code: 'CHECK_FAILED', reason: 'timeout' },
+    { ok: false, code: 'TOO_MANY_TRIANGLES' },
+  ] as const
+  const harness = await createHarness((database, folder) => ({
+    artifacts: {
+      directory: join(folder, 'files'),
+      repository: database.artifacts,
+      meshChecker: { check: async () => answers[checked++]! },
+    },
+  }))
+  let checked = 0
+  try {
+    const learner = (await harness.signIn('CHILD')).cookie
+    const upload = () =>
+      harness.app.inject({
+        method: 'POST',
+        url: '/api/v1/artifacts',
+        headers: {
+          cookie: learner,
+          origin,
+          'content-type': 'application/octet-stream',
+          'x-artifact-name': 'phone-stand.stl',
+          'x-artifact-template': 'phone-stand',
+        },
+        payload: cubeStl(20),
+      })
+    expect((await upload()).json()).toEqual({
+      error: { code: 'MESH_CHECK_FAILED', params: { reason: 'timeout' } },
+    })
+    expect((await upload()).json()).toEqual({
+      error: { code: 'INVALID_ARTIFACT' },
+    })
   } finally {
     await harness.close()
   }

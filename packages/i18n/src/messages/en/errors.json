@@ -45,5 +45,8 @@
   "NOTICE_OUTDATED": "The information text changed. Reload the page and read it again before you agree.",
   "PROPOSAL_CLOSED": "This proposal is no longer waiting: it was already handled, or the assistant’s right was removed.",
   "HAZARD_REFUSED": "The workshop refuses this step: it involves a gesture kept for the adult or forbidden here. Untick it.",
-  "ADULT_REQUIRED": "Your adult must type their parent code to add these steps with you."
+  "ADULT_REQUIRED": "Your adult must type their parent code to add these steps with you.",
+  "MESH_NOT_MANIFOLD": "The mesh is not closed: the part cannot be uploaded. Render the template again.",
+  "MESH_OUT_OF_BED": "The part does not fit the 256 × 256 × 256 mm build plate.",
+  "MESH_CHECK_FAILED": "The mesh check did not finish: the part is not uploaded."
 }

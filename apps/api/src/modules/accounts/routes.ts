@@ -113,6 +113,7 @@ function serializeAssistant(child: ChildRecord, viewerId: string, now: Date) {
     tier: tierOf(reads) as 1 | 2,
     reads,
     plan: planOf(held),
+    stl: held.some(({ code }) => code === 'ai.stl'),
     grantedBy: chat.grantedBy?.displayName ?? null,
     mine,
     credentialId: mine ? credentialOf(chat.config) : null,
@@ -533,7 +534,8 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
     async (request, reply) => {
       const { childId } = request.params
       const { actor, credential } = authOf(request)
-      const { credentialId, mode, tier, plan, noticeVersion } = request.body
+      const { credentialId, mode, tier, plan, stl, noticeVersion } =
+        request.body
       if (!reconfirmations.isFresh(credential))
         return reply.status(403).send({ error: { code: 'REAUTH_REQUIRED' } })
       if (noticeVersion !== assistantNoticeVersion)
@@ -549,6 +551,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
           mode,
           reads,
           plan: plan ?? null,
+          stl: stl ?? false,
           noticeVersion,
           autonomyAllowed: (birth) => autonomyAllowed(birth, new Date()),
         },

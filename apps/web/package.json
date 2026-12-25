@@ -3,9 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "typecheck": "tsc -b"
+    "dev": "tsx ../../scripts/fetch-openscad.ts && vite",
+    "build": "tsx ../../scripts/fetch-openscad.ts && tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "openscad": "tsx ../../scripts/fetch-openscad.ts"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -20,6 +21,7 @@
     "@promethee/i18n": "workspace:*",
     "@tanstack/react-query": "^5.108.4",
     "i18next": "^27.2.9",
+    "manifold-3d": "4.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.92.0",

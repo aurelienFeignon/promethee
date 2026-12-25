@@ -8,6 +8,7 @@ import { raisedSx } from '../../theme'
 export const helpPaths = {
   emergency: '/help/emergency',
   aiAndData: '/help/ai-and-data',
+  about: '/help/about',
 } as const
 
 /**
@@ -101,6 +102,61 @@ export function AiDataPage() {
                 {t(`aiData_${section}_title`)}
               </Typography>
               <Typography>{t(`aiData_${section}_body`)}</Typography>
+            </Stack>
+          ))}
+        </Stack>
+      </SurfacePanel>
+    </Stack>
+  )
+}
+
+/** Sources and licences of the software the 3D templates run (T7). */
+const aboutSections = [
+  {
+    key: 'openscad',
+    links: [
+      {
+        key: 'source',
+        href: 'https://github.com/openscad/openscad/tree/openscad-2026.11-RC1',
+      },
+      {
+        key: 'license',
+        href: 'https://github.com/openscad/openscad/blob/openscad-2026.11-RC1/COPYING',
+      },
+    ],
+  },
+  {
+    key: 'manifold',
+    links: [
+      { key: 'source', href: 'https://github.com/elalish/manifold' },
+      {
+        key: 'license',
+        href: 'https://www.apache.org/licenses/LICENSE-2.0',
+      },
+    ],
+  },
+  { key: 'templates', links: [] },
+] as const
+
+/** « À propos »: what makes and checks the parts of the templates. */
+export function AboutPage() {
+  const { t } = useTranslation('library')
+  return (
+    <Stack component="main" spacing={4}>
+      <PageHeading title={t('aboutTitle')} summary={t('aboutSummary')} />
+      <SurfacePanel>
+        <Stack spacing={4}>
+          {aboutSections.map(({ key, links }) => (
+            <Stack component="section" key={key} spacing={1}>
+              <Typography component="h2" variant="h6">
+                {t(`about_${key}_title`)}
+              </Typography>
+              <Typography>{t(`about_${key}_body`)}</Typography>
+              {links.map((link) => (
+                <Link key={link.key} href={link.href} rel="noreferrer">
+                  {t(`about_${key}_${link.key}`)}
+                </Link>
+              ))}
             </Stack>
           ))}
         </Stack>

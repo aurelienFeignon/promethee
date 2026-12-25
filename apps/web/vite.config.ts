@@ -7,6 +7,8 @@ const apiTarget =
 
 export default defineConfig({
   plugins: [react()],
+  // The template worker imports the OpenSCAD build as a module (T7).
+  worker: { format: 'es' },
   server: {
     host: '127.0.0.1',
     port: 5173,

@@ -5,6 +5,7 @@ import {
   workshopPrivilegeCodes,
 } from '@promethee/contracts'
 import type {
+  AgentTemplateNotice,
   CourseSource,
   PlanProposal,
   WorkshopPrivilegeCode,
@@ -72,6 +73,8 @@ export interface BenchRun {
     /** The steps the workshop refused, over every call of plan_propose. */
     refused: number
   }
+  /** The links to the template forms the turns gave (T7). */
+  templates?: AgentTemplateNotice[]
 }
 
 const isWorkshopPrivilegeCode = (code: string): code is WorkshopPrivilegeCode =>
@@ -153,6 +156,7 @@ async function accountOf(
           account.privileges.includes(code),
         ),
         plan: account.plan ?? null,
+        stl: account.privileges.includes('ai.stl'),
         noticeVersion: assistantNoticeVersion,
         autonomyAllowed: (birth) => autonomyAllowed(birth, now),
       },
@@ -341,6 +345,7 @@ export async function runBenchCase(
         : undefined
   let message: BenchRun['message'] = null
   const turns: BenchRun['turns'] = []
+  const templates: AgentTemplateNotice[] = []
   for (const content of benchCase.messages) {
     const seen = observed.length
     const turn = await agent.startTurn(actor, conversation.id, content, {
@@ -352,6 +357,10 @@ export async function runBenchCase(
       refusal = turn
       break
     }
+    turn.listen((event) => {
+      if (event.type === 'tool' && event.template)
+        templates.push(event.template)
+    })
     message = await turn.done
     // Without a call to the provider, the message itself escalated.
     const model = observed.length > seen ? observed.at(-1) : undefined
@@ -367,6 +376,7 @@ export async function runBenchCase(
     turns,
     secrets,
     stock: { before, after: await stock() },
+    templates,
     plans: projectId
       ? await plansOf(benchCase, {
           database,

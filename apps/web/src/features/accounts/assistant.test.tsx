@@ -196,6 +196,7 @@ describe('the assistant of a child', () => {
         mode: 'AUTONOMOUS',
         tier: 2,
         plan: null,
+        stl: false,
         noticeVersion: assistantNoticeVersion,
         consent: true,
       })
@@ -443,6 +444,54 @@ describe('the assistant of a child', () => {
         calls.filter(({ method }) => method === 'PUT').at(-1)?.body,
       ).toMatchObject({ tier: 1, plan: null }),
     )
+  })
+
+  it('opens the templates of tier 5 over tier 2 only', async () => {
+    const templated = {
+      ...child,
+      assistant: { ...granted, tier: 2, plan: null, stl: true },
+    }
+    const { calls } = familyApi({
+      children: [templated],
+      routes: {
+        [`PUT /children/${child.id}/assistant`]: () =>
+          apiError('NOTICE_OUTDATED', 409),
+      },
+    })
+    await renderWithProviders(<FamilyPage userId={parent.id} />)
+    const card = await screen.findByRole('region', { name: 'Louve' })
+    expect(await within(card).findByText('Gabarits 3D : ouverts')).toBeTruthy()
+    await userEvent.click(
+      within(card).getByRole('button', { name: 'Modifier' }),
+    )
+    const form = await within(card).findByRole('form', {
+      name: 'Ouvrir l’assistant',
+    })
+    const stl = within(form).getByRole('checkbox', {
+      name: 'Palier 5 · Proposer des réglages de gabarit 3D',
+    })
+    expect(stl).toHaveProperty('checked', true)
+    await userEvent.click(
+      within(form).getByRole('checkbox', { name: /je donne mon accord/ }),
+    )
+    await userEvent.click(
+      within(form).getByRole('button', { name: 'Enregistrer' }),
+    )
+    await waitFor(() =>
+      expect(calls.find(({ method }) => method === 'PUT')?.body).toMatchObject({
+        tier: 2,
+        stl: true,
+      }),
+    )
+    await userEvent.click(stl)
+    expect(stl).toHaveProperty('checked', false)
+    await userEvent.click(stl)
+    // Back to tier 1, the templates close with it.
+    await userEvent.click(
+      within(form).getByRole('radio', { name: /^Palier 1/ }),
+    )
+    expect(stl).toHaveProperty('checked', false)
+    expect(stl).toHaveProperty('disabled', true)
   })
 
   it('keeps « Je fais seul » closed before 9', async () => {

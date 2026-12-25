@@ -12,14 +12,19 @@ import {
   maxArtifactBytes,
   maxArtifactPageSize,
 } from '@promethee/contracts'
-import type { Profile } from '@promethee/contracts'
+import type { ApiErrorCode, Profile } from '@promethee/contracts'
 import type { ArtifactsRepository } from '@promethee/database'
 import { serializeArtifact as serialize } from './serialize.js'
 import type { ArtifactMetadata as Metadata } from './serialize.js'
+import { createMeshChecker } from './mesh-check.js'
+import type { MeshChecker, ServerMeshCheck } from './mesh-check.js'
+import { templateSource } from '../templates/catalog.js'
 
 export interface ArtifactStorage {
   repository: ArtifactsRepository
   directory: string
+  /** The check of a template's STL (T7); a thread per check by default. */
+  meshChecker?: MeshChecker
 }
 
 interface Options extends ArtifactStorage {
@@ -37,6 +42,28 @@ function filenameHeader(encoded: string | string[] | undefined) {
   }
 }
 
+/** The template an upload says it comes from, `undefined` without one. */
+function templateHeader(value: string | string[] | undefined) {
+  if (value === undefined) return undefined
+  return typeof value === 'string' ? (templateSource(value) ?? null) : null
+}
+
+/** The refusal of a template's STL, by the reason of the check. */
+function meshRefusal(check: Exclude<ServerMeshCheck, { ok: true }>): {
+  code: ApiErrorCode
+  params?: Record<string, string | number>
+} {
+  if (check.code === 'NOT_MANIFOLD')
+    return { code: 'MESH_NOT_MANIFOLD', params: { reason: check.reason } }
+  if (check.code === 'OUT_OF_BED') {
+    const [x, y, z] = check.size
+    return { code: 'MESH_OUT_OF_BED', params: { x, y, z } }
+  }
+  if (check.code === 'CHECK_FAILED')
+    return { code: 'MESH_CHECK_FAILED', params: { reason: check.reason } }
+  return { code: 'INVALID_ARTIFACT' }
+}
+
 function binarySTL(buffer: Buffer) {
   if (buffer.length < 134) return 0
   const triangles = buffer.readUInt32LE(80)
@@ -51,9 +78,14 @@ function binarySTL(buffer: Buffer) {
 
 export const artifactsRoutes: FastifyPluginAsync<Options> = async (
   instance,
-  { repository, directory, profileOf },
+  { repository, directory, profileOf, meshChecker },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
+  const meshes =
+    meshChecker ??
+    createMeshChecker(undefined, (details) =>
+      instance.log.info(details, 'Template mesh checked'),
+    )
 
   app.addContentTypeParser(
     'application/octet-stream',
@@ -126,6 +158,16 @@ export const artifactsRoutes: FastifyPluginAsync<Options> = async (
       const triangles = binarySTL(body)
       if (!triangles)
         return reply.status(400).send({ error: { code: 'INVALID_ARTIFACT' } })
+      // A template's STL passes the two blocking checks of T7 again, here:
+      // manifold, and inside the build plate. Nothing is repaired.
+      const template = templateHeader(request.headers['x-artifact-template'])
+      if (template === null)
+        return reply.status(400).send({ error: { code: 'INVALID_ARTIFACT' } })
+      if (template) {
+        const check = await meshes.check(new Uint8Array(body))
+        if (!check.ok)
+          return reply.status(400).send({ error: meshRefusal(check) })
+      }
       const id = randomUUID()
       const path = resolve(directory, id)
       await mkdir(directory, { recursive: true, mode: 0o700 })

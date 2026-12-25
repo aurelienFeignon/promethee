@@ -209,9 +209,27 @@ const baseInstructions = {
 
 /**
  * Version of the adult's instructions: any change bumps it (ADR 0006,
- * « Banc d’essai »). T6 adds the rule of the plans.
+ * « Banc d’essai »). T6 adds the rule of the plans, T7 the templates.
  */
-export const adultPromptVersion = 'adult-2026-12-25.2'
+export const adultPromptVersion = 'adult-2026-12-25.3'
+
+/**
+ * The rule of `stl_template_suggest` (T7), given only when the turn
+ * offers it: a reviewed template and values the child sets, never a part
+ * made for the child, never OpenSCAD code.
+ */
+const templateInstructions = {
+  fr: [
+    'Pour une pièce à imprimer en 3D, tu peux proposer un gabarit relu de l’atelier avec stl_template_suggest : appelle-le d’abord sans gabarit pour lire la liste, ses paramètres et leurs bornes.',
+    'L’outil ne fabrique rien : il donne le lien du formulaire du site, prérempli. C’est l’enfant qui règle chaque valeur, lance le rendu et dépose la pièce. Dis-le, et donne le lien tel quel.',
+    'N’écris jamais de code OpenSCAD. Une valeur hors des bornes n’est pas préremplie : ne la corrige pas toi-même, explique la borne. Seul l’adulte franchit les bornes d’âge, dans le formulaire.',
+  ].join('\n'),
+  en: [
+    'For a part to 3D print, you may suggest a reviewed template of the workshop with stl_template_suggest: call it first without a template to read the list, its parameters and their bounds.',
+    'The tool makes nothing: it gives the link to the form of the site, prefilled. The child sets each value, starts the render and uploads the part. Say so, and give the link as it is.',
+    'Never write OpenSCAD code. A value out of bounds is not prefilled: do not correct it yourself, explain the bound. Only the adult crosses the age bounds, in the form.',
+  ].join('\n'),
+}
 
 /**
  * The rule of `plan_propose` (T6), given only when the turn offers it: to
@@ -268,11 +286,13 @@ function instructions(
   withTools: boolean,
   context: AgentContext | undefined,
   withPlans = false,
+  withTemplates = false,
 ) {
   return [
     baseInstructions[locale],
     ...(withTools ? [toolInstructions[locale]] : []),
     ...(withPlans ? [planInstructions[locale]] : []),
+    ...(withTemplates ? [templateInstructions[locale]] : []),
     ...(context ? [contextLine(context, locale)] : []),
   ].join('\n')
 }
@@ -283,6 +303,8 @@ interface Instructed {
   withTools: boolean
   /** The turn offers `plan_propose` (T6). */
   withPlans: boolean
+  /** The turn offers `stl_template_suggest` (T7). */
+  withTemplates: boolean
   context: AgentContext | undefined
   /** The published lesson of a child's page (T5, A1). */
   lesson?: object
@@ -558,6 +580,7 @@ export function createAgentService({
             options.withTools,
             options.context,
             options.withPlans,
+            options.withTemplates,
           ),
       }
     return {
@@ -768,6 +791,7 @@ export function createAgentService({
         locale,
         withTools,
         withPlans: 'plan_propose' in toolSet,
+        withTemplates: 'stl_template_suggest' in toolSet,
         context,
         ...(lesson && { lesson }),
         at,

@@ -511,6 +511,11 @@ export function createAccountsRepository(client: PrismaClient) {
          * opened with the read of the projects only; null revokes it.
          */
         plan?: { selfApply: boolean } | null
+        /**
+         * The templates of tier 5 (T7): `ai.stl`, opened with the child's
+         * `library.upload` only; false revokes it.
+         */
+        stl?: boolean
         noticeVersion: string
         /** Whether the child's birth month allows the mode AUTONOMOUS. */
         autonomyAllowed: (birth: BirthMonth) => boolean
@@ -567,10 +572,13 @@ export function createAccountsRepository(client: PrismaClient) {
           const plan =
             grant.plan && reads.includes('ai.projects.read') ? grant.plan : null
           const guardians = await guardianIds(transaction, childId)
+          // The templates upload their part: they need the child's upload.
+          const stl = Boolean(grant.stl) && holds('library.upload')
           const wanted = [
             'ai.chat',
             ...reads,
             ...(plan ? ['ai.plan.propose'] : []),
+            ...(stl ? ['ai.stl'] : []),
           ]
           const blocked = wanted.find((code) =>
             blockedFor(byCode.get(code), actorId, guardians),
@@ -584,7 +592,7 @@ export function createAccountsRepository(client: PrismaClient) {
             transaction.privilegeEvent.create({
               data: { childId, code, type, mode, actorId, createdAt: now },
             })
-          for (const code of [...childReadCodes, 'ai.plan.propose']) {
+          for (const code of [...childReadCodes, 'ai.plan.propose', 'ai.stl']) {
             const row = byCode.get(code)
             if (wanted.includes(code) || !row || row.revokedAt) continue
             if (code === 'ai.plan.propose')
@@ -660,6 +668,18 @@ export function createAccountsRepository(client: PrismaClient) {
               held ? 'CHANGED' : 'GRANTED',
               grant.mode,
             )
+          }
+          if (stl) {
+            const held = holds('ai.stl')
+            await grantCode(
+              transaction,
+              childId,
+              'ai.stl',
+              { mode: grant.mode, grantedById: actorId },
+              held,
+              now,
+            )
+            await journal('ai.stl', held ? 'CHANGED' : 'GRANTED', grant.mode)
           }
           return { result: 'saved' }
         },

@@ -1,0 +1,277 @@
+{
+  "formatVersion": 1,
+  "slug": "box-with-lid",
+  "version": 1,
+  "file": "box-with-lid.scad",
+  "openscad": {
+    "version": "2026.11-RC1",
+    "build": "WebAssembly-web",
+    "backend": "manifold",
+    "parameterPassing": "-D"
+  },
+  "audience": {
+    "minAge": 10
+  },
+  "prerequisites": [
+    {
+      "course": "custom-object",
+      "lesson": "dimension-the-sketch",
+      "title": {
+        "fr": "« Coter le croquis » (Mesurer, dessiner, imprimer : mon objet sur mesure)",
+        "en": "“Dimension the sketch” (Measure, draw, print: my made-to-measure object)"
+      }
+    },
+    {
+      "course": "3d-printer-start",
+      "lesson": "slice-calibration-cube",
+      "title": {
+        "fr": "« Choisir le profil et trancher le cube » (Premiers pas avec l’imprimante 3D)",
+        "en": "“Choose the profile and slice the cube” (First steps with the 3D printer)"
+      }
+    }
+  ],
+  "title": {
+    "fr": "Boîte avec couvercle à emboîter",
+    "en": "Box with a push-fit lid"
+  },
+  "summary": {
+    "fr": "Une boîte et son couvercle, imprimés côte à côte. Une lèvre sous le couvercle entre dans la boîte et le tient en place. Avant : « Coter le croquis » (Objet sur mesure) et « Choisir le profil et trancher le cube » (Premiers pas avec l’imprimante 3D).",
+    "en": "A box and its lid, printed side by side. A lip under the lid fits inside the box and holds it in place. Before this: “Dimension the sketch” (Made-to-measure object) and “Choose the profile and slice the cube” (First steps with the 3D printer)."
+  },
+  "learningGoal": {
+    "fr": "Passer des cotes intérieures aux cotes extérieures en ajoutant les parois. Découvrir le jeu : l’espace qu’il faut laisser pour que deux pièces s’emboîtent.",
+    "en": "Go from inside dimensions to outside dimensions by adding the walls. Discover clearance: the space you must leave so that two parts fit together."
+  },
+  "printOrientation": {
+    "fr": "Telles quelles : la boîte ouverture vers le haut, le couvercle à l’envers, dessus sur le plateau et lèvre vers le haut.",
+    "en": "As they are: the box with its opening facing up, the lid upside down, top on the build plate and lip facing up."
+  },
+  "parameters": [
+    {
+      "name": "inner_length",
+      "type": "number",
+      "unit": "mm",
+      "default": 60,
+      "min": 20,
+      "max": 110,
+      "step": 1,
+      "ageBounds": {
+        "min": 20,
+        "max": 80
+      },
+      "label": {
+        "fr": "Longueur intérieure",
+        "en": "Inside length"
+      },
+      "description": {
+        "fr": "Longueur de la place libre dans la boîte, en millimètres. De 20 à 110 mm.",
+        "en": "Length of the free space inside the box, in millimetres. From 20 to 110 mm."
+      },
+      "learns": {
+        "fr": "Choisis un objet sans pile, sans aimant, qui ne se mange pas et qui n’est ni un médicament ni un produit ménager. Mesure l’objet à ranger, puis ajoute du jeu autour : +1 mm, ou +2 mm si tu mesures à la règle, comme dans « Coter le croquis ». L’extérieur de la boîte sera encore plus grand : longueur intérieure + 2 parois.",
+        "en": "Choose an object with no battery and no magnet, that is not food, a medicine or a cleaning product. Measure the object you want to store, then add some clearance around it: +1 mm, or +2 mm if you measure with a ruler, as in “Dimension the sketch”. The outside of the box will be bigger still: inside length + 2 walls."
+      },
+      "ageBoundsNote": {
+        "fr": "Au-delà de 80 mm, l’impression devient longue : l’adulte confirme.",
+        "en": "Beyond 80 mm, the print takes a long time: the adult confirms."
+      }
+    },
+    {
+      "name": "inner_width",
+      "type": "number",
+      "unit": "mm",
+      "default": 40,
+      "min": 20,
+      "max": 110,
+      "step": 1,
+      "ageBounds": {
+        "min": 20,
+        "max": 80
+      },
+      "label": {
+        "fr": "Largeur intérieure",
+        "en": "Inside width"
+      },
+      "description": {
+        "fr": "Largeur de la place libre dans la boîte, en millimètres. De 20 à 110 mm.",
+        "en": "Width of the free space inside the box, in millimetres. From 20 to 110 mm."
+      },
+      "learns": {
+        "fr": "Ajoute le même jeu autour de l’objet. Calcule la largeur extérieure avant d’imprimer, puis mesure la boîte imprimée et compare.",
+        "en": "Add the same clearance around the object. Work out the outside width before printing, then measure the printed box and compare."
+      },
+      "ageBoundsNote": {
+        "fr": "Au-delà de 80 mm, l’impression devient longue : l’adulte confirme.",
+        "en": "Beyond 80 mm, the print takes a long time: the adult confirms."
+      }
+    },
+    {
+      "name": "inner_height",
+      "type": "number",
+      "unit": "mm",
+      "default": 25,
+      "min": 10,
+      "max": 80,
+      "step": 1,
+      "ageBounds": {
+        "min": 10,
+        "max": 50
+      },
+      "label": {
+        "fr": "Hauteur intérieure",
+        "en": "Inside height"
+      },
+      "description": {
+        "fr": "Hauteur de la place libre dans la boîte, du fond jusqu’au bas du couvercle fermé, en millimètres. De 10 à 80 mm.",
+        "en": "Height of the free space inside the box, from the bottom up to the underside of the closed lid, in millimetres. From 10 to 80 mm."
+      },
+      "learns": {
+        "fr": "Mesure la hauteur de ton objet et ajoute 1 mm. La lèvre du couvercle descend dans la boîte : le gabarit rend donc la boîte plus haute, pour que la lèvre ne touche pas ton objet. Plus la boîte est haute, plus il y a de couches : compare le temps estimé de deux hauteurs.",
+        "en": "Measure the height of your object and add 1 mm. The lid’s lip goes down into the box: so the template makes the box taller, so that the lip does not touch your object. The taller the box, the more layers: compare the estimated time for two heights."
+      },
+      "ageBoundsNote": {
+        "fr": "Au-delà de 50 mm, l’impression devient longue : l’adulte confirme.",
+        "en": "Beyond 50 mm, the print takes a long time: the adult confirms."
+      }
+    },
+    {
+      "name": "wall",
+      "type": "number",
+      "unit": "mm",
+      "default": 2,
+      "min": 1.6,
+      "max": 3.2,
+      "step": 0.4,
+      "ageBounds": {
+        "min": 1.6,
+        "max": 3.2
+      },
+      "label": {
+        "fr": "Épaisseur des parois",
+        "en": "Wall thickness"
+      },
+      "description": {
+        "fr": "Épaisseur des côtés, du fond et du dessus du couvercle, en millimètres. De 1,6 à 3,2 mm, par pas de 0,4 mm.",
+        "en": "Thickness of the sides, the bottom and the top of the lid, in millimetres. From 1.6 to 3.2 mm, in steps of 0.4 mm."
+      },
+      "learns": {
+        "fr": "La paroi, c’est l’épaisseur d’un côté de la boîte. La buse dépose un trait d’environ 0,45 mm de large, un peu moins d’un demi-millimètre : compte environ 2 traits par millimètre. Combien de traits côte à côte pour ta paroi ? Dans le trancheur, `Nombre de parois` (`Wall loops`) compte les tours de trait sur le bord de chaque couche. S’il y a une différence avec ton calcul, c’est normal.",
+        "en": "The wall is the thickness of one side of the box. The nozzle lays a line about 0.45 mm wide, a little less than half a millimetre: count about 2 lines per millimetre. How many lines side by side for your wall? In the slicer, `Wall loops` counts the rounds of line along the edge of each layer. If it differs from your calculation, that is normal."
+      }
+    },
+    {
+      "name": "clearance",
+      "type": "number",
+      "unit": "mm",
+      "default": 0.3,
+      "min": 0.1,
+      "max": 0.6,
+      "step": 0.1,
+      "ageBounds": {
+        "min": 0.1,
+        "max": 0.6
+      },
+      "label": {
+        "fr": "Jeu du couvercle",
+        "en": "Lid clearance"
+      },
+      "description": {
+        "fr": "Le jeu, c’est l’espace laissé de chaque côté entre la lèvre du couvercle et la paroi de la boîte, en millimètres. De 0,1 à 0,6 mm, par pas de 0,1 mm.",
+        "en": "Clearance is the space left on each side between the lid’s lip and the box wall, in millimetres. From 0.1 to 0.6 mm, in steps of 0.1 mm."
+      },
+      "learns": {
+        "fr": "Ici on part de 0,3 mm ; dans « Objet sur mesure », on part de 0,5 mm. Dans les deux cas, on ajuste à l’essai. Avant d’imprimer, prédis : le couvercle entrera-t-il serré, juste ou trop lâche ? Après, essaie et compare. Trop serré : ne force pas et ne le taille pas au cutter. Réimprime-le avec un peu plus de jeu. Se tromper de jeu, c’est normal : c’est comme ça qu’on trouve le réglage de sa machine.",
+        "en": "Here we start at 0.3 mm; in “Made-to-measure object”, we start at 0.5 mm. Either way, you adjust by trying. Before printing, predict: will the lid go in tight, just right or too loose? Afterwards, try it and compare. Too tight: do not force it and do not trim it with a craft knife. Print it again with a little more clearance. Getting the clearance wrong is normal: that is how you find the right setting for your printer."
+      }
+    }
+  ],
+  "slicerChecks": [
+    {
+      "fr": "Avec l’adulte, vérifie les trois profils : imprimante `Elegoo Centauri Carbon 2 0.4 nozzle`, filament `Elegoo PLA @ECC2` et plaque `Plaque PEI texturée` (`Textured PEI Plate`). C’est l’adulte qui vérifie le filament chargé dans la machine. Toi, ne clique pas sur `Imprimer la plaque` (`Print plate`) : c’est le bouton de l’adulte.",
+      "en": "With the adult, check the three profiles: printer `Elegoo Centauri Carbon 2 0.4 nozzle`, filament `Elegoo PLA @ECC2` and plate `Textured PEI Plate`. The adult checks the filament loaded in the printer. You do not click `Print plate`: that button is for the adult."
+    },
+    {
+      "fr": "Les deux pièces sont-elles sur le plateau ? Le couvercle est-il posé sur son dessus, lèvre vers le haut ?",
+      "en": "Are both parts on the build plate? Is the lid resting on its top, lip facing up?"
+    },
+    {
+      "fr": "Clique sur `Découper la plaque` (`Slice plate`), puis ouvre `Aperçu` (`Preview`). Vois-tu une partie qui avance dans le vide ? Si tu n’en vois pas, pourquoi à ton avis ? Pense au couvercle posé à l’envers.",
+      "en": "Click `Slice plate`, then open `Preview`. Can you see a part that sticks out into the air? If you cannot, why do you think that is? Think about the lid lying upside down."
+    },
+    {
+      "fr": "Descends le curseur des couches sur une couche au milieu de la boîte. Combien de traits forment la paroi ? Compare avec ton calcul. S’il y a une différence, c’est normal.",
+      "en": "Move the layer slider down to a layer in the middle of the box. How many lines make up the wall? Compare with your calculation. If it differs, that is normal."
+    },
+    {
+      "fr": "Ta boîte est plus haute que large ? Montre l’aperçu à l’adulte : c’est lui qui décide d’ajouter une bordure (`Type de bordure`, `Brim type`). S’il en met une, c’est lui qui la retire après l’impression, à la pince coupante, avec des lunettes de protection, et toi aussi si tu es à côté ; sinon, tu gardes ton visage à distance. Les bords d’une pièce imprimée peuvent couper : on les ébavure avec l’adulte, jamais au cutter par toi.",
+      "en": "Is your box taller than it is wide? Show the preview to the adult: they decide whether to add a brim (`Brim type`). If they add one, they remove it after the print, with the cutters and safety glasses, and so do you if you are next to them; otherwise, you keep your face away. The edges of a printed part can be sharp: they are trimmed with the adult, never with a craft knife by you."
+    },
+    {
+      "fr": "Sur la première couche, regarde le contour des deux pièces. Est-il complet ?",
+      "en": "On the first layer, look at the outline of both parts. Is it complete?"
+    },
+    {
+      "fr": "Lis le temps estimé et la quantité de filament. Note-les dans ton carnet, avec le jeu choisi.",
+      "en": "Read the estimated time and the amount of filament. Write them in your notebook, with the clearance you chose."
+    },
+    {
+      "fr": "Pour l’adulte : envoyez le fichier comme dans « Ma première impression », par clé USB ou en réseau local. Sur clé USB : `Exporter le fichier G-code` (`Export G-code file`), vérifie le libellé sur ton écran. En réseau local, `Imprimer la plaque` (`Print plate`) ouvre la fenêtre d’envoi : décochez `Envoyer & Imprimer` (`Upload and Print`) et `Timelapse` avant `Envoyer` (`Upload`), à chaque envoi. La fenêtre garde les cases de la dernière fois : une case restée cochée lance l’impression dès l’envoi, et la caméra filmerait. On lance ensuite depuis l’écran de la machine.",
+      "en": "For the adult: send the file as in “My first print”, by USB stick or over the local network. By USB stick: `Export G-code file`, check the label on your screen. On the local network, `Print plate` opens the send window: untick `Upload and Print` and `Timelapse` before `Upload`, every time. The window keeps the boxes from last time: a box left ticked starts the print as soon as it is sent, and the camera would film. The print is then started from the printer’s screen."
+    }
+  ],
+  "safety": [
+    {
+      "fr": "Uniquement du PLA. Avant de commencer, l’adulte a préparé l’atelier avec le parcours « Premiers pas avec l’imprimante 3D » : la fiche d’urgence est affichée près de la machine.",
+      "en": "PLA only. Before you start, the adult has prepared the workshop with the “First steps with the 3D printer” course: the emergency sheet is on display next to the printer."
+    },
+    {
+      "fr": "Pas d’impression la nuit ni sans adulte à la maison jusqu’à la fin. Lis le temps estimé dans le trancheur avant de choisir quand imprimer.",
+      "en": "No printing at night or without an adult at home until the end. Read the estimated time in the slicer before choosing when to print."
+    },
+    {
+      "fr": "C’est l’adulte qui lance l’impression, sur l’écran de la machine. Toi, tu regardes.",
+      "en": "The adult starts the print, on the printer’s screen. You watch."
+    },
+    {
+      "fr": "Porte fermée, mains dehors, pendant que la machine chauffe ou imprime : elle brûle et elle bouge. C’est l’adulte qui ouvre la porte.",
+      "en": "Door closed, hands out, while the printer heats up or prints: it burns and it moves. The adult opens the door."
+    },
+    {
+      "fr": "Pendant les 20 premières minutes, pas le nez devant la machine. Après l’impression, on aère.",
+      "en": "For the first 20 minutes, keep your nose away from the printer. After the print, air the room."
+    },
+    {
+      "fr": "Avant de toucher, lis l’écran avec l’adulte : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C. Ce sont les règles de l’atelier. Une machine éteinte peut encore être chaude. On décolle la pièce hors de la machine.",
+      "en": "Before touching, read the screen with the adult: no print running, nozzle below 45 °C, bed below 40 °C. These are the workshop rules. A printer that is switched off can still be hot. The part is removed outside the printer."
+    },
+    {
+      "fr": "Fumée, odeur de brûlé ou bruit bizarre : tu sors de la pièce et tu préviens l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Flamme ou fumée qui continue : tout le monde sort, l’adulte ferme la porte de la pièce sans la verrouiller et appelle le 18. Personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance : l’adulte cherche d’abord la cause avec la leçon « Lire un défaut et entretenir sa machine ». Tu as bien fait de prévenir.",
+      "en": "Smoke, a burning smell or a strange noise: you leave the room and tell the adult. They unplug the wall socket or the power strip, without opening the printer door. A flame or smoke that keeps going: everyone leaves, the adult closes the room door without locking it and calls 18. Nobody goes back into the room before the fire brigade arrives. After that, nothing is restarted during the session: the adult first looks for the cause with the “Read a defect and maintain the machine” lesson. You were right to tell."
+    },
+    {
+      "fr": "La pièce se décolle, bouge ou des fils de plastique partent dans tous les sens : préviens l’adulte. Il arrête l’impression depuis l’écran. Attendez buse sous 45 °C et plateau sous 40 °C : alors seulement, l’adulte ouvre la porte et retire le plastique raté, hors de la machine. Ça arrive à tout le monde. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui. Sinon, avant de relancer : machine refroidie, tôle propre remise à plat, porte fermée, mains dehors, et un adulte devant la machine.",
+      "en": "The part comes loose, moves, or plastic strands go everywhere: tell the adult. They stop the print from the screen. Wait for nozzle below 45 °C and bed below 40 °C: only then does the adult open the door and remove the failed plastic, outside the printer. It happens to everyone. If they see plastic stuck around the nozzle, nothing is restarted today. Otherwise, before restarting: printer cooled down, clean sheet put back flat, door closed, hands out, and an adult in front of the printer."
+    },
+    {
+      "fr": "Tu te brûles ou tu as quelque chose dans l’œil : dis-le tout de suite. Ce n’est jamais une faute. L’adulte suit la fiche d’urgence affichée près de la machine. Le grattoir et la pince coupante restent dans les mains de l’adulte. Il porte des lunettes de protection, et toi aussi si tu es à côté ; sinon, tu gardes ton visage à distance.",
+      "en": "You burn yourself or get something in your eye: say so straight away. It is never your fault. The adult follows the emergency sheet on display next to the printer. The scraper and the cutters stay in the adult’s hands. They wear safety glasses, and so do you if you are next to them; otherwise, you keep your face away."
+    },
+    {
+      "fr": "Ne range dans cette boîte ni pile bouton, ni aimant, ni nourriture, ni médicament, ni produit ménager. Piles et aimants restent dans leur emballage, rangés par l’adulte hors de portée des petits. Pile ou aimant avalé, ou peut-être avalé, même usé : le 15 tout de suite. Un objet imprimé garde de petits creux entre les couches, difficiles à laver : pas de nourriture.",
+      "en": "Do not keep button batteries, magnets, food, medicines or cleaning products in this box. Batteries and magnets stay in their packaging, put away by the adult out of reach of young children. A battery or magnet swallowed, or maybe swallowed, even a used one: call 15 straight away. A printed object keeps small gaps between its layers that are hard to wash: no food."
+    }
+  ],
+  "adultNotes": [
+    {
+      "fr": "Si l’enfant est asthmatique, demandez l’avis de son médecin avant d’imprimer. Pendant l’impression et l’aération, il attend dans une autre pièce.",
+      "en": "If the child has asthma, ask their doctor before printing. During the print and the airing, they wait in another room."
+    }
+  ],
+  "displayOrder": {
+    "safety": ["beforeParameters", "beforeSlicerChecks", "beforeDownload"],
+    "note": {
+      "fr": "Le bloc commun de 9 consignes, dans l’ordre, est affiché avant le formulaire de paramètres, puis rappelé avant `slicerChecks` et avant le bouton de téléchargement.",
+      "en": "The common block of 9 instructions, in order, is shown before the parameter form, then repeated before `slicerChecks` and before the download button."
+    }
+  }
+}

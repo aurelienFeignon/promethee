@@ -248,7 +248,7 @@ describe('registry', () => {
   it('lists read tools and the draft of a plan only, a closed list', () => {
     // A tool that writes, uses the stock, records a progress, validates or
     // awards a badge must never enter this list (ADR 0006); the plan is a
-    // draft that creates nothing (T6).
+    // draft that creates nothing (T6), the template a link to a form (T7).
     expect([...agentToolNames]).toEqual([
       'lessons_search',
       'lesson_read',
@@ -257,6 +257,7 @@ describe('registry', () => {
       'project_read',
       'project_missing',
       'plan_propose',
+      'stl_template_suggest',
     ])
     expect(Object.keys(toolDefinitions).sort()).toEqual(
       [...agentToolNames].sort(),
@@ -268,7 +269,11 @@ describe('registry', () => {
     for (const [name, definition] of Object.entries(toolDefinitions))
       for (const code of definition.codes)
         expect(code).toMatch(
-          name === 'plan_propose' ? /^ai\.plan\.propose$/ : /^ai\..+\.read$/,
+          name === 'plan_propose'
+            ? /^ai\.plan\.propose$/
+            : name === 'stl_template_suggest'
+              ? /^ai\.stl$/
+              : /^ai\..+\.read$/,
         )
   })
 

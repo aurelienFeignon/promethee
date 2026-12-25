@@ -9,11 +9,14 @@ import {
   maxInventorySearch,
   planProposeInputSchema,
   slugSchema,
+  templateIssues,
+  templatePath,
 } from '@promethee/contracts'
 import type {
   AgentContext,
   AgentMissingLine,
   AgentProposalNotice,
+  AgentTemplateNotice,
   AgentToolCall,
   AgentToolEvent,
   AgentToolName,
@@ -23,6 +26,7 @@ import type {
   PlanHazard,
   PrivilegeCode,
   TaskMode,
+  TemplateIssue,
 } from '@promethee/contracts'
 import type {
   CurriculumRepository,
@@ -37,6 +41,8 @@ import { listItems } from '../inventory/read.js'
 import { readBill } from '../materials/bill.js'
 import { listProjects, readProject } from '../projects/read.js'
 import { folded } from '../projects/steps.js'
+import { ageAt } from '../auth/age.js'
+import { templateSource, templateSources } from '../templates/catalog.js'
 import type { PlanService } from './plans.js'
 
 /**
@@ -110,6 +116,7 @@ export type ToolError = {
       | 'INVALID_REQUEST'
       | 'LIMIT'
       | 'TOO_MANY_STEPS'
+      | 'TOO_YOUNG'
       | 'UNAVAILABLE'
   }
 }
@@ -150,7 +157,9 @@ interface Run {
 }
 
 /** What the panel shows of a result besides its status, if anything. */
-type ToolDisplay = Partial<Pick<AgentToolEvent, 'missing' | 'proposal'>>
+type ToolDisplay = Partial<
+  Pick<AgentToolEvent, 'missing' | 'proposal' | 'template'>
+>
 
 interface Definition<Input extends z.ZodType> {
   /** Codes `can()` must grant, at the registry and at each execution. */
@@ -425,7 +434,118 @@ export const toolDefinitions = {
     },
     display: proposalDisplay,
   }),
+  stl_template_suggest: define({
+    codes: ['ai.stl'],
+    description:
+      'Suggest one of the reviewed 3D templates of the workshop, with values for its parameters. Without templateSlug, lists the templates, their parameters and their bounds. The tool renders nothing, checks nothing and writes nothing: it gives the link to the form of the site, prefilled, where the child sets each value, then renders and checks the part. A value outside the physical bounds, off the step or past the bounds of the age is not prefilled; the child sets it, and only its adult may cross the age bounds. Never write OpenSCAD code.',
+    input: z
+      .object({
+        templateSlug: z
+          .enum(
+            templateSources.map(({ slug }) => slug) as [string, ...string[]],
+          )
+          .optional(),
+        parameters: z
+          .record(z.string().max(40), z.number().finite())
+          .refine((values) => Object.keys(values).length <= 12)
+          .optional(),
+      })
+      .strict(),
+    async run({ templateSlug, parameters = {} }, { actor, locale }) {
+      const youngest = Math.min(
+        ...templateSources.map(({ audience }) => audience.minAge),
+      )
+      const source = templateSlug ? templateSource(templateSlug) : undefined
+      // A child below the audience, or of unknown age, gets no template.
+      if (actor.role === 'CHILD') {
+        const age = actor.birth && ageAt(actor.birth, new Date())
+        if (age === null || age < (source?.audience.minAge ?? youngest))
+          return failure('TOO_YOUNG')
+      }
+      if (!source)
+        return {
+          templates: templateSources.map((each) => ({
+            slug: each.slug,
+            title: untrusted(
+              'template.title',
+              each.title[locale],
+              textLimits.title,
+            ),
+            minAge: each.audience.minAge,
+            parameters: each.parameters.map((parameter) => ({
+              name: parameter.name,
+              label: untrusted(
+                'template.parameter.label',
+                parameter.label[locale],
+                textLimits.name,
+              ),
+              unit: parameter.unit,
+              default: parameter.default,
+              min: parameter.min,
+              max: parameter.max,
+              step: parameter.step,
+              ageBounds: parameter.ageBounds,
+            })),
+          })),
+        }
+      // Each value is read alone, then with the rules, against the age
+      // bounds: what does not pass is left to the form, never corrected.
+      const defaults = Object.fromEntries(
+        source.parameters.map(({ name, default: value }) => [name, value]),
+      )
+      // An unknown name is refused alone: the rules still read the others.
+      const declared = Object.fromEntries(
+        Object.entries(parameters).filter(([name]) =>
+          Object.hasOwn(defaults, name),
+        ),
+      )
+      const refused = new Map<string, TemplateIssue['code']>([
+        ...Object.keys(parameters)
+          .filter((name) => !Object.hasOwn(defaults, name))
+          .map((name) => [name, 'UNKNOWN'] as const),
+        ...templateIssues(source, { ...defaults, ...declared }).map(
+          ({ name, code }) => [name, code] as const,
+        ),
+      ])
+      const prefilled = Object.fromEntries(
+        Object.entries(parameters).filter(([name]) => !refused.has(name)),
+      )
+      return {
+        templateSlug: source.slug,
+        title: untrusted(
+          'template.title',
+          source.title[locale],
+          textLimits.title,
+        ),
+        // The child sets the values and asks for the render on the site.
+        status: 'to-be-set-by-the-child',
+        path: templatePath(source.slug, prefilled),
+        prefilled,
+        notPrefilled: [...refused].map(([name, code]) => ({ name, code })),
+      } satisfies TemplateResult
+    },
+    display: templateDisplay,
+  }),
 } satisfies Record<AgentToolName, Definition<z.ZodType>>
+
+/** The result of `stl_template_suggest` for one template. */
+export interface TemplateResult {
+  templateSlug: string
+  title: ReturnType<typeof untrusted>
+  status: 'to-be-set-by-the-child'
+  path: string
+  prefilled: Record<string, number>
+  notPrefilled: { name: string; code: TemplateIssue['code'] }[]
+}
+
+/** What the panel shows of a `stl_template_suggest` result: a link. */
+function templateDisplay(output: unknown): ToolDisplay | undefined {
+  if (isToolError(output) || !output || typeof output !== 'object') return
+  if (!('path' in output)) return
+  const { templateSlug, path } = output as TemplateResult
+  const template: AgentTemplateNotice = { slug: templateSlug, path }
+  return { template }
+}
 
 /** The result of `plan_propose`, as the model reads it. */
 export interface PlanResult {

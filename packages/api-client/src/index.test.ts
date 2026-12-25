@@ -436,6 +436,24 @@ describe('artifacts', () => {
     )
   })
 
+  it('uploads the part of a template, marked for the check of its mesh', async () => {
+    respond(artifact, 201)
+    const file = new Blob([new Uint8Array(134)])
+    await expect(
+      client().uploadTemplatePart('phone-stand', file),
+    ).resolves.toEqual(artifact)
+    const { url, init, headers } = lastRequest()
+    expect(url).toBe('/api/v1/artifacts')
+    expect(init.body).toBe(file)
+    expect(headers.get('x-artifact-name')).toBe('phone-stand.stl')
+    expect(headers.get('x-artifact-template')).toBe('phone-stand')
+    await expect(
+      client().uploadTemplatePart('phone-stand', {
+        size: maxArtifactBytes + 1,
+      } as Blob),
+    ).rejects.toMatchObject({ code: 'ARTIFACT_TOO_LARGE' })
+  })
+
   it('bounds an upload by the signal of the caller', async () => {
     respond(artifact, 201)
     const deadline = new AbortController()
@@ -519,6 +537,10 @@ describe('no-content operations', () => {
       'removeRealization',
       (api: ReturnType<typeof client>) =>
         api.removeRealization('free cad', 'd/x', 's?1'),
+    ],
+    [
+      'checkParentCode',
+      (api: ReturnType<typeof client>) => api.checkParentCode('735102'),
     ],
   ] as const
 

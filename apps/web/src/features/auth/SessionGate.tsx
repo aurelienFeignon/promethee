@@ -45,10 +45,21 @@ import { FamilyPage } from '../accounts/FamilyPage'
 import { SignUpForm } from '../accounts/SignUpForm'
 import { TransparencyPage } from '../accounts/TransparencyPage'
 import { WaitingPage } from '../accounts/WaitingPage'
-import { AiDataPage, EmergencyPage, helpPaths } from '../help/HelpPages'
+import {
+  AboutPage,
+  AiDataPage,
+  EmergencyPage,
+  helpPaths,
+} from '../help/HelpPages'
 import { sessionKey } from './sessionKey'
 
 // The player and its animations load only when a lesson is played.
+// The form of a template and its worker load with its page (T7).
+const TemplatePage = lazy(() =>
+  import('../templates/TemplatePage').then((module) => ({
+    default: module.TemplatePage,
+  })),
+)
 const LessonPlayerPage = lazy(() =>
   import('../curriculum/player/LessonPlayerPage').then((module) => ({
     default: module.LessonPlayerPage,
@@ -265,6 +276,20 @@ export function SessionGate() {
               element={<LibraryPage key={profile.id} userId={profile.id} />}
             />
             <Route
+              path="library/templates/:templateSlug"
+              element={
+                <Suspense
+                  fallback={
+                    <Typography role="status">
+                      {t('library:loading')}
+                    </Typography>
+                  }
+                >
+                  <TemplatePage profile={profile} />
+                </Suspense>
+              }
+            />
+            <Route
               path="paths"
               element={
                 <CatalogPage learnerAge={profile.age} userId={profile.id} />
@@ -322,6 +347,7 @@ export function SessionGate() {
             )}
             <Route path={helpPaths.emergency} element={<EmergencyPage />} />
             <Route path={helpPaths.aiAndData} element={<AiDataPage />} />
+            <Route path={helpPaths.about} element={<AboutPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </WorkshopLayout>

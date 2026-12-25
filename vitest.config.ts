@@ -28,6 +28,11 @@ export default defineConfig({
         'apps/api/src/server.ts',
         'apps/web/src/main.tsx',
         'scripts/check-tool-releases.ts',
+        'scripts/fetch-openscad.ts',
+        // Worker entry points (T7): their threads escape the coverage, the
+        // tests run them for real (mesh-check, openscad-render, e2e).
+        'apps/api/src/modules/artifacts/mesh-worker.ts',
+        'apps/web/src/**/*.worker.ts',
         // Covered by jest-expo with its own thresholds (apps/mobile).
         'apps/mobile/**',
       ],

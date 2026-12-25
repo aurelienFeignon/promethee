@@ -48,6 +48,7 @@ import type {
   AgentConversationDetail,
   AgentMissing,
   AgentProposalNotice,
+  AgentTemplateNotice,
   ApiError,
   ProviderCredential,
   AgentMessage,
@@ -60,7 +61,12 @@ import { NativeSelectField } from '../../components/NativeSelectField'
 import { QueryState } from '../../components/QueryState'
 import { monoFontFamily, raisedSx } from '../../theme'
 import { Markdown } from './Markdown'
-import { MissingList, ProposalNotice, ToolCalls } from './ToolActivity'
+import {
+  MissingList,
+  ProposalNotice,
+  TemplateNotice,
+  ToolCalls,
+} from './ToolActivity'
 import { planProposalsPrefix } from '../projects/PlanProposals'
 import { sessionKey } from '../auth/sessionKey'
 import {
@@ -131,13 +137,14 @@ export function streamingPoll(messages: AgentMessage[], now: number) {
 
 /**
  * What the stream told of the tools of an answer: its calls as they go,
- * by identifier, and the results of `project_missing` and `plan_propose`,
- * which REST never gives back.
+ * by identifier, and the results of `project_missing`, `plan_propose` and
+ * `stl_template_suggest`, which REST never gives back.
  */
 export interface LiveTools {
   calls: (ShownCall & { id: string })[]
   missing: AgentMissing[]
   proposals?: AgentProposalNotice[]
+  templates?: AgentTemplateNotice[]
 }
 
 /** The tools of a turn after one more event of its stream. */
@@ -145,7 +152,12 @@ function withToolEvent(
   live: LiveTools | undefined,
   event: Extract<AgentStreamEvent, { type: 'tool' }>,
 ): LiveTools {
-  const { calls = [], missing = [], proposals = [] } = live ?? {}
+  const {
+    calls = [],
+    missing = [],
+    proposals = [],
+    templates = [],
+  } = live ?? {}
   const call = { id: event.id, name: event.name, status: event.status }
   return {
     calls: calls.some(({ id }) => id === event.id)
@@ -153,6 +165,7 @@ function withToolEvent(
       : [...calls, call],
     missing: event.missing ? [...missing, event.missing] : missing,
     proposals: event.proposal ? [...proposals, event.proposal] : proposals,
+    templates: event.template ? [...templates, event.template] : templates,
   }
 }
 
@@ -216,6 +229,11 @@ const MessageBubble = memo(function MessageBubble({
         {live?.proposals?.map((notice, index) => (
           <Box key={index} sx={{ mt: 3 }}>
             <ProposalNotice notice={notice} />
+          </Box>
+        ))}
+        {live?.templates?.map((notice, index) => (
+          <Box key={index} sx={{ mt: 3 }}>
+            <TemplateNotice notice={notice} />
           </Box>
         ))}
       </Box>

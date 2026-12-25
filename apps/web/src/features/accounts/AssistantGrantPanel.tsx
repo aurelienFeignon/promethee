@@ -148,6 +148,9 @@ function GrantSummary({
             )}
           </Typography>
         )}
+        {assistant.stl && (
+          <Typography color="text.secondary">{t('grantSummaryStl')}</Typography>
+        )}
         <Typography color="text.secondary">
           {assistant.credentialId === null
             ? t('grantKeyGone')
@@ -220,6 +223,9 @@ function GrantForm({
     !young && (assistant?.plan?.selfApply ?? false),
   )
   const planOpen = tier === 2 && plan
+  // The templates of tier 5 (T7), over tier 2 only.
+  const [stl, setStl] = useState(Boolean(assistant?.stl))
+  const stlOpen = tier === 2 && stl
   const [consent, setConsent] = useState(false)
   const [waiting, setWaiting] = useState<AssistantGrantInput | null>(null)
   const grant = useMutation({
@@ -289,6 +295,7 @@ function GrantForm({
             mode,
             tier,
             plan: planOpen ? { selfApply: selfApply && !young } : null,
+            stl: stlOpen,
             noticeVersion: assistantNoticeVersion,
             consent: true,
           })
@@ -394,6 +401,21 @@ function GrantForm({
               )}
             </Box>
           )}
+        </Stack>
+        <Stack spacing={1}>
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={stlOpen}
+                disabled={tier !== 2}
+                onChange={(_event, checked) => setStl(checked)}
+              />
+            }
+            label={t('grantStl')}
+          />
+          <Typography variant="body2" color="text.secondary">
+            {t('grantStlHelp')}
+          </Typography>
         </Stack>
         <Box sx={{ ...raisedSx, p: 3 }}>
           <Stack spacing={2}>

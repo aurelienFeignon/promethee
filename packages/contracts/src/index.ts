@@ -62,6 +62,9 @@ export const errorCodeSchema = z.enum([
   'PROPOSAL_CLOSED',
   'HAZARD_REFUSED',
   'ADULT_REQUIRED',
+  'MESH_NOT_MANIFOLD',
+  'MESH_OUT_OF_BED',
+  'MESH_CHECK_FAILED',
 ])
 export const errorSchema = z.object({
   error: z.object({
@@ -260,3 +263,7 @@ export * from './agent.js'
 export * from './plans.js'
 
 export * from './assistant-notice.js'
+
+export * from './stl-templates.js'
+
+export * from './stl-mesh.js'

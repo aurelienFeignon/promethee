@@ -1,0 +1,134 @@
+import { buildPlateMillimetres, maxStlTriangles } from './stl-templates.js'
+
+/**
+ * The two blocking checks of a rendered STL (ADR 0006, T7): a manifold
+ * mesh, and a part that fits the build plate. The same function runs in
+ * the browser and in the API, on `manifold-3d` 4.0.0 passed by its caller:
+ * the contracts never load WebAssembly themselves. Walls, overhangs and the
+ * footing stay questions for OrcaSlicer, never a verdict.
+ */
+
+/** What the check needs of `manifold-3d`: its mesh, its solid, its error. */
+export interface MeshKernel {
+  Mesh: new (options: {
+    numProp: number
+    vertProperties: Float32Array
+    triVerts: Uint32Array
+  }) => object
+  Manifold: new (mesh: object) => {
+    boundingBox(): { min: number[]; max: number[] }
+    numTri(): number
+    delete(): void
+  }
+  ManifoldError: new (...args: never[]) => Error & { code: string }
+}
+
+export type MeshCheck =
+  | {
+      ok: true
+      triangles: number
+      /** Size along x, y and z, in millimetres. */
+      size: [number, number, number]
+    }
+  | { ok: false; code: 'INVALID_STL' | 'TOO_MANY_TRIANGLES' }
+  /** `manifold-3d` refused the mesh; `reason` is its error status. */
+  | { ok: false; code: 'NOT_MANIFOLD'; reason: string }
+  | { ok: false; code: 'OUT_OF_BED'; size: [number, number, number] }
+
+const headerBytes = 84
+const triangleBytes = 50
+
+/**
+ * Indexes the corners of a binary STL: a corner is the same vertex as
+ * another only when its three coordinates are the same bits. No tolerance:
+ * a crack stays open, and the check refuses it rather than repair it.
+ */
+function indexVertices(view: DataView, triangles: number) {
+  const corners = triangles * 3
+  // Open addressing on a power of two at least twice the corners.
+  let capacity = 1
+  while (capacity < corners * 2) capacity *= 2
+  const slots = new Int32Array(capacity).fill(-1)
+  const bits = new Uint32Array(corners * 3)
+  const triVerts = new Uint32Array(corners)
+  let count = 0
+  for (let corner = 0; corner < corners; corner += 1) {
+    const offset =
+      headerBytes +
+      Math.floor(corner / 3) * triangleBytes +
+      12 +
+      (corner % 3) * 12
+    const x = view.getUint32(offset, true)
+    const y = view.getUint32(offset + 4, true)
+    const z = view.getUint32(offset + 8, true)
+    let slot =
+      (Math.imul(x, 73856093) ^
+        Math.imul(y, 19349663) ^
+        Math.imul(z, 83492791)) &
+      (capacity - 1)
+    for (;;) {
+      const found = slots[slot]!
+      if (found === -1) {
+        slots[slot] = count
+        bits[count * 3] = x
+        bits[count * 3 + 1] = y
+        bits[count * 3 + 2] = z
+        triVerts[corner] = count
+        count += 1
+        break
+      }
+      if (
+        bits[found * 3] === x &&
+        bits[found * 3 + 1] === y &&
+        bits[found * 3 + 2] === z
+      ) {
+        triVerts[corner] = found
+        break
+      }
+      slot = (slot + 1) & (capacity - 1)
+    }
+  }
+  const vertProperties = new Float32Array(bits.buffer, 0, count * 3).slice()
+  return { vertProperties, triVerts }
+}
+
+/** Checks a binary STL with `kernel`; never repairs it. */
+export function checkStlMesh(kernel: MeshKernel, stl: Uint8Array): MeshCheck {
+  if (stl.byteLength < headerBytes + triangleBytes)
+    return { ok: false, code: 'INVALID_STL' }
+  const view = new DataView(stl.buffer, stl.byteOffset, stl.byteLength)
+  const triangles = view.getUint32(80, true)
+  if (triangles > maxStlTriangles)
+    return { ok: false, code: 'TOO_MANY_TRIANGLES' }
+  if (stl.byteLength !== headerBytes + triangles * triangleBytes)
+    return { ok: false, code: 'INVALID_STL' }
+  for (
+    let offset = headerBytes;
+    offset < stl.byteLength;
+    offset += triangleBytes
+  )
+    for (let value = 12; value < 48; value += 4)
+      if (!Number.isFinite(view.getFloat32(offset + value, true)))
+        return { ok: false, code: 'INVALID_STL' }
+  const mesh = new kernel.Mesh({
+    numProp: 3,
+    ...indexVertices(view, triangles),
+  })
+  let solid: InstanceType<MeshKernel['Manifold']> | undefined
+  try {
+    solid = new kernel.Manifold(mesh)
+    const { min, max } = solid.boundingBox()
+    const size = [0, 1, 2].map(
+      (axis) => Math.round((max[axis]! - min[axis]!) * 100) / 100,
+    ) as [number, number, number]
+    if (size.some((length) => length > buildPlateMillimetres))
+      return { ok: false, code: 'OUT_OF_BED', size }
+    return { ok: true, triangles: solid.numTri(), size }
+  } catch (error) {
+    if (error instanceof kernel.ManifoldError)
+      return { ok: false, code: 'NOT_MANIFOLD', reason: error.code }
+    throw error
+  } finally {
+    solid?.delete()
+  }
+}

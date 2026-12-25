@@ -12,6 +12,7 @@ import { EmptyState } from '../../components/EmptyState'
 import { WorkshopIcon } from '../../components/WorkshopIcon'
 import { ArtifactPreviewDialog } from './ArtifactPreviewDialog'
 import { ArtifactSummary } from './ArtifactSummary'
+import { TemplatesSection } from '../templates/TemplatesSection'
 import type { PreviewedArtifact } from './ArtifactPreviewDialog'
 
 export function LibraryPage({ userId }: { userId: string }) {
@@ -45,6 +46,7 @@ export function LibraryPage({ userId }: { userId: string }) {
   return (
     <Stack component="main" spacing={4} sx={{ py: 2 }}>
       <PageHeading eyebrow={t('eyebrow')} title={t('title')} />
+      <TemplatesSection />
       <QueryState
         loading={files.isPending}
         loadingText={t('loading')}

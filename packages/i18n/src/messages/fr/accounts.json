@@ -218,5 +218,8 @@
   "grantPlanSelfApply": "Il peut ajouter seul les étapes « Je fais seul » liées à une leçon qu’il a faite. L’atelier classe les étapes d’après leur texte et peut se tromper : relis son tableau.",
   "grantPlanSelfApplyAge": "Avant 9 ans, chaque étape s’ajoute avec toi.",
   "grantSummaryPlan": "Plans de projet : ouverts",
-  "grantSummaryPlanSelf": "Plans de projet : ouverts, étapes « Je fais seul » ajoutées par l’enfant"
+  "grantSummaryPlanSelf": "Plans de projet : ouverts, étapes « Je fais seul » ajoutées par l’enfant",
+  "grantStl": "Palier 5 · Proposer des réglages de gabarit 3D",
+  "grantStlHelp": "L’assistant propose un gabarit relu et des valeurs. Ton enfant les vérifie dans le formulaire et lance lui-même le rendu ; l’assistant n’écrit aucun code 3D. Il faut le palier 2 et le droit de déposer dans la bibliothèque.",
+  "grantSummaryStl": "Gabarits 3D : ouverts"
 }

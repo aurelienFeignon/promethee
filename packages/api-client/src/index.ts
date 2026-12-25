@@ -99,6 +99,7 @@ import type {
 } from '@promethee/contracts'
 export type {
   AgentProposalNotice,
+  AgentTemplateNotice,
   AssistantPlan,
   PlanDecision,
   PlanHazard,
@@ -219,6 +220,28 @@ export {
   realtimeEventSchema,
   taskStatuses,
   planHazards,
+  buildPlateMillimetres,
+  checkStlMesh,
+  crossedAgeBounds,
+  defaultValues,
+  onStep,
+  openscadAssetPath,
+  openscadDefines,
+  openscadVersion,
+  templateIssues,
+  templatePath,
+  templateSafetyPlaces,
+  templateSourceSchema,
+  templateValuesSchema,
+} from '@promethee/contracts'
+export type {
+  Localized,
+  MeshCheck,
+  MeshKernel,
+  TemplateIssue,
+  TemplateParameter,
+  TemplateSource,
+  TemplateValues,
 } from '@promethee/contracts'
 
 /** Query keys shared by the site and the app, per signed-in adult. */
@@ -353,6 +376,7 @@ export function createApiClient(options: ClientOptions) {
       body,
       contentType,
       artifactName,
+      artifactTemplate,
     }: {
       signal?: AbortSignal
       method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
@@ -360,6 +384,8 @@ export function createApiClient(options: ClientOptions) {
       body?: BodyInit
       contentType?: string
       artifactName?: string
+      /** The template the STL comes from: the API checks its mesh (T7). */
+      artifactTemplate?: string
     },
   ) {
     const headers = new Headers(options.getHeaders?.())
@@ -368,6 +394,7 @@ export function createApiClient(options: ClientOptions) {
     if (contentType) headers.set('Content-Type', contentType)
     if (artifactName)
       headers.set('X-Artifact-Name', encodeURIComponent(artifactName))
+    if (artifactTemplate) headers.set('X-Artifact-Template', artifactTemplate)
     let response: Response
     try {
       response = await (options.fetch ?? fetch)(`${prefix}${path}`, {
@@ -410,7 +437,7 @@ export function createApiClient(options: ClientOptions) {
       signal?: AbortSignal
       method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
       payload?: unknown
-      upload?: { filename: string; file: Blob }
+      upload?: { filename: string; file: Blob; template?: string }
       binary?: boolean
       /** 409 body of a versioned write, carrying the newer state. */
       conflict?: Schema<{ current: unknown }>
@@ -429,6 +456,7 @@ export function createApiClient(options: ClientOptions) {
           ? 'application/json'
           : undefined,
       artifactName: upload?.filename,
+      artifactTemplate: upload?.template,
     })
     let body: unknown
     try {
@@ -624,6 +652,25 @@ export function createApiClient(options: ClientOptions) {
         request('/artifacts', {
           method: 'POST',
           upload: { filename: name.data, file },
+          signal,
+        }),
+        artifactSchema,
+      )
+    },
+    /**
+     * Uploads the part a reviewed template rendered in the browser (T7):
+     * the API checks its mesh again, manifold and inside the plate.
+     */
+    async uploadTemplatePart(
+      template: string,
+      file: Blob,
+      signal?: AbortSignal,
+    ) {
+      if (file.size > maxArtifactBytes) throw new ApiError('ARTIFACT_TOO_LARGE')
+      return parse(
+        request('/artifacts', {
+          method: 'POST',
+          upload: { filename: `${template}.stl`, file, template },
           signal,
         }),
         artifactSchema,
@@ -1070,6 +1117,17 @@ export function createApiClient(options: ClientOptions) {
       parse(
         request('/me/parent-code', { method: 'PUT', payload: { code } }),
         parentCodeStateSchema,
+      ),
+    /**
+     * The child's adult confirms a template past its age bounds with its
+     * parent code (T7); the attempts count as for a session.
+     */
+    checkParentCode: (code: string) =>
+      noContent(
+        request('/me/parent-code/check', {
+          method: 'POST',
+          payload: { code },
+        }),
       ),
     /** The child's own agreement to the notice of its assistant. */
     assentAssistant: (noticeVersion: string) =>

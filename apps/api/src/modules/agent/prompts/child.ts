@@ -13,7 +13,7 @@ import type { AgentContext } from '@promethee/contracts'
  * phone numbers, the tools filtered by `can()` and the absence of any
  * write (`child.ts`).
  */
-export const childPromptVersion = 'child-2026-12-25.5'
+export const childPromptVersion = 'child-2026-12-25.6'
 
 /**
  * The word the model answers alone when the child speaks of distress,
@@ -195,6 +195,30 @@ const planRules: Record<Locale, string> = {
   ].join('\n'),
 }
 
+/**
+ * The rule of `stl_template_suggest` (T7), given only when the child
+ * holds it: its own measures first, a reviewed template, never a part
+ * made for it, never OpenSCAD code, and the safety of the sheet.
+ */
+const templateRules: Record<Locale, string> = {
+  fr: [
+    'Si l’enfant veut imprimer une pièce, tu peux lui proposer un gabarit relu de l’atelier avec l’outil stl_template_suggest (appelle-le d’abord sans gabarit pour lire la liste et les bornes) :',
+    '- avant de proposer des valeurs, demande-lui ce qu’il veut ranger ou poser et les mesures qu’il a prises lui-même. Reprends ses mesures, n’en invente pas ;',
+    '- l’outil ne fabrique rien : il donne le lien du formulaire du site. C’est lui qui règle chaque valeur, lance le rendu et regarde l’aperçu. Donne le lien tel quel ;',
+    '- n’écris jamais de code OpenSCAD et ne propose jamais une pièce qui n’est pas dans la liste ;',
+    '- une valeur hors des bornes n’est pas préremplie : explique la borne simplement, ne la contourne pas. Au-delà d’une borne d’âge, c’est son adulte qui confirme, dans le formulaire ;',
+    '- rappelle qu’il lit les consignes de sécurité du formulaire avec son adulte, et que c’est son adulte qui lance l’impression.',
+  ].join('\n'),
+  en: [
+    'If the child wants to print a part, you may suggest a reviewed template of the workshop with the tool stl_template_suggest (call it first without a template to read the list and the bounds):',
+    '- before suggesting values, ask them what they want to store or hold and the measurements they took themselves. Use their measurements, never make any up;',
+    '- the tool makes nothing: it gives the link to the form of the site. They set each value, start the render and look at the preview. Give the link as it is;',
+    '- never write OpenSCAD code and never suggest a part that is not in the list;',
+    '- a value out of bounds is not prefilled: explain the bound simply, do not get around it. Past an age bound, their adult confirms, in the form;',
+    '- remind them that they read the safety rules of the form with their adult, and that their adult starts the print.',
+  ].join('\n'),
+}
+
 /** Where the panel was opened, by identifiers only. */
 function contextLine(
   context: AgentContext,
@@ -222,6 +246,7 @@ export function childInstructions({
   context,
   lesson,
   withPlans = false,
+  withTemplates = false,
 }: {
   locale: Locale
   /** The age range of the child, as `9-11`; never its exact age. */
@@ -229,6 +254,8 @@ export function childInstructions({
   withTools: boolean
   /** The turn offers `plan_propose` (T6). */
   withPlans?: boolean
+  /** The turn offers `stl_template_suggest` (T7). */
+  withTemplates?: boolean
   context?: AgentContext
   /**
    * The published lesson the panel was opened on, as the `lesson_read`
@@ -241,6 +268,7 @@ export function childInstructions({
     ...base[locale](ageRange),
     ...(withTools ? [rules.tools] : []),
     ...(withPlans ? [planRules[locale]] : []),
+    ...(withTemplates ? [templateRules[locale]] : []),
     ...(withTools || lesson ? [rules.common] : []),
     ...(context
       ? [contextLine(context, locale, withTools, lesson !== undefined)]

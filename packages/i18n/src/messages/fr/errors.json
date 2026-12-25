@@ -45,5 +45,8 @@
   "NOTICE_OUTDATED": "Le texte d’information a changé. Recharge la page et relis-le avant de donner ton accord.",
   "PROPOSAL_CLOSED": "Cette proposition n’attend plus : elle a déjà été traitée, ou le droit de l’assistant a été retiré.",
   "HAZARD_REFUSED": "L’atelier refuse cette étape : elle touche un geste réservé à l’adulte ou interdit ici. Décoche-la.",
-  "ADULT_REQUIRED": "Ton adulte doit taper son code parent pour ajouter ces étapes avec toi."
+  "ADULT_REQUIRED": "Ton adulte doit taper son code parent pour ajouter ces étapes avec toi.",
+  "MESH_NOT_MANIFOLD": "Le maillage n’est pas fermé : la pièce ne peut pas être déposée. Fais un nouveau rendu du gabarit.",
+  "MESH_OUT_OF_BED": "La pièce dépasse le plateau de 256 × 256 × 256 mm.",
+  "MESH_CHECK_FAILED": "Le contrôle du maillage n’a pas abouti : la pièce n’est pas déposée."
 }

@@ -35,13 +35,20 @@ describe('assistant codes and tools', () => {
       'projects.read',
       'ai.projects.read',
     ])
-    // T4 opens the conversation and the three reads, T6 the plans.
+    // T7: the templates suggest values for a part to upload.
+    expect(assistantRequirements['ai.stl']).toEqual([
+      'ai.chat',
+      'library.upload',
+    ])
+    // T4 opens the conversation and the three reads, T6 the plans, T7 the
+    // templates.
     expect([...adultAssistantCodes]).toEqual([
       'ai.chat',
       'ai.lessons.read',
       'ai.inventory.read',
       'ai.projects.read',
       'ai.plan.propose',
+      'ai.stl',
     ])
   })
 

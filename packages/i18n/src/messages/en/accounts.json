@@ -218,5 +218,8 @@
   "grantPlanSelfApply": "They may add on their own the \"I do it alone\" steps linked to a lesson they have done. The workshop sorts the steps from their text and can be wrong: read their board again.",
   "grantPlanSelfApplyAge": "Before 9, each step is added with you.",
   "grantSummaryPlan": "Project plans: open",
-  "grantSummaryPlanSelf": "Project plans: open, steps “I do it alone” added by the child"
+  "grantSummaryPlanSelf": "Project plans: open, steps “I do it alone” added by the child",
+  "grantStl": "Tier 5 · Suggest 3D template settings",
+  "grantStlHelp": "The assistant suggests a reviewed template and values. Your child checks them in the form and starts the render; the assistant writes no 3D code. It needs tier 2 and the right to upload to the library.",
+  "grantSummaryStl": "3D templates: open"
 }

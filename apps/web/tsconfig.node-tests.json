@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node-tests.tsbuildinfo",
+    "types": ["vite/client", "node"]
+  },
+  // Tests that run the pinned OpenSCAD build in Node (ADR 0006, T7).
+  "include": ["src/**/*.node.test.ts"],
+  "exclude": []
+}

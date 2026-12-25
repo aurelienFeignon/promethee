@@ -12,7 +12,8 @@ const folders = (
     },
   )
 )
-  .filter((entry) => entry.isDirectory())
+  // The 3D templates of T7 are not courses: their own test reads them.
+  .filter((entry) => entry.isDirectory() && entry.name !== 'stl-templates')
   .map(({ name }) => name)
 
 describe('provided course sources', () => {

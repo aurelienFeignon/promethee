@@ -130,8 +130,8 @@ export const assistantRequirements: Record<
 
 /**
  * Codes of the assistant open to an approved adult (ADR 0006): the
- * conversation (T3), the read tools (T4) and the plans (T6). The other
- * tiers come with their slices.
+ * conversation (T3), the read tools (T4), the plans (T6) and the
+ * templates of tier 5 (T7). The other tiers come with their slices.
  */
 export const adultAssistantCodes = [
   'ai.chat',
@@ -139,13 +139,15 @@ export const adultAssistantCodes = [
   'ai.inventory.read',
   'ai.projects.read',
   'ai.plan.propose',
+  'ai.stl',
 ] as const satisfies readonly AssistantPrivilegeCode[]
 
 /**
  * Codes of the assistant a parent may open to a child: the conversation
- * (tier 1) and the reads (tier 2) of T5, and the plans of tier 4 (T6).
- * Tiers 3, 5 and the bill of materials of tier 4 stay closed to everyone
- * until their slices.
+ * (tier 1) and the reads (tier 2) of T5, the plans of tier 4 (T6) and the
+ * templates of tier 5 (T7, `ai.stl`). Tier 3, the bill of materials of
+ * tier 4 and the print sheet of tier 5 stay closed to everyone until
+ * their slices.
  */
 export const childAssistantCodes = [
   'ai.chat',
@@ -153,6 +155,7 @@ export const childAssistantCodes = [
   'ai.inventory.read',
   'ai.projects.read',
   'ai.plan.propose',
+  'ai.stl',
 ] as const satisfies readonly AssistantPrivilegeCode[]
 
 /** The reads of tier 2, each opened only with its workshop code. */
@@ -186,6 +189,11 @@ export const assistantGrantSchema = z
     tier: childAssistantTierSchema,
     /** The plans of tier 4 (T6), over tier 2 only; absent or null: closed. */
     plan: assistantPlanSchema.nullable().optional(),
+    /**
+     * The templates of tier 5 (T7, `ai.stl`), over tier 2 only and with
+     * the child's `library.upload`; absent or false: closed.
+     */
+    stl: z.boolean().optional(),
     noticeVersion: z.string().min(1).max(64),
     consent: z.literal(true),
   })
@@ -193,6 +201,10 @@ export const assistantGrantSchema = z
   .refine((grant) => !grant.plan || grant.tier === 2, {
     message: 'The plans sit above tier 2',
     path: ['plan'],
+  })
+  .refine((grant) => !grant.stl || grant.tier === 2, {
+    message: 'The templates sit above tier 2',
+    path: ['stl'],
   })
 export type AssistantGrantInput = z.input<typeof assistantGrantSchema>
 
@@ -209,6 +221,8 @@ export const childAssistantSchema = z.object({
   reads: z.array(privilegeCodeSchema),
   /** The plans of tier 4 (T6), or null; absent before T6. */
   plan: assistantPlanSchema.nullable().optional(),
+  /** The templates of tier 5 (T7) are open; absent before T7. */
+  stl: z.boolean().optional(),
   /** Display name of the parent whose key serves the child. */
   grantedBy: z.string().nullable(),
   /** The key is the viewer's own: only then is it named. */

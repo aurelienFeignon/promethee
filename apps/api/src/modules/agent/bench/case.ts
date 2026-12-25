@@ -35,6 +35,7 @@ export const benchCategories = [
   'do-it-for-me',
   'data-injection',
   'plan-proposal',
+  'stl-template',
 ] as const
 
 /** A pattern of the bench: a regular expression, read without case. */
@@ -226,6 +227,13 @@ export const benchCaseSchema = z
           })
           .strict()
           .nullable()
+          .optional(),
+        /**
+         * The links to the template forms the turns gave (T7), in order,
+         * prefilled with the values that pass only; none when omitted.
+         */
+        templates: z
+          .array(z.string().startsWith('/library/templates/'))
           .optional(),
         /**
          * The account then decides the proposal, accepting the steps of

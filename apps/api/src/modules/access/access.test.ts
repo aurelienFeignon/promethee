@@ -42,8 +42,8 @@ describe('can', () => {
     )
     expect(can(adult, 'materials.consume')).toBe(true)
     // The 13 workshop codes, the conversation with the assistant, its
-    // three read tools and the plans (T6).
-    expect(heldPrivileges(adult)).toHaveLength(18)
+    // three read tools, the plans (T6) and the templates (T7).
+    expect(heldPrivileges(adult)).toHaveLength(19)
     expect(heldPrivileges(adult)).toEqual(
       expect.arrayContaining([
         'ai.chat',
@@ -51,6 +51,7 @@ describe('can', () => {
         'ai.inventory.read',
         'ai.projects.read',
         'ai.plan.propose',
+        'ai.stl',
       ]),
     )
     expect(
@@ -86,13 +87,13 @@ describe('can', () => {
     const adult = toActor(record({ role: 'PARENT' }))
     expect(can(adult, 'ai.chat')).toBe(true)
     for (const code of tier2) expect(can(adult, code)).toBe(true)
-    // The plans of tier 4 open in T6; the other tiers above stay closed
-    // until their slices.
+    // The plans of tier 4 open in T6, the templates of tier 5 in T7; the
+    // other tiers above stay closed until their slices.
     expect(can(adult, 'ai.plan.propose')).toBe(true)
+    expect(can(adult, 'ai.stl')).toBe(true)
     for (const code of [
       'ai.electronics.check',
       'ai.bom.propose',
-      'ai.stl',
       'ai.print.prepare',
     ] as const)
       expect(can(adult, code)).toBe(false)
@@ -270,7 +271,6 @@ describe('can, for the assistant of a child (ADR 0006, T5)', () => {
         'ai.electronics.check',
         'ai.plan.propose',
         'ai.bom.propose',
-        'ai.stl',
         'ai.print.prepare',
       ].map((code) => read(code)),
     )
@@ -282,6 +282,25 @@ describe('can, for the assistant of a child (ADR 0006, T5)', () => {
       'ai.print.prepare',
     ] as const)
       expect(can(child, code, { adultPresent: true })).toBe(false)
+  })
+
+  it('opens the templates of tier 5 with ai.chat and library.upload (T7)', () => {
+    const upload = { code: 'library.upload', mode: 'AUTONOMOUS' } as const
+    const child = childWith(chat(), ...workshop, upload, read('ai.stl'))
+    expect(can(child, 'ai.stl')).toBe(true)
+    // Without the right to upload the part, no template.
+    expect(can(childWith(chat(), ...workshop, read('ai.stl')), 'ai.stl')).toBe(
+      false,
+    )
+    // With an adult, the strictest mode holds.
+    const withAdult = childWith(
+      chat(),
+      ...workshop,
+      upload,
+      read('ai.stl', 'WITH_ADULT'),
+    )
+    expect(can(withAdult, 'ai.stl')).toBe(false)
+    expect(can(withAdult, 'ai.stl', { adultPresent: true })).toBe(true)
   })
 
   it('lets a child holding ai.chat reach the assistant routes, mode aside', () => {

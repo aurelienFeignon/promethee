@@ -2,7 +2,7 @@
 import { afterEach, expect, it } from 'vitest'
 import { cleanup, screen } from '@testing-library/react'
 import { renderWithProviders } from '../../test/render'
-import { AiDataPage, EmergencyPage } from './HelpPages'
+import { AboutPage, AiDataPage, EmergencyPage } from './HelpPages'
 
 afterEach(cleanup)
 
@@ -87,4 +87,22 @@ it('states what the assistant sends and keeps, in English too', async () => {
   expect(document.body.textContent).not.toMatch(/never says that a gesture/)
   expect(screen.getByText(/art\. 45/)).toBeTruthy()
   expect(document.body.textContent).not.toMatch(/complies with/)
+})
+
+it('names the sources and the licences of OpenSCAD and manifold-3d', async () => {
+  await renderWithProviders(<AboutPage />)
+  expect(
+    screen.getByRole('heading', { level: 1, name: 'À propos des gabarits 3D' }),
+  ).toBeTruthy()
+  expect(screen.getByText(/licence publique générale GNU \(GPL\)/)).toBeTruthy()
+  expect(screen.getByText(/distribué sous la licence Apache 2\.0/)).toBeTruthy()
+  const links = screen
+    .getAllByRole('link')
+    .map((link) => link.getAttribute('href'))
+  expect(links).toEqual([
+    'https://github.com/openscad/openscad/tree/openscad-2026.11-RC1',
+    'https://github.com/openscad/openscad/blob/openscad-2026.11-RC1/COPYING',
+    'https://github.com/elalish/manifold',
+    'https://www.apache.org/licenses/LICENSE-2.0',
+  ])
 })

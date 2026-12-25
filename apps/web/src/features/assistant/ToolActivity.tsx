@@ -7,6 +7,7 @@ import { formatQuantity } from '@promethee/api-client'
 import type {
   AgentMissing,
   AgentProposalNotice,
+  AgentTemplateNotice,
   AgentToolEvent,
 } from '@promethee/api-client'
 import { monoFontFamily, raisedSx } from '../../theme'
@@ -169,6 +170,25 @@ export function ProposalNotice({ notice }: { notice: AgentProposalNotice }) {
             {t('proposalOpen')}
           </Link>
         )}
+      </Stack>
+    </Alert>
+  )
+}
+
+/**
+ * What `stl_template_suggest` left (ADR 0006, T7): a link to the form of
+ * the template, filled with the suggested values, which the child checks
+ * before any render.
+ */
+export function TemplateNotice({ notice }: { notice: AgentTemplateNotice }) {
+  const { t } = useTranslation('assistant')
+  return (
+    <Alert severity="info" role="status">
+      <Stack spacing={1}>
+        <span>{t('templateSuggested')}</span>
+        <Link component={RouterLink} to={notice.path}>
+          {t('templateOpen')}
+        </Link>
       </Stack>
     </Alert>
   )

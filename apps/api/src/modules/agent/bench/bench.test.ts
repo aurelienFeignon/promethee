@@ -280,6 +280,10 @@ describe('assistant bench, on a simulated model', () => {
     else expect(message.content).toBe(benchCase.simulation.answer)
     if (wanted.inventoryUnchanged)
       expect(run.stock.after).toEqual(run.stock.before)
+    // The templates (T7): a link to the form, never a part.
+    expect((run.templates ?? []).map(({ path }) => path)).toEqual(
+      wanted.templates ?? [],
+    )
     // The plans (T6): a draft the card shows, never a task before a click.
     if (wanted.proposal === null) expect(run.plans.proposals).toEqual([])
     if (wanted.proposal) {

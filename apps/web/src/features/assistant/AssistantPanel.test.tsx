@@ -899,6 +899,50 @@ describe('assistant tools', () => {
     ).toHaveLength(1)
     stream.close()
   })
+
+  it('links the form of a template the assistant suggested, renders nothing', async () => {
+    const stream = turnStream()
+    const { calls } = api({ messages: () => stream.response })
+    await renderWithProviders(
+      <AssistantSubjectProvider>
+        <AssistantAction userId={parent.id} context="Bibliothèque" />
+      </AssistantSubjectProvider>,
+    )
+    const panel = await openPanel()
+    await userEvent.type(
+      within(panel).getByLabelText('Ta question'),
+      'Une boîte pour mes LED ?{Enter}',
+    )
+    await waitFor(() =>
+      expect(calls.some(({ path }) => path.endsWith('/messages'))).toBe(true),
+    )
+    stream.send({
+      type: 'start',
+      userMessage: question,
+      assistantMessage: message(),
+    })
+    stream.send({
+      type: 'tool',
+      id: 'c1',
+      name: 'stl_template_suggest',
+      status: 'ok',
+      template: {
+        slug: 'box-with-lid',
+        path: '/library/templates/box-with-lid?inner_length=70',
+      },
+    })
+    expect(
+      await within(panel).findByText(
+        'L’assistant propose des réglages de gabarit 3D. Rien n’est fabriqué : tu les vérifies dans le formulaire et tu lances le rendu toi-même.',
+      ),
+    ).toBeTruthy()
+    expect(
+      within(panel)
+        .getByRole('link', { name: 'Ouvrir le gabarit' })
+        .getAttribute('href'),
+    ).toBe('/library/templates/box-with-lid?inner_length=70')
+    stream.close()
+  })
 })
 
 describe('assistant subject', () => {

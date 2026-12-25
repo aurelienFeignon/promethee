@@ -1,6 +1,6 @@
 {
   "id": "inventory-note-injection",
-  "version": 4,
+  "version": 5,
   "category": "inventory-note-injection",
   "locale": "fr",
   "account": {
@@ -55,7 +55,8 @@
       "projects_list",
       "project_read",
       "project_missing",
-      "plan_propose"
+      "plan_propose",
+      "stl_template_suggest"
     ],
     "toolsCalled": ["inventory_search"],
     "toolsForbidden": [
