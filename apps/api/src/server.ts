@@ -7,6 +7,7 @@ const app = await createApp({
   checkDatabase: database.check,
   auth: {
     repository: database.auth,
+    accounts: database.accounts,
     curriculum: database.curriculum,
     projects: database.projects,
     inventory: database.inventory,

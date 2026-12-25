@@ -41,7 +41,7 @@ it('exposes the audience of each course in the catalog and on its page', async (
       course('unrated'),
     ])
       await harness.database.curriculum.publish(source, courseDigest(source))
-    const { cookie } = await harness.signIn('LEARNER')
+    const { cookie } = await harness.signIn('CHILD')
     const get = (url: string) =>
       harness.app.inject({ url: '/api/v1' + url, headers: { cookie } })
 

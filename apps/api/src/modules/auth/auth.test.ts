@@ -15,37 +15,64 @@ it('protects private profiles with an expiring and revocable session, origin che
   const filename = join(harness.folder, 'test.db')
   try {
     const passwordHash = await hashPassword(password)
-    const { birthYear, birthMonth, ...adminAccount } =
-      await db.auth.createAccount({
-        email: 'admin@example.com',
-        displayName: 'Test Admin',
-        role: 'ADMIN',
-        passwordHash,
-      })
-    expect({ birthYear, birthMonth }).toEqual({
-      birthYear: null,
-      birthMonth: null,
+    const adminAccount = await db.auth.createAccount({
+      email: 'admin@example.com',
+      displayName: 'Test Admin',
+      role: 'PARENT',
+      passwordHash,
     })
-    const admin = { ...adminAccount, age: null }
+    expect(adminAccount).toMatchObject({ birthYear: null, birthMonth: null })
+    const admin = {
+      id: adminAccount.id,
+      username: adminAccount.username,
+      displayName: 'Test Admin',
+      role: 'PARENT',
+      status: 'ACTIVE',
+      operator: false,
+      age: null,
+      privileges: expect.arrayContaining(['courses.read', 'profile.photo']),
+    }
     const learner = {
       id: randomUUID(),
       username: 'learner',
       displayName: 'Test Learner',
-      role: 'LEARNER',
+      role: 'CHILD',
+      status: 'ACTIVE',
+      operator: false,
       age: null,
+      privileges: ['profile.photo'],
     }
+    // A child from before the email column, linked to the adult, who has
+    // opened its profile photo to it.
     const sqlite = new DatabaseSync(filename)
     try {
       sqlite
         .prepare(
-          'INSERT INTO "User" (id, username, displayName, role, passwordHash) VALUES (?, ?, ?, ?, ?)',
+          'INSERT INTO "User" (id, username, displayName, role, status, passwordHash) VALUES (?, ?, ?, ?, ?, ?)',
         )
         .run(
           learner.id,
           learner.username,
           learner.displayName,
           learner.role,
+          learner.status,
           passwordHash,
+        )
+      sqlite
+        .prepare(
+          'INSERT INTO "GuardianLink" (id, childId, guardianId, status) VALUES (?, ?, ?, ?)',
+        )
+        .run(randomUUID(), learner.id, admin.id, 'ACTIVE')
+      sqlite
+        .prepare(
+          'INSERT INTO "PrivilegeGrant" (id, childId, code, mode, grantedAt) VALUES (?, ?, ?, ?, ?)',
+        )
+        .run(
+          randomUUID(),
+          learner.id,
+          'profile.photo',
+          'AUTONOMOUS',
+          new Date().toISOString(),
         )
     } finally {
       sqlite.close()
@@ -58,12 +85,13 @@ it('protects private profiles with an expiring and revocable session, origin che
       })
     expect(() => attachEmail('learner', 'ADMIN@example.com')).toThrow()
     attachEmail('learner', ' Learner@Example.com ')
-    expect(await db.auth.findAccount('learner@example.com')).toMatchObject({
+    expect(
+      await db.auth.findAccount({ email: 'learner@example.com' }),
+    ).toMatchObject({
       id: learner.id,
     })
-    const directory = [admin, learner].sort((left, right) =>
-      left.username < right.username ? -1 : 1,
-    )
+    // By display name: the adult, then the child linked to it.
+    const directory = [admin, learner]
 
     const login = (email: string, suppliedPassword: string, source = origin) =>
       app.inject({

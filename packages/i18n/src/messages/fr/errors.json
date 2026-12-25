@@ -5,7 +5,7 @@
   "INTERNAL_ERROR": "Une erreur est survenue.",
   "NETWORK_ERROR": "Impossible de joindre l’API.",
   "INVALID_RESPONSE": "La réponse de l’API est inattendue.",
-  "INVALID_CREDENTIALS": "Adresse e-mail ou mot de passe incorrect.",
+  "INVALID_CREDENTIALS": "Identifiant, adresse e-mail ou mot de passe incorrect.",
   "UNAUTHENTICATED": "Reconnecte-toi pour continuer.",
   "FORBIDDEN": "Cet accès est refusé.",
   "TOO_MANY_ATTEMPTS": "Trop de tentatives. Attends un moment avant de réessayer.",
@@ -18,5 +18,14 @@
   "ITEM_IN_USE": "Cet article figure dans le matériel de {count, plural, one {# projet} other {# projets}}. Retire-le de ce matériel avant de le supprimer.",
   "MATERIAL_LIMIT": "Ce projet prévoit déjà {limit, number} articles. Retire une ligne avant d’en ajouter une autre.",
   "DEVICE_LIMIT": "Ce compte a atteint la limite de {limit, number} appareils. Révoque un appareil depuis les réglages du site avant d’en connecter un autre.",
-  "ACCESS_REQUIRED": "Le contrôle d’accès de l’atelier a expiré. Reconnecte-toi pour continuer."
+  "ACCESS_REQUIRED": "Le contrôle d’accès de l’atelier a expiré. Reconnecte-toi pour continuer.",
+  "ACCOUNT_PENDING": "Ton compte attend encore sa validation : cette page n’est pas encore ouverte.",
+  "PRIVILEGE_REQUIRED": "Demande à ton parent : cette fonctionnalité n’est pas encore ouverte pour toi.",
+  "PRIVILEGE_BLOCKED": "L’autre parent a retiré ce droit. Lui seul peut lever son retrait.",
+  "REAUTH_REQUIRED": "Confirme ton mot de passe pour ouvrir un droit.",
+  "INVALID_INVITATION": "Ce code est invalide ou a expiré. Demande un nouveau code.",
+  "GUARDIAN_REQUIRED": "Un parent lié à ce compte doit saisir son adresse et son mot de passe sur cet appareil.",
+  "GUARDIAN_LIMIT": "Ce compte a déjà deux parents liés.",
+  "IDENTIFIER_TAKEN": "Cette adresse ou cet identifiant est déjà utilisé.",
+  "FEATURE_UNAVAILABLE": "Cette fonctionnalité n’est pas encore disponible."
 }

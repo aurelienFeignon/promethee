@@ -147,7 +147,7 @@ export const profile = {
   id: '9f7d4f08-2d43-4b61-9c39-2f1ab8a0f001',
   username: 'louve',
   displayName: 'Louve',
-  role: 'LEARNER',
+  role: 'CHILD',
   age: 11,
 }
 export const device = {

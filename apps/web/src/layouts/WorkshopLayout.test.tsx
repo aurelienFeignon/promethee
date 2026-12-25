@@ -121,7 +121,7 @@ it('scrolls back to the top when the page changes', async () => {
 })
 
 it('opens the account dialog with the profile and its actions', async () => {
-  await renderLayout('/', { role: 'ADMIN' })
+  await renderLayout('/', { role: 'PARENT' })
   const account = screen.getByRole('button', { name: 'Mon compte' })
   expect(account.textContent).toBe('ÉéliseAdministrateur')
 

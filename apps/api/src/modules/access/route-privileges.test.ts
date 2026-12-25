@@ -1,0 +1,142 @@
+import { join } from 'node:path'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { createApp } from '../../app'
+import { createHarness, origin } from '../../test/harness'
+import { routePrivileges, ruleOf } from './route-privileges'
+
+let harness: Awaited<ReturnType<typeof createHarness>>
+
+beforeAll(async () => {
+  harness = await createHarness((database, folder) => ({
+    curriculum: database.curriculum,
+    projects: database.projects,
+    inventory: database.inventory,
+    materials: database.materials,
+    artifacts: {
+      directory: join(folder, 'files'),
+      repository: database.artifacts,
+    },
+  }))
+})
+
+afterAll(() => harness?.close())
+
+const routes = Object.entries(routePrivileges).map(([key, rule]) => {
+  const [method, url] = key.split(' ') as [string, string]
+  return { key, method, url, rule }
+})
+
+/** A concrete address of a route: any value fills its parameters. */
+const concrete = (url: string) =>
+  url.replace(/:(\w+)/g, (_match, name: string) =>
+    name.endsWith('Id') || name === 'id'
+      ? '9f7d4f08-2d43-4b61-9c39-2f1ab8a0f001'
+      : 'freecad',
+  )
+
+function call(method: string, url: string, cookie: string) {
+  return harness.app.inject({
+    method: method as 'GET',
+    url: concrete(url),
+    headers: { cookie, origin },
+  })
+}
+
+describe('table « route → code »', () => {
+  it('lists only routes that exist', () => {
+    for (const { method, url } of routes)
+      expect(
+        harness.app.hasRoute({ method: method as 'GET', url }),
+        `${method} ${url}`,
+      ).toBe(true)
+  })
+
+  it('stops the application on a route missing from the table', async () => {
+    expect(() => ruleOf('GET', '/api/v1/undeclared')).toThrow(
+      'Route without an access rule: GET /api/v1/undeclared',
+    )
+    // The check runs as the route is added, before the server starts.
+    const app = await createApp({ checkDatabase: async () => 0 })
+    expect(() => app.get('/api/v1/undeclared', () => 'open')).toThrow(
+      /Route without an access rule/,
+    )
+    await app.close()
+    expect(ruleOf('HEAD', '/api/v1/paths')).toEqual(
+      routePrivileges['GET /api/v1/paths'],
+    )
+    expect(ruleOf('GET', '/api/docs/json')).toBeNull()
+  })
+
+  // A child without any privilege: refused on every route of the workshop,
+  // for want of the code, and on every route of the adults.
+  it.each(routes.filter(({ rule }) => rule.kind === 'privilege'))(
+    'refuses $key to a child without its privilege',
+    async ({ method, url, rule }) => {
+      const child = await harness.signIn('CHILD', { grants: [] })
+      const response = await call(method, url, child.cookie)
+      expect(response.statusCode).toBe(403)
+      expect(response.json()).toEqual({
+        error: {
+          code: 'PRIVILEGE_REQUIRED',
+          params: {
+            privilege: rule.kind === 'privilege' && rule.codes[0],
+          },
+        },
+      })
+    },
+  )
+
+  it.each(
+    routes.filter(
+      ({ rule }) => rule.kind === 'adult' || rule.kind === 'operator',
+    ),
+  )('refuses $key to a child', async ({ method, url }) => {
+    const child = await harness.signIn('CHILD')
+    const response = await call(method, url, child.cookie)
+    expect(response.statusCode).toBe(403)
+    expect(response.json()).toEqual({ error: { code: 'FORBIDDEN' } })
+  })
+
+  it.each(routes.filter(({ rule }) => rule.kind === 'operator'))(
+    'refuses $key to an adult who is not the operator',
+    async ({ method, url }) => {
+      const adult = await harness.signIn('PARENT', { operator: false })
+      expect((await call(method, url, adult.cookie)).statusCode).toBe(403)
+    },
+  )
+
+  it.each(routes.filter(({ rule }) => rule.kind === 'privilege'))(
+    'lets $key through with exactly its codes',
+    async ({ method, url, rule }) => {
+      const child = await harness.signIn('CHILD', {
+        grants: rule.kind === 'privilege' ? [...rule.codes] : [],
+      })
+      const response = await call(method, url, child.cookie)
+      expect(response.json()).not.toMatchObject({
+        error: { code: 'PRIVILEGE_REQUIRED' },
+      })
+    },
+  )
+
+  // Pending accounts only reach the routes outside the privileges.
+  it.each(
+    routes.filter(
+      ({ rule }) => rule.kind !== 'public' && rule.kind !== 'session',
+    ),
+  )('refuses $key to a pending account', async ({ method, url }) => {
+    const pending = await harness.signIn('CHILD', {
+      status: 'PENDING_CLAIM',
+    })
+    const response = await call(method, url, pending.cookie)
+    expect(response.statusCode).toBe(403)
+    expect(response.json()).toEqual({ error: { code: 'ACCOUNT_PENDING' } })
+  })
+
+  it.each(routes.filter(({ rule }) => rule.kind !== 'public'))(
+    'asks $key for a session',
+    async ({ method, url }) => {
+      const response = await call(method, url, '')
+      expect(response.statusCode).toBe(401)
+    },
+  )
+})

@@ -4,6 +4,13 @@ import { fileURLToPath } from 'node:url'
 import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
 import { PrismaClient } from '../generated/prisma/client.js'
 import { createAuthRepository } from './auth.js'
+import { createAccountsRepository } from './accounts.js'
+export type {
+  AccountsRepository,
+  ClaimResult,
+  PrivilegeChangeResult,
+} from './accounts.js'
+export { journalRetentionMs, pendingRetentionMs } from './accounts.js'
 import { serializeWrites } from './serialize-writes.js'
 import { createCurriculumRepository } from './curriculum.js'
 import { createArtifactsRepository } from './artifacts.js'
@@ -55,6 +62,7 @@ export async function createDatabase(url: string) {
   return {
     check: () => queued.installation.count(),
     auth: createAuthRepository(queued),
+    accounts: createAccountsRepository(queued),
     curriculum: createCurriculumRepository(queued),
     projects: createProjectsRepository(queued),
     artifacts: createArtifactsRepository(queued),

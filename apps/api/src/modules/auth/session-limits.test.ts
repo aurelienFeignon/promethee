@@ -35,9 +35,9 @@ beforeAll(async () => {
     (database) => ({
       repository: {
         ...database.auth,
-        findAccount: (async (address) => {
+        findAccount: (async (identifier) => {
           await beforeLookup?.()
-          return database.auth.findAccount(address)
+          return database.auth.findAccount(identifier)
         }) as typeof database.auth.findAccount,
       },
     }),
@@ -46,7 +46,7 @@ beforeAll(async () => {
   await harness.database.auth.createAccount({
     email,
     displayName: 'Limits',
-    role: 'LEARNER',
+    role: 'CHILD',
     passwordHash: await hashPassword(password),
   })
 })

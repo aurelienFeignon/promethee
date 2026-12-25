@@ -5,7 +5,10 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
 import { createHash } from 'node:crypto'
-import { courseSourceSchema } from '@promethee/contracts'
+import {
+  courseSourceSchema,
+  workshopPrivilegeCodes,
+} from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
 import { createApp } from '../../app'
 import { migratedDatabaseUrl } from '../../test/harness'
@@ -54,6 +57,7 @@ it('publishes immutable bilingual content and requires a session to read it', as
       checkDatabase: db.check,
       auth: {
         repository: db.auth,
+        accounts: db.accounts,
         curriculum: db.curriculum,
         origins: new Set(['http://localhost:5173']),
       },
@@ -61,12 +65,28 @@ it('publishes immutable bilingual content and requires a session to read it', as
     try {
       const catalog = '/api/v1/paths'
       expect((await app.inject(catalog)).statusCode).toBe(401)
-      const tester = await db.auth.createAccount({
-        email: 'curriculum-test@example.com',
-        displayName: 'Test',
-        role: 'LEARNER',
+      // A child as the migration leaves a former learner: linked, with
+      // every workshop privilege.
+      const guardian = await db.auth.createAccount({
+        email: 'guardian-curriculum-test@example.com',
+        displayName: 'Guardian',
+        role: 'PARENT',
         passwordHash: 'unused',
       })
+      await db.accounts.createActive(
+        {
+          role: 'CHILD',
+          username: 'curriculum-test',
+          guardianId: guardian.id,
+          birth: null,
+          grants: workshopPrivilegeCodes,
+        },
+        { displayName: 'Test', passwordHash: 'unused', householdId: null },
+        new Date(),
+      )
+      const tester = (await db.auth.findAccount({
+        username: 'curriculum-test',
+      }))!
       const token = 'c'.repeat(64)
       await db.auth.createSession(
         tester.id,
@@ -163,8 +183,9 @@ it('publishes immutable bilingual content and requires a session to read it', as
       const other = await db.auth.createAccount({
         email: 'other-curriculum-test@example.com',
         displayName: 'Other',
-        role: 'ADMIN',
+        role: 'PARENT',
         passwordHash: 'unused',
+        isOperator: true,
       })
       const otherToken = 'd'.repeat(64)
       await db.auth.createSession(

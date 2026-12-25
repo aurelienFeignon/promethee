@@ -23,8 +23,8 @@ it('keeps one private realization file per profile and lesson', async () => {
       ),
     )
     await harness.database.curriculum.publish(source, courseDigest(source))
-    const learner = (await harness.signIn('LEARNER')).cookie
-    const admin = (await harness.signIn('ADMIN')).cookie
+    const learner = (await harness.signIn('CHILD')).cookie
+    const admin = (await harness.signIn('PARENT')).cookie
     const stl = Buffer.alloc(134)
     stl.writeUInt32LE(1, 80)
     const upload = async (filename: string, cookie: string) =>

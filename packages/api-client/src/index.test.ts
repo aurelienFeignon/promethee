@@ -15,8 +15,11 @@ const profile = {
   id,
   username: 'louve',
   displayName: 'Louve',
-  role: 'LEARNER',
+  role: 'CHILD',
+  status: 'ACTIVE',
+  operator: false,
   age: 11,
+  privileges: ['courses.read'],
 }
 const artifact = {
   id,

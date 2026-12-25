@@ -15,6 +15,7 @@ import {
 } from '@promethee/contracts'
 import { resolveLocale } from '@promethee/i18n/locales'
 
+import { ruleOf } from './modules/access/route-privileges.js'
 import { authRoutes } from './modules/auth/routes.js'
 import type { AuthOptions } from './modules/auth/routes.js'
 
@@ -35,6 +36,11 @@ export async function createApp({
   const app = Fastify({
     logger: { level: logLevel, ...(logStream && { stream: logStream }) },
   }).withTypeProvider<ZodTypeProvider>()
+  // A route missing from the table « route → code » stops the start
+  // (ADR 0003): every route declares its access rule.
+  app.addHook('onRoute', ({ method, url }) => {
+    for (const verb of [method].flat()) ruleOf(verb, url)
+  })
   app.setValidatorCompiler(validatorCompiler)
   app.setSerializerCompiler(serializerCompiler)
 

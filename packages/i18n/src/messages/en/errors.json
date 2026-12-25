@@ -5,7 +5,7 @@
   "INTERNAL_ERROR": "Something went wrong.",
   "NETWORK_ERROR": "Could not reach the API.",
   "INVALID_RESPONSE": "The API returned an unexpected response.",
-  "INVALID_CREDENTIALS": "Incorrect email address or password.",
+  "INVALID_CREDENTIALS": "Incorrect identifier, email address or password.",
   "UNAUTHENTICATED": "Sign in again to continue.",
   "FORBIDDEN": "Access is denied.",
   "TOO_MANY_ATTEMPTS": "Too many attempts. Wait a moment before trying again.",
@@ -18,5 +18,14 @@
   "ITEM_IN_USE": "This item is in the materials of {count, plural, one {# project} other {# projects}}. Remove it from those materials before deleting it.",
   "MATERIAL_LIMIT": "This project already plans {limit, number} items. Remove a line before adding another one.",
   "DEVICE_LIMIT": "This account has reached the limit of {limit, number} devices. Revoke a device from the website settings before connecting another one.",
-  "ACCESS_REQUIRED": "The workshop access check has expired. Sign in again to continue."
+  "ACCESS_REQUIRED": "The workshop access check has expired. Sign in again to continue.",
+  "ACCOUNT_PENDING": "Your account is still waiting for approval: this page is not open yet.",
+  "PRIVILEGE_REQUIRED": "Ask your parent: this feature is not open for you yet.",
+  "PRIVILEGE_BLOCKED": "The other parent removed this right. Only they can lift their removal.",
+  "REAUTH_REQUIRED": "Confirm your password to open a right.",
+  "INVALID_INVITATION": "This code is invalid or has expired. Ask for a new code.",
+  "GUARDIAN_REQUIRED": "A parent linked to this account must type their email address and password on this device.",
+  "GUARDIAN_LIMIT": "This account already has two linked parents.",
+  "IDENTIFIER_TAKEN": "This address or identifier is already in use.",
+  "FEATURE_UNAVAILABLE": "This feature is not available yet."
 }

@@ -14,8 +14,8 @@ it('validates uploads and shares STL downloads only within the authenticated wor
   const { app } = harness
   const directory = join(harness.folder, 'files')
   try {
-    const learner = (await harness.signIn('LEARNER')).cookie
-    const admin = (await harness.signIn('ADMIN')).cookie
+    const learner = (await harness.signIn('CHILD')).cookie
+    const admin = (await harness.signIn('PARENT')).cookie
     const endpoint = '/api/v1/artifacts'
     const get = (path: string, cookie?: string) =>
       app.inject({ url: path, headers: cookie ? { cookie } : {} })

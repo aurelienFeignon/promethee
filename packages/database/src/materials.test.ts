@@ -26,7 +26,7 @@ beforeAll(async () => {
     await database.auth.createAccount({
       email: 'materials@example.com',
       displayName: 'Materials',
-      role: 'ADMIN',
+      role: 'PARENT',
       passwordHash: 'unused',
     })
   ).id

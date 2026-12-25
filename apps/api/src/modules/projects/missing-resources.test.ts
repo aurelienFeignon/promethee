@@ -23,7 +23,7 @@ beforeAll(async () => {
   harness = await createHarness((database) => ({
     projects: database.projects,
   }))
-  cookie = (await harness.signIn('LEARNER')).cookie
+  cookie = (await harness.signIn('CHILD')).cookie
   project = (
     await send('POST', '/projects', { title: 'Robot', description: '' })
   ).json<{ id: string }>().id

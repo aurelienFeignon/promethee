@@ -12,9 +12,22 @@ model Installation {
   createdAt DateTime @default(now())
 }
 
+/// PARENT and CHILD since the accounts amendment (ADR 0003). ADMIN and
+/// LEARNER are the roles before it: no account holds them after the
+/// migration, and they go with the contraction.
 enum Role {
   ADMIN
   LEARNER
+  PARENT
+  CHILD
+}
+
+/// An adult waits for the operator's approval, a child for an adult who
+/// claims it; both then become ACTIVE.
+enum AccountStatus {
+  PENDING_APPROVAL
+  PENDING_CLAIM
+  ACTIVE
 }
 
 model User {
@@ -24,6 +37,17 @@ model User {
   displayName              String
   passwordHash             String
   role                     Role
+  /// Role before the accounts migration, kept for a rollback until the
+  /// contraction; null for the accounts created since.
+  legacyRole               Role?
+  /// The most closed status by default: every write path sets it.
+  status                   AccountStatus      @default(PENDING_APPROVAL)
+  /// Operator of the instance: approves the adults (a flag, not a role).
+  isOperator               Boolean            @default(false)
+  /// Minimal household (ADR 0003); null until approval or claim.
+  householdId              String?
+  /// Null for the accounts created before the accounts migration.
+  createdAt                DateTime?
   /// Birth year and month only, never the day: both set or both null.
   birthYear                Int?
   birthMonth               Int?
@@ -42,6 +66,115 @@ model User {
   realizations             LessonRealization[]
   inventoryAdjustments     InventoryAdjustment[]
   profilePhoto             ProfilePhoto?
+  guardians                GuardianLink[]     @relation("GuardedChild")
+  wards                    GuardianLink[]     @relation("Guardian")
+  sentInvitations          GuardianLink[]     @relation("GuardianInviter")
+  privileges               PrivilegeGrant[]   @relation("GrantedChild")
+  grantedPrivileges        PrivilegeGrant[]   @relation("GrantAuthor")
+  revokedPrivileges        PrivilegeGrant[]   @relation("GrantRevoker")
+  privilegeEvents          PrivilegeEvent[]   @relation("EventChild")
+  authoredPrivilegeEvents  PrivilegeEvent[]   @relation("EventActor")
+
+  /// The daily purge looks up the accounts pending for 30 days.
+  @@index([status, createdAt])
+}
+
+enum GuardianLinkStatus {
+  PENDING
+  ACTIVE
+  REVOKED
+}
+
+/// Link of an adult to a child. A PENDING link is an invitation: from the
+/// child itself (no inviter), or from a guardian to the second holder of
+/// parental authority. Only the SHA-256 of its code is stored.
+model GuardianLink {
+  id              String             @id @default(uuid())
+  childId         String
+  /// Null until the invitation is claimed.
+  guardianId      String?
+  /// The guardian who invited the second holder; null for the child's own code.
+  invitedById     String?
+  status          GuardianLinkStatus
+  inviteHash      String?            @unique
+  inviteExpiresAt DateTime?
+  /// Wrong codes entered while the invitation was open; 5 end it.
+  failedAttempts  Int                @default(0)
+  createdAt       DateTime           @default(now())
+  activatedAt     DateTime?
+  revokedAt       DateTime?
+  child           User               @relation("GuardedChild", fields: [childId], references: [id], onDelete: Cascade)
+  guardian        User?              @relation("Guardian", fields: [guardianId], references: [id], onDelete: Cascade)
+  invitedBy       User?              @relation("GuardianInviter", fields: [invitedById], references: [id], onDelete: SetNull)
+
+  /// One link per adult and child (SQLite lets the open invitations, whose
+  /// guardian is null, coexist).
+  @@unique([childId, guardianId])
+  /// The children of a guardian.
+  @@index([guardianId])
+  @@index([invitedById])
+  /// Open invitations, for a claim and the purge.
+  @@index([status, inviteExpiresAt])
+}
+
+enum PrivilegeMode {
+  WITH_ADULT
+  AUTONOMOUS
+}
+
+/// A privilege of a child: one row per child and code. No row, or a
+/// revoked one, means refused. A row revoked by a guardian blocks the
+/// grant by the other one until its revoker lifts it (revokedById null).
+model PrivilegeGrant {
+  id            String        @id @default(uuid())
+  childId       String
+  /// Stable code of the closed list in the contracts.
+  code          String
+  mode          PrivilegeMode
+  config        Json?
+  childAssentAt DateTime?
+  noticeVersion String?
+  grantedById   String?
+  grantedAt     DateTime
+  revokedAt     DateTime?
+  revokedById   String?
+  child         User          @relation("GrantedChild", fields: [childId], references: [id], onDelete: Cascade)
+  grantedBy     User?         @relation("GrantAuthor", fields: [grantedById], references: [id], onDelete: SetNull)
+  revokedBy     User?         @relation("GrantRevoker", fields: [revokedById], references: [id], onDelete: SetNull)
+
+  @@unique([childId, code])
+  @@index([grantedById])
+  @@index([revokedById])
+}
+
+enum PrivilegeEventType {
+  REQUESTED
+  GRANTED
+  CHANGED
+  REVOKED
+  EXPIRED
+  USED_DENIED
+}
+
+/// Append-only journal of the privileges of a child, shown alike to the
+/// child and its guardians. No conversation text and no secret; kept a year.
+model PrivilegeEvent {
+  id        String             @id @default(uuid())
+  childId   String
+  code      String
+  type      PrivilegeEventType
+  mode      PrivilegeMode?
+  /// Null for the system, or once the author's account is deleted.
+  actorId   String?
+  createdAt DateTime           @default(now())
+  child     User               @relation("EventChild", fields: [childId], references: [id], onDelete: Cascade)
+  actor     User?              @relation("EventActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  /// The journal of a child, newest first.
+  @@index([childId, createdAt, id])
+  @@index([actorId])
+  /// The purge of the events older than a year.
+  @@index([createdAt])
 }
 
 model ProfilePhoto {

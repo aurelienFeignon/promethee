@@ -160,7 +160,7 @@ export function SessionGate() {
                 <ProgressPage
                   key={profile.id}
                   userId={profile.id}
-                  canReview={profile.role === 'ADMIN'}
+                  canReview={profile.role === 'PARENT'}
                   view={view}
                 />
               }

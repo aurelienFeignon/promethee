@@ -52,6 +52,11 @@ function serializeRealization(
 interface Options {
   repository: CurriculumRepository
   getProfile: (request: FastifyRequest) => Promise<Profile | null>
+  /**
+   * Children an adult may review: those linked to it, every child for the
+   * operator (null).
+   */
+  reviewableChildren: (profile: Profile) => Promise<string[] | null>
 }
 
 const lessonParams = z.object({
@@ -114,7 +119,7 @@ function setContentLanguage(reply: FastifyReply, locales: ContentLocale[]) {
 
 export const curriculumRoutes: FastifyPluginAsync<Options> = async (
   instance,
-  { repository, getProfile },
+  { repository, getProfile, reviewableChildren },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
   app.addHook('onRequest', async (_request, reply) => {
@@ -154,12 +159,13 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const admin = profileOf(request)
-      if (admin.role !== 'ADMIN')
-        return reply.status(403).send({ error: { code: 'FORBIDDEN' } })
+      const reviewer = profileOf(request)
       const lesson = await getFirstSketch()
       if (!lesson) return reply.status(200).send([])
-      const candidates = await repository.listPracticalCandidates(lesson.id)
+      const candidates = await repository.listPracticalCandidates(
+        lesson.id,
+        await reviewableChildren(reviewer),
+      )
       return reply.status(200).send(
         candidates.map(({ id, displayName, practicalReviews }) => ({
           id,
@@ -188,16 +194,18 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const admin = profileOf(request)
-      if (admin.role !== 'ADMIN')
+      const reviewer = profileOf(request)
+      const { learnerId } = request.params
+      const children = await reviewableChildren(reviewer)
+      if (children && !children.includes(learnerId))
         return reply.status(403).send({ error: { code: 'FORBIDDEN' } })
       const lesson = await getFirstSketch()
       if (!lesson)
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
       const review = await repository.reviewPracticalWork(
-        request.params.learnerId,
+        learnerId,
         lesson.id,
-        admin.id,
+        reviewer.id,
         request.body.stage,
       )
       if (!review)

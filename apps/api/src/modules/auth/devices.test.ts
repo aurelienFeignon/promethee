@@ -48,7 +48,7 @@ async function newDevice(email: string, deviceName = 'Pixel de Louve') {
   const { auth } = harness.database
   const token = randomBytes(32).toString('hex')
   const device = await auth.createDevice(
-    (await auth.findAccount(email))!.id,
+    (await auth.findAccount({ email: email }))!.id,
     deviceName,
     createHash('sha256').update(token).digest('hex'),
     new Date(),
@@ -63,10 +63,10 @@ function get(url: string, headers: Record<string, string>) {
   return harness.app.inject({ url: '/api/v1' + url, headers })
 }
 
-async function createAccount(email: string, role: 'ADMIN' | 'LEARNER') {
+async function createAccount(email: string, role: 'PARENT' | 'CHILD') {
   return harness.database.auth.createAccount({
     email,
-    displayName: role === 'ADMIN' ? 'Papa' : 'Louve',
+    displayName: email.startsWith('papa') ? 'Papa' : 'Louve',
     role,
     passwordHash: await hashPassword(password),
   })
@@ -78,8 +78,8 @@ beforeAll(async () => {
     [origin],
     logs,
   )
-  await createAccount('louve@example.com', 'LEARNER')
-  await createAccount('papa@example.com', 'ADMIN')
+  await createAccount('louve@example.com', 'PARENT')
+  await createAccount('papa@example.com', 'PARENT')
 })
 
 afterAll(() => harness?.close())
@@ -92,7 +92,7 @@ describe('device sign-in', () => {
     expect(body).toMatchObject({
       token: expect.stringMatching(/^[a-f0-9]{64}$/),
       device: { name: 'Pixel de Louve', current: true },
-      profile: { displayName: 'Louve', role: 'LEARNER' },
+      profile: { displayName: 'Louve', role: 'PARENT' },
     })
     expect(response.headers['set-cookie']).toBeUndefined()
     expect(response.headers['cache-control']).toBe('no-store')
@@ -150,7 +150,7 @@ describe('device sign-in', () => {
 
   it('limits the active keys of an account', async () => {
     const email = 'many@example.com'
-    await createAccount(email, 'LEARNER')
+    await createAccount(email, 'PARENT')
     const first = await newDevice(email, 'Device 0')
     for (let index = 1; index < maxDevicesPerAccount; index++)
       await newDevice(email, `Device ${index}`)
@@ -180,7 +180,7 @@ describe('device keys', () => {
     })
     expect(write.statusCode).toBe(200)
 
-    const { cookie } = await harness.signIn('LEARNER')
+    const { cookie } = await harness.signIn('CHILD')
     // A session cookie still needs an allowed Origin to write.
     expect(
       (
@@ -308,7 +308,7 @@ describe('device keys', () => {
     expect((await get('/me', bearer(token))).statusCode).toBe(401)
     expect((await get('/me', bearer(next.token))).statusCode).toBe(200)
 
-    const { cookie } = await harness.signIn('LEARNER')
+    const { cookie } = await harness.signIn('CHILD')
     expect((await rotate({ cookie, origin })).statusCode).toBe(403)
     expect((await rotate({ origin })).statusCode).toBe(401)
     await harness.app.inject({
@@ -381,7 +381,7 @@ describe('device keys', () => {
     expect(await auth.findDeviceProfile(hash, later)).toMatchObject({
       deviceId: device.id,
     })
-    const userId = (await auth.findAccount('louve@example.com'))!.id
+    const userId = (await auth.findAccount({ email: 'louve@example.com' }))!.id
     const [listed] = (await auth.listDevices(userId, later)).filter(
       (entry) => entry.id === device.id,
     )
@@ -399,7 +399,7 @@ describe('device keys', () => {
   it('frees the places of revoked and idle keys and deletes them', async () => {
     const email = 'idle@example.com'
     const { auth } = harness.database
-    const account = await createAccount(email, 'LEARNER')
+    const account = await createAccount(email, 'PARENT')
     const keys = []
     for (let index = 0; index < maxDevicesPerAccount; index++)
       keys.push(await newDevice(email, `Device ${index}`))

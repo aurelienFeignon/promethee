@@ -67,8 +67,8 @@ it('reports the progress and the lesson to resume of the signed-in learner only'
   try {
     for (const source of [alpha, beta])
       await database.curriculum.publish(source, courseDigest(source))
-    const learner = (await harness.signIn('LEARNER')).cookie
-    const admin = (await harness.signIn('ADMIN')).cookie
+    const learner = (await harness.signIn('CHILD')).cookie
+    const admin = (await harness.signIn('PARENT')).cookie
     const get = (url: string, cookie?: string) =>
       app.inject({
         url: '/api/v1/me/' + url,
@@ -252,7 +252,7 @@ it('counts the French steps of the resumed lesson and stays within them', async 
     solo.translations.fr.steps = lessonSource('solo', 4).translations.fr.steps
     solo.translations.en = lessonSource('solo', 2).translations.en
     await database.curriculum.publish(uneven, courseDigest(uneven))
-    const learner = await harness.signIn('LEARNER')
+    const learner = await harness.signIn('CHILD')
     const lesson = await database.curriculum.findPublishedLessonId(
       'beta',
       'only',
@@ -295,7 +295,7 @@ it('resumes nothing when the chosen lesson disappears meanwhile', async () => {
   const { app, database } = harness
   try {
     await database.curriculum.publish(beta, courseDigest(beta))
-    const learner = await harness.signIn('LEARNER')
+    const learner = await harness.signIn('CHILD')
     const lesson = await database.curriculum.findPublishedLessonId(
       'beta',
       'only',

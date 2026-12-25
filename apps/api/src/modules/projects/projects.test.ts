@@ -7,8 +7,8 @@ it('shares projects between authenticated profiles and validates creation', asyn
   }))
   const { app } = harness
   try {
-    const learner = (await harness.signIn('LEARNER')).cookie
-    const admin = (await harness.signIn('ADMIN')).cookie
+    const learner = (await harness.signIn('CHILD')).cookie
+    const admin = (await harness.signIn('PARENT')).cookie
     const endpoint = '/api/v1/projects'
     const get = (path: string, cookie: string) =>
       app.inject({ url: path, headers: { cookie } })

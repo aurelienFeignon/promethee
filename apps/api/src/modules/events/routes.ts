@@ -2,13 +2,34 @@ import type { ServerResponse } from 'node:http'
 import type { FastifyPluginAsync, FastifyRequest } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import { errorSchema } from '@promethee/contracts'
-import type { Profile } from '@promethee/contracts'
+import type {
+  PrivilegeCode,
+  Profile,
+  RealtimeEvent,
+} from '@promethee/contracts'
+import { can } from '../access/access.js'
+import type { Actor } from '../access/access.js'
 import { requireProfile } from '../auth/require-profile.js'
 import type { EventBus } from './bus.js'
+
+/** Codes needed to read the data a notice is about (ADR 0002 amended). */
+export const noticePrivileges: Record<
+  RealtimeEvent['type'],
+  readonly PrivilegeCode[]
+> = {
+  'project.created': ['projects.read'],
+  'task.changed': ['projects.read'],
+  'project.artifacts.changed': ['projects.read', 'library.read'],
+  'inventory.changed': ['inventory.read'],
+  'project.materials.changed': ['projects.read', 'inventory.read'],
+  'project.materials.consumed': ['projects.read', 'inventory.read'],
+}
 
 interface Options {
   bus: EventBus
   getProfile: (request: FastifyRequest) => Promise<Profile | null>
+  /** The account read again, null once its session or key is gone. */
+  currentActor: (request: FastifyRequest) => Promise<Actor | null>
   /** Delay between two session checks, which also keep proxies from closing the stream. */
   heartbeatMs?: number
 }
@@ -19,11 +40,13 @@ export const maxFailedChecks = 3
 
 /**
  * Server-Sent Events stream of the notices published on the bus (ADR 0002).
- * The stream ends when the session is no longer valid.
+ * Each notice is sent only if `can()`, evaluated again for it, lets the
+ * account read its data. The stream ends when the session is no longer
+ * valid or the account lost one of the privileges it had when it opened.
  */
 export const eventsRoutes: FastifyPluginAsync<Options> = async (
   instance,
-  { bus, getProfile, heartbeatMs = 25_000 },
+  { bus, getProfile, currentActor, heartbeatMs = 25_000 },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
   const profileOf = requireProfile(app, getProfile)
@@ -41,7 +64,7 @@ export const eventsRoutes: FastifyPluginAsync<Options> = async (
     '/events',
     { schema: { response: { 401: errorSchema, 429: errorSchema } } },
     async (request, reply) => {
-      const { id } = profileOf(request)
+      const { id, privileges } = profileOf(request)
       const own = streams.get(id) ?? new Set<ServerResponse>()
       if (own.size >= maxStreamsPerAccount)
         return reply.status(429).send({ error: { code: 'TOO_MANY_STREAMS' } })
@@ -58,19 +81,37 @@ export const eventsRoutes: FastifyPluginAsync<Options> = async (
       })
       response.write('retry: 5000\n\n')
 
+      /** The account still holds every privilege the stream opened with. */
+      const intact = (actor: Actor | null): actor is Actor =>
+        actor !== null && privileges.every((code) => can(actor, code))
+      // Notices are checked one after the other, so they keep their order.
+      let delivery = Promise.resolve()
       const unsubscribe = bus.subscribe((event) => {
-        response.write(`data: ${JSON.stringify(event)}\n\n`)
+        delivery = delivery
+          .then(() => currentActor(request))
+          .then(
+            (actor) => {
+              if (closed) return
+              if (!intact(actor)) return void response.end()
+              if (
+                noticePrivileges[event.type].every((code) => can(actor, code))
+              )
+                response.write(`data: ${JSON.stringify(event)}\n\n`)
+            },
+            (error: unknown) =>
+              request.log.warn({ err: error }, 'Event notice check failed'),
+          )
       })
       let failures = 0
       const heartbeat = setInterval(() => {
         // A failed check (busy database…) skips this tick. The stream ends
         // when the session is gone or cannot be checked several times in a
         // row, so a revoked session is never served for long.
-        getProfile(request).then(
-          (profile) => {
+        currentActor(request).then(
+          (actor) => {
             if (closed) return
             failures = 0
-            if (profile) response.write(': ping\n\n')
+            if (intact(actor)) response.write(': ping\n\n')
             else response.end()
           },
           (error: unknown) => {

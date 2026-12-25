@@ -57,22 +57,54 @@ afterAll(async () => {
 
 describe('user:create', () => {
   const usage =
-    'Usage: pnpm user:create ADMIN|LEARNER email "Display name" [--born YYYY-MM] (password on stdin; --born for LEARNER only)\n'
+    'Usage: pnpm user:create PARENT email "Display name" [--operator] | CHILD username "Display name" --guardian email [--born YYYY-MM] [--grant all] (password on stdin)\n'
 
   it.each([
-    ['missing arguments', ['ADMIN', 'admin@example.com']],
-    ['an unknown role', ['OWNER', 'admin@example.com', 'Admin']],
-    ['an invalid email', ['ADMIN', 'not-an-email', 'Admin']],
-    ['a blank display name', ['ADMIN', 'admin@example.com', '  ']],
+    ['missing arguments', ['PARENT', 'admin@example.com']],
+    ['an unknown role', ['ADMIN', 'admin@example.com', 'Admin']],
+    ['an invalid email', ['PARENT', 'not-an-email', 'Admin']],
+    ['a blank display name', ['PARENT', 'admin@example.com', '  ']],
     [
-      'a birth month for an admin',
-      ['ADMIN', 'admin@example.com', 'Admin', '--born', '2015-06'],
+      'a birth month for an adult',
+      ['PARENT', 'admin@example.com', 'Admin', '--born', '2015-06'],
+    ],
+    ['a child without guardian', ['CHILD', 'kid', 'Kid']],
+    [
+      'an invalid username',
+      ['CHILD', 'kid@example.com', 'Kid', '--guardian', 'papa@example.com'],
     ],
     [
       'a birth month without value',
-      ['LEARNER', 'kid@example.com', 'Kid', '--born'],
+      ['CHILD', 'kid', 'Kid', '--guardian', 'papa@example.com', '--born'],
     ],
-    ['an unknown option', ['LEARNER', 'kid@example.com', 'Kid', '--age', '11']],
+    [
+      'a repeated option',
+      [
+        'CHILD',
+        'kid',
+        'Kid',
+        '--guardian',
+        'a@example.com',
+        '--guardian',
+        'b@example.com',
+      ],
+    ],
+    [
+      'an unknown option',
+      ['CHILD', 'kid', 'Kid', '--guardian', 'papa@example.com', '--age', '11'],
+    ],
+    [
+      'a partial grant',
+      [
+        'CHILD',
+        'kid',
+        'Kid',
+        '--guardian',
+        'papa@example.com',
+        '--grant',
+        'courses.read',
+      ],
+    ],
   ])('prints the usage for %s', async (_name, argv) => {
     const streams = io('a long enough password')
     expect(await createUser(argv, streams)).toBe(1)
@@ -83,7 +115,7 @@ describe('user:create', () => {
   it('refuses an interactive terminal instead of echoing the password', async () => {
     const streams = io('', true)
     expect(
-      await createUser(['ADMIN', 'tty@example.com', 'Admin'], streams),
+      await createUser(['PARENT', 'tty@example.com', 'Admin'], streams),
     ).toBe(1)
     expect(streams.stderr.text).toBe(usage)
   })
@@ -95,58 +127,144 @@ describe('user:create', () => {
   ])('rejects a %s password', async (_name, password) => {
     const streams = io(password)
     expect(
-      await createUser(['LEARNER', 'weak@example.com', 'Weak'], streams),
+      await createUser(['PARENT', 'weak@example.com', 'Weak'], streams),
     ).toBe(1)
     expect(streams.stderr.text).toBe(
       'Password must be 12 to 256 characters with no line break.\n',
     )
-    expect(await database.auth.findAccount('weak@example.com')).toBeNull()
+    expect(
+      await database.auth.findAccount({ email: 'weak@example.com' }),
+    ).toBeNull()
   })
 
-  it('creates an account with a hashed password once per email', async () => {
+  it('creates the operator once, then adults of its household', async () => {
+    const early = io('correct horse battery')
+    expect(
+      await createUser(['PARENT', 'early@example.com', 'Early'], early),
+    ).toBe(1)
+    expect(early.stderr.text).toBe(
+      'Create the operator first with --operator.\n',
+    )
+
     const streams = io('correct horse battery')
     expect(
-      await createUser(['ADMIN', ' Papa@Example.com ', ' Papa '], streams),
+      await createUser(
+        ['PARENT', ' Papa@Example.com ', ' Papa ', '--operator'],
+        streams,
+      ),
     ).toBe(0)
     expect(streams.stdout.text).toBe('Account created.\n')
-    const account = await database.auth.findAccount('papa@example.com')
-    expect(account).toMatchObject({ role: 'ADMIN', displayName: 'Papa' })
+    const account = await database.auth.findAccount({
+      email: 'papa@example.com',
+    })
+    expect(account).toMatchObject({
+      role: 'PARENT',
+      displayName: 'Papa',
+      status: 'ACTIVE',
+      isOperator: true,
+    })
     expect(account!.passwordHash).not.toContain('correct horse battery')
     expect(
       await verifyPassword('correct horse battery', account!.passwordHash),
     ).toBe(true)
 
+    const second = io('another long password')
+    expect(
+      await createUser(
+        ['PARENT', 'other@example.com', 'Other', '--operator'],
+        second,
+      ),
+    ).toBe(1)
+    expect(second.stderr.text).toBe('An operator already exists.\n')
+
+    const adult = io('another long password')
+    expect(
+      await createUser(['PARENT', 'maman@example.com', 'Maman'], adult),
+    ).toBe(0)
+    expect(
+      await database.auth.findAccount({ email: 'maman@example.com' }),
+    ).toMatchObject({
+      status: 'ACTIVE',
+      isOperator: false,
+      householdId: account!.householdId,
+    })
+
     const again = io('another long password')
     expect(
-      await createUser(['LEARNER', 'papa@example.com', 'Other'], again),
+      await createUser(['PARENT', 'papa@example.com', 'Other'], again),
     ).toBe(1)
     expect(again.stderr.text).toBe(
-      'Could not create the account. Check the migration and email availability.\n',
+      'Could not create the account. Check the email or username availability.\n',
     )
-    expect(await database.auth.findAccount('papa@example.com')).toMatchObject({
-      role: 'ADMIN',
+  })
+
+  it('links a child to an approved adult, without privileges unless granted', async () => {
+    const unknown = io('correct horse battery')
+    expect(
+      await createUser(
+        ['CHILD', 'orphan', 'Orphan', '--guardian', 'nobody@example.com'],
+        unknown,
+      ),
+    ).toBe(1)
+    expect(unknown.stderr.text).toBe(
+      'The guardian must be an approved adult.\n',
+    )
+    const closed = io('correct horse battery')
+    expect(
+      await createUser(
+        ['CHILD', 'closed', 'Closed', '--guardian', 'papa@example.com'],
+        closed,
+      ),
+    ).toBe(0)
+    const child = await database.auth.findAccount({ username: 'closed' })
+    expect(child).toMatchObject({
+      role: 'CHILD',
+      status: 'ACTIVE',
+      privileges: [],
+      guardians: [{ guardianId: expect.any(String) }],
     })
+    const open = io('correct horse battery')
+    expect(
+      await createUser(
+        [
+          'CHILD',
+          'open',
+          'Open',
+          '--guardian',
+          'papa@example.com',
+          '--grant',
+          'all',
+        ],
+        open,
+      ),
+    ).toBe(0)
+    expect(
+      (await database.auth.findAccount({ username: 'open' }))!.privileges,
+    ).toHaveLength(13)
   })
 })
 
 describe('user:create --born', () => {
   const now = new Date('2026-12-23T12:00:00Z')
-  const columns = async (email: string) => {
-    const account = await database.auth.findAccount(email)
+  const columns = async (username: string) => {
+    const account = await database.auth.findAccount({ username })
     return account && { year: account.birthYear, month: account.birthMonth }
   }
+  const child = (username: string, born: string) => [
+    'CHILD',
+    username,
+    'Kid',
+    '--born',
+    born,
+    '--guardian',
+    'papa@example.com',
+  ]
 
-  it('stores the birth month of a learner', async () => {
+  it('stores the birth month of a child', async () => {
     const streams = io('correct horse battery')
-    expect(
-      await createUser(
-        ['LEARNER', 'born@example.com', 'Born', '--born', '2015-06'],
-        streams,
-        now,
-      ),
-    ).toBe(0)
+    expect(await createUser(child('born', '2015-06'), streams, now)).toBe(0)
     expect(streams.stdout.text).toBe('Account created.\n')
-    expect(await columns('born@example.com')).toEqual({ year: 2015, month: 6 })
+    expect(await columns('born')).toEqual({ year: 2015, month: 6 })
   })
 
   it.each([
@@ -157,26 +275,18 @@ describe('user:create --born', () => {
     ['an age over 18', '2007-12'],
   ])('rejects %s before reading the password', async (_name, born) => {
     const streams = io('correct horse battery')
-    expect(
-      await createUser(
-        ['LEARNER', 'invalid-born@example.com', 'Kid', '--born', born],
-        streams,
-        now,
-      ),
-    ).toBe(1)
+    expect(await createUser(child('invalid-born', born), streams, now)).toBe(1)
     expect(streams.stderr.text).toBe(
       'Birth month must be a past YYYY-MM giving an age from 3 to 18.\n',
     )
-    expect(
-      await database.auth.findAccount('invalid-born@example.com'),
-    ).toBeNull()
+    expect(await columns('invalid-born')).toBeNull()
   })
 })
 
 describe('user:set-birth', () => {
   const now = new Date('2026-12-23T12:00:00Z')
   const usage = 'Usage: pnpm user:set-birth username YYYY-MM|none\n'
-  async function account(role: 'ADMIN' | 'LEARNER' = 'LEARNER') {
+  async function account(role: 'PARENT' | 'CHILD' = 'CHILD') {
     return database.auth.createAccount({
       email: `${randomUUID()}@example.com`,
       displayName: 'Birth',
@@ -233,13 +343,13 @@ describe('user:set-birth', () => {
   })
 
   it('refuses a birth month for an admin account', async () => {
-    const admin = await account('ADMIN')
+    const admin = await account('PARENT')
     const streams = io()
     expect(await setUserBirth([admin.username, '2015-06'], streams, now)).toBe(
       1,
     )
     expect(streams.stderr.text).toBe(
-      'Only a learner account has a birth month.\n',
+      'Only a child account has a birth month.\n',
     )
   })
 
@@ -260,7 +370,7 @@ describe('user:set-email', () => {
     return database.auth.createAccount({
       email,
       displayName: 'Mail',
-      role: 'LEARNER',
+      role: 'CHILD',
       passwordHash: 'unused',
     })
   }
@@ -284,7 +394,9 @@ describe('user:set-email', () => {
       await setUserEmail([username.toUpperCase(), 'New@Example.com'], streams),
     ).toBe(0)
     expect(streams.stdout.text).toBe('Account email updated.\n')
-    expect(await database.auth.findAccount('new@example.com')).toMatchObject({
+    expect(
+      await database.auth.findAccount({ email: 'new@example.com' }),
+    ).toMatchObject({
       id,
     })
   })
@@ -303,7 +415,9 @@ describe('user:set-email', () => {
     expect(streams.stderr.text).toBe(
       'Could not update the email. Check the migration and email availability.\n',
     )
-    expect(await database.auth.findAccount('free@example.com')).not.toBeNull()
+    expect(
+      await database.auth.findAccount({ email: 'free@example.com' }),
+    ).not.toBeNull()
   })
 })
 

@@ -13,8 +13,8 @@ it('attaches library files to projects for both workshop profiles', async () => 
   }))
   const { app } = harness
   try {
-    const learner = await harness.signIn('LEARNER')
-    const admin = await harness.signIn('ADMIN')
+    const learner = await harness.signIn('CHILD')
+    const admin = await harness.signIn('PARENT')
     const stl = Buffer.alloc(134)
     stl.writeUInt32LE(1, 80)
     const upload = async (filename: string, cookie: string) =>

@@ -147,7 +147,7 @@ export const routes: RouteTable = {
       <ProgressScreen
         learner={learner}
         view={view}
-        canReview={profile.data?.role === 'ADMIN'}
+        canReview={profile.data?.role === 'PARENT'}
         navigate={navigate}
       />
     )),

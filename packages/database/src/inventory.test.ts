@@ -45,7 +45,7 @@ it('keeps the journal of a deleted profile and drops it with its item', async ()
   const author = await database.auth.createAccount({
     email: 'author@example.com',
     displayName: 'Author',
-    role: 'LEARNER',
+    role: 'CHILD',
     passwordHash: 'unused',
   })
   const created = await database.inventory.create(author.id, item)
@@ -81,7 +81,7 @@ it('refuses a negative stock or an empty adjustment at the database level', asyn
       await database.auth.createAccount({
         email: 'checks@example.com',
         displayName: 'Checks',
-        role: 'ADMIN',
+        role: 'PARENT',
         passwordHash: 'unused',
       })
     ).id,
@@ -126,7 +126,7 @@ it('keeps a write out of a transaction opened on the shared connection', async (
   const author = await database.auth.createAccount({
     email: 'interleave@example.com',
     displayName: 'Interleave',
-    role: 'ADMIN',
+    role: 'PARENT',
     passwordHash: 'unused',
   })
   for (const write of ['update', 'remove'] as const) {

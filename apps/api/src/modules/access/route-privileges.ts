@@ -1,0 +1,139 @@
+import type { PrivilegeCode } from '@promethee/contracts'
+import type { AccessRule } from './access.js'
+
+/**
+ * Table « route → code » of ADR 0003 (amendment of 25/12/2026). Every route
+ * of the API is listed here: the application refuses to start with a route
+ * missing from it (`ruleOf`), and the tests answer 403 to a child without
+ * the privilege on every route that needs one.
+ */
+
+const publicRoute = { kind: 'public' } as const
+const session = { kind: 'session' } as const
+const active = { kind: 'active' } as const
+const adult = { kind: 'adult' } as const
+const operator = { kind: 'operator' } as const
+const codes = (...list: PrivilegeCode[]) =>
+  ({ kind: 'privilege', codes: list }) as const
+
+const lesson =
+  '/api/v1/paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug'
+const reviews = '/api/v1/skills/first-sketch/practical-reviews'
+
+export const routePrivileges: Readonly<Record<string, AccessRule>> = {
+  // Outside the privileges (ADR 0003).
+  'GET /health/live': publicRoute,
+  'GET /health/ready': publicRoute,
+  'GET /api/v1/info': publicRoute,
+  'POST /api/v1/auth/login': publicRoute,
+  'POST /api/v1/auth/logout': publicRoute,
+  'POST /api/v1/auth/signup': publicRoute,
+  'GET /api/v1/me': session,
+  'POST /api/v1/me/invitation': session,
+  'POST /api/v1/auth/devices/current/token': session,
+  // The device sign-in checks its passwords itself: an adult, or a child
+  // with the password of a linked adult typed on the device.
+  'POST /api/v1/auth/devices': publicRoute,
+  // A claimed child keeps the page « What your parents see ».
+  'GET /api/v1/me/oversight': active,
+  'GET /api/v1/me/journal': active,
+
+  'GET /api/v1/me/photo': codes('profile.photo'),
+  'POST /api/v1/me/photo': codes('profile.photo'),
+
+  // Devices: the adult's own; a child may only sign its own device out.
+  'GET /api/v1/auth/devices': adult,
+  'DELETE /api/v1/auth/devices/:id': active,
+
+  'GET /api/v1/users': adult,
+  [`GET ${reviews}`]: adult,
+  [`POST ${reviews}/:learnerId`]: adult,
+
+  // Accounts, guardianship and privileges (T1).
+  'GET /api/v1/accounts/pending': operator,
+  'POST /api/v1/accounts/:id/approval': operator,
+  'DELETE /api/v1/accounts/:id': operator,
+  'POST /api/v1/auth/reconfirm': adult,
+  'POST /api/v1/guardianship/claims': adult,
+  'GET /api/v1/children': adult,
+  'PUT /api/v1/children/:childId/birth': adult,
+  'PATCH /api/v1/children/:childId/privileges': adult,
+  'DELETE /api/v1/children/:childId/privileges/:code/block': adult,
+  'POST /api/v1/children/:childId/invitations': adult,
+  'GET /api/v1/children/:childId/journal': adult,
+  'GET /api/v1/children/:childId/devices': adult,
+  'DELETE /api/v1/children/:childId/devices/:id': adult,
+
+  'GET /api/v1/paths': codes('courses.read'),
+  'GET /api/v1/paths/:courseSlug': codes('courses.read'),
+  [`GET ${lesson}`]: codes('courses.read'),
+  'GET /api/v1/me/progress': codes('courses.read'),
+  'GET /api/v1/me/resume': codes('courses.read'),
+  'GET /api/v1/me/learning-history': codes('courses.read'),
+  [`GET ${lesson}/completion`]: codes('courses.read'),
+  [`POST ${lesson}/completion`]: codes('courses.read', 'progress.write'),
+  [`GET ${lesson}/bookmark`]: codes('courses.read'),
+  [`POST ${lesson}/bookmark`]: codes('courses.read', 'progress.write'),
+  [`GET ${lesson}/exercise`]: codes('courses.read'),
+  [`POST ${lesson}/exercise`]: codes('courses.read', 'progress.write'),
+  [`GET ${lesson}/realization`]: codes('progress.write', 'library.read'),
+  [`PUT ${lesson}/realization`]: codes('progress.write', 'library.read'),
+  [`DELETE ${lesson}/realization`]: codes('progress.write', 'library.read'),
+
+  'GET /api/v1/me/skills': codes('skills.read'),
+  'GET /api/v1/me/rewards': codes('skills.read'),
+
+  'GET /api/v1/projects': codes('projects.read'),
+  'GET /api/v1/projects/:id': codes('projects.read'),
+  'GET /api/v1/projects/:id/tasks': codes('projects.read'),
+  'POST /api/v1/projects': codes('projects.write'),
+  'POST /api/v1/projects/:id/tasks': codes('projects.tasks.write'),
+  'PATCH /api/v1/projects/:id/tasks/:taskId': codes('projects.tasks.write'),
+  'GET /api/v1/projects/:id/artifacts': codes('projects.read', 'library.read'),
+  'PUT /api/v1/projects/:id/artifacts/:artifactId': codes(
+    'projects.write',
+    'library.read',
+  ),
+  'DELETE /api/v1/projects/:id/artifacts/:artifactId': codes(
+    'projects.write',
+    'library.read',
+  ),
+
+  'GET /api/v1/inventory': codes('inventory.read'),
+  'GET /api/v1/inventory/:id': codes('inventory.read'),
+  'GET /api/v1/inventory/:id/adjustments': codes('inventory.read'),
+  'POST /api/v1/inventory': codes('inventory.write'),
+  'PATCH /api/v1/inventory/:id': codes('inventory.write'),
+  'DELETE /api/v1/inventory/:id': codes('inventory.write'),
+  'POST /api/v1/inventory/:id/adjustments': codes('inventory.write'),
+
+  'GET /api/v1/projects/:id/materials': codes(
+    'projects.read',
+    'inventory.read',
+  ),
+  'POST /api/v1/projects/:id/materials': codes('materials.write'),
+  'PATCH /api/v1/projects/:id/materials/:materialId': codes('materials.write'),
+  'DELETE /api/v1/projects/:id/materials/:materialId': codes('materials.write'),
+  'POST /api/v1/projects/:id/materials/consumption': codes('materials.consume'),
+
+  'GET /api/v1/artifacts': codes('library.read'),
+  'GET /api/v1/artifacts/:id/download': codes('library.read'),
+  'POST /api/v1/artifacts': codes('library.upload'),
+
+  // Refused to a pending account; each notice is filtered by `can()`.
+  'GET /api/v1/events': active,
+}
+
+/** Routes outside the table: the API documentation, served as is. */
+export const undeclaredPrefixes = ['/api/docs'] as const
+
+/**
+ * Rule of a route; HEAD follows GET. Throws for a route missing from the
+ * table, so that the application does not start with it.
+ */
+export function ruleOf(method: string, url: string): AccessRule | null {
+  if (undeclaredPrefixes.some((prefix) => url.startsWith(prefix))) return null
+  const rule = routePrivileges[`${method === 'HEAD' ? 'GET' : method} ${url}`]
+  if (!rule) throw new Error(`Route without an access rule: ${method} ${url}`)
+  return rule
+}

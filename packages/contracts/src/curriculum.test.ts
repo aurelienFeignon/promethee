@@ -4,6 +4,11 @@ import {
   courseSourceSchema,
   courseSummarySchema,
   profileSchema,
+  featureEnabled,
+  featureRequirements,
+  formatInvitationCode,
+  normalizeInvitationCode,
+  workshopFeatures,
 } from './index'
 
 const source = {
@@ -97,7 +102,10 @@ describe('profile age', () => {
     id: '9f7d4f08-2d43-4b61-9c39-2f1ab8a0f001',
     username: 'louve',
     displayName: 'Louve',
-    role: 'LEARNER',
+    role: 'CHILD',
+    status: 'ACTIVE',
+    operator: false,
+    privileges: ['courses.read'],
   }
 
   it('carries a whole age or null, never the birth month', () => {
@@ -110,5 +118,28 @@ describe('profile age', () => {
     expect(
       profileSchema.parse({ ...profile, age: 11, birthYear: 2015 }),
     ).not.toHaveProperty('birthYear')
+  })
+})
+
+describe('privilege features', () => {
+  it('groups the codes into switches with their requirements', () => {
+    const [courses, , inventory, materials] = workshopFeatures
+    expect(featureEnabled(courses, new Set(['courses.read']))).toBe(false)
+    expect(
+      featureEnabled(courses, new Set(['courses.read', 'progress.write'])),
+    ).toBe(true)
+    expect(featureRequirements(courses)).toEqual([])
+    expect(featureRequirements(inventory)).toEqual([])
+    expect(featureRequirements(materials)).toEqual([
+      'projects.read',
+      'inventory.read',
+    ])
+  })
+
+  it('reads an invitation code typed in any form', () => {
+    expect(normalizeInvitationCode(' abcd-efgh ')).toBe('ABCDEFGH')
+    expect(normalizeInvitationCode('ABCD EFG')).toBeNull()
+    expect(normalizeInvitationCode('ABCD-EFG0')).toBeNull()
+    expect(formatInvitationCode('ABCDEFGH')).toBe('ABCD-EFGH')
   })
 })

@@ -32,8 +32,8 @@ export async function setUserBirth(
       io.stderr.write('Account not found.\n')
       return 1
     }
-    if (result === 'not-learner') {
-      io.stderr.write('Only a learner account has a birth month.\n')
+    if (result === 'not-child') {
+      io.stderr.write('Only a child account has a birth month.\n')
       return 1
     }
     io.stdout.write(

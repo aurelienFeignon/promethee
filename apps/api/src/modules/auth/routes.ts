@@ -14,9 +14,12 @@ import {
   profilePhotoSchema,
   profileSchema,
   profilesSchema,
+  signUpSchema,
 } from '@promethee/contracts'
+import { childAgeRange } from '@promethee/contracts'
 import type { Device, Profile } from '@promethee/contracts'
 import type {
+  AccountsRepository,
   AuthRepository,
   CurriculumRepository,
   InventoryRepository,
@@ -32,10 +35,32 @@ import { curriculumRoutes } from '../curriculum/routes.js'
 import { createEventBus } from '../events/bus.js'
 import type { EventBus } from '../events/bus.js'
 import { eventsRoutes } from '../events/routes.js'
-import { verifyPassword } from './password.js'
-import { accountAge } from './age.js'
+import { hashPassword, verifyPassword } from './password.js'
+import { accountAge, ageAt } from './age.js'
+import {
+  authorize,
+  heldPrivileges,
+  isAdult,
+  toActor,
+} from '../access/access.js'
+import type { Actor } from '../access/access.js'
+import { ruleOf } from '../access/route-privileges.js'
+import { accountsRoutes } from '../accounts/routes.js'
+import { startPurge } from '../accounts/purge.js'
+import { createAttemptLimiter } from './attempts.js'
 
 type Account = NonNullable<Awaited<ReturnType<AuthRepository['findAccount']>>>
+type ProfileRecord = Omit<Account, 'passwordHash'>
+
+/** Account of an authenticated request, read once by the access hook. */
+export interface Authenticated {
+  account: ProfileRecord
+  actor: Actor
+  profile: Profile
+  /** Hash of the session cookie or of the device key. */
+  credential: string
+  device?: { id: string; keyHash: string }
+}
 
 declare module 'fastify' {
   interface FastifyContextConfig {
@@ -46,6 +71,7 @@ declare module 'fastify' {
 
 export interface AuthOptions {
   repository: AuthRepository
+  accounts: AccountsRepository
   origins: ReadonlySet<string>
   curriculum?: CurriculumRepository
   projects?: ProjectsRepository
@@ -56,6 +82,8 @@ export interface AuthOptions {
   events?: EventBus
   /** Delay between the session checks of an event stream. */
   eventHeartbeatMs?: number
+  /** Delay between two purges of the pending accounts; daily by default. */
+  purgeIntervalMs?: number
 }
 
 const sessionSeconds = 12 * 60 * 60
@@ -117,20 +145,22 @@ function toDevice(
   }
 }
 
-/** Public profile of an account: the age replaces the birth month. */
-function toProfile(
-  account: Omit<Profile, 'age'> & {
-    birthYear: number | null
-    birthMonth: number | null
-  },
-  now: Date,
-): Profile {
+/**
+ * Public profile of an account: the age replaces the birth month, and the
+ * codes it may use now come with it. A role left from before the migration
+ * shows as a child without privileges.
+ */
+export function toProfile(account: ProfileRecord, now: Date): Profile {
+  const actor = toActor(account)
   return {
     id: account.id,
     username: account.username,
     displayName: account.displayName,
-    role: account.role,
+    role: account.role === 'PARENT' ? 'PARENT' : 'CHILD',
+    status: account.status,
+    operator: account.isOperator,
     age: accountAge(account, now),
+    privileges: heldPrivileges(actor),
   }
 }
 
@@ -142,6 +172,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   instance,
   {
     repository,
+    accounts,
     origins,
     curriculum,
     projects,
@@ -150,11 +181,17 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
     materials,
     events = createEventBus(instance.log),
     eventHeartbeatMs,
+    purgeIntervalMs,
   },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
   const attempts = new Map<string, { expiresAt: number; count: number }>()
   let activeChecks = 0
+  /** Accounts authenticated by the access hook, for this request only. */
+  const requests = new WeakMap<FastifyRequest, Authenticated>()
+  // Sign-ups by source address: 10 in 15 minutes, as the sign-in.
+  const signUps = createAttemptLimiter({ limit: attemptLimit, windowMs })
+  startPurge(instance, accounts, purgeIntervalMs)
 
   app.addHook('onRequest', async (request, reply) => {
     reply.header('Cache-Control', 'no-store')
@@ -174,30 +211,86 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
     }
   })
 
-  /** Profile of the session cookie or of the device key, and that device. */
-  async function authenticate(request: FastifyRequest): Promise<{
-    profile: Profile
-    device?: { id: string; keyHash: string }
-  } | null> {
+  function authenticated(
+    account: ProfileRecord,
+    credential: string,
+    now: Date,
+    device?: Authenticated['device'],
+  ): Authenticated {
+    return {
+      account,
+      actor: toActor(account),
+      profile: toProfile(account, now),
+      credential,
+      device,
+    }
+  }
+
+  /**
+   * Account of the session cookie or of the device key, and that device,
+   * read from the database at each call: a revocation applies at once.
+   */
+  async function authenticate(
+    request: FastifyRequest,
+  ): Promise<Authenticated | null> {
     const now = new Date()
     const key = bearer(request)
     if (key) {
       const { hash } = key
       const found = hash && (await repository.findDeviceProfile(hash, now))
       return found
-        ? {
-            profile: toProfile(found.user, now),
-            device: { id: found.deviceId, keyHash: hash },
-          }
+        ? authenticated(found.user, hash, now, {
+            id: found.deviceId,
+            keyHash: hash,
+          })
         : null
     }
     const hash = sessionHash(request)
     const account = hash && (await repository.findProfile(hash, now))
-    return account ? { profile: toProfile(account, now) } : null
+    return account ? authenticated(account, hash, now) : null
+  }
+
+  // Checks the rule of every route but the public ones before its handler
+  // (ADR 0003). A child refused for want of a code leaves an entry in its
+  // journal.
+  app.addHook('onRequest', async (request, reply) => {
+    const { url } = request.routeOptions
+    const rule = url && ruleOf(request.method, url)
+    if (!rule || rule.kind === 'public') return
+    const auth = await authenticate(request)
+    const decision = authorize(auth?.actor ?? null, rule)
+    if (!decision.allowed) {
+      const { privilege } = decision
+      if (privilege && auth?.actor.role === 'CHILD')
+        await accounts
+          .recordDenied(auth.actor.id, privilege, new Date())
+          .catch((error: unknown) =>
+            request.log.warn({ err: error }, 'Denied use not journaled'),
+          )
+      return reply.status(decision.status).send({
+        error: {
+          code: decision.code,
+          ...(privilege && { params: { privilege } }),
+        },
+      })
+    }
+    if (auth) requests.set(request, auth)
+  })
+
+  /** The account the access hook authenticated for this request. */
+  function authOf(request: FastifyRequest) {
+    const auth = requests.get(request)
+    if (!auth) throw new Error('The access hook did not run')
+    return auth
   }
 
   async function getProfile(request: FastifyRequest) {
-    return (await authenticate(request))?.profile ?? null
+    return requests.get(request)?.profile ?? null
+  }
+
+  /** Account read again, for the checks of a long event stream. */
+  async function currentActor(request: FastifyRequest) {
+    return (await authenticate(request))?.actor ?? null
   }
 
   /**
@@ -207,7 +300,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   async function checkPassword(
     request: FastifyRequest,
     reply: FastifyReply,
-    credentials: { email: string; password: string },
+    credentials: { email?: string; username?: string; password: string },
     signIn: (account: Account, now: number) => Promise<void>,
   ): Promise<void> {
     const now = Date.now()
@@ -234,9 +327,12 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
     attempts.set(ip, bucket)
     activeChecks++
     try {
-      const account = await repository.findAccount(credentials.email)
+      const { email, username, password } = credentials
+      const account = await repository.findAccount(
+        email === undefined ? { username: username! } : { email },
+      )
       if (
-        !(await verifyPassword(credentials.password, account?.passwordHash)) ||
+        !(await verifyPassword(password, account?.passwordHash)) ||
         !account
       ) {
         reply.status(401).send({ error: { code: 'INVALID_CREDENTIALS' } })
@@ -250,7 +346,14 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   }
 
   if (curriculum)
-    await app.register(curriculumRoutes, { repository: curriculum, getProfile })
+    await app.register(curriculumRoutes, {
+      repository: curriculum,
+      getProfile,
+      reviewableChildren: async (profile) =>
+        profile.operator
+          ? null
+          : (await accounts.listChildren(profile.id)).map(({ id }) => id),
+    })
   if (projects)
     await app.register(projectsRoutes, {
       repository: projects,
@@ -272,11 +375,66 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   await app.register(eventsRoutes, {
     bus: events,
     getProfile,
+    currentActor,
     heartbeatMs: eventHeartbeatMs,
   })
 
   if (artifacts)
     await app.register(artifactsRoutes, { ...artifacts, getProfile })
+
+  /** Opens a browser session for `account` and answers with its profile. */
+  async function openSession(
+    request: FastifyRequest,
+    reply: FastifyReply,
+    account: ProfileRecord,
+    now: number,
+    status: 200 | 201,
+  ) {
+    const { token, hash } = newToken()
+    await repository.createSession(
+      account.id,
+      hash,
+      new Date(now + sessionSeconds * 1000),
+      new Date(now),
+      sessionHash(request),
+    )
+    reply.header(
+      'Set-Cookie',
+      sessionCookie(token, sessionSeconds, request.headers.origin ?? ''),
+    )
+    reply.status(status).send(toProfile(account, new Date(now)))
+  }
+
+  /**
+   * Checks the password of the signed-in adult under the sign-in attempt
+   * limit: true when it matches, otherwise the reply is sent.
+   */
+  async function confirmPassword(
+    request: FastifyRequest,
+    reply: FastifyReply,
+    password: string,
+  ) {
+    const { account } = authOf(request)
+    let confirmed = false
+    await checkPassword(
+      request,
+      reply,
+      { username: account.username, password },
+      // The account found by its own identifier is the caller's.
+      async () => {
+        confirmed = true
+      },
+    )
+    return confirmed
+  }
+
+  await app.register(accountsRoutes, {
+    accounts,
+    auth: repository,
+    authOf,
+    confirmPassword,
+    toDevice,
+  })
 
   app.post(
     '/auth/login',
@@ -294,26 +452,54 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       },
     },
     async (request, reply) => {
-      await checkPassword(
-        request,
-        reply,
-        request.body,
-        async (account, now) => {
-          const { token, hash } = newToken()
-          await repository.createSession(
-            account.id,
-            hash,
-            new Date(now + sessionSeconds * 1000),
-            new Date(now),
-            sessionHash(request),
-          )
-          reply.header(
-            'Set-Cookie',
-            sessionCookie(token, sessionSeconds, request.headers.origin ?? ''),
-          )
-          reply.status(200).send(toProfile(account, new Date(now)))
-        },
+      await checkPassword(request, reply, request.body, (account, now) =>
+        openSession(request, reply, account, now, 200),
       )
+      return reply
+    },
+  )
+
+  app.post(
+    '/auth/signup',
+    {
+      bodyLimit: 4096,
+      schema: {
+        body: signUpSchema,
+        response: {
+          201: profileSchema,
+          400: errorSchema,
+          403: errorSchema,
+          409: errorSchema,
+          429: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const attempt = signUps.take(request.ip)
+      if (!attempt.allowed) {
+        reply.header('Retry-After', attempt.retryAfter)
+        return reply.status(429).send({ error: { code: 'TOO_MANY_ATTEMPTS' } })
+      }
+      const now = new Date()
+      const body = request.body
+      if (body.role === 'CHILD') {
+        const age = ageAt(body.birth, now)
+        if (age < childAgeRange.min || age > childAgeRange.max)
+          return reply.status(400).send({ error: { code: 'INVALID_REQUEST' } })
+      }
+      const account = await accounts.signUp(
+        body.role === 'PARENT'
+          ? { role: 'PARENT', email: body.email }
+          : { role: 'CHILD', username: body.username, birth: body.birth },
+        {
+          displayName: body.displayName,
+          passwordHash: await hashPassword(body.password),
+        },
+        now,
+      )
+      if (!account)
+        return reply.status(409).send({ error: { code: 'IDENTIFIER_TAKEN' } })
+      await openSession(request, reply, account, now.getTime(), 201)
       return reply
     },
   )
@@ -336,45 +522,67 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       },
     },
     async (request, reply) => {
-      await checkPassword(
-        request,
-        reply,
-        request.body,
-        async (account, now) => {
-          const { token, hash } = newToken()
-          const device = await repository.createDevice(
-            account.id,
-            request.body.deviceName,
-            hash,
-            new Date(now),
-            maxDevicesPerAccount,
-          )
-          if (!device)
-            reply.status(409).send({
-              error: {
-                code: 'DEVICE_LIMIT',
-                params: { limit: maxDevicesPerAccount },
-              },
-            })
-          else
-            reply.status(201).send({
-              device: toDevice(device, device.id),
-              token,
-              profile: toProfile(account, new Date(now)),
-            })
-        },
-      )
+      const { guardian, ...credentials } = request.body
+      await checkPassword(request, reply, credentials, async (account, now) => {
+        const actor = toActor(account)
+        if (actor.status !== 'ACTIVE') {
+          reply.status(403).send({ error: { code: 'ACCOUNT_PENDING' } })
+          return
+        }
+        // A child never enrols a device alone: a linked adult types their
+        // own password on it (ADR 0003).
+        if (actor.role !== 'PARENT') {
+          if (!guardian) {
+            reply.status(403).send({ error: { code: 'GUARDIAN_REQUIRED' } })
+            return
+          }
+          let linked = false
+          await checkPassword(request, reply, guardian, async (adult) => {
+            linked =
+              isAdult(toActor(adult)) && actor.guardianIds.includes(adult.id)
+            if (!linked)
+              reply.status(403).send({ error: { code: 'GUARDIAN_REQUIRED' } })
+          })
+          if (!linked) return
+        } else if (guardian) {
+          reply.status(400).send({ error: { code: 'INVALID_REQUEST' } })
+          return
+        }
+        const { token, hash } = newToken()
+        const device = await repository.createDevice(
+          account.id,
+          request.body.deviceName,
+          hash,
+          new Date(now),
+          maxDevicesPerAccount,
+        )
+        if (!device)
+          reply.status(409).send({
+            error: {
+              code: 'DEVICE_LIMIT',
+              params: { limit: maxDevicesPerAccount },
+            },
+          })
+        else
+          reply.status(201).send({
+            device: toDevice(device, device.id),
+            token,
+            profile: toProfile(account, new Date(now)),
+          })
+      })
       return reply
     },
   )
 
   app.get(
     '/auth/devices',
-    { schema: { response: { 200: devicesSchema, 401: errorSchema } } },
-    async (request, reply) => {
-      const auth = await authenticate(request)
-      if (!auth)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+    {
+      schema: {
+        response: { 200: devicesSchema, 401: errorSchema, 403: errorSchema },
+      },
+    },
+    async (request) => {
+      const auth = authOf(request)
       return (await repository.listDevices(auth.profile.id, new Date())).map(
         (device) => toDevice(device, auth.device?.id),
       )
@@ -396,12 +604,13 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       },
     },
     async (request, reply) => {
-      const profile = await getProfile(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const auth = authOf(request)
+      // A child signs its own device out; only an adult manages devices.
+      if (!isAdult(auth.actor) && request.params.id !== auth.device?.id)
+        return reply.status(403).send({ error: { code: 'FORBIDDEN' } })
       if (
         !(await repository.revokeDevice(
-          profile.id,
+          auth.profile.id,
           request.params.id,
           new Date(),
         ))
@@ -424,9 +633,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       },
     },
     async (request, reply) => {
-      const auth = await authenticate(request)
-      if (!auth)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const auth = authOf(request)
       // A browser session has no device key to replace.
       if (!auth.device)
         return reply.status(403).send({ error: { code: 'FORBIDDEN' } })
@@ -461,23 +668,23 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   app.get(
     '/me',
     { schema: { response: { 200: profileSchema, 401: errorSchema } } },
-    async (request, reply) => {
-      const profile = await getProfile(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
-      return reply.status(200).send(profile)
-    },
+    async (request) => authOf(request).profile,
   )
 
   app.get(
     '/me/photo',
-    { schema: { response: { 200: profilePhotoSchema, 401: errorSchema } } },
-    async (request, reply) => {
-      const profile = await getProfile(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
-      return { image: await repository.getProfilePhoto(profile.id) }
+    {
+      schema: {
+        response: {
+          200: profilePhotoSchema,
+          401: errorSchema,
+          403: errorSchema,
+        },
+      },
     },
+    async (request) => ({
+      image: await repository.getProfilePhoto(authOf(request).profile.id),
+    }),
   )
 
   app.post(
@@ -495,9 +702,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       },
     },
     async (request, reply) => {
-      const profile = await getProfile(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
+      const { profile } = authOf(request)
       const { image } = request.body
       if (image !== null) {
         const bytes = Buffer.from(image, 'base64')
@@ -523,18 +728,22 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       },
     },
     async (request, reply) => {
-      const profile = await getProfile(request)
-      if (!profile)
-        return reply.status(401).send({ error: { code: 'UNAUTHENTICATED' } })
-      if (profile.role !== 'ADMIN')
-        return reply.status(403).send({ error: { code: 'FORBIDDEN' } })
+      const { actor } = authOf(request)
+      // The operator sees the household; another adult, itself and the
+      // children linked to it.
+      const linked =
+        !actor.operator &&
+        (await accounts.listChildren(actor.id)).map(({ id }) => id)
       const now = new Date()
       return reply
         .status(200)
         .send(
-          (await repository.listProfiles()).map((account) =>
-            toProfile(account, now),
-          ),
+          (
+            await accounts.listHousehold(
+              actor.householdId,
+              linked ? [actor.id, ...linked] : undefined,
+            )
+          ).map((account) => toProfile(account, now)),
         )
     },
   )

@@ -1,13 +1,29 @@
 import { randomBytes } from 'node:crypto'
 import type { PrismaClient } from '../generated/prisma/client.js'
 
-const profile = {
+/**
+ * Profile of an account, with what `can()` needs: its status, its ACTIVE
+ * guardians and its privileges not revoked. Read again at every request,
+ * so a revocation applies to the next one.
+ */
+export const profile = {
   id: true,
   username: true,
   displayName: true,
   role: true,
+  status: true,
+  isOperator: true,
+  householdId: true,
   birthYear: true,
   birthMonth: true,
+  guardians: {
+    where: { status: 'ACTIVE' },
+    select: { guardianId: true },
+  },
+  privileges: {
+    where: { revokedAt: null },
+    select: { code: true, mode: true },
+  },
 } as const
 
 /** Birth year and month of a learner; the day is never stored. */
@@ -17,7 +33,7 @@ export interface BirthMonth {
 }
 
 /** Maps a birth month to its two columns, which are set or cleared together. */
-function birthColumns(birth: BirthMonth | null) {
+export function birthColumns(birth: BirthMonth | null) {
   if (
     birth &&
     !(
@@ -54,33 +70,46 @@ const device = {
 
 export function createAuthRepository(client: PrismaClient) {
   return {
-    findAccount: (email: string) =>
+    /** Account of a sign-in: an adult by email, a child by identifier. */
+    findAccount: (identifier: { email: string } | { username: string }) =>
       client.user.findUnique({
-        where: { email },
+        where: identifier,
         select: { ...profile, passwordHash: true },
       }),
+    /**
+     * Creates an account as given, for the tests and the scripts: the
+     * sign-up and the CLI go through the accounts repository.
+     */
     createAccount: async ({
       birth = null,
+      status = 'ACTIVE',
+      username = `u-${randomBytes(15).toString('hex')}`,
       ...data
     }: {
-      email: string
+      email?: string | null
+      username?: string
       displayName: string
       passwordHash: string
-      role: 'ADMIN' | 'LEARNER'
+      role: 'PARENT' | 'CHILD'
+      status?: 'PENDING_APPROVAL' | 'PENDING_CLAIM' | 'ACTIVE'
+      isOperator?: boolean
+      householdId?: string | null
       birth?: BirthMonth | null
     }) => {
-      if (birth && data.role !== 'LEARNER')
-        throw new RangeError('Only a learner has a birth month')
+      if (birth && data.role !== 'CHILD')
+        throw new RangeError('Only a child has a birth month')
       return client.user.create({
         data: {
           ...data,
           ...birthColumns(birth),
-          username: `u-${randomBytes(15).toString('hex')}`,
+          status,
+          username,
+          createdAt: new Date(),
         },
         select: profile,
       })
     },
-    /** Sets or clears the birth month; only a learner may have one. */
+    /** Sets or clears the birth month; only a child may have one. */
     async setBirthMonth(username: string, birth: BirthMonth | null) {
       const data = birthColumns(birth)
       const account = await client.user.findUnique({
@@ -88,7 +117,7 @@ export function createAuthRepository(client: PrismaClient) {
         select: { role: true },
       })
       if (!account) return 'missing' as const
-      if (birth && account.role !== 'LEARNER') return 'not-learner' as const
+      if (birth && account.role !== 'CHILD') return 'not-child' as const
       await client.user.update({ where: { username }, data })
       return 'updated' as const
     },

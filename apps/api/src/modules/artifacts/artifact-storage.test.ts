@@ -50,7 +50,7 @@ beforeAll(async () => {
       },
     },
   }))
-  cookie = (await harness.signIn('LEARNER')).cookie
+  cookie = (await harness.signIn('CHILD')).cookie
 })
 
 afterAll(() => harness?.close())

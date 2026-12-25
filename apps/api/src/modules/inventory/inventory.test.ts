@@ -37,10 +37,10 @@ beforeAll(async () => {
     },
     events,
   }))
-  const signedIn = await harness.signIn('LEARNER')
+  const signedIn = await harness.signIn('CHILD')
   learner = signedIn.cookie
   learnerId = signedIn.id
-  admin = (await harness.signIn('ADMIN')).cookie
+  admin = (await harness.signIn('PARENT')).cookie
 })
 
 afterAll(() => harness.close())
@@ -265,7 +265,7 @@ describe('inventory list', () => {
       inventory: database.inventory,
     }))
     try {
-      const cookie = (await scoped.signIn('LEARNER')).cookie
+      const cookie = (await scoped.signIn('CHILD')).cookie
       const add = (payload: object) =>
         scoped.app.inject({
           method: 'POST',
@@ -339,7 +339,7 @@ describe('inventory list', () => {
       inventory: database.inventory,
     }))
     try {
-      const account = await scoped.signIn('ADMIN')
+      const account = await scoped.signIn('PARENT')
       for (let index = 0; index < 51; index++)
         await scoped.database.inventory.create(account.id, {
           ...filament,

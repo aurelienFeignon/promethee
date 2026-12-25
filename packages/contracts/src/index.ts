@@ -1,4 +1,9 @@
 import { z } from 'zod'
+import {
+  accountStatusSchema,
+  birthMonthSchema,
+  privilegeCodeSchema,
+} from './accounts.js'
 
 export const liveSchema = z.object({ status: z.literal('ok') })
 export const readySchema = z.object({ status: z.literal('ready') })
@@ -27,6 +32,15 @@ export const errorCodeSchema = z.enum([
   'NETWORK_ERROR',
   'INVALID_RESPONSE',
   'ACCESS_REQUIRED',
+  'ACCOUNT_PENDING',
+  'PRIVILEGE_REQUIRED',
+  'PRIVILEGE_BLOCKED',
+  'REAUTH_REQUIRED',
+  'INVALID_INVITATION',
+  'GUARDIAN_REQUIRED',
+  'GUARDIAN_LIMIT',
+  'IDENTIFIER_TAKEN',
+  'FEATURE_UNAVAILABLE',
 ])
 export const errorSchema = z.object({
   error: z.object({
@@ -41,7 +55,8 @@ export type Info = z.infer<typeof infoSchema>
 export type ApiErrorCode = z.infer<typeof errorCodeSchema>
 export type ApiErrorBody = z.infer<typeof errorSchema>
 
-export const roleSchema = z.enum(['ADMIN', 'LEARNER'])
+/** Parent and child accounts (ADR 0003); the operator is a flag. */
+export const roleSchema = z.enum(['PARENT', 'CHILD'])
 export const usernameSchema = z
   .string()
   .trim()
@@ -57,20 +72,58 @@ export const accountEmailSchema = z
   .toLowerCase()
   .max(maxEmailLength)
   .pipe(z.email())
-export const loginSchema = z
-  .object({
-    email: accountEmailSchema,
-    password: z.string().min(1).max(maxPasswordLength),
-  })
-  .strict()
+const signInFields = {
+  /** An adult signs in by email, a child by its identifier. */
+  email: accountEmailSchema.optional(),
+  username: usernameSchema.optional(),
+  password: z.string().min(1).max(maxPasswordLength),
+}
+const oneIdentifier = (value: { email?: string; username?: string }) =>
+  (value.email === undefined) !== (value.username === undefined)
+export const loginSchema = z.object(signInFields).strict().refine(oneIdentifier)
 export const profileSchema = z.object({
   id: z.uuid(),
   username: usernameSchema,
   displayName: z.string(),
   role: roleSchema,
+  status: accountStatusSchema,
+  /** Operator of the instance, who approves the adults. */
+  operator: z.boolean(),
   /** Whole years computed from the birth month; null when it is unknown. */
   age: z.number().int().min(0).nullable(),
+  /** Codes usable now: the workshop for an approved adult (ADR 0003). */
+  privileges: z.array(privilegeCodeSchema),
 })
+
+/** Password of a new account, as for the CLI. */
+export const newPasswordSchema = z
+  .string()
+  .min(12)
+  .max(maxPasswordLength)
+  .regex(/^[^\r\n\0]+$/)
+export const displayNameSchema = z.string().trim().min(1).max(64)
+
+/** Public sign-up: an adult by email, a child without email. */
+export const signUpSchema = z.discriminatedUnion('role', [
+  z
+    .object({
+      role: z.literal('PARENT'),
+      email: accountEmailSchema,
+      displayName: displayNameSchema,
+      password: newPasswordSchema,
+    })
+    .strict(),
+  z
+    .object({
+      role: z.literal('CHILD'),
+      username: usernameSchema,
+      displayName: displayNameSchema,
+      password: newPasswordSchema,
+      birth: birthMonthSchema,
+    })
+    .strict(),
+])
+export type SignUp = z.input<typeof signUpSchema>
 export const maxProfilePhotoBytes = 128 * 1024
 export const profilePhotoSchema = z
   .object({
@@ -84,6 +137,7 @@ export const profilePhotoSchema = z
 
 export const profilesSchema = z.array(profileSchema)
 export type Login = z.input<typeof loginSchema>
+export type Role = z.infer<typeof roleSchema>
 export type Profile = z.infer<typeof profileSchema>
 
 /** Active device keys an account may hold at once. */
@@ -98,10 +152,25 @@ export const deviceNameSchema = z
   .min(1)
   .max(maxDeviceNameLength)
 
-/** Sign-in of a mobile device: the account password and a device name. */
-export const deviceSignInSchema = loginSchema
-  .extend({ deviceName: deviceNameSchema })
+/**
+ * Sign-in of a mobile device: the account password and a device name. A
+ * child's key is only issued with the password of a linked adult, typed on
+ * the device (ADR 0003).
+ */
+export const deviceSignInSchema = z
+  .object({
+    ...signInFields,
+    deviceName: deviceNameSchema,
+    guardian: z
+      .object({
+        email: accountEmailSchema,
+        password: z.string().min(1).max(maxPasswordLength),
+      })
+      .strict()
+      .optional(),
+  })
   .strict()
+  .refine(oneIdentifier)
 
 export const deviceSchema = z.object({
   id: z.uuid(),
@@ -128,6 +197,8 @@ export type DeviceSignIn = z.input<typeof deviceSignInSchema>
 export type Device = z.infer<typeof deviceSchema>
 export type DeviceKey = z.infer<typeof deviceKeySchema>
 export type DeviceSignInResult = z.infer<typeof deviceSignInResultSchema>
+
+export * from './accounts.js'
 
 export * from './curriculum.js'
 

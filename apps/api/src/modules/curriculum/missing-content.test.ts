@@ -47,8 +47,8 @@ beforeAll(async () => {
   }))
   // The first-sketch lesson stays unpublished: only another course exists.
   await harness.database.curriculum.publish(source, courseDigest(source))
-  learner = (await harness.signIn('LEARNER')).cookie
-  admin = (await harness.signIn('ADMIN')).cookie
+  learner = (await harness.signIn('CHILD')).cookie
+  admin = (await harness.signIn('PARENT')).cookie
 })
 
 afterAll(() => harness?.close())

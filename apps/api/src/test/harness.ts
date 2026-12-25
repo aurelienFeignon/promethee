@@ -3,6 +3,8 @@ import { copyFile, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { workshopPrivilegeCodes } from '@promethee/contracts'
+import type { WorkshopPrivilegeCode } from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
 import { createApp } from '../app'
 import type { AuthOptions } from '../modules/auth/routes'
@@ -10,6 +12,9 @@ import type { AuthOptions } from '../modules/auth/routes'
 type Database = Awaited<ReturnType<typeof createDatabase>>
 
 export const origin = 'http://localhost:5173'
+
+/** Household of the accounts created by `signIn`. */
+export const testHousehold = '00000000-0000-4000-8000-000000000001'
 
 /**
  * Copies the SQLite template migrated once by `vitest.global-setup.ts` into
@@ -47,19 +52,67 @@ export async function createHarness(
     }),
     auth: {
       repository: database.auth,
+      accounts: database.accounts,
       origins: new Set(origins),
       ...configure(database, folder),
     },
   })
 
-  /** Creates an account with a valid session and returns its cookie. */
-  async function signIn(role: 'ADMIN' | 'LEARNER') {
-    const account = await database.auth.createAccount({
-      email: `${randomUUID()}@example.com`,
-      displayName: role === 'ADMIN' ? 'Test Admin' : 'Test Learner',
-      role,
-      passwordHash: 'unused',
-    })
+  /**
+   * Creates an approved account with a valid session and returns its
+   * cookie. A parent is the operator unless `operator` is false. A child is
+   * linked to `guardian` (a new parent by default) and holds `grants`, every
+   * workshop code by default, as a former learner after the migration.
+   */
+  async function signIn(
+    role: 'PARENT' | 'CHILD',
+    {
+      operator = true,
+      guardian,
+      grants = workshopPrivilegeCodes,
+      status = 'ACTIVE',
+    }: {
+      operator?: boolean
+      guardian?: string
+      grants?: readonly WorkshopPrivilegeCode[]
+      status?: 'ACTIVE' | 'PENDING_APPROVAL' | 'PENDING_CLAIM'
+    } = {},
+  ) {
+    const adult = (isOperator: boolean) =>
+      database.auth.createAccount({
+        email: `${randomUUID()}@example.com`,
+        displayName: isOperator ? 'Test Admin' : 'Test Guardian',
+        role: 'PARENT',
+        passwordHash: 'unused',
+        isOperator,
+        householdId: testHousehold,
+      })
+    let account: Awaited<ReturnType<typeof adult>>
+    let guardianId: string | undefined
+    if (role === 'PARENT' && status === 'ACTIVE')
+      account = await adult(operator)
+    else if (status !== 'ACTIVE')
+      account = await database.auth.createAccount({
+        email: role === 'PARENT' ? `${randomUUID()}@example.com` : null,
+        displayName: 'Test Pending',
+        role,
+        passwordHash: 'unused',
+        status,
+      })
+    else {
+      guardianId = guardian ?? (await adult(false)).id
+      const username = `c-${randomBytes(8).toString('hex')}`
+      await database.accounts.createActive(
+        { role: 'CHILD', username, guardianId, birth: null, grants },
+        {
+          displayName: 'Test Learner',
+          passwordHash: 'unused',
+          householdId: testHousehold,
+        },
+        new Date(),
+      )
+      account = (await database.auth.findAccount({ username }))!
+    }
     const token = randomBytes(32).toString('hex')
     await database.auth.createSession(
       account.id,
@@ -67,7 +120,7 @@ export async function createHarness(
       new Date(Date.now() + 60_000),
       new Date(),
     )
-    return { ...account, cookie: 'promethee_session=' + token }
+    return { ...account, guardianId, cookie: 'promethee_session=' + token }
   }
 
   async function close() {

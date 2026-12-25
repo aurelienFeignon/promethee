@@ -44,12 +44,12 @@ describe('GET /me', () => {
   it('computes the age at request time without exposing the birth month', async () => {
     const harness = await createHarness(() => ({}))
     try {
-      const learner = await harness.signIn('LEARNER')
+      const learner = await harness.signIn('CHILD')
       await harness.database.auth.setBirthMonth(learner.username, {
         year: 2015,
         month: 6,
       })
-      const admin = await harness.signIn('ADMIN')
+      const admin = await harness.signIn('PARENT')
       const me = (cookie: string) =>
         harness.app.inject({ url: '/api/v1/me', headers: { cookie } })
 
@@ -60,8 +60,11 @@ describe('GET /me', () => {
         id: learner.id,
         username: learner.username,
         displayName: 'Test Learner',
-        role: 'LEARNER',
+        role: 'CHILD',
+        status: 'ACTIVE',
+        operator: false,
         age: 10,
+        privileges: expect.arrayContaining(['courses.read']),
       })
       expect(before.body).not.toMatch(/birth|2015/)
       vi.setSystemTime(new Date('2026-06-01T00:00:00Z'))

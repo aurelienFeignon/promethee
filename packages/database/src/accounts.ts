@@ -1,0 +1,582 @@
+import { randomBytes } from 'node:crypto'
+import { invitationAttempts, privilegeRequirements } from '@promethee/contracts'
+import type {
+  PrivilegeCode,
+  PrivilegeMode,
+  WorkshopPrivilegeCode,
+} from '@promethee/contracts'
+import type { Prisma, PrismaClient } from '../generated/prisma/client.js'
+import { birthColumns, profile } from './auth.js'
+import type { BirthMonth } from './auth.js'
+
+type Transaction = Prisma.TransactionClient
+
+const day = 24 * 60 * 60 * 1000
+/** An account still pending after this long is purged with its data. */
+export const pendingRetentionMs = 30 * day
+/** The journal keeps a year of events. */
+export const journalRetentionMs = 365 * day
+/** Least delay between two USED_DENIED events of one child and code. */
+const deniedEveryMs = 60 * 60 * 1000
+
+/** A unique constraint refused the write (email or identifier taken). */
+function isUniqueViolation(error: unknown) {
+  return error instanceof Error && 'code' in error && error.code === 'P2002'
+}
+
+const childFields = {
+  id: true,
+  displayName: true,
+  username: true,
+  birthYear: true,
+  birthMonth: true,
+  guardians: {
+    where: { status: 'ACTIVE' },
+    select: { guardian: { select: { id: true, displayName: true } } },
+    orderBy: { activatedAt: 'asc' },
+  },
+  privileges: {
+    select: {
+      code: true,
+      mode: true,
+      grantedAt: true,
+      revokedAt: true,
+      revokedById: true,
+      grantedBy: { select: { displayName: true } },
+      revokedBy: { select: { displayName: true } },
+    },
+    orderBy: { code: 'asc' },
+  },
+} as const satisfies Prisma.UserSelect
+
+/** Codes that need `code`, directly or not: revoked along with it. */
+function dependents(code: string): string[] {
+  const direct = Object.entries(privilegeRequirements)
+    .filter(([, needed]) => needed.some((value) => value === code))
+    .map(([dependent]) => dependent)
+  return direct.flatMap((dependent) => [dependent, ...dependents(dependent)])
+}
+
+/** Active ACTIVE guardians of a child. */
+async function guardianIds(transaction: Transaction, childId: string) {
+  const links = await transaction.guardianLink.findMany({
+    where: { childId, status: 'ACTIVE' },
+    select: { guardianId: true },
+  })
+  return links.flatMap(({ guardianId }) => (guardianId ? [guardianId] : []))
+}
+
+export type PrivilegeChangeResult =
+  | { result: 'saved' }
+  | { result: 'blocked'; code: string }
+  | { result: 'requirement'; code: string }
+
+export type ClaimResult =
+  | { result: 'claimed' | 'joined'; childId: string }
+  | { result: 'invalid' }
+  | { result: 'limit' }
+
+export function createAccountsRepository(client: PrismaClient) {
+  return {
+    /**
+     * Public sign-up: an adult waits for the operator, a child for an adult
+     * who claims it. Null when the email or the identifier is taken.
+     */
+    async signUp(
+      account:
+        | { role: 'PARENT'; email: string }
+        | { role: 'CHILD'; username: string; birth: BirthMonth },
+      fields: { displayName: string; passwordHash: string },
+      now: Date,
+    ) {
+      try {
+        return await client.user.create({
+          data: {
+            ...fields,
+            ...(account.role === 'PARENT'
+              ? {
+                  role: 'PARENT',
+                  status: 'PENDING_APPROVAL',
+                  email: account.email,
+                  username: `u-${randomBytes(15).toString('hex')}`,
+                }
+              : {
+                  role: 'CHILD',
+                  status: 'PENDING_CLAIM',
+                  username: account.username,
+                  ...birthColumns(account.birth),
+                }),
+            createdAt: now,
+          },
+          select: profile,
+        })
+      } catch (error) {
+        if (isUniqueViolation(error)) return null
+        throw error
+      }
+    },
+    /** The operator of the instance, if one exists. */
+    findOperator: () =>
+      client.user.findFirst({
+        where: { isOperator: true, status: 'ACTIVE' },
+        select: { id: true, householdId: true },
+      }),
+    /** Household of an approved adult, by email (CLI). */
+    findAdult: (email: string) =>
+      client.user.findFirst({
+        where: { email, role: 'PARENT', status: 'ACTIVE' },
+        select: { id: true, householdId: true },
+      }),
+    listPendingAdults: () =>
+      client.user.findMany({
+        where: { role: 'PARENT', status: 'PENDING_APPROVAL' },
+        select: { id: true, displayName: true, email: true, createdAt: true },
+        orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+      }),
+    async approveAdult(id: string, householdId: string) {
+      const result = await client.user.updateMany({
+        where: { id, role: 'PARENT', status: 'PENDING_APPROVAL' },
+        data: { status: 'ACTIVE', householdId },
+      })
+      return result.count === 1
+    },
+    /** Deletes an adult never approved, who holds no data yet. */
+    async refuseAdult(id: string) {
+      const result = await client.user.deleteMany({
+        where: { id, role: 'PARENT', status: 'PENDING_APPROVAL' },
+      })
+      return result.count === 1
+    },
+    /**
+     * Opens the invitation code of a child waiting to be claimed. A new code
+     * ends the previous one. False when the child is no longer waiting.
+     */
+    openChildInvitation: (childId: string, hash: string, expiresAt: Date) =>
+      client.$transaction(async (transaction) => {
+        const waiting = await transaction.user.count({
+          where: { id: childId, role: 'CHILD', status: 'PENDING_CLAIM' },
+        })
+        if (!waiting) return false
+        await transaction.guardianLink.deleteMany({
+          where: { childId, status: 'PENDING', invitedById: null },
+        })
+        await transaction.guardianLink.create({
+          data: {
+            childId,
+            status: 'PENDING',
+            inviteHash: hash,
+            inviteExpiresAt: expiresAt,
+          },
+        })
+        return true
+      }),
+    /**
+     * Invitation of the second holder of parental authority by a guardian.
+     * A new code of the same guardian ends the previous one. False when the
+     * child already has two guardians.
+     */
+    openGuardianInvitation: (
+      childId: string,
+      inviterId: string,
+      hash: string,
+      expiresAt: Date,
+    ) =>
+      client.$transaction(async (transaction) => {
+        if ((await guardianIds(transaction, childId)).length >= 2) return false
+        await transaction.guardianLink.deleteMany({
+          where: { childId, status: 'PENDING', invitedById: inviterId },
+        })
+        await transaction.guardianLink.create({
+          data: {
+            childId,
+            invitedById: inviterId,
+            status: 'PENDING',
+            inviteHash: hash,
+            inviteExpiresAt: expiresAt,
+          },
+        })
+        return true
+      }),
+    /**
+     * Claims an invitation for the approved adult `adultId`: the child's own
+     * code links a waiting child, a guardian's code adds the second
+     * guardian. A wrong code counts against every open invitation, which
+     * ends at its fifth wrong code: the code typed names none of them.
+     */
+    claim: (adultId: string, hash: string, now: Date) =>
+      client.$transaction(async (transaction): Promise<ClaimResult> => {
+        const link = await transaction.guardianLink.findFirst({
+          where: {
+            inviteHash: hash,
+            status: 'PENDING',
+            inviteExpiresAt: { gt: now },
+            failedAttempts: { lt: invitationAttempts },
+          },
+          select: {
+            id: true,
+            childId: true,
+            invitedById: true,
+            child: { select: { status: true } },
+          },
+        })
+        if (!link) {
+          await transaction.guardianLink.updateMany({
+            where: { status: 'PENDING', inviteExpiresAt: { gt: now } },
+            data: { failedAttempts: { increment: 1 } },
+          })
+          await transaction.guardianLink.deleteMany({
+            where: {
+              status: 'PENDING',
+              failedAttempts: { gte: invitationAttempts },
+            },
+          })
+          return { result: 'invalid' }
+        }
+        const guardians = await guardianIds(transaction, link.childId)
+        const claiming = link.child.status === 'PENDING_CLAIM'
+        if (
+          guardians.includes(adultId) ||
+          (!claiming && link.invitedById === null)
+        )
+          return { result: 'invalid' }
+        if (guardians.length >= 2) return { result: 'limit' }
+        const adult = await transaction.user.findUniqueOrThrow({
+          where: { id: adultId },
+          select: { householdId: true },
+        })
+        // Single use: the code is gone once claimed.
+        await transaction.guardianLink.delete({ where: { id: link.id } })
+        await transaction.guardianLink.create({
+          data: {
+            childId: link.childId,
+            guardianId: adultId,
+            invitedById: link.invitedById,
+            status: 'ACTIVE',
+            activatedAt: now,
+          },
+        })
+        if (claiming)
+          await transaction.user.update({
+            where: { id: link.childId },
+            data: { status: 'ACTIVE', householdId: adult.householdId },
+          })
+        return {
+          result: claiming ? 'claimed' : 'joined',
+          childId: link.childId,
+        }
+      }),
+    /** Whether `adultId` is an ACTIVE guardian of the ACTIVE child. */
+    async isGuardian(adultId: string, childId: string) {
+      return (
+        (await client.guardianLink.count({
+          where: {
+            guardianId: adultId,
+            childId,
+            status: 'ACTIVE',
+            child: { status: 'ACTIVE', role: 'CHILD' },
+          },
+        })) === 1
+      )
+    },
+    /** Children of a guardian, or every claimed child for `null`. */
+    listChildren: (guardianId: string | null) =>
+      client.user.findMany({
+        where: {
+          role: 'CHILD',
+          status: 'ACTIVE',
+          ...(guardianId && {
+            guardians: { some: { guardianId, status: 'ACTIVE' } },
+          }),
+        },
+        select: childFields,
+        orderBy: [{ displayName: 'asc' }, { id: 'asc' }],
+      }),
+    getChild: (childId: string) =>
+      client.user.findFirst({
+        where: { id: childId, role: 'CHILD', status: 'ACTIVE' },
+        select: childFields,
+      }),
+    /**
+     * Applies the revocations, then the grants, of one save. Nothing is
+     * written when a grant is blocked by the other guardian's revocation
+     * or misses a requirement. Revoking a code revokes the codes that need
+     * it. Every change is journaled.
+     */
+    changePrivileges: (
+      childId: string,
+      actorId: string,
+      changes: {
+        grant: { code: PrivilegeCode; mode: PrivilegeMode }[]
+        revoke: PrivilegeCode[]
+      },
+      now: Date,
+    ) =>
+      client.$transaction(
+        async (transaction): Promise<PrivilegeChangeResult> => {
+          const rows = await transaction.privilegeGrant.findMany({
+            where: { childId },
+            select: {
+              code: true,
+              mode: true,
+              revokedAt: true,
+              revokedById: true,
+            },
+          })
+          const byCode = new Map(rows.map((row) => [row.code, row]))
+          const guardians = await guardianIds(transaction, childId)
+          const revoked = new Set(
+            changes.revoke.flatMap((code) => [code, ...dependents(code)]),
+          )
+          const held = new Set([
+            ...rows
+              .filter((row) => !row.revokedAt && !revoked.has(row.code))
+              .map((row) => row.code),
+            ...changes.grant.map(({ code }) => code),
+          ])
+          for (const { code } of changes.grant) {
+            const row = byCode.get(code)
+            if (
+              row?.revokedAt &&
+              row.revokedById &&
+              row.revokedById !== actorId &&
+              guardians.includes(row.revokedById)
+            )
+              return { result: 'blocked', code }
+            const needed =
+              privilegeRequirements[code as WorkshopPrivilegeCode] ?? []
+            const missing = needed.find((value) => !held.has(value))
+            if (missing) return { result: 'requirement', code: missing }
+          }
+          for (const code of revoked) {
+            if (changes.grant.some((grant) => grant.code === code)) continue
+            const row = byCode.get(code)
+            if (!row || row.revokedAt) continue
+            await transaction.privilegeGrant.update({
+              where: { childId_code: { childId, code } },
+              data: { revokedAt: now, revokedById: actorId },
+            })
+            await transaction.privilegeEvent.create({
+              data: {
+                childId,
+                code,
+                type: 'REVOKED',
+                mode: row.mode,
+                actorId,
+                createdAt: now,
+              },
+            })
+          }
+          for (const { code, mode } of changes.grant) {
+            const row = byCode.get(code)
+            if (row && !row.revokedAt && row.mode === mode) continue
+            const active = row && !row.revokedAt
+            await transaction.privilegeGrant.upsert({
+              where: { childId_code: { childId, code } },
+              create: {
+                childId,
+                code,
+                mode,
+                grantedById: actorId,
+                grantedAt: now,
+              },
+              update: active
+                ? { mode }
+                : {
+                    mode,
+                    grantedById: actorId,
+                    grantedAt: now,
+                    revokedAt: null,
+                    revokedById: null,
+                  },
+            })
+            await transaction.privilegeEvent.create({
+              data: {
+                childId,
+                code,
+                type: active ? 'CHANGED' : 'GRANTED',
+                mode,
+                actorId,
+                createdAt: now,
+              },
+            })
+          }
+          return { result: 'saved' }
+        },
+      ),
+    /** Lifts the caller's own revocation, so the other guardian may grant. */
+    async liftBlock(childId: string, actorId: string, code: string) {
+      const result = await client.privilegeGrant.updateMany({
+        where: {
+          childId,
+          code,
+          revokedById: actorId,
+          revokedAt: { not: null },
+        },
+        data: { revokedById: null },
+      })
+      return result.count === 1
+    },
+    /** One page of the journal of a child, newest first. */
+    journal: (childId: string, skip: number, take: number) =>
+      client.privilegeEvent.findMany({
+        where: { childId },
+        select: {
+          id: true,
+          type: true,
+          code: true,
+          mode: true,
+          createdAt: true,
+          actor: { select: { displayName: true } },
+        },
+        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        skip,
+        take,
+      }),
+    /**
+     * Journals a request refused for want of `code`, at most once an hour
+     * per child and code, so that a screen retrying does not flood it.
+     */
+    async recordDenied(childId: string, code: string, now: Date) {
+      const recent = await client.privilegeEvent.count({
+        where: {
+          childId,
+          code,
+          type: 'USED_DENIED',
+          createdAt: { gt: new Date(now.getTime() - deniedEveryMs) },
+        },
+      })
+      if (!recent)
+        await client.privilegeEvent.create({
+          data: { childId, code, type: 'USED_DENIED', createdAt: now },
+        })
+    },
+    async setChildBirth(childId: string, birth: BirthMonth) {
+      await client.user.update({
+        where: { id: childId },
+        data: birthColumns(birth),
+      })
+    },
+    /**
+     * Creates an approved account from the CLI: the operator, an adult of
+     * its household, or a child linked to `guardianId` with `grants` in
+     * AUTONOMOUS mode. Null when the email or identifier is taken.
+     */
+    async createActive(
+      account:
+        | { role: 'PARENT'; email: string; operator: boolean }
+        | {
+            role: 'CHILD'
+            username: string
+            guardianId: string
+            birth: BirthMonth | null
+            grants: readonly WorkshopPrivilegeCode[]
+          },
+      fields: {
+        displayName: string
+        passwordHash: string
+        householdId: string | null
+      },
+      now: Date,
+    ) {
+      try {
+        return await client.$transaction(async (transaction) => {
+          const created = await transaction.user.create({
+            data: {
+              ...fields,
+              status: 'ACTIVE',
+              createdAt: now,
+              ...(account.role === 'PARENT'
+                ? {
+                    role: 'PARENT',
+                    email: account.email,
+                    isOperator: account.operator,
+                    username: `u-${randomBytes(15).toString('hex')}`,
+                  }
+                : {
+                    role: 'CHILD',
+                    username: account.username,
+                    ...birthColumns(account.birth),
+                  }),
+            },
+            select: { id: true },
+          })
+          if (account.role === 'CHILD') {
+            await transaction.guardianLink.create({
+              data: {
+                childId: created.id,
+                guardianId: account.guardianId,
+                status: 'ACTIVE',
+                activatedAt: now,
+              },
+            })
+            for (const code of account.grants) {
+              const grant = {
+                childId: created.id,
+                code,
+                mode: 'AUTONOMOUS' as const,
+              }
+              await transaction.privilegeGrant.create({
+                data: {
+                  ...grant,
+                  grantedById: account.guardianId,
+                  grantedAt: now,
+                },
+              })
+              await transaction.privilegeEvent.create({
+                data: {
+                  ...grant,
+                  type: 'GRANTED',
+                  actorId: account.guardianId,
+                  createdAt: now,
+                },
+              })
+            }
+          }
+          return created
+        })
+      } catch (error) {
+        if (isUniqueViolation(error)) return null
+        throw error
+      }
+    },
+    /** Approved accounts of a household, for the directory. */
+    listHousehold: (householdId: string | null, ids?: string[]) =>
+      client.user.findMany({
+        where: {
+          status: 'ACTIVE',
+          ...(ids ? { id: { in: ids } } : { householdId }),
+        },
+        select: profile,
+        orderBy: [{ displayName: 'asc' }, { id: 'asc' }],
+      }),
+    /**
+     * Daily purge: accounts pending for 30 days with their data (the
+     * accounts from before the migration have no date and are all
+     * approved), expired invitations and the journal older than a year.
+     */
+    purge: (now: Date) =>
+      client.$transaction(async (transaction) => {
+        const accounts = await transaction.user.deleteMany({
+          where: {
+            status: { in: ['PENDING_APPROVAL', 'PENDING_CLAIM'] },
+            createdAt: { lte: new Date(now.getTime() - pendingRetentionMs) },
+          },
+        })
+        const invitations = await transaction.guardianLink.deleteMany({
+          where: { status: 'PENDING', inviteExpiresAt: { lte: now } },
+        })
+        const events = await transaction.privilegeEvent.deleteMany({
+          where: {
+            createdAt: { lte: new Date(now.getTime() - journalRetentionMs) },
+          },
+        })
+        return {
+          accounts: accounts.count,
+          invitations: invitations.count,
+          events: events.count,
+        }
+      }),
+  }
+}
+
+export type AccountsRepository = ReturnType<typeof createAccountsRepository>

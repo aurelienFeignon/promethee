@@ -47,8 +47,8 @@ beforeAll(async () => {
     },
     events,
   }))
-  learner = await harness.signIn('LEARNER')
-  admin = await harness.signIn('ADMIN')
+  learner = await harness.signIn('CHILD')
+  admin = await harness.signIn('PARENT')
 })
 
 afterAll(() => harness.close())

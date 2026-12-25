@@ -57,7 +57,7 @@ describe('setAccountEmail', () => {
     const account = await database.auth.createAccount({
       email: 'before@example.com',
       displayName: 'Mail',
-      role: 'LEARNER',
+      role: 'CHILD',
       passwordHash: 'unused',
     })
     expect(
@@ -66,10 +66,14 @@ describe('setAccountEmail', () => {
         'after@example.com',
       ),
     ).toBe(true)
-    expect(await database.auth.findAccount('after@example.com')).toMatchObject({
+    expect(
+      await database.auth.findAccount({ email: 'after@example.com' }),
+    ).toMatchObject({
       id: account.id,
     })
-    expect(await database.auth.findAccount('before@example.com')).toBeNull()
+    expect(
+      await database.auth.findAccount({ email: 'before@example.com' }),
+    ).toBeNull()
     expect(
       await database.auth.setAccountEmail('nobody', 'other@example.com'),
     ).toBe(false)
@@ -87,7 +91,7 @@ describe('birth month', () => {
     const learner = await database.auth.createAccount({
       email: 'born@example.com',
       displayName: 'Born',
-      role: 'LEARNER',
+      role: 'CHILD',
       passwordHash: 'unused',
       birth: { year: 2015, month: 6 },
     })
@@ -115,7 +119,7 @@ describe('birth month', () => {
     const learner = await database.auth.createAccount({
       email: 'partial@example.com',
       displayName: 'Partial',
-      role: 'LEARNER',
+      role: 'CHILD',
       passwordHash: 'unused',
       birth: { year: 2015, month: 6 },
     })
@@ -137,16 +141,18 @@ describe('birth month', () => {
       database.auth.createAccount({
         email: 'admin-born@example.com',
         displayName: 'Admin',
-        role: 'ADMIN',
+        role: 'PARENT',
         passwordHash: 'unused',
         birth: { year: 1985, month: 3 },
       }),
     ).rejects.toThrow(RangeError)
-    expect(await database.auth.findAccount('admin-born@example.com')).toBeNull()
+    expect(
+      await database.auth.findAccount({ email: 'admin-born@example.com' }),
+    ).toBeNull()
     const admin = await database.auth.createAccount({
       email: 'admin-plain@example.com',
       displayName: 'Admin',
-      role: 'ADMIN',
+      role: 'PARENT',
       passwordHash: 'unused',
     })
     expect(
@@ -154,7 +160,7 @@ describe('birth month', () => {
         year: 1985,
         month: 3,
       }),
-    ).toBe('not-learner')
+    ).toBe('not-child')
     expect(await database.auth.setBirthMonth(admin.username, null)).toBe(
       'updated',
     )
@@ -167,7 +173,7 @@ describe('attachArtifact', () => {
     const user = await database.auth.createAccount({
       email: `${randomUUID()}@example.com`,
       displayName: 'Attacher',
-      role: 'ADMIN',
+      role: 'PARENT',
       passwordHash: 'unused',
     })
     const project = await database.projects.create(user.id, {

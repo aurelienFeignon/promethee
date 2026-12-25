@@ -149,14 +149,14 @@ export const learner = {
   id: '9f7d4f08-2d43-4b61-9c39-2f1ab8a0f001',
   username: 'louve',
   displayName: 'Louve',
-  role: 'LEARNER' as const,
+  role: 'CHILD' as const,
   age: 11,
 }
 export const admin = {
   id: '9f7d4f08-2d43-4b61-9c39-2f1ab8a0f002',
   username: 'papa',
   displayName: 'Papa',
-  role: 'ADMIN' as const,
+  role: 'PARENT' as const,
   age: null,
 }
 

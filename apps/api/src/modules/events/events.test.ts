@@ -81,6 +81,16 @@ function frames(response: Response) {
   }
 }
 
+/** Revokes `projects.read` as the guardian would, without its password. */
+async function reconfirmAndRevoke(guardianId: string, childId: string) {
+  await harness.database.accounts.changePrivileges(
+    childId,
+    guardianId,
+    { grant: [], revoke: ['projects.read'] },
+    new Date(),
+  )
+}
+
 function send(
   method: 'POST' | 'PATCH' | 'PUT' | 'DELETE',
   url: string,
@@ -96,6 +106,75 @@ function send(
 }
 
 describe('GET /api/v1/events', () => {
+  it('refuses a pending account and filters the notices by its privileges', async () => {
+    const pending = await harness.signIn('CHILD', { status: 'PENDING_CLAIM' })
+    const refused = await openStream(pending.cookie)
+    expect(refused.status).toBe(403)
+    expect(await refused.json()).toEqual({ error: { code: 'ACCOUNT_PENDING' } })
+
+    // Projects, but not the library: the notices of the project files are
+    // about data the child cannot read.
+    const admin = await harness.signIn('PARENT')
+    const child = await harness.signIn('CHILD', {
+      guardian: admin.id,
+      grants: ['projects.read'],
+    })
+    const controller = new AbortController()
+    const response = await openStream(child.cookie, controller.signal)
+    try {
+      const stream = frames(response)
+      expect(await stream.next()).toBe('retry: 5000')
+      const project = (
+        await send('POST', '/projects', admin.cookie, {
+          title: 'Hidden files',
+          description: '',
+        })
+      ).json<{ id: string }>()
+      expect(await stream.nextEvent()).toMatchObject({
+        type: 'project.created',
+      })
+      const stl = Buffer.alloc(134)
+      stl.writeUInt32LE(1, 80)
+      const file = (
+        await harness.app.inject({
+          method: 'POST',
+          url: '/api/v1/artifacts',
+          headers: {
+            cookie: admin.cookie,
+            origin,
+            'content-type': 'application/octet-stream',
+            'x-artifact-name': 'hidden.stl',
+          },
+          payload: stl,
+        })
+      ).json<{ id: string }>()
+      expect(
+        (
+          await send(
+            'PUT',
+            `/projects/${project.id}/artifacts/${file.id}`,
+            admin.cookie,
+          )
+        ).statusCode,
+      ).toBe(201)
+      const second = (
+        await send('POST', '/projects', admin.cookie, {
+          title: 'Visible',
+          description: '',
+        })
+      ).json<{ id: string }>()
+      expect(await stream.nextEvent()).toMatchObject({
+        type: 'project.created',
+        projectId: second.id,
+      })
+      // Revoking a privilege the stream opened with ends it.
+      await reconfirmAndRevoke(admin.id, child.id)
+      expect(await stream.ended()).toBe(true)
+    } finally {
+      controller.abort()
+    }
+  })
+
   it('requires a session', async () => {
     const response = await openStream()
     expect(response.status).toBe(401)
@@ -105,8 +184,8 @@ describe('GET /api/v1/events', () => {
   })
 
   it('notifies a profile of the writes made by another account', async () => {
-    const learner = await harness.signIn('LEARNER')
-    const admin = await harness.signIn('ADMIN')
+    const learner = await harness.signIn('CHILD')
+    const admin = await harness.signIn('PARENT')
     const controller = new AbortController()
     const response = await openStream(learner.cookie, controller.signal)
     try {
@@ -176,8 +255,8 @@ describe('GET /api/v1/events', () => {
   })
 
   it('notifies attachments only when the project files change', async () => {
-    const learner = await harness.signIn('LEARNER')
-    const admin = await harness.signIn('ADMIN')
+    const learner = await harness.signIn('CHILD')
+    const admin = await harness.signIn('PARENT')
     const project = (
       await send('POST', '/projects', admin.cookie, {
         title: 'Rover',
@@ -231,7 +310,7 @@ describe('GET /api/v1/events', () => {
   })
 
   it('limits the open streams per account and releases aborted ones', async () => {
-    const learner = await harness.signIn('LEARNER')
+    const learner = await harness.signIn('CHILD')
     const controllers = Array.from({ length: 5 }, () => new AbortController())
     try {
       for (const controller of controllers)
@@ -245,12 +324,8 @@ describe('GET /api/v1/events', () => {
       })
       const other = new AbortController()
       expect(
-        (
-          await openStream(
-            (await harness.signIn('LEARNER')).cookie,
-            other.signal,
-          )
-        ).status,
+        (await openStream((await harness.signIn('CHILD')).cookie, other.signal))
+          .status,
       ).toBe(200)
       other.abort()
 
@@ -270,7 +345,7 @@ describe('GET /api/v1/events', () => {
   })
 
   it('ends the stream at the next heartbeat after logout', async () => {
-    const learner = await harness.signIn('LEARNER')
+    const learner = await harness.signIn('CHILD')
     const response = await openStream(learner.cookie)
     const stream = frames(response)
     expect(await stream.next()).toBe('retry: 5000')
@@ -284,7 +359,7 @@ describe('GET /api/v1/events', () => {
   })
 
   it('keeps the stream open when a session check fails', async () => {
-    const learner = await harness.signIn('LEARNER')
+    const learner = await harness.signIn('CHILD')
     const response = await openStream(learner.cookie)
     const stream = frames(response)
     expect(await stream.next()).toBe('retry: 5000')
@@ -305,7 +380,7 @@ describe('GET /api/v1/events', () => {
   })
 
   it('ends the stream after repeated failed session checks', async () => {
-    const learner = await harness.signIn('LEARNER')
+    const learner = await harness.signIn('CHILD')
     const response = await openStream(learner.cookie)
     const stream = frames(response)
     expect(await stream.next()).toBe('retry: 5000')
@@ -317,7 +392,7 @@ describe('GET /api/v1/events', () => {
 
   it('cuts the open streams when the server closes', async () => {
     const { started, address } = await start()
-    const learner = await started.signIn('LEARNER')
+    const learner = await started.signIn('CHILD')
     const response = await openStream(learner.cookie, undefined, address)
     const stream = frames(response)
     expect(await stream.next()).toBe('retry: 5000')

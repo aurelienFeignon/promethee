@@ -286,10 +286,13 @@ export function createCurriculumRepository(client: PrismaClient) {
         where: { learnerId_lessonId: { learnerId, lessonId } },
         select: { reviewedAt: true, masteredAt: true },
       }),
-    listPracticalCandidates: (lessonId: string) =>
+    /** Children who may be reviewed; `childIds` narrows them (guardian). */
+    listPracticalCandidates: (lessonId: string, childIds: string[] | null) =>
       client.user.findMany({
         where: {
-          role: 'LEARNER',
+          role: 'CHILD',
+          status: 'ACTIVE',
+          ...(childIds && { id: { in: childIds } }),
           completions: { some: { lessonId } },
           exerciseResults: {
             some: { lessonId, firstCorrectAt: { not: null } },
@@ -316,7 +319,7 @@ export function createCurriculumRepository(client: PrismaClient) {
         const eligible = await transaction.user.findUnique({
           where: {
             id: learnerId,
-            role: 'LEARNER',
+            role: 'CHILD',
             completions: { some: { lessonId } },
             exerciseResults: {
               some: { lessonId, firstCorrectAt: { not: null } },

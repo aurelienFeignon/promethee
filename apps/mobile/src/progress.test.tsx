@@ -258,7 +258,7 @@ it('tells an empty history', async () => {
 })
 
 describe('practical reviews of the administrator', () => {
-  const admin = { ...profile, role: 'ADMIN', displayName: 'Papa' }
+  const admin = { ...profile, role: 'PARENT', displayName: 'Papa' }
   const learner = {
     id: id(5),
     displayName: 'Louve',
