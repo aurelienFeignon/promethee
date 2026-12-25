@@ -1,6 +1,6 @@
 # Feuille de route
 
-Le MVP couvre les phases 0 à 4. Les phases 0 à 3 sont implémentées pour le premier parcours. La première tranche des projets collaboratifs est validée. La première compétence FreeCAD couvre les quatre niveaux. La phase 6 est livrée. La phase 7 a livré l’inventaire de l’atelier et la nomenclature des projets. La phase 8 a livré le socle de l’application Android et sa lecture hors ligne chiffrée. La phase 9 a ses décisions rédigées (T0), ses tranches T1 (comptes parent et enfant, privilèges par fonctionnalité), T2 (coffre de clés des fournisseurs, réservé aux adultes), T3 (conversation de l’adulte avec l’assistant) et T4 (outils de lecture et « il manque X »), T5 (ouverture de l’assistant à l’enfant, sur le site) et T6 (plans de projet) livrées et déployées.
+Le MVP couvre les phases 0 à 4. Les phases 0 à 3 sont implémentées pour le premier parcours. La première tranche des projets collaboratifs est validée. La première compétence FreeCAD couvre les quatre niveaux. La phase 6 est livrée. La phase 7 a livré l’inventaire de l’atelier et la nomenclature des projets. La phase 8 a livré le socle de l’application Android et sa lecture hors ligne chiffrée. La phase 9 a ses décisions rédigées (T0), ses tranches T1 (comptes parent et enfant, privilèges par fonctionnalité), T2 (coffre de clés des fournisseurs, réservé aux adultes), T3 (conversation de l’adulte avec l’assistant) et T4 (outils de lecture et « il manque X »), T5 (ouverture de l’assistant à l’enfant, sur le site), T6 (plans de projet) et T7 (gabarits 3D réglables) livrées et déployées.
 
 | Phase                           | État et objectif                                                                                                           | Critère d’acceptation                                                                                                                           | Dépendances                                             |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
@@ -13,7 +13,7 @@ Le MVP couvre les phases 0 à 4. Les phases 0 à 3 sont implémentées pour le p
 | 6 · Bibliothèque et 3D          | Fichiers STL, aperçu 3D, projets et réalisations livrés                                                                    | Téléversements privés validés et alternative au visualiseur                                                                                     | 4                                                       |
 | 7 · Laboratoire et atelier      | Stocks et nomenclature livrés. Journal et supervision à réaliser                                                           | Stock cohérent et parcours de supervision testés en atelier                                                                                     | 4, 6                                                    |
 | 8 · Mobile                      | App Android livrée (ADR 0004) : écrans du site, polices, accessibilité, bandeau réseau                                     | Contrats partagés, accès privé et UX mobile vérifiés                                                                                            | 1, 4                                                    |
-| 9 · Assistant IA                | Assistant d’atelier sous privilèges parentaux (ADR 0006), précédé des comptes parent et enfant (ADR 0003). T1 à T6 livrées | Privilèges testés par route, banc d’essai passé sans échec, aucune écriture sans proposition acceptée, aucune évaluation des acquis par l’agent | 2, 3, 7, modèle de comptes et privilèges (ADR 0003, T1) |
+| 9 · Assistant IA                | Assistant d’atelier sous privilèges parentaux (ADR 0006), précédé des comptes parent et enfant (ADR 0003). T1 à T7 livrées | Privilèges testés par route, banc d’essai passé sans échec, aucune écriture sans proposition acceptée, aucune évaluation des acquis par l’agent | 2, 3, 7, modèle de comptes et privilèges (ADR 0003, T1) |
 
 SQLite est la source des contenus publiés. Les parcours sont importés depuis des sources JSON FR/EN versionnées. Les consignes de sécurité futures nécessiteront une traduction validée.
 
@@ -182,6 +182,6 @@ L’outil `ai.stl` (`stl_template_suggest`, palier 5, au-dessus du palier 2 et a
 | T4       | Livrée et déployée le 25/12 (a8fdde0) |
 | T5       | Livrée et déployée le 25/12 (a0e365c) |
 | T6       | Livrée et déployée le 25/12 (4ce32e8) |
-| T7       | Réalisée sur la branche               |
+| T7       | Livrée et déployée le 25/12 (fdf7784) |
 | T8, T9   | À réaliser                            |
 | T10, T11 | Après mesures et GO d’Aurélien        |
