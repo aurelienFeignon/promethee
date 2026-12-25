@@ -6,6 +6,9 @@ import { PrismaClient } from '../generated/prisma/client.js'
 import { createAuthRepository } from './auth.js'
 import { createAccountsRepository } from './accounts.js'
 import { createCredentialsRepository } from './credentials.js'
+import { createAgentRepository } from './agent.js'
+export type { AgentRepository } from './agent.js'
+export { conversationRetentionMs, usageRetentionMs } from './agent.js'
 export type { CredentialsRepository, SealedKey } from './credentials.js'
 export type {
   AccountsRepository,
@@ -71,6 +74,7 @@ export async function createDatabase(url: string) {
     inventory: createInventoryRepository(queued),
     materials: createMaterialsRepository(queued),
     credentials: createCredentialsRepository(queued),
+    agent: createAgentRepository(queued),
     close: () => client.$disconnect(),
   }
 }

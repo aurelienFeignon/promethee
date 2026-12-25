@@ -46,6 +46,10 @@ export const errorCodeSchema = z.enum([
   'CREDENTIAL_REFUSED',
   'CREDENTIAL_LIMIT',
   'VERIFICATION_UNAVAILABLE',
+  'DAILY_LIMIT',
+  'TURN_IN_PROGRESS',
+  'CREDENTIAL_MISSING',
+  'CONVERSATION_FULL',
 ])
 export const errorSchema = z.object({
   error: z.object({
@@ -233,3 +237,5 @@ export * from './shared.js'
 export * from './tools.js'
 
 export * from './keyring.js'
+
+export * from './agent.js'

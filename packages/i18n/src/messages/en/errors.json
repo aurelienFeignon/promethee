@@ -30,5 +30,9 @@
   "FEATURE_UNAVAILABLE": "This feature is not available yet.",
   "CREDENTIAL_REFUSED": "The provider refused this key. Check it in the provider console, then try again.",
   "CREDENTIAL_LIMIT": "You have reached the maximum number of keys. Delete one before adding another.",
-  "VERIFICATION_UNAVAILABLE": "The key could not be checked with the provider. Nothing was saved: try again later."
+  "VERIFICATION_UNAVAILABLE": "The key could not be checked with the provider. Nothing was saved: try again later.",
+  "DAILY_LIMIT": "The assistant’s daily limit is reached ({limit, plural, one {# message} other {# messages}} a day). It resets tomorrow.",
+  "TURN_IN_PROGRESS": "An answer is already under way in this conversation. Wait for it or stop it.",
+  "CREDENTIAL_MISSING": "The key of this conversation no longer exists or cannot be read. Open a new conversation with another key.",
+  "CONVERSATION_FULL": "This conversation is too long ({limit} messages). Open a new one."
 }

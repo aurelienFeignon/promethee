@@ -81,6 +81,15 @@ export function createCredentialsRepository(client: PrismaClient) {
         where: { id, ownerId },
         select: { provider: true },
       }),
+    /**
+     * The sealed key of the owner's credential, for one turn of the
+     * assistant (T3): the API opens it in memory for that turn only.
+     */
+    findSealed: (id: string, ownerId: string) =>
+      client.providerCredential.findFirst({
+        where: { id, ownerId },
+        select: { provider: true, ciphertext: true, iv: true, tag: true },
+      }),
     async remove(id: string, ownerId: string) {
       const result = await client.providerCredential.deleteMany({
         where: { id, ownerId },

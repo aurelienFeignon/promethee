@@ -3,6 +3,7 @@ import { createApp } from './app.js'
 import { environment } from './config.js'
 import { readKeyringKey } from './modules/keyring/key-file.js'
 import { createSealer } from './modules/keyring/sealing.js'
+import { anthropicModels, echoModels } from './modules/agent/models.js'
 import {
   createKeyVerifier,
   stubKeyVerifier,
@@ -30,6 +31,13 @@ const app = await createApp({
           ? stubKeyVerifier
           : createKeyVerifier(),
     },
+    agent: {
+      repository: database.agent,
+      models:
+        environment.PROMETHEE_TEST_AGENT_MODEL === 'echo'
+          ? echoModels()
+          : anthropicModels,
+    },
     artifacts: {
       repository: database.artifacts,
       directory: environment.ARTIFACTS_DIR,
@@ -42,6 +50,8 @@ const app = await createApp({
 app.addHook('onClose', () => database.close())
 if (!keyringKey)
   app.log.info('Assistant disabled: no AI_KEYRING_FILE (ADR 0006)')
+if (environment.PROMETHEE_TEST_AGENT_MODEL)
+  app.log.warn('Assistant answered by the test stand-in, not the provider')
 if (environment.PROMETHEE_TEST_KEY_VERIFIER)
   app.log.warn('Provider keys checked by the test stand-in, not the provider')
 

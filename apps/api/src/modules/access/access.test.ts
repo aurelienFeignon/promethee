@@ -40,7 +40,9 @@ describe('can', () => {
       record({ role: 'PARENT', guardians: [], privileges: [] }),
     )
     expect(can(adult, 'materials.consume')).toBe(true)
-    expect(heldPrivileges(adult)).toHaveLength(13)
+    // The 13 workshop codes and the conversation with the assistant.
+    expect(heldPrivileges(adult)).toHaveLength(14)
+    expect(heldPrivileges(adult)).toContain('ai.chat')
     expect(
       can(toActor(record({ status: 'PENDING_CLAIM' })), 'courses.read'),
     ).toBe(false)
@@ -50,12 +52,20 @@ describe('can', () => {
     )
   })
 
-  it('opens no code of the assistant before it exists', () => {
+  it('opens the conversation to an approved adult only, and no tool', () => {
     const child = toActor(
       record({ privileges: [{ code: 'ai.chat', mode: 'AUTONOMOUS' }] }),
     )
     expect(can(child, 'ai.chat')).toBe(false)
-    expect(can(toActor(record({ role: 'PARENT' })), 'ai.chat')).toBe(false)
+    const adult = toActor(record({ role: 'PARENT' }))
+    expect(can(adult, 'ai.chat')).toBe(true)
+    expect(can(adult, 'ai.inventory.read')).toBe(false)
+    expect(
+      can(
+        toActor(record({ role: 'PARENT', status: 'PENDING_APPROVAL' })),
+        'ai.chat',
+      ),
+    ).toBe(false)
   })
 })
 

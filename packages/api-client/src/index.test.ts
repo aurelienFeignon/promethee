@@ -125,6 +125,39 @@ const journal = {
 
 let fetchMock: ReturnType<typeof vi.fn<typeof fetch>>
 
+const conversation = {
+  id,
+  credentialId: other,
+  model: 'claude-sonnet-5-6',
+  title: 'Bonjour',
+  createdAt: at,
+  updatedAt: at,
+}
+const agentMessage = {
+  id: other,
+  role: 'ASSISTANT',
+  content: 'Bonjour',
+  status: 'COMPLETE',
+  failure: null,
+  inputTokens: 3,
+  outputTokens: 2,
+  createdAt: at,
+}
+
+/** A stream of events, cut into `pieces` at arbitrary places. */
+function streamOf(...pieces: string[]) {
+  const encoder = new TextEncoder()
+  return new Response(
+    new ReadableStream({
+      start(controller) {
+        for (const piece of pieces) controller.enqueue(encoder.encode(piece))
+        controller.close()
+      },
+    }),
+    { headers: { 'Content-Type': 'text/event-stream' } },
+  )
+}
+
 function respond(body: unknown, status = 200) {
   fetchMock.mockResolvedValueOnce(
     body === undefined
@@ -472,6 +505,14 @@ describe('no-content operations', () => {
     [
       'deleteCredential',
       (api: ReturnType<typeof client>) => api.deleteCredential('k/1'),
+    ],
+    [
+      'deleteAgentConversation',
+      (api: ReturnType<typeof client>) => api.deleteAgentConversation('c/1'),
+    ],
+    [
+      'stopAgentTurn',
+      (api: ReturnType<typeof client>) => api.stopAgentTurn('c/1'),
     ],
     [
       'removeRealization',
@@ -1140,6 +1181,54 @@ const operations: {
     response: credential,
   },
   {
+    name: 'listAgentConversations',
+    call: (api, signal) => api.listAgentConversations(signal),
+    method: 'GET',
+    url: '/agent/conversations',
+    response: [conversation],
+  },
+  {
+    name: 'getAgentConversation',
+    call: (api, signal) => api.getAgentConversation('c/1', signal),
+    method: 'GET',
+    url: '/agent/conversations/c%2F1',
+    response: { ...conversation, messages: [agentMessage] },
+  },
+  {
+    name: 'createAgentConversation',
+    call: (api) =>
+      api.createAgentConversation({
+        credentialId: id,
+        model: 'claude-sonnet-5-6',
+      }),
+    method: 'POST',
+    url: '/agent/conversations',
+    payload: { credentialId: id, model: 'claude-sonnet-5-6' },
+    response: conversation,
+  },
+  {
+    name: 'getAgentUsage',
+    call: (api, signal) => api.getAgentUsage(signal),
+    method: 'GET',
+    url: '/agent/usage',
+    response: { used: 3, limit: 50 },
+  },
+  {
+    name: 'getAgentSettings',
+    call: (api, signal) => api.getAgentSettings(signal),
+    method: 'GET',
+    url: '/settings/agent',
+    response: { dailyMessages: 50 },
+  },
+  {
+    name: 'setAgentSettings',
+    call: (api) => api.setAgentSettings({ dailyMessages: 20 }),
+    method: 'PUT',
+    url: '/settings/agent',
+    payload: { dailyMessages: 20 },
+    response: { dailyMessages: 20 },
+  },
+  {
     name: 'rotateDeviceKey',
     call: (api) => api.rotateDeviceKey(),
     method: 'POST',
@@ -1286,5 +1375,130 @@ describe('errorCode', () => {
     expect(errorCode(new ApiError('DEVICE_LIMIT', 409))).toBe('DEVICE_LIMIT')
     expect(errorCode(new TypeError('offline'))).toBe('INTERNAL_ERROR')
     expect(errorCode(null)).toBe('INTERNAL_ERROR')
+  })
+})
+
+describe('sendAgentMessage', () => {
+  const start = {
+    type: 'start',
+    userMessage: { ...agentMessage, id, role: 'USER' },
+    assistantMessage: { ...agentMessage, content: '', status: 'STREAMING' },
+  }
+  const frame = (event: unknown) => `data: ${JSON.stringify(event)}\n\n`
+
+  it('posts the message and reads the events as they come, across pieces', async () => {
+    const body =
+      frame(start) +
+      ': ping\n\n' +
+      frame({ type: 'delta', text: 'Bon' }) +
+      'data: not json\n\n' +
+      frame({ type: 'other' }) +
+      frame({ type: 'end', message: agentMessage })
+    // Cut in the middle of a frame and of a character.
+    const bytes = new TextEncoder().encode(body)
+    const cut = body.indexOf('Bon') + 1
+    fetchMock.mockResolvedValueOnce(
+      new Response(
+        new ReadableStream({
+          start(controller) {
+            controller.enqueue(bytes.slice(0, cut))
+            controller.enqueue(bytes.slice(cut))
+            controller.close()
+          },
+        }),
+      ),
+    )
+    const events: unknown[] = []
+    await expect(
+      client().sendAgentMessage('c/1', 'Bonjour', {
+        onEvent: (event) => void events.push(event),
+      }),
+    ).resolves.toEqual(agentMessage)
+    expect(events).toEqual([
+      start,
+      { type: 'delta', text: 'Bon' },
+      { type: 'end', message: agentMessage },
+    ])
+    const { url, init } = lastRequest()
+    expect(url).toBe('/api/v1/agent/conversations/c%2F1/messages')
+    expect(init.method).toBe('POST')
+    expect(init.body).toBe(JSON.stringify({ content: 'Bonjour' }))
+    expect(new Headers(init.headers).get('Accept')).toBe('text/event-stream')
+  })
+
+  it('returns null when the stream ends before its last event', async () => {
+    fetchMock.mockResolvedValueOnce(streamOf(frame(start)))
+    await expect(
+      client().sendAgentMessage(id, 'x', { onEvent: () => {} }),
+    ).resolves.toBeNull()
+    const broken = new Response(
+      new ReadableStream({
+        pull(controller) {
+          controller.error(new TypeError('network'))
+        },
+      }),
+    )
+    fetchMock.mockResolvedValueOnce(broken)
+    await expect(
+      client().sendAgentMessage(id, 'x', { onEvent: () => {} }),
+    ).resolves.toBeNull()
+  })
+
+  it('throws the refusal of the API, the network and Access', async () => {
+    respond({ error: { code: 'DAILY_LIMIT', params: { limit: 50 } } }, 429)
+    await expect(
+      client().sendAgentMessage(id, 'x', { onEvent: () => {} }),
+    ).rejects.toMatchObject({
+      code: 'DAILY_LIMIT',
+      status: 429,
+      params: { limit: 50 },
+    })
+    respond('oops', 500)
+    await expect(
+      client().sendAgentMessage(id, 'x', { onEvent: () => {} }),
+    ).rejects.toMatchObject({ code: 'INVALID_RESPONSE' })
+    fetchMock.mockRejectedValueOnce(new TypeError('offline'))
+    await expect(
+      client().sendAgentMessage(id, 'x', { onEvent: () => {} }),
+    ).rejects.toMatchObject({ code: 'NETWORK_ERROR' })
+    fetchMock.mockResolvedValueOnce(
+      new Response('<html>', { headers: { 'Content-Type': 'text/html' } }),
+    )
+    await expect(
+      client({ behindAccess: true }).sendAgentMessage(id, 'x', {
+        onEvent: () => {},
+      }),
+    ).rejects.toMatchObject({ code: 'ACCESS_REQUIRED' })
+    fetchMock.mockResolvedValueOnce(new Response(null, { status: 200 }))
+    await expect(
+      client().sendAgentMessage(id, 'x', { onEvent: () => {} }),
+    ).rejects.toMatchObject({ code: 'INVALID_RESPONSE' })
+  })
+
+  it('rethrows an abort of the caller', async () => {
+    const controller = new AbortController()
+    controller.abort()
+    fetchMock.mockRejectedValueOnce(new DOMException('aborted', 'AbortError'))
+    await expect(
+      client().sendAgentMessage(id, 'x', {
+        signal: controller.signal,
+        onEvent: () => {},
+      }),
+    ).rejects.toThrow('aborted')
+    fetchMock.mockResolvedValueOnce(
+      new Response(
+        new ReadableStream({
+          pull(own) {
+            own.error(new DOMException('aborted', 'AbortError'))
+          },
+        }),
+      ),
+    )
+    await expect(
+      client().sendAgentMessage(id, 'x', {
+        signal: controller.signal,
+        onEvent: () => {},
+      }),
+    ).rejects.toThrow('aborted')
   })
 })

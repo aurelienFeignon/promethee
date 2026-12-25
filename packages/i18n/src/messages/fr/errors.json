@@ -30,5 +30,9 @@
   "FEATURE_UNAVAILABLE": "Cette fonctionnalité n’est pas encore disponible.",
   "CREDENTIAL_REFUSED": "Le fournisseur a refusé cette clé. Vérifie-la dans sa console, puis réessaie.",
   "CREDENTIAL_LIMIT": "Tu as atteint le nombre maximal de clés. Supprimes-en une avant d’en ajouter une autre.",
-  "VERIFICATION_UNAVAILABLE": "La clé n’a pas pu être vérifiée auprès du fournisseur. Rien n’a été enregistré : réessaie plus tard."
+  "VERIFICATION_UNAVAILABLE": "La clé n’a pas pu être vérifiée auprès du fournisseur. Rien n’a été enregistré : réessaie plus tard.",
+  "DAILY_LIMIT": "Le plafond quotidien de l’assistant est atteint ({limit, plural, one {# message} other {# messages}} par jour). Il revient demain.",
+  "TURN_IN_PROGRESS": "Une réponse est déjà en cours dans cette conversation. Attends-la ou arrête-la.",
+  "CREDENTIAL_MISSING": "La clé de cette conversation n’existe plus ou ne peut pas être lue. Ouvre une nouvelle conversation avec une autre clé.",
+  "CONVERSATION_FULL": "Cette conversation est trop longue ({limit} messages). Ouvre-en une nouvelle."
 }

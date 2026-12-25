@@ -76,6 +76,8 @@ model User {
   privilegeEvents          PrivilegeEvent[]   @relation("EventChild")
   authoredPrivilegeEvents  PrivilegeEvent[]   @relation("EventActor")
   providerCredentials      ProviderCredential[]
+  agentConversations       AgentConversation[]
+  agentUsage               AgentUsage[]
 
   /// The daily purge looks up the accounts pending for 30 days.
   @@index([status, createdAt])
@@ -200,9 +202,91 @@ model ProviderCredential {
   /// Last successful check of the key with its provider.
   verifiedAt DateTime
   owner      User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  conversations AgentConversation[]
 
   /// The keys of an adult, oldest first.
   @@index([ownerId, createdAt])
+}
+
+enum AgentMessageRole {
+  USER
+  ASSISTANT
+}
+
+/// STREAMING while the turn runs; then COMPLETE, STOPPED (asked, cut or
+/// limited) or FAILED (provider, delay).
+enum AgentMessageStatus {
+  STREAMING
+  COMPLETE
+  STOPPED
+  FAILED
+}
+
+/// Conversation of an adult with the assistant (ADR 0006, T3): one session,
+/// no memory between them. Purged 30 days after its creation, on request,
+/// and with its owner's account.
+model AgentConversation {
+  id           String              @id @default(uuid())
+  ownerId      String
+  /// The key of the owner it runs with; null once that key is deleted.
+  credentialId String?
+  /// Exact Claude API identifier, among the list of the contracts.
+  model        String
+  createdAt    DateTime
+  updatedAt    DateTime
+  owner        User                @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  credential   ProviderCredential? @relation(fields: [credentialId], references: [id], onDelete: SetNull)
+  messages     AgentMessage[]
+
+  /// The conversations of an adult, latest first.
+  @@index([ownerId, updatedAt])
+  /// The daily purge looks up the conversations older than 30 days.
+  @@index([createdAt])
+  @@index([credentialId])
+}
+
+/// A message of a conversation. The assistant's text is saved by pieces
+/// while it streams: after a cut, REST shows it partial with its status.
+model AgentMessage {
+  id             String             @id @default(uuid())
+  conversationId String
+  role           AgentMessageRole
+  content        String
+  status         AgentMessageStatus
+  /// Why the turn ended early (contracts' agentFailureSchema), or null.
+  failure        String?
+  inputTokens    Int?
+  outputTokens   Int?
+  createdAt      DateTime
+  conversation   AgentConversation  @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+}
+
+/// Usage journal of the assistant: one row per turn, without any text. It
+/// outlives the conversation, so that deleting one does not lift the
+/// daily limit, and goes with the account; kept a year.
+model AgentUsage {
+  id             String   @id @default(uuid())
+  ownerId        String
+  conversationId String
+  model          String
+  inputTokens    Int      @default(0)
+  outputTokens   Int      @default(0)
+  createdAt      DateTime
+  owner          User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  /// The turns of an adult today, for the daily limit.
+  @@index([ownerId, createdAt])
+  @@index([createdAt])
+}
+
+/// Settings of the instance, set by the operator: a single row (id 1),
+/// absent until the first change, the defaults applying meanwhile.
+model InstanceSettings {
+  id                 Int      @id
+  agentDailyMessages Int
+  updatedAt          DateTime
 }
 
 model ProfilePhoto {

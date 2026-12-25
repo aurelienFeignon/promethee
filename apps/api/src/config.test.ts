@@ -10,6 +10,7 @@ const variables = [
   'DATABASE_URL',
   'AI_KEYRING_FILE',
   'PROMETHEE_TEST_KEY_VERIFIER',
+  'PROMETHEE_TEST_AGENT_MODEL',
   'AI_GATEWAY_API_KEY',
   'VERCEL_OIDC_TOKEN',
   'NODE_ENV',
@@ -83,6 +84,21 @@ describe('environment', () => {
       )
     await expect(
       load({ PROMETHEE_TEST_KEY_VERIFIER: 'real', NODE_ENV: 'test' }),
+    ).rejects.toThrow()
+  })
+
+  it('keeps the stand-in model under NODE_ENV=test only', async () => {
+    expect(
+      await load({ PROMETHEE_TEST_AGENT_MODEL: 'echo', NODE_ENV: 'test' }),
+    ).toMatchObject({ PROMETHEE_TEST_AGENT_MODEL: 'echo' })
+    for (const NODE_ENV of ['production', 'development', undefined])
+      await expect(
+        load({ PROMETHEE_TEST_AGENT_MODEL: 'echo', NODE_ENV }),
+      ).rejects.toThrow(
+        'PROMETHEE_TEST_AGENT_MODEL is accepted under NODE_ENV=test only',
+      )
+    await expect(
+      load({ PROMETHEE_TEST_AGENT_MODEL: 'claude', NODE_ENV: 'test' }),
     ).rejects.toThrow()
   })
 

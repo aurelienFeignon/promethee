@@ -40,6 +40,8 @@ const environmentSchema = z.object({
     .transform((value) => value || undefined),
   /** Stand-in verifier of the end-to-end tests, under NODE_ENV=test only. */
   PROMETHEE_TEST_KEY_VERIFIER: z.literal('stub').optional(),
+  /** Stand-in model of the end-to-end tests, under NODE_ENV=test only. */
+  PROMETHEE_TEST_AGENT_MODEL: z.literal('echo').optional(),
   // The assistant never goes through the Vercel gateway that `ai` embeds
   // (ADR 0006): its credentials stop the start, even empty.
   AI_GATEWAY_API_KEY: z
@@ -58,6 +60,14 @@ export const environment = environmentSchema
     {
       error: 'PROMETHEE_TEST_KEY_VERIFIER is accepted under NODE_ENV=test only',
       path: ['PROMETHEE_TEST_KEY_VERIFIER'],
+    },
+  )
+  .refine(
+    ({ NODE_ENV, PROMETHEE_TEST_AGENT_MODEL }) =>
+      !PROMETHEE_TEST_AGENT_MODEL || NODE_ENV === 'test',
+    {
+      error: 'PROMETHEE_TEST_AGENT_MODEL is accepted under NODE_ENV=test only',
+      path: ['PROMETHEE_TEST_AGENT_MODEL'],
     },
   )
   .parse(process.env)

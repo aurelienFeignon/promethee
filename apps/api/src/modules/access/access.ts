@@ -68,16 +68,19 @@ export const isAdult = (actor: Actor) =>
 
 /**
  * Whether `actor` may use `code` now. A pending account holds nothing. An
- * approved adult holds the workshop. A child holds a code only with an
- * ACTIVE link and a grant whose mode the session satisfies. No code of the
- * assistant is usable before it exists (ADR 0006).
+ * approved adult holds the workshop, and the conversation with the
+ * assistant (`ai.chat`, T3) but none of its tools yet. A child holds a
+ * code only with an ACTIVE link and a grant whose mode the session
+ * satisfies; no code of the assistant opens to it before T5 (ADR 0006).
  */
 export function can(
   actor: Actor,
   code: PrivilegeCode,
   { adultPresent = false }: AccessContext = {},
 ) {
-  if (actor.status !== 'ACTIVE' || isAssistantCode(code)) return false
+  if (actor.status !== 'ACTIVE') return false
+  if (isAssistantCode(code))
+    return code === 'ai.chat' && actor.role === 'PARENT'
   if (actor.role === 'PARENT') return true
   if (actor.role !== 'CHILD' || actor.guardianIds.length === 0) return false
   const mode = actor.grants.get(code)

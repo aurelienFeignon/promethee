@@ -22,7 +22,11 @@ export const noticePrivileges: Record<
   'inventory.changed': ['inventory.read'],
   'project.materials.changed': ['projects.read', 'inventory.read'],
   'project.materials.consumed': ['projects.read', 'inventory.read'],
+  'agent.message.completed': ['ai.chat'],
 }
+
+/** Notices about the author's own data: no one else receives them. */
+const authorOnly = new Set<RealtimeEvent['type']>(['agent.message.completed'])
 
 interface Options {
   bus: EventBus
@@ -117,7 +121,10 @@ export const eventsRoutes: FastifyPluginAsync<Options> = async (
               if (closed) return
               if (!intact(actor)) return void response.end()
               if (
-                noticePrivileges[event.type].every((code) => can(actor, code))
+                noticePrivileges[event.type].every((code) =>
+                  can(actor, code),
+                ) &&
+                (!authorOnly.has(event.type) || event.by === actor.id)
               )
                 response.write(`data: ${JSON.stringify(event)}\n\n`)
             },

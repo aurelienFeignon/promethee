@@ -5,6 +5,11 @@ import { realtimeEventSchema } from '@promethee/api-client'
 import type { RealtimeEvent } from '@promethee/api-client'
 import { inventoryKeys } from '../inventory/useInventory'
 import { allMaterialsKey, materialsKey } from '../materials/useMaterials'
+import {
+  agentConversationKey,
+  agentConversationsKey,
+  agentUsageKey,
+} from '@promethee/api-client'
 
 /** First delay before opening a new stream once the browser has given up. */
 export const reopenDelayMs = 5_000
@@ -30,6 +35,13 @@ function queryKeysOf(event: RealtimeEvent, userId: string): QueryKey[] {
     case 'inventory.changed':
     case 'project.materials.consumed':
       return [...inventoryKeys(userId), allMaterialsKey(userId)]
+    // A turn of the assistant ended, maybe in another tab.
+    case 'agent.message.completed':
+      return [
+        agentConversationKey(userId, event.conversationId),
+        agentConversationsKey(userId),
+        agentUsageKey(userId),
+      ]
   }
 }
 

@@ -18,6 +18,12 @@ beforeAll(async () => {
       sealer: null,
       verify: async () => 'unavailable' as const,
     },
+    agent: {
+      repository: database.agent,
+      models: () => {
+        throw new Error('No model is called by these checks')
+      },
+    },
     artifacts: {
       directory: join(folder, 'files'),
       repository: database.artifacts,

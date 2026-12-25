@@ -1,0 +1,291 @@
+import { randomUUID } from 'node:crypto'
+import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { DatabaseSync } from 'node:sqlite'
+import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { PrismaClient } from '../generated/prisma/client.js'
+import {
+  conversationRetentionMs,
+  createDatabase,
+  usageRetentionMs,
+} from './index'
+
+/**
+ * The migration of the assistant's conversations on a base as after T2
+ * (accounts, links, a provider key, a session), then the repository on
+ * the migrated base.
+ */
+const migrations = join(import.meta.dirname, '../prisma/migrations')
+const target = '20261227120000_agent_conversations'
+
+let folder: string
+let database: Awaited<ReturnType<typeof createDatabase>>
+/** A second connection of the same library, to delete an account. */
+let raw: PrismaClient
+const ids = {
+  papa: randomUUID(),
+  maman: randomUUID(),
+  key: randomUUID(),
+}
+
+async function apply(sqlite: DatabaseSync, filter: (name: string) => boolean) {
+  const names = (await readdir(migrations))
+    .filter((name) => !name.endsWith('.toml') && filter(name))
+    .sort()
+  for (const name of names)
+    sqlite.exec(await readFile(join(migrations, name, 'migration.sql'), 'utf8'))
+}
+
+beforeAll(async () => {
+  folder = await mkdtemp(join(tmpdir(), 'promethee-agent-db-'))
+  const filename = join(folder, 'production.db')
+  const sqlite = new DatabaseSync(filename)
+  try {
+    await apply(sqlite, (name) => name < target)
+    const user = sqlite.prepare(
+      'INSERT INTO "User" (id, username, email, displayName, passwordHash, role, status, isOperator, householdId) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+    )
+    user.run(
+      ids.papa,
+      'papa',
+      'papa@example.com',
+      'Papa',
+      'h',
+      'PARENT',
+      'ACTIVE',
+      1,
+      'home',
+    )
+    user.run(
+      ids.maman,
+      'maman',
+      'maman@example.com',
+      'Maman',
+      'h',
+      'PARENT',
+      'ACTIVE',
+      0,
+      'home',
+    )
+    sqlite
+      .prepare(
+        'INSERT INTO "ProviderCredential" (id, "ownerId", provider, label, ciphertext, iv, tag, "createdAt", "verifiedAt") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      )
+      .run(
+        ids.key,
+        ids.papa,
+        'ANTHROPIC',
+        'Atelier',
+        new Uint8Array([1, 2, 3]),
+        new Uint8Array(12),
+        new Uint8Array(16),
+        new Date().toISOString(),
+        new Date().toISOString(),
+      )
+    sqlite
+      .prepare(
+        'INSERT INTO "Session" ("tokenHash", "userId", "expiresAt") VALUES (?, ?, ?)',
+      )
+      .run(
+        'session-hash',
+        ids.papa,
+        new Date(Date.now() + 3_600_000).toISOString(),
+      )
+    await apply(sqlite, (name) => name === target)
+  } finally {
+    sqlite.close()
+  }
+  database = await createDatabase(pathToFileURL(filename).href)
+  raw = new PrismaClient({
+    adapter: new PrismaBetterSqlite3({ url: filename }),
+  })
+  await raw.$executeRawUnsafe('PRAGMA foreign_keys = ON')
+})
+
+afterAll(async () => {
+  await database?.close()
+  await raw?.$disconnect()
+  await rm(folder, { recursive: true, force: true })
+})
+
+const ownerTurn = (
+  conversationId: string,
+  ownerId: string,
+  now: Date,
+  limit = 50,
+) =>
+  database.agent.beginTurn({
+    conversationId,
+    ownerId,
+    model: 'claude-sonnet-5-6',
+    content: 'Bonjour',
+    limit,
+    since: new Date(now.getTime() - 60_000),
+    now,
+    ids: { usage: randomUUID(), user: randomUUID(), assistant: randomUUID() },
+  })
+
+async function conversation(ownerId = ids.papa, now = new Date()) {
+  return database.agent.createConversation({
+    id: randomUUID(),
+    ownerId,
+    credentialId: ids.key,
+    model: 'claude-sonnet-5-6',
+    now,
+  })
+}
+
+describe('agent migration', () => {
+  it('keeps the accounts, keys and sessions, with no conversation', async () => {
+    expect(await database.auth.findAccount({ username: 'papa' })).toMatchObject(
+      {
+        role: 'PARENT',
+        status: 'ACTIVE',
+      },
+    )
+    expect(await database.credentials.list(ids.papa)).toHaveLength(1)
+    expect(await database.agent.listConversations(ids.papa)).toEqual([])
+    // No setting stored: the default applies.
+    expect(await database.agent.dailyLimit()).toBe(50)
+  })
+})
+
+describe('agent repository', () => {
+  it('reaches only the owner’s conversations and names them by their first message', async () => {
+    const created = await conversation()
+    expect(
+      await database.agent.findConversation(created.id, ids.maman),
+    ).toBeNull()
+    expect(await database.agent.deleteConversation(created.id, ids.maman)).toBe(
+      false,
+    )
+    const begun = await ownerTurn(created.id, ids.papa, new Date())
+    expect(begun?.assistantMessage).toMatchObject({
+      status: 'STREAMING',
+      content: '',
+    })
+    expect(
+      await database.agent.findConversation(created.id, ids.papa),
+    ).toMatchObject({
+      title: 'Bonjour',
+      turns: 1,
+    })
+    await database.agent.saveProgress(begun!.assistantMessage.id, 'Bon')
+    expect((await database.agent.messages(created.id))[1]).toMatchObject({
+      role: 'ASSISTANT',
+      content: 'Bon',
+    })
+    const finished = await database.agent.finishTurn({
+      messageId: begun!.assistantMessage.id,
+      usageId: randomUUID(),
+      conversationId: created.id,
+      content: 'Bonjour à toi',
+      status: 'COMPLETE',
+      failure: null,
+      inputTokens: 3,
+      outputTokens: 4,
+      now: new Date(),
+    })
+    expect(finished).toMatchObject({
+      content: 'Bonjour à toi',
+      outputTokens: 4,
+    })
+    // Saving after the end changes nothing.
+    await database.agent.saveProgress(begun!.assistantMessage.id, 'Bon')
+    expect((await database.agent.messages(created.id))[1]?.content).toBe(
+      'Bonjour à toi',
+    )
+    expect(await database.agent.deleteConversation(created.id, ids.papa)).toBe(
+      true,
+    )
+    expect(await database.agent.messages(created.id)).toEqual([])
+    expect(
+      await database.agent.finishTurn({
+        messageId: begun!.assistantMessage.id,
+        usageId: randomUUID(),
+        conversationId: created.id,
+        content: '',
+        status: 'STOPPED',
+        failure: null,
+        inputTokens: null,
+        outputTokens: null,
+        now: new Date(),
+      }),
+    ).toBeNull()
+  })
+
+  it('counts the turns of the day with the write, past a deleted conversation', async () => {
+    const now = new Date()
+    const first = await conversation(ids.maman)
+    expect(await ownerTurn(first.id, ids.maman, now, 1)).not.toBeNull()
+    await database.agent.deleteConversation(first.id, ids.maman)
+    const second = await conversation(ids.maman)
+    expect(await ownerTurn(second.id, ids.maman, now, 1)).toBeNull()
+    expect(
+      await database.agent.usedSince(
+        ids.maman,
+        new Date(now.getTime() - 60_000),
+      ),
+    ).toBe(1)
+    expect(await database.agent.setDailyLimit(3, now)).toBe(3)
+    expect(await database.agent.dailyLimit()).toBe(3)
+    await database.agent.setDailyLimit(50, now)
+  })
+
+  it('tells the turns left streaming by a stop as interrupted', async () => {
+    const created = await conversation()
+    const begun = await ownerTurn(created.id, ids.papa, new Date())
+    expect(await database.agent.failInterrupted()).toBe(1)
+    expect((await database.agent.messages(created.id))[1]).toMatchObject({
+      id: begun!.assistantMessage.id,
+      status: 'FAILED',
+      failure: 'INTERRUPTED',
+    })
+  })
+
+  it('purges the conversations at 30 days and the usage at a year', async () => {
+    const now = new Date()
+    const old = await conversation(
+      ids.papa,
+      new Date(now.getTime() - conversationRetentionMs),
+    )
+    const recent = await conversation(
+      ids.papa,
+      new Date(now.getTime() - conversationRetentionMs + 60_000),
+    )
+    await ownerTurn(
+      old.id,
+      ids.papa,
+      new Date(now.getTime() - usageRetentionMs),
+    )
+    const counts = await database.agent.purge(now)
+    expect(counts.conversations).toBeGreaterThanOrEqual(1)
+    expect(counts.usage).toBeGreaterThanOrEqual(1)
+    expect(await database.agent.findConversation(old.id, ids.papa)).toBeNull()
+    expect(
+      await database.agent.findConversation(recent.id, ids.papa),
+    ).not.toBeNull()
+  })
+
+  it('keeps a conversation without its key, and drops it with the account', async () => {
+    const created = await conversation()
+    await database.credentials.remove(ids.key, ids.papa)
+    expect(
+      await database.agent.findConversation(created.id, ids.papa),
+    ).toMatchObject({
+      credentialId: null,
+    })
+    await ownerTurn(created.id, ids.papa, new Date())
+    await raw.user.delete({ where: { id: ids.papa } })
+    expect(
+      await raw.agentConversation.count({ where: { ownerId: ids.papa } }),
+    ).toBe(0)
+    expect(
+      await raw.agentMessage.count({ where: { conversationId: created.id } }),
+    ).toBe(0)
+    expect(await raw.agentUsage.count({ where: { ownerId: ids.papa } })).toBe(0)
+  })
+})

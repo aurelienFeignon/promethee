@@ -72,6 +72,20 @@ export const routePrivileges: Readonly<Record<string, AccessRule>> = {
   'PUT /api/v1/provider-credentials/:id': adult,
   'DELETE /api/v1/provider-credentials/:id': adult,
 
+  // Conversation of the adult with the assistant (ADR 0006, T3): an
+  // approved adult only, reaching its own conversations; `ai.*` stays
+  // closed to the child until T5.
+  'GET /api/v1/agent/conversations': adult,
+  'POST /api/v1/agent/conversations': adult,
+  'GET /api/v1/agent/conversations/:id': adult,
+  'DELETE /api/v1/agent/conversations/:id': adult,
+  'POST /api/v1/agent/conversations/:id/messages': adult,
+  'POST /api/v1/agent/conversations/:id/stop': adult,
+  'GET /api/v1/agent/usage': adult,
+  // The daily limit of the adults, set by the operator.
+  'GET /api/v1/settings/agent': operator,
+  'PUT /api/v1/settings/agent': operator,
+
   'GET /api/v1/paths': codes('courses.read'),
   'GET /api/v1/paths/:courseSlug': codes('courses.read'),
   [`GET ${lesson}`]: codes('courses.read'),

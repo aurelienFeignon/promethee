@@ -52,6 +52,12 @@ import {
   signUpRequestSchema,
   providerCredentialSchema,
   providerCredentialsSchema,
+  agentConversationDetailSchema,
+  agentConversationSchema,
+  agentConversationsSchema,
+  agentSettingsSchema,
+  agentStreamEventSchema,
+  agentUsageSchema,
 } from '@promethee/contracts'
 import type {
   ApiErrorBody,
@@ -73,6 +79,10 @@ import type {
   SignUp,
   NewCredential,
   CredentialReplacement,
+  AgentMessage,
+  AgentSettings,
+  AgentStreamEvent,
+  NewAgentConversation,
 } from '@promethee/contracts'
 
 import type {
@@ -82,6 +92,14 @@ import type {
   TaskUpdate,
 } from '@promethee/contracts'
 export type {
+  AgentConversation,
+  AgentConversationDetail,
+  AgentFailure,
+  AgentMessage,
+  AgentModel,
+  AgentSettings,
+  AgentStreamEvent,
+  AgentUsage,
   AccountPage,
   AiProvider,
   CredentialReplacement,
@@ -124,6 +142,11 @@ export type {
 } from '@promethee/contracts'
 
 export {
+  agentModels,
+  allowedAssistantLink,
+  defaultAgentModel,
+  maxAgentDailyMessages,
+  maxAgentMessageLength,
   accountPages,
   maxCredentialLabelLength,
   maxCredentialsPerAdult,
@@ -169,6 +192,13 @@ export const childrenKey = (userId: string) => ['children', userId] as const
 /** Provider keys of a signed-in adult (ADR 0006). */
 export const credentialsKey = (userId: string) =>
   ['provider-credentials', userId] as const
+/** Conversations of a signed-in adult with the assistant (ADR 0006). */
+export const agentConversationsKey = (userId: string) =>
+  ['agent-conversations', userId] as const
+export const agentConversationKey = (userId: string, id: string) =>
+  ['agent-conversation', userId, id] as const
+export const agentUsageKey = (userId: string) =>
+  ['agent-usage', userId] as const
 /** Journal of a child; a child reading its own passes its id twice. */
 export const journalKey = (userId: string, childId: string) =>
   ['privilege-journal', userId, childId] as const
@@ -368,6 +398,96 @@ export function createApiClient(options: ClientOptions) {
 
   function childPath(child: string) {
     return `/children/${encodeURIComponent(child)}`
+  }
+
+  function agentPath(conversation: string) {
+    return `/agent/conversations/${encodeURIComponent(conversation)}`
+  }
+
+  /**
+   * Sends a message and reads the stream of its turn (a POST, hence a
+   * reader and not EventSource). Each event goes to `onEvent` as it
+   * comes; the final assistant message is returned, or null when the
+   * stream was cut before its end: the conversation is then read again.
+   */
+  async function sendAgentMessage(
+    conversation: string,
+    content: string,
+    {
+      signal,
+      onEvent,
+    }: { signal?: AbortSignal; onEvent: (event: AgentStreamEvent) => void },
+  ): Promise<AgentMessage | null> {
+    const headers = new Headers(options.getHeaders?.())
+    headers.set('Accept', 'text/event-stream')
+    headers.set('Accept-Language', options.getLanguage())
+    headers.set('Content-Type', 'application/json')
+    let response: Response
+    try {
+      response = await (options.fetch ?? fetch)(
+        `${prefix}${agentPath(conversation)}/messages`,
+        {
+          headers,
+          method: 'POST',
+          body: JSON.stringify({ content }),
+          credentials: options.credentials ?? 'same-origin',
+          signal,
+        },
+      )
+    } catch (error) {
+      if (signal?.aborted) throw error
+      throw new ApiError('NETWORK_ERROR')
+    }
+    if (options.behindAccess && isAccessChallenge(response, prefix))
+      throw new ApiError('ACCESS_REQUIRED', response.status)
+    if (!response.ok) {
+      const result = errorSchema.safeParse(
+        await response.json().catch(() => undefined),
+      )
+      throw new ApiError(
+        result.success ? result.data.error.code : 'INVALID_RESPONSE',
+        response.status,
+        result.success ? result.data.error.params : undefined,
+      )
+    }
+    if (!response.body) throw new ApiError('INVALID_RESPONSE', response.status)
+    const reader = response.body.getReader()
+    const decoder = new TextDecoder()
+    let buffer = ''
+    let final: AgentMessage | null = null
+    const frame = (block: string) => {
+      const data = block
+        .split('\n')
+        .filter((line) => line.startsWith('data:'))
+        .map((line) => line.slice(5).trimStart())
+        .join('\n')
+      if (!data) return
+      let parsed: unknown
+      try {
+        parsed = JSON.parse(data)
+      } catch {
+        return
+      }
+      const event = agentStreamEventSchema.safeParse(parsed)
+      if (!event.success) return
+      if (event.data.type === 'end') final = event.data.message
+      onEvent(event.data)
+    }
+    try {
+      for (;;) {
+        const { done, value } = await reader.read()
+        buffer += decoder.decode(value, { stream: !done })
+        const blocks = buffer.split('\n\n')
+        buffer = blocks.pop() ?? ''
+        blocks.forEach(frame)
+        if (done) break
+      }
+    } catch (error) {
+      if (signal?.aborted) throw error
+      // The stream was cut: the text received so far is stored.
+      return null
+    }
+    return final
   }
 
   function lessonPath(course: string, module: string, lesson: string) {
@@ -853,6 +973,33 @@ export function createApiClient(options: ClientOptions) {
           method: 'DELETE',
         }),
       ),
+    listAgentConversations: (signal?: AbortSignal) =>
+      parse(
+        request('/agent/conversations', { signal }),
+        agentConversationsSchema,
+      ),
+    getAgentConversation: (id: string, signal?: AbortSignal) =>
+      parse(request(agentPath(id), { signal }), agentConversationDetailSchema),
+    createAgentConversation: (payload: NewAgentConversation) =>
+      parse(
+        request('/agent/conversations', { method: 'POST', payload }),
+        agentConversationSchema,
+      ),
+    deleteAgentConversation: (id: string) =>
+      noContent(request(agentPath(id), { method: 'DELETE' })),
+    /** Stops the turn under way at the provider. */
+    stopAgentTurn: (id: string) =>
+      noContent(request(`${agentPath(id)}/stop`, { method: 'POST' })),
+    getAgentUsage: (signal?: AbortSignal) =>
+      parse(request('/agent/usage', { signal }), agentUsageSchema),
+    getAgentSettings: (signal?: AbortSignal) =>
+      parse(request('/settings/agent', { signal }), agentSettingsSchema),
+    setAgentSettings: (payload: AgentSettings) =>
+      parse(
+        request('/settings/agent', { method: 'PUT', payload }),
+        agentSettingsSchema,
+      ),
+    sendAgentMessage,
     /** Replaces the key of the calling device; the old one stops working. */
     rotateDeviceKey: () =>
       parse(

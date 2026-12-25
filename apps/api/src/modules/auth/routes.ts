@@ -51,6 +51,8 @@ import { createAttemptLimiter, refuseAttempt } from './attempts.js'
 import { createReconfirmations } from './reconfirmations.js'
 import { keyringRoutes } from '../keyring/routes.js'
 import type { KeyringOptions } from '../keyring/routes.js'
+import { agentRoutes } from '../agent/routes.js'
+import type { AgentOptions } from '../agent/routes.js'
 
 type Account = NonNullable<Awaited<ReturnType<AuthRepository['findAccount']>>>
 type ProfileRecord = Omit<Account, 'passwordHash'>
@@ -83,6 +85,8 @@ export interface AuthOptions {
   materials?: MaterialsRepository
   /** Provider keys of the adults (ADR 0006). */
   keyring?: KeyringOptions
+  /** Conversations of the adults with the assistant (ADR 0006, T3). */
+  agent?: AgentOptions
   /** Broadcasts the notices of the event stream; one bus per application. */
   events?: EventBus
   /** Delay between the session checks of an event stream. */
@@ -185,6 +189,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
     inventory,
     materials,
     keyring,
+    agent,
     events = createEventBus(instance.log),
     eventHeartbeatMs,
     purgeIntervalMs,
@@ -199,7 +204,11 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   const requests = new WeakMap<FastifyRequest, Authenticated>()
   // Sign-ups by source address: 10 in 15 minutes, as the sign-in.
   const signUps = createAttemptLimiter({ limit: attemptLimit, windowMs })
-  startPurge(instance, accounts, purgeIntervalMs)
+  startPurge(
+    instance,
+    agent ? [accounts, agent.repository] : [accounts],
+    purgeIntervalMs,
+  )
 
   app.addHook('onRequest', async (request, reply) => {
     reply.header('Cache-Control', 'no-store')
@@ -434,6 +443,16 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   })
   if (keyring)
     await app.register(keyringRoutes, { ...keyring, authOf, reconfirmations })
+  if (agent && keyring)
+    await app.register(agentRoutes, {
+      ...agent,
+      credentials: keyring.repository,
+      sealer: keyring.sealer,
+      notify: (notice) =>
+        events.publish({ type: 'agent.message.completed', ...notice }),
+      authOf,
+      currentActor,
+    })
 
   app.post(
     '/auth/login',

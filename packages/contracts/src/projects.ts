@@ -99,5 +99,13 @@ export const realtimeEventSchema = z.discriminatedUnion('type', [
     projectId: z.uuid(),
     by: z.uuid(),
   }),
+  // A turn of the assistant ended: its author reads the conversation
+  // again. Never any text of the conversation (ADR 0002 amended).
+  z.object({
+    type: z.literal('agent.message.completed'),
+    conversationId: z.uuid(),
+    messageId: z.uuid(),
+    by: z.uuid(),
+  }),
 ])
 export type RealtimeEvent = z.infer<typeof realtimeEventSchema>
