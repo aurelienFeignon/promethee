@@ -211,7 +211,7 @@ Aucune maquette Stitch ne couvre l’inscription, la page d’attente, la valida
 
 Aucune maquette Stitch ne couvre « Assistant : clés de fournisseur ». La page reste sobre, sur le modèle de « Famille et droits » : `PageHeading`, un `SurfacePanel` pour l’ajout, la liste en éléments étagés (`raisedSx`) comme les appareils connectés, et des boîtes de dialogue pour le remplacement, la suppression et la reconfirmation du mot de passe, partagée avec les droits (`ReconfirmDialog`). Elle s’ouvre depuis le dialogue « Mon compte » d’un adulte, sans sixième destination de navigation. La clé se saisit dans un champ mot de passe et n’est plus jamais affichée : la liste montre le nom, le fournisseur et les dates. Le conseil du workspace Anthropic dédié avec une limite mensuelle est une alerte d’avertissement au-dessus des champs. Sans clé de coffre sur le serveur, une alerte d’information remplace le formulaire et seule la suppression reste offerte. Aucun alignement n’est prévu : les maquettes de l’assistant (voir ci-dessous) ne couvrent pas cette page.
 
-## Panneau de l’assistant (phase 9, T3)
+## Panneau de l’assistant (phase 9, T3 et T4)
 
 Le panneau suit deux écrans Stitch validés par Aurélien : « Assistant (tiroir) » au large (`7e050ffe1d7f44168335839cb28d9b39`) et « Assistant plein écran » sous 1024 px (`bfb883e36fba4de8b279495528a7c046`). C’est un `Drawer` MUI ancré à droite, de 480 px au large et de toute la largeur sous `lg`. L’action « Demander à l’assistant » (icône `auto_awesome`) est dans la barre d’en-tête d’un adulte, à côté de « Mon compte » ; sous 600 px, elle devient un bouton icône nommé. Sans clé de coffre sur le serveur ou sans clé de fournisseur, elle devient le lien « Assistant : ajouter une clé ». Un enfant ne la voit pas.
 
@@ -220,11 +220,19 @@ De haut en bas : l’en-tête « Assistant » avec le sous-titre « À propos de
 Arbitrages par rapport aux exports :
 
 1. La rangée « Clé / Modèle / Effacer » se chevauche dans l’export du tiroir : la clé et le modèle passent chacun sur sa ligne, au-dessus de « Nouvelle conversation » et « Effacer ».
-2. Les puces « déjà dans ton inventaire » et « il te manque » relèvent de T4 : elles sont ignorées.
+2. Les puces « déjà dans ton inventaire » et « il te manque » relèvent de T4 : voir ci-dessous.
 3. La carte « L’assistant n’est pas ouvert pour toi » est un état, pas un élément du fil. Elle attend T5 : un enfant ne voit pas encore l’action.
 4. Le panneau reste sur les jetons et les composants MUI du dépôt. Tailwind, les scripts et les polices par CDN de l’export ne sont pas des dépendances.
 5. La barre latérale et les entrées de navigation des exports (« Télémétrie », « Carnet de bord ») ne sont pas reproduites : pas de sixième destination.
 
 Le menu « ⋮ » de l’écran plein écran n’est pas repris : ses actions sont déjà visibles sous le bandeau. Le bouton rond d’envoi de cet écran garde la forme du tiroir, un bouton plein avec son texte, plus lisible.
+
+### Outils et « il manque X » (T4)
+
+Au-dessus d’une réponse, les outils consultés forment une liste discrète, nommée « Outils consultés » : une ligne par appel, en monospace de 0,75 rem, avec l’icône `manage_search` (`block` pour un refus). Pendant l’appel, le texte est au présent et en cyan (« Consulte l’inventaire… ») ; ensuite, au passé et en gris secondaire (« A consulté l’inventaire »). Un refus ou un échec dit « Lecture refusée : … » ou « Lecture impossible : … ». Le résultat d’un outil n’est jamais affiché tel quel.
+
+Pour `project_missing`, la bulle de la réponse ajoute sous le texte la liste « Matériel du projet, comparé à l’inventaire », comme dans l’écran « Assistant plein écran » : un élément étagé par ligne, le nom en monospace gras, la puce contour « déjà dans ton inventaire » en cyan (`ok` et `low`) ou « il te manque » en orange (`short`), puis en monospace secondaire les quantités prévue et en stock, « stock bas après usage » ou le manque. Les puces viennent du résultat structuré de l’outil, transmis par le flux, et jamais du texte du modèle. Elles ne sont pas conservées : après un rechargement, seule la mention de l’outil reste. Un projet sans matériel le dit en une phrase.
+
+Sur une leçon ou un projet, le sous-titre devient « À propos de : Leçon · <titre> » ou « À propos de : Projet · <titre> », coupé par une ellipse comme sur la maquette, et le panneau envoie l’élément avec chaque message. La bibliothèque et les autres pages gardent le nom de la destination.
 
 Le plafond quotidien de l’exploitant est un `SurfacePanel` « Assistant : plafond quotidien » sous les comptes à valider, avec un champ numérique et « Enregistrer ».

@@ -100,10 +100,11 @@ Un adulte validé qui a enregistré une clé ouvre l’assistant par « Demander
 
 - **Plafond** : 50 messages par jour (UTC) et par adulte par défaut. L’exploitant le change dans « Comptes à valider », section « Assistant : plafond quotidien » (de 0 à 1000 ; 0 ferme l’assistant). Le plafond se compte dans un journal d’usage, sans texte, que la suppression d’une conversation ne remet pas à zéro.
 - **Purge** : chaque jour, avec celle des comptes, les conversations de plus de 30 jours sont supprimées, et le journal d’usage au-delà d’un an. Un adulte peut effacer une conversation à tout moment ; la suppression du compte emporte tout.
-- **Journaux** : un tour journalise ses identifiants, le modèle, l’état et les jetons, jamais le texte ni la clé ; une erreur du fournisseur ne garde que son statut HTTP.
+- **Outils** : l’assistant de l’adulte lit l’atelier par six outils, tous en lecture : leçons publiées, inventaire, projets et « il manque X » (`project_missing`), dont les statuts `ok`, `low` et `short` sont calculés par l’API. Il n’écrit, ne consomme et ne valide rien. Ouvert depuis une leçon ou un projet, le panneau envoie cet élément avec la question.
+- **Journaux** : un tour journalise ses identifiants, le modèle, l’état, les jetons et ses appels d’outils (nom, statut, taille), jamais le texte, le résultat d’un outil ni la clé ; une erreur du fournisseur ne garde que son statut HTTP.
 - **Proxy** : le flux envoie `X-Accel-Buffering: no` et un commentaire toutes les 25 s ; un proxy devant l’API ne doit pas mettre `text/event-stream` en tampon.
 
-Les tests n’appellent jamais un fournisseur : Vitest injecte un modèle simulé et le parcours Playwright définit `PROMETHEE_TEST_AGENT_MODEL=echo`, un modèle local qui répond un texte fixe par morceaux. Comme le vérificateur de clés, l’API n’accepte cette variable que sous `NODE_ENV=test`.
+Les tests n’appellent jamais un fournisseur : Vitest injecte un modèle simulé et le parcours Playwright définit `PROMETHEE_TEST_AGENT_MODEL=echo`, un modèle local qui répond un texte fixe par morceaux et, à une question sur ce qui manque à un projet, appelle les outils de lecture. Comme le vérificateur de clés, l’API n’accepte cette variable que sous `NODE_ENV=test`.
 
 ## Publier un parcours
 

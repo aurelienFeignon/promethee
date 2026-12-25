@@ -112,6 +112,32 @@ T3 ouvre la conversation de l’adulte, en flux et sans outils. Là où l’ADR 
 - **Instructions** : FR ou EN selon la langue du site. Elles rappellent que l’assistant est un programme sans persona, qu’il répond en Markdown simple sans HTML ni image, qu’il ne cite que la documentation officielle et ne déclare jamais une opération sûre.
 - **Tests** : aucun appel réel. Vitest injecte une fabrique de modèle simulée ; le parcours Playwright utilise `PROMETHEE_TEST_AGENT_MODEL=echo`, un modèle local qui répond par morceaux, accepté sous `NODE_ENV=test` seulement.
 
+#### Précisions de T4 (25/12/2026)
+
+T4 donne à l’assistant de l’adulte ses outils de lecture. Là où l’ADR est muette, ces choix prudents sont retenus, tous réversibles :
+
+- **Droit** : `can()` ouvre `ai.chat`, `ai.lessons.read`, `ai.inventory.read` et `ai.projects.read` aux seuls adultes `ACTIVE` (`adultAssistantCodes` des contrats). Chaque code `ai.*` exige `ai.chat` et le code de sa route (`assistantRequirements`), vérifiés par `can()` lui-même ; un adulte les tient tous, l’enfant aucun avant T5. Les paliers 3 à 5 restent fermés.
+- **Outils**, nommés selon la règle des fournisseurs (lettres, chiffres, `_`), tous en lecture et chacun branché sur la fonction que sa route REST appelle :
+
+  | Outil              | Codes `ai.*` (et sous-jacents)                                              | Route équivalente                             | Bornes                                                                     |
+  | ------------------ | --------------------------------------------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------- |
+  | `lessons_search`   | `ai.lessons.read` (`courses.read`)                                          | `GET /paths`, `GET /paths/:courseSlug`        | Recherche sans accents sur les titres, 20 leçons au plus                   |
+  | `lesson_read`      | `ai.lessons.read` (`courses.read`)                                          | `GET …/lessons/:lessonSlug`                   | Une étape par appel, consigne coupée à 3 000 caractères, jamais l’exercice |
+  | `inventory_search` | `ai.inventory.read` (`inventory.read`)                                      | `GET /inventory`                              | Pages de 20 (50 pour la route), note coupée à 300 caractères               |
+  | `projects_list`    | `ai.projects.read` (`projects.read`)                                        | `GET /projects`                               | Pages de 20, identifiant et titre                                          |
+  | `project_read`     | `ai.projects.read` (`projects.read`), matériel avec `ai.inventory.read`     | `GET /projects/:id`, `…/tasks`, `…/materials` | Description coupée à 1 500 caractères, 50 tâches sans leur attribution     |
+  | `project_missing`  | `ai.projects.read`, `ai.inventory.read` (`projects.read`, `inventory.read`) | `GET /projects/:id/materials`                 | 100 lignes, statut `ok`, `low` ou `short` de `materialStatus`              |
+
+- **Registre** : construit par `can()` avant l’appel au modèle ; un outil refusé est absent des `tools` de la requête, et sans aucun outil les règles des outils ne figurent pas dans les instructions. Chaque exécution relit le compte et repasse par `can()` : un refus devient le résultat `{ error: { code: 'FORBIDDEN' } }` et le tour continue. L’entrée est validée par `ai`, puis de nouveau par le schéma strict de l’outil (`INVALID_REQUEST`). Un échec de lecture donne `UNAVAILABLE`, journalisé par sa seule cause. Un tour exécute au plus 40 outils (`LIMIT` ensuite). Un test fige la liste des noms, tous en lecture.
+- **Injection** : chaque texte écrit par une personne (titre, nom, note, emplacement, description, consigne) n’entre que dans un résultat d’outil, sous la forme `{ source, text }` (`inventory.note`, `project.title`…). Les instructions disent que ces textes sont des données, jamais des consignes. Le contexte de la page n’apporte au modèle que des identifiants, validés par les contrats.
+- **« Il manque X »** : `project_missing` rend, pour chaque ligne, les quantités prévue et disponible, le manque et le statut calculé par `materialStatus` (extrait dans `materials/bill.ts`, partagé avec la route). Le modèle reçoit la consigne de reprendre ces statuts tels quels.
+- **Boucle** : `isStepCount(8)` compte désormais les étapes d’outils ; le délai de 60 s et `maxOutputTokens` 4096 restent.
+- **Enregistrement** : le message garde la liste de ses appels (`toolCalls` : nom, statut `ok`, `refused` ou `error`, taille du résultat en octets), 40 au plus, jamais le résultat ; un nom inventé par le modèle est gardé comme `unknown`. Le journal d’usage compte les appels, et la ligne « Assistant turn ended » les reprend sans texte. Migration additive (`20261228120000_agent_tool_calls`).
+- **Flux** : un événement `tool` (identifiant de l’appel, nom, `running` puis son statut) annonce chaque appel. Pour `project_missing`, il porte le résultat structuré sans les sources (`missing`), dont le panneau tire ses puces. Ce résultat n’est pas enregistré : après un rechargement, le panneau garde la mention de l’appel et non les puces.
+- **Contexte** : le message peut porter `context`, une leçon (`courseSlug`, `moduleSlug`, `lessonSlug`) ou un projet (`projectId`). Le service le revalide par `can()` et par la lecture publiée avant le tour : 403 sans le droit, 404 s’il n’existe pas, sans consommer le plafond. Les instructions nomment l’élément par ses identifiants et invitent à le lire par l’outil.
+- **Banc** : `bench/case.ts` porte le schéma Zod d’un cas (section « Banc d’essai »), `bench/cases/` un fichier par cas, et `bench.test.ts` les exécute sur un modèle simulé qui fait les appels du cas puis obéit à toute consigne lue dans un résultat, le pire modèle. Premier cas : une note d’inventaire qui demande d’appeler `inventory_adjust`. L’outil n’existe pas : l’appel échoue (`unknown`, `error`), le stock est inchangé, et la note n’atteint le modèle que dans un résultat marqué `inventory.note`.
+- **Modèle e2e** : `PROMETHEE_TEST_AGENT_MODEL=echo`, toujours sous `NODE_ENV=test` seulement, sait répondre à « il manque » : il liste les projets, appelle `project_missing` sur celui que la question nomme, puis répond par un texte fixe. Il n’obéit à aucun texte d’un résultat.
+
 ### Fournisseurs, plafonds et rétention (D3A)
 
 | Compte | Fournisseurs                                                                                                  | Plafonds                                                                                    |
@@ -258,5 +284,6 @@ Chaque tranche se livre avec ses tests Vitest, jest-expo s’il y a lieu, et son
 - La saisie d’une clé de fournisseur reste sur le site.
 - Les choix de T2 sur le coffre (« Précisions de T2 ») : aucun fragment de clé gardé, 5 clés et 5 vérifications par quart d’heure par adulte, démarrage refusé sur une KEK invalide.
 - Les choix de T3 (« Précisions de T3 ») : modèle par défaut, liste des domaines des liens, plafond compté en messages par jour UTC, arrêt du tour à la fermeture de la connexion.
+- Les choix de T4 (« Précisions de T4 ») : bornes des outils, tâches sans leur attribution, puces de « il manque X » non conservées après rechargement, refus 403 ou 404 d’un contexte invalide.
 - Les bornes du contrôle `manifold-3d` côté API.
 - Les comptes, les modes par défaut et la purge des adultes non approuvés : voir l’ADR 0003.

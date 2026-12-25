@@ -37,6 +37,19 @@ const seedAdmin = spawnSync(
 )
 if (seedAdmin.status !== 0) process.exit(seedAdmin.status ?? 1)
 
+// An adult of its own for the assistant's tools, so that its key never
+// shows up in the other specs, which run in parallel.
+const seedBuilder = spawnSync(
+  'pnpm',
+  ['user:create', 'PARENT', 'builder@example.com', 'Test Builder'],
+  {
+    env,
+    input: 'builder-test-password',
+    stdio: ['pipe', 'inherit', 'inherit'],
+  },
+)
+if (seedBuilder.status !== 0) process.exit(seedBuilder.status ?? 1)
+
 // January ten years ago: the learner is 10 for the whole current year.
 const born = `${new Date().getUTCFullYear() - 10}-01`
 const child = (username, displayName, password) =>

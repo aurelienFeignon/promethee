@@ -2,9 +2,10 @@ import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 
 /**
- * The adult's assistant (ADR 0006, T3). The API of the end-to-end tests
- * checks keys with its stand-in verifier and answers with its echo model
- * (`PROMETHEE_TEST_AGENT_MODEL=echo`): no call leaves the machine.
+ * The adult's assistant (ADR 0006, T3 and T4). The API of the end-to-end
+ * tests checks keys with its stand-in verifier and answers with its echo
+ * model (`PROMETHEE_TEST_AGENT_MODEL=echo`): no call leaves the machine.
+ * Asked what a project lacks, the echo model calls the read tools.
  */
 const fakeKey = 'sk-ant-FAKE-e2e-assistant-0000000000000'
 const label = 'Assistant E2E'
@@ -16,13 +17,13 @@ async function signIn(page: Page, identifier: string, password: string) {
   await page.getByRole('button', { name: 'Se connecter' }).click()
 }
 
-async function addKey(page: Page) {
+async function addKey(page: Page, password = 'admin-test-password') {
   await page.getByRole('link', { name: 'Assistant : ajouter une clé' }).click()
   await page.getByLabel('Nom de la clé').fill(label)
   await page.getByLabel('Clé d’API').fill(fakeKey)
   await page.getByRole('button', { name: 'Vérifier et enregistrer' }).click()
   const dialog = page.getByRole('dialog', { name: 'Confirme ton mot de passe' })
-  await dialog.getByLabel('Mot de passe').fill('admin-test-password')
+  await dialog.getByLabel('Mot de passe').fill(password)
   await dialog.getByRole('button', { name: 'Confirmer' }).click()
   await expect(
     page.getByText(`Clé « ${label} » vérifiée et enregistrée.`),
@@ -89,9 +90,98 @@ test('a parent talks with the assistant, stops a turn and finds it again', async
   ).toBeVisible()
 })
 
+async function createItem(page: Page, name: string, quantity: string) {
+  await page.getByRole('button', { name: 'Nouvel article' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Nouvel article' })
+  await dialog.getByLabel('Nom de l’article').fill(name)
+  await dialog.getByLabel('Catégorie').selectOption('ELECTRONICS')
+  await dialog.getByLabel('Unité').selectOption('PIECE')
+  await dialog.getByLabel('Quantité en stock').fill(quantity)
+  await dialog.getByLabel('Seuil de stock bas').fill('1')
+  await dialog.getByRole('button', { name: 'Ajouter l’article' }).click()
+  await expect(
+    page.getByText(`${name} ajouté à l’inventaire.`, { exact: true }),
+  ).toBeVisible()
+}
+
+async function addMaterial(page: Page, name: string, quantity: string) {
+  const materials = page.getByRole('region', { name: 'Matériel' })
+  await materials
+    .getByRole('combobox', { name: 'Article de l’inventaire' })
+    .fill(name)
+  await page.getByRole('option', { name: new RegExp(`^${name} · `) }).click()
+  await materials.getByLabel('Quantité prévue').fill(quantity)
+  await materials.getByRole('button', { name: 'Ajouter au projet' }).click()
+  await expect(
+    materials.getByText(`${name} ajouté au matériel du projet.`),
+  ).toBeVisible()
+}
+
+test('a parent asks what a project lacks: the chips come from the API', async ({
+  page,
+}) => {
+  test.setTimeout(60_000)
+  await signIn(page, 'builder@example.com', 'builder-test-password')
+  await addKey(page, 'builder-test-password')
+  await page.goto('/workshop/inventory')
+  await createItem(page, 'LED tools e2e', '5')
+  await createItem(page, 'Pile tools e2e', '1')
+  await page.goto('/projects')
+  await page.getByLabel('Nom du projet').fill('Veilleuse tools e2e')
+  await page.getByRole('button', { name: 'Créer le projet' }).click()
+  await expect(
+    page.getByRole('heading', { name: 'Veilleuse tools e2e', level: 1 }),
+  ).toBeVisible()
+  await addMaterial(page, 'LED tools e2e', '2')
+  await addMaterial(page, 'Pile tools e2e', '4')
+
+  // Opened on the project, the panel is about it.
+  await page.getByRole('button', { name: 'Demander à l’assistant' }).click()
+  const panel = page.getByRole('dialog', { name: 'Assistant' })
+  await expect(
+    panel.getByText('À propos de : Projet · Veilleuse tools e2e'),
+  ).toBeVisible()
+  await panel.getByLabel('Clé').selectOption({ label })
+  await panel
+    .getByLabel('Ta question')
+    .fill('Il me manque quoi pour le projet Veilleuse tools e2e ?')
+  await panel.getByRole('button', { name: 'Envoyer' }).click()
+
+  // The echo model lists the projects, then calls project_missing.
+  const log = panel.getByRole('log')
+  await expect(
+    log.getByText('A comparé le matériel à l’inventaire'),
+  ).toBeVisible({ timeout: 15_000 })
+  await expect(log.getByText('A consulté les projets')).toBeVisible()
+  const missing = log.getByRole('list', {
+    name: 'Matériel du projet, comparé à l’inventaire',
+  })
+  const led = missing.getByRole('listitem').filter({ hasText: 'LED tools e2e' })
+  await expect(led.getByText('déjà dans ton inventaire')).toBeVisible()
+  const battery = missing
+    .getByRole('listitem')
+    .filter({ hasText: 'Pile tools e2e' })
+  await expect(battery.getByText('il te manque')).toBeVisible()
+  await expect(battery.getByText(/manque 3 pièces/)).toBeVisible()
+  await expect(log.getByText(/les statuts viennent de l’API/)).toBeVisible({
+    timeout: 15_000,
+  })
+
+  // Read again after a reload: the calls stay, their results do not.
+  await page.reload()
+  await page.getByRole('button', { name: 'Demander à l’assistant' }).click()
+  await expect(
+    log.getByText('A comparé le matériel à l’inventaire'),
+  ).toBeVisible()
+  await expect(log.getByText('il te manque')).toHaveCount(0)
+})
+
 test('a child has no assistant action', async ({ page }) => {
   await signIn(page, 'tester', 'test-only-password')
   await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()
+  // Nor any route of it, even granted every workshop code.
+  const refused = await page.request.get('/api/v1/agent/conversations')
+  expect(refused.status()).toBe(403)
   await expect(
     page.getByRole('button', { name: 'Demander à l’assistant' }),
   ).toHaveCount(0)
