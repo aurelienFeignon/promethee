@@ -122,7 +122,7 @@ Une fois connecté, le navigateur ouvre `GET /api/v1/events`, un flux Server-Sen
 
 ## Application mobile
 
-`apps/mobile` est le client Android en React Native avec Expo SDK 58 (ADR 0004). Il utilise la même API, les contrats, le client et les traductions partagés. Elle passe Cloudflare Access, connecte l’appareil, puis reprend les écrans du site : parcours et leçons, projets, inventaire et matériel, progrès et badges, bibliothèque avec le dépôt d’un fichier, et « Mon compte ». `apps/mobile/README.md` détaille chaque écran et ce qui reste sur le site.
+`apps/mobile` est le client Android en React Native avec Expo SDK 58 (ADR 0004). Il utilise la même API, les contrats, le client et les traductions partagés. Elle passe Cloudflare Access, connecte l’appareil, puis reprend les écrans du site : parcours et leçons, projets, inventaire et matériel, progrès et badges, bibliothèque avec le dépôt d’un fichier, et « Mon compte ». Ses lectures sont gardées 7 jours au plus sur le téléphone, chiffrées (ADR 0005). `apps/mobile/README.md` détaille chaque écran, les données gardées sur l’appareil et ce qui reste sur le site.
 
 L’adresse du serveur est fixée à la compilation par `EXPO_PUBLIC_API_URL` : l’origine du site qui sert `/api/v1`, en HTTPS, sans chemin ni barre finale (HTTP n’est accepté que pour `localhost`, `127.0.0.1` et l’hôte de l’émulateur `10.0.2.2`). L’app n’a pas d’écran pour la changer ni de valeur par défaut : sans adresse valide, elle affiche une erreur. Expo lit la variable dans le shell ou dans `apps/mobile/.env`, comme le décrit `.env.example`. Les variables `EXPO_PUBLIC_` sont incluses en clair dans l’application : n’y mettre aucun secret.
 
