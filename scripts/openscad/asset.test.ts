@@ -1,4 +1,11 @@
-import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import {
+  mkdtemp,
+  readFile,
+  readdir,
+  rm,
+  stat,
+  writeFile,
+} from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { deflateRawSync } from 'node:zlib'
@@ -7,6 +14,7 @@ import {
   ensureOpenscad,
   fetchBytes,
   openscadAsset,
+  openscadPublicDirectory,
   sha256,
   unzip,
 } from './asset'
@@ -50,7 +58,7 @@ function zip(files: Record<string, string>, method: 0 | 8 = 8, comment = '') {
 const files = { 'openscad.js': 'export default 1', 'openscad.wasm': 'wasm' }
 const archive = zip(files)
 const asset = {
-  url: 'https://example.test/openscad.zip',
+  urls: ['https://example.test/openscad.zip', 'https://mirror.test/o.zip'],
   sha256: sha256(archive),
   files: {
     'openscad.js': sha256(Buffer.from(files['openscad.js'])),
@@ -67,9 +75,19 @@ afterEach(async () => {
 })
 
 describe('the pinned OpenSCAD build', () => {
-  it('pins the official web build of 2026.11-RC1', () => {
-    expect(openscadAsset.url).toBe(
+  it('pins the official web build of 2026.11-RC1', async () => {
+    expect(openscadAsset.urls).toEqual([
       'https://files.openscad.org/rc/OpenSCAD-2026.11-RC1-WebAssembly-web.zip',
+      'https://github.com/openscad/openscad/releases/download/openscad-2026.11-RC1/OpenSCAD-2026.11-RC1-WebAssembly-web.zip',
+    ])
+    // The cache of the CI is keyed by the same digest.
+    const ci = await readFile(
+      join(import.meta.dirname, '../../.github/workflows/ci.yaml'),
+      'utf8',
+    )
+    expect(ci).toContain(`key: openscad-${openscadAsset.sha256}`)
+    expect(openscadPublicDirectory('/site/public')).toBe(
+      '/site/public/openscad/2026.11-RC1',
     )
     expect(Object.keys(openscadAsset.files)).toEqual([
       'openscad.js',
@@ -103,11 +121,13 @@ describe('the pinned OpenSCAD build', () => {
     const directory = join(await temporary(), '2026.11-RC1')
     const download = vi.fn(async () => new Uint8Array(archive))
     expect(await ensureOpenscad(directory, { asset, download })).toBe('fetched')
-    expect(download).toHaveBeenCalledWith(asset.url)
+    expect(download).toHaveBeenCalledWith(asset.urls[0], asset.maxBytes)
     expect(await readFile(join(directory, 'openscad.js'), 'utf8')).toBe(
       'export default 1',
     )
     expect(await readdir(folder!)).toEqual(['2026.11-RC1'])
+    // Served to everyone, as `mkdir` would have made it.
+    expect((await stat(directory)).mode & 0o777).toBe(0o755)
     expect(await ensureOpenscad(directory, { asset, download })).toBe('present')
     expect(download).toHaveBeenCalledOnce()
     // A changed file is fetched again.
@@ -137,14 +157,42 @@ describe('the pinned OpenSCAD build', () => {
     )
     const missing = { ...asset, files: { ...asset.files, 'extra.data': 'x' } }
     await expect(refused(archive, missing)).rejects.toThrow('extra.data')
-    expect(await readdir(folder!)).not.toContain('build')
+    expect(await readdir(folder!)).toEqual([])
   })
 
-  it('downloads with fetch and stops on an HTTP error', async () => {
-    const fetch = vi.fn(async () => new Response(new Uint8Array([1, 2])))
+  it('tries each mirror three times before giving up', async () => {
+    const directory = join(await temporary(), 'build')
+    const download = vi.fn(async (url: string) => {
+      if (url === asset.urls[0]) throw new Error('down')
+      return new Uint8Array(archive)
+    })
+    expect(await ensureOpenscad(directory, { asset, download })).toBe('fetched')
+    expect(download.mock.calls.map(([url]) => url)).toEqual([
+      ...Array(3).fill(asset.urls[0]),
+      asset.urls[1],
+    ])
+    const broken = vi.fn(async () => {
+      throw new Error('offline')
+    })
+    await expect(
+      ensureOpenscad(join(folder!, 'other'), { asset, download: broken }),
+    ).rejects.toThrow('offline')
+    expect(broken).toHaveBeenCalledTimes(6)
+    // No half-made folder is left behind.
+    expect(await readdir(folder!)).toEqual(['build'])
+  })
+
+  it('downloads with fetch, within its time and its size', async () => {
+    const fetch = vi.fn<typeof globalThis.fetch>(
+      async () => new Response(new Uint8Array([1, 2])),
+    )
     vi.stubGlobal('fetch', fetch)
-    expect([...(await fetchBytes('https://example.test/a'))]).toEqual([1, 2])
+    expect([...(await fetchBytes('https://example.test/a', 2))]).toEqual([1, 2])
+    expect(fetch.mock.calls[0]![1]!.signal).toBeInstanceOf(AbortSignal)
+    await expect(fetchBytes('https://example.test/a', 1)).rejects.toThrow(
+      'larger than its pin',
+    )
     fetch.mockResolvedValueOnce(new Response(null, { status: 404 }))
-    await expect(fetchBytes('https://example.test/a')).rejects.toThrow('404')
+    await expect(fetchBytes('https://example.test/a', 2)).rejects.toThrow('404')
   })
 })

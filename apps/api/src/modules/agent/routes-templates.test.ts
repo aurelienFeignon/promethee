@@ -55,8 +55,13 @@ let counter = 0
 /** A parent with its key and code, and a child of `age` holding `grants`. */
 async function family({
   age = 11,
+  month = 1,
   grants = workshopPrivilegeCodes,
-}: { age?: number | null; grants?: readonly WorkshopPrivilegeCode[] } = {}) {
+}: {
+  age?: number | null
+  month?: number
+  grants?: readonly WorkshopPrivilegeCode[]
+} = {}) {
   const parent = await harness.signInWithPassword(password, {
     email: `templates-${++counter}@example.com`,
   })
@@ -72,7 +77,7 @@ async function family({
       (
         await harness.send('PUT', `/children/${child.id}/birth`, {
           cookie: parent.cookie,
-          payload: { year: new Date().getFullYear() - age, month: 1 },
+          payload: { year: new Date().getUTCFullYear() - age, month },
         })
       ).statusCode,
     ).toBe(200)
@@ -127,7 +132,8 @@ const assistantOf = async (people: Family) =>
 const actorOf = async (username: string | null) =>
   toActor((await harness.database.auth.findAccount({ username: username! }))!)
 
-const registry = (actor: Actor) =>
+/** The tools of `actor`, who may have changed into `current` since. */
+const registry = (actor: Actor, current = actor) =>
   toolRegistry(actor, {
     sources: {
       curriculum: harness.database.curriculum,
@@ -136,7 +142,7 @@ const registry = (actor: Actor) =>
       materials: harness.database.materials,
     },
     locale: 'fr',
-    readActor: async () => actor,
+    readActor: async () => current,
     log: { warn: vi.fn() },
     conversationId: randomUUID(),
   })
@@ -167,12 +173,17 @@ describe('the grant of the templates', () => {
         expect.objectContaining({ code: 'ai.stl', type: 'REVOKED' }),
       ]),
     )
-    // Without the right to upload, nothing opens.
-    const noUpload = await opened({
+    // Without the right to upload, the grant is refused, not trimmed.
+    const noUpload = await family({
       grants: workshopPrivilegeCodes.filter(
         (code) => code !== 'library.upload',
       ),
     })
+    await reconfirm(noUpload.parent.cookie)
+    const refused = await grant(noUpload, { stl: true })
+    expect(refused.statusCode).toBe(409)
+    expect(refused.json()).toEqual({ error: { code: 'UPLOAD_REQUIRED' } })
+    expect((await grant(noUpload, {})).statusCode).toBe(200)
     expect(await assistantOf(noUpload)).toMatchObject({ stl: false })
   })
 
@@ -266,17 +277,61 @@ describe('the tool stl_template_suggest', () => {
     ).toBeDefined()
   })
 
-  it('refuses a child under the audience or of unknown age', async () => {
+  it('drops every suggested value a broken rule reads, after the others', async () => {
+    const people = await opened()
+    const tools = await registry(await actorOf(people.child.username))
+    // A: 62 is off the step; the lip of 6 then fails the rule at 65°.
+    expect(
+      await run(tools, {
+        templateSlug: 'phone-stand',
+        parameters: { tilt_angle: 62, lip_height: 6 },
+      }),
+    ).toMatchObject({
+      path: '/library/templates/phone-stand',
+      prefilled: {},
+      notPrefilled: [
+        { name: 'tilt_angle', code: 'OFF_STEP' },
+        { name: 'lip_height', code: 'RULE' },
+      ],
+    })
+    // B: each value passes alone, together they need a higher lip.
+    expect(
+      await run(tools, {
+        templateSlug: 'phone-stand',
+        parameters: { phone_thickness: 16, tilt_angle: 55 },
+      }),
+    ).toMatchObject({
+      prefilled: {},
+      notPrefilled: [
+        { name: 'phone_thickness', code: 'RULE' },
+        { name: 'tilt_angle', code: 'RULE' },
+      ],
+    })
+  })
+
+  it('is not offered to a child under the audience or of unknown age', async () => {
     const young = await opened({ age: 9 })
-    const tools = await registry(await actorOf(young.child.username))
-    expect(await run(tools, { templateSlug: 'phone-stand' })).toEqual({
+    const actor = await actorOf(young.child.username)
+    expect(Object.keys(registry(actor))).not.toContain('stl_template_suggest')
+    const unknown = { ...actor, birth: null }
+    expect(Object.keys(registry(unknown))).not.toContain('stl_template_suggest')
+    // Ten this very month is old enough.
+    const ten = await opened({ age: 10, month: new Date().getUTCMonth() + 1 })
+    const tenActor = await actorOf(ten.child.username)
+    const tools = registry(tenActor)
+    expect(await run(tools, { templateSlug: 'phone-stand' })).toMatchObject({
+      path: '/library/templates/phone-stand',
+    })
+    // The account is read again at the run: a younger one is refused.
+    const stale = registry(tenActor, actor)
+    expect(await run(stale, { templateSlug: 'phone-stand' })).toEqual({
       error: { code: 'TOO_YOUNG' },
     })
-    expect(await run(tools, {})).toEqual({ error: { code: 'TOO_YOUNG' } })
+    expect(await run(stale, {})).toEqual({ error: { code: 'TOO_YOUNG' } })
   })
 
   it('serves an adult too', async () => {
-    const people = await family()
+    await family()
     const parent = toActor(
       (await harness.database.auth.findAccount({
         email: `templates-${counter}@example.com`,
@@ -286,7 +341,6 @@ describe('the tool stl_template_suggest', () => {
     expect(await run(tools, { templateSlug: 'phone-stand' })).toMatchObject({
       path: '/library/templates/phone-stand',
     })
-    expect(people.child.id).toBeDefined()
   })
 })
 
@@ -314,6 +368,12 @@ describe('the parent code on the child’s device', () => {
     expect(wrong.statusCode).toBe(400)
     expect(wrong.json()).toEqual({ error: { code: 'PARENT_CODE_INVALID' } })
     expect((await check('')).statusCode).toBe(400)
+    // Five wrong codes in a row, and the device waits.
+    for (let attempt = 1; attempt < 5; attempt++)
+      expect((await check('000000')).statusCode).toBe(400)
+    const blocked = await check(parentCode)
+    expect(blocked.statusCode).toBe(429)
+    expect(blocked.json()).toEqual({ error: { code: 'TOO_MANY_ATTEMPTS' } })
     // The adult confirms on its own account, without a code.
     expect((await check(parentCode, people.parent.cookie)).statusCode).toBe(403)
   })

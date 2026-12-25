@@ -1,7 +1,19 @@
 import { createHash } from 'node:crypto'
-import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import {
+  chmod,
+  mkdir,
+  mkdtemp,
+  readFile,
+  rename,
+  rm,
+  writeFile,
+} from 'node:fs/promises'
+import { basename, dirname, join } from 'node:path'
 import { inflateRawSync } from 'node:zlib'
+import {
+  openscadAssetPath,
+  openscadVersion,
+} from '../../packages/contracts/src/stl-templates.js'
 
 /**
  * The OpenSCAD build the site runs in its Web Worker (ADR 0006, T7): the
@@ -11,8 +23,12 @@ import { inflateRawSync } from 'node:zlib'
  * 25/12/2026, and the two archives were the same bytes.
  */
 export const openscadAsset = {
-  version: '2026.11-RC1',
-  url: 'https://files.openscad.org/rc/OpenSCAD-2026.11-RC1-WebAssembly-web.zip',
+  version: openscadVersion,
+  /** The same bytes, tried in this order: files.openscad.org, then GitHub. */
+  urls: [
+    `https://files.openscad.org/rc/OpenSCAD-${openscadVersion}-WebAssembly-web.zip`,
+    `https://github.com/openscad/openscad/releases/download/openscad-${openscadVersion}/OpenSCAD-${openscadVersion}-WebAssembly-web.zip`,
+  ],
   /** The `.sha256` published beside the archive. */
   sha256: 'fc9ffeed7e48dcd8aed3b0de89f93a7a1b375c22387b6dfeac8987aa73a8f387',
   /** The two files of the archive, as served to the worker. */
@@ -28,11 +44,16 @@ export const openscadAsset = {
 
 /** A pinned archive: its address, its digest and those of its files. */
 export interface PinnedArchive {
-  url: string
+  /** Mirrors of the same archive, tried in order. */
+  urls: readonly string[]
   sha256: string
   files: Readonly<Record<string, string>>
   maxBytes: number
 }
+
+/** Where the site serves the build, under its `public` folder `root`. */
+export const openscadPublicDirectory = (root: string) =>
+  join(root, ...openscadAssetPath.split('/').filter(Boolean))
 
 export const sha256 = (data: Uint8Array) =>
   createHash('sha256').update(data).digest('hex')
@@ -95,30 +116,76 @@ export async function ensureOpenscad(
     download = fetchBytes,
   }: {
     asset?: PinnedArchive
-    download?: (url: string) => Promise<Uint8Array>
+    download?: (url: string, maxBytes: number) => Promise<Uint8Array>
   } = {},
 ): Promise<'present' | 'fetched'> {
   if (await verified(directory, asset)) return 'present'
-  const archive = Buffer.from(await download(asset.url))
+  const archive = Buffer.from(await fromMirrors(asset, download))
   if (archive.length > asset.maxBytes || sha256(archive) !== asset.sha256)
     throw new Error('The OpenSCAD archive does not match its pinned digest')
   const entries = unzip(archive)
-  const staging = `${directory}.partial`
-  await rm(staging, { recursive: true, force: true })
-  await mkdir(staging, { recursive: true })
-  for (const [name, digest] of Object.entries(asset.files)) {
-    const content = entries.get(name)
-    if (!content || sha256(content) !== digest)
-      throw new Error(`The OpenSCAD file ${name} does not match its digest`)
-    await writeFile(join(staging, name), content)
+  // A folder of its own: two builds at once never share one.
+  await mkdir(dirname(directory), { recursive: true })
+  const staging = await mkdtemp(
+    join(dirname(directory), `.${basename(directory)}-`),
+  )
+  try {
+    // `mkdtemp` makes it private: the site serves it to everyone.
+    await chmod(staging, 0o755)
+    for (const [name, digest] of Object.entries(asset.files)) {
+      const content = entries.get(name)
+      if (!content || sha256(content) !== digest)
+        throw new Error(`The OpenSCAD file ${name} does not match its digest`)
+      await writeFile(join(staging, name), content)
+    }
+    await rm(directory, { recursive: true, force: true })
+    await rename(staging, directory)
+  } catch (error) {
+    await rm(staging, { recursive: true, force: true })
+    throw error
   }
-  await rm(directory, { recursive: true, force: true })
-  await rename(staging, directory)
   return 'fetched'
 }
 
-export async function fetchBytes(url: string) {
-  const response = await fetch(url, { redirect: 'follow' })
-  if (!response.ok) throw new Error(`Download failed: ${response.status}`)
-  return new Uint8Array(await response.arrayBuffer())
+/** Tries each mirror, a few times each, until one answers. */
+async function fromMirrors(
+  asset: PinnedArchive,
+  download: (url: string, maxBytes: number) => Promise<Uint8Array>,
+  tries = 3,
+) {
+  let last: unknown
+  for (const url of asset.urls)
+    for (let attempt = 1; attempt <= tries; attempt++) {
+      try {
+        return await download(url, asset.maxBytes)
+      } catch (error) {
+        last = error
+      }
+    }
+  throw last
+}
+
+/** The bytes at `url`, within a minute and `maxBytes`, read as they come. */
+export async function fetchBytes(
+  url: string,
+  maxBytes: number,
+  timeoutMs = 60_000,
+) {
+  const response = await fetch(url, {
+    redirect: 'follow',
+    signal: AbortSignal.timeout(timeoutMs),
+  })
+  if (!response.ok || !response.body)
+    throw new Error(`Download failed: ${response.status}`)
+  const chunks: Uint8Array[] = []
+  let size = 0
+  for await (const chunk of response.body) {
+    size += chunk.length
+    if (size > maxBytes) {
+      await response.body.cancel().catch(() => undefined)
+      throw new Error('The OpenSCAD archive is larger than its pin')
+    }
+    chunks.push(chunk)
+  }
+  return new Uint8Array(Buffer.concat(chunks))
 }

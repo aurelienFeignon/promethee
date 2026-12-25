@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import {
   assistantRequirements,
+  childAssistantCodes,
   childReadCodes,
   privilegeRequirements,
 } from '@promethee/contracts'
@@ -179,7 +180,7 @@ export type PrivilegeChangeResult =
 export type AssistantGrantResult =
   | { result: 'saved' }
   | { result: 'blocked'; code: string }
-  | { result: 'credential' | 'birth' | 'autonomy' }
+  | { result: 'credential' | 'birth' | 'autonomy' | 'upload' }
 
 export type ClaimResult =
   | { result: 'claimed' | 'joined'; childId: string }
@@ -572,8 +573,10 @@ export function createAccountsRepository(client: PrismaClient) {
           const plan =
             grant.plan && reads.includes('ai.projects.read') ? grant.plan : null
           const guardians = await guardianIds(transaction, childId)
-          // The templates upload their part: they need the child's upload.
-          const stl = Boolean(grant.stl) && holds('library.upload')
+          // The templates upload their part: they need the child's upload,
+          // and a grant that asks them without it is refused, not trimmed.
+          if (grant.stl && !holds('library.upload')) return { result: 'upload' }
+          const stl = Boolean(grant.stl)
           const wanted = [
             'ai.chat',
             ...reads,
@@ -592,7 +595,8 @@ export function createAccountsRepository(client: PrismaClient) {
             transaction.privilegeEvent.create({
               data: { childId, code, type, mode, actorId, createdAt: now },
             })
-          for (const code of [...childReadCodes, 'ai.plan.propose', 'ai.stl']) {
+          for (const code of childAssistantCodes) {
+            if (code === 'ai.chat') continue
             const row = byCode.get(code)
             if (wanted.includes(code) || !row || row.revokedAt) continue
             if (code === 'ai.plan.propose')
@@ -648,39 +652,31 @@ export function createAccountsRepository(client: PrismaClient) {
             )
             await journal(code, held ? 'CHANGED' : 'GRANTED', grant.mode)
           }
-          if (plan) {
-            const held = holds('ai.plan.propose')
-            const data = {
-              mode: grant.mode,
-              config: { selfApply: plan.selfApply },
-              grantedById: actorId,
-            }
+          /** Grants `code` in the grant's mode, and journals it. */
+          const grantAndJournal = async (
+            code: string,
+            config?: Prisma.InputJsonValue,
+          ) => {
+            const held = holds(code)
             await grantCode(
               transaction,
               childId,
-              'ai.plan.propose',
-              data,
+              code,
+              {
+                mode: grant.mode,
+                ...(config !== undefined && { config }),
+                grantedById: actorId,
+              },
               held,
               now,
             )
-            await journal(
-              'ai.plan.propose',
-              held ? 'CHANGED' : 'GRANTED',
-              grant.mode,
-            )
+            await journal(code, held ? 'CHANGED' : 'GRANTED', grant.mode)
           }
-          if (stl) {
-            const held = holds('ai.stl')
-            await grantCode(
-              transaction,
-              childId,
-              'ai.stl',
-              { mode: grant.mode, grantedById: actorId },
-              held,
-              now,
-            )
-            await journal('ai.stl', held ? 'CHANGED' : 'GRANTED', grant.mode)
-          }
+          if (plan)
+            await grantAndJournal('ai.plan.propose', {
+              selfApply: plan.selfApply,
+            })
+          if (stl) await grantAndJournal('ai.stl')
           return { result: 'saved' }
         },
       ),

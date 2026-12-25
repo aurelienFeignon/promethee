@@ -23,6 +23,12 @@ jobs:
           node-version-file: .nvmrc
       - run: npm install --global pnpm@12.23.0
       - run: pnpm install --frozen-lockfile
+      # The pinned OpenSCAD build (T7), keyed by the digest of its archive:
+      # its files are checked again by their own digests before use.
+      - uses: actions/cache@v4
+        with:
+          path: apps/web/public/openscad
+          key: openscad-fc9ffeed7e48dcd8aed3b0de89f93a7a1b375c22387b6dfeac8987aa73a8f387
       - run: pnpm db:generate
       - run: pnpm lint
       - run: pnpm format:check

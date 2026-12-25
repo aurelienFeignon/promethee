@@ -92,24 +92,35 @@ function indexVertices(view: DataView, triangles: number) {
   return { vertProperties, triVerts }
 }
 
-/** Checks a binary STL with `kernel`; never repairs it. */
-export function checkStlMesh(kernel: MeshKernel, stl: Uint8Array): MeshCheck {
-  if (stl.byteLength < headerBytes + triangleBytes)
-    return { ok: false, code: 'INVALID_STL' }
-  const view = new DataView(stl.buffer, stl.byteOffset, stl.byteLength)
+/**
+ * The triangles of a binary STL whose 84-byte header gives the exact size
+ * and whose coordinates are all finite numbers; 0 for anything else.
+ */
+export function binaryStlTriangles(view: DataView) {
+  if (view.byteLength < headerBytes + triangleBytes) return 0
   const triangles = view.getUint32(80, true)
-  if (triangles > maxStlTriangles)
-    return { ok: false, code: 'TOO_MANY_TRIANGLES' }
-  if (stl.byteLength !== headerBytes + triangles * triangleBytes)
-    return { ok: false, code: 'INVALID_STL' }
+  if (view.byteLength !== headerBytes + triangles * triangleBytes) return 0
   for (
     let offset = headerBytes;
-    offset < stl.byteLength;
+    offset < view.byteLength;
     offset += triangleBytes
   )
     for (let value = 12; value < 48; value += 4)
-      if (!Number.isFinite(view.getFloat32(offset + value, true)))
-        return { ok: false, code: 'INVALID_STL' }
+      if (!Number.isFinite(view.getFloat32(offset + value, true))) return 0
+  return triangles
+}
+
+/** Checks a binary STL with `kernel`; never repairs it. */
+export function checkStlMesh(kernel: MeshKernel, stl: Uint8Array): MeshCheck {
+  const view = new DataView(stl.buffer, stl.byteOffset, stl.byteLength)
+  // Counted before any pass over the file.
+  if (
+    stl.byteLength >= headerBytes + triangleBytes &&
+    view.getUint32(80, true) > maxStlTriangles
+  )
+    return { ok: false, code: 'TOO_MANY_TRIANGLES' }
+  const triangles = binaryStlTriangles(view)
+  if (!triangles) return { ok: false, code: 'INVALID_STL' }
   const mesh = new kernel.Mesh({
     numProp: 3,
     ...indexVertices(view, triangles),

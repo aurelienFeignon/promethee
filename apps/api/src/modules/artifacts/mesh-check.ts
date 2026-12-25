@@ -29,8 +29,12 @@ export type ServerMeshCheck =
   MeshCheck | { ok: false; code: 'CHECK_FAILED'; reason: 'timeout' | 'memory' }
 
 export interface MeshChecker {
-  check(stl: Uint8Array): Promise<ServerMeshCheck>
+  /** `busy` when `maxQueuedChecks` already wait or run: nothing starts. */
+  check(stl: Uint8Array): Promise<ServerMeshCheck | 'busy'>
 }
+
+/** Checks waiting or running at once; the next upload is refused (503). */
+export const maxQueuedChecks = 4
 
 /** Under `tsx` (dev, tests) the thread loads the TypeScript source. */
 const source = import.meta.url.endsWith('.ts')
@@ -45,6 +49,7 @@ export function createMeshChecker(
 ): MeshChecker {
   // One check at a time: their memory never adds up.
   let queue: Promise<unknown> = Promise.resolve()
+  let queued = 0
   const run = (stl: Uint8Array) =>
     new Promise<ServerMeshCheck>((resolve) => {
       const started = performance.now()
@@ -54,11 +59,12 @@ export function createMeshChecker(
         resourceLimits: { maxOldGenerationSizeMb: limits.threadHeapMb },
       })
       let settled = false
-      const finish = (result: ServerMeshCheck, peakBytes = 0) => {
+      const finish = async (result: ServerMeshCheck, peakBytes = 0) => {
         if (settled) return
         settled = true
         clearTimeout(timer)
-        void worker.terminate()
+        // The next check starts once this thread and its memory are gone.
+        await worker.terminate()
         log?.({
           ok: result.ok,
           code: result.ok ? null : result.code,
@@ -68,7 +74,8 @@ export function createMeshChecker(
         resolve(result)
       }
       const timer = setTimeout(
-        () => finish({ ok: false, code: 'CHECK_FAILED', reason: 'timeout' }),
+        () =>
+          void finish({ ok: false, code: 'CHECK_FAILED', reason: 'timeout' }),
         limits.timeoutMs,
       )
       worker.once(
@@ -80,25 +87,29 @@ export function createMeshChecker(
           result: MeshCheck | null
           peakBytes: number
         }) =>
-          finish(
+          void finish(
             result ?? { ok: false, code: 'CHECK_FAILED', reason: 'memory' },
             peakBytes,
           ),
       )
       // A thread that dies (its own heap limit) refuses the mesh too.
-      worker.once('error', () =>
-        finish({ ok: false, code: 'CHECK_FAILED', reason: 'memory' }),
-      )
-      worker.once('exit', () =>
-        finish({ ok: false, code: 'CHECK_FAILED', reason: 'memory' }),
-      )
+      const died = () =>
+        void finish({ ok: false, code: 'CHECK_FAILED', reason: 'memory' })
+      worker.once('error', died)
+      worker.once('exit', died)
       worker.postMessage(stl)
     })
   return {
-    check(stl) {
+    async check(stl) {
+      if (queued >= maxQueuedChecks) return 'busy'
+      queued += 1
       const next = queue.then(() => run(stl))
       queue = next.catch(() => undefined)
-      return next
+      try {
+        return await next
+      } finally {
+        queued -= 1
+      }
     },
   }
 }

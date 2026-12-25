@@ -436,32 +436,27 @@ describe('artifacts', () => {
     )
   })
 
-  it('uploads the part of a template, marked for the check of its mesh', async () => {
+  it('uploads the part of a template to its own route', async () => {
     respond(artifact, 201)
     const file = new Blob([new Uint8Array(134)])
     await expect(
-      client().uploadTemplatePart('phone-stand', file),
+      client().uploadArtifact('phone-stand.stl', file, {
+        template: 'phone-stand',
+      }),
     ).resolves.toEqual(artifact)
     const { url, init, headers } = lastRequest()
-    expect(url).toBe('/api/v1/artifacts')
+    expect(url).toBe('/api/v1/artifacts/templates/phone-stand')
     expect(init.body).toBe(file)
     expect(headers.get('x-artifact-name')).toBe('phone-stand.stl')
-    expect(headers.get('x-artifact-template')).toBe('phone-stand')
-    await expect(
-      client().uploadTemplatePart('phone-stand', {
-        size: maxArtifactBytes + 1,
-      } as Blob),
-    ).rejects.toMatchObject({ code: 'ARTIFACT_TOO_LARGE' })
+    expect(headers.has('x-artifact-template')).toBe(false)
   })
 
   it('bounds an upload by the signal of the caller', async () => {
     respond(artifact, 201)
     const deadline = new AbortController()
-    await client().uploadArtifact(
-      'part.stl',
-      new Blob([new Uint8Array(134)]),
-      deadline.signal,
-    )
+    await client().uploadArtifact('part.stl', new Blob([new Uint8Array(134)]), {
+      signal: deadline.signal,
+    })
     expect(lastRequest().init.signal).toBe(deadline.signal)
   })
 

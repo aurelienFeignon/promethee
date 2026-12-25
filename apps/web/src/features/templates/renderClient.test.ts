@@ -1,8 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { RenderError, renderInWorker } from './renderClient'
+import {
+  RenderError,
+  releaseRenderWorker,
+  renderInWorker,
+} from './renderClient'
 import type { RenderWorker, WorkerAnswer } from './renderClient'
 
-afterEach(() => vi.useRealTimers())
+afterEach(() => {
+  releaseRenderWorker()
+  vi.useRealTimers()
+})
 
 /** A worker driven by the test. */
 function worker() {
@@ -26,13 +33,35 @@ function worker() {
 const request = { scad: 'cube(1);', defines: ['-D', 'wall=2'] }
 
 describe('renderInWorker', () => {
-  it('posts the request and ends the worker with its result', async () => {
+  it('posts the request, and keeps the worker for the next render', async () => {
     const { fake, answer, create } = worker()
-    const pending = renderInWorker(request, { create })
+    const make = vi.fn(create)
+    const pending = renderInWorker(request, { create: make })
     expect(fake.sent).toEqual([request])
     answer({ ok: true, result: { ok: false, messages: ['ERROR: x'] } })
     expect(await pending).toEqual({ ok: false, messages: ['ERROR: x'] })
+    expect(fake.ended).toBe(false)
+    const again = renderInWorker(request, { create: make })
+    expect(fake.sent).toHaveLength(2)
+    answer({ ok: true, result: { ok: false, messages: [] } })
+    await again
+    expect(make).toHaveBeenCalledOnce()
+    // The page leaves: the worker ends.
+    releaseRenderWorker()
     expect(fake.ended).toBe(true)
+  })
+
+  it('gives a second render at once a worker of its own, ended after', async () => {
+    const first = worker()
+    const second = worker()
+    const one = renderInWorker(request, { create: first.create })
+    const two = renderInWorker(request, { create: second.create })
+    second.answer({ ok: true, result: { ok: false, messages: [] } })
+    await two
+    expect(second.fake.ended).toBe(true)
+    first.answer({ ok: true, result: { ok: false, messages: [] } })
+    await one
+    expect(first.fake.ended).toBe(false)
   })
 
   it('fails when the build does not load or the worker breaks', async () => {

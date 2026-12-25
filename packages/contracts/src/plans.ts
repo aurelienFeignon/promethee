@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { maxParentCodeInput } from './accounts.js'
+import { parentCodeAttemptSchema } from './accounts.js'
 import {
   lessonRefSchema,
   planHazardSchema,
@@ -106,7 +106,7 @@ export const planDecisionSchema = z
       .array(z.object({ id: z.uuid(), accept: z.boolean() }).strict())
       .min(1)
       .max(maxPlanSteps),
-    parentCode: z.string().min(1).max(maxParentCodeInput).optional(),
+    parentCode: parentCodeAttemptSchema.optional(),
   })
   .strict()
 export type PlanDecision = z.input<typeof planDecisionSchema>

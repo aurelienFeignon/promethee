@@ -449,6 +449,14 @@ describe('the assistant of a child', () => {
   it('opens the templates of tier 5 over tier 2 only', async () => {
     const templated = {
       ...child,
+      privileges: [
+        {
+          code: 'library.upload' as const,
+          mode: 'AUTONOMOUS' as const,
+          grantedAt: '2026-12-01T10:00:00.000Z',
+          grantedBy: 'Maman',
+        },
+      ],
       assistant: { ...granted, tier: 2, plan: null, stl: true },
     }
     const { calls } = familyApi({
@@ -492,6 +500,29 @@ describe('the assistant of a child', () => {
     )
     expect(stl).toHaveProperty('checked', false)
     expect(stl).toHaveProperty('disabled', true)
+  })
+
+  it('keeps the templates closed, and says why, without the upload', async () => {
+    familyApi({
+      children: [{ ...child, assistant: { ...granted, tier: 2, plan: null } }],
+    })
+    await renderWithProviders(<FamilyPage userId={parent.id} />)
+    const card = await screen.findByRole('region', { name: 'Louve' })
+    await userEvent.click(
+      within(card).getByRole('button', { name: 'Modifier' }),
+    )
+    const form = await within(card).findByRole('form', {
+      name: 'Ouvrir l’assistant',
+    })
+    const stl = within(form).getByRole('checkbox', {
+      name: 'Palier 5 · Proposer des réglages de gabarit 3D',
+    })
+    expect(stl).toHaveProperty('disabled', true)
+    expect(
+      within(form).getByText(
+        /n’a pas le droit de déposer dans la bibliothèque/,
+      ),
+    ).toBeTruthy()
   })
 
   it('keeps « Je fais seul » closed before 9', async () => {

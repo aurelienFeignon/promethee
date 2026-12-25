@@ -162,6 +162,7 @@ export const routePrivileges: Readonly<Record<string, AccessRule>> = {
   'GET /api/v1/artifacts': codes('library.read'),
   'GET /api/v1/artifacts/:id/download': codes('library.read'),
   'POST /api/v1/artifacts': codes('library.upload'),
+  'POST /api/v1/artifacts/templates/:slug': codes('library.upload'),
 
   // Refused to a pending account; each notice is filtered by `can()`.
   'GET /api/v1/events': active,

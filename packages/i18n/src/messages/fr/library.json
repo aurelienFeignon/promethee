@@ -42,7 +42,7 @@
   "templateSafety_beforeSlicerChecks": "Sécurité : on relit avant le trancheur",
   "templateSafety_beforeDownload": "Sécurité : on relit avant de télécharger",
   "templateParameters": "Les réglages",
-  "templateSuggested": "Valeurs proposées par l’assistant. Rien n’est vérifié : lis chaque valeur et change-la si besoin avant de lancer le rendu.",
+  "templateSuggested": "Valeurs proposées par l’assistant, d’après ce que tu lui as dit. Compare chaque valeur à tes mesures et change-la si besoin avant de lancer le rendu.",
   "templateField": "{label} ({unit})",
   "templateBounds": "De {min, number} à {max, number} {unit}, par pas de {step, number}.",
   "templateLearns": "Pour comprendre : {text}",
@@ -69,10 +69,10 @@
   "templateChecks": "Les deux contrôles bloquants de l’atelier",
   "templateCheckManifold": "Maillage fermé : contrôlé par manifold-3d.",
   "templateCheckBed": "Taille {x, number} × {y, number} × {z, number} mm : dans le plateau de 256 × 256 × 256 mm.",
-  "templateCheck_NOT_MANIFOLD": "Le maillage n’est pas fermé : la pièce ne peut pas être imprimée telle quelle.",
+  "templateCheck_NOT_MANIFOLD": "Le maillage n’est pas fermé : la pièce ne peut pas être imprimée telle quelle. Ce n’est pas ta faute : change un réglage et relance le rendu, ou montre-le à ton adulte.",
   "templateCheck_OUT_OF_BED": "La pièce mesure {x, number} × {y, number} × {z, number} mm : elle dépasse le plateau.",
   "templateCheck_other": "Le fichier produit n’a pas pu être contrôlé.",
-  "templateChecksLimit": "Ces contrôles ne disent pas que l’impression réussira : les questions du trancheur, plus bas, restent à te poser.",
+  "templateChecksLimit": "Ces deux contrôles disent seulement que le fichier est fermé et tient sur le plateau. Ils ne garantissent ni la réussite de l’impression ni l’usage de la pièce : les questions du trancheur et les consignes de sécurité, plus bas, restent à suivre avec ton adulte.",
   "templateOrientation": "Sens d’impression",
   "templateSlicerTitle": "Questions à se poser dans OrcaSlicer",
   "templateSlicerHelp": "Ce sont des questions, pas un verdict : réponds-y avec ton adulte.",
@@ -93,5 +93,7 @@
   "about_manifold_source": "Code source de manifold",
   "about_manifold_license": "Texte de la licence Apache 2.0",
   "about_templates_title": "Les gabarits",
-  "about_templates_body": "Les gabarits « Boîte avec couvercle à emboîter » et « Support de téléphone » ont été écrits pour Prométhée et relus par l’atelier. Ils ne reprennent aucun modèle tiers et n’utilisent aucune police."
+  "about_templates_body": "Les gabarits « Boîte avec couvercle à emboîter » et « Support de téléphone » ont été écrits pour Prométhée et relus par l’atelier. Ils ne reprennent aucun modèle tiers et n’utilisent aucune police.",
+  "templateSafety_beforeParameters_adult": "Sécurité : à lire avec l’enfant avant de régler",
+  "templateTooYoung": "Ce gabarit est prévu à partir de {minAge, number} ans. Règle-le seulement avec ton adulte, à côté de toi."
 }

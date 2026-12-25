@@ -65,6 +65,8 @@ export const errorCodeSchema = z.enum([
   'MESH_NOT_MANIFOLD',
   'MESH_OUT_OF_BED',
   'MESH_CHECK_FAILED',
+  'MESH_CHECK_BUSY',
+  'UPLOAD_REQUIRED',
 ])
 export const errorSchema = z.object({
   error: z.object({

@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { mkdir, open, unlink } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { z } from 'zod'
-import type { FastifyPluginAsync, FastifyRequest } from 'fastify'
+import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import {
   artifactFilenameSchema,
@@ -11,6 +11,7 @@ import {
   errorSchema,
   maxArtifactBytes,
   maxArtifactPageSize,
+  binaryStlTriangles,
 } from '@promethee/contracts'
 import type { ApiErrorCode, Profile } from '@promethee/contracts'
 import type { ArtifactsRepository } from '@promethee/database'
@@ -18,7 +19,7 @@ import { serializeArtifact as serialize } from './serialize.js'
 import type { ArtifactMetadata as Metadata } from './serialize.js'
 import { createMeshChecker } from './mesh-check.js'
 import type { MeshChecker, ServerMeshCheck } from './mesh-check.js'
-import { templateSource } from '../templates/catalog.js'
+import { templateSources } from '@promethee/contracts/template-catalog'
 
 export interface ArtifactStorage {
   repository: ArtifactsRepository
@@ -42,12 +43,6 @@ function filenameHeader(encoded: string | string[] | undefined) {
   }
 }
 
-/** The template an upload says it comes from, `undefined` without one. */
-function templateHeader(value: string | string[] | undefined) {
-  if (value === undefined) return undefined
-  return typeof value === 'string' ? (templateSource(value) ?? null) : null
-}
-
 /** The refusal of a template's STL, by the reason of the check. */
 function meshRefusal(check: Exclude<ServerMeshCheck, { ok: true }>): {
   code: ApiErrorCode
@@ -62,18 +57,6 @@ function meshRefusal(check: Exclude<ServerMeshCheck, { ok: true }>): {
   if (check.code === 'CHECK_FAILED')
     return { code: 'MESH_CHECK_FAILED', params: { reason: check.reason } }
   return { code: 'INVALID_ARTIFACT' }
-}
-
-function binarySTL(buffer: Buffer) {
-  if (buffer.length < 134) return 0
-  const triangles = buffer.readUInt32LE(80)
-  if (buffer.length !== 84 + triangles * 50) return 0
-  for (let offset = 84; offset < buffer.length; offset += 50) {
-    for (let coordinate = offset; coordinate < offset + 48; coordinate += 4) {
-      if (!Number.isFinite(buffer.readFloatLE(coordinate))) return 0
-    }
-  }
-  return triangles
 }
 
 export const artifactsRoutes: FastifyPluginAsync<Options> = async (
@@ -135,69 +118,105 @@ export const artifactsRoutes: FastifyPluginAsync<Options> = async (
     },
   )
 
+  const triangleCount = (body: Buffer) =>
+    binaryStlTriangles(new DataView(body.buffer, body.byteOffset, body.length))
+
+  /** Keeps an STL already read and checked, under `filename`. */
+  async function store(
+    request: FastifyRequest,
+    reply: FastifyReply,
+    filename: string,
+    body: Buffer,
+    triangles: number,
+  ) {
+    const profile = profileOf(request)
+    const id = randomUUID()
+    const path = resolve(directory, id)
+    await mkdir(directory, { recursive: true, mode: 0o700 })
+    const file = await open(path, 'wx', 0o600)
+    let artifact: Metadata
+    try {
+      try {
+        await file.writeFile(body)
+        await file.sync()
+      } finally {
+        await file.close()
+      }
+      artifact = await repository.create({
+        id,
+        filename,
+        size: body.length,
+        triangles,
+        uploadedById: profile.id,
+      })
+    } catch (error) {
+      await unlink(path).catch((cleanup: unknown) =>
+        request.log.warn(
+          { err: cleanup, artifactId: id },
+          'Artifact cleanup failed',
+        ),
+      )
+      throw error
+    }
+    reply.header('Location', `/api/v1/artifacts/${id}/download`)
+    return reply.status(201).send(serialize(artifact))
+  }
+
+  const uploadResponses = {
+    201: artifactSchema,
+    400: errorSchema,
+    401: errorSchema,
+    403: errorSchema,
+    413: errorSchema,
+    503: errorSchema,
+  }
+
   app.post(
     '/artifacts',
-    {
-      bodyLimit: maxArtifactBytes,
-      schema: {
-        response: {
-          201: artifactSchema,
-          400: errorSchema,
-          401: errorSchema,
-          403: errorSchema,
-          413: errorSchema,
-        },
-      },
-    },
+    { bodyLimit: maxArtifactBytes, schema: { response: uploadResponses } },
     async (request, reply) => {
-      const profile = profileOf(request)
       const filename = filenameHeader(request.headers['x-artifact-name'])
       const body = request.body
       if (!filename || !Buffer.isBuffer(body))
         return reply.status(400).send({ error: { code: 'INVALID_ARTIFACT' } })
-      const triangles = binarySTL(body)
+      const triangles = triangleCount(body)
       if (!triangles)
         return reply.status(400).send({ error: { code: 'INVALID_ARTIFACT' } })
-      // A template's STL passes the two blocking checks of T7 again, here:
-      // manifold, and inside the build plate. Nothing is repaired.
-      const template = templateHeader(request.headers['x-artifact-template'])
-      if (template === null)
+      return store(request, reply, filename, body, triangles)
+    },
+  )
+
+  // The part a reviewed template rendered in the browser (T7): it passes
+  // the two blocking checks again, here, manifold and inside the build
+  // plate. Nothing is repaired; the API never runs a `.scad`.
+  app.post(
+    '/artifacts/templates/:slug',
+    {
+      bodyLimit: maxArtifactBytes,
+      schema: {
+        params: z.object({
+          slug: z.enum(templateSources.map(({ slug }) => slug)),
+        }),
+        response: uploadResponses,
+      },
+    },
+    async (request, reply) => {
+      const body = request.body
+      const triangles = Buffer.isBuffer(body) ? triangleCount(body) : 0
+      if (!triangles)
         return reply.status(400).send({ error: { code: 'INVALID_ARTIFACT' } })
-      if (template) {
-        const check = await meshes.check(new Uint8Array(body))
-        if (!check.ok)
-          return reply.status(400).send({ error: meshRefusal(check) })
-      }
-      const id = randomUUID()
-      const path = resolve(directory, id)
-      await mkdir(directory, { recursive: true, mode: 0o700 })
-      const file = await open(path, 'wx', 0o600)
-      let artifact: Metadata
-      try {
-        try {
-          await file.writeFile(body)
-          await file.sync()
-        } finally {
-          await file.close()
-        }
-        artifact = await repository.create({
-          id,
-          filename,
-          size: body.length,
-          triangles,
-          uploadedById: profile.id,
-        })
-      } catch (error) {
-        await unlink(path).catch((cleanup: unknown) =>
-          request.log.warn(
-            { err: cleanup, artifactId: id },
-            'Artifact cleanup failed',
-          ),
-        )
-        throw error
-      }
-      reply.header('Location', `/api/v1/artifacts/${id}/download`)
-      return reply.status(201).send(serialize(artifact))
+      const check = await meshes.check(new Uint8Array(body as Buffer))
+      if (check === 'busy')
+        return reply.status(503).send({ error: { code: 'MESH_CHECK_BUSY' } })
+      if (!check.ok)
+        return reply.status(400).send({ error: meshRefusal(check) })
+      return store(
+        request,
+        reply,
+        `${request.params.slug}.stl`,
+        body as Buffer,
+        triangles,
+      )
     },
   )
 

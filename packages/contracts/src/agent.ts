@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { slugSchema } from './curriculum.js'
 import { inventoryUnitSchema } from './inventory.js'
-import { maxParentCodeInput } from './accounts.js'
+import { parentCodeAttemptSchema } from './accounts.js'
 import { materialStatusSchema, maxProjectMaterials } from './materials.js'
 import { agentProposalNoticeSchema } from './plans.js'
 
@@ -164,7 +164,7 @@ export const newAdultConversationSchema = z
  */
 export const newChildConversationSchema = z
   .object({
-    parentCode: z.string().min(1).max(maxParentCodeInput).optional(),
+    parentCode: parentCodeAttemptSchema.optional(),
   })
   .strict()
 export const newAgentConversationSchema = z.union([

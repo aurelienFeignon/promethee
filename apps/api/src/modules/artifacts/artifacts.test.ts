@@ -94,32 +94,45 @@ it('checks the STL of a template again, manifold and inside the plate, before ke
   const { app } = harness
   try {
     const learner = (await harness.signIn('CHILD')).cookie
-    const upload = (payload: Buffer, template?: string | string[]) =>
+    const upload = (payload: Buffer, template: string) =>
       app.inject({
         method: 'POST',
-        url: '/api/v1/artifacts',
+        url: `/api/v1/artifacts/templates/${template}`,
         headers: {
           cookie: learner,
           origin,
           'content-type': 'application/octet-stream',
-          'x-artifact-name': 'box-with-lid.stl',
-          ...(template !== undefined && { 'x-artifact-template': template }),
         },
         payload,
       })
     const triangle = binaryStl([[0, 0, 0, 20, 0, 0, 0, 20, 0]])
-    // Without the header, the library takes any binary STL, as before.
-    expect((await upload(triangle)).statusCode).toBe(201)
+    // The library route takes any binary STL, as before.
+    expect(
+      (
+        await app.inject({
+          method: 'POST',
+          url: '/api/v1/artifacts',
+          headers: {
+            cookie: learner,
+            origin,
+            'content-type': 'application/octet-stream',
+            'x-artifact-name': 'box-with-lid.stl',
+          },
+          payload: triangle,
+        })
+      ).statusCode,
+    ).toBe(201)
     expect((await upload(triangle, 'box-with-lid')).json()).toEqual({
       error: { code: 'MESH_NOT_MANIFOLD', params: { reason: 'NotManifold' } },
     })
     expect((await upload(cubeStl(300), 'phone-stand')).json()).toEqual({
       error: { code: 'MESH_OUT_OF_BED', params: { x: 300, y: 300, z: 300 } },
     })
-    for (const unknown of ['text-keychain', ['box-with-lid', 'phone-stand']])
-      expect((await upload(cubeStl(20), unknown)).json()).toEqual({
-        error: { code: 'INVALID_ARTIFACT' },
-      })
+    expect((await upload(Buffer.alloc(10), 'phone-stand')).json()).toEqual({
+      error: { code: 'INVALID_ARTIFACT' },
+    })
+    // Only a reviewed template has a route.
+    expect((await upload(cubeStl(20), 'text-keychain')).statusCode).toBe(400)
     const kept = await upload(cubeStl(20), 'box-with-lid')
     expect(kept.statusCode).toBe(201)
     expect(kept.json()).toMatchObject({
@@ -133,10 +146,11 @@ it('checks the STL of a template again, manifold and inside the plate, before ke
   }
 })
 
-it('refuses a template part whose check fails or whose file is not an STL', async () => {
+it('refuses a template part whose check fails, or when the checks are busy', async () => {
   const answers = [
     { ok: false, code: 'CHECK_FAILED', reason: 'timeout' },
     { ok: false, code: 'TOO_MANY_TRIANGLES' },
+    'busy',
   ] as const
   const harness = await createHarness((database, folder) => ({
     artifacts: {
@@ -151,13 +165,11 @@ it('refuses a template part whose check fails or whose file is not an STL', asyn
     const upload = () =>
       harness.app.inject({
         method: 'POST',
-        url: '/api/v1/artifacts',
+        url: '/api/v1/artifacts/templates/phone-stand',
         headers: {
           cookie: learner,
           origin,
           'content-type': 'application/octet-stream',
-          'x-artifact-name': 'phone-stand.stl',
-          'x-artifact-template': 'phone-stand',
         },
         payload: cubeStl(20),
       })
@@ -167,6 +179,9 @@ it('refuses a template part whose check fails or whose file is not an STL', asyn
     expect((await upload()).json()).toEqual({
       error: { code: 'INVALID_ARTIFACT' },
     })
+    const busy = await upload()
+    expect(busy.statusCode).toBe(503)
+    expect(busy.json()).toEqual({ error: { code: 'MESH_CHECK_BUSY' } })
   } finally {
     await harness.close()
   }

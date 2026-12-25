@@ -48,5 +48,7 @@
   "ADULT_REQUIRED": "Your adult must type their parent code to add these steps with you.",
   "MESH_NOT_MANIFOLD": "The mesh is not closed: the part cannot be uploaded. Render the template again.",
   "MESH_OUT_OF_BED": "The part does not fit the 256 × 256 × 256 mm build plate.",
-  "MESH_CHECK_FAILED": "The mesh check did not finish: the part is not uploaded."
+  "MESH_CHECK_FAILED": "The mesh check did not finish: the part is not uploaded.",
+  "MESH_CHECK_BUSY": "Too many parts are being checked: try again in a moment.",
+  "UPLOAD_REQUIRED": "Tier 5 needs your child to have the right to upload to the library: grant it first."
 }

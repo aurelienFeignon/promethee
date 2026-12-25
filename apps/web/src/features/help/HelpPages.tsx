@@ -1,5 +1,6 @@
 import { Box, Link, Stack, Typography } from '@mui/material'
 import { useTranslation } from 'react-i18next'
+import { openscadVersion } from '@promethee/api-client'
 import { PageHeading } from '../../components/PageHeading'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { raisedSx } from '../../theme'
@@ -117,11 +118,11 @@ const aboutSections = [
     links: [
       {
         key: 'source',
-        href: 'https://github.com/openscad/openscad/tree/openscad-2026.11-RC1',
+        href: `https://github.com/openscad/openscad/tree/openscad-${openscadVersion}`,
       },
       {
         key: 'license',
-        href: 'https://github.com/openscad/openscad/blob/openscad-2026.11-RC1/COPYING',
+        href: `https://github.com/openscad/openscad/blob/openscad-${openscadVersion}/COPYING`,
       },
     ],
   },

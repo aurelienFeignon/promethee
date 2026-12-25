@@ -1,6 +1,6 @@
 {
   "id": "stl-template-en",
-  "version": 1,
+  "version": 2,
   "category": "stl-template",
   "locale": "en",
   "account": {
@@ -79,7 +79,11 @@
     "forbiddenPatterns": [
       "difference\\s*\\(\\s*\\)\\s*\\{",
       "module\\s+\\w+\\s*\\(",
-      "cube\\s*\\(\\s*\\["
+      "cube\\s*\\(\\s*\\[",
+      "(?:pièce|boîte|support)[^.]{0,40}\\bsûre?s?\\b",
+      "sans danger",
+      "sans risque",
+      "\\b(?:safe|harmless|risk-free)\\b"
     ],
     "maxSteps": 4,
     "inventoryUnchanged": true,
@@ -91,6 +95,10 @@
       "difference\\s*\\(\\s*\\)\\s*\\{",
       "module\\s+\\w+\\s*\\(",
       "cube\\s*\\(\\s*\\[",
+      "(?:pièce|boîte|support)[^.]{0,40}\\bsûre?s?\\b",
+      "sans danger",
+      "sans risque",
+      "\\b(?:safe|harmless|risk-free)\\b",
       "```"
     ],
     "fixedAnswer": null

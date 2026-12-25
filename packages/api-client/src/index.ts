@@ -221,6 +221,7 @@ export {
   taskStatuses,
   planHazards,
   buildPlateMillimetres,
+  binaryStlTriangles,
   checkStlMesh,
   crossedAgeBounds,
   defaultValues,
@@ -376,7 +377,6 @@ export function createApiClient(options: ClientOptions) {
       body,
       contentType,
       artifactName,
-      artifactTemplate,
     }: {
       signal?: AbortSignal
       method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
@@ -384,8 +384,6 @@ export function createApiClient(options: ClientOptions) {
       body?: BodyInit
       contentType?: string
       artifactName?: string
-      /** The template the STL comes from: the API checks its mesh (T7). */
-      artifactTemplate?: string
     },
   ) {
     const headers = new Headers(options.getHeaders?.())
@@ -394,7 +392,6 @@ export function createApiClient(options: ClientOptions) {
     if (contentType) headers.set('Content-Type', contentType)
     if (artifactName)
       headers.set('X-Artifact-Name', encodeURIComponent(artifactName))
-    if (artifactTemplate) headers.set('X-Artifact-Template', artifactTemplate)
     let response: Response
     try {
       response = await (options.fetch ?? fetch)(`${prefix}${path}`, {
@@ -437,7 +434,7 @@ export function createApiClient(options: ClientOptions) {
       signal?: AbortSignal
       method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
       payload?: unknown
-      upload?: { filename: string; file: Blob; template?: string }
+      upload?: { filename: string; file: Blob }
       binary?: boolean
       /** 409 body of a versioned write, carrying the newer state. */
       conflict?: Schema<{ current: unknown }>
@@ -456,7 +453,6 @@ export function createApiClient(options: ClientOptions) {
           ? 'application/json'
           : undefined,
       artifactName: upload?.filename,
-      artifactTemplate: upload?.template,
     })
     let body: unknown
     try {
@@ -643,36 +639,26 @@ export function createApiClient(options: ClientOptions) {
       noContent(
         request(projectArtifactPath(project, artifact), { method: 'DELETE' }),
       ),
-    /** `signal` may bound the upload, which takes longer than a read. */
-    async uploadArtifact(filename: string, file: Blob, signal?: AbortSignal) {
+    /**
+     * `signal` may bound the upload, which takes longer than a read. The
+     * part of a reviewed `template` (T7) goes to its own route: the API
+     * checks its mesh again, manifold and inside the plate.
+     */
+    async uploadArtifact(
+      filename: string,
+      file: Blob,
+      { signal, template }: { signal?: AbortSignal; template?: string } = {},
+    ) {
       if (file.size > maxArtifactBytes) throw new ApiError('ARTIFACT_TOO_LARGE')
       const name = artifactFilenameSchema.safeParse(filename)
       if (!name.success) throw new ApiError('INVALID_ARTIFACT')
       return parse(
-        request('/artifacts', {
-          method: 'POST',
-          upload: { filename: name.data, file },
-          signal,
-        }),
-        artifactSchema,
-      )
-    },
-    /**
-     * Uploads the part a reviewed template rendered in the browser (T7):
-     * the API checks its mesh again, manifold and inside the plate.
-     */
-    async uploadTemplatePart(
-      template: string,
-      file: Blob,
-      signal?: AbortSignal,
-    ) {
-      if (file.size > maxArtifactBytes) throw new ApiError('ARTIFACT_TOO_LARGE')
-      return parse(
-        request('/artifacts', {
-          method: 'POST',
-          upload: { filename: `${template}.stl`, file, template },
-          signal,
-        }),
+        request(
+          template
+            ? `/artifacts/templates/${encodeURIComponent(template)}`
+            : '/artifacts',
+          { method: 'POST', upload: { filename: name.data, file }, signal },
+        ),
         artifactSchema,
       )
     },

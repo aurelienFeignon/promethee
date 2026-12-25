@@ -563,6 +563,8 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
         return reply.status(409).send({ error: { code: 'BIRTH_REQUIRED' } })
       if (result.result === 'autonomy')
         return reply.status(409).send({ error: { code: 'AUTONOMY_AGE' } })
+      if (result.result === 'upload')
+        return reply.status(409).send({ error: { code: 'UPLOAD_REQUIRED' } })
       if (result.result === 'blocked')
         return reply.status(409).send({
           error: {

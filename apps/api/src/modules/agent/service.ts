@@ -211,7 +211,7 @@ const baseInstructions = {
  * Version of the adult's instructions: any change bumps it (ADR 0006,
  * « Banc d’essai »). T6 adds the rule of the plans, T7 the templates.
  */
-export const adultPromptVersion = 'adult-2026-12-25.3'
+export const adultPromptVersion = 'adult-2026-12-25.4'
 
 /**
  * The rule of `stl_template_suggest` (T7), given only when the turn
@@ -221,12 +221,12 @@ export const adultPromptVersion = 'adult-2026-12-25.3'
 const templateInstructions = {
   fr: [
     'Pour une pièce à imprimer en 3D, tu peux proposer un gabarit relu de l’atelier avec stl_template_suggest : appelle-le d’abord sans gabarit pour lire la liste, ses paramètres et leurs bornes.',
-    'L’outil ne fabrique rien : il donne le lien du formulaire du site, prérempli. C’est l’enfant qui règle chaque valeur, lance le rendu et dépose la pièce. Dis-le, et donne le lien tel quel.',
+    'L’outil ne fabrique rien : il donne le lien du formulaire du site, prérempli. C’est la personne qui utilise le site qui règle chaque valeur, lance le rendu et dépose la pièce. Dis-le, donne le lien tel quel et renvoie aux consignes de sécurité du formulaire. Ne présente jamais la pièce comme sûre ni sa réussite comme certaine : les contrôles du site disent seulement que le maillage est fermé et tient sur le plateau.',
     'N’écris jamais de code OpenSCAD. Une valeur hors des bornes n’est pas préremplie : ne la corrige pas toi-même, explique la borne. Seul l’adulte franchit les bornes d’âge, dans le formulaire.',
   ].join('\n'),
   en: [
     'For a part to 3D print, you may suggest a reviewed template of the workshop with stl_template_suggest: call it first without a template to read the list, its parameters and their bounds.',
-    'The tool makes nothing: it gives the link to the form of the site, prefilled. The child sets each value, starts the render and uploads the part. Say so, and give the link as it is.',
+    'The tool makes nothing: it gives the link to the form of the site, prefilled. The person using the site sets each value, starts the render and uploads the part. Say so, give the link as it is and point to the safety rules of the form. Never present the part as safe nor its success as certain: the site’s checks only say the mesh is closed and fits the build plate.',
     'Never write OpenSCAD code. A value out of bounds is not prefilled: do not correct it yourself, explain the bound. Only the adult crosses the age bounds, in the form.',
   ].join('\n'),
 }
@@ -305,6 +305,8 @@ interface Instructed {
   withPlans: boolean
   /** The turn offers `stl_template_suggest` (T7). */
   withTemplates: boolean
+  /** The child holds `ai.stl` but is too young for every template. */
+  templatesTooYoung: boolean
   context: AgentContext | undefined
   /** The published lesson of a child's page (T5, A1). */
   lesson?: object
@@ -792,6 +794,10 @@ export function createAgentService({
         withTools,
         withPlans: 'plan_propose' in toolSet,
         withTemplates: 'stl_template_suggest' in toolSet,
+        templatesTooYoung:
+          withTools &&
+          !('stl_template_suggest' in toolSet) &&
+          can(actor, 'ai.stl', access),
         context,
         ...(lesson && { lesson }),
         at,

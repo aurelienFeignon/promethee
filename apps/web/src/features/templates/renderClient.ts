@@ -1,9 +1,10 @@
 import type { RenderResult } from './openscad'
 
 /**
- * The render of a template in its Web Worker (ADR 0006, T7): one worker
- * per render, ended when it answers, when it is too long or when the page
- * gives up. Nothing leaves the browser.
+ * The render of a template in its Web Worker (ADR 0006, T7). The worker is
+ * kept from one render to the next, with OpenSCAD and `manifold-3d`
+ * loaded; it is ended when a render is too long, fails or is given up, and
+ * when the page leaves. Nothing leaves the browser.
  */
 export interface RenderRequest {
   scad: string
@@ -39,6 +40,15 @@ export class RenderError extends Error {
   }
 }
 
+/** The worker kept between two renders, and whether it is rendering. */
+let kept: { worker: RenderWorker; busy: boolean } | null = null
+
+/** Ends the kept worker: the next render loads everything again. */
+export function releaseRenderWorker() {
+  kept?.worker.terminate()
+  kept = null
+}
+
 export function renderInWorker(
   request: RenderRequest,
   {
@@ -53,14 +63,24 @@ export function renderInWorker(
 ): Promise<RenderResult> {
   return new Promise((resolve, reject) => {
     if (signal?.aborted) return reject(signal.reason)
-    const worker = create()
-    const end = () => {
+    // One render at a time in the kept worker; another gets its own.
+    const reused = kept && !kept.busy ? kept : null
+    const own = reused ?? { worker: create(), busy: false }
+    if (!kept) kept = own
+    own.busy = true
+    const { worker } = own
+    const settle = () => {
       clearTimeout(timer)
       signal?.removeEventListener('abort', abort)
-      worker.terminate()
+      worker.onmessage = null
+      worker.onerror = null
+      own.busy = false
     }
     const fail = (error: unknown) => {
-      end()
+      settle()
+      // A worker that failed, or is still busy, is never used again.
+      worker.terminate()
+      if (kept === own) kept = null
       reject(error)
     }
     const abort = () => fail(signal!.reason)
@@ -71,7 +91,8 @@ export function renderInWorker(
     signal?.addEventListener('abort', abort, { once: true })
     worker.onmessage = ({ data }) => {
       if (!data.ok) return fail(new RenderError('RENDER_FAILED'))
-      end()
+      settle()
+      if (kept !== own) worker.terminate()
       resolve(data.result)
     }
     worker.onerror = () => fail(new RenderError('RENDER_FAILED'))

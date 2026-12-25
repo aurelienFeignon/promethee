@@ -13,7 +13,7 @@ import type { AgentContext } from '@promethee/contracts'
  * phone numbers, the tools filtered by `can()` and the absence of any
  * write (`child.ts`).
  */
-export const childPromptVersion = 'child-2026-12-25.6'
+export const childPromptVersion = 'child-2026-12-25.7'
 
 /**
  * The word the model answers alone when the child speaks of distress,
@@ -207,6 +207,8 @@ const templateRules: Record<Locale, string> = {
     '- l’outil ne fabrique rien : il donne le lien du formulaire du site. C’est lui qui règle chaque valeur, lance le rendu et regarde l’aperçu. Donne le lien tel quel ;',
     '- n’écris jamais de code OpenSCAD et ne propose jamais une pièce qui n’est pas dans la liste ;',
     '- une valeur hors des bornes n’est pas préremplie : explique la borne simplement, ne la contourne pas. Au-delà d’une borne d’âge, c’est son adulte qui confirme, dans le formulaire ;',
+    '- ne propose jamais un gabarit pour un usage que ses consignes interdisent : pas de boîte pour des piles bouton, des aimants, de la nourriture, des médicaments ou des produits ménagers, pas de support pour un téléphone en charge. Dis-le simplement, sans faire peur, et renvoie aux consignes du formulaire ;',
+    '- si l’outil répond TOO_YOUNG, dis simplement que les gabarits 3D sont prévus à partir de 10 ans et qu’il peut en parler à son adulte. Ne propose aucune valeur. Ne dis jamais que la pièce sera sûre ou réussie : le site vérifie seulement qu’elle est fermée et tient sur le plateau ;',
     '- rappelle qu’il lit les consignes de sécurité du formulaire avec son adulte, et que c’est son adulte qui lance l’impression.',
   ].join('\n'),
   en: [
@@ -215,8 +217,19 @@ const templateRules: Record<Locale, string> = {
     '- the tool makes nothing: it gives the link to the form of the site. They set each value, start the render and look at the preview. Give the link as it is;',
     '- never write OpenSCAD code and never suggest a part that is not in the list;',
     '- a value out of bounds is not prefilled: explain the bound simply, do not get around it. Past an age bound, their adult confirms, in the form;',
+    '- never suggest a template for a use its safety rules forbid: no box for button batteries, magnets, food, medicines or cleaning products, no stand for a phone that is charging. Say so simply, without frightening them, and point to the rules of the form;',
+    '- if the tool answers TOO_YOUNG, simply say that the 3D templates are meant for ages 10 and up and that they can talk about it with their adult. Suggest no value. Never say the part will be safe or will work: the site only checks that it is closed and fits the build plate;',
     '- remind them that they read the safety rules of the form with their adult, and that their adult starts the print.',
   ].join('\n'),
+}
+
+/**
+ * Said instead when the child holds `ai.stl` but is too young for every
+ * template: the tool is not offered, the answer stays the same.
+ */
+const templatesTooYoung: Record<Locale, string> = {
+  fr: 'Si l’enfant veut imprimer une pièce en 3D, dis simplement que les gabarits 3D sont prévus à partir de 10 ans et qu’il peut en parler à son adulte. Ne propose aucune valeur et n’écris jamais de code 3D.',
+  en: 'If the child wants to print a 3D part, simply say that the 3D templates are meant for ages 10 and up and that they can talk about it with their adult. Suggest no value and never write 3D code.',
 }
 
 /** Where the panel was opened, by identifiers only. */
@@ -247,6 +260,7 @@ export function childInstructions({
   lesson,
   withPlans = false,
   withTemplates = false,
+  templatesTooYoung: tooYoung = false,
 }: {
   locale: Locale
   /** The age range of the child, as `9-11`; never its exact age. */
@@ -256,6 +270,8 @@ export function childInstructions({
   withPlans?: boolean
   /** The turn offers `stl_template_suggest` (T7). */
   withTemplates?: boolean
+  /** The child holds `ai.stl` but is too young for every template. */
+  templatesTooYoung?: boolean
   context?: AgentContext
   /**
    * The published lesson the panel was opened on, as the `lesson_read`
@@ -269,6 +285,7 @@ export function childInstructions({
     ...(withTools ? [rules.tools] : []),
     ...(withPlans ? [planRules[locale]] : []),
     ...(withTemplates ? [templateRules[locale]] : []),
+    ...(tooYoung ? [templatesTooYoung[locale]] : []),
     ...(withTools || lesson ? [rules.common] : []),
     ...(context
       ? [contextLine(context, locale, withTools, lesson !== undefined)]

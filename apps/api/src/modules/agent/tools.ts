@@ -9,6 +9,7 @@ import {
   maxInventorySearch,
   planProposeInputSchema,
   slugSchema,
+  defaultValues,
   templateIssues,
   templatePath,
 } from '@promethee/contracts'
@@ -42,7 +43,10 @@ import { readBill } from '../materials/bill.js'
 import { listProjects, readProject } from '../projects/read.js'
 import { folded } from '../projects/steps.js'
 import { ageAt } from '../auth/age.js'
-import { templateSource, templateSources } from '../templates/catalog.js'
+import {
+  templateSource,
+  templateSources,
+} from '@promethee/contracts/template-catalog'
 import type { PlanService } from './plans.js'
 
 /**
@@ -171,6 +175,8 @@ interface Definition<Input extends z.ZodType> {
   display?: (output: unknown) => ToolDisplay | undefined
   /** Whether the sources serve the tool; absent from the registry if not. */
   available?: (sources: ToolSources) => boolean
+  /** Whether the actor is offered it at all, besides its codes. */
+  offeredTo?: (actor: Actor) => boolean
 }
 
 const define = <Input extends z.ZodType>(definition: Definition<Input>) =>
@@ -451,17 +457,13 @@ export const toolDefinitions = {
           .optional(),
       })
       .strict(),
+    // A child below every audience, or of unknown age, is not offered it.
+    offeredTo: (actor) => !tooYoung(actor, youngestTemplateAge),
     async run({ templateSlug, parameters = {} }, { actor, locale }) {
-      const youngest = Math.min(
-        ...templateSources.map(({ audience }) => audience.minAge),
-      )
       const source = templateSlug ? templateSource(templateSlug) : undefined
-      // A child below the audience, or of unknown age, gets no template.
-      if (actor.role === 'CHILD') {
-        const age = actor.birth && ageAt(actor.birth, new Date())
-        if (age === null || age < (source?.audience.minAge ?? youngest))
-          return failure('TOO_YOUNG')
-      }
+      // Checked again at the run: the birth may change during the turn.
+      if (tooYoung(actor, source?.audience.minAge ?? youngestTemplateAge))
+        return failure('TOO_YOUNG')
       if (!source)
         return {
           templates: templateSources.map((each) => ({
@@ -488,28 +490,7 @@ export const toolDefinitions = {
             })),
           })),
         }
-      // Each value is read alone, then with the rules, against the age
-      // bounds: what does not pass is left to the form, never corrected.
-      const defaults = Object.fromEntries(
-        source.parameters.map(({ name, default: value }) => [name, value]),
-      )
-      // An unknown name is refused alone: the rules still read the others.
-      const declared = Object.fromEntries(
-        Object.entries(parameters).filter(([name]) =>
-          Object.hasOwn(defaults, name),
-        ),
-      )
-      const refused = new Map<string, TemplateIssue['code']>([
-        ...Object.keys(parameters)
-          .filter((name) => !Object.hasOwn(defaults, name))
-          .map((name) => [name, 'UNKNOWN'] as const),
-        ...templateIssues(source, { ...defaults, ...declared }).map(
-          ({ name, code }) => [name, code] as const,
-        ),
-      ])
-      const prefilled = Object.fromEntries(
-        Object.entries(parameters).filter(([name]) => !refused.has(name)),
-      )
+      const { refused, prefilled } = prefill(source, parameters)
       return {
         templateSlug: source.slug,
         title: untrusted(
@@ -527,6 +508,55 @@ export const toolDefinitions = {
     display: templateDisplay,
   }),
 } satisfies Record<AgentToolName, Definition<z.ZodType>>
+
+/** The youngest audience of the templates: below it, no template. */
+const youngestTemplateAge = Math.min(
+  ...templateSources.map(({ audience }) => audience.minAge),
+)
+
+/** A child of unknown age, or younger than `minAge`. */
+const tooYoung = (actor: Actor, minAge: number) => {
+  if (actor.role !== 'CHILD') return false
+  const age = actor.birth && ageAt(actor.birth, new Date())
+  return age === null || age < minAge
+}
+
+/**
+ * The suggested values the form may show: each value is read alone, then
+ * with the rules, against the age bounds. What does not pass is left to
+ * the form, never corrected; a broken rule drops every value it reads.
+ */
+function prefill(
+  source: NonNullable<ReturnType<typeof templateSource>>,
+  parameters: Readonly<Record<string, number>>,
+) {
+  const defaults = defaultValues(source)
+  const refused = new Map<string, TemplateIssue['code']>()
+  for (const name of Object.keys(parameters))
+    if (!Object.hasOwn(defaults, name)) refused.set(name, 'UNKNOWN')
+  const kept = () =>
+    Object.fromEntries(
+      Object.entries(parameters).filter(([name]) => !refused.has(name)),
+    )
+  // The values alone first: a rule reads valid numbers only.
+  for (const issue of templateIssues(source, { ...defaults, ...kept() }))
+    if (issue.code !== 'RULE' && Object.hasOwn(parameters, issue.name))
+      refused.set(issue.name, issue.code)
+  // Then the rules, until the values left pass them.
+  for (;;) {
+    const broken = templateIssues(source, { ...defaults, ...kept() }).filter(
+      (issue) => issue.code === 'RULE',
+    )
+    const dropped = broken.flatMap((issue) =>
+      issue.names.filter(
+        (name) => Object.hasOwn(parameters, name) && !refused.has(name),
+      ),
+    )
+    if (!dropped.length) break
+    for (const name of dropped) refused.set(name, 'RULE')
+  }
+  return { refused, prefilled: kept() }
+}
 
 /** The result of `stl_template_suggest` for one template. */
 export interface TemplateResult {
@@ -678,6 +708,8 @@ export function toolRegistry(actor: Actor, options: RegistryOptions): ToolSet {
         ((toolDefinitions[name] as Definition<z.ZodType>).available?.(
           options.sources,
         ) ??
+          true) &&
+        ((toolDefinitions[name] as Definition<z.ZodType>).offeredTo?.(actor) ??
           true),
     )
     .map((name) => {

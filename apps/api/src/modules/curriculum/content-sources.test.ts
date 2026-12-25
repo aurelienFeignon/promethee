@@ -1,19 +1,22 @@
+import { existsSync } from 'node:fs'
 import { readdir } from 'node:fs/promises'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { courseSourceSchema, toolsManifestSchema } from '@promethee/contracts'
 import { describe, expect, it } from 'vitest'
 import { readRepoJson } from '../../scripts/cli.js'
 
-const folders = (
-  await readdir(
-    fileURLToPath(new URL('../../../../../content/', import.meta.url)),
-    {
-      withFileTypes: true,
-    },
-  )
+const content = fileURLToPath(
+  new URL('../../../../../content/', import.meta.url),
 )
-  // The 3D templates of T7 are not courses: their own test reads them.
-  .filter((entry) => entry.isDirectory() && entry.name !== 'stl-templates')
+// A course is a folder with its `course.json`: the 3D templates of T7 are
+// not courses, their own test reads them.
+const folders = (await readdir(content, { withFileTypes: true }))
+  .filter(
+    (entry) =>
+      entry.isDirectory() &&
+      existsSync(join(content, entry.name, 'course.json')),
+  )
   .map(({ name }) => name)
 
 describe('provided course sources', () => {

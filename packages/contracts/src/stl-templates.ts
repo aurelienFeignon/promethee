@@ -221,7 +221,14 @@ export type TemplateIssue =
   | { name: string; code: 'BELOW_MIN' | 'ABOVE_MAX'; limit: number }
   | { name: string; code: 'OFF_STEP'; step: number }
   | { name: string; code: 'AGE_BOUND'; limit: number }
-  | { name: string; code: 'RULE'; min: number; message: Localized }
+  | {
+      name: string
+      code: 'RULE'
+      min: number
+      message: Localized
+      /** Every parameter the rule reads, its target among them. */
+      names: readonly string[]
+    }
 
 /**
  * Every issue of `values` against `template`, empty when they render.
@@ -265,6 +272,7 @@ export function templateIssues(
         code: 'RULE',
         min: result.min,
         message: constraint.message,
+        names: rule.names,
       })
   }
   return issues

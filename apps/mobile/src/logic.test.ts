@@ -183,7 +183,7 @@ describe('mobile client', () => {
     const upload = anonymous().uploadArtifact(
       'plaque.stl',
       { size: 1200 } as Blob,
-      signal,
+      { signal },
     )
     expect(timeout).toHaveBeenCalledTimes(1)
     expect(timeout).toHaveBeenCalledWith(uploadTimeoutMs)

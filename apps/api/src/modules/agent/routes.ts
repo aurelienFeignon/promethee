@@ -8,8 +8,8 @@ import {
   agentMessageInputSchema,
   agentSettingsSchema,
   agentUsageSchema,
-  maxParentCodeInput,
   newAgentConversationSchema,
+  parentCodeAttemptSchema,
   planDecisionResultSchema,
   planDecisionSchema,
   planProposalsSchema,
@@ -347,9 +347,7 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
     {
       bodyLimit: 1024,
       schema: {
-        body: z
-          .object({ code: z.string().min(1).max(maxParentCodeInput) })
-          .strict(),
+        body: z.object({ code: parentCodeAttemptSchema }).strict(),
         response: { 204: z.null(), ...refusals },
       },
     },

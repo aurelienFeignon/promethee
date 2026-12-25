@@ -1,9 +1,16 @@
 import Module from 'manifold-3d'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { checkStlMesh, maxStlTriangles } from '@promethee/contracts'
 import type { MeshKernel } from '@promethee/contracts'
-import { binaryStl, cubeStl } from '../../test/stl'
-import { createMeshChecker, meshCheckLimits } from './mesh-check'
+import { binaryStl, cubeStl, cubesStl } from '../../test/stl'
+import {
+  createMeshChecker,
+  maxQueuedChecks,
+  meshCheckLimits,
+} from './mesh-check'
+
+// The checks of the API run real threads, some on 8 000 cubes.
+vi.setConfig({ testTimeout: 60_000 })
 
 const manifold = await Module()
 manifold.setup()
@@ -122,5 +129,54 @@ describe('the bounded check of the API', () => {
         bytes(cubeStl(20)),
       ),
     ).toEqual({ ok: false, code: 'CHECK_FAILED', reason: 'memory' })
+  })
+
+  it('refuses a check past the depth of its queue, without starting it', async () => {
+    const checker = createMeshChecker()
+    const cube = bytes(cubeStl(20))
+    const results = await Promise.all(
+      Array.from({ length: maxQueuedChecks + 1 }, () => checker.check(cube)),
+    )
+    expect(maxQueuedChecks).toBe(4)
+    expect(results.filter((result) => result === 'busy')).toHaveLength(1)
+    expect(results.at(-1)).toBe('busy')
+    // Once the queue is empty, checks start again.
+    expect(await checker.check(cube)).toMatchObject({ ok: true })
+  })
+
+  it('stops a heavy check at its heap ceiling, under real limits', async () => {
+    // The module starts with 16 MiB: a cube fits, 8 000 cubes must grow.
+    const limits = { ...meshCheckLimits, heapBytes: 16 * 1024 * 1024 }
+    const logs: Record<string, unknown>[] = []
+    const checker = createMeshChecker(limits, (details) => logs.push(details))
+    expect(await checker.check(bytes(cubeStl(20)))).toMatchObject({ ok: true })
+    expect(await checker.check(bytes(cubesStl(8000)))).toEqual({
+      ok: false,
+      code: 'CHECK_FAILED',
+      reason: 'memory',
+    })
+    expect(logs[1]!.peakBytes).toBeLessThanOrEqual(limits.heapBytes)
+  })
+
+  it('cuts a check under way at its time, then checks the next one', async () => {
+    const timed = async (stl: Buffer) => {
+      const logs: { ms: number }[] = []
+      await createMeshChecker(undefined, (details) =>
+        logs.push(details as { ms: number }),
+      ).check(bytes(stl))
+      return logs[0]!.ms
+    }
+    const heavy = cubesStl(8000)
+    const small = await timed(cubeStl(20))
+    const long = await timed(heavy)
+    // Long enough for a whole small check: the heavy one was under way.
+    const timeoutMs = Math.round((small + long) / 2)
+    const checker = createMeshChecker({ ...meshCheckLimits, timeoutMs })
+    const [cut, next] = await Promise.all([
+      checker.check(bytes(heavy)),
+      checker.check(bytes(cubeStl(20))),
+    ])
+    expect(cut).toEqual({ ok: false, code: 'CHECK_FAILED', reason: 'timeout' })
+    expect(next).toMatchObject({ ok: true })
   })
 })

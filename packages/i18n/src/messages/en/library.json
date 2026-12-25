@@ -42,7 +42,7 @@
   "templateSafety_beforeSlicerChecks": "Safety: read it again before the slicer",
   "templateSafety_beforeDownload": "Safety: read it again before downloading",
   "templateParameters": "The settings",
-  "templateSuggested": "Values suggested by the assistant. Nothing is checked: read each value and change it if needed before starting the render.",
+  "templateSuggested": "Values suggested by the assistant, from what you told it. Compare each value with your measurements and change it if needed before starting the render.",
   "templateField": "{label} ({unit})",
   "templateBounds": "From {min, number} to {max, number} {unit}, in steps of {step, number}.",
   "templateLearns": "To understand: {text}",
@@ -69,10 +69,10 @@
   "templateChecks": "The two blocking checks of the workshop",
   "templateCheckManifold": "Closed mesh: checked by manifold-3d.",
   "templateCheckBed": "Size {x, number} × {y, number} × {z, number} mm: within the 256 × 256 × 256 mm build plate.",
-  "templateCheck_NOT_MANIFOLD": "The mesh is not closed: the part cannot be printed as it is.",
+  "templateCheck_NOT_MANIFOLD": "The mesh is not closed: the part cannot be printed as it is. It is not your fault: change a setting and render again, or show it to your adult.",
   "templateCheck_OUT_OF_BED": "The part measures {x, number} × {y, number} × {z, number} mm: it does not fit the build plate.",
   "templateCheck_other": "The file made could not be checked.",
-  "templateChecksLimit": "These checks do not say the print will succeed: the slicer questions, below, are still to be asked.",
+  "templateChecksLimit": "These two checks only say that the file is closed and fits the build plate. They guarantee neither the success of the print nor the use of the part: the slicer questions and the safety rules, below, are still to be followed with your adult.",
   "templateOrientation": "Print direction",
   "templateSlicerTitle": "Questions to ask yourself in OrcaSlicer",
   "templateSlicerHelp": "These are questions, not a verdict: answer them with your adult.",
@@ -93,5 +93,7 @@
   "about_manifold_source": "Source code of manifold",
   "about_manifold_license": "Text of the Apache 2.0 licence",
   "about_templates_title": "The templates",
-  "about_templates_body": "The templates “Box with a push-fit lid” and “Phone stand” were written for Prométhée and reviewed by the workshop. They reuse no third-party model and use no font."
+  "about_templates_body": "The templates “Box with a push-fit lid” and “Phone stand” were written for Prométhée and reviewed by the workshop. They reuse no third-party model and use no font.",
+  "templateSafety_beforeParameters_adult": "Safety: read it with the child before setting up",
+  "templateTooYoung": "This template is meant for ages {minAge, number} and up. Set it up only with your adult, next to you."
 }

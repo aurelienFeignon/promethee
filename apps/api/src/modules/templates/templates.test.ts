@@ -12,6 +12,10 @@ import {
   templateValuesSchema,
 } from '@promethee/contracts'
 import type { TemplateSource } from '@promethee/contracts'
+import {
+  templateSource,
+  templateSources,
+} from '@promethee/contracts/template-catalog'
 
 const folder = join(import.meta.dirname, '../../../../../content/stl-templates')
 const slugs = ['box-with-lid', 'phone-stand'] as const
@@ -21,6 +25,24 @@ const scad = (slug: string) =>
   readFileSync(join(folder, `${slug}.scad`), 'utf8')
 const box = templateSourceSchema.parse(sheet('box-with-lid'))
 const stand = templateSourceSchema.parse(sheet('phone-stand'))
+
+describe('the catalog of the templates', () => {
+  it('holds every sheet of the folder, in the order of the library', () => {
+    expect(templateSources).toEqual([box, stand])
+    expect(templateSource('phone-stand')).toBe(templateSources[1])
+    expect(templateSource('text-keychain')).toBeUndefined()
+    expect(templateSource(undefined)).toBeUndefined()
+  })
+
+  it('shows its safety block at exactly the three places of the page', () => {
+    for (const source of templateSources)
+      expect(source.displayOrder.safety).toEqual([
+        'beforeParameters',
+        'beforeSlicerChecks',
+        'beforeDownload',
+      ])
+  })
+})
 
 /** Every string of a value, with its path. */
 function strings(value: unknown, path = ''): [string, string][] {

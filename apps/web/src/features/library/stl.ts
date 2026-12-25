@@ -1,3 +1,5 @@
+import { binaryStlTriangles } from '@promethee/api-client'
+
 export interface StlMesh {
   /** Three vertices of three coordinates per triangle. */
   positions: Float32Array
@@ -12,14 +14,13 @@ const headerBytes = 84
 const triangleBytes = 50
 
 /**
- * Reads a binary STL file. The API already validates uploads, so this parser
- * only rejects a payload whose size does not match its triangle count.
+ * Reads a binary STL file, or a view of one, without copying it. It is read
+ * as the API reads an upload: exact size and finite coordinates only.
  */
-export function parseBinaryStl(buffer: ArrayBuffer): StlMesh | null {
-  if (buffer.byteLength < headerBytes + triangleBytes) return null
-  const view = new DataView(buffer)
-  const triangles = view.getUint32(80, true)
-  if (buffer.byteLength !== headerBytes + triangles * triangleBytes) return null
+export function parseBinaryStl(data: ArrayBuffer | DataView): StlMesh | null {
+  const view = data instanceof DataView ? data : new DataView(data)
+  const triangles = binaryStlTriangles(view)
+  if (!triangles) return null
   const positions = new Float32Array(triangles * 9)
   const normals = new Float32Array(triangles * 9)
   const min: [number, number, number] = [Infinity, Infinity, Infinity]
@@ -29,7 +30,6 @@ export function parseBinaryStl(buffer: ArrayBuffer): StlMesh | null {
     const target = triangle * 9
     for (let value = 0; value < 9; value += 1) {
       const coordinate = view.getFloat32(offset + value * 4, true)
-      if (!Number.isFinite(coordinate)) return null
       positions[target + value] = coordinate
       const axis = value % 3
       min[axis] = Math.min(min[axis], coordinate)

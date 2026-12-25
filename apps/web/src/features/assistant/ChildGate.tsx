@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { Alert, Box, Button, Stack, TextField, Typography } from '@mui/material'
+import { Alert, Box, Button, Stack, Typography } from '@mui/material'
 import LockOutlined from '@mui/icons-material/LockOutlined'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { assistantNotice, maxParentCodeInput } from '@promethee/api-client'
+import { assistantNotice } from '@promethee/api-client'
+import { ParentCodeField } from '../../components/ParentCodeField'
 import { resolveLocale } from '@promethee/i18n'
 import { raisedSx } from '../../theme'
 import { helpPaths } from '../help/HelpPages'
@@ -151,20 +152,12 @@ export function ParentCodeGate({
           <Typography>{t('childCodeHelp')}</Typography>
         </Stack>
         {problem}
-        <TextField
+        <ParentCodeField
           id="assistant-parent-code"
-          type="password"
           label={t('childCodeLabel')}
           value={code}
           onChange={(event) => setCode(event.target.value)}
           required
-          autoComplete="off"
-          slotProps={{
-            htmlInput: {
-              inputMode: 'numeric',
-              maxLength: maxParentCodeInput,
-            },
-          }}
         />
         <Button
           type="submit"

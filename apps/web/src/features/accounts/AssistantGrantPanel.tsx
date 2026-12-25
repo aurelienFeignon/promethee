@@ -223,9 +223,11 @@ function GrantForm({
     !young && (assistant?.plan?.selfApply ?? false),
   )
   const planOpen = tier === 2 && plan
-  // The templates of tier 5 (T7), over tier 2 only.
+  // The templates of tier 5 (T7), over tier 2 only, and only for a child
+  // who may upload to the library.
+  const uploads = child.privileges.some(({ code }) => code === 'library.upload')
   const [stl, setStl] = useState(Boolean(assistant?.stl))
-  const stlOpen = tier === 2 && stl
+  const stlOpen = tier === 2 && uploads && stl
   const [consent, setConsent] = useState(false)
   const [waiting, setWaiting] = useState<AssistantGrantInput | null>(null)
   const grant = useMutation({
@@ -407,14 +409,14 @@ function GrantForm({
             control={
               <Checkbox
                 checked={stlOpen}
-                disabled={tier !== 2}
+                disabled={tier !== 2 || !uploads}
                 onChange={(_event, checked) => setStl(checked)}
               />
             }
             label={t('grantStl')}
           />
           <Typography variant="body2" color="text.secondary">
-            {t('grantStlHelp')}
+            {t(uploads ? 'grantStlHelp' : 'grantStlNoUpload')}
           </Typography>
         </Stack>
         <Box sx={{ ...raisedSx, p: 3 }}>

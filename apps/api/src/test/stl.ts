@@ -58,3 +58,26 @@ export function cubeStl(size: number) {
     ]),
   )
 }
+
+/** `count` closed cubes of 1 mm side by side, 12 triangles each. */
+export function cubesStl(count: number) {
+  const one = cubeStl(1)
+  const triangles: number[][] = []
+  for (let index = 0; index < count; index++) {
+    const shift = [
+      (index % 100) * 2,
+      (Math.floor(index / 100) % 100) * 2,
+      Math.floor(index / 10000) * 2,
+    ]
+    for (let triangle = 0; triangle < 12; triangle++)
+      triangles.push(
+        Array.from(
+          { length: 9 },
+          (_, value) =>
+            one.readFloatLE(84 + triangle * 50 + 12 + value * 4) +
+            shift[value % 3]!,
+        ),
+      )
+  }
+  return binaryStl(triangles)
+}

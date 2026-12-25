@@ -19,17 +19,28 @@ import { artifact } from '../../test/library-fixtures'
 const render = vi.hoisted(() => ({
   next: vi.fn<() => Promise<RenderResult>>(),
   requests: [] as { scad: string; defines: string[] }[],
+  signals: [] as AbortSignal[],
+  released: 0,
 }))
 vi.mock('./renderClient', async (actual) => ({
   ...(await actual<typeof import('./renderClient')>()),
-  renderInWorker: (request: { scad: string; defines: string[] }) => {
+  renderInWorker: (
+    request: { scad: string; defines: string[] },
+    { signal }: { signal: AbortSignal },
+  ) => {
     render.requests.push(request)
+    render.signals.push(signal)
     return render.next()
+  },
+  releaseRenderWorker: () => {
+    render.released += 1
   },
 }))
 
 beforeEach(() => {
   render.requests.length = 0
+  render.signals.length = 0
+  render.released = 0
   vi.stubGlobal(
     'URL',
     Object.assign(URL, {
@@ -93,11 +104,11 @@ it('shows the sheet in its order: safety first, then again before the slicer and
   expect(headings).toEqual([
     'Ce que tu apprends',
     'Sécurité : à lire avec ton adulte avant de régler',
+    'Pour l’adulte',
     'Les réglages',
     'Sens d’impression',
     'Sécurité : on relit avant le trancheur',
     'Questions à se poser dans OrcaSlicer',
-    'Pour l’adulte',
     'Sécurité : on relit avant de télécharger',
   ])
   expect(
@@ -161,7 +172,7 @@ it('prefills the values of the assistant, unchecked, and renders only on demand'
   await open('box-with-lid', child, '?inner_length=70&wall=9&colour=red')
   expect(
     screen.getByText(
-      'Valeurs proposées par l’assistant. Rien n’est vérifié : lis chaque valeur et change-la si besoin avant de lancer le rendu.',
+      'Valeurs proposées par l’assistant, d’après ce que tu lui as dit. Compare chaque valeur à tes mesures et change-la si besoin avant de lancer le rendu.',
     ),
   ).toBeTruthy()
   expect(field(/Longueur intérieure/).value).toBe('70')
@@ -208,9 +219,23 @@ it('prefills the values of the assistant, unchecked, and renders only on demand'
       screen.getByRole('link', { name: 'Télécharger box-with-lid.stl' }),
     ) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy()
-  // A new value leaves the render behind.
+  // A new value leaves the render behind, and gives up the one under way.
   await user.type(field(/des parois/), '0')
   expect(screen.queryByRole('link', { name: /Télécharger/ })).toBeNull()
+  expect(render.signals[0]!.aborted).toBe(true)
+})
+
+it('gives up the render under way when the page leaves', async () => {
+  mockApi({})
+  const user = userEvent.setup()
+  const pending = deferred<RenderResult>()
+  render.next.mockReturnValue(pending.promise)
+  await open('phone-stand')
+  await user.click(renderButton())
+  expect(render.signals[0]!.aborted).toBe(false)
+  cleanup()
+  expect(render.signals[0]!.aborted).toBe(true)
+  expect(render.released).toBe(1)
 })
 
 it('asks the parent code past the age bounds, and shows the note', async () => {
@@ -248,17 +273,86 @@ it('asks the parent code past the age bounds, and shows the note', async () => {
     '/me/parent-code/check',
     '/me/parent-code/check',
   ])
-  // Another value asks again.
+  // Another value past the bound asks again, and blocks the render.
+  await user.clear(field(/Longueur intérieure/))
+  await user.type(field(/Longueur intérieure/), '90')
+  expect(
+    screen.getByRole('alert', { name: 'Au-delà des bornes d’âge' }),
+  ).toBeTruthy()
+  expect(screen.getByLabelText('Code parent')).toBeTruthy()
+  expect(renderButton().disabled).toBe(true)
   await user.type(field(/Longueur intérieure/), '0')
   expect(
     screen.getByText('Au plus 110 mm : le gabarit refuse plus.'),
   ).toBeTruthy()
 })
 
+it('confirms the values sent with the code, not those typed meanwhile', async () => {
+  const user = userEvent.setup()
+  const reply = deferred<{ status: number }>()
+  mockApi({ 'POST /me/parent-code/check': () => reply.promise })
+  await open('box-with-lid')
+  await user.clear(field(/Longueur intérieure/))
+  await user.type(field(/Longueur intérieure/), '95')
+  const notice = screen.getByRole('alert', { name: 'Au-delà des bornes d’âge' })
+  await user.type(within(notice).getByLabelText('Code parent'), '735102')
+  await user.click(within(notice).getByRole('button', { name: 'Confirmer' }))
+  expect(
+    (within(notice).getByLabelText('Code parent') as HTMLInputElement).disabled,
+  ).toBe(true)
+  // The value changes while the code is checked.
+  await user.clear(field(/Longueur intérieure/))
+  await user.type(field(/Longueur intérieure/), '100')
+  reply.resolve({ status: 204 })
+  await waitFor(() =>
+    expect(
+      (screen.getByLabelText('Code parent') as HTMLInputElement).disabled,
+    ).toBe(false),
+  )
+  expect(
+    screen.queryByText('Réglages confirmés par l’adulte pour cette page.'),
+  ).toBeNull()
+  expect(renderButton().disabled).toBe(true)
+})
+
+it('asks the parent code once of a child younger than the template', async () => {
+  const user = userEvent.setup()
+  mockApi({ 'POST /me/parent-code/check': { status: 204 } })
+  render.next.mockResolvedValue(
+    rendered({ ok: true, triangles: 304, size: [74.69, 85.57, 70] }),
+  )
+  for (const age of [9, null]) {
+    await open('phone-stand', { ...child, age } as Profile)
+    expect(
+      screen.getByText(
+        'Ce gabarit est prévu à partir de 10 ans. Règle-le seulement avec ton adulte, à côté de toi.',
+      ),
+    ).toBeTruthy()
+    expect(renderButton().disabled).toBe(true)
+    cleanup()
+  }
+  await open('phone-stand', { ...child, age: 9 } as Profile)
+  await user.type(screen.getByLabelText('Code parent'), '735102')
+  await user.click(screen.getByRole('button', { name: 'Confirmer' }))
+  await waitFor(() => expect(renderButton().disabled).toBe(false))
+  // Once for the page: another value in bounds asks nothing more.
+  await user.clear(field(/Hauteur du rebord/))
+  await user.type(field(/Hauteur du rebord/), '12')
+  expect(screen.queryByLabelText('Code parent')).toBeNull()
+  await user.click(renderButton())
+  expect(render.requests).toHaveLength(1)
+})
+
 it('lets the adult confirm on its own account', async () => {
   mockApi({})
   const user = userEvent.setup()
   await open('phone-stand', adult, '?stand_width=90')
+  // The adult reads the safety with the child.
+  expect(
+    screen.getByRole('heading', {
+      name: 'Sécurité : à lire avec l’enfant avant de régler',
+    }),
+  ).toBeTruthy()
   expect(renderButton().disabled).toBe(true)
   await user.click(
     screen.getByRole('checkbox', {
@@ -286,7 +380,7 @@ it('shows what OpenSCAD refused, and the checks that block the part', async () =
   for (const [check, text] of [
     [
       { ok: false, code: 'NOT_MANIFOLD', reason: 'NotManifold' },
-      'Le maillage n’est pas fermé : la pièce ne peut pas être imprimée telle quelle.',
+      'Le maillage n’est pas fermé : la pièce ne peut pas être imprimée telle quelle. Ce n’est pas ta faute : change un réglage et relance le rendu, ou montre-le à ton adulte.',
     ],
     [
       { ok: false, code: 'OUT_OF_BED', size: [300, 20, 20] },
@@ -319,7 +413,9 @@ it('shows what OpenSCAD refused, and the checks that block the part', async () =
 it('uploads the part to the library, marked with its template', async () => {
   const user = userEvent.setup()
   const reply = deferred<{ status: number; body: unknown }>()
-  const api = mockApi({ 'POST /artifacts': () => reply.promise })
+  const api = mockApi({
+    'POST /artifacts/templates/phone-stand': () => reply.promise,
+  })
   render.next.mockResolvedValue(
     rendered({ ok: true, triangles: 304, size: [74.69, 85.57, 70] }),
   )
@@ -336,14 +432,18 @@ it('uploads the part to the library, marked with its template', async () => {
   expect(
     await screen.findByText(/« phone-stand\.stl » est dans la bibliothèque\./),
   ).toBeTruthy()
+  expect(api.calls.map(({ path }) => path)).toEqual([
+    '/artifacts/templates/phone-stand',
+  ])
   const headers = new Headers(api.fetchMock.mock.calls[0]![1]!.headers)
-  expect(headers.get('X-Artifact-Template')).toBe('phone-stand')
   expect(headers.get('X-Artifact-Name')).toBe('phone-stand.stl')
 })
 
 it('tells a refused upload, and offers none without the right', async () => {
   const user = userEvent.setup()
-  mockApi({ 'POST /artifacts': apiError('MESH_NOT_MANIFOLD', 400) })
+  mockApi({
+    'POST /artifacts/templates/phone-stand': apiError('MESH_NOT_MANIFOLD', 400),
+  })
   render.next.mockResolvedValue(
     rendered({ ok: true, triangles: 304, size: [74.69, 85.57, 70] }),
   )

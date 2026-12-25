@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useId, useMemo, useState } from 'react'
+import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import {
   Alert,
@@ -36,6 +36,7 @@ import type {
 import { resolveLocale } from '@promethee/i18n'
 import { useApiClient } from '../../api'
 import { PageHeading } from '../../components/PageHeading'
+import { ParentCodeField } from '../../components/ParentCodeField'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { CourseAudience } from '../curriculum/CourseAudience'
 import { helpPaths } from '../help/HelpPages'
@@ -43,7 +44,11 @@ import { parseBinaryStl } from '../library/stl'
 import { StlPreview } from '../library/StlPreview'
 import { findTemplate } from './catalog'
 import type { StlTemplate } from './catalog'
-import { RenderError, renderInWorker } from './renderClient'
+import {
+  RenderError,
+  releaseRenderWorker,
+  renderInWorker,
+} from './renderClient'
 
 type Locale = keyof Localized
 type SafetyPlace = (typeof templateSafetyPlaces)[number]
@@ -83,24 +88,36 @@ function SafetyBlock({
   source,
   place,
   locale,
+  adult,
 }: {
   source: TemplateSource
   place: SafetyPlace
   locale: Locale
+  /** An adult reads it with the child, not the other way round. */
+  adult: boolean
 }) {
   const { t } = useTranslation('library')
   const id = useId()
+  // The sheet says where its block goes; nowhere else.
+  if (!source.displayOrder.safety.includes(place)) return null
   return (
     <SurfacePanel labelId={id}>
       <Stack spacing={3}>
         <Typography id={id} component="h2" variant="h5" color="warning.main">
-          {t(`templateSafety_${place}`)}
+          {t(
+            adult && place === 'beforeParameters'
+              ? 'templateSafety_beforeParameters_adult'
+              : `templateSafety_${place}`,
+          )}
         </Typography>
         <SheetList items={source.safety} locale={locale} />
       </Stack>
     </SurfacePanel>
   )
 }
+
+/** The size of a part, as the texts name its three axes. */
+const sizeOf = ([x, y, z]: readonly [number, number, number]) => ({ x, y, z })
 
 /** A number as typed: a comma or a point, nothing else. */
 function parsed(text: string): unknown {
@@ -178,24 +195,33 @@ function ParameterField({
   )
 }
 
-/** The adult confirms values past the age bounds, for this page only. */
+/**
+ * The adult confirms values past the age bounds, or a child younger than
+ * the template, for this page only. The confirmation is for the values of
+ * `confirmKey` when the code was sent, not for those typed meanwhile.
+ */
 function AgeConfirmation({
   crossed,
+  youngerThan,
   adult,
   locale,
+  confirmKey,
   onConfirmed,
 }: {
   crossed: TemplateParameter[]
+  /** The age of the template, when the child is younger or of unknown age. */
+  youngerThan: number | null
   adult: boolean
   locale: Locale
-  onConfirmed: () => void
+  confirmKey: string
+  onConfirmed: (key: string) => void
 }) {
   const { t } = useTranslation(['library', 'errors'])
   const client = useApiClient()
   const [code, setCode] = useState('')
   const check = useMutation({
-    mutationFn: () => client.checkParentCode(code),
-    onSuccess: onConfirmed,
+    mutationFn: (key: string) => client.checkParentCode(code).then(() => key),
+    onSuccess: (key) => onConfirmed(key),
     onSettled: () => setCode(''),
   })
   const notes = crossed.flatMap(({ ageBoundsNote }) =>
@@ -207,13 +233,20 @@ function AgeConfirmation({
         <Typography component="h3" variant="subtitle1">
           {t('templateAgeTitle')}
         </Typography>
+        {youngerThan !== null && (
+          <Typography>
+            {t('templateTooYoung', { minAge: youngerThan })}
+          </Typography>
+        )}
         {[...new Set(notes)].map((note) => (
           <Typography key={note}>{note}</Typography>
         ))}
         {adult ? (
           <FormControlLabel
             control={
-              <Checkbox onChange={(_event, on) => on && onConfirmed()} />
+              <Checkbox
+                onChange={(_event, on) => on && onConfirmed(confirmKey)}
+              />
             }
             label={t('templateAgeAdult')}
           />
@@ -223,22 +256,15 @@ function AgeConfirmation({
             spacing={2}
             onSubmit={(event) => {
               event.preventDefault()
-              check.mutate()
+              check.mutate(confirmKey)
             }}
           >
             <Typography>{t('templateAgeChild')}</Typography>
-            <TextField
+            <ParentCodeField
               label={t('templateParentCode')}
-              type="password"
               value={code}
+              disabled={check.isPending}
               onChange={(event) => setCode(event.target.value)}
-              slotProps={{
-                htmlInput: {
-                  inputMode: 'numeric',
-                  autoComplete: 'off',
-                  maxLength: 12,
-                },
-              }}
             />
             {check.isError && (
               <Typography role="alert" color="error.main">
@@ -308,48 +334,100 @@ function TemplateForm({
   // The adult confirms these very values: any change asks again.
   const [confirmedFor, setConfirmedFor] = useState<string | null>(null)
   const confirmed = confirmedFor === key
+  // A child younger than the template sets it up with the adult beside
+  // it: the code is asked once, before the first render.
+  const { minAge } = source.audience
+  const young =
+    profile.role === 'CHILD' && (profile.age === null || profile.age < minAge)
+  const [youngConfirmed, setYoungConfirmed] = useState(false)
   const issues = templateIssues(source, values, { adultConfirmed: confirmed })
   const physical = issues.filter(({ code }) => code !== 'AGE_BOUND')
   const crossed = physical.length
     ? []
     : crossedAgeBounds(source, values as Record<string, number>)
+  const asksAdult =
+    (crossed.length > 0 && !confirmed) || (young && !youngConfirmed)
+  // The render under way is given up when a value changes or the page
+  // leaves; the kept worker goes with the page.
+  const running = useRef<AbortController | null>(null)
+  useEffect(
+    () => () => {
+      running.current?.abort()
+      releaseRenderWorker()
+    },
+    [],
+  )
   const render = useMutation({
-    mutationFn: () =>
-      renderInWorker({ scad, defines: openscadDefines(source, values) }),
+    mutationFn: (signal: AbortSignal) =>
+      renderInWorker(
+        { scad, defines: openscadDefines(source, values) },
+        { signal },
+      ),
   })
   const upload = useMutation({
-    mutationFn: (stl: Uint8Array) =>
-      client.uploadTemplatePart(
-        source.slug,
-        new Blob([stl as BlobPart], { type: 'model/stl' }),
-      ),
+    mutationFn: (stl: Blob) =>
+      client.uploadArtifact(`${source.slug}.stl`, stl, {
+        template: source.slug,
+      }),
   })
   const result = render.data
   const done = result?.ok && result.check.ok ? result : null
+  // One file for the preview, the download and the upload.
+  const file = useMemo(
+    () =>
+      done ? new Blob([done.stl as BlobPart], { type: 'model/stl' }) : null,
+    [done],
+  )
   const mesh = useMemo(
-    () => (done ? parseBinaryStl(done.stl.slice().buffer) : null),
+    () =>
+      done
+        ? parseBinaryStl(
+            new DataView(
+              done.stl.buffer,
+              done.stl.byteOffset,
+              done.stl.byteLength,
+            ),
+          )
+        : null,
     [done],
   )
   const [href, setHref] = useState<string | null>(null)
   useEffect(() => {
-    if (!done) return setHref(null)
-    const url = URL.createObjectURL(new Blob([done.stl as BlobPart]))
+    if (!file) return setHref(null)
+    const url = URL.createObjectURL(file)
     setHref(url)
     return () => URL.revokeObjectURL(url)
-  }, [done])
+  }, [file])
   const descriptionId = useId()
   const filename = `${source.slug}.stl`
   const change = (name: string, text: string) => {
     // A new value leaves the last render and upload behind.
+    running.current?.abort()
     render.reset()
     upload.reset()
     setTexts((current) => ({ ...current, [name]: text }))
   }
-  const ready = issues.length === 0 && !render.isPending
+  const start = () => {
+    running.current?.abort()
+    running.current = new AbortController()
+    render.mutate(running.current.signal)
+  }
+  const ready = issues.length === 0 && !asksAdult && !render.isPending
+  const adult = profile.role !== 'CHILD'
 
   return (
     <>
-      <SafetyBlock source={source} place="beforeParameters" locale={locale} />
+      <SafetyBlock
+        source={source}
+        place="beforeParameters"
+        locale={locale}
+        adult={adult}
+      />
+      {source.adultNotes.length > 0 && (
+        <Section title={t('templateAdultNotes')}>
+          <SheetList items={source.adultNotes} locale={locale} />
+        </Section>
+      )}
       <Section title={t('templateParameters')}>
         {suggested && <Alert severity="info">{t('templateSuggested')}</Alert>}
         <Stack
@@ -358,7 +436,7 @@ function TemplateForm({
           noValidate
           onSubmit={(event) => {
             event.preventDefault()
-            if (ready) render.mutate()
+            if (ready) start()
           }}
         >
           {source.parameters.map((parameter) => (
@@ -371,12 +449,17 @@ function TemplateForm({
               onChange={(text) => change(parameter.name, text)}
             />
           ))}
-          {crossed.length > 0 && !confirmed && (
+          {asksAdult && (
             <AgeConfirmation
-              crossed={crossed}
-              adult={profile.role === 'PARENT'}
+              crossed={confirmed ? [] : crossed}
+              youngerThan={young && !youngConfirmed ? minAge : null}
+              adult={adult}
               locale={locale}
-              onConfirmed={() => setConfirmedFor(key)}
+              confirmKey={key}
+              onConfirmed={(confirmedKey) => {
+                setConfirmedFor(confirmedKey)
+                setYoungConfirmed(true)
+              }}
             />
           )}
           {crossed.length > 0 && confirmed && (
@@ -434,24 +517,15 @@ function TemplateForm({
                 {t('templateCheckManifold')}
               </Typography>
               <Typography component="li" id={descriptionId}>
-                {t('templateCheckBed', {
-                  x: result.check.size[0],
-                  y: result.check.size[1],
-                  z: result.check.size[2],
-                })}
+                {t('templateCheckBed', sizeOf(result.check.size))}
               </Typography>
             </Stack>
           ) : (
             <Alert severity="error">
-              {result.check.code === 'NOT_MANIFOLD'
-                ? t('templateCheck_NOT_MANIFOLD')
-                : result.check.code === 'OUT_OF_BED'
-                  ? t('templateCheck_OUT_OF_BED', {
-                      x: result.check.size[0],
-                      y: result.check.size[1],
-                      z: result.check.size[2],
-                    })
-                  : t('templateCheck_other')}
+              {t(
+                [`templateCheck_${result.check.code}`, 'templateCheck_other'],
+                'size' in result.check ? sizeOf(result.check.size) : {},
+              )}
             </Alert>
           )}
           <Typography color="text.secondary">
@@ -474,19 +548,24 @@ function TemplateForm({
           <SheetText text={source.printOrientation[locale]} />
         </Typography>
       </Section>
-      <SafetyBlock source={source} place="beforeSlicerChecks" locale={locale} />
+      <SafetyBlock
+        source={source}
+        place="beforeSlicerChecks"
+        locale={locale}
+        adult={adult}
+      />
       <Section title={t('templateSlicerTitle')}>
         <Typography color="text.secondary">
           {t('templateSlicerHelp')}
         </Typography>
         <SheetList items={source.slicerChecks} locale={locale} />
       </Section>
-      {source.adultNotes.length > 0 && (
-        <Section title={t('templateAdultNotes')}>
-          <SheetList items={source.adultNotes} locale={locale} />
-        </Section>
-      )}
-      <SafetyBlock source={source} place="beforeDownload" locale={locale} />
+      <SafetyBlock
+        source={source}
+        place="beforeDownload"
+        locale={locale}
+        adult={adult}
+      />
       {done && (
         <SurfacePanel>
           <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
@@ -504,7 +583,7 @@ function TemplateForm({
               <Button
                 variant="outlined"
                 disabled={upload.isPending || upload.isSuccess}
-                onClick={() => upload.mutate(done.stl)}
+                onClick={() => upload.mutate(file!)}
               >
                 {t(upload.isPending ? 'templateUploading' : 'templateUpload')}
               </Button>

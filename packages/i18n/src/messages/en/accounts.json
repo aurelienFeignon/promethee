@@ -220,6 +220,7 @@
   "grantSummaryPlan": "Project plans: open",
   "grantSummaryPlanSelf": "Project plans: open, steps “I do it alone” added by the child",
   "grantStl": "Tier 5 · Suggest 3D template settings",
-  "grantStlHelp": "The assistant suggests a reviewed template and values. Your child checks them in the form and starts the render; the assistant writes no 3D code. It needs tier 2 and the right to upload to the library.",
-  "grantSummaryStl": "3D templates: open"
+  "grantStlHelp": "The assistant suggests a reviewed template and values. Your child checks them in the form and starts the render themselves; the assistant writes no 3D code. From age 10 only: before that, the assistant refuses. It needs tier 2 and the right to upload to the library; without that right, nothing opens.",
+  "grantSummaryStl": "3D templates: open",
+  "grantStlNoUpload": "Unavailable: your child does not have the right to upload to the library. Grant it first in their rights."
 }

@@ -247,6 +247,11 @@ export type OwnAssistant = z.infer<typeof ownAssistantSchema>
 
 /** The longest parent code a field or the API takes, in characters. */
 export const maxParentCodeInput = 12
+/**
+ * A parent code as typed on the child's device: of any shape up to the
+ * longest code, so that a code of the wrong shape counts as a wrong one.
+ */
+export const parentCodeAttemptSchema = z.string().min(1).max(maxParentCodeInput)
 
 /**
  * The parent code (ADR 0003, « Présence de l’adulte »): 6 to 12 digits,

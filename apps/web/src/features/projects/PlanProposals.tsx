@@ -5,18 +5,14 @@ import {
   Checkbox,
   FormControlLabel,
   Stack,
-  TextField,
   Typography,
 } from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import {
-  ApiError,
-  createApiClient,
-  maxParentCodeInput,
-} from '@promethee/api-client'
+import { ApiError, createApiClient } from '@promethee/api-client'
 import type { PlanProposal, PlanStep } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
+import { ParentCodeField } from '../../components/ParentCodeField'
 import { QueryState } from '../../components/QueryState'
 import { SectionTitle } from '../../components/SectionTitle'
 import { SurfacePanel } from '../../components/SurfacePanel'
@@ -175,22 +171,14 @@ function ProposalCard({
           ))}
         </Stack>
         {needsAdult && (
-          <TextField
+          <ParentCodeField
             id={`${id}-code`}
-            type="password"
             label={t('proposalParentCode')}
             helperText={t('proposalParentCodeHelp')}
             value={code}
             onChange={(event) => setCode(event.target.value)}
             required
             disabled={busy}
-            autoComplete="off"
-            slotProps={{
-              htmlInput: {
-                inputMode: 'numeric',
-                maxLength: maxParentCodeInput,
-              },
-            }}
           />
         )}
         {conflict ? (

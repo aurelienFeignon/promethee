@@ -97,7 +97,7 @@ export function useUploadArtifact({ client, userId }: Learner) {
         const content = await readFile(file)
         const signal = deadline(uploadTimeoutMs)
         try {
-          return await client.uploadArtifact(file.name, content, signal)
+          return await client.uploadArtifact(file.name, content, { signal })
         } catch (error) {
           // Past its deadline, the upload failed as a lost network.
           if (signal.aborted) throw new ApiError('NETWORK_ERROR')
