@@ -23,19 +23,21 @@ import {
   privilegeCodeSchema,
   isAssistantCode,
   isPrivilegeCode,
-  reconfirmationMinutes,
   reconfirmationSchema,
 } from '@promethee/contracts'
 import type { Device } from '@promethee/contracts'
 import type { AccountsRepository, AuthRepository } from '@promethee/database'
 import { accountAge, isChildBirth } from '../auth/age.js'
 import { createAttemptLimiter } from '../auth/attempts.js'
+import type { Reconfirmations } from '../auth/reconfirmations.js'
 import type { Authenticated } from '../auth/routes.js'
 
 interface Options {
   accounts: AccountsRepository
   auth: AuthRepository
   authOf: (request: FastifyRequest) => Authenticated
+  /** Shared with the keyring, which asks for them too. */
+  reconfirmations: Reconfirmations
   /** Checks the signed-in adult's password; false once it has replied. */
   confirmPassword: (
     request: FastifyRequest,
@@ -146,11 +148,9 @@ const childParams = z.object({ childId: z.uuid() })
  */
 export const accountsRoutes: FastifyPluginAsync<Options> = async (
   instance,
-  { accounts, auth, authOf, confirmPassword, toDevice },
+  { accounts, auth, authOf, reconfirmations, confirmPassword, toDevice },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
-  // Reconfirmations of an adult's password, by session or device key.
-  const reconfirmed = new Map<string, number>()
   // Codes typed, by adult and by source address (ADR 0003).
   const claimLimit = { limit: 10, windowMs: 15 * 60_000 }
   const claimsByAdult = createAttemptLimiter(claimLimit)
@@ -294,11 +294,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
     async (request, reply) => {
       if (!(await confirmPassword(request, reply, request.body.password)))
         return reply
-      const now = Date.now()
-      for (const [key, until] of reconfirmed)
-        if (until <= now) reconfirmed.delete(key)
-      const until = now + reconfirmationMinutes * 60_000
-      reconfirmed.set(authOf(request).credential, until)
+      const until = reconfirmations.confirm(authOf(request).credential)
       return { until: new Date(until).toISOString() }
     },
   )
@@ -414,7 +410,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
         return reply.status(400).send({ error: { code: 'INVALID_REQUEST' } })
       // Granting asks for the password again, valid 10 minutes; revoking
       // never waits (ADR 0003).
-      if (grant.length && !((reconfirmed.get(credential) ?? 0) > Date.now()))
+      if (grant.length && !reconfirmations.isFresh(credential))
         return reply.status(403).send({ error: { code: 'REAUTH_REQUIRED' } })
       // The assistant does not exist yet, and WITH_ADULT comes with the
       // parent code in T5.

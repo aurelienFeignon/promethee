@@ -19,6 +19,29 @@ import { ruleOf } from './modules/access/route-privileges.js'
 import { authRoutes } from './modules/auth/routes.js'
 import type { AuthOptions } from './modules/auth/routes.js'
 
+/**
+ * Secrets never written to the logs (ADR 0006): the provider keys, the
+ * session and Access credentials, and the bodies, the keyring's included.
+ */
+const secretHeaders = [
+  'authorization',
+  'cookie',
+  '["set-cookie"]',
+  '["x-api-key"]',
+  '["cf-access-token"]',
+  '["cf-access-jwt-assertion"]',
+]
+export const redactedPaths = [
+  'apiKey',
+  '*.apiKey',
+  'body',
+  '*.body',
+  ...secretHeaders.flatMap((header) => {
+    const path = header.startsWith('[') ? header : `.${header}`
+    return [`headers${path}`, `*.headers${path}`]
+  }),
+]
+
 interface AppOptions {
   auth?: AuthOptions
   checkDatabase: () => Promise<unknown>
@@ -34,7 +57,11 @@ export async function createApp({
   logStream,
 }: AppOptions) {
   const app = Fastify({
-    logger: { level: logLevel, ...(logStream && { stream: logStream }) },
+    logger: {
+      level: logLevel,
+      redact: { paths: redactedPaths, censor: '[redacted]' },
+      ...(logStream && { stream: logStream }),
+    },
   }).withTypeProvider<ZodTypeProvider>()
   // A route missing from the table « route → code » stops the start
   // (ADR 0003): every route declares its access rule.
@@ -97,7 +124,11 @@ export async function createApp({
         resolveLocale(request.headers['accept-language']),
       )
       reply.header('Vary', 'Accept-Language')
-      return { name: 'Prométhée', apiVersion: 1 } as const
+      return {
+        name: 'Prométhée',
+        apiVersion: 1,
+        aiAvailable: Boolean(auth?.keyring?.sealer),
+      } as const
     },
   )
 

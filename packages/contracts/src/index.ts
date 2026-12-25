@@ -10,6 +10,8 @@ export const readySchema = z.object({ status: z.literal('ready') })
 export const infoSchema = z.object({
   name: z.literal('Prométhée'),
   apiVersion: z.literal(1),
+  /** The server holds a keyring key: the assistant may run (ADR 0006). */
+  aiAvailable: z.boolean().default(false),
 })
 export const errorCodeSchema = z.enum([
   'INVALID_REQUEST',
@@ -41,6 +43,9 @@ export const errorCodeSchema = z.enum([
   'GUARDIAN_LIMIT',
   'IDENTIFIER_TAKEN',
   'FEATURE_UNAVAILABLE',
+  'CREDENTIAL_REFUSED',
+  'CREDENTIAL_LIMIT',
+  'VERIFICATION_UNAVAILABLE',
 ])
 export const errorSchema = z.object({
   error: z.object({
@@ -226,3 +231,5 @@ export * from './materials.js'
 export * from './shared.js'
 
 export * from './tools.js'
+
+export * from './keyring.js'

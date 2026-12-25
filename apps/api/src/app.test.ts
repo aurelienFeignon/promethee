@@ -21,9 +21,11 @@ describe('foundation API', () => {
       })
       expect(info.statusCode).toBe(200)
       expect(info.headers['content-language']).toBe('en')
+      // Without the keyring, the assistant is said unavailable.
       expect(infoSchema.parse(info.json())).toEqual({
         name: 'Prométhée',
         apiVersion: 1,
+        aiAvailable: false,
       })
 
       const openapi = await app.inject('/api/docs/json')

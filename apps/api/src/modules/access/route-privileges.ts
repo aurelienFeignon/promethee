@@ -66,6 +66,12 @@ export const routePrivileges: Readonly<Record<string, AccessRule>> = {
   'GET /api/v1/children/:childId/devices': guardian,
   'DELETE /api/v1/children/:childId/devices/:id': guardian,
 
+  // Provider keys of the adult (ADR 0006, T2): an adult reaches its own.
+  'GET /api/v1/provider-credentials': adult,
+  'POST /api/v1/provider-credentials': adult,
+  'PUT /api/v1/provider-credentials/:id': adult,
+  'DELETE /api/v1/provider-credentials/:id': adult,
+
   'GET /api/v1/paths': codes('courses.read'),
   'GET /api/v1/paths/:courseSlug': codes('courses.read'),
   [`GET ${lesson}`]: codes('courses.read'),

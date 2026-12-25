@@ -5,6 +5,8 @@ import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
 import { PrismaClient } from '../generated/prisma/client.js'
 import { createAuthRepository } from './auth.js'
 import { createAccountsRepository } from './accounts.js'
+import { createCredentialsRepository } from './credentials.js'
+export type { CredentialsRepository, SealedKey } from './credentials.js'
 export type {
   AccountsRepository,
   ClaimResult,
@@ -68,6 +70,7 @@ export async function createDatabase(url: string) {
     artifacts: createArtifactsRepository(queued),
     inventory: createInventoryRepository(queued),
     materials: createMaterialsRepository(queued),
+    credentials: createCredentialsRepository(queued),
     close: () => client.$disconnect(),
   }
 }

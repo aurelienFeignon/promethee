@@ -8,6 +8,11 @@ const variables = [
   'LOG_LEVEL',
   'ARTIFACTS_DIR',
   'DATABASE_URL',
+  'AI_KEYRING_FILE',
+  'PROMETHEE_TEST_KEY_VERIFIER',
+  'AI_GATEWAY_API_KEY',
+  'VERCEL_OIDC_TOKEN',
+  'NODE_ENV',
 ] as const
 
 async function load(
@@ -55,6 +60,38 @@ describe('environment', () => {
       ARTIFACTS_DIR: '/srv/files',
       DATABASE_URL: 'file:///srv/promethee.db',
     })
+  })
+
+  it('reads the keyring file, an empty value meaning none', async () => {
+    expect(
+      await load({ AI_KEYRING_FILE: '/run/secrets/promethee/ai-keyring' }),
+    ).toMatchObject({ AI_KEYRING_FILE: '/run/secrets/promethee/ai-keyring' })
+    expect((await load({ AI_KEYRING_FILE: '' })).AI_KEYRING_FILE).toBe(
+      undefined,
+    )
+  })
+
+  it('keeps the stand-in verifier outside production only', async () => {
+    expect(
+      await load({ PROMETHEE_TEST_KEY_VERIFIER: 'stub', NODE_ENV: 'test' }),
+    ).toMatchObject({ PROMETHEE_TEST_KEY_VERIFIER: 'stub' })
+    await expect(
+      load({ PROMETHEE_TEST_KEY_VERIFIER: 'stub', NODE_ENV: 'production' }),
+    ).rejects.toThrow('PROMETHEE_TEST_KEY_VERIFIER is refused in production')
+    await expect(
+      load({ PROMETHEE_TEST_KEY_VERIFIER: 'real' }),
+    ).rejects.toThrow()
+  })
+
+  // The assistant never goes through the Vercel gateway (ADR 0006).
+  it.each([
+    ['AI_GATEWAY_API_KEY', 'gateway-fake-value'],
+    ['AI_GATEWAY_API_KEY', ''],
+    ['VERCEL_OIDC_TOKEN', 'oidc-fake-value'],
+  ] as const)('refuses to start with %s set to %j', async (name, value) => {
+    await expect(load({ [name]: value })).rejects.toThrow(
+      `${name} must not be set (ADR 0006)`,
+    )
   })
 
   it.each([

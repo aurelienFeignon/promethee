@@ -1,0 +1,186 @@
+import { randomUUID } from 'node:crypto'
+import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { DatabaseSync } from 'node:sqlite'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { createDatabase } from './index'
+
+/**
+ * The keyring migration on a base populated as after T1 (accounts, links,
+ * privileges, sessions), then the repository on the migrated base.
+ */
+const migrations = join(import.meta.dirname, '../prisma/migrations')
+const target = '20261226120000_provider_credentials'
+
+let folder: string
+let filename: string
+let database: Awaited<ReturnType<typeof createDatabase>>
+const ids = { papa: randomUUID(), louve: randomUUID(), maman: randomUUID() }
+const sealed = (byte: number) => ({
+  ciphertext: new Uint8Array([byte, byte, byte]),
+  iv: new Uint8Array(12).fill(byte),
+  tag: new Uint8Array(16).fill(byte),
+})
+
+async function apply(sqlite: DatabaseSync, filter: (name: string) => boolean) {
+  const names = (await readdir(migrations))
+    .filter((name) => !name.endsWith('.toml') && filter(name))
+    .sort()
+  for (const name of names)
+    sqlite.exec(await readFile(join(migrations, name, 'migration.sql'), 'utf8'))
+}
+
+beforeAll(async () => {
+  folder = await mkdtemp(join(tmpdir(), 'promethee-keyring-'))
+  filename = join(folder, 'production.db')
+  const sqlite = new DatabaseSync(filename)
+  try {
+    await apply(sqlite, (name) => name < target)
+    const user = sqlite.prepare(
+      'INSERT INTO "User" (id, username, email, displayName, passwordHash, role, status, isOperator, householdId) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+    )
+    user.run(
+      ids.papa,
+      'papa',
+      'papa@example.com',
+      'Papa',
+      'h',
+      'PARENT',
+      'ACTIVE',
+      1,
+      'home',
+    )
+    user.run(
+      ids.maman,
+      'maman',
+      'maman@example.com',
+      'Maman',
+      'h',
+      'PARENT',
+      'ACTIVE',
+      0,
+      'home',
+    )
+    user.run(
+      ids.louve,
+      'louve',
+      null,
+      'Louve',
+      'h',
+      'CHILD',
+      'ACTIVE',
+      0,
+      'home',
+    )
+    sqlite
+      .prepare(
+        'INSERT INTO "GuardianLink" (id, "childId", "guardianId", status) VALUES (?, ?, ?, ?)',
+      )
+      .run(randomUUID(), ids.louve, ids.papa, 'ACTIVE')
+    sqlite
+      .prepare(
+        'INSERT INTO "PrivilegeGrant" (id, "childId", code, mode, "grantedAt") VALUES (?, ?, ?, ?, ?)',
+      )
+      .run(
+        randomUUID(),
+        ids.louve,
+        'courses.read',
+        'AUTONOMOUS',
+        new Date().toISOString(),
+      )
+    await apply(sqlite, (name) => name === target)
+  } finally {
+    sqlite.close()
+  }
+  database = await createDatabase(pathToFileURL(filename).href)
+})
+
+afterAll(async () => {
+  await database?.close()
+  await rm(folder, { recursive: true, force: true })
+})
+
+describe('keyring migration', () => {
+  it('keeps every account, link and privilege, with an empty keyring', async () => {
+    const papa = await database.auth.findAccount({ username: 'papa' })
+    expect(papa).toMatchObject({ role: 'PARENT', status: 'ACTIVE' })
+    expect(await database.accounts.listChildIds(ids.papa)).toEqual([ids.louve])
+    const louve = await database.auth.findAccount({ username: 'louve' })
+    expect(louve?.privileges).toEqual([
+      { code: 'courses.read', mode: 'AUTONOMOUS' },
+    ])
+    expect(await database.credentials.list(ids.papa)).toEqual([])
+  })
+})
+
+describe('credentials repository', () => {
+  it('reaches only the keys of their owner', async () => {
+    const now = new Date('2026-12-26T10:00:00.000Z')
+    const id = randomUUID()
+    const created = await database.credentials.create({
+      id,
+      ownerId: ids.maman,
+      provider: 'ANTHROPIC',
+      label: 'Atelier',
+      createdAt: now,
+      ...sealed(1),
+    })
+    // Metadata only: the sealed key never leaves the repository.
+    expect(created).toEqual({
+      id,
+      provider: 'ANTHROPIC',
+      label: 'Atelier',
+      createdAt: now,
+      verifiedAt: now,
+    })
+    expect(await database.credentials.count(ids.maman)).toBe(1)
+    expect(await database.credentials.list(ids.papa)).toEqual([])
+    expect(await database.credentials.findOwned(id, ids.papa)).toBeNull()
+    expect(
+      await database.credentials.replace(id, ids.papa, {
+        label: 'Volée',
+        verifiedAt: now,
+        ...sealed(2),
+      }),
+    ).toBeNull()
+    expect(await database.credentials.remove(id, ids.papa)).toBe(false)
+
+    const later = new Date('2026-12-26T11:00:00.000Z')
+    expect(
+      await database.credentials.replace(id, ids.maman, {
+        label: 'Atelier 2',
+        verifiedAt: later,
+        ...sealed(3),
+      }),
+    ).toMatchObject({ label: 'Atelier 2', createdAt: now, verifiedAt: later })
+    expect(await database.credentials.findForUse(id)).toMatchObject({
+      ownerId: ids.maman,
+      ciphertext: new Uint8Array([3, 3, 3]),
+      owner: { role: 'PARENT', status: 'ACTIVE' },
+    })
+    expect(await database.credentials.remove(id, ids.maman)).toBe(true)
+    expect(await database.credentials.findForUse(id)).toBeNull()
+  })
+
+  it('deletes the keys with the account of their owner', async () => {
+    const id = randomUUID()
+    await database.credentials.create({
+      id,
+      ownerId: ids.papa,
+      provider: 'ANTHROPIC',
+      label: 'Maison',
+      createdAt: new Date(),
+      ...sealed(4),
+    })
+    const sqlite = new DatabaseSync(filename)
+    try {
+      sqlite.exec('PRAGMA foreign_keys = ON')
+      sqlite.prepare('DELETE FROM "User" WHERE id = ?').run(ids.papa)
+    } finally {
+      sqlite.close()
+    }
+    expect(await database.credentials.findForUse(id)).toBeNull()
+  })
+})

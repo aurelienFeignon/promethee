@@ -13,6 +13,11 @@ beforeAll(async () => {
     projects: database.projects,
     inventory: database.inventory,
     materials: database.materials,
+    keyring: {
+      repository: database.credentials,
+      sealer: null,
+      verify: async () => 'unavailable' as const,
+    },
     artifacts: {
       directory: join(folder, 'files'),
       repository: database.artifacts,

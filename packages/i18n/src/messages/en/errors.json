@@ -27,5 +27,8 @@
   "GUARDIAN_REQUIRED": "A parent linked to this account must type their email address and password on this device.",
   "GUARDIAN_LIMIT": "This account already has two linked parents.",
   "IDENTIFIER_TAKEN": "This address or identifier is already in use.",
-  "FEATURE_UNAVAILABLE": "This feature is not available yet."
+  "FEATURE_UNAVAILABLE": "This feature is not available yet.",
+  "CREDENTIAL_REFUSED": "The provider refused this key. Check it in the provider console, then try again.",
+  "CREDENTIAL_LIMIT": "You have reached the maximum number of keys. Delete one before adding another.",
+  "VERIFICATION_UNAVAILABLE": "The key could not be checked with the provider. Nothing was saved: try again later."
 }

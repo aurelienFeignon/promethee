@@ -27,5 +27,8 @@
   "GUARDIAN_REQUIRED": "Un parent lié à ce compte doit saisir son adresse et son mot de passe sur cet appareil.",
   "GUARDIAN_LIMIT": "Ce compte a déjà deux parents liés.",
   "IDENTIFIER_TAKEN": "Cette adresse ou cet identifiant est déjà utilisé.",
-  "FEATURE_UNAVAILABLE": "Cette fonctionnalité n’est pas encore disponible."
+  "FEATURE_UNAVAILABLE": "Cette fonctionnalité n’est pas encore disponible.",
+  "CREDENTIAL_REFUSED": "Le fournisseur a refusé cette clé. Vérifie-la dans sa console, puis réessaie.",
+  "CREDENTIAL_LIMIT": "Tu as atteint le nombre maximal de clés. Supprimes-en une avant d’en ajouter une autre.",
+  "VERIFICATION_UNAVAILABLE": "La clé n’a pas pu être vérifiée auprès du fournisseur. Rien n’a été enregistré : réessaie plus tard."
 }

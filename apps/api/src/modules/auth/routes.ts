@@ -48,6 +48,9 @@ import { ruleOf } from '../access/route-privileges.js'
 import { accountsRoutes } from '../accounts/routes.js'
 import { startPurge } from '../accounts/purge.js'
 import { createAttemptLimiter } from './attempts.js'
+import { createReconfirmations } from './reconfirmations.js'
+import { keyringRoutes } from '../keyring/routes.js'
+import type { KeyringOptions } from '../keyring/routes.js'
 
 type Account = NonNullable<Awaited<ReturnType<AuthRepository['findAccount']>>>
 type ProfileRecord = Omit<Account, 'passwordHash'>
@@ -78,6 +81,8 @@ export interface AuthOptions {
   artifacts?: ArtifactStorage
   inventory?: InventoryRepository
   materials?: MaterialsRepository
+  /** Provider keys of the adults (ADR 0006). */
+  keyring?: KeyringOptions
   /** Broadcasts the notices of the event stream; one bus per application. */
   events?: EventBus
   /** Delay between the session checks of an event stream. */
@@ -179,6 +184,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
     artifacts,
     inventory,
     materials,
+    keyring,
     events = createEventBus(instance.log),
     eventHeartbeatMs,
     purgeIntervalMs,
@@ -418,13 +424,17 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
     return confirmed
   }
 
+  const reconfirmations = createReconfirmations()
   await app.register(accountsRoutes, {
     accounts,
     auth: repository,
     authOf,
+    reconfirmations,
     confirmPassword,
     toDevice,
   })
+  if (keyring)
+    await app.register(keyringRoutes, { ...keyring, authOf, reconfirmations })
 
   app.post(
     '/auth/login',

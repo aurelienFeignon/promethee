@@ -75,6 +75,7 @@ model User {
   revokedPrivileges        PrivilegeGrant[]   @relation("GrantRevoker")
   privilegeEvents          PrivilegeEvent[]   @relation("EventChild")
   authoredPrivilegeEvents  PrivilegeEvent[]   @relation("EventActor")
+  providerCredentials      ProviderCredential[]
 
   /// The daily purge looks up the accounts pending for 30 days.
   @@index([status, createdAt])
@@ -174,6 +175,34 @@ model PrivilegeEvent {
   @@index([actorId])
   /// The purge of the events older than a year.
   @@index([createdAt])
+}
+
+/// Providers of the keyring (ADR 0006). OpenAI and Mistral come in T11,
+/// for the adults only: an enum value is added then (TEXT in SQLite).
+enum AiProvider {
+  ANTHROPIC
+}
+
+/// A provider key of an approved adult, sealed with AES-256-GCM under the
+/// KEK of `AI_KEYRING_FILE`, with the AAD `id|ownerId|provider`. The key is
+/// never stored in clear nor sent back, and leaves with its owner's account.
+model ProviderCredential {
+  id         String     @id @default(uuid())
+  ownerId    String
+  provider   AiProvider
+  label      String
+  ciphertext Bytes
+  /// 12 random bytes, new at every sealing.
+  iv         Bytes
+  /// GCM authentication tag, 16 bytes.
+  tag        Bytes
+  createdAt  DateTime
+  /// Last successful check of the key with its provider.
+  verifiedAt DateTime
+  owner      User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  /// The keys of an adult, oldest first.
+  @@index([ownerId, createdAt])
 }
 
 model ProfilePhoto {

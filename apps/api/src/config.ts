@@ -33,6 +33,31 @@ const environmentSchema = z.object({
     .string()
     .regex(/^file:\/(?:\/\/)?[^/].*$/)
     .default(`file:${resolve('../../data/promethee.db')}`),
+  /** Keyring key of the provider keys; empty or unset, no assistant. */
+  AI_KEYRING_FILE: z
+    .string()
+    .optional()
+    .transform((value) => value || undefined),
+  /** Stand-in verifier of the end-to-end tests, refused in production. */
+  PROMETHEE_TEST_KEY_VERIFIER: z.literal('stub').optional(),
+  // The assistant never goes through the Vercel gateway that `ai` embeds
+  // (ADR 0006): its credentials stop the start, even empty.
+  AI_GATEWAY_API_KEY: z
+    .never({ error: 'AI_GATEWAY_API_KEY must not be set (ADR 0006)' })
+    .optional(),
+  VERCEL_OIDC_TOKEN: z
+    .never({ error: 'VERCEL_OIDC_TOKEN must not be set (ADR 0006)' })
+    .optional(),
+  NODE_ENV: z.string().optional(),
 })
 
-export const environment = environmentSchema.parse(process.env)
+export const environment = environmentSchema
+  .refine(
+    ({ NODE_ENV, PROMETHEE_TEST_KEY_VERIFIER }) =>
+      !(NODE_ENV === 'production' && PROMETHEE_TEST_KEY_VERIFIER),
+    {
+      error: 'PROMETHEE_TEST_KEY_VERIFIER is refused in production',
+      path: ['PROMETHEE_TEST_KEY_VERIFIER'],
+    },
+  )
+  .parse(process.env)

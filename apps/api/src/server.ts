@@ -1,7 +1,17 @@
 import { createDatabase } from '@promethee/database'
 import { createApp } from './app.js'
 import { environment } from './config.js'
+import { readKeyringKey } from './modules/keyring/key-file.js'
+import { createSealer } from './modules/keyring/sealing.js'
+import {
+  createKeyVerifier,
+  stubKeyVerifier,
+} from './modules/keyring/verifier.js'
 
+// A keyring file named but refused stops the start; none, no assistant.
+const keyringKey = environment.AI_KEYRING_FILE
+  ? await readKeyringKey(environment.AI_KEYRING_FILE)
+  : null
 const database = await createDatabase(environment.DATABASE_URL)
 const app = await createApp({
   checkDatabase: database.check,
@@ -12,6 +22,14 @@ const app = await createApp({
     projects: database.projects,
     inventory: database.inventory,
     materials: database.materials,
+    keyring: {
+      repository: database.credentials,
+      sealer: keyringKey && createSealer(keyringKey),
+      verify:
+        environment.PROMETHEE_TEST_KEY_VERIFIER === 'stub'
+          ? stubKeyVerifier
+          : createKeyVerifier(),
+    },
     artifacts: {
       repository: database.artifacts,
       directory: environment.ARTIFACTS_DIR,
@@ -22,6 +40,10 @@ const app = await createApp({
 })
 
 app.addHook('onClose', () => database.close())
+if (!keyringKey)
+  app.log.info('Assistant disabled: no AI_KEYRING_FILE (ADR 0006)')
+if (environment.PROMETHEE_TEST_KEY_VERIFIER)
+  app.log.warn('Provider keys checked by the test stand-in, not the provider')
 
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.once(signal, () => {
