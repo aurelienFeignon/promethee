@@ -20,7 +20,7 @@ import {
   homeReads,
   accountReads,
 } from './test/api'
-import { multiScreen } from './test/workshop'
+import { itAcrossScreens } from './test/workshop'
 
 const token = accessToken(Math.floor(Date.now() / 1000) + 3600)
 const stored = (key: string) => {
@@ -53,9 +53,8 @@ function signedIn(issuedAt = Date.now()) {
   )
 }
 
-// Walks from the Access check to sign-in, home and the account: the
-// delay of the tests across several screens.
-it(
+// Walks from the Access check to sign-in, home and the account.
+itAcrossScreens(
   'connects a device from the first launch to the resume card, then signs out',
   async () => {
     const calls = mockApi({
@@ -137,7 +136,6 @@ it(
     })
     expect(stored('device')).toBeUndefined()
   },
-  multiScreen,
 )
 
 it('resumes a stored connection and rotates an old key', async () => {

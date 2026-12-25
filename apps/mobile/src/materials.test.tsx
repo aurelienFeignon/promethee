@@ -21,7 +21,7 @@ import {
   item,
   line,
   materialsPath,
-  multiScreen,
+  itAcrossScreens,
   openRobot,
   workshopServer,
 } from './test/workshop'
@@ -58,9 +58,6 @@ const spoolLine: Line = { ...line(30, spool, 300), note: 'Châssis' }
 const screwsLine = line(31, screws, 12)
 const motorLine = line(32, motor, 2)
 const linePath = (entry: Line) => `${materialsPath}/${entry.id}`
-
-const itAcrossScreens = (name: string, test: () => Promise<void>) =>
-  it(name, test, multiScreen)
 
 async function start(
   items: Item[],
@@ -481,14 +478,18 @@ itAcrossScreens('uses the material the stock covers', async () => {
   expect(lineCard('PLA noir').getByText('En stock : 450 g')).toBeOnTheScreen()
 
   // The page of the item shows the stock the use returned, before its
-  // reply to the new read lands.
+  // reply to the new read lands: another account used 10 g meanwhile.
   const itemRead = holdReplies(`GET /inventory/${spool.id}`)
   await fireEvent.press(
     screen.getByRole('button', { name: 'Voir PLA noir dans l’inventaire' }),
   )
   expect(screen.getByText('En stock : 450 g')).toBeOnTheScreen()
+  expect(sentTo(calls, 'GET', `/inventory/${spool.id}`)).toHaveLength(1)
+  state.items = state.items.map((entry) =>
+    entry.id === spool.id ? { ...used, quantity: 440, version: 3 } : entry,
+  )
   await itemRead()
-  expect(await screen.findByText('En stock : 450 g')).toBeOnTheScreen()
+  expect(await screen.findByText('En stock : 440 g')).toBeOnTheScreen()
 })
 
 itAcrossScreens(

@@ -144,3 +144,7 @@ export function cardOf(title: string, button: RegExp) {
 
 /** Delay of the tests that walk across several screens. */
 export const multiScreen = 20_000
+
+/** A test that walks across several screens, with their delay. */
+export const itAcrossScreens = (name: string, test: () => Promise<void>) =>
+  it(name, test, multiScreen)

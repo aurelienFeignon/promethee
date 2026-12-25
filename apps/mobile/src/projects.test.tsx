@@ -23,7 +23,7 @@ import {
 } from './test/api'
 import type { Sent } from './test/api'
 import { appState, pullControl, pullToRefresh } from './test/screen'
-import { id } from './test/workshop'
+import { id, itAcrossScreens } from './test/workshop'
 
 beforeEach(() => {
   secureStore.clear()
@@ -165,9 +165,6 @@ function card(title: string) {
  * Every test walks from home to the projects, often to a project: several
  * screens, each waiting up to 5 s.
  */
-const multiScreen = 20_000
-const itAcrossScreens = (name: string, test: () => Promise<void>) =>
-  it(name, test, multiScreen)
 
 itAcrossScreens(
   'lists the shared projects page by page and comes back to fresh data',

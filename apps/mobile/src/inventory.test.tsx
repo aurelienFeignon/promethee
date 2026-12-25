@@ -21,7 +21,7 @@ import {
   conflict,
   id,
   item,
-  multiScreen,
+  itAcrossScreens,
   openInventory,
   workshopServer,
 } from './test/workshop'
@@ -52,9 +52,6 @@ const screws = item(21, {
   version: 2,
 })
 const spoolPath = `/inventory/${spool.id}`
-
-const itAcrossScreens = (name: string, test: () => Promise<void>) =>
-  it(name, test, multiScreen)
 
 async function start(items: Item[], overrides: Record<string, unknown> = {}) {
   const served = workshopServer(items, [], overrides)
@@ -554,15 +551,20 @@ itAcrossScreens('deletes an item after a conflict and a refusal', async () => {
   // The list no longer shows it, even before reading it again: the reply
   // waits until the list has been seen.
   const listRead = holdReplies('GET /inventory')
+  const reads = inventoryReads(calls).length
   await fireEvent.press(
     screen.getByRole('button', { name: 'Inventaire de l’atelier' }),
   )
   expect(screen.queryByRole('header', { name: 'PLA noir' })).toBeNull()
   expect(screen.getByRole('header', { name: 'Vis M3' })).toBeOnTheScreen()
+  // Read again, with screws added meanwhile: the reply shows, still
+  // without the item deleted.
+  await waitFor(() => expect(inventoryReads(calls)).toHaveLength(reads + 1))
+  state.items = state.items.map((entry) =>
+    entry.id === screws.id ? { ...entry, quantity: 9, version: 3 } : entry,
+  )
   await listRead()
-  expect(
-    await screen.findByRole('header', { name: 'Vis M3' }),
-  ).toBeOnTheScreen()
+  expect(await screen.findByText('En stock : 9 pièces')).toBeOnTheScreen()
   expect(screen.queryByRole('header', { name: 'PLA noir' })).toBeNull()
 })
 
