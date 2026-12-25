@@ -33,6 +33,7 @@
   "VERIFICATION_UNAVAILABLE": "La clé n’a pas pu être vérifiée auprès du fournisseur. Rien n’a été enregistré : réessaie plus tard.",
   "DAILY_LIMIT": "Le plafond quotidien de l’assistant est atteint ({limit, plural, one {# message} other {# messages}} par jour). Il revient demain.",
   "TURN_IN_PROGRESS": "Une réponse est déjà en cours dans cette conversation. Attends-la ou arrête-la.",
+  "TURN_STOPPED": "La réponse a été arrêtée avant de commencer. Renvoie ta question.",
   "CREDENTIAL_MISSING": "La clé de cette conversation n’existe plus ou ne peut pas être lue. Ouvre une nouvelle conversation avec une autre clé.",
   "CONVERSATION_FULL": "Cette conversation est trop longue ({limit} messages). Ouvre-en une nouvelle."
 }

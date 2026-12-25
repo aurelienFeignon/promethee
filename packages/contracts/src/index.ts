@@ -48,6 +48,7 @@ export const errorCodeSchema = z.enum([
   'VERIFICATION_UNAVAILABLE',
   'DAILY_LIMIT',
   'TURN_IN_PROGRESS',
+  'TURN_STOPPED',
   'CREDENTIAL_MISSING',
   'CONVERSATION_FULL',
 ])

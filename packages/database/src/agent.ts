@@ -1,4 +1,7 @@
-import { defaultAgentDailyMessages } from '@promethee/contracts'
+import {
+  defaultAgentDailyMessages,
+  maxAgentConversationsListed,
+} from '@promethee/contracts'
 import type { PrismaClient } from '../generated/prisma/client.js'
 
 const day = 24 * 60 * 60 * 1000
@@ -6,8 +9,6 @@ const day = 24 * 60 * 60 * 1000
 export const conversationRetentionMs = 30 * day
 /** The usage journal, without text, keeps a year. */
 export const usageRetentionMs = 365 * day
-/** Characters of the first message shown as the title of a conversation. */
-const titleLength = 80
 
 const messageFields = {
   id: true,
@@ -26,26 +27,15 @@ const conversationFields = {
   model: true,
   createdAt: true,
   updatedAt: true,
-  // The first message of the adult names the conversation.
-  messages: {
-    where: { role: 'USER' },
-    orderBy: { createdAt: 'asc' },
-    take: 1,
-    select: { content: true },
-  },
 } as const
 
 type Status = 'STREAMING' | 'COMPLETE' | 'STOPPED' | 'FAILED'
 
-function withTitle<T extends { messages: { content: string }[] }>({
-  messages,
-  ...conversation
-}: T) {
-  return {
-    ...conversation,
-    title: messages[0]?.content.slice(0, titleLength) ?? null,
-  }
-}
+/** The usage rows of `ownerId` since `since`: the turns of its day. */
+const usageSince = (ownerId: string, since: Date) => ({
+  ownerId,
+  createdAt: { gte: since },
+})
 
 /**
  * Conversations of the adults with the assistant (ADR 0006, T3). Every
@@ -53,14 +43,14 @@ function withTitle<T extends { messages: { content: string }[] }>({
  */
 export function createAgentRepository(client: PrismaClient) {
   return {
-    async listConversations(ownerId: string) {
-      const found = await client.agentConversation.findMany({
+    /** The latest conversations of `ownerId`, newest first. */
+    listConversations: (ownerId: string) =>
+      client.agentConversation.findMany({
         where: { ownerId },
         orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
-        select: conversationFields,
-      })
-      return found.map(withTitle)
-    },
+        take: maxAgentConversationsListed,
+        select: { id: true, updatedAt: true },
+      }),
     async findConversation(id: string, ownerId: string) {
       const found = await client.agentConversation.findFirst({
         where: { id, ownerId },
@@ -71,7 +61,7 @@ export function createAgentRepository(client: PrismaClient) {
       })
       if (!found) return null
       const { _count, ...conversation } = found
-      return { ...withTitle(conversation), turns: _count.messages }
+      return { ...conversation, turns: _count.messages }
     },
     /** The messages of a conversation, oldest first. */
     messages: (conversationId: string) =>
@@ -88,11 +78,10 @@ export function createAgentRepository(client: PrismaClient) {
       now: Date
     }) {
       const { now, ...fields } = data
-      const created = await client.agentConversation.create({
+      return client.agentConversation.create({
         data: { ...fields, createdAt: now, updatedAt: now },
         select: conversationFields,
       })
-      return withTitle(created)
     },
     async deleteConversation(id: string, ownerId: string) {
       const result = await client.agentConversation.deleteMany({
@@ -102,14 +91,13 @@ export function createAgentRepository(client: PrismaClient) {
     },
     /** Turns of `ownerId` since `since`, for the daily limit. */
     usedSince: (ownerId: string, since: Date) =>
-      client.agentUsage.count({
-        where: { ownerId, createdAt: { gte: since } },
-      }),
+      client.agentUsage.count({ where: usageSince(ownerId, since) }),
     /**
      * Starts a turn while the owner used fewer than `limit` turns since
      * `since`, counted in the same transaction: its usage row, the adult's
-     * message and the assistant's, empty and STREAMING. Null once the
-     * limit is reached.
+     * message and the assistant's, empty and STREAMING. `LIMIT` once the
+     * limit is reached, `MISSING` when the conversation was deleted
+     * meanwhile: nothing is written then, the limit is not used.
      */
     beginTurn: (turn: {
       conversationId: string
@@ -122,11 +110,17 @@ export function createAgentRepository(client: PrismaClient) {
       ids: { usage: string; user: string; assistant: string }
     }) =>
       client.$transaction(async (transaction) => {
-        const used = await transaction.agentUsage.count({
-          where: { ownerId: turn.ownerId, createdAt: { gte: turn.since } },
-        })
-        if (used >= turn.limit) return null
         const { conversationId, now, ids } = turn
+        // The client runs one operation at a time: no deletion can come
+        // between this read and the writes below.
+        const found = await transaction.agentConversation.count({
+          where: { id: conversationId, ownerId: turn.ownerId },
+        })
+        if (!found) return 'MISSING' as const
+        const used = await transaction.agentUsage.count({
+          where: usageSince(turn.ownerId, turn.since),
+        })
+        if (used >= turn.limit) return 'LIMIT' as const
         await transaction.agentUsage.create({
           data: {
             id: ids.usage,
@@ -214,6 +208,15 @@ export function createAgentRepository(client: PrismaClient) {
           where: { id: end.messageId },
           select: messageFields,
         })
+      }),
+    /**
+     * Tells a message interrupted when its end could not be stored, if it
+     * still streams: the last resort after a failed `finishTurn`.
+     */
+    failStreaming: (id: string, content: string) =>
+      client.agentMessage.updateMany({
+        where: { id, status: 'STREAMING' },
+        data: { content, status: 'FAILED', failure: 'INTERRUPTED' },
       }),
     /**
      * Messages left STREAMING by a stop of the API: no turn survives it,

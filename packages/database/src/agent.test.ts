@@ -128,6 +128,13 @@ const ownerTurn = (
     ids: { usage: randomUUID(), user: randomUUID(), assistant: randomUUID() },
   })
 
+/** A turn begun, refused otherwise. */
+async function begin(...args: Parameters<typeof ownerTurn>) {
+  const begun = await ownerTurn(...args)
+  if (typeof begun === 'string') throw new Error(begun)
+  return begun
+}
+
 async function conversation(ownerId = ids.papa, now = new Date()) {
   return database.agent.createConversation({
     id: randomUUID(),
@@ -154,7 +161,7 @@ describe('agent migration', () => {
 })
 
 describe('agent repository', () => {
-  it('reaches only the owner’s conversations and names them by their first message', async () => {
+  it('reaches only the owner’s conversations', async () => {
     const created = await conversation()
     expect(
       await database.agent.findConversation(created.id, ids.maman),
@@ -162,24 +169,22 @@ describe('agent repository', () => {
     expect(await database.agent.deleteConversation(created.id, ids.maman)).toBe(
       false,
     )
-    const begun = await ownerTurn(created.id, ids.papa, new Date())
-    expect(begun?.assistantMessage).toMatchObject({
+    const begun = await begin(created.id, ids.papa, new Date())
+    expect(begun.assistantMessage).toMatchObject({
       status: 'STREAMING',
       content: '',
     })
     expect(
       await database.agent.findConversation(created.id, ids.papa),
-    ).toMatchObject({
-      title: 'Bonjour',
-      turns: 1,
-    })
-    await database.agent.saveProgress(begun!.assistantMessage.id, 'Bon')
+    ).toMatchObject({ turns: 1 })
+    expect(await database.agent.listConversations(ids.maman)).toEqual([])
+    await database.agent.saveProgress(begun.assistantMessage.id, 'Bon')
     expect((await database.agent.messages(created.id))[1]).toMatchObject({
       role: 'ASSISTANT',
       content: 'Bon',
     })
     const finished = await database.agent.finishTurn({
-      messageId: begun!.assistantMessage.id,
+      messageId: begun.assistantMessage.id,
       usageId: randomUUID(),
       conversationId: created.id,
       content: 'Bonjour à toi',
@@ -194,7 +199,7 @@ describe('agent repository', () => {
       outputTokens: 4,
     })
     // Saving after the end changes nothing.
-    await database.agent.saveProgress(begun!.assistantMessage.id, 'Bon')
+    await database.agent.saveProgress(begun.assistantMessage.id, 'Bon')
     expect((await database.agent.messages(created.id))[1]?.content).toBe(
       'Bonjour à toi',
     )
@@ -204,7 +209,7 @@ describe('agent repository', () => {
     expect(await database.agent.messages(created.id)).toEqual([])
     expect(
       await database.agent.finishTurn({
-        messageId: begun!.assistantMessage.id,
+        messageId: begun.assistantMessage.id,
         usageId: randomUUID(),
         conversationId: created.id,
         content: '',
@@ -220,10 +225,12 @@ describe('agent repository', () => {
   it('counts the turns of the day with the write, past a deleted conversation', async () => {
     const now = new Date()
     const first = await conversation(ids.maman)
-    expect(await ownerTurn(first.id, ids.maman, now, 1)).not.toBeNull()
+    await begin(first.id, ids.maman, now, 1)
     await database.agent.deleteConversation(first.id, ids.maman)
+    // Deleted meanwhile: refused without using the limit.
+    expect(await ownerTurn(first.id, ids.maman, now, 5)).toBe('MISSING')
     const second = await conversation(ids.maman)
-    expect(await ownerTurn(second.id, ids.maman, now, 1)).toBeNull()
+    expect(await ownerTurn(second.id, ids.maman, now, 1)).toBe('LIMIT')
     expect(
       await database.agent.usedSince(
         ids.maman,
@@ -235,12 +242,55 @@ describe('agent repository', () => {
     await database.agent.setDailyLimit(50, now)
   })
 
+  it('tells interrupted a turn whose end was not stored, while it streams', async () => {
+    const created = await conversation()
+    const begun = await begin(created.id, ids.papa, new Date())
+    const id = begun.assistantMessage.id
+    expect((await database.agent.failStreaming(id, 'Début')).count).toBe(1)
+    expect((await database.agent.messages(created.id))[1]).toMatchObject({
+      content: 'Début',
+      status: 'FAILED',
+      failure: 'INTERRUPTED',
+    })
+    expect((await database.agent.failStreaming(id, '')).count).toBe(0)
+  })
+
+  it('lists the latest conversations only', async () => {
+    const owner = randomUUID()
+    await raw.user.create({
+      data: {
+        id: owner,
+        username: `liste-${owner.slice(0, 8)}`,
+        displayName: 'Liste',
+        role: 'PARENT',
+        status: 'ACTIVE',
+        passwordHash: 'unused',
+        householdId: (
+          await raw.user.findUniqueOrThrow({ where: { id: ids.papa } })
+        ).householdId,
+      },
+    })
+    const start = Date.now()
+    for (let index = 0; index < 22; index++)
+      await database.agent.createConversation({
+        id: randomUUID(),
+        ownerId: owner,
+        credentialId: ids.key,
+        model: 'claude-sonnet-5-6',
+        now: new Date(start + index * 1000),
+      })
+    const listed = await database.agent.listConversations(owner)
+    expect(listed).toHaveLength(20)
+    expect(listed[0]!.updatedAt.getTime()).toBe(start + 21_000)
+    expect(Object.keys(listed[0]!).sort()).toEqual(['id', 'updatedAt'])
+  })
+
   it('tells the turns left streaming by a stop as interrupted', async () => {
     const created = await conversation()
-    const begun = await ownerTurn(created.id, ids.papa, new Date())
+    const begun = await begin(created.id, ids.papa, new Date())
     expect(await database.agent.failInterrupted()).toBe(1)
     expect((await database.agent.messages(created.id))[1]).toMatchObject({
-      id: begun!.assistantMessage.id,
+      id: begun.assistantMessage.id,
       status: 'FAILED',
       failure: 'INTERRUPTED',
     })
@@ -256,11 +306,7 @@ describe('agent repository', () => {
       ids.papa,
       new Date(now.getTime() - conversationRetentionMs + 60_000),
     )
-    await ownerTurn(
-      old.id,
-      ids.papa,
-      new Date(now.getTime() - usageRetentionMs),
-    )
+    await begin(old.id, ids.papa, new Date(now.getTime() - usageRetentionMs))
     const counts = await database.agent.purge(now)
     expect(counts.conversations).toBeGreaterThanOrEqual(1)
     expect(counts.usage).toBeGreaterThanOrEqual(1)
@@ -278,7 +324,7 @@ describe('agent repository', () => {
     ).toMatchObject({
       credentialId: null,
     })
-    await ownerTurn(created.id, ids.papa, new Date())
+    await begin(created.id, ids.papa, new Date())
     await raw.user.delete({ where: { id: ids.papa } })
     expect(
       await raw.agentConversation.count({ where: { ownerId: ids.papa } }),

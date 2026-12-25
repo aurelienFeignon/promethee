@@ -9,6 +9,7 @@ import { createDatabase } from '@promethee/database'
 import { createApp } from '../app'
 import { hashPassword } from '../modules/auth/password'
 import type { AuthOptions } from '../modules/auth/routes'
+import type { Sealer } from '../modules/keyring/sealing'
 
 type Database = Awaited<ReturnType<typeof createDatabase>>
 
@@ -16,6 +17,79 @@ export const origin = 'http://localhost:5173'
 
 /** Household of the accounts created by `signIn`. */
 export const testHousehold = '00000000-0000-4000-8000-000000000001'
+
+/**
+ * The frames of a Server-Sent Events stream, read as they come: `next`
+ * gives the raw frame, null at the end; `nextEvent` the next `data:`
+ * frame parsed, heartbeats skipped, null at the end.
+ */
+export function sseFrames(response: Response) {
+  const reader = response.body!.pipeThrough(new TextDecoderStream()).getReader()
+  let buffer = ''
+  async function next(): Promise<string | null> {
+    while (!buffer.includes('\n\n')) {
+      const { done, value } = await reader.read()
+      if (done) return null
+      buffer += value
+    }
+    const end = buffer.indexOf('\n\n')
+    const frame = buffer.slice(0, end)
+    buffer = buffer.slice(end + 2)
+    return frame
+  }
+  async function nextEvent(): Promise<Record<string, unknown> | null> {
+    for (;;) {
+      const frame = await next()
+      if (frame === null) return null
+      if (frame.startsWith('data: ')) return JSON.parse(frame.slice(6))
+    }
+  }
+  return {
+    next,
+    nextEvent,
+    /** Every event left, once the server has ended the stream. */
+    async events() {
+      const events: Record<string, unknown>[] = []
+      for (let event = await nextEvent(); event; event = await nextEvent())
+        events.push(event)
+      return events
+    },
+    /** Resolves once the server has ended the stream. */
+    async ended() {
+      while ((await next()) !== null);
+      return true
+    },
+  }
+}
+
+/** A provider key stored directly, without the route nor its check. */
+export async function storeCredential(
+  database: Database,
+  sealer: Sealer,
+  ownerId: string,
+  {
+    key,
+    id = randomUUID(),
+    label = 'Atelier',
+  }: {
+    key: string
+    id?: string
+    label?: string
+  },
+) {
+  await database.credentials.create(
+    {
+      id,
+      ownerId,
+      provider: 'ANTHROPIC',
+      label,
+      createdAt: new Date(),
+      ...sealer.seal({ id, ownerId, provider: 'ANTHROPIC' }, key),
+    },
+    5,
+  )
+  return id
+}
 
 /**
  * Copies the SQLite template migrated once by `vitest.global-setup.ts` into

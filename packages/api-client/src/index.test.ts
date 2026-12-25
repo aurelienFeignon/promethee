@@ -129,7 +129,6 @@ const conversation = {
   id,
   credentialId: other,
   model: 'claude-sonnet-5-6',
-  title: 'Bonjour',
   createdAt: at,
   updatedAt: at,
 }
@@ -1185,7 +1184,7 @@ const operations: {
     call: (api, signal) => api.listAgentConversations(signal),
     method: 'GET',
     url: '/agent/conversations',
-    response: [conversation],
+    response: [{ id, updatedAt: at }],
   },
   {
     name: 'getAgentConversation',
@@ -1390,13 +1389,17 @@ describe('sendAgentMessage', () => {
     const body =
       frame(start) +
       ': ping\n\n' +
-      frame({ type: 'delta', text: 'Bon' }) +
+      frame({ type: 'delta', text: 'é…' }) +
       'data: not json\n\n' +
       frame({ type: 'other' }) +
       frame({ type: 'end', message: agentMessage })
-    // Cut in the middle of a frame and of a character.
-    const bytes = new TextEncoder().encode(body)
-    const cut = body.indexOf('Bon') + 1
+    // Cut in the middle of a frame and of a character: between the two
+    // bytes of « é ».
+    const encoder = new TextEncoder()
+    const bytes = encoder.encode(body)
+    const cut = encoder.encode(body.slice(0, body.indexOf('é…'))).length + 1
+    expect(bytes[cut - 1]).toBe(0xc3)
+    expect(bytes[cut]).toBe(0xa9)
     fetchMock.mockResolvedValueOnce(
       new Response(
         new ReadableStream({
@@ -1416,7 +1419,7 @@ describe('sendAgentMessage', () => {
     ).resolves.toEqual(agentMessage)
     expect(events).toEqual([
       start,
-      { type: 'delta', text: 'Bon' },
+      { type: 'delta', text: 'é…' },
       { type: 'end', message: agentMessage },
     ])
     const { url, init } = lastRequest()

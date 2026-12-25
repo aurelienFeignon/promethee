@@ -27,6 +27,21 @@ describe('assistant links', () => {
   ])('%s is allowed: %s', (href, allowed) => {
     expect(allowedAssistantLink(href) !== null).toBe(allowed)
   })
+
+  // Safari before 18 has no `URL.parse`: the check must not need it.
+  it('reads a link without URL.parse', () => {
+    const parse = Object.getOwnPropertyDescriptor(URL, 'parse')
+    Reflect.deleteProperty(URL, 'parse')
+    try {
+      expect('parse' in URL).toBe(false)
+      expect(allowedAssistantLink('https://wiki.freecad.org/Pad')).toBe(
+        'https://wiki.freecad.org/Pad',
+      )
+      expect(allowedAssistantLink('not a url')).toBeNull()
+    } finally {
+      if (parse) Object.defineProperty(URL, 'parse', parse)
+    }
+  })
 })
 
 describe('agent contracts', () => {

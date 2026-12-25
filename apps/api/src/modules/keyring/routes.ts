@@ -15,6 +15,7 @@ import type { CredentialsRepository } from '@promethee/database'
 import { createAttemptLimiter, refuseAttempt } from '../auth/attempts.js'
 import type { Reconfirmations } from '../auth/reconfirmations.js'
 import type { Authenticated } from '../auth/routes.js'
+import { errorResponses, sendError } from '../replies.js'
 import type { Sealer } from './sealing.js'
 import type { KeyVerifier } from './verifier.js'
 
@@ -41,29 +42,6 @@ const serialize = (credential: Metadata) => ({
   verifiedAt: credential.verifiedAt.toISOString(),
 })
 
-const fail = (
-  reply: FastifyReply,
-  status: number,
-  code:
-    | 'FEATURE_UNAVAILABLE'
-    | 'REAUTH_REQUIRED'
-    | 'CREDENTIAL_LIMIT'
-    | 'CREDENTIAL_REFUSED'
-    | 'VERIFICATION_UNAVAILABLE'
-    | 'NOT_FOUND',
-  params?: Record<string, string | number>,
-) => reply.status(status).send({ error: { code, ...(params && { params }) } })
-
-const writeResponses = {
-  400: errorSchema,
-  401: errorSchema,
-  403: errorSchema,
-  404: errorSchema,
-  409: errorSchema,
-  429: errorSchema,
-  503: errorSchema,
-}
-
 /**
  * Keyring of an approved adult (ADR 0006, T2): its provider keys, listed
  * without the key, added and replaced after a check with the provider,
@@ -86,11 +64,11 @@ export const keyringRoutes: FastifyPluginAsync<Options> = async (
   function readyToCheck(request: FastifyRequest, reply: FastifyReply) {
     const { actor, credential } = authOf(request)
     if (!sealer) {
-      void fail(reply, 409, 'FEATURE_UNAVAILABLE')
+      void sendError(reply, 409, 'FEATURE_UNAVAILABLE')
       return null
     }
     if (!reconfirmations.isFresh(credential)) {
-      void fail(reply, 403, 'REAUTH_REQUIRED')
+      void sendError(reply, 403, 'REAUTH_REQUIRED')
       return null
     }
     const attempt = checks.take(actor.id)
@@ -110,8 +88,8 @@ export const keyringRoutes: FastifyPluginAsync<Options> = async (
   ) {
     const check = await verify(provider, apiKey, request.log)
     if (check === 'valid') return true
-    if (check === 'refused') fail(reply, 400, 'CREDENTIAL_REFUSED')
-    else fail(reply, 503, 'VERIFICATION_UNAVAILABLE')
+    if (check === 'refused') sendError(reply, 400, 'CREDENTIAL_REFUSED')
+    else sendError(reply, 503, 'VERIFICATION_UNAVAILABLE')
     return false
   }
 
@@ -136,14 +114,16 @@ export const keyringRoutes: FastifyPluginAsync<Options> = async (
       bodyLimit: 2048,
       schema: {
         body: newCredentialSchema,
-        response: { 201: providerCredentialSchema, ...writeResponses },
+        response: { 201: providerCredentialSchema, ...errorResponses },
       },
     },
     async (request, reply) => {
       const { actor } = authOf(request)
       const { provider, label, apiKey } = request.body
       const limited = () =>
-        fail(reply, 409, 'CREDENTIAL_LIMIT', { limit: maxCredentialsPerAdult })
+        sendError(reply, 409, 'CREDENTIAL_LIMIT', {
+          limit: maxCredentialsPerAdult,
+        })
       // A first count spares the provider call; the store counts again.
       if ((await repository.count(actor.id)) >= maxCredentialsPerAdult)
         return limited()
@@ -177,7 +157,7 @@ export const keyringRoutes: FastifyPluginAsync<Options> = async (
       schema: {
         params,
         body: credentialReplacementSchema,
-        response: { 200: providerCredentialSchema, ...writeResponses },
+        response: { 200: providerCredentialSchema, ...errorResponses },
       },
     },
     async (request, reply) => {
@@ -185,7 +165,7 @@ export const keyringRoutes: FastifyPluginAsync<Options> = async (
       const { id } = request.params
       const { label, apiKey } = request.body
       const current = await repository.findOwned(id, actor.id)
-      if (!current) return fail(reply, 404, 'NOT_FOUND')
+      if (!current) return sendError(reply, 404, 'NOT_FOUND')
       const ready = readyToCheck(request, reply)
       if (!ready) return reply
       const { provider } = current
@@ -196,7 +176,7 @@ export const keyringRoutes: FastifyPluginAsync<Options> = async (
         ...ready.seal({ id, ownerId: actor.id, provider }, apiKey),
       })
       // Deleted meanwhile, from another session.
-      if (!replaced) return fail(reply, 404, 'NOT_FOUND')
+      if (!replaced) return sendError(reply, 404, 'NOT_FOUND')
       return serialize(replaced)
     },
   )
@@ -220,7 +200,7 @@ export const keyringRoutes: FastifyPluginAsync<Options> = async (
       if (
         !(await repository.remove(request.params.id, authOf(request).actor.id))
       )
-        return fail(reply, 404, 'NOT_FOUND')
+        return sendError(reply, 404, 'NOT_FOUND')
       return reply.status(204).send()
     },
   )

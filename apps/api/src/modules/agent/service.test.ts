@@ -2,7 +2,7 @@ import { randomBytes, randomUUID } from 'node:crypto'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { streamText } from 'ai'
+import { APICallError, streamText } from 'ai'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { maxAgentTurns } from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
@@ -14,8 +14,13 @@ import {
 } from '../../test/agent-models'
 import { toActor } from '../access/access'
 import { createSealer } from '../keyring/sealing'
-import { anthropicModels, echoAnswer, echoModels } from './models'
-import { createAgentService, dayStart, failureOf } from './service'
+import {
+  anthropicFailure,
+  anthropicModels,
+  echoAnswer,
+  echoModels,
+} from './models'
+import { createAgentService, dayStart, isRefusal } from './service'
 import type { AgentServiceOptions } from './service'
 
 let folder: string
@@ -106,12 +111,18 @@ const turn = (
   id: string,
 ) => agent.startTurn(actor, id, 'Bonjour', { locale: 'en' })
 
+/** A turn begun, refused otherwise. */
+async function begin(...args: Parameters<typeof turn>) {
+  const started = await turn(...args)
+  if (isRefusal(started)) throw new Error(started.code)
+  return started
+}
+
 describe('agent service', () => {
   it('ends a turn on its total delay, as a failure', async () => {
     const { agent } = service({ turnTimeoutMs: 40 })
     const { actor, id } = await setUp()
-    const started = await turn(agent, actor, id)
-    if (started.refused) throw new Error('refused')
+    const started = await begin(agent, actor, id)
     expect(await started.done).toMatchObject({
       status: 'FAILED',
       failure: 'PROVIDER_TIMEOUT',
@@ -164,8 +175,7 @@ describe('agent service', () => {
     models.answer([...textParts('ok'), ...finishParts()])
     try {
       for (let index = 0; index < maxAgentTurns; index++) {
-        const started = await turn(agent, actor, id)
-        if (started.refused) throw new Error(started.code)
+        const started = await begin(agent, actor, id)
         await started.done
       }
       expect(await turn(agent, actor, id)).toMatchObject({
@@ -182,8 +192,7 @@ describe('agent service', () => {
     const { agent, models } = service()
     const { actor, id } = await setUp()
     const calling = models.nextCall()
-    const started = await turn(agent, actor, id)
-    if (started.refused) throw new Error('refused')
+    const started = await begin(agent, actor, id)
     await calling
     expect(agent.isRunning(id)).toBe(true)
     agent.stopAll()
@@ -205,8 +214,7 @@ describe('agent service', () => {
     const { agent, models } = service({ repository })
     const { actor, id } = await setUp()
     const calling = models.nextCall()
-    const started = await turn(agent, actor, id)
-    if (started.refused) throw new Error('refused')
+    const started = await begin(agent, actor, id)
     const call = await calling
     call.push(...textParts('Un ', 'morceau'))
     await vi.waitFor(() =>
@@ -231,13 +239,15 @@ describe('agent service', () => {
 
   it('fails a turn whose model cannot be built, and skips empty answers', async () => {
     const broken = service({
-      models: () => {
-        throw new Error('no model')
+      models: {
+        model: () => {
+          throw new Error('no model')
+        },
+        failureOf: anthropicFailure,
       },
     })
     const { actor, id } = await setUp()
-    const first = await turn(broken.agent, actor, id)
-    if (first.refused) throw new Error('refused')
+    const first = await begin(broken.agent, actor, id)
     expect(await first.done).toMatchObject({
       status: 'FAILED',
       failure: 'PROVIDER_ERROR',
@@ -246,8 +256,7 @@ describe('agent service', () => {
     // The empty answer is not sent back to the model.
     const { agent, models } = service()
     models.answer([...textParts('ok'), ...finishParts()])
-    const second = await turn(agent, actor, id)
-    if (second.refused) throw new Error('refused')
+    const second = await begin(agent, actor, id)
     await second.done
     const roles = models.calls[0]!.options.prompt.map(({ role }) => role)
     expect(roles).not.toContain('assistant')
@@ -255,7 +264,10 @@ describe('agent service', () => {
   })
 
   it('builds the Anthropic model on the official address, without a call', () => {
-    const model = anthropicModels('sk-ant-FAKE-unused', 'claude-haiku-5-5')
+    const model = anthropicModels.model(
+      'sk-ant-FAKE-unused',
+      'claude-haiku-5-5',
+    )
     expect(typeof model).toBe('object')
     expect(model).toMatchObject({ modelId: 'claude-haiku-5-5' })
     expect(String((model as { provider: string }).provider)).toContain(
@@ -263,20 +275,178 @@ describe('agent service', () => {
     )
   })
 
+  // Bug: a failed record left the message STREAMING for good.
+  it('tells a turn interrupted when its end cannot be stored', async () => {
+    let failures = 0
+    const repository = {
+      ...database.agent,
+      finishTurn: (() =>
+        Promise.reject(
+          new Error('busy'),
+        )) as unknown as typeof database.agent.finishTurn,
+      failStreaming: ((id: string, content: string) =>
+        ++failures === 1
+          ? Promise.reject(new Error('busy'))
+          : database.agent.failStreaming(
+              id,
+              content,
+            )) as typeof database.agent.failStreaming,
+    }
+    const { agent, models } = service({ repository, retryMs: 1 })
+    const { actor, id } = await setUp()
+    models.answer([...textParts('Presque'), ...finishParts()])
+    const started = await begin(agent, actor, id)
+    expect(await started.done).toMatchObject({
+      status: 'FAILED',
+      failure: 'INTERRUPTED',
+      content: 'Presque',
+    })
+    expect(failures).toBe(2)
+    expect((await database.agent.messages(id)).at(-1)).toMatchObject({
+      status: 'FAILED',
+      failure: 'INTERRUPTED',
+      content: 'Presque',
+    })
+    // The last resort fails as well: it gives up after a few tries.
+    const stuck = service({
+      repository: {
+        ...repository,
+        failStreaming: (() =>
+          Promise.reject(
+            new Error('busy'),
+          )) as unknown as typeof database.agent.failStreaming,
+      },
+      retryMs: 1,
+    })
+    stuck.models.answer([...textParts('ok'), ...finishParts()])
+    const again = await begin(stuck.agent, actor, id)
+    expect(await again.done).toMatchObject({ failure: 'INTERRUPTED' })
+    expect(log.warn).toHaveBeenCalledWith(
+      { conversationId: id },
+      'Assistant turn left streaming',
+    )
+  })
+
+  // Bug: a stop between the end of the stream and its record turned a
+  // full answer into a stopped one.
+  it('keeps a full answer complete when a stop comes after its end', async () => {
+    let started: Awaited<ReturnType<typeof begin>> | null = null
+    const repository = {
+      ...database.agent,
+      finishTurn: ((...args: Parameters<typeof database.agent.finishTurn>) => {
+        started?.abort('stopped')
+        return database.agent.finishTurn(...args)
+      }) as typeof database.agent.finishTurn,
+    }
+    const { agent, models } = service({ repository })
+    const { actor, id } = await setUp()
+    models.answer([...textParts('Tout'), ...finishParts()])
+    started = await begin(agent, actor, id)
+    expect(await started.done).toMatchObject({
+      status: 'COMPLETE',
+      content: 'Tout',
+    })
+  })
+
+  // Bug: an answer of blanks only went back to the model.
+  it('leaves out of the history an answer of blanks only', async () => {
+    const { agent, models } = service()
+    const { actor, id } = await setUp()
+    const calling = models.nextCall()
+    const first = await begin(agent, actor, id)
+    ;(await calling).push(...textParts('\n'))
+    const pieces: string[] = []
+    first.listen((text) => pieces.push(text))
+    await vi.waitFor(() => expect(pieces).toEqual(['\n']))
+    first.abort('stopped')
+    expect(await first.done).toMatchObject({
+      status: 'STOPPED',
+      content: '\n',
+    })
+    models.answer([...textParts('ok'), ...finishParts()])
+    await (
+      await begin(agent, actor, id)
+    ).done
+    const roles = models.calls[1]!.options.prompt.map(({ role }) => role)
+    expect(roles).not.toContain('assistant')
+  })
+
+  // Bug: a stop or a deletion while the turn was prepared still began it.
+  it('begins nothing stopped or deleted while it was prepared', async () => {
+    let release = () => {}
+    let reached = () => {}
+    const repository = {
+      ...database.agent,
+      dailyLimit: async () => {
+        reached()
+        await new Promise<void>((resolve) => (release = resolve))
+        return database.agent.dailyLimit()
+      },
+    }
+    const { agent, models } = service({ repository })
+    const { actor, id } = await setUp()
+    const used = () => database.agent.usedSince(actor.id, new Date(0))
+    const before = await used()
+
+    let waiting = new Promise<void>((resolve) => (reached = resolve))
+    const stopped = turn(agent, actor, id)
+    await waiting
+    expect(await agent.stop(actor, id)).toBeNull()
+    release()
+    expect(await stopped).toMatchObject({ status: 409, code: 'TURN_STOPPED' })
+
+    waiting = new Promise<void>((resolve) => (reached = resolve))
+    const deleted = turn(agent, actor, id)
+    await waiting
+    expect(await agent.deleteConversation(actor, id)).toBeNull()
+    release()
+    expect(await deleted).toMatchObject({ status: 404, code: 'NOT_FOUND' })
+    expect(await used()).toBe(before)
+    expect(models.calls).toHaveLength(0)
+  })
+
+  it('refuses a turn whose conversation went at its start, and ends a stream cut short', async () => {
+    const gone = service({
+      repository: {
+        ...database.agent,
+        beginTurn: (async () =>
+          'MISSING') as unknown as typeof database.agent.beginTurn,
+      },
+    })
+    const { actor, id } = await setUp()
+    expect(await turn(gone.agent, actor, id)).toMatchObject({
+      status: 404,
+      code: 'NOT_FOUND',
+    })
+    // A stream that ends without its finish nor an error keeps its text.
+    const { agent, models } = service()
+    models.answer(textParts('Bout'))
+    expect(await (await begin(agent, actor, id)).done).toMatchObject({
+      status: 'COMPLETE',
+      content: 'Bout',
+    })
+  })
+
   it('reads a provider failure from its status only', () => {
-    expect(failureOf({ statusCode: 401 })).toEqual({
+    expect(anthropicFailure({ statusCode: 401 })).toEqual({
       failure: 'KEY_REFUSED',
       cause: 'HTTP 401',
     })
-    expect(failureOf({ lastError: { statusCode: 503 } })).toEqual({
-      failure: 'PROVIDER_BUSY',
-      cause: 'HTTP 503',
-    })
-    expect(failureOf(new TypeError('fetch failed sk-ant-x'))).toEqual({
+    expect(
+      anthropicFailure(
+        new APICallError({
+          message: 'Overloaded sk-ant-x',
+          url: 'https://api.anthropic.com/v1/messages',
+          requestBodyValues: {},
+          statusCode: 503,
+        }),
+      ),
+    ).toEqual({ failure: 'PROVIDER_BUSY', cause: 'HTTP 503' })
+    expect(anthropicFailure(new TypeError('fetch failed sk-ant-x'))).toEqual({
       failure: 'PROVIDER_ERROR',
       cause: 'TypeError',
     })
-    expect(failureOf('odd')).toEqual({
+    expect(anthropicFailure('odd')).toEqual({
       failure: 'PROVIDER_ERROR',
       cause: 'unknown',
     })
@@ -289,14 +459,16 @@ describe('agent service', () => {
 describe('echo model', () => {
   it('streams its fixed answer in pieces, without any provider', async () => {
     const result = streamText({
-      model: echoModels(0)('unused', 'claude-haiku-5-5'),
+      model: echoModels(0).model('unused', 'claude-haiku-5-5'),
       prompt: 'Bonjour',
     })
     const pieces: string[] = []
     for await (const piece of result.textStream) pieces.push(piece)
     expect(pieces).toEqual(echoAnswer)
     await expect(
-      echoModels(0)('unused', 'claude-haiku-5-5').doGenerate({ prompt: [] }),
+      echoModels(0)
+        .model('unused', 'claude-haiku-5-5')
+        .doGenerate({ prompt: [] }),
     ).rejects.toThrow('only streams')
   })
 })

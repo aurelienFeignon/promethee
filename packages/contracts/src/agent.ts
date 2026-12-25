@@ -72,12 +72,19 @@ export const agentConversationSchema = z.object({
   credentialId: z.uuid().nullable(),
   /** As stored: a model later dropped from the list still shows. */
   model: z.string(),
-  /** The beginning of the first message, or null before it. */
-  title: z.string().nullable(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
 })
-export const agentConversationsSchema = z.array(agentConversationSchema)
+/** A conversation in the list: the panel opens the latest one. */
+export const agentConversationSummarySchema = z.object({
+  id: z.uuid(),
+  updatedAt: z.iso.datetime(),
+})
+/** The latest conversations of an adult, newest first. */
+export const maxAgentConversationsListed = 20
+export const agentConversationsSchema = z
+  .array(agentConversationSummarySchema)
+  .max(maxAgentConversationsListed)
 export const agentConversationDetailSchema = agentConversationSchema.extend({
   messages: z.array(agentMessageSchema),
 })
@@ -120,6 +127,9 @@ export const agentStreamEventSchema = z.discriminatedUnion('type', [
 
 export type AgentMessage = z.infer<typeof agentMessageSchema>
 export type AgentConversation = z.infer<typeof agentConversationSchema>
+export type AgentConversationSummary = z.infer<
+  typeof agentConversationSummarySchema
+>
 export type AgentConversationDetail = z.infer<
   typeof agentConversationDetailSchema
 >
@@ -152,9 +162,14 @@ export function allowedAssistantLink(href: string): string | null {
     // A path of the instance only: no scheme can hide behind it.
     return /^[\x21-\x7e]+$/.test(target) ? target : null
   }
-  const url = URL.parse(target)
-  if (!url || url.protocol !== 'https:' || url.username || url.password)
+  // Not `URL.parse`, missing before Safari 18.
+  let url: URL
+  try {
+    url = new URL(target)
+  } catch {
     return null
+  }
+  if (url.protocol !== 'https:' || url.username || url.password) return null
   const host = url.hostname.toLowerCase()
   return assistantLinkDomains.some(
     (domain) => host === domain || host.endsWith(`.${domain}`),

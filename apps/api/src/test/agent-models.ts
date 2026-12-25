@@ -1,6 +1,7 @@
 import { MockLanguageModelV4 } from 'ai/test'
 import type { AgentModel } from '@promethee/contracts'
-import type { ModelFactory } from '../modules/agent/models'
+import { anthropicFailure } from '../modules/agent/models'
+import type { AgentModels } from '../modules/agent/models'
 
 /** A part the simulated provider streams, as `@ai-sdk/provider` types it. */
 type Part = Parameters<
@@ -56,7 +57,7 @@ export function simulatedModels() {
   const unclaimed: Call[] = []
   let script: ((call: Call) => void) | null = null
   let fail: unknown = null
-  const factory: ModelFactory = (apiKey, model) =>
+  const build: AgentModels['model'] = (apiKey, model) =>
     new MockLanguageModelV4({
       doStream: async (options) => {
         if (fail) {
@@ -101,6 +102,7 @@ export function simulatedModels() {
         return { stream }
       },
     })
+  const factory: AgentModels = { model: build, failureOf: anthropicFailure }
   return {
     factory,
     calls,
@@ -122,6 +124,10 @@ export function simulatedModels() {
       }),
     failNext(error: unknown) {
       fail = error
+    },
+    /** Drops the calls no test claimed. */
+    forget() {
+      unclaimed.length = 0
     },
   }
 }

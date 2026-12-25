@@ -1,4 +1,6 @@
 import type { FastifyReply } from 'fastify'
+import { errorSchema } from '@promethee/contracts'
+import type { ApiErrorCode } from '@promethee/contracts'
 
 /** 404 of a resource that does not exist (or no longer does). */
 export const notFound = (reply: FastifyReply) =>
@@ -23,3 +25,22 @@ export const missed = <R>(
   result.reason === 'CONFLICT'
     ? conflict(reply, result.current, serialize)
     : notFound(reply)
+
+/** A refusal in the error format of the API, with its parameters. */
+export const sendError = (
+  reply: FastifyReply,
+  status: number,
+  code: ApiErrorCode,
+  params?: Record<string, string | number>,
+) => reply.status(status).send({ error: { code, ...(params && { params }) } })
+
+/** The error replies a route may answer, for its response schema. */
+export const errorResponses = {
+  400: errorSchema,
+  401: errorSchema,
+  403: errorSchema,
+  404: errorSchema,
+  409: errorSchema,
+  429: errorSchema,
+  503: errorSchema,
+}

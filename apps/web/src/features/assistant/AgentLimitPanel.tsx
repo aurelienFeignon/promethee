@@ -3,7 +3,11 @@ import type { FormEvent } from 'react'
 import { Alert, Button, Stack, TextField, Typography } from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { errorCode, maxAgentDailyMessages } from '@promethee/api-client'
+import {
+  agentSettingsKey,
+  errorCode,
+  maxAgentDailyMessages,
+} from '@promethee/api-client'
 import { useApiClient } from '../../api'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
@@ -16,7 +20,7 @@ export function AgentLimitPanel({ userId }: { userId: string }) {
   const { t } = useTranslation(['assistant', 'common', 'errors'])
   const client = useApiClient()
   const queryClient = useQueryClient()
-  const queryKey = ['agent-settings', userId]
+  const queryKey = agentSettingsKey(userId)
   const settings = useQuery({
     queryKey,
     queryFn: ({ signal }) => client.getAgentSettings(signal),

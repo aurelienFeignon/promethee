@@ -113,6 +113,8 @@ export function WorkshopLayout({
       ? pathname === '/'
       : [to, ...prefixes].some((prefix) => within(pathname, prefix)),
   )
+  /** What the header action is about: the destination shown. */
+  const context = current ? t(current.label) : t('common:workshop')
   const link = (section: (typeof sections)[number]) => ({
     component: Link,
     to: section.to,
@@ -208,7 +210,7 @@ export function WorkshopLayout({
             spacing={2}
             sx={{ alignItems: 'center', minWidth: 0, flexShrink: 0 }}
           >
-            {headerAction?.(current ? t(current.label) : t('common:workshop'))}
+            {headerAction?.(context)}
             <ButtonBase
               aria-label={t('navigation:account')}
               onClick={() => setOpen(true)}

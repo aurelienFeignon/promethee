@@ -33,6 +33,7 @@
   "VERIFICATION_UNAVAILABLE": "The key could not be checked with the provider. Nothing was saved: try again later.",
   "DAILY_LIMIT": "The assistant’s daily limit is reached ({limit, plural, one {# message} other {# messages}} a day). It resets tomorrow.",
   "TURN_IN_PROGRESS": "An answer is already under way in this conversation. Wait for it or stop it.",
+  "TURN_STOPPED": "The answer was stopped before it began. Send your question again.",
   "CREDENTIAL_MISSING": "The key of this conversation no longer exists or cannot be read. Open a new conversation with another key.",
   "CONVERSATION_FULL": "This conversation is too long ({limit} messages). Open a new one."
 }

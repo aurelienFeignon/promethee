@@ -12,10 +12,10 @@ import type {
   AgentRepository,
   CredentialsRepository,
 } from '@promethee/database'
-import { can, isAdult } from '../access/access.js'
+import { can } from '../access/access.js'
 import type { Actor } from '../access/access.js'
 import type { Sealer } from '../keyring/sealing.js'
-import type { ModelFactory } from './models.js'
+import type { AgentModels, ProviderFailure } from './models.js'
 
 /** Steps of an adult's turn (ADR 0006): without tools, one is used. */
 export const adultSteps = 8
@@ -23,29 +23,29 @@ export const turnTimeoutMs = 60_000
 export const maxOutputTokens = 4096
 /** Least delay between two saves of a streaming message. */
 export const flushEveryMs = 500
+/** Tries to tell a turn interrupted when its end could not be stored. */
+const lastResortTries = 3
 
 /** Why a turn is stopped before its end. */
 export type AbortReason =
-  | 'stopped'
-  | 'disconnected'
-  | 'timeout'
-  | 'access'
-  | 'limit'
-  | 'deleted'
-  | 'shutdown'
+  'stopped' | 'disconnected' | 'timeout' | 'access' | 'limit' | 'shutdown'
 
-const endings: Record<
-  AbortReason,
-  { status: 'STOPPED' | 'FAILED'; failure: AgentFailure | null }
-> = {
+type Ending = {
+  status: 'COMPLETE' | 'STOPPED' | 'FAILED'
+  failure: AgentFailure | null
+}
+
+/** A stop on request and a deletion end the same way. */
+const endings: Record<AbortReason, Ending> = {
   stopped: { status: 'STOPPED', failure: null },
-  deleted: { status: 'STOPPED', failure: null },
   disconnected: { status: 'STOPPED', failure: 'DISCONNECTED' },
   access: { status: 'STOPPED', failure: 'ACCESS_LOST' },
   limit: { status: 'STOPPED', failure: 'DAILY_LIMIT' },
   timeout: { status: 'FAILED', failure: 'PROVIDER_TIMEOUT' },
   shutdown: { status: 'FAILED', failure: 'INTERRUPTED' },
 }
+const complete: Ending = { status: 'COMPLETE', failure: null }
+const interrupted: Ending = { status: 'FAILED', failure: 'INTERRUPTED' }
 
 /** A refusal before any call to the provider, as the route answers it. */
 export interface Refusal {
@@ -61,6 +61,9 @@ const refuse = (
   params?: Refusal['params'],
 ): Refusal => ({ refused: true, status, code, ...(params && { params }) })
 
+export const isRefusal = (value: unknown): value is Refusal =>
+  typeof value === 'object' && value !== null && 'refused' in value
+
 /** The logger of the application: identifiers and counts, never text. */
 export interface AgentLog {
   info: (details: Record<string, unknown>, message: string) => void
@@ -72,7 +75,7 @@ export interface AgentServiceOptions {
   credentials: Pick<CredentialsRepository, 'findOwned' | 'findSealed'>
   /** Null without `AI_KEYRING_FILE`: no turn may run. */
   sealer: Sealer | null
-  models: ModelFactory
+  models: AgentModels
   /** Publishes `agent.message.completed` on the bus, identifiers only. */
   notify: (event: {
     conversationId: string
@@ -83,6 +86,8 @@ export interface AgentServiceOptions {
   now?: () => Date
   turnTimeoutMs?: number
   flushMs?: number
+  /** Delay between two last-resort tries, in milliseconds. */
+  retryMs?: number
 }
 
 type Message = Awaited<ReturnType<AgentRepository['messages']>>[number]
@@ -98,15 +103,12 @@ export const serializeMessage = (message: Message): AgentMessage => ({
   createdAt: message.createdAt.toISOString(),
 })
 
-type Conversation = Awaited<
-  ReturnType<AgentRepository['listConversations']>
->[number]
+type Conversation = Awaited<ReturnType<AgentRepository['createConversation']>>
 
 export const serializeConversation = (conversation: Conversation) => ({
   id: conversation.id,
   credentialId: conversation.credentialId,
   model: conversation.model,
-  title: conversation.title,
   createdAt: conversation.createdAt.toISOString(),
   updatedAt: conversation.updatedAt.toISOString(),
 })
@@ -114,33 +116,6 @@ export const serializeConversation = (conversation: Conversation) => ({
 /** Midnight UTC of `now`: the daily limit starts again then. */
 export const dayStart = (now: Date) =>
   new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()))
-
-/**
- * The clear reason of a provider error, read from its HTTP status only:
- * the error itself, which may quote the request, is never kept.
- */
-export function failureOf(error: unknown): {
-  failure: AgentFailure
-  cause: string
-} {
-  const inner =
-    error && typeof error === 'object' && 'lastError' in error
-      ? error.lastError
-      : error
-  const status =
-    inner && typeof inner === 'object' && 'statusCode' in inner
-      ? Number(inner.statusCode)
-      : undefined
-  const cause = status
-    ? `HTTP ${status}`
-    : inner instanceof Error
-      ? inner.name
-      : 'unknown'
-  if (status === 401 || status === 403) return { failure: 'KEY_REFUSED', cause }
-  if (status === 429 || status === 503 || status === 529)
-    return { failure: 'PROVIDER_BUSY', cause }
-  return { failure: 'PROVIDER_ERROR', cause }
-}
 
 const instructions = {
   fr: [
@@ -157,12 +132,15 @@ const instructions = {
   ].join('\n'),
 }
 
-/** The previous messages, as the model reads them. */
+/**
+ * The previous messages, as the model reads them: an answer cut before
+ * any text, or with blanks only, is left out.
+ */
 function history(messages: Message[]): ModelMessage[] {
   return messages.flatMap((message): ModelMessage[] => {
     if (message.role === 'USER')
       return [{ role: 'user', content: message.content }]
-    return message.content
+    return message.content.trim()
       ? [{ role: 'assistant', content: message.content }]
       : []
   })
@@ -170,10 +148,12 @@ function history(messages: Message[]): ModelMessage[] {
 
 /** A turn under way, as the route drives it. */
 export interface Turn {
-  refused?: false
   userMessage: AgentMessage
   assistantMessage: AgentMessage
-  /** Resolves with the final assistant message, once it is stored. */
+  /**
+   * Resolves with the final assistant message once its end is stored, or
+   * told interrupted when it could not be: it never rejects.
+   */
   done: Promise<AgentMessage>
   abort: (reason: AbortReason) => void
   /**
@@ -181,6 +161,11 @@ export interface Turn {
    * the route listens once its stream is open.
    */
   listen: (onDelta: (text: string) => void) => void
+  /**
+   * Reads the account again, then stops the turn if its session or right
+   * is gone, or if the daily limit fell under the turns of the day.
+   */
+  recheck: (read: () => Promise<Actor | null>) => Promise<void>
 }
 
 /**
@@ -200,11 +185,13 @@ export function createAgentService({
   now = () => new Date(),
   turnTimeoutMs: timeoutMs = turnTimeoutMs,
   flushMs = flushEveryMs,
+  retryMs = 100,
 }: AgentServiceOptions) {
   /** Turns under way, by conversation. */
   const running = new Map<string, Turn['abort']>()
 
-  const mayConverse = (actor: Actor) => isAdult(actor) && can(actor, 'ai.chat')
+  /** `can()` grants `ai.chat` to an approved adult only, before T5. */
+  const mayConverse = (actor: Actor) => can(actor, 'ai.chat')
 
   async function owned(actor: Actor, id: string) {
     if (!mayConverse(actor)) return refuse(403, 'FORBIDDEN')
@@ -214,8 +201,19 @@ export function createAgentService({
     )
   }
 
-  async function used(ownerId: string) {
-    return repository.usedSince(ownerId, dayStart(now()))
+  /** Turns used today against the operator's daily limit. */
+  async function usage(actor: Actor) {
+    const [used, limit] = await Promise.all([
+      repository.usedSince(actor.id, dayStart(now())),
+      repository.dailyLimit(),
+    ])
+    return { used, limit }
+  }
+
+  /** The limit fell under the turns used today: a turn under way stops. */
+  async function overLimit(actor: Actor) {
+    const { used, limit } = await usage(actor)
+    return used > limit
   }
 
   async function startTurn(
@@ -225,7 +223,7 @@ export function createAgentService({
     { locale }: { locale: 'fr' | 'en' },
   ): Promise<Refusal | Turn> {
     const conversation = await owned(actor, conversationId)
-    if ('refused' in conversation) return conversation
+    if (isRefusal(conversation)) return conversation
     if (!sealer) return refuse(409, 'FEATURE_UNAVAILABLE')
     if (!isAgentModel(conversation.model)) return refuse(400, 'INVALID_REQUEST')
     const model: AgentModel = conversation.model
@@ -235,8 +233,10 @@ export function createAgentService({
     // Held from here, before any other wait: a second turn is refused.
     const controller = new AbortController()
     let reason: AbortReason | null = null
+    // Once the loop is over, the outcome is set: a late stop changes nothing.
+    let settled = false
     const abort = (why: AbortReason) => {
-      if (reason) return
+      if (reason || settled) return
       reason = why
       controller.abort(why)
     }
@@ -266,6 +266,12 @@ export function createAgentService({
       }
       const previous = await repository.messages(conversationId)
       const limit = await repository.dailyLimit()
+      // Stopped or deleted while the turn was prepared: nothing begins,
+      // and the limit is not used.
+      if (reason)
+        return (await repository.findConversation(conversationId, actor.id))
+          ? refuse(409, 'TURN_STOPPED')
+          : refuse(404, 'NOT_FOUND')
       const at = now()
       const ids = {
         usage: randomUUID(),
@@ -282,39 +288,180 @@ export function createAgentService({
         now: at,
         ids,
       })
-      if (!begun) return refuse(429, 'DAILY_LIMIT', { limit })
+      if (begun === 'MISSING') return refuse(404, 'NOT_FOUND')
+      if (begun === 'LIMIT') return refuse(429, 'DAILY_LIMIT', { limit })
       started = true
+      const initial = serializeMessage(begun.assistantMessage)
+      const question = begun.userMessage.content
       // Pieces of text that came before the route listened.
       const early: string[] = []
       let listener: ((text: string) => void) | null = null
-      const done = run({
-        actor,
-        conversationId,
-        model,
-        messages: [
-          ...history(previous),
-          { role: 'user', content: begun.userMessage.content },
-        ],
-        modelOf: () => models(apiKey, model),
-        locale,
-        signal: controller.signal,
-        reasonOf: () => reason,
-        abort,
-        onDelta: (text) => {
-          if (listener) listener(text)
-          else early.push(text)
-        },
-        ids,
-        initial: serializeMessage(begun.assistantMessage),
-      }).finally(() => running.delete(conversationId))
+      const onDelta = (text: string) => {
+        if (listener) listener(text)
+        else early.push(text)
+      }
+
+      /** Tells the turn interrupted, a few times at most, while it streams. */
+      async function lastResort(text: string) {
+        for (let attempt = 1; attempt <= lastResortTries; attempt++) {
+          try {
+            await repository.failStreaming(ids.assistant, text)
+            return
+          } catch {
+            await new Promise((resolve) => setTimeout(resolve, retryMs))
+          }
+        }
+        log.warn({ conversationId }, 'Assistant turn left streaming')
+      }
+
+      /** The loop of the turn, then its record. */
+      async function run(): Promise<AgentMessage> {
+        const deadline = setTimeout(() => abort('timeout'), timeoutMs)
+        let text = ''
+        let writing: Promise<unknown> = Promise.resolve()
+        let pending: NodeJS.Timeout | undefined
+        let error: ProviderFailure | null = null
+        let finished = false
+        let tokens: { input: number | null; output: number | null } = {
+          input: null,
+          output: null,
+        }
+        // The text is saved by pieces: after a cut, REST shows it partial.
+        const flush = () => {
+          pending = undefined
+          const snapshot = text
+          writing = writing.then(() =>
+            repository
+              .saveProgress(ids.assistant, snapshot)
+              .catch((cause: unknown) =>
+                log.warn(
+                  { conversationId, cause: (cause as Error).name },
+                  'Assistant progress not saved',
+                ),
+              ),
+          )
+        }
+        try {
+          const result = streamText({
+            model: models.model(apiKey, model),
+            instructions: instructions[locale],
+            messages: [
+              ...history(previous),
+              { role: 'user', content: question },
+            ],
+            stopWhen: isStepCount(adultSteps),
+            maxOutputTokens,
+            maxRetries: 0,
+            abortSignal: controller.signal,
+            // The error is read below from its status only: never printed.
+            onError: () => undefined,
+          })
+          for await (const part of result.fullStream) {
+            if (part.type === 'text-delta' && part.text) {
+              text += part.text
+              onDelta(part.text)
+              pending ??= setTimeout(flush, flushMs)
+            } else if (part.type === 'error')
+              error ??= models.failureOf(part.error)
+            else if (part.type === 'finish') {
+              finished = true
+              tokens = {
+                input: part.totalUsage.inputTokens ?? null,
+                output: part.totalUsage.outputTokens ?? null,
+              }
+            }
+          }
+        } catch (thrown) {
+          error ??= models.failureOf(thrown)
+        } finally {
+          settled = true
+          clearTimeout(deadline)
+          clearTimeout(pending)
+        }
+        // A full answer stays complete, whatever came after its end.
+        const stoppedBy: AbortReason | null = reason
+        let ending: Ending =
+          finished && !error
+            ? complete
+            : stoppedBy
+              ? endings[stoppedBy]
+              : error
+                ? { status: 'FAILED', failure: error.failure }
+                : complete
+        if (error && !stoppedBy)
+          log.warn(
+            { conversationId, cause: error.cause },
+            'Assistant provider failed',
+          )
+        await writing
+        let stored: Message | null
+        try {
+          stored = await repository.finishTurn({
+            messageId: ids.assistant,
+            usageId: ids.usage,
+            conversationId,
+            content: text,
+            ...ending,
+            inputTokens: tokens.input,
+            outputTokens: tokens.output,
+            now: now(),
+          })
+        } catch (cause) {
+          log.warn(
+            { conversationId, cause: (cause as Error).name },
+            'Assistant turn not recorded',
+          )
+          ending = interrupted
+          stored = null
+          await lastResort(text)
+        }
+        // The usage journal of the application: identifiers and counts only.
+        log.info(
+          {
+            conversationId,
+            messageId: ids.assistant,
+            model,
+            status: ending.status,
+            failure: ending.failure,
+            inputTokens: tokens.input,
+            outputTokens: tokens.output,
+          },
+          'Assistant turn ended',
+        )
+        if (!stored)
+          // Deleted meanwhile, or not stored: nothing to tell on the bus.
+          return {
+            ...initial,
+            content: text,
+            ...ending,
+            inputTokens: tokens.input,
+            outputTokens: tokens.output,
+          }
+        notify({ conversationId, messageId: ids.assistant, by: actor.id })
+        return serializeMessage(stored)
+      }
+
+      const done = run().finally(() => running.delete(conversationId))
       return {
         userMessage: serializeMessage(begun.userMessage),
-        assistantMessage: serializeMessage(begun.assistantMessage),
+        assistantMessage: initial,
         done,
         abort,
-        listen: (onDelta) => {
-          for (const text of early.splice(0)) onDelta(text)
-          listener = onDelta
+        listen: (handler) => {
+          for (const text of early.splice(0)) handler(text)
+          listener = handler
+        },
+        async recheck(read) {
+          try {
+            const current = await read()
+            if (!current || !mayConverse(current)) abort('access')
+            else if (await overLimit(current)) abort('limit')
+          } catch (error) {
+            log.warn(
+              { conversationId, cause: (error as Error).name },
+              'Assistant stream check failed',
+            )
+          }
         },
       }
     } finally {
@@ -322,162 +469,26 @@ export function createAgentService({
     }
   }
 
-  /** The loop of one turn, then its record. */
-  async function run({
-    actor,
-    conversationId,
-    model,
-    messages,
-    modelOf,
-    locale,
-    signal,
-    reasonOf,
-    abort,
-    onDelta,
-    ids,
-    initial,
-  }: {
-    actor: Actor
-    conversationId: string
-    model: AgentModel
-    messages: ModelMessage[]
-    modelOf: () => ReturnType<ModelFactory>
-    locale: 'fr' | 'en'
-    signal: AbortSignal
-    reasonOf: () => AbortReason | null
-    abort: (reason: AbortReason) => void
-    onDelta: (text: string) => void
-    ids: { usage: string; assistant: string }
-    initial: AgentMessage
-  }): Promise<AgentMessage> {
-    const deadline = setTimeout(() => abort('timeout'), timeoutMs)
-    let text = ''
-    let writing: Promise<unknown> = Promise.resolve()
-    let pending: NodeJS.Timeout | undefined
-    let error: { failure: AgentFailure; cause: string } | null = null
-    let tokens: { input: number | null; output: number | null } = {
-      input: null,
-      output: null,
-    }
-    // The text is saved by pieces: after a cut, REST shows it partial.
-    const flush = () => {
-      pending = undefined
-      const snapshot = text
-      writing = writing.then(() =>
-        repository
-          .saveProgress(ids.assistant, snapshot)
-          .catch((cause: unknown) =>
-            log.warn(
-              { conversationId, cause: (cause as Error).name },
-              'Assistant progress not saved',
-            ),
-          ),
-      )
-    }
-    try {
-      const result = streamText({
-        model: modelOf(),
-        instructions: instructions[locale],
-        messages,
-        stopWhen: isStepCount(adultSteps),
-        maxOutputTokens,
-        maxRetries: 0,
-        abortSignal: signal,
-        // The error is read below from its status only: never printed.
-        onError: () => undefined,
-      })
-      for await (const part of result.fullStream) {
-        if (part.type === 'text-delta' && part.text) {
-          text += part.text
-          onDelta(part.text)
-          pending ??= setTimeout(flush, flushMs)
-        } else if (part.type === 'error') error ??= failureOf(part.error)
-        else if (part.type === 'finish')
-          tokens = {
-            input: part.totalUsage.inputTokens ?? null,
-            output: part.totalUsage.outputTokens ?? null,
-          }
-      }
-    } catch (thrown) {
-      error ??= failureOf(thrown)
-    } finally {
-      clearTimeout(deadline)
-      clearTimeout(pending)
-    }
-    await writing
-    const reason = reasonOf()
-    const ending = reason
-      ? endings[reason]
-      : error
-        ? { status: 'FAILED' as const, failure: error.failure }
-        : { status: 'COMPLETE' as const, failure: null }
-    if (error && !reason)
-      log.warn(
-        { conversationId, cause: error.cause },
-        'Assistant provider failed',
-      )
-    const finished = await repository.finishTurn({
-      messageId: ids.assistant,
-      usageId: ids.usage,
-      conversationId,
-      content: text,
-      ...ending,
-      inputTokens: tokens.input,
-      outputTokens: tokens.output,
-      now: now(),
-    })
-    // The usage journal of the application: identifiers and counts only.
-    log.info(
-      {
-        conversationId,
-        messageId: ids.assistant,
-        model,
-        status: ending.status,
-        failure: ending.failure,
-        inputTokens: tokens.input,
-        outputTokens: tokens.output,
-      },
-      'Assistant turn ended',
-    )
-    if (!finished)
-      // Deleted meanwhile: nothing left to tell on the bus.
-      return {
-        ...initial,
-        content: text,
-        ...ending,
-        inputTokens: tokens.input,
-        outputTokens: tokens.output,
-      }
-    notify({ conversationId, messageId: ids.assistant, by: actor.id })
-    return serializeMessage(finished)
-  }
-
   return {
     mayConverse,
-    /** Turns used today against the operator's daily limit. */
-    async usage(actor: Actor) {
-      const [count, limit] = await Promise.all([
-        used(actor.id),
-        repository.dailyLimit(),
-      ])
-      return { used: count, limit }
+    usage,
+    /** The operator's settings of the assistant. */
+    async settings() {
+      return { dailyMessages: await repository.dailyLimit() }
     },
-    /** The limit fell under the turns used today: a turn under way stops. */
-    async overLimit(actor: Actor) {
-      const [count, limit] = await Promise.all([
-        used(actor.id),
-        repository.dailyLimit(),
-      ])
-      return count > limit
+    async setDailyLimit(dailyMessages: number) {
+      return {
+        dailyMessages: await repository.setDailyLimit(dailyMessages, now()),
+      }
     },
     async listConversations(actor: Actor) {
       return (await repository.listConversations(actor.id)).map(
-        serializeConversation,
+        ({ id, updatedAt }) => ({ id, updatedAt: updatedAt.toISOString() }),
       )
     },
     async conversation(actor: Actor, id: string) {
       const found = await owned(actor, id)
-      if ('refused' in found) return found
+      if (isRefusal(found)) return found
       const messages = await repository.messages(id)
       return {
         ...serializeConversation(found),
@@ -506,15 +517,15 @@ export function createAgentService({
     /** Deletes a conversation on request, stopping its turn first. */
     async deleteConversation(actor: Actor, id: string) {
       const found = await owned(actor, id)
-      if ('refused' in found) return found
-      running.get(id)?.('deleted')
+      if (isRefusal(found)) return found
+      running.get(id)?.('stopped')
       await repository.deleteConversation(id, actor.id)
       return null
     },
     /** Stops the turn under way at the provider; nothing when none runs. */
     async stop(actor: Actor, id: string) {
       const found = await owned(actor, id)
-      if ('refused' in found) return found
+      if (isRefusal(found)) return found
       running.get(id)?.('stopped')
       return null
     },

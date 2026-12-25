@@ -93,6 +93,7 @@ import type {
 } from '@promethee/contracts'
 export type {
   AgentConversation,
+  AgentConversationSummary,
   AgentConversationDetail,
   AgentFailure,
   AgentMessage,
@@ -197,6 +198,8 @@ export const agentConversationsKey = (userId: string) =>
   ['agent-conversations', userId] as const
 export const agentConversationKey = (userId: string, id: string) =>
   ['agent-conversation', userId, id] as const
+export const agentSettingsKey = (userId: string) =>
+  ['agent-settings', userId] as const
 export const agentUsageKey = (userId: string) =>
   ['agent-usage', userId] as const
 /** Journal of a child; a child reading its own passes its id twice. */
@@ -293,6 +296,62 @@ function isAccessChallenge(response: Response, prefix: string) {
 
 export function createApiClient(options: ClientOptions) {
   const prefix = `${options.baseUrl?.replace(/\/$/, '') ?? ''}/api/v1`
+  /**
+   * One call of the API: its headers, the network error and the Access
+   * challenge told apart. The body is left to the caller.
+   */
+  async function fetchApi(
+    path: string,
+    {
+      signal,
+      method = 'GET',
+      accept,
+      body,
+      contentType,
+      artifactName,
+    }: {
+      signal?: AbortSignal
+      method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
+      accept: string
+      body?: BodyInit
+      contentType?: string
+      artifactName?: string
+    },
+  ) {
+    const headers = new Headers(options.getHeaders?.())
+    headers.set('Accept', accept)
+    headers.set('Accept-Language', options.getLanguage())
+    if (contentType) headers.set('Content-Type', contentType)
+    if (artifactName)
+      headers.set('X-Artifact-Name', encodeURIComponent(artifactName))
+    let response: Response
+    try {
+      response = await (options.fetch ?? fetch)(`${prefix}${path}`, {
+        headers,
+        method,
+        body,
+        credentials: options.credentials ?? 'same-origin',
+        signal,
+      })
+    } catch (error) {
+      if (signal?.aborted) throw error
+      throw new ApiError('NETWORK_ERROR')
+    }
+    if (options.behindAccess && isAccessChallenge(response, prefix))
+      throw new ApiError('ACCESS_REQUIRED', response.status)
+    return response
+  }
+
+  /** The error of a refused call, from its body when it is one. */
+  function apiErrorOf(status: number, body: unknown) {
+    const result = errorSchema.safeParse(body)
+    return new ApiError(
+      result.success ? result.data.error.code : 'INVALID_RESPONSE',
+      status,
+      result.success ? result.data.error.params : undefined,
+    )
+  }
+
   async function request(
     path: string,
     {
@@ -315,32 +374,18 @@ export function createApiClient(options: ClientOptions) {
       refusal?: Schema<{ shortages: MaterialShortage[] }>
     } = {},
   ): Promise<{ body: unknown; status: number }> {
-    const headers = new Headers(options.getHeaders?.())
-    headers.set(
-      'Accept',
-      binary ? 'application/octet-stream' : 'application/json',
-    )
-    headers.set('Accept-Language', options.getLanguage())
-    if (payload) headers.set('Content-Type', 'application/json')
-    if (upload) {
-      headers.set('Content-Type', 'application/octet-stream')
-      headers.set('X-Artifact-Name', encodeURIComponent(upload.filename))
-    }
-    let response: Response
-    try {
-      response = await (options.fetch ?? fetch)(`${prefix}${path}`, {
-        headers,
-        method,
-        body: upload?.file ?? (payload ? JSON.stringify(payload) : undefined),
-        credentials: options.credentials ?? 'same-origin',
-        signal,
-      })
-    } catch (error) {
-      if (signal?.aborted) throw error
-      throw new ApiError('NETWORK_ERROR')
-    }
-    if (options.behindAccess && isAccessChallenge(response, prefix))
-      throw new ApiError('ACCESS_REQUIRED', response.status)
+    const response = await fetchApi(path, {
+      signal,
+      method,
+      accept: binary ? 'application/octet-stream' : 'application/json',
+      body: upload?.file ?? (payload ? JSON.stringify(payload) : undefined),
+      contentType: upload
+        ? 'application/octet-stream'
+        : payload
+          ? 'application/json'
+          : undefined,
+      artifactName: upload?.filename,
+    })
     let body: unknown
     try {
       body =
@@ -358,12 +403,7 @@ export function createApiClient(options: ClientOptions) {
       const refused = response.status === 400 && refusal?.safeParse(body)
       if (refused && refused.success)
         throw new InsufficientStockError(refused.data.shortages)
-      const result = errorSchema.safeParse(body)
-      throw new ApiError(
-        result.success ? result.data.error.code : 'INVALID_RESPONSE',
-        response.status,
-        result.success ? result.data.error.params : undefined,
-      )
+      throw apiErrorOf(response.status, body)
     }
     return { body, status: response.status }
   }
@@ -418,38 +458,18 @@ export function createApiClient(options: ClientOptions) {
       onEvent,
     }: { signal?: AbortSignal; onEvent: (event: AgentStreamEvent) => void },
   ): Promise<AgentMessage | null> {
-    const headers = new Headers(options.getHeaders?.())
-    headers.set('Accept', 'text/event-stream')
-    headers.set('Accept-Language', options.getLanguage())
-    headers.set('Content-Type', 'application/json')
-    let response: Response
-    try {
-      response = await (options.fetch ?? fetch)(
-        `${prefix}${agentPath(conversation)}/messages`,
-        {
-          headers,
-          method: 'POST',
-          body: JSON.stringify({ content }),
-          credentials: options.credentials ?? 'same-origin',
-          signal,
-        },
-      )
-    } catch (error) {
-      if (signal?.aborted) throw error
-      throw new ApiError('NETWORK_ERROR')
-    }
-    if (options.behindAccess && isAccessChallenge(response, prefix))
-      throw new ApiError('ACCESS_REQUIRED', response.status)
-    if (!response.ok) {
-      const result = errorSchema.safeParse(
+    const response = await fetchApi(`${agentPath(conversation)}/messages`, {
+      signal,
+      method: 'POST',
+      accept: 'text/event-stream',
+      body: JSON.stringify({ content }),
+      contentType: 'application/json',
+    })
+    if (!response.ok)
+      throw apiErrorOf(
+        response.status,
         await response.json().catch(() => undefined),
       )
-      throw new ApiError(
-        result.success ? result.data.error.code : 'INVALID_RESPONSE',
-        response.status,
-        result.success ? result.data.error.params : undefined,
-      )
-    }
     if (!response.body) throw new ApiError('INVALID_RESPONSE', response.status)
     const reader = response.body.getReader()
     const decoder = new TextDecoder()

@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import type { FormEvent, KeyboardEvent } from 'react'
 import {
   Alert,
@@ -77,7 +84,22 @@ const problemOf = (error: unknown): Problem => ({
   params: (error as Partial<ApiError>).params,
 })
 
-function MessageBubble({
+/** Longest wait for a turn of another tab: past it, the reads stop. */
+export const streamingPollMs = 90_000
+
+/**
+ * Delay of the next read of a conversation whose turn streams in another
+ * tab, or false: none streams, or it began too long ago to still run.
+ */
+export function streamingPoll(messages: AgentMessage[], now: number) {
+  const streaming = messages.find(({ status }) => status === 'STREAMING')
+  return streaming && now - Date.parse(streaming.createdAt) < streamingPollMs
+    ? 2000
+    : false
+}
+
+/** A message; only the one that streams renders again at each piece. */
+const MessageBubble = memo(function MessageBubble({
   message,
   onResume,
   resumable,
@@ -139,7 +161,7 @@ function MessageBubble({
       )}
     </Box>
   )
-}
+})
 
 const visuallyHidden = {
   position: 'absolute',
@@ -212,10 +234,7 @@ export function AssistantPanel({
     enabled: open && Boolean(current),
     // A turn of another tab streams: its text is read again until it ends.
     refetchInterval: (query) =>
-      !streaming &&
-      query.state.data?.messages.some(({ status }) => status === 'STREAMING')
-        ? 2000
-        : false,
+      !streaming && streamingPoll(query.state.data?.messages ?? [], Date.now()),
   })
   const conversation = current ? detail.data : undefined
   const loading = Boolean(current) && detail.isPending
@@ -231,6 +250,17 @@ export function AssistantPanel({
     const timer = setTimeout(() => input.current?.focus())
     return () => clearTimeout(timer)
   }, [open])
+
+  // The pieces of text go to the screen once per frame, not one by one.
+  const pendingText = useRef('')
+  const frame = useRef<number | null>(null)
+  const showPending = () => {
+    if (frame.current !== null) cancelAnimationFrame(frame.current)
+    frame.current = null
+    const piece = pendingText.current
+    pendingText.current = ''
+    setStreaming((state) => state && { ...state, text: state.text + piece })
+  }
 
   const detailKey = (id: string) => agentConversationKey(userId, id)
   const patch = (
@@ -269,12 +299,13 @@ export function AssistantPanel({
             setStreaming({ id: event.assistantMessage.id, text: '' })
             // Accepted: the field is emptied, unless it holds a new text.
             setDraft((value) => (value.trim() === text ? '' : value))
-          } else if (event.type === 'delta')
-            setStreaming(
-              (state) => state && { ...state, text: state.text + event.text },
-            )
-          else
+          } else if (event.type === 'delta') {
+            pendingText.current += event.text
+            frame.current ??= requestAnimationFrame(showPending)
+          } else {
+            showPending()
             patch(conversationId, (messages) => upsert(messages, event.message))
+          }
         },
       })
       // Cut before its end: the text received so far is stored.
@@ -282,6 +313,7 @@ export function AssistantPanel({
     } catch (error) {
       setProblem(problemOf(error))
     } finally {
+      showPending()
       setStreaming(null)
       if (id) void queryClient.invalidateQueries({ queryKey: detailKey(id) })
       void queryClient.invalidateQueries({
@@ -316,6 +348,16 @@ export function AssistantPanel({
     }
     input.current?.focus()
   }
+
+  // « Reprendre » keeps one identity: the bubbles do not render again.
+  const sendLatest = useRef(send)
+  useLayoutEffect(() => {
+    sendLatest.current = send
+  })
+  const resume = useCallback(
+    () => void sendLatest.current(t('resumePrompt')),
+    [t],
+  )
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
@@ -538,7 +580,7 @@ export function AssistantPanel({
                   !streaming &&
                   Boolean(conversation?.credentialId)
                 }
-                onResume={() => void send(t('resumePrompt'))}
+                onResume={resume}
               />
             ))}
           </Stack>

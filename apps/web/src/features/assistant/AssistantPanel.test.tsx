@@ -11,6 +11,8 @@ import {
 } from '../../test/render'
 import { AssistantAction } from './AssistantAction'
 import { AgentLimitPanel } from './AgentLimitPanel'
+import { streamingPoll, streamingPollMs } from './AssistantPanel'
+import type { AgentMessage } from '@promethee/api-client'
 
 beforeEach(() => {
   vi.stubGlobal('scrollTo', vi.fn())
@@ -379,7 +381,8 @@ describe('AssistantPanel, other states', () => {
             messages: [
               question,
               ++reads === 1
-                ? message()
+                ? // Begun just now in another tab: read again until it ends.
+                  message({ createdAt: new Date().toISOString() })
                 : message({ content: 'Fini', status: 'COMPLETE' }),
             ],
           },
@@ -587,6 +590,21 @@ describe('AssistantPanel, other states', () => {
       ).toHaveLength(1),
     )
     expect(within(panel).queryByText('Conversation effacée.')).toBeNull()
+  })
+})
+
+// Bug: a message left STREAMING was read again every 2 s for good.
+describe('streamingPoll', () => {
+  it('reads again a recent turn of another tab only', () => {
+    const now = Date.parse(at)
+    const typed = (...messages: unknown[]) => messages as AgentMessage[]
+    expect(streamingPoll(typed(question, message()), now)).toBe(2000)
+    expect(
+      streamingPoll(typed(question, message()), now + streamingPollMs),
+    ).toBe(false)
+    expect(
+      streamingPoll(typed(question, message({ status: 'COMPLETE' })), now),
+    ).toBe(false)
   })
 })
 

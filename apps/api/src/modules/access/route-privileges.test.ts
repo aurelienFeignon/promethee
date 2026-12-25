@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createApp } from '../../app'
 import { createHarness, origin } from '../../test/harness'
 import { routePrivileges, ruleOf } from './route-privileges'
+import { anthropicFailure } from '../agent/models'
 
 let harness: Awaited<ReturnType<typeof createHarness>>
 
@@ -20,8 +21,11 @@ beforeAll(async () => {
     },
     agent: {
       repository: database.agent,
-      models: () => {
-        throw new Error('No model is called by these checks')
+      models: {
+        model: () => {
+          throw new Error('No model is called by these checks')
+        },
+        failureOf: anthropicFailure,
       },
     },
     artifacts: {

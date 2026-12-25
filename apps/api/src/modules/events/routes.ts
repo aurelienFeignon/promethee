@@ -10,6 +10,7 @@ import type {
 import { can } from '../access/access.js'
 import type { Actor } from '../access/access.js'
 import type { EventBus } from './bus.js'
+import { eventStreams } from './stream.js'
 
 /** Codes needed to read the data a notice is about (ADR 0002 amended). */
 export const noticePrivileges: Record<
@@ -75,15 +76,10 @@ export const eventsRoutes: FastifyPluginAsync<Options> = async (
   { bus, profileOf, currentActor, heartbeatMs = 25_000 },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
+  /** Open streams by account, to bound them. */
   const streams = new Map<string, Set<ServerResponse>>()
-
-  // Open streams would otherwise keep the HTTP server from closing. Ended
-  // streams would leave keep-alive connections behind, so they are destroyed;
-  // browsers reconnect to the next instance.
-  app.addHook('preClose', async () => {
-    for (const own of streams.values())
-      for (const response of own) response.destroy()
-  })
+  // Destroyed as the API closes: browsers reconnect to the next instance.
+  const open = eventStreams(instance)
 
   app.get(
     '/events',
@@ -93,73 +89,65 @@ export const eventsRoutes: FastifyPluginAsync<Options> = async (
       const own = streams.get(id) ?? new Set<ServerResponse>()
       if (own.size >= maxStreamsPerAccount)
         return reply.status(429).send({ error: { code: 'TOO_MANY_STREAMS' } })
-      reply.hijack()
-      const response = reply.raw
-      own.add(response)
-      streams.set(id, own)
-      let closed = false
-      response.writeHead(200, {
-        'Content-Type': 'text/event-stream; charset=utf-8',
-        'Cache-Control': 'no-cache, no-transform',
-        Connection: 'keep-alive',
-        'X-Accel-Buffering': 'no',
-      })
-      response.write('retry: 5000\n\n')
-
       /** The account still holds every privilege the stream opened with. */
       const intact = (actor: Actor | null): actor is Actor =>
         actor !== null && privileges.every((code) => can(actor, code))
       const freshActor = sharedReads(() => currentActor(request))
+      let closed = false
+      let failures = 0
+      let unsubscribe = () => {}
+      const stream = open.open(reply, {
+        heartbeatMs,
+        // A failed check (busy database…) skips this tick. The stream ends
+        // when the session is gone or cannot be checked several times in
+        // a row, so a revoked session is never served for long.
+        onTick: () =>
+          void freshActor().then(
+            (actor) => {
+              if (closed) return
+              failures = 0
+              if (!intact(actor)) stream.end()
+            },
+            (error: unknown) => {
+              request.log.warn(
+                { err: error },
+                'Event stream session check failed',
+              )
+              if (!closed && ++failures >= maxFailedChecks) stream.end()
+            },
+          ),
+        onClose: () => {
+          closed = true
+          unsubscribe()
+          own.delete(stream.response)
+          if (own.size === 0) streams.delete(id)
+        },
+      })
+      own.add(stream.response)
+      streams.set(id, own)
+      stream.response.write('retry: 5000\n\n')
+
       // Notices are checked one after the other, so they keep their order.
       let delivery = Promise.resolve()
-      const unsubscribe = bus.subscribe((event) => {
+      unsubscribe = bus.subscribe((event) => {
         const actor = freshActor()
         delivery = delivery
           .then(() => actor)
           .then(
             (actor) => {
               if (closed) return
-              if (!intact(actor)) return void response.end()
+              if (!intact(actor)) return stream.end()
               if (
                 noticePrivileges[event.type].every((code) =>
                   can(actor, code),
                 ) &&
                 (!authorOnly.has(event.type) || event.by === actor.id)
               )
-                response.write(`data: ${JSON.stringify(event)}\n\n`)
+                stream.send(event)
             },
             (error: unknown) =>
               request.log.warn({ err: error }, 'Event notice check failed'),
           )
-      })
-      let failures = 0
-      const heartbeat = setInterval(() => {
-        // A failed check (busy database…) skips this tick. The stream ends
-        // when the session is gone or cannot be checked several times in a
-        // row, so a revoked session is never served for long.
-        freshActor().then(
-          (actor) => {
-            if (closed) return
-            failures = 0
-            if (intact(actor)) response.write(': ping\n\n')
-            else response.end()
-          },
-          (error: unknown) => {
-            request.log.warn(
-              { err: error },
-              'Event stream session check failed',
-            )
-            if (!closed && ++failures >= maxFailedChecks) response.end()
-          },
-        )
-      }, heartbeatMs)
-
-      response.once('close', () => {
-        closed = true
-        clearInterval(heartbeat)
-        unsubscribe()
-        own.delete(response)
-        if (own.size === 0) streams.delete(id)
       })
     },
   )

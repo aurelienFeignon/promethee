@@ -13,7 +13,7 @@ import {
 } from 'vitest'
 import type { ProviderCredential } from '@promethee/contracts'
 import type { SealedKey } from '@promethee/database'
-import { createHarness, origin } from '../../test/harness'
+import { createHarness, origin, storeCredential } from '../../test/harness'
 import { toActor } from '../access/access'
 import { createSealer } from './sealing'
 import { credentialServesChild } from './serving'
@@ -97,20 +97,12 @@ async function reconfirmed() {
 }
 
 /** A key stored directly, without the route nor its attempts. */
-async function stored(ownerId: string, id = randomUUID()) {
-  await harness.database.credentials.create(
-    {
-      id,
-      ownerId,
-      provider: 'ANTHROPIC',
-      label: 'Stockée',
-      createdAt: new Date(),
-      ...sealer.seal({ id, ownerId, provider: 'ANTHROPIC' }, fakeKey('stored')),
-    },
-    5,
-  )
-  return id
-}
+const stored = (ownerId: string, id = randomUUID()) =>
+  storeCredential(harness.database, sealer, ownerId, {
+    id,
+    label: 'Stockée',
+    key: fakeKey('stored'),
+  })
 
 function add(cookie: string, apiKey = fakeKey('add'), label = 'Atelier') {
   sent.push(apiKey)

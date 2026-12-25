@@ -1,8 +1,10 @@
+import { memo, useMemo } from 'react'
 import type { ReactNode } from 'react'
 import { Box, Link, Typography } from '@mui/material'
 import { allowedAssistantLink } from '@promethee/api-client'
 import { monoFontFamily } from '../../theme'
-import { parseBlocks } from './markdown'
+import { parseBlocks, parseInline } from './markdown'
+import type { Inline } from './markdown'
 
 /**
  * Restricted Markdown of the assistant (ADR 0006), made into React
@@ -11,9 +13,6 @@ import { parseBlocks } from './markdown'
  * any other link, and any image, shows as its text. HTML in the source
  * stays text, escaped by React.
  */
-
-const inlinePattern =
-  /(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)|!\[([^\]]*)\]\((?:[^()]|\([^()]*\))*\)|\[([^\]]+)\]\(\s*((?:[^()\s]|\([^()\s]*\))+)(?:\s+"[^"]*")?\s*\)|\*\*(?=\S)([\s\S]+?)\*\*|__(?=\S)([\s\S]+?)__|\*(?=\S)([^*]+?)\*|(?<![\p{L}\p{N}])_(?=\S)([^_]+?)_(?![\p{L}\p{N}])/gu
 
 const codeSx = {
   fontFamily: monoFontFamily,
@@ -24,60 +23,45 @@ const codeSx = {
   bgcolor: 'background.default',
 } as const
 
-/** The inline elements of a text: emphasis, code and allowed links. */
-function renderInline(text: string, prefix = 'i'): ReactNode[] {
-  const nodes: ReactNode[] = []
-  let last = 0
-  for (const match of text.matchAll(inlinePattern)) {
-    const at = match.index
-    if (at > last) nodes.push(text.slice(last, at))
-    const key = `${prefix}-${at}`
-    const [, ticks, code, alt, label, href, bold, boldAlt, italic, italicAlt] =
-      match
-    if (ticks)
-      nodes.push(
-        <Box component="code" key={key} sx={codeSx}>
-          {code!.trim()}
-        </Box>,
-      )
-    else if (alt !== undefined) {
-      // No image, not even a remote one: its description only.
-      if (alt) nodes.push(alt)
-    } else if (label !== undefined) {
-      const target = allowedAssistantLink(href!)
-      const children = renderInline(label, key)
-      nodes.push(
-        target ? (
+function renderNodes(nodes: Inline[], prefix: string): ReactNode[] {
+  return nodes.map((node, index) => {
+    if (typeof node === 'string') return node
+    const key = `${prefix}-${index}`
+    switch (node.kind) {
+      case 'code':
+        return (
+          <Box component="code" key={key} sx={codeSx}>
+            {node.text}
+          </Box>
+        )
+      case 'link':
+        return (
           <Link
             key={key}
-            href={target}
-            {...(!target.startsWith('/') && {
+            href={node.href}
+            {...(!node.href.startsWith('/') && {
               target: '_blank',
               rel: 'noopener noreferrer nofollow',
             })}
           >
-            {children}
+            {renderNodes(node.children, key)}
           </Link>
-        ) : (
-          <Box component="span" key={key}>
-            {children}
-          </Box>
-        ),
-      )
-    } else if (bold ?? boldAlt)
-      nodes.push(
-        <strong key={key}>{renderInline((bold ?? boldAlt)!, key)}</strong>,
-      )
-    else
-      nodes.push(<em key={key}>{renderInline((italic ?? italicAlt)!, key)}</em>)
-    last = at + match[0].length
-  }
-  if (last < text.length) nodes.push(text.slice(last))
-  return nodes
+        )
+      case 'strong':
+        return <strong key={key}>{renderNodes(node.children, key)}</strong>
+      default:
+        return <em key={key}>{renderNodes(node.children, key)}</em>
+    }
+  })
 }
 
-/** The assistant's text, rendered as React elements. */
-export function Markdown({ source }: { source: string }) {
+/** The inline elements of a text: emphasis, code and allowed links. */
+const renderInline = (text: string, key: string) =>
+  renderNodes(parseInline(text, allowedAssistantLink), key)
+
+/** The assistant's text, rendered as React elements, read once per text. */
+export const Markdown = memo(function Markdown({ source }: { source: string }) {
+  const blocks = useMemo(() => parseBlocks(source), [source])
   return (
     <Box
       sx={{
@@ -87,7 +71,7 @@ export function Markdown({ source }: { source: string }) {
         '& ul, & ol': { m: 0, pl: 5, display: 'grid', gap: 1 },
       }}
     >
-      {parseBlocks(source).map((block, index) => {
+      {blocks.map((block, index) => {
         const key = `b${index}`
         switch (block.kind) {
           case 'code':
@@ -132,4 +116,4 @@ export function Markdown({ source }: { source: string }) {
       })}
     </Box>
   )
-}
+})

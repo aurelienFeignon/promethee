@@ -1,8 +1,13 @@
-import { randomBytes, randomUUID } from 'node:crypto'
+import { randomBytes } from 'node:crypto'
 import { APICallError } from 'ai'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { RealtimeEvent } from '@promethee/contracts'
-import { createHarness, origin } from '../../test/harness'
+import {
+  createHarness,
+  origin,
+  sseFrames,
+  storeCredential,
+} from '../../test/harness'
 import {
   finishParts,
   simulatedModels,
@@ -53,19 +58,13 @@ afterAll(() => harness?.close())
 /** An approved adult holding a key of its own. */
 async function adultWithKey(operator = false) {
   const adult = await harness.signIn('PARENT', { operator })
-  const id = randomUUID()
-  await harness.database.credentials.create(
-    {
-      id,
-      ownerId: adult.id,
-      provider: 'ANTHROPIC',
-      label: 'Atelier',
-      createdAt: new Date(),
-      ...sealer.seal({ id, ownerId: adult.id, provider: 'ANTHROPIC' }, fakeKey),
-    },
-    5,
+  const credentialId = await storeCredential(
+    harness.database,
+    sealer,
+    adult.id,
+    { key: fakeKey },
   )
-  return { ...adult, credentialId: id }
+  return { ...adult, credentialId }
 }
 
 async function conversationOf(
@@ -99,35 +98,6 @@ async function post(
     body: JSON.stringify({ content }),
     signal,
   })
-}
-
-/** The events of a stream, read to its end. */
-async function events(response: Response) {
-  const text = await response.text()
-  return text
-    .split('\n\n')
-    .filter((frame) => frame.startsWith('data: '))
-    .map((frame) => JSON.parse(frame.slice(6)) as Record<string, unknown>)
-}
-
-/** Reads the stream event by event, as the site does. */
-function reader(response: Response) {
-  const stream = response.body!.pipeThrough(new TextDecoderStream()).getReader()
-  let buffer = ''
-  return async function next(): Promise<Record<string, unknown> | null> {
-    for (;;) {
-      const end = buffer.indexOf('\n\n')
-      if (end >= 0) {
-        const frame = buffer.slice(0, end)
-        buffer = buffer.slice(end + 2)
-        if (frame.startsWith('data: ')) return JSON.parse(frame.slice(6))
-        continue
-      }
-      const { done, value } = await stream.read()
-      if (done) return null
-      buffer += value
-    }
-  }
 }
 
 const detail = async (cookie: string, id: string) =>
@@ -167,14 +137,20 @@ describe('conversations', () => {
     const list = await harness.send('GET', '/agent/conversations', {
       cookie: adult.cookie,
     })
-    expect(list.json()).toEqual([
-      expect.objectContaining({
-        id,
-        credentialId: adult.credentialId,
-        model: 'claude-haiku-5-5',
-        title: null,
-      }),
-    ])
+    // The list names the conversations only; the detail tells the rest.
+    expect(list.json()).toEqual([{ id, updatedAt: expect.any(String) }])
+    expect(
+      (
+        await harness.send('GET', `/agent/conversations/${id}`, {
+          cookie: adult.cookie,
+        })
+      ).json(),
+    ).toMatchObject({
+      id,
+      credentialId: adult.credentialId,
+      model: 'claude-haiku-5-5',
+      messages: [],
+    })
   })
 
   it('streams a turn, records it and lets REST read it again', async () => {
@@ -191,7 +167,7 @@ describe('conversations', () => {
       'text/event-stream; charset=utf-8',
     )
     expect(response.headers.get('x-accel-buffering')).toBe('no')
-    const received = await events(response)
+    const received = await sseFrames(response).events()
     expect(received.map(({ type }) => type)).toEqual([
       'start',
       'delta',
@@ -242,7 +218,7 @@ describe('conversations', () => {
 
     // The next turn sends the conversation so far.
     models.answer([...textParts('Encore'), ...finishParts()])
-    await events(await post(adult.cookie, id, 'Et ensuite ?'))
+    await sseFrames(await post(adult.cookie, id, 'Et ensuite ?')).events()
     const prompt = JSON.stringify(models.calls.at(-1)!.options.prompt)
     expect(prompt).toContain(secretText)
     expect(prompt).toContain('Bonjour **à** toi')
@@ -256,7 +232,7 @@ describe('conversations', () => {
     const id = await conversationOf(adult)
     const calling = models.nextCall()
     const response = await post(adult.cookie, id)
-    const next = reader(response)
+    const { nextEvent: next } = sseFrames(response)
     expect(await next()).toMatchObject({ type: 'start' })
     const call = await calling
     call.push(...textParts('Une réponse ', 'partielle'))
@@ -315,7 +291,7 @@ describe('conversations', () => {
     const response = await post(adult.cookie, id, secretText, abort.signal)
     const call = await calling
     call.push(...textParts('Coupé'))
-    const next = reader(response)
+    const { nextEvent: next } = sseFrames(response)
     await next()
     await next()
     abort.abort()
@@ -339,7 +315,7 @@ describe('conversations', () => {
     call.push(...textParts('Avant'))
     await harness.send('POST', '/auth/logout', { cookie: adult.cookie })
     expect(await call.aborted).toBe('access')
-    const received = await events(response)
+    const received = await sseFrames(response).events()
     expect(received.at(-1)).toMatchObject({
       type: 'end',
       message: { status: 'STOPPED', failure: 'ACCESS_LOST', content: 'Avant' },
@@ -387,8 +363,8 @@ describe('conversations', () => {
       cookie: adult.cookie,
     })
     expect(removed.statusCode).toBe(204)
-    expect(await call.aborted).toBe('deleted')
-    await events(response)
+    expect(await call.aborted).toBe('stopped')
+    await sseFrames(response).events()
     expect(
       (
         await harness.send('GET', `/agent/conversations/${id}`, {
@@ -445,7 +421,7 @@ describe('bus', () => {
       .body!.pipeThrough(new TextDecoderStream())
       .getReader()
     models.answer([...textParts(secretText), ...finishParts()])
-    const turn = await events(await post(adult.cookie, id))
+    const turn = await sseFrames(await post(adult.cookie, id)).events()
     models.answer(null)
     let received = ''
     while (!received.includes('agent.message.completed'))
@@ -497,7 +473,7 @@ describe('daily limit', () => {
       const adult = await adultWithKey()
       const id = await conversationOf(adult)
       models.answer([...textParts('Un'), ...finishParts()])
-      await events(await post(adult.cookie, id))
+      await sseFrames(await post(adult.cookie, id)).events()
       models.answer(null)
       const refused = await post(adult.cookie, id)
       expect(refused.status).toBe(429)
@@ -515,7 +491,7 @@ describe('daily limit', () => {
       call.push(...textParts('Presque'))
       await set(1)
       expect(await call.aborted).toBe('limit')
-      expect((await events(response)).at(-1)).toMatchObject({
+      expect((await sseFrames(response).events()).at(-1)).toMatchObject({
         type: 'end',
         message: {
           status: 'STOPPED',
@@ -570,7 +546,7 @@ describe('provider errors', () => {
       error: Object.assign(new Error('Overloaded'), { statusCode: 529 }),
     })
     call.close()
-    expect((await events(response)).at(-1)).toMatchObject({
+    expect((await sseFrames(response).events()).at(-1)).toMatchObject({
       message: { content: 'Début', status: 'FAILED', failure: 'PROVIDER_BUSY' },
     })
   })
@@ -588,7 +564,13 @@ describe('provider errors', () => {
 })
 
 describe('failures of the record', () => {
-  const failing = { usage: false, finish: false }
+  const failing = {
+    usage: false,
+    finish: false,
+    /** Holds the preparation of a turn until it resolves. */
+    hold: null as Promise<void> | null,
+    reached: () => {},
+  }
   const failingLogs: string[] = []
   const failingModels = simulatedModels()
   let other: Harness
@@ -607,6 +589,14 @@ describe('failures of the record', () => {
             ...database.agent,
             // Turns left streaming by a previous run.
             failInterrupted: async () => 2,
+            dailyLimit: async () => {
+              const hold = failing.hold
+              if (hold) {
+                failing.reached()
+                await hold
+              }
+              return database.agent.dailyLimit()
+            },
             usedSince: ((
               ...args: Parameters<typeof database.agent.usedSince>
             ) =>
@@ -638,20 +628,11 @@ describe('failures of the record', () => {
   it('tells the turns interrupted, a failed check and a turn not recorded', async () => {
     expect(failingLogs.join('')).toContain('Assistant turns interrupted')
     const adult = await other.signIn('PARENT', { operator: false })
-    const credentialId = randomUUID()
-    await other.database.credentials.create(
-      {
-        id: credentialId,
-        ownerId: adult.id,
-        provider: 'ANTHROPIC',
-        label: 'Atelier',
-        createdAt: new Date(),
-        ...sealer.seal(
-          { id: credentialId, ownerId: adult.id, provider: 'ANTHROPIC' },
-          fakeKey,
-        ),
-      },
-      5,
+    const credentialId = await storeCredential(
+      other.database,
+      sealer,
+      adult.id,
+      { key: fakeKey },
     )
     const created = await other.send('POST', '/agent/conversations', {
       cookie: adult.cookie,
@@ -682,29 +663,73 @@ describe('failures of the record', () => {
     failing.finish = true
     call.push(...textParts('ok'), ...finishParts())
     call.close()
-    const received = await events(response)
-    expect(received.map(({ type }) => type)).toEqual(['start', 'delta'])
+    const received = await sseFrames(response).events()
+    // The end tells the turn interrupted, as REST does.
+    expect(received.map(({ type }) => type)).toEqual(['start', 'delta', 'end'])
+    expect(received[2]).toMatchObject({
+      message: { status: 'FAILED', failure: 'INTERRUPTED', content: 'ok' },
+    })
     failing.finish = false
     expect(failingLogs.join('')).toContain('Assistant turn not recorded')
     expect(failingLogs.join('')).not.toContain(fakeKey)
   })
 
+  // Bug: a client gone before the stream opened left the turn running.
+  it('stops a turn whose client left while it was prepared', async () => {
+    const adult = await other.signIn('PARENT', { operator: false })
+    const credentialId = await storeCredential(
+      other.database,
+      sealer,
+      adult.id,
+      { key: fakeKey },
+    )
+    const id = (
+      await other.send('POST', '/agent/conversations', {
+        cookie: adult.cookie,
+        payload: { credentialId, model: 'claude-sonnet-5-6' },
+      })
+    ).json<{ id: string }>().id
+    let release = () => {}
+    failing.hold = new Promise((resolve) => (release = resolve))
+    const reached = new Promise<void>((resolve) => (failing.reached = resolve))
+    const controller = new AbortController()
+    const posting = fetch(
+      `${otherBase}/api/v1/agent/conversations/${id}/messages`,
+      {
+        method: 'POST',
+        headers: {
+          cookie: adult.cookie,
+          origin,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({ content: secretText }),
+        signal: controller.signal,
+      },
+    ).catch(() => null)
+    await reached
+    controller.abort()
+    await posting
+    // The server sees the socket closed before it opens the stream.
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    failing.hold = null
+    release()
+    await expect
+      .poll(async () => (await other.database.agent.messages(id)).at(-1))
+      .toMatchObject({
+        role: 'ASSISTANT',
+        status: 'STOPPED',
+        failure: 'DISCONNECTED',
+      })
+    failingModels.forget()
+  })
+
   it('ends the open streams when the API closes', async () => {
     const adult = await other.signIn('PARENT', { operator: false })
-    const credentialId = randomUUID()
-    await other.database.credentials.create(
-      {
-        id: credentialId,
-        ownerId: adult.id,
-        provider: 'ANTHROPIC',
-        label: 'Atelier',
-        createdAt: new Date(),
-        ...sealer.seal(
-          { id: credentialId, ownerId: adult.id, provider: 'ANTHROPIC' },
-          fakeKey,
-        ),
-      },
-      5,
+    const credentialId = await storeCredential(
+      other.database,
+      sealer,
+      adult.id,
+      { key: fakeKey },
     )
     const created = await other.send('POST', '/agent/conversations', {
       cookie: adult.cookie,

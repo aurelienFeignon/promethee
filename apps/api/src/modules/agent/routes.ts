@@ -1,4 +1,3 @@
-import type { ServerResponse } from 'node:http'
 import { z } from 'zod'
 import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
@@ -9,7 +8,6 @@ import {
   agentMessageInputSchema,
   agentSettingsSchema,
   agentUsageSchema,
-  errorSchema,
   newAgentConversationSchema,
 } from '@promethee/contracts'
 import type { AgentStreamEvent } from '@promethee/contracts'
@@ -17,8 +15,10 @@ import type { AgentRepository } from '@promethee/database'
 import { resolveLocale } from '@promethee/i18n/locales'
 import type { Actor } from '../access/access.js'
 import type { Authenticated } from '../auth/routes.js'
+import { eventStreams } from '../events/stream.js'
+import { errorResponses, sendError } from '../replies.js'
 import type { Refusal } from './service.js'
-import { createAgentService } from './service.js'
+import { createAgentService, isRefusal } from './service.js'
 import type { AgentServiceOptions } from './service.js'
 
 /** What the API gives the assistant, besides the keyring. */
@@ -41,19 +41,9 @@ interface Options
 }
 
 const fail = (reply: FastifyReply, { status, code, params }: Refusal) =>
-  reply.status(status).send({ error: { code, ...(params && { params }) } })
+  sendError(reply, status, code, params)
 
-const refusals = {
-  400: errorSchema,
-  401: errorSchema,
-  403: errorSchema,
-  404: errorSchema,
-  409: errorSchema,
-  429: errorSchema,
-}
-
-const isRefusal = (value: unknown): value is Refusal =>
-  typeof value === 'object' && value !== null && 'refused' in value
+const refusals = errorResponses
 
 /**
  * Conversation of an adult with the assistant (ADR 0006, T3) and the
@@ -87,18 +77,15 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
     turnTimeoutMs,
     flushMs,
   })
-  const streams = new Set<ServerResponse>()
-
   // No turn outlives the API: the ones left by a stop are told so.
   app.addHook('onReady', async () => {
     const interrupted = await repository.failInterrupted()
     if (interrupted)
       instance.log.warn({ interrupted }, 'Assistant turns interrupted')
   })
-  app.addHook('preClose', async () => {
-    service.stopAll()
-    for (const response of streams) response.destroy()
-  })
+  // Before the streams are destroyed: a turn ends as interrupted, not cut.
+  app.addHook('preClose', async () => service.stopAll())
+  const streams = eventStreams(instance)
 
   const actorOf = (request: FastifyRequest) => authOf(request).actor
   const params = z.object({ id: z.uuid() })
@@ -192,65 +179,39 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
         request.body.content,
         { locale: resolveLocale(request.headers['accept-language']) },
       )
-      if (turn.refused) return fail(reply, turn)
+      if (isRefusal(turn)) return fail(reply, turn)
 
-      reply.hijack()
-      const raw = reply.raw
-      streams.add(raw)
-      raw.writeHead(200, {
-        'Content-Type': 'text/event-stream; charset=utf-8',
-        'Cache-Control': 'no-store, no-transform',
-        Connection: 'keep-alive',
-        'X-Accel-Buffering': 'no',
+      let ended = false
+      const stream = streams.open(reply, {
+        heartbeatMs,
+        // The account, its right and the daily limit, read again.
+        onTick: () => void turn.recheck(() => currentActor(request)),
+        // The connection closed before the end: the turn stops at the
+        // provider.
+        onClose: () => {
+          if (!ended) turn.abort('disconnected')
+        },
       })
-      // A write after a cut goes nowhere, without an error.
-      const send = (event: AgentStreamEvent) =>
-        raw.write(`data: ${JSON.stringify(event)}\n\n`)
+      const send = (event: AgentStreamEvent) => stream.send(event)
       send({
         type: 'start',
         userMessage: turn.userMessage,
         assistantMessage: turn.assistantMessage,
       })
       turn.listen((text) => send({ type: 'delta', text }))
-
-      let ended = false
-      // The connection closed before the end: the turn stops at the provider.
-      raw.once('close', () => {
-        streams.delete(raw)
-        if (!ended) turn.abort('disconnected')
-      })
-      // A comment keeps the proxies open; the account, its right and the
-      // daily limit are read again at each tick.
-      const heartbeat = setInterval(() => {
-        raw.write(': ping\n\n')
-        void currentActor(request)
-          .then(async (current) => {
-            if (!current || !service.mayConverse(current)) turn.abort('access')
-            else if (await service.overLimit(current)) turn.abort('limit')
-          })
-          .catch((error: unknown) =>
-            request.log.warn(
-              { cause: (error as Error).name },
-              'Assistant stream check failed',
-            ),
-          )
-      }, heartbeatMs)
-      try {
-        send({ type: 'end', message: await turn.done })
-      } catch (error) {
-        request.log.error({ err: error }, 'Assistant turn not recorded')
-      } finally {
-        ended = true
-        clearInterval(heartbeat)
-        raw.end()
-      }
+      // The final message, or the turn told interrupted when its end
+      // could not be stored.
+      const message = await turn.done
+      ended = true
+      send({ type: 'end', message })
+      stream.end()
     },
   )
 
   app.get(
     '/settings/agent',
     { schema: { response: { 200: agentSettingsSchema, ...refusals } } },
-    async () => ({ dailyMessages: await repository.dailyLimit() }),
+    () => service.settings(),
   )
 
   app.put(
@@ -261,11 +222,6 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
         response: { 200: agentSettingsSchema, ...refusals },
       },
     },
-    async (request) => ({
-      dailyMessages: await repository.setDailyLimit(
-        request.body.dailyMessages,
-        new Date(),
-      ),
-    }),
+    (request) => service.setDailyLimit(request.body.dailyMessages),
   )
 }
