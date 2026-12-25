@@ -20,10 +20,29 @@ export function accountAge(
 
 /**
  * A child may use the assistant on its own from `assistantAutonomyAge`
- * (ADR 0006, T5, A3); never when its birth month is unknown.
+ * (ADR 0006, T5, A3); never when its birth month is unknown. By prudence,
+ * the age counts from the month after the birth month: the day is not
+ * known.
  */
 export const autonomyAllowed = (birth: BirthMonth | null, now: Date) =>
-  birth !== null && ageAt(birth, now) >= assistantAutonomyAge
+  birth !== null &&
+  ageAt(
+    birth.month === 12
+      ? { year: birth.year + 1, month: 1 }
+      : { year: birth.year, month: birth.month + 1 },
+    now,
+  ) >= assistantAutonomyAge
+
+/**
+ * The mode a child's assistant works in now: AUTONOMOUS stored before 9,
+ * or before a correction of the birth month, is WITH_ADULT (A3).
+ */
+export const effectiveMode = <Mode extends string>(
+  mode: Mode,
+  birth: BirthMonth | null,
+  now: Date,
+): Mode | 'WITH_ADULT' =>
+  mode === 'AUTONOMOUS' && !autonomyAllowed(birth, now) ? 'WITH_ADULT' : mode
 
 /** The birth month gives a child age (ADR 0003) at `now`. */
 export function isChildBirth(birth: BirthMonth, now: Date) {

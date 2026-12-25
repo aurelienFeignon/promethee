@@ -243,6 +243,41 @@ describe('agent repository', () => {
     ).toBeNull()
   })
 
+  it('begins a child’s turn only in the session it was checked in', async () => {
+    const created = await database.agent.createConversation({
+      id: randomUUID(),
+      ownerId: ids.papa,
+      credentialId: ids.key,
+      model: 'claude-sonnet-5-6',
+      now: new Date(),
+      sessionHash: 'session-a',
+    })
+    const turn = (sessionHash: string) =>
+      database.agent.beginTurn({
+        conversationId: created.id,
+        ownerId: ids.papa,
+        model: 'claude-sonnet-5-6',
+        content: 'Bonjour',
+        limit: 100,
+        since: new Date(Date.now() - 60_000),
+        now: new Date(),
+        ids: {
+          usage: randomUUID(),
+          user: randomUUID(),
+          assistant: randomUUID(),
+        },
+        sessionHash,
+      })
+    expect(await turn('session-b')).toBe('SESSION_CLOSED')
+    // Closed by an escalation meanwhile: nothing begins, nothing is used.
+    await database.agent.closeSession(created.id)
+    expect(await turn('session-a')).toBe('SESSION_CLOSED')
+    expect(await database.agent.messages(created.id)).toEqual([])
+    expect(
+      await raw.agentUsage.count({ where: { conversationId: created.id } }),
+    ).toBe(0)
+  })
+
   it('counts the turns of the day with the write, past a deleted conversation', async () => {
     const now = new Date()
     const first = await conversation(ids.maman)

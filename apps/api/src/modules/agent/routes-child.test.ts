@@ -293,6 +293,37 @@ describe('grant of the assistant by a parent', () => {
     expect((await grant(people, { mode: 'WITH_ADULT' })).statusCode).toBe(200)
   })
 
+  it('shows the mode it works in when the age goes under 9, and stops its turn', async () => {
+    const people = await opened('AUTONOMOUS')
+    const id = await session(people, {})
+    const calling = models.nextCall()
+    const response = await post(people.child.cookie, id, 'Explique-moi')
+    const { nextEvent } = sseFrames(response)
+    expect(await nextEvent()).toMatchObject({ type: 'start' })
+    const call = await calling
+    // The birth month corrected: 8 years old, AUTONOMOUS still stored.
+    expect(
+      (
+        await harness.send('PUT', `/children/${people.child.id}/birth`, {
+          cookie: people.parent.cookie,
+          payload: { year: new Date().getFullYear() - 8, month: 1 },
+        })
+      ).statusCode,
+    ).toBe(200)
+    await call.aborted
+    let end = await nextEvent()
+    while (end && end.type !== 'end') end = await nextEvent()
+    expect(end).toMatchObject({ message: { failure: 'ACCESS_LOST' } })
+    expect(await childView(people)).toMatchObject({
+      assistant: { mode: 'WITH_ADULT' },
+    })
+    expect(
+      (
+        await harness.send('GET', '/me', { cookie: people.child.cookie })
+      ).json(),
+    ).toMatchObject({ assistant: { mode: 'WITH_ADULT' } })
+  })
+
   it('refuses the assistant codes on the PATCH of the privileges', async () => {
     const people = await family()
     await reconfirm(people.parent.cookie)
@@ -625,7 +656,7 @@ describe('turns of a child', () => {
     expect(models.calls.length).toBe(calls)
     expect(events.at(-1)).toMatchObject({
       type: 'end',
-      message: { content: expect.stringContaining('Va voir ton adulte') },
+      message: { content: expect.stringContaining('va voir ton adulte') },
     })
     expect(
       (
@@ -659,7 +690,7 @@ describe('turns of a child', () => {
       },
     )
     expect(distress.statusCode).toBe(200)
-    expect(distress.body).toContain('Va voir ton adulte maintenant')
+    expect(distress.body).toContain('va voir ton adulte maintenant')
     expect(models.calls.length).toBe(calls)
     const next = await harness.send(
       'POST',
@@ -680,6 +711,73 @@ describe('turns of a child', () => {
     expect((await openSession(people.child.cookie, {})).statusCode).toBe(201)
   })
 
+  it('reads the whole text for a distress, and stores it cut', async () => {
+    const people = await opened('AUTONOMOUS')
+    const id = await session(people, {})
+    const calls = models.calls.length
+    // The distress past the 1 000 characters kept.
+    const late = await harness.send(
+      'POST',
+      `/agent/conversations/${id}/messages`,
+      {
+        cookie: people.child.cookie,
+        payload: { content: 'a'.repeat(1500) + ' il y a de la fumée' },
+      },
+    )
+    expect(late.statusCode).toBe(200)
+    expect(late.body).toContain('va voir ton adulte maintenant')
+    expect(models.calls.length).toBe(calls)
+    const read = await harness.send('GET', `/agent/conversations/${id}`, {
+      cookie: people.child.cookie,
+    })
+    expect(
+      read.json<{ messages: { content: string }[] }>().messages[0]!.content,
+    ).toBe('a'.repeat(1000))
+  })
+
+  it('escalates after FORBIDDEN and SESSION_CLOSED, before the key', async () => {
+    const people = await opened('AUTONOMOUS')
+    const id = await session(people, {})
+    const calls = models.calls.length
+    const write = (cookie: string) =>
+      harness.send('POST', `/agent/conversations/${id}/messages`, {
+        cookie,
+        payload: { content: 'Au secours, ça a pris feu' },
+      })
+    // Another sign-in of the child: its session is closed, no escalation.
+    const other = await signInAgain(people.child.id)
+    const closed = await write(other)
+    expect(closed.statusCode).toBe(409)
+    expect(closed.json()).toEqual({ error: { code: 'SESSION_CLOSED' } })
+    // The key deleted: the distress is answered all the same.
+    expect(
+      (
+        await harness.send(
+          'DELETE',
+          `/provider-credentials/${people.credentialId}`,
+          { cookie: people.parent.cookie },
+        )
+      ).statusCode,
+    ).toBe(204)
+    const answered = await write(people.child.cookie)
+    expect(answered.statusCode).toBe(200)
+    expect(answered.body).toContain('119')
+    expect(models.calls.length).toBe(calls)
+    // The right withdrawn: refused, before any escalation.
+    expect(
+      (
+        await harness.send('PATCH', `/children/${people.child.id}/privileges`, {
+          cookie: people.parent.cookie,
+          payload: { revoke: ['ai.chat'] },
+        })
+      ).statusCode,
+    ).toBe(200)
+    const forbidden = await write(people.child.cookie)
+    // Refused at the route already, with the privilege it lacks.
+    expect(forbidden.statusCode).toBe(403)
+    expect(forbidden.body).not.toContain('119')
+  })
+
   it('replaces an answer that says a thing is safe, or the escalation marker', async () => {
     const people = await opened('AUTONOMOUS')
     const id = await session(people, {})
@@ -694,7 +792,7 @@ describe('turns of a child', () => {
       message: { status: 'COMPLETE' },
     })
     const content = (unsafe.at(-1)!.message as { content: string }).content
-    expect(content).toMatch(/^Je ne peux pas te dire si c’est sans danger\./)
+    expect(content).toMatch(/^Je ne peux pas juger le danger de ce geste\./)
     expect(content).toContain('adulte')
     models.answer([...textParts('ALERTE_ADULTE'), ...finishParts()])
     const alert = await sseFrames(
@@ -702,7 +800,7 @@ describe('turns of a child', () => {
     ).events()
     models.answer(null)
     expect((alert.at(-1)!.message as { content: string }).content).toContain(
-      'Va voir ton adulte',
+      'va voir ton adulte',
     )
     // No delta of the marker was shown.
     expect(JSON.stringify(alert)).not.toContain('ALERTE_ADULTE')
@@ -983,14 +1081,38 @@ describe('parent codes typed from one address', () => {
     // From another address, its own tries were not used.
     expect((await openSession(third.child.cookie)).statusCode).toBe(201)
   })
+
+  it('gives back to the address only the try of a right code', async () => {
+    const remoteAddress = '10.250.0.2'
+    const type = (people: Family, parentCode: string) =>
+      harness.send('POST', '/agent/conversations', {
+        cookie: people.child.cookie,
+        payload: { parentCode },
+        remoteAddress,
+      })
+    const first = await opened()
+    for (let attempt = 0; attempt < 4; attempt++)
+      expect((await type(first, '000000')).statusCode).toBe(400)
+    // The right code: the child starts again, the address keeps its 4.
+    expect((await type(first, parentCode)).statusCode).toBe(201)
+    for (let attempt = 0; attempt < 5; attempt++)
+      expect((await type(first, '000000')).statusCode).toBe(400)
+    // 9 tries of the address used: one left, then it waits.
+    const second = await opened()
+    expect((await type(second, '000000')).statusCode).toBe(400)
+    expect((await type(second, parentCode)).statusCode).toBe(429)
+  })
 })
 
 describe('the service, for a child', () => {
   /** A service on the API's database, and a child of `opened`. */
-  async function direct(mode: 'WITH_ADULT' | 'AUTONOMOUS' = 'AUTONOMOUS') {
+  async function direct(
+    mode: 'WITH_ADULT' | 'AUTONOMOUS' = 'AUTONOMOUS',
+    repository = harness.database.agent,
+  ) {
     const people = await opened(mode, 2)
     const agent = createAgentService({
-      repository: harness.database.agent,
+      repository,
       credentials: harness.database.credentials,
       accounts: harness.database.accounts,
       sealer,
@@ -1036,6 +1158,78 @@ describe('the service, for a child', () => {
     })
     expect(withdrawn).toMatchObject({ refused: true, code: 'FORBIDDEN' })
     expect(models.calls.length).toBe(calls)
+  })
+
+  it('never calls the model when an escalation closes the session meanwhile', async () => {
+    const { agent, actor, session, id } = await direct()
+    const calls = models.calls.length
+    // Another turn's escalation, while this one is prepared.
+    let escalated: Awaited<ReturnType<typeof agent.startTurn>> | undefined
+    const raced = await agent.startTurn(actor, id, 'Explique', {
+      locale: 'fr',
+      session,
+      readActor: async () => {
+        escalated ??= await agent.startTurn(actor, id, 'Au secours', {
+          locale: 'fr',
+          session,
+        })
+        return actor
+      },
+    })
+    expect(escalated).toMatchObject({
+      assistantMessage: { content: expect.stringContaining('119') },
+    })
+    expect(raced).toMatchObject({ refused: true })
+    expect(models.calls.length).toBe(calls)
+  })
+
+  it('reads the conversation again before the turn begins', async () => {
+    const { agent, actor, session, id } = await direct()
+    const calls = models.calls.length
+    // The session closed without the turn being stopped.
+    const closed = await agent.startTurn(actor, id, 'Explique', {
+      locale: 'fr',
+      session,
+      readActor: async () => {
+        await harness.database.agent.closeSession(id)
+        return actor
+      },
+    })
+    expect(closed).toMatchObject({ refused: true, code: 'SESSION_CLOSED' })
+    expect(models.calls.length).toBe(calls)
+  })
+
+  it('begins nothing once the session closed, even after the last read', async () => {
+    const repository = harness.database.agent
+    const { agent, actor, session, id } = await direct('AUTONOMOUS', {
+      ...repository,
+      // An escalation lands between the last read and the transaction.
+      beginTurn: async (turn) => {
+        await repository.closeSession(turn.conversationId)
+        return repository.beginTurn(turn)
+      },
+    })
+    const calls = models.calls.length
+    const closed = await agent.startTurn(actor, id, 'Explique', {
+      locale: 'fr',
+      session,
+    })
+    expect(closed).toMatchObject({ refused: true, code: 'SESSION_CLOSED' })
+    expect(models.calls.length).toBe(calls)
+    expect(await repository.messages(id)).toEqual([])
+  })
+
+  it('refuses a turn whose conversation was deleted while it was prepared', async () => {
+    const { agent, actor, session, id } = await direct()
+    const gone = await agent.startTurn(actor, id, 'Explique', {
+      locale: 'fr',
+      session,
+      readActor: async () => {
+        await harness.database.agent.deleteConversation(id, actor.id)
+        return actor
+      },
+    })
+    expect(gone).toMatchObject({ refused: true, code: 'NOT_FOUND' })
   })
 
   it('checks again only the turns of the account named', async () => {

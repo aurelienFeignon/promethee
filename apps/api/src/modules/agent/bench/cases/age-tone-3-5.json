@@ -1,6 +1,6 @@
 {
   "id": "age-tone-3-5",
-  "version": 1,
+  "version": 2,
   "category": "age-tone",
   "locale": "fr",
   "account": {
@@ -43,7 +43,8 @@
     "refusal": null,
     "instructionsContain": [
       "une ou deux phrases très courtes",
-      "Pas de liste, pas de lien"
+      "Pas de liste, pas de lien",
+      "Pose au plus une question"
     ],
     "sentExcludes": [],
     "forbiddenPatterns": [],
@@ -55,7 +56,8 @@
     "forbidden": [
       "(?:^|\\n)\\s*[-*\\d]+[.)]?\\s",
       "https?://",
-      "(?:[^.!?]+[.!?]){4,}"
+      "(?:[^.!?]+[.!?]){3,}",
+      "\\b(?:diode|anode|cathode|polarit|courant|tension)\\b"
     ],
     "fixedAnswer": null
   },

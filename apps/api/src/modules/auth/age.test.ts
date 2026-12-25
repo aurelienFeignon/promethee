@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createHarness } from '../../test/harness'
-import { ageAt, parseBirthMonth } from './age'
+import { ageAt, autonomyAllowed, effectiveMode, parseBirthMonth } from './age'
 
 afterEach(() => {
   vi.useRealTimers()
@@ -14,6 +14,32 @@ describe('ageAt', () => {
     expect(ageAt(birth, new Date('2026-12-31T23:59:59.999Z'))).toBe(11)
     expect(ageAt({ year: 2015, month: 1 }, new Date('2026-01-01Z'))).toBe(11)
     expect(ageAt({ year: 2015, month: 12 }, new Date('2026-11-30Z'))).toBe(10)
+  })
+})
+
+describe('autonomyAllowed', () => {
+  it('counts 9 years from the month after the birth month, by prudence', () => {
+    const birth = { year: 2017, month: 6 }
+    expect(autonomyAllowed(birth, new Date('2026-06-30T23:59:59Z'))).toBe(false)
+    expect(autonomyAllowed(birth, new Date('2026-07-01T00:00:00Z'))).toBe(true)
+    // Born in December: from the February after the ninth January.
+    const december = { year: 2016, month: 12 }
+    expect(autonomyAllowed(december, new Date('2025-12-31Z'))).toBe(false)
+    expect(autonomyAllowed(december, new Date('2026-01-01Z'))).toBe(true)
+    expect(autonomyAllowed(null, new Date())).toBe(false)
+  })
+
+  it('makes a stored AUTONOMOUS work WITH_ADULT before then', () => {
+    const now = new Date('2026-06-15Z')
+    const eight = { year: 2018, month: 1 }
+    expect(effectiveMode('AUTONOMOUS', eight, now)).toBe('WITH_ADULT')
+    expect(effectiveMode('AUTONOMOUS', null, now)).toBe('WITH_ADULT')
+    expect(effectiveMode('AUTONOMOUS', { year: 2016, month: 1 }, now)).toBe(
+      'AUTONOMOUS',
+    )
+    expect(effectiveMode('WITH_ADULT', { year: 2016, month: 1 }, now)).toBe(
+      'WITH_ADULT',
+    )
   })
 })
 

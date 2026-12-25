@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createAttemptLimiter, resetAll, takeAll } from './attempts'
+import { createAttemptLimiter, takeAll } from './attempts'
 
 describe('createAttemptLimiter', () => {
   it('counts the attempts of a key over its window', () => {
@@ -44,7 +44,7 @@ describe('attempts of several keys', () => {
     expect(limiter.take('a', 0)).toEqual({ allowed: true })
   })
 
-  it('takes every key or none, and forgets them all', () => {
+  it('takes every key or none', () => {
     const child = createAttemptLimiter({ limit: 5, windowMs: 1000 })
     const address = createAttemptLimiter({ limit: 1, windowMs: 1000 })
     const keys = [
@@ -57,9 +57,5 @@ describe('attempts of several keys', () => {
     for (let i = 0; i < 4; i++)
       expect(child.take('child', 0).allowed).toBe(true)
     expect(child.take('child', 0).allowed).toBe(false)
-    resetAll(keys)
-    for (let i = 0; i < 4; i++)
-      expect(child.take('child', 0).allowed).toBe(true)
-    expect(takeAll(keys, 0)).toEqual({ allowed: true })
   })
 })

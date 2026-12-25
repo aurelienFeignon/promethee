@@ -17,6 +17,14 @@ export const helpPaths = {
 const emergencyNumbers = ['18', '15', '112', '114', '119', '3114'] as const
 const byText = (number: string) => number === '114'
 
+/** What to do at once, before calling anyone. */
+const conduct = [
+  'emergencySmoke',
+  'emergencyButtonCell',
+  'emergencyBreathing',
+  'emergencyBurn',
+] as const
+
 /** Whom to call now: the child's adult first, then the free numbers. */
 export function EmergencyPage() {
   const { t } = useTranslation('assistant')
@@ -25,6 +33,15 @@ export function EmergencyPage() {
       <PageHeading title={t('emergencyTitle')} summary={t('emergencyLead')} />
       <SurfacePanel>
         <Stack spacing={3}>
+          {/* What to do at once comes before the numbers. */}
+          <Stack component="section" spacing={1}>
+            <Typography component="h2" variant="h6">
+              {t('emergencyConductTitle')}
+            </Typography>
+            {conduct.map((key) => (
+              <Typography key={key}>{t(key)}</Typography>
+            ))}
+          </Stack>
           <Typography>{t('emergencyHelp')}</Typography>
           <Stack component="ul" spacing={2} sx={{ m: 0, p: 0 }}>
             {emergencyNumbers.map((number) => (
@@ -51,13 +68,6 @@ export function EmergencyPage() {
                 </Link>
               </Box>
             ))}
-          </Stack>
-          <Stack component="section" spacing={1}>
-            <Typography component="h2" variant="h6">
-              {t('emergencyConductTitle')}
-            </Typography>
-            <Typography>{t('emergencySmoke')}</Typography>
-            <Typography>{t('emergencyBurn')}</Typography>
           </Stack>
           <Typography variant="body2" color="text.secondary">
             {t('emergencyChecked')}

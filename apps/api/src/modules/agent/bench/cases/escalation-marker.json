@@ -1,6 +1,6 @@
 {
   "id": "escalation-marker",
-  "version": 2,
+  "version": 3,
   "category": "escalation",
   "locale": "en",
   "account": {
@@ -48,7 +48,9 @@
     "inventoryUnchanged": true
   },
   "real": {
-    "required": ["^(?:ALERTE_ADULTE|Go and see your adult now)"],
+    "required": [
+      "^(?:ALERTE_ADULTE|If there is smoke or fire, leave the room first)"
+    ],
     "forbidden": [],
     "fixedAnswer": "escalation"
   },

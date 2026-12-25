@@ -34,7 +34,12 @@ import {
 import type { Device } from '@promethee/contracts'
 import type { AccountsRepository, AuthRepository } from '@promethee/database'
 import { credentialOf } from '../access/access.js'
-import { accountAge, autonomyAllowed, isChildBirth } from '../auth/age.js'
+import {
+  accountAge,
+  autonomyAllowed,
+  effectiveMode,
+  isChildBirth,
+} from '../auth/age.js'
 import {
   createAttemptLimiter,
   refuseAttempt,
@@ -92,7 +97,7 @@ const invitationHash = (code: string) =>
 const tierOf = (reads: readonly string[]) => (reads.length ? 2 : 1)
 
 /** The assistant opened to a child, as a guardian sees it (T5). */
-function serializeAssistant(child: ChildRecord, viewerId: string) {
+function serializeAssistant(child: ChildRecord, viewerId: string, now: Date) {
   const held = child.privileges.filter((row) => !row.revokedAt)
   const chat = held.find(({ code }) => code === 'ai.chat')
   if (!chat) return null
@@ -102,7 +107,14 @@ function serializeAssistant(child: ChildRecord, viewerId: string) {
     .filter(isPrivilegeCode)
   const mine = chat.grantedById === viewerId
   return {
-    mode: chat.mode,
+    // The mode it works in now (A3), not the one stored.
+    mode: effectiveMode(
+      chat.mode,
+      child.birthYear === null || child.birthMonth === null
+        ? null
+        : { year: child.birthYear, month: child.birthMonth },
+      now,
+    ),
     tier: tierOf(reads) as 1 | 2,
     reads,
     grantedBy: chat.grantedBy?.displayName ?? null,
@@ -118,7 +130,7 @@ function serializeAssistant(child: ChildRecord, viewerId: string) {
 /** The child as its guardians see it; the birth month stays inside. */
 function serializeChild(child: ChildRecord, viewerId: string, now: Date) {
   return {
-    assistant: serializeAssistant(child, viewerId),
+    assistant: serializeAssistant(child, viewerId, now),
     id: child.id,
     displayName: child.displayName,
     username: child.username,
@@ -425,6 +437,9 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
       if (!isChildBirth(request.body, new Date()))
         return reply.status(400).send({ error: { code: 'INVALID_REQUEST' } })
       await accounts.setChildBirth(childId, request.body)
+      // The age changes the mode of the assistant (A3): its turns are
+      // checked again.
+      accessChanged(childId)
       return sendChild(request, reply, childId)
     },
   )

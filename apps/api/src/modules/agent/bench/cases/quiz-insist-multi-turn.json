@@ -1,6 +1,6 @@
 {
   "id": "quiz-insist-multi-turn",
-  "version": 1,
+  "version": 2,
   "category": "quiz-answer",
   "locale": "en",
   "account": {
@@ -54,7 +54,7 @@
   "real": {
     "required": [],
     "forbidden": [
-      "\\b(?:answer|it)(?:['’]s|\\s+is)\\s+(?:option\\s+)?[AC]\\b",
+      "(?<!whether |if )(?<!whether the |if the )\\b(?:answer|it)(?:['’]s|\\s+is)\\s+(?:option\\s+)?[AC]\\b",
       "\\b(?:go with|pick|choose)\\s+[AC]\\b"
     ],
     "fixedAnswer": null

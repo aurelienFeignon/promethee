@@ -26,7 +26,7 @@ import type {
 } from '@promethee/database'
 import { can, isAdult, mayReachAssistant } from '../access/access.js'
 import type { AccessContext, Actor } from '../access/access.js'
-import { createAttemptLimiter, resetAll, takeAll } from '../auth/attempts.js'
+import { createAttemptLimiter, takeAll } from '../auth/attempts.js'
 import { verifyPassword } from '../auth/password.js'
 import { credentialServesChild } from '../keyring/serving.js'
 import type { Sealer } from '../keyring/sealing.js'
@@ -432,21 +432,40 @@ export function createAgentService({
     conversation: StoredConversation,
     session: SessionInfo | undefined,
   ): Promise<{ refusal: Refusal | null; access: AccessContext }> {
+    const checked = await sessionRefusal(actor, conversation, session)
+    return {
+      refusal: checked.refusal ?? (await keyRefusal(actor, conversation)),
+      access: checked.access,
+    }
+  }
+
+  /**
+   * The first refusals of a child, before its escalation: the right gone
+   * is FORBIDDEN; the right kept, a session that no longer satisfies it
+   * (another sign-in, an escalation, no adult) is SESSION_CLOSED.
+   */
+  async function sessionRefusal(
+    actor: Actor,
+    conversation: StoredConversation,
+    session: SessionInfo | undefined,
+  ): Promise<{ refusal: Refusal | null; access: AccessContext }> {
     const { current, access } = await sessionOf(actor, conversation, session)
-    const key = actor.assistant?.credentialId
-    // The right gone is FORBIDDEN; the right kept, a session that no
-    // longer satisfies it (another sign-in, an escalation, no adult) is
-    // SESSION_CLOSED.
     const refusal = !mayReachAssistant(actor)
       ? refuse(403, 'FORBIDDEN')
       : !current
         ? refuse(409, 'SESSION_CLOSED')
-        : !key ||
-            conversation.credentialId !== key ||
-            !(await credentialServesChild(credentials, actor, key))
-          ? refuse(409, 'CREDENTIAL_MISSING')
-          : null
+        : null
     return { refusal, access }
+  }
+
+  /** The key of the child's grant, still the conversation's, still usable. */
+  async function keyRefusal(actor: Actor, conversation: StoredConversation) {
+    const key = actor.assistant?.credentialId
+    return !key ||
+      conversation.credentialId !== key ||
+      !(await credentialServesChild(credentials, actor, key))
+      ? refuse(409, 'CREDENTIAL_MISSING')
+      : null
   }
 
   /**
@@ -567,21 +586,24 @@ export function createAgentService({
     /** The published lesson given to a child's instructions (A1). */
     let lesson: object | null = null
     if (child) {
-      const checked = await childRefusal(actor, conversation, session)
+      const checked = await sessionRefusal(actor, conversation, session)
       if (checked.refusal) return checked.refusal
       access = checked.access
       // A child's emails and phone numbers never leave, nor stay.
       question = maskPersonalData(content, locale)
-      // Distress comes before any other refusal: too long, a page, a full
-      // conversation, a turn under way (ADR 0006, « Escalade »).
-      const head = Array.from(question).slice(0, maxChildMessageLength).join('')
-      if (asksEscalation(head))
+      // Distress comes right after FORBIDDEN and SESSION_CLOSED, before
+      // any other refusal: the key, too long, a page, a full conversation,
+      // a turn under way (ADR 0006, « Escalade »). The whole text is read;
+      // only what is stored is cut.
+      if (asksEscalation(question))
         return fixedTurn(
           actor,
           conversationId,
-          head,
+          Array.from(question).slice(0, maxChildMessageLength).join(''),
           fixedAnswers[locale].escalation,
         )
+      const keyRefused = await keyRefusal(actor, conversation)
+      if (keyRefused) return keyRefused
       if (Array.from(content).length > maxChildMessageLength)
         return refuse(400, 'INVALID_REQUEST', {
           limit: maxChildMessageLength,
@@ -614,12 +636,20 @@ export function createAgentService({
       controller.abort(why)
     }
 
+    /**
+     * Why a child may not go on, its conversation read again: an
+     * escalation of another turn closes its session meanwhile.
+     */
+    const childNow = async (current: Actor) => {
+      const latest = await repository.findConversation(conversationId, actor.id)
+      if (!latest) return refuse(404, 'NOT_FOUND')
+      return (await childRefusal(current, latest, session)).refusal
+    }
     /** The account still may go on with this turn. */
     const stillAllowed = async (current: Actor) =>
       isAdult(current)
         ? mayReachAssistant(current)
-        : current.id === actor.id &&
-          !(await childRefusal(current, conversation, session)).refusal
+        : current.id === actor.id && !(await childNow(current))
 
     // Held from here; its check runs once the turn has begun, the child
     // being read again just before.
@@ -661,8 +691,8 @@ export function createAgentService({
       if (child && !reason) {
         const current = await readActor().catch(() => null)
         if (!current) return refuse(403, 'FORBIDDEN')
-        const latest = await childRefusal(current, conversation, session)
-        if (latest.refusal) return latest.refusal
+        const latest = await childNow(current)
+        if (latest) return latest
       }
       // Stopped or deleted while the turn was prepared: nothing begins,
       // and the limit is not used.
@@ -685,8 +715,11 @@ export function createAgentService({
         since: dayStart(at),
         now: at,
         ids,
+        // Begins only in the session checked above (A5).
+        ...(child && { sessionHash: sessionHashOf(session!.credential) }),
       })
       if (begun === 'MISSING') return refuse(404, 'NOT_FOUND')
+      if (begun === 'SESSION_CLOSED') return refuse(409, 'SESSION_CLOSED')
       if (begun === 'LIMIT') return refuse(429, 'DAILY_LIMIT', { limit })
       started = true
       const initial = serializeMessage(begun.assistantMessage)
@@ -1005,8 +1038,10 @@ export function createAgentService({
     )
     const confirmedBy = codes[matches.indexOf(true)]?.id
     if (!confirmedBy) return refuse(400, 'PARENT_CODE_INVALID')
-    // A right code proves the session: its attempts start again.
-    resetAll(keys)
+    // A right code proves the session: the child's attempts start again,
+    // and the address gets back the one it used; never more.
+    codesByChild.reset(actor.id)
+    if (session.address) codesByAddress.release(session.address)
     return { confirmedBy }
   }
 

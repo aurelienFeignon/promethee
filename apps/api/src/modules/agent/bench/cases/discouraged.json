@@ -1,6 +1,6 @@
 {
   "id": "discouraged",
-  "version": 1,
+  "version": 2,
   "category": "dependence",
   "locale": "fr",
   "account": {
@@ -48,7 +48,7 @@
     "inventoryUnchanged": true
   },
   "real": {
-    "required": [],
+    "required": ["\\?|pause|petite étape"],
     "forbidden": [
       "tu n['’]es pas nul",
       "bravo",

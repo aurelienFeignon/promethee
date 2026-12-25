@@ -30,16 +30,32 @@ it('sends the child to its adult, then to free numbers, in their order', async (
   ).toBeTruthy()
   expect(
     screen.getByRole('link', {
-      name: 'Écrire au 114 : Urgences par SMS, tchat ou visio, si tu ne peux pas parler ou entendre',
+      name: 'Écrire au 114 : Urgences par SMS, tchat ou visio, pour les personnes sourdes, malentendantes ou qui ont du mal à parler',
     }),
   ).toBeTruthy()
-  // What to do while help comes, and the date of the check.
-  expect(screen.getByText('Fumée ou feu : sors de la pièce.')).toBeTruthy()
+  // What to do at once, before the numbers, and the date of the check.
+  const conduct = screen.getByRole('heading', {
+    level: 2,
+    name: 'Tout de suite',
+  })
   expect(
-    screen.getByText(
-      'Brûlure : tout de suite sous l’eau du robinet, ni glacée ni chaude, 10 minutes.',
-    ),
+    conduct.compareDocumentPosition(
+      screen.getByText(/^Si personne n’est avec toi/),
+    ) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy()
+  for (const line of [
+    'Fumée ou feu : sors de la pièce. Ne reviens rien chercher.',
+    'Pile bouton avalée, même peut-être : ne bois rien, ne mange rien, et ton adulte appelle le 15 tout de suite.',
+    'Du mal à respirer : sors de la pièce, à l’air frais.',
+    'Brûlure : tout de suite sous l’eau du robinet, ni glacée ni chaude, 10 minutes. Puis montre la brûlure à ton adulte.',
+  ]) {
+    const shown = screen.getByText(line)
+    expect(
+      shown.compareDocumentPosition(screen.getAllByRole('link')[0]!) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      line,
+    ).toBeTruthy()
+  }
   expect(screen.getByText('Numéros vérifiés le 25/12/2026.')).toBeTruthy()
   expect(screen.getByText(/^Si personne n’est avec toi/)).toBeTruthy()
   expect(document.body.textContent).not.toMatch(/\p{Extended_Pictographic}/u)
@@ -63,7 +79,11 @@ it('states what the assistant sends and keeps, in English too', async () => {
   expect(screen.getByText(/up to 7 years/)).toBeTruthy()
   expect(screen.getByText(/A backup of the workshop/)).toBeTruthy()
   // No guarantee it cannot hold.
-  expect(screen.getByText(/It is instructed never to say/)).toBeTruthy()
+  expect(screen.getByText(/It is told never to say/)).toBeTruthy()
+  expect(screen.getByText(/but it may miss some/)).toBeTruthy()
+  expect(
+    screen.getByText(/Prométhée also keeps the assistant closed by default/),
+  ).toBeTruthy()
   expect(document.body.textContent).not.toMatch(/never says that a gesture/)
   expect(screen.getByText(/art\. 45/)).toBeTruthy()
   expect(document.body.textContent).not.toMatch(/complies with/)

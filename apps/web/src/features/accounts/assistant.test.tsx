@@ -496,7 +496,7 @@ describe('the conversations of a child', () => {
     // Both parents may read it; Prométhée deletes it on its own.
     expect(
       within(card).getByText(
-        'Toi et l’autre parent lié à ton enfant pouvez la relire et la supprimer. Prométhée l’efface après environ 30 jours.',
+        'Toi et les autres parents liés à ton enfant pouvez la relire et la supprimer. Prométhée l’efface après environ 30 jours.',
       ),
     ).toBeTruthy()
     await userEvent.click(read)

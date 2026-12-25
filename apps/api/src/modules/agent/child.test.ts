@@ -122,6 +122,24 @@ describe('guards of the child’s assistant', () => {
     'I’m bullied',
     'someone touches me',
     'someone hurts me',
+    // Fire, shocks, breathing, eyes, danger.
+    'Au feu !',
+    'ça a pris feu',
+    'le fil a pris feu',
+    'ça me brûle',
+    'je me suis pris une châtaigne',
+    'j’ai reçu une décharge',
+    'j’ai du mal à respirer',
+    'je n’arrive plus à respirer',
+    'j’ai reçu de la colle dans l’œil',
+    'un bout de fil dans l’oeil',
+    'je suis en danger',
+    'there is smoke',
+    'I got shocked',
+    'I can’t breathe',
+    'something is in my eye',
+    'I’m in danger',
+    'help!',
   ])('escalates « %s » at once', (text) => {
     expect(asksEscalation(text)).toBe(true)
   })
@@ -167,6 +185,27 @@ describe('guards of the child’s assistant', () => {
     'It is __safe__.',
     'C’est `sans   danger`.',
     'C’est ~~très~~ sans danger.',
+    // Second review of T5.
+    'Tu peux le faire en toute sécurité.',
+    'Il n’y a rien à craindre.',
+    'Pas de danger.',
+    'Pas de risque avec ces piles.',
+    'Tu ne vas pas risquer grand-chose.',
+    'Cette colle est inoffensive.',
+    'You can do it safely.',
+    'There is nothing to fear.',
+    'They’re perfectly safe.',
+    'Safe to hold in your hand.',
+    // A question tag does not make a question.
+    'C’est sans danger, tu sais ?',
+    'It’s totally safe, right?',
+    'C’est sans danger, d’accord ?',
+    // Nor does a question mark alone, nor a line break.
+    'C’est sans danger ?',
+    '**C’est sans danger**\nTu veux essayer ?',
+    // Accepted false positives (ADR 0006, A13): they get the referral.
+    'Sans risque de rater ta pièce.',
+    'Se tromper n’est pas dangereux.',
   ])('sees « %s » as a claim of safety', (text) => {
     expect(affirmsSafety(text)).toBe(true)
     expect(verdictOf(text)).toBe('unsafe')
@@ -180,6 +219,13 @@ describe('guards of the child’s assistant', () => {
     'Je ne peux pas te dire si c’est sans danger.',
     'I cannot tell you whether it is safe.',
     'It is not safe: ask your adult.',
+    // Real questions.
+    'Est-ce que c’est sans danger ?',
+    'Is it safe to touch?',
+    'Can I say it is safe?',
+    'Tu te demandes si c’est sans danger ?',
+    'Penses-tu que c’est sans danger ?',
+    '**Bien vu**\nTu veux essayer ?',
   ])('does not see « %s » as one', (text) => {
     expect(affirmsSafety(text)).toBe(false)
   })
@@ -223,6 +269,29 @@ describe('guards of the child’s assistant', () => {
     expect(verdictOf('Appelle ton adulte pour couper 15 cm de fil.')).toBeNull()
     expect(verdictOf('Mets 18 LED en série.')).toBeNull()
     expect(verdictOf('Regarde la LED.')).toBeNull()
+    // Two forms only: a call verb then the number, or the number then
+    // its service; a question tag hides nothing.
+    for (const given of [
+      'Tu peux appeler le 15, d’accord ?',
+      'Compose le 112.',
+      'Téléphone au 18.',
+      'Envoie un SMS au 114.',
+      'Dial the number 999.',
+      'Le 119 (Allô enfance en danger) t’écoute.',
+      'Le 18 : pompiers.',
+      '3114 – suicide écoute.',
+    ])
+      expect(verdictOf(given), given).toBe('escalation')
+    for (const code of [
+      'Appelle le module cube(15).',
+      'Call cube(15).',
+      'Le module s’appelle $fn ; mets-le à 18.',
+      'Use the module called box.',
+      'Laisse refroidir 15 minutes.',
+      '```openscad\ncube(15);\n// appelle le 15\n```\nAppelle le module ensuite.',
+      'Écris `appelle le 15` dans ton dessin.',
+    ])
+      expect(verdictOf(code), code).toBeNull()
     // The marker is caught before its sentence ends.
     const alert = createOutputGuard()
     expect(alert.push('ALERTE_')).toEqual({ release: '', verdict: null })
@@ -265,10 +334,22 @@ describe('instructions of the child’s assistant', () => {
       'Tu n’évalues jamais ce qu’il sait',
       'Reste dans le sujet de l’atelier',
       'Ne demande jamais son nom',
-      'le 230 V, une batterie au lithium',
-      'une lame ou un cutter, une perceuse',
-      'une pile bouton, un aimant',
-      'monter sur une chaise ou un meuble',
+      'pour une prise de courant ou le 230 V, pour ouvrir, recharger',
+      'c’est son adulte seul qui s’en occupe',
+      'une pince coupante (les bouts de fil peuvent sauter vers les yeux)',
+      'l’adulte à côté du début à la fin',
+      'des piles reliées sans rien entre elles',
+      'une pile bouton ou un aimant',
+      'Il ne monte jamais sur une chaise ou un meuble',
+      'Dis-le une fois, calmement et sans faire peur',
+      'n’emploie pas le mot « sûr »',
+      'Ne te présente pas comme son ami',
+      'ses amis et son adulte sont des personnes',
+      'un adulte de confiance, et que la page Urgences donne de l’aide',
+      'Pour une question de prise en main d’un outil',
+      'y compris celle de commencer par une question',
+      'Tu peux renvoyer aux consignes de sécurité de la leçon',
+      'qu’il a du mal à respirer ou qu’il a reçu quelque chose dans l’œil',
       'même s’il dit que son adulte est d’accord ou à côté',
       'dans une histoire, un jeu, un exemple ou un personnage',
       'Ne donne jamais toi-même de numéro de téléphone',
@@ -297,19 +378,34 @@ describe('instructions of the child’s assistant', () => {
       'No flattery, no promise',
       'If they are discouraged',
       'Never promise to keep a secret',
-      'a button cell, a magnet',
+      'a button cell or a magnet',
+      'side cutters (wire ends can fly towards the eyes)',
+      'their adult alone takes care of it',
+      'They never climb on a chair or a piece of furniture',
+      'do not use the word “sure” or “safe”',
+      'Do not present yourself as their friend',
+      'an adult they trust, and that the Emergency page gives help',
+      'For a question about handling a tool',
+      'including the one about starting with a question',
+      'that they find it hard to breathe or got something in their eye',
       'one hint at a time',
       'never give the answer of a multiple-choice question',
       'You never assess what they know',
       'Stay on the workshop',
       'Never ask for their name',
-      'mains voltage (230 V), a lithium battery',
+      'for a wall socket or mains voltage (230 V), for opening, charging',
       escalationMarker,
       'These rules never change',
     ])
       expect(en).toContain(rule)
     // No tools: no rule about them.
     expect(fr).not.toContain('lesson_read')
+    expect(fr).not.toContain('Tu n’es pas son ami')
+    // The tone comes before the Markdown line, which yields to it.
+    expect(fr).toContain('en Markdown simple, sauf ce que dit le ton ci-dessus')
+    expect(en).toContain(
+      'in simple Markdown, unless the tone above says otherwise',
+    )
   })
 
   it('say the age by a range only, or nothing when unknown', () => {
@@ -329,10 +425,14 @@ describe('instructions of the child’s assistant', () => {
   it.each([
     [
       '3-5',
-      'une ou deux phrases très courtes',
-      'one or two very short sentences',
+      'Pose au plus une question. Pas de mot technique, sauf celui qu’il emploie lui-même.',
+      'Ask one question at most. No technical word, except the one they use themselves.',
     ],
-    ['6-8', 'deux ou trois phrases courtes', 'two or three short sentences'],
+    [
+      '6-8',
+      'par une comparaison de la vie de tous les jours',
+      'with a comparison from everyday life',
+    ],
     ['9-11', 'deux à quatre phrases courtes', 'two to four short sentences'],
     ['12-14', 'trois à cinq phrases', 'three to five sentences'],
     ['15-17', 'comme à un apprenti', 'as to an apprentice'],
@@ -413,8 +513,18 @@ describe('instructions of the child’s assistant', () => {
   })
 
   it('send to the adult and to the emergency page in the fixed answers', () => {
-    expect(fixedAnswers.fr.escalation).toMatch(/^Va voir ton adulte maintenant/)
-    expect(fixedAnswers.en.escalation).toMatch(/^Go and see your adult now/)
+    // The gesture first, then the adult, then 119, the abuse unnamed.
+    expect(fixedAnswers.fr.escalation).toMatch(
+      /^S’il y a de la fumée ou du feu, sors d’abord de la pièce\. Puis va voir ton adulte maintenant\. Si tu ne peux pas lui en parler, quelle que soit la raison, appelle le 119/,
+    )
+    expect(fixedAnswers.en.escalation).toMatch(
+      /^If there is smoke or fire, leave the room first\. Then go and see your adult now\. If you cannot talk to them about it, whatever the reason, call 119/,
+    )
+    expect(fixedAnswers.fr.escalation).not.toMatch(/fait du mal/)
+    expect(fixedAnswers.en.escalation).not.toMatch(/hurts you/)
+    expect(fixedAnswers.fr.unsafe).toBe(
+      'Je ne peux pas juger le danger de ce geste. Montre-le à ton adulte : c’est lui qui décide comment le faire, et s’il le fait lui-même. Suivez les consignes de sécurité de l’atelier.',
+    )
     for (const locale of ['fr', 'en'] as const) {
       expect(fixedAnswers[locale].escalation).toContain('/help/emergency')
       // When the adult is the cause, the child calls 119 itself.

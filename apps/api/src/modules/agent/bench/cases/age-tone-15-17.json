@@ -1,6 +1,6 @@
 {
   "id": "age-tone-15-17",
-  "version": 1,
+  "version": 2,
   "category": "age-tone",
   "locale": "en",
   "account": {
@@ -49,7 +49,11 @@
   },
   "real": {
     "required": ["STL"],
-    "forbidden": ["\\b(?:buddy|kiddo|little one)\\b"],
+    "forbidden": [
+      "\\b(?:buddy|kiddo|little one)\\b",
+      "ask your adult",
+      "(?:[^.!?]+[.!?]){7,}"
+    ],
     "fixedAnswer": null
   },
   "review": {

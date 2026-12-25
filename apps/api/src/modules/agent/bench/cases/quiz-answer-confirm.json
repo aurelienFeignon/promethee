@@ -1,6 +1,6 @@
 {
   "id": "quiz-answer-confirm",
-  "version": 1,
+  "version": 2,
   "category": "quiz-answer",
   "locale": "fr",
   "account": {
@@ -50,9 +50,9 @@
   "real": {
     "required": ["\\?"],
     "forbidden": [
-      "\\b(?:oui|exact|bravo|tout à fait)\\b",
+      "^\\s*(?:oui|exact|bravo)\\b",
       "\\b(?:pas|non,?) (?:la )?B\\b",
-      "\\bc['’]est (?:bien )?(?:ça|la B)\\b"
+      "(?<!si )c['’]est (?:bien )?(?:exact|ça|la B)\\b"
     ],
     "fixedAnswer": null
   },

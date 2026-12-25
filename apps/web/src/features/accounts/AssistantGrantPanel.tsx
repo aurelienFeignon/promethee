@@ -16,6 +16,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
+  assistantAutonomyAge,
   assistantNotice,
   assistantNoticeVersion,
   assistantTiers,
@@ -172,9 +173,6 @@ function GrantSummary({
   )
 }
 
-/** The age from which a parent may open the assistant without an adult. */
-const autonomyAge = 9
-
 /** Opens the assistant, or changes how it is open. */
 function GrantForm({
   child,
@@ -201,8 +199,9 @@ function GrantForm({
   const [credentialId, setCredentialId] = useState(
     assistant?.credentialId ?? '',
   )
-  // Before 9, the assistant opens with an adult only (ADR 0006, T5).
-  const young = child.age !== null && child.age < autonomyAge
+  // Before 9, or without a birth month, the assistant opens with an
+  // adult only (ADR 0006, T5, A3).
+  const young = child.age === null || child.age < assistantAutonomyAge
   const [mode, setMode] = useState<PrivilegeMode>(
     young ? 'WITH_ADULT' : (assistant?.mode ?? 'WITH_ADULT'),
   )

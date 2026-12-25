@@ -910,7 +910,7 @@ function childApi({
 
 const session = { ...conversation, model: 'claude-haiku-5-5', current: true }
 const ended =
-  'La séance s’arrête ici. Tu pourras reprendre plus tard, avec ton adulte.'
+  'La séance s’arrête ici. Ce n’est pas de ta faute. Va voir ton adulte : tu pourras reprendre plus tard.'
 
 describe('AssistantPanel for a child', () => {
   it('shows a card, with no field, while no parent opened it', async () => {
@@ -991,6 +991,21 @@ describe('AssistantPanel for a child', () => {
     expect(
       calls.find(({ path }) => path === '/me/assistant/assent')?.body,
     ).toEqual({ noticeVersion })
+  })
+
+  it('asks the parent code of an 8-year-old whose grant was stored AUTONOMOUS', async () => {
+    // The API gives the mode it works in now (A3): WITH_ADULT before 9.
+    childApi({
+      routes: {
+        'GET /me': () => ({
+          body: { ...learner, age: 8, assistant: withAdult },
+        }),
+      },
+    })
+    await renderWithProviders(<ChildHeader />)
+    const panel = await openPanel()
+    expect(await within(panel).findByLabelText(/^Code parent/)).toBeTruthy()
+    expect(within(panel).queryByLabelText('Ta question')).toBeNull()
   })
 
   it('opens a session with the parent code, then asks it again once closed', async () => {

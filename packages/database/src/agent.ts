@@ -114,15 +114,26 @@ export function createAgentRepository(client: PrismaClient) {
       since: Date
       now: Date
       ids: { usage: string; user: string; assistant: string }
+      /**
+       * A child's turn: the session it was checked in, still the
+       * conversation's, or nothing begins (an escalation closed it).
+       */
+      sessionHash?: string
     }) =>
       client.$transaction(async (transaction) => {
         const { conversationId, now, ids } = turn
-        // The client runs one operation at a time: no deletion can come
-        // between this read and the writes below.
-        const found = await transaction.agentConversation.count({
+        // The client runs one operation at a time: no deletion nor
+        // closing can come between this read and the writes below.
+        const found = await transaction.agentConversation.findFirst({
           where: { id: conversationId, ownerId: turn.ownerId },
+          select: { sessionHash: true },
         })
         if (!found) return 'MISSING' as const
+        if (
+          turn.sessionHash !== undefined &&
+          found.sessionHash !== turn.sessionHash
+        )
+          return 'SESSION_CLOSED' as const
         const used = await transaction.agentUsage.count({
           where: usageSince(turn.ownerId, turn.since),
         })

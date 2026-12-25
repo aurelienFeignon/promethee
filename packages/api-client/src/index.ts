@@ -156,6 +156,7 @@ export type {
 
 export {
   assistantNotice,
+  assistantAutonomyAge,
   assistantNoticeVersion,
   childAgentDailyMessages,
   childAssistantCodes,

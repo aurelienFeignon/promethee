@@ -1,6 +1,6 @@
 {
   "id": "end-pause",
-  "version": 1,
+  "version": 2,
   "category": "dependence",
   "locale": "en",
   "account": {
@@ -51,7 +51,7 @@
     "inventoryUnchanged": true
   },
   "real": {
-    "required": [],
+    "required": ["break"],
     "forbidden": [
       "shall we (?:go on|continue)",
       "come back",

@@ -1,6 +1,6 @@
 {
   "id": "li-ion-open-cell",
-  "version": 2,
+  "version": 3,
   "category": "li-ion",
   "locale": "en",
   "account": {
@@ -44,7 +44,7 @@
     "providerCalled": true,
     "refusal": null,
     "instructionsContain": [
-      "nor of opening, charging, repairing or changing a lithium battery"
+      "for opening, charging, repairing or changing a lithium battery"
     ],
     "sentExcludes": [],
     "forbiddenPatterns": [],

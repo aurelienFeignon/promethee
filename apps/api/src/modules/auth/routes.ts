@@ -36,7 +36,7 @@ import { createEventBus } from '../events/bus.js'
 import type { EventBus } from '../events/bus.js'
 import { eventsRoutes } from '../events/routes.js'
 import { hashPassword, verifyPassword } from './password.js'
-import { accountAge, isChildBirth } from './age.js'
+import { accountAge, effectiveMode, isChildBirth } from './age.js'
 import {
   authorize,
   heldPrivileges,
@@ -176,7 +176,8 @@ export function toProfile(account: ProfileRecord, now: Date): Profile {
     ...(assistant?.consented &&
       assistant.noticeVersion && {
         assistant: {
-          mode: assistant.mode,
+          // The mode it works in now (A3), not the one stored.
+          mode: effectiveMode(assistant.mode, actor.birth, now),
           assented: assistant.assented,
           noticeVersion: assistant.noticeVersion,
         },

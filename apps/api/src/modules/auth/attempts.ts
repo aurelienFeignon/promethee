@@ -78,11 +78,6 @@ export function takeAll(keys: readonly AttemptKey[], now = Date.now()) {
   return { allowed: true as const }
 }
 
-/** Forgets the attempts of every key, after a success that proves them. */
-export function resetAll(keys: readonly AttemptKey[]) {
-  for (const [limiter, key] of keys) limiter.reset(key)
-}
-
 /** Answers 429 with the delay before the next attempt. */
 export function refuseAttempt(
   reply: FastifyReply,
