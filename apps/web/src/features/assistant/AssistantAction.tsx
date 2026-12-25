@@ -10,12 +10,14 @@ import { credentialsKey } from '@promethee/api-client'
 import { useApiClient, useInfo } from '../../api'
 import { credentialsPath } from '../accounts/AccountLinks'
 import { AssistantPanel } from './AssistantPanel'
+import { useAssistantSubject } from './AssistantSubject'
 
 /**
  * « Ask the assistant » in the header bar of an adult (ADR 0006, T3): it
  * opens the panel when the server holds a keyring key and the adult a
- * provider key, and leads to the keys page otherwise. A child never sees
- * it: the assistant opens to children in T5.
+ * provider key, and leads to the keys page otherwise. On a lesson or a
+ * project, the panel is about that element (T4). A child never sees it:
+ * the assistant opens to children in T5.
  */
 export function AssistantAction({
   userId,
@@ -36,6 +38,8 @@ export function AssistantAction({
   const compact = useMediaQuery((theme: Theme) => theme.breakpoints.down('sm'))
   const [open, setOpen] = useState(false)
   const [opened, setOpened] = useState(false)
+  // The lesson or the project shown, when the page declares one.
+  const subject = useAssistantSubject()
   if (!info.isSuccess || (available && !credentials.isSuccess)) return null
   const icon = <AutoAwesomeOutlined />
   if (!available || !credentials.data?.length) {
@@ -77,7 +81,17 @@ export function AssistantAction({
           keys={credentials.data}
           open={open}
           onClose={() => setOpen(false)}
-          context={context}
+          context={
+            subject
+              ? t(
+                  subject.context.kind === 'lesson'
+                    ? 'aboutLesson'
+                    : 'aboutProject',
+                  { title: subject.label },
+                )
+              : context
+          }
+          subject={subject?.context}
         />
       )}
     </>

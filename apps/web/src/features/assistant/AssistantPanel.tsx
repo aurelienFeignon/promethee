@@ -41,17 +41,22 @@ import {
   maxAgentMessageLength,
 } from '@promethee/api-client'
 import type {
+  AgentContext,
   AgentConversationDetail,
+  AgentMissing,
   ApiError,
   ProviderCredential,
   AgentMessage,
   AgentModel,
+  AgentStreamEvent,
 } from '@promethee/api-client'
 import { useApiClient } from '../../api'
 import { NativeSelectField } from '../../components/NativeSelectField'
 import { QueryState } from '../../components/QueryState'
 import { monoFontFamily, raisedSx } from '../../theme'
 import { Markdown } from './Markdown'
+import { MissingList, ToolCalls } from './ToolActivity'
+import type { ShownCall } from './ToolActivity'
 
 /** Width of the drawer on large screens. */
 const drawerWidth = 480
@@ -98,19 +103,51 @@ export function streamingPoll(messages: AgentMessage[], now: number) {
     : false
 }
 
+/**
+ * What the stream told of the tools of an answer: its calls as they go,
+ * by identifier, and the results of `project_missing`, which REST never
+ * gives back.
+ */
+export interface LiveTools {
+  calls: (ShownCall & { id: string })[]
+  missing: AgentMissing[]
+}
+
+/** The tools of a turn after one more event of its stream. */
+function withToolEvent(
+  live: LiveTools | undefined,
+  event: Extract<AgentStreamEvent, { type: 'tool' }>,
+): LiveTools {
+  const { calls = [], missing = [] } = live ?? {}
+  const call = { id: event.id, name: event.name, status: event.status }
+  return {
+    calls: calls.some(({ id }) => id === event.id)
+      ? calls.map((known) => (known.id === event.id ? call : known))
+      : [...calls, call],
+    missing: event.missing ? [...missing, event.missing] : missing,
+  }
+}
+
 /** A message; only the one that streams renders again at each piece. */
 const MessageBubble = memo(function MessageBubble({
   message,
   onResume,
   resumable,
+  live,
 }: {
   message: AgentMessage
   onResume: () => void
   resumable: boolean
+  /** The tools of the answer, as its stream told them. */
+  live?: LiveTools
 }) {
   const { t } = useTranslation('assistant')
   const mine = message.role === 'USER'
   const ended = message.status === 'STOPPED' || message.status === 'FAILED'
+  // Once stored, the message tells its calls; while it streams, the stream.
+  const calls: readonly ShownCall[] = message.toolCalls.length
+    ? message.toolCalls
+    : (live?.calls ?? [])
   return (
     <Box
       component="li"
@@ -125,6 +162,11 @@ const MessageBubble = memo(function MessageBubble({
       <Typography component="span" sx={visuallyHidden}>
         {t(mine ? 'you' : 'assistant')}
       </Typography>
+      {!mine && (
+        <Box sx={{ px: 1 }}>
+          <ToolCalls calls={calls} />
+        </Box>
+      )}
       <Box
         sx={{
           ...raisedSx,
@@ -138,6 +180,11 @@ const MessageBubble = memo(function MessageBubble({
       >
         {mine ? message.content : <Markdown source={message.content} />}
         {!mine && message.status === 'STREAMING' && !message.content && '…'}
+        {live?.missing.map((missing, index) => (
+          <Box key={index} sx={{ mt: 3 }}>
+            <MissingList missing={missing} />
+          </Box>
+        ))}
       </Box>
       {!mine && ended && (
         <Stack spacing={1} sx={{ px: 1 }}>
@@ -186,14 +233,17 @@ export function AssistantPanel({
   open,
   onClose,
   context,
+  subject,
 }: {
   userId: string
   /** The adult's provider keys, one at least. */
   keys: readonly ProviderCredential[]
   open: boolean
   onClose: () => void
-  /** What the panel is about: the destination it was opened from. */
+  /** What the panel is about: the element or the destination shown. */
   context: string
+  /** The lesson or the project shown, sent with each message. */
+  subject?: AgentContext
 }) {
   const { t } = useTranslation(['assistant', 'errors', 'common'])
   const client = useApiClient()
@@ -212,6 +262,8 @@ export function AssistantPanel({
     id: string | null
     text: string
   } | null>(null)
+  /** The tools of the answers of this session, by message. */
+  const [live, setLive] = useState<Record<string, LiveTools>>({})
   const [problem, setProblem] = useState<Problem | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [clearing, setClearing] = useState(false)
@@ -290,9 +342,17 @@ export function AssistantPanel({
         setChosen(id)
       }
       const conversationId = id
+      let answer = ''
       const final = await client.sendAgentMessage(conversationId, text, {
+        context: subject,
         onEvent: (event) => {
-          if (event.type === 'start') {
+          if (event.type === 'tool')
+            setLive((known) => ({
+              ...known,
+              [answer]: withToolEvent(known[answer], event),
+            }))
+          else if (event.type === 'start') {
+            answer = event.assistantMessage.id
             patch(conversationId, (messages) =>
               upsert(messages, event.userMessage, event.assistantMessage),
             )
@@ -581,6 +641,7 @@ export function AssistantPanel({
                   Boolean(conversation?.credentialId)
                 }
                 onResume={resume}
+                live={live[message.id]}
               />
             ))}
           </Stack>

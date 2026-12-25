@@ -1,0 +1,144 @@
+import { Box, Chip, Stack, Typography } from '@mui/material'
+import BlockOutlined from '@mui/icons-material/BlockOutlined'
+import ManageSearchOutlined from '@mui/icons-material/ManageSearchOutlined'
+import { useTranslation } from 'react-i18next'
+import { formatQuantity } from '@promethee/api-client'
+import type { AgentMissing, AgentToolCall } from '@promethee/api-client'
+import { monoFontFamily, raisedSx } from '../../theme'
+
+/** A call as the panel shows it: under way, or ended. */
+export interface ShownCall {
+  name: AgentToolCall['name']
+  status: 'running' | AgentToolCall['status']
+}
+
+const monoSx = {
+  fontFamily: monoFontFamily,
+  fontSize: '0.75rem',
+  letterSpacing: '0.02em',
+} as const
+
+/**
+ * The tools an answer used, told discreetly (« A consulté l’inventaire »):
+ * the name of the tool and its end, never its result.
+ */
+export function ToolCalls({ calls }: { calls: readonly ShownCall[] }) {
+  const { t } = useTranslation('assistant')
+  if (!calls.length) return null
+  return (
+    <Stack
+      component="ul"
+      aria-label={t('toolsUsed')}
+      spacing={0.5}
+      sx={{ m: 0, p: 0, listStyle: 'none' }}
+    >
+      {calls.map((call, index) => {
+        const target = t(`toolTarget_${call.name}`)
+        const text =
+          call.status === 'running' || call.status === 'ok'
+            ? t(`tool_${call.name}_${call.status}`)
+            : t(call.status === 'refused' ? 'toolRefused' : 'toolFailed', {
+                target,
+              })
+        const Icon =
+          call.status === 'refused' ? BlockOutlined : ManageSearchOutlined
+        return (
+          <Stack
+            key={index}
+            component="li"
+            direction="row"
+            spacing={1}
+            sx={{ alignItems: 'center' }}
+          >
+            <Icon
+              fontSize="inherit"
+              color={call.status === 'running' ? 'info' : 'disabled'}
+              aria-hidden
+            />
+            <Typography
+              component="span"
+              sx={monoSx}
+              color={call.status === 'running' ? 'info.main' : 'text.secondary'}
+            >
+              {text}
+            </Typography>
+          </Stack>
+        )
+      })}
+    </Stack>
+  )
+}
+
+/**
+ * « What is missing », as the API computed it (`project_missing`): one
+ * line per material, with the chip « déjà dans ton inventaire » or « il
+ * te manque » of the Stitch screen. The statuses come from the tool's
+ * structured result, never from the text of the model.
+ */
+export function MissingList({ missing }: { missing: AgentMissing }) {
+  const { t } = useTranslation(['assistant', 'inventory'])
+  const quantity = (
+    unit: AgentMissing['lines'][number]['unit'],
+    value: number,
+  ) => formatQuantity(t, unit, value)
+  if (!missing.lines.length)
+    return (
+      <Typography variant="body2" color="text.secondary">
+        {t('missingEmpty')}
+      </Typography>
+    )
+  return (
+    <Stack
+      component="ul"
+      aria-label={t('missingTitle')}
+      spacing={2}
+      sx={{ m: 0, p: 0, listStyle: 'none' }}
+    >
+      {missing.lines.map((line, index) => {
+        const short = line.status === 'short'
+        return (
+          <Stack
+            key={index}
+            component="li"
+            spacing={1}
+            sx={{ ...raisedSx, px: 3, py: 2, borderRadius: 2 }}
+          >
+            <Stack
+              direction="row"
+              spacing={2}
+              useFlexGap
+              sx={{ alignItems: 'center', flexWrap: 'wrap' }}
+            >
+              <Typography
+                component="span"
+                sx={{
+                  fontFamily: monoFontFamily,
+                  fontWeight: 600,
+                  flexGrow: 1,
+                }}
+              >
+                {line.name}
+              </Typography>
+              <Chip
+                size="small"
+                variant="outlined"
+                color={short ? 'warning' : 'info'}
+                label={t(short ? 'missingShort' : 'missingHave')}
+                sx={{ fontFamily: monoFontFamily, borderRadius: 1 }}
+              />
+            </Stack>
+            <Box component="span" sx={{ ...monoSx, color: 'text.secondary' }}>
+              {t('missingQuantities', {
+                required: quantity(line.unit, line.required),
+                available: quantity(line.unit, line.available),
+              })}
+              {line.status === 'low' && ` · ${t('missingLow')}`}
+              {short &&
+                ` · ${t('missingShortage', { shortage: quantity(line.unit, line.shortage) })}`}
+            </Box>
+          </Stack>
+        )
+      })}
+    </Stack>
+  )
+}

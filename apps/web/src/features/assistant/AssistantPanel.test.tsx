@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -10,6 +11,8 @@ import {
   renderWithProviders,
 } from '../../test/render'
 import { AssistantAction } from './AssistantAction'
+import { AssistantSubjectProvider, useDeclareSubject } from './AssistantSubject'
+import type { AssistantSubject } from './AssistantSubject'
 import { AgentLimitPanel } from './AgentLimitPanel'
 import { streamingPoll, streamingPollMs } from './AssistantPanel'
 import type { AgentMessage } from '@promethee/api-client'
@@ -654,5 +657,213 @@ describe('AgentLimitPanel', () => {
     ).toBeTruthy()
     saving.resolve(apiError('DATABASE_UNAVAILABLE', 503))
     expect(await screen.findByText('La base est indisponible.')).toBeTruthy()
+  })
+})
+
+describe('assistant tools', () => {
+  it('tells the tools of an answer and the chips the API computed', async () => {
+    const stream = turnStream()
+    const projectId = '9f7d4f08-2d43-4b61-9c39-2f1ab8a0f401'
+    const answer = message({
+      content: 'Il te manque un pont en H.',
+      status: 'COMPLETE',
+      toolCalls: [
+        { name: 'project_missing', status: 'ok', size: 300 },
+        { name: 'inventory_search', status: 'refused', size: 30 },
+        { name: 'unknown', status: 'error', size: 0 },
+      ],
+    })
+    const calls = api({
+      messages: () => stream.response,
+      detail: { ...conversation, messages: [question, answer] },
+    }).calls
+    function ProjectShown({ subject }: { subject: AssistantSubject | null }) {
+      useDeclareSubject(subject)
+      return null
+    }
+    await renderWithProviders(
+      <AssistantSubjectProvider>
+        <ProjectShown
+          subject={{
+            context: { kind: 'project', projectId },
+            label: 'Construire notre robot',
+          }}
+        />
+        <AssistantAction userId={parent.id} context="Projets" />
+      </AssistantSubjectProvider>,
+    )
+    const panel = await openPanel()
+    // The subtitle names the project shown, not the destination.
+    expect(
+      within(panel).getByText('À propos de : Projet · Construire notre robot'),
+    ).toBeTruthy()
+    await userEvent.type(
+      within(panel).getByLabelText('Ta question'),
+      'Il me faut quoi ?{Enter}',
+    )
+    await waitFor(() =>
+      expect(
+        calls.find(({ path }) => path.endsWith('/messages'))?.body,
+      ).toEqual({
+        content: 'Il me faut quoi ?',
+        context: { kind: 'project', projectId },
+      }),
+    )
+    stream.send({
+      type: 'start',
+      userMessage: question,
+      assistantMessage: message(),
+    })
+    stream.send({
+      type: 'tool',
+      id: 'c1',
+      name: 'project_missing',
+      status: 'running',
+    })
+    const log = within(panel).getByRole('log')
+    expect(
+      await within(log).findByText('Compare le matériel à l’inventaire…'),
+    ).toBeTruthy()
+    stream.send({
+      type: 'tool',
+      id: 'c1',
+      name: 'project_missing',
+      status: 'ok',
+      missing: {
+        projectId,
+        lines: [
+          {
+            name: 'Moteur CC avec réducteur',
+            unit: 'PIECE',
+            required: 2,
+            available: 4,
+            shortage: 0,
+            status: 'ok',
+          },
+          {
+            name: 'Batterie',
+            unit: 'PIECE',
+            required: 1,
+            available: 2,
+            shortage: 0,
+            status: 'low',
+          },
+          {
+            name: 'Pont en H L298N',
+            unit: 'PIECE',
+            required: 1,
+            available: 0,
+            shortage: 1,
+            status: 'short',
+          },
+        ],
+      },
+    })
+    const list = await within(log).findByRole('list', {
+      name: 'Matériel du projet, comparé à l’inventaire',
+    })
+    const lines = within(list).getAllByRole('listitem')
+    expect(lines).toHaveLength(3)
+    expect(within(lines[0]!).getByText('déjà dans ton inventaire')).toBeTruthy()
+    expect(within(lines[1]!).getByText(/stock bas après usage/)).toBeTruthy()
+    expect(within(lines[2]!).getByText('il te manque')).toBeTruthy()
+    expect(within(lines[2]!).getByText(/manque 1 pièce/)).toBeTruthy()
+    stream.send({ type: 'tool', id: 'c2', name: 'unknown', status: 'error' })
+    stream.send({ type: 'end', message: answer })
+    stream.close()
+    // Once read again by REST, the calls come from the stored message; the
+    // chips stay, from the stream.
+    expect(
+      await within(log).findByText('A comparé le matériel à l’inventaire'),
+    ).toBeTruthy()
+    expect(within(log).getByText('Lecture refusée : l’inventaire')).toBeTruthy()
+    expect(
+      within(log).getByText('Lecture impossible : un outil inconnu'),
+    ).toBeTruthy()
+    expect(within(log).getByText('Pont en H L298N')).toBeTruthy()
+  })
+
+  it('tells a project without materials, and the destination elsewhere', async () => {
+    const stream = turnStream()
+    const { calls } = api({ messages: () => stream.response })
+    await renderWithProviders(
+      <AssistantSubjectProvider>
+        <AssistantAction userId={parent.id} context="Bibliothèque" />
+      </AssistantSubjectProvider>,
+    )
+    const panel = await openPanel()
+    expect(within(panel).getByText('À propos de : Bibliothèque')).toBeTruthy()
+    await userEvent.type(
+      within(panel).getByLabelText('Ta question'),
+      'Il manque quoi ?{Enter}',
+    )
+    await waitFor(() =>
+      expect(calls.some(({ path }) => path.endsWith('/messages'))).toBe(true),
+    )
+    stream.send({
+      type: 'start',
+      userMessage: question,
+      assistantMessage: message(),
+    })
+    stream.send({
+      type: 'tool',
+      id: 'c1',
+      name: 'project_missing',
+      status: 'ok',
+      missing: { projectId: conversationId, lines: [] },
+    })
+    expect(
+      await within(panel).findByText(
+        'Ce projet n’a pas encore de matériel prévu.',
+      ),
+    ).toBeTruthy()
+    stream.close()
+  })
+})
+
+describe('assistant subject', () => {
+  it('declares nothing outside its provider, and forgets the page left', async () => {
+    const subject = {
+      context: {
+        kind: 'lesson' as const,
+        courseSlug: 'freecad',
+        moduleSlug: 'discovery',
+        lessonSlug: 'first-sketch',
+      },
+      label: 'Premier croquis',
+    }
+    function Shown() {
+      useDeclareSubject(subject)
+      return null
+    }
+    function Page() {
+      const [shown, setShown] = useState(true)
+      return (
+        <>
+          {shown && <Shown />}
+          <button onClick={() => setShown(false)}>Quitter la leçon</button>
+        </>
+      )
+    }
+    api()
+    // Without the provider (a child's session), declaring does nothing.
+    await renderWithProviders(<Shown />)
+    cleanup()
+    await renderWithProviders(
+      <AssistantSubjectProvider>
+        <Page />
+        <AssistantAction userId={parent.id} context="Parcours" />
+      </AssistantSubjectProvider>,
+    )
+    const panel = await openPanel()
+    expect(
+      within(panel).getByText('À propos de : Leçon · Premier croquis'),
+    ).toBeTruthy()
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Quitter la leçon', hidden: true }),
+    )
+    expect(
+      await within(panel).findByText('À propos de : Parcours'),
+    ).toBeTruthy()
   })
 })

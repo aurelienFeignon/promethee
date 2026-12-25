@@ -39,6 +39,7 @@ import {
 } from '../accounts/AccountLinks'
 import { CredentialsPage } from '../accounts/CredentialsPage'
 import { AssistantAction } from '../assistant/AssistantAction'
+import { AssistantSubjectProvider } from '../assistant/AssistantSubject'
 import { ApprovalsPage } from '../accounts/ApprovalsPage'
 import { FamilyPage } from '../accounts/FamilyPage'
 import { SignUpForm } from '../accounts/SignUpForm'
@@ -186,141 +187,146 @@ export function SessionGate() {
     const profile = session.data
     const adult = profile.role === 'PARENT'
     return (
-      <WorkshopLayout
-        displayName={profile.displayName}
-        role={profile.role}
-        headerAction={
-          adult
-            ? (context) => (
-                <AssistantAction
-                  key={profile.id}
-                  userId={profile.id}
-                  context={context}
-                />
-              )
-            : undefined
-        }
-        photoSrc={
-          photo.data?.image
-            ? `data:image/jpeg;base64,${photo.data.image}`
-            : undefined
-        }
-        profileActions={
-          hasPhoto && (
-            <ProfilePhotoControls
-              key={profile.id}
-              userId={profile.id}
-              hasPhoto={Boolean(photo.data?.image)}
-              loading={photo.isPending}
-            />
-          )
-        }
-        accountActions={
-          <Stack spacing={2}>
-            <AccountLinks profile={profile} />
-            {adult && <DevicesPanel key={profile.id} userId={profile.id} />}
-            {signOut}
-          </Stack>
-        }
-      >
-        <Routes>
-          <Route index element={<App profile={profile} />} />
-          <Route
-            path="projects"
-            element={<ProjectsPage key={profile.id} userId={profile.id} />}
-          />
-          <Route
-            path="projects/:projectId"
-            element={<ProjectPage userId={profile.id} />}
-          />
-          <Route
-            path="workshop/inventory"
-            element={<InventoryPage key={profile.id} userId={profile.id} />}
-          />
-          {(['skills', 'history'] as const).map((view) => (
+      // Pages declare the lesson or the project the assistant is about.
+      <AssistantSubjectProvider key={profile.id}>
+        <WorkshopLayout
+          displayName={profile.displayName}
+          role={profile.role}
+          headerAction={
+            adult
+              ? (context) => (
+                  <AssistantAction
+                    key={profile.id}
+                    userId={profile.id}
+                    context={context}
+                  />
+                )
+              : undefined
+          }
+          photoSrc={
+            photo.data?.image
+              ? `data:image/jpeg;base64,${photo.data.image}`
+              : undefined
+          }
+          profileActions={
+            hasPhoto && (
+              <ProfilePhotoControls
+                key={profile.id}
+                userId={profile.id}
+                hasPhoto={Boolean(photo.data?.image)}
+                loading={photo.isPending}
+              />
+            )
+          }
+          accountActions={
+            <Stack spacing={2}>
+              <AccountLinks profile={profile} />
+              {adult && <DevicesPanel key={profile.id} userId={profile.id} />}
+              {signOut}
+            </Stack>
+          }
+        >
+          <Routes>
+            <Route index element={<App profile={profile} />} />
             <Route
-              key={view}
-              path={progressPaths[view]}
-              element={
-                <ProgressPage
-                  key={profile.id}
-                  userId={profile.id}
-                  canReview={profile.role === 'PARENT'}
-                  view={view}
-                />
-              }
+              path="projects"
+              element={<ProjectsPage key={profile.id} userId={profile.id} />}
             />
-          ))}
-          {/* Addresses from before the progress page was created. */}
-          <Route
-            path="skills"
-            element={<Navigate to={progressPaths.skills} replace />}
-          />
-          <Route
-            path="history"
-            element={<Navigate to={progressPaths.history} replace />}
-          />
-          <Route
-            path="library"
-            element={<LibraryPage key={profile.id} userId={profile.id} />}
-          />
-          <Route
-            path="paths"
-            element={
-              <CatalogPage learnerAge={profile.age} userId={profile.id} />
-            }
-          />
-          <Route
-            path="paths/:courseSlug"
-            element={<CoursePage userId={profile.id} />}
-          />
-          <Route
-            path={lessonPath(':courseSlug', ':moduleSlug', ':lessonSlug')}
-            element={<LessonPage userId={profile.id} />}
-          />
-          <Route
-            path={lessonPlayPath(':courseSlug', ':moduleSlug', ':lessonSlug')}
-            element={
-              <Suspense
-                fallback={
-                  <Typography role="status">
-                    {t('curriculum:loading')}
-                  </Typography>
+            <Route
+              path="projects/:projectId"
+              element={<ProjectPage userId={profile.id} />}
+            />
+            <Route
+              path="workshop/inventory"
+              element={<InventoryPage key={profile.id} userId={profile.id} />}
+            />
+            {(['skills', 'history'] as const).map((view) => (
+              <Route
+                key={view}
+                path={progressPaths[view]}
+                element={
+                  <ProgressPage
+                    key={profile.id}
+                    userId={profile.id}
+                    canReview={profile.role === 'PARENT'}
+                    view={view}
+                  />
                 }
-              >
-                <LessonPlayerPage userId={profile.id} />
-              </Suspense>
-            }
-          />
-          {adult && (
+              />
+            ))}
+            {/* Addresses from before the progress page was created. */}
             <Route
-              path={accountPaths.family}
-              element={<FamilyPage key={profile.id} userId={profile.id} />}
+              path="skills"
+              element={<Navigate to={progressPaths.skills} replace />}
             />
-          )}
-          {adult && (
             <Route
-              path={credentialsPath}
-              element={<CredentialsPage key={profile.id} userId={profile.id} />}
+              path="history"
+              element={<Navigate to={progressPaths.history} replace />}
             />
-          )}
-          {!adult && (
             <Route
-              path={accountPaths.transparency}
+              path="library"
+              element={<LibraryPage key={profile.id} userId={profile.id} />}
+            />
+            <Route
+              path="paths"
               element={
-                <TransparencyPage key={profile.id} userId={profile.id} />
+                <CatalogPage learnerAge={profile.age} userId={profile.id} />
               }
             />
-          )}
-          {profile.operator && (
             <Route
-              path={accountPaths.approvals}
-              element={<ApprovalsPage key={profile.id} userId={profile.id} />}
+              path="paths/:courseSlug"
+              element={<CoursePage userId={profile.id} />}
             />
-          )}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </WorkshopLayout>
+            <Route
+              path={lessonPath(':courseSlug', ':moduleSlug', ':lessonSlug')}
+              element={<LessonPage userId={profile.id} />}
+            />
+            <Route
+              path={lessonPlayPath(':courseSlug', ':moduleSlug', ':lessonSlug')}
+              element={
+                <Suspense
+                  fallback={
+                    <Typography role="status">
+                      {t('curriculum:loading')}
+                    </Typography>
+                  }
+                >
+                  <LessonPlayerPage userId={profile.id} />
+                </Suspense>
+              }
+            />
+            {adult && (
+              <Route
+                path={accountPaths.family}
+                element={<FamilyPage key={profile.id} userId={profile.id} />}
+              />
+            )}
+            {adult && (
+              <Route
+                path={credentialsPath}
+                element={
+                  <CredentialsPage key={profile.id} userId={profile.id} />
+                }
+              />
+            )}
+            {!adult && (
+              <Route
+                path={accountPaths.transparency}
+                element={
+                  <TransparencyPage key={profile.id} userId={profile.id} />
+                }
+              />
+            )}
+            {profile.operator && (
+              <Route
+                path={accountPaths.approvals}
+                element={<ApprovalsPage key={profile.id} userId={profile.id} />}
+              />
+            )}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </WorkshopLayout>
+      </AssistantSubjectProvider>
     )
   }
 

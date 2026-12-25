@@ -14,6 +14,7 @@ import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { EmptyState } from '../../components/EmptyState'
+import { useDeclareSubject } from '../assistant/AssistantSubject'
 import { WorkshopIcon } from '../../components/WorkshopIcon'
 
 function useProjects() {
@@ -195,6 +196,15 @@ export function ProjectPage({ userId }: { userId: string }) {
     queryFn: ({ signal }) => client.getProject(projectId, signal),
     retry: false,
   })
+  // The assistant opened here is about this project (ADR 0006, T4).
+  useDeclareSubject(
+    query.data
+      ? {
+          context: { kind: 'project', projectId: query.data.id },
+          label: query.data.title,
+        }
+      : null,
+  )
   return (
     <Stack
       component="main"

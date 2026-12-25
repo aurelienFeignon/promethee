@@ -21,6 +21,7 @@ import { IconTile, SectionTitle } from '../../components/SectionTitle'
 import { locateLesson, type LessonLink } from './lessonNavigation'
 import { lessonPlayPath, type PlayerState } from './lessonPath'
 import { playerButtonSx } from './player/PlayerActions'
+import { useDeclareSubject } from '../assistant/AssistantSubject'
 
 export function LessonPage({ userId }: { userId: string }) {
   const { courseSlug = '', moduleSlug = '', lessonSlug = '' } = useParams()
@@ -47,6 +48,15 @@ export function LessonPage({ userId }: { userId: string }) {
     moduleSlug === 'discovery' &&
     lessonSlug === 'first-sketch'
   const key = `${userId}/${courseSlug}/${moduleSlug}/${lessonSlug}`
+  // The assistant opened here is about this lesson (ADR 0006, T4).
+  useDeclareSubject(
+    lesson
+      ? {
+          context: { kind: 'lesson', courseSlug, moduleSlug, lessonSlug },
+          label: lesson.title,
+        }
+      : null,
+  )
   return (
     <Stack
       component="main"
