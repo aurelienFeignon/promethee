@@ -242,6 +242,18 @@ describe('user:create', () => {
       (await database.auth.findAccount({ username: 'open' }))!.privileges,
     ).toHaveLength(13)
   })
+  it('reports a database without the migration', async () => {
+    const streams = {
+      ...io('correct horse battery'),
+      databaseUrl: pathToFileURL(join(folder, 'unmigrated-create.db')).href,
+    }
+    expect(
+      await createUser(['PARENT', 'none@example.com', 'None'], streams),
+    ).toBe(1)
+    expect(streams.stderr.text).toBe(
+      'Could not create the account. Check the migration.\n',
+    )
+  })
 })
 
 describe('user:create --born', () => {

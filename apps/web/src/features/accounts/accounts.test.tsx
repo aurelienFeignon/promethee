@@ -608,3 +608,68 @@ it('reports a code that cannot be issued, and links an adult to its family', asy
     within(dialog).queryByRole('link', { name: 'Comptes à valider' }),
   ).toBeNull()
 })
+
+it('reports the refusals of the family page', async () => {
+  const current = {
+    ...child,
+    privileges: [grant('inventory.read')],
+  }
+  mockApi({
+    'GET /children': { body: [current] },
+    [`GET /children/${child.id}/journal`]: emptyJournal,
+    [`GET /children/${child.id}/devices`]: {
+      body: [
+        {
+          id: admin.id,
+          name: 'Tablette',
+          createdAt: at,
+          lastUsedAt: at,
+          current: false,
+        },
+      ],
+    },
+    [`DELETE /children/${child.id}/devices/${admin.id}`]: apiError(
+      'NOT_FOUND',
+      404,
+    ),
+    [`PATCH /children/${child.id}/privileges`]: apiError(
+      'PRIVILEGE_BLOCKED',
+      409,
+      { privilege: 'inventory.write' },
+    ),
+    [`PUT /children/${child.id}/birth`]: apiError('INVALID_REQUEST', 400),
+    [`POST /children/${child.id}/invitations`]: {
+      body: { code: 'WXYZ-2345', expiresAt: at },
+    },
+  })
+  await renderWithProviders(<FamilyPage userId={admin.id} />)
+  const card = await screen.findByRole('region', { name: 'Louve' })
+  await userEvent.click(
+    within(card).getByRole('switch', { name: 'Modifier l’inventaire' }),
+  )
+  expect(
+    await within(card).findByText(/L’autre parent a retiré ce droit/),
+  ).toBeTruthy()
+  await userEvent.selectOptions(
+    within(card).getByLabelText(/^Année de naissance/),
+    String(birthYears()[6]),
+  )
+  await userEvent.selectOptions(
+    within(card).getByLabelText(/^Mois de naissance/),
+    '3',
+  )
+  await userEvent.click(
+    within(card).getByRole('button', { name: 'Enregistrer' }),
+  )
+  expect(await within(card).findByText('La demande est invalide.')).toBeTruthy()
+  await userEvent.click(
+    within(card).getByRole('button', { name: 'Inviter un second parent' }),
+  )
+  expect(await within(card).findByText('Code : WXYZ-2345')).toBeTruthy()
+  await userEvent.click(
+    within(card).getByRole('button', { name: 'Révoquer l’appareil Tablette' }),
+  )
+  expect(
+    await within(card).findByText('La ressource est introuvable.'),
+  ).toBeTruthy()
+})

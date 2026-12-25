@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import {
   afterAll,
   afterEach,
@@ -457,6 +458,9 @@ describe('privileges', () => {
     expect((await grant()).json()).toEqual({
       error: { code: 'REAUTH_REQUIRED' },
     })
+    // A new confirmation forgets those that ended.
+    expect((await reconfirm(guardian.cookie)).statusCode).toBe(200)
+    expect((await grant()).statusCode).toBe(200)
   })
 
   it('shows the same journal to the child and to its guardian', async () => {
@@ -552,6 +556,21 @@ describe('privileges', () => {
         })
       ).statusCode,
     ).toBe(403)
+    for (const [method, url] of [
+      ['DELETE', `/children/${child.id}/privileges/courses.read/block`],
+      ['DELETE', `/children/${child.id}/devices/${child.id}`],
+      ['PUT', `/children/${child.id}/birth`],
+    ] as const)
+      expect(
+        (
+          await send(method, url, {
+            cookie: stranger.cookie,
+            ...(method === 'PUT' && {
+              payload: { year: new Date().getUTCFullYear() - 9, month: 1 },
+            }),
+          })
+        ).statusCode,
+      ).toBe(403)
     for (const url of [
       `/children/${child.id}/journal`,
       `/children/${child.id}/devices`,
@@ -571,6 +590,14 @@ describe('privileges', () => {
     const code = (await invite(first.cookie)).json<Invitation>().code
     // The inviter cannot claim its own code.
     expect((await claim(first.cookie, code)).statusCode).toBe(400)
+    // A code opened before the second parent joined finds the limit once
+    // the second parent has joined.
+    await harness.database.accounts.openGuardianInvitation(
+      child.id,
+      third.id,
+      createHash('sha256').update('invitation:HAT2CAKE').digest('hex'),
+      new Date(Date.now() + 60_000),
+    )
     const joined = await claim(second.cookie, code)
     expect(joined.json<Child>().guardians.map(({ id }) => id)).toEqual([
       first.id,
@@ -580,6 +607,9 @@ describe('privileges', () => {
       error: { code: 'GUARDIAN_LIMIT' },
     })
     expect((await invite(third.cookie)).statusCode).toBe(403)
+    expect((await claim(third.cookie, 'HAT2-CAKE')).json()).toEqual({
+      error: { code: 'GUARDIAN_LIMIT' },
+    })
 
     await reconfirm(first.cookie)
     await reconfirm(second.cookie)

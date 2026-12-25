@@ -71,6 +71,18 @@ describe('accounts repository', () => {
       { grant: [{ code: 'courses.read', mode: 'AUTONOMOUS' }], revoke: [] },
       now,
     )
+    // Granted again in the same batch, a revoked code stays.
+    expect(
+      await database.accounts.changePrivileges(
+        kid.id,
+        first.id,
+        {
+          grant: [{ code: 'courses.read', mode: 'AUTONOMOUS' }],
+          revoke: ['courses.read'],
+        },
+        now,
+      ),
+    ).toEqual({ result: 'saved' })
     // Revoking a code never held writes nothing either.
     await database.accounts.changePrivileges(
       kid.id,

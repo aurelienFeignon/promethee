@@ -1,4 +1,5 @@
 import { join } from 'node:path'
+import type { WorkshopPrivilegeCode } from '@promethee/contracts'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createApp } from '../../app'
 import { createHarness, origin } from '../../test/harness'
@@ -109,7 +110,11 @@ describe('table « route → code »', () => {
     'lets $key through with exactly its codes',
     async ({ method, url, rule }) => {
       const child = await harness.signIn('CHILD', {
-        grants: rule.kind === 'privilege' ? [...rule.codes] : [],
+        // The table names workshop codes only: the assistant has no route yet.
+        grants:
+          rule.kind === 'privilege'
+            ? (rule.codes as readonly WorkshopPrivilegeCode[])
+            : [],
       })
       const response = await call(method, url, child.cookie)
       expect(response.json()).not.toMatchObject({

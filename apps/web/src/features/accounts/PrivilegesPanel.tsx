@@ -140,9 +140,7 @@ export function PrivilegesPanel({
       (code) => blocks.has(code) && !blocks.get(code)!.mine,
     )
     const names = new Intl.ListFormat(i18n.resolvedLanguage).format([
-      ...new Set(
-        missing.map((code) => t(`feature_${featureOf(code)?.id ?? 'courses'}`)),
-      ),
+      ...new Set(missing.map((code) => t(`feature_${featureOf(code)!.id}`))),
     ])
     return (
       <Box
