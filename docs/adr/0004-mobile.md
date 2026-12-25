@@ -53,5 +53,5 @@ Décidé par Aurélien avec l’ADR 0003 amendée et l’ADR 0006. Les décision
 
 - **Assistant sur Android.** L’app offre la conversation et les outils de lecture de l’assistant, dans un écran plein qui tient lieu de panneau. Elle lit la réponse en flux par `expo/fetch`, faute d’`EventSource`, avec `cf-access-token` et `Authorization: Bearer`.
 - **Sans géométrie.** Hermes n’exécute pas WebAssembly : ni OpenSCAD, ni aperçu 3D, ni G-code dans l’app. Les outils 3D et le bon d’impression renvoient au site. La limite de 5 Mio et l’absence d’autre module de fichiers sont maintenues.
-- **Clés et comptes.** La saisie d’une clé de fournisseur reste sur le site, et l’enfant n’a aucun écran de clé. Aucun compte ne se crée depuis l’app. La connexion d’un compte enfant sur l’app suit l’ADR 0003, avec identifiant et appareil enrôlé, et son détail est fixé en T1.
-- **Hors ligne.** Les conversations de l’assistant ne sont jamais gardées sur le téléphone.
+- **Clés et comptes.** La saisie d’une clé de fournisseur reste sur le site, et l’enfant n’a aucun écran de clé. Aucun compte ne se crée depuis l’app. Un enfant garde la connexion actuelle, mais n’enrôle jamais d’appareil seul : sa clé n’est délivrée qu’avec le mot de passe d’un adulte lié, et seul l’adulte liste ou révoque ses appareils (ADR 0003).
+- **Hors ligne.** Les conversations de l’assistant ne sont jamais gardées sur le téléphone. Un 403 sur un privilège retire du cache les requêtes qui en dépendent (règle à reporter dans l’ADR 0005).

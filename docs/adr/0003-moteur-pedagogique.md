@@ -1,6 +1,6 @@
 # ADR 0003 — Moteur pédagogique commun
 
-Statut : **Acceptée (25/12/2026)** par Aurélien, avec l’amendement « Comptes parent et enfant, privilèges » ci-dessous (orientation du 25/12 et décisions D1A, D2A et D4A). Proposée auparavant, l’ADR n’avait servi de base à aucun développement. Là où l’amendement diverge des lignes « Comptes MVP », « Présence de l’adulte » et « Transparence », c’est l’amendement qui s’applique.
+Statut : l’amendement « Comptes parent et enfant, privilèges » ci-dessous est **accepté le 25/12/2026** par Aurélien (décisions D1A, D2A et D4A). Le reste de l’ADR reste **Proposée**, en attente de la décision 1 (moteur commun). Aucun développement ne s’appuie sur la partie proposée avant son acceptation.
 
 Prométhée vise plusieurs domaines (atelier maker, musique, cuisine, sciences) avec une sécurité intégrée au contenu et des comptes parent et enfant. Le moteur actuel est lié à FreeCAD et au STL par des slugs, et la sécurité n’y est que du texte.
 
@@ -41,99 +41,147 @@ Prométhée vise plusieurs domaines (atelier maker, musique, cuisine, sciences) 
 
 ### Contexte
 
-Aurélien a fixé le 25/12/2026 qu’un compte enfant n’a **aucun droit par défaut**. Chaque fonctionnalité, assistant IA compris (ADR 0006), est un privilège que le parent ouvre et peut retirer. Un enfant peut s’inscrire seul, mais son compte reste inerte tant qu’un adulte validé ne l’a pas revendiqué. Les décisions D1A, D2A et D4A précisent qui peut revendiquer, la forme des privilèges et la confirmation de l’adulte. D4A tranche aussi la décision 10 en 10A.
+Aurélien a fixé le 25/12/2026 qu’un compte enfant n’a **aucun droit par défaut**. Chaque fonctionnalité, assistant IA compris (ADR 0006), est un privilège que le parent ouvre et peut retirer. Un enfant peut s’inscrire seul, mais son compte reste inerte tant qu’un adulte validé ne l’a pas revendiqué. Trois décisions d’Aurélien du même jour s’y appliquent :
+
+- **D1A** : un adulte reste « à valider » tant que l’exploitant ne l’a pas approuvé, et seul un adulte validé revendique un enfant ;
+- **D2A** : un code de privilège par outil dans les données, un interrupteur par fonctionnalité et cinq paliers pour l’assistant dans l’interface, et le mode `WITH_ADULT` par défaut pour l’assistant ;
+- **D4A** : l’adulte confirme par le code parent sur l’appareil de l’enfant ou par la carte « À valider » de sa session, sans notification. D4A tranche aussi la décision 10 en 10A.
 
 ### Ce qui change
 
-| Ligne ou alternative                             | Avant                                                       | Après                                                                                                                                                           |
-| ------------------------------------------------ | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Comptes MVP                                      | Le parent crée le profil de l’enfant sur un appareil enrôlé | L’enfant peut aussi s’inscrire seul, sans e-mail. Son compte reste inerte jusqu’à la revendication. Rôles, foyer et drapeau d’exploitant sont conservés         |
-| Présence de l’adulte                             | Code parent au début d’une leçon accompagnée                | Le même code sert au mode `WITH_ADULT` et aux confirmations de D4A. Il reste un rituel et non un verrou                                                         |
-| Transparence                                     | Journal dérivé des données existantes                       | S’y ajoute un journal des privilèges en ajout seul, `PrivilegeEvent`, présenté à l’identique au parent et à l’enfant                                            |
-| Modèle de comptes complet (écarté)               | Seize entités                                               | Toujours écarté. Trois tables s’ajoutent au foyer minimal : `GuardianLink`, `PrivilegeGrant` et `PrivilegeEvent`                                                |
-| Confirmation sur le téléphone du parent (écarté) | Écartée                                                     | Toujours écartée (D4A). Aucune notification                                                                                                                     |
-| Séance encadrée minutée (écarté)                 | Écartée                                                     | Toujours écartée : `WITH_ADULT` repose sur le code parent saisi dans la session, sans minuterie                                                                 |
-| Connexion de l’enfant par e-mail ou code seul    | Écartée                                                     | Toujours écartée pour un compte revendiqué. L’identifiant et le code d’un compte en attente n’ouvrent que sa page d’attente, qui ne donne accès à aucune donnée |
+| Ligne                | Avant                                                       | Après                                                                                                                                      |
+| -------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Comptes MVP          | Le parent crée le profil de l’enfant sur un appareil enrôlé | L’enfant peut aussi s’inscrire seul. Son compte reste inerte jusqu’à la revendication. Rôles, foyer et drapeau d’exploitant sont conservés |
+| Présence de l’adulte | Code parent au début d’une leçon accompagnée                | Le même code sert au mode `WITH_ADULT` et aux confirmations de D4A, à partir de T5. Il reste un rituel et non un verrou                    |
+| Transparence         | Journal dérivé des données existantes                       | S’y ajoute un journal des privilèges en ajout seul, présenté à l’identique au parent et à l’enfant                                         |
+| Modèle complet       | Écarté : seize entités                                      | Toujours écarté. Trois tables seulement s’ajoutent au foyer minimal                                                                        |
 
-Les autres alternatives écartées le restent, notamment l’échelle de risque de 0 à 4 et les rôles fins par étape.
+Les autres alternatives écartées le restent.
 
 ### Objets
 
-- **`householdId`** : le foyer minimal, déjà prévu. Un adulte, ses enfants et leurs liens partagent le même foyer. L’instance reste mono-foyer (décision 23).
-- **Statut du compte** : un adulte est `PENDING_APPROVAL` puis `ACTIVE`, un enfant `PENDING_CLAIM` puis `ACTIVE`. Le compte d’exploitant porte un drapeau, pas un rôle.
+- **`householdId`** : le foyer minimal. Un adulte, ses enfants et leurs liens partagent le même foyer. L’instance n’en compte qu’un (décision 23, recommandée A : une seule famille).
+- **Statut du compte** : un adulte est `PENDING_APPROVAL` puis `ACTIVE`, un enfant `PENDING_CLAIM` puis `ACTIVE`. L’exploitant porte un drapeau, pas un rôle.
 - **`GuardianLink`** : parent, enfant, statut `PENDING | ACTIVE | REVOKED`, empreinte de l’invitation, échéance et dates. Un enfant peut avoir deux adultes liés.
 - **`PrivilegeGrant`** : enfant, code stable, mode, `config`, `childAssent`, `noticeVersion`, auteur, dates d’octroi et de révocation. L’absence de ligne vaut refus.
 - **`PrivilegeEvent`** : journal en ajout seul (`REQUESTED`, `GRANTED`, `CHANGED`, `REVOKED`, `EXPIRED`, `USED_DENIED`), sans texte de conversation ni secret, conservé un an.
 
 ### Fonction `can()`
 
-`can(actor, privilege, context)` est une fonction unique du service `access`, indépendante de Fastify. **Toutes** les routes métier déclarent le code qu’elles exigent et l’appellent. Un test vérifie qu’aucune route métier n’en est dépourvue, et un autre que chacune répond 403 à un enfant sans le privilège. L’agent l’appelle deux fois : pour filtrer la liste des outils avant l’appel au modèle, puis à l’exécution de chaque outil.
+`can(actor, privilege, context)` est une fonction unique du service `access`, indépendante de Fastify. **Toutes** les routes métier déclarent leur code et l’appellent. Un test vérifie qu’aucune route n’en est dépourvue, et un autre que chacune répond 403 à un enfant sans le privilège.
 
-- Un compte en attente, adulte ou enfant, n’obtient que sa page d’attente, sa déconnexion et la suppression de son compte.
-- Un adulte `ACTIVE` détient les fonctionnalités de l’atelier. L’assistant lui demande en plus une clé à son nom (ADR 0006).
-- Un enfant n’obtient un code que s’il a un lien `ACTIVE` et une ligne `PrivilegeGrant` non révoquée, dont le mode est satisfait dans la session courante.
-- Sans privilège, l’enfant garde son profil, sa déconnexion et la page « Ce que voient tes parents », qui liste ses privilèges, leurs modes et le journal.
+- Un compte en attente, adulte ou enfant, n’accède qu’aux routes hors privilège.
+- Un adulte `ACTIVE` détient les fonctionnalités de l’atelier. Toute action d’un adulte sur les données d’un enfant (journal, conversations, validations, octroi) exige un `GuardianLink` `ACTIVE` avec cet enfant.
+- Un enfant n’obtient un code que s’il a un lien `ACTIVE` et un `PrivilegeGrant` non révoqué, dont le mode est satisfait dans la session courante.
 - Une révocation s’applique à la requête suivante, sans cache. Elle coupe un flux de l’assistant en cours et annule ses propositions en attente.
+- Un 403 sur un code retire du cache hors ligne du mobile les clés de requête qui en dépendent. Cette règle sera reportée dans l’ADR 0005 (hors-ligne mobile) à sa fusion.
+
+**Hors privilège** : `GET /info` et `/health/*`, `POST /auth/login`, `POST /auth/logout`, `GET /me`, `POST /auth/devices/current/token` (rotation par l’appareil lui-même), l’inscription et la page d’attente (routes créées en T1). Un enfant revendiqué y garde aussi la page « Ce que voient tes parents » : ses privilèges, leurs modes et le journal.
+
+| Routes (`/api/v1`)                                                            | Code exigé                                                                                                                         |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /me/photo`, `POST /me/photo`                                             | `profile.photo`                                                                                                                    |
+| `POST`, `GET /auth/devices`, `DELETE /auth/devices/:id`                       | Adulte. Un enfant n’enrôle jamais d’appareil : sa clé n’est délivrée qu’avec le mot de passe d’un adulte lié, saisi sur l’appareil |
+| `GET /users`                                                                  | Adulte lié ou exploitant                                                                                                           |
+| `GET`, `POST /skills/first-sketch/practical-reviews[/:learnerId]`             | Adulte lié à l’enfant visé, ou exploitant                                                                                          |
+| `GET /paths`, `GET /paths/:courseSlug`, `GET` d’une leçon                     | `courses.read`                                                                                                                     |
+| `GET /me/progress`, `/me/resume`, `/me/learning-history`                      | `courses.read`                                                                                                                     |
+| `GET` et `POST` de `…/completion`, `…/bookmark`, `…/exercise`                 | `courses.read`, puis `progress.write`                                                                                              |
+| `GET`, `PUT`, `DELETE …/realization`                                          | `progress.write` et `library.read`                                                                                                 |
+| `GET /me/skills`, `/me/rewards`                                               | `skills.read`                                                                                                                      |
+| `GET /projects`, `/projects/:id`, `/projects/:id/tasks`                       | `projects.read`                                                                                                                    |
+| `POST /projects`                                                              | `projects.write`                                                                                                                   |
+| `POST /projects/:id/tasks`, `PATCH /projects/:id/tasks/:taskId`               | `projects.tasks.write`                                                                                                             |
+| `GET /projects/:id/artifacts`                                                 | `projects.read` et `library.read`                                                                                                  |
+| `PUT`, `DELETE /projects/:id/artifacts/:artifactId`                           | `projects.write` et `library.read`                                                                                                 |
+| `GET /inventory`, `/inventory/:id`, `/inventory/:id/adjustments`              | `inventory.read`                                                                                                                   |
+| `POST`, `PATCH`, `DELETE /inventory[/:id]`, `POST /inventory/:id/adjustments` | `inventory.write`                                                                                                                  |
+| `GET /projects/:id/materials`                                                 | `projects.read` et `inventory.read`                                                                                                |
+| `POST`, `PATCH`, `DELETE /projects/:id/materials[/:materialId]`               | `materials.write`                                                                                                                  |
+| `POST /projects/:id/materials/consumption`                                    | `materials.consume`                                                                                                                |
+| `GET /artifacts`, `/artifacts/:id/download`                                   | `library.read`                                                                                                                     |
+| `POST /artifacts`                                                             | `library.upload`                                                                                                                   |
+| `GET /events`                                                                 | Refusé en attente. Avis filtrés par `can()`                                                                                        |
+| `/agent/*`, clés de fournisseur                                               | Codes `ai.*` et adulte (ADR 0006)                                                                                                  |
+
+Les trois tests `role !== 'ADMIN'` actuels (`GET /users` et les deux routes de validation pratique) sont remplacés par `can()`.
 
 ### Inscription, revendication et purge
 
 1. L’inscription est ouverte sur le site, derrière Cloudflare Access. Aucun compte ne se crée depuis l’app (ADR 0004).
-2. **Adulte (D1A)** : il s’inscrit avec son e-mail et reste `PENDING_APPROVAL` jusqu’à ce que l’exploitant l’approuve depuis un écran d’exploitation. Seul un adulte validé peut revendiquer un enfant. Le premier exploitant est créé par la ligne de commande existante.
-3. **Enfant** : il s’inscrit sans e-mail, avec un pseudo, son mois et son année de naissance et un code. Son compte est `PENDING_CLAIM`. Sa page d’attente affiche un code d’invitation à usage unique, valable 7 jours, dont seule l’empreinte est gardée. Il peut en demander un nouveau, ce qui invalide le précédent.
-4. **Revendication** : l’adulte validé saisit le code dans sa propre session, confirme ou corrige le mois et l’année de naissance, puis le lien devient `ACTIVE`. Le profil apparaît alors sur l’appareil enrôlé, et l’enfant n’a encore aucun privilège.
-5. **Second titulaire** : un parent lié peut inviter le second titulaire de l’autorité parentale, qui doit lui aussi être un adulte validé. Les deux peuvent accorder et retirer. Un retrait l’emporte toujours.
-6. **Purge** : un compte enfant non revendiqué sous 30 jours est supprimé par la purge quotidienne de l’API, avec ses données. Un adulte non approuvé sous 30 jours l’est aussi.
-7. **Migration** (étendre, recopier, basculer, contracter) : le compte `ADMIN` actuel devient parent, validé et exploitant. Le compte `LEARNER` devient enfant, avec un lien `ACTIVE` et des privilèges équivalents à ses droits actuels : rien ne se ferme à la bascule.
+2. **Adulte (D1A)** : il s’inscrit avec son e-mail et reste `PENDING_APPROVAL` jusqu’à l’approbation de l’exploitant. Le premier exploitant est créé par la ligne de commande.
+3. **Enfant** : il s’inscrit sans e-mail, avec un identifiant, un mot de passe, et son mois et son année de naissance. Sa page d’attente affiche un **code d’invitation** à usage unique, valable 7 jours, dont seule l’empreinte est gardée. Le code compte 8 caractères tirés d’un alphabet sans ambiguïté. Il est invalidé après 5 essais erronés, et la saisie est limitée par adulte et par adresse IP. Un nouveau code invalide le précédent.
+4. **Revendication** : l’adulte validé saisit le code dans sa session, confirme ou corrige le mois et l’année de naissance, et le lien devient `ACTIVE`. L’enfant n’a encore aucun privilège.
+5. **Second titulaire** : un parent lié invite le second titulaire de l’autorité parentale par un code de même forme, à usage unique et valable 7 jours. L’invité doit être un adulte validé. Les deux peuvent accorder et retirer. Un retrait par l’un bloque le réoctroi par l’autre jusqu’à ce que celui qui a retiré lève son retrait.
+6. **Purge** : un compte en attente depuis 30 jours est supprimé par la purge quotidienne de l’API, avec ses données.
+
+### Migration et valeurs par défaut réversibles
+
+Les décisions 5, 6, 7 et 21 ne sont pas tranchées. En attendant Aurélien, T1 retient ces valeurs prudentes, toutes réversibles :
+
+- **Connexion de l’enfant** : il garde la connexion actuelle, identifiant et mot de passe sur le site, clé d’appareil sur l’app. Il n’y a ni écran des profils ni code enfant en T1 : la règle de `design.md` reste respectée, et le verrouillage de la décision 6 ne se pose pas.
+- **Code parent** : il arrive avec le mode `WITH_ADULT`, en T5, et non en T1.
+- **Sessions** : leurs durées restent inchangées en T1. Seule s’ajoute une reconfirmation du mot de passe de l’adulte, valable 10 minutes, exigée pour accorder ou modifier un privilège.
+- **Cloudflare Access** : inchangé, chacun le franchit comme aujourd’hui.
+
+La migration suit la règle « étendre, recopier, basculer, contracter » :
+
+- **`ADMIN`** : le premier compte créé devient exploitant et parent validé. Les autres deviennent parents validés.
+- **`LEARNER`** : chaque compte devient enfant, lié à l’exploitant par un lien `ACTIVE`, avec des privilèges `AUTONOMOUS` équivalents à ses droits actuels. Son e-mail et ses clés d’appareil sont conservés.
+  - Sans date de naissance, l’adulte lié la saisit à sa première visite. D’ici là, le catalogue ne signale aucun parcours adapté, et l’octroi d’`ai.chat` reste impossible.
+  - Un `LEARNER` majeur d’après sa date de naissance devient parent validé.
+- **`create-user.ts`** accepte `PARENT` (avec `--operator` pour l’exploitant) et `CHILD` (avec `--guardian`) au lieu d’`ADMIN` et `LEARNER`.
 
 ### Codes de privilège et interface (D2A)
 
-Les données gardent **un code par outil**. Leur liste est fermée et versionnée comme les autres énumérations : un code nouveau entre par amendement. L’interface du parent les regroupe en **un interrupteur par fonctionnalité** et en **cinq paliers pour l’assistant**.
+Les données gardent **un code par outil**. Leur liste est fermée et versionnée : un code nouveau entre par amendement. L’interface du parent les regroupe en **un interrupteur par fonctionnalité** et en **cinq paliers pour l’assistant**. Un code d’écriture implique la lecture correspondante.
 
-| Interrupteur de l’atelier | Codes                                                        |
-| ------------------------- | ------------------------------------------------------------ |
-| Parcours et leçons        | `courses.read`, `progress.write` (repère, QCM, fin de leçon) |
-| Projets                   | `projects.read`, `projects.write`, `projects.tasks.write`    |
-| Inventaire                | `inventory.read`, `inventory.write`                          |
-| Matériel des projets      | `materials.write`, `materials.consume`                       |
-| Bibliothèque              | `library.read`, `library.upload`                             |
-| Progrès et badges         | `skills.read`                                                |
+| Interrupteur         | Codes et mode par défaut                                                 |
+| -------------------- | ------------------------------------------------------------------------ |
+| Parcours et leçons   | `courses.read`, `progress.write` : `AUTONOMOUS`                          |
+| Projets              | `projects.read`, `projects.write`, `projects.tasks.write` : `AUTONOMOUS` |
+| Inventaire           | `inventory.read` : `AUTONOMOUS` ; `inventory.write` : `WITH_ADULT`       |
+| Matériel des projets | `materials.write` : `AUTONOMOUS` ; `materials.consume` : `WITH_ADULT`    |
+| Bibliothèque         | `library.read`, `library.upload` : `AUTONOMOUS`                          |
+| Progrès et profil    | `skills.read`, `profile.photo` : `AUTONOMOUS`                            |
 
-| Palier de l’assistant          | Codes                                                      |
-| ------------------------------ | ---------------------------------------------------------- |
-| 1 · Conversation               | `ai.chat`                                                  |
-| 2 · Lectures                   | `ai.lessons.read`, `ai.inventory.read`, `ai.projects.read` |
-| 3 · Vérifier un schéma         | `ai.electronics.check`                                     |
-| 4 · Proposer plans et matériel | `ai.plan.propose`, `ai.bom.propose`                        |
-| 5 · Préparer une pièce         | `ai.stl`, `ai.print.prepare`                               |
+Ces modes par défaut sont **à confirmer par Aurélien**. Tant que `WITH_ADULT` n’existe pas (avant T5), `inventory.write` et `materials.consume` restent fermés pour un nouvel enfant, et le parent peut les ouvrir en `AUTONOMOUS`.
 
-- Un code d’écriture implique la lecture correspondante. Un palier exige les paliers inférieurs, et fermer un palier ferme les suivants.
-- Un outil de l’assistant n’est exposé que si l’enfant détient `ai.chat`, le code de l’outil et le code de la fonctionnalité sous-jacente.
-- Il n’existe aucun code d’écriture propre à l’assistant. Une proposition acceptée s’exécute par la route habituelle, avec les privilèges de la personne qui l’accepte.
-- La liste figée ici est mise en œuvre en T1, l’assistant en T5 et après (ADR 0006).
+Les paliers de l’assistant et les codes `ai.*` sont décrits dans l’ADR 0006.
 
 ### Modes `WITH_ADULT` et `AUTONOMOUS`
 
-Chaque `PrivilegeGrant` porte un mode. Il ne faut pas le confondre avec le mode d’une étape.
+Chaque `PrivilegeGrant` porte un mode, distinct du mode d’une étape.
 
-- **`WITH_ADULT`** : le privilège ne joue que si le code parent a été saisi dans la session courante de l’enfant, selon le mécanisme de « Présence de l’adulte », sans minuterie. C’est le mode par défaut de l’assistant, porté par `ai.chat` et hérité par les autres codes `ai.*`.
-- **`AUTONOMOUS`** : le privilège joue sans code. Le parent peut l’ouvrir pour l’assistant. C’est le mode proposé par défaut pour les interrupteurs de l’atelier.
+- **`WITH_ADULT`** : le privilège ne joue que si le code parent a été saisi dans la session courante de l’enfant, selon « Présence de l’adulte », sans minuterie.
+- **`AUTONOMOUS`** : le privilège joue sans code.
+- Quand une action dépend de plusieurs codes, le mode effectif est le plus strict.
 
 ### Confirmation de l’adulte (D4A, décision 10A)
 
 - **Code parent** sur l’appareil de l’enfant pendant la séance, **ou** carte « À valider » traitée depuis la session de l’adulte. Le code est haché et limité en essais.
-- **Toujours confirmés par l’adulte** : appliquer une nomenclature, qui engage le stock commun ; appliquer une étape de plan en mode « Avec un adulte à côté » ou « Geste de l’adulte », ou liée à une leçon non terminée ; ouvrir un gabarit 3D au-delà des bornes prévues pour l’âge.
-- **Accorder ou modifier un privilège** se fait seulement depuis la session de l’adulte. L’enfant peut connaître le code parent : ce rituel ne suffit donc pas à s’ouvrir un droit.
-- **Confirmé par l’enfant seul** : une étape de plan en mode « Je fais seul », si le parent l’a permis.
-- Les propositions s’accumulent dans la carte « À valider », traitée en une fois. Elles ne comptent pas dans les deux confirmations de gestes irréversibles par séance. L’impression se lance à la machine, par l’adulte présent (ADR 0006).
+- **Toujours confirmés par l’adulte** :
+  - appliquer une nomenclature, qui engage le stock commun ;
+  - appliquer une étape de plan en mode « Avec un adulte à côté » ou « Geste de l’adulte », ou liée à une leçon non terminée ;
+  - franchir une borne d’âge d’un gabarit 3D. Les bornes physiques ne se franchissent jamais.
+- **Accorder ou modifier un privilège** se fait seulement depuis la session de l’adulte, après la reconfirmation de son mot de passe. Connaître le code parent ne suffit donc pas à l’enfant pour s’ouvrir un droit.
+- Les propositions s’accumulent dans la carte « À valider », traitée en une fois. Elles ne comptent pas dans les deux confirmations de gestes irréversibles par séance.
 
 ### Consentement conjoint (art. 45 de la loi Informatique et Libertés)
 
-L’octroi d’`ai.chat` envoie le texte de l’enfant à un tiers. Avant 15 ans, il demande l’accord conjoint de l’enfant et d’un titulaire de l’autorité parentale. On l’applique comme une bonne pratique, même si l’exemption domestique est probable tant que l’instance reste familiale.
+L’octroi d’`ai.chat` envoie le texte de l’enfant à un tiers. Avant 15 ans, il demande l’accord conjoint de l’enfant et d’un titulaire de l’autorité parentale. On l’applique comme une bonne pratique, même si l’exemption domestique est probable pour une instance familiale.
 
-- L’écran d’octroi tient sur une page, en termes simples : ce qui part chez le fournisseur et sa durée de conservation (ADR 0006), ce que l’assistant fait et ne fait pas, et le retrait possible à tout moment.
-- Le parent donne son accord dans sa session. L’enfant donne le sien sur son propre appareil (`childAssent`). La version du texte est enregistrée (`noticeVersion`). Une nouvelle version redemande les deux accords.
-- Le second titulaire est présumé d’accord et peut s’opposer en retirant le privilège depuis son compte lié.
+- L’écran d’octroi tient sur une page, en termes simples : ce qui part chez le fournisseur et sa durée de conservation, ce que l’assistant fait et ne fait pas, et le retrait possible à tout moment.
+- Le parent donne son accord dans sa session, l’enfant sur son propre appareil (`childAssent`). La version du texte est enregistrée (`noticeVersion`). Une nouvelle version redemande les deux accords.
+- Le second titulaire est présumé d’accord et peut s’opposer en retirant le privilège.
 
 ### Journal
 
-Le parent et l’enfant voient **le même journal**, au même niveau de détail : les événements de privilège, les propositions et leur sort, ainsi que les conversations de l’assistant tant qu’elles sont conservées. Le signe « Ton adulte peut relire » est visible de l’enfant. Aucune alerte n’est envoyée et aucun tableau de surveillance n’est construit (Principe 9).
+Le parent et l’enfant voient **le même journal**, au même niveau de détail : événements de privilège, propositions et leur sort, conversations de l’assistant tant qu’elles sont conservées. Le signe « Ton adulte peut relire » est visible de l’enfant. Aucune alerte n’est envoyée et aucun tableau de surveillance n’est construit (Principe 9).
+
+### Points tranchés par défaut, à confirmer par Aurélien
+
+- La purge à 30 jours vise aussi un adulte non approuvé.
+- Les modes par défaut des interrupteurs de l’atelier.
+- Les comptes `LEARNER` sont liés à l’exploitant lors de la migration.
+- Une clé d’appareil d’un enfant n’est délivrée qu’avec le mot de passe d’un adulte lié.

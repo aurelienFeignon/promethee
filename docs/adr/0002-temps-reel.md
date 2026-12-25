@@ -16,7 +16,7 @@ Statut accepté pour la collaboration sur les projets, étendu à l’inventaire
 
 Décidé par Aurélien avec l’ADR 0006. Les lignes ci-dessus restent valables pour le bus.
 
-- **Flux de l’assistant.** La réponse à `POST /api/v1/agent/conversations/:id/messages` est un flux `text/event-stream` **propre à la requête**, distinct de `GET /api/v1/events`. Il porte le texte du tour et se ferme à la fin du tour, à l’arrêt demandé, au retrait du privilège ou à l’expiration de la session. Il garde `X-Accel-Buffering: no` et le commentaire toutes les 25 secondes. Après une coupure, le client relit la conversation par REST.
+- **Flux de l’assistant.** La réponse à `POST /api/v1/agent/conversations/:id/messages` est un flux `text/event-stream` **propre à la requête**, distinct de `GET /api/v1/events`. Il porte le texte du tour et se ferme à la fin du tour, à l’arrêt demandé, au retrait du privilège ou à l’expiration de la session. Il garde `X-Accel-Buffering: no` et le commentaire toutes les 25 secondes. Un seul tour est en cours par conversation. Le message est enregistré par morceaux : après une coupure, y compris l’expiration du jeton Access, le client relit la conversation par REST.
 - **Le bus reste sans données.** Il ne porte que des identifiants : `agent.proposal.pending`, `agent.message.completed`, puis `fabrication.job.updated` avec sa version si le tranchage serveur arrive. Aucun texte de conversation n’y passe.
-- **Droits.** Un compte ne reçoit que les types d’avis que ses privilèges lui permettent de lire (ADR 0003).
+- **Droits.** `GET /api/v1/events` est refusé à un compte en attente. Un compte ne reçoit que les types d’avis que ses privilèges lui permettent de lire : `can()` est réévalué à chaque avis, et les flux d’un compte se ferment à la révocation d’un de ses privilèges (ADR 0003).
 - **Diffusion en mémoire.** Inchangée : seule l’API publie.
