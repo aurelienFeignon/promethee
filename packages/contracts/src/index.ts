@@ -124,6 +124,13 @@ export const signUpSchema = z.discriminatedUnion('role', [
     .strict(),
 ])
 export type SignUp = z.input<typeof signUpSchema>
+/**
+ * Answer to an adult's sign-up, alike whether the email was free or not
+ * (ADR 0003): no session opens before the operator's approval.
+ */
+export const signUpRequestSchema = z.object({
+  status: z.literal('PENDING_APPROVAL'),
+})
 export const maxProfilePhotoBytes = 128 * 1024
 export const profilePhotoSchema = z
   .object({

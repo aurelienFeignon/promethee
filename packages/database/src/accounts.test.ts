@@ -25,9 +25,9 @@ afterAll(async () => {
 
 const hash = (code: string) => createHash('sha256').update(code).digest('hex')
 
-async function adult() {
+async function adult(email = `${randomUUID()}@example.com`) {
   return database.auth.createAccount({
-    email: `${randomUUID()}@example.com`,
+    email,
     displayName: 'Adult',
     role: 'PARENT',
     passwordHash: 'unused',
@@ -117,7 +117,7 @@ describe('accounts repository', () => {
       await database.accounts.claim(third.id, hash('extra'), new Date()),
     ).toEqual({ result: 'limit' })
     expect(await invite(second.id, 'late')).toBe(false)
-    expect(await database.accounts.isGuardian(third.id, kid.id)).toBe(false)
+    expect(await database.accounts.listChildIds(third.id)).toEqual([])
     // A child already claimed is not claimed again by its own code.
     expect(
       await database.accounts.openChildInvitation(
@@ -139,6 +139,67 @@ describe('accounts repository', () => {
       new Date(now.getTime() + 60 * 60 * 1000 + 1),
     )
     expect(await database.accounts.journal(kid.id, 0, 10)).toHaveLength(2)
+  })
+
+  it('reads the last refusal from the journal after a restart', async () => {
+    const kid = await child((await adult()).id)
+    const now = new Date()
+    await database.accounts.recordDenied(kid.id, 'projects.read', now)
+    const restarted = await createDatabase(
+      pathToFileURL(join(folder, 'test.db')).href,
+    )
+    try {
+      await restarted.accounts.recordDenied(kid.id, 'projects.read', now)
+      await restarted.accounts.recordDenied(kid.id, 'projects.read', now)
+      expect(await restarted.accounts.journal(kid.id, 0, 10)).toHaveLength(1)
+      // Past a thousand refusals kept, the ones over an hour old give way.
+      const old = new Date(now.getTime() - 2 * 60 * 60 * 1000)
+      for (let index = 0; index < 1000; index++)
+        await restarted.accounts.recordDenied(kid.id, `old.${index}`, old)
+      await restarted.accounts.recordDenied(kid.id, 'old.0', now)
+      expect(await restarted.accounts.journal(kid.id, 0, 2000)).toHaveLength(
+        1002,
+      )
+    } finally {
+      await restarted.close()
+    }
+  }, 30_000)
+
+  it('links a child, names the operator and lists the households (CLI)', async () => {
+    const first = await adult('cli-first@example.com')
+    const [second, third] = [await adult(), await adult()]
+    const kid = await child(first.id)
+    const now = new Date()
+    expect(await database.accounts.linkChild('nobody', first.id, now)).toBe(
+      'missing-child',
+    )
+    expect(await database.accounts.linkChild(kid.username!, kid.id, now)).toBe(
+      'missing-guardian',
+    )
+    expect(
+      await database.accounts.linkChild(kid.username!, first.id, now),
+    ).toBe('already-linked')
+    expect(
+      await database.accounts.linkChild(kid.username!, second.id, now),
+    ).toBe('linked')
+    expect(
+      await database.accounts.linkChild(kid.username!, third.id, now),
+    ).toBe('limit')
+    expect(await database.accounts.listChildIds(second.id)).toEqual([kid.id])
+
+    expect(await database.accounts.setOperator(kid.id)).toBe(false)
+    expect(await database.accounts.setOperator(first.id)).toBe(true)
+    expect(await database.accounts.setOperator(second.id)).toBe(true)
+    expect(await database.accounts.findOperator()).toEqual({
+      id: second.id,
+      householdId: household,
+    })
+    expect(await database.accounts.findAdult('cli-first@example.com')).toEqual({
+      id: first.id,
+      householdId: household,
+    })
+    expect(await database.accounts.findAdult('nobody@example.com')).toBeNull()
+    expect(await database.accounts.listHouseholds()).toContain(household)
   })
 
   it('refuses a taken identifier at sign-up and from the CLI', async () => {
@@ -191,6 +252,14 @@ describe('accounts repository', () => {
       hash(randomUUID()),
       new Date(now.getTime() + 7 * 86_400_000),
     )
+    // Signed in on its waiting page: its session goes with it.
+    const session = hash(randomUUID())
+    await database.auth.createSession(
+      pending!.id,
+      session,
+      new Date(now.getTime() + 2 * pendingRetentionMs),
+      now,
+    )
     const guardian = await adult()
     const kid = await child(guardian.id)
     await database.accounts.recordDenied(kid.id, 'courses.read', now)
@@ -206,6 +275,12 @@ describe('accounts repository', () => {
     expect(later.accounts).toBeGreaterThanOrEqual(1)
     expect(
       await database.auth.findAccount({ username: pending!.username }),
+    ).toBeNull()
+    expect(
+      await database.auth.findProfile(
+        session,
+        new Date(now.getTime() + pendingRetentionMs),
+      ),
     ).toBeNull()
     // Approved accounts and their journal of the year stay.
     expect(

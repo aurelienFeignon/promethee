@@ -19,7 +19,6 @@ import {
 } from '@promethee/contracts'
 import type { Profile } from '@promethee/contracts'
 import type { InventoryRepository } from '@promethee/database'
-import { requireProfile } from '../auth/require-profile.js'
 import { notifier } from '../events/bus.js'
 import type { EventBus } from '../events/bus.js'
 import { conflict, missed, notFound } from '../replies.js'
@@ -27,7 +26,8 @@ import { serializeItem } from './serialize.js'
 
 interface Options {
   repository: InventoryRepository
-  getProfile: (request: FastifyRequest) => Promise<Profile | null>
+  /** Profile the access hook authenticated for the request. */
+  profileOf: (request: FastifyRequest) => Profile
   events: EventBus
 }
 
@@ -48,10 +48,9 @@ const params = z.object({ id: z.uuid() })
  */
 export const inventoryRoutes: FastifyPluginAsync<Options> = async (
   instance,
-  { repository, getProfile, events },
+  { repository, profileOf, events },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
-  const profileOf = requireProfile(app, getProfile)
   const notify = notifier(events, profileOf)
   const changed = (request: FastifyRequest, itemId: string) =>
     notify(request, { type: 'inventory.changed', itemId })

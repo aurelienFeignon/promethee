@@ -30,3 +30,13 @@ export function useQuantity() {
   return (unit: InventoryUnit, value: number, signed = false) =>
     formatQuantity(t, unit, value, signed)
 }
+
+/**
+ * « A, B et C » in the interface language. Hermes has no
+ * `Intl.ListFormat` on Android: the names are then joined by commas.
+ */
+export function joinNames(language: string | undefined, names: string[]) {
+  return typeof Intl.ListFormat === 'function'
+    ? new Intl.ListFormat(language, { type: 'conjunction' }).format(names)
+    : names.join(', ')
+}

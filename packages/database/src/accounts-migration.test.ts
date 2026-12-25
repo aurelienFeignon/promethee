@@ -194,7 +194,7 @@ describe('accounts migration', () => {
     }
   })
 
-  it('keeps the former roles for a rollback, and nobody holds one', () => {
+  it('keeps the former roles until the contraction, and nobody holds one', () => {
     const sqlite = new DatabaseSync(filename, { readOnly: true })
     try {
       expect(
@@ -225,6 +225,54 @@ describe('accounts migration', () => {
           .prepare('SELECT count(DISTINCT "householdId") AS count FROM "User"')
           .get(),
       ).toEqual({ count: 1 })
+      expect(sqlite.prepare('PRAGMA foreign_key_check').all()).toEqual([])
+    } finally {
+      sqlite.close()
+    }
+  })
+
+  it('leaves a second ADMIN without any child, to be invited or linked', async () => {
+    const database = await createDatabase(pathToFileURL(filename).href)
+    try {
+      expect(await database.accounts.listChildIds(ids.papa)).toHaveLength(2)
+      expect(await database.accounts.listChildIds(ids.maman)).toEqual([])
+    } finally {
+      await database.close()
+    }
+  })
+
+  it('leaves learners without guardian on a base without ADMIN', async () => {
+    const file = join(folder, 'no-admin.db')
+    const sqlite = new DatabaseSync(file)
+    try {
+      await apply(sqlite, (name) => name < target)
+      sqlite
+        .prepare(
+          'INSERT INTO "User" (id, username, email, displayName, passwordHash, role, birthYear, birthMonth) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+        )
+        .run(randomUUID(), 'solo', null, 'Solo', 'hash', 'LEARNER', year - 9, 3)
+      await apply(sqlite, (name) => name === target)
+      expect(
+        sqlite
+          .prepare(
+            'SELECT role, status, "isOperator", "householdId" IS NOT NULL AS household FROM "User"',
+          )
+          .all(),
+      ).toEqual([
+        { role: 'CHILD', status: 'ACTIVE', isOperator: 0, household: 1 },
+      ])
+      // No operator to link it to: the grants have no author, and the
+      // child holds nothing until `user:link-child` gives it a guardian.
+      expect(
+        sqlite.prepare('SELECT count(*) AS count FROM "GuardianLink"').get(),
+      ).toEqual({ count: 0 })
+      expect(
+        sqlite
+          .prepare(
+            'SELECT count(*) AS count, count("grantedById") AS authors FROM "PrivilegeGrant"',
+          )
+          .get(),
+      ).toEqual({ count: workshopPrivilegeCodes.length, authors: 0 })
       expect(sqlite.prepare('PRAGMA foreign_key_check').all()).toEqual([])
     } finally {
       sqlite.close()

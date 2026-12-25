@@ -12,7 +12,7 @@ import {
 } from './useRealtimeEvents'
 import {
   FakeEventSource,
-  admin,
+  parent,
   apiError,
   deferred,
   learner,
@@ -136,13 +136,13 @@ it('refreshes only the queries named by each notice', async () => {
       projectId,
       taskId: uuid(1),
       version: 2,
-      by: admin.id,
+      by: parent.id,
     }),
   )
   await waitFor(() => expect(counts().board).toBe(2))
 
   source.send(
-    JSON.stringify({ type: 'project.created', projectId, by: admin.id }),
+    JSON.stringify({ type: 'project.created', projectId, by: parent.id }),
   )
   await waitFor(() => expect(counts().projects).toBe(2))
 
@@ -150,7 +150,7 @@ it('refreshes only the queries named by each notice', async () => {
     JSON.stringify({
       type: 'project.artifacts.changed',
       projectId,
-      by: admin.id,
+      by: parent.id,
     }),
   )
   await waitFor(() => expect(counts().files).toBe(2))
@@ -163,9 +163,11 @@ it('ignores messages that are not valid notices', async () => {
 
   source.send('not json')
   source.send(JSON.stringify({ type: 'project.deleted', projectId }))
-  source.send(JSON.stringify({ type: 'task.changed', projectId, by: admin.id }))
   source.send(
-    JSON.stringify({ type: 'project.created', projectId, by: admin.id }),
+    JSON.stringify({ type: 'task.changed', projectId, by: parent.id }),
+  )
+  source.send(
+    JSON.stringify({ type: 'project.created', projectId, by: parent.id }),
   )
 
   await waitFor(() => expect(counts().projects).toBe(2))
@@ -346,7 +348,7 @@ it('refreshes the inventory and the bills of materials named by each notice', as
     JSON.stringify({
       type: 'project.materials.changed',
       projectId,
-      by: admin.id,
+      by: parent.id,
     }),
   )
   await waitFor(() => expect(reads.materials).toBe(2))
@@ -356,8 +358,8 @@ it('refreshes the inventory and the bills of materials named by each notice', as
   // selector and every bill are read again.
   const stock = { inventory: 1, history: 1, picker: 1, otherMaterials: 1 }
   for (const [count, notice] of [
-    { type: 'inventory.changed', itemId: uuid(1), by: admin.id },
-    { type: 'project.materials.consumed', projectId, by: admin.id },
+    { type: 'inventory.changed', itemId: uuid(1), by: parent.id },
+    { type: 'project.materials.consumed', projectId, by: parent.id },
   ].entries()) {
     source.send(JSON.stringify(notice))
     const expected = Object.fromEntries(

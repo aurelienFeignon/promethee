@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import {
   Alert,
   Button,
@@ -11,9 +11,10 @@ import {
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { createApiClient, errorCode } from '@promethee/api-client'
+import { errorCode, signInIdentifier } from '@promethee/api-client'
 import type { Profile } from '@promethee/api-client'
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { useApiClient } from '../../api'
 import { LibraryPage } from '../library/LibraryPage'
 import { ProgressPage, progressPaths } from '../curriculum/ProgressPage'
 import { ProjectsPage, ProjectPage } from '../projects/Pages'
@@ -26,7 +27,6 @@ import workshopArt from '../../assets/stitch/workshop.jpg'
 import { WorkshopBrand } from '../../components/WorkshopBrand'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { designTokens } from '@promethee/design-tokens'
-import { resolveLocale } from '@promethee/i18n'
 import App from '../../App'
 import { ProfilePhotoControls, profilePhotoKey } from './ProfilePhotoControls'
 import { Preferences } from '../../components/Preferences'
@@ -49,14 +49,13 @@ const LessonPlayerPage = lazy(() =>
 const sessionKey = ['session'] as const
 
 export function SessionGate() {
-  const { t, i18n } = useTranslation(['auth', 'accounts', 'common', 'errors'])
+  const { t } = useTranslation(['auth', 'accounts', 'common', 'errors'])
   const [signingUp, setSigningUp] = useState(false)
+  const [requested, setRequested] = useState(false)
   const queryClient = useQueryClient()
   const [hadSession, setHadSession] = useState(false)
   const [loginError, setLoginError] = useState<string | null>(null)
-  const client = createApiClient({
-    getLanguage: () => resolveLocale(i18n.resolvedLanguage),
-  })
+  const client = useApiClient()
   const form = useForm<{ identifier: string; password: string }>()
   const { ref: emailRef, ...emailInput } = form.register('identifier')
   const { ref: passwordRef, ...passwordInput } = form.register('password')
@@ -90,6 +89,27 @@ export function SessionGate() {
     enabled: Boolean(userId) && hasPhoto,
     retry: false,
   })
+  // A code refused to the child changes its rights: the profile is read
+  // again at once rather than at the next minute (ADR 0003).
+  useEffect(() => {
+    const refresh = (event: {
+      type: string
+      action?: { type: string; error?: unknown }
+    }) => {
+      if (
+        event.type === 'updated' &&
+        event.action?.type === 'error' &&
+        errorCode(event.action.error) === 'PRIVILEGE_REQUIRED'
+      )
+        void queryClient.invalidateQueries({ queryKey: sessionKey })
+    }
+    const queries = queryClient.getQueryCache().subscribe(refresh)
+    const mutations = queryClient.getMutationCache().subscribe(refresh)
+    return () => {
+      queries()
+      mutations()
+    }
+  }, [queryClient])
   const opened = async (profile: Profile) => {
     await queryClient.cancelQueries({ queryKey: sessionKey })
     form.reset()
@@ -101,11 +121,10 @@ export function SessionGate() {
     setLoginError(null)
     try {
       // A child signs in by its identifier, an adult by its email.
-      const profile = await client.login(
-        identifier.includes('@')
-          ? { email: identifier, password }
-          : { username: identifier, password },
-      )
+      const profile = await client.login({
+        ...signInIdentifier(identifier),
+        password,
+      })
       await opened(profile)
     } catch (error) {
       form.resetField('password')
@@ -337,7 +356,13 @@ export function SessionGate() {
         )}
         {session.isSuccess && signingUp && (
           <SignUpForm
-            onSignedUp={(profile) => void opened(profile)}
+            onSignedUp={(profile) => {
+              if (profile) void opened(profile)
+              else {
+                setSigningUp(false)
+                setRequested(true)
+              }
+            }}
             onCancel={() => setSigningUp(false)}
           />
         )}
@@ -347,7 +372,10 @@ export function SessionGate() {
               <Typography component="h2" variant="h5">
                 {t('title')}
               </Typography>
-              {hadSession && (
+              {requested && (
+                <Alert severity="success">{t('accounts:requested')}</Alert>
+              )}
+              {hadSession && !requested && (
                 <Alert severity="info">{t('sessionExpired')}</Alert>
               )}
               {loginError && (

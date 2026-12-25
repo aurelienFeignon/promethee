@@ -66,7 +66,7 @@ export function useCatalog({ client }: Learner) {
   const language = useLanguage()
   return useQuery({
     queryKey: ['catalog', language],
-    ...kept,
+    ...kept('courses.read'),
     queryFn: ({ signal }) => client.getCatalog(signal),
     staleTime: contentStaleTime,
   })
@@ -76,7 +76,7 @@ export function useCourse({ client }: Learner, courseSlug: string) {
   const language = useLanguage()
   return useQuery({
     queryKey: ['course', courseSlug, language],
-    ...kept,
+    ...kept('courses.read'),
     queryFn: ({ signal }) => client.getCourse(courseSlug, signal),
     staleTime: contentStaleTime,
   })
@@ -85,7 +85,7 @@ export function useCourse({ client }: Learner, courseSlug: string) {
 export function useLearningProgress({ client, userId }: Learner) {
   return useQuery({
     queryKey: ['learning-progress', userId],
-    ...kept,
+    ...kept('courses.read'),
     queryFn: ({ signal }) => client.getLearningProgress(signal),
   })
 }
@@ -94,7 +94,7 @@ export function useLearningResume({ client, userId }: Learner) {
   const language = useLanguage()
   return useQuery({
     queryKey: ['learning-resume', userId, language],
-    ...kept,
+    ...kept('courses.read'),
     queryFn: ({ signal }) => client.getLearningResume(signal),
   })
 }
@@ -103,7 +103,7 @@ export function useLearningResume({ client, userId }: Learner) {
 export function useRewards({ client, userId }: Learner, enabled: boolean) {
   return useQuery({
     queryKey: ['learning-rewards', userId],
-    ...kept,
+    ...kept('skills.read'),
     queryFn: ({ signal }) => client.getRewards(signal),
     enabled,
   })
@@ -113,7 +113,7 @@ export function useLesson(lesson: LessonRef) {
   const language = useLanguage()
   return useQuery({
     queryKey: ['lesson', ...slugs(lesson), language],
-    ...kept,
+    ...kept('courses.read'),
     queryFn: ({ signal }) => lesson.client.getLesson(...slugs(lesson), signal),
     staleTime: contentStaleTime,
   })
@@ -122,7 +122,7 @@ export function useLesson(lesson: LessonRef) {
 export function useBookmark(lesson: LessonRef) {
   return useQuery({
     queryKey: learnerLessonKey('lesson-bookmark', lesson),
-    ...kept,
+    ...kept('courses.read'),
     queryFn: ({ signal }) =>
       lesson.client.getBookmark(...slugs(lesson), signal),
   })
@@ -154,7 +154,7 @@ export function useSaveBookmark(lesson: LessonRef) {
 export function useCompletion(lesson: LessonRef) {
   return useQuery({
     queryKey: learnerLessonKey('lesson-completion', lesson),
-    ...kept,
+    ...kept('courses.read'),
     queryFn: ({ signal }) =>
       lesson.client.getLessonCompletion(...slugs(lesson), signal),
   })
@@ -185,7 +185,7 @@ export function useExercise(lesson: LessonRef) {
   const queryKey = [...prefix, language]
   const exercise = useQuery({
     queryKey,
-    ...kept,
+    ...kept('courses.read'),
     queryFn: ({ signal }) =>
       lesson.client.getExercise(...slugs(lesson), signal),
   })
@@ -218,7 +218,7 @@ export function useRealization(lesson: LessonRef) {
   const queryKey = learnerLessonKey('lesson-realization', lesson)
   const current = useQuery({
     queryKey,
-    ...kept,
+    ...kept('courses.read', 'progress.write', 'library.read'),
     queryFn: ({ signal }) =>
       lesson.client.getRealization(...slugs(lesson), signal),
   })

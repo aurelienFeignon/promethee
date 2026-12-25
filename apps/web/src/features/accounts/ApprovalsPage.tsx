@@ -1,9 +1,9 @@
 import { Alert, Box, Button, Stack, Typography } from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { createApiClient, errorCode } from '@promethee/api-client'
+import { errorCode } from '@promethee/api-client'
 import type { PendingAdult } from '@promethee/api-client'
-import { resolveLocale } from '@promethee/i18n'
+import { useApiClient } from '../../api'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
@@ -11,11 +11,9 @@ import { raisedSx } from '../../theme'
 
 /** Operator's screen: the adults who signed up, approved or refused. */
 export function ApprovalsPage({ userId }: { userId: string }) {
-  const { t, i18n } = useTranslation(['accounts', 'errors'])
+  const { t } = useTranslation(['accounts', 'errors'])
   const queryClient = useQueryClient()
-  const client = createApiClient({
-    getLanguage: () => resolveLocale(i18n.resolvedLanguage),
-  })
+  const client = useApiClient()
   const queryKey = ['pending-adults', userId]
   const pending = useQuery({
     queryKey,

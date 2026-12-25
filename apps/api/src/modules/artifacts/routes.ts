@@ -13,7 +13,6 @@ import {
   maxArtifactPageSize,
 } from '@promethee/contracts'
 import type { Profile } from '@promethee/contracts'
-import { requireProfile } from '../auth/require-profile.js'
 import type { ArtifactsRepository } from '@promethee/database'
 import { serializeArtifact as serialize } from './serialize.js'
 import type { ArtifactMetadata as Metadata } from './serialize.js'
@@ -24,7 +23,8 @@ export interface ArtifactStorage {
 }
 
 interface Options extends ArtifactStorage {
-  getProfile: (request: FastifyRequest) => Promise<Profile | null>
+  /** Profile the access hook authenticated for the request. */
+  profileOf: (request: FastifyRequest) => Profile
 }
 
 function filenameHeader(encoded: string | string[] | undefined) {
@@ -51,10 +51,9 @@ function binarySTL(buffer: Buffer) {
 
 export const artifactsRoutes: FastifyPluginAsync<Options> = async (
   instance,
-  { repository, directory, getProfile },
+  { repository, directory, profileOf },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
-  const profileOf = requireProfile(app, getProfile)
 
   app.addContentTypeParser(
     'application/octet-stream',

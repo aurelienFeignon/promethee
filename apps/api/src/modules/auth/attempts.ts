@@ -32,6 +32,11 @@ export function createAttemptLimiter({
       buckets.set(key, bucket)
       return { allowed: true }
     },
+    /** Gives back the attempt of a key that succeeded. */
+    release(key: string) {
+      const bucket = buckets.get(key)
+      if (bucket && bucket.count > 0) bucket.count--
+    },
   }
 }
 

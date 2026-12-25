@@ -7,7 +7,7 @@ import { accessExpired, accessExpiry } from '../access'
 import { createMobileClient } from '../api'
 import type { MobileClient } from '../api'
 import { deviceKeyRotationMs } from '../config'
-import { kept } from '../cache'
+import { keptProfile } from '../cache'
 import { contentStaleTime } from '../learning/queries'
 import type { NetworkStatus } from '../network'
 import type { OfflineCache } from '../offline'
@@ -32,7 +32,7 @@ export const profileKey = ['profile'] as const
 export function useProfile(client: MobileClient) {
   return useQuery({
     queryKey: profileKey,
-    ...kept,
+    ...keptProfile,
     queryFn: ({ signal }) => client.getProfile(signal),
     staleTime: contentStaleTime,
   })
@@ -214,7 +214,7 @@ export function useSession(
       else if (code === 'UNAUTHENTICATED' && device.current)
         await forgetDevice(queries)
       else if (privilege) {
-        forgetPrivilege(queries, privilege)
+        forgetPrivilege(queries, privilege, error)
         void queries.invalidateQueries({ queryKey: profileKey })
         await cache.flush(queries)
       }

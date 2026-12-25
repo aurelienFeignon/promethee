@@ -10,9 +10,9 @@ import {
 } from '@mui/material'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { createApiClient, errorCode } from '@promethee/api-client'
+import { errorCode } from '@promethee/api-client'
 import type { Profile, Role } from '@promethee/api-client'
-import { resolveLocale } from '@promethee/i18n'
+import { useApiClient } from '../../api'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { BirthFields, type BirthValues } from './BirthFields'
 
@@ -25,21 +25,21 @@ type Values = BirthValues & {
 
 /**
  * Public sign-up of an adult or a child (ADR 0003, 25/12/2026): the adult
- * waits for the operator, the child for a parent who claims it.
+ * waits for the operator, without a session, and learns nothing of the
+ * address; the child waits for a parent who claims it.
  */
 export function SignUpForm({
   onSignedUp,
   onCancel,
 }: {
-  onSignedUp: (profile: Profile) => void
+  /** The child's profile, its session open; null for an adult's request. */
+  onSignedUp: (profile: Profile | null) => void
   onCancel: () => void
 }) {
-  const { t, i18n } = useTranslation(['accounts', 'errors'])
+  const { t } = useTranslation(['accounts', 'errors'])
   const [role, setRole] = useState<Role>('PARENT')
   const [error, setError] = useState<string | null>(null)
-  const client = createApiClient({
-    getLanguage: () => resolveLocale(i18n.resolvedLanguage),
-  })
+  const client = useApiClient()
   const form = useForm<Values>({
     defaultValues: { year: '', month: '' },
   })
@@ -112,7 +112,6 @@ export function SignUpForm({
             slotProps={{
               htmlInput: {
                 maxLength: 32,
-                pattern: '[a-z0-9][a-z0-9_\\-]{2,31}',
                 autoCapitalize: 'none',
               },
             }}

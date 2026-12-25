@@ -43,6 +43,13 @@ test('signs up, approves, claims a child and opens a feature for it', async ({
     await page.getByLabel('Prénom affiché').fill('Parent E2E')
     await page.getByLabel('Mot de passe').fill('parent-e2e-password')
     await page.getByRole('button', { name: 'Créer le compte' }).click()
+    // No session, and the same answer whether the address was free or not.
+    await expect(page.getByText(/^Demande enregistrée/)).toBeVisible()
+    await page
+      .getByLabel('E-mail ou identifiant')
+      .fill('parent-e2e@example.com')
+    await page.getByLabel('Mot de passe').fill('parent-e2e-password')
+    await page.getByRole('button', { name: 'Se connecter' }).click()
     await expect(
       page.getByText(/attend la validation de l’exploitant/),
     ).toBeVisible()
@@ -78,7 +85,7 @@ test('signs up, approves, claims a child and opens a feature for it', async ({
     await page.reload()
     await expect(page.getByText('Bonjour Kid E2E !')).toBeVisible()
     await page.goto('/paths')
-    await expect(page.getByText(/^Demande à ton parent/)).toBeVisible()
+    await expect(page.getByText(/^Demande à ton parent/).first()).toBeVisible()
 
     // Opening a feature asks the parent's password again.
     page = parent.page

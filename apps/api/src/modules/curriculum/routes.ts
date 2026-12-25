@@ -38,7 +38,6 @@ import type { CurriculumRepository } from '@promethee/database'
 import { resolveLocale } from '@promethee/i18n/locales'
 import { learningRewards } from './rewards.js'
 import { findResume, summarizeProgress } from './progress.js'
-import { requireProfile } from '../auth/require-profile.js'
 import { serializeAttachedArtifact } from '../artifacts/serialize.js'
 
 function serializeRealization(
@@ -51,7 +50,8 @@ function serializeRealization(
 
 interface Options {
   repository: CurriculumRepository
-  getProfile: (request: FastifyRequest) => Promise<Profile | null>
+  /** Profile the access hook authenticated for the request. */
+  profileOf: (request: FastifyRequest) => Profile
   /**
    * Children an adult may review: those linked to it, every child for the
    * operator (null).
@@ -119,13 +119,12 @@ function setContentLanguage(reply: FastifyReply, locales: ContentLocale[]) {
 
 export const curriculumRoutes: FastifyPluginAsync<Options> = async (
   instance,
-  { repository, getProfile, reviewableChildren },
+  { repository, profileOf, reviewableChildren },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
   app.addHook('onRequest', async (_request, reply) => {
     reply.header('Vary', 'Accept-Language')
   })
-  const profileOf = requireProfile(app, getProfile)
 
   function publishedLesson(params: LessonParams) {
     return repository.getPublishedLesson(

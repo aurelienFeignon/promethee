@@ -19,7 +19,7 @@ export function useSkills({ client, userId }: Learner) {
   const language = useLanguage()
   return useQuery({
     queryKey: ['skills', userId, language],
-    ...kept,
+    ...kept('skills.read'),
     queryFn: ({ signal }) => client.getSkills(signal),
   })
 }
@@ -28,7 +28,7 @@ export function useLearningHistory({ client, userId }: Learner, page: number) {
   const language = useLanguage()
   return useQuery({
     queryKey: ['learning-history', userId, page, language],
-    ...kept,
+    ...kept('courses.read'),
     queryFn: ({ signal }) => client.getLearningHistory(page, signal),
     ...paged,
   })

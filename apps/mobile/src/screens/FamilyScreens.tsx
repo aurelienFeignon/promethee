@@ -1,12 +1,14 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import {
   assistantTiers,
+  childrenKey,
   errorCode,
-  featureEnabled,
-  featureRequirements,
+  featureChanges,
+  featureState,
+  journalKey,
   maxPasswordLength,
   workshopFeatures,
 } from '@promethee/api-client'
@@ -30,19 +32,9 @@ import {
   Title,
 } from '../components/ui'
 import { useExclusive } from '../exclusive'
+import { joinNames } from '../format'
 import type { Learner } from '../learning/queries'
 import { radius, space, usePalette } from '../theme'
-
-/** Same keys as the site (`apps/web/src/features/accounts`). */
-const childrenKey = (userId: string) => ['children', userId]
-const journalKey = (userId: string, childId: string) => [
-  'privilege-journal',
-  userId,
-  childId,
-]
-
-const listFormat = (language: string | undefined) =>
-  new Intl.ListFormat(language, { type: 'conjunction' })
 
 /** Journal of a child, page by page, alike for the child and its parents. */
 function JournalPanel({
@@ -165,7 +157,8 @@ function ChildPanel({ child, learner }: { child: Child; learner: Learner }) {
       </Body>
       <Body muted>
         {t('guardians', {
-          names: listFormat(i18n.resolvedLanguage).format(
+          names: joinNames(
+            i18n.resolvedLanguage,
             child.guardians.map(({ displayName }) => displayName),
           ),
         })}
@@ -220,19 +213,35 @@ function PrivilegesSection({
       },
     }),
   )
+  // The changes the password unlocks; a cancel drops them, so a late
+  // answer to a cancelled reconfirmation saves nothing.
+  const pending = useRef<PrivilegeChanges | null>(null)
   const reconfirm = useExclusive(
     useMutation({
       mutationFn: async (changes: PrivilegeChanges) => {
         await client.reconfirm(password)
         return changes
       },
-      onSuccess: (changes) => {
+    }),
+  )
+  const confirm = (changes: PrivilegeChanges) => {
+    pending.current = changes
+    reconfirm.run(changes, {
+      onSuccess: () => {
+        if (pending.current !== changes) return
+        pending.current = null
         setWaiting(null)
         setPassword('')
         change.run(changes)
       },
-    }),
-  )
+    })
+  }
+  const cancel = () => {
+    pending.current = null
+    reconfirm.reset()
+    setWaiting(null)
+    setPassword('')
+  }
   const lift = useExclusive(
     useMutation({
       mutationFn: (code: PrivilegeCode) =>
@@ -240,21 +249,11 @@ function PrivilegesSection({
       onSuccess: saved,
     }),
   )
-  const busy = change.busy || reconfirm.busy || lift.busy
-  const blockedByOther = (code: PrivilegeCode) =>
-    blocks.has(code) && !blocks.get(code)!.mine
-  const grant = (codes: readonly PrivilegeCode[]) =>
-    change.run({
-      grant: codes
-        .filter((code) => !held.has(code))
-        .map((code) => ({ code, mode: 'AUTONOMOUS' as const })),
-    })
-  const revoke = (codes: readonly PrivilegeCode[]) =>
-    change.run({ revoke: codes.filter((code) => held.has(code)) })
-  const featureName = (code: string) =>
-    t(
-      `feature_${workshopFeatures.find((feature) => (feature.codes as readonly string[]).includes(code))?.id ?? 'courses'}`,
-    )
+  const writing = change.busy || reconfirm.busy || lift.busy
+  // The switches wait for the password asked, or its cancel.
+  const busy = writing || waiting !== null
+  const toggle = (codes: readonly PrivilegeCode[], on: boolean) =>
+    change.run(featureChanges(codes, on, held))
   const notice = (code: PrivilegeCode) => {
     const block = blocks.get(code)
     if (!block) return null
@@ -303,20 +302,17 @@ function PrivilegesSection({
           />
           <Button
             label={t('reconfirm')}
-            disabled={busy || !password}
-            onPress={() => reconfirm.run(waiting)}
+            disabled={writing || !password}
+            onPress={() => confirm(waiting)}
           />
-          <Button
-            variant="text"
-            label={t('cancel')}
-            onPress={() => setWaiting(null)}
-          />
+          <Button variant="text" label={t('cancel')} onPress={cancel} />
         </View>
       )}
       {workshopFeatures.map((feature) => {
-        const enabled = featureEnabled(feature, held)
-        const missing = featureRequirements(feature).filter(
-          (code) => !held.has(code),
+        const { enabled, missingFeatures, canEnable, extras } = featureState(
+          feature,
+          held,
+          blocks,
         )
         return (
           <View key={feature.id} style={{ gap: space(2) }}>
@@ -324,43 +320,41 @@ function PrivilegesSection({
               role="checkbox"
               label={t(`feature_${feature.id}`)}
               checked={enabled}
-              disabled={
-                busy ||
-                (!enabled &&
-                  (missing.length > 0 || feature.codes.some(blockedByOther)))
-              }
+              disabled={busy || (!enabled && !canEnable)}
               onPress={() =>
-                enabled
-                  ? revoke([...feature.codes, ...feature.extra])
-                  : grant(feature.codes)
+                toggle(
+                  enabled
+                    ? [...feature.codes, ...feature.extra]
+                    : feature.codes,
+                  !enabled,
+                )
               }
             />
             <Body muted>{t(`featureHelp_${feature.id}`)}</Body>
-            {!enabled && missing.length > 0 && (
+            {!enabled && missingFeatures.length > 0 && (
               <Body muted>
                 {t('requires', {
-                  features: listFormat(i18n.resolvedLanguage).format([
-                    ...new Set(missing.map(featureName)),
-                  ]),
+                  features: joinNames(
+                    i18n.resolvedLanguage,
+                    missingFeatures.map((id) => t(`feature_${id}`)),
+                  ),
                 })}
               </Body>
             )}
             {feature.codes.map(notice)}
-            {feature.extra.map((code) => (
-              <View key={code} style={{ gap: space(1), paddingLeft: space(4) }}>
+            {extras.map((extra) => (
+              <View
+                key={extra.code}
+                style={{ gap: space(1), paddingLeft: space(4) }}
+              >
                 <Chip
                   role="checkbox"
-                  label={t(`extra_${code}`)}
-                  checked={held.has(code)}
-                  disabled={
-                    busy ||
-                    (!held.has(code) && (!enabled || blockedByOther(code)))
-                  }
-                  onPress={() =>
-                    held.has(code) ? revoke([code]) : grant([code])
-                  }
+                  label={t(`extra_${extra.code}`)}
+                  checked={extra.held}
+                  disabled={busy || (!extra.held && !extra.canEnable)}
+                  onPress={() => toggle([extra.code], !extra.held)}
                 />
-                {notice(code)}
+                {notice(extra.code)}
               </View>
             ))}
           </View>
@@ -521,7 +515,8 @@ export function OversightScreen({ learner }: { learner: Learner }) {
           <>
             <Body>
               {t('transparencyParents', {
-                names: listFormat(i18n.resolvedLanguage).format(
+                names: joinNames(
+                  i18n.resolvedLanguage,
                   oversight.data.guardians.map(
                     ({ displayName }) => displayName,
                   ),

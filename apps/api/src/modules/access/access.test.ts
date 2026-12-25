@@ -9,6 +9,7 @@ const record = (overrides: Partial<ActorRecord> = {}): ActorRecord => ({
   isOperator: false,
   householdId: 'household',
   guardians: [{ guardianId: 'parent' }],
+  wards: [],
   privileges: [{ code: 'courses.read', mode: 'AUTONOMOUS' }],
   ...overrides,
 })
@@ -87,6 +88,31 @@ describe('authorize', () => {
     expect(authorize(operator, { kind: 'operator' })).toEqual({
       allowed: true,
     })
+    expect(authorize(child, { kind: 'child' })).toEqual({ allowed: true })
+    expect(authorize(adult, { kind: 'child' })).toMatchObject({
+      code: 'FORBIDDEN',
+    })
+  })
+
+  it('opens a route on a child to its guardians only', () => {
+    const guardian = toActor(
+      record({ role: 'PARENT', wards: [{ childId: 'child' }] }),
+    )
+    const rule = { kind: 'guardian', param: 'childId' } as const
+    expect(authorize(guardian, rule, { params: { childId: 'child' } })).toEqual(
+      { allowed: true },
+    )
+    // The operator holds no right on a child it is not linked to.
+    for (const [actor, params] of [
+      [guardian, { childId: 'other' }],
+      [guardian, {}],
+      [operator, { childId: 'child' }],
+      [child, { childId: 'child' }],
+    ] as const)
+      expect(authorize(actor, rule, { params })).toMatchObject({
+        code: 'FORBIDDEN',
+      })
+    expect(authorize(guardian, rule)).toMatchObject({ code: 'FORBIDDEN' })
   })
 
   it('names the first code missing', () => {

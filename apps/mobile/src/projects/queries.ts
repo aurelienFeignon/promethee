@@ -31,7 +31,7 @@ export const boardKey = (userId: string, projectId: string) => [
 export function useProjects({ client, userId }: Learner, page: number) {
   return useQuery({
     queryKey: [...projectsKey(userId), page],
-    ...kept,
+    ...kept('projects.read'),
     queryFn: ({ signal }) => client.listProjects(page, signal),
     ...shared,
   })
@@ -40,7 +40,7 @@ export function useProjects({ client, userId }: Learner, page: number) {
 export function useProject({ client, userId }: Learner, projectId: string) {
   return useQuery({
     queryKey: projectKey(userId, projectId),
-    ...kept,
+    ...kept('projects.read'),
     queryFn: ({ signal }) => client.getProject(projectId, signal),
     // A project just created is not read again as soon as it opens.
     staleTime: 5_000,
@@ -97,7 +97,7 @@ export function useProjectBoard(
   }
   const board = useQuery({
     queryKey,
-    ...kept,
+    ...kept('projects.read'),
     queryFn: ({ signal }) => client.getProjectBoard(projectId, signal),
     ...shared,
   })

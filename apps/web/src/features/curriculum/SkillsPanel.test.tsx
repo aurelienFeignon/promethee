@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event'
 import { SkillsPanel } from './SkillsPanel'
 import { RewardsPanel } from './RewardsPanel'
 import {
-  admin,
+  parent,
   apiError,
   learner,
   mockApi,
@@ -150,13 +150,13 @@ describe('SkillsPanel', () => {
     ).toBeNull()
   })
 
-  it('lets an admin review learners instead of showing practical evidence', async () => {
+  it('lets a parent review learners instead of showing practical evidence', async () => {
     mockApi({
       'GET /me/rewards': { body: rewards() },
       'GET /me/skills': { body: [skill({ reviewedAt })] },
       'GET /skills/first-sketch/practical-reviews': { body: [] },
     })
-    await renderWithProviders(<SkillsPanel userId={admin.id} canReview />)
+    await renderWithProviders(<SkillsPanel userId={parent.id} canReview />)
     const panel = await screen.findByRole('region', {
       name: 'Premiers pas dans Sketcher',
     })

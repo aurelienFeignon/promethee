@@ -1,12 +1,15 @@
 import {
+  act,
   fireEvent,
   render,
   screen,
-  within,
+  waitFor,
 } from '@testing-library/react-native'
 import { QueryClient } from '@tanstack/react-query'
 import { ApiError } from '@promethee/api-client'
+import type { PrivilegeCode } from '@promethee/api-client'
 import { App } from './App'
+import { joinNames } from './format'
 import { forgetPrivilege, missingPrivilege } from './privileges'
 import {
   accountReads,
@@ -354,31 +357,55 @@ it('drops the reads of a privilege the API refuses', async () => {
   expect(
     missingPrivilege(new ApiError('PRIVILEGE_REQUIRED', 403, { privilege: 1 })),
   ).toBeNull()
-  queries.setQueryData(['inventory', 'u', 'list'], { items: [] })
-  queries.setQueryData(['projects', 'u', 1], { projects: [] })
-  const observed = queries.getQueryCache().build(queries, {
-    queryKey: ['inventory-item', 'u', 'i'],
-  })
-  observed.setData({ id: 'i' })
+  expect(
+    missingPrivilege(
+      new ApiError('PRIVILEGE_REQUIRED', 403, { privilege: 'nope' }),
+    ),
+  ).toBeNull()
+  const build = (queryKey: unknown[], privileges: PrivilegeCode[]) => {
+    const query = queries.getQueryCache().build(queries, {
+      queryKey,
+      meta: { persist: true, privileges },
+    })
+    query.setData({ key: queryKey })
+    return query
+  }
+  build(['inventory', 'u', 'list'], ['inventory.read'])
+  build(['projects', 'u', 1], ['projects.read'])
+  const observed = build(['inventory-item', 'u', 'i'], ['inventory.read'])
   jest.spyOn(observed, 'getObserversCount').mockReturnValue(1)
-  forgetPrivilege(queries, 'inventory.read')
-  expect(queries.getQueryData(['inventory', 'u', 'list'])).toBeUndefined()
+  forgetPrivilege(queries, 'inventory.read', refused)
   expect(
     queries.getQueryCache().find({ queryKey: ['inventory', 'u', 'list'] }),
   ).toBeUndefined()
-  // Still on screen: kept, without its data.
-  expect(observed.state.data).toBeUndefined()
-  expect(queries.getQueryData(['projects', 'u', 1])).toEqual({ projects: [] })
-  forgetPrivilege(queries, 'ai.chat')
-  expect(queries.getQueryData(['projects', 'u', 1])).toEqual({ projects: [] })
+  // Still on screen: it takes the refusal, without its data.
+  expect(observed.state).toMatchObject({
+    data: undefined,
+    status: 'error',
+    fetchStatus: 'idle',
+    error: refused,
+  })
+  expect(queries.getQueryData(['projects', 'u', 1])).toEqual({
+    key: ['projects', 'u', 1],
+  })
+  forgetPrivilege(queries, 'ai.chat', refused)
+  expect(queries.getQueryData(['projects', 'u', 1])).toBeDefined()
   // No garbage-collection timer outlives the test.
   queries.clear()
 })
 
-it('tells the child to ask its parent, and reloads its profile', async () => {
+it('reloads the profile after a refused read, and hides the course cards', async () => {
+  // The profile read first still holds the codes the parent has just
+  // taken back: the reads it opens are refused.
+  let reads = 0
   const calls = mockApi({
     'GET /info': info,
-    'GET /me': { body: { ...profile, privileges: [] } },
+    'GET /me': () => ({
+      body: {
+        ...profile,
+        privileges: reads++ === 0 ? ['courses.read', 'skills.read'] : [],
+      },
+    }),
     'GET /me/learning-history': apiError('PRIVILEGE_REQUIRED', 403, {
       privilege: 'courses.read',
     }),
@@ -393,10 +420,164 @@ it('tells the child to ask its parent, and reloads its profile', async () => {
     }),
   })
   await render(<App server={server} retry={false} />)
-  const alerts = await screen.findAllByText(/^Demande à ton parent/)
-  expect(alerts.length).toBeGreaterThan(0)
+  expect(await screen.findByText('Bonjour Louve !')).toBeOnTheScreen()
+  await waitFor(() =>
+    expect(sentTo(calls, 'GET', '/me').length).toBeGreaterThan(1),
+  )
+  // The profile read again closes the cards: nothing reads the courses.
+  await waitFor(() =>
+    expect(screen.queryByText('Reprendre mon apprentissage')).toBeNull(),
+  )
+  const refused = sentTo(calls, 'GET', '/paths').length
+  await act(() => new Promise((resolve) => setTimeout(resolve, 50)))
+  expect(sentTo(calls, 'GET', '/paths')).toHaveLength(refused)
+})
+
+it('joins the names without Intl.ListFormat, as Hermes on Android', async () => {
+  const listFormat = Intl.ListFormat
+  // @ts-expect-error Hermes has no Intl.ListFormat.
+  delete Intl.ListFormat
+  try {
+    expect(joinNames('fr', ['Papa', 'Maman'])).toBe('Papa, Maman')
+    mockApi({
+      'GET /info': info,
+      'GET /me': { body: { ...profile, privileges: ['courses.read'] } },
+      ...homeReads,
+      'GET /me/resume': resume,
+      'GET /me/oversight': {
+        body: {
+          guardians: [{ displayName: 'Papa' }, { displayName: 'Maman' }],
+          privileges: [],
+        },
+      },
+      'GET /me/journal': emptyJournal,
+    })
+    await openAccount()
+    await fireEvent.press(
+      await screen.findByRole('link', { name: /^Ce que voient tes parents/ }),
+    )
+    expect(
+      await screen.findByText('Tes parents : Papa, Maman'),
+    ).toBeOnTheScreen()
+  } finally {
+    Object.assign(Intl, { ListFormat: listFormat })
+  }
+  expect(joinNames('fr', ['Papa', 'Maman'])).toBe('Papa et Maman')
+})
+
+it('asks the parent for a child who signs in by email too', async () => {
+  secureStore.delete('promethee.device')
+  const calls = mockApi({
+    'GET /info': info,
+    'POST /auth/devices': ({ body }) =>
+      (body as { guardian?: object }).guardian
+        ? { status: 201, body: { device, token: deviceToken, profile } }
+        : apiError('GUARDIAN_REQUIRED', 403),
+    ...homeReads,
+    'GET /me/resume': resume,
+    'GET /me/photo': { body: { image: null } },
+  })
+  await render(<App server={server} retry={false} />)
+  await fireEvent.changeText(
+    await screen.findByLabelText('E-mail ou identifiant'),
+    'louve@example.com',
+  )
+  await fireEvent.changeText(screen.getByLabelText('Mot de passe'), 'secret')
+  await fireEvent.press(screen.getByRole('button', { name: 'Se connecter' }))
+  await fireEvent.changeText(
+    await screen.findByLabelText('Adresse e-mail du parent'),
+    'papa@example.com',
+  )
+  await fireEvent.changeText(screen.getByLabelText('Mot de passe'), 'secret')
+  await fireEvent.changeText(
+    screen.getByLabelText('Mot de passe du parent'),
+    'parent secret',
+  )
+  await fireEvent.press(screen.getByRole('button', { name: 'Se connecter' }))
+  expect(await screen.findByText('Bonjour Louve !')).toBeOnTheScreen()
+  expect(sentTo(calls, 'POST', '/auth/devices').at(-1)?.body).toEqual({
+    email: 'louve@example.com',
+    password: 'secret',
+    deviceName: 'Téléphone Android',
+    guardian: { email: 'papa@example.com', password: 'parent secret' },
+  })
+})
+
+it('forgets a cancelled reconfirmation, even when it answers late', async () => {
+  let answer: (reply: { body: unknown }) => void = () => undefined
+  const calls = mockApi({
+    'GET /info': info,
+    'GET /me': { body: parentProfile },
+    ...homeReads,
+    ...accountReads,
+    'GET /me/resume': resume,
+    'GET /accounts/pending': { body: [] },
+    'GET /children': { body: [child] },
+    [`GET /children/${child.id}/journal`]: emptyJournal,
+    [`GET /children/${child.id}/devices`]: { body: [] },
+    'POST /auth/reconfirm': ({ body }) =>
+      (body as { password: string }).password === 'wrong'
+        ? apiError('INVALID_CREDENTIALS', 401)
+        : new Promise((resolve) => {
+            answer = resolve
+          }),
+    [`PATCH /children/${child.id}/privileges`]: apiError(
+      'REAUTH_REQUIRED',
+      403,
+    ),
+  })
+  await openAccount()
+  await fireEvent.press(
+    await screen.findByRole('link', { name: /^Famille et droits/ }),
+  )
+  const courses = await screen.findByRole('checkbox', {
+    name: 'Parcours et leçons',
+  })
+  await fireEvent.press(courses)
+  const password = await screen.findByLabelText('Mot de passe')
+  // The switches wait for the password or its cancel.
+  expect(screen.getByRole('checkbox', { name: 'Projets' })).toBeDisabled()
+  await fireEvent.changeText(password, 'wrong')
+  await fireEvent.press(screen.getByRole('button', { name: 'Confirmer' }))
+  expect(await screen.findByText(/mot de passe incorrect/)).toBeOnTheScreen()
+  await fireEvent.press(screen.getByRole('button', { name: 'Annuler' }))
+  expect(screen.queryByLabelText('Mot de passe')).toBeNull()
+
+  // Opened again: no former error, no former password.
+  await fireEvent.press(courses)
+  const again = await screen.findByLabelText('Mot de passe')
+  expect(screen.queryByText(/mot de passe incorrect/)).toBeNull()
+  expect(again).toHaveDisplayValue('')
+  await fireEvent.changeText(again, 'slow')
+  await fireEvent.press(screen.getByRole('button', { name: 'Confirmer' }))
+  await fireEvent.press(screen.getByRole('button', { name: 'Annuler' }))
+  const patches = sentTo(
+    calls,
+    'PATCH',
+    `/children/${child.id}/privileges`,
+  ).length
+  await act(async () => {
+    answer({ body: { until: at } })
+    await new Promise((resolve) => setTimeout(resolve, 50))
+  })
   expect(
-    within(alerts[0]!.parent!).getByText(/^Demande à ton parent/),
-  ).toBeOnTheScreen()
-  expect(sentTo(calls, 'GET', '/me').length).toBeGreaterThan(1)
+    sentTo(calls, 'PATCH', `/children/${child.id}/privileges`),
+  ).toHaveLength(patches)
+}, 30_000)
+
+it('shows no course card on the home of a child without the courses', async () => {
+  const calls = mockApi({
+    'GET /info': info,
+    'GET /me': { body: { ...profile, privileges: ['projects.read'] } },
+  })
+  await render(<App server={server} retry={false} />)
+  expect(await screen.findByText('Bonjour Louve !')).toBeOnTheScreen()
+  expect(screen.queryByText('Reprendre mon apprentissage')).toBeNull()
+  for (const path of [
+    '/me/resume',
+    '/paths',
+    '/me/learning-history',
+    '/me/rewards',
+  ])
+    expect(sentTo(calls, 'GET', path)).toEqual([])
 })

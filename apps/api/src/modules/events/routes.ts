@@ -9,7 +9,6 @@ import type {
 } from '@promethee/contracts'
 import { can } from '../access/access.js'
 import type { Actor } from '../access/access.js'
-import { requireProfile } from '../auth/require-profile.js'
 import type { EventBus } from './bus.js'
 
 /** Codes needed to read the data a notice is about (ADR 0002 amended). */
@@ -27,11 +26,34 @@ export const noticePrivileges: Record<
 
 interface Options {
   bus: EventBus
-  getProfile: (request: FastifyRequest) => Promise<Profile | null>
+  /** Profile the access hook authenticated for the request. */
+  profileOf: (request: FastifyRequest) => Profile
   /** The account read again, null once its session or key is gone. */
   currentActor: (request: FastifyRequest) => Promise<Actor | null>
   /** Delay between two session checks, which also keep proxies from closing the stream. */
   heartbeatMs?: number
+}
+
+/**
+ * One `read` at a time. A caller waits for a read that starts after its
+ * call, shared by every call made before it starts: a burst of notices
+ * costs two reads of the account, not one each, and none is checked
+ * against a read older than itself.
+ */
+export function sharedReads<T>(read: () => Promise<T>) {
+  let reading: Promise<unknown> = Promise.resolve()
+  let next: Promise<T> | null = null
+  return () => {
+    if (!next) {
+      const started = reading.then(() => {
+        next = null
+        return read()
+      })
+      next = started
+      reading = started.catch(() => undefined)
+    }
+    return next
+  }
 }
 
 export const maxStreamsPerAccount = 5
@@ -46,10 +68,9 @@ export const maxFailedChecks = 3
  */
 export const eventsRoutes: FastifyPluginAsync<Options> = async (
   instance,
-  { bus, getProfile, currentActor, heartbeatMs = 25_000 },
+  { bus, profileOf, currentActor, heartbeatMs = 25_000 },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
-  const profileOf = requireProfile(app, getProfile)
   const streams = new Map<string, Set<ServerResponse>>()
 
   // Open streams would otherwise keep the HTTP server from closing. Ended
@@ -84,11 +105,13 @@ export const eventsRoutes: FastifyPluginAsync<Options> = async (
       /** The account still holds every privilege the stream opened with. */
       const intact = (actor: Actor | null): actor is Actor =>
         actor !== null && privileges.every((code) => can(actor, code))
+      const freshActor = sharedReads(() => currentActor(request))
       // Notices are checked one after the other, so they keep their order.
       let delivery = Promise.resolve()
       const unsubscribe = bus.subscribe((event) => {
+        const actor = freshActor()
         delivery = delivery
-          .then(() => currentActor(request))
+          .then(() => actor)
           .then(
             (actor) => {
               if (closed) return
@@ -107,7 +130,7 @@ export const eventsRoutes: FastifyPluginAsync<Options> = async (
         // A failed check (busy database…) skips this tick. The stream ends
         // when the session is gone or cannot be checked several times in a
         // row, so a revoked session is never served for long.
-        currentActor(request).then(
+        freshActor().then(
           (actor) => {
             if (closed) return
             failures = 0

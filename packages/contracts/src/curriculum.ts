@@ -15,7 +15,11 @@ export const lessonStepSchema = z
   .strict()
 export const stepsSchema = z.array(lessonStepSchema).min(1).max(30)
 
-/** Learner ages accepted for a course audience and an account. */
+/**
+ * Ages of a course audience. It reaches 18 so that a course may target the
+ * end of the secondary school; a child account stops at 17
+ * (`childAgeRange`), since an adult has a parent account.
+ */
 export const learnerAgeRange = { min: 3, max: 18 } as const
 const audienceAgeSchema = z
   .number()

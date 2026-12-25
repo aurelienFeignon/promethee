@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import {
   errorCode,
+  signInIdentifier,
   maxDeviceNameLength,
   maxEmailLength,
   maxPasswordLength,
@@ -13,8 +14,9 @@ import { useExclusive } from '../exclusive'
 
 /**
  * Account sign-in that gives this device its own revocable key. A child
- * signs in by its identifier; its device needs a linked parent's email
- * and password too, asked once the API requires them.
+ * signs in by its identifier, or by the email a former learner kept; its
+ * device needs a linked parent's email and password too, asked once the
+ * API requires them.
  */
 export function SignInScreen({
   onSignIn,
@@ -43,15 +45,13 @@ export function SignInScreen({
       },
     }),
   )
-  const byEmail = identifier.includes('@')
   const payload = (): DeviceSignIn => ({
-    ...(byEmail ? { email: identifier } : { username: identifier }),
+    ...signInIdentifier(identifier),
     password,
     deviceName,
-    ...(guardian && !byEmail && { guardian }),
+    ...(guardian && { guardian }),
   })
-  const guardianReady =
-    !guardian || byEmail || (guardian.email && guardian.password)
+  const guardianReady = !guardian || (guardian.email && guardian.password)
   return (
     <Panel>
       <Body muted>{t('signInHelp')}</Body>
@@ -59,7 +59,11 @@ export function SignInScreen({
       <Field
         label={t('auth:email')}
         value={identifier}
-        onChangeText={setIdentifier}
+        onChangeText={(value) => {
+          setIdentifier(value)
+          // The parent fields belong to the account that asked for them.
+          setGuardian(null)
+        }}
         autoCapitalize="none"
         autoComplete="username"
         autoCorrect={false}
@@ -79,7 +83,7 @@ export function SignInScreen({
         onChangeText={setDeviceName}
         maxLength={maxDeviceNameLength}
       />
-      {guardian && !byEmail && (
+      {guardian && (
         <>
           <Body>{t('guardianHelp')}</Body>
           <Field

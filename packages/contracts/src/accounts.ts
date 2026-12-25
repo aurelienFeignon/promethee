@@ -127,6 +127,87 @@ export function featureRequirements(feature: WorkshopFeature) {
   ]
 }
 
+const knownCodes = new Set<string>(privilegeCodes)
+const assistantCodes = new Set<string>(assistantPrivilegeCodes)
+
+/** A stored or received code is one of the closed list. */
+export const isPrivilegeCode = (code: string): code is PrivilegeCode =>
+  knownCodes.has(code)
+
+/** A code of the assistant, closed until it exists (ADR 0006). */
+export const isAssistantCode = (code: string) => assistantCodes.has(code)
+
+/** The feature whose main switch holds `code`. */
+export const featureOf = (code: string) =>
+  workshopFeatures.find((feature) =>
+    (feature.codes as readonly string[]).includes(code),
+  )
+
+/** What the parent's switch of a feature shows and allows. */
+export function featureState(
+  feature: WorkshopFeature,
+  held: ReadonlySet<string>,
+  blocks: ReadonlyMap<string, { mine: boolean }>,
+) {
+  const enabled = featureEnabled(feature, held)
+  const missing = featureRequirements(feature).filter((code) => !held.has(code))
+  /** Blocked by the other guardian: only they can grant it again. */
+  const blockedByOther = (code: string) => blocks.get(code)?.mine === false
+  return {
+    enabled,
+    /** Features to open first, one entry each. */
+    missingFeatures: [
+      ...new Set(missing.flatMap((code) => featureOf(code)?.id ?? [])),
+    ],
+    /** The main switch may be turned on. */
+    canEnable: missing.length === 0 && !feature.codes.some(blockedByOther),
+    extras: feature.extra.map((code) => ({
+      code,
+      held: held.has(code),
+      canEnable: enabled && !blockedByOther(code),
+    })),
+  }
+}
+
+/**
+ * Changes of a switch: turned on, it grants the codes not held yet in
+ * AUTONOMOUS mode (WITH_ADULT comes in T5); turned off, it revokes the
+ * codes held.
+ */
+export function featureChanges(
+  codes: readonly PrivilegeCode[],
+  on: boolean,
+  held: ReadonlySet<string>,
+): PrivilegeChanges {
+  return on
+    ? {
+        grant: codes
+          .filter((code) => !held.has(code))
+          .map((code) => ({ code, mode: 'AUTONOMOUS' as const })),
+      }
+    : { revoke: codes.filter((code) => held.has(code)) }
+}
+
+/** An adult signs in by email, a child by its identifier. */
+export const signInIdentifier = (identifier: string) =>
+  identifier.includes('@') ? { email: identifier } : { username: identifier }
+
+/** Account pages of a profile, outside the destinations of the nav. */
+export const accountPages = ({
+  role,
+  operator,
+}: {
+  role: 'PARENT' | 'CHILD'
+  operator: boolean
+}) =>
+  role === 'CHILD'
+    ? (['transparency'] as const)
+    : operator
+      ? (['family', 'approvals'] as const)
+      : (['family'] as const)
+
+export type AccountPage = ReturnType<typeof accountPages>[number]
+
 export const accountStatusSchema = z.enum([
   'PENDING_APPROVAL',
   'PENDING_CLAIM',
@@ -137,9 +218,11 @@ export type AccountStatus = z.infer<typeof accountStatusSchema>
 /** Invitation codes: 8 characters without 0/O, 1/I/L, nor U/V. */
 export const invitationAlphabet = 'ABCDEFGHJKMNPQRSTWXYZ23456789'
 export const invitationLength = 8
-/** An invitation lasts 7 days, and 5 wrong codes end the open ones. */
+/**
+ * An invitation lasts 7 days. A wrong code ends none: 29^8 codes and the
+ * attempt limits by adult and by address bound the guessing (ADR 0003).
+ */
 export const invitationDays = 7
-export const invitationAttempts = 5
 
 /**
  * Code typed by an adult, in capitals without spaces nor dashes; null when

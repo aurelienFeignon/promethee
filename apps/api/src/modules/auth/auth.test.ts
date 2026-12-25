@@ -42,17 +42,18 @@ it('protects private profiles with an expiring and revocable session, origin che
       age: null,
       privileges: ['profile.photo'],
     }
-    // A child from before the email column, linked to the adult, who has
+    // A former learner who kept its email, linked to the adult, who has
     // opened its profile photo to it.
     const sqlite = new DatabaseSync(filename)
     try {
       sqlite
         .prepare(
-          'INSERT INTO "User" (id, username, displayName, role, status, passwordHash) VALUES (?, ?, ?, ?, ?, ?)',
+          'INSERT INTO "User" (id, username, email, displayName, role, status, passwordHash) VALUES (?, ?, ?, ?, ?, ?, ?)',
         )
         .run(
           learner.id,
           learner.username,
+          'learner@example.com',
           learner.displayName,
           learner.role,
           learner.status,
@@ -83,8 +84,9 @@ it('protects private profiles with an expiring and revocable session, origin che
         env: { ...process.env, DATABASE_URL: pathToFileURL(filename).href },
         stdio: 'pipe',
       })
-    expect(() => attachEmail('learner', 'ADMIN@example.com')).toThrow()
-    attachEmail('learner', ' Learner@Example.com ')
+    // A child gets no new email from the CLI (ADR 0003), nor a taken one.
+    expect(() => attachEmail('learner', 'other@example.com')).toThrow()
+    expect(() => attachEmail(admin.username, 'learner@example.com')).toThrow()
     expect(
       await db.auth.findAccount({ email: 'learner@example.com' }),
     ).toMatchObject({

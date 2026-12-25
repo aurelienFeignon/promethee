@@ -47,10 +47,11 @@ La navigation est une pile d’états (`src/navigation.ts`), sans routeur : chaq
 
 L’app reprend les écrans de comptes du site (`apps/web/src/features/accounts`), avec les mêmes routes et les mêmes clés (`children`, `privilege-journal`, `child-devices`, `pending-adults`, `oversight`). La création d’un compte et la page d’attente restent sur le site : l’API refuse de connecter un appareil à un compte en attente.
 
-- **Connexion** : un adulte se connecte par son adresse, un enfant par son identifiant. L’appareil d’un enfant demande en plus l’adresse et le mot de passe d’un parent lié (réponse `GUARDIAN_REQUIRED`) ; ils ne sont pas gardés. Renouveler la clé reste libre.
+- **Connexion** : un adulte se connecte par son adresse, un enfant par son identifiant ou par l’adresse qu’un ancien apprenant a gardée. L’appareil d’un enfant demande en plus l’adresse et le mot de passe d’un parent lié (réponse `GUARDIAN_REQUIRED`), quel que soit l’identifiant saisi ; ils ne sont pas gardés. Renouveler la clé reste libre.
 - **Mon compte** : « Famille et droits » et, pour l’exploitant, « Comptes à valider » ; pour un enfant, « Ce que voient tes parents ». Les appareils d’un enfant sont gérés par ses parents : l’enfant ne voit pas la liste et se déconnecte de son propre appareil. La photo n’est lue qu’avec le droit `profile.photo`.
 - **Famille et droits** : rattacher un enfant par son code, puis une case par fonctionnalité et par extension, les paliers de l’assistant affichés et fermés, la reconfirmation du mot de passe (10 minutes) avant d’ouvrir un droit, le second parent, les appareils et le journal. Le mois de naissance se corrige sur le site.
-- **Droit refusé** : un 403 affiche « Demande à ton parent ». Il retire du cache, sur le téléphone aussi, les lectures du code refusé (amendement de l’ADR 0005, `src/privileges.ts`).
+- **Accueil** : les cartes « Reprendre » et « Récent » ne s’affichent qu’avec `courses.read`, les badges qu’avec `skills.read`, comme sur le site.
+- **Droit refusé** : un 403 affiche « Demande à ton parent ». Il retire du cache, sur le téléphone aussi, les lectures qui déclarent le code refusé dans `meta.privileges` (amendement de l’ADR 0005, `src/privileges.ts`). Une lecture encore à l’écran passe en erreur avec ce refus, sans données ; les autres sont retirées. Chaque requête qui lit un code le déclare par `kept(...)` ou `reads(...)` (`src/cache.ts`) ; un test échoue si une lecture gardée n’en déclare aucun, hors profil.
 
 ## Illustrations
 
@@ -95,11 +96,11 @@ Quand une requête échoue faute de réseau (`NETWORK_ERROR`, délai dépassé c
 
 Le magasin sécurisé (`expo-secure-store`, Keystore Android) garde les secrets : passe Access, clé d’appareil et clé du cache hors ligne, avec les préférences (langue, thème). Les lectures de l’app sont gardées 7 jours au plus dans un fichier chiffré en AES-256-GCM, `promethee-cache.bin`, dans les documents de l’app (`src/offline.ts`, ADR 0005). La clé de 32 octets est tirée au hasard et rangée dans le magasin sécurisé avec le compte propriétaire et la clé d’appareil sous laquelle elle a été créée. Chaque écriture passe par un brouillon `.tmp`, déplacé ensuite sur le fichier, et l’app écrit aussitôt en passant en arrière-plan.
 
-- **Gardé** : profil, parcours, leçons, repère, fin de leçon, QCM, réalisation (nom du fichier, jamais son contenu), progression, reprise, badges, compétences, historique, projets, tableau, matériel, inventaire et fiches d’article. Une requête n’est gardée que si ses options étalent `kept` (`src/cache.ts`).
+- **Gardé** : profil, parcours, leçons, repère, fin de leçon, QCM, réalisation (nom du fichier, jamais son contenu), progression, reprise, badges, compétences, historique, projets, tableau, matériel, inventaire et fiches d’article. Une requête n’est gardée que si ses options étalent `kept(...)`, avec les codes qu’elle lit (`src/cache.ts`), ou `keptProfile` pour le profil.
 - **Jamais écrit** : photo, liste des appareils, bibliothèque, validations des autres apprenants, sélecteur d’articles, écritures en attente. Aucune écriture n’est mise en file hors ligne.
 - **Effacé** : à la déconnexion, même si la révocation échoue faute de réseau ; au premier 401 de la clé d’appareil ; à la connexion d’un compte ou quand le profil lu n’est pas celui du fichier ; quand le fichier vient d’un autre APK ou d’un autre schéma (`cacheBuster`, avec `EXPO_PUBLIC_BUILD_ID` posé par la CI, `dev` en local) ; quand il est altéré ou que sa clé a été créée sous une autre clé d’appareil. Une lecture de plus de 7 jours n’est ni écrite ni restaurée.
 
-Au démarrage sans réseau, un appareil connecté dont le profil a été restauré ouvre l’accueil sur ses lectures, avec le bandeau « Pas de réseau ». Sans profil restauré, l’écran d’attente du réseau reste affiché. Changer le format des données gardées demande d’augmenter `cacheSchemaVersion`. `android.allowBackup` reste à `false` : rien ne part dans une sauvegarde Android.
+Au démarrage sans réseau, un appareil connecté dont le profil a été restauré ouvre l’accueil sur ses lectures, avec le bandeau « Pas de réseau ». Sans profil restauré, l’écran d’attente du réseau reste affiché. Changer le format des données gardées demande d’augmenter `cacheSchemaVersion`. Il vaut 2 depuis les comptes parent et enfant : le profil porte désormais le statut, le drapeau d’exploitant et les privilèges, et un fichier de la version 1 est effacé au démarrage. `android.allowBackup` reste à `false` : rien ne part dans une sauvegarde Android.
 
 ## Intl sous Hermes
 

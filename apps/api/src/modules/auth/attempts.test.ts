@@ -21,4 +21,15 @@ describe('createAttemptLimiter', () => {
     expect(limiter.take('a', 0)).toEqual({ allowed: true })
     expect(limiter.take('b', 0)).toEqual({ allowed: false, retryAfter: 5 })
   })
+
+  it('gives back the attempt of a success', () => {
+    const limiter = createAttemptLimiter({ limit: 1, windowMs: 1000 })
+    expect(limiter.take('a', 0)).toEqual({ allowed: true })
+    limiter.release('a')
+    // An unknown or empty key has nothing to give back.
+    limiter.release('a')
+    limiter.release('b')
+    expect(limiter.take('a', 0)).toEqual({ allowed: true })
+    expect(limiter.take('a', 0)).toEqual({ allowed: false, retryAfter: 1 })
+  })
 })

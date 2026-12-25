@@ -489,6 +489,8 @@ const operations: {
   url: string
   payload?: unknown
   response: unknown
+  /** What the call resolves to, when it is not the parsed body. */
+  result?: unknown
 }[] = [
   {
     name: 'getProfilePhoto',
@@ -955,6 +957,28 @@ const operations: {
       displayName: 'Papa',
       password: 'long enough password',
     },
+    response: { status: 'PENDING_APPROVAL' },
+    result: null,
+  },
+  {
+    name: 'signUp a child',
+    call: (api) =>
+      api.signUp({
+        role: 'CHILD',
+        username: 'louve',
+        displayName: 'Louve',
+        password: 'long enough password',
+        birth: { year: 2015, month: 6 },
+      }),
+    method: 'POST',
+    url: '/auth/signup',
+    payload: {
+      role: 'CHILD',
+      username: 'louve',
+      displayName: 'Louve',
+      password: 'long enough password',
+      birth: { year: 2015, month: 6 },
+    },
     response: profile,
   },
   {
@@ -1078,10 +1102,12 @@ const operations: {
 describe('endpoints', () => {
   it.each(operations)(
     '$name sends $method $url and returns the parsed body',
-    async ({ call, method, url, payload, response }) => {
+    async ({ call, method, url, payload, response, ...expected }) => {
       respond(response)
       const signal = new AbortController().signal
-      await expect(call(client(), signal)).resolves.toEqual(response)
+      await expect(call(client(), signal)).resolves.toEqual(
+        'result' in expected ? expected.result : response,
+      )
       const { url: sent, init } = lastRequest()
       expect(sent).toBe('/api/v1' + url)
       expect(init.method).toBe(method)

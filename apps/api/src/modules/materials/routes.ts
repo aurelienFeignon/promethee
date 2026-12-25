@@ -22,7 +22,6 @@ import type {
 } from '@promethee/contracts'
 import type { MaterialsRepository } from '@promethee/database'
 import { resolveLocale } from '@promethee/i18n/locales'
-import { requireProfile } from '../auth/require-profile.js'
 import { notifier } from '../events/bus.js'
 import type { EventBus } from '../events/bus.js'
 import { serializeItem } from '../inventory/serialize.js'
@@ -30,7 +29,8 @@ import { conflict, missed, notFound } from '../replies.js'
 
 interface Options {
   repository: MaterialsRepository
-  getProfile: (request: FastifyRequest) => Promise<Profile | null>
+  /** Profile the access hook authenticated for the request. */
+  profileOf: (request: FastifyRequest) => Profile
   events: EventBus
 }
 
@@ -79,10 +79,9 @@ const lineParams = params.extend({ materialId: z.uuid() })
  */
 export const materialsRoutes: FastifyPluginAsync<Options> = async (
   instance,
-  { repository, getProfile, events },
+  { repository, profileOf, events },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
-  const profileOf = requireProfile(app, getProfile)
   const notify = notifier(events, profileOf)
   const changed = (request: FastifyRequest, projectId: string) =>
     notify(request, { type: 'project.materials.changed', projectId })

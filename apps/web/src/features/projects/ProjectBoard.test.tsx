@@ -11,7 +11,7 @@ import userEvent from '@testing-library/user-event'
 import type { ProjectTask } from '@promethee/api-client'
 import { ProjectBoard } from './ProjectBoard'
 import {
-  admin,
+  parent,
   apiError,
   deferred,
   learner,
@@ -29,7 +29,7 @@ const projectId = uuid(100)
 const tasksPath = `/projects/${projectId}/tasks`
 const assignees = [
   { id: learner.id, displayName: learner.displayName },
-  { id: admin.id, displayName: admin.displayName },
+  { id: parent.id, displayName: parent.displayName },
 ]
 
 function renderBoard() {
@@ -56,7 +56,7 @@ it('announces loading, then sorts tasks into their columns', async () => {
     body: {
       tasks: [
         task(1, { title: 'Dessiner' }),
-        task(2, { title: 'Imprimer', status: 'DONE', assigneeId: admin.id }),
+        task(2, { title: 'Imprimer', status: 'DONE', assigneeId: parent.id }),
       ],
       assignees,
     },
@@ -73,7 +73,7 @@ it('announces loading, then sorts tasks into their columns', async () => {
   expect(done.getByRole('heading', { name: 'Imprimer' })).toBeTruthy()
   expect(
     card('Imprimer').getByRole('combobox', { name: 'Attribuée à' }),
-  ).toHaveProperty('value', admin.id)
+  ).toHaveProperty('value', parent.id)
   expect(
     card('Dessiner').getByRole('button', { name: 'Enregistrer' }),
   ).toHaveProperty('disabled', true)
@@ -102,7 +102,7 @@ it('creates an assigned task, announces it and reloads the board', async () => {
     [`GET ${tasksPath}`]: () => ({
       body: {
         tasks: created
-          ? [task(3, { title: 'Poncer', assigneeId: admin.id })]
+          ? [task(3, { title: 'Poncer', assigneeId: parent.id })]
           : [],
         assignees,
       },
@@ -121,7 +121,7 @@ it('creates an assigned task, announces it and reloads the board', async () => {
   await userEvent.type(title, 'Poncer')
   await userEvent.selectOptions(
     within(form).getByRole('combobox', { name: 'Attribuée à' }),
-    admin.id,
+    parent.id,
   )
   await userEvent.click(addButton)
 
@@ -133,7 +133,7 @@ it('creates an assigned task, announces it and reloads the board', async () => {
   expect(api.calls.filter(({ method }) => method === 'POST')).toHaveLength(1)
   expect(api.calls.find(({ method }) => method === 'POST')?.body).toEqual({
     title: 'Poncer',
-    assigneeId: admin.id,
+    assigneeId: parent.id,
   })
   created = true
   reply.resolve({ status: 201, body: task(3, { title: 'Poncer' }) })
@@ -287,7 +287,7 @@ it('warns about a conflicting edit and reloads the latest task', async () => {
         tasks: [
           task(7, {
             title: 'Coller',
-            assigneeId: version === 1 ? null : admin.id,
+            assigneeId: version === 1 ? null : parent.id,
             version,
           }),
         ],
@@ -319,7 +319,7 @@ it('warns about a conflicting edit and reloads the latest task', async () => {
   await waitFor(() =>
     expect(
       card('Coller').getByRole('combobox', { name: 'Attribuée à' }),
-    ).toHaveProperty('value', admin.id),
+    ).toHaveProperty('value', parent.id),
   )
   expect(
     card('Coller').getByRole('button', { name: 'Enregistrer' }),
@@ -449,7 +449,7 @@ it('keeps the draft and warns when another account changes the task', async () =
         tasks: [
           task(11, {
             title: 'Visser',
-            assigneeId: version === 1 ? null : admin.id,
+            assigneeId: version === 1 ? null : parent.id,
             version,
           }),
         ],

@@ -53,6 +53,20 @@ function childOptions(rest: string[]) {
 }
 
 /**
+ * Household of the first operator: the one of the accounts migrated
+ * without any ADMIN, so their children may be linked to it, or a new one
+ * on an empty base. Several households would need a choice: refused.
+ */
+async function firstHousehold(
+  accounts: Awaited<ReturnType<typeof createDatabase>>['accounts'],
+) {
+  const households = await accounts.listHouseholds()
+  if (households.length > 1)
+    return 'Several households exist: the operator cannot choose one.\n'
+  return { householdId: households[0] ?? randomUUID() }
+}
+
+/**
  * Creates an approved account from the CLI and returns the exit code: the
  * operator (`--operator`, once), an adult of its household, or a child
  * linked to an approved adult. `--grant all` opens every workshop privilege
@@ -95,8 +109,8 @@ export async function createUser(
       role === 'PARENT'
         ? operatorFlag
           ? operator
-            ? 'An operator already exists.\n'
-            : { householdId: randomUUID() }
+            ? 'An operator already exists. Transfer the flag with pnpm user:set-operator.\n'
+            : await firstHousehold(database.accounts)
           : (operator ?? 'Create the operator first with --operator.\n')
         : await database.accounts.findAdult(options!['--guardian'])
     if (typeof parent === 'string' || !parent?.householdId) {

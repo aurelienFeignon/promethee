@@ -49,6 +49,7 @@ import {
   oversightSchema,
   pendingAdultsSchema,
   reconfirmationSchema,
+  signUpRequestSchema,
 } from '@promethee/contracts'
 import type {
   ApiErrorBody,
@@ -77,20 +78,13 @@ import type {
   TaskUpdate,
 } from '@promethee/contracts'
 export type {
-  AccountStatus,
-  BirthMonthInput,
+  AccountPage,
   Child,
-  Invitation,
   Journal,
-  JournalEntry,
-  Oversight,
   PendingAdult,
   PrivilegeChanges,
   PrivilegeCode,
-  PrivilegeGrant,
-  PrivilegeMode,
   Role,
-  SignUp,
   WorkshopFeature,
   Audience,
   Device,
@@ -122,14 +116,13 @@ export type {
 } from '@promethee/contracts'
 
 export {
-  assistantPrivilegeCodes,
+  accountPages,
   assistantTiers,
   childAgeRange,
-  featureEnabled,
-  featureRequirements,
-  invitationLength,
-  normalizeInvitationCode,
-  privilegeRequirements,
+  featureChanges,
+  featureState,
+  isPrivilegeCode,
+  signInIdentifier,
   workshopFeatures,
   workshopPrivilegeCodes,
   adjustmentReasons,
@@ -159,6 +152,12 @@ export {
   realtimeEventSchema,
   taskStatuses,
 } from '@promethee/contracts'
+
+/** Query keys shared by the site and the app, per signed-in adult. */
+export const childrenKey = (userId: string) => ['children', userId] as const
+/** Journal of a child; a child reading its own passes its id twice. */
+export const journalKey = (userId: string, childId: string) =>
+  ['privilege-journal', userId, childId] as const
 
 /** Error code of a failed request, INTERNAL_ERROR when it is unexpected. */
 export function errorCode(error: unknown): ApiErrorCode {
@@ -727,11 +726,21 @@ export function createApiClient(options: ClientOptions) {
         }),
       ),
     /** Public sign-up; the session opens on the pending account. */
-    signUp: (payload: SignUp) =>
-      parse(
-        request('/auth/signup', { method: 'POST', payload }),
-        profileSchema,
-      ),
+    /**
+     * Signs a child up and opens its session; an adult's request answers
+     * null, with no session until the operator approves it.
+     */
+    signUp: async (payload: SignUp) =>
+      payload.role === 'PARENT'
+        ? (await parse(
+            request('/auth/signup', { method: 'POST', payload }),
+            signUpRequestSchema,
+          ),
+          null)
+        : parse(
+            request('/auth/signup', { method: 'POST', payload }),
+            profileSchema,
+          ),
     /** New invitation code of a child waiting to be claimed. */
     requestInvitation: () =>
       parse(request('/me/invitation', { method: 'POST' }), invitationSchema),

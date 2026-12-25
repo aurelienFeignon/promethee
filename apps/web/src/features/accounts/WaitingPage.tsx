@@ -1,9 +1,9 @@
 import { Alert, Button, Stack, Typography } from '@mui/material'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { createApiClient, errorCode } from '@promethee/api-client'
+import { errorCode } from '@promethee/api-client'
 import type { Profile } from '@promethee/api-client'
-import { resolveLocale } from '@promethee/i18n'
+import { useApiClient } from '../../api'
 import { SurfacePanel } from '../../components/SurfacePanel'
 
 /**
@@ -11,10 +11,8 @@ import { SurfacePanel } from '../../components/SurfacePanel'
  * child shows the code its parent types to claim it.
  */
 export function WaitingPage({ profile }: { profile: Profile }) {
-  const { t, i18n } = useTranslation(['accounts', 'errors'])
-  const client = createApiClient({
-    getLanguage: () => resolveLocale(i18n.resolvedLanguage),
-  })
+  const { t } = useTranslation(['accounts', 'errors'])
+  const client = useApiClient()
   const invitation = useMutation({ mutationFn: client.requestInvitation })
   const child = profile.status === 'PENDING_CLAIM'
 

@@ -6,7 +6,7 @@ import {
   maxArtifactPageSize,
 } from '@promethee/api-client'
 import { deadline, uploadTimeoutMs } from '../api'
-import { paged } from '../cache'
+import { paged, reads } from '../cache'
 import { useExclusive } from '../exclusive'
 import { shared } from '../focus'
 import type { Learner } from '../learning/queries'
@@ -59,6 +59,7 @@ async function readFile({ uri }: PickedFile) {
 export function useArtifacts({ client, userId }: Learner, page: number) {
   return useQuery({
     queryKey: [...artifactsKey(userId), page],
+    ...reads('library.read'),
     queryFn: ({ signal }) =>
       client.listArtifacts(page, signal, { size: libraryPageSize }),
     ...paged,
@@ -70,6 +71,7 @@ export function useArtifacts({ client, userId }: Learner, page: number) {
 export function useMyArtifacts({ client, userId }: Learner) {
   return useQuery({
     queryKey: [...artifactsKey(userId), 'mine'],
+    ...reads('library.read'),
     queryFn: ({ signal }) =>
       client.listArtifacts(1, signal, {
         size: maxArtifactPageSize,

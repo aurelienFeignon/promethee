@@ -1,8 +1,8 @@
 import { Chip, Stack, Typography } from '@mui/material'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { createApiClient } from '@promethee/api-client'
-import { resolveLocale } from '@promethee/i18n'
+import { journalKey } from '@promethee/api-client'
+import { useApiClient } from '../../api'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
@@ -11,9 +11,7 @@ import { JournalList } from './JournalList'
 /** « Ce que voient tes parents »: the child's privileges and journal. */
 export function TransparencyPage({ userId }: { userId: string }) {
   const { t, i18n } = useTranslation(['accounts', 'errors'])
-  const client = createApiClient({
-    getLanguage: () => resolveLocale(i18n.resolvedLanguage),
-  })
+  const client = useApiClient()
   const oversight = useQuery({
     queryKey: ['oversight', userId],
     queryFn: ({ signal }) => client.getOversight(signal),
@@ -32,6 +30,7 @@ export function TransparencyPage({ userId }: { userId: string }) {
         <Stack spacing={3}>
           <QueryState
             loading={oversight.isPending}
+            loadingText={t('transparencyLoading')}
             error={oversight.error}
             fetching={oversight.isFetching}
             retry={() => void oversight.refetch()}
@@ -77,7 +76,7 @@ export function TransparencyPage({ userId }: { userId: string }) {
             {t('journalTitle')}
           </Typography>
           <JournalList
-            queryKey={['privilege-journal', userId, userId]}
+            queryKey={journalKey(userId, userId)}
             load={(page, signal) => client.getMyJournal(page, signal)}
           />
         </Stack>

@@ -3,9 +3,7 @@ import { z } from 'zod'
 import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import {
-  assistantPrivilegeCodes,
   birthMonthSchema,
-  childAgeRange,
   childSchema,
   childrenSchema,
   claimSchema,
@@ -23,13 +21,14 @@ import {
   pendingAdultsSchema,
   privilegeChangesSchema,
   privilegeCodeSchema,
-  privilegeCodes,
+  isAssistantCode,
+  isPrivilegeCode,
   reconfirmationMinutes,
   reconfirmationSchema,
 } from '@promethee/contracts'
-import type { Device, PrivilegeCode } from '@promethee/contracts'
+import type { Device } from '@promethee/contracts'
 import type { AccountsRepository, AuthRepository } from '@promethee/database'
-import { accountAge, ageAt } from '../auth/age.js'
+import { accountAge, isChildBirth } from '../auth/age.js'
 import { createAttemptLimiter } from '../auth/attempts.js'
 import type { Authenticated } from '../auth/routes.js'
 
@@ -56,11 +55,6 @@ type JournalRecord = Awaited<ReturnType<AccountsRepository['journal']>>[number]
 
 const journalPageSize = 50
 const day = 24 * 60 * 60 * 1000
-const known = new Set<string>(privilegeCodes)
-const assistant = new Set<string>(assistantPrivilegeCodes)
-
-/** A stored code is one of the closed list (ADR 0003). */
-const isCode = (code: string): code is PrivilegeCode => known.has(code)
 
 /** Random invitation code and the SHA-256 kept of it. */
 function newInvitation(now: Date) {
@@ -89,7 +83,10 @@ function serializeChild(child: ChildRecord, viewerId: string, now: Date) {
     ),
     privileges: serializeGrants(child.privileges),
     blocks: child.privileges.flatMap((row) =>
-      row.revokedAt && row.revokedById && row.revokedBy && isCode(row.code)
+      row.revokedAt &&
+      row.revokedById &&
+      row.revokedBy &&
+      isPrivilegeCode(row.code)
         ? [
             {
               code: row.code,
@@ -104,7 +101,7 @@ function serializeChild(child: ChildRecord, viewerId: string, now: Date) {
 
 function serializeGrants(rows: ChildRecord['privileges']) {
   return rows.flatMap((row) =>
-    !row.revokedAt && isCode(row.code)
+    !row.revokedAt && isPrivilegeCode(row.code)
       ? [
           {
             code: row.code,
@@ -120,7 +117,7 @@ function serializeGrants(rows: ChildRecord['privileges']) {
 function serializeJournal(records: JournalRecord[]) {
   return {
     entries: records.slice(0, journalPageSize).flatMap((record) =>
-      isCode(record.code)
+      isPrivilegeCode(record.code)
         ? [
             {
               id: record.id,
@@ -155,23 +152,11 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
   // Reconfirmations of an adult's password, by session or device key.
   const reconfirmed = new Map<string, number>()
   // Codes typed, by adult and by source address (ADR 0003).
-  const claimsByAdult = createAttemptLimiter({
-    limit: 10,
-    windowMs: 15 * 60_000,
-  })
-  const claimsByAddress = createAttemptLimiter({
-    limit: 10,
-    windowMs: 15 * 60_000,
-  })
+  const claimLimit = { limit: 10, windowMs: 15 * 60_000 }
+  const claimsByAdult = createAttemptLimiter(claimLimit)
+  const claimsByAddress = createAttemptLimiter(claimLimit)
 
-  /** The child of the route, when the caller is one of its guardians. */
-  async function guardedChild(request: FastifyRequest, childId: string) {
-    const { actor } = authOf(request)
-    return (await accounts.isGuardian(actor.id, childId))
-      ? accounts.getChild(childId)
-      : null
-  }
-
+  /** The child after a change, as the guardian who made it sees it. */
   async function sendChild(
     request: FastifyRequest,
     reply: FastifyReply,
@@ -184,6 +169,29 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
       .send(serializeChild(child, authOf(request).actor.id, new Date()))
   }
 
+  /** A page of the journal of a child, newest first. */
+  const journalPage = async (childId: string, page: number) =>
+    serializeJournal(
+      await accounts.journal(
+        childId,
+        (page - 1) * journalPageSize,
+        journalPageSize + 1,
+      ),
+    )
+
+  /** Opens an invitation with `open`; false refuses it with `refuse`. */
+  async function sendInvitation(
+    open: (hash: string, expiresAt: Date) => Promise<boolean>,
+    refuse: () => FastifyReply,
+  ) {
+    const invitation = newInvitation(new Date())
+    if (!(await open(invitation.hash, invitation.expiresAt))) return refuse()
+    return {
+      code: formatInvitationCode(invitation.code),
+      expiresAt: invitation.expiresAt.toISOString(),
+    }
+  }
+
   app.post(
     '/me/invitation',
     {
@@ -193,21 +201,11 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
     },
     async (request, reply) => {
       const { actor } = authOf(request)
-      const now = new Date()
-      const invitation = newInvitation(now)
-      if (
-        actor.role !== 'CHILD' ||
-        !(await accounts.openChildInvitation(
-          actor.id,
-          invitation.hash,
-          invitation.expiresAt,
-        ))
+      return sendInvitation(
+        (hash, expiresAt) =>
+          accounts.openChildInvitation(actor.id, hash, expiresAt),
+        () => forbidden(reply),
       )
-        return forbidden(reply)
-      return {
-        code: formatInvitationCode(invitation.code),
-        expiresAt: invitation.expiresAt.toISOString(),
-      }
     },
   )
 
@@ -381,9 +379,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
     },
     async (request, reply) => {
       const { childId } = request.params
-      if (!(await guardedChild(request, childId))) return forbidden(reply)
-      const age = ageAt(request.body, new Date())
-      if (age < childAgeRange.min || age > childAgeRange.max)
+      if (!isChildBirth(request.body, new Date()))
         return reply.status(400).send({ error: { code: 'INVALID_REQUEST' } })
       await accounts.setChildBirth(childId, request.body)
       return sendChild(request, reply, childId)
@@ -416,7 +412,6 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
         granted.some((code) => revoke.includes(code))
       )
         return reply.status(400).send({ error: { code: 'INVALID_REQUEST' } })
-      if (!(await guardedChild(request, childId))) return forbidden(reply)
       // Granting asks for the password again, valid 10 minutes; revoking
       // never waits (ADR 0003).
       if (grant.length && !((reconfirmed.get(credential) ?? 0) > Date.now()))
@@ -424,7 +419,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
       // The assistant does not exist yet, and WITH_ADULT comes with the
       // parent code in T5.
       const unavailable = grant.find(
-        ({ code, mode }) => assistant.has(code) || mode !== 'AUTONOMOUS',
+        ({ code, mode }) => isAssistantCode(code) || mode !== 'AUTONOMOUS',
       )
       if (unavailable)
         return reply.status(409).send({
@@ -473,7 +468,6 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
     },
     async (request, reply) => {
       const { childId, code } = request.params
-      if (!(await guardedChild(request, childId))) return forbidden(reply)
       if (!(await accounts.liftBlock(childId, authOf(request).actor.id, code)))
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
       return sendChild(request, reply, childId)
@@ -496,21 +490,12 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
     },
     async (request, reply) => {
       const { childId } = request.params
-      if (!(await guardedChild(request, childId))) return forbidden(reply)
-      const invitation = newInvitation(new Date())
-      if (
-        !(await accounts.openGuardianInvitation(
-          childId,
-          authOf(request).actor.id,
-          invitation.hash,
-          invitation.expiresAt,
-        ))
+      const { actor } = authOf(request)
+      return sendInvitation(
+        (hash, expiresAt) =>
+          accounts.openGuardianInvitation(childId, actor.id, hash, expiresAt),
+        () => reply.status(409).send({ error: { code: 'GUARDIAN_LIMIT' } }),
       )
-        return reply.status(409).send({ error: { code: 'GUARDIAN_LIMIT' } })
-      return {
-        code: formatInvitationCode(invitation.code),
-        expiresAt: invitation.expiresAt.toISOString(),
-      }
     },
   )
 
@@ -529,18 +514,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
         },
       },
     },
-    async (request, reply) => {
-      const { childId } = request.params
-      if (!(await guardedChild(request, childId))) return forbidden(reply)
-      const { page } = request.query
-      return serializeJournal(
-        await accounts.journal(
-          childId,
-          (page - 1) * journalPageSize,
-          journalPageSize + 1,
-        ),
-      )
-    },
+    async (request) => journalPage(request.params.childId, request.query.page),
   )
 
   app.get(
@@ -556,13 +530,10 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
         },
       },
     },
-    async (request, reply) => {
-      const { childId } = request.params
-      if (!(await guardedChild(request, childId))) return forbidden(reply)
-      return (await auth.listDevices(childId, new Date())).map((device) =>
-        toDevice(device),
-      )
-    },
+    async (request) =>
+      (await auth.listDevices(request.params.childId, new Date())).map(
+        (device) => toDevice(device),
+      ),
   )
 
   app.delete(
@@ -581,7 +552,6 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
     },
     async (request, reply) => {
       const { childId, id } = request.params
-      if (!(await guardedChild(request, childId))) return forbidden(reply)
       if (!(await auth.revokeDevice(childId, id, new Date())))
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
       return reply.status(204).send()
@@ -599,8 +569,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
     },
     async (request, reply) => {
       const { actor } = authOf(request)
-      const child =
-        actor.role === 'CHILD' && (await accounts.getChild(actor.id))
+      const child = await accounts.getChild(actor.id)
       if (!child) return forbidden(reply)
       return {
         guardians: child.guardians.flatMap(({ guardian }) =>
@@ -624,17 +593,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
         },
       },
     },
-    async (request, reply) => {
-      const { actor } = authOf(request)
-      if (actor.role !== 'CHILD') return forbidden(reply)
-      const { page } = request.query
-      return serializeJournal(
-        await accounts.journal(
-          actor.id,
-          (page - 1) * journalPageSize,
-          journalPageSize + 1,
-        ),
-      )
-    },
+    async (request) =>
+      journalPage(authOf(request).actor.id, request.query.page),
   )
 }

@@ -3,23 +3,16 @@ import { Alert, Box, Button, Stack, TextField, Typography } from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { createApiClient, errorCode } from '@promethee/api-client'
+import { childrenKey, errorCode, journalKey } from '@promethee/api-client'
 import type { Child } from '@promethee/api-client'
-import { resolveLocale } from '@promethee/i18n'
+import { useApiClient } from '../../api'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { raisedSx } from '../../theme'
 import { BirthFields, type BirthValues } from './BirthFields'
 import { JournalList } from './JournalList'
-import { PrivilegesPanel, childrenKey } from './PrivilegesPanel'
-
-function useClient() {
-  const { i18n } = useTranslation()
-  return createApiClient({
-    getLanguage: () => resolveLocale(i18n.resolvedLanguage),
-  })
-}
+import { PrivilegesPanel } from './PrivilegesPanel'
 
 /**
  * A parent's family page: claim a child with its code, then, per child,
@@ -28,7 +21,7 @@ function useClient() {
 export function FamilyPage({ userId }: { userId: string }) {
   const { t } = useTranslation(['accounts', 'errors'])
   const queryClient = useQueryClient()
-  const client = useClient()
+  const client = useApiClient()
   const children = useQuery({
     queryKey: childrenKey(userId),
     queryFn: ({ signal }) => client.listChildren(signal),
@@ -113,7 +106,7 @@ function ChildCard({ child, userId }: { child: Child; userId: string }) {
   const names = new Intl.ListFormat(i18n.resolvedLanguage).format(
     child.guardians.map(({ displayName }) => displayName),
   )
-  const client = useClient()
+  const client = useApiClient()
   return (
     <SurfacePanel>
       <Stack component="section" spacing={4} aria-label={child.displayName}>
@@ -140,7 +133,7 @@ function ChildCard({ child, userId }: { child: Child; userId: string }) {
             {t('journalTitle')}
           </Typography>
           <JournalList
-            queryKey={['privilege-journal', userId, child.id]}
+            queryKey={journalKey(userId, child.id)}
             load={(page, signal) =>
               client.getChildJournal(child.id, page, signal)
             }
@@ -154,7 +147,7 @@ function ChildCard({ child, userId }: { child: Child; userId: string }) {
 function BirthForm({ child, userId }: { child: Child; userId: string }) {
   const { t } = useTranslation(['accounts', 'errors'])
   const queryClient = useQueryClient()
-  const client = useClient()
+  const client = useApiClient()
   const form = useForm<BirthValues>({ defaultValues: { year: '', month: '' } })
   const save = useMutation({
     mutationFn: (values: BirthValues) =>
@@ -200,7 +193,7 @@ function BirthForm({ child, userId }: { child: Child; userId: string }) {
 
 function SecondGuardian({ child }: { child: Child }) {
   const { t } = useTranslation(['accounts', 'errors'])
-  const client = useClient()
+  const client = useApiClient()
   const invite = useMutation({
     mutationFn: () => client.inviteGuardian(child.id),
   })
@@ -240,7 +233,7 @@ function SecondGuardian({ child }: { child: Child }) {
 function ChildDevices({ child }: { child: Child }) {
   const { t } = useTranslation(['accounts', 'auth', 'errors'])
   const queryClient = useQueryClient()
-  const client = useClient()
+  const client = useApiClient()
   const queryKey = ['child-devices', child.id]
   const devices = useQuery({
     queryKey,

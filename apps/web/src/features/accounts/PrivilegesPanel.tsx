@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   Alert,
   Box,
@@ -17,10 +17,11 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import {
   assistantTiers,
-  createApiClient,
+  childrenKey,
   errorCode,
-  featureEnabled,
-  featureRequirements,
+  featureChanges,
+  featureState,
+  journalKey,
   workshopFeatures,
 } from '@promethee/api-client'
 import type {
@@ -29,16 +30,8 @@ import type {
   PrivilegeCode,
   WorkshopFeature,
 } from '@promethee/api-client'
-import { resolveLocale } from '@promethee/i18n'
+import { useApiClient } from '../../api'
 import { raisedSx } from '../../theme'
-
-export const childrenKey = (userId: string) => ['children', userId] as const
-
-/** The feature whose main switch holds `code`. */
-const featureOf = (code: string) =>
-  workshopFeatures.find((feature) =>
-    (feature.codes as readonly string[]).includes(code),
-  )
 
 /**
  * One switch per workshop feature, plus its optional extras. Opening a
@@ -54,9 +47,7 @@ export function PrivilegesPanel({
 }) {
   const { t, i18n } = useTranslation(['accounts', 'errors'])
   const queryClient = useQueryClient()
-  const client = createApiClient({
-    getLanguage: () => resolveLocale(i18n.resolvedLanguage),
-  })
+  const client = useApiClient()
   const [waiting, setWaiting] = useState<PrivilegeChanges | null>(null)
   const [password, setPassword] = useState('')
   const held = new Set<string>(child.privileges.map(({ code }) => code))
@@ -67,7 +58,7 @@ export function PrivilegesPanel({
       children?.map((each) => (each.id === updated.id ? updated : each)),
     )
     void queryClient.invalidateQueries({
-      queryKey: ['privilege-journal', userId, child.id],
+      queryKey: journalKey(userId, child.id),
     })
   }
   const change = useMutation({
@@ -78,17 +69,28 @@ export function PrivilegesPanel({
       if (errorCode(error) === 'REAUTH_REQUIRED') setWaiting(changes)
     },
   })
+  // The changes the password unlocks; a cancel drops them, so a late
+  // answer to a cancelled reconfirmation saves nothing.
+  const pending = useRef<PrivilegeChanges | null>(null)
   const reconfirm = useMutation({
     mutationFn: async (changes: PrivilegeChanges) => {
       await client.reconfirm(password)
       return changes
     },
     onSuccess: (changes) => {
+      if (pending.current !== changes) return
+      pending.current = null
       setWaiting(null)
       setPassword('')
       change.mutate(changes)
     },
   })
+  const cancel = () => {
+    pending.current = null
+    reconfirm.reset()
+    setWaiting(null)
+    setPassword('')
+  }
   const lift = useMutation({
     mutationFn: (code: PrivilegeCode) =>
       client.liftPrivilegeBlock(child.id, code),
@@ -96,14 +98,8 @@ export function PrivilegesPanel({
   })
   const busy = change.isPending || reconfirm.isPending || lift.isPending
 
-  const grant = (codes: readonly PrivilegeCode[]) =>
-    change.mutate({
-      grant: codes
-        .filter((code) => !held.has(code))
-        .map((code) => ({ code, mode: 'AUTONOMOUS' as const })),
-    })
-  const revoke = (codes: readonly PrivilegeCode[]) =>
-    change.mutate({ revoke: codes.filter((code) => held.has(code)) })
+  const toggle = (codes: readonly PrivilegeCode[], on: boolean) =>
+    change.mutate(featureChanges(codes, on, held))
 
   const blockNotice = (code: PrivilegeCode) => {
     const block = blocks.get(code)
@@ -132,16 +128,14 @@ export function PrivilegesPanel({
   }
 
   const featureRow = (feature: WorkshopFeature) => {
-    const enabled = featureEnabled(feature, held)
-    const missing = featureRequirements(feature).filter(
-      (code) => !held.has(code),
+    const { enabled, missingFeatures, canEnable, extras } = featureState(
+      feature,
+      held,
+      blocks,
     )
-    const blockedByOther = feature.codes.some(
-      (code) => blocks.has(code) && !blocks.get(code)!.mine,
+    const names = new Intl.ListFormat(i18n.resolvedLanguage).format(
+      missingFeatures.map((id) => t(`feature_${id}`)),
     )
-    const names = new Intl.ListFormat(i18n.resolvedLanguage).format([
-      ...new Set(missing.map((code) => t(`feature_${featureOf(code)!.id}`))),
-    ])
     return (
       <Box
         component="li"
@@ -153,13 +147,14 @@ export function PrivilegesPanel({
             control={
               <Switch
                 checked={enabled}
-                disabled={
-                  busy || (!enabled && (missing.length > 0 || blockedByOther))
-                }
+                disabled={busy || (!enabled && !canEnable)}
                 onChange={(_event, checked) =>
-                  checked
-                    ? grant(feature.codes)
-                    : revoke([...feature.codes, ...feature.extra])
+                  toggle(
+                    checked
+                      ? feature.codes
+                      : [...feature.codes, ...feature.extra],
+                    checked,
+                  )
                 }
               />
             }
@@ -168,7 +163,7 @@ export function PrivilegesPanel({
           <Typography variant="body2" color="text.secondary">
             {t(`featureHelp_${feature.id}`)}
           </Typography>
-          {!enabled && missing.length > 0 && (
+          {!enabled && missingFeatures.length > 0 && (
             <Typography variant="body2" color="text.secondary">
               {t('requires', { features: names })}
             </Typography>
@@ -176,27 +171,22 @@ export function PrivilegesPanel({
           {feature.codes.map((code) => (
             <Box key={code}>{blockNotice(code)}</Box>
           ))}
-          {feature.extra.map((code) => (
-            <Stack key={code} sx={{ pl: 4 }}>
+          {extras.map((extra) => (
+            <Stack key={extra.code} sx={{ pl: 4 }}>
               <FormControlLabel
                 control={
                   <Switch
                     size="small"
-                    checked={held.has(code)}
-                    disabled={
-                      busy ||
-                      (!held.has(code) &&
-                        (!enabled ||
-                          (blocks.has(code) && !blocks.get(code)!.mine)))
-                    }
+                    checked={extra.held}
+                    disabled={busy || (!extra.held && !extra.canEnable)}
                     onChange={(_event, checked) =>
-                      checked ? grant([code]) : revoke([code])
+                      toggle([extra.code], checked)
                     }
                   />
                 }
-                label={t(`extra_${code}`)}
+                label={t(`extra_${extra.code}`)}
               />
-              {blockNotice(code)}
+              {blockNotice(extra.code)}
             </Stack>
           ))}
         </Stack>
@@ -236,17 +226,14 @@ export function PrivilegesPanel({
           </Box>
         ))}
       </Stack>
-      <Dialog
-        open={waiting !== null}
-        onClose={() => setWaiting(null)}
-        fullWidth
-        maxWidth="xs"
-      >
+      <Dialog open={waiting !== null} onClose={cancel} fullWidth maxWidth="xs">
         <Box
           component="form"
           onSubmit={(event) => {
             event.preventDefault()
-            if (waiting) reconfirm.mutate(waiting)
+            if (!waiting) return
+            pending.current = waiting
+            reconfirm.mutate(waiting)
           }}
         >
           <DialogTitle>{t('reconfirmTitle')}</DialogTitle>
@@ -271,7 +258,7 @@ export function PrivilegesPanel({
             </Stack>
           </DialogContent>
           <DialogActions>
-            <Button onClick={() => setWaiting(null)}>{t('cancel')}</Button>
+            <Button onClick={cancel}>{t('cancel')}</Button>
             <Button type="submit" variant="contained" disabled={busy}>
               {t('reconfirm')}
             </Button>

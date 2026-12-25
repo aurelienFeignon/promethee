@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { errorCode } from '@promethee/api-client'
 import type { BillOfMaterials, ProjectMaterial } from '@promethee/api-client'
 import { conflictCurrent } from '../api'
-import { editCache, kept, paged } from '../cache'
+import { editCache, kept, paged, reads } from '../cache'
 import type { MobileClient } from '../api'
 import { useExclusive } from '../exclusive'
 import { shared } from '../focus'
@@ -35,7 +35,7 @@ export function useProjectMaterials(
   const queryKey = materialsKey(userId, projectId)
   const bill = useQuery({
     queryKey,
-    ...kept,
+    ...kept('projects.read', 'inventory.read'),
     queryFn: ({ signal }) => client.listProjectMaterials(projectId, signal),
     ...shared,
   })
@@ -135,6 +135,7 @@ export function useItemChoices(
     // Out of the inventory key: the writes of the inventory leave it be.
     queryKey: [...inventoryPickerKey(userId), search],
     queryFn: ({ signal }) => client.listInventory(1, { search }, signal),
+    ...reads('inventory.read'),
     enabled,
     ...paged,
     ...shared,

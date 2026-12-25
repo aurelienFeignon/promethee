@@ -53,11 +53,11 @@ describe('createDatabase', () => {
 })
 
 describe('setAccountEmail', () => {
-  it('updates only an existing username', async () => {
+  it('updates only an existing adult', async () => {
     const account = await database.auth.createAccount({
       email: 'before@example.com',
       displayName: 'Mail',
-      role: 'CHILD',
+      role: 'PARENT',
       passwordHash: 'unused',
     })
     expect(
@@ -65,7 +65,7 @@ describe('setAccountEmail', () => {
         account.username,
         'after@example.com',
       ),
-    ).toBe(true)
+    ).toBe('updated')
     expect(
       await database.auth.findAccount({ email: 'after@example.com' }),
     ).toMatchObject({
@@ -76,7 +76,19 @@ describe('setAccountEmail', () => {
     ).toBeNull()
     expect(
       await database.auth.setAccountEmail('nobody', 'other@example.com'),
-    ).toBe(false)
+    ).toBe('missing')
+    // A child has no email.
+    const child = await database.auth.createAccount({
+      displayName: 'Enfant',
+      role: 'CHILD',
+      passwordHash: 'unused',
+    })
+    expect(
+      await database.auth.setAccountEmail(child.username, 'kid@example.com'),
+    ).toBe('child')
+    expect(
+      await database.auth.findAccount({ email: 'kid@example.com' }),
+    ).toBeNull()
   })
 })
 

@@ -4,9 +4,16 @@ import {
   courseSourceSchema,
   courseSummarySchema,
   profileSchema,
+  accountPages,
+  featureChanges,
   featureEnabled,
+  featureOf,
   featureRequirements,
+  featureState,
   formatInvitationCode,
+  isAssistantCode,
+  isPrivilegeCode,
+  signInIdentifier,
   normalizeInvitationCode,
   workshopFeatures,
 } from './index'
@@ -133,6 +140,71 @@ describe('privilege features', () => {
     expect(featureRequirements(materials)).toEqual([
       'projects.read',
       'inventory.read',
+    ])
+  })
+
+  it('tells what a switch shows and allows', () => {
+    const [courses, , inventory, materials] = workshopFeatures
+    const held = new Set(['inventory.read'])
+    expect(featureOf('inventory.read')?.id).toBe('inventory')
+    expect(featureOf('inventory.write')).toBeUndefined()
+    expect(featureState(materials, held, new Map())).toEqual({
+      enabled: false,
+      missingFeatures: ['projects'],
+      canEnable: false,
+      extras: [{ code: 'materials.consume', held: false, canEnable: false }],
+    })
+    // Blocked by the other guardian: closed to this one.
+    const blocks = new Map([['courses.read', { mine: false }]])
+    expect(featureState(courses, held, blocks).canEnable).toBe(false)
+    expect(
+      featureState(
+        inventory,
+        held,
+        new Map([['inventory.write', { mine: true }]]),
+      ),
+    ).toMatchObject({
+      enabled: true,
+      canEnable: true,
+      extras: [{ code: 'inventory.write', held: false, canEnable: true }],
+    })
+    expect(
+      featureState(
+        inventory,
+        held,
+        new Map([['inventory.write', { mine: false }]]),
+      ).extras[0]!.canEnable,
+    ).toBe(false)
+  })
+
+  it('turns a switch into grants or revocations of the codes', () => {
+    const held = new Set(['courses.read'])
+    expect(
+      featureChanges(['courses.read', 'progress.write'], true, held),
+    ).toEqual({ grant: [{ code: 'progress.write', mode: 'AUTONOMOUS' }] })
+    expect(
+      featureChanges(['courses.read', 'progress.write'], false, held),
+    ).toEqual({ revoke: ['courses.read'] })
+  })
+
+  it('recognizes the codes, the identifiers and the account pages', () => {
+    expect(isPrivilegeCode('courses.read')).toBe(true)
+    expect(isPrivilegeCode('admin')).toBe(false)
+    expect(isAssistantCode('ai.chat')).toBe(true)
+    expect(isAssistantCode('courses.read')).toBe(false)
+    expect(signInIdentifier('papa@example.com')).toEqual({
+      email: 'papa@example.com',
+    })
+    expect(signInIdentifier('louve')).toEqual({ username: 'louve' })
+    expect(accountPages({ role: 'CHILD', operator: false })).toEqual([
+      'transparency',
+    ])
+    expect(accountPages({ role: 'PARENT', operator: false })).toEqual([
+      'family',
+    ])
+    expect(accountPages({ role: 'PARENT', operator: true })).toEqual([
+      'family',
+      'approvals',
     ])
   })
 

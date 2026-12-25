@@ -14,9 +14,9 @@ import {
   profilePhotoSchema,
   profileSchema,
   profilesSchema,
+  signUpRequestSchema,
   signUpSchema,
 } from '@promethee/contracts'
-import { childAgeRange } from '@promethee/contracts'
 import type { Device, Profile } from '@promethee/contracts'
 import type {
   AccountsRepository,
@@ -36,7 +36,7 @@ import { createEventBus } from '../events/bus.js'
 import type { EventBus } from '../events/bus.js'
 import { eventsRoutes } from '../events/routes.js'
 import { hashPassword, verifyPassword } from './password.js'
-import { accountAge, ageAt } from './age.js'
+import { accountAge, isChildBirth } from './age.js'
 import {
   authorize,
   heldPrivileges,
@@ -185,7 +185,9 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
-  const attempts = new Map<string, { expiresAt: number; count: number }>()
+  // Password checks by source address, shared by the browser and device
+  // sign-ins and the reconfirmation: 10 in 15 minutes.
+  const signIns = createAttemptLimiter({ limit: attemptLimit, windowMs })
   let activeChecks = 0
   /** Accounts authenticated by the access hook, for this request only. */
   const requests = new WeakMap<FastifyRequest, Authenticated>()
@@ -258,7 +260,9 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
     const rule = url && ruleOf(request.method, url)
     if (!rule || rule.kind === 'public') return
     const auth = await authenticate(request)
-    const decision = authorize(auth?.actor ?? null, rule)
+    const decision = authorize(auth?.actor ?? null, rule, {
+      params: request.params as Record<string, string | undefined>,
+    })
     if (!decision.allowed) {
       const { privilege } = decision
       if (privilege && auth?.actor.role === 'CHILD')
@@ -284,9 +288,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
     return auth
   }
 
-  async function getProfile(request: FastifyRequest) {
-    return requests.get(request)?.profile ?? null
-  }
+  const profileOf = (request: FastifyRequest) => authOf(request).profile
 
   /** Account read again, for the checks of a long event stream. */
   async function currentActor(request: FastifyRequest) {
@@ -304,27 +306,17 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
     signIn: (account: Account, now: number) => Promise<void>,
   ): Promise<void> {
     const now = Date.now()
-    for (const [ip, bucket] of attempts) {
-      if (bucket.expiresAt <= now) attempts.delete(ip)
-    }
-    const ip = request.ip
-    const bucket = attempts.get(ip) ?? { expiresAt: now + windowMs, count: 0 }
-    if (
-      bucket.count >= attemptLimit ||
-      activeChecks >= 2 ||
-      (!attempts.has(ip) && attempts.size >= 1000)
-    ) {
-      reply.header(
-        'Retry-After',
-        bucket.count >= attemptLimit
-          ? Math.ceil((bucket.expiresAt - now) / 1000)
-          : 5,
-      )
+    // At most two password hashes at once: a third waits without spending
+    // an attempt.
+    const attempt =
+      activeChecks >= 2
+        ? ({ allowed: false, retryAfter: 5 } as const)
+        : signIns.take(request.ip, now)
+    if (!attempt.allowed) {
+      reply.header('Retry-After', attempt.retryAfter)
       reply.status(429).send({ error: { code: 'TOO_MANY_ATTEMPTS' } })
       return
     }
-    bucket.count++
-    attempts.set(ip, bucket)
     activeChecks++
     try {
       const { email, username, password } = credentials
@@ -338,7 +330,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
         reply.status(401).send({ error: { code: 'INVALID_CREDENTIALS' } })
         return
       }
-      bucket.count--
+      signIns.release(request.ip)
       await signIn(account, now)
     } finally {
       activeChecks--
@@ -348,39 +340,37 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   if (curriculum)
     await app.register(curriculumRoutes, {
       repository: curriculum,
-      getProfile,
+      profileOf,
       reviewableChildren: async (profile) =>
-        profile.operator
-          ? null
-          : (await accounts.listChildren(profile.id)).map(({ id }) => id),
+        profile.operator ? null : accounts.listChildIds(profile.id),
     })
   if (projects)
     await app.register(projectsRoutes, {
       repository: projects,
-      getProfile,
+      profileOf,
       events,
     })
   if (inventory)
     await app.register(inventoryRoutes, {
       repository: inventory,
-      getProfile,
+      profileOf,
       events,
     })
   if (materials)
     await app.register(materialsRoutes, {
       repository: materials,
-      getProfile,
+      profileOf,
       events,
     })
   await app.register(eventsRoutes, {
     bus: events,
-    getProfile,
+    profileOf,
     currentActor,
     heartbeatMs: eventHeartbeatMs,
   })
 
   if (artifacts)
-    await app.register(artifactsRoutes, { ...artifacts, getProfile })
+    await app.register(artifactsRoutes, { ...artifacts, profileOf })
 
   /** Opens a browser session for `account` and answers with its profile. */
   async function openSession(
@@ -467,6 +457,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
         body: signUpSchema,
         response: {
           201: profileSchema,
+          202: signUpRequestSchema,
           400: errorSchema,
           403: errorSchema,
           409: errorSchema,
@@ -483,8 +474,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       const now = new Date()
       const body = request.body
       if (body.role === 'CHILD') {
-        const age = ageAt(body.birth, now)
-        if (age < childAgeRange.min || age > childAgeRange.max)
+        if (!isChildBirth(body.birth, now))
           return reply.status(400).send({ error: { code: 'INVALID_REQUEST' } })
       }
       const account = await accounts.signUp(
@@ -497,6 +487,10 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
         },
         now,
       )
+      // An adult learns nothing of the email: the same answer, no session,
+      // and nothing created for a taken one (ADR 0003).
+      if (body.role === 'PARENT')
+        return reply.status(202).send({ status: 'PENDING_APPROVAL' })
       if (!account)
         return reply.status(409).send({ error: { code: 'IDENTIFIER_TAKEN' } })
       await openSession(request, reply, account, now.getTime(), 201)
@@ -731,9 +725,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       const { actor } = authOf(request)
       // The operator sees the household; another adult, itself and the
       // children linked to it.
-      const linked =
-        !actor.operator &&
-        (await accounts.listChildren(actor.id)).map(({ id }) => id)
+      const linked = !actor.operator && (await accounts.listChildIds(actor.id))
       const now = new Date()
       return reply
         .status(200)

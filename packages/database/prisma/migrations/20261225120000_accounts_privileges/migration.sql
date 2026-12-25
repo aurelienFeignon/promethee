@@ -31,7 +31,6 @@ CREATE TABLE "GuardianLink" (
     "status" TEXT NOT NULL,
     "inviteHash" TEXT,
     "inviteExpiresAt" DATETIME,
-    "failedAttempts" INTEGER NOT NULL DEFAULT 0,
     "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "activatedAt" DATETIME,
     "revokedAt" DATETIME,

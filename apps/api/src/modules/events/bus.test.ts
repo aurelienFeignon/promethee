@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { RealtimeEvent } from '@promethee/contracts'
 import { createEventBus } from './bus'
+import { sharedReads } from './routes'
 
 const event: RealtimeEvent = {
   type: 'project.created',
@@ -47,5 +48,42 @@ describe('event bus', () => {
       throw failure
     })
     expect(() => silent.publish(event)).not.toThrow()
+  })
+})
+
+describe('sharedReads', () => {
+  it('shares one read between the calls made before it starts', async () => {
+    let reads = 0
+    const gates: (() => void)[] = []
+    const shared = sharedReads(
+      () =>
+        new Promise<number>((resolve) => {
+          const count = ++reads
+          gates.push(() => resolve(count))
+        }),
+    )
+    const first = shared()
+    await Promise.resolve()
+    // The first read runs: the next calls wait for a second one, shared.
+    const [second, third] = [shared(), shared()]
+    expect(second).toBe(third)
+    await expect.poll(() => gates.length).toBe(1)
+    gates[0]!()
+    expect(await first).toBe(1)
+    await expect.poll(() => gates.length).toBe(2)
+    gates[1]!()
+    expect(await second).toBe(2)
+    expect(reads).toBe(2)
+  })
+
+  it('reads again after a failed read', async () => {
+    let fail = true
+    const shared = sharedReads(async () => {
+      if (fail) throw new Error('SQLITE_BUSY')
+      return 'ok'
+    })
+    await expect(shared()).rejects.toThrow('SQLITE_BUSY')
+    fail = false
+    await expect(shared()).resolves.toBe('ok')
   })
 })

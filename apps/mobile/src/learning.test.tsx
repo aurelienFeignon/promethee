@@ -710,3 +710,21 @@ it('draws no illustration for a course without one', async () => {
   await render(<CourseArt slug="woodwork" />)
   expect(screen.queryByTestId('course-art-woodwork')).toBeNull()
 })
+
+it('turns an open lesson into « ask your parent » once its code is refused', async () => {
+  const refused = apiError('PRIVILEGE_REQUIRED', 403, {
+    privilege: 'courses.read',
+  })
+  lessonServer({ [`POST ${lessonPath}/completion`]: refused })
+  await openLessonFromResume()
+  await fireEvent.press(
+    screen.getByRole('button', { name: 'Marquer la leçon comme terminée' }),
+  )
+  // The lesson read on screen takes the refusal, and loses its content.
+  expect(
+    (await screen.findAllByText(/^Demande à ton parent/)).length,
+  ).toBeGreaterThan(0)
+  await waitFor(() =>
+    expect(screen.queryByText('Crée une esquisse.')).toBeNull(),
+  )
+})

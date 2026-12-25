@@ -11,7 +11,7 @@ import {
   Text,
 } from '../components/ui'
 import { conflictCurrent } from '../api'
-import { useQuantity } from '../format'
+import { joinNames, useQuantity } from '../format'
 import { useOpenItem } from '../inventory/queries'
 import { useLanguage } from '../learning/queries'
 import type { Learner } from '../learning/queries'
@@ -23,13 +23,6 @@ import { MaterialLine } from './MaterialLine'
 import type { ProjectMaterialsState } from './queries'
 
 type Notice = { tone: 'success' | 'warning'; text: string }
-
-/** « A, B et C » in the interface language, where Intl allows it. */
-function joinNames(language: string, names: string[]) {
-  return typeof Intl.ListFormat === 'function'
-    ? new Intl.ListFormat(language, { type: 'conjunction' }).format(names)
-    : names.join(', ')
-}
 
 /**
  * Bill of materials of a project, as `ProjectMaterials` of the site: each

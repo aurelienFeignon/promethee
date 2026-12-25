@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { Device } from '@promethee/api-client'
-import { editCache } from '../cache'
+import { editCache, reads } from '../cache'
 import { useExclusive } from '../exclusive'
 import type { Learner } from '../learning/queries'
 
@@ -14,6 +14,7 @@ export const devicesKey = (userId: string) => ['devices', userId]
 export function useProfilePhoto({ client, userId }: Learner, enabled = true) {
   return useQuery({
     queryKey: ['profile-photo', userId],
+    ...reads('profile.photo'),
     enabled,
     queryFn: ({ signal }) => client.getProfilePhoto(signal),
   })

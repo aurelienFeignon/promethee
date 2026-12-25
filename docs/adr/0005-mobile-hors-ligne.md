@@ -74,8 +74,8 @@ Avec ces dépendances, le bundle Hermes produit par `expo export --platform andr
 
 Les comptes enfants ont des privilèges par fonctionnalité (ADR 0003 amendée). Un parent peut retirer un droit pendant que le téléphone garde des lectures de ce droit. Règle ajoutée :
 
-- un 403 `PRIVILEGE_REQUIRED` porte le code refusé (`params.privilege`). `handleError` (`src/session/useSession.ts`) retire alors les lectures qui en dépendent, d’après la table `privilegeQueryRoots` (`src/privileges.ts`), relit le profil et réécrit aussitôt le cache chiffré (`flush`) ;
-- une lecture encore affichée garde son erreur (« Demande à ton parent ») mais perd ses données, qui ne sont donc plus écrites sur le téléphone ; une lecture inactive est retirée. Retirer une requête affichée la ferait relire aussitôt, en boucle sur le même 403 ;
+- un 403 `PRIVILEGE_REQUIRED` porte le code refusé (`params.privilege`). `handleError` (`src/session/useSession.ts`) retire alors les lectures qui déclarent ce code dans `meta.privileges` (`src/privileges.ts`), relit le profil et réécrit aussitôt le cache chiffré (`flush`) ;
+- une lecture encore affichée passe en erreur avec ce 403 (« Demande à ton parent »), sans données, qui ne sont donc plus écrites sur le téléphone ; une lecture inactive est retirée. Retirer une requête affichée la ferait relire aussitôt, en boucle sur le même 403 ;
 - un téléphone hors ligne garde ces lectures jusqu’à son retour sur le réseau, dans la limite de 7 jours, comme pour un appareil révoqué.
 
-La table suit les clés de requête de l’app : un nouvel écran qui lit des données sous privilège y ajoute la racine de sa clé.
+Chaque requête déclare les codes qu’elle lit, par `kept(...)` ou `reads(...)` (`src/cache.ts`), là où elle est définie. Un test échoue si une lecture gardée sur le téléphone n’en déclare aucun, hors profil. Le format du profil change avec les comptes : `cacheSchemaVersion` passe à 2, et un fichier écrit avant est effacé.

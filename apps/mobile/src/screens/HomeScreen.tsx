@@ -1,6 +1,7 @@
 import { View } from 'react-native'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
+import type { PrivilegeCode } from '@promethee/api-client'
 import {
   Body,
   Button,
@@ -63,6 +64,8 @@ export function HomeScreen({
     'navigation',
   ])
   const signOut = useExclusive(useMutation({ mutationFn: onSignOut }))
+  const reads = (code: PrivilegeCode) =>
+    Boolean(profile.data?.privileges.includes(code))
 
   return (
     <>
@@ -97,8 +100,17 @@ export function HomeScreen({
         )}
         <Body muted>{t('mobile:connectedTo', { server })}</Body>
       </Panel>
-      {learner && <ResumeCard learner={learner} navigate={navigate} />}
-      {learner && <RecentCard learner={learner} navigate={navigate} />}
+      {/* As on the site: without the courses, no card reads them. */}
+      {learner && reads('courses.read') && (
+        <ResumeCard learner={learner} navigate={navigate} />
+      )}
+      {learner && reads('courses.read') && (
+        <RecentCard
+          learner={learner}
+          navigate={navigate}
+          withRewards={reads('skills.read')}
+        />
+      )}
       {learner &&
         destinations.map(([label, route]) => (
           <Button
@@ -119,14 +131,17 @@ export function HomeScreen({
 function RecentCard({
   learner,
   navigate,
+  withRewards,
 }: {
   learner: Learner
   navigate: Navigate
+  /** The badges need `skills.read`. */
+  withRewards: boolean
 }) {
   const { t } = useTranslation(['dashboard', 'curriculum'])
   // Cached as published content and shared with the courses screen.
   const catalog = useCatalog(learner)
-  const rewards = useRewards(learner, true)
+  const rewards = useRewards(learner, withRewards)
   const recent = useLearningHistory(learner, 1)
   const latest = recent.data?.entries[0]
   return (

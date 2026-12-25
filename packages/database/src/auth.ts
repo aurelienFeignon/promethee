@@ -20,6 +20,10 @@ export const profile = {
     where: { status: 'ACTIVE' },
     select: { guardianId: true },
   },
+  wards: {
+    where: { status: 'ACTIVE' },
+    select: { childId: true },
+  },
   privileges: {
     where: { revokedAt: null },
     select: { code: true, mode: true },
@@ -121,12 +125,19 @@ export function createAuthRepository(client: PrismaClient) {
       await client.user.update({ where: { username }, data })
       return 'updated' as const
     },
+    /**
+     * Sets the email an adult signs in with. A child has none (ADR 0003):
+     * 'child' leaves it untouched.
+     */
     async setAccountEmail(username: string, email: string) {
       const result = await client.user.updateMany({
-        where: { username },
+        where: { username, role: { not: 'CHILD' } },
         data: { email },
       })
-      return result.count === 1
+      if (result.count === 1) return 'updated' as const
+      return (await client.user.count({ where: { username } }))
+        ? ('child' as const)
+        : ('missing' as const)
     },
     listProfiles: () =>
       client.user.findMany({ select: profile, orderBy: { username: 'asc' } }),

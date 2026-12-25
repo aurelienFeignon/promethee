@@ -4,7 +4,7 @@ import { cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 import {
-  admin,
+  parent,
   apiError,
   deferred,
   learner,
@@ -112,7 +112,7 @@ it('introduces the administrator role and the empty workshop', async () => {
     'GET /me/learning-history': { body: { entries: [], hasMore: false } },
     'GET /me/resume': { body: { resume: null } },
   })
-  await renderWithProviders(<App profile={admin} />)
+  await renderWithProviders(<App profile={parent} />)
   expect(screen.getByText('Profil parent')).toBeTruthy()
   expect(
     await screen.findByText('Aucun parcours publié pour le moment.'),

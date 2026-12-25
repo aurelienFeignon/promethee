@@ -15,7 +15,6 @@ import {
   maxProjectArtifacts,
 } from '@promethee/contracts'
 import type { Profile } from '@promethee/contracts'
-import { requireProfile } from '../auth/require-profile.js'
 import type { ProjectsRepository } from '@promethee/database'
 import { serializeAttachedArtifact } from '../artifacts/serialize.js'
 import { notifier } from '../events/bus.js'
@@ -23,7 +22,8 @@ import type { EventBus } from '../events/bus.js'
 
 interface Options {
   repository: ProjectsRepository
-  getProfile: (request: FastifyRequest) => Promise<Profile | null>
+  /** Profile the access hook authenticated for the request. */
+  profileOf: (request: FastifyRequest) => Profile
   events: EventBus
 }
 
@@ -50,10 +50,9 @@ function serializeAttachment({
 
 export const projectsRoutes: FastifyPluginAsync<Options> = async (
   instance,
-  { repository, getProfile, events },
+  { repository, profileOf, events },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
-  const profileOf = requireProfile(app, getProfile)
   const notify = notifier(events, profileOf)
 
   app.get(

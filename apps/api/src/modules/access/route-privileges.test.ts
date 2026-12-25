@@ -35,13 +35,19 @@ const concrete = (url: string) =>
       : 'freecad',
   )
 
-function call(method: string, url: string, cookie: string) {
+function call(method: string, url: string, cookie: string, childId?: string) {
   return harness.app.inject({
     method: method as 'GET',
-    url: concrete(url),
+    url: childId ? concrete(url.replace(':childId', childId)) : concrete(url),
     headers: { cookie, origin },
   })
 }
+
+const privilegeRoutes = routes.flatMap(({ rule, ...route }) =>
+  rule.kind === 'privilege'
+    ? [{ ...route, codes: rule.codes as readonly WorkshopPrivilegeCode[] }]
+    : [],
+)
 
 describe('table « route → code »', () => {
   it('lists only routes that exist', () => {
@@ -70,26 +76,45 @@ describe('table « route → code »', () => {
 
   // A child without any privilege: refused on every route of the workshop,
   // for want of the code, and on every route of the adults.
-  it.each(routes.filter(({ rule }) => rule.kind === 'privilege'))(
+  it.each(privilegeRoutes)(
     'refuses $key to a child without its privilege',
-    async ({ method, url, rule }) => {
+    async ({ method, url, codes }) => {
       const child = await harness.signIn('CHILD', { grants: [] })
       const response = await call(method, url, child.cookie)
       expect(response.statusCode).toBe(403)
       expect(response.json()).toEqual({
         error: {
           code: 'PRIVILEGE_REQUIRED',
-          params: {
-            privilege: rule.kind === 'privilege' && rule.codes[0],
-          },
+          params: { privilege: codes[0] },
         },
       })
     },
   )
 
+  // A route needing several codes refuses a child missing any one of them.
   it.each(
-    routes.filter(
-      ({ rule }) => rule.kind === 'adult' || rule.kind === 'operator',
+    privilegeRoutes
+      .filter(({ codes }) => codes.length > 1)
+      .flatMap(({ codes, ...route }) =>
+        codes.map((missing) => ({ ...route, codes, missing })),
+      ),
+  )(
+    'refuses $key to a child without $missing',
+    async ({ method, url, codes, missing }) => {
+      const child = await harness.signIn('CHILD', {
+        grants: codes.filter((code) => code !== missing),
+      })
+      const response = await call(method, url, child.cookie)
+      expect(response.statusCode).toBe(403)
+      expect(response.json()).toEqual({
+        error: { code: 'PRIVILEGE_REQUIRED', params: { privilege: missing } },
+      })
+    },
+  )
+
+  it.each(
+    routes.filter(({ rule }) =>
+      ['adult', 'operator', 'guardian'].includes(rule.kind),
     ),
   )('refuses $key to a child', async ({ method, url }) => {
     const child = await harness.signIn('CHILD')
@@ -106,20 +131,40 @@ describe('table « route → code »', () => {
     },
   )
 
-  it.each(routes.filter(({ rule }) => rule.kind === 'privilege'))(
+  it.each(routes.filter(({ rule }) => rule.kind === 'child'))(
+    'refuses $key to an adult',
+    async ({ method, url }) => {
+      const adult = await harness.signIn('PARENT')
+      const response = await call(method, url, adult.cookie)
+      expect(response.statusCode).toBe(403)
+      expect(response.json()).toEqual({ error: { code: 'FORBIDDEN' } })
+    },
+  )
+
+  // Every route on a child needs a link to it, the operator's included.
+  it.each(routes.filter(({ rule }) => rule.kind === 'guardian'))(
+    'refuses $key to an adult not linked to the child',
+    async ({ method, url }) => {
+      const child = await harness.signIn('CHILD')
+      const stranger = await harness.signIn('PARENT')
+      const response = await call(method, url, stranger.cookie, child.id)
+      expect(response.statusCode).toBe(403)
+      expect(response.json()).toEqual({ error: { code: 'FORBIDDEN' } })
+    },
+  )
+
+  it.each(privilegeRoutes)(
     'lets $key through with exactly its codes',
-    async ({ method, url, rule }) => {
-      const child = await harness.signIn('CHILD', {
-        // The table names workshop codes only: the assistant has no route yet.
-        grants:
-          rule.kind === 'privilege'
-            ? (rule.codes as readonly WorkshopPrivilegeCode[])
-            : [],
-      })
+    async ({ method, url, codes }) => {
+      // The table names workshop codes only: the assistant has no route yet.
+      const child = await harness.signIn('CHILD', { grants: codes })
       const response = await call(method, url, child.cookie)
-      expect(response.json()).not.toMatchObject({
-        error: { code: 'PRIVILEGE_REQUIRED' },
-      })
+      // The handler answers: a missing resource or an invalid body, never
+      // a refusal, an unknown route nor a failure.
+      expect(response.statusCode).toBeLessThan(500)
+      expect(response.statusCode).not.toBe(403)
+      if (response.statusCode === 404)
+        expect(response.json()).toEqual({ error: { code: 'NOT_FOUND' } })
     },
   )
 

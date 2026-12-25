@@ -37,8 +37,9 @@ model User {
   displayName              String
   passwordHash             String
   role                     Role
-  /// Role before the accounts migration, kept for a rollback until the
-  /// contraction; null for the accounts created since.
+  /// Role before the accounts migration, kept to check the conversion until
+  /// the contraction (expand and contract, not a rollback: that restores the
+  /// backup); null for the accounts created since.
   legacyRole               Role?
   /// The most closed status by default: every write path sets it.
   status                   AccountStatus      @default(PENDING_APPROVAL)
@@ -98,8 +99,6 @@ model GuardianLink {
   status          GuardianLinkStatus
   inviteHash      String?            @unique
   inviteExpiresAt DateTime?
-  /// Wrong codes entered while the invitation was open; 5 end it.
-  failedAttempts  Int                @default(0)
   createdAt       DateTime           @default(now())
   activatedAt     DateTime?
   revokedAt       DateTime?

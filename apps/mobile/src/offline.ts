@@ -27,7 +27,7 @@ import type { CacheKey } from './storage'
  */
 
 /** Version of the format of the file: raise it when it changes. */
-export const cacheSchemaVersion = 1
+export const cacheSchemaVersion = 2
 
 /**
  * Discards the cache of another build: the CI sets EXPO_PUBLIC_BUILD_ID to

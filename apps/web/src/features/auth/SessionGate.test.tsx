@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event'
 import { SessionGate } from './SessionGate'
 import {
   FakeEventSource,
-  admin,
+  parent,
   apiError,
   deferred,
   learner,
@@ -171,7 +171,7 @@ it('shows the profile photo and signs out from the account dialog', async () => 
   const signOut = deferred<void>()
   const api = mockApi({
     ...workshopRoutes,
-    'GET /me': { body: admin },
+    'GET /me': { body: parent },
     'GET /me/photo': { body: { image: photo } },
     'POST /auth/logout': async () => {
       await signOut.promise
@@ -261,7 +261,7 @@ it('asks to sign in again when the session expires', async () => {
 it('opens the practical review only for an administrator', async () => {
   mockApi({
     ...workshopRoutes,
-    'GET /me': { body: admin },
+    'GET /me': { body: parent },
     'GET /me/rewards': { body: rewards() },
     'GET /me/skills': { body: [] },
     'GET /skills/first-sketch/practical-reviews': { body: [] },
@@ -330,4 +330,22 @@ it('loads the lesson player on demand', async () => {
     await screen.findByRole('heading', { level: 2, name: 'Ouvrir Sketcher' }),
   ).toBeTruthy()
   expect(screen.getByRole('button', { name: 'Continuer' })).toBeTruthy()
+})
+
+it('reads the profile again when a privilege is refused', async () => {
+  let privileges: string[] = [...learner.privileges]
+  const api = mockApi({
+    ...workshopRoutes,
+    'GET /me': () => ({ body: { ...learner, privileges } }),
+    'GET /me/rewards': { body: rewards() },
+    'GET /me/skills': () => {
+      privileges = privileges.filter((code) => code !== 'skills.read')
+      return apiError('PRIVILEGE_REQUIRED', 403, { privilege: 'skills.read' })
+    },
+  })
+  await renderWithProviders(<SessionGate />, { route: '/progress' })
+  // The refusal reads the profile again at once, not at the next minute.
+  await vi.waitFor(() =>
+    expect(api.calls.filter(({ path }) => path === '/me')).toHaveLength(2),
+  )
 })

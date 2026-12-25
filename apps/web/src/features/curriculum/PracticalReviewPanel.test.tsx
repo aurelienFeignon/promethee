@@ -4,7 +4,7 @@ import { cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { PracticalReviewPanel } from './PracticalReviewPanel'
 import {
-  admin,
+  parent,
   apiError,
   deferred,
   learner,
@@ -32,7 +32,7 @@ const reviews = '/skills/first-sketch/practical-reviews'
 const candidate = (name: string) =>
   screen.getByRole('heading', { level: 3, name }).parentElement as HTMLElement
 
-it('validates autonomy then mastery after the admin attests each step', async () => {
+it('validates autonomy then mastery after the parent attests each step', async () => {
   const saved = deferred<void>()
   const api = mockApi({
     [`GET ${reviews}`]: { body: [louve] },
@@ -47,7 +47,7 @@ it('validates autonomy then mastery after the admin attests each step', async ()
       }
     },
   })
-  await renderWithProviders(<PracticalReviewPanel userId={admin.id} />)
+  await renderWithProviders(<PracticalReviewPanel userId={parent.id} />)
   expect(screen.getByRole('status').textContent).toBe(
     'Chargement des validations…',
   )
@@ -108,7 +108,7 @@ it('lists reviewed and mastered learners with their dates', async () => {
       ],
     },
   })
-  await renderWithProviders(<PracticalReviewPanel userId={admin.id} />)
+  await renderWithProviders(<PracticalReviewPanel userId={parent.id} />)
   await screen.findByRole('heading', { level: 3, name: 'Louve' })
   expect(
     within(candidate('Louve')).getByRole('button', {
@@ -131,7 +131,7 @@ it('retries a failed validation', async () => {
         ? apiError('FORBIDDEN', 403)
         : { body: { reviewedAt, masteredAt: null } },
   })
-  await renderWithProviders(<PracticalReviewPanel userId={admin.id} />)
+  await renderWithProviders(<PracticalReviewPanel userId={parent.id} />)
   await userEvent.click(await screen.findByRole('checkbox'))
   await userEvent.click(
     screen.getByRole('button', { name: 'Valider l’autonomie' }),
@@ -147,7 +147,7 @@ it('does not resend a failed validation once the attestation is unchecked', asyn
     [`GET ${reviews}`]: { body: [louve] },
     [`POST ${reviews}/${louve.id}`]: apiError('INTERNAL_ERROR'),
   })
-  await renderWithProviders(<PracticalReviewPanel userId={admin.id} />)
+  await renderWithProviders(<PracticalReviewPanel userId={parent.id} />)
   const attestation = await screen.findByRole('checkbox')
   await userEvent.click(attestation)
   await userEvent.click(
@@ -165,7 +165,7 @@ it('says when nobody awaits a review and reloads after a failure', async () => {
     [`GET ${reviews}`]: () =>
       ++attempts === 1 ? apiError('DATABASE_UNAVAILABLE', 503) : { body: [] },
   })
-  await renderWithProviders(<PracticalReviewPanel userId={admin.id} />)
+  await renderWithProviders(<PracticalReviewPanel userId={parent.id} />)
   expect(await screen.findByText('La base est indisponible.')).toBeTruthy()
   await userEvent.click(screen.getByRole('button', { name: 'Réessayer' }))
   expect(

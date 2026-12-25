@@ -20,10 +20,10 @@ describe('ageAt', () => {
 describe('parseBirthMonth', () => {
   const now = new Date('2026-12-23T12:00:00Z')
 
-  it('accepts a learner age from 3 to 18', () => {
+  it('accepts a child age from 3 to 17', () => {
     expect(parseBirthMonth('2015-06', now)).toEqual({ year: 2015, month: 6 })
     expect(parseBirthMonth('2023-12', now)).toEqual({ year: 2023, month: 12 })
-    expect(parseBirthMonth('2008-01', now)).toEqual({ year: 2008, month: 1 })
+    expect(parseBirthMonth('2009-01', now)).toEqual({ year: 2009, month: 1 })
   })
 
   it.each([
@@ -33,6 +33,7 @@ describe('parseBirthMonth', () => {
     ['a single-digit month', '2015-6'],
     ['a future month', '2027-01'],
     ['an age under 3', '2024-01'],
+    ['an age of 18', '2008-12'],
     ['an age over 18', '2007-12'],
     ['text', 'none'],
   ])('rejects %s', (_name, value) => {

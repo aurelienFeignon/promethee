@@ -1,4 +1,4 @@
-import { assistantPrivilegeCodes, privilegeCodes } from '@promethee/contracts'
+import { isAssistantCode, privilegeCodes } from '@promethee/contracts'
 import type {
   AccountStatus,
   ApiErrorCode,
@@ -22,6 +22,8 @@ export interface Actor {
   householdId: string | null
   /** Adults linked to the child by an ACTIVE link. */
   guardianIds: readonly string[]
+  /** Children linked to the adult by an ACTIVE link. */
+  childIds: readonly string[]
   /** Privileges not revoked, by code. */
   grants: ReadonlyMap<string, PrivilegeMode>
 }
@@ -34,6 +36,7 @@ export interface ActorRecord {
   isOperator: boolean
   householdId: string | null
   guardians: { guardianId: string | null }[]
+  wards: { childId: string }[]
   privileges: { code: string; mode: PrivilegeMode }[]
 }
 
@@ -47,16 +50,17 @@ export function toActor(account: ActorRecord): Actor {
     guardianIds: account.guardians.flatMap(({ guardianId }) =>
       guardianId ? [guardianId] : [],
     ),
+    childIds: account.wards.map(({ childId }) => childId),
     grants: new Map(account.privileges.map(({ code, mode }) => [code, mode])),
   }
 }
-
-const assistant = new Set<string>(assistantPrivilegeCodes)
 
 /** Context of the request; the parent code arrives in T5. */
 export interface AccessContext {
   /** The parent code was typed in the child's current session. */
   adultPresent?: boolean
+  /** Parameters of the route, for a rule naming one of them. */
+  params?: Readonly<Record<string, string | undefined>>
 }
 
 export const isAdult = (actor: Actor) =>
@@ -73,7 +77,7 @@ export function can(
   code: PrivilegeCode,
   { adultPresent = false }: AccessContext = {},
 ) {
-  if (actor.status !== 'ACTIVE' || assistant.has(code)) return false
+  if (actor.status !== 'ACTIVE' || isAssistantCode(code)) return false
   if (actor.role === 'PARENT') return true
   if (actor.role !== 'CHILD' || actor.guardianIds.length === 0) return false
   const mode = actor.grants.get(code)
@@ -92,8 +96,12 @@ export type AccessRule =
   | { kind: 'session' }
   /** An approved adult or a claimed child. */
   | { kind: 'active' }
-  /** An approved adult; the handler checks the link to a child. */
+  /** An approved adult. */
   | { kind: 'adult' }
+  /** A claimed child, for its own pages. */
+  | { kind: 'child' }
+  /** An approved adult linked to the child named by the parameter. */
+  | { kind: 'guardian'; param: 'childId' }
   /** The operator of the instance. */
   | { kind: 'operator' }
   /** Every code listed, the strictest mode of them applying. */
@@ -121,8 +129,8 @@ export function authorize(
   if (actor.status !== 'ACTIVE')
     return { allowed: false, status: 403, code: 'ACCOUNT_PENDING' }
   if (rule.kind === 'active') return { allowed: true }
-  if (rule.kind === 'adult' || rule.kind === 'operator')
-    return isAdult(actor) && (rule.kind === 'adult' || actor.operator)
+  if (rule.kind !== 'privilege')
+    return allowedBy(actor, rule, context?.params ?? {})
       ? { allowed: true }
       : { allowed: false, status: 403, code: 'FORBIDDEN' }
   const missing = rule.codes.find((code) => !can(actor, code, context))
@@ -134,4 +142,25 @@ export function authorize(
         privilege: missing,
       }
     : { allowed: true }
+}
+
+/** The rules on who the account is, once it is ACTIVE. */
+function allowedBy(
+  actor: Actor,
+  rule: Exclude<
+    AccessRule,
+    { kind: 'public' | 'session' | 'active' | 'privilege' }
+  >,
+  params: Readonly<Record<string, string | undefined>>,
+) {
+  switch (rule.kind) {
+    case 'child':
+      return actor.role === 'CHILD'
+    case 'adult':
+      return isAdult(actor)
+    case 'operator':
+      return isAdult(actor) && actor.operator
+    case 'guardian':
+      return isAdult(actor) && actor.childIds.includes(params[rule.param] ?? '')
+  }
 }

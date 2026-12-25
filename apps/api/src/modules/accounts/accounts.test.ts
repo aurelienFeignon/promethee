@@ -14,6 +14,8 @@ import { hashPassword } from '../auth/password'
 
 const password = 'accounts-test-password'
 let harness: Awaited<ReturnType<typeof createHarness>>
+/** Children read as gone, as when deleted between the check and the read. */
+const gone = new Set<string>()
 let address = 0
 let passwordHash: string
 
@@ -24,6 +26,15 @@ const nextAddress = () =>
 beforeAll(async () => {
   harness = await createHarness((database) => ({
     curriculum: database.curriculum,
+    accounts: {
+      ...database.accounts,
+      getChild: ((childId: string) =>
+        gone.has(childId)
+          ? Promise.resolve(null)
+          : database.accounts.getChild(
+              childId,
+            )) as typeof database.accounts.getChild,
+    },
   }))
   passwordHash = await hashPassword(password)
 })
@@ -129,7 +140,7 @@ const autonomous = (...codes: string[]) =>
   codes.map((code) => ({ code, mode: 'AUTONOMOUS' }))
 
 describe('sign-up', () => {
-  it('opens a pending adult who reaches only the routes outside the privileges', async () => {
+  it('records an adult request alike for a free or a taken email, without session', async () => {
     const response = await send('POST', '/auth/signup', {
       payload: {
         role: 'PARENT',
@@ -138,17 +149,38 @@ describe('sign-up', () => {
         password,
       },
     })
-    expect(response.statusCode).toBe(201)
-    expect(response.json()).toMatchObject({
+    expect(response.statusCode).toBe(202)
+    expect(response.json()).toEqual({ status: 'PENDING_APPROVAL' })
+    expect(response.headers['set-cookie']).toBeUndefined()
+    // The same address again: the same answer, and nothing created.
+    const again = await send('POST', '/auth/signup', {
+      payload: {
+        role: 'PARENT',
+        email: 'new.parent@example.com',
+        displayName: 'Autre',
+        password: 'another long password',
+      },
+    })
+    expect(again.statusCode).toBe(202)
+    expect(again.json()).toEqual(response.json())
+    expect(again.headers['set-cookie']).toBeUndefined()
+    const pending = (
+      await harness.database.accounts.listPendingAdults()
+    ).filter(({ email }) => email === 'new.parent@example.com')
+    expect(pending).toEqual([
+      expect.objectContaining({ displayName: 'Nouveau' }),
+    ])
+    // Signed in, the adult sees its waiting page only.
+    const login = await send('POST', '/auth/login', {
+      payload: { email: 'new.parent@example.com', password },
+    })
+    expect(login.json()).toMatchObject({
       role: 'PARENT',
       status: 'PENDING_APPROVAL',
       operator: false,
       privileges: [],
     })
-    const cookie = cookieOf(response)
-    expect((await send('GET', '/me', { cookie })).json()).toMatchObject({
-      status: 'PENDING_APPROVAL',
-    })
+    const cookie = cookieOf(login)
     expect((await send('GET', '/paths', { cookie })).json()).toEqual({
       error: { code: 'ACCOUNT_PENDING' },
     })
@@ -156,16 +188,21 @@ describe('sign-up', () => {
     expect((await send('POST', '/me/invitation', { cookie })).statusCode).toBe(
       403,
     )
-    const again = await send('POST', '/auth/signup', {
+  })
+
+  it('reports a taken child identifier', async () => {
+    const child = await signUpChild()
+    const taken = await send('POST', '/auth/signup', {
       payload: {
-        role: 'PARENT',
-        email: 'new.parent@example.com',
+        role: 'CHILD',
+        username: child.username,
         displayName: 'Autre',
         password,
+        birth: { year: new Date().getUTCFullYear() - 9, month: 1 },
       },
     })
-    expect(again.statusCode).toBe(409)
-    expect(again.json()).toEqual({ error: { code: 'IDENTIFIER_TAKEN' } })
+    expect(taken.statusCode).toBe(409)
+    expect(taken.json()).toEqual({ error: { code: 'IDENTIFIER_TAKEN' } })
   })
 
   it('keeps the CSRF origin check and the per-address limit', async () => {
@@ -184,12 +221,12 @@ describe('sign-up', () => {
       ).statusCode,
     ).toBe(403)
     const remoteAddress = nextAddress()
-    // Refused sign-ups count too.
+    // Repeated requests for one address count too.
     for (let index = 0; index < 10; index++)
       expect(
         (await send('POST', '/auth/signup', { payload, remoteAddress }))
           .statusCode,
-      ).toBe(index ? 409 : 201)
+      ).toBe(202)
     const blocked = await send('POST', '/auth/signup', {
       payload,
       remoteAddress,
@@ -241,10 +278,14 @@ describe('sign-up', () => {
 describe('approval by the operator', () => {
   it('approves or refuses a pending adult', async () => {
     const operator = await adult('operator-approval@example.com', true)
-    const signUp = (email: string) =>
-      send('POST', '/auth/signup', {
+    /** A pending adult signed up, then signed in on its waiting page. */
+    const signUp = async (email: string) => {
+      const request = await send('POST', '/auth/signup', {
         payload: { role: 'PARENT', email, displayName: email, password },
       })
+      expect(request.statusCode).toBe(202)
+      return send('POST', '/auth/login', { payload: { email, password } })
+    }
     const waiting = await signUp('waiting@example.com')
     const refused = await signUp('refused@example.com')
     const listed = await send('GET', '/accounts/pending', {
@@ -342,16 +383,20 @@ describe('claim', () => {
     expect((await claim(guardian.cookie, code)).statusCode).toBe(400)
   })
 
-  it('ends the open codes after 5 wrong ones', async () => {
+  it('keeps the codes of every child after wrong ones', async () => {
     const guardian = await adult('wrong@example.com')
-    const child = await signUpChild()
-    const { code } = await invitation(child.cookie)
-    for (let index = 0; index < 5; index++)
-      expect((await claim(guardian.cookie, 'nope')).statusCode).toBe(400)
-    expect((await claim(guardian.cookie, code)).statusCode).toBe(400)
-    // The child asks for a new code.
-    const renewed = await invitation(child.cookie)
-    expect((await claim(guardian.cookie, renewed.code)).statusCode).toBe(200)
+    const first = await signUpChild()
+    const second = await signUpChild()
+    const codes = [
+      await invitation(first.cookie),
+      await invitation(second.cookie),
+    ]
+    // Another adult types wrong codes: they name no invitation.
+    const stranger = await adult('wrong-other@example.com')
+    for (let index = 0; index < 6; index++)
+      expect((await claim(stranger.cookie, 'nope')).statusCode).toBe(400)
+    for (const { code } of codes)
+      expect((await claim(guardian.cookie, code)).statusCode).toBe(200)
   })
 
   it('limits the codes typed by an adult', async () => {
@@ -505,6 +550,24 @@ describe('privileges', () => {
       (await send('GET', '/me/oversight', { cookie: guardian.cookie }))
         .statusCode,
     ).toBe(403)
+    // Deleted meanwhile: neither the child nor its guardian reads it.
+    gone.add(child.id)
+    try {
+      expect(
+        (await send('GET', '/me/oversight', { cookie: child.cookie }))
+          .statusCode,
+      ).toBe(403)
+      expect(
+        (
+          await send('PUT', `/children/${child.id}/birth`, {
+            cookie: guardian.cookie,
+            payload: { year: new Date().getUTCFullYear() - 9, month: 3 },
+          })
+        ).json(),
+      ).toEqual({ error: { code: 'NOT_FOUND' } })
+    } finally {
+      gone.delete(child.id)
+    }
   })
 
   it('refuses a missing requirement, the assistant, WITH_ADULT and a stranger', async () => {

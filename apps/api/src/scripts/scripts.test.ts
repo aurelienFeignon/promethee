@@ -14,6 +14,8 @@ import { publishCourse } from './publish-course.js'
 import { publishExercise } from './publish-exercise.js'
 import { setUserEmail } from './set-user-email.js'
 import { setUserBirth } from './set-user-birth.js'
+import { linkChild } from './link-child.js'
+import { setOperator } from './set-operator.js'
 
 let folder: string
 let databaseUrl: string
@@ -175,7 +177,9 @@ describe('user:create', () => {
         second,
       ),
     ).toBe(1)
-    expect(second.stderr.text).toBe('An operator already exists.\n')
+    expect(second.stderr.text).toBe(
+      'An operator already exists. Transfer the flag with pnpm user:set-operator.\n',
+    )
 
     const adult = io('another long password')
     expect(
@@ -256,6 +260,188 @@ describe('user:create', () => {
   })
 })
 
+describe('after a migration without ADMIN', () => {
+  /** A base of its own, holding the given accounts. */
+  async function base(
+    name: string,
+    accounts: {
+      username: string
+      householdId: string
+      role?: 'CHILD' | 'PARENT'
+    }[],
+  ) {
+    const own = await mkdtemp(join(folder, `${name}-`))
+    const url = await migratedDatabaseUrl(own)
+    const opened = await createDatabase(url)
+    try {
+      for (const { username, householdId, role = 'CHILD' } of accounts)
+        await opened.auth.createAccount({
+          username,
+          displayName: username,
+          role,
+          passwordHash: 'unused',
+          householdId,
+        })
+    } finally {
+      await opened.close()
+    }
+    return url
+  }
+
+  it('gives the operator the household of the migrated children, then links them', async () => {
+    const databaseUrl = await base('no-admin', [
+      { username: 'zoe', householdId: 'household-1' },
+      { username: 'tim', householdId: 'household-1' },
+    ])
+    const streams = { ...io('correct horse battery'), databaseUrl }
+    expect(
+      await createUser(
+        ['PARENT', 'first@example.com', 'First', '--operator'],
+        streams,
+      ),
+    ).toBe(0)
+    const opened = await createDatabase(databaseUrl)
+    try {
+      expect(
+        await opened.auth.findAccount({ email: 'first@example.com' }),
+      ).toMatchObject({ isOperator: true, householdId: 'household-1' })
+      const link = { ...io(), databaseUrl }
+      expect(
+        await linkChild(['zoe', '--guardian', 'first@example.com'], link),
+      ).toBe(0)
+      expect(link.stdout.text).toBe(
+        'Child linked. Its parent opens its privileges in « Famille et droits ».\n',
+      )
+      const zoe = await opened.auth.findAccount({ username: 'zoe' })
+      expect(zoe).toMatchObject({
+        guardians: [{ guardianId: expect.any(String) }],
+        privileges: [],
+      })
+      // The link opens nothing and journals nothing.
+      expect(await opened.accounts.journal(zoe!.id, 0, 10)).toEqual([])
+    } finally {
+      await opened.close()
+    }
+  })
+
+  it('refuses to choose between several households', async () => {
+    const databaseUrl = await base('two-households', [
+      { username: 'zoe', householdId: 'household-1' },
+      { username: 'tim', householdId: 'household-2' },
+    ])
+    const streams = { ...io('correct horse battery'), databaseUrl }
+    expect(
+      await createUser(
+        ['PARENT', 'first@example.com', 'First', '--operator'],
+        streams,
+      ),
+    ).toBe(1)
+    expect(streams.stderr.text).toBe(
+      'Several households exist: the operator cannot choose one.\n',
+    )
+  })
+})
+
+describe('user:link-child', () => {
+  it.each([
+    ['missing arguments', ['zoe']],
+    ['a missing flag', ['zoe', 'papa@example.com']],
+    ['an invalid email', ['zoe', '--guardian', 'nope']],
+  ])('prints the usage for %s', async (_name, argv) => {
+    const streams = io()
+    expect(await linkChild(argv, streams)).toBe(1)
+    expect(streams.stderr.text).toBe(
+      'Usage: pnpm user:link-child username --guardian email\n',
+    )
+  })
+
+  it('links a second parent once, up to two', async () => {
+    const third = io('correct horse battery')
+    expect(
+      await createUser(['PARENT', 'link-third@example.com', 'Third'], third),
+    ).toBe(0)
+    const fourth = io('correct horse battery')
+    expect(
+      await createUser(['PARENT', 'link-fourth@example.com', 'Fourth'], fourth),
+    ).toBe(0)
+    const kid = io('correct horse battery')
+    expect(
+      await createUser(
+        ['CHILD', 'link-kid', 'Kid', '--guardian', 'papa@example.com'],
+        kid,
+      ),
+    ).toBe(0)
+    const run = async (argv: string[]) => {
+      const streams = io()
+      return [await linkChild(argv, streams), streams.stderr.text] as const
+    }
+    expect(
+      await run(['link-kid', '--guardian', 'link-third@example.com']),
+    ).toEqual([0, ''])
+    expect(
+      await run(['link-kid', '--guardian', 'link-third@example.com']),
+    ).toEqual([1, 'The child is already linked to this adult.\n'])
+    expect(
+      await run(['link-kid', '--guardian', 'link-fourth@example.com']),
+    ).toEqual([1, 'The child already has two guardians.\n'])
+    expect(
+      await run(['nobody', '--guardian', 'link-fourth@example.com']),
+    ).toEqual([1, 'No claimed child has this identifier.\n'])
+    expect(await run(['link-kid', '--guardian', 'ghost@example.com'])).toEqual([
+      1,
+      'The guardian must be an approved adult.\n',
+    ])
+  })
+
+  it('reports a database without the migration', async () => {
+    const streams = {
+      ...io(),
+      databaseUrl: pathToFileURL(join(folder, 'unmigrated-link.db')).href,
+    }
+    expect(
+      await linkChild(['zoe', '--guardian', 'papa@example.com'], streams),
+    ).toBe(1)
+    expect(streams.stderr.text).toBe(
+      'Could not link the child. Check the migration.\n',
+    )
+  })
+})
+
+describe('user:set-operator', () => {
+  it('transfers the flag to an approved adult only', async () => {
+    const usage = io()
+    expect(await setOperator([], usage)).toBe(1)
+    expect(usage.stderr.text).toBe('Usage: pnpm user:set-operator email\n')
+    const unknown = io()
+    expect(await setOperator(['ghost@example.com'], unknown)).toBe(1)
+    expect(unknown.stderr.text).toBe(
+      'The operator must be an approved adult.\n',
+    )
+    const streams = io()
+    expect(await setOperator(['maman@example.com'], streams)).toBe(0)
+    expect(streams.stdout.text).toBe('Operator updated.\n')
+    expect(
+      await database.auth.findAccount({ email: 'maman@example.com' }),
+    ).toMatchObject({ isOperator: true })
+    expect(
+      await database.auth.findAccount({ email: 'papa@example.com' }),
+    ).toMatchObject({ isOperator: false })
+    // Back to the first operator, for the tests that follow.
+    expect(await setOperator(['papa@example.com'], io())).toBe(0)
+  })
+
+  it('reports a database without the migration', async () => {
+    const streams = {
+      ...io(),
+      databaseUrl: pathToFileURL(join(folder, 'unmigrated-operator.db')).href,
+    }
+    expect(await setOperator(['papa@example.com'], streams)).toBe(1)
+    expect(streams.stderr.text).toBe(
+      'Could not change the operator. Check the migration.\n',
+    )
+  })
+})
+
 describe('user:create --born', () => {
   const now = new Date('2026-12-23T12:00:00Z')
   const columns = async (username: string) => {
@@ -284,12 +470,14 @@ describe('user:create --born', () => {
     ['an invalid month', '2015-13'],
     ['a future month', '2027-01'],
     ['an age under 3', '2024-01'],
+    // A child account stops at 17, as the sign-up (childAgeRange).
+    ['an age of 18', '2008-12'],
     ['an age over 18', '2007-12'],
   ])('rejects %s before reading the password', async (_name, born) => {
     const streams = io('correct horse battery')
     expect(await createUser(child('invalid-born', born), streams, now)).toBe(1)
     expect(streams.stderr.text).toBe(
-      'Birth month must be a past YYYY-MM giving an age from 3 to 18.\n',
+      'Birth month must be a past YYYY-MM giving an age from 3 to 17.\n',
     )
     expect(await columns('invalid-born')).toBeNull()
   })
@@ -344,7 +532,7 @@ describe('user:set-birth', () => {
       await setUserBirth([learner.username, '2025-01'], streams, now),
     ).toBe(1)
     expect(streams.stderr.text).toBe(
-      'Birth month must be a past YYYY-MM giving an age from 3 to 18.\n',
+      'Birth month must be a past YYYY-MM giving an age from 3 to 17.\n',
     )
   })
 
@@ -382,7 +570,7 @@ describe('user:set-email', () => {
     return database.auth.createAccount({
       email,
       displayName: 'Mail',
-      role: 'CHILD',
+      role: 'PARENT',
       passwordHash: 'unused',
     })
   }
@@ -417,6 +605,19 @@ describe('user:set-email', () => {
     const streams = io()
     expect(await setUserEmail(['ghost', 'ghost@example.com'], streams)).toBe(1)
     expect(streams.stderr.text).toBe('Account not found.\n')
+  })
+
+  it('refuses an email to a child', async () => {
+    const child = await database.auth.createAccount({
+      displayName: 'Enfant',
+      role: 'CHILD',
+      passwordHash: 'unused',
+    })
+    const streams = io()
+    expect(
+      await setUserEmail([child.username, 'kid@example.com'], streams),
+    ).toBe(1)
+    expect(streams.stderr.text).toBe('A child account has no email.\n')
   })
 
   it('reports an email that is already taken', async () => {

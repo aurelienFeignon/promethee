@@ -10,6 +10,8 @@ import {
 import { renderHook } from '@testing-library/react-native'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
+import { I18nextProvider } from 'react-i18next'
+import { createI18n } from '@promethee/i18n'
 import {
   persistQueryClientRestore,
   persistQueryClientSave,
@@ -18,18 +20,39 @@ import type { PersistedClient } from '@tanstack/react-query-persist-client'
 import { App } from './App'
 import { useDevices, useProfilePhoto } from './account/queries'
 import type { MobileClient } from './api'
-import { cacheMaxAge, kept } from './cache'
-import { useLearningProgress } from './learning/queries'
+import { cacheMaxAge, kept, keptProfile } from './cache'
+import {
+  useBookmark,
+  useCatalog,
+  useCompletion,
+  useCourse,
+  useExercise,
+  useLearningProgress,
+  useLearningResume,
+  useLesson,
+  useRealization,
+  useRewards,
+} from './learning/queries'
+import {
+  useInventoryItem,
+  useInventoryList,
+  useItemHistory,
+} from './inventory/queries'
+import { useProfile } from './session/useSession'
 import { useArtifacts, useMyArtifacts } from './library/queries'
-import { useItemChoices } from './materials/queries'
+import { useItemChoices, useProjectMaterials } from './materials/queries'
 import {
   cacheBuster,
   createOfflineCache,
   deserializeClient,
   serializeClient,
 } from './offline'
-import { usePracticalCandidates } from './progress/queries'
-import { useProjects } from './projects/queries'
+import {
+  useLearningHistory,
+  usePracticalCandidates,
+  useSkills,
+} from './progress/queries'
+import { useProject, useProjectBoard, useProjects } from './projects/queries'
 import {
   accountReads,
   apiError,
@@ -342,6 +365,45 @@ describe('erasure', () => {
   )
 })
 
+describe('refused privilege', () => {
+  it(
+    'rewrites the file on the phone without the reads of the code',
+    async () => {
+      let refused = false
+      const refusal = apiError('PRIVILEGE_REQUIRED', 403, {
+        privilege: 'courses.read',
+      })
+      mockApi({
+        'GET /info': info,
+        'GET /me': () => ({
+          body: refused ? { ...profile, privileges: [] } : profile,
+        }),
+        ...accountReads,
+        'GET /me/rewards': homeReads['GET /me/rewards'],
+        'GET /paths': () => (refused ? refusal : homeReads['GET /paths']),
+        'GET /me/learning-history': () =>
+          refused ? refusal : homeReads['GET /me/learning-history'],
+        'GET /me/resume': () => (refused ? refusal : resume),
+      })
+      await render(<App server={server} retry={false} />)
+      expect(await screen.findByText('Tracer un rectangle')).toBeOnTheScreen()
+      await resumeKept()
+      expect(cachedKeys()).toEqual(
+        expect.arrayContaining(['catalog', 'learning-history']),
+      )
+
+      refused = true
+      await pullToRefresh()
+      // Only the reads of other codes, and the profile, stay on the phone.
+      await waitFor(() => expect(cachedKeys()).not.toContain('learning-resume'))
+      for (const root of ['catalog', 'learning-history'])
+        expect(cachedKeys()).not.toContain(root)
+      expect(cachedKeys()).toContain('profile')
+    },
+    multiScreen,
+  )
+})
+
 describe('offline cache', () => {
   // Without the throttle of the app: each save writes at once.
   const newCache = () => createOfflineCache({ throttleTime: 0 })
@@ -349,8 +411,8 @@ describe('offline cache', () => {
   const clients: QueryClient[] = []
   const newClient = () => {
     const queries = new QueryClient()
-    queries.setQueryDefaults(['catalog'], kept)
-    queries.setQueryDefaults(['profile'], kept)
+    queries.setQueryDefaults(['catalog'], kept('courses.read'))
+    queries.setQueryDefaults(['profile'], keptProfile)
     clients.push(queries)
     return queries
   }
@@ -432,6 +494,63 @@ describe('offline cache', () => {
       'learning-progress': true,
       projects: true,
     })
+  })
+
+  it('declares the codes of every read kept on the phone', async () => {
+    const queries = newClient()
+    const pending = () => () => new Promise(() => undefined)
+    const client = new Proxy({}, { get: pending }) as MobileClient
+    const learner = { client, userId: profile.id }
+    const lesson = {
+      ...learner,
+      courseSlug: 'freecad',
+      moduleSlug: 'discovery',
+      lessonSlug: 'first-sketch',
+    }
+    const i18n = await createI18n('fr')
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <I18nextProvider i18n={i18n}>
+        <QueryClientProvider client={queries}>{children}</QueryClientProvider>
+      </I18nextProvider>
+    )
+    await renderHook(
+      () => {
+        useProfile(client)
+        useCatalog(learner)
+        useCourse(learner, 'freecad')
+        useLearningProgress(learner)
+        useLearningResume(learner)
+        useRewards(learner, true)
+        useLesson(lesson)
+        useBookmark(lesson)
+        useCompletion(lesson)
+        useExercise(lesson)
+        useRealization(lesson)
+        useSkills(learner)
+        useLearningHistory(learner, 1)
+        useProjects(learner, 1)
+        useProject(learner, 'p')
+        useProjectBoard(learner, 'p')
+        useProjectMaterials(learner, 'p')
+        useInventoryList(learner, 1, {})
+        useInventoryItem(learner, 'i')
+        useItemHistory(learner, 'i', 1)
+      },
+      { wrapper },
+    )
+    // The profile is read by every account, whatever its codes.
+    const exempt = new Set(['profile'])
+    const kept = queries
+      .getQueryCache()
+      .getAll()
+      .filter(({ meta }) => meta?.persist === true)
+    expect(kept.length).toBeGreaterThan(15)
+    expect(
+      kept
+        .filter(({ queryKey }) => !exempt.has(String(queryKey[0])))
+        .filter(({ meta }) => !meta?.privileges?.length)
+        .map(({ queryKey }) => queryKey[0]),
+    ).toEqual([])
   })
 
   it('drops at restore the reads older than seven days', async () => {

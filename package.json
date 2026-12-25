@@ -22,6 +22,8 @@
     "user:create": "pnpm --filter @promethee/api exec tsx src/scripts/create-user.ts",
     "user:set-email": "pnpm --filter @promethee/api exec tsx src/scripts/set-user-email.ts",
     "user:set-birth": "pnpm --filter @promethee/api exec tsx src/scripts/set-user-birth.ts",
+    "user:link-child": "pnpm --filter @promethee/api exec tsx src/scripts/link-child.ts",
+    "user:set-operator": "pnpm --filter @promethee/api exec tsx src/scripts/set-operator.ts",
     "content:publish": "pnpm --filter @promethee/api exec tsx src/scripts/publish-course.ts",
     "content:publish-exercise": "pnpm --filter @promethee/api exec tsx src/scripts/publish-exercise.ts",
     "tools:check": "pnpm --filter @promethee/scripts check-tool-releases"

@@ -156,7 +156,7 @@ export const learner = {
   age: 11,
   privileges: [...workshopPrivilegeCodes],
 }
-export const admin = {
+export const parent = {
   id: '9f7d4f08-2d43-4b61-9c39-2f1ab8a0f002',
   username: 'papa',
   displayName: 'Papa',

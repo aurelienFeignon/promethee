@@ -13,6 +13,8 @@ const session = { kind: 'session' } as const
 const active = { kind: 'active' } as const
 const adult = { kind: 'adult' } as const
 const operator = { kind: 'operator' } as const
+const child = { kind: 'child' } as const
+const guardian = { kind: 'guardian', param: 'childId' } as const
 const codes = (...list: PrivilegeCode[]) =>
   ({ kind: 'privilege', codes: list }) as const
 
@@ -35,8 +37,8 @@ export const routePrivileges: Readonly<Record<string, AccessRule>> = {
   // with the password of a linked adult typed on the device.
   'POST /api/v1/auth/devices': publicRoute,
   // A claimed child keeps the page « What your parents see ».
-  'GET /api/v1/me/oversight': active,
-  'GET /api/v1/me/journal': active,
+  'GET /api/v1/me/oversight': child,
+  'GET /api/v1/me/journal': child,
 
   'GET /api/v1/me/photo': codes('profile.photo'),
   'POST /api/v1/me/photo': codes('profile.photo'),
@@ -56,13 +58,13 @@ export const routePrivileges: Readonly<Record<string, AccessRule>> = {
   'POST /api/v1/auth/reconfirm': adult,
   'POST /api/v1/guardianship/claims': adult,
   'GET /api/v1/children': adult,
-  'PUT /api/v1/children/:childId/birth': adult,
-  'PATCH /api/v1/children/:childId/privileges': adult,
-  'DELETE /api/v1/children/:childId/privileges/:code/block': adult,
-  'POST /api/v1/children/:childId/invitations': adult,
-  'GET /api/v1/children/:childId/journal': adult,
-  'GET /api/v1/children/:childId/devices': adult,
-  'DELETE /api/v1/children/:childId/devices/:id': adult,
+  'PUT /api/v1/children/:childId/birth': guardian,
+  'PATCH /api/v1/children/:childId/privileges': guardian,
+  'DELETE /api/v1/children/:childId/privileges/:code/block': guardian,
+  'POST /api/v1/children/:childId/invitations': guardian,
+  'GET /api/v1/children/:childId/journal': guardian,
+  'GET /api/v1/children/:childId/devices': guardian,
+  'DELETE /api/v1/children/:childId/devices/:id': guardian,
 
   'GET /api/v1/paths': codes('courses.read'),
   'GET /api/v1/paths/:courseSlug': codes('courses.read'),

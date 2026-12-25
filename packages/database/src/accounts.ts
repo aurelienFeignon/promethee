@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto'
-import { invitationAttempts, privilegeRequirements } from '@promethee/contracts'
+import { privilegeRequirements } from '@promethee/contracts'
 import type {
   PrivilegeCode,
   PrivilegeMode,
@@ -66,6 +66,48 @@ async function guardianIds(transaction: Transaction, childId: string) {
   return links.flatMap(({ guardianId }) => (guardianId ? [guardianId] : []))
 }
 
+/**
+ * Columns of a new account by role. An adult signs in by its email: its
+ * identifier is random. A child has no email.
+ */
+function accountColumns(
+  account:
+    | { role: 'PARENT'; email: string }
+    | { role: 'CHILD'; username: string; birth: BirthMonth | null },
+) {
+  return account.role === 'PARENT'
+    ? {
+        role: 'PARENT' as const,
+        email: account.email,
+        username: `u-${randomBytes(15).toString('hex')}`,
+      }
+    : {
+        role: 'CHILD' as const,
+        username: account.username,
+        ...birthColumns(account.birth),
+      }
+}
+
+/** Grants `code` in AUTONOMOUS mode to a child, with its journal entry. */
+async function writeGrant(
+  transaction: Transaction,
+  childId: string,
+  code: string,
+  actorId: string | null,
+  now: Date,
+) {
+  const grant = { childId, code, mode: 'AUTONOMOUS' as const }
+  await transaction.privilegeGrant.create({
+    data: { ...grant, grantedById: actorId, grantedAt: now },
+  })
+  await transaction.privilegeEvent.create({
+    data: { ...grant, type: 'GRANTED', actorId, createdAt: now },
+  })
+}
+
+export type LinkChildResult =
+  'linked' | 'missing-child' | 'missing-guardian' | 'already-linked' | 'limit'
+
 export type PrivilegeChangeResult =
   | { result: 'saved' }
   | { result: 'blocked'; code: string }
@@ -77,6 +119,9 @@ export type ClaimResult =
   | { result: 'limit' }
 
 export function createAccountsRepository(client: PrismaClient) {
+  // Last USED_DENIED journaled, by child and code: a screen retrying a
+  // refused read reaches the database once an hour at most.
+  const lastDenied = new Map<string, number>()
   return {
     /**
      * Public sign-up: an adult waits for the operator, a child for an adult
@@ -93,19 +138,9 @@ export function createAccountsRepository(client: PrismaClient) {
         return await client.user.create({
           data: {
             ...fields,
-            ...(account.role === 'PARENT'
-              ? {
-                  role: 'PARENT',
-                  status: 'PENDING_APPROVAL',
-                  email: account.email,
-                  username: `u-${randomBytes(15).toString('hex')}`,
-                }
-              : {
-                  role: 'CHILD',
-                  status: 'PENDING_CLAIM',
-                  username: account.username,
-                  ...birthColumns(account.birth),
-                }),
+            ...accountColumns(account),
+            status:
+              account.role === 'PARENT' ? 'PENDING_APPROVAL' : 'PENDING_CLAIM',
             createdAt: now,
           },
           select: profile,
@@ -200,8 +235,8 @@ export function createAccountsRepository(client: PrismaClient) {
     /**
      * Claims an invitation for the approved adult `adultId`: the child's own
      * code links a waiting child, a guardian's code adds the second
-     * guardian. A wrong code counts against every open invitation, which
-     * ends at its fifth wrong code: the code typed names none of them.
+     * guardian. A wrong code names no invitation, so it ends none: the
+     * attempt limits by adult and by address bound the guessing (ADR 0003).
      */
     claim: (adultId: string, hash: string, now: Date) =>
       client.$transaction(async (transaction): Promise<ClaimResult> => {
@@ -210,7 +245,6 @@ export function createAccountsRepository(client: PrismaClient) {
             inviteHash: hash,
             status: 'PENDING',
             inviteExpiresAt: { gt: now },
-            failedAttempts: { lt: invitationAttempts },
           },
           select: {
             id: true,
@@ -219,19 +253,7 @@ export function createAccountsRepository(client: PrismaClient) {
             child: { select: { status: true } },
           },
         })
-        if (!link) {
-          await transaction.guardianLink.updateMany({
-            where: { status: 'PENDING', inviteExpiresAt: { gt: now } },
-            data: { failedAttempts: { increment: 1 } },
-          })
-          await transaction.guardianLink.deleteMany({
-            where: {
-              status: 'PENDING',
-              failedAttempts: { gte: invitationAttempts },
-            },
-          })
-          return { result: 'invalid' }
-        }
+        if (!link) return { result: 'invalid' }
         const guardians = await guardianIds(transaction, link.childId)
         const claiming = link.child.status === 'PENDING_CLAIM'
         if (
@@ -265,19 +287,6 @@ export function createAccountsRepository(client: PrismaClient) {
           childId: link.childId,
         }
       }),
-    /** Whether `adultId` is an ACTIVE guardian of the ACTIVE child. */
-    async isGuardian(adultId: string, childId: string) {
-      return (
-        (await client.guardianLink.count({
-          where: {
-            guardianId: adultId,
-            childId,
-            status: 'ACTIVE',
-            child: { status: 'ACTIVE', role: 'CHILD' },
-          },
-        })) === 1
-      )
-    },
     /** Children of a guardian, or every claimed child for `null`. */
     listChildren: (guardianId: string | null) =>
       client.user.findMany({
@@ -291,6 +300,18 @@ export function createAccountsRepository(client: PrismaClient) {
         select: childFields,
         orderBy: [{ displayName: 'asc' }, { id: 'asc' }],
       }),
+    /** Ids of the claimed children of a guardian. */
+    listChildIds: async (guardianId: string) =>
+      (
+        await client.guardianLink.findMany({
+          where: {
+            guardianId,
+            status: 'ACTIVE',
+            child: { role: 'CHILD', status: 'ACTIVE' },
+          },
+          select: { childId: true },
+        })
+      ).map(({ childId }) => childId),
     getChild: (childId: string) =>
       client.user.findFirst({
         where: { id: childId, role: 'CHILD', status: 'ACTIVE' },
@@ -437,18 +458,31 @@ export function createAccountsRepository(client: PrismaClient) {
      * per child and code, so that a screen retrying does not flood it.
      */
     async recordDenied(childId: string, code: string, now: Date) {
-      const recent = await client.privilegeEvent.count({
+      const key = `${childId}:${code}`
+      const since = now.getTime() - deniedEveryMs
+      if ((lastDenied.get(key) ?? -Infinity) > since) return
+      if (lastDenied.size >= 1000)
+        for (const [name, at] of lastDenied)
+          if (at <= since) lastDenied.delete(name)
+      // After a restart, the journal itself tells the last refusal.
+      const recent = await client.privilegeEvent.findFirst({
         where: {
           childId,
           code,
           type: 'USED_DENIED',
-          createdAt: { gt: new Date(now.getTime() - deniedEveryMs) },
+          createdAt: { gt: new Date(since) },
         },
+        select: { createdAt: true },
+        orderBy: { createdAt: 'desc' },
       })
-      if (!recent)
-        await client.privilegeEvent.create({
-          data: { childId, code, type: 'USED_DENIED', createdAt: now },
-        })
+      if (recent) {
+        lastDenied.set(key, recent.createdAt.getTime())
+        return
+      }
+      await client.privilegeEvent.create({
+        data: { childId, code, type: 'USED_DENIED', createdAt: now },
+      })
+      lastDenied.set(key, now.getTime())
     },
     async setChildBirth(childId: string, birth: BirthMonth) {
       await client.user.update({
@@ -483,20 +517,10 @@ export function createAccountsRepository(client: PrismaClient) {
           const created = await transaction.user.create({
             data: {
               ...fields,
+              ...accountColumns(account),
+              isOperator: account.role === 'PARENT' && account.operator,
               status: 'ACTIVE',
               createdAt: now,
-              ...(account.role === 'PARENT'
-                ? {
-                    role: 'PARENT',
-                    email: account.email,
-                    isOperator: account.operator,
-                    username: `u-${randomBytes(15).toString('hex')}`,
-                  }
-                : {
-                    role: 'CHILD',
-                    username: account.username,
-                    ...birthColumns(account.birth),
-                  }),
             },
             select: { id: true },
           })
@@ -509,28 +533,14 @@ export function createAccountsRepository(client: PrismaClient) {
                 activatedAt: now,
               },
             })
-            for (const code of account.grants) {
-              const grant = {
-                childId: created.id,
+            for (const code of account.grants)
+              await writeGrant(
+                transaction,
+                created.id,
                 code,
-                mode: 'AUTONOMOUS' as const,
-              }
-              await transaction.privilegeGrant.create({
-                data: {
-                  ...grant,
-                  grantedById: account.guardianId,
-                  grantedAt: now,
-                },
-              })
-              await transaction.privilegeEvent.create({
-                data: {
-                  ...grant,
-                  type: 'GRANTED',
-                  actorId: account.guardianId,
-                  createdAt: now,
-                },
-              })
-            }
+                account.guardianId,
+                now,
+              )
           }
           return created
         })
@@ -539,6 +549,68 @@ export function createAccountsRepository(client: PrismaClient) {
         throw error
       }
     },
+    /** Households of the accounts, for a first operator after migration. */
+    listHouseholds: async () =>
+      (
+        await client.user.findMany({
+          where: { householdId: { not: null } },
+          distinct: ['householdId'],
+          select: { householdId: true },
+        })
+      ).flatMap(({ householdId }) => (householdId ? [householdId] : [])),
+    /**
+     * Links an ACTIVE child to an approved adult (CLI), without any
+     * privilege: the adult grants them from its family page. The child's
+     * grants and journal stay as they were.
+     */
+    linkChild: (username: string, guardianId: string, now: Date) =>
+      client.$transaction(async (transaction): Promise<LinkChildResult> => {
+        const child = await transaction.user.findFirst({
+          where: { username, role: 'CHILD', status: 'ACTIVE' },
+          select: { id: true },
+        })
+        if (!child) return 'missing-child'
+        const guardian = await transaction.user.count({
+          where: { id: guardianId, role: 'PARENT', status: 'ACTIVE' },
+        })
+        if (!guardian) return 'missing-guardian'
+        const guardians = await guardianIds(transaction, child.id)
+        if (guardians.includes(guardianId)) return 'already-linked'
+        if (guardians.length >= 2) return 'limit'
+        // A former link of this adult, revoked or pending, gives way.
+        await transaction.guardianLink.deleteMany({
+          where: { childId: child.id, guardianId },
+        })
+        await transaction.guardianLink.create({
+          data: {
+            childId: child.id,
+            guardianId,
+            status: 'ACTIVE',
+            activatedAt: now,
+          },
+        })
+        return 'linked'
+      }),
+    /**
+     * Gives the operator flag to the approved adult `adultId`, and takes
+     * it from any other account: one operator per instance.
+     */
+    setOperator: (adultId: string) =>
+      client.$transaction(async (transaction) => {
+        const adult = await transaction.user.count({
+          where: { id: adultId, role: 'PARENT', status: 'ACTIVE' },
+        })
+        if (!adult) return false
+        await transaction.user.updateMany({
+          where: { isOperator: true, id: { not: adultId } },
+          data: { isOperator: false },
+        })
+        await transaction.user.update({
+          where: { id: adultId },
+          data: { isOperator: true },
+        })
+        return true
+      }),
     /** Approved accounts of a household, for the directory. */
     listHousehold: (householdId: string | null, ids?: string[]) =>
       client.user.findMany({

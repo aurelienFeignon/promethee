@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Image, View } from 'react-native'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import type { Profile } from '@promethee/api-client'
+import { accountPages } from '@promethee/api-client'
+import type { AccountPage, Profile } from '@promethee/api-client'
 import {
   Body,
   Button,
@@ -25,9 +26,16 @@ import {
 } from '../account/queries'
 import { useExclusive } from '../exclusive'
 import type { Learner } from '../learning/queries'
-import type { Navigate } from '../navigation'
+import type { Navigate, Route } from '../navigation'
 import { themeModes } from '../storage'
 import { radius, space, useThemeChoice, usePalette } from '../theme'
+
+/** Screens of the account pages of the site (`accountPages`). */
+const accountRoutes: Record<AccountPage, Route> = {
+  family: { name: 'family' },
+  approvals: { name: 'approvals' },
+  transparency: { name: 'oversight' },
+}
 
 /**
  * « Mon compte », as the account dialog of the site: the profile and its
@@ -48,37 +56,19 @@ export function AccountScreen({
   const { t } = useTranslation(['auth', 'mobile', 'accounts'])
   const signOut = useExclusive(useMutation({ mutationFn: onSignOut }))
   const adult = profile.role === 'PARENT'
-  type Link = [string, string, Parameters<Navigate>[0]]
-  const links: Link[] = adult
-    ? [
-        ['accounts:familyLink', 'accounts:familyHelp', { name: 'family' }],
-        ...(profile.operator
-          ? [
-              [
-                'accounts:approvalsLink',
-                'accounts:approvalsHelp',
-                { name: 'approvals' },
-              ] satisfies Link,
-            ]
-          : []),
-      ]
-    : [
-        [
-          'accounts:transparencyLink',
-          'accounts:transparencyHelp',
-          { name: 'oversight' },
-        ],
-      ]
+  const links = accountPages(profile).map(
+    (page) => [page, accountRoutes[page]] as const,
+  )
   return (
     <>
       <ProfileCard learner={learner} profile={profile} />
       <PreferencesPanel />
       <Panel>
-        {links.map(([title, detail, route]) => (
+        {links.map(([page, route]) => (
           <LinkRow
-            key={title}
-            title={t(title)}
-            detail={t(detail)}
+            key={page}
+            title={t(`accounts:${page}Link`)}
+            detail={t(`accounts:${page}Help`)}
             onPress={() => navigate(route)}
           />
         ))}

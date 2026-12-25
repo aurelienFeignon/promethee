@@ -6,11 +6,16 @@ import { NativeSelectField } from '../../components/NativeSelectField'
 
 export type BirthValues = { year: string; month: string }
 
-/** Years from the oldest to the youngest child age accepted by the API. */
+/**
+ * Years holding at least one birth month of a child age accepted by the
+ * API, youngest first. A child born in December of the year
+ * `max + 1` years ago is still 17 until December.
+ */
 export function birthYears(now = new Date()) {
   const year = now.getUTCFullYear()
+  const beforeDecember = now.getUTCMonth() < 11 ? 1 : 0
   return Array.from(
-    { length: childAgeRange.max - childAgeRange.min + 2 },
+    { length: childAgeRange.max - childAgeRange.min + 1 + beforeDecember },
     (_, index) => year - childAgeRange.min - index,
   )
 }
