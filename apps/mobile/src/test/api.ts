@@ -1,3 +1,4 @@
+import { act } from '@testing-library/react-native'
 import { workshopPrivilegeCodes } from '@promethee/api-client'
 import * as SecureStore from 'expo-secure-store'
 
@@ -52,6 +53,24 @@ export const accountReads = {
 /** Requests no route answered, failed by `jest.setup.ts` after each test. */
 export const unexpectedRequests: string[] = []
 
+/** Replies held by `holdReplies`, dropped by `jest.setup.ts` after each test. */
+export const heldReplies = new Map<string, Promise<void>>()
+
+/**
+ * Holds the replies to "METHOD /path" until the returned function releases
+ * them: the test sees the screen before the reply lands, however fast or
+ * slow the runner. The request is sent, and counted, at once.
+ */
+export function holdReplies(request: string) {
+  let release = () => {}
+  heldReplies.set(request, new Promise<void>((resolve) => (release = resolve)))
+  return () =>
+    act(async () => {
+      heldReplies.delete(request)
+      release()
+    })
+}
+
 /**
  * Replaces fetch with a router keyed by "METHOD /path" below /api/v1; a
  * route ending in `/:id` answers any identifier the exact routes leave.
@@ -84,6 +103,7 @@ export function mockApi(routes: Record<string, Route>) {
       unexpectedRequests.push(`${method} ${path}`)
       throw new Error(`Unexpected request: ${method} ${path}`)
     }
+    await heldReplies.get(`${method} ${path}`)
     return reply(typeof route === 'function' ? await route(sent) : route)
   }) as unknown as typeof fetch
   return calls

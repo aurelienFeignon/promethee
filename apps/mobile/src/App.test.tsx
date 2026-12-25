@@ -20,6 +20,7 @@ import {
   homeReads,
   accountReads,
 } from './test/api'
+import { multiScreen } from './test/workshop'
 
 const token = accessToken(Math.floor(Date.now() / 1000) + 3600)
 const stored = (key: string) => {
@@ -52,83 +53,92 @@ function signedIn(issuedAt = Date.now()) {
   )
 }
 
-it('connects a device from the first launch to the resume card, then signs out', async () => {
-  const calls = mockApi({
-    'GET /info': info,
-    'POST /auth/devices': {
-      status: 201,
-      body: { device, token: deviceToken, profile },
-    },
-    ...homeReads,
-    ...accountReads,
-    'GET /me/resume': resume,
-    [`DELETE /auth/devices/${device.id}`]: { status: 204 },
-  })
-  await render(<App server={server} retry={false} />)
+// Walks from the Access check to sign-in, home and the account: the
+// delay of the tests across several screens.
+it(
+  'connects a device from the first launch to the resume card, then signs out',
+  async () => {
+    const calls = mockApi({
+      'GET /info': info,
+      'POST /auth/devices': {
+        status: 201,
+        body: { device, token: deviceToken, profile },
+      },
+      ...homeReads,
+      ...accountReads,
+      'GET /me/resume': resume,
+      [`DELETE /auth/devices/${device.id}`]: { status: 204 },
+    })
+    await render(<App server={server} retry={false} />)
 
-  expect(
-    await screen.findByRole('header', { name: 'Contrôle d’accès' }),
-  ).toBeOnTheScreen()
-  // A message from another page is ignored.
-  const webview = screen.getByTestId('access-webview')
-  await fireEvent(webview, 'message', {
-    nativeEvent: {
-      url: 'https://team.cloudflareaccess.com/',
-      data: JSON.stringify({ accessToken: token }),
-    },
-  })
-  expect(calls).toHaveLength(0)
-  await passAccess()
+    expect(
+      await screen.findByRole('header', { name: 'Contrôle d’accès' }),
+    ).toBeOnTheScreen()
+    // A message from another page is ignored.
+    const webview = screen.getByTestId('access-webview')
+    await fireEvent(webview, 'message', {
+      nativeEvent: {
+        url: 'https://team.cloudflareaccess.com/',
+        data: JSON.stringify({ accessToken: token }),
+      },
+    })
+    expect(calls).toHaveLength(0)
+    await passAccess()
 
-  expect(
-    await screen.findByRole('header', { name: 'Connecter cet appareil' }),
-  ).toBeOnTheScreen()
-  expect(calls[0]!.headers['cf-access-token']).toBe(token)
-  expect(stored('access')).toMatchObject({ token })
-  await fireEvent.changeText(
-    screen.getByLabelText('E-mail ou identifiant'),
-    'louve@example.com',
-  )
-  await fireEvent.changeText(screen.getByLabelText('Mot de passe'), 'secret')
-  await fireEvent.changeText(
-    screen.getByLabelText('Nom de cet appareil'),
-    'Pixel de Louve',
-  )
-  await fireEvent.press(screen.getByRole('button', { name: 'Se connecter' }))
+    expect(
+      await screen.findByRole('header', { name: 'Connecter cet appareil' }),
+    ).toBeOnTheScreen()
+    expect(calls[0]!.headers['cf-access-token']).toBe(token)
+    expect(stored('access')).toMatchObject({ token })
+    await fireEvent.changeText(
+      screen.getByLabelText('E-mail ou identifiant'),
+      'louve@example.com',
+    )
+    await fireEvent.changeText(screen.getByLabelText('Mot de passe'), 'secret')
+    await fireEvent.changeText(
+      screen.getByLabelText('Nom de cet appareil'),
+      'Pixel de Louve',
+    )
+    await fireEvent.press(screen.getByRole('button', { name: 'Se connecter' }))
 
-  expect(await screen.findByText('Bonjour Louve !')).toBeOnTheScreen()
-  expect(calls[1]).toMatchObject({
-    method: 'POST',
-    path: '/auth/devices',
-    body: {
-      email: 'louve@example.com',
-      password: 'secret',
-      deviceName: 'Pixel de Louve',
-    },
-  })
-  expect(calls[1]!.headers.authorization).toBeUndefined()
-  expect(stored('device')).toMatchObject({ id: device.id, token: deviceToken })
-  expect(await screen.findByText('Tracer un rectangle')).toBeOnTheScreen()
-  expect(screen.getByText('Étape 3 sur 6 · 15 minutes')).toBeOnTheScreen()
-  expect(
-    screen.getByRole('progressbar', { name: 'Étape 3 sur 6' }),
-  ).toBeOnTheScreen()
-  expect(calls.at(-1)!.headers.authorization).toBe(`Bearer ${deviceToken}`)
+    expect(await screen.findByText('Bonjour Louve !')).toBeOnTheScreen()
+    expect(calls[1]).toMatchObject({
+      method: 'POST',
+      path: '/auth/devices',
+      body: {
+        email: 'louve@example.com',
+        password: 'secret',
+        deviceName: 'Pixel de Louve',
+      },
+    })
+    expect(calls[1]!.headers.authorization).toBeUndefined()
+    expect(stored('device')).toMatchObject({
+      id: device.id,
+      token: deviceToken,
+    })
+    expect(await screen.findByText('Tracer un rectangle')).toBeOnTheScreen()
+    expect(screen.getByText('Étape 3 sur 6 · 15 minutes')).toBeOnTheScreen()
+    expect(
+      screen.getByRole('progressbar', { name: 'Étape 3 sur 6' }),
+    ).toBeOnTheScreen()
+    expect(calls.at(-1)!.headers.authorization).toBe(`Bearer ${deviceToken}`)
 
-  await fireEvent.press(screen.getByRole('button', { name: 'Mon compte' }))
-  await fireEvent.press(
-    await screen.findByRole('button', { name: 'Se déconnecter' }),
-  )
-  expect(
-    await screen.findByRole('header', { name: 'Connecter cet appareil' }),
-  ).toBeOnTheScreen()
-  expect(calls.at(-1)).toMatchObject({
-    method: 'DELETE',
-    path: `/auth/devices/${device.id}`,
-    headers: { authorization: `Bearer ${deviceToken}` },
-  })
-  expect(stored('device')).toBeUndefined()
-})
+    await fireEvent.press(screen.getByRole('button', { name: 'Mon compte' }))
+    await fireEvent.press(
+      await screen.findByRole('button', { name: 'Se déconnecter' }),
+    )
+    expect(
+      await screen.findByRole('header', { name: 'Connecter cet appareil' }),
+    ).toBeOnTheScreen()
+    expect(calls.at(-1)).toMatchObject({
+      method: 'DELETE',
+      path: `/auth/devices/${device.id}`,
+      headers: { authorization: `Bearer ${deviceToken}` },
+    })
+    expect(stored('device')).toBeUndefined()
+  },
+  multiScreen,
+)
 
 it('resumes a stored connection and rotates an old key', async () => {
   signedIn(Date.now() - 31 * 24 * 60 * 60 * 1000)

@@ -7,7 +7,14 @@ import {
   waitFor,
 } from '@testing-library/react-native'
 import { App } from './App'
-import { apiError, secureStore, sentTo, server, storeSession } from './test/api'
+import {
+  apiError,
+  holdReplies,
+  secureStore,
+  sentTo,
+  server,
+  storeSession,
+} from './test/api'
 import type { Sent } from './test/api'
 import { appState, pullToRefresh } from './test/screen'
 import {
@@ -329,11 +336,14 @@ itAcrossScreens(
       screen.queryByRole('header', { name: 'Ajuster le stock de PLA noir' }),
     ).toBeNull()
 
-    // The list shows the stock returned before reading it again.
+    // The list shows the stock returned before reading it again: the
+    // reply waits until it has been seen.
     const reads = inventoryReads(calls).length
+    const listRead = holdReplies('GET /inventory')
     await fireEvent.press(screen.getByRole('button', { name: 'Retour' }))
     expect(screen.getByText('En stock : 450 g')).toBeOnTheScreen()
     await waitFor(() => expect(inventoryReads(calls)).toHaveLength(reads + 1))
+    await listRead()
   },
 )
 
@@ -498,11 +508,12 @@ itAcrossScreens('reads the history of an item page by page', async () => {
 
 itAcrossScreens('deletes an item after a conflict and a refusal', async () => {
   let step = 0
-  const { calls } = await start([spool, screws], {
+  const { calls, state } = await start([spool, screws], {
     [`DELETE ${spoolPath}`]: () => {
       step += 1
       if (step === 1) return conflict({ ...spool, quantity: 600, version: 2 })
       if (step === 2) return apiError('ITEM_IN_USE', 409, { count: 2 })
+      state.items = state.items.filter(({ id }) => id !== spool.id)
       return { status: 204 }
     },
   })
@@ -540,14 +551,19 @@ itAcrossScreens('deletes an item after a conflict and a refusal', async () => {
     ),
   ).toEqual(['1', '2', '2'])
 
-  // The list no longer shows it, even before reading it again.
+  // The list no longer shows it, even before reading it again: the reply
+  // waits until the list has been seen.
+  const listRead = holdReplies('GET /inventory')
   await fireEvent.press(
     screen.getByRole('button', { name: 'Inventaire de l’atelier' }),
   )
   expect(screen.queryByRole('header', { name: 'PLA noir' })).toBeNull()
+  expect(screen.getByRole('header', { name: 'Vis M3' })).toBeOnTheScreen()
+  await listRead()
   expect(
     await screen.findByRole('header', { name: 'Vis M3' }),
   ).toBeOnTheScreen()
+  expect(screen.queryByRole('header', { name: 'PLA noir' })).toBeNull()
 })
 
 itAcrossScreens(

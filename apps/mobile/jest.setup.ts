@@ -1,5 +1,6 @@
 import { configure } from '@testing-library/react-native'
-import { unexpectedRequests } from './src/test/api'
+import { timeoutManager } from '@tanstack/react-query'
+import { heldReplies, unexpectedRequests } from './src/test/api'
 
 // Native modules replaced for the tests: an in-memory secure store, a
 // French device, a file picker and a WebView stand-in that the tests drive.
@@ -98,8 +99,49 @@ beforeEach(() => {
 // The CI runner and the shared server can be slow: wait up to 5 s.
 configure({ asyncUtilTimeout: 5000 })
 
-// A request without a route fails its test, even when the screen copes.
+// TanStack Query waits on timers: the offline cache writes at most once a
+// second, and a query is forgotten after its gcTime. Unmounting the app
+// leaves the write it asked last pending: it fired during the next test, or
+// kept the Jest worker alive after its last file ("A worker process has
+// failed to exit gracefully"). Here these timers never hold the process,
+// and those left once Testing Library has unmounted the app are cleared.
+type Timer = ReturnType<typeof setTimeout>
+const queryTimers = new Set<Timer>()
+const track = (timer: Timer) => {
+  ;(timer as { unref?: () => void }).unref?.()
+  queryTimers.add(timer)
+  return timer
+}
+timeoutManager.setTimeoutProvider<Timer>({
+  setTimeout: (callback, delay) => {
+    const timer = track(
+      setTimeout(() => {
+        queryTimers.delete(timer)
+        callback()
+      }, delay),
+    )
+    return timer
+  },
+  clearTimeout: (timer) => {
+    if (timer !== undefined) queryTimers.delete(timer)
+    clearTimeout(timer)
+  },
+  setInterval: (callback, delay) => track(setInterval(callback, delay)),
+  clearInterval: (timer) => {
+    if (timer !== undefined) queryTimers.delete(timer)
+    clearInterval(timer)
+  },
+})
+
 afterEach(() => {
+  // Registered after the cleanup of Testing Library, so run after it.
+  queryTimers.forEach((timer) => {
+    clearTimeout(timer)
+    clearInterval(timer)
+  })
+  queryTimers.clear()
+  heldReplies.clear()
+  // A request without a route fails its test, even when the screen copes.
   const unexpected = unexpectedRequests.splice(0)
   expect(unexpected).toEqual([])
 })

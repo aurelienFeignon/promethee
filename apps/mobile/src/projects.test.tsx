@@ -283,7 +283,9 @@ itAcrossScreens('checks the name of a new project, then opens it', async () => {
     title: 'Mangeoire',
     description: 'Pour les mésanges.',
   })
-  expect(await screen.findAllByText('Aucune tâche.')).toHaveLength(3)
+  await waitFor(() =>
+    expect(screen.getAllByText('Aucune tâche.')).toHaveLength(3),
+  )
   // The new project opens as received, and the list waits to be shown.
   expect(sentTo(calls, 'GET', `/projects/${id(3)}`)).toHaveLength(0)
   expect(sentTo(calls, 'GET', '/projects')).toHaveLength(listReads)
@@ -331,7 +333,9 @@ itAcrossScreens(
         }),
       ).toBeOnTheScreen(),
     )
-    expect(await screen.findAllByText('Aucune tâche.')).toHaveLength(1)
+    await waitFor(() =>
+      expect(screen.getAllByText('Aucune tâche.')).toHaveLength(1),
+    )
 
     // The assignee is chosen in a list, saved at once.
     await fireEvent.press(

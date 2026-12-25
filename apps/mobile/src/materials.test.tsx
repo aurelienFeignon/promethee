@@ -6,7 +6,14 @@ import {
   waitFor,
 } from '@testing-library/react-native'
 import { App } from './App'
-import { apiError, secureStore, sentTo, server, storeSession } from './test/api'
+import {
+  apiError,
+  holdReplies,
+  secureStore,
+  sentTo,
+  server,
+  storeSession,
+} from './test/api'
 import type { Sent } from './test/api'
 import {
   cardOf,
@@ -96,16 +103,19 @@ itAcrossScreens(
       lineCard('Moteur N20').getByText('Stock bas après usage'),
     ).toBeOnTheScreen()
 
-    // An item opens with the stock the bill read, then reads it again.
+    // An item opens with the stock the bill read, then reads it again: the
+    // reply waits until the stock read by the bill has been seen.
     state.items = state.items.map((entry) =>
       entry.id === screws.id ? { ...entry, quantity: 6, version: 2 } : entry,
     )
+    const itemRead = holdReplies(`GET /inventory/${screws.id}`)
     await fireEvent.press(
       screwsCard.getByRole('button', {
         name: 'Voir Vis M3 dans l’inventaire',
       }),
     )
     expect(screen.getByText('En stock : 4 pièces')).toBeOnTheScreen()
+    await itemRead()
     expect(await screen.findByText('En stock : 6 pièces')).toBeOnTheScreen()
     expect(sentTo(calls, 'GET', `/inventory/${screws.id}`)).toHaveLength(1)
   },
@@ -401,19 +411,20 @@ itAcrossScreens('removes a line after a conflict and an error', async () => {
 })
 
 itAcrossScreens('uses the material the stock covers', async () => {
-  const { calls } = await start(
+  const used = { ...spool, quantity: 450, version: 2 }
+  const { calls, state } = await start(
     [spool, screws, motor],
     [spoolLine, screwsLine, motorLine],
     {
-      [`POST ${materialsPath}/consumption`]: () => ({
-        body: {
-          entries: [
-            line(30, { ...spool, quantity: 450, version: 2 }, 300, 1),
-            screwsLine,
-            motorLine,
-          ],
-        },
-      }),
+      [`POST ${materialsPath}/consumption`]: () => {
+        // The server takes the use out of its stock too.
+        state.items = state.items.map((entry) =>
+          entry.id === spool.id ? used : entry,
+        )
+        return {
+          body: { entries: [line(30, used, 300, 1), screwsLine, motorLine] },
+        }
+      },
     },
   )
   await fireEvent.press(
@@ -469,10 +480,14 @@ itAcrossScreens('uses the material the stock covers', async () => {
   })
   expect(lineCard('PLA noir').getByText('En stock : 450 g')).toBeOnTheScreen()
 
-  // The page of the item shows the stock the use returned.
+  // The page of the item shows the stock the use returned, before its
+  // reply to the new read lands.
+  const itemRead = holdReplies(`GET /inventory/${spool.id}`)
   await fireEvent.press(
     screen.getByRole('button', { name: 'Voir PLA noir dans l’inventaire' }),
   )
+  expect(screen.getByText('En stock : 450 g')).toBeOnTheScreen()
+  await itemRead()
   expect(await screen.findByText('En stock : 450 g')).toBeOnTheScreen()
 })
 

@@ -1,4 +1,9 @@
-import { fireEvent, render, screen } from '@testing-library/react-native'
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react-native'
 import { App } from './App'
 import {
   apiError,
@@ -116,8 +121,11 @@ it(
     expect(await screen.findByText('30 points')).toBeOnTheScreen()
     expect(screen.getByText('3 leçons terminées')).toBeOnTheScreen()
     expect(screen.getByText('1 badges sur 2')).toBeOnTheScreen()
-    // The badge earned and, below, the first sketch badge of the skill.
-    expect(await screen.findAllByText('Obtenu le 20 déc. 2026')).toHaveLength(2)
+    // The badge earned and, below, the first sketch badge of the skill,
+    // shown once the skills are read: both, not the first one found.
+    await waitFor(() =>
+      expect(screen.getAllByText('Obtenu le 20 déc. 2026')).toHaveLength(2),
+    )
     // A badge to come shows how far it is, in words and as a bar.
     expect(screen.getByText('3 / 5 leçons')).toBeOnTheScreen()
     expect(
@@ -172,8 +180,9 @@ it('tells when there is no skill yet and retries a failed read', async () => {
     'GET /me/rewards': apiError('DATABASE_UNAVAILABLE', 503),
   })
   await openProgress()
-  expect((await screen.findAllByText('La base est indisponible.')).length).toBe(
-    2,
+  // Both reads failed, whichever answers first.
+  await waitFor(() =>
+    expect(screen.getAllByText('La base est indisponible.')).toHaveLength(2),
   )
   await fireEvent.press(
     screen.getAllByRole('button', { name: 'Réessayer' })[1]!,
