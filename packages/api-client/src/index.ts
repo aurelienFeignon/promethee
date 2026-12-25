@@ -50,6 +50,8 @@ import {
   pendingAdultsSchema,
   reconfirmationSchema,
   signUpRequestSchema,
+  providerCredentialSchema,
+  providerCredentialsSchema,
 } from '@promethee/contracts'
 import type {
   ApiErrorBody,
@@ -69,6 +71,8 @@ import type {
   PrivilegeChanges,
   PrivilegeCode,
   SignUp,
+  NewCredential,
+  CredentialReplacement,
 } from '@promethee/contracts'
 
 import type {
@@ -79,6 +83,10 @@ import type {
 } from '@promethee/contracts'
 export type {
   AccountPage,
+  AiProvider,
+  CredentialReplacement,
+  NewCredential,
+  ProviderCredential,
   Child,
   Journal,
   PendingAdult,
@@ -117,6 +125,10 @@ export type {
 
 export {
   accountPages,
+  enabledAiProviders,
+  maxCredentialLabelLength,
+  maxCredentialsPerAdult,
+  maxProviderKeyLength,
   assistantTiers,
   childAgeRange,
   featureChanges,
@@ -155,6 +167,9 @@ export {
 
 /** Query keys shared by the site and the app, per signed-in adult. */
 export const childrenKey = (userId: string) => ['children', userId] as const
+/** Provider keys of a signed-in adult (ADR 0006). */
+export const credentialsKey = (userId: string) =>
+  ['provider-credentials', userId] as const
 /** Journal of a child; a child reading its own passes its id twice. */
 export const journalKey = (userId: string, childId: string) =>
   ['privilege-journal', userId, childId] as const
@@ -813,6 +828,32 @@ export function createApiClient(options: ClientOptions) {
       parse(request('/me/oversight', { signal }), oversightSchema),
     getMyJournal: (page: number, signal?: AbortSignal) =>
       parse(request(`/me/journal?page=${page}`, { signal }), journalSchema),
+    /** The adult's provider keys: metadata only, never the key. */
+    listCredentials: (signal?: AbortSignal) =>
+      parse(
+        request('/provider-credentials', { signal }),
+        providerCredentialsSchema,
+      ),
+    /** Checked with the provider, then stored; asks for a reconfirmation. */
+    addCredential: (payload: NewCredential) =>
+      parse(
+        request('/provider-credentials', { method: 'POST', payload }),
+        providerCredentialSchema,
+      ),
+    replaceCredential: (id: string, payload: CredentialReplacement) =>
+      parse(
+        request(`/provider-credentials/${encodeURIComponent(id)}`, {
+          method: 'PUT',
+          payload,
+        }),
+        providerCredentialSchema,
+      ),
+    deleteCredential: (id: string) =>
+      noContent(
+        request(`/provider-credentials/${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+        }),
+      ),
     /** Replaces the key of the calling device; the old one stops working. */
     rotateDeviceKey: () =>
       parse(

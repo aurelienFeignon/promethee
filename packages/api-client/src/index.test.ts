@@ -86,6 +86,13 @@ const device = {
 }
 const lesson = '/paths/free%20cad/modules/d%2Fx/lessons/s%3F1'
 const invitation = { code: 'ABCD-EFGH', expiresAt: at }
+const credential = {
+  id,
+  provider: 'ANTHROPIC',
+  label: 'Atelier',
+  createdAt: at,
+  verifiedAt: at,
+}
 const child = {
   id,
   displayName: 'Louve',
@@ -213,9 +220,11 @@ describe('request', () => {
       url: { value: 'https://atelier.example/api/v1/info' },
     })
     fetchMock.mockResolvedValueOnce(local)
+    // A server from before the keyring reads as without the assistant.
     await expect(behind.getInfo()).resolves.toEqual({
       name: 'Prométhée',
       apiVersion: 1,
+      aiAvailable: false,
     })
     respond({ error: { code: 'UNAUTHENTICATED' } }, 401)
     await expect(behind.getProfile()).rejects.toMatchObject({
@@ -459,6 +468,10 @@ describe('no-content operations', () => {
     [
       'revokeChildDevice',
       (api: ReturnType<typeof client>) => api.revokeChildDevice('c/1', 'd/2'),
+    ],
+    [
+      'deleteCredential',
+      (api: ReturnType<typeof client>) => api.deleteCredential('k/1'),
     ],
     [
       'removeRealization',
@@ -1089,6 +1102,42 @@ const operations: {
     method: 'GET',
     url: '/me/journal?page=1',
     response: journal,
+  },
+  {
+    name: 'listCredentials',
+    call: (api, signal) => api.listCredentials(signal),
+    method: 'GET',
+    url: '/provider-credentials',
+    response: [credential],
+  },
+  {
+    name: 'addCredential',
+    call: (api) =>
+      api.addCredential({
+        provider: 'ANTHROPIC',
+        label: 'Atelier',
+        apiKey: 'sk-ant-FAKE-client-test-0000000000',
+      }),
+    method: 'POST',
+    url: '/provider-credentials',
+    payload: {
+      provider: 'ANTHROPIC',
+      label: 'Atelier',
+      apiKey: 'sk-ant-FAKE-client-test-0000000000',
+    },
+    response: credential,
+  },
+  {
+    name: 'replaceCredential',
+    call: (api) =>
+      api.replaceCredential('k/1', {
+        label: 'Atelier',
+        apiKey: 'sk-ant-FAKE-client-test-1111111111',
+      }),
+    method: 'PUT',
+    url: '/provider-credentials/k%2F1',
+    payload: { label: 'Atelier', apiKey: 'sk-ant-FAKE-client-test-1111111111' },
+    response: credential,
   },
   {
     name: 'rotateDeviceKey',

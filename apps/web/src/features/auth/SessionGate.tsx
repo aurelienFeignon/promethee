@@ -32,7 +32,12 @@ import { ProfilePhotoControls, profilePhotoKey } from './ProfilePhotoControls'
 import { Preferences } from '../../components/Preferences'
 import { DevicesPanel } from './DevicesPanel'
 import { useRealtimeEvents } from '../realtime/useRealtimeEvents'
-import { AccountLinks, accountPaths } from '../accounts/AccountLinks'
+import {
+  AccountLinks,
+  accountPaths,
+  credentialsPath,
+} from '../accounts/AccountLinks'
+import { CredentialsPage } from '../accounts/CredentialsPage'
 import { ApprovalsPage } from '../accounts/ApprovalsPage'
 import { FamilyPage } from '../accounts/FamilyPage'
 import { SignUpForm } from '../accounts/SignUpForm'
@@ -275,12 +280,19 @@ export function SessionGate() {
               </Suspense>
             }
           />
-          {adult ? (
+          {adult && (
             <Route
               path={accountPaths.family}
               element={<FamilyPage key={profile.id} userId={profile.id} />}
             />
-          ) : (
+          )}
+          {adult && (
+            <Route
+              path={credentialsPath}
+              element={<CredentialsPage key={profile.id} userId={profile.id} />}
+            />
+          )}
+          {!adult && (
             <Route
               path={accountPaths.transparency}
               element={

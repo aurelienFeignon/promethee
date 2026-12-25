@@ -1,16 +1,11 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import {
   Alert,
   Box,
   Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
   FormControlLabel,
   Stack,
   Switch,
-  TextField,
   Typography,
 } from '@mui/material'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -32,6 +27,7 @@ import type {
 } from '@promethee/api-client'
 import { useApiClient } from '../../api'
 import { raisedSx } from '../../theme'
+import { ReconfirmDialog } from './ReconfirmDialog'
 
 /**
  * One switch per workshop feature, plus its optional extras. Opening a
@@ -49,7 +45,6 @@ export function PrivilegesPanel({
   const queryClient = useQueryClient()
   const client = useApiClient()
   const [waiting, setWaiting] = useState<PrivilegeChanges | null>(null)
-  const [password, setPassword] = useState('')
   const held = new Set<string>(child.privileges.map(({ code }) => code))
   const blocks = new Map(child.blocks.map((block) => [block.code, block]))
 
@@ -69,34 +64,12 @@ export function PrivilegesPanel({
       if (errorCode(error) === 'REAUTH_REQUIRED') setWaiting(changes)
     },
   })
-  // The changes the password unlocks; a cancel drops them, so a late
-  // answer to a cancelled reconfirmation saves nothing.
-  const pending = useRef<PrivilegeChanges | null>(null)
-  const reconfirm = useMutation({
-    mutationFn: async (changes: PrivilegeChanges) => {
-      await client.reconfirm(password)
-      return changes
-    },
-    onSuccess: (changes) => {
-      if (pending.current !== changes) return
-      pending.current = null
-      setWaiting(null)
-      setPassword('')
-      change.mutate(changes)
-    },
-  })
-  const cancel = () => {
-    pending.current = null
-    reconfirm.reset()
-    setWaiting(null)
-    setPassword('')
-  }
   const lift = useMutation({
     mutationFn: (code: PrivilegeCode) =>
       client.liftPrivilegeBlock(child.id, code),
     onSuccess: saved,
   })
-  const busy = change.isPending || reconfirm.isPending || lift.isPending
+  const busy = change.isPending || lift.isPending
 
   const toggle = (codes: readonly PrivilegeCode[], on: boolean) =>
     change.mutate(featureChanges(codes, on, held))
@@ -226,45 +199,16 @@ export function PrivilegesPanel({
           </Box>
         ))}
       </Stack>
-      <Dialog open={waiting !== null} onClose={cancel} fullWidth maxWidth="xs">
-        <Box
-          component="form"
-          onSubmit={(event) => {
-            event.preventDefault()
-            if (!waiting) return
-            pending.current = waiting
-            reconfirm.mutate(waiting)
-          }}
-        >
-          <DialogTitle>{t('reconfirmTitle')}</DialogTitle>
-          <DialogContent>
-            <Stack spacing={3} sx={{ pt: 1 }}>
-              <Typography>{t('reconfirmHelp')}</Typography>
-              {reconfirm.isError && (
-                <Alert severity="error">
-                  {t(`errors:${errorCode(reconfirm.error)}`)}
-                </Alert>
-              )}
-              <TextField
-                id={`reconfirm-${child.id}`}
-                type="password"
-                label={t('newPassword')}
-                autoComplete="current-password"
-                required
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                slotProps={{ htmlInput: { maxLength: 256 } }}
-              />
-            </Stack>
-          </DialogContent>
-          <DialogActions>
-            <Button onClick={cancel}>{t('cancel')}</Button>
-            <Button type="submit" variant="contained" disabled={busy}>
-              {t('reconfirm')}
-            </Button>
-          </DialogActions>
-        </Box>
-      </Dialog>
+      <ReconfirmDialog
+        open={waiting !== null}
+        id={`reconfirm-${child.id}`}
+        help={t('reconfirmHelp')}
+        onCancel={() => setWaiting(null)}
+        onConfirmed={() => {
+          setWaiting(null)
+          if (waiting) change.mutate(waiting)
+        }}
+      />
     </Stack>
   )
 }

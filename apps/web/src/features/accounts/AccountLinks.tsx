@@ -10,6 +10,12 @@ export const accountPaths: Record<AccountPage, string> = {
   transparency: '/account/transparency',
 }
 
+/**
+ * The adult's provider keys: a page of the site only, the key being typed
+ * on the site and never in the app (ADR 0006).
+ */
+export const credentialsPath = '/account/assistant'
+
 /** Account settings pages, outside the five destinations of the nav. */
 export function AccountLinks({ profile }: { profile: Profile }) {
   const { t } = useTranslation('accounts')
@@ -25,6 +31,11 @@ export function AccountLinks({ profile }: { profile: Profile }) {
           {t(`${page}Link`)}
         </Button>
       ))}
+      {profile.role === 'PARENT' && (
+        <Button component={Link} to={credentialsPath} variant="outlined">
+          {t('assistantKeysLink')}
+        </Button>
+      )}
     </Stack>
   )
 }
