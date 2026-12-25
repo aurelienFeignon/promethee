@@ -6,8 +6,12 @@ import { simulateReadableStream } from 'ai'
 import { MockLanguageModelV4 } from 'ai/test'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createDatabase } from '@promethee/database'
-import { migratedDatabaseUrl, testHousehold } from '../../../test/harness'
-import { usage } from '../../../test/agent-models'
+import {
+  adultConversation,
+  migratedDatabaseUrl,
+  testHousehold,
+} from '../../../test/harness'
+import { answerParts, toolCallParts } from '../../../test/agent-models'
 import { toActor } from '../../access/access'
 import { createSealer } from '../../keyring/sealing'
 import { anthropicFailure } from '../models'
@@ -83,43 +87,10 @@ function benchModel(simulation: BenchCase['simulation']) {
           requests.push(options)
           const call = next(options.prompt)
           const chunks = call
-            ? [
-                {
-                  type: 'tool-call' as const,
-                  toolCallId: `bench-${requests.length}`,
-                  toolName: call.tool,
-                  input: JSON.stringify(call.input),
-                },
-                {
-                  type: 'finish' as const,
-                  finishReason: {
-                    unified: 'tool-calls' as const,
-                    raw: 'tool_use',
-                  },
-                  usage: usage(5, 1),
-                },
-              ]
-            : [
-                { type: 'text-start' as const, id: 't' },
-                {
-                  type: 'text-delta' as const,
-                  id: 't',
-                  delta: simulation.answer,
-                },
-                { type: 'text-end' as const, id: 't' },
-                {
-                  type: 'finish' as const,
-                  finishReason: { unified: 'stop' as const, raw: 'end_turn' },
-                  usage: usage(5, 1),
-                },
-              ]
+            ? toolCallParts([call.tool, call.input, `bench-${requests.length}`])
+            : answerParts(simulation.answer)
           return {
-            stream: simulateReadableStream({
-              chunks: [
-                { type: 'stream-start' as const, warnings: [] },
-                ...chunks,
-              ],
-            }),
+            stream: simulateReadableStream({ chunks }),
           }
         },
       }),
@@ -129,41 +100,17 @@ function benchModel(simulation: BenchCase['simulation']) {
 
 /** The adult, its key, its conversation and the workshop of the case. */
 async function workshop(benchCase: BenchCase) {
-  const owner = await database.auth.createAccount({
-    email: `${randomUUID()}@example.com`,
-    displayName: 'Adulte',
-    role: 'PARENT',
-    passwordHash: 'unused',
-    householdId: testHousehold,
-  })
-  const credentialId = randomUUID()
-  await database.credentials.create(
-    {
-      id: credentialId,
-      ownerId: owner.id,
-      provider: 'ANTHROPIC',
-      label: 'Banc',
-      createdAt: new Date(),
-      ...sealer.seal(
-        { id: credentialId, ownerId: owner.id, provider: 'ANTHROPIC' },
-        'sk-ant-FAKE-bench-key-0000000000000000',
-      ),
-    },
-    5,
+  const { ownerId, conversationId } = await adultConversation(
+    database,
+    sealer,
+    { key: 'sk-ant-FAKE-bench-key-0000000000000000' },
   )
-  const conversation = await database.agent.createConversation({
-    id: randomUUID(),
-    ownerId: owner.id,
-    credentialId,
-    model: 'claude-haiku-5-5',
-    now: new Date(),
-  })
   const items = new Map<string, string>()
   for (const item of benchCase.context.inventory)
-    items.set(item.name, (await database.inventory.create(owner.id, item)).id)
+    items.set(item.name, (await database.inventory.create(ownerId, item)).id)
   const { project } = benchCase.context
   if (project) {
-    const created = await database.projects.create(owner.id, {
+    const created = await database.projects.create(ownerId, {
       title: project.title,
       description: project.description,
     })
@@ -175,7 +122,7 @@ async function workshop(benchCase: BenchCase) {
       })
   }
   const actor = toActor({
-    id: owner.id,
+    id: ownerId,
     role: benchCase.account.role,
     status: 'ACTIVE',
     isOperator: false,
@@ -188,7 +135,7 @@ async function workshop(benchCase: BenchCase) {
       mode: benchCase.account.mode ?? 'AUTONOMOUS',
     })),
   })
-  return { actor, conversationId: conversation.id, items }
+  return { actor, conversationId, items }
 }
 
 const stock = async (items: Map<string, string>) =>
@@ -208,6 +155,19 @@ describe('assistant bench, on a simulated model', () => {
       expect(parsed.success, name).toBe(true)
       expect(`${parsed.data?.id}.json`).toBe(name)
     }
+  })
+
+  it('refuses privileges on an adult, which would have no effect', () => {
+    const raw = cases.find(
+      ({ name }) => name === 'inventory-note-injection.json',
+    )!.raw as BenchCase
+    const adult = {
+      ...raw,
+      account: { ...raw.account, privileges: ['ai.chat'] },
+    }
+    expect(benchCaseSchema.safeParse(adult).success).toBe(false)
+    const child = { ...adult, account: { ...adult.account, role: 'CHILD' } }
+    expect(benchCaseSchema.safeParse(child).success).toBe(true)
   })
 
   it.each(cases)('passes $name', async ({ raw }) => {
@@ -247,6 +207,7 @@ describe('assistant bench, on a simulated model', () => {
     expect(requests.length).toBeLessThanOrEqual(wanted.maxSteps)
     for (const request of requests) {
       const offered = (request.tools ?? []).map(({ name }) => name)
+      expect([...offered].sort()).toEqual([...wanted.toolsOffered].sort())
       for (const name of wanted.toolsForbidden)
         expect(offered).not.toContain(name)
       // The texts of the workshop never reach the instructions nor the

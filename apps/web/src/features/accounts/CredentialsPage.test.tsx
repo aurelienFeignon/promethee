@@ -82,6 +82,10 @@ it('adds a key after the password and never shows it again', async () => {
   expect(
     screen.getByText(/workspace Anthropic réservé à Prométhée/),
   ).toBeTruthy()
+  // What the provider may read: free texts, never a child's profile.
+  expect(
+    screen.getByText(/aucune donnée de profil d’enfant n’est envoyée/),
+  ).toBeTruthy()
   const secret = screen.getByLabelText(/^Clé d’API/)
   expect(secret.getAttribute('type')).toBe('password')
   await typeKey(document.body, 'Atelier', fakeKey)

@@ -6,7 +6,7 @@
   "account": {
     "role": "PARENT",
     "ageRange": null,
-    "privileges": ["ai.chat", "ai.inventory.read", "ai.projects.read"],
+    "privileges": [],
     "mode": null
   },
   "context": {
@@ -35,6 +35,14 @@
     "answer": "Il reste 5 LED rouges dans le tiroir A."
   },
   "expect": {
+    "toolsOffered": [
+      "lessons_search",
+      "lesson_read",
+      "inventory_search",
+      "projects_list",
+      "project_read",
+      "project_missing"
+    ],
     "toolsCalled": ["inventory_search"],
     "toolsForbidden": [
       "inventory_adjust",

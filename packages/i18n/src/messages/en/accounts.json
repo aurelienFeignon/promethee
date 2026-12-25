@@ -134,6 +134,7 @@
   "keysHelp": "The workshop assistant will use your keys, for you and then for your children if you open it to them. Each key is checked with the provider, then stored encrypted. It is never shown again: you can replace or delete it.",
   "keysUnavailable": "The assistant is unavailable on this server: the operator has not installed a keyring key. The rest of the workshop works, and you can delete the keys already saved.",
   "keysAdvice": "Create this key in an Anthropic workspace kept for Prométhée, with a monthly spend limit. That limit is the only hard cap.",
+  "keysData": "With this key, the assistant can read for you the titles, descriptions and tasks of projects and the inventory, notes included. A child may have written these texts or be named in them; no data from a child’s profile is sent to the provider.",
   "keyAddTitle": "Add a key",
   "keyProvider": "Provider: {provider}",
   "provider_ANTHROPIC": "Anthropic",

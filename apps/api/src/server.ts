@@ -3,7 +3,8 @@ import { createApp } from './app.js'
 import { environment } from './config.js'
 import { readKeyringKey } from './modules/keyring/key-file.js'
 import { createSealer } from './modules/keyring/sealing.js'
-import { anthropicModels, echoModels } from './modules/agent/models.js'
+import { echoModels } from './modules/agent/echo.js'
+import { anthropicModels } from './modules/agent/models.js'
 import {
   createKeyVerifier,
   stubKeyVerifier,

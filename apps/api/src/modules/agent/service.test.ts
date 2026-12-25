@@ -7,7 +7,11 @@ import { z } from 'zod'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { maxAgentTurns } from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
-import { migratedDatabaseUrl, testHousehold } from '../../test/harness'
+import {
+  adultConversation,
+  migratedDatabaseUrl,
+  testHousehold,
+} from '../../test/harness'
 import {
   finishParts,
   simulatedModels,
@@ -15,14 +19,8 @@ import {
 } from '../../test/agent-models'
 import { toActor } from '../access/access'
 import { createSealer } from '../keyring/sealing'
-import {
-  anthropicFailure,
-  anthropicModels,
-  echoAnswer,
-  echoMissingAnswer,
-  echoModels,
-  echoStep,
-} from './models'
+import { echoAnswer, echoMissingAnswer, echoModels, echoStep } from './echo'
+import { anthropicFailure, anthropicModels } from './models'
 import { createAgentService, dayStart, isRefusal } from './service'
 import type { AgentServiceOptions } from './service'
 
@@ -59,36 +57,12 @@ const actorOf = (
 
 /** An adult, its key and a conversation on it. */
 async function setUp(model = 'claude-sonnet-5-6') {
-  const owner = await database.auth.createAccount({
-    email: `${randomUUID()}@example.com`,
-    displayName: 'Adulte',
-    role: 'PARENT',
-    passwordHash: 'unused',
-    householdId: testHousehold,
-  })
-  const credentialId = randomUUID()
-  await database.credentials.create(
-    {
-      id: credentialId,
-      ownerId: owner.id,
-      provider: 'ANTHROPIC',
-      label: 'Clé',
-      createdAt: new Date(),
-      ...sealer.seal(
-        { id: credentialId, ownerId: owner.id, provider: 'ANTHROPIC' },
-        fakeKey,
-      ),
-    },
-    5,
+  const { ownerId, credentialId, conversationId } = await adultConversation(
+    database,
+    sealer,
+    { key: fakeKey, model },
   )
-  const conversation = await database.agent.createConversation({
-    id: randomUUID(),
-    ownerId: owner.id,
-    credentialId,
-    model,
-    now: new Date(),
-  })
-  return { actor: actorOf(owner.id), id: conversation.id, credentialId }
+  return { actor: actorOf(ownerId), id: conversationId, credentialId }
 }
 
 function service(options: Partial<AgentServiceOptions> = {}) {

@@ -4,14 +4,19 @@ import { z } from 'zod'
 import {
   agentToolNames,
   inventoryCategorySchema,
+  isAgentToolName,
+  maxAgentToolCalls,
   maxInventorySearch,
-  maxProjectMaterials,
   slugSchema,
 } from '@promethee/contracts'
 import type {
+  AgentContext,
   AgentMissing,
+  AgentMissingLine,
+  AgentToolCall,
   AgentToolName,
   AgentToolStatus,
+  ApiErrorCode,
   PrivilegeCode,
 } from '@promethee/contracts'
 import type {
@@ -25,7 +30,7 @@ import type { Actor } from '../access/access.js'
 import { readCatalog, readCourse, readLesson } from '../curriculum/read.js'
 import { listItems } from '../inventory/read.js'
 import { readBill } from '../materials/bill.js'
-import { listProjects, readBoard, readProject } from '../projects/read.js'
+import { listProjects, readProject } from '../projects/read.js'
 
 /**
  * Read-only tools of the assistant (ADR 0006, T4). Each one reads through
@@ -42,10 +47,7 @@ export interface ToolSources {
     'listPublished' | 'getPublished' | 'getPublishedLesson'
   >
   inventory: Pick<InventoryRepository, 'list'>
-  projects: Pick<
-    ProjectsRepository,
-    'list' | 'get' | 'listTasks' | 'listAssignees'
-  >
+  projects: Pick<ProjectsRepository, 'list' | 'get' | 'listTasks'>
   materials: Pick<MaterialsRepository, 'list'>
 }
 
@@ -56,7 +58,9 @@ export const toolLessonResults = 20
 /** Tasks `project_read` gives at most. */
 export const toolProjectTasks = 50
 /** Tool executions of one turn: past them, a call answers `LIMIT`. */
-export const maxToolExecutions = 40
+export const maxToolExecutions = maxAgentToolCalls
+/** Longest query of `lessons_search`, in characters. */
+export const maxLessonSearch = 100
 /** Highest page a tool reads. */
 const maxToolPage = 50
 
@@ -114,8 +118,12 @@ export const resultSize = (output: unknown) =>
 const page = z.number().int().min(1).max(maxToolPage).optional()
 const uuidInput = z.object({ projectId: z.uuid() }).strict()
 
+/** A name outside the list, made up by the model, is kept as `unknown`. */
+export const toolNameOf = (name: string): AgentToolCall['name'] =>
+  isAgentToolName(name) ? name : 'unknown'
+
 /** Lowercase and without accents, for a search by title. */
-const folded = (text: string) =>
+export const folded = (text: string) =>
   text
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
@@ -134,6 +142,8 @@ interface Definition<Input extends z.ZodType> {
   description: string
   input: Input
   run: (input: z.output<Input>, context: Run) => Promise<object>
+  /** What the panel shows of a result besides its status, if anything. */
+  display?: (output: unknown) => AgentMissing | undefined
 }
 
 const define = <Input extends z.ZodType>(definition: Definition<Input>) =>
@@ -142,14 +152,9 @@ const define = <Input extends z.ZodType>(definition: Definition<Input>) =>
 /** The structured result of `project_missing`. */
 export interface MissingResult {
   projectId: string
-  lines: {
-    name: { source: string; text: string }
-    unit: 'PIECE' | 'GRAM' | 'METER'
-    required: number
-    available: number
-    shortage: number
-    status: 'ok' | 'low' | 'short'
-  }[]
+  lines: (Omit<AgentMissingLine, 'name'> & {
+    name: ReturnType<typeof untrusted>
+  })[]
   counts: { ok: number; low: number; short: number }
 }
 
@@ -163,18 +168,19 @@ export const toolDefinitions = {
     description:
       'Search the published lessons of the workshop by words of their title, their module or their course. Without a query, lists them in order. Gives the slugs to read a lesson with lesson_read.',
     input: z
-      .object({ query: z.string().trim().max(maxInventorySearch).optional() })
+      .object({ query: z.string().trim().max(maxLessonSearch).optional() })
       .strict(),
     async run({ query }, { sources, locale }) {
       const wanted = query ? folded(query) : ''
       const catalog = await readCatalog(sources.curriculum, locale)
+      const courses = await Promise.all(
+        catalog.value.map((summary) =>
+          readCourse(sources.curriculum, summary.slug, locale),
+        ),
+      )
       const lessons = []
-      for (const summary of catalog.value) {
-        const course = await readCourse(
-          sources.curriculum,
-          summary.slug,
-          locale,
-        )
+      for (const [index, summary] of catalog.value.entries()) {
+        const course = courses[index]
         for (const module of course?.value.modules ?? [])
           for (const lesson of module.lessons)
             if (
@@ -312,11 +318,9 @@ export const toolDefinitions = {
       'Read a project: its title, its description, its tasks with their status and, with the inventory, the materials it needs.',
     input: uuidInput,
     async run({ projectId }, { sources, actor }) {
-      const [project, board] = await Promise.all([
-        readProject(sources.projects, projectId),
-        readBoard(sources.projects, projectId),
-      ])
-      if (!project || !board) return failure('NOT_FOUND')
+      const project = await readProject(sources.projects, projectId)
+      if (!project) return failure('NOT_FOUND')
+      const tasks = await sources.projects.listTasks(projectId)
       // The materials read the stock: they need the inventory's code too.
       const bill = can(actor, 'ai.inventory.read')
         ? await readBill(sources.materials, projectId)
@@ -330,14 +334,14 @@ export const toolDefinitions = {
           textLimits.description,
         ),
         createdAt: project.createdAt,
-        taskCount: board.tasks.length,
+        taskCount: tasks.length,
         // Who a task goes to stays out: the title and the status suffice.
-        tasks: board.tasks.slice(0, toolProjectTasks).map((task) => ({
+        tasks: tasks.slice(0, toolProjectTasks).map((task) => ({
           title: untrusted('task.title', task.title, textLimits.title),
           status: task.status,
         })),
         materials:
-          bill?.entries.slice(0, maxProjectMaterials).map((line) => ({
+          bill?.entries.map((line) => ({
             name: untrusted('inventory.name', line.item.name, textLimits.name),
             unit: line.item.unit,
             required: line.quantity,
@@ -369,17 +373,53 @@ export const toolDefinitions = {
         counts: { ok: count('ok'), low: count('low'), short: count('short') },
       }
     },
+    display: missingDisplay,
   }),
 } satisfies Record<AgentToolName, Definition<z.ZodType>>
 
 /** What the panel shows of a `project_missing` result: chips, not text. */
-export function missingDisplay(output: unknown): AgentMissing | undefined {
+function missingDisplay(output: unknown): AgentMissing | undefined {
   if (isToolError(output) || !output || typeof output !== 'object') return
   const { projectId, lines } = output as MissingResult
   return {
     projectId,
     lines: lines.map(({ name, ...line }) => ({ ...line, name: name.text })),
   }
+}
+
+/** What the panel shows of the result of `name`, besides its status. */
+export function toolDisplay(
+  name: AgentToolCall['name'],
+  status: AgentToolStatus,
+  output: unknown,
+): AgentMissing | undefined {
+  if (name === 'unknown' || status !== 'ok') return
+  const definition: Definition<z.ZodType> = toolDefinitions[name]
+  return definition.display?.(output)
+}
+
+/**
+ * The element the panel was opened on, checked as the tool that reads it
+ * would: with its codes, then a read in the turn's language. A refusal,
+ * or null when the actor may read it.
+ */
+export async function contextRefusal(
+  sources: ToolSources,
+  actor: Actor,
+  context: AgentContext,
+  locale: 'fr' | 'en',
+): Promise<{ status: 403 | 404; code: ApiErrorCode } | null> {
+  const reader =
+    context.kind === 'project'
+      ? toolDefinitions.project_read
+      : toolDefinitions.lesson_read
+  if (!reader.codes.every((code) => can(actor, code)))
+    return { status: 403, code: 'FORBIDDEN' }
+  const found =
+    context.kind === 'project'
+      ? await readProject(sources.projects, context.projectId)
+      : await readLesson(sources.curriculum, context, locale)
+  return found ? null : { status: 404, code: 'NOT_FOUND' }
 }
 
 export interface RegistryOptions {

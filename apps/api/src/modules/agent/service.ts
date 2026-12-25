@@ -4,7 +4,6 @@ import type { ModelMessage } from 'ai'
 import {
   agentToolCallSchema,
   isAgentModel,
-  isAgentToolName,
   maxAgentToolCalls,
   maxAgentTurns,
 } from '@promethee/contracts'
@@ -13,6 +12,7 @@ import type {
   AgentFailure,
   AgentMessage,
   AgentModel,
+  AgentStreamEvent,
   AgentToolCall,
   ApiErrorCode,
 } from '@promethee/contracts'
@@ -23,12 +23,12 @@ import type {
 import { can } from '../access/access.js'
 import type { Actor } from '../access/access.js'
 import type { Sealer } from '../keyring/sealing.js'
-import { readLesson } from '../curriculum/read.js'
-import { readProject } from '../projects/read.js'
 import type { AgentModels, ProviderFailure } from './models.js'
 import {
-  missingDisplay,
+  contextRefusal,
   resultSize,
+  toolDisplay,
+  toolNameOf,
   toolRegistry,
   toolStatusOf,
 } from './tools.js'
@@ -204,15 +204,7 @@ function instructions(
 }
 
 /** What a turn tells the route as it runs, besides its messages. */
-export type TurnEvent =
-  | { type: 'delta'; text: string }
-  | {
-      type: 'tool'
-      id: string
-      name: AgentToolCall['name']
-      status: 'running' | AgentToolCall['status']
-      missing?: ReturnType<typeof missingDisplay>
-    }
+export type TurnEvent = Extract<AgentStreamEvent, { type: 'delta' | 'tool' }>
 
 /**
  * The previous messages, as the model reads them: an answer cut before
@@ -301,24 +293,17 @@ export function createAgentService({
   }
 
   /**
-   * The element the panel was opened on, checked with `can()` as its route
+   * The element the panel was opened on, checked as the tool that reads it
    * would: a refusal, or nothing when the actor may read it.
    */
   async function checkContext(
     actor: Actor,
     context: AgentContext,
+    locale: 'fr' | 'en',
   ): Promise<Refusal | null> {
     if (!tools) return refuse(400, 'INVALID_REQUEST')
-    if (context.kind === 'project') {
-      if (!can(actor, 'ai.projects.read')) return refuse(403, 'FORBIDDEN')
-      return (await readProject(tools.projects, context.projectId))
-        ? null
-        : refuse(404, 'NOT_FOUND')
-    }
-    if (!can(actor, 'ai.lessons.read')) return refuse(403, 'FORBIDDEN')
-    return (await readLesson(tools.curriculum, context, 'fr'))
-      ? null
-      : refuse(404, 'NOT_FOUND')
+    const refused = await contextRefusal(tools, actor, context, locale)
+    return refused && refuse(refused.status, refused.code)
   }
 
   async function startTurn(
@@ -339,7 +324,7 @@ export function createAgentService({
   ): Promise<Refusal | Turn> {
     const conversation = await owned(actor, conversationId)
     if (isRefusal(conversation)) return conversation
-    const refused = context && (await checkContext(actor, context))
+    const refused = context && (await checkContext(actor, context, locale))
     if (refused) return refused
     if (!sealer) return refuse(409, 'FEATURE_UNAVAILABLE')
     if (!isAgentModel(conversation.model)) return refuse(400, 'INVALID_REQUEST')
@@ -445,6 +430,8 @@ export function createAgentService({
         let pending: NodeJS.Timeout | undefined
         let error: ProviderFailure | null = null
         let finished = false
+        /** A step began and no text of it came yet. */
+        let stepStarted = false
         let tokens: { input: number | null; output: number | null } = {
           input: null,
           output: null,
@@ -457,17 +444,14 @@ export function createAgentService({
           status: AgentToolCall['status'],
           output: unknown,
         ) => {
-          const name = isAgentToolName(toolName) ? toolName : 'unknown'
+          const name = toolNameOf(toolName)
           if (calls.length < maxAgentToolCalls)
             calls.push({
               name,
               status,
               size: output === undefined ? 0 : resultSize(output),
             })
-          const missing =
-            name === 'project_missing' && status === 'ok'
-              ? missingDisplay(output)
-              : undefined
+          const missing = toolDisplay(name, status, output)
           emit({ type: 'tool', id, name, status, ...(missing && { missing }) })
         }
         // The text is saved by pieces: after a cut, REST shows it partial.
@@ -502,17 +486,22 @@ export function createAgentService({
             onError: () => undefined,
           })
           for await (const part of result.fullStream) {
-            if (part.type === 'text-delta' && part.text) {
-              text += part.text
-              emit({ type: 'delta', text: part.text })
+            if (part.type === 'start-step') stepStarted = true
+            else if (part.type === 'text-delta' && part.text) {
+              // The text of a new step starts a paragraph of its own.
+              const piece =
+                stepStarted && text && !text.endsWith('\n')
+                  ? '\n\n' + part.text
+                  : part.text
+              stepStarted = false
+              text += piece
+              emit({ type: 'delta', text: piece })
               pending ??= setTimeout(flush, flushMs)
             } else if (part.type === 'tool-call' && !part.invalid)
               emit({
                 type: 'tool',
                 id: part.toolCallId,
-                name: isAgentToolName(part.toolName)
-                  ? part.toolName
-                  : 'unknown',
+                name: toolNameOf(part.toolName),
                 status: 'running',
               })
             else if (part.type === 'tool-result')

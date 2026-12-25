@@ -92,6 +92,35 @@ export async function storeCredential(
 }
 
 /**
+ * An adult of the test household, its provider key and a conversation on
+ * it, stored directly: each call has its own account, so its own limit.
+ */
+export async function adultConversation(
+  database: Database,
+  sealer: Sealer,
+  { key, model = 'claude-haiku-5-5' }: { key: string; model?: string },
+) {
+  const owner = await database.auth.createAccount({
+    email: `${randomUUID()}@example.com`,
+    displayName: 'Adulte',
+    role: 'PARENT',
+    passwordHash: 'unused',
+    householdId: testHousehold,
+  })
+  const credentialId = await storeCredential(database, sealer, owner.id, {
+    key,
+  })
+  const conversation = await database.agent.createConversation({
+    id: randomUUID(),
+    ownerId: owner.id,
+    credentialId,
+    model,
+    now: new Date(),
+  })
+  return { ownerId: owner.id, credentialId, conversationId: conversation.id }
+}
+
+/**
  * Copies the SQLite template migrated once by `vitest.global-setup.ts` into
  * `folder` and returns the URL of the copy.
  */

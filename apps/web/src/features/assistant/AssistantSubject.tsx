@@ -13,10 +13,12 @@ export interface AssistantSubject {
   label: string
 }
 
-const SubjectContext = createContext<{
-  subject: AssistantSubject | null
-  setSubject: (subject: AssistantSubject | null) => void
-}>({ subject: null, setSubject: () => undefined })
+/** The subject, read by the assistant's button. */
+const SubjectContext = createContext<AssistantSubject | null>(null)
+/** Its setter, stable: a page that declares never renders again for it. */
+const SetSubjectContext = createContext<
+  (subject: AssistantSubject | null) => void
+>(() => undefined)
 
 export function AssistantSubjectProvider({
   children,
@@ -25,25 +27,46 @@ export function AssistantSubjectProvider({
 }) {
   const [subject, setSubject] = useState<AssistantSubject | null>(null)
   return (
-    <SubjectContext.Provider value={{ subject, setSubject }}>
-      {children}
-    </SubjectContext.Provider>
+    <SetSubjectContext.Provider value={setSubject}>
+      <SubjectContext.Provider value={subject}>
+        {children}
+      </SubjectContext.Provider>
+    </SetSubjectContext.Provider>
   )
 }
 
 /** The subject declared by the page shown, null on any other page. */
-export const useAssistantSubject = () => useContext(SubjectContext).subject
+export const useAssistantSubject = () => useContext(SubjectContext)
 
 /**
  * Declares the element a page shows while it is mounted; outside the
- * provider (a child's session), nothing happens.
+ * provider (a child's session), nothing happens. The effect follows the
+ * identifiers and the title, not the object, rebuilt at each render.
  */
 export function useDeclareSubject(subject: AssistantSubject | null) {
-  const { setSubject } = useContext(SubjectContext)
-  const key = subject && JSON.stringify(subject)
+  const setSubject = useContext(SetSubjectContext)
+  const context = subject?.context
+  const kind = context?.kind
+  const projectId = context?.kind === 'project' ? context.projectId : null
+  const lesson = context?.kind === 'lesson' ? context : null
+  const courseSlug = lesson?.courseSlug
+  const moduleSlug = lesson?.moduleSlug
+  const lessonSlug = lesson?.lessonSlug
+  const label = subject?.label
   useEffect(() => {
-    if (!key) return
-    setSubject(JSON.parse(key) as AssistantSubject)
+    if (!kind || label === undefined) return
+    setSubject({
+      context:
+        kind === 'project'
+          ? { kind, projectId: projectId! }
+          : {
+              kind,
+              courseSlug: courseSlug!,
+              moduleSlug: moduleSlug!,
+              lessonSlug: lessonSlug!,
+            },
+      label,
+    })
     return () => setSubject(null)
-  }, [key, setSubject])
+  }, [kind, projectId, courseSlug, moduleSlug, lessonSlug, label, setSubject])
 }

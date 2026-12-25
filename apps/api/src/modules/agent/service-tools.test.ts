@@ -14,10 +14,15 @@ import {
 import { agentToolNames } from '@promethee/contracts'
 import type { AgentContext, PrivilegeCode } from '@promethee/contracts'
 import { courseDigest, createDatabase } from '@promethee/database'
-import { migratedDatabaseUrl, testHousehold } from '../../test/harness'
+import {
+  adultConversation,
+  migratedDatabaseUrl,
+  testHousehold,
+} from '../../test/harness'
 import {
   answerParts,
   simulatedModels,
+  textParts,
   toolCallParts,
 } from '../../test/agent-models'
 import type { Call } from '../../test/agent-models'
@@ -120,37 +125,13 @@ beforeEach(() => {
 
 /** A new adult, its key and a conversation: each test has its own limit. */
 async function setUp() {
-  const owner = await database.auth.createAccount({
-    email: `${randomUUID()}@example.com`,
-    displayName: 'Adulte',
-    role: 'PARENT',
-    passwordHash: 'unused',
-    householdId: testHousehold,
-  })
-  const credentialId = randomUUID()
-  await database.credentials.create(
-    {
-      id: credentialId,
-      ownerId: owner.id,
-      provider: 'ANTHROPIC',
-      label: 'Clé',
-      createdAt: new Date(),
-      ...sealer.seal(
-        { id: credentialId, ownerId: owner.id, provider: 'ANTHROPIC' },
-        'sk-ant-FAKE-tools-key-000000000000000',
-      ),
-    },
-    5,
+  const { ownerId, conversationId } = await adultConversation(
+    database,
+    sealer,
+    { key: 'sk-ant-FAKE-tools-key-000000000000000' },
   )
-  const conversation = await database.agent.createConversation({
-    id: randomUUID(),
-    ownerId: owner.id,
-    credentialId,
-    model: 'claude-haiku-5-5',
-    now: new Date(),
-  })
   const actor = toActor({
-    id: owner.id,
+    id: ownerId,
     role: 'PARENT',
     status: 'ACTIVE',
     isOperator: false,
@@ -159,7 +140,7 @@ async function setUp() {
     wards: [],
     privileges: [],
   })
-  return { actor, id: conversation.id }
+  return { actor, id: conversationId }
 }
 
 function service({ withTools = true } = {}) {
@@ -361,6 +342,40 @@ describe('tools of a turn', () => {
     ])
     // The invented tool is never told by its own name.
     expect(JSON.stringify(turn.events)).not.toContain('inventory_adjust')
+  })
+
+  it('separates the texts of two steps by a blank line', async () => {
+    const { agent, models } = service()
+    const { actor, id } = await setUp()
+    const turn = await run(agent, actor, id)
+    await drive(
+      models,
+      [
+        ...textParts('Je regarde.'),
+        { type: 'text-end', id: 't' },
+        ...toolCallParts(['projects_list', {}]).slice(1),
+      ],
+      answerParts('Voici.'),
+    )
+    const message = await turn.started.done
+    expect(message.content).toBe('Je regarde.\n\nVoici.')
+    // The stream tells the same text as the record.
+    const told = turn.events.flatMap((event) =>
+      event.type === 'delta' ? [event.text] : [],
+    )
+    expect(told.join('')).toBe(message.content)
+    // A text already ending a line takes no blank line more.
+    const second = await run(agent, actor, id)
+    await drive(
+      models,
+      [
+        ...textParts('Je regarde :\n'),
+        { type: 'text-end', id: 't' },
+        ...toolCallParts(['projects_list', {}]).slice(1),
+      ],
+      answerParts('Voici.'),
+    )
+    expect((await second.started.done).content).toBe('Je regarde :\nVoici.')
   })
 
   it('stops after 8 steps, the tools included', async () => {

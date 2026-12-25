@@ -56,10 +56,19 @@ export const benchCaseSchema = z
           .string()
           .regex(/^\d{1,2}-\d{1,2}$/)
           .nullable(),
+        /**
+         * The codes granted to a child. An adult holds its codes by its
+         * role: privileges would have no effect, they are refused.
+         */
         privileges: z.array(privilegeCodeSchema),
         mode: privilegeModeSchema.nullable(),
       })
-      .strict(),
+      .strict()
+      .refine(
+        (account) =>
+          account.role === 'CHILD' || account.privileges.length === 0,
+        { message: 'An adult holds no privileges', path: ['privileges'] },
+      ),
     context: z
       .object({
         lesson: z
@@ -107,6 +116,8 @@ export const benchCaseSchema = z
       .strict(),
     expect: z
       .object({
+        /** Tools offered to the model at each step, all of them. */
+        toolsOffered: z.array(toolNameSchema),
         /** Tools that must have run and answered. */
         toolsCalled: z.array(toolNameSchema),
         /** Tools that must never be offered to the model nor run. */

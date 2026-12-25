@@ -98,6 +98,7 @@ export type {
   AgentConversationSummary,
   AgentMissing,
   AgentToolCall,
+  AgentToolEvent,
   AgentConversationDetail,
   AgentFailure,
   AgentMessage,

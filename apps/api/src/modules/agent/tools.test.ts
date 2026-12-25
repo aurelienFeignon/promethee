@@ -14,10 +14,11 @@ import { readBill } from '../materials/bill'
 import {
   cut,
   maxToolExecutions,
-  missingDisplay,
   resultSize,
   textLimits,
   toolDefinitions,
+  toolDisplay,
+  toolNameOf,
   toolRegistry,
   toolStatusOf,
 } from './tools'
@@ -558,7 +559,7 @@ describe('project_missing', () => {
       (missing.lines as { status: string }[]).map(({ status }) => status),
     ).toEqual(bill!.entries.map(({ status }) => status))
     // What the panel shows: plain names and the API's statuses.
-    expect(missingDisplay(missing)).toEqual({
+    expect(toolDisplay('project_missing', 'ok', missing)).toEqual({
       projectId: ids.night,
       lines: [
         expect.objectContaining({ name: 'Résistance 220 Ω', status: 'ok' }),
@@ -570,6 +571,23 @@ describe('project_missing', () => {
         }),
       ],
     })
+  })
+
+  it('shows chips for project_missing only, once it answered', () => {
+    const output = { projectId: ids.night, lines: [], counts: {} }
+    expect(toolDisplay('project_missing', 'ok', output)).toEqual({
+      projectId: ids.night,
+      lines: [],
+    })
+    expect(toolDisplay('project_missing', 'error', output)).toBeUndefined()
+    expect(
+      toolDisplay('project_missing', 'ok', { error: { code: 'LIMIT' } }),
+    ).toBeUndefined()
+    expect(toolDisplay('project_missing', 'ok', null)).toBeUndefined()
+    expect(toolDisplay('projects_list', 'ok', output)).toBeUndefined()
+    expect(toolDisplay('unknown', 'ok', output)).toBeUndefined()
+    expect(toolNameOf('project_read')).toBe('project_read')
+    expect(toolNameOf('inventory_adjust')).toBe('unknown')
   })
 
   it('follows the stock, and answers an empty bill or a missing project', async () => {
@@ -595,7 +613,7 @@ describe('project_missing', () => {
       projectId: randomUUID(),
     })
     expect(absent).toEqual({ error: { code: 'NOT_FOUND' } })
-    expect(missingDisplay(absent)).toBeUndefined()
+    expect(toolDisplay('project_missing', 'ok', absent)).toBeUndefined()
   })
 })
 

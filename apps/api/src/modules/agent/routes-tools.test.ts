@@ -171,6 +171,7 @@ describe('read tools through the API', () => {
 
   it('refuses a context it cannot check before the stream opens', async () => {
     const { adult, id } = await adultConversation()
+    const before = models.calls.length
     const missing = await post(adult.cookie, id, {
       content: 'Bonjour',
       context: { kind: 'project', projectId: randomUUID() },
@@ -186,7 +187,7 @@ describe('read tools through the API', () => {
       cookie: adult.cookie,
     })
     expect(usage.json()).toMatchObject({ used: 0 })
-    expect(models.calls).toHaveLength(2)
+    expect(models.calls).toHaveLength(before)
   })
 
   it('keeps the assistant closed to a child, even granted every workshop code', async () => {

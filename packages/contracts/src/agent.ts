@@ -222,6 +222,7 @@ export type AgentToolStatus = z.infer<typeof agentToolStatusSchema>
 export type AgentContext = z.infer<typeof agentContextSchema>
 export type AgentMissing = z.infer<typeof agentMissingSchema>
 export type AgentMissingLine = z.infer<typeof agentMissingLineSchema>
+export type AgentToolEvent = z.infer<typeof agentToolEventSchema>
 export type AgentConversation = z.infer<typeof agentConversationSchema>
 export type AgentConversationSummary = z.infer<
   typeof agentConversationSummarySchema

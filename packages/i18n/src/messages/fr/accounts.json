@@ -134,6 +134,7 @@
   "keysHelp": "L’assistant de l’atelier utilisera tes clés, pour toi puis pour tes enfants si tu leur ouvres ce droit. Chaque clé est vérifiée auprès du fournisseur, puis enregistrée chiffrée. Elle n’est plus jamais affichée : tu peux la remplacer ou la supprimer.",
   "keysUnavailable": "L’assistant est indisponible sur ce serveur : l’exploitant n’y a pas installé de clé de coffre. Le reste de l’atelier fonctionne, et tu peux supprimer les clés déjà enregistrées.",
   "keysAdvice": "Crée cette clé dans un workspace Anthropic réservé à Prométhée, avec une limite de dépense mensuelle. Cette limite est le seul plafond dur.",
+  "keysData": "Avec cette clé, l’assistant peut lire pour toi les titres, descriptions et tâches des projets et l’inventaire, notes comprises. Ces textes ont pu être écrits par un enfant ou le mentionner ; aucune donnée de profil d’enfant n’est envoyée au fournisseur.",
   "keyAddTitle": "Ajouter une clé",
   "keyProvider": "Fournisseur : {provider}",
   "provider_ANTHROPIC": "Anthropic",

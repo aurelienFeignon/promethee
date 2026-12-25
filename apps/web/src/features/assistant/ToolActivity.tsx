@@ -3,14 +3,11 @@ import BlockOutlined from '@mui/icons-material/BlockOutlined'
 import ManageSearchOutlined from '@mui/icons-material/ManageSearchOutlined'
 import { useTranslation } from 'react-i18next'
 import { formatQuantity } from '@promethee/api-client'
-import type { AgentMissing, AgentToolCall } from '@promethee/api-client'
+import type { AgentMissing, AgentToolEvent } from '@promethee/api-client'
 import { monoFontFamily, raisedSx } from '../../theme'
 
 /** A call as the panel shows it: under way, or ended. */
-export interface ShownCall {
-  name: AgentToolCall['name']
-  status: 'running' | AgentToolCall['status']
-}
+export type ShownCall = Pick<AgentToolEvent, 'name' | 'status'>
 
 const monoSx = {
   fontFamily: monoFontFamily,
