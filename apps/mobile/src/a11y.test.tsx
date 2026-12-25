@@ -146,6 +146,7 @@ it('keeps the family screens of a parent accessible', async () => {
     displayName: 'Louve',
     username: 'louve',
     age: 11,
+    autonomyAllowed: true,
     guardians: [{ id: parentProfile.id, displayName: 'Papa' }],
     privileges: [],
     blocks: [{ code: 'projects.read', by: 'Papa', mine: true }],

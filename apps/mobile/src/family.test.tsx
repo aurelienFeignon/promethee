@@ -41,6 +41,7 @@ const child = {
   displayName: 'Louve',
   username: 'louve',
   age: 11,
+  autonomyAllowed: true,
   guardians: [{ id: parentProfile.id, displayName: 'Papa' }],
   privileges: [] as object[],
   blocks: [] as object[],
@@ -169,6 +170,7 @@ it('shows the blocks and closes a feature with its extras', async () => {
   let current = {
     ...child,
     age: null,
+    autonomyAllowed: false,
     guardians: [...child.guardians, { id: device.id, displayName: 'Maman' }],
     privileges: [grant('inventory.read'), grant('inventory.write')],
     blocks: [
