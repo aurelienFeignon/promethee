@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { errorCode } from '@promethee/api-client'
 import type { ProjectTask } from '@promethee/api-client'
-import { editCache } from '../cache'
+import { editCache, kept } from '../cache'
 import type { MobileClient } from '../api'
 import { useExclusive } from '../exclusive'
 import { shared } from '../focus'
@@ -31,6 +31,7 @@ export const boardKey = (userId: string, projectId: string) => [
 export function useProjects({ client, userId }: Learner, page: number) {
   return useQuery({
     queryKey: [...projectsKey(userId), page],
+    ...kept,
     queryFn: ({ signal }) => client.listProjects(page, signal),
     ...shared,
   })
@@ -39,6 +40,7 @@ export function useProjects({ client, userId }: Learner, page: number) {
 export function useProject({ client, userId }: Learner, projectId: string) {
   return useQuery({
     queryKey: projectKey(userId, projectId),
+    ...kept,
     queryFn: ({ signal }) => client.getProject(projectId, signal),
     // A project just created is not read again as soon as it opens.
     staleTime: 5_000,
@@ -95,6 +97,7 @@ export function useProjectBoard(
   }
   const board = useQuery({
     queryKey,
+    ...kept,
     queryFn: ({ signal }) => client.getProjectBoard(projectId, signal),
     ...shared,
   })

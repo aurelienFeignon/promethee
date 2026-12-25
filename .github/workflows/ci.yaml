@@ -93,6 +93,8 @@ jobs:
     env:
       EXPO_NO_TELEMETRY: '1'
       EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL }}
+      # Discards the offline cache of an older APK (ADR 0005).
+      EXPO_PUBLIC_BUILD_ID: ${{ github.sha }}
     steps:
       - name: Vérifier l’adresse du serveur
         run: |

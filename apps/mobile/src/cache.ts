@@ -19,3 +19,21 @@ export async function editCache<T>(
  * while the next ones load, without flashing.
  */
 export const paged = { placeholderData: keepPreviousData } as const
+
+/** Longest life of a read kept on the phone, renewed by each new read. */
+export const cacheMaxAge = 7 * 24 * 60 * 60_000
+
+declare module '@tanstack/react-query' {
+  interface Register {
+    /** `persist`: the read is kept on the phone (`offline.ts`). */
+    queryMeta: { persist?: boolean }
+  }
+}
+
+/**
+ * Options of a read kept on the phone for 7 days at most, and in memory
+ * as long (ADR 0005). Only the courses, lessons, progress, projects,
+ * inventory, badges, skills, history and profile spread it: the photo, the
+ * devices, the library and the reviews of other learners never do.
+ */
+export const kept = { gcTime: cacheMaxAge, meta: { persist: true } } as const

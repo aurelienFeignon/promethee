@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { PracticalStage } from '@promethee/api-client'
 import type { MobileClient } from '../api'
-import { editCache, paged } from '../cache'
+import { editCache, kept, paged } from '../cache'
 import { useExclusive } from '../exclusive'
 import { useLanguage } from '../learning/queries'
 import type { Learner } from '../learning/queries'
@@ -19,6 +19,7 @@ export function useSkills({ client, userId }: Learner) {
   const language = useLanguage()
   return useQuery({
     queryKey: ['skills', userId, language],
+    ...kept,
     queryFn: ({ signal }) => client.getSkills(signal),
   })
 }
@@ -27,6 +28,7 @@ export function useLearningHistory({ client, userId }: Learner, page: number) {
   const language = useLanguage()
   return useQuery({
     queryKey: ['learning-history', userId, page, language],
+    ...kept,
     queryFn: ({ signal }) => client.getLearningHistory(page, signal),
     ...paged,
   })

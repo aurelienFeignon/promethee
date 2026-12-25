@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { errorCode } from '@promethee/api-client'
 import type { BillOfMaterials, ProjectMaterial } from '@promethee/api-client'
 import { conflictCurrent } from '../api'
-import { editCache, paged } from '../cache'
+import { editCache, kept, paged } from '../cache'
 import type { MobileClient } from '../api'
 import { useExclusive } from '../exclusive'
 import { shared } from '../focus'
@@ -35,6 +35,7 @@ export function useProjectMaterials(
   const queryKey = materialsKey(userId, projectId)
   const bill = useQuery({
     queryKey,
+    ...kept,
     queryFn: ({ signal }) => client.listProjectMaterials(projectId, signal),
     ...shared,
   })

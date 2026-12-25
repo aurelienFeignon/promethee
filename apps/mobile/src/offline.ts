@@ -1,88 +1,64 @@
 import { gcm } from '@noble/ciphers/aes.js'
 import { bytesToHex, hexToBytes, managedNonce } from '@noble/ciphers/utils.js'
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
-import type { Query, QueryClient, QueryKey } from '@tanstack/react-query'
+import { dehydrate } from '@tanstack/react-query'
+import type { Query, QueryClient } from '@tanstack/react-query'
 import type {
   PersistedClient,
+  Persister,
   PersistQueryClientOptions,
 } from '@tanstack/react-query-persist-client'
 import { getRandomBytes } from 'expo-crypto'
 import { File, Paths } from 'expo-file-system'
 import app from '../app.json'
-import { hasDevice, loadCacheKey, saveCacheKey } from './storage'
-import type { CacheKey } from './storage'
+import { cacheMaxAge } from './cache'
 import { profileKey } from './session/useSession'
+import { loadCacheKey, loadDeviceId, saveCacheKey } from './storage'
+import type { CacheKey } from './storage'
 
 /**
  * Reads of the app kept on the phone for a start without network (ADR
  * 0005). The dehydrated cache is sealed with AES-256-GCM under a random
- * key held in the secure store with the account it belongs to, and
- * written to one file of the app. Nothing is written without an owner;
- * a sign-out, a revoked key, another account or another format erases
- * the file and the key.
+ * key held in the secure store with the account and the device key it
+ * belongs to, and written to one file of the app. Nothing is written
+ * without an owner; a sign-out, a revoked key, another account or another
+ * build erases the file and the key. The reads kept are those whose
+ * options spread `kept` (`cache.ts`).
  */
 
 /** Version of the format of the file: raise it when it changes. */
 export const cacheSchemaVersion = 1
 
-/** Longest life of a read on the phone, renewed by each new read. */
-export const cacheMaxAge = 7 * 24 * 60 * 60_000
-
-/** Discards the cache of another build or another format. */
-export const cacheBuster = `${app.expo.version}+${app.expo.android.versionCode}/${cacheSchemaVersion}`
-
 /**
- * First element of the keys of the reads kept: courses and lessons,
- * progress, projects and their board, inventory and materials, badges and
- * skills, history, and the profile. The photo, the library, the devices,
- * the reviews of other learners and the item selector stay in memory.
+ * Discards the cache of another build: the CI sets EXPO_PUBLIC_BUILD_ID to
+ * the commit of the APK, `dev` on a computer.
  */
-export const persistedKeys = [
-  'profile',
-  'catalog',
-  'course',
-  'lesson',
-  'lesson-bookmark',
-  'lesson-completion',
-  'lesson-realization',
-  'exercise',
-  'learning-progress',
-  'learning-resume',
-  'learning-rewards',
-  'learning-history',
-  'skills',
-  'projects',
-  'project',
-  'project-board',
-  'project-materials',
-  'inventory',
-  'inventory-item',
-] as const
-
-const persisted = new Set<unknown>(persistedKeys)
-
-export const isPersistedKey = (queryKey: QueryKey) => persisted.has(queryKey[0])
+export const cacheBuster = [
+  `${app.expo.version}+${app.expo.android.versionCode}`,
+  process.env.EXPO_PUBLIC_BUILD_ID || 'dev',
+  cacheSchemaVersion,
+].join('/')
 
 const fresh = (dataUpdatedAt: number) =>
   Date.now() - dataUpdatedAt <= cacheMaxAge
 
 /**
- * A read worth keeping: listed, with data younger than `cacheMaxAge`. A
- * failed reload keeps the data it had.
+ * A read worth keeping: marked by `kept`, with data younger than
+ * `cacheMaxAge`. A failed reload keeps the data it had.
  */
 export function shouldPersistQuery(query: Query) {
   return (
-    isPersistedKey(query.queryKey) &&
+    query.meta?.persist === true &&
     query.state.data !== undefined &&
     fresh(query.state.dataUpdatedAt)
   )
 }
 
 /**
- * JSON of the client with every query stored as a success: a reload
- * that failed offline would otherwise come back as an error. Every
- * character past ASCII is escaped, so the text is one byte a character
- * and needs no TextDecoder, which Hermes may lack.
+ * JSON of the client with every query stored as a success: a reload that
+ * failed offline would otherwise come back as an error. Every character
+ * past ASCII is escaped, so the text is one byte a character: Hermes has a
+ * TextEncoder but no TextDecoder.
  */
 export function serializeClient(client: PersistedClient) {
   const queries = client.clientState.queries.map((query) => ({
@@ -93,28 +69,26 @@ export function serializeClient(client: PersistedClient) {
       error: null,
       fetchFailureCount: 0,
       fetchFailureReason: null,
-      fetchStatus: 'idle' as const,
     },
   }))
   return JSON.stringify({
     ...client,
-    clientState: { mutations: [], queries },
+    clientState: { ...client.clientState, queries },
   }).replace(
     /[\u007f-\uffff]/g,
     (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`,
   )
 }
 
-/** The client read back, without the reads now too old or not listed. */
+/** The client read back, without the reads now older than `cacheMaxAge`. */
 export function deserializeClient(text: string): PersistedClient {
   const client = JSON.parse(text) as PersistedClient
   return {
     ...client,
     clientState: {
-      mutations: [],
-      queries: client.clientState.queries.filter(
-        (query) =>
-          isPersistedKey(query.queryKey) && fresh(query.state.dataUpdatedAt),
+      ...client.clientState,
+      queries: client.clientState.queries.filter(({ state }) =>
+        fresh(state.dataUpdatedAt),
       ),
     },
   }
@@ -138,6 +112,8 @@ const seal = ({ key, owner }: CacheKey) =>
     toBytes(owner),
   )
 
+const storageKey = 'promethee.queries'
+
 export interface OfflineCacheOptions {
   /** File of the sealed cache, in the app's documents by default. */
   file?: File
@@ -149,13 +125,21 @@ export function createOfflineCache({
   file = new File(Paths.document, 'promethee-cache.bin'),
   throttleTime = 1000,
 }: OfflineCacheOptions = {}) {
+  /** Written first, then moved over the file: a crash leaves either. */
+  const draft = () => new File(`${file.uri}.tmp`)
   /** Account whose reads may be written; null stops the writes. */
   let owner: string | null = null
-  /** Raised by each erasure: a write asked before it is dropped. */
+  /** Raised when the owner changes: a write asked before is dropped. */
   let generation = 0
-  let restored = false
-  let settle: () => void = () => undefined
-  const firstRestore = new Promise<void>((resolve) => (settle = resolve))
+  /** Key of the cache once read; undefined until then. */
+  let record: CacheKey | null | undefined
+  let settleRestore: (found: boolean) => void = () => undefined
+  /** Whether the start restored a profile, once the restore is over. */
+  let firstRestore = new Promise<boolean>(
+    (resolve) => (settleRestore = resolve),
+  )
+  /** Generation of each text serialized, until it is written. */
+  const asked = new Map<string, number>()
   let queue: Promise<unknown> = Promise.resolve()
   /** One file operation at a time, in the order asked. */
   const run = <T>(task: () => Promise<T>) => {
@@ -163,71 +147,108 @@ export function createOfflineCache({
     queue = next.catch(() => undefined)
     return next
   }
-  /** The file first: once it is gone, the key opens nothing. */
+
+  const removeFile = (target: File) => {
+    if (target.exists) target.delete()
+  }
+  /** The files first: once they are gone, the key opens nothing. */
   const erase = async () => {
+    record = null
     try {
-      if (file.exists) file.delete()
+      removeFile(draft())
+      removeFile(file)
     } finally {
       await saveCacheKey(null)
     }
   }
 
-  /** The sealed text, if it belongs to the account signed in. */
+  /** Stops the writes, keeping the file. */
+  const stop = () => {
+    owner = null
+    generation += 1
+  }
+
+  /** Stops the writes now and erases the files and the key. */
+  const wipe = () => {
+    stop()
+    firstRestore = Promise.resolve(false)
+    return run(erase)
+  }
+
+  /** The sealed text, if it belongs to the device key stored. */
   const restore = async () => {
+    // A write cut short leaves its draft.
+    removeFile(draft())
     if (!file.exists) return null
-    const [record, session] = await Promise.all([loadCacheKey(), hasDevice()])
+    const [stored, deviceId] = await Promise.all([
+      loadCacheKey(),
+      loadDeviceId(),
+    ])
     try {
-      if (!record || !session) throw new Error('No owner')
-      const text = fromBytes(seal(record).decrypt(await file.bytes()))
-      owner = record.owner
-      restored = true
+      if (!stored || stored.device !== deviceId) throw new Error('No owner')
+      const text = fromBytes(seal(stored).decrypt(await file.bytes()))
+      record = stored
+      owner = stored.owner
       return text
     } catch {
-      // Tampered, of another key, or with nobody signed in.
+      // Tampered, of another key, or of another device key.
       await erase()
       return null
     }
   }
 
-  const storage = {
-    getItem: () =>
-      run(async () => {
-        try {
-          return await restore()
-        } finally {
-          settle()
-        }
-      }),
-    setItem: (_key: string, text: string) => {
-      const asked = generation
-      return run(async () => {
-        const current = owner
-        if (!current || asked !== generation) return
-        let record = await loadCacheKey()
-        if (record?.owner !== current) {
-          record = { key: bytesToHex(getRandomBytes(32)), owner: current }
-          await saveCacheKey(record)
-        }
-        await file.write(seal(record).encrypt(toBytes(text)))
-      })
-    },
-    removeItem: () => run(erase),
+  /** Seals `text` for the current owner, under the key of its device key. */
+  const write = async (text: string) => {
+    const current = owner!
+    if (record === undefined) record = await loadCacheKey()
+    // A sign-in erases the key: a key of this owner has the device key.
+    if (record?.owner !== current) {
+      const deviceId = await loadDeviceId()
+      if (!deviceId) return
+      record = {
+        key: bytesToHex(getRandomBytes(32)),
+        owner: current,
+        device: deviceId,
+      }
+      await saveCacheKey(record)
+    }
+    const next = draft()
+    await next.write(seal(record).encrypt(toBytes(text)))
+    await next.move(file, { overwrite: true })
   }
 
-  const persister = createAsyncStoragePersister({
+  const storage = {
+    getItem: () => run(restore),
+    setItem: (_key: string, text: string) => {
+      const generationAsked = asked.get(text)
+      asked.delete(text)
+      return run(async () => {
+        if (owner && generationAsked === generation) await write(text)
+      })
+    },
+    removeItem: wipe,
+  }
+
+  /** Serializes only for an owner; the text remembers its generation. */
+  const serialize = (client: PersistedClient) => {
+    if (!owner) return ''
+    const text = serializeClient(client)
+    asked.set(text, generation)
+    return text
+  }
+
+  const persister: Persister = createAsyncStoragePersister({
     storage,
-    key: 'promethee.queries',
+    key: storageKey,
     throttleTime,
-    serialize: serializeClient,
+    serialize,
     deserialize: deserializeClient,
   })
 
-  /** Stops the writes now and erases the file and its key. */
-  const wipe = () => {
-    owner = null
-    generation += 1
-    restored = false
-    return run(erase)
+  const dehydrateOptions = {
+    shouldDehydrateQuery: shouldPersistQuery,
+    // No queue of offline writes: a write needs the network.
+    shouldDehydrateMutation: () => false,
   }
 
   return {
@@ -236,45 +257,42 @@ export function createOfflineCache({
       persister,
       maxAge: cacheMaxAge,
       buster: cacheBuster,
-      dehydrateOptions: {
-        shouldDehydrateQuery: shouldPersistQuery,
-        // No queue of offline writes: a write needs the network.
-        shouldDehydrateMutation: () => false,
-      },
+      dehydrateOptions,
+      // Restored reads stay in memory as long as on the phone.
+      hydrateOptions: { defaultOptions: { queries: { gcTime: cacheMaxAge } } },
     } satisfies Omit<PersistQueryClientOptions, 'queryClient'>,
-    /** Whether the start found reads of the account, once it looked. */
-    hasRestored: async () => {
-      await firstRestore
-      return restored
+    /** The restore is over: it found a profile in `queries`, or not. */
+    restored: (queries: QueryClient) =>
+      settleRestore(queries.getQueryData(profileKey) !== undefined),
+    /** Whether the start restored a profile, once the restore is over. */
+    hasRestored: () => firstRestore,
+    /** Writes the reads now, without waiting for the throttle. */
+    flush: (queries: QueryClient) => {
+      const text = serialize({
+        buster: cacheBuster,
+        timestamp: Date.now(),
+        clientState: dehydrate(queries, dehydrateOptions),
+      })
+      return text ? storage.setItem(storageKey, text) : Promise.resolve()
     },
     wipe,
+    stop,
     /**
-     * Lets the reads of `userId` be written. The reads of another account,
-     * on the phone or in `queries`, are erased first.
+     * Lets the reads of `userId` be written. Reads of another account, in
+     * `queries` and on the phone, are erased first.
      */
     claim: (userId: string, queries: QueryClient) => {
       if (owner === userId) return Promise.resolve()
+      let erased: Promise<unknown> = Promise.resolve()
       if (owner !== null) {
         queries.removeQueries({
           predicate: ({ queryKey }) => queryKey[0] !== profileKey[0],
         })
-        wipe().catch(() => undefined)
+        erased = wipe()
       }
-      owner = userId
-      return run(async () => {
-        const record = await loadCacheKey()
-        if (record && record.owner !== userId) await erase()
-      })
-    },
-    /** Stops the writes, keeping the file: the app closes. */
-    stop: () => {
-      owner = null
       generation += 1
-    },
-    /** Keeps the listed reads in memory as long as on the phone. */
-    configure: (queries: QueryClient) => {
-      for (const key of persistedKeys)
-        queries.setQueryDefaults([key], { gcTime: cacheMaxAge })
+      owner = userId
+      return erased
     },
   }
 }

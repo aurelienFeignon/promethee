@@ -6,7 +6,7 @@ import { createNetworkStatus } from './network'
 import {
   homeReads,
   info,
-  mockApi,
+  offlineServer,
   profile,
   resume,
   secureStore,
@@ -14,7 +14,6 @@ import {
   server,
   storeSession,
 } from './test/api'
-import type { Reply } from './test/api'
 import { appState, pullToRefresh } from './test/screen'
 import { multiScreen } from './test/workshop'
 
@@ -28,27 +27,13 @@ afterEach(() => jest.restoreAllMocks())
 const offlineNotice = /^Pas de réseau/
 
 /** Home, whose every request fails while the phone has no network. */
-function homeServer() {
-  const network = { online: true }
-  const routes: Record<string, Reply> = {
+const homeServer = () =>
+  offlineServer({
     'GET /info': info,
     'GET /me': { body: profile },
     ...homeReads,
     'GET /me/resume': resume,
-  }
-  const calls = mockApi(
-    Object.fromEntries(
-      Object.entries(routes).map(([route, reply]) => [
-        route,
-        () => {
-          if (!network.online) throw new TypeError('Network request failed')
-          return reply
-        },
-      ]),
-    ),
-  )
-  return { calls, network }
-}
+  })
 
 it(
   'tells a lost network without hiding what was read, until a request succeeds',

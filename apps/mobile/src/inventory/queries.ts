@@ -7,7 +7,7 @@ import type {
   InventoryItemInput,
 } from '@promethee/api-client'
 import { conflictCurrent } from '../api'
-import { paged } from '../cache'
+import { kept, paged } from '../cache'
 import type { MobileClient } from '../api'
 import { useExclusive } from '../exclusive'
 import { shared } from '../focus'
@@ -85,6 +85,7 @@ export function useInventoryList(
 ) {
   return useQuery({
     queryKey: [...inventoryKey(userId), 'list', page, filters],
+    ...kept,
     queryFn: ({ signal }) => client.listInventory(page, filters, signal),
     ...paged,
     ...shared,
@@ -95,6 +96,7 @@ export function useInventoryList(
 export function useInventoryItem({ client, userId }: Learner, itemId: string) {
   return useQuery({
     queryKey: itemKey(userId, itemId),
+    ...kept,
     queryFn: ({ signal }) => client.getInventoryItem(itemId, signal),
     ...shared,
   })
@@ -108,6 +110,7 @@ export function useItemHistory(
 ) {
   return useQuery({
     queryKey: [...inventoryKey(userId), 'history', itemId, page],
+    ...kept,
     queryFn: ({ signal }) =>
       client.listInventoryAdjustments(itemId, page, signal),
     ...shared,

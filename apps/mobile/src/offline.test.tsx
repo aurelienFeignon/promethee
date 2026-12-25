@@ -7,20 +7,29 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react-native'
-import { QueryClient } from '@tanstack/react-query'
+import { renderHook } from '@testing-library/react-native'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import type { ReactNode } from 'react'
 import {
   persistQueryClientRestore,
   persistQueryClientSave,
 } from '@tanstack/react-query-persist-client'
 import type { PersistedClient } from '@tanstack/react-query-persist-client'
 import { App } from './App'
+import { useDevices, useProfilePhoto } from './account/queries'
+import type { MobileClient } from './api'
+import { cacheMaxAge, kept } from './cache'
+import { useLearningProgress } from './learning/queries'
+import { useArtifacts, useMyArtifacts } from './library/queries'
+import { useItemChoices } from './materials/queries'
 import {
   cacheBuster,
-  cacheMaxAge,
   createOfflineCache,
   deserializeClient,
   serializeClient,
 } from './offline'
+import { usePracticalCandidates } from './progress/queries'
+import { useProjects } from './projects/queries'
 import {
   accountReads,
   apiError,
@@ -29,6 +38,7 @@ import {
   homeReads,
   info,
   mockApi,
+  offlineServer,
   profile,
   resume,
   secureStore,
@@ -45,7 +55,6 @@ const files = (
 ).__files
 
 const offlineNotice = /^Pas de réseau/
-const day = 24 * 60 * 60_000
 
 /** Bytes as text, one character a byte, and back. */
 const latin1 = (bytes: Uint8Array) => String.fromCharCode(...bytes)
@@ -56,19 +65,60 @@ const storedKey = () => {
   const value = secureStore.get('promethee.cache')
   return value === undefined
     ? undefined
-    : (JSON.parse(value) as { key: string; owner: string })
+    : (JSON.parse(value) as { key: string; owner: string; device: string })
 }
+
+const cipher = (record: { key: string; owner: string }) =>
+  managedNonce(gcm)(hexToBytes(record.key), bytesOf(record.owner))
+
+const cacheUri = 'file:///data/documents/promethee-cache.bin'
 
 /** The cache written on the phone, opened with the key of the store. */
 function readCache() {
-  const sealed = [...files.values()][0]
+  const sealed = files.get(cacheUri)
   const record = storedKey()
   if (!sealed || !record) return undefined
-  const text = managedNonce(gcm)(
-    hexToBytes(record.key),
-    bytesOf(record.owner),
-  ).decrypt(sealed)
-  return deserializeClient(latin1(text))
+  return JSON.parse(latin1(cipher(record).decrypt(sealed))) as PersistedClient
+}
+
+/** A query of the cache, its data read `age` ago. */
+function dehydrated(queryKey: unknown[], data: unknown, age = 0) {
+  return {
+    queryKey,
+    queryHash: JSON.stringify(queryKey),
+    dehydratedAt: Date.now(),
+    meta: { persist: true },
+    state: {
+      data,
+      dataUpdateCount: 1,
+      dataUpdatedAt: Date.now() - age,
+      error: null,
+      errorUpdateCount: 0,
+      errorUpdatedAt: 0,
+      fetchFailureCount: 0,
+      fetchFailureReason: null,
+      fetchMeta: null,
+      isInvalidated: false,
+      status: 'success',
+      fetchStatus: 'idle',
+    },
+  }
+}
+
+/** Seals a cache for Louve on this device, as the app would. */
+function plant(
+  queries: ReturnType<typeof dehydrated>[],
+  { timestamp = Date.now(), buster = cacheBuster } = {},
+) {
+  const record = { key: 'ab'.repeat(32), owner: profile.id, device: device.id }
+  secureStore.set('promethee.cache', JSON.stringify(record))
+  const client = { timestamp, buster, clientState: { mutations: [], queries } }
+  files.set(
+    cacheUri,
+    cipher(record).encrypt(
+      bytesOf(serializeClient(client as unknown as PersistedClient)),
+    ),
+  )
 }
 
 const cachedKeys = () =>
@@ -88,29 +138,15 @@ beforeEach(() => {
 })
 
 /** Home and « Mon compte », every request failing while offline. */
-function homeServer(overrides: Record<string, Reply> = {}) {
-  const network = { online: true }
-  const routes: Record<string, Reply> = {
+const homeServer = (overrides: Record<string, Reply> = {}) =>
+  offlineServer({
     'GET /info': info,
     'GET /me': { body: profile },
     ...homeReads,
     ...accountReads,
     'GET /me/resume': resume,
     ...overrides,
-  }
-  const calls = mockApi(
-    Object.fromEntries(
-      Object.entries(routes).map(([route, reply]) => [
-        route,
-        () => {
-          if (!network.online) throw new TypeError('Network request failed')
-          return reply
-        },
-      ]),
-    ),
-  )
-  return { calls, network }
-}
+  })
 
 describe('offline start', () => {
   it(
@@ -125,6 +161,7 @@ describe('offline start', () => {
       expect(storedKey()).toEqual({
         key: expect.stringMatching(/^[0-9a-f]{64}$/),
         owner: profile.id,
+        device: device.id,
       })
       const sealed = latin1([...files.values()][0]!)
       for (const clear of ['Tracer un rectangle', 'louve', 'Louve', profile.id])
@@ -142,13 +179,27 @@ describe('offline start', () => {
     multiScreen,
   )
 
-  it('waits for the network when nothing was kept', async () => {
+  it.each([
+    ['nothing was kept', () => undefined],
+    [
+      'every read is too old',
+      () => plant([dehydrated(['profile'], profile, cacheMaxAge + 1)]),
+    ],
+    [
+      'the cache is too old',
+      () =>
+        plant([dehydrated(['profile'], profile)], {
+          timestamp: Date.now() - cacheMaxAge - 1,
+        }),
+    ],
+  ])('waits for the network when %s', async (_case, setUp) => {
+    setUp()
     homeServer().network.online = false
     await render(<App server={server} retry={false} />)
     expect(
       await screen.findByText('Impossible de joindre l’API.'),
     ).toBeOnTheScreen()
-    expect(files.size).toBe(0)
+    expect(screen.queryByText('Bonjour Louve !')).toBeNull()
   })
 
   it(
@@ -295,111 +346,202 @@ describe('offline cache', () => {
   const clients: QueryClient[] = []
   const newClient = () => {
     const queries = new QueryClient()
+    queries.setQueryDefaults(['catalog'], kept)
+    queries.setQueryDefaults(['profile'], kept)
     clients.push(queries)
     return queries
   }
   afterEach(() => clients.splice(0).forEach((queries) => queries.clear()))
 
-  /** A client holding the catalog read `age` ago, and some excluded reads. */
+  /** A client holding the profile and the catalog, and a read not kept. */
   function client(age = 0) {
     const queries = newClient()
     const updatedAt = Date.now() - age
+    queries.setQueryData(['profile'], profile, { updatedAt })
     queries.setQueryData(['catalog', 'fr'], [{ slug: 'freecad' }], {
       updatedAt,
     })
-    queries.setQueryData(['profile-photo', profile.id], { image: 'aGVsbG8=' })
     queries.setQueryData(['devices', profile.id], [device])
-    queries.setQueryData(['artifacts', profile.id, 1], { entries: [] })
-    queries.setQueryData(['practical-candidates', profile.id], [])
-    queries.setQueryData(['inventory-picker', profile.id, ''], { entries: [] })
     return queries
   }
 
   async function save(
     cache: ReturnType<typeof createOfflineCache>,
     queries: QueryClient,
-    buster = cacheBuster,
   ) {
     await cache.claim(profile.id, queries)
-    await persistQueryClientSave({
-      queryClient: queries,
-      ...cache.options,
-      buster,
-    })
+    await persistQueryClientSave({ queryClient: queries, ...cache.options })
   }
 
+  /** Restores as `PersistQueryClientProvider` does, then tells the cache. */
   async function restore(cache = newCache()) {
     const queries = newClient()
     await persistQueryClientRestore({ queryClient: queries, ...cache.options })
-    return queries.getQueryData(['catalog', 'fr'])
+    cache.restored(queries)
+    return { queries, found: await cache.hasRestored() }
   }
 
-  it('keeps the listed reads only, and restores them', async () => {
-    const cache = newCache()
-    await save(cache, client())
-    expect(cachedKeys()).toEqual(['catalog'])
-    const fresh = newCache()
-    expect(await restore(fresh)).toEqual([{ slug: 'freecad' }])
-    expect(await fresh.hasRestored()).toBe(true)
+  it('keeps the reads marked kept only, and restores them', async () => {
+    await save(newCache(), client())
+    expect(cachedKeys()).toEqual(['profile', 'catalog'])
+    const { queries, found } = await restore()
+    expect(found).toBe(true)
+    expect(queries.getQueryData(['catalog', 'fr'])).toEqual([
+      { slug: 'freecad' },
+    ])
   })
 
-  it('drops reads older than seven days, and a cache saved as long ago', async () => {
+  it('never marks the photo, the devices, the library, the selector nor the reviews', async () => {
+    const queries = newClient()
+    const pending = () => () => new Promise(() => undefined)
+    const learner = {
+      client: new Proxy({}, { get: pending }) as MobileClient,
+      userId: profile.id,
+    }
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={queries}>{children}</QueryClientProvider>
+    )
+    await renderHook(
+      () => {
+        useProfilePhoto(learner)
+        useDevices(learner)
+        useArtifacts(learner, 1)
+        useMyArtifacts(learner)
+        useItemChoices(learner, '', true)
+        usePracticalCandidates(learner)
+        useLearningProgress(learner)
+        useProjects(learner, 1)
+      },
+      { wrapper },
+    )
+    const persisted = Object.fromEntries(
+      queries
+        .getQueryCache()
+        .getAll()
+        .map(({ queryKey, meta }) => [queryKey[0], meta?.persist === true]),
+    )
+    expect(persisted).toEqual({
+      'profile-photo': false,
+      devices: false,
+      artifacts: false,
+      'inventory-picker': false,
+      'practical-candidates': false,
+      'learning-progress': true,
+      projects: true,
+    })
+  })
+
+  it('drops at restore the reads older than seven days', async () => {
+    plant([
+      dehydrated(['profile'], profile),
+      dehydrated(['catalog', 'fr'], [], cacheMaxAge + 1),
+    ])
+    const { queries, found } = await restore()
+    expect(found).toBe(true)
+    expect(queries.getQueryData(['catalog', 'fr'])).toBeUndefined()
+    expect(queries.getQueryData(['profile'])).toEqual(profile)
+  })
+
+  it('writes no read older than seven days', async () => {
     await save(newCache(), client(cacheMaxAge + 1))
     expect(readCache()?.clientState.queries).toEqual([])
-
-    await save(newCache(), client())
-    const now = Date.now()
-    const later = jest.spyOn(Date, 'now').mockReturnValue(now + 8 * day)
-    expect(await restore()).toBeUndefined()
-    later.mockRestore()
-    expect(files.size).toBe(0)
   })
 
-  it('drops the cache of another build or format', async () => {
-    await save(newCache(), client(), 'older')
-    expect(await restore()).toBeUndefined()
+  it.each([
+    ['saved over seven days ago', { timestamp: Date.now() - cacheMaxAge - 1 }],
+    ['of another build or format', { buster: 'older' }],
+  ])('drops a cache %s', async (_case, options) => {
+    plant([dehydrated(['profile'], profile)], options)
+    const { queries, found } = await restore()
+    expect(found).toBe(false)
+    expect(queries.getQueryData(['profile'])).toBeUndefined()
     expect(files.size).toBe(0)
+    expect(storedKey()).toBeUndefined()
   })
 
-  it('drops the cache when nobody is signed in or it was tampered with', async () => {
-    await save(newCache(), client())
-    secureStore.delete('promethee.device')
-    expect(await restore()).toBeUndefined()
+  it('restores nothing without a profile', async () => {
+    plant([dehydrated(['catalog', 'fr'], [])])
+    expect((await restore()).found).toBe(false)
+  })
+
+  it('drops the cache of another device key, nobody signed in or tampered', async () => {
+    plant([dehydrated(['profile'], profile)])
+    secureStore.set(
+      'promethee.device',
+      JSON.stringify({ id: 'another-key', token: deviceToken, issuedAt: 1 }),
+    )
+    expect((await restore()).found).toBe(false)
     expect(files.size).toBe(0)
     expect(storedKey()).toBeUndefined()
 
+    plant([dehydrated(['profile'], profile)])
+    secureStore.delete('promethee.device')
+    expect((await restore()).found).toBe(false)
+    expect(files.size).toBe(0)
+
     storeSession()
-    await save(newCache(), client())
-    const [uri, sealed] = [...files.entries()][0]!
-    sealed[sealed.length - 1]! ^= 1
-    files.set(uri, sealed)
-    const cache = newCache()
-    expect(await restore(cache)).toBeUndefined()
-    expect(await cache.hasRestored()).toBe(false)
+    plant([dehydrated(['profile'], profile)])
+    files.get(cacheUri)![0]! ^= 1
+    expect((await restore()).found).toBe(false)
     expect(files.size).toBe(0)
   })
 
-  it('erases the reads of another account', async () => {
-    const cache = newCache()
-    await save(cache, client())
-    const queries = newClient()
-    await persistQueryClientRestore({ queryClient: queries, ...cache.options })
-    queries.setQueryData(['profile'], profile)
+  it('writes through a draft, and drops a draft left by a crash', async () => {
+    const draft = `${cacheUri}.tmp`
+    files.set(draft, new Uint8Array([1, 2, 3]))
+    plant([dehydrated(['profile'], profile)])
+    expect((await restore()).found).toBe(true)
+    expect(files.has(draft)).toBe(false)
 
+    files.clear()
+    const cache = newCache()
+    const queries = client()
+    await save(cache, queries)
+    expect([...files.keys()]).toEqual([cacheUri])
+    // Leaving the screen writes at once, past the throttle.
+    queries.setQueryData(['catalog', 'fr'], [{ slug: 'arduino' }])
+    await cache.flush(queries)
+    expect(readCache()?.clientState.queries[1]?.state.data).toEqual([
+      { slug: 'arduino' },
+    ])
+  })
+
+  it('erases the reads of another account, in memory and on the phone', async () => {
+    plant([dehydrated(['profile'], profile), dehydrated(['catalog', 'fr'], [])])
+    const cache = newCache()
+    const { queries } = await restore(cache)
     await cache.claim('another-account', queries)
     expect(files.size).toBe(0)
+    expect(storedKey()).toBeUndefined()
     expect(queries.getQueryData(['catalog', 'fr'])).toBeUndefined()
     expect(queries.getQueryData(['profile'])).toEqual(profile)
-    // A key left by another account is replaced, never reused.
-    await save(newCache(), client())
-    await newCache().claim('another-account', newClient())
-    expect(files.size).toBe(0)
   })
 
-  it('writes nothing without an owner, nor once wiped or stopped', async () => {
+  it('drops a write asked before a wipe and a claim by another account', async () => {
+    const cache = newCache()
+    const queries = client()
+    await cache.claim(profile.id, queries)
+    const saving = persistQueryClientSave({
+      queryClient: queries,
+      ...cache.options,
+    })
+    const erased = cache.wipe()
+    await cache.claim('another-account', newClient())
+    await Promise.all([saving, erased])
+    expect(files.size).toBe(0)
+    expect(storedKey()).toBeUndefined()
+
+    // The next write is the new account's, under a new key.
+    await persistQueryClientSave({ queryClient: newClient(), ...cache.options })
+    expect(storedKey()?.owner).toBe('another-account')
+    expect(readCache()?.clientState.queries).toEqual([])
+  })
+
+  it('writes nothing without an owner, nor once stopped', async () => {
     const cache = newCache()
     const queries = client()
     await persistQueryClientSave({ queryClient: queries, ...cache.options })
+    await cache.flush(queries)
     expect(files.size).toBe(0)
 
     await save(cache, queries)
@@ -410,6 +552,9 @@ describe('offline cache', () => {
   })
 
   it('stores a failed reload as the data it kept', () => {
+    const query = dehydrated(['course', 'freecad', 'fr'], {
+      title: 'Électronique — ½',
+    })
     const text = serializeClient({
       timestamp: 1,
       buster: cacheBuster,
@@ -417,31 +562,21 @@ describe('offline cache', () => {
         mutations: [],
         queries: [
           {
-            queryKey: ['course', 'freecad', 'fr'],
-            queryHash: 'x',
-            dehydratedAt: 1,
+            ...query,
             state: {
-              data: { title: 'Électronique — ½' },
-              dataUpdateCount: 1,
-              dataUpdatedAt: Date.now(),
+              ...query.state,
               error: new Error('offline'),
-              errorUpdateCount: 1,
-              errorUpdatedAt: 1,
               fetchFailureCount: 1,
-              fetchFailureReason: new Error('offline'),
-              fetchMeta: null,
-              isInvalidated: false,
               status: 'error',
-              fetchStatus: 'idle',
             },
           },
         ],
       },
-    } as PersistedClient)
+    } as unknown as PersistedClient)
     // One byte a character: no TextDecoder needed to read it back.
     expect(text).toMatch(/^[ -~]*$/)
-    const [query] = deserializeClient(text).clientState.queries
-    expect(query!.state).toMatchObject({
+    const [restored] = deserializeClient(text).clientState.queries
+    expect(restored!.state).toMatchObject({
       data: { title: 'Électronique — ½' },
       status: 'success',
       error: null,

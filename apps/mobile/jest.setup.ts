@@ -43,6 +43,13 @@ jest.mock('expo-file-system', () => {
     async write(content: Uint8Array) {
       files.set(this.uri, content.slice())
     }
+    async move(to: File, { overwrite = false } = {}) {
+      const content = files.get(this.uri)
+      if (!content || (to.exists && !overwrite)) throw new Error('No move')
+      files.delete(this.uri)
+      files.set(to.uri, content)
+      this.uri = to.uri
+    }
   }
   return {
     __files: files,

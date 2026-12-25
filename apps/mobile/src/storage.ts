@@ -89,7 +89,10 @@ function save(key: string, value: unknown) {
 export interface CacheKey {
   /** 32 random bytes, in hexadecimal. */
   key: string
+  /** Account whose reads it seals. */
   owner: string
+  /** Device key it was made under: another one opens nothing. */
+  device: string
 }
 
 const cacheKeyName = 'promethee.cache'
@@ -100,15 +103,23 @@ export async function loadCacheKey() {
     (record) =>
       typeof record.key === 'string' &&
       /^[0-9a-f]{64}$/.test(record.key) &&
-      typeof record.owner === 'string',
+      typeof record.owner === 'string' &&
+      typeof record.device === 'string',
   )
 }
 
 export const saveCacheKey = (record: CacheKey | null) =>
   save(cacheKeyName, record)
 
-/** Whether a device key is stored: someone is signed in. */
-export const hasDevice = async () => (await loadState()).device !== null
+/** Identifier of the device key stored, read alone; null when none. */
+export async function loadDeviceId() {
+  return (
+    parse<DeviceCredentials>(
+      await SecureStore.getItemAsync(keys.device, options),
+      (key) => typeof key.id === 'string',
+    )?.id ?? null
+  )
+}
 
 export const saveAccess = (pass: AccessPass | null) => save(keys.access, pass)
 export const saveDevice = (device: DeviceCredentials | null) =>

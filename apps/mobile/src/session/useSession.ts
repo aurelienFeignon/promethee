@@ -7,6 +7,7 @@ import { accessExpired, accessExpiry } from '../access'
 import { createMobileClient } from '../api'
 import type { MobileClient } from '../api'
 import { deviceKeyRotationMs } from '../config'
+import { kept } from '../cache'
 import { contentStaleTime } from '../learning/queries'
 import type { NetworkStatus } from '../network'
 import type { OfflineCache } from '../offline'
@@ -30,6 +31,7 @@ export const profileKey = ['profile'] as const
 export function useProfile(client: MobileClient) {
   return useQuery({
     queryKey: profileKey,
+    ...kept,
     queryFn: ({ signal }) => client.getProfile(signal),
     staleTime: contentStaleTime,
   })
@@ -68,14 +70,19 @@ export function useSession(
     [server],
   )
 
-  /** Forgets the key and every read of the account, memory and phone. */
+  /**
+   * Forgets the key and every read of the account, in memory and, by
+   * `erased`, on the phone. Sign-in opens even if the store fails.
+   */
   const forgetDevice = useCallback(
-    async (queries: QueryClient) => {
+    async (queries: QueryClient, erased = cache.wipe()) => {
       device.current = null
-      const erased = cache.wipe()
       queries.clear()
-      await Promise.all([erased, saveDevice(null)])
-      setPhase({ name: 'signIn' })
+      try {
+        await Promise.all([erased, saveDevice(null)])
+      } finally {
+        setPhase({ name: 'signIn' })
+      }
     },
     [cache],
   )
@@ -91,12 +98,8 @@ export function useSession(
    * reach, a signed-in device opens home on the reads kept on the phone.
    */
   const probe = useCallback(async () => {
-    const sent = network.start()
-    try {
-      await client.getInfo()
-      network.settled(sent)
-    } catch (error) {
-      network.settled(sent, error)
+    const error = await network.probe(() => client.getInfo())
+    if (error) {
       const code = errorCode(error)
       if (code === 'ACCESS_REQUIRED') return reopenAccess()
       if (
@@ -166,17 +169,17 @@ export function useSession(
     async signIn(payload: DeviceSignIn, queries: QueryClient) {
       // Its errors reach handleError through the mutation cache.
       const result = await client.signInDevice(payload)
+      // Nothing read before this account may show or stay on the phone;
+      // home lets its reads be written (`claim`).
+      await cache.wipe()
+      queries.clear()
       device.current = {
         id: result.device.id,
         token: result.token,
         issuedAt: Date.now(),
       }
       await saveDevice(device.current)
-      // Nothing read before this account may show or stay on the phone.
-      await cache.wipe()
-      queries.clear()
       queries.setQueryData<Profile>(profileKey, result.profile)
-      await cache.claim(result.profile.id, queries)
       setPhase({ name: 'home' })
     },
     /**
@@ -184,7 +187,8 @@ export function useSession(
      * the phone go first, even when the revocation fails.
      */
     async signOut(queries: QueryClient) {
-      await cache.wipe()
+      const erased = cache.wipe()
+      await erased
       const key = device.current
       if (key) {
         try {
@@ -195,7 +199,7 @@ export function useSession(
             throw error
         }
       }
-      await forgetDevice(queries)
+      await forgetDevice(queries, erased)
     },
     /** Errors of the workshop requests that end the Access pass or the key. */
     async handleError(error: unknown, queries: QueryClient) {

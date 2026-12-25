@@ -226,7 +226,6 @@ export function App({
       },
     })
     network.watch(client)
-    cache.configure(client)
     return client
   })
   useEffect(() => {
@@ -245,7 +244,13 @@ export function App({
     },
     [cache, queries],
   )
-  useAppFocus()
+  // Android may end the app once in the background: write the reads now.
+  useAppFocus(
+    useCallback(
+      () => void cache.flush(queries).catch(() => undefined),
+      [cache, queries],
+    ),
+  )
   if (!i18n) return null
   return (
     <SafeAreaProvider>
@@ -255,6 +260,8 @@ export function App({
             <PersistQueryClientProvider
               client={queries}
               persistOptions={cache.options}
+              onSuccess={() => cache.restored(queries)}
+              onError={() => cache.restored(queries)}
             >
               {server ? (
                 <Workshop

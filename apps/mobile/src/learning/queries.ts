@@ -3,7 +3,7 @@ import type { QueryClient, QueryKey } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import type { ExerciseChoice } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
-import { editCache } from '../cache'
+import { editCache, kept } from '../cache'
 import type { MobileClient } from '../api'
 import { useExclusive } from '../exclusive'
 import type { LessonSlugs } from '../navigation'
@@ -66,6 +66,7 @@ export function useCatalog({ client }: Learner) {
   const language = useLanguage()
   return useQuery({
     queryKey: ['catalog', language],
+    ...kept,
     queryFn: ({ signal }) => client.getCatalog(signal),
     staleTime: contentStaleTime,
   })
@@ -75,6 +76,7 @@ export function useCourse({ client }: Learner, courseSlug: string) {
   const language = useLanguage()
   return useQuery({
     queryKey: ['course', courseSlug, language],
+    ...kept,
     queryFn: ({ signal }) => client.getCourse(courseSlug, signal),
     staleTime: contentStaleTime,
   })
@@ -83,6 +85,7 @@ export function useCourse({ client }: Learner, courseSlug: string) {
 export function useLearningProgress({ client, userId }: Learner) {
   return useQuery({
     queryKey: ['learning-progress', userId],
+    ...kept,
     queryFn: ({ signal }) => client.getLearningProgress(signal),
   })
 }
@@ -91,6 +94,7 @@ export function useLearningResume({ client, userId }: Learner) {
   const language = useLanguage()
   return useQuery({
     queryKey: ['learning-resume', userId, language],
+    ...kept,
     queryFn: ({ signal }) => client.getLearningResume(signal),
   })
 }
@@ -99,6 +103,7 @@ export function useLearningResume({ client, userId }: Learner) {
 export function useRewards({ client, userId }: Learner, enabled: boolean) {
   return useQuery({
     queryKey: ['learning-rewards', userId],
+    ...kept,
     queryFn: ({ signal }) => client.getRewards(signal),
     enabled,
   })
@@ -108,6 +113,7 @@ export function useLesson(lesson: LessonRef) {
   const language = useLanguage()
   return useQuery({
     queryKey: ['lesson', ...slugs(lesson), language],
+    ...kept,
     queryFn: ({ signal }) => lesson.client.getLesson(...slugs(lesson), signal),
     staleTime: contentStaleTime,
   })
@@ -116,6 +122,7 @@ export function useLesson(lesson: LessonRef) {
 export function useBookmark(lesson: LessonRef) {
   return useQuery({
     queryKey: learnerLessonKey('lesson-bookmark', lesson),
+    ...kept,
     queryFn: ({ signal }) =>
       lesson.client.getBookmark(...slugs(lesson), signal),
   })
@@ -147,6 +154,7 @@ export function useSaveBookmark(lesson: LessonRef) {
 export function useCompletion(lesson: LessonRef) {
   return useQuery({
     queryKey: learnerLessonKey('lesson-completion', lesson),
+    ...kept,
     queryFn: ({ signal }) =>
       lesson.client.getLessonCompletion(...slugs(lesson), signal),
   })
@@ -177,6 +185,7 @@ export function useExercise(lesson: LessonRef) {
   const queryKey = [...prefix, language]
   const exercise = useQuery({
     queryKey,
+    ...kept,
     queryFn: ({ signal }) =>
       lesson.client.getExercise(...slugs(lesson), signal),
   })
@@ -209,6 +218,7 @@ export function useRealization(lesson: LessonRef) {
   const queryKey = learnerLessonKey('lesson-realization', lesson)
   const current = useQuery({
     queryKey,
+    ...kept,
     queryFn: ({ signal }) =>
       lesson.client.getRealization(...slugs(lesson), signal),
   })

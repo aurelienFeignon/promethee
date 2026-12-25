@@ -46,14 +46,19 @@ export function createNetworkStatus() {
   return {
     start,
     settled,
-    /** Sends a request outside the cache, such as a probe. */
+    /**
+     * Sends a request outside the cache, such as a probe: its error, or
+     * undefined once it succeeded.
+     */
     probe: async (request: () => Promise<unknown>) => {
       const sent = start()
       try {
         await request()
         settled(sent)
+        return undefined
       } catch (error) {
         settled(sent, error)
+        return error
       }
     },
     /** Follows every query and mutation of the client. */

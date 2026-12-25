@@ -88,6 +88,26 @@ export function mockApi(routes: Record<string, Route>) {
   return calls
 }
 
+/**
+ * `mockApi` on a phone whose network can be cut: while `network.online`
+ * is false, every route fails as a lost network.
+ */
+export function offlineServer(routes: Record<string, Reply>) {
+  const network = { online: true }
+  const calls = mockApi(
+    Object.fromEntries(
+      Object.entries(routes).map(([route, reply]) => [
+        route,
+        () => {
+          if (!network.online) throw new TypeError('Network request failed')
+          return reply
+        },
+      ]),
+    ),
+  )
+  return { calls, network }
+}
+
 /** Requests sent with this method to this path. */
 export const sentTo = (calls: Sent[], method: string, path: string) =>
   calls.filter((call) => call.method === method && call.path === path)
