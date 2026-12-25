@@ -6,6 +6,7 @@ import {
   isAssistantCode,
   privilegeCodes,
 } from '@promethee/contracts'
+import { autonomyAllowed } from '../auth/age.js'
 import type {
   AccountStatus,
   ApiErrorCode,
@@ -68,7 +69,7 @@ interface GrantRecord {
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 /** The key named in the `config` of an `ai.chat`, or null. */
-function credentialOf(config: unknown) {
+export function credentialOf(config: unknown) {
   const id =
     config && typeof config === 'object' && 'credentialId' in config
       ? config.credentialId
@@ -166,12 +167,7 @@ function childAssistantHolds(
       code as keyof typeof assistantRequirements
     ].every((needed) => can(actor, needed, context))
   const grant = actor.assistant
-  return Boolean(
-    grant?.credentialId &&
-    grant.grantedById === grantor &&
-    grant.consented &&
-    grant.assented,
-  )
+  return Boolean(grant?.credentialId && grant.consented && grant.assented)
 }
 
 /**
@@ -202,10 +198,13 @@ export function can(
   if (!mode) return false
   if (isAssistantCode(code) && !childAssistantHolds(actor, code, context))
     return false
-  return (
-    mode === 'AUTONOMOUS' ||
-    (mode === 'WITH_ADULT' && context.adultPresent === true)
-  )
+  // A code of the assistant is never autonomous before 9 (A3), even when
+  // stored so before the rule or before a correction of the birth month.
+  const autonomous =
+    mode === 'AUTONOMOUS' &&
+    (!isAssistantCode(code) || autonomyAllowed(actor.birth, new Date()))
+  // Otherwise the mode is WITH_ADULT, as stored or as read before 9.
+  return autonomous || context.adultPresent === true
 }
 
 /**

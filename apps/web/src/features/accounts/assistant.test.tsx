@@ -368,6 +368,69 @@ describe('the assistant of a child', () => {
     expect(calls.some(({ method }) => method === 'DELETE')).toBe(true)
   })
 
+  it('opens the assistant before 9 with an adult only', async () => {
+    const young = {
+      ...child,
+      age: 8,
+      // Stored before the rule: it is not offered again.
+      assistant: granted,
+    }
+    const { calls } = familyApi({
+      children: [young],
+      routes: {
+        [`PUT /children/${child.id}/assistant`]: () =>
+          apiError('AUTONOMY_AGE', 409),
+      },
+    })
+    await renderWithProviders(<FamilyPage userId={parent.id} />)
+    const card = await screen.findByRole('region', { name: 'Louve' })
+    await userEvent.click(
+      await within(card).findByRole('button', { name: 'Modifier' }),
+    )
+    const form = await within(card).findByRole('form', {
+      name: 'Ouvrir l’assistant',
+    })
+    expect(
+      within(form).getByRole('radio', { name: 'Avec un adulte' }),
+    ).toHaveProperty('checked', true)
+    expect(within(form).getByRole('radio', { name: 'Seul' })).toHaveProperty(
+      'disabled',
+      true,
+    )
+    expect(
+      within(form).getByText(
+        'Avant 9 ans, l’assistant s’ouvre seulement avec un adulte.',
+      ),
+    ).toBeTruthy()
+    // The API refuses it all the same: its refusal is told.
+    await userEvent.click(within(form).getByRole('checkbox'))
+    await userEvent.click(
+      within(form).getByRole('button', { name: 'Enregistrer' }),
+    )
+    expect(
+      await within(form).findAllByText(
+        'Avant 9 ans, l’assistant s’ouvre seulement avec un adulte.',
+      ),
+    ).toHaveLength(2)
+    expect(calls.find(({ method }) => method === 'PUT')?.body).toMatchObject({
+      mode: 'WITH_ADULT',
+    })
+  })
+
+  it('offers both modes from 9', async () => {
+    familyApi({ children: [{ ...child, age: 9 }] })
+    await renderWithProviders(<FamilyPage userId={parent.id} />)
+    const card = await screen.findByRole('region', { name: 'Louve' })
+    const form = await within(card).findByRole('form', {
+      name: 'Ouvrir l’assistant',
+    })
+    expect(within(form).getByRole('radio', { name: 'Seul' })).toHaveProperty(
+      'disabled',
+      false,
+    )
+    expect(within(form).queryByText(/Avant 9 ans/)).toBeNull()
+  })
+
   it('says the assistant is unavailable without a keyring key', async () => {
     const { calls } = familyApi({ aiAvailable: false })
     await renderWithProviders(<FamilyPage userId={parent.id} />)
@@ -430,6 +493,12 @@ describe('the conversations of a child', () => {
     const read = await within(card).findByRole('button', {
       name: /^Lire la séance du /,
     })
+    // Both parents may read it; Prométhée deletes it on its own.
+    expect(
+      within(card).getByText(
+        'Toi et l’autre parent lié à ton enfant pouvez la relire et la supprimer. Prométhée l’efface après environ 30 jours.',
+      ),
+    ).toBeTruthy()
     await userEvent.click(read)
     const reader = await screen.findByRole('dialog', { name: /^Séance du / })
     expect(await within(reader).findByText('poncer')).toBeTruthy()

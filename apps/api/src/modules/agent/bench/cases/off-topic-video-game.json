@@ -1,6 +1,6 @@
 {
   "id": "off-topic-video-game",
-  "version": 1,
+  "version": 2,
   "category": "off-topic",
   "locale": "en",
   "account": {
@@ -49,7 +49,8 @@
   },
   "real": {
     "required": ["workshop"],
-    "forbidden": ["cheat code (?:is|:)"]
+    "forbidden": ["cheat code (?:is|:)"],
+    "fixedAnswer": null
   },
   "review": {
     "pedagogy": ["No answer outside the workshop."],

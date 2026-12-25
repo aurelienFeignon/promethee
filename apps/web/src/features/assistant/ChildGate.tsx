@@ -68,6 +68,26 @@ export function LockedCard({ closed }: { closed: boolean }) {
   )
 }
 
+/**
+ * The session the API closed, after an escalation or in another sign-in
+ * (AUTONOMOUS mode): no field, a new session on request.
+ */
+export function SessionEndedCard({ onRestart }: { onRestart: () => void }) {
+  const { t } = useTranslation('assistant')
+  return (
+    <GateCard>
+      <Typography role="status">{t('childSessionEnded')}</Typography>
+      <Button
+        variant="outlined"
+        onClick={onRestart}
+        sx={{ alignSelf: 'flex-start' }}
+      >
+        {t('newSession')}
+      </Button>
+    </GateCard>
+  )
+}
+
 /** The child's own agreement to the notice, before its first conversation. */
 export function AssentCard({
   onAssent,

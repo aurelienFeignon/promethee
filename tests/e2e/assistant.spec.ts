@@ -188,7 +188,7 @@ test('a child without the right sees the assistant closed to it', async ({
   const panel = page.getByRole('dialog', { name: 'Assistant' })
   await expect(
     panel.getByText(
-      'L’assistant n’est pas ouvert pour toi. Demande à ton parent.',
+      'L’assistant n’est pas ouvert pour toi. Demande à ton adulte.',
     ),
   ).toBeVisible()
   await expect(panel.getByLabel('Ta question')).toHaveCount(0)

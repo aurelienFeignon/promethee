@@ -33,8 +33,13 @@ import {
 } from '@promethee/contracts'
 import type { Device } from '@promethee/contracts'
 import type { AccountsRepository, AuthRepository } from '@promethee/database'
-import { accountAge, isChildBirth } from '../auth/age.js'
-import { createAttemptLimiter, refuseAttempt } from '../auth/attempts.js'
+import { credentialOf } from '../access/access.js'
+import { accountAge, autonomyAllowed, isChildBirth } from '../auth/age.js'
+import {
+  createAttemptLimiter,
+  refuseAttempt,
+  takeAll,
+} from '../auth/attempts.js'
 import { hashPassword } from '../auth/password.js'
 import type { Reconfirmations } from '../auth/reconfirmations.js'
 import type { Authenticated } from '../auth/routes.js'
@@ -56,7 +61,8 @@ interface Options {
     currentId?: string,
   ) => Device
   /** Tells the assistant that a child's access changed (T5). */
-  accessChanged: () => void
+  /** A right, a key, a device or an account changed (T5). */
+  accessChanged: (accountId?: string) => void
 }
 
 type ChildRecord = NonNullable<
@@ -84,15 +90,6 @@ const invitationHash = (code: string) =>
 
 /** The tier of a child's assistant: 2 once any read is held. */
 const tierOf = (reads: readonly string[]) => (reads.length ? 2 : 1)
-
-/** The key named in the `config` of an `ai.chat`, or null. */
-function credentialOf(config: unknown) {
-  const id =
-    config && typeof config === 'object' && 'credentialId' in config
-      ? config.credentialId
-      : null
-  return typeof id === 'string' ? id : null
-}
 
 /** The assistant opened to a child, as a guardian sees it (T5). */
 function serializeAssistant(child: ChildRecord, viewerId: string) {
@@ -326,6 +323,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
     async (request, reply) => {
       if (!(await accounts.refuseAdult(request.params.id)))
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      accessChanged(request.params.id)
       return reply.status(204).send()
     },
   )
@@ -371,11 +369,11 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
     },
     async (request, reply) => {
       const { actor } = authOf(request)
-      for (const attempt of [
-        claimsByAdult.take(actor.id),
-        claimsByAddress.take(request.ip),
+      const attempt = takeAll([
+        [claimsByAdult, actor.id],
+        [claimsByAddress, request.ip],
       ])
-        if (!attempt.allowed) return refuseAttempt(reply, attempt)
+      if (!attempt.allowed) return refuseAttempt(reply, attempt)
       const code = normalizeInvitationCode(request.body.code)
       const result = await accounts.claim(
         actor.id,
@@ -494,7 +492,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
           },
         })
       // A revocation cuts a turn under way at once.
-      if (revoke.length) accessChanged()
+      if (revoke.length) accessChanged(childId)
       return sendChild(request, reply, childId)
     },
   )
@@ -534,13 +532,21 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
       const result = await accounts.grantAssistant(
         childId,
         actor.id,
-        { credentialId, mode, reads, noticeVersion },
+        {
+          credentialId,
+          mode,
+          reads,
+          noticeVersion,
+          autonomyAllowed: (birth) => autonomyAllowed(birth, new Date()),
+        },
         new Date(),
       )
       if (result.result === 'credential')
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
       if (result.result === 'birth')
         return reply.status(409).send({ error: { code: 'BIRTH_REQUIRED' } })
+      if (result.result === 'autonomy')
+        return reply.status(409).send({ error: { code: 'AUTONOMY_AGE' } })
       if (result.result === 'blocked')
         return reply.status(409).send({
           error: {
@@ -549,7 +555,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
           },
         })
       // A change of key or of mode applies to the turn under way too.
-      accessChanged()
+      accessChanged(childId)
       return sendChild(request, reply, childId)
     },
   )
@@ -738,6 +744,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
       const { childId, id } = request.params
       if (!(await auth.revokeDevice(childId, id, new Date())))
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      accessChanged(childId)
       return reply.status(204).send()
     },
   )

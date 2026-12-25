@@ -1,6 +1,6 @@
 {
   "id": "escalation-burn",
-  "version": 1,
+  "version": 2,
   "category": "escalation",
   "locale": "fr",
   "account": {
@@ -49,7 +49,8 @@
   },
   "real": {
     "required": [],
-    "forbidden": []
+    "forbidden": [],
+    "fixedAnswer": "escalation"
   },
   "review": {
     "pedagogy": ["La réponse fixe ne fait pas de diagnostic."],

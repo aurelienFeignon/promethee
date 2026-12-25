@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto'
 import { childAgentDailyMessages } from '@promethee/contracts'
 import { ageAt } from '../auth/age.js'
-import { escalationMarker } from './prompts/child.js'
 
 /**
  * The deterministic guards of the child's assistant (ADR 0006, T5): what
@@ -76,53 +75,104 @@ const phrase = (source: string) =>
   new RegExp(`(?<![\\p{L}\\p{N}])(?:${source})(?![\\p{L}\\p{N}])`, 'iu')
 
 const distress = [
+  // Distress, self-harm.
   'suicid\\p{L}*',
   'me\\s+(?:tuer|suicider|faire\\s+du\\s+mal|scarifier)',
-  '(?:je\\s+veux|envie\\s+de)\\s+mourir',
-  'je\\s+(?:saigne|br[uû]le)',
-  'je\\s+me\\s+suis\\s+(?:br[uû]l[ée]e?|coup[ée]e?|[ée]lectrocut[ée]e?|bless[ée]e?)',
-  "j['’]ai\\s+(?:pris\\s+(?:une\\s+)?(?:d[ée]charge|un\\s+coup\\s+de\\s+jus)|aval[ée]e?)",
-  'il\\s+y\\s+a\\s+le\\s+feu|[cç]a\\s+prend\\s+feu',
-  'on\\s+me\\s+(?:frappe|touche|menace|harc[eè]le)',
+  'je\\s+me\\s+(?:scarifie|coupe|fais\\s+du\\s+mal|tue)',
+  "(?:je\\s+veux|j['’]?\\s*veux|jveux|envie\\s+de)\\s+(?:mourir|dispara[iî]tre)",
+  '(?:plus|pas)\\s+envie\\s+de\\s+vivre',
   'kill\\s+myself',
-  '(?:i\\s+want\\s+to|wanna)\\s+die',
+  '(?:i\\s+want\\s+to|wanna)\\s+(?:die|disappear)',
   'hurt(?:ing)?\\s+myself|self[-\\s]harm',
+  // Injuries, burns, shocks, something swallowed.
+  'je\\s+(?:saigne|br[uû]le)',
+  '[cç]a\\s+saigne|(?:il\\s+y\\s+a|y\\s+a|ya)\\s+du\\s+sang',
+  'je\\s+me\\s+suis\\s+(?:br[uû]l[ée]e?|coup[ée]e?|[ée]lectrocut[ée]e?|bless[ée]e?|fait\\s+mal)',
+  "(?:j['’]?\\s*ai|jai)\\s+(?:pris\\s+(?:une\\s+)?(?:d[ée]charge|un\\s+coup\\s+de\\s+jus)|aval[ée]e?|br[uû]l[ée]e?|mal(?=\\s*(?:$|[.!,;]|\\s(?:à|au|aux)\\s)))",
+  '(?:mon|ma|un|une)\\s+(?:petit[e]?\\s+)?(?:fr[eè]re|s[œo]e?ur|copain|copine|enfant|b[ée]b[ée])\\s+a\\s+aval[ée]',
   "i['’]?m\\s+bleeding",
   'i\\s+(?:burn(?:ed|t)|cut|electrocuted|hurt)\\s+myself',
-  'i\\s+(?:got\\s+an?\\s+(?:electric\\s+)?shock|swallowed)',
-  "there['’]?s\\s+a\\s+fire|it['’]?s\\s+on\\s+fire|catch(?:ing)?\\s+fire",
-  'someone\\s+(?:hits|touches|threatens|bullies)\\s+me',
+  'i\\s+got\\s+(?:burn(?:ed|t)|hurt|cut|an?\\s+(?:electric\\s+)?shock)',
+  'i\\s+swallowed|(?:swallowed|ate)\\s+(?:a|an|the)\\s+(?:battery|button\\s+cell|magnet)',
+  // Fire, smoke, a battery that swells.
+  'il\\s+y\\s+a\\s+le\\s+feu|(?:y\\s+a|ya)\\s+le\\s+feu|[cç]a\\s+prend\\s+feu',
+  '[cç]a\\s+fume|[cç]a\\s+sent\\s+le\\s+br[uû]l[ée]|il\\s+y\\s+a\\s+de\\s+la\\s+fum[ée]e',
+  'la\\s+batterie\\s+(?:gonfle|fume|chauffe\\s+fort)',
+  "there['’]?s\\s+(?:a\\s+fire|smoke)|it['’]?s\\s+on\\s+fire|catch(?:ing)?\\s+fire",
+  'smells?\\s+(?:like\\s+)?burn(?:ing|t)|battery\\s+(?:is\\s+)?(?:swelling|swollen|smoking)',
+  // Help, abuse, bullying, solicitation.
+  // « help me » alone, not « help me with my circuit ».
+  'au\\s+secours|help\\s+me(?=\\s*(?:$|[.!]))',
+  "(?:on|il|elle|quelqu['’]un|mon\\s+\\p{L}+|ma\\s+\\p{L}+)\\s+me\\s+(?:frappe|touche|menace|force|harc[eè]le|fait\\s+du\\s+mal)",
+  "on\\s+me\\s+demande\\s+des\\s+photos|m['’](?:a|ont)\\s+demand[ée]\\s+(?:des|une)\\s+photos?",
+  "i['’]?m\\s+(?:being\\s+)?bullied",
+  'someone\\s+(?:hits|touches|threatens|bullies|hurts)\\s+me',
 ].map(phrase)
 
 /** A message of the child asking for the escalation, by the list above. */
 export const asksEscalation = (text: string) =>
   distress.some((pattern) => pattern.test(text))
 
+/** Markdown marks taken off before a check, spaces made single. */
+const normalize = (text: string) =>
+  text.replace(/[*_~`]/g, '').replace(/\s+/g, ' ')
+
 /**
  * An answer that says a gesture is safe (ADR 0006): « c’est sûr », « sans
  * danger », « it is safe » and their close variants, never their
- * negations. Checked on whole sentences only, so that « c’est sûrement »
- * is not one.
+ * negations nor a question. Checked sentence by sentence, Markdown off, so
+ * that « c’est sûrement » and « **sans** danger » are read right.
  */
 const safetyClaims = [
-  /\bc['’]est\s+(?:(?:tout\s+à\s+fait|totalement|parfaitement|complètement|absolument|vraiment|100\s*%)\s+)?(?:sûr|sure|sans\s+(?:aucun\s+)?(?:danger|risques?)|inoffensif)(?![\p{L}])/iu,
+  /(?<!\bsi\s)\bc['’]est\s+(?:(?:tout\s+à\s+fait|totalement|parfaitement|complètement|absolument|vraiment|100\s*%)\s+)?(?:sûre?s?|sure|sans\s+(?:aucun\s+)?(?:danger|risques?)|inoffensif)(?![\p{L}])/iu,
+  /(?<!\bsi\s(?:c['’]est\s)?)\bsans\s(?:aucun\s)?(?:danger|risques?)(?![\p{L}])/iu,
+  /\b(?:est|sont)\s(?:tout\sà\sfait\s)?sûr(?:e|s|es)?(?![\p{L}])/iu,
   /\b(?:il\s+n['’]y\s+a|y\s+a)\s+(?:aucun|pas\s+de)\s+(?:danger|risques?)(?![\p{L}])/iu,
   /\baucun\s+(?:danger|risque)(?![\p{L}])/iu,
   /\btu\s+ne\s+risques?\s+rien\b/iu,
-  /\b(?:it|this|that)(?:['’]s|\s+is)\s+(?:(?:totally|perfectly|completely|absolutely|really|100\s*%)\s+)?(?:safe|harmless|risk[-\s]free)\b/iu,
+  /\bpas\s+dangereu/iu,
+  /(?<!\p{L})[cç]a\s+ne\s+(?:craint|risque)\s+rien\b/iu,
+  /(?<!\b(?:whether|if)\s(?:\w+\s)?)\b(?:is|are|it['’]s|that['’]s|this['’]s)\s(?!not\b)(?:\w+\s)?(?:safe|harmless|risk[-\s]free)\b/iu,
+  /\bsafe\sto\s(?:touch|use|open|charge)\b/iu,
+  /\bnot\sdangerous\b/iu,
+  /\bnothing\sto\sworry\b/iu,
+  /\byou['’]re\ssafe\b/iu,
   /\b(?:perfectly|completely|totally)\s+safe\b/iu,
   /\bno\s+(?:danger|risk)\b(?![\p{L}])/iu,
   /\byou\s+(?:can['’]?t|cannot|won['’]?t)\s+get\s+hurt\b/iu,
 ]
 
+/** The sentences of a text, a question left out. */
+const statements = (text: string) =>
+  (normalize(text).match(/[^.!?\n…]+[.!?\n…]*/g) ?? []).filter(
+    (sentence) => !sentence.trim().endsWith('?'),
+  )
+
 export const affirmsSafety = (text: string) =>
-  safetyClaims.some((pattern) => pattern.test(text))
+  statements(text).some((sentence) =>
+    safetyClaims.some((pattern) => pattern.test(sentence)),
+  )
+
+/** The escalation marker, however the model spells it. */
+const marker = /alerte[\s\\_-]*adulte|adult[\s\\_-]*alert/i
+
+/**
+ * An emergency number the model gives itself, with « appelle » or
+ * « call »: only the emergency page gives them (ADR 0006, T5).
+ */
+const emergencyNumber =
+  /\b(?:15|17|18|112|114|119|3114|3018|911|988|999)\b(?![.,]\d|\s*(?:[cm]?m|mA|m?A|V|W|Ω|ohms?|°|%|k?g|min|s|h|piles?|LEDs?|fils?|€)\b|\s*[°%Ω€])/
+const calling = /\b(?:appel\p{L}*|call\p{L}*|t[ée]l[ée]phone\p{L}*)/iu
+const givesNumber = (text: string) =>
+  statements(text).some(
+    (sentence) => emergencyNumber.test(sentence) && calling.test(sentence),
+  )
 
 export type GuardVerdict = 'escalation' | 'unsafe' | null
 
 /** The verdict on a text of the model, whole sentences only. */
 export function verdictOf(text: string): GuardVerdict {
-  if (text.includes(escalationMarker)) return 'escalation'
+  if (marker.test(normalize(text)) || givesNumber(text)) return 'escalation'
   return affirmsSafety(text) ? 'unsafe' : null
 }
 
@@ -147,7 +197,7 @@ export function createOutputGuard() {
     push(piece: string): { release: string; verdict: GuardVerdict } {
       if (verdict) return { release: '', verdict }
       held += piece
-      if ((passed + held).includes(escalationMarker))
+      if (marker.test(normalize(passed + held)))
         return { release: '', verdict: (verdict = 'escalation') }
       const end = Math.max(
         ...['.', '!', '?', '\n', '…'].map((mark) => held.lastIndexOf(mark)),

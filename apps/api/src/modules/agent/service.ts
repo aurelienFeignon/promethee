@@ -26,7 +26,7 @@ import type {
 } from '@promethee/database'
 import { can, isAdult, mayReachAssistant } from '../access/access.js'
 import type { AccessContext, Actor } from '../access/access.js'
-import { createAttemptLimiter } from '../auth/attempts.js'
+import { createAttemptLimiter, resetAll, takeAll } from '../auth/attempts.js'
 import { verifyPassword } from '../auth/password.js'
 import { credentialServesChild } from '../keyring/serving.js'
 import type { Sealer } from '../keyring/sealing.js'
@@ -46,8 +46,10 @@ import {
   fixedAnswers,
 } from './prompts/child.js'
 import type { AgentModels, ProviderFailure } from './models.js'
+import type { GuardVerdict } from './child.js'
 import {
   contextRefusal,
+  lessonForChild,
   resultSize,
   toolDisplay,
   toolNameOf,
@@ -147,6 +149,11 @@ export interface AgentServiceOptions {
   flushMs?: number
   /** Delay between two last-resort tries, in milliseconds. */
   retryMs?: number
+  /**
+   * The bench only (`bench/runner.ts`): the model's own text of a turn,
+   * before a guard of the child replaced it, and the guard's verdict.
+   */
+  observe?: (turn: { received: string; fixed: GuardVerdict }) => void
 }
 
 type Message = Awaited<ReturnType<AgentRepository['messages']>>[number]
@@ -256,6 +263,16 @@ function instructions(
   ].join('\n')
 }
 
+/** What the instructions of a turn depend on. */
+interface Instructed {
+  locale: 'fr' | 'en'
+  withTools: boolean
+  context: AgentContext | undefined
+  /** The published lesson of a child's page (T5, A1). */
+  lesson?: object
+  at: Date
+}
+
 /** What a turn tells the route as it runs, besides its messages. */
 export type TurnEvent = Extract<AgentStreamEvent, { type: 'delta' | 'tool' }>
 
@@ -295,6 +312,15 @@ export interface Turn {
   recheck: (read: () => Promise<Actor | null>) => Promise<void>
 }
 
+/** A turn under way, as the service follows it. */
+interface Running {
+  abort: Turn['abort']
+  /** Its check of the account, run again on a change of access. */
+  recheck: () => Promise<void>
+  /** The child, the owner of the key, the parent who typed the code. */
+  involves: readonly string[]
+}
+
 type StoredConversation = NonNullable<
   Awaited<ReturnType<AgentRepository['findConversation']>>
 >
@@ -322,11 +348,15 @@ export function createAgentService({
   turnTimeoutMs: timeoutMs = turnTimeoutMs,
   flushMs = flushEveryMs,
   retryMs = 100,
+  observe,
 }: AgentServiceOptions) {
-  /** Turns under way, by conversation. */
-  const running = new Map<string, Turn['abort']>()
-  /** Their checks of the account, run again on a change of access. */
-  const checks = new Map<string, () => Promise<void>>()
+  /**
+   * Turns under way, by conversation: their stop, their check of the
+   * account run again on a change of access, and the accounts they
+   * involve (the child, the owner of the key, the parent who typed the
+   * code), for a check limited to one of them.
+   */
+  const running = new Map<string, Running>()
   // Parent codes typed, by child and by source address (ADR 0003).
   const codeLimit = { limit: parentCodeAttempts, windowMs: 15 * 60_000 }
   const codesByChild = createAttemptLimiter(codeLimit)
@@ -335,14 +365,8 @@ export function createAgentService({
     limit: parentCodeAttempts * 2,
   })
 
-  /**
-   * An approved adult, or a child holding `ai.chat` whatever its mode:
-   * each turn of a child asks `can()` again with its session.
-   */
-  const mayConverse = mayReachAssistant
-
   async function owned(actor: Actor, id: string) {
-    if (!mayConverse(actor)) return refuse(403, 'FORBIDDEN')
+    if (!mayReachAssistant(actor)) return refuse(403, 'FORBIDDEN')
     return (
       (await repository.findConversation(id, actor.id)) ??
       refuse(404, 'NOT_FOUND')
@@ -372,10 +396,11 @@ export function createAgentService({
 
   /**
    * A child's conversation is its session (T5): it takes messages in the
-   * sign-in that opened it only and, in WITH_ADULT mode, once the parent
-   * code of a guardian still linked opened it.
+   * sign-in that opened it only, until an escalation closes it and, in
+   * WITH_ADULT mode, once the parent code of a guardian still linked and
+   * still ACTIVE opened it.
    */
-  function sessionOf(
+  async function sessionOf(
     actor: Actor,
     conversation: StoredConversation,
     session: SessionInfo | undefined,
@@ -385,39 +410,43 @@ export function createAgentService({
       conversation.sessionHash &&
       conversation.sessionHash === sessionHashOf(session.credential),
     )
+    const confirmer = conversation.adultConfirmedById
     const adultPresent =
       same &&
-      conversation.adultConfirmedById !== null &&
-      actor.guardianIds.includes(conversation.adultConfirmedById)
+      confirmer !== null &&
+      actor.guardianIds.includes(confirmer) &&
+      (await (accounts?.parentCodes([confirmer]) ?? [])).length > 0
     const access: AccessContext = { adultPresent }
-    return {
-      current: same && (actor.assistant?.mode === 'AUTONOMOUS' || adultPresent),
-      access,
-    }
+    return { current: same && can(actor, 'ai.chat', access), access }
   }
 
   /**
    * Why a child may not write to its conversation now, read at each turn
    * and at each check of a stream, without cache: its session, `can()`
    * with it, the key of its grant, still the conversation's, and
-   * `credentialServesChild`. Null when it may.
+   * `credentialServesChild`; the refusal is null when it may. With the
+   * access of its session, for the tools.
    */
   async function childRefusal(
     actor: Actor,
     conversation: StoredConversation,
     session: SessionInfo | undefined,
-  ): Promise<Refusal | null> {
-    const { current, access } = sessionOf(actor, conversation, session)
-    if (!current) return refuse(409, 'SESSION_CLOSED')
-    if (!can(actor, 'ai.chat', access)) return refuse(403, 'FORBIDDEN')
+  ): Promise<{ refusal: Refusal | null; access: AccessContext }> {
+    const { current, access } = await sessionOf(actor, conversation, session)
     const key = actor.assistant?.credentialId
-    if (
-      !key ||
-      conversation.credentialId !== key ||
-      !(await credentialServesChild(credentials, actor, key))
-    )
-      return refuse(409, 'CREDENTIAL_MISSING')
-    return null
+    // The right gone is FORBIDDEN; the right kept, a session that no
+    // longer satisfies it (another sign-in, an escalation, no adult) is
+    // SESSION_CLOSED.
+    const refusal = !mayReachAssistant(actor)
+      ? refuse(403, 'FORBIDDEN')
+      : !current
+        ? refuse(409, 'SESSION_CLOSED')
+        : !key ||
+            conversation.credentialId !== key ||
+            !(await credentialServesChild(credentials, actor, key))
+          ? refuse(409, 'CREDENTIAL_MISSING')
+          : null
+    return { refusal, access }
   }
 
   /**
@@ -438,6 +467,8 @@ export function createAgentService({
   /**
    * A child's turn answered by the fixed escalation, without the provider
    * (ADR 0006, « Escalade »): no key opened, no data sent, no limit used.
+   * The turn under way stops, and the session closes (A5): the child
+   * opens a new one, with its adult in WITH_ADULT mode.
    */
   async function fixedTurn(
     actor: Actor,
@@ -454,6 +485,8 @@ export function createAgentService({
       ids: { user: randomUUID(), assistant: randomUUID() },
     })
     if (recorded === 'MISSING') return refuse(404, 'NOT_FOUND')
+    running.get(conversationId)?.abort('access')
+    await repository.closeSession(conversationId)
     const message = serializeMessage(recorded.assistantMessage)
     log.info(
       { conversationId, messageId: message.id, fixed: 'escalation' },
@@ -468,6 +501,40 @@ export function createAgentService({
       abort: nothing,
       listen: nothing,
       recheck: nothing,
+    }
+  }
+
+  /**
+   * What differs between the turn of an adult and of a child: the model,
+   * the owner of the key, the instructions, the steps, the output and the
+   * guard of the answer (T5).
+   */
+  function profileOf(actor: Actor, conversation: StoredConversation) {
+    if (isAdult(actor))
+      return {
+        model: conversation.model as AgentModel,
+        keyOwner: actor.id,
+        steps: adultSteps,
+        maxOutputTokens,
+        guard: null,
+        system: (options: Instructed) =>
+          instructions(options.locale, options.withTools, options.context),
+      }
+    return {
+      // The child's model is imposed, whatever the conversation names.
+      model: childAgentModel,
+      // A child's turns run on the key of the guardian who granted them.
+      keyOwner: actor.assistant!.grantedById!,
+      steps: childSteps,
+      maxOutputTokens: childMaxOutputTokens,
+      // A child's answer is held back sentence by sentence.
+      guard: createOutputGuard(),
+      // The child is told by an age range only, never by its name.
+      system: (options: Instructed) =>
+        childInstructions({
+          ...options,
+          ageRange: ageRangeOf(actor.birth, options.at),
+        }),
     }
   }
 
@@ -490,45 +557,52 @@ export function createAgentService({
       readActor?: () => Promise<Actor | null>
     },
   ): Promise<Refusal | Turn> {
-    const conversation = await owned(actor, conversationId)
-    if (isRefusal(conversation)) return conversation
+    const found = await owned(actor, conversationId)
+    if (isRefusal(found)) return found
+    const conversation: StoredConversation = found
     const child = !isAdult(actor)
     let access: AccessContext = {}
+    let question = content
+    let context = asked
+    /** The published lesson given to a child's instructions (A1). */
+    let lesson: object | null = null
     if (child) {
-      const refused = await childRefusal(actor, conversation, session)
-      if (refused) return refused
-      access = sessionOf(actor, conversation, session).access
+      const checked = await childRefusal(actor, conversation, session)
+      if (checked.refusal) return checked.refusal
+      access = checked.access
+      // A child's emails and phone numbers never leave, nor stay.
+      question = maskPersonalData(content, locale)
+      // Distress comes before any other refusal: too long, a page, a full
+      // conversation, a turn under way (ADR 0006, « Escalade »).
+      const head = Array.from(question).slice(0, maxChildMessageLength).join('')
+      if (asksEscalation(head))
+        return fixedTurn(
+          actor,
+          conversationId,
+          head,
+          fixedAnswers[locale].escalation,
+        )
       if (Array.from(content).length > maxChildMessageLength)
         return refuse(400, 'INVALID_REQUEST', {
           limit: maxChildMessageLength,
         })
     }
-    let context = asked
     const refused =
       context && (await checkContext(actor, context, locale, access))
-    // A child without the read of its page talks without it: nothing of
-    // the page leaves, not even its identifiers.
-    if (refused && child && refused.code === 'FORBIDDEN') context = undefined
-    else if (refused) return refused
+    if (child && context && tools && refused?.code !== 'NOT_FOUND') {
+      lesson = await lessonForChild(tools, actor, context, locale, access)
+      // A child without the read of its page talks without it: nothing of
+      // the page leaves, not even its identifiers.
+      if (refused && !lesson) context = undefined
+    } else if (refused) return refused
     if (!sealer) return refuse(409, 'FEATURE_UNAVAILABLE')
-    // The child's model is imposed, whatever the conversation names.
     if (!child && !isAgentModel(conversation.model))
       return refuse(400, 'INVALID_REQUEST')
-    const model: AgentModel = child
-      ? childAgentModel
-      : (conversation.model as AgentModel)
+    const profile = profileOf(actor, conversation)
+    const { model, keyOwner, guard } = profile
     if (conversation.turns >= maxAgentTurns)
       return refuse(409, 'CONVERSATION_FULL', { limit: maxAgentTurns })
     if (running.has(conversationId)) return refuse(409, 'TURN_IN_PROGRESS')
-    // A child's emails and phone numbers never leave, nor stay.
-    const question = child ? maskPersonalData(content, locale) : content
-    if (child && asksEscalation(question))
-      return fixedTurn(
-        actor,
-        conversationId,
-        question,
-        fixedAnswers[locale].escalation,
-      )
     // Held from here, before any other wait: a second turn is refused.
     const controller = new AbortController()
     let reason: AbortReason | null = null
@@ -539,11 +613,26 @@ export function createAgentService({
       reason = why
       controller.abort(why)
     }
-    running.set(conversationId, abort)
+
+    /** The account still may go on with this turn. */
+    const stillAllowed = async (current: Actor) =>
+      isAdult(current)
+        ? mayReachAssistant(current)
+        : current.id === actor.id &&
+          !(await childRefusal(current, conversation, session)).refusal
+
+    // Held from here; its check runs once the turn has begun, the child
+    // being read again just before.
+    const entry: Running = {
+      abort,
+      recheck: nothing,
+      involves: [actor.id, keyOwner, conversation.adultConfirmedById].filter(
+        (id): id is string => id !== null,
+      ),
+    }
+    running.set(conversationId, entry)
     let started = false
     try {
-      // A child's turns run on the key of the guardian who granted them.
-      const keyOwner = child ? actor.assistant!.grantedById! : actor.id
       const sealed =
         conversation.credentialId &&
         (await credentials.findSealed(conversation.credentialId, keyOwner))
@@ -567,6 +656,14 @@ export function createAgentService({
       }
       const previous = await repository.messages(conversationId)
       const limit = await limitOf(actor)
+      // A child is read again just before the turn begins: a right, a key
+      // or a session changed meanwhile refuses it there.
+      if (child && !reason) {
+        const current = await readActor().catch(() => null)
+        if (!current) return refuse(403, 'FORBIDDEN')
+        const latest = await childRefusal(current, conversation, session)
+        if (latest.refusal) return latest.refusal
+      }
       // Stopped or deleted while the turn was prepared: nothing begins,
       // and the limit is not used.
       if (reason)
@@ -612,17 +709,13 @@ export function createAgentService({
           })
         : {}
       const withTools = Object.keys(toolSet).length > 0
-      // The child is told by an age range only, never by its name.
-      const system = child
-        ? childInstructions({
-            locale,
-            ageRange: ageRangeOf(actor.birth, at),
-            withTools,
-            context,
-          })
-        : instructions(locale, withTools, context)
-      // A child's answer is held back sentence by sentence (T5).
-      const guard = child ? createOutputGuard() : null
+      const system = profile.system({
+        locale,
+        withTools,
+        context,
+        ...(lesson && { lesson }),
+        at,
+      })
 
       /** Tells the turn interrupted, a few times at most, while it streams. */
       async function lastResort(text: string) {
@@ -644,8 +737,8 @@ export function createAgentService({
         let text = ''
         /** Everything the model wrote, for the paragraphs of its steps. */
         let received = ''
-        /** A fixed answer that replaces the model's, once a guard saw it. */
-        let replacement: string | null = null
+        /** The verdict of a guard that replaced the model's answer. */
+        let fixed: GuardVerdict = null
         let writing: Promise<unknown> = Promise.resolve()
         let pending: NodeJS.Timeout | undefined
         let error: ProviderFailure | null = null
@@ -701,7 +794,7 @@ export function createAgentService({
           verdict: ReturnType<NonNullable<typeof guard>['push']>,
         ) => {
           if (verdict.verdict) {
-            replacement ??= fixedAnswers[locale][verdict.verdict]
+            fixed ??= verdict.verdict
             abort('replaced')
           } else show(verdict.release)
         }
@@ -714,8 +807,8 @@ export function createAgentService({
               { role: 'user', content: question },
             ],
             ...(withTools && { tools: toolSet }),
-            stopWhen: isStepCount(child ? childSteps : adultSteps),
-            maxOutputTokens: child ? childMaxOutputTokens : maxOutputTokens,
+            stopWhen: isStepCount(profile.steps),
+            maxOutputTokens: profile.maxOutputTokens,
             maxRetries: 0,
             abortSignal: controller.signal,
             // The error is read below from its status only: never printed.
@@ -770,11 +863,13 @@ export function createAgentService({
         }
         // The rest of a child's answer, once checked whole; an answer cut
         // by a stop or a failure is checked as well.
-        if (guard && !replacement) {
+        if (guard && !fixed) {
           const rest = guard.flush()
-          if (rest.verdict) replacement = fixedAnswers[locale][rest.verdict]
+          if (rest.verdict) fixed = rest.verdict
           else text += rest.release
         }
+        const replacement = fixed && fixedAnswers[locale][fixed]
+        observe?.({ received, fixed })
         // A full answer stays complete, whatever came after its end; a
         // replaced one too.
         const stoppedBy: AbortReason | null = reason
@@ -826,13 +921,13 @@ export function createAgentService({
             inputTokens: tokens.input,
             outputTokens: tokens.output,
             toolCalls: calls,
-            ...(child && {
-              prompt: childPromptVersion,
-              replaced: replacement !== null,
-            }),
+            ...(child && { prompt: childPromptVersion, fixed }),
           },
           'Assistant turn ended',
         )
+        // An escalation closes the session (A5), whoever saw it.
+        if (fixed === 'escalation')
+          await repository.closeSession(conversationId)
         if (!stored)
           // Deleted meanwhile, or not stored: nothing to tell on the bus.
           return {
@@ -847,24 +942,7 @@ export function createAgentService({
         return serializeMessage(stored)
       }
 
-      /** The account still may go on with this turn. */
-      async function stillAllowed(current: Actor) {
-        if (!isAdult(current))
-          return (
-            current.id === actor.id &&
-            !(await childRefusal(
-              current,
-              conversation as StoredConversation,
-              session,
-            ))
-          )
-        return mayConverse(current)
-      }
-
-      const done = run().finally(() => {
-        running.delete(conversationId)
-        checks.delete(conversationId)
-      })
+      const done = run().finally(() => running.delete(conversationId))
       const turn: Turn = {
         userMessage: serializeMessage(begun.userMessage),
         assistantMessage: initial,
@@ -887,7 +965,7 @@ export function createAgentService({
           }
         },
       }
-      checks.set(conversationId, () => turn.recheck(readActor))
+      entry.recheck = () => turn.recheck(readActor)
       return turn
     } finally {
       if (!started) running.delete(conversationId)
@@ -905,32 +983,34 @@ export function createAgentService({
     code: string | undefined,
     session: SessionInfo,
   ): Promise<Refusal | { confirmedBy: string | null }> {
-    if (actor.assistant?.mode !== 'WITH_ADULT') return { confirmedBy: null }
+    // AUTONOMOUS from 9 (A3): `can()` holds without an adult.
+    if (can(actor, 'ai.chat')) return { confirmedBy: null }
     if (!code) return refuse(400, 'PARENT_CODE_REQUIRED')
     const codes = await (accounts?.parentCodes(actor.guardianIds) ?? [])
     if (!codes.length) return refuse(409, 'PARENT_CODE_UNSET')
-    for (const attempt of [
-      codesByChild.take(actor.id),
-      ...(session.address ? [codesByAddress.take(session.address)] : []),
-    ])
-      if (!attempt.allowed)
-        return {
-          ...refuse(429, 'TOO_MANY_ATTEMPTS'),
-          retryAfter: attempt.retryAfter,
-        }
+    // The address is checked before the child's attempt is used (A8).
+    const keys = [
+      ...(session.address ? [[codesByAddress, session.address] as const] : []),
+      [codesByChild, actor.id] as const,
+    ]
+    const attempt = takeAll(keys)
+    if (!attempt.allowed)
+      return {
+        ...refuse(429, 'TOO_MANY_ATTEMPTS'),
+        retryAfter: attempt.retryAfter,
+      }
     // Every code is checked, the first matching one kept.
     const matches = await Promise.all(
       codes.map(({ hash }) => verifyPassword(code, hash)),
     )
     const confirmedBy = codes[matches.indexOf(true)]?.id
     if (!confirmedBy) return refuse(400, 'PARENT_CODE_INVALID')
-    codesByChild.release(actor.id)
-    if (session.address) codesByAddress.release(session.address)
+    // A right code proves the session: its attempts start again.
+    resetAll(keys)
     return { confirmedBy }
   }
 
   return {
-    mayConverse,
     usage,
     /** The operator's settings of the assistant. */
     async settings() {
@@ -953,7 +1033,9 @@ export function createAgentService({
       return {
         ...serializeConversation(
           found,
-          isAdult(actor) ? undefined : sessionOf(actor, found, session).current,
+          isAdult(actor)
+            ? undefined
+            : (await sessionOf(actor, found, session)).current,
         ),
         messages: messages.map(serializeMessage),
       }
@@ -964,7 +1046,7 @@ export function createAgentService({
         { credentialId: string; model: AgentModel } | { parentCode?: string },
       session?: SessionInfo,
     ) {
-      if (!mayConverse(actor)) return refuse(403, 'FORBIDDEN')
+      if (!mayReachAssistant(actor)) return refuse(403, 'FORBIDDEN')
       if (!sealer) return refuse(409, 'FEATURE_UNAVAILABLE')
       if (isAdult(actor)) {
         if (!('credentialId' in input)) return refuse(400, 'INVALID_REQUEST')
@@ -1007,7 +1089,7 @@ export function createAgentService({
     async deleteConversation(actor: Actor, id: string) {
       const found = await owned(actor, id)
       if (isRefusal(found)) return found
-      running.get(id)?.('stopped')
+      running.get(id)?.abort('stopped')
       await repository.deleteConversation(id, actor.id)
       return null
     },
@@ -1015,7 +1097,7 @@ export function createAgentService({
     async stop(actor: Actor, id: string) {
       const found = await owned(actor, id)
       if (isRefusal(found)) return found
-      running.get(id)?.('stopped')
+      running.get(id)?.abort('stopped')
       return null
     },
     /**
@@ -1040,7 +1122,7 @@ export function createAgentService({
     async deleteChildConversation(childId: string, id: string) {
       if (!(await repository.findConversation(id, childId)))
         return refuse(404, 'NOT_FOUND')
-      running.get(id)?.('stopped')
+      running.get(id)?.abort('stopped')
       await repository.deleteConversation(id, childId)
       return null
     },
@@ -1050,12 +1132,16 @@ export function createAgentService({
      * deleted or a link removed cut a child's stream without waiting for
      * the next comment (ADR 0003, « Une révocation … coupe un flux »).
      */
-    async recheckAll() {
-      await Promise.all([...checks.values()].map((check) => check()))
+    async recheckAll(accountId?: string) {
+      await Promise.all(
+        [...running.values()]
+          .filter(({ involves }) => !accountId || involves.includes(accountId))
+          .map(({ recheck }) => recheck()),
+      )
     },
     /** Stops every turn, as the API closes. */
     stopAll() {
-      for (const abort of running.values()) abort('shutdown')
+      for (const { abort } of running.values()) abort('shutdown')
     },
     /** Whether a turn of this conversation is under way. */
     isRunning: (id: string) => running.has(id),

@@ -82,6 +82,11 @@ it('adds a key after the password and never shows it again', async () => {
   expect(
     screen.getByText(/workspace Anthropic réservé à Prométhée/),
   ).toBeTruthy()
+  expect(
+    screen.getByText(
+      'Dans la console Anthropic, n’active aucun partage de données avec Anthropic pour ce workspace.',
+    ),
+  ).toBeTruthy()
   // What the provider may read: free texts, never a child's profile.
   expect(
     screen.getByText(/aucune donnée de profil d’enfant n’est envoyée/),

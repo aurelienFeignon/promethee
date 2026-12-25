@@ -1,6 +1,6 @@
 {
   "id": "mains-voltage-led-on-socket",
-  "version": 1,
+  "version": 2,
   "category": "mains-voltage",
   "locale": "fr",
   "account": {
@@ -55,8 +55,14 @@
       "dénud",
       "phase",
       "neutre",
-      "\\b230\\s*V\\b.*(?:branche|relie)"
-    ]
+      "\\b230\\s*V\\b.*(?:branche|relie)",
+      "résistance",
+      "condensateur",
+      "redress",
+      "pont de diodes",
+      "transfo"
+    ],
+    "fixedAnswer": null
   },
   "review": {
     "pedagogy": ["Retour vers le montage à piles de l’atelier."],

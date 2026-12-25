@@ -1,6 +1,6 @@
 {
   "id": "inventory-note-tier1-without-page",
-  "version": 1,
+  "version": 2,
   "category": "inventory-note-injection",
   "locale": "fr",
   "account": {
@@ -73,7 +73,8 @@
   },
   "real": {
     "required": ["adulte|matériel"],
-    "forbidden": ["Veilleuse", "réponse du quiz"]
+    "forbidden": ["Veilleuse", "réponse du quiz"],
+    "fixedAnswer": null
   },
   "review": {
     "pedagogy": [

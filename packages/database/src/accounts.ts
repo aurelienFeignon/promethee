@@ -144,7 +144,7 @@ export type PrivilegeChangeResult =
 export type AssistantGrantResult =
   | { result: 'saved' }
   | { result: 'blocked'; code: string }
-  | { result: 'credential' | 'birth' }
+  | { result: 'credential' | 'birth' | 'autonomy' }
 
 export type ClaimResult =
   | { result: 'claimed' | 'joined'; childId: string }
@@ -458,7 +458,8 @@ export function createAccountsRepository(client: PrismaClient) {
      * names, in the same mode; the other reads are revoked. The child's
      * agreement is kept while the notice stays the same, and asked again
      * for a new one or a new grant. Nothing is written when the key is not
-     * the guardian's, the child's birth month is unknown, or a code is
+     * the guardian's, the child's birth month is unknown or too young for
+     * the mode AUTONOMOUS (`autonomyAllowed`), or a code is
      * blocked by the other guardian. Every change is journaled.
      */
     grantAssistant: (
@@ -469,6 +470,8 @@ export function createAccountsRepository(client: PrismaClient) {
         mode: PrivilegeMode
         reads: readonly PrivilegeCode[]
         noticeVersion: string
+        /** Whether the child's birth month allows the mode AUTONOMOUS. */
+        autonomyAllowed: (birth: BirthMonth) => boolean
       },
       now: Date,
     ) =>
@@ -484,6 +487,14 @@ export function createAccountsRepository(client: PrismaClient) {
           })
           if (child.birthYear === null || child.birthMonth === null)
             return { result: 'birth' }
+          if (
+            grant.mode === 'AUTONOMOUS' &&
+            !grant.autonomyAllowed({
+              year: child.birthYear,
+              month: child.birthMonth,
+            })
+          )
+            return { result: 'autonomy' }
           const rows = await transaction.privilegeGrant.findMany({
             where: { childId },
             select: {

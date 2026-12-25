@@ -44,6 +44,7 @@ import {
 } from '@promethee/api-client'
 import type {
   AgentContext,
+  AgentConversation,
   AgentConversationDetail,
   AgentMissing,
   ApiError,
@@ -65,6 +66,7 @@ import {
   ChildHelpLinks,
   LockedCard,
   ParentCodeGate,
+  SessionEndedCard,
 } from './ChildGate'
 import type { ShownCall } from './ToolActivity'
 
@@ -98,6 +100,18 @@ const problemOf = (error: unknown): Problem => ({
   code: `errors:${errorCode(error)}`,
   params: (error as Partial<ApiError>).params,
 })
+
+/**
+ * The problem told to a child: a missing key is its adult's to fix, said
+ * in its own words.
+ */
+const childProblemOf = (error: unknown): Problem => {
+  const code = errorCode(error)
+  if (code === 'CREDENTIAL_MISSING') return { code: 'childCredentialMissing' }
+  // The API ended the session, after an escalation for one.
+  if (code === 'SESSION_CLOSED') return { code: 'childSessionEnded' }
+  return problemOf(error)
+}
 
 /** Longest wait for a turn of another tab: past it, the reads stop. */
 export const streamingPollMs = 90_000
@@ -318,6 +332,11 @@ export function AssistantPanel({
   // A child's conversation takes messages in the session that opened it.
   const sessionOpen = conversation?.current !== false
   const listed = chosen !== undefined || conversations.isSuccess
+  // A session the API closed, after an escalation or in another sign-in.
+  const ended =
+    child &&
+    (problem?.code === 'childSessionEnded' ||
+      (Boolean(current) && !loading && !sessionOpen))
   const needsCode =
     learner?.mode === 'WITH_ADULT' &&
     learner.assented &&
@@ -355,6 +374,16 @@ export function AssistantPanel({
       (data) => data && { ...data, messages: change(data.messages) },
     )
 
+  /** A conversation just opened becomes the one shown, still empty. */
+  function adopt(created: AgentConversation) {
+    queryClient.setQueryData(detailKey(created.id), {
+      ...created,
+      messages: [],
+    })
+    setChosen(created.id)
+    return created.id
+  }
+
   async function send(content: string) {
     const text = content.trim()
     if (!text || streaming) return
@@ -366,12 +395,11 @@ export function AssistantPanel({
     let closed = false
     try {
       if (!id) {
-        const created = await client.createAgentConversation(
-          child ? {} : { credentialId: keyValue, model },
+        id = adopt(
+          await client.createAgentConversation(
+            child ? {} : { credentialId: keyValue, model },
+          ),
         )
-        id = created.id
-        queryClient.setQueryData(detailKey(id), { ...created, messages: [] })
-        setChosen(id)
       }
       const conversationId = id
       let answer = ''
@@ -395,7 +423,11 @@ export function AssistantPanel({
             pendingText.current += event.text
             frame.current ??= requestAnimationFrame(showPending)
           } else {
-            showPending()
+            // The stored answer wins: a fixed answer replaces the text so far.
+            if (frame.current !== null) cancelAnimationFrame(frame.current)
+            frame.current = null
+            pendingText.current = ''
+            setStreaming((state) => state && { id: null, text: '' })
             patch(conversationId, (messages) => upsert(messages, event.message))
           }
         },
@@ -408,7 +440,7 @@ export function AssistantPanel({
       closed = child && code === 'PRIVILEGE_REQUIRED'
       // The session ended: WITH_ADULT asks the parent code again.
       if (child && code === 'SESSION_CLOSED') setChosen(null)
-      setProblem(problemOf(error))
+      setProblem(child ? childProblemOf(error) : problemOf(error))
     } finally {
       if (closed) {
         // The parent closed the assistant: the profile tells it again.
@@ -443,18 +475,13 @@ export function AssistantPanel({
     setGateBusy(true)
     setProblem(null)
     try {
-      const created = await client.createAgentConversation({ parentCode })
-      queryClient.setQueryData(detailKey(created.id), {
-        ...created,
-        messages: [],
-      })
-      setChosen(created.id)
+      adopt(await client.createAgentConversation({ parentCode }))
       void queryClient.invalidateQueries({
         queryKey: agentConversationsKey(userId),
       })
       setTimeout(() => input.current?.focus())
     } catch (error) {
-      setProblem(problemOf(error))
+      setProblem(childProblemOf(error))
     } finally {
       setGateBusy(false)
     }
@@ -525,6 +552,11 @@ export function AssistantPanel({
   const problemAlert = problem && (
     <Alert severity="error">{t(problem.code, { ...problem.params })}</Alert>
   )
+  const endedAlert = (
+    <Alert severity="info" role="status">
+      {t('childSessionEnded')}
+    </Alert>
+  )
   /** The card that stands in for the conversation, for a child. */
   const gate = !child ? null : !learner ? (
     <LockedCard closed={problem?.code === 'childClosed'} />
@@ -537,7 +569,7 @@ export function AssistantPanel({
   ) : needsCode ? (
     <ParentCodeGate
       busy={gateBusy}
-      problem={problemAlert}
+      problem={problemAlert ?? (ended && endedAlert)}
       onStart={startSession}
     />
   ) : null
@@ -697,7 +729,7 @@ export function AssistantPanel({
             </Stack>
           </Stack>
         )}
-        {child && !gate && (
+        {child && !gate && !ended && (
           <Stack sx={{ px: { xs: 3, lg: 5 }, pt: 3, alignItems: 'flex-start' }}>
             <Button
               size="small"
@@ -775,7 +807,18 @@ export function AssistantPanel({
             </>
           )}
         </Box>
-        {!gate && (
+        {/* A closed session stays readable, with no field to write in. */}
+        {!gate && ended && (
+          <Box sx={{ px: { xs: 3, lg: 5 }, pb: 3 }}>
+            <SessionEndedCard
+              onRestart={() => {
+                setChosen(null)
+                setProblem(null)
+              }}
+            />
+          </Box>
+        )}
+        {!gate && !ended && (
           <Stack
             component="form"
             onSubmit={submit}

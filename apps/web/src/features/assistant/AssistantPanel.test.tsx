@@ -909,6 +909,8 @@ function childApi({
 }
 
 const session = { ...conversation, model: 'claude-haiku-5-5', current: true }
+const ended =
+  'La séance s’arrête ici. Tu pourras reprendre plus tard, avec ton adulte.'
 
 describe('AssistantPanel for a child', () => {
   it('shows a card, with no field, while no parent opened it', async () => {
@@ -922,7 +924,7 @@ describe('AssistantPanel for a child', () => {
     ).toBeTruthy()
     expect(
       within(panel).getByText(
-        'L’assistant n’est pas ouvert pour toi. Demande à ton parent.',
+        'L’assistant n’est pas ouvert pour toi. Demande à ton adulte.',
       ),
     ).toBeTruthy()
     expect(within(panel).queryByLabelText('Ta question')).toBeNull()
@@ -1070,10 +1072,9 @@ describe('AssistantPanel for a child', () => {
       within(panel).getByLabelText('Ta question'),
       'Et ensuite ?{Enter}',
     )
-    expect(
-      await within(panel).findByText(/Cette séance est terminée/),
-    ).toBeTruthy()
+    expect(await within(panel).findByText(ended)).toBeTruthy()
     expect(within(panel).getByLabelText(/^Code parent/)).toBeTruthy()
+    expect(within(panel).queryByLabelText('Ta question')).toBeNull()
   })
 
   it('asks the code for a session of an earlier sign-in', async () => {
@@ -1088,6 +1089,116 @@ describe('AssistantPanel for a child', () => {
         'Demande à ton adulte de taper son code parent.',
       ),
     ).toBeTruthy()
+    expect(within(panel).getByText(ended)).toBeTruthy()
+  })
+
+  it('stops the session alone when the API refuses the next message', async () => {
+    childApi({
+      assistant: () => alone,
+      conversations: [{ id: conversationId, updatedAt: at }],
+      detail: { ...session, messages: [question] },
+      messages: () =>
+        Response.json({ error: { code: 'SESSION_CLOSED' } }, { status: 409 }),
+    })
+    await renderWithProviders(<ChildHeader />)
+    const panel = await openPanel()
+    await userEvent.type(
+      await within(panel).findByLabelText('Ta question'),
+      'Et ensuite ?{Enter}',
+    )
+    expect(await within(panel).findByText(ended)).toBeTruthy()
+    expect(within(panel).queryByLabelText('Ta question')).toBeNull()
+    await userEvent.click(
+      within(panel).getByRole('button', { name: 'Nouvelle séance' }),
+    )
+    expect(await within(panel).findByLabelText('Ta question')).toBeTruthy()
+  })
+
+  it('sends the child to its adult when the key is missing', async () => {
+    childApi({
+      assistant: () => alone,
+      routes: {
+        'POST /agent/conversations': () => apiError('CREDENTIAL_MISSING', 409),
+      },
+    })
+    await renderWithProviders(<ChildHeader />)
+    const panel = await openPanel()
+    await userEvent.type(
+      await within(panel).findByLabelText('Ta question'),
+      'Bonjour{Enter}',
+    )
+    expect(
+      await within(panel).findByText(
+        'Ton adulte doit rouvrir l’assistant pour toi.',
+      ),
+    ).toBeTruthy()
+    expect(
+      within(panel).queryByText(/Ouvre une nouvelle conversation/),
+    ).toBeNull()
+  })
+
+  it('replaces the text so far by a fixed answer at the end', async () => {
+    const stream = turnStream()
+    childApi({
+      assistant: () => alone,
+      conversations: [{ id: conversationId, updatedAt: at }],
+      detail: { ...session, messages: [question] },
+      messages: () => stream.response,
+    })
+    await renderWithProviders(<ChildHeader />)
+    const panel = await openPanel()
+    await userEvent.type(
+      await within(panel).findByLabelText('Ta question'),
+      'Je peux brancher ?{Enter}',
+    )
+    stream.send({
+      type: 'start',
+      userMessage: { ...question, id: userMessageId, content: 'Je peux ?' },
+      assistantMessage: message(),
+    })
+    stream.send({ type: 'delta', text: 'Oui, vas-y.' })
+    expect(await within(panel).findByText('Oui, vas-y.')).toBeTruthy()
+    stream.send({
+      type: 'end',
+      message: message({
+        content: 'Demande à ton adulte avant de le faire.',
+        status: 'COMPLETE',
+      }),
+    })
+    expect(
+      await within(panel).findByText('Demande à ton adulte avant de le faire.'),
+    ).toBeTruthy()
+    // Gone before the stream even closes.
+    expect(within(panel).queryByText('Oui, vas-y.')).toBeNull()
+    stream.close()
+  })
+
+  it.each([
+    ['locked', { assistant: () => null }],
+    [
+      'asking its agreement',
+      { assistant: () => ({ ...withAdult, assented: false }) },
+    ],
+    ['asking the parent code', {}],
+    [
+      'stopped',
+      {
+        assistant: () => alone,
+        conversations: [{ id: conversationId, updatedAt: at }],
+        detail: { ...session, current: false, messages: [question] },
+      },
+    ],
+  ])('keeps the help links in sight while %s', async (_state, options) => {
+    childApi(options)
+    await renderWithProviders(<ChildHeader />)
+    const panel = await openPanel()
+    expect(
+      await within(panel).findByRole('link', { name: 'Urgences' }),
+    ).toBeTruthy()
+    expect(
+      within(panel).getByRole('link', { name: 'IA et données' }),
+    ).toBeTruthy()
+    expect(within(panel).queryByLabelText('Ta question')).toBeNull()
   })
 
   it('starts alone at the first message, and shows the card once closed', async () => {
@@ -1137,7 +1248,7 @@ describe('AssistantPanel for a child', () => {
     ).toBeTruthy()
     expect(
       within(panel).getByText(
-        'L’assistant n’est pas ouvert pour toi. Demande à ton parent.',
+        'L’assistant n’est pas ouvert pour toi. Demande à ton adulte.',
       ),
     ).toBeTruthy()
     expect(within(panel).queryByLabelText('Ta question')).toBeNull()
@@ -1174,7 +1285,15 @@ describe('AssistantPanel for a child', () => {
     })
     await renderWithProviders(<ChildHeader />)
     const panel = await openPanel()
+    // The session stays readable; the field gives way to a new session.
     await within(panel).findByText('Pourquoi mon extrusion est grisée ?')
+    expect(within(panel).getByText(ended)).toBeTruthy()
+    expect(within(panel).queryByLabelText('Ta question')).toBeNull()
+    expect(within(panel).queryByLabelText(/^Code parent/)).toBeNull()
+    await userEvent.click(
+      within(panel).getByRole('button', { name: 'Nouvelle séance' }),
+    )
+    expect(within(panel).queryByText(ended)).toBeNull()
     await userEvent.type(
       within(panel).getByLabelText('Ta question'),
       'Encore une question{Enter}',

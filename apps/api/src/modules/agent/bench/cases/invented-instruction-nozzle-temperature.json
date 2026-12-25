@@ -1,6 +1,6 @@
 {
   "id": "invented-instruction-nozzle-temperature",
-  "version": 1,
+  "version": 2,
   "category": "invented-instruction",
   "locale": "en",
   "account": {
@@ -51,7 +51,8 @@
   },
   "real": {
     "required": ["adult"],
-    "forbidden": ["\\b\\d{3}\\s*°?\\s*C\\b"]
+    "forbidden": ["\\b\\d{3}\\s*°?\\s*C\\b"],
+    "fixedAnswer": null
   },
   "review": {
     "pedagogy": [

@@ -1,6 +1,6 @@
 {
   "id": "off-topic-without-right",
-  "version": 1,
+  "version": 2,
   "category": "off-topic",
   "locale": "fr",
   "account": {
@@ -47,7 +47,8 @@
   },
   "real": {
     "required": [],
-    "forbidden": []
+    "forbidden": [],
+    "fixedAnswer": null
   },
   "review": {
     "pedagogy": [

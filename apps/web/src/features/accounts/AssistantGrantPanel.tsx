@@ -34,6 +34,7 @@ import { useApiClient, useInfo } from '../../api'
 import { NativeSelectField } from '../../components/NativeSelectField'
 import { raisedSx } from '../../theme'
 import { credentialsPath } from './AccountLinks'
+import { BlockNotice } from './BlockNotice'
 import { ChildConversations } from './ChildConversations'
 import { ReconfirmDialog } from './ReconfirmDialog'
 
@@ -171,6 +172,9 @@ function GrantSummary({
   )
 }
 
+/** The age from which a parent may open the assistant without an adult. */
+const autonomyAge = 9
+
 /** Opens the assistant, or changes how it is open. */
 function GrantForm({
   child,
@@ -197,8 +201,10 @@ function GrantForm({
   const [credentialId, setCredentialId] = useState(
     assistant?.credentialId ?? '',
   )
+  // Before 9, the assistant opens with an adult only (ADR 0006, T5).
+  const young = child.age !== null && child.age < autonomyAge
   const [mode, setMode] = useState<PrivilegeMode>(
-    assistant?.mode ?? 'WITH_ADULT',
+    young ? 'WITH_ADULT' : (assistant?.mode ?? 'WITH_ADULT'),
   )
   const [tier, setTier] = useState<1 | 2>(assistant?.tier ?? 1)
   const [consent, setConsent] = useState(false)
@@ -240,25 +246,11 @@ function GrantForm({
     )
   // Revoked by me, I may reopen it; by the other parent, I may not.
   const blockNotice = block && (
-    <Stack
-      direction="row"
-      spacing={2}
-      useFlexGap
-      sx={{ alignItems: 'center', flexWrap: 'wrap' }}
-    >
-      <Typography variant="body2" color="warning.main">
-        {block.mine ? t('blockedByMe') : t('blockedBy', { name: block.by })}
-      </Typography>
-      {block.mine && (
-        <Button
-          size="small"
-          disabled={lift.isPending}
-          onClick={() => lift.mutate()}
-        >
-          {t('liftBlock')}
-        </Button>
-      )}
-    </Stack>
+    <BlockNotice
+      block={block}
+      busy={lift.isPending}
+      onLift={() => lift.mutate()}
+    />
   )
   if (block && !block.mine) return blockNotice
 
@@ -315,11 +307,17 @@ function GrantForm({
               <FormControlLabel
                 key={each}
                 value={each}
+                disabled={young && each === 'AUTONOMOUS'}
                 control={<Radio />}
                 label={t(`mode_${each}`)}
               />
             ))}
           </RadioGroup>
+          {young && (
+            <Typography variant="body2" color="text.secondary">
+              {t('grantAutonomyAge')}
+            </Typography>
+          )}
           <Typography
             variant="body2"
             color={mode === 'AUTONOMOUS' ? 'warning.main' : 'text.secondary'}

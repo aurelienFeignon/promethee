@@ -425,6 +425,34 @@ export async function contextRefusal(
   return found ? null : { status: 404, code: 'NOT_FOUND' }
 }
 
+/**
+ * The published lesson a child opened the panel on, as `lesson_read`
+ * gives it, for its instructions (ADR 0006, T5, A1): at tier 1 too, with
+ * `ai.chat` and the read of the courses only. Null when the child may not
+ * read it or when it is not published.
+ */
+export async function lessonForChild(
+  sources: ToolSources,
+  actor: Actor,
+  context: AgentContext,
+  locale: 'fr' | 'en',
+  access: AccessContext,
+): Promise<object | null> {
+  if (context.kind !== 'lesson') return null
+  if (
+    !(['ai.chat', 'courses.read'] as const).every((code) =>
+      can(actor, code, access),
+    )
+  )
+    return null
+  const { courseSlug, moduleSlug, lessonSlug } = context
+  const lesson = await toolDefinitions.lesson_read.run(
+    { courseSlug, moduleSlug, lessonSlug },
+    { sources, locale, actor, access },
+  )
+  return isToolError(lesson) ? null : lesson
+}
+
 export interface RegistryOptions {
   sources: ToolSources
   locale: 'fr' | 'en'

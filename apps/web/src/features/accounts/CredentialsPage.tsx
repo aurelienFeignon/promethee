@@ -197,6 +197,7 @@ export function CredentialsPage({ userId }: { userId: string }) {
               {t('keyProvider', { provider: t('provider_ANTHROPIC') })}
             </Typography>
             <Alert severity="warning">{t('keysAdvice')}</Alert>
+            <Typography color="text.secondary">{t('keysNoSharing')}</Typography>
             <Typography color="text.secondary">{t('keysData')}</Typography>
             {failure(addError)}
             <KeyFields

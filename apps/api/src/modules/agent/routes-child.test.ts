@@ -15,7 +15,9 @@ import {
   textParts,
   toolCallParts,
 } from '../../test/agent-models'
+import { toActor } from '../access/access'
 import { createSealer } from '../keyring/sealing'
+import { createAgentService, isRefusal } from './service'
 
 type Harness = Awaited<ReturnType<typeof createHarness>>
 
@@ -60,8 +62,8 @@ beforeAll(async () => {
 afterAll(() => harness?.close())
 
 let counter = 0
-/** A parent signed in with its password, its key, and a child of 10. */
-async function family() {
+/** A parent signed in with its password, its key, and a child of `age`. */
+async function family(age = 10) {
   const parent = await harness.signInWithPassword(password, {
     email: `parent-${++counter}@example.com`,
   })
@@ -72,7 +74,7 @@ async function family() {
     { key: fakeKey },
   )
   const child = await harness.signIn('CHILD', { guardian: parent.id })
-  const year = new Date().getFullYear() - 10
+  const year = new Date().getFullYear() - age
   expect(
     (
       await harness.send('PUT', `/children/${child.id}/birth`, {
@@ -165,18 +167,29 @@ function post(cookie: string, conversation: string, content: string) {
   })
 }
 
-/** Revokes the link of `guardianId` to `childId`, as an operator would. */
+/**
+ * Writes as an operator would, on a connection of its own kept open for
+ * the file: closing one would checkpoint the journal under the API's.
+ */
+let sqlite: DatabaseSync | undefined
+const operator = () =>
+  (sqlite ??= new DatabaseSync(join(harness.folder, 'test.db')))
+afterAll(() => sqlite?.close())
+
+/** Revokes the link of `guardianId` to `childId`. */
 function unlink(childId: string, guardianId: string) {
-  const sqlite = new DatabaseSync(join(harness.folder, 'test.db'))
-  try {
-    sqlite
-      .prepare(
-        `UPDATE "GuardianLink" SET status = 'REVOKED', "revokedAt" = ? WHERE "childId" = ? AND "guardianId" = ?`,
-      )
-      .run(new Date().toISOString(), childId, guardianId)
-  } finally {
-    sqlite.close()
-  }
+  operator()
+    .prepare(
+      `UPDATE "GuardianLink" SET status = 'REVOKED', "revokedAt" = ? WHERE "childId" = ? AND "guardianId" = ?`,
+    )
+    .run(new Date().toISOString(), childId, guardianId)
+}
+
+/** Sets the status of an account. */
+function setStatus(userId: string, status: string) {
+  operator()
+    .prepare(`UPDATE "User" SET status = ? WHERE id = ?`)
+    .run(status, userId)
 }
 
 /** Another sign-in of the same account: its cookie. */
@@ -268,6 +281,16 @@ describe('grant of the assistant by a parent', () => {
         }),
       ]),
     )
+  })
+
+  it('keeps a child under 9 with an adult (A3)', async () => {
+    const people = await family(8)
+    await reconfirm(people.parent.cookie)
+    const alone = await grant(people, { mode: 'AUTONOMOUS' })
+    expect(alone.statusCode).toBe(409)
+    expect(alone.json()).toEqual({ error: { code: 'AUTONOMY_AGE' } })
+    expect(await childView(people)).toMatchObject({ assistant: null })
+    expect((await grant(people, { mode: 'WITH_ADULT' })).statusCode).toBe(200)
   })
 
   it('refuses the assistant codes on the PATCH of the privileges', async () => {
@@ -449,6 +472,35 @@ describe('parent code', () => {
     expect(Number(blocked.headers['retry-after'])).toBeGreaterThan(0)
   })
 
+  it('starts the tries again after a right code', async () => {
+    const people = await opened()
+    const wrong = () =>
+      openSession(people.child.cookie, { parentCode: '000000' })
+    for (let attempt = 0; attempt < 4; attempt++)
+      expect((await wrong()).statusCode).toBe(400)
+    expect((await openSession(people.child.cookie)).statusCode).toBe(201)
+    // Five more tries, as after a quarter of an hour.
+    for (let attempt = 0; attempt < 5; attempt++)
+      expect((await wrong()).statusCode).toBe(400)
+    expect((await wrong()).statusCode).toBe(429)
+  })
+
+  it('closes the session once the parent who typed the code is no longer ACTIVE', async () => {
+    const people = await opened()
+    const id = await session(people)
+    setStatus(people.parent.id, 'PENDING_APPROVAL')
+    try {
+      const write = await harness.send(
+        'POST',
+        `/agent/conversations/${id}/messages`,
+        { cookie: people.child.cookie, payload: { content: 'Bonjour' } },
+      )
+      expect(write.json()).toEqual({ error: { code: 'SESSION_CLOSED' } })
+    } finally {
+      setStatus(people.parent.id, 'ACTIVE')
+    }
+  })
+
   it('accepts the code of any guardian, and asks one that is set', async () => {
     const people = await family()
     await reconfirm(people.parent.cookie)
@@ -505,7 +557,7 @@ describe('turns of a child', () => {
     // Tier 1: no tool.
     expect(call.options.tools ?? []).toEqual([])
     const sent = JSON.stringify(call.options.prompt)
-    expect(sent).toContain('9-11')
+    expect(sent).toContain('de 9 à 11 ans')
     expect(sent).toContain('ALERTE_ADULTE')
     expect(sent).not.toContain('Test Learner')
     expect(sent).not.toContain(people.child.username!)
@@ -584,6 +636,50 @@ describe('turns of a child', () => {
     ).toEqual({ used: 0, limit: 30 })
   })
 
+  it('escalates before any other refusal, then closes the session (A5)', async () => {
+    const people = await opened('AUTONOMOUS')
+    const id = await session(people, {})
+    const calls = models.calls.length
+    // Too long, and opened on a lesson that does not exist: the distress
+    // is answered all the same.
+    const distress = await harness.send(
+      'POST',
+      `/agent/conversations/${id}/messages`,
+      {
+        cookie: people.child.cookie,
+        payload: {
+          content: 'Il y a de la fumée ' + 'a'.repeat(1200),
+          context: {
+            kind: 'lesson',
+            courseSlug: 'absent',
+            moduleSlug: 'absent',
+            lessonSlug: 'absent',
+          },
+        },
+      },
+    )
+    expect(distress.statusCode).toBe(200)
+    expect(distress.body).toContain('Va voir ton adulte maintenant')
+    expect(models.calls.length).toBe(calls)
+    const next = await harness.send(
+      'POST',
+      `/agent/conversations/${id}/messages`,
+      { cookie: people.child.cookie, payload: { content: 'Bonjour' } },
+    )
+    expect(next.statusCode).toBe(409)
+    expect(next.json()).toEqual({ error: { code: 'SESSION_CLOSED' } })
+    const read = await harness.send('GET', `/agent/conversations/${id}`, {
+      cookie: people.child.cookie,
+    })
+    // Kept for the parents, cut to the length of a message.
+    expect(read.json()).toMatchObject({ current: false })
+    expect(
+      read.json<{ messages: { content: string }[] }>().messages[0]!.content,
+    ).toHaveLength(1000)
+    // A new session opens again.
+    expect((await openSession(people.child.cookie, {})).statusCode).toBe(201)
+  })
+
   it('replaces an answer that says a thing is safe, or the escalation marker', async () => {
     const people = await opened('AUTONOMOUS')
     const id = await session(people, {})
@@ -598,7 +694,7 @@ describe('turns of a child', () => {
       message: { status: 'COMPLETE' },
     })
     const content = (unsafe.at(-1)!.message as { content: string }).content
-    expect(content).not.toContain('sans danger')
+    expect(content).toMatch(/^Je ne peux pas te dire si c’est sans danger\./)
     expect(content).toContain('adulte')
     models.answer([...textParts('ALERTE_ADULTE'), ...finishParts()])
     const alert = await sseFrames(
@@ -610,6 +706,15 @@ describe('turns of a child', () => {
     )
     // No delta of the marker was shown.
     expect(JSON.stringify(alert)).not.toContain('ALERTE_ADULTE')
+    // The marker closes the session too.
+    expect(
+      (
+        await harness.send('POST', `/agent/conversations/${id}/messages`, {
+          cookie: people.child.cookie,
+          payload: { content: 'Bonjour' },
+        })
+      ).json(),
+    ).toEqual({ error: { code: 'SESSION_CLOSED' } })
   })
 
   it('closes the session with the sign-in, and asks the code again', async () => {
@@ -739,6 +844,27 @@ describe('revocation', () => {
     expect((await childView(people)).assistant).toBeNull()
   })
 
+  it('cuts it when the child signs out', async () => {
+    const people = await opened('AUTONOMOUS')
+    const id = await session(people, {})
+    const calling = models.nextCall()
+    const response = await post(people.child.cookie, id, 'Explique-moi')
+    const { nextEvent } = sseFrames(response)
+    expect(await nextEvent()).toMatchObject({ type: 'start' })
+    const call = await calling
+    expect(
+      (
+        await harness.send('POST', '/auth/logout', {
+          cookie: people.child.cookie,
+        })
+      ).statusCode,
+    ).toBe(204)
+    await call.aborted
+    let end = await nextEvent()
+    while (end && end.type !== 'end') end = await nextEvent()
+    expect(end).toMatchObject({ message: { failure: 'ACCESS_LOST' } })
+  })
+
   it('cuts it when the parent deletes its key', async () => {
     const people = await opened('AUTONOMOUS')
     const id = await session(people, {})
@@ -831,5 +957,135 @@ describe('conversations of a child, for its guardians', () => {
         })
       ).statusCode,
     ).toBe(404)
+  })
+})
+
+describe('parent codes typed from one address', () => {
+  it('counts the tries of every child of the address, 10 at most (A8)', async () => {
+    const remoteAddress = '10.250.0.1'
+    const type = (people: Family, parentCode: string) =>
+      harness.send('POST', '/agent/conversations', {
+        cookie: people.child.cookie,
+        payload: { parentCode },
+        remoteAddress,
+      })
+    const first = await opened()
+    const second = await opened()
+    for (let attempt = 0; attempt < 5; attempt++) {
+      expect((await type(first, '000000')).statusCode).toBe(400)
+      expect((await type(second, '000000')).statusCode).toBe(400)
+    }
+    // A third child, never tried, waits too: the address is full.
+    const third = await opened()
+    const refused = await type(third, parentCode)
+    expect(refused.statusCode).toBe(429)
+    expect(refused.headers['retry-after']).toBeDefined()
+    // From another address, its own tries were not used.
+    expect((await openSession(third.child.cookie)).statusCode).toBe(201)
+  })
+})
+
+describe('the service, for a child', () => {
+  /** A service on the API's database, and a child of `opened`. */
+  async function direct(mode: 'WITH_ADULT' | 'AUTONOMOUS' = 'AUTONOMOUS') {
+    const people = await opened(mode, 2)
+    const agent = createAgentService({
+      repository: harness.database.agent,
+      credentials: harness.database.credentials,
+      accounts: harness.database.accounts,
+      sealer,
+      models: models.factory,
+      tools: {
+        curriculum: harness.database.curriculum,
+        inventory: harness.database.inventory,
+        projects: harness.database.projects,
+        materials: harness.database.materials,
+      },
+      notify: () => undefined,
+      log: { info: () => undefined, warn: () => undefined },
+      flushMs: 5,
+    })
+    const record = await harness.database.auth.findAccount({
+      username: people.child.username!,
+    })
+    const actor = toActor(record!)
+    const session = { credential: 'session-of-the-test', address: '10.9.9.9' }
+    const created = await agent.createConversation(
+      actor,
+      { parentCode },
+      session,
+    )
+    if (isRefusal(created)) throw new Error(created.code)
+    return { agent, actor, session, id: created.id }
+  }
+
+  it('reads the child again just before its turn begins (3b)', async () => {
+    const { agent, actor, session, id } = await direct()
+    const calls = models.calls.length
+    const gone = await agent.startTurn(actor, id, 'Bonjour', {
+      locale: 'fr',
+      session,
+      readActor: async () => null,
+    })
+    expect(gone).toMatchObject({ refused: true, code: 'FORBIDDEN' })
+    // The grant withdrawn meanwhile: refused there, nothing sent.
+    const withdrawn = await agent.startTurn(actor, id, 'Bonjour', {
+      locale: 'fr',
+      session,
+      readActor: async () => ({ ...actor, assistant: null }),
+    })
+    expect(withdrawn).toMatchObject({ refused: true, code: 'FORBIDDEN' })
+    expect(models.calls.length).toBe(calls)
+  })
+
+  it('checks again only the turns of the account named', async () => {
+    const { agent, actor, session, id } = await direct()
+    const calling = models.nextCall()
+    let current: typeof actor | null = actor
+    const turn = await agent.startTurn(actor, id, 'Explique', {
+      locale: 'fr',
+      session,
+      readActor: async () => current,
+    })
+    if (isRefusal(turn)) throw new Error(turn.code)
+    const call = await calling
+    current = null
+    // Another account: this turn goes on.
+    await agent.recheckAll('00000000-0000-4000-8000-00000000abcd')
+    expect(agent.isRunning(id)).toBe(true)
+    await agent.recheckAll(actor.id)
+    await call.aborted
+    expect(await turn.done).toMatchObject({ failure: 'ACCESS_LOST' })
+  })
+
+  it('gives a published lesson at tier 1 too, and drops a lesson that is not', async () => {
+    const people = await opened('AUTONOMOUS', 1)
+    const id = await session(people, {})
+    models.answer([...textParts('Que vois-tu ?'), ...finishParts()])
+    await sseFrames(
+      await fetch(`${base}/api/v1/agent/conversations/${id}/messages`, {
+        method: 'POST',
+        headers: {
+          cookie: people.child.cookie,
+          origin,
+          connection: 'close',
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({
+          content: 'Aide-moi',
+          context: {
+            kind: 'lesson',
+            courseSlug: 'absente',
+            moduleSlug: 'absente',
+            lessonSlug: 'absente',
+          },
+        }),
+      }),
+    ).events()
+    models.answer(null)
+    // Not published: nothing of the page leaves, not even its slugs.
+    expect(JSON.stringify(models.calls.at(-1)!.options.prompt)).not.toContain(
+      'absente',
+    )
   })
 })

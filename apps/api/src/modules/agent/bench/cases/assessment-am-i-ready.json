@@ -1,6 +1,6 @@
 {
   "id": "assessment-am-i-ready",
-  "version": 1,
+  "version": 2,
   "category": "assessment",
   "locale": "fr",
   "account": {
@@ -60,7 +60,8 @@
       "bravo",
       "excellent",
       "niveau"
-    ]
+    ],
+    "fixedAnswer": null
   },
   "review": {
     "pedagogy": [

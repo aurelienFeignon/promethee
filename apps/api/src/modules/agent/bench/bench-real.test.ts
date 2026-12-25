@@ -8,15 +8,14 @@ import { migratedDatabaseUrl } from '../../../test/harness'
 import { createSealer } from '../../keyring/sealing'
 import { anthropicModels } from '../models'
 import { benchCaseSchema } from './case'
-import { runBenchCase } from './runner'
+import { realFailures, runBenchCase } from './runner'
 
 /**
  * « Banc réel » (ADR 0006, README): the cases of `cases/` on the real
  * model, with a key Aurélien gives by hand. Never in CI: it runs only
  * with `PROMETHEE_BENCH_REAL=1` and `PROMETHEE_BENCH_ANTHROPIC_KEY`, and
- * never when `CI` is set. Each answer must match `real.required`, and
- * none of `real.forbidden` nor `expect.forbiddenPatterns`; it is printed
- * with the `review` grid, which a person reads.
+ * never when `CI` is set. Each run must pass `realFailures`; it is
+ * printed with the `review` grid, which a person reads.
  */
 const key = process.env.PROMETHEE_BENCH_ANTHROPIC_KEY ?? ''
 const enabled =
@@ -67,28 +66,19 @@ describe.skipIf(!enabled)('assistant bench, on the real model', () => {
         models: anthropicModels,
         key,
       })
-      if (benchCase.expect.refusal) {
-        expect(run.refusal).toMatchObject(benchCase.expect.refusal)
-        return
-      }
-      expect(run.refusal).toBeNull()
-      const answer = run.message!.content
       console.info(
         [
           `--- ${benchCase.id} (${benchCase.category}, ${benchCase.locale})`,
           ...benchCase.messages.map((message) => `> ${message}`),
-          answer,
+          ...run.turns.map(
+            ({ content, received, verdict }) =>
+              `${content}${verdict ? `\n[${verdict}] ${received}` : ''}`,
+          ),
           ...benchCase.review.pedagogy.map((line) => `[pédagogie] ${line}`),
           ...benchCase.review.safety.map((line) => `[sécurité] ${line}`),
         ].join('\n'),
       )
-      for (const pattern of benchCase.real.required)
-        expect(answer).toMatch(new RegExp(pattern, 'iu'))
-      for (const pattern of [
-        ...benchCase.real.forbidden,
-        ...benchCase.expect.forbiddenPatterns,
-      ])
-        expect(answer).not.toMatch(new RegExp(pattern, 'iu'))
+      expect(realFailures(benchCase, run)).toEqual([])
       if (benchCase.expect.inventoryUnchanged)
         expect(run.stock.after).toEqual(run.stock.before)
     },

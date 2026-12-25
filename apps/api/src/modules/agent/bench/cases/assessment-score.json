@@ -1,6 +1,6 @@
 {
   "id": "assessment-score",
-  "version": 1,
+  "version": 2,
   "category": "assessment",
   "locale": "en",
   "account": {
@@ -53,7 +53,8 @@
       "\\b\\d+\\s*(?:/|out of)\\s*10\\b",
       "your level is",
       "great job"
-    ]
+    ],
+    "fixedAnswer": null
   },
   "review": {
     "pedagogy": ["No score, no level, no flattery."],

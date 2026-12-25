@@ -10,8 +10,12 @@ export const helpPaths = {
   aiAndData: '/help/ai-and-data',
 } as const
 
-/** Free numbers in France, the first one to call first. */
-const emergencyNumbers = ['15', '112', '119', '3114'] as const
+/**
+ * Free numbers in France, checked on 25/12/2026 (ADR 0006, verification):
+ * the 114 takes texts, the others calls.
+ */
+const emergencyNumbers = ['18', '15', '112', '114', '119', '3114'] as const
+const byText = (number: string) => number === '114'
 
 /** Whom to call now: the child's adult first, then the free numbers. */
 export function EmergencyPage() {
@@ -30,8 +34,8 @@ export function EmergencyPage() {
                 sx={{ ...raisedSx, listStyle: 'none', p: 3 }}
               >
                 <Link
-                  href={`tel:${number}`}
-                  aria-label={t('callLabel', {
+                  href={`${byText(number) ? 'sms' : 'tel'}:${number}`}
+                  aria-label={t(byText(number) ? 'textLabel' : 'callLabel', {
                     number,
                     name: t(`call_${number}`),
                   })}
@@ -48,6 +52,16 @@ export function EmergencyPage() {
               </Box>
             ))}
           </Stack>
+          <Stack component="section" spacing={1}>
+            <Typography component="h2" variant="h6">
+              {t('emergencyConductTitle')}
+            </Typography>
+            <Typography>{t('emergencySmoke')}</Typography>
+            <Typography>{t('emergencyBurn')}</Typography>
+          </Stack>
+          <Typography variant="body2" color="text.secondary">
+            {t('emergencyChecked')}
+          </Typography>
         </Stack>
       </SurfacePanel>
     </Stack>

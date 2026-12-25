@@ -128,8 +128,31 @@ describe('can, for the assistant of a child (ADR 0006, T5)', () => {
   const workshop = ['courses.read', 'inventory.read', 'projects.read'].map(
     (code) => ({ code, mode: 'AUTONOMOUS' as const }),
   )
+  /** A child of 10: old enough for the mode AUTONOMOUS (A3). */
+  const tenYearsAgo = new Date().getUTCFullYear() - 10
   const childWith = (...privileges: ActorRecord['privileges']) =>
-    toActor(record({ privileges }))
+    toActor(record({ privileges, birthYear: tenYearsAgo, birthMonth: 1 }))
+
+  it('never opens a code of the assistant alone before 9 (A3)', () => {
+    const young = (birthYear: number | null) =>
+      toActor(
+        record({
+          privileges: [chat(), ...workshop, read('ai.lessons.read')],
+          birthYear,
+          birthMonth: birthYear === null ? null : 1,
+        }),
+      )
+    const eight = young(new Date().getUTCFullYear() - 8)
+    // Stored AUTONOMOUS, read WITH_ADULT: the session's code is needed.
+    expect(can(eight, 'ai.chat')).toBe(false)
+    expect(can(eight, 'ai.chat', { adultPresent: true })).toBe(true)
+    expect(can(eight, 'ai.lessons.read')).toBe(false)
+    // The workshop codes keep their own mode.
+    expect(can(eight, 'courses.read')).toBe(true)
+    // Unknown birth: never alone.
+    expect(can(young(null), 'ai.chat')).toBe(false)
+    expect(can(young(tenYearsAgo), 'ai.chat')).toBe(true)
+  })
 
   it('opens ai.chat with the grant of a linked parent, its key and both accords', () => {
     const child = childWith(chat())

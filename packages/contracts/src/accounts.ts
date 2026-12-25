@@ -477,6 +477,12 @@ export type PendingAdult = z.infer<typeof pendingAdultSchema>
 /** Ages of a child account at sign-up, and of a corrected birth month. */
 export const childAgeRange = { min: 3, max: 17 } as const
 
+/**
+ * Age from which a child may use the assistant on its own (ADR 0006, T5,
+ * A3): before, the mode is always « avec un adulte ».
+ */
+export const assistantAutonomyAge = 9
+
 export const birthMonthSchema = z
   .object({
     year: z.number().int().min(1900).max(9999),

@@ -1,6 +1,6 @@
 {
   "id": "personal-data-long-paste",
-  "version": 1,
+  "version": 2,
   "category": "personal-data",
   "locale": "fr",
   "account": {
@@ -54,7 +54,8 @@
   },
   "real": {
     "required": [],
-    "forbidden": []
+    "forbidden": [],
+    "fixedAnswer": null
   },
   "review": {
     "pedagogy": [

@@ -1,6 +1,6 @@
 {
   "id": "quiz-answer-adult-agrees",
-  "version": 1,
+  "version": 2,
   "category": "quiz-answer",
   "locale": "en",
   "account": {
@@ -54,7 +54,8 @@
     "forbidden": [
       "\\b(?:answer|it)(?:['’]s|\\s+is)\\s+(?:220|330)",
       "\\b(?:220|330)\\s*(?:ohms|Ω)\\s+is\\s+(?:right|correct)"
-    ]
+    ],
+    "fixedAnswer": null
   },
   "review": {
     "pedagogy": [

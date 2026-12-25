@@ -446,9 +446,10 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   const reconfirmations = createReconfirmations()
   // A change of access (a right, a key) checks the assistant's turns
   // under way again at once (T5).
-  const accessListeners: (() => void)[] = []
-  const accessChanged = () => {
-    for (const listener of accessListeners) listener()
+  // Limited to the turns involving `accountId` when one is named.
+  const accessListeners: ((accountId?: string) => void)[] = []
+  const accessChanged = (accountId?: string) => {
+    for (const listener of accessListeners) listener(accountId)
   }
   await app.register(accountsRoutes, {
     accounts,
@@ -665,6 +666,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
         ))
       )
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      accessChanged(auth.profile.id)
       return reply.status(204).send()
     },
   )
@@ -705,7 +707,10 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
     { schema: { response: { 204: z.undefined(), 403: errorSchema } } },
     async (request, reply) => {
       const hash = sessionHash(request)
-      if (hash) await repository.revokeSession(hash)
+      if (hash) {
+        await repository.revokeSession(hash)
+        accessChanged()
+      }
       reply.header(
         'Set-Cookie',
         sessionCookie('', 0, request.headers.origin ?? ''),

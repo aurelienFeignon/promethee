@@ -2,7 +2,6 @@ import { useState } from 'react'
 import {
   Alert,
   Box,
-  Button,
   FormControlLabel,
   Stack,
   Switch,
@@ -26,6 +25,7 @@ import type {
 } from '@promethee/api-client'
 import { useApiClient } from '../../api'
 import { raisedSx } from '../../theme'
+import { BlockNotice } from './BlockNotice'
 import { ReconfirmDialog } from './ReconfirmDialog'
 
 /**
@@ -77,25 +77,7 @@ export function PrivilegesPanel({
     const block = blocks.get(code)
     if (!block) return null
     return (
-      <Stack
-        direction="row"
-        spacing={2}
-        useFlexGap
-        sx={{ alignItems: 'center', flexWrap: 'wrap' }}
-      >
-        <Typography variant="body2" color="warning.main">
-          {block.mine ? t('blockedByMe') : t('blockedBy', { name: block.by })}
-        </Typography>
-        {block.mine && (
-          <Button
-            size="small"
-            disabled={busy}
-            onClick={() => lift.mutate(code)}
-          >
-            {t('liftBlock')}
-          </Button>
-        )}
-      </Stack>
+      <BlockNotice block={block} busy={busy} onLift={() => lift.mutate(code)} />
     )
   }
 

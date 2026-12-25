@@ -39,7 +39,8 @@
   "PARENT_CODE_REQUIRED": "Your adult must type their parent code to start the session.",
   "PARENT_CODE_INVALID": "This parent code is not the right one. Your adult can try again.",
   "PARENT_CODE_UNSET": "Your adult has not chosen a parent code yet. They choose it in « Family and rights ».",
-  "SESSION_CLOSED": "This session is over. Start a new session.",
+  "SESSION_CLOSED": "The session stops here. You can start again later, with your adult.",
+  "AUTONOMY_AGE": "Before 9, the assistant opens with an adult only.",
   "BIRTH_REQUIRED": "First give the child’s birth month and year.",
   "NOTICE_OUTDATED": "The information text changed. Reload the page and read it again before you agree."
 }

@@ -30,7 +30,7 @@ interface Options extends KeyringOptions {
   authOf: (request: FastifyRequest) => Authenticated
   reconfirmations: Reconfirmations
   /** A key deleted or replaced cuts a child's turn under way (T5). */
-  accessChanged: () => void
+  accessChanged: (accountId?: string) => void
 }
 
 type Metadata = Awaited<ReturnType<CredentialsRepository['list']>>[number]
@@ -179,7 +179,7 @@ export const keyringRoutes: FastifyPluginAsync<Options> = async (
       })
       // Deleted meanwhile, from another session.
       if (!replaced) return sendError(reply, 404, 'NOT_FOUND')
-      accessChanged()
+      accessChanged(actor.id)
       return serialize(replaced)
     },
   )
@@ -200,11 +200,10 @@ export const keyringRoutes: FastifyPluginAsync<Options> = async (
     },
     async (request, reply) => {
       // Deleting never waits: no reconfirmation, no keyring key needed.
-      if (
-        !(await repository.remove(request.params.id, authOf(request).actor.id))
-      )
+      const { actor } = authOf(request)
+      if (!(await repository.remove(request.params.id, actor.id)))
         return sendError(reply, 404, 'NOT_FOUND')
-      accessChanged()
+      accessChanged(actor.id)
       return reply.status(204).send()
     },
   )

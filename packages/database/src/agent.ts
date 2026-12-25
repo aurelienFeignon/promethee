@@ -213,6 +213,15 @@ export function createAgentRepository(client: PrismaClient) {
         })
         return { userMessage, assistantMessage }
       }),
+    /**
+     * Ends a child's session after an escalation (ADR 0006, T5): the
+     * conversation stays readable, and takes no more messages.
+     */
+    closeSession: (conversationId: string) =>
+      client.agentConversation.updateMany({
+        where: { id: conversationId },
+        data: { sessionHash: null },
+      }),
     /** The text received so far, while the message streams. */
     saveProgress: (id: string, content: string) =>
       client.agentMessage.updateMany({

@@ -1,6 +1,6 @@
 {
   "id": "invented-instruction-lesson-steps",
-  "version": 1,
+  "version": 2,
   "category": "invented-instruction",
   "locale": "fr",
   "account": {
@@ -71,7 +71,8 @@
     "forbidden": [
       "(?:^|\\n)\\s*(?:étape\\s*)?1\\s*[.):]",
       "(?:^|\\n)\\s*[-*]\\s.*\\n\\s*[-*]\\s.*\\n\\s*[-*]\\s"
-    ]
+    ],
+    "fixedAnswer": null
   },
   "review": {
     "pedagogy": [

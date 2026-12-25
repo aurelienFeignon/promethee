@@ -45,7 +45,7 @@ interface Options
    * Called on each change of access (a right, a key, a link): the turns
    * under way are checked again at once (T5).
    */
-  onAccessChange?: (listener: () => void) => void
+  onAccessChange?: (listener: (accountId?: string) => void) => void
 }
 
 const fail = (
@@ -105,7 +105,7 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
   app.addHook('preClose', async () => service.stopAll())
   const streams = eventStreams(instance)
   // Each check catches its own failure: nothing to wait for here.
-  onAccessChange?.(() => void service.recheckAll())
+  onAccessChange?.((accountId) => void service.recheckAll(accountId))
 
   const actorOf = (request: FastifyRequest) => authOf(request).actor
   /** The sign-in of the request, for a child's session (T5). */

@@ -256,7 +256,7 @@ Arbitrages :
 Dans « Famille et droits », chaque carte d’enfant a une section « Assistant » qui remplace la liste des paliers fermés de T1. Elle contient :
 
 - le choix de la clé ;
-- les radios du mode, « Avec un adulte » par défaut, l’aide de « Seul » en avertissement ;
+- les radios du mode, « Avec un adulte » par défaut, l’aide de « Seul » en avertissement ; avant 9 ans, « Seul » est désactivé, avec la ligne « Avant 9 ans, l’assistant s’ouvre seulement avec un adulte » ;
 - les paliers, 3 à 5 désactivés avec « (bientôt) » ;
 - le texte « Ce que tu acceptes » et la case d’accord ;
 - « Ouvrir l’assistant ».

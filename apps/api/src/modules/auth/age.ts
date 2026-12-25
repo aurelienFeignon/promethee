@@ -1,4 +1,4 @@
-import { childAgeRange } from '@promethee/contracts'
+import { assistantAutonomyAge, childAgeRange } from '@promethee/contracts'
 import type { BirthMonth } from '@promethee/database'
 
 /**
@@ -17,6 +17,13 @@ export function accountAge(
   const { birthYear: year, birthMonth: month } = account
   return year === null || month === null ? null : ageAt({ year, month }, now)
 }
+
+/**
+ * A child may use the assistant on its own from `assistantAutonomyAge`
+ * (ADR 0006, T5, A3); never when its birth month is unknown.
+ */
+export const autonomyAllowed = (birth: BirthMonth | null, now: Date) =>
+  birth !== null && ageAt(birth, now) >= assistantAutonomyAge
 
 /** The birth month gives a child age (ADR 0003) at `now`. */
 export function isChildBirth(birth: BirthMonth, now: Date) {

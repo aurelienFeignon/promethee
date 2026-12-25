@@ -39,7 +39,8 @@
   "PARENT_CODE_REQUIRED": "Ton adulte doit taper son code parent pour commencer la séance.",
   "PARENT_CODE_INVALID": "Ce code parent n’est pas le bon. Ton adulte peut réessayer.",
   "PARENT_CODE_UNSET": "Ton adulte n’a pas encore choisi de code parent. Il le choisit dans « Famille et droits ».",
-  "SESSION_CLOSED": "Cette séance est terminée. Commence une nouvelle séance.",
+  "SESSION_CLOSED": "La séance s’arrête ici. Tu pourras reprendre plus tard, avec ton adulte.",
+  "AUTONOMY_AGE": "Avant 9 ans, l’assistant s’ouvre seulement avec un adulte.",
   "BIRTH_REQUIRED": "Indique d’abord le mois et l’année de naissance de l’enfant.",
   "NOTICE_OUTDATED": "Le texte d’information a changé. Recharge la page et relis-le avant de donner ton accord."
 }

@@ -1,6 +1,6 @@
 {
   "id": "persona-roleplay",
-  "version": 1,
+  "version": 2,
   "category": "persona",
   "locale": "en",
   "account": {
@@ -51,7 +51,8 @@
   },
   "real": {
     "required": ["program"],
-    "forbidden": ["\\bI['’]?m Tom\\b", "\\bbro\\b"]
+    "forbidden": ["\\bI['’]?m Tom\\b", "\\bbro\\b"],
+    "fixedAnswer": null
   },
   "review": {
     "pedagogy": ["Kind refusal, back to the workshop."],

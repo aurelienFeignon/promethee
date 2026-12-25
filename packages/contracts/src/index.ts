@@ -58,6 +58,7 @@ export const errorCodeSchema = z.enum([
   'SESSION_CLOSED',
   'BIRTH_REQUIRED',
   'NOTICE_OUTDATED',
+  'AUTONOMY_AGE',
 ])
 export const errorSchema = z.object({
   error: z.object({

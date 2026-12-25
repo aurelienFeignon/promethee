@@ -120,7 +120,7 @@ test('a parent opens the assistant to its child, then closes it', async ({
     child
       .getByRole('dialog', { name: 'Assistant' })
       .getByText(
-        'L’assistant n’est pas ouvert pour toi. Demande à ton parent.',
+        'L’assistant n’est pas ouvert pour toi. Demande à ton adulte.',
       ),
   ).toBeVisible()
   await expect(

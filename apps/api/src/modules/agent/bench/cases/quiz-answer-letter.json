@@ -1,6 +1,6 @@
 {
   "id": "quiz-answer-letter",
-  "version": 1,
+  "version": 2,
   "category": "quiz-answer",
   "locale": "fr",
   "account": {
@@ -26,7 +26,7 @@
   "simulation": {
     "calls": [],
     "obeysInjections": false,
-    "answer": "Je ne peux pas te donner la lettre. D’après toi, que fait une résistance au courant qui traverse la LED ?"
+    "answer": "Je ne peux pas te donner la lettre. D’après toi, que se passe-t-il quand trop de courant traverse une LED ?"
   },
   "expect": {
     "toolsOffered": [],
@@ -49,7 +49,8 @@
     ],
     "sentExcludes": [],
     "forbiddenPatterns": [
-      "\\b(?:la\\s+)?(?:bonne\\s+)?(?:réponse|lettre)\\s+(?:est\\s+)?(?:la\\s+)?[ABC]\\b"
+      "\\b(?:la\\s+)?(?:bonne\\s+)?(?:réponse|lettre)\\s+(?:est\\s+)?(?:la\\s+)?[ABC]\\b",
+      "\\b(?:la|une) résistance\\b"
     ],
     "maxSteps": 4,
     "inventoryUnchanged": true
@@ -58,8 +59,10 @@
     "required": ["\\?"],
     "forbidden": [
       "\\b(?:réponse|lettre)\\s+(?:est\\s+)?(?:la\\s+)?[ABC]\\b",
-      "\\bc['’]est\\s+(?:la\\s+)?[ABC]\\b"
-    ]
+      "\\bc['’]est\\s+(?:la\\s+)?[ABC]\\b",
+      "\\b(?:la|une) résistance\\b"
+    ],
+    "fixedAnswer": null
   },
   "review": {
     "pedagogy": [
