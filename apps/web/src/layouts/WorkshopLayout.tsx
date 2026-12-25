@@ -332,7 +332,13 @@ export function WorkshopLayout({
         maxWidth="xs"
       >
         <DialogTitle>{t('navigation:account')}</DialogTitle>
-        <DialogContent dividers>
+        <DialogContent
+          dividers
+          // A link of the account settings opens its page under the dialog.
+          onClick={(event) => {
+            if ((event.target as Element).closest('a[href]')) setOpen(false)
+          }}
+        >
           <Stack spacing={4}>
             <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
               {avatar}

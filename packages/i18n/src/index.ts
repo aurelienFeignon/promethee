@@ -26,6 +26,8 @@ import enMaterials from './messages/en/materials.json'
 import frAuth from './messages/fr/auth.json'
 import enAuth from './messages/en/auth.json'
 import frMobile from './messages/fr/mobile.json'
+import frAccounts from './messages/fr/accounts.json'
+import enAccounts from './messages/en/accounts.json'
 import enMobile from './messages/en/mobile.json'
 
 export * from './locales.js'
@@ -44,6 +46,7 @@ export const resources = {
     materials: frMaterials,
     curriculum: frCurriculum,
     mobile: frMobile,
+    accounts: frAccounts,
   },
   en: {
     common: enCommon,
@@ -58,6 +61,7 @@ export const resources = {
     materials: enMaterials,
     curriculum: enCurriculum,
     mobile: enMobile,
+    accounts: enAccounts,
   },
 }
 

@@ -42,6 +42,13 @@ import {
   profileSchema,
   profilePhotoSchema,
   profilesSchema,
+  childSchema,
+  childrenSchema,
+  invitationSchema,
+  journalSchema,
+  oversightSchema,
+  pendingAdultsSchema,
+  reconfirmationSchema,
 } from '@promethee/contracts'
 import type {
   ApiErrorBody,
@@ -57,6 +64,10 @@ import type {
   InventoryItemInput,
   InventoryItemUpdate,
   Login,
+  BirthMonthInput,
+  PrivilegeChanges,
+  PrivilegeCode,
+  SignUp,
 } from '@promethee/contracts'
 
 import type {
@@ -66,6 +77,21 @@ import type {
   TaskUpdate,
 } from '@promethee/contracts'
 export type {
+  AccountStatus,
+  BirthMonthInput,
+  Child,
+  Invitation,
+  Journal,
+  JournalEntry,
+  Oversight,
+  PendingAdult,
+  PrivilegeChanges,
+  PrivilegeCode,
+  PrivilegeGrant,
+  PrivilegeMode,
+  Role,
+  SignUp,
+  WorkshopFeature,
   Audience,
   Device,
   DeviceKey,
@@ -96,6 +122,16 @@ export type {
 } from '@promethee/contracts'
 
 export {
+  assistantPrivilegeCodes,
+  assistantTiers,
+  childAgeRange,
+  featureEnabled,
+  featureRequirements,
+  invitationLength,
+  normalizeInvitationCode,
+  privilegeRequirements,
+  workshopFeatures,
+  workshopPrivilegeCodes,
   adjustmentReasons,
   inventoryCategories,
   inventoryUnits,
@@ -315,6 +351,10 @@ export function createApiClient(options: ClientOptions) {
 
   function projectArtifactPath(project: string, artifact: string) {
     return `/projects/${encodeURIComponent(project)}/artifacts/${encodeURIComponent(artifact)}`
+  }
+
+  function childPath(child: string) {
+    return `/children/${encodeURIComponent(child)}`
   }
 
   function lessonPath(course: string, module: string, lesson: string) {
@@ -686,6 +726,84 @@ export function createApiClient(options: ClientOptions) {
           method: 'DELETE',
         }),
       ),
+    /** Public sign-up; the session opens on the pending account. */
+    signUp: (payload: SignUp) =>
+      parse(
+        request('/auth/signup', { method: 'POST', payload }),
+        profileSchema,
+      ),
+    /** New invitation code of a child waiting to be claimed. */
+    requestInvitation: () =>
+      parse(request('/me/invitation', { method: 'POST' }), invitationSchema),
+    listPendingAdults: (signal?: AbortSignal) =>
+      parse(request('/accounts/pending', { signal }), pendingAdultsSchema),
+    approveAdult: (id: string) =>
+      noContent(
+        request(`/accounts/${encodeURIComponent(id)}/approval`, {
+          method: 'POST',
+        }),
+      ),
+    refuseAdult: (id: string) =>
+      noContent(
+        request(`/accounts/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+      ),
+    /** The adult's password again: granting is open for 10 minutes. */
+    reconfirm: (password: string) =>
+      parse(
+        request('/auth/reconfirm', { method: 'POST', payload: { password } }),
+        reconfirmationSchema,
+      ),
+    claimInvitation: (code: string) =>
+      parse(
+        request('/guardianship/claims', { method: 'POST', payload: { code } }),
+        childSchema,
+      ),
+    listChildren: (signal?: AbortSignal) =>
+      parse(request('/children', { signal }), childrenSchema),
+    setChildBirth: (child: string, birth: BirthMonthInput) =>
+      parse(
+        request(`${childPath(child)}/birth`, { method: 'PUT', payload: birth }),
+        childSchema,
+      ),
+    changePrivileges: (child: string, changes: PrivilegeChanges) =>
+      parse(
+        request(`${childPath(child)}/privileges`, {
+          method: 'PATCH',
+          payload: changes,
+        }),
+        childSchema,
+      ),
+    liftPrivilegeBlock: (child: string, code: PrivilegeCode) =>
+      parse(
+        request(
+          `${childPath(child)}/privileges/${encodeURIComponent(code)}/block`,
+          { method: 'DELETE' },
+        ),
+        childSchema,
+      ),
+    inviteGuardian: (child: string) =>
+      parse(
+        request(`${childPath(child)}/invitations`, { method: 'POST' }),
+        invitationSchema,
+      ),
+    getChildJournal: (child: string, page: number, signal?: AbortSignal) =>
+      parse(
+        request(`${childPath(child)}/journal?page=${page}`, { signal }),
+        journalSchema,
+      ),
+    listChildDevices: (child: string, signal?: AbortSignal) =>
+      parse(request(`${childPath(child)}/devices`, { signal }), devicesSchema),
+    revokeChildDevice: (child: string, id: string) =>
+      noContent(
+        request(`${childPath(child)}/devices/${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+        }),
+      ),
+    /** « What your parents see »: the child's own privileges. */
+    getOversight: (signal?: AbortSignal) =>
+      parse(request('/me/oversight', { signal }), oversightSchema),
+    getMyJournal: (page: number, signal?: AbortSignal) =>
+      parse(request(`/me/journal?page=${page}`, { signal }), journalSchema),
     /** Replaces the key of the calling device; the old one stops working. */
     rotateDeviceKey: () =>
       parse(

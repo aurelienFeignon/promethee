@@ -24,7 +24,7 @@ function renderLayout(
   return renderWithProviders(
     <WorkshopLayout
       displayName="élise"
-      role="LEARNER"
+      role="CHILD"
       profileActions={<button type="button">Photo</button>}
       accountActions={<button type="button">Se déconnecter</button>}
       {...props}
@@ -68,7 +68,7 @@ it('keeps the English labels short enough for the bottom bar', async () => {
   await renderWithProviders(
     <WorkshopLayout
       displayName="Elise"
-      role="LEARNER"
+      role="CHILD"
       profileActions={null}
       accountActions={null}
     >
@@ -123,12 +123,12 @@ it('scrolls back to the top when the page changes', async () => {
 it('opens the account dialog with the profile and its actions', async () => {
   await renderLayout('/', { role: 'PARENT' })
   const account = screen.getByRole('button', { name: 'Mon compte' })
-  expect(account.textContent).toBe('ÉéliseAdministrateur')
+  expect(account.textContent).toBe('ÉéliseProfil parent')
 
   await userEvent.click(account)
   const dialog = screen.getByRole('dialog', { name: 'Mon compte' })
   expect(within(dialog).getByRole('heading', { name: 'élise' })).toBeTruthy()
-  expect(within(dialog).getByText('Administrateur')).toBeTruthy()
+  expect(within(dialog).getByText('Profil parent')).toBeTruthy()
   expect(within(dialog).getByRole('button', { name: 'Photo' })).toBeTruthy()
   expect(within(dialog).getByRole('combobox', { name: 'Langue' })).toBeTruthy()
   expect(
@@ -155,7 +155,7 @@ it('shows the profile photo instead of the initial', async () => {
   )
   expect(photo?.getAttribute('alt')).toBe('')
   expect(screen.getByRole('button', { name: 'Mon compte' }).textContent).toBe(
-    'éliseProfil apprenant',
+    'éliseProfil enfant',
   )
 })
 

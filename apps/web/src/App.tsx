@@ -41,13 +41,13 @@ export default function App({ profile }: { profile?: Profile }) {
   const catalog = useQuery({
     queryKey: ['catalog', language],
     queryFn: ({ signal }) => client.getCatalog(signal),
-    enabled: Boolean(profile),
+    enabled: Boolean(profile?.privileges.includes('courses.read')),
     retry: false,
   })
   const recent = useQuery({
     queryKey: ['learning-history', profile?.id, 1, language],
     queryFn: ({ signal }) => client.getLearningHistory(1, signal),
-    enabled: Boolean(profile),
+    enabled: Boolean(profile?.privileges.includes('courses.read')),
     retry: false,
   })
   useEffect(() => {
@@ -137,7 +137,9 @@ export default function App({ profile }: { profile?: Profile }) {
           )}
         </Box>
       </Paper>
-      {profile && <ResumeCard userId={profile.id} />}
+      {profile?.privileges.includes('courses.read') && (
+        <ResumeCard userId={profile.id} />
+      )}
       {profile && (
         <Box
           sx={{

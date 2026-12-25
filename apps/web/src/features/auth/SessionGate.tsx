@@ -12,6 +12,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { createApiClient, errorCode } from '@promethee/api-client'
+import type { Profile } from '@promethee/api-client'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { LibraryPage } from '../library/LibraryPage'
 import { ProgressPage, progressPaths } from '../curriculum/ProgressPage'
@@ -31,6 +32,12 @@ import { ProfilePhotoControls, profilePhotoKey } from './ProfilePhotoControls'
 import { Preferences } from '../../components/Preferences'
 import { DevicesPanel } from './DevicesPanel'
 import { useRealtimeEvents } from '../realtime/useRealtimeEvents'
+import { AccountLinks, accountPaths } from '../accounts/AccountLinks'
+import { ApprovalsPage } from '../accounts/ApprovalsPage'
+import { FamilyPage } from '../accounts/FamilyPage'
+import { SignUpForm } from '../accounts/SignUpForm'
+import { TransparencyPage } from '../accounts/TransparencyPage'
+import { WaitingPage } from '../accounts/WaitingPage'
 
 // The player and its animations load only when a lesson is played.
 const LessonPlayerPage = lazy(() =>
@@ -42,15 +49,16 @@ const LessonPlayerPage = lazy(() =>
 const sessionKey = ['session'] as const
 
 export function SessionGate() {
-  const { t, i18n } = useTranslation(['auth', 'common', 'errors'])
+  const { t, i18n } = useTranslation(['auth', 'accounts', 'common', 'errors'])
+  const [signingUp, setSigningUp] = useState(false)
   const queryClient = useQueryClient()
   const [hadSession, setHadSession] = useState(false)
   const [loginError, setLoginError] = useState<string | null>(null)
   const client = createApiClient({
     getLanguage: () => resolveLocale(i18n.resolvedLanguage),
   })
-  const form = useForm<{ email: string; password: string }>()
-  const { ref: emailRef, ...emailInput } = form.register('email')
+  const form = useForm<{ identifier: string; password: string }>()
+  const { ref: emailRef, ...emailInput } = form.register('identifier')
   const { ref: passwordRef, ...passwordInput } = form.register('password')
   const session = useQuery({
     queryKey: sessionKey,
@@ -67,22 +75,38 @@ export function SessionGate() {
       }
     },
   })
+  const active = session.data?.status === 'ACTIVE'
   const userId = session.data?.id
-  useRealtimeEvents({ userId, url: client.eventsUrl(), sessionKey })
+  // A pending account has no stream: the API refuses it.
+  useRealtimeEvents({
+    userId: active ? userId : undefined,
+    url: client.eventsUrl(),
+    sessionKey,
+  })
+  const hasPhoto = Boolean(session.data?.privileges.includes('profile.photo'))
   const photo = useQuery({
     queryKey: profilePhotoKey(userId),
     queryFn: ({ signal }) => client.getProfilePhoto(signal),
-    enabled: Boolean(userId),
+    enabled: Boolean(userId) && hasPhoto,
     retry: false,
   })
-  const submit = form.handleSubmit(async (values) => {
+  const opened = async (profile: Profile) => {
+    await queryClient.cancelQueries({ queryKey: sessionKey })
+    form.reset()
+    setHadSession(true)
+    setSigningUp(false)
+    queryClient.setQueryData(sessionKey, profile)
+  }
+  const submit = form.handleSubmit(async ({ identifier, password }) => {
     setLoginError(null)
     try {
-      const profile = await client.login(values)
-      await queryClient.cancelQueries({ queryKey: sessionKey })
-      form.reset()
-      setHadSession(true)
-      queryClient.setQueryData(sessionKey, profile)
+      // A child signs in by its identifier, an adult by its email.
+      const profile = await client.login(
+        identifier.includes('@')
+          ? { email: identifier, password }
+          : { username: identifier, password },
+      )
+      await opened(profile)
     } catch (error) {
       form.resetField('password')
       setLoginError(errorCode(error))
@@ -101,8 +125,41 @@ export function SessionGate() {
     },
   })
 
+  const signOut = (
+    <>
+      {logout.isError && (
+        <Alert severity="error">{t(`errors:${errorCode(logout.error)}`)}</Alert>
+      )}
+      <Button
+        variant="outlined"
+        disabled={logout.isPending}
+        onClick={() => logout.mutate()}
+      >
+        {t(logout.isPending ? 'signingOut' : 'signOut')}
+      </Button>
+    </>
+  )
+
+  if (session.isSuccess && session.data && !active) {
+    return (
+      <Container
+        component="main"
+        maxWidth="sm"
+        sx={{ px: { xs: 4, sm: 6 }, py: { xs: 8, md: 16 } }}
+      >
+        <Stack spacing={5}>
+          <WorkshopBrand />
+          <Preferences />
+          <WaitingPage profile={session.data} />
+          {signOut}
+        </Stack>
+      </Container>
+    )
+  }
+
   if (session.isSuccess && session.data) {
     const profile = session.data
+    const adult = profile.role === 'PARENT'
     return (
       <WorkshopLayout
         displayName={profile.displayName}
@@ -113,28 +170,20 @@ export function SessionGate() {
             : undefined
         }
         profileActions={
-          <ProfilePhotoControls
-            key={profile.id}
-            userId={profile.id}
-            hasPhoto={Boolean(photo.data?.image)}
-            loading={photo.isPending}
-          />
+          hasPhoto && (
+            <ProfilePhotoControls
+              key={profile.id}
+              userId={profile.id}
+              hasPhoto={Boolean(photo.data?.image)}
+              loading={photo.isPending}
+            />
+          )
         }
         accountActions={
           <Stack spacing={2}>
-            <DevicesPanel key={profile.id} userId={profile.id} />
-            {logout.isError && (
-              <Alert severity="error">
-                {t(`errors:${errorCode(logout.error)}`)}
-              </Alert>
-            )}
-            <Button
-              variant="outlined"
-              disabled={logout.isPending}
-              onClick={() => logout.mutate()}
-            >
-              {t(logout.isPending ? 'signingOut' : 'signOut')}
-            </Button>
+            <AccountLinks profile={profile} />
+            {adult && <DevicesPanel key={profile.id} userId={profile.id} />}
+            {signOut}
           </Stack>
         }
       >
@@ -207,6 +256,25 @@ export function SessionGate() {
               </Suspense>
             }
           />
+          {adult ? (
+            <Route
+              path={accountPaths.family}
+              element={<FamilyPage key={profile.id} userId={profile.id} />}
+            />
+          ) : (
+            <Route
+              path={accountPaths.transparency}
+              element={
+                <TransparencyPage key={profile.id} userId={profile.id} />
+              }
+            />
+          )}
+          {profile.operator && (
+            <Route
+              path={accountPaths.approvals}
+              element={<ApprovalsPage key={profile.id} userId={profile.id} />}
+            />
+          )}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </WorkshopLayout>
@@ -267,7 +335,13 @@ export function SessionGate() {
             </Button>
           </>
         )}
-        {session.isSuccess && (
+        {session.isSuccess && signingUp && (
+          <SignUpForm
+            onSignedUp={(profile) => void opened(profile)}
+            onCancel={() => setSigningUp(false)}
+          />
+        )}
+        {session.isSuccess && !signingUp && (
           <SurfacePanel>
             <Stack component="form" spacing={4} onSubmit={submit}>
               <Typography component="h2" variant="h5">
@@ -283,7 +357,6 @@ export function SessionGate() {
                 {...emailInput}
                 inputRef={emailRef}
                 id="email"
-                type="email"
                 label={t('email')}
                 autoComplete="username"
                 required
@@ -307,6 +380,9 @@ export function SessionGate() {
                 disabled={form.formState.isSubmitting}
               >
                 {t(form.formState.isSubmitting ? 'signingIn' : 'signIn')}
+              </Button>
+              <Button onClick={() => setSigningUp(true)}>
+                {t('accounts:createAccount')}
               </Button>
             </Stack>
           </SurfacePanel>

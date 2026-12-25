@@ -85,6 +85,36 @@ const device = {
   current: true,
 }
 const lesson = '/paths/free%20cad/modules/d%2Fx/lessons/s%3F1'
+const invitation = { code: 'ABCD-EFGH', expiresAt: at }
+const child = {
+  id,
+  displayName: 'Louve',
+  username: 'louve',
+  age: 11,
+  guardians: [{ id: other, displayName: 'Papa' }],
+  privileges: [
+    {
+      code: 'courses.read',
+      mode: 'AUTONOMOUS',
+      grantedAt: at,
+      grantedBy: 'Papa',
+    },
+  ],
+  blocks: [{ code: 'inventory.read', by: 'Maman', mine: false }],
+}
+const journal = {
+  entries: [
+    {
+      id,
+      type: 'GRANTED',
+      code: 'courses.read',
+      mode: 'AUTONOMOUS',
+      actor: 'Papa',
+      at,
+    },
+  ],
+  hasMore: false,
+}
 
 let fetchMock: ReturnType<typeof vi.fn<typeof fetch>>
 
@@ -420,6 +450,15 @@ describe('no-content operations', () => {
     [
       'revokeDevice',
       (api: ReturnType<typeof client>) => api.revokeDevice('d/1'),
+    ],
+    [
+      'approveAdult',
+      (api: ReturnType<typeof client>) => api.approveAdult('a/1'),
+    ],
+    ['refuseAdult', (api: ReturnType<typeof client>) => api.refuseAdult('a/1')],
+    [
+      'revokeChildDevice',
+      (api: ReturnType<typeof client>) => api.revokeChildDevice('c/1', 'd/2'),
     ],
     [
       'removeRealization',
@@ -898,6 +937,134 @@ const operations: {
     method: 'GET',
     url: '/auth/devices',
     response: [device],
+  },
+  {
+    name: 'signUp',
+    call: (api) =>
+      api.signUp({
+        role: 'PARENT',
+        email: 'papa@example.com',
+        displayName: 'Papa',
+        password: 'long enough password',
+      }),
+    method: 'POST',
+    url: '/auth/signup',
+    payload: {
+      role: 'PARENT',
+      email: 'papa@example.com',
+      displayName: 'Papa',
+      password: 'long enough password',
+    },
+    response: profile,
+  },
+  {
+    name: 'requestInvitation',
+    call: (api) => api.requestInvitation(),
+    method: 'POST',
+    url: '/me/invitation',
+    response: invitation,
+  },
+  {
+    name: 'listPendingAdults',
+    call: (api, signal) => api.listPendingAdults(signal),
+    method: 'GET',
+    url: '/accounts/pending',
+    response: [
+      {
+        id,
+        displayName: 'Maman',
+        email: 'maman@example.com',
+        createdAt: '2026-12-25T10:00:00.000Z',
+      },
+    ],
+  },
+  {
+    name: 'reconfirm',
+    call: (api) => api.reconfirm('secret'),
+    method: 'POST',
+    url: '/auth/reconfirm',
+    payload: { password: 'secret' },
+    response: { until: '2026-12-25T10:10:00.000Z' },
+  },
+  {
+    name: 'claimInvitation',
+    call: (api) => api.claimInvitation('ABCD-EFGH'),
+    method: 'POST',
+    url: '/guardianship/claims',
+    payload: { code: 'ABCD-EFGH' },
+    response: child,
+  },
+  {
+    name: 'listChildren',
+    call: (api, signal) => api.listChildren(signal),
+    method: 'GET',
+    url: '/children',
+    response: [child],
+  },
+  {
+    name: 'setChildBirth',
+    call: (api) => api.setChildBirth('c/1', { year: 2015, month: 6 }),
+    method: 'PUT',
+    url: '/children/c%2F1/birth',
+    payload: { year: 2015, month: 6 },
+    response: child,
+  },
+  {
+    name: 'changePrivileges',
+    call: (api) =>
+      api.changePrivileges('c/1', {
+        grant: [{ code: 'courses.read', mode: 'AUTONOMOUS' }],
+        revoke: [],
+      }),
+    method: 'PATCH',
+    url: '/children/c%2F1/privileges',
+    payload: {
+      grant: [{ code: 'courses.read', mode: 'AUTONOMOUS' }],
+      revoke: [],
+    },
+    response: child,
+  },
+  {
+    name: 'liftPrivilegeBlock',
+    call: (api) => api.liftPrivilegeBlock('c/1', 'inventory.read'),
+    method: 'DELETE',
+    url: '/children/c%2F1/privileges/inventory.read/block',
+    response: child,
+  },
+  {
+    name: 'inviteGuardian',
+    call: (api) => api.inviteGuardian('c/1'),
+    method: 'POST',
+    url: '/children/c%2F1/invitations',
+    response: invitation,
+  },
+  {
+    name: 'getChildJournal',
+    call: (api, signal) => api.getChildJournal('c/1', 2, signal),
+    method: 'GET',
+    url: '/children/c%2F1/journal?page=2',
+    response: journal,
+  },
+  {
+    name: 'listChildDevices',
+    call: (api, signal) => api.listChildDevices('c/1', signal),
+    method: 'GET',
+    url: '/children/c%2F1/devices',
+    response: [device],
+  },
+  {
+    name: 'getOversight',
+    call: (api, signal) => api.getOversight(signal),
+    method: 'GET',
+    url: '/me/oversight',
+    response: { guardians: [{ displayName: 'Papa' }], privileges: [] },
+  },
+  {
+    name: 'getMyJournal',
+    call: (api, signal) => api.getMyJournal(1, signal),
+    method: 'GET',
+    url: '/me/journal?page=1',
+    response: journal,
   },
   {
     name: 'rotateDeviceKey',

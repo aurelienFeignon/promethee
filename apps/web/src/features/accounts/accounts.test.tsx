@@ -1,0 +1,610 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { cleanup, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { SessionGate } from '../auth/SessionGate'
+import { FamilyPage } from './FamilyPage'
+import { ApprovalsPage } from './ApprovalsPage'
+import { TransparencyPage } from './TransparencyPage'
+import { birthYears } from './BirthFields'
+import {
+  admin,
+  apiError,
+  learner,
+  mockApi,
+  renderWithProviders,
+} from '../../test/render'
+
+beforeEach(() => {
+  vi.stubGlobal('scrollTo', vi.fn())
+})
+
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
+
+const at = '2026-12-25T10:00:00.000Z'
+const pendingChild = {
+  ...learner,
+  status: 'PENDING_CLAIM' as const,
+  privileges: [],
+}
+const child = {
+  id: learner.id,
+  displayName: 'Louve',
+  username: 'louve',
+  age: 11,
+  guardians: [{ id: admin.id, displayName: 'Papa' }],
+  privileges: [],
+  blocks: [],
+}
+const grant = (code: string) => ({
+  code,
+  mode: 'AUTONOMOUS',
+  grantedAt: at,
+  grantedBy: 'Papa',
+})
+const emptyJournal = { body: { entries: [], hasMore: false } }
+
+it('signs up a child, then shows its waiting page and its code', async () => {
+  const api = mockApi({
+    'GET /me': apiError('UNAUTHENTICATED', 401),
+    'POST /auth/signup': { status: 201, body: pendingChild },
+    'POST /me/invitation': {
+      body: { code: 'ABCD-EFGH', expiresAt: '2027-01-01T10:00:00.000Z' },
+    },
+  })
+  await renderWithProviders(<SessionGate />)
+  await userEvent.click(
+    await screen.findByRole('button', { name: 'Créer un compte' }),
+  )
+  await userEvent.click(screen.getByRole('button', { name: 'Enfant' }))
+  await userEvent.type(screen.getByLabelText(/^Identifiant/), 'louve')
+  await userEvent.type(screen.getByLabelText(/^Prénom affiché/), 'Louve')
+  await userEvent.type(
+    screen.getByLabelText(/^Mot de passe/),
+    'long enough password',
+  )
+  const year = String(birthYears()[8])
+  await userEvent.selectOptions(
+    screen.getByLabelText(/^Année de naissance/),
+    year,
+  )
+  await userEvent.selectOptions(
+    screen.getByLabelText(/^Mois de naissance/),
+    '6',
+  )
+  await userEvent.click(screen.getByRole('button', { name: 'Créer le compte' }))
+
+  expect(
+    await screen.findByRole('heading', { name: 'Ton compte attend' }),
+  ).toBeTruthy()
+  expect(api.calls.find(({ path }) => path === '/auth/signup')?.body).toEqual({
+    role: 'CHILD',
+    username: 'louve',
+    displayName: 'Louve',
+    password: 'long enough password',
+    birth: { year: Number(year), month: 6 },
+  })
+  await userEvent.click(
+    screen.getByRole('button', { name: 'Afficher mon code' }),
+  )
+  expect(await screen.findByText('Code : ABCD-EFGH')).toBeTruthy()
+  expect(
+    screen.getByRole('button', { name: 'Obtenir un nouveau code' }),
+  ).toBeTruthy()
+  // A pending account opens no event stream.
+  expect(api.calls.some(({ path }) => path === '/events')).toBe(false)
+})
+
+it('signs up an adult, reports a taken address, and goes back to sign-in', async () => {
+  let attempts = 0
+  const api = mockApi({
+    'GET /me': apiError('UNAUTHENTICATED', 401),
+    'POST /auth/signup': () =>
+      ++attempts === 1
+        ? apiError('IDENTIFIER_TAKEN', 409)
+        : {
+            status: 201,
+            body: {
+              ...admin,
+              operator: false,
+              status: 'PENDING_APPROVAL',
+              privileges: [],
+            },
+          },
+  })
+  await renderWithProviders(<SessionGate />)
+  await userEvent.click(
+    await screen.findByRole('button', { name: 'Créer un compte' }),
+  )
+  await userEvent.type(screen.getByLabelText(/^Adresse e-mail/), 'p@x.fr')
+  await userEvent.type(screen.getByLabelText(/^Prénom affiché/), 'Papa')
+  const password = screen.getByLabelText(/^Mot de passe/)
+  await userEvent.type(password, 'long enough password')
+  await userEvent.click(screen.getByRole('button', { name: 'Créer le compte' }))
+  expect(
+    await screen.findByText(
+      'Cette adresse ou cet identifiant est déjà utilisé.',
+    ),
+  ).toBeTruthy()
+  await userEvent.type(password, 'long enough password')
+  await userEvent.click(screen.getByRole('button', { name: 'Créer le compte' }))
+  expect(
+    await screen.findByText(/attend la validation de l’exploitant/),
+  ).toBeTruthy()
+  expect(api.calls.at(-1)?.body).toMatchObject({ role: 'PARENT' })
+})
+
+it('leaves the sign-up form for the sign-in form', async () => {
+  mockApi({ 'GET /me': apiError('UNAUTHENTICATED', 401) })
+  await renderWithProviders(<SessionGate />)
+  await userEvent.click(
+    await screen.findByRole('button', { name: 'Créer un compte' }),
+  )
+  await userEvent.click(
+    screen.getByRole('button', { name: 'J’ai déjà un compte' }),
+  )
+  expect(
+    screen.getByRole('heading', { name: 'Connexion à l’atelier' }),
+  ).toBeTruthy()
+})
+
+it('signs a child in by its identifier', async () => {
+  const api = mockApi({
+    'GET /me': apiError('UNAUTHENTICATED', 401),
+    'POST /auth/login': { body: { ...learner, privileges: [] } },
+    'GET /info': { body: { name: 'Prométhée', apiVersion: 1 } },
+  })
+  await renderWithProviders(<SessionGate />)
+  await userEvent.type(
+    await screen.findByLabelText(/^E-mail ou identifiant/),
+    'louve',
+  )
+  await userEvent.type(screen.getByLabelText(/^Mot de passe/), 'secret')
+  await userEvent.click(screen.getByRole('button', { name: 'Se connecter' }))
+  expect(
+    await screen.findByRole('heading', { level: 1, name: 'Bonjour Louve !' }),
+  ).toBeTruthy()
+  expect(api.calls.find(({ path }) => path === '/auth/login')?.body).toEqual({
+    username: 'louve',
+    password: 'secret',
+  })
+  // Without privileges the home page reads nothing of the workshop.
+  expect(api.calls.some(({ path }) => path === '/paths')).toBe(false)
+  await userEvent.click(screen.getByRole('button', { name: 'Mon compte' }))
+  const dialog = screen.getByRole('dialog')
+  expect(within(dialog).queryByText('Appareils connectés')).toBeNull()
+  expect(within(dialog).queryByText('Ajouter une photo de profil')).toBeNull()
+  await userEvent.click(
+    within(dialog).getByRole('link', { name: 'Ce que voient tes parents' }),
+  )
+  await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+})
+
+it('approves and refuses the adults who signed up', async () => {
+  const pending = [
+    { id: admin.id, displayName: 'Maman', email: 'maman@x.fr', createdAt: at },
+    { id: learner.id, displayName: 'Inconnu', email: 'x@x.fr', createdAt: at },
+  ]
+  const api = mockApi({
+    'GET /accounts/pending': () => ({ body: pending }),
+    [`POST /accounts/${admin.id}/approval`]: () => {
+      pending.shift()
+      return { status: 204 }
+    },
+    [`DELETE /accounts/${learner.id}`]: apiError('NOT_FOUND', 404),
+  })
+  await renderWithProviders(<ApprovalsPage userId={admin.id} />)
+  await userEvent.click(
+    await screen.findByRole('button', { name: 'Valider le compte de Maman' }),
+  )
+  await userEvent.click(
+    screen.getByRole('button', { name: 'Refuser le compte de Inconnu' }),
+  )
+  expect(await screen.findByText('La ressource est introuvable.')).toBeTruthy()
+  expect(api.calls.map(({ method, path }) => `${method} ${path}`)).toContain(
+    `DELETE /accounts/${learner.id}`,
+  )
+})
+
+it('says when no adult waits', async () => {
+  mockApi({ 'GET /accounts/pending': { body: [] } })
+  await renderWithProviders(<ApprovalsPage userId={admin.id} />)
+  expect(
+    await screen.findByText('Aucun compte n’attend de validation.'),
+  ).toBeTruthy()
+})
+
+it('claims a child, then opens a feature after the password', async () => {
+  let children: (typeof child)[] = []
+  let confirmed = false
+  const api = mockApi({
+    'GET /children': () => ({ body: children }),
+    'POST /guardianship/claims': ({ body }) => {
+      if ((body as { code: string }).code !== 'ABCD-EFGH')
+        return apiError('INVALID_INVITATION', 400)
+      children = [child]
+      return { body: child }
+    },
+    [`GET /children/${child.id}/journal`]: emptyJournal,
+    [`GET /children/${child.id}/devices`]: { body: [] },
+    'POST /auth/reconfirm': ({ body }) => {
+      if ((body as { password: string }).password !== 'secret')
+        return apiError('INVALID_CREDENTIALS', 401)
+      confirmed = true
+      return { body: { until: at } }
+    },
+    [`PATCH /children/${child.id}/privileges`]: () =>
+      confirmed
+        ? {
+            body: {
+              ...child,
+              privileges: [grant('courses.read'), grant('progress.write')],
+            },
+          }
+        : apiError('REAUTH_REQUIRED', 403),
+  })
+  await renderWithProviders(<FamilyPage userId={admin.id} />)
+  expect(
+    await screen.findByText('Aucun enfant n’est rattaché à ton compte.'),
+  ).toBeTruthy()
+  const code = screen.getByLabelText(/^Code d’invitation/)
+  await userEvent.type(code, 'nope')
+  await userEvent.click(screen.getByRole('button', { name: 'Rattacher' }))
+  expect(await screen.findByText(/Ce code est invalide/)).toBeTruthy()
+  await userEvent.clear(code)
+  await userEvent.type(code, 'ABCD-EFGH')
+  await userEvent.click(screen.getByRole('button', { name: 'Rattacher' }))
+  expect(
+    await screen.findByText('Louve est rattaché à ton compte.'),
+  ).toBeTruthy()
+  const card = await screen.findByRole('region', { name: 'Louve' })
+  expect(within(card).getByText('louve · 11 ans')).toBeTruthy()
+  // Features that need another one wait for it.
+  expect(
+    within(card).getByRole('switch', { name: 'Matériel des projets' }),
+  ).toHaveProperty('disabled', true)
+  expect(
+    within(card).getByText('Ouvre d’abord : Projets et Inventaire.'),
+  ).toBeTruthy()
+  // The assistant tiers are shown, closed.
+  expect(
+    within(card).getByRole('switch', {
+      name: 'Palier 1 · Discuter avec l’assistant',
+    }),
+  ).toHaveProperty('disabled', true)
+
+  await userEvent.click(
+    within(card).getByRole('switch', { name: 'Parcours et leçons' }),
+  )
+  const dialog = await screen.findByRole('dialog', {
+    name: 'Confirme ton mot de passe',
+  })
+  const password = within(dialog).getByLabelText(/^Mot de passe/)
+  await userEvent.type(password, 'wrong')
+  await userEvent.click(
+    within(dialog).getByRole('button', { name: 'Confirmer' }),
+  )
+  expect(await within(dialog).findByText(/incorrect/)).toBeTruthy()
+  await userEvent.clear(password)
+  await userEvent.type(password, 'secret')
+  await userEvent.click(
+    within(dialog).getByRole('button', { name: 'Confirmer' }),
+  )
+  await vi.waitFor(() =>
+    expect(
+      within(card).getByRole('switch', { name: 'Parcours et leçons' }),
+    ).toHaveProperty('checked', true),
+  )
+  await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  const patches = api.calls.filter(({ method }) => method === 'PATCH')
+  expect(patches.at(-1)?.body).toEqual({
+    grant: [
+      { code: 'courses.read', mode: 'AUTONOMOUS' },
+      { code: 'progress.write', mode: 'AUTONOMOUS' },
+    ],
+  })
+})
+
+it('closes a feature with its extras, and lifts a removal of its own', async () => {
+  let current = {
+    ...child,
+    privileges: [grant('inventory.read'), grant('inventory.write')],
+    blocks: [{ code: 'projects.read', by: 'Papa', mine: true }],
+  }
+  const api = mockApi({
+    'GET /children': () => ({ body: [current] }),
+    [`GET /children/${child.id}/journal`]: emptyJournal,
+    [`GET /children/${child.id}/devices`]: {
+      body: [
+        {
+          id: admin.id,
+          name: 'Tablette',
+          createdAt: at,
+          lastUsedAt: at,
+          current: false,
+        },
+      ],
+    },
+    [`DELETE /children/${child.id}/devices/${admin.id}`]: { status: 204 },
+    [`PATCH /children/${child.id}/privileges`]: () => {
+      current = { ...current, privileges: [] }
+      return { body: current }
+    },
+    [`DELETE /children/${child.id}/privileges/projects.read/block`]: () => {
+      current = { ...current, blocks: [] }
+      return { body: current }
+    },
+    [`POST /children/${child.id}/invitations`]: apiError('GUARDIAN_LIMIT', 409),
+  })
+  await renderWithProviders(<FamilyPage userId={admin.id} />)
+  const card = await screen.findByRole('region', { name: 'Louve' })
+  expect(within(card).getByText(/Tu as retiré ce droit/)).toBeTruthy()
+  await userEvent.click(
+    within(card).getByRole('switch', { name: 'Inventaire' }),
+  )
+  await vi.waitFor(() =>
+    expect(api.calls.find(({ method }) => method === 'PATCH')?.body).toEqual({
+      revoke: ['inventory.read', 'inventory.write'],
+    }),
+  )
+  await userEvent.click(
+    within(card).getByRole('button', { name: 'Lever mon retrait' }),
+  )
+  await vi.waitFor(() =>
+    expect(within(card).queryByText(/Tu as retiré ce droit/)).toBeNull(),
+  )
+  await userEvent.click(
+    within(card).getByRole('button', { name: 'Inviter un second parent' }),
+  )
+  expect(
+    await within(card).findByText('Ce compte a déjà deux parents liés.'),
+  ).toBeTruthy()
+  await userEvent.click(
+    within(card).getByRole('button', { name: 'Révoquer l’appareil Tablette' }),
+  )
+  await vi.waitFor(() =>
+    expect(
+      api.calls.some(
+        ({ method, path }) => method === 'DELETE' && path.includes('/devices/'),
+      ),
+    ).toBe(true),
+  )
+})
+
+it('shows the block of the other parent and corrects the birth month', async () => {
+  const blocked = {
+    ...child,
+    age: null,
+    guardians: [...child.guardians, { id: learner.id, displayName: 'Maman' }],
+    privileges: [grant('projects.read')],
+    blocks: [{ code: 'inventory.read', by: 'Maman', mine: false }],
+  }
+  const api = mockApi({
+    'GET /children': { body: [blocked] },
+    [`GET /children/${child.id}/journal`]: {
+      body: {
+        entries: [
+          {
+            id: admin.id,
+            type: 'REVOKED',
+            code: 'inventory.read',
+            mode: null,
+            actor: 'Maman',
+            at,
+          },
+          {
+            id: learner.id,
+            type: 'USED_DENIED',
+            code: 'courses.read',
+            mode: null,
+            actor: null,
+            at,
+          },
+        ],
+        hasMore: true,
+      },
+    },
+    [`GET /children/${child.id}/devices`]: { body: [] },
+    [`PUT /children/${child.id}/birth`]: { body: { ...blocked, age: 9 } },
+  })
+  await renderWithProviders(<FamilyPage userId={admin.id} />)
+  const card = await screen.findByRole('region', { name: 'Louve' })
+  expect(within(card).getByText('louve · Âge à confirmer')).toBeTruthy()
+  expect(
+    within(card).getByText(
+      'Maman a retiré ce droit : lui seul peut lever son retrait.',
+    ),
+  ).toBeTruthy()
+  expect(
+    within(card).getByRole('switch', { name: 'Inventaire' }),
+  ).toHaveProperty('disabled', true)
+  // Two parents: no invitation for a third.
+  expect(
+    within(card).queryByRole('button', { name: 'Inviter un second parent' }),
+  ).toBeNull()
+  expect(
+    await within(card).findByText('Voir l’inventaire retiré par Maman'),
+  ).toBeTruthy()
+  expect(
+    within(card).getByText('Lire les leçons refusé à l’usage'),
+  ).toBeTruthy()
+  await userEvent.click(
+    within(card).getByRole('button', { name: 'Page suivante' }),
+  )
+  await userEvent.selectOptions(
+    within(card).getByLabelText(/^Année de naissance/),
+    String(birthYears()[6]),
+  )
+  await userEvent.selectOptions(
+    within(card).getByLabelText(/^Mois de naissance/),
+    '3',
+  )
+  await userEvent.click(
+    within(card).getByRole('button', { name: 'Enregistrer' }),
+  )
+  expect(await within(card).findByText('louve · 9 ans')).toBeTruthy()
+  expect(api.calls.find(({ method }) => method === 'PUT')?.body).toEqual({
+    year: birthYears()[6],
+    month: 3,
+  })
+})
+
+it('shows the child what its parents see', async () => {
+  mockApi({
+    'GET /me/oversight': {
+      body: {
+        guardians: [{ displayName: 'Papa' }, { displayName: 'Maman' }],
+        privileges: [grant('courses.read')],
+      },
+    },
+    'GET /me/journal': {
+      body: {
+        entries: [
+          {
+            id: admin.id,
+            type: 'GRANTED',
+            code: 'courses.read',
+            mode: 'AUTONOMOUS',
+            actor: 'Papa',
+            at,
+          },
+        ],
+        hasMore: false,
+      },
+    },
+  })
+  await renderWithProviders(<TransparencyPage userId={learner.id} />)
+  expect(await screen.findByText('Tes parents : Papa et Maman')).toBeTruthy()
+  expect(screen.getByText('Lire les leçons')).toBeTruthy()
+  expect(
+    await screen.findByText('Lire les leçons ouvert par Papa'),
+  ).toBeTruthy()
+})
+
+it('tells the child that nothing is open yet', async () => {
+  mockApi({
+    'GET /me/oversight': {
+      body: { guardians: [{ displayName: 'Papa' }], privileges: [] },
+    },
+    'GET /me/journal': emptyJournal,
+  })
+  await renderWithProviders(<TransparencyPage userId={learner.id} />)
+  expect(
+    await screen.findByText('Rien n’est encore ouvert. Demande à ton parent.'),
+  ).toBeTruthy()
+  expect(
+    await screen.findByText('Aucun changement pour l’instant.'),
+  ).toBeTruthy()
+})
+
+it('retries the reads of the family page that failed', async () => {
+  const fail = () => {
+    let calls = 0
+    return () => (++calls === 1 ? apiError('DATABASE_UNAVAILABLE', 503) : null)
+  }
+  const children = fail()
+  const devices = fail()
+  const journal = fail()
+  mockApi({
+    'GET /children': () =>
+      children() ?? {
+        body: [{ ...child, privileges: [grant('inventory.read')] }],
+      },
+    [`GET /children/${child.id}/devices`]: () => devices() ?? { body: [] },
+    [`GET /children/${child.id}/journal`]: () => journal() ?? emptyJournal,
+    [`PATCH /children/${child.id}/privileges`]: apiError(
+      'REAUTH_REQUIRED',
+      403,
+    ),
+  })
+  await renderWithProviders(<FamilyPage userId={admin.id} />)
+  await userEvent.click(
+    await screen.findByRole('button', { name: 'Réessayer' }),
+  )
+  const card = await screen.findByRole('region', { name: 'Louve' })
+  for (const button of await within(card).findAllByRole('button', {
+    name: 'Réessayer',
+  }))
+    await userEvent.click(button)
+  expect(
+    await within(card).findByText('Aucun changement pour l’instant.'),
+  ).toBeTruthy()
+  // An extra asks the password too; cancelling keeps it closed.
+  await userEvent.click(
+    within(card).getByRole('switch', { name: 'Modifier l’inventaire' }),
+  )
+  const dialog = await screen.findByRole('dialog')
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Annuler' }))
+  await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  await userEvent.click(
+    within(card).getByRole('switch', { name: 'Modifier l’inventaire' }),
+  )
+  await screen.findByRole('dialog')
+  await userEvent.keyboard('{Escape}')
+  await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+})
+
+it('retries the pages of the operator and of the child', async () => {
+  let pending = 0
+  let oversight = 0
+  mockApi({
+    'GET /accounts/pending': () =>
+      ++pending === 1 ? apiError('DATABASE_UNAVAILABLE', 503) : { body: [] },
+    'GET /me/oversight': () =>
+      ++oversight === 1
+        ? apiError('DATABASE_UNAVAILABLE', 503)
+        : { body: { guardians: [], privileges: [] } },
+    'GET /me/journal': emptyJournal,
+  })
+  await renderWithProviders(<ApprovalsPage userId={admin.id} />)
+  await userEvent.click(
+    await screen.findByRole('button', { name: 'Réessayer' }),
+  )
+  expect(
+    await screen.findByText('Aucun compte n’attend de validation.'),
+  ).toBeTruthy()
+  cleanup()
+  await renderWithProviders(<TransparencyPage userId={learner.id} />)
+  await userEvent.click(
+    await screen.findByRole('button', { name: 'Réessayer' }),
+  )
+  expect(
+    await screen.findByText('Rien n’est encore ouvert. Demande à ton parent.'),
+  ).toBeTruthy()
+})
+
+it('reports a code that cannot be issued, and links an adult to its family', async () => {
+  mockApi({
+    'GET /me': { body: pendingChild },
+    'POST /me/invitation': apiError('DATABASE_UNAVAILABLE', 503),
+  })
+  await renderWithProviders(<SessionGate />)
+  await userEvent.click(
+    await screen.findByRole('button', { name: 'Afficher mon code' }),
+  )
+  expect(await screen.findByText('La base est indisponible.')).toBeTruthy()
+  cleanup()
+  mockApi({
+    'GET /me': { body: { ...admin, operator: false } },
+    'GET /info': { body: { name: 'Prométhée', apiVersion: 1 } },
+    'GET /paths': { body: [] },
+    'GET /me/learning-history': emptyJournal,
+    'GET /me/resume': { body: { resume: null } },
+    'GET /me/photo': { body: { image: null } },
+    'GET /auth/devices': { body: [] },
+  })
+  await renderWithProviders(<SessionGate />)
+  await userEvent.click(
+    await screen.findByRole('button', { name: 'Mon compte' }),
+  )
+  const dialog = screen.getByRole('dialog')
+  expect(
+    within(dialog).getByRole('link', { name: 'Famille et droits' }),
+  ).toBeTruthy()
+  expect(
+    within(dialog).queryByRole('link', { name: 'Comptes à valider' }),
+  ).toBeNull()
+})

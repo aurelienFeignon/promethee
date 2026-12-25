@@ -42,7 +42,7 @@ const photo = btoa('profile photo bytes')
 
 const signIn = async (email = 'louve@example.test', password = 'secret') => {
   await userEvent.type(
-    await screen.findByLabelText('Adresse e-mail', { exact: false }),
+    await screen.findByLabelText('E-mail ou identifiant', { exact: false }),
     email,
   )
   await userEvent.type(
@@ -94,7 +94,7 @@ it('checks the session then signs a learner into the workshop', async () => {
     password: 'secret',
   })
   expect(screen.getByRole('button', { name: 'Mon compte' }).textContent).toBe(
-    'LLouveProfil apprenant',
+    'LLouveProfil enfant',
   )
 })
 
@@ -106,11 +106,14 @@ it('keeps the email and clears the password after a refused sign-in', async () =
   await renderWithProviders(<SessionGate />)
   await signIn('louve@example.test', 'wrong')
   expect(
-    await screen.findByText('Adresse e-mail ou mot de passe incorrect.'),
+    await screen.findByText(
+      'Identifiant, adresse e-mail ou mot de passe incorrect.',
+    ),
   ).toBeTruthy()
   expect(
-    screen.getByLabelText<HTMLInputElement>('Adresse e-mail', { exact: false })
-      .value,
+    screen.getByLabelText<HTMLInputElement>('E-mail ou identifiant', {
+      exact: false,
+    }).value,
   ).toBe('louve@example.test')
   expect(
     screen.getByLabelText<HTMLInputElement>('Mot de passe', { exact: false })
@@ -158,7 +161,9 @@ it('translates the sign-in page when the language changes', async () => {
   expect(
     await screen.findByRole('heading', { name: 'Sign in to the workshop' }),
   ).toBeTruthy()
-  expect(screen.getByLabelText('Email address', { exact: false })).toBeTruthy()
+  expect(
+    screen.getByLabelText('Email or identifier', { exact: false }),
+  ).toBeTruthy()
   expect(screen.getByRole('button', { name: 'Sign in' })).toBeTruthy()
 })
 
@@ -166,7 +171,7 @@ it('shows the profile photo and signs out from the account dialog', async () => 
   const signOut = deferred<void>()
   const api = mockApi({
     ...workshopRoutes,
-    'GET /me': { body: learner },
+    'GET /me': { body: admin },
     'GET /me/photo': { body: { image: photo } },
     'POST /auth/logout': async () => {
       await signOut.promise
@@ -174,7 +179,7 @@ it('shows the profile photo and signs out from the account dialog', async () => 
     },
   })
   const { container, client } = await renderWithProviders(<SessionGate />)
-  await screen.findByRole('heading', { level: 1, name: 'Bonjour Louve !' })
+  await screen.findByRole('heading', { level: 1, name: 'Bonjour Papa !' })
   // The signed-in workshop listens to the realtime notices.
   expect(FakeEventSource.instances.map(({ url }) => url)).toEqual([
     '/api/v1/events',

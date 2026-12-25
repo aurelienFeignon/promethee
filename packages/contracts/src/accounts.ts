@@ -254,6 +254,7 @@ export const journalSchema = z.object({
   hasMore: z.boolean(),
 })
 export type JournalEntry = z.infer<typeof journalEntrySchema>
+export type Journal = z.infer<typeof journalSchema>
 
 /** An adult waiting for the operator's approval. */
 export const pendingAdultSchema = z.object({

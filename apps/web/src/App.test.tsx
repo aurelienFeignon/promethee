@@ -53,7 +53,7 @@ it('welcomes a learner with their progress and the featured course', async () =>
   await renderWithProviders(<App profile={learner} />)
 
   expect(document.title).toBe('Prométhée')
-  expect(screen.getByText('Profil apprenant')).toBeTruthy()
+  expect(screen.getByText('Profil enfant')).toBeTruthy()
   expect(
     screen.getByRole('heading', { level: 1, name: 'Bonjour Louve !' }),
   ).toBeTruthy()
@@ -113,7 +113,7 @@ it('introduces the administrator role and the empty workshop', async () => {
     'GET /me/resume': { body: { resume: null } },
   })
   await renderWithProviders(<App profile={admin} />)
-  expect(screen.getByText('Administrateur')).toBeTruthy()
+  expect(screen.getByText('Profil parent')).toBeTruthy()
   expect(
     await screen.findByText('Aucun parcours publié pour le moment.'),
   ).toBeTruthy()

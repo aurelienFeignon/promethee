@@ -12,6 +12,7 @@ import {
 import { vi } from 'vitest'
 import { createI18n } from '@promethee/i18n'
 import type { Locale } from '@promethee/i18n'
+import { workshopPrivilegeCodes } from '@promethee/api-client'
 import { theme } from '../theme'
 
 type ReplyBody = { status?: number; body?: unknown; binary?: ArrayBuffer }
@@ -150,14 +151,20 @@ export const learner = {
   username: 'louve',
   displayName: 'Louve',
   role: 'CHILD' as const,
+  status: 'ACTIVE' as const,
+  operator: false,
   age: 11,
+  privileges: [...workshopPrivilegeCodes],
 }
 export const admin = {
   id: '9f7d4f08-2d43-4b61-9c39-2f1ab8a0f002',
   username: 'papa',
   displayName: 'Papa',
   role: 'PARENT' as const,
+  status: 'ACTIVE' as const,
+  operator: true,
   age: null,
+  privileges: [...workshopPrivilegeCodes],
 }
 
 /** A 1-triangle binary STL measuring 40 × 25 × 5 mm. */
