@@ -1,5 +1,9 @@
 import { randomBytes } from 'node:crypto'
-import { privilegeRequirements } from '@promethee/contracts'
+import {
+  assistantRequirements,
+  childReadCodes,
+  privilegeRequirements,
+} from '@promethee/contracts'
 import type {
   PrivilegeCode,
   PrivilegeMode,
@@ -42,6 +46,11 @@ const childFields = {
       grantedAt: true,
       revokedAt: true,
       revokedById: true,
+      grantedById: true,
+      config: true,
+      noticeVersion: true,
+      consentAt: true,
+      childAssentAt: true,
       grantedBy: { select: { displayName: true } },
       revokedBy: { select: { displayName: true } },
     },
@@ -49,13 +58,32 @@ const childFields = {
   },
 } as const satisfies Prisma.UserSelect
 
-/** Codes that need `code`, directly or not: revoked along with it. */
+/**
+ * Codes that need `code`, directly or not: revoked along with it. The
+ * assistant's reads need `ai.chat` and their workshop code (ADR 0006).
+ */
 function dependents(code: string): string[] {
-  const direct = Object.entries(privilegeRequirements)
+  const direct = [
+    ...Object.entries(privilegeRequirements),
+    ...Object.entries(assistantRequirements),
+  ]
     .filter(([, needed]) => needed.some((value) => value === code))
     .map(([dependent]) => dependent)
   return direct.flatMap((dependent) => [dependent, ...dependents(dependent)])
 }
+
+/** A grant row revoked by a guardian other than `actorId`, still linked. */
+const blockedFor = (
+  row: { revokedAt: Date | null; revokedById: string | null } | undefined,
+  actorId: string,
+  guardians: readonly string[],
+) =>
+  Boolean(
+    row?.revokedAt &&
+    row.revokedById &&
+    row.revokedById !== actorId &&
+    guardians.includes(row.revokedById),
+  )
 
 /** Active ACTIVE guardians of a child. */
 async function guardianIds(transaction: Transaction, childId: string) {
@@ -112,6 +140,11 @@ export type PrivilegeChangeResult =
   | { result: 'saved' }
   | { result: 'blocked'; code: string }
   | { result: 'requirement'; code: string }
+
+export type AssistantGrantResult =
+  | { result: 'saved' }
+  | { result: 'blocked'; code: string }
+  | { result: 'credential' | 'birth' }
 
 export type ClaimResult =
   | { result: 'claimed' | 'joined'; childId: string }
@@ -355,13 +388,7 @@ export function createAccountsRepository(client: PrismaClient) {
             ...changes.grant.map(({ code }) => code),
           ])
           for (const { code } of changes.grant) {
-            const row = byCode.get(code)
-            if (
-              row?.revokedAt &&
-              row.revokedById &&
-              row.revokedById !== actorId &&
-              guardians.includes(row.revokedById)
-            )
+            if (blockedFor(byCode.get(code), actorId, guardians))
               return { result: 'blocked', code }
             const needed =
               privilegeRequirements[code as WorkshopPrivilegeCode] ?? []
@@ -424,6 +451,187 @@ export function createAccountsRepository(client: PrismaClient) {
           return { result: 'saved' }
         },
       ),
+    /**
+     * Opens the assistant to a child (ADR 0006, T5) for the guardian
+     * `actorId`: `ai.chat` with one of its own keys in `config`, its
+     * consent to `noticeVersion`, and the reads of tier 2 that `reads`
+     * names, in the same mode; the other reads are revoked. The child's
+     * agreement is kept while the notice stays the same, and asked again
+     * for a new one or a new grant. Nothing is written when the key is not
+     * the guardian's, the child's birth month is unknown, or a code is
+     * blocked by the other guardian. Every change is journaled.
+     */
+    grantAssistant: (
+      childId: string,
+      actorId: string,
+      grant: {
+        credentialId: string
+        mode: PrivilegeMode
+        reads: readonly PrivilegeCode[]
+        noticeVersion: string
+      },
+      now: Date,
+    ) =>
+      client.$transaction(
+        async (transaction): Promise<AssistantGrantResult> => {
+          const owned = await transaction.providerCredential.count({
+            where: { id: grant.credentialId, ownerId: actorId },
+          })
+          if (!owned) return { result: 'credential' }
+          const child = await transaction.user.findUniqueOrThrow({
+            where: { id: childId },
+            select: { birthYear: true, birthMonth: true },
+          })
+          if (child.birthYear === null || child.birthMonth === null)
+            return { result: 'birth' }
+          const rows = await transaction.privilegeGrant.findMany({
+            where: { childId },
+            select: {
+              code: true,
+              mode: true,
+              revokedAt: true,
+              revokedById: true,
+              noticeVersion: true,
+              childAssentAt: true,
+            },
+          })
+          const byCode = new Map(rows.map((row) => [row.code, row]))
+          const holds = (code: string) => {
+            const row = byCode.get(code)
+            return Boolean(row && !row.revokedAt)
+          }
+          // A read opens only with the workshop code it reads: the others
+          // stay closed (ADR 0006, T5).
+          const reads = childReadCodes.filter(
+            (code) =>
+              grant.reads.includes(code) &&
+              assistantRequirements[code].every(
+                (needed) => needed === 'ai.chat' || holds(needed),
+              ),
+          )
+          const guardians = await guardianIds(transaction, childId)
+          const wanted = ['ai.chat', ...reads]
+          const blocked = wanted.find((code) =>
+            blockedFor(byCode.get(code), actorId, guardians),
+          )
+          if (blocked) return { result: 'blocked', code: blocked }
+          const journal = (
+            code: string,
+            type: 'GRANTED' | 'CHANGED' | 'REVOKED',
+            mode: PrivilegeMode,
+          ) =>
+            transaction.privilegeEvent.create({
+              data: { childId, code, type, mode, actorId, createdAt: now },
+            })
+          for (const code of childReadCodes) {
+            const row = byCode.get(code)
+            if (reads.includes(code) || !row || row.revokedAt) continue
+            await transaction.privilegeGrant.update({
+              where: { childId_code: { childId, code } },
+              data: { revokedAt: now, revokedById: actorId },
+            })
+            await journal(code, 'REVOKED', row.mode)
+          }
+          const chat = byCode.get('ai.chat')
+          const active = Boolean(chat && !chat.revokedAt)
+          // A new notice, or a new grant, asks the child's agreement again.
+          const assent =
+            active && chat?.noticeVersion === grant.noticeVersion
+              ? (chat.childAssentAt ?? null)
+              : null
+          const chatData = {
+            mode: grant.mode,
+            config: { credentialId: grant.credentialId },
+            noticeVersion: grant.noticeVersion,
+            consentAt: now,
+            childAssentAt: assent,
+            grantedById: actorId,
+          }
+          await transaction.privilegeGrant.upsert({
+            where: { childId_code: { childId, code: 'ai.chat' } },
+            create: { childId, code: 'ai.chat', ...chatData, grantedAt: now },
+            update: active
+              ? chatData
+              : {
+                  ...chatData,
+                  grantedAt: now,
+                  revokedAt: null,
+                  revokedById: null,
+                },
+          })
+          await journal('ai.chat', active ? 'CHANGED' : 'GRANTED', grant.mode)
+          for (const code of reads) {
+            const row = byCode.get(code)
+            const held = holds(code)
+            if (held && row?.mode === grant.mode) {
+              // The key's owner serves the reads too.
+              await transaction.privilegeGrant.update({
+                where: { childId_code: { childId, code } },
+                data: { grantedById: actorId },
+              })
+              continue
+            }
+            await transaction.privilegeGrant.upsert({
+              where: { childId_code: { childId, code } },
+              create: {
+                childId,
+                code,
+                mode: grant.mode,
+                grantedById: actorId,
+                grantedAt: now,
+              },
+              update: held
+                ? { mode: grant.mode, grantedById: actorId }
+                : {
+                    mode: grant.mode,
+                    grantedById: actorId,
+                    grantedAt: now,
+                    revokedAt: null,
+                    revokedById: null,
+                  },
+            })
+            await journal(code, held ? 'CHANGED' : 'GRANTED', grant.mode)
+          }
+          return { result: 'saved' }
+        },
+      ),
+    /**
+     * The child's own agreement to the notice of its `ai.chat`, on its own
+     * account: false when no grant in force names this version.
+     */
+    async assentAssistant(childId: string, noticeVersion: string, now: Date) {
+      const result = await client.privilegeGrant.updateMany({
+        where: { childId, code: 'ai.chat', revokedAt: null, noticeVersion },
+        data: { childAssentAt: now },
+      })
+      return result.count === 1
+    },
+    /** The parent codes set by the approved adults `ids`, as hashes. */
+    parentCodes: async (ids: readonly string[]) =>
+      (
+        await client.user.findMany({
+          where: {
+            id: { in: [...ids] },
+            role: 'PARENT',
+            status: 'ACTIVE',
+            parentCodeHash: { not: null },
+          },
+          select: { id: true, parentCodeHash: true },
+          orderBy: { id: 'asc' },
+        })
+      ).map(({ id, parentCodeHash }) => ({ id, hash: parentCodeHash! })),
+    parentCodeState: (adultId: string) =>
+      client.user.findUniqueOrThrow({
+        where: { id: adultId },
+        select: { parentCodeSetAt: true },
+      }),
+    async setParentCode(adultId: string, hash: string, now: Date) {
+      await client.user.update({
+        where: { id: adultId },
+        data: { parentCodeHash: hash, parentCodeSetAt: now },
+      })
+      return now
+    },
     /** Lifts the caller's own revocation, so the other guardian may grant. */
     async liftBlock(childId: string, actorId: string, code: string) {
       const result = await client.privilegeGrant.updateMany({

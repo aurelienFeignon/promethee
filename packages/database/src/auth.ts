@@ -26,7 +26,16 @@ export const profile = {
   },
   privileges: {
     where: { revokedAt: null },
-    select: { code: true, mode: true },
+    select: {
+      code: true,
+      mode: true,
+      grantedById: true,
+      // The key and the consents of `ai.chat` (T5); never a secret.
+      config: true,
+      noticeVersion: true,
+      consentAt: true,
+      childAssentAt: true,
+    },
   },
 } as const
 

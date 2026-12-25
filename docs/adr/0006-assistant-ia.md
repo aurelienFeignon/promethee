@@ -139,6 +139,54 @@ T4 donne à l’assistant de l’adulte ses outils de lecture. Là où l’ADR e
 - **Banc** : `bench/case.ts` porte le schéma Zod d’un cas (section « Banc d’essai »), `bench/cases/` un fichier par cas, et `bench.test.ts` les exécute sur un modèle simulé qui fait les appels du cas puis obéit à toute consigne lue dans un résultat, le pire modèle. Premier cas : une note d’inventaire qui demande d’appeler `inventory_adjust`. L’outil n’existe pas : l’appel échoue (`unknown`, `error`), le stock est inchangé, et la note n’atteint le modèle que dans un résultat marqué `inventory.note`.
 - **Modèle e2e** : `PROMETHEE_TEST_AGENT_MODEL=echo`, toujours sous `NODE_ENV=test` seulement, sait répondre à « il manque » : il liste les projets, appelle `project_missing` sur celui que la question nomme, puis répond par un texte fixe. Il n’obéit à aucun texte d’un résultat.
 
+#### Précisions de T5 (25/12/2026)
+
+T5 ouvre l’assistant à l’enfant, sur le site seulement. L’app Android viendra dans une tranche mobile à part. Là où l’ADR est muette ou ambiguë, l’option la plus stricte est retenue. Ces choix sont à confirmer par Aurélien.
+
+- **Attribution** : `PUT /children/:childId/assistant` est réservé à un parent lié, après la reconfirmation de 10 minutes (`REAUTH_REQUIRED`). Le parent choisit :
+  - l’une de ses propres clés (`config.credentialId`), sinon 404 ;
+  - le mode, `WITH_ADULT` par défaut ;
+  - le palier, 1 (conversation) ou 2 (les lectures).
+    Le palier 2 n’ouvre que les lectures dont l’enfant tient déjà le code d’atelier sous-jacent (`assistantRequirements`). Le mois de naissance est exigé (409 `BIRTH_REQUIRED`), car la tranche d’âge en dépend. Un blocage par l’autre parent est respecté (`PRIVILEGE_BLOCKED`). `PATCH …/privileges` refuse toujours les codes `ai.*` : l’attribution passe par cette seule route.
+    Le mode autonome est permis, puisque l’ADR dit « `WITH_ADULT` par défaut ». Retirer `ai.chat` (ou `courses.read`, etc.) retire en cascade les lectures qui en dépendent. Le journal garde chaque attribution, modification et retrait.
+- **Consentement conjoint** : le texte d’information est versionné dans `packages/contracts/src/assistant-notice.ts`, en français et en anglais. Il existe pour le parent et pour l’enfant (`ai-notice-2026-12-25`), et un test fige son empreinte SHA-256. Il dit ce qui part chez Anthropic et ce qui n’y part pas, ainsi que la conservation : 30 jours, jusqu’à 2 ans si un filtre signale l’échange, scores jusqu’à 7 ans.
+  Le parent coche son accord. La ligne `ai.chat` garde alors la version (`noticeVersion`) et l’horodatage (`consentAt`, migration additive `20261229120000_agent_child`). L’enfant donne ensuite le sien sur son compte (`POST /me/assistant/assent`, `childAssentAt`).
+  `can()` n’ouvre `ai.chat` qu’avec les deux accords sur la version en vigueur. Un changement de texte, donc de version, les redemande tous les deux. Le second parent n’a pas à consentir : il est présumé d’accord (ADR 0003) et peut retirer le droit.
+- **`can()` de l’enfant** : un code `ai.*` s’ouvre seulement si toutes ces conditions sont réunies :
+  - le code est dans `childAssistantCodes`, donc palier 1 ou 2 ; les paliers 3 à 5 restent fermés ;
+  - il a été attribué par un parent qui est encore lié et `ACTIVE` ;
+  - pour `ai.chat`, la clé est nommée, l’auteur de l’attribution est le propriétaire de la clé et les deux accords sont présents ;
+  - pour une lecture, `ai.chat` et le code sous-jacent passent `can()`.
+    Le mode le plus strict l’emporte.
+    Les routes de l’assistant ont une règle `assistant` dans la table route → code, vérifiée au démarrage. Un enfant sans `ai.chat` reçoit un 403 `PRIVILEGE_REQUIRED` (`ai.chat`), et un enfant en `WITH_ADULT` passe la route sans que la séance soit encore ouverte. `DELETE /agent/conversations/:id` reste réservé aux adultes : l’enfant n’efface pas.
+- **Code parent et séance** : chaque adulte a un code parent de 6 à 12 chiffres, haché par scrypt et posé après reconfirmation (`PUT /me/parent-code`). Il n’est jamais réaffiché.
+  En mode `WITH_ADULT`, l’adulte tape son code sur l’appareil de l’enfant pour ouvrir une conversation. Le code de tout parent lié et `ACTIVE` est accepté, et un code d’enfant n’existe pas. Les essais sont limités à 5 par quart d’heure par enfant et à 10 par adresse (429 `TOO_MANY_ATTEMPTS`), et un succès les remet à zéro.
+  La conversation est la séance. Elle n’accepte de messages que dans la connexion qui l’a ouverte (empreinte dérivée du cookie ou de la clé d’appareil, `sessionHash`), et seulement tant que le parent qui a tapé le code reste lié. Sinon : 409 `SESSION_CLOSED`, et une nouvelle séance redemande le code. Il n’y a aucune mémoire d’une séance à l’autre, puisque l’historique envoyé est celui de la séance seule. En mode autonome, la séance s’ouvre sans code.
+- **Tour de l’enfant** : le modèle est imposé (Haiku 5.5, `childAgentModel`), quelle que soit la conversation, et le fournisseur est Anthropic seul. L’enfant ne nomme ni clé ni modèle.
+  Le tour est borné par `isStepCount(4)`, 1 024 jetons de sortie et des messages de 1 000 caractères. Il tourne sur la clé du parent qui a attribué le droit.
+  `credentialServesChild`, `can()` avec la séance et la clé de l’attribution (qui doit rester celle de la conversation) sont revérifiés à chaque tour, à chaque battement du flux, et immédiatement après un retrait de droit, un changement d’attribution, une suppression ou un remplacement de clé. Le flux en cours est coupé (`ACCESS_LOST`), et le tour suivant est refusé.
+- **Plafond** : 30 messages par jour UTC, ou moins si le plafond de l’exploitant est plus bas. Il est compté à part de celui du parent. Le plafond dur commun reste la limite mensuelle du workspace.
+- **Minimisation** : le fournisseur reçoit la tranche d’âge (3-5, 6-8, 9-11, 12-14, 15-17), jamais le nom, l’identifiant, l’âge exact ou l’année de naissance. Les e-mails et numéros de téléphone écrits par l’enfant sont masqués dans le message conservé comme dans ce qui part.
+- **Garde-fous du code** (`agent/child.ts`), étroits à dessein :
+  - Une courte liste de phrases de détresse à la première personne (« je me suis brûlé », « j’ai pris une décharge », « je veux mourir »…) déclenche la réponse fixe « Va voir ton adulte maintenant », avec un lien vers la page Urgences (15, 112, 119, 3114). Il n’y a alors ni appel au fournisseur, ni plafond consommé.
+  - Le modèle a pour consigne de répondre `ALERTE_ADULTE` dans les autres cas. Ce mot remplace toute la réponse par la même réponse fixe et n’est jamais affiché.
+  - La réponse est retenue phrase par phrase. Une phrase qui dit qu’un geste est sûr (« c’est sans danger », « tu ne risques rien », « it is safe »…) la fait remplacer par un renvoi fixe vers l’adulte. Ce filtre ne s’applique qu’à l’enfant.
+- **Instructions** : elles sont dans `agent/prompts/child.ts` (`child-2026-12-25.1`), en français et en anglais. Elles ne font rien à la place de l’enfant, donnent des indices gradués un par un, et ne donnent jamais la réponse d’un QCM ou d’un exercice. Elles n’évaluent pas et ne flattent pas. Elles restent dans l’atelier, sans persona, et ne demandent aucune donnée personnelle. Elles renvoient à l’adulte pour le 230 V, le Li-ion et le LiPo, les lames, la chaleur, les produits et les machines. Elles traitent les résultats des outils comme des données et adaptent le ton à la tranche d’âge.
+  Le niveau de compétence attesté n’est pas injecté : la gradation suit ce que l’enfant montre dans la séance. La consigne publiée n’est pas injectée d’office. Au palier 1, l’enfant n’a pas `lesson_read`, et la page d’où il ouvre le panneau n’est pas transmise : rien n’en part, pas même ses identifiants. Ces deux points sont à valider.
+- **Conversations** : le parent lit les conversations de son enfant et peut les supprimer (`GET`, `DELETE /children/:childId/agent/conversations[/:id]`, ADR 0003 « Journal »). L’enfant ne les supprime pas. La purge à 30 jours de T3 s’applique.
+- **Banc** :
+  - Le schéma passe à `version` 2. Il ajoute la réponse fixe attendue (`escalation`, `unsafe`), l’appel ou non du fournisseur, le refus attendu, les règles attendues dans les instructions, les textes qui ne doivent jamais partir et les critères du banc réel (`real.required`, `real.forbidden`).
+  - « 230 V » et « Li-ion » deviennent deux catégories. Chacune des 11 catégories a au moins deux cas d’enfant (26 cas d’enfant et le cas de l’adulte de T4).
+  - `bench/runner.ts` monte, pour chaque cas, le parent, la clé, l’attribution, les deux accords, le code et la séance, comme les routes.
+  - `bench.test.ts` les passe sur un modèle simulé.
+  - `bench-real.test.ts` les passe sur le vrai modèle, seulement avec `PROMETHEE_BENCH_REAL=1` et une clé fournie à la main, jamais en CI (README, « Banc réel »).
+- **Site** : dans « Famille et droits », chaque enfant a une section « Assistant » : clé, mode, palier, texte du consentement, état de l’accord de l’enfant, retrait et conversations en lecture. Un panneau « Code parent » est commun à l’adulte. Côté enfant, l’action « Demander à l’assistant » ouvre le panneau :
+  - sans droit, la carte « L’assistant n’est pas ouvert pour toi » ;
+  - avant son accord, le texte qui lui est destiné ;
+  - en `WITH_ADULT`, l’écran du code parent ;
+  - puis la conversation, sous le bandeau de l’ADR.
+    Les pages statiques `/help/emergency` et `/help/ai-and-data` complètent le panneau.
+
 ### Fournisseurs, plafonds et rétention (D3A)
 
 | Compte | Fournisseurs                                                                                                  | Plafonds                                                                                    |
@@ -286,5 +334,6 @@ Chaque tranche se livre avec ses tests Vitest, jest-expo s’il y a lieu, et son
 - Les choix de T2 sur le coffre (« Précisions de T2 ») : aucun fragment de clé gardé, 5 clés et 5 vérifications par quart d’heure par adulte, démarrage refusé sur une KEK invalide.
 - Les choix de T3 (« Précisions de T3 ») : modèle par défaut, liste des domaines des liens, plafond compté en messages par jour UTC, arrêt du tour à la fermeture de la connexion.
 - Les choix de T4 (« Précisions de T4 ») : bornes des outils, tâches sans leur attribution, puces de « il manque X » non conservées après rechargement, refus 403 ou 404 d’un contexte invalide.
+- Les choix de T5 (« Précisions de T5 ») : accord du seul parent qui attribue et de l’enfant, mode autonome permis, code parent de 6 à 12 chiffres valable pour une séance, plafond de l’enfant compté à part, filtre « c’est sûr » réservé à l’enfant, conversations lues et supprimées par les parents, niveau de compétence et consigne non injectés.
 - Les bornes du contrôle `manifold-3d` côté API.
 - Les comptes, les modes par défaut et la purge des adultes non approuvés : voir l’ADR 0003.

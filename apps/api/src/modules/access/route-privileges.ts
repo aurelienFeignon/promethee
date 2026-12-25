@@ -15,6 +15,7 @@ const adult = { kind: 'adult' } as const
 const operator = { kind: 'operator' } as const
 const child = { kind: 'child' } as const
 const guardian = { kind: 'guardian', param: 'childId' } as const
+const assistant = { kind: 'assistant' } as const
 const codes = (...list: PrivilegeCode[]) =>
   ({ kind: 'privilege', codes: list }) as const
 
@@ -65,6 +66,17 @@ export const routePrivileges: Readonly<Record<string, AccessRule>> = {
   'GET /api/v1/children/:childId/journal': guardian,
   'GET /api/v1/children/:childId/devices': guardian,
   'DELETE /api/v1/children/:childId/devices/:id': guardian,
+  // The assistant opened to a child (ADR 0006, T5): the grant with the
+  // parent's key and consent, the child's own agreement, the parent code,
+  // and the child's conversations, read by its guardians (ADR 0003,
+  // « Journal »).
+  'PUT /api/v1/children/:childId/assistant': guardian,
+  'POST /api/v1/me/assistant/assent': child,
+  'GET /api/v1/me/parent-code': adult,
+  'PUT /api/v1/me/parent-code': adult,
+  'GET /api/v1/children/:childId/agent/conversations': guardian,
+  'GET /api/v1/children/:childId/agent/conversations/:id': guardian,
+  'DELETE /api/v1/children/:childId/agent/conversations/:id': guardian,
 
   // Provider keys of the adult (ADR 0006, T2): an adult reaches its own.
   'GET /api/v1/provider-credentials': adult,
@@ -72,16 +84,17 @@ export const routePrivileges: Readonly<Record<string, AccessRule>> = {
   'PUT /api/v1/provider-credentials/:id': adult,
   'DELETE /api/v1/provider-credentials/:id': adult,
 
-  // Conversation of the adult with the assistant (ADR 0006, T3): an
-  // approved adult only, reaching its own conversations; `ai.*` stays
-  // closed to the child until T5.
-  'GET /api/v1/agent/conversations': adult,
-  'POST /api/v1/agent/conversations': adult,
-  'GET /api/v1/agent/conversations/:id': adult,
+  // Conversations with the assistant (ADR 0006, T3 and T5): an approved
+  // adult, or a child holding `ai.chat`, each reaching its own; the
+  // service asks `can()` again with the session's presence of the adult.
+  // A child never deletes one: its guardians read it (T5).
+  'GET /api/v1/agent/conversations': assistant,
+  'POST /api/v1/agent/conversations': assistant,
+  'GET /api/v1/agent/conversations/:id': assistant,
   'DELETE /api/v1/agent/conversations/:id': adult,
-  'POST /api/v1/agent/conversations/:id/messages': adult,
-  'POST /api/v1/agent/conversations/:id/stop': adult,
-  'GET /api/v1/agent/usage': adult,
+  'POST /api/v1/agent/conversations/:id/messages': assistant,
+  'POST /api/v1/agent/conversations/:id/stop': assistant,
+  'GET /api/v1/agent/usage': assistant,
   // The daily limit of the adults, set by the operator.
   'GET /api/v1/settings/agent': operator,
   'PUT /api/v1/settings/agent': operator,

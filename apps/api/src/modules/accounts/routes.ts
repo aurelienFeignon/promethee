@@ -24,11 +24,18 @@ import {
   isAssistantCode,
   isPrivilegeCode,
   reconfirmationSchema,
+  assistantAssentSchema,
+  assistantGrantSchema,
+  assistantNoticeVersion,
+  childReadCodes,
+  parentCodeInputSchema,
+  parentCodeStateSchema,
 } from '@promethee/contracts'
 import type { Device } from '@promethee/contracts'
 import type { AccountsRepository, AuthRepository } from '@promethee/database'
 import { accountAge, isChildBirth } from '../auth/age.js'
 import { createAttemptLimiter, refuseAttempt } from '../auth/attempts.js'
+import { hashPassword } from '../auth/password.js'
 import type { Reconfirmations } from '../auth/reconfirmations.js'
 import type { Authenticated } from '../auth/routes.js'
 
@@ -48,6 +55,8 @@ interface Options {
     device: { id: string; name: string; createdAt: Date; lastUsedAt: Date },
     currentId?: string,
   ) => Device
+  /** Tells the assistant that a child's access changed (T5). */
+  accessChanged: () => void
 }
 
 type ChildRecord = NonNullable<
@@ -73,9 +82,46 @@ function newInvitation(now: Date) {
 const invitationHash = (code: string) =>
   createHash('sha256').update(`invitation:${code}`).digest('hex')
 
+/** The tier of a child's assistant: 2 once any read is held. */
+const tierOf = (reads: readonly string[]) => (reads.length ? 2 : 1)
+
+/** The key named in the `config` of an `ai.chat`, or null. */
+function credentialOf(config: unknown) {
+  const id =
+    config && typeof config === 'object' && 'credentialId' in config
+      ? config.credentialId
+      : null
+  return typeof id === 'string' ? id : null
+}
+
+/** The assistant opened to a child, as a guardian sees it (T5). */
+function serializeAssistant(child: ChildRecord, viewerId: string) {
+  const held = child.privileges.filter((row) => !row.revokedAt)
+  const chat = held.find(({ code }) => code === 'ai.chat')
+  if (!chat) return null
+  const reads = held
+    .map(({ code }) => code)
+    .filter((code) => (childReadCodes as readonly string[]).includes(code))
+    .filter(isPrivilegeCode)
+  const mine = chat.grantedById === viewerId
+  return {
+    mode: chat.mode,
+    tier: tierOf(reads) as 1 | 2,
+    reads,
+    grantedBy: chat.grantedBy?.displayName ?? null,
+    mine,
+    credentialId: mine ? credentialOf(chat.config) : null,
+    noticeVersion: chat.noticeVersion,
+    noticeCurrent: chat.noticeVersion === assistantNoticeVersion,
+    consentAt: chat.consentAt?.toISOString() ?? null,
+    childAssentAt: chat.childAssentAt?.toISOString() ?? null,
+  }
+}
+
 /** The child as its guardians see it; the birth month stays inside. */
 function serializeChild(child: ChildRecord, viewerId: string, now: Date) {
   return {
+    assistant: serializeAssistant(child, viewerId),
     id: child.id,
     displayName: child.displayName,
     username: child.username,
@@ -148,7 +194,15 @@ const childParams = z.object({ childId: z.uuid() })
  */
 export const accountsRoutes: FastifyPluginAsync<Options> = async (
   instance,
-  { accounts, auth, authOf, reconfirmations, confirmPassword, toDevice },
+  {
+    accounts,
+    auth,
+    authOf,
+    reconfirmations,
+    confirmPassword,
+    toDevice,
+    accessChanged,
+  },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
   // Codes typed, by adult and by source address (ADR 0003).
@@ -439,7 +493,146 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
             params: { privilege: result.code },
           },
         })
+      // A revocation cuts a turn under way at once.
+      if (revoke.length) accessChanged()
       return sendChild(request, reply, childId)
+    },
+  )
+
+  // The parent opens the assistant to its child (ADR 0006, T5) with one of
+  // its own keys, after the reconfirmation of its password, consenting to
+  // the current notice. The reads of tier 2 follow the workshop codes the
+  // child holds.
+  app.put(
+    '/children/:childId/assistant',
+    {
+      bodyLimit: 1024,
+      schema: {
+        params: childParams,
+        body: assistantGrantSchema,
+        response: {
+          200: childSchema,
+          400: errorSchema,
+          401: errorSchema,
+          403: errorSchema,
+          404: errorSchema,
+          409: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { childId } = request.params
+      const { actor, credential } = authOf(request)
+      const { credentialId, mode, tier, noticeVersion } = request.body
+      if (!reconfirmations.isFresh(credential))
+        return reply.status(403).send({ error: { code: 'REAUTH_REQUIRED' } })
+      if (noticeVersion !== assistantNoticeVersion)
+        return reply.status(409).send({ error: { code: 'NOTICE_OUTDATED' } })
+      // Tier 2 asks every read: the repository keeps those whose workshop
+      // code the child holds.
+      const reads = tier === 2 ? childReadCodes : []
+      const result = await accounts.grantAssistant(
+        childId,
+        actor.id,
+        { credentialId, mode, reads, noticeVersion },
+        new Date(),
+      )
+      if (result.result === 'credential')
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      if (result.result === 'birth')
+        return reply.status(409).send({ error: { code: 'BIRTH_REQUIRED' } })
+      if (result.result === 'blocked')
+        return reply.status(409).send({
+          error: {
+            code: 'PRIVILEGE_BLOCKED',
+            params: { privilege: result.code },
+          },
+        })
+      // A change of key or of mode applies to the turn under way too.
+      accessChanged()
+      return sendChild(request, reply, childId)
+    },
+  )
+
+  // The child's own agreement, on its own account (ADR 0003, « Consentement
+  // conjoint »), to the version of the notice its parent agreed to.
+  app.post(
+    '/me/assistant/assent',
+    {
+      bodyLimit: 1024,
+      schema: {
+        body: assistantAssentSchema,
+        response: {
+          204: z.undefined(),
+          400: errorSchema,
+          401: errorSchema,
+          403: errorSchema,
+          409: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { noticeVersion } = request.body
+      if (
+        noticeVersion !== assistantNoticeVersion ||
+        !(await accounts.assentAssistant(
+          authOf(request).actor.id,
+          noticeVersion,
+          new Date(),
+        ))
+      )
+        return reply.status(409).send({ error: { code: 'NOTICE_OUTDATED' } })
+      return reply.status(204).send()
+    },
+  )
+
+  // The adult's parent code (ADR 0003, « Présence de l’adulte »): set or
+  // replaced after the reconfirmation of the password; only its hash is
+  // kept, and it is never shown again.
+  const parentCodeState = async (adultId: string) => {
+    const { parentCodeSetAt } = await accounts.parentCodeState(adultId)
+    return {
+      set: parentCodeSetAt !== null,
+      setAt: parentCodeSetAt?.toISOString() ?? null,
+    }
+  }
+  app.get(
+    '/me/parent-code',
+    {
+      schema: {
+        response: {
+          200: parentCodeStateSchema,
+          401: errorSchema,
+          403: errorSchema,
+        },
+      },
+    },
+    (request) => parentCodeState(authOf(request).actor.id),
+  )
+  app.put(
+    '/me/parent-code',
+    {
+      bodyLimit: 1024,
+      schema: {
+        body: parentCodeInputSchema,
+        response: {
+          200: parentCodeStateSchema,
+          400: errorSchema,
+          401: errorSchema,
+          403: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { actor, credential } = authOf(request)
+      if (!reconfirmations.isFresh(credential))
+        return reply.status(403).send({ error: { code: 'REAUTH_REQUIRED' } })
+      await accounts.setParentCode(
+        actor.id,
+        await hashPassword(request.body.code),
+        new Date(),
+      )
+      return parentCodeState(actor.id)
     },
   )
 

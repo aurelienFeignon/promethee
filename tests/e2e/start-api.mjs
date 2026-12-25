@@ -50,9 +50,27 @@ const seedBuilder = spawnSync(
 )
 if (seedBuilder.status !== 0) process.exit(seedBuilder.status ?? 1)
 
+// A parent and a child of their own for the child's assistant: the grant
+// and its revocation never touch the other specs, which run in parallel.
+const seedGuardian = spawnSync(
+  'pnpm',
+  ['user:create', 'PARENT', 'guardian@example.com', 'Test Guardian'],
+  {
+    env,
+    input: 'guardian-test-password',
+    stdio: ['pipe', 'inherit', 'inherit'],
+  },
+)
+if (seedGuardian.status !== 0) process.exit(seedGuardian.status ?? 1)
+
 // January ten years ago: the learner is 10 for the whole current year.
 const born = `${new Date().getUTCFullYear() - 10}-01`
-const child = (username, displayName, password) =>
+const child = (
+  username,
+  displayName,
+  password,
+  guardian = 'reviewer@example.com',
+) =>
   spawnSync(
     'pnpm',
     [
@@ -61,7 +79,7 @@ const child = (username, displayName, password) =>
       username,
       displayName,
       '--guardian',
-      'reviewer@example.com',
+      guardian,
       '--born',
       born,
       '--grant',
@@ -76,6 +94,14 @@ if (seed.status !== 0) process.exit(seed.status ?? 1)
 // never show up in the other specs, which run in parallel.
 const seedMaker = child('maker', 'Test Maker', 'maker-test-password')
 if (seedMaker.status !== 0) process.exit(seedMaker.status ?? 1)
+
+const seedPupil = child(
+  'pupil',
+  'Test Pupil',
+  'pupil-test-password',
+  'guardian@example.com',
+)
+if (seedPupil.status !== 0) process.exit(seedPupil.status ?? 1)
 
 const publish = spawnSync(
   'pnpm',

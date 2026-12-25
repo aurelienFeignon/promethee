@@ -34,14 +34,27 @@ export interface AgentOptions {
 interface Options
   extends
     AgentOptions,
-    Pick<AgentServiceOptions, 'credentials' | 'sealer' | 'notify' | 'tools'> {
+    Pick<
+      AgentServiceOptions,
+      'credentials' | 'accounts' | 'sealer' | 'notify' | 'tools'
+    > {
   authOf: (request: FastifyRequest) => Authenticated
   /** The account read again, null once its session or key is gone. */
   currentActor: (request: FastifyRequest) => Promise<Actor | null>
+  /**
+   * Called on each change of access (a right, a key, a link): the turns
+   * under way are checked again at once (T5).
+   */
+  onAccessChange?: (listener: () => void) => void
 }
 
-const fail = (reply: FastifyReply, { status, code, params }: Refusal) =>
-  sendError(reply, status, code, params)
+const fail = (
+  reply: FastifyReply,
+  { status, code, params, retryAfter }: Refusal,
+) => {
+  if (retryAfter !== undefined) reply.header('Retry-After', retryAfter)
+  return sendError(reply, status, code, params)
+}
 
 const refusals = errorResponses
 
@@ -56,12 +69,14 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
   {
     repository,
     credentials,
+    accounts,
     sealer,
     models,
     tools,
     notify,
     authOf,
     currentActor,
+    onAccessChange,
     turnTimeoutMs,
     flushMs,
     heartbeatMs = 25_000,
@@ -71,6 +86,7 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
   const service = createAgentService({
     repository,
     credentials,
+    accounts,
     sealer,
     models,
     tools,
@@ -88,9 +104,17 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
   // Before the streams are destroyed: a turn ends as interrupted, not cut.
   app.addHook('preClose', async () => service.stopAll())
   const streams = eventStreams(instance)
+  // Each check catches its own failure: nothing to wait for here.
+  onAccessChange?.(() => void service.recheckAll())
 
   const actorOf = (request: FastifyRequest) => authOf(request).actor
+  /** The sign-in of the request, for a child's session (T5). */
+  const sessionOf = (request: FastifyRequest) => ({
+    credential: authOf(request).credential,
+    address: request.ip,
+  })
   const params = z.object({ id: z.uuid() })
+  const childParams = z.object({ childId: z.uuid() })
 
   app.get(
     '/agent/conversations',
@@ -110,6 +134,7 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
       const created = await service.createConversation(
         actorOf(request),
         request.body,
+        sessionOf(request),
       )
       if (isRefusal(created)) return fail(reply, created)
       return reply.status(201).send(created)
@@ -128,6 +153,7 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
       const found = await service.conversation(
         actorOf(request),
         request.params.id,
+        sessionOf(request),
       )
       if (isRefusal(found)) return fail(reply, found)
       return found
@@ -182,6 +208,7 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
         {
           locale: resolveLocale(request.headers['accept-language']),
           context: request.body.context,
+          session: sessionOf(request),
           readActor: () => currentActor(request),
         },
       )
@@ -211,6 +238,55 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
       ended = true
       send({ type: 'end', message })
       stream.end()
+    },
+  )
+
+  // A child's conversations, read by its guardians (ADR 0003, « Journal »):
+  // the access hook has checked the link to the child.
+  app.get(
+    '/children/:childId/agent/conversations',
+    {
+      schema: {
+        params: childParams,
+        response: { 200: agentConversationsSchema, ...refusals },
+      },
+    },
+    (request) => service.childConversations(request.params.childId),
+  )
+
+  app.get(
+    '/children/:childId/agent/conversations/:id',
+    {
+      schema: {
+        params: childParams.extend(params.shape),
+        response: { 200: agentConversationDetailSchema, ...refusals },
+      },
+    },
+    async (request, reply) => {
+      const found = await service.childConversation(
+        request.params.childId,
+        request.params.id,
+      )
+      if (isRefusal(found)) return fail(reply, found)
+      return found
+    },
+  )
+
+  app.delete(
+    '/children/:childId/agent/conversations/:id',
+    {
+      schema: {
+        params: childParams.extend(params.shape),
+        response: { 204: z.undefined(), ...refusals },
+      },
+    },
+    async (request, reply) => {
+      const refused = await service.deleteChildConversation(
+        request.params.childId,
+        request.params.id,
+      )
+      if (refused) return fail(reply, refused)
+      return reply.status(204).send()
     },
   )
 

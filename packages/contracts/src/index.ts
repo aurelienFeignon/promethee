@@ -2,6 +2,7 @@ import { z } from 'zod'
 import {
   accountStatusSchema,
   birthMonthSchema,
+  ownAssistantSchema,
   privilegeCodeSchema,
 } from './accounts.js'
 
@@ -51,6 +52,12 @@ export const errorCodeSchema = z.enum([
   'TURN_STOPPED',
   'CREDENTIAL_MISSING',
   'CONVERSATION_FULL',
+  'PARENT_CODE_REQUIRED',
+  'PARENT_CODE_INVALID',
+  'PARENT_CODE_UNSET',
+  'SESSION_CLOSED',
+  'BIRTH_REQUIRED',
+  'NOTICE_OUTDATED',
 ])
 export const errorSchema = z.object({
   error: z.object({
@@ -103,6 +110,11 @@ export const profileSchema = z.object({
   age: z.number().int().min(0).nullable(),
   /** Codes usable now: the workshop for an approved adult (ADR 0003). */
   privileges: z.array(privilegeCodeSchema),
+  /**
+   * A child's assistant (ADR 0006, T5): granted by a parent, with its mode
+   * and the child's agreement; null when it is not open to the child.
+   */
+  assistant: ownAssistantSchema.nullable().optional(),
 })
 
 /** Password of a new account, as for the CLI. */
@@ -240,3 +252,5 @@ export * from './tools.js'
 export * from './keyring.js'
 
 export * from './agent.js'
+
+export * from './assistant-notice.js'

@@ -139,6 +139,94 @@ export const adultAssistantCodes = [
   'ai.projects.read',
 ] as const satisfies readonly AssistantPrivilegeCode[]
 
+/**
+ * Codes of the assistant a parent may open to a child (ADR 0006, T5): the
+ * conversation (tier 1) and the reads (tier 2). Tiers 3 to 5 stay closed
+ * to everyone until their slices.
+ */
+export const childAssistantCodes = [
+  'ai.chat',
+  'ai.lessons.read',
+  'ai.inventory.read',
+  'ai.projects.read',
+] as const satisfies readonly AssistantPrivilegeCode[]
+
+/** The reads of tier 2, each opened only with its workshop code. */
+export const childReadCodes = [
+  'ai.lessons.read',
+  'ai.inventory.read',
+  'ai.projects.read',
+] as const satisfies readonly AssistantPrivilegeCode[]
+
+/** Tiers a parent may choose for a child: the conversation, or the reads too. */
+export const childAssistantTierSchema = z.union([z.literal(1), z.literal(2)])
+
+/**
+ * The parent opens the assistant to a child (ADR 0006, T5): one of its own
+ * keys, the mode (WITH_ADULT by default), the tier, and its consent to the
+ * version of the notice it read.
+ */
+export const assistantGrantSchema = z
+  .object({
+    credentialId: z.uuid(),
+    mode: privilegeModeSchema,
+    tier: childAssistantTierSchema,
+    noticeVersion: z.string().min(1).max(64),
+    consent: z.literal(true),
+  })
+  .strict()
+export type AssistantGrantInput = z.input<typeof assistantGrantSchema>
+
+/** The child's own agreement to the notice, on its own account. */
+export const assistantAssentSchema = z
+  .object({ noticeVersion: z.string().min(1).max(64) })
+  .strict()
+
+/** The assistant of a child, as its guardians see it. */
+export const childAssistantSchema = z.object({
+  mode: privilegeModeSchema,
+  tier: childAssistantTierSchema,
+  /** The reads of tier 2 held, each with its workshop code. */
+  reads: z.array(privilegeCodeSchema),
+  /** Display name of the parent whose key serves the child. */
+  grantedBy: z.string().nullable(),
+  /** The key is the viewer's own: only then is it named. */
+  mine: z.boolean(),
+  credentialId: z.uuid().nullable(),
+  noticeVersion: z.string().nullable(),
+  /** The notice agreed to is the current one. */
+  noticeCurrent: z.boolean(),
+  consentAt: z.iso.datetime().nullable(),
+  childAssentAt: z.iso.datetime().nullable(),
+})
+export type ChildAssistant = z.infer<typeof childAssistantSchema>
+
+/** The child's own assistant, in its profile: granted, and agreed to. */
+export const ownAssistantSchema = z.object({
+  mode: privilegeModeSchema,
+  /** The child agreed to the current notice; until then, no conversation. */
+  assented: z.boolean(),
+  noticeVersion: z.string(),
+})
+export type OwnAssistant = z.infer<typeof ownAssistantSchema>
+
+/**
+ * The parent code (ADR 0003, « Présence de l’adulte »): 6 to 12 digits,
+ * typed by the adult on the child's device to open a session of the
+ * assistant in WITH_ADULT mode. A ritual, not a lock; only its hash is kept.
+ */
+export const parentCodeSchema = z.string().regex(/^\d{6,12}$/)
+export const parentCodeInputSchema = z
+  .object({ code: parentCodeSchema })
+  .strict()
+export const parentCodeStateSchema = z.object({
+  set: z.boolean(),
+  setAt: z.iso.datetime().nullable(),
+})
+export type ParentCodeState = z.infer<typeof parentCodeStateSchema>
+/** Parent codes a child's device may try in 15 minutes. */
+export const parentCodeAttempts = 5
+
 /** Codes a feature switch shows as granted: all of its `codes`. */
 export function featureEnabled(
   feature: WorkshopFeature,
@@ -318,6 +406,8 @@ export const childSchema = z.object({
   guardians: z.array(guardianSchema),
   privileges: z.array(privilegeGrantSchema),
   blocks: z.array(privilegeBlockSchema),
+  /** The assistant opened to the child (T5), or null. */
+  assistant: childAssistantSchema.nullable().optional(),
 })
 export const childrenSchema = z.array(childSchema)
 export type Child = z.infer<typeof childSchema>

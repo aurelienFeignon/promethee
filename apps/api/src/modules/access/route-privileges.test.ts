@@ -138,6 +138,20 @@ describe('table « route → code »', () => {
     expect(response.json()).toEqual({ error: { code: 'FORBIDDEN' } })
   })
 
+  // The assistant: a child without a grant in force of `ai.chat` (ADR
+  // 0006, T5) is refused by name, its workshop codes notwithstanding.
+  it.each(routes.filter(({ rule }) => rule.kind === 'assistant'))(
+    'refuses $key to a child without ai.chat',
+    async ({ method, url }) => {
+      const child = await harness.signIn('CHILD')
+      const response = await call(method, url, child.cookie)
+      expect(response.statusCode).toBe(403)
+      expect(response.json()).toEqual({
+        error: { code: 'PRIVILEGE_REQUIRED', params: { privilege: 'ai.chat' } },
+      })
+    },
+  )
+
   it.each(routes.filter(({ rule }) => rule.kind === 'operator'))(
     'refuses $key to an adult who is not the operator',
     async ({ method, url }) => {
@@ -171,7 +185,8 @@ describe('table « route → code »', () => {
   it.each(privilegeRoutes)(
     'lets $key through with exactly its codes',
     async ({ method, url, codes }) => {
-      // The table names workshop codes only: the assistant has no route yet.
+      // The table names workshop codes only: the assistant's routes have
+      // a rule of their own.
       const child = await harness.signIn('CHILD', { grants: codes })
       const response = await call(method, url, child.cookie)
       // The handler answers: a missing resource or an invalid body, never

@@ -35,5 +35,11 @@
   "TURN_IN_PROGRESS": "Une réponse est déjà en cours dans cette conversation. Attends-la ou arrête-la.",
   "TURN_STOPPED": "La réponse a été arrêtée avant de commencer. Renvoie ta question.",
   "CREDENTIAL_MISSING": "La clé de cette conversation n’existe plus ou ne peut pas être lue. Ouvre une nouvelle conversation avec une autre clé.",
-  "CONVERSATION_FULL": "Cette conversation est trop longue ({limit} messages). Ouvre-en une nouvelle."
+  "CONVERSATION_FULL": "Cette conversation est trop longue ({limit} messages). Ouvre-en une nouvelle.",
+  "PARENT_CODE_REQUIRED": "Ton adulte doit taper son code parent pour commencer la séance.",
+  "PARENT_CODE_INVALID": "Ce code parent n’est pas le bon. Ton adulte peut réessayer.",
+  "PARENT_CODE_UNSET": "Ton adulte n’a pas encore choisi de code parent. Il le choisit dans « Famille et droits ».",
+  "SESSION_CLOSED": "Cette séance est terminée. Commence une nouvelle séance.",
+  "BIRTH_REQUIRED": "Indique d’abord le mois et l’année de naissance de l’enfant.",
+  "NOTICE_OUTDATED": "Le texte d’information a changé. Recharge la page et relis-le avant de donner ton accord."
 }

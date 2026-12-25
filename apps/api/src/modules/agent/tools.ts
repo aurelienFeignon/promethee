@@ -26,7 +26,7 @@ import type {
   ProjectsRepository,
 } from '@promethee/database'
 import { can } from '../access/access.js'
-import type { Actor } from '../access/access.js'
+import type { AccessContext, Actor } from '../access/access.js'
 import { readCatalog, readCourse, readLesson } from '../curriculum/read.js'
 import { listItems } from '../inventory/read.js'
 import { readBill } from '../materials/bill.js'
@@ -134,6 +134,8 @@ interface Run {
   locale: 'fr' | 'en'
   /** The account read again at this execution. */
   actor: Actor
+  /** The session's presence of the adult, for a child (T5). */
+  access: AccessContext
 }
 
 interface Definition<Input extends z.ZodType> {
@@ -317,12 +319,12 @@ export const toolDefinitions = {
     description:
       'Read a project: its title, its description, its tasks with their status and, with the inventory, the materials it needs.',
     input: uuidInput,
-    async run({ projectId }, { sources, actor }) {
+    async run({ projectId }, { sources, actor, access }) {
       const project = await readProject(sources.projects, projectId)
       if (!project) return failure('NOT_FOUND')
       const tasks = await sources.projects.listTasks(projectId)
       // The materials read the stock: they need the inventory's code too.
-      const bill = can(actor, 'ai.inventory.read')
+      const bill = can(actor, 'ai.inventory.read', access)
         ? await readBill(sources.materials, projectId)
         : null
       return {
@@ -408,12 +410,13 @@ export async function contextRefusal(
   actor: Actor,
   context: AgentContext,
   locale: 'fr' | 'en',
+  access: AccessContext = {},
 ): Promise<{ status: 403 | 404; code: ApiErrorCode } | null> {
   const reader =
     context.kind === 'project'
       ? toolDefinitions.project_read
       : toolDefinitions.lesson_read
-  if (!reader.codes.every((code) => can(actor, code)))
+  if (!reader.codes.every((code) => can(actor, code, access)))
     return { status: 403, code: 'FORBIDDEN' }
   const found =
     context.kind === 'project'
@@ -428,6 +431,8 @@ export interface RegistryOptions {
   /** The account read again, null once its session is gone. */
   readActor: () => Promise<Actor | null>
   log: { warn: (details: Record<string, unknown>, message: string) => void }
+  /** The session's presence of the adult, for a child (T5). */
+  access?: AccessContext
 }
 
 /**
@@ -438,9 +443,10 @@ export interface RegistryOptions {
  */
 export function toolRegistry(actor: Actor, options: RegistryOptions): ToolSet {
   let executions = 0
+  const access = options.access ?? {}
   const entries = agentToolNames
     .filter((name) =>
-      toolDefinitions[name].codes.every((code) => can(actor, code)),
+      toolDefinitions[name].codes.every((code) => can(actor, code, access)),
     )
     .map((name) => {
       const definition: Definition<z.ZodType> = toolDefinitions[name]
@@ -454,7 +460,7 @@ export function toolRegistry(actor: Actor, options: RegistryOptions): ToolSet {
             const current = await options.readActor().catch(() => null)
             if (
               !current ||
-              !definition.codes.every((code) => can(current, code))
+              !definition.codes.every((code) => can(current, code, access))
             )
               return failure('FORBIDDEN')
             // Validated by `ai` already, and once more here.
@@ -465,6 +471,7 @@ export function toolRegistry(actor: Actor, options: RegistryOptions): ToolSet {
                 sources: options.sources,
                 locale: options.locale,
                 actor: current,
+                access,
               })
             } catch (error) {
               options.log.warn(

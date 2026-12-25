@@ -29,6 +29,8 @@ export interface KeyringOptions {
 interface Options extends KeyringOptions {
   authOf: (request: FastifyRequest) => Authenticated
   reconfirmations: Reconfirmations
+  /** A key deleted or replaced cuts a child's turn under way (T5). */
+  accessChanged: () => void
 }
 
 type Metadata = Awaited<ReturnType<CredentialsRepository['list']>>[number]
@@ -50,7 +52,7 @@ const serialize = (credential: Metadata) => ({
  */
 export const keyringRoutes: FastifyPluginAsync<Options> = async (
   instance,
-  { repository, sealer, verify, authOf, reconfirmations },
+  { repository, sealer, verify, authOf, reconfirmations, accessChanged },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
   // Checks with the provider, by adult: 5 in 15 minutes.
@@ -177,6 +179,7 @@ export const keyringRoutes: FastifyPluginAsync<Options> = async (
       })
       // Deleted meanwhile, from another session.
       if (!replaced) return sendError(reply, 404, 'NOT_FOUND')
+      accessChanged()
       return serialize(replaced)
     },
   )
@@ -201,6 +204,7 @@ export const keyringRoutes: FastifyPluginAsync<Options> = async (
         !(await repository.remove(request.params.id, authOf(request).actor.id))
       )
         return sendError(reply, 404, 'NOT_FOUND')
+      accessChanged()
       return reply.status(204).send()
     },
   )

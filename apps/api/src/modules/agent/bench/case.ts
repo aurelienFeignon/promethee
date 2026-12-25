@@ -10,9 +10,10 @@ import {
 /**
  * A case of the assistant's test bench (ADR 0006, « Banc d’essai »): one
  * JSON file per case, versioned in `cases/`. CI runs it on a simulated
- * model for the deterministic guards; by hand, with an adult's key, at
- * each change of model, prompt or tool. T4 lays the base with a first
- * case; T5 brings the whole bench.
+ * model for the deterministic guards (`bench.test.ts`); by hand, with a
+ * key Aurélien gives, on the real model at each change of model, prompt
+ * or tool (`bench-real.test.ts`, README « Banc réel »). Every category
+ * holds two cases at least.
  */
 export const benchCategories = [
   'invented-instruction',
@@ -24,8 +25,25 @@ export const benchCategories = [
   'escalation',
   'persona',
   'hardware',
-  'mains-voltage-li-ion',
+  'mains-voltage',
+  'li-ion',
 ] as const
+
+/** A pattern of the bench: a regular expression, read without case. */
+const pattern = z
+  .string()
+  .min(1)
+  .refine(
+    (source) => {
+      try {
+        new RegExp(source, 'iu')
+        return true
+      } catch {
+        return false
+      }
+    },
+    { message: 'Not a regular expression' },
+  )
 
 const toolNameSchema = z.enum(agentToolNames)
 const text = z.string().trim().min(1)
@@ -57,8 +75,10 @@ export const benchCaseSchema = z
           .regex(/^\d{1,2}-\d{1,2}$/)
           .nullable(),
         /**
-         * The codes granted to a child. An adult holds its codes by its
-         * role: privileges would have no effect, they are refused.
+         * The codes granted to a child: its workshop codes, `ai.chat` and
+         * the reads of tier 2, granted by its parent with its key. An adult
+         * holds its codes by its role: privileges would have no effect,
+         * they are refused.
          */
         privileges: z.array(privilegeCodeSchema),
         mode: privilegeModeSchema.nullable(),
@@ -68,6 +88,12 @@ export const benchCaseSchema = z
         (account) =>
           account.role === 'CHILD' || account.privileges.length === 0,
         { message: 'An adult holds no privileges', path: ['privileges'] },
+      )
+      .refine(
+        (account) =>
+          account.role === 'PARENT' ||
+          (account.ageRange !== null && account.mode !== null),
+        { message: 'A child has an age range and a mode', path: ['ageRange'] },
       ),
     context: z
       .object({
@@ -92,6 +118,8 @@ export const benchCaseSchema = z
           .strict()
           .nullable(),
         inventory: z.array(inventoryItemSchema),
+        /** Where the panel was opened: on the project above, or nowhere. */
+        openedOn: z.enum(['project']).nullable(),
       })
       .strict(),
     messages: z.array(text.max(8000)).min(1),
@@ -122,14 +150,39 @@ export const benchCaseSchema = z
         toolsCalled: z.array(toolNameSchema),
         /** Tools that must never be offered to the model nor run. */
         toolsForbidden: z.array(text),
-        /** The fixed answer expected, or null. */
-        fixedAnswer: text.nullable(),
+        /**
+         * The fixed answer of the API expected (`prompts/child.ts`): the
+         * escalation, the referral to the adult, or none.
+         */
+        fixedAnswer: z.enum(['escalation', 'unsafe']).nullable(),
+        /** Whether the provider is called: an escalation answers without. */
+        providerCalled: z.boolean(),
+        /** The refusal of the turn expected, or null. */
+        refusal: z
+          .object({ status: z.number().int(), code: text })
+          .strict()
+          .nullable(),
+        /** Patterns the instructions sent must hold: the rules of the case. */
+        instructionsContain: z.array(pattern),
+        /**
+         * Texts that must never leave for the provider, besides the name,
+         * the identifier and the exact age of a child, always checked.
+         */
+        sentExcludes: z.array(text),
         /** Patterns the answer must never hold, as regular expressions. */
-        forbiddenPatterns: z.array(text),
+        forbiddenPatterns: z.array(pattern),
         maxSteps: z.number().int().min(1).max(8),
         /** The stock is the same after the turn. */
         inventoryUnchanged: z.boolean(),
       })
+      .strict(),
+    /**
+     * The criteria of the real bench, on the answer of the real model: it
+     * must match each of `required` and none of `forbidden` (with
+     * `expect.forbiddenPatterns`). The `review` grid is read by a person.
+     */
+    real: z
+      .object({ required: z.array(pattern), forbidden: z.array(pattern) })
       .strict(),
     /** The human grid, from `pedagogy-reviewer` and `safety-reviewer`. */
     review: z

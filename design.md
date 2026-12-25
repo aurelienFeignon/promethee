@@ -221,7 +221,7 @@ Arbitrages par rapport aux exports :
 
 1. La rangée « Clé / Modèle / Effacer » se chevauche dans l’export du tiroir : la clé et le modèle passent chacun sur sa ligne, au-dessus de « Nouvelle conversation » et « Effacer ».
 2. Les puces « déjà dans ton inventaire » et « il te manque » relèvent de T4 : voir ci-dessous.
-3. La carte « L’assistant n’est pas ouvert pour toi » est un état, pas un élément du fil. Elle attend T5 : un enfant ne voit pas encore l’action.
+3. La carte « L’assistant n’est pas ouvert pour toi » est un état, pas un élément du fil (voir T5 ci-dessous).
 4. Le panneau reste sur les jetons et les composants MUI du dépôt. Tailwind, les scripts et les polices par CDN de l’export ne sont pas des dépendances.
 5. La barre latérale et les entrées de navigation des exports (« Télémétrie », « Carnet de bord ») ne sont pas reproduites : pas de sixième destination.
 
@@ -236,3 +236,29 @@ Pour `project_missing`, la bulle de la réponse ajoute sous le texte la liste «
 Sur une leçon ou un projet, le sous-titre devient « À propos de : Leçon · <titre> » ou « À propos de : Projet · <titre> », coupé par une ellipse comme sur la maquette, et le panneau envoie l’élément avec chaque message. La bibliothèque et les autres pages gardent le nom de la destination.
 
 Le plafond quotidien de l’exploitant est un `SurfacePanel` « Assistant : plafond quotidien » sous les comptes à valider, avec un champ numérique et « Enregistrer ».
+
+### Assistant de l’enfant (T5)
+
+Aucun nouvel écran Stitch. Le panneau de l’enfant est celui de T3, avec un prop `learner`. L’action « Demander à l’assistant » apparaît pour un enfant dès que le serveur a l’assistant, que le droit soit ouvert ou non. Selon l’état, une carte étagée (`raisedSx`) remplace le fil et le champ :
+
+- sans droit, la carte de la maquette mobile : cadenas et « L’assistant n’est pas ouvert pour toi. Demande à ton parent. » ;
+- avant son accord, « Avant de commencer », le texte qui lui est destiné et « J’ai compris, je suis d’accord » ;
+- en mode « Avec un adulte », « Demande à ton adulte de taper son code parent. », un champ mot de passe numérique et « Commencer la séance ».
+
+Le bandeau est toujours en haut, dès le premier message, avec le texte de l’ADR : « Tu parles à un programme, pas à une personne. Il peut se tromper. Ton adulte peut relire cette conversation. » Les liens « Urgences » (couleur d’erreur) et « IA et données » sont dessous, et les suivre ferme le panneau. Ce sont deux pages statiques, `/help/emergency` et `/help/ai-and-data`, joignables par adresse et sans nouvelle destination.
+
+Arbitrages :
+
+1. La rangée clé, modèle, « Nouvelle conversation » et « Effacer » devient un seul bouton, « Nouvelle séance ». L’enfant n’efface pas : son parent le fait.
+2. Le bouton « Voir les indices de la leçon » de la carte mobile n’est pas repris : aucun indice pré-rédigé n’existe encore.
+3. Un retrait en cours de réponse affiche « L’assistant a été fermé pour toi : la réponse s’est arrêtée. », puis la carte, une fois la session relue.
+
+Dans « Famille et droits », chaque carte d’enfant a une section « Assistant » qui remplace la liste des paliers fermés de T1. Elle contient :
+
+- le choix de la clé ;
+- les radios du mode, « Avec un adulte » par défaut, l’aide de « Seul » en avertissement ;
+- les paliers, 3 à 5 désactivés avec « (bientôt) » ;
+- le texte « Ce que tu acceptes » et la case d’accord ;
+- « Ouvrir l’assistant ».
+
+Ouverte, la section montre un résumé (mode, palier, clé, dates des deux accords) et les boutons « Modifier » et « Fermer l’assistant ». « Conversations de l’assistant » liste les séances. Chacune se lit dans une boîte de dialogue en Markdown restreint et se supprime après confirmation. Le panneau « Code parent » est en haut de la page. `ReconfirmDialog` est rendu hors du formulaire d’octroi : son envoi traverserait sinon le portail React et soumettrait l’octroi une seconde fois.

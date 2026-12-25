@@ -1,6 +1,8 @@
 import {
   adultAssistantCodes,
+  assistantNoticeVersion,
   assistantRequirements,
+  childAssistantCodes,
   isAssistantCode,
   privilegeCodes,
 } from '@promethee/contracts'
@@ -31,6 +33,61 @@ export interface Actor {
   childIds: readonly string[]
   /** Privileges not revoked, by code. */
   grants: ReadonlyMap<string, PrivilegeMode>
+  /** The guardian who granted each privilege, null when unknown. */
+  grantors: ReadonlyMap<string, string | null>
+  /** A child's `ai.chat` (ADR 0006, T5), or null. */
+  assistant: AssistantGrant | null
+  /** Birth year and month, never the day; null when unknown. */
+  birth: { year: number; month: number } | null
+}
+
+/** The `ai.chat` of a child: its key, its mode and the two accords. */
+export interface AssistantGrant {
+  /** The key of the grantor named in `config`, null when unreadable. */
+  credentialId: string | null
+  grantedById: string | null
+  mode: PrivilegeMode
+  noticeVersion: string | null
+  /** The parent agreed to the current notice. */
+  consented: boolean
+  /** The child agreed to it on its own account. */
+  assented: boolean
+}
+
+/** A grant row as the repositories read it; the T5 columns are optional. */
+interface GrantRecord {
+  code: string
+  mode: PrivilegeMode
+  grantedById?: string | null
+  config?: unknown
+  noticeVersion?: string | null
+  consentAt?: Date | null
+  childAssentAt?: Date | null
+}
+
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/** The key named in the `config` of an `ai.chat`, or null. */
+function credentialOf(config: unknown) {
+  const id =
+    config && typeof config === 'object' && 'credentialId' in config
+      ? config.credentialId
+      : null
+  return typeof id === 'string' && uuid.test(id) ? id : null
+}
+
+function assistantOf(rows: readonly GrantRecord[]): AssistantGrant | null {
+  const row = rows.find(({ code }) => code === 'ai.chat')
+  if (!row) return null
+  const current = row.noticeVersion === assistantNoticeVersion
+  return {
+    credentialId: credentialOf(row.config),
+    grantedById: row.grantedById ?? null,
+    mode: row.mode,
+    noticeVersion: row.noticeVersion ?? null,
+    consented: current && Boolean(row.consentAt),
+    assented: current && Boolean(row.childAssentAt),
+  }
 }
 
 /** Fields of an account read by the repositories. */
@@ -42,7 +99,9 @@ export interface ActorRecord {
   householdId: string | null
   guardians: { guardianId: string | null }[]
   wards: { childId: string }[]
-  privileges: { code: string; mode: PrivilegeMode }[]
+  privileges: GrantRecord[]
+  birthYear?: number | null
+  birthMonth?: number | null
 }
 
 export function toActor(account: ActorRecord): Actor {
@@ -57,12 +116,26 @@ export function toActor(account: ActorRecord): Actor {
     ),
     childIds: account.wards.map(({ childId }) => childId),
     grants: new Map(account.privileges.map(({ code, mode }) => [code, mode])),
+    grantors: new Map(
+      account.privileges.map(({ code, grantedById }) => [
+        code,
+        grantedById ?? null,
+      ]),
+    ),
+    assistant: assistantOf(account.privileges),
+    birth:
+      account.birthYear == null || account.birthMonth == null
+        ? null
+        : { year: account.birthYear, month: account.birthMonth },
   }
 }
 
-/** Context of the request; the parent code arrives in T5. */
+/** Context of the request. */
 export interface AccessContext {
-  /** The parent code was typed in the child's current session. */
+  /**
+   * The parent code was typed for the child's current session (T5): for
+   * the assistant, the session is the conversation opened with it.
+   */
   adultPresent?: boolean
   /** Parameters of the route, for a rule naming one of them. */
   params?: Readonly<Record<string, string | undefined>>
@@ -72,14 +145,43 @@ export const isAdult = (actor: Actor) =>
   actor.role === 'PARENT' && actor.status === 'ACTIVE'
 
 const openToAdults = new Set<string>(adultAssistantCodes)
+const openToChildren = new Set<string>(childAssistantCodes)
+
+/**
+ * A child's code of the assistant, mode aside (ADR 0006, T5): tiers 1 and
+ * 2 only, granted by a guardian still linked ACTIVE; `ai.chat` with a key
+ * and both accords to the current notice, a read with `ai.chat` and its
+ * workshop code (`assistantRequirements`).
+ */
+function childAssistantHolds(
+  actor: Actor,
+  code: PrivilegeCode,
+  context: AccessContext,
+) {
+  if (!openToChildren.has(code)) return false
+  const grantor = actor.grantors.get(code)
+  if (!grantor || !actor.guardianIds.includes(grantor)) return false
+  if (code !== 'ai.chat')
+    return assistantRequirements[
+      code as keyof typeof assistantRequirements
+    ].every((needed) => can(actor, needed, context))
+  const grant = actor.assistant
+  return Boolean(
+    grant?.credentialId &&
+    grant.grantedById === grantor &&
+    grant.consented &&
+    grant.assented,
+  )
+}
 
 /**
  * Whether `actor` may use `code` now. A pending account holds nothing. An
  * approved adult holds the workshop, the conversation with the assistant
  * (`ai.chat`, T3) and its read tools (T4), each with the codes it
  * requires (`assistantRequirements`). A child holds a code only with an
- * ACTIVE link and a grant whose mode the session satisfies; no code of
- * the assistant opens to it before T5 (ADR 0006).
+ * ACTIVE link and a grant whose mode the session satisfies; a code of the
+ * assistant also needs `childAssistantHolds` (T5). Tiers 3 to 5 stay
+ * closed to everyone.
  */
 export function can(
   actor: Actor,
@@ -87,20 +189,32 @@ export function can(
   context: AccessContext = {},
 ): boolean {
   if (actor.status !== 'ACTIVE') return false
-  if (isAssistantCode(code))
+  if (actor.role === 'PARENT')
     return (
-      actor.role === 'PARENT' &&
-      openToAdults.has(code) &&
-      assistantRequirements[code].every((needed) => can(actor, needed, context))
+      !isAssistantCode(code) ||
+      (openToAdults.has(code) &&
+        assistantRequirements[code].every((needed) =>
+          can(actor, needed, context),
+        ))
     )
-  if (actor.role === 'PARENT') return true
   if (actor.role !== 'CHILD' || actor.guardianIds.length === 0) return false
   const mode = actor.grants.get(code)
+  if (!mode) return false
+  if (isAssistantCode(code) && !childAssistantHolds(actor, code, context))
+    return false
   return (
     mode === 'AUTONOMOUS' ||
     (mode === 'WITH_ADULT' && context.adultPresent === true)
   )
 }
+
+/**
+ * The account may reach the assistant's routes: an approved adult, or a
+ * child holding `ai.chat` whatever its mode. Each turn then asks `can()`
+ * with the session's own presence of the adult.
+ */
+export const mayReachAssistant = (actor: Actor) =>
+  isAdult(actor) || can(actor, 'ai.chat', { adultPresent: true })
 
 /** The codes `actor` may use now, for its profile. */
 export const heldPrivileges = (actor: Actor) =>
@@ -122,6 +236,8 @@ export type AccessRule =
   | { kind: 'guardian'; param: 'childId' }
   /** The operator of the instance. */
   | { kind: 'operator' }
+  /** An approved adult, or a child holding `ai.chat` (T5). */
+  | { kind: 'assistant' }
   /** Every code listed, the strictest mode of them applying. */
   | { kind: 'privilege'; codes: readonly PrivilegeCode[] }
 
@@ -147,6 +263,17 @@ export function authorize(
   if (actor.status !== 'ACTIVE')
     return { allowed: false, status: 403, code: 'ACCOUNT_PENDING' }
   if (rule.kind === 'active') return { allowed: true }
+  if (rule.kind === 'assistant')
+    return mayReachAssistant(actor)
+      ? { allowed: true }
+      : actor.role === 'CHILD'
+        ? {
+            allowed: false,
+            status: 403,
+            code: 'PRIVILEGE_REQUIRED',
+            privilege: 'ai.chat',
+          }
+        : { allowed: false, status: 403, code: 'FORBIDDEN' }
   if (rule.kind !== 'privilege')
     return allowedBy(actor, rule, context?.params ?? {})
       ? { allowed: true }
@@ -167,7 +294,7 @@ function allowedBy(
   actor: Actor,
   rule: Exclude<
     AccessRule,
-    { kind: 'public' | 'session' | 'active' | 'privilege' }
+    { kind: 'public' | 'session' | 'active' | 'assistant' | 'privilege' }
   >,
   params: Readonly<Record<string, string | undefined>>,
 ) {

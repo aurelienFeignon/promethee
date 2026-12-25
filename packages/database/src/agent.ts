@@ -28,6 +28,8 @@ const conversationFields = {
   model: true,
   createdAt: true,
   updatedAt: true,
+  sessionHash: true,
+  adultConfirmedById: true,
 } as const
 
 type Status = 'STREAMING' | 'COMPLETE' | 'STOPPED' | 'FAILED'
@@ -77,6 +79,9 @@ export function createAgentRepository(client: PrismaClient) {
       credentialId: string
       model: string
       now: Date
+      /** A child's session (T5): the sign-in that alone may write to it. */
+      sessionHash?: string | null
+      adultConfirmedById?: string | null
     }) {
       const { now, ...fields } = data
       return client.agentConversation.create({
@@ -150,6 +155,54 @@ export function createAgentRepository(client: PrismaClient) {
             role: 'ASSISTANT',
             content: '',
             status: 'STREAMING',
+            createdAt: new Date(now.getTime() + 1),
+          },
+          select: messageFields,
+        })
+        await transaction.agentConversation.update({
+          where: { id: conversationId },
+          data: { updatedAt: now },
+        })
+        return { userMessage, assistantMessage }
+      }),
+    /**
+     * A turn answered without the provider (T5): the child's message and a
+     * fixed answer, both complete. No usage row: an answer that sends the
+     * child to an adult never waits for the daily limit. `MISSING` when
+     * the conversation was deleted meanwhile.
+     */
+    recordFixedTurn: (turn: {
+      conversationId: string
+      ownerId: string
+      content: string
+      answer: string
+      now: Date
+      ids: { user: string; assistant: string }
+    }) =>
+      client.$transaction(async (transaction) => {
+        const { conversationId, now, ids } = turn
+        const found = await transaction.agentConversation.count({
+          where: { id: conversationId, ownerId: turn.ownerId },
+        })
+        if (!found) return 'MISSING' as const
+        const userMessage = await transaction.agentMessage.create({
+          data: {
+            id: ids.user,
+            conversationId,
+            role: 'USER',
+            content: turn.content,
+            status: 'COMPLETE',
+            createdAt: now,
+          },
+          select: messageFields,
+        })
+        const assistantMessage = await transaction.agentMessage.create({
+          data: {
+            id: ids.assistant,
+            conversationId,
+            role: 'ASSISTANT',
+            content: turn.answer,
+            status: 'COMPLETE',
             createdAt: new Date(now.getTime() + 1),
           },
           select: messageFields,

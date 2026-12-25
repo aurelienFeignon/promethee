@@ -52,6 +52,10 @@ model User {
   /// Birth year and month only, never the day: both set or both null.
   birthYear                Int?
   birthMonth               Int?
+  /// Hash (scrypt) of the adult's parent code (ADR 0003, T5), typed on a
+  /// child's device to open a session in WITH_ADULT mode; null until set.
+  parentCodeHash           String?
+  parentCodeSetAt          DateTime?
   sessions                 Session[]
   devices                  DeviceToken[]
   completions              LessonCompletion[]
@@ -136,6 +140,8 @@ model PrivilegeGrant {
   config        Json?
   childAssentAt DateTime?
   noticeVersion String?
+  /// When the parent agreed to `noticeVersion`, for `ai.chat` (T5).
+  consentAt     DateTime?
   grantedById   String?
   grantedAt     DateTime
   revokedAt     DateTime?
@@ -234,6 +240,11 @@ model AgentConversation {
   model        String
   createdAt    DateTime
   updatedAt    DateTime
+  /// A child's conversation is a session (T5): a hash derived from the
+  /// sign-in that opened it, which alone may write to it; null for an adult.
+  sessionHash        String?
+  /// The guardian whose parent code opened it, in WITH_ADULT mode.
+  adultConfirmedById String?
   owner        User                @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   credential   ProviderCredential? @relation(fields: [credentialId], references: [id], onDelete: SetNull)
   messages     AgentMessage[]

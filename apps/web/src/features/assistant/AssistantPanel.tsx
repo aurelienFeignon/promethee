@@ -36,9 +36,11 @@ import {
   agentConversationsKey,
   agentModels,
   agentUsageKey,
+  assistantNoticeVersion,
   defaultAgentModel,
   errorCode,
   maxAgentMessageLength,
+  maxChildMessageLength,
 } from '@promethee/api-client'
 import type {
   AgentContext,
@@ -49,6 +51,7 @@ import type {
   AgentMessage,
   AgentModel,
   AgentStreamEvent,
+  OwnAssistant,
 } from '@promethee/api-client'
 import { useApiClient } from '../../api'
 import { NativeSelectField } from '../../components/NativeSelectField'
@@ -56,6 +59,13 @@ import { QueryState } from '../../components/QueryState'
 import { monoFontFamily, raisedSx } from '../../theme'
 import { Markdown } from './Markdown'
 import { MissingList, ToolCalls } from './ToolActivity'
+import { sessionKey } from '../auth/sessionKey'
+import {
+  AssentCard,
+  ChildHelpLinks,
+  LockedCard,
+  ParentCodeGate,
+} from './ChildGate'
 import type { ShownCall } from './ToolActivity'
 
 /** Width of the drawer on large screens. */
@@ -226,6 +236,10 @@ const visuallyHidden = {
  * conversation at a time, the latest one when it opens, so that a reload
  * finds it again; the text of a turn comes as a stream and REST reads the
  * conversation again after a cut.
+ *
+ * For a child (T5), the panel follows its grant: a card while no parent
+ * opened it, the notice to agree to, then, in WITH_ADULT mode, the parent
+ * code that opens each session. Key and model come from the grant.
  */
 export function AssistantPanel({
   userId,
@@ -234,6 +248,7 @@ export function AssistantPanel({
   onClose,
   context,
   subject,
+  learner,
 }: {
   userId: string
   /** The adult's provider keys, one at least. */
@@ -244,6 +259,8 @@ export function AssistantPanel({
   context: string
   /** The lesson or the project shown, sent with each message. */
   subject?: AgentContext
+  /** A child's assistant, null when closed; undefined for an adult. */
+  learner?: OwnAssistant | null
 }) {
   const { t } = useTranslation(['assistant', 'errors', 'common'])
   const client = useApiClient()
@@ -267,23 +284,28 @@ export function AssistantPanel({
   const [problem, setProblem] = useState<Problem | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [clearing, setClearing] = useState(false)
+  /** A request of the child's gate: its agreement or a session. */
+  const [gateBusy, setGateBusy] = useState(false)
+  const child = learner !== undefined
+  // A child reads its conversations once its assistant is open and agreed.
+  const reachable = !child || Boolean(learner?.assented)
 
   const conversations = useQuery({
     queryKey: agentConversationsKey(userId),
     queryFn: ({ signal }) => client.listAgentConversations(signal),
-    enabled: open,
+    enabled: open && reachable,
   })
   const usage = useQuery({
     queryKey: agentUsageKey(userId),
     queryFn: ({ signal }) => client.getAgentUsage(signal),
-    enabled: open,
+    enabled: open && reachable,
   })
   const current =
     chosen === undefined ? (conversations.data?.[0]?.id ?? null) : chosen
   const detail = useQuery({
     queryKey: agentConversationKey(userId, current ?? ''),
     queryFn: ({ signal }) => client.getAgentConversation(current!, signal),
-    enabled: open && Boolean(current),
+    enabled: open && reachable && Boolean(current),
     // A turn of another tab streams: its text is read again until it ends.
     refetchInterval: (query) =>
       !streaming && streamingPoll(query.state.data?.messages ?? [], Date.now()),
@@ -292,7 +314,16 @@ export function AssistantPanel({
   const loading = Boolean(current) && detail.isPending
   const keyValue = conversation
     ? (conversation.credentialId ?? '')
-    : credentialId || keys[0]!.id
+    : ((credentialId || keys[0]?.id) ?? '')
+  // A child's conversation takes messages in the session that opened it.
+  const sessionOpen = conversation?.current !== false
+  const listed = chosen !== undefined || conversations.isSuccess
+  const needsCode =
+    learner?.mode === 'WITH_ADULT' &&
+    learner.assented &&
+    listed &&
+    !loading &&
+    (!current || !sessionOpen)
 
   // The question field takes the focus once the panel opens; MUI gives it
   // back to the button that opened it on close.
@@ -330,13 +361,14 @@ export function AssistantPanel({
     setProblem(null)
     setNotice(null)
     setStreaming({ id: null, text: '' })
-    let id = current
+    // A closed session of a child is not written to: a new one opens.
+    let id = sessionOpen ? current : null
+    let closed = false
     try {
       if (!id) {
-        const created = await client.createAgentConversation({
-          credentialId: keyValue,
-          model,
-        })
+        const created = await client.createAgentConversation(
+          child ? {} : { credentialId: keyValue, model },
+        )
         id = created.id
         queryClient.setQueryData(detailKey(id), { ...created, messages: [] })
         setChosen(id)
@@ -370,9 +402,19 @@ export function AssistantPanel({
       })
       // Cut before its end: the text received so far is stored.
       if (!final) setProblem({ code: 'failure_DISCONNECTED' })
+      else closed = child && final.failure === 'ACCESS_LOST'
     } catch (error) {
+      const code = errorCode(error)
+      closed = child && code === 'PRIVILEGE_REQUIRED'
+      // The session ended: WITH_ADULT asks the parent code again.
+      if (child && code === 'SESSION_CLOSED') setChosen(null)
       setProblem(problemOf(error))
     } finally {
+      if (closed) {
+        // The parent closed the assistant: the profile tells it again.
+        setProblem({ code: 'childClosed' })
+        void queryClient.invalidateQueries({ queryKey: sessionKey })
+      }
       showPending()
       setStreaming(null)
       if (id) void queryClient.invalidateQueries({ queryKey: detailKey(id) })
@@ -381,6 +423,40 @@ export function AssistantPanel({
       })
       void queryClient.invalidateQueries({ queryKey: agentUsageKey(userId) })
       input.current?.focus()
+    }
+  }
+
+  async function assent() {
+    setGateBusy(true)
+    setProblem(null)
+    try {
+      await client.assentAssistant(assistantNoticeVersion)
+      await queryClient.invalidateQueries({ queryKey: sessionKey })
+    } catch (error) {
+      setProblem(problemOf(error))
+    } finally {
+      setGateBusy(false)
+    }
+  }
+
+  async function startSession(parentCode: string) {
+    setGateBusy(true)
+    setProblem(null)
+    try {
+      const created = await client.createAgentConversation({ parentCode })
+      queryClient.setQueryData(detailKey(created.id), {
+        ...created,
+        messages: [],
+      })
+      setChosen(created.id)
+      void queryClient.invalidateQueries({
+        queryKey: agentConversationsKey(userId),
+      })
+      setTimeout(() => input.current?.focus())
+    } catch (error) {
+      setProblem(problemOf(error))
+    } finally {
+      setGateBusy(false)
     }
   }
 
@@ -444,7 +520,27 @@ export function AssistantPanel({
   const canSend =
     Boolean(draft.trim()) &&
     !streaming &&
-    (current ? Boolean(conversation?.credentialId) : Boolean(keyValue))
+    (child ||
+      (current ? Boolean(conversation?.credentialId) : Boolean(keyValue)))
+  const problemAlert = problem && (
+    <Alert severity="error">{t(problem.code, { ...problem.params })}</Alert>
+  )
+  /** The card that stands in for the conversation, for a child. */
+  const gate = !child ? null : !learner ? (
+    <LockedCard closed={problem?.code === 'childClosed'} />
+  ) : !learner.assented ? (
+    <AssentCard
+      busy={gateBusy}
+      problem={problemAlert}
+      onAssent={() => void assent()}
+    />
+  ) : needsCode ? (
+    <ParentCodeGate
+      busy={gateBusy}
+      problem={problemAlert}
+      onStart={startSession}
+    />
+  ) : null
 
   return (
     <Drawer
@@ -520,59 +616,89 @@ export function AssistantPanel({
           }}
         >
           <InfoOutlined color="info" fontSize="small" sx={{ mt: '2px' }} />
-          <Typography variant="body2">{t('transparency')}</Typography>
-        </Stack>
-        <Stack spacing={2} sx={{ px: { xs: 3, lg: 5 }, py: 3 }}>
-          {/* Key and model on two lines: on one, the labels overlap (design.md). */}
-          <Stack spacing={3} sx={{ pt: 1 }}>
-            <NativeSelectField
-              id="assistant-key"
-              label={t('key')}
-              size="small"
-              value={keyValue}
-              disabled={Boolean(conversation) || Boolean(streaming)}
-              onChange={(event) => setCredentialId(event.target.value)}
-            >
-              {conversation && !conversation.credentialId && (
-                <option value="">{t('keyGone')}</option>
-              )}
-              {keys.map((key) => (
-                <option key={key.id} value={key.id}>
-                  {key.label}
-                </option>
-              ))}
-            </NativeSelectField>
-            <NativeSelectField
-              id="assistant-model"
-              label={t('model')}
-              size="small"
-              value={conversation ? conversation.model : model}
-              disabled={Boolean(conversation) || Boolean(streaming)}
-              onChange={(event) => setModel(event.target.value as AgentModel)}
-            >
-              {(conversation &&
-              !agentModels.includes(conversation.model as AgentModel)
-                ? [conversation.model, ...agentModels]
-                : agentModels
-              ).map((id) => (
-                <option key={id} value={id}>
-                  {agentModels.includes(id as AgentModel)
-                    ? t(`model_${id}`)
-                    : id}
-                </option>
-              ))}
-            </NativeSelectField>
+          <Stack spacing={1}>
+            <Typography variant="body2">
+              {t(child ? 'childTransparency' : 'transparency')}
+            </Typography>
+            {child && <ChildHelpLinks onNavigate={onClose} />}
           </Stack>
-          <Stack
-            direction="row"
-            spacing={2}
-            sx={{
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-            }}
-            useFlexGap
-          >
+        </Stack>
+        {!child && (
+          <Stack spacing={2} sx={{ px: { xs: 3, lg: 5 }, py: 3 }}>
+            {/* Key and model on two lines: on one, the labels overlap (design.md). */}
+            <Stack spacing={3} sx={{ pt: 1 }}>
+              <NativeSelectField
+                id="assistant-key"
+                label={t('key')}
+                size="small"
+                value={keyValue}
+                disabled={Boolean(conversation) || Boolean(streaming)}
+                onChange={(event) => setCredentialId(event.target.value)}
+              >
+                {conversation && !conversation.credentialId && (
+                  <option value="">{t('keyGone')}</option>
+                )}
+                {keys.map((key) => (
+                  <option key={key.id} value={key.id}>
+                    {key.label}
+                  </option>
+                ))}
+              </NativeSelectField>
+              <NativeSelectField
+                id="assistant-model"
+                label={t('model')}
+                size="small"
+                value={conversation ? conversation.model : model}
+                disabled={Boolean(conversation) || Boolean(streaming)}
+                onChange={(event) => setModel(event.target.value as AgentModel)}
+              >
+                {(conversation &&
+                !agentModels.includes(conversation.model as AgentModel)
+                  ? [conversation.model, ...agentModels]
+                  : agentModels
+                ).map((id) => (
+                  <option key={id} value={id}>
+                    {agentModels.includes(id as AgentModel)
+                      ? t(`model_${id}`)
+                      : id}
+                  </option>
+                ))}
+              </NativeSelectField>
+            </Stack>
+            <Stack
+              direction="row"
+              spacing={2}
+              sx={{
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+              }}
+              useFlexGap
+            >
+              <Button
+                size="small"
+                disabled={!current || Boolean(streaming)}
+                onClick={() => {
+                  setChosen(null)
+                  setProblem(null)
+                  input.current?.focus()
+                }}
+              >
+                {t('newConversation')}
+              </Button>
+              <Button
+                size="small"
+                color="error"
+                disabled={!current || Boolean(streaming)}
+                onClick={() => setClearing(true)}
+              >
+                {t('clear')}
+              </Button>
+            </Stack>
+          </Stack>
+        )}
+        {child && !gate && (
+          <Stack sx={{ px: { xs: 3, lg: 5 }, pt: 3, alignItems: 'flex-start' }}>
             <Button
               size="small"
               disabled={!current || Boolean(streaming)}
@@ -582,18 +708,10 @@ export function AssistantPanel({
                 input.current?.focus()
               }}
             >
-              {t('newConversation')}
-            </Button>
-            <Button
-              size="small"
-              color="error"
-              disabled={!current || Boolean(streaming)}
-              onClick={() => setClearing(true)}
-            >
-              {t('clear')}
+              {t('newSession')}
             </Button>
           </Stack>
-        </Stack>
+        )}
         <Box
           sx={{
             flex: 1,
@@ -603,112 +721,120 @@ export function AssistantPanel({
             pb: 3,
           }}
         >
-          <QueryState
-            loading={loading}
-            loadingText={t('loading')}
-            error={detail.error ?? conversations.error}
-            fetching={detail.isFetching}
-            retry={() =>
-              void (current ? detail.refetch() : conversations.refetch())
-            }
-          />
-          {notice && (
-            <Alert severity="success" role="status" sx={{ mb: 3 }}>
-              {notice}
-            </Alert>
-          )}
-          {!messages.length && !loading && (
-            <Typography color="text.secondary" sx={{ py: 4 }}>
-              {t('empty')}
-            </Typography>
-          )}
-          <Stack
-            component="ol"
-            role="log"
-            aria-live="polite"
-            aria-busy={Boolean(streaming)}
-            aria-label={t('conversation')}
-            spacing={4}
-            sx={{ m: 0, p: 0 }}
-          >
-            {messages.map((message) => (
-              <MessageBubble
-                key={message.id}
-                message={message}
-                resumable={
-                  message.id === lastId &&
-                  !streaming &&
-                  Boolean(conversation?.credentialId)
+          {gate}
+          {!gate && (
+            <>
+              <QueryState
+                loading={loading}
+                loadingText={t('loading')}
+                error={detail.error ?? conversations.error}
+                fetching={detail.isFetching}
+                retry={() =>
+                  void (current ? detail.refetch() : conversations.refetch())
                 }
-                onResume={resume}
-                live={live[message.id]}
               />
-            ))}
-          </Stack>
-          {streaming && (
-            <Typography sx={{ ...monoNoteSx, mt: 3 }} color="info.main">
-              {t('writing')}
-            </Typography>
+              {notice && (
+                <Alert severity="success" role="status" sx={{ mb: 3 }}>
+                  {notice}
+                </Alert>
+              )}
+              {!messages.length && !loading && (
+                <Typography color="text.secondary" sx={{ py: 4 }}>
+                  {t(child ? 'childEmpty' : 'empty')}
+                </Typography>
+              )}
+              <Stack
+                component="ol"
+                role="log"
+                aria-live="polite"
+                aria-busy={Boolean(streaming)}
+                aria-label={t('conversation')}
+                spacing={4}
+                sx={{ m: 0, p: 0 }}
+              >
+                {messages.map((message) => (
+                  <MessageBubble
+                    key={message.id}
+                    message={message}
+                    resumable={
+                      message.id === lastId &&
+                      !streaming &&
+                      sessionOpen &&
+                      Boolean(conversation?.credentialId)
+                    }
+                    onResume={resume}
+                    live={live[message.id]}
+                  />
+                ))}
+              </Stack>
+              {streaming && (
+                <Typography sx={{ ...monoNoteSx, mt: 3 }} color="info.main">
+                  {t('writing')}
+                </Typography>
+              )}
+            </>
           )}
         </Box>
-        <Stack
-          component="form"
-          onSubmit={submit}
-          spacing={2}
-          sx={{
-            px: { xs: 3, lg: 5 },
-            py: 3,
-            bgcolor: 'background.paper',
-            borderTop: 1,
-            borderColor: 'divider',
-          }}
-        >
-          {problem && (
-            <Alert severity="error">
-              {t(problem.code, { ...problem.params })}
-            </Alert>
-          )}
-          <TextField
-            id="assistant-input"
-            label={t('input')}
-            placeholder={t('placeholder')}
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            onKeyDown={onKeyDown}
-            multiline
-            minRows={2}
-            maxRows={6}
-            inputRef={input}
-            slotProps={{
-              htmlInput: { maxLength: maxAgentMessageLength },
-              formHelperText: { sx: monoNoteSx },
+        {!gate && (
+          <Stack
+            component="form"
+            onSubmit={submit}
+            spacing={2}
+            sx={{
+              px: { xs: 3, lg: 5 },
+              py: 3,
+              bgcolor: 'background.paper',
+              borderTop: 1,
+              borderColor: 'divider',
             }}
-            helperText={t('privacy')}
-          />
-          <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
-            <Button
-              type="submit"
-              variant="contained"
-              disabled={!canSend}
-              sx={{ flex: 1 }}
-            >
-              {t('send')}
-            </Button>
-            <Button
-              variant="outlined"
-              startIcon={<StopOutlined />}
-              disabled={!streaming?.id}
-              onClick={() => void stop()}
-            >
-              {t('stop')}
-            </Button>
+          >
+            {problemAlert}
+            <TextField
+              id="assistant-input"
+              label={t('input')}
+              placeholder={t('placeholder')}
+              value={draft}
+              onChange={(event) => setDraft(event.target.value)}
+              onKeyDown={onKeyDown}
+              multiline
+              minRows={2}
+              maxRows={6}
+              inputRef={input}
+              slotProps={{
+                htmlInput: {
+                  maxLength: child
+                    ? maxChildMessageLength
+                    : maxAgentMessageLength,
+                },
+                formHelperText: { sx: monoNoteSx },
+              }}
+              helperText={t('privacy')}
+            />
+            <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+              <Button
+                type="submit"
+                variant="contained"
+                disabled={!canSend}
+                sx={{ flex: 1 }}
+              >
+                {t('send')}
+              </Button>
+              <Button
+                variant="outlined"
+                startIcon={<StopOutlined />}
+                disabled={!streaming?.id}
+                onClick={() => void stop()}
+              >
+                {t('stop')}
+              </Button>
+            </Stack>
+            {usage.data && (
+              <Typography sx={monoNoteSx} color="text.secondary">
+                {t('usage', usage.data)}
+              </Typography>
+            )}
           </Stack>
-          {usage.data && (
-            <Typography sx={monoNoteSx} color="text.secondary">
-              {t('usage', usage.data)}
-            </Typography>
-          )}
-        </Stack>
+        )}
       </Stack>
       <Dialog
         open={clearing}

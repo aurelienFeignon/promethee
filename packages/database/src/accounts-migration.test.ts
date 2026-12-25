@@ -113,7 +113,8 @@ beforeAll(async () => {
     expect(
       sqlite.prepare('SELECT count(*) AS count FROM "User"').get(),
     ).toEqual({ count: 5 })
-    await apply(sqlite, (name) => name === target)
+    // The migration, then the later ones, as a deployment applies them.
+    await apply(sqlite, (name) => name >= target)
   } finally {
     sqlite.close()
   }

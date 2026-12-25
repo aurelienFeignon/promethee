@@ -12,11 +12,14 @@ import { SurfacePanel } from '../../components/SurfacePanel'
 import { raisedSx } from '../../theme'
 import { BirthFields, type BirthValues } from './BirthFields'
 import { JournalList } from './JournalList'
+import { AssistantGrantPanel } from './AssistantGrantPanel'
+import { ParentCodePanel } from './ParentCodePanel'
 import { PrivilegesPanel } from './PrivilegesPanel'
 
 /**
  * A parent's family page: claim a child with its code, then, per child,
- * its features, birth month, second parent, devices and journal.
+ * its features, assistant, birth month, second parent, devices and
+ * journal; and the adult's parent code.
  */
 export function FamilyPage({ userId }: { userId: string }) {
   const { t } = useTranslation(['accounts', 'errors'])
@@ -84,6 +87,7 @@ export function FamilyPage({ userId }: { userId: string }) {
           </Stack>
         </Stack>
       </SurfacePanel>
+      <ParentCodePanel userId={userId} />
       <QueryState
         loading={children.isPending}
         loadingText={t('childrenLoading')}
@@ -125,6 +129,7 @@ function ChildCard({ child, userId }: { child: Child; userId: string }) {
           </Typography>
         </Stack>
         <PrivilegesPanel child={child} userId={userId} />
+        <AssistantGrantPanel child={child} userId={userId} />
         <BirthForm child={child} userId={userId} />
         {child.guardians.length < 2 && <SecondGuardian child={child} />}
         <ChildDevices child={child} />

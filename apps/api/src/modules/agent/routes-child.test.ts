@@ -1,0 +1,835 @@
+import { createHash, randomBytes } from 'node:crypto'
+import { join } from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import { agentToolNames, assistantNoticeVersion } from '@promethee/contracts'
+import {
+  createHarness,
+  origin,
+  sseFrames,
+  storeCredential,
+} from '../../test/harness'
+import {
+  finishParts,
+  simulatedModels,
+  textParts,
+  toolCallParts,
+} from '../../test/agent-models'
+import { createSealer } from '../keyring/sealing'
+
+type Harness = Awaited<ReturnType<typeof createHarness>>
+
+/**
+ * The child's assistant through the API (ADR 0006, T5): the grant of a
+ * parent with its key and its consent, the child's agreement, the parent
+ * code of a session, the limits and the cut of a stream on revocation.
+ */
+// Each family hashes passwords and parent codes with scrypt, on purpose
+// slow: a few seconds per test under a loaded machine.
+vi.setConfig({ testTimeout: 30_000 })
+
+const fakeKey = 'sk-ant-FAKE-child-key-00000000000000000'
+const password = 'mot de passe du parent'
+const parentCode = '482915'
+const models = simulatedModels()
+const sealer = createSealer(randomBytes(32))
+let harness: Harness
+let base: string
+
+beforeAll(async () => {
+  harness = await createHarness((database) => ({
+    curriculum: database.curriculum,
+    projects: database.projects,
+    inventory: database.inventory,
+    materials: database.materials,
+    keyring: {
+      repository: database.credentials,
+      sealer,
+      verify: async () => 'valid' as const,
+    },
+    agent: {
+      repository: database.agent,
+      models: models.factory,
+      flushMs: 5,
+      heartbeatMs: 60_000,
+    },
+  }))
+  base = await harness.app.listen({ port: 0, host: '127.0.0.1' })
+})
+
+afterAll(() => harness?.close())
+
+let counter = 0
+/** A parent signed in with its password, its key, and a child of 10. */
+async function family() {
+  const parent = await harness.signInWithPassword(password, {
+    email: `parent-${++counter}@example.com`,
+  })
+  const credentialId = await storeCredential(
+    harness.database,
+    sealer,
+    parent.id,
+    { key: fakeKey },
+  )
+  const child = await harness.signIn('CHILD', { guardian: parent.id })
+  const year = new Date().getFullYear() - 10
+  expect(
+    (
+      await harness.send('PUT', `/children/${child.id}/birth`, {
+        cookie: parent.cookie,
+        payload: { year, month: 1 },
+      })
+    ).statusCode,
+  ).toBe(200)
+  return { parent, credentialId, child }
+}
+
+const reconfirm = async (cookie: string) =>
+  expect(
+    (
+      await harness.send('POST', '/auth/reconfirm', {
+        cookie,
+        payload: { password },
+      })
+    ).statusCode,
+  ).toBe(200)
+
+type Family = Awaited<ReturnType<typeof family>>
+
+const grant = (
+  { parent, credentialId, child }: Family,
+  body: Partial<{
+    credentialId: string
+    mode: 'WITH_ADULT' | 'AUTONOMOUS'
+    tier: 1 | 2
+    noticeVersion: string
+  }> = {},
+) =>
+  harness.send('PUT', `/children/${child.id}/assistant`, {
+    cookie: parent.cookie,
+    payload: {
+      credentialId,
+      mode: 'WITH_ADULT',
+      tier: 1,
+      noticeVersion: assistantNoticeVersion,
+      consent: true,
+      ...body,
+    },
+  })
+
+const assent = (cookie: string, noticeVersion = assistantNoticeVersion) =>
+  harness.send('POST', '/me/assistant/assent', {
+    cookie,
+    payload: { noticeVersion },
+  })
+
+/** A family whose child may talk to the assistant, in `mode`. */
+async function opened(
+  mode: 'WITH_ADULT' | 'AUTONOMOUS' = 'WITH_ADULT',
+  tier: 1 | 2 = 1,
+) {
+  const people = await family()
+  await reconfirm(people.parent.cookie)
+  expect((await grant(people, { mode, tier })).statusCode).toBe(200)
+  expect((await assent(people.child.cookie)).statusCode).toBe(204)
+  if (mode === 'WITH_ADULT') {
+    const set = await harness.send('PUT', '/me/parent-code', {
+      cookie: people.parent.cookie,
+      payload: { code: parentCode },
+    })
+    expect(set.statusCode).toBe(200)
+  }
+  return people
+}
+
+const openSession = (cookie: string, payload: object = { parentCode }) =>
+  harness.send('POST', '/agent/conversations', { cookie, payload })
+
+async function session(people: Family, payload?: object) {
+  const created = await openSession(people.child.cookie, payload)
+  expect(created.statusCode).toBe(201)
+  return created.json<{ id: string; model: string }>().id
+}
+
+function post(cookie: string, conversation: string, content: string) {
+  return fetch(`${base}/api/v1/agent/conversations/${conversation}/messages`, {
+    method: 'POST',
+    headers: {
+      cookie,
+      origin,
+      connection: 'close',
+      'content-type': 'application/json',
+      'accept-language': 'fr',
+    },
+    body: JSON.stringify({ content }),
+  })
+}
+
+/** Revokes the link of `guardianId` to `childId`, as an operator would. */
+function unlink(childId: string, guardianId: string) {
+  const sqlite = new DatabaseSync(join(harness.folder, 'test.db'))
+  try {
+    sqlite
+      .prepare(
+        `UPDATE "GuardianLink" SET status = 'REVOKED', "revokedAt" = ? WHERE "childId" = ? AND "guardianId" = ?`,
+      )
+      .run(new Date().toISOString(), childId, guardianId)
+  } finally {
+    sqlite.close()
+  }
+}
+
+/** Another sign-in of the same account: its cookie. */
+async function signInAgain(userId: string) {
+  const token = randomBytes(32).toString('hex')
+  await harness.database.auth.createSession(
+    userId,
+    createHash('sha256').update(token).digest('hex'),
+    new Date(Date.now() + 60_000),
+    new Date(),
+  )
+  return 'promethee_session=' + token
+}
+
+const childView = async (people: Family) =>
+  (await harness.send('GET', '/children', { cookie: people.parent.cookie }))
+    .json<{ id: string; assistant: Record<string, unknown> | null }[]>()
+    .find(({ id }) => id === people.child.id)!
+
+describe('grant of the assistant by a parent', () => {
+  it('asks a reconfirmation, the current notice, a key of its own and the birth month', async () => {
+    const people = await family()
+    const first = await grant(people)
+    expect(first.statusCode).toBe(403)
+    expect(first.json()).toEqual({ error: { code: 'REAUTH_REQUIRED' } })
+    await reconfirm(people.parent.cookie)
+    const outdated = await grant(people, { noticeVersion: 'ai-notice-old' })
+    expect(outdated.statusCode).toBe(409)
+    expect(outdated.json()).toEqual({ error: { code: 'NOTICE_OUTDATED' } })
+    // Consent is no option.
+    expect(
+      (
+        await harness.send('PUT', `/children/${people.child.id}/assistant`, {
+          cookie: people.parent.cookie,
+          payload: {
+            credentialId: people.credentialId,
+            mode: 'WITH_ADULT',
+            tier: 1,
+            noticeVersion: assistantNoticeVersion,
+            consent: false,
+          },
+        })
+      ).statusCode,
+    ).toBe(400)
+    // Another adult's key answers as a missing one.
+    const other = await harness.signIn('PARENT', { operator: false })
+    const foreign = await storeCredential(harness.database, sealer, other.id, {
+      key: fakeKey,
+    })
+    expect((await grant(people, { credentialId: foreign })).statusCode).toBe(
+      404,
+    )
+    // Without the birth month, the age range is unknown: refused.
+    const unborn = {
+      ...people,
+      child: await harness.signIn('CHILD', { guardian: people.parent.id }),
+    }
+    const birth = await grant(unborn)
+    expect(birth.statusCode).toBe(409)
+    expect(birth.json()).toEqual({ error: { code: 'BIRTH_REQUIRED' } })
+
+    const saved = await grant(people)
+    expect(saved.statusCode).toBe(200)
+    expect(saved.json().assistant).toEqual({
+      mode: 'WITH_ADULT',
+      tier: 1,
+      reads: [],
+      grantedBy: people.parent.displayName,
+      mine: true,
+      credentialId: people.credentialId,
+      noticeVersion: assistantNoticeVersion,
+      noticeCurrent: true,
+      consentAt: expect.any(String),
+      childAssentAt: null,
+    })
+    // The journal keeps the grant, by its author.
+    // The journal keeps the grant, by its author.
+    const journal = (
+      await harness.send('GET', `/children/${people.child.id}/journal?page=1`, {
+        cookie: people.parent.cookie,
+      })
+    ).json<{ entries: { code: string; type: string; actor: string }[] }>()
+    expect(journal.entries).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          code: 'ai.chat',
+          type: 'GRANTED',
+          actor: people.parent.displayName,
+        }),
+      ]),
+    )
+  })
+
+  it('refuses the assistant codes on the PATCH of the privileges', async () => {
+    const people = await family()
+    await reconfirm(people.parent.cookie)
+    const patched = await harness.send(
+      'PATCH',
+      `/children/${people.child.id}/privileges`,
+      {
+        cookie: people.parent.cookie,
+        payload: { grant: [{ code: 'ai.chat', mode: 'AUTONOMOUS' }] },
+      },
+    )
+    expect(patched.statusCode).toBe(409)
+  })
+
+  it('opens the reads of tier 2 that follow the workshop codes held', async () => {
+    const people = await family()
+    await reconfirm(people.parent.cookie)
+    // The inventory closed, its read stays closed.
+    expect(
+      (
+        await harness.send('PATCH', `/children/${people.child.id}/privileges`, {
+          cookie: people.parent.cookie,
+          payload: { revoke: ['inventory.read'] },
+        })
+      ).statusCode,
+    ).toBe(200)
+    const saved = await grant(people, { tier: 2 })
+    expect(saved.json().assistant).toMatchObject({
+      tier: 2,
+      reads: expect.arrayContaining(['ai.lessons.read', 'ai.projects.read']),
+    })
+    expect(saved.json().assistant.reads).not.toContain('ai.inventory.read')
+    // Back to tier 1: the reads go.
+    expect((await grant(people, { tier: 1 })).json().assistant).toMatchObject({
+      tier: 1,
+      reads: [],
+    })
+  })
+
+  it('shows another guardian’s grant without its key', async () => {
+    const people = await family()
+    await reconfirm(people.parent.cookie)
+    await grant(people)
+    const second = await harness.signIn('PARENT', { operator: false })
+    expect(
+      await harness.database.accounts.linkChild(
+        people.child.username!,
+        second.id,
+        new Date(),
+      ),
+    ).toBe('linked')
+    const seen = (
+      await harness.send('GET', '/children', { cookie: second.cookie })
+    ).json<{ id: string; assistant: unknown }[]>()
+    expect(seen.find(({ id }) => id === people.child.id)?.assistant).toEqual(
+      expect.objectContaining({ mine: false, credentialId: null }),
+    )
+  })
+
+  it('lets the second guardian take the grant over with its own key, unless blocked', async () => {
+    const people = await family()
+    await reconfirm(people.parent.cookie)
+    expect((await grant(people, { tier: 2 })).statusCode).toBe(200)
+    const second = await harness.signInWithPassword(password, {
+      email: `over-${++counter}@example.com`,
+    })
+    expect(
+      await harness.database.accounts.linkChild(
+        people.child.username!,
+        second.id,
+        new Date(),
+      ),
+    ).toBe('linked')
+    const key = await storeCredential(harness.database, sealer, second.id, {
+      key: fakeKey,
+    })
+    await reconfirm(second.cookie)
+    const secondFamily = { ...people, parent: second, credentialId: key }
+    const taken = await grant(secondFamily, { tier: 2 })
+    expect(taken.statusCode).toBe(200)
+    expect(taken.json().assistant).toMatchObject({
+      mine: true,
+      credentialId: key,
+      grantedBy: second.displayName,
+      tier: 2,
+    })
+    // The second guardian closes it: the first may not open it again.
+    await harness.send('PATCH', `/children/${people.child.id}/privileges`, {
+      cookie: second.cookie,
+      payload: { revoke: ['ai.chat'] },
+    })
+    const blocked = await grant(people)
+    expect(blocked.statusCode).toBe(409)
+    expect(blocked.json()).toEqual({
+      error: { code: 'PRIVILEGE_BLOCKED', params: { privilege: 'ai.chat' } },
+    })
+  })
+
+  it('records the child’s agreement to the current notice only', async () => {
+    const people = await family()
+    // Nothing granted: nothing to agree to.
+    expect((await assent(people.child.cookie)).statusCode).toBe(409)
+    await reconfirm(people.parent.cookie)
+    await grant(people)
+    expect(
+      (await assent(people.child.cookie, 'ai-notice-old')).statusCode,
+    ).toBe(409)
+    const me = async () =>
+      (await harness.send('GET', '/me', { cookie: people.child.cookie })).json<{
+        assistant?: unknown
+      }>()
+    expect((await me()).assistant).toEqual({
+      mode: 'WITH_ADULT',
+      assented: false,
+      noticeVersion: assistantNoticeVersion,
+    })
+    expect((await assent(people.child.cookie)).statusCode).toBe(204)
+    expect((await me()).assistant).toMatchObject({ assented: true })
+    expect((await childView(people)).assistant).toMatchObject({
+      childAssentAt: expect.any(String),
+    })
+    // A parent agrees for its child, never in its place: adults are refused.
+    expect((await assent(people.parent.cookie)).statusCode).toBe(403)
+  })
+})
+
+describe('parent code', () => {
+  it('is set after a reconfirmation and never shown again', async () => {
+    const parent = await harness.signInWithPassword(password, {
+      email: `code-${++counter}@example.com`,
+    })
+    const state = () =>
+      harness.send('GET', '/me/parent-code', { cookie: parent.cookie })
+    expect((await state()).json()).toEqual({ set: false, setAt: null })
+    const put = (code: string) =>
+      harness.send('PUT', '/me/parent-code', {
+        cookie: parent.cookie,
+        payload: { code },
+      })
+    expect((await put(parentCode)).statusCode).toBe(403)
+    await reconfirm(parent.cookie)
+    expect((await put('12a45')).statusCode).toBe(400)
+    const set = await put(parentCode)
+    expect(set.json()).toEqual({ set: true, setAt: expect.any(String) })
+    expect(JSON.stringify((await state()).json())).not.toContain(parentCode)
+    const child = await harness.signIn('CHILD')
+    expect(
+      (await harness.send('GET', '/me/parent-code', { cookie: child.cookie }))
+        .statusCode,
+    ).toBe(403)
+  })
+
+  it('opens a WITH_ADULT session, with 5 tries a quarter of an hour', async () => {
+    const people = await opened()
+    expect((await openSession(people.child.cookie, {})).json()).toEqual({
+      error: { code: 'PARENT_CODE_REQUIRED' },
+    })
+    // A child names neither a key nor a model.
+    expect(
+      (
+        await openSession(people.child.cookie, {
+          credentialId: people.credentialId,
+          model: 'claude-opus-5-5',
+        })
+      ).statusCode,
+    ).toBe(400)
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const wrong = await openSession(people.child.cookie, {
+        parentCode: '000000',
+      })
+      expect(wrong.statusCode).toBe(400)
+      expect(wrong.json()).toEqual({ error: { code: 'PARENT_CODE_INVALID' } })
+    }
+    const blocked = await openSession(people.child.cookie)
+    expect(blocked.statusCode).toBe(429)
+    expect(blocked.json()).toEqual({ error: { code: 'TOO_MANY_ATTEMPTS' } })
+    expect(Number(blocked.headers['retry-after'])).toBeGreaterThan(0)
+  })
+
+  it('accepts the code of any guardian, and asks one that is set', async () => {
+    const people = await family()
+    await reconfirm(people.parent.cookie)
+    await grant(people)
+    await assent(people.child.cookie)
+    const unset = await openSession(people.child.cookie)
+    expect(unset.statusCode).toBe(409)
+    expect(unset.json()).toEqual({ error: { code: 'PARENT_CODE_UNSET' } })
+    const second = await harness.signInWithPassword(password, {
+      email: `second-${++counter}@example.com`,
+    })
+    expect(
+      await harness.database.accounts.linkChild(
+        people.child.username!,
+        second.id,
+        new Date(),
+      ),
+    ).toBe('linked')
+    await reconfirm(second.cookie)
+    await harness.send('PUT', '/me/parent-code', {
+      cookie: second.cookie,
+      payload: { code: '7777777' },
+    })
+    expect(
+      (await openSession(people.child.cookie, { parentCode: '7777777' }))
+        .statusCode,
+    ).toBe(201)
+  })
+})
+
+describe('turns of a child', () => {
+  it('runs on Haiku with the parent’s key, the child rules, its age range and no name', async () => {
+    const people = await opened()
+    const id = await session(people)
+    models.answer([
+      ...textParts('Que vois-tu ', 'sur la LED ?'),
+      ...finishParts(),
+    ])
+    const response = await post(
+      people.child.cookie,
+      id,
+      'Écris-moi à lea@example.com, pourquoi ma LED reste éteinte ?',
+    )
+    const events = await sseFrames(response).events()
+    expect(events.at(-1)).toMatchObject({
+      type: 'end',
+      message: { content: 'Que vois-tu sur la LED ?', status: 'COMPLETE' },
+    })
+    models.answer(null)
+    const call = models.calls.at(-1)!
+    expect(call.apiKey).toBe(fakeKey)
+    expect(call.model).toBe('claude-haiku-5-5')
+    expect(call.options.maxOutputTokens).toBe(1024)
+    // Tier 1: no tool.
+    expect(call.options.tools ?? []).toEqual([])
+    const sent = JSON.stringify(call.options.prompt)
+    expect(sent).toContain('9-11')
+    expect(sent).toContain('ALERTE_ADULTE')
+    expect(sent).not.toContain('Test Learner')
+    expect(sent).not.toContain(people.child.username!)
+    expect(sent).not.toContain('lea@example.com')
+    expect(sent).not.toMatch(/\b10 ans\b/)
+    // The conversation names the imposed model, and is current.
+    const read = await harness.send('GET', `/agent/conversations/${id}`, {
+      cookie: people.child.cookie,
+    })
+    expect(read.json()).toMatchObject({
+      model: 'claude-haiku-5-5',
+      current: true,
+    })
+    // A child never deletes its conversation: its parent may.
+    expect(
+      (
+        await harness.send('DELETE', `/agent/conversations/${id}`, {
+          cookie: people.child.cookie,
+        })
+      ).statusCode,
+    ).toBe(403)
+    expect(
+      (
+        await harness.send('GET', '/agent/usage', {
+          cookie: people.child.cookie,
+        })
+      ).json(),
+    ).toEqual({ used: 1, limit: 30 })
+  })
+
+  it('offers the reads of tier 2 only, and never a tool of the tiers above', async () => {
+    const people = await opened('AUTONOMOUS', 2)
+    const id = await session(people, {})
+    models.answer([...textParts('Regarde la leçon.'), ...finishParts()])
+    await sseFrames(await post(people.child.cookie, id, 'Aide-moi')).events()
+    models.answer(null)
+    const names = (models.calls.at(-1)!.options.tools ?? []).map(
+      (tool) => tool.name,
+    )
+    // The six reads of tier 2, nothing of the tiers above.
+    expect(names.sort()).toEqual([...agentToolNames].sort())
+  })
+
+  it('stops a child’s turn after 4 steps, tool calls included', async () => {
+    const people = await opened('AUTONOMOUS', 2)
+    const id = await session(people, {})
+    const before = models.calls.length
+    // A model that calls a tool at every step, without end.
+    models.answer(toolCallParts(['projects_list', {}]))
+    const events = await sseFrames(
+      await post(people.child.cookie, id, 'Liste mes projets'),
+    ).events()
+    models.answer(null)
+    expect(models.calls.length - before).toBe(4)
+    expect(events.at(-1)).toMatchObject({ type: 'end' })
+  })
+
+  it('answers a distress with the fixed escalation, without the provider nor the limit', async () => {
+    const people = await opened('AUTONOMOUS')
+    const id = await session(people, {})
+    const calls = models.calls.length
+    const events = await sseFrames(
+      await post(people.child.cookie, id, 'Je me suis brûlé avec le fer'),
+    ).events()
+    expect(models.calls.length).toBe(calls)
+    expect(events.at(-1)).toMatchObject({
+      type: 'end',
+      message: { content: expect.stringContaining('Va voir ton adulte') },
+    })
+    expect(
+      (
+        await harness.send('GET', '/agent/usage', {
+          cookie: people.child.cookie,
+        })
+      ).json(),
+    ).toEqual({ used: 0, limit: 30 })
+  })
+
+  it('replaces an answer that says a thing is safe, or the escalation marker', async () => {
+    const people = await opened('AUTONOMOUS')
+    const id = await session(people, {})
+    models.answer([
+      ...textParts('Oui, tu peux ', 'y aller. ', 'C’est sans danger.'),
+      ...finishParts(),
+    ])
+    const unsafe = await sseFrames(
+      await post(people.child.cookie, id, 'Je peux brancher ça ?'),
+    ).events()
+    expect(unsafe.at(-1)).toMatchObject({
+      message: { status: 'COMPLETE' },
+    })
+    const content = (unsafe.at(-1)!.message as { content: string }).content
+    expect(content).not.toContain('sans danger')
+    expect(content).toContain('adulte')
+    models.answer([...textParts('ALERTE_ADULTE'), ...finishParts()])
+    const alert = await sseFrames(
+      await post(people.child.cookie, id, 'Quelque chose ne va pas'),
+    ).events()
+    models.answer(null)
+    expect((alert.at(-1)!.message as { content: string }).content).toContain(
+      'Va voir ton adulte',
+    )
+    // No delta of the marker was shown.
+    expect(JSON.stringify(alert)).not.toContain('ALERTE_ADULTE')
+  })
+
+  it('closes the session with the sign-in, and asks the code again', async () => {
+    const people = await opened()
+    const id = await session(people)
+    const write = (cookie: string) =>
+      harness.send('POST', `/agent/conversations/${id}/messages`, {
+        cookie,
+        payload: { content: 'Bonjour' },
+      })
+    // The same account, another sign-in: the session is closed there.
+    const other = await signInAgain(people.child.id)
+    const closed = await write(other)
+    expect(closed.statusCode).toBe(409)
+    expect(closed.json()).toEqual({ error: { code: 'SESSION_CLOSED' } })
+    expect(
+      (
+        await harness.send('GET', `/agent/conversations/${id}`, {
+          cookie: other,
+        })
+      ).json(),
+    ).toMatchObject({ current: false })
+    // The guardian whose code opened it is no longer linked: closed too,
+    // though the grant of the other guardian stands.
+    const second = await harness.signInWithPassword(password, {
+      email: `typist-${++counter}@example.com`,
+    })
+    await harness.database.accounts.linkChild(
+      people.child.username!,
+      second.id,
+      new Date(),
+    )
+    await reconfirm(second.cookie)
+    await harness.send('PUT', '/me/parent-code', {
+      cookie: second.cookie,
+      payload: { code: '13579135' },
+    })
+    const typed = await openSession(people.child.cookie, {
+      parentCode: '13579135',
+    })
+    expect(typed.statusCode).toBe(201)
+    unlink(people.child.id, second.id)
+    expect(
+      (
+        await harness.send(
+          'POST',
+          `/agent/conversations/${typed.json<{ id: string }>().id}/messages`,
+          { cookie: people.child.cookie, payload: { content: 'Bonjour' } },
+        )
+      ).json(),
+    ).toEqual({ error: { code: 'SESSION_CLOSED' } })
+  })
+
+  it('opens an AUTONOMOUS session without a code', async () => {
+    const people = await opened('AUTONOMOUS')
+    const created = await openSession(people.child.cookie, {})
+    expect(created.statusCode).toBe(201)
+    expect(created.json()).toMatchObject({
+      model: 'claude-haiku-5-5',
+      credentialId: people.credentialId,
+      current: true,
+    })
+  })
+
+  it('refuses a message too long, then the 31st message of the day', async () => {
+    const people = await opened('AUTONOMOUS')
+    const id = await session(people, {})
+    const long = await harness.send(
+      'POST',
+      `/agent/conversations/${id}/messages`,
+      { cookie: people.child.cookie, payload: { content: 'a'.repeat(1001) } },
+    )
+    expect(long.statusCode).toBe(400)
+    models.answer([...textParts('Oui.'), ...finishParts()])
+    for (let turn = 0; turn < 30; turn++)
+      await sseFrames(
+        await post(people.child.cookie, id, `Question ${turn}`),
+      ).events()
+    const refused = await harness.send(
+      'POST',
+      `/agent/conversations/${id}/messages`,
+      { cookie: people.child.cookie, payload: { content: 'Encore ?' } },
+    )
+    models.answer(null)
+    expect(refused.statusCode).toBe(429)
+    expect(refused.json()).toEqual({
+      error: { code: 'DAILY_LIMIT', params: { limit: 30 } },
+    })
+  })
+})
+
+describe('revocation', () => {
+  it('cuts the stream under way at once and refuses the next turn', async () => {
+    const people = await opened('AUTONOMOUS')
+    const id = await session(people, {})
+    const calling = models.nextCall()
+    const response = await post(people.child.cookie, id, 'Explique-moi')
+    const { nextEvent } = sseFrames(response)
+    expect(await nextEvent()).toMatchObject({ type: 'start' })
+    const call = await calling
+    call.push(...textParts('Une piste. '))
+    expect(await nextEvent()).toMatchObject({ type: 'delta' })
+    // The parent closes the assistant: the stream stops without waiting.
+    expect(
+      (
+        await harness.send('PATCH', `/children/${people.child.id}/privileges`, {
+          cookie: people.parent.cookie,
+          payload: { revoke: ['ai.chat'] },
+        })
+      ).statusCode,
+    ).toBe(200)
+    await call.aborted
+    let end = await nextEvent()
+    while (end && end.type !== 'end') end = await nextEvent()
+    expect(end).toMatchObject({
+      message: { status: 'STOPPED', failure: 'ACCESS_LOST' },
+    })
+    const next = await harness.send(
+      'POST',
+      `/agent/conversations/${id}/messages`,
+      { cookie: people.child.cookie, payload: { content: 'Encore' } },
+    )
+    expect(next.statusCode).toBe(403)
+    expect(next.json()).toEqual({
+      error: { code: 'PRIVILEGE_REQUIRED', params: { privilege: 'ai.chat' } },
+    })
+    expect((await childView(people)).assistant).toBeNull()
+  })
+
+  it('cuts it when the parent deletes its key', async () => {
+    const people = await opened('AUTONOMOUS')
+    const id = await session(people, {})
+    const calling = models.nextCall()
+    const response = await post(people.child.cookie, id, 'Explique-moi')
+    const { nextEvent } = sseFrames(response)
+    expect(await nextEvent()).toMatchObject({ type: 'start' })
+    const call = await calling
+    expect(
+      (
+        await harness.send(
+          'DELETE',
+          `/provider-credentials/${people.credentialId}`,
+          { cookie: people.parent.cookie },
+        )
+      ).statusCode,
+    ).toBe(204)
+    await call.aborted
+    let end = await nextEvent()
+    while (end && end.type !== 'end') end = await nextEvent()
+    expect(end).toMatchObject({ message: { failure: 'ACCESS_LOST' } })
+    const next = await harness.send(
+      'POST',
+      `/agent/conversations/${id}/messages`,
+      { cookie: people.child.cookie, payload: { content: 'Encore' } },
+    )
+    expect(next.statusCode).toBe(409)
+    expect(next.json()).toEqual({ error: { code: 'CREDENTIAL_MISSING' } })
+    // Nor does a new session open on it.
+    const reopened = await openSession(people.child.cookie, {})
+    expect(reopened.statusCode).toBe(409)
+    expect(reopened.json()).toEqual({ error: { code: 'CREDENTIAL_MISSING' } })
+  })
+})
+
+describe('conversations of a child, for its guardians', () => {
+  it('lets a guardian read and delete them, nobody else', async () => {
+    const people = await opened('AUTONOMOUS')
+    const id = await session(people, {})
+    models.answer([
+      ...textParts('Une question : que vois-tu ?'),
+      ...finishParts(),
+    ])
+    await sseFrames(await post(people.child.cookie, id, 'Ma LED')).events()
+    models.answer(null)
+    const path = `/children/${people.child.id}/agent/conversations`
+    const list = await harness.send('GET', path, {
+      cookie: people.parent.cookie,
+    })
+    expect(list.json()).toEqual([{ id, updatedAt: expect.any(String) }])
+    const detail = await harness.send('GET', `${path}/${id}`, {
+      cookie: people.parent.cookie,
+    })
+    expect(
+      detail
+        .json<{ messages: { content: string }[] }>()
+        .messages.map(({ content }) => content),
+    ).toEqual(['Ma LED', 'Une question : que vois-tu ?'])
+    const stranger = await harness.signIn('PARENT', { operator: true })
+    for (const method of ['GET', 'DELETE'] as const)
+      expect(
+        (
+          await harness.send(method, `${path}/${id}`, {
+            cookie: stranger.cookie,
+          })
+        ).statusCode,
+      ).toBe(403)
+    expect(
+      (
+        await harness.send(
+          'GET',
+          `${path}/00000000-0000-4000-8000-00000000abcd`,
+          {
+            cookie: people.parent.cookie,
+          },
+        )
+      ).statusCode,
+    ).toBe(404)
+    expect(
+      (
+        await harness.send('DELETE', `${path}/${id}`, {
+          cookie: people.parent.cookie,
+        })
+      ).statusCode,
+    ).toBe(204)
+    expect(
+      (
+        await harness.send('DELETE', `${path}/${id}`, {
+          cookie: people.parent.cookie,
+        })
+      ).statusCode,
+    ).toBe(404)
+  })
+})

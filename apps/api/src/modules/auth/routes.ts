@@ -161,6 +161,7 @@ function toDevice(
  */
 export function toProfile(account: ProfileRecord, now: Date): Profile {
   const actor = toActor(account)
+  const assistant = actor.role === 'CHILD' ? actor.assistant : null
   return {
     id: account.id,
     username: account.username,
@@ -170,6 +171,16 @@ export function toProfile(account: ProfileRecord, now: Date): Profile {
     operator: account.isOperator,
     age: accountAge(account, now),
     privileges: heldPrivileges(actor),
+    // A child sees its assistant once granted, its agreement pending or
+    // not; the field is absent otherwise.
+    ...(assistant?.consented &&
+      assistant.noticeVersion && {
+        assistant: {
+          mode: assistant.mode,
+          assented: assistant.assented,
+          noticeVersion: assistant.noticeVersion,
+        },
+      }),
   }
 }
 
@@ -433,6 +444,12 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   }
 
   const reconfirmations = createReconfirmations()
+  // A change of access (a right, a key) checks the assistant's turns
+  // under way again at once (T5).
+  const accessListeners: (() => void)[] = []
+  const accessChanged = () => {
+    for (const listener of accessListeners) listener()
+  }
   await app.register(accountsRoutes, {
     accounts,
     auth: repository,
@@ -440,13 +457,20 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
     reconfirmations,
     confirmPassword,
     toDevice,
+    accessChanged,
   })
   if (keyring)
-    await app.register(keyringRoutes, { ...keyring, authOf, reconfirmations })
+    await app.register(keyringRoutes, {
+      ...keyring,
+      authOf,
+      reconfirmations,
+      accessChanged,
+    })
   if (agent && keyring)
     await app.register(agentRoutes, {
       ...agent,
       credentials: keyring.repository,
+      accounts,
       sealer: keyring.sealer,
       // The read tools read through the same functions as the routes.
       tools:
@@ -457,6 +481,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
         events.publish({ type: 'agent.message.completed', ...notice }),
       authOf,
       currentActor,
+      onAccessChange: (listener) => void accessListeners.push(listener),
     })
 
   app.post(

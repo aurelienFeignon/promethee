@@ -26,6 +26,16 @@ export const isAgentModel = (model: string): model is AgentModel =>
 /** The adult's default: speed and quality together, at a moderate price. */
 export const defaultAgentModel: AgentModel = 'claude-sonnet-5-6'
 
+/**
+ * The child's model (ADR 0006, D3A): Haiku 5.5, imposed, Anthropic only.
+ * The child never chooses it.
+ */
+export const childAgentModel: AgentModel = 'claude-haiku-5-5'
+/** Messages a day of a child, under the operator's limit if lower. */
+export const childAgentDailyMessages = 30
+/** Longest message a child may send, in characters. */
+export const maxChildMessageLength = 1000
+
 /** Messages a day and per adult, until the operator changes it. */
 export const defaultAgentDailyMessages = 50
 export const maxAgentDailyMessages = 1000
@@ -116,6 +126,12 @@ export const agentConversationSchema = z.object({
   model: z.string(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
+  /**
+   * A child's conversation is a session (ADR 0006, T5): it takes messages
+   * only in the sign-in that opened it, and, in WITH_ADULT mode, once the
+   * parent code was typed for it. Absent for an adult.
+   */
+  current: z.boolean().optional(),
 })
 /** A conversation in the list: the panel opens the latest one. */
 export const agentConversationSummarySchema = z.object({
@@ -131,9 +147,22 @@ export const agentConversationDetailSchema = agentConversationSchema.extend({
   messages: z.array(agentMessageSchema),
 })
 
-export const newAgentConversationSchema = z
+/** An adult chooses its key and its model. */
+export const newAdultConversationSchema = z
   .object({ credentialId: z.uuid(), model: agentModelSchema })
   .strict()
+/**
+ * A child opens a session: its key and its model come from the grant; in
+ * WITH_ADULT mode, the adult types the parent code. A code of the wrong
+ * shape still counts as a wrong one.
+ */
+export const newChildConversationSchema = z
+  .object({ parentCode: z.string().min(1).max(32).optional() })
+  .strict()
+export const newAgentConversationSchema = z.union([
+  newAdultConversationSchema,
+  newChildConversationSchema,
+])
 /**
  * What the panel was opened on: a published lesson or a project. The API
  * checks it with `can()` and gives the model its identifiers only.

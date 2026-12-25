@@ -46,6 +46,14 @@ const grant = (code: string) => ({
   grantedBy: 'Papa',
 })
 const emptyJournal = { body: { entries: [], hasMore: false } }
+/** The assistant's reads of the family page, tested in assistant.test. */
+const assistantRoutes = {
+  'GET /info': {
+    body: { name: 'Prométhée', apiVersion: 1, aiAvailable: false },
+  },
+  'GET /me/parent-code': { body: { set: false, setAt: null } },
+  [`GET /children/${child.id}/agent/conversations`]: { body: [] },
+}
 
 /** The assistant's limit, shown under the accounts to approve. */
 const agentSettings = { body: { dailyMessages: 50 } }
@@ -250,6 +258,7 @@ it('claims a child, then opens a feature after the password', async () => {
   let children: (typeof child)[] = []
   let confirmed = false
   const api = mockApi({
+    ...assistantRoutes,
     'GET /children': () => ({ body: children }),
     'POST /guardianship/claims': ({ body }) => {
       if ((body as { code: string }).code !== 'ABCD-EFGH')
@@ -298,12 +307,10 @@ it('claims a child, then opens a feature after the password', async () => {
   expect(
     within(card).getByText('Ouvre d’abord : Projets et Inventaire.'),
   ).toBeTruthy()
-  // The assistant tiers are shown, closed.
+  // The assistant waits for a keyring key on the server (assistant.test).
   expect(
-    within(card).getByRole('switch', {
-      name: 'Palier 1 · Discuter avec l’assistant',
-    }),
-  ).toHaveProperty('disabled', true)
+    await within(card).findByText(/L’assistant est indisponible/),
+  ).toBeTruthy()
 
   await userEvent.click(
     within(card).getByRole('switch', { name: 'Parcours et leçons' }),
@@ -340,6 +347,7 @@ it('claims a child, then opens a feature after the password', async () => {
 it('forgets a cancelled reconfirmation, even when it answers late', async () => {
   let answer: (reply: { body: unknown }) => void = () => undefined
   const api = mockApi({
+    ...assistantRoutes,
     'GET /children': { body: [child] },
     [`GET /children/${child.id}/journal`]: emptyJournal,
     [`GET /children/${child.id}/devices`]: { body: [] },
@@ -404,6 +412,7 @@ it('closes a feature with its extras, and lifts a removal of its own', async () 
     blocks: [{ code: 'projects.read', by: 'Papa', mine: true }],
   }
   const api = mockApi({
+    ...assistantRoutes,
     'GET /children': () => ({ body: [current] }),
     [`GET /children/${child.id}/journal`]: emptyJournal,
     [`GET /children/${child.id}/devices`]: {
@@ -472,6 +481,7 @@ it('shows the block of the other parent and corrects the birth month', async () 
     blocks: [{ code: 'inventory.read', by: 'Maman', mine: false }],
   }
   const api = mockApi({
+    ...assistantRoutes,
     'GET /children': { body: [blocked] },
     [`GET /children/${child.id}/journal`]: {
       body: {
@@ -598,6 +608,7 @@ it('retries the reads of the family page that failed', async () => {
   const devices = fail()
   const journal = fail()
   mockApi({
+    ...assistantRoutes,
     'GET /children': () =>
       children() ?? {
         body: [{ ...child, privileges: [grant('inventory.read')] }],
@@ -705,6 +716,7 @@ it('reports the refusals of the family page', async () => {
     privileges: [grant('inventory.read')],
   }
   mockApi({
+    ...assistantRoutes,
     'GET /children': { body: [current] },
     [`GET /children/${child.id}/journal`]: emptyJournal,
     [`GET /children/${child.id}/devices`]: {

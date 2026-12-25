@@ -11,7 +11,6 @@ import {
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import {
-  assistantTiers,
   childrenKey,
   errorCode,
   featureChanges,
@@ -32,7 +31,7 @@ import { ReconfirmDialog } from './ReconfirmDialog'
 /**
  * One switch per workshop feature, plus its optional extras. Opening a
  * feature asks the parent's password, valid 10 minutes; closing never
- * does. The assistant tiers are shown, closed (ADR 0003, 0006).
+ * does. The assistant has its own panel (AssistantGrantPanel, T5).
  */
 export function PrivilegesPanel({
   child,
@@ -181,23 +180,6 @@ export function PrivilegesPanel({
       )}
       <Stack component="ul" spacing={2} sx={{ m: 0, p: 0 }}>
         {workshopFeatures.map(featureRow)}
-      </Stack>
-      <Typography component="h3" variant="h6">
-        {t('assistantTitle')}
-      </Typography>
-      <Typography variant="body2" color="text.secondary">
-        {t('assistantHelp')}
-      </Typography>
-      <Stack component="ul" spacing={1} sx={{ m: 0, p: 0 }}>
-        {assistantTiers.map(({ tier }) => (
-          <Box component="li" key={tier} sx={{ listStyle: 'none' }}>
-            <FormControlLabel
-              disabled
-              control={<Switch checked={false} />}
-              label={`${t('assistantTier', { tier })} · ${t(`tier_${tier}`)}`}
-            />
-          </Box>
-        ))}
       </Stack>
       <ReconfirmDialog
         open={waiting !== null}

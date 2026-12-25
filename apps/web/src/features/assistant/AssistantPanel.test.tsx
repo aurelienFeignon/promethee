@@ -3,13 +3,18 @@ import { useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { useQuery } from '@tanstack/react-query'
+import { assistantNoticeVersion as noticeVersion } from '@promethee/api-client'
 import {
   apiError,
   deferred,
+  learner,
   mockApi,
   parent,
   renderWithProviders,
 } from '../../test/render'
+import { useApiClient } from '../../api'
+import { sessionKey } from '../auth/sessionKey'
 import { AssistantAction } from './AssistantAction'
 import { AssistantSubjectProvider, useDeclareSubject } from './AssistantSubject'
 import type { AssistantSubject } from './AssistantSubject'
@@ -865,5 +870,363 @@ describe('assistant subject', () => {
     expect(
       await within(panel).findByText('À propos de : Parcours'),
     ).toBeTruthy()
+  })
+})
+
+/** The header of a child: its profile tells the panel its assistant. */
+function ChildHeader() {
+  const client = useApiClient()
+  const session = useQuery({
+    queryKey: sessionKey,
+    queryFn: ({ signal }) => client.getProfile(signal),
+  })
+  if (!session.data) return null
+  return (
+    <AssistantAction
+      userId={learner.id}
+      context="Accueil"
+      learner={session.data.assistant ?? null}
+    />
+  )
+}
+
+const withAdult = { mode: 'WITH_ADULT', assented: true, noticeVersion }
+const alone = { mode: 'AUTONOMOUS', assented: true, noticeVersion }
+
+/** The API of a child: its profile, read again after each change. */
+function childApi({
+  assistant = () => withAdult as unknown,
+  ...options
+}: Parameters<typeof api>[0] & { assistant?: () => unknown } = {}) {
+  return api({
+    ...options,
+    routes: {
+      'GET /me': () => ({ body: { ...learner, assistant: assistant() } }),
+      'GET /agent/usage': { body: { used: 3, limit: 30 } },
+      ...options.routes,
+    },
+  })
+}
+
+const session = { ...conversation, model: 'claude-haiku-5-5', current: true }
+
+describe('AssistantPanel for a child', () => {
+  it('shows a card, with no field, while no parent opened it', async () => {
+    const { calls } = childApi({ assistant: () => null })
+    await renderWithProviders(<ChildHeader />)
+    const panel = await openPanel()
+    expect(
+      within(panel).getByText(
+        'Tu parles à un programme, pas à une personne. Il peut se tromper. Ton adulte peut relire cette conversation.',
+      ),
+    ).toBeTruthy()
+    expect(
+      within(panel).getByText(
+        'L’assistant n’est pas ouvert pour toi. Demande à ton parent.',
+      ),
+    ).toBeTruthy()
+    expect(within(panel).queryByLabelText('Ta question')).toBeNull()
+    expect(within(panel).queryByLabelText('Clé')).toBeNull()
+    expect(within(panel).queryByRole('log')).toBeNull()
+    expect(calls.some(({ path }) => path.startsWith('/agent'))).toBe(false)
+    expect(calls.some(({ path }) => path === '/provider-credentials')).toBe(
+      false,
+    )
+  })
+
+  it('stays hidden from a child without a keyring key on the server', async () => {
+    const { calls } = childApi({ aiAvailable: false })
+    await renderWithProviders(<ChildHeader />)
+    await waitFor(() =>
+      expect(calls.map(({ path }) => path)).toEqual(
+        expect.arrayContaining(['/me', '/info']),
+      ),
+    )
+    await new Promise((done) => setTimeout(done, 20))
+    expect(
+      screen.queryByRole('button', { name: 'Demander à l’assistant' }),
+    ).toBeNull()
+    expect(screen.queryByRole('link')).toBeNull()
+  })
+
+  it('asks the child’s agreement, then the parent code', async () => {
+    let assented = false
+    let refused = true
+    const { calls } = childApi({
+      assistant: () => ({ ...withAdult, assented }),
+      routes: {
+        'POST /me/assistant/assent': () => {
+          if (refused) {
+            refused = false
+            return apiError('NOTICE_OUTDATED', 409)
+          }
+          assented = true
+          return { status: 204 }
+        },
+      },
+    })
+    await renderWithProviders(<ChildHeader />)
+    const panel = await openPanel()
+    expect(within(panel).getByText('Avant de commencer')).toBeTruthy()
+    expect(
+      within(panel).getByText(
+        'L’assistant est un programme, pas une personne. Il peut se tromper.',
+      ),
+    ).toBeTruthy()
+    const agree = within(panel).getByRole('button', {
+      name: 'J’ai compris, je suis d’accord',
+    })
+    await userEvent.click(agree)
+    expect(
+      await within(panel).findByText(/Le texte d’information a changé/),
+    ).toBeTruthy()
+    await userEvent.click(agree)
+    expect(
+      await within(panel).findByText(
+        'Demande à ton adulte de taper son code parent.',
+      ),
+    ).toBeTruthy()
+    expect(
+      calls.find(({ path }) => path === '/me/assistant/assent')?.body,
+    ).toEqual({ noticeVersion })
+  })
+
+  it('opens a session with the parent code, then asks it again once closed', async () => {
+    let stream = turnStream()
+    let closed = false
+    let stored: unknown[] = []
+    const { calls } = childApi({
+      messages: () =>
+        closed
+          ? Response.json(
+              { error: { code: 'SESSION_CLOSED' } },
+              { status: 409 },
+            )
+          : stream.response,
+      routes: {
+        [`GET /agent/conversations/${conversationId}`]: () => ({
+          body: { ...session, messages: stored },
+        }),
+        'POST /agent/conversations': ({ body }) =>
+          (body as { parentCode?: string }).parentCode === '24681357'
+            ? { status: 201, body: session }
+            : apiError('PARENT_CODE_INVALID', 403),
+      },
+    })
+    await renderWithProviders(<ChildHeader />)
+    const panel = await openPanel()
+    const code = await within(panel).findByLabelText(/^Code parent/)
+    expect(code.getAttribute('type')).toBe('password')
+    expect(code.getAttribute('inputmode')).toBe('numeric')
+    expect(code.getAttribute('autocomplete')).toBe('off')
+    expect(within(panel).queryByLabelText('Ta question')).toBeNull()
+    const start = within(panel).getByRole('button', {
+      name: 'Commencer la séance',
+    })
+    expect(start).toHaveProperty('disabled', true)
+    await userEvent.type(code, '11111111')
+    await userEvent.click(start)
+    expect(
+      await within(panel).findByText(/Ce code parent n’est pas le bon/),
+    ).toBeTruthy()
+    expect((code as HTMLInputElement).value).toBe('')
+    await userEvent.type(code, '24681357')
+    await userEvent.click(start)
+
+    const field = await within(panel).findByLabelText('Ta question')
+    expect(field.getAttribute('maxlength')).toBe('1000')
+    expect(within(panel).queryByLabelText('Clé')).toBeNull()
+    expect(within(panel).queryByLabelText('Modèle')).toBeNull()
+    expect(within(panel).queryByRole('button', { name: 'Effacer' })).toBeNull()
+    expect(
+      within(panel).getByRole('button', { name: 'Nouvelle séance' }),
+    ).toBeTruthy()
+    expect(
+      await within(panel).findByText('3 / 30 messages aujourd’hui'),
+    ).toBeTruthy()
+    expect(within(panel).getByText(/N’écris ni ton nom/)).toBeTruthy()
+
+    await userEvent.type(field, 'Comment on lime le bois ?{Enter}')
+    await waitFor(() =>
+      expect(calls.some(({ path }) => path.endsWith('/messages'))).toBe(true),
+    )
+    stream.send({
+      type: 'start',
+      userMessage: { ...question, content: 'Comment on lime le bois ?' },
+      assistantMessage: message(),
+    })
+    const answered = message({
+      content: 'Dans quel sens ?',
+      status: 'COMPLETE',
+    })
+    stored = [question, answered]
+    stream.send({ type: 'end', message: answered })
+    stream.close()
+    expect(await within(panel).findByText('Dans quel sens ?')).toBeTruthy()
+
+    closed = true
+    stream = turnStream()
+    await userEvent.type(
+      within(panel).getByLabelText('Ta question'),
+      'Et ensuite ?{Enter}',
+    )
+    expect(
+      await within(panel).findByText(/Cette séance est terminée/),
+    ).toBeTruthy()
+    expect(within(panel).getByLabelText(/^Code parent/)).toBeTruthy()
+  })
+
+  it('asks the code for a session of an earlier sign-in', async () => {
+    childApi({
+      conversations: [{ id: conversationId, updatedAt: at }],
+      detail: { ...session, current: false, messages: [question] },
+    })
+    await renderWithProviders(<ChildHeader />)
+    const panel = await openPanel()
+    expect(
+      await within(panel).findByText(
+        'Demande à ton adulte de taper son code parent.',
+      ),
+    ).toBeTruthy()
+  })
+
+  it('starts alone at the first message, and shows the card once closed', async () => {
+    const stream = turnStream()
+    let assistant: unknown = alone
+    const { calls } = childApi({
+      assistant: () => assistant,
+      messages: () => stream.response,
+      detail: { ...session, messages: [] },
+    })
+    await renderWithProviders(<ChildHeader />)
+    const panel = await openPanel()
+    expect(
+      await within(panel).findByText(/Pose une question sur ce que tu fais/),
+    ).toBeTruthy()
+    expect(
+      within(panel).getByRole('button', { name: 'Nouvelle séance' }),
+    ).toHaveProperty('disabled', true)
+    await userEvent.type(
+      within(panel).getByLabelText('Ta question'),
+      'Pourquoi ça colle ?{Enter}',
+    )
+    await waitFor(() =>
+      expect(calls.some(({ path }) => path.endsWith('/messages'))).toBe(true),
+    )
+    expect(
+      calls.find(
+        ({ method, path }) =>
+          method === 'POST' && path === '/agent/conversations',
+      )?.body,
+    ).toEqual({})
+    assistant = null
+    stream.send({
+      type: 'start',
+      userMessage: question,
+      assistantMessage: message(),
+    })
+    stream.send({
+      type: 'end',
+      message: message({ status: 'FAILED', failure: 'ACCESS_LOST' }),
+    })
+    stream.close()
+    expect(
+      await within(panel).findByText(
+        'L’assistant a été fermé pour toi : la réponse s’est arrêtée.',
+      ),
+    ).toBeTruthy()
+    expect(
+      within(panel).getByText(
+        'L’assistant n’est pas ouvert pour toi. Demande à ton parent.',
+      ),
+    ).toBeTruthy()
+    expect(within(panel).queryByLabelText('Ta question')).toBeNull()
+  })
+
+  it('opens a new session alone from a current one', async () => {
+    childApi({
+      assistant: () => alone,
+      conversations: [{ id: conversationId, updatedAt: at }],
+      detail: { ...session, messages: [question] },
+    })
+    await renderWithProviders(<ChildHeader />)
+    const panel = await openPanel()
+    expect(
+      await within(panel).findByText('Pourquoi mon extrusion est grisée ?'),
+    ).toBeTruthy()
+    await userEvent.click(
+      within(panel).getByRole('button', { name: 'Nouvelle séance' }),
+    )
+    expect(
+      await within(panel).findByText(/Pose une question sur ce que tu fais/),
+    ).toBeTruthy()
+    expect(document.activeElement).toBe(
+      within(panel).getByLabelText('Ta question'),
+    )
+  })
+
+  it('writes in a new session once the shown one ended', async () => {
+    const { calls } = childApi({
+      assistant: () => alone,
+      conversations: [{ id: conversationId, updatedAt: at }],
+      detail: { ...session, current: false, messages: [question] },
+      messages: () => turnStream().response,
+    })
+    await renderWithProviders(<ChildHeader />)
+    const panel = await openPanel()
+    await within(panel).findByText('Pourquoi mon extrusion est grisée ?')
+    await userEvent.type(
+      within(panel).getByLabelText('Ta question'),
+      'Encore une question{Enter}',
+    )
+    await waitFor(() =>
+      expect(
+        calls.find(
+          ({ method, path }) =>
+            method === 'POST' && path === '/agent/conversations',
+        )?.body,
+      ).toEqual({}),
+    )
+  })
+
+  it('shows the card when a message is refused for a closed right', async () => {
+    let assistant: unknown = alone
+    childApi({
+      assistant: () => assistant,
+      routes: {
+        'POST /agent/conversations': () => {
+          assistant = null
+          return apiError('PRIVILEGE_REQUIRED', 403)
+        },
+      },
+    })
+    await renderWithProviders(<ChildHeader />)
+    const panel = await openPanel()
+    await userEvent.type(
+      await within(panel).findByLabelText('Ta question'),
+      'Bonjour{Enter}',
+    )
+    expect(
+      await within(panel).findByText(
+        'L’assistant a été fermé pour toi : la réponse s’est arrêtée.',
+      ),
+    ).toBeTruthy()
+  })
+
+  it('leads to the help pages and closes the panel', async () => {
+    childApi({ assistant: () => null })
+    await renderWithProviders(<ChildHeader />)
+    const panel = await openPanel()
+    const emergency = within(panel).getByRole('link', { name: 'Urgences' })
+    expect(emergency.getAttribute('href')).toBe('/help/emergency')
+    expect(
+      within(panel)
+        .getByRole('link', { name: 'IA et données' })
+        .getAttribute('href'),
+    ).toBe('/help/ai-and-data')
+    await userEvent.click(emergency)
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog', { name: 'Assistant' })).toBeNull(),
+    )
   })
 })

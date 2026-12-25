@@ -176,15 +176,22 @@ test('a parent asks what a project lacks: the chips come from the API', async ({
   await expect(log.getByText('il te manque')).toHaveCount(0)
 })
 
-test('a child has no assistant action', async ({ page }) => {
+test('a child without the right sees the assistant closed to it', async ({
+  page,
+}) => {
   await signIn(page, 'tester', 'test-only-password')
   await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()
   // Nor any route of it, even granted every workshop code.
   const refused = await page.request.get('/api/v1/agent/conversations')
   expect(refused.status()).toBe(403)
+  await page.getByRole('button', { name: 'Demander à l’assistant' }).click()
+  const panel = page.getByRole('dialog', { name: 'Assistant' })
   await expect(
-    page.getByRole('button', { name: 'Demander à l’assistant' }),
-  ).toHaveCount(0)
+    panel.getByText(
+      'L’assistant n’est pas ouvert pour toi. Demande à ton parent.',
+    ),
+  ).toBeVisible()
+  await expect(panel.getByLabel('Ta question')).toHaveCount(0)
   await expect(
     page.getByRole('link', { name: 'Assistant : ajouter une clé' }),
   ).toHaveCount(0)

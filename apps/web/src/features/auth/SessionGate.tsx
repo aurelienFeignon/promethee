@@ -45,6 +45,8 @@ import { FamilyPage } from '../accounts/FamilyPage'
 import { SignUpForm } from '../accounts/SignUpForm'
 import { TransparencyPage } from '../accounts/TransparencyPage'
 import { WaitingPage } from '../accounts/WaitingPage'
+import { AiDataPage, EmergencyPage, helpPaths } from '../help/HelpPages'
+import { sessionKey } from './sessionKey'
 
 // The player and its animations load only when a lesson is played.
 const LessonPlayerPage = lazy(() =>
@@ -52,8 +54,6 @@ const LessonPlayerPage = lazy(() =>
     default: module.LessonPlayerPage,
   })),
 )
-
-const sessionKey = ['session'] as const
 
 export function SessionGate() {
   const { t } = useTranslation(['auth', 'accounts', 'common', 'errors'])
@@ -192,17 +192,14 @@ export function SessionGate() {
         <WorkshopLayout
           displayName={profile.displayName}
           role={profile.role}
-          headerAction={
-            adult
-              ? (context) => (
-                  <AssistantAction
-                    key={profile.id}
-                    userId={profile.id}
-                    context={context}
-                  />
-                )
-              : undefined
-          }
+          headerAction={(context) => (
+            <AssistantAction
+              key={profile.id}
+              userId={profile.id}
+              context={context}
+              learner={adult ? undefined : (profile.assistant ?? null)}
+            />
+          )}
           photoSrc={
             photo.data?.image
               ? `data:image/jpeg;base64,${photo.data.image}`
@@ -323,6 +320,8 @@ export function SessionGate() {
                 element={<ApprovalsPage key={profile.id} userId={profile.id} />}
               />
             )}
+            <Route path={helpPaths.emergency} element={<EmergencyPage />} />
+            <Route path={helpPaths.aiAndData} element={<AiDataPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </WorkshopLayout>

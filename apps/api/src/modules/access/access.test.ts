@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { assistantNoticeVersion } from '@promethee/contracts'
 import { authorize, can, heldPrivileges, toActor } from './access'
 import type { ActorRecord } from './access'
 
@@ -60,13 +61,13 @@ describe('can', () => {
     )
   })
 
-  it('opens the conversation and the read tools to an approved adult only', () => {
+  it('opens the conversation and the read tools to an approved adult', () => {
     const tier2 = [
       'ai.lessons.read',
       'ai.inventory.read',
       'ai.projects.read',
     ] as const
-    // Even granted with every workshop code, a child holds no ai.* before T5.
+    // Granted without a grantor, a key nor the accords: nothing.
     const child = toActor(
       record({
         privileges: [
@@ -98,6 +99,193 @@ describe('can', () => {
     )
     for (const code of ['ai.chat', ...tier2] as const)
       expect(can(pending, code)).toBe(false)
+  })
+})
+
+describe('can, for the assistant of a child (ADR 0006, T5)', () => {
+  const key = '6d0f4bb4-7a37-4c55-9b4e-7c6a3f0d7f11'
+  /** `ai.chat` granted by `parent` with its key and both accords. */
+  const chat = (
+    overrides: Partial<ActorRecord['privileges'][number]> = {},
+  ): ActorRecord['privileges'][number] => ({
+    code: 'ai.chat',
+    mode: 'AUTONOMOUS',
+    grantedById: 'parent',
+    config: { credentialId: key },
+    noticeVersion: assistantNoticeVersion,
+    consentAt: new Date(),
+    childAssentAt: new Date(),
+    ...overrides,
+  })
+  const read = (
+    code: string,
+    mode: 'AUTONOMOUS' | 'WITH_ADULT' = 'AUTONOMOUS',
+  ) => ({
+    code,
+    mode,
+    grantedById: 'parent',
+  })
+  const workshop = ['courses.read', 'inventory.read', 'projects.read'].map(
+    (code) => ({ code, mode: 'AUTONOMOUS' as const }),
+  )
+  const childWith = (...privileges: ActorRecord['privileges']) =>
+    toActor(record({ privileges }))
+
+  it('opens ai.chat with the grant of a linked parent, its key and both accords', () => {
+    const child = childWith(chat())
+    expect(can(child, 'ai.chat')).toBe(true)
+    expect(child.assistant).toEqual({
+      credentialId: key,
+      grantedById: 'parent',
+      mode: 'AUTONOMOUS',
+      noticeVersion: assistantNoticeVersion,
+      consented: true,
+      assented: true,
+    })
+    expect(heldPrivileges(child)).toEqual(['ai.chat'])
+  })
+
+  it.each([
+    ['granted by an adult no longer linked', chat({ grantedById: 'other' })],
+    ['granted by nobody known', chat({ grantedById: null })],
+    ['without a key', chat({ config: null })],
+    [
+      'with a key that is no identifier',
+      chat({ config: { credentialId: 'x' } }),
+    ],
+    ['without the parent’s consent', chat({ consentAt: null })],
+    ['without the child’s agreement', chat({ childAssentAt: null })],
+    ['agreed to an older notice', chat({ noticeVersion: 'ai-notice-old' })],
+  ])('refuses ai.chat %s', (_case, grant) => {
+    expect(can(childWith(grant), 'ai.chat')).toBe(false)
+    expect(can(childWith(grant), 'ai.chat', { adultPresent: true })).toBe(false)
+  })
+
+  it('asks the parent code of the session in WITH_ADULT mode', () => {
+    const child = childWith(chat({ mode: 'WITH_ADULT' }))
+    expect(can(child, 'ai.chat')).toBe(false)
+    expect(can(child, 'ai.chat', { adultPresent: true })).toBe(true)
+    expect(heldPrivileges(child)).not.toContain('ai.chat')
+  })
+
+  it('refuses everything to a child without an ACTIVE link, or pending', () => {
+    expect(
+      can(toActor(record({ guardians: [], privileges: [chat()] })), 'ai.chat'),
+    ).toBe(false)
+    expect(
+      can(
+        toActor(record({ status: 'PENDING_CLAIM', privileges: [chat()] })),
+        'ai.chat',
+      ),
+    ).toBe(false)
+  })
+
+  it('opens a read with ai.chat and its workshop code only', () => {
+    const full = childWith(
+      chat(),
+      ...workshop,
+      read('ai.lessons.read'),
+      read('ai.inventory.read'),
+      read('ai.projects.read'),
+    )
+    for (const code of [
+      'ai.lessons.read',
+      'ai.inventory.read',
+      'ai.projects.read',
+    ] as const)
+      expect(can(full, code)).toBe(true)
+    // Without the workshop code, the read stays closed.
+    const noInventory = childWith(
+      chat(),
+      ...workshop.filter(({ code }) => code !== 'inventory.read'),
+      read('ai.inventory.read'),
+    )
+    expect(can(noInventory, 'ai.inventory.read')).toBe(false)
+    // Without ai.chat in force, no read either.
+    const noChat = childWith(
+      chat({ childAssentAt: null }),
+      ...workshop,
+      read('ai.lessons.read'),
+    )
+    expect(can(noChat, 'ai.lessons.read')).toBe(false)
+    // A read granted by an adult no longer linked stays closed.
+    const stranger = childWith(chat(), ...workshop, {
+      ...read('ai.lessons.read'),
+      grantedById: 'other',
+    })
+    expect(can(stranger, 'ai.lessons.read')).toBe(false)
+  })
+
+  it('takes the strictest mode of a read and of its workshop code', () => {
+    const child = childWith(
+      chat({ mode: 'WITH_ADULT' }),
+      ...workshop,
+      read('ai.lessons.read', 'WITH_ADULT'),
+    )
+    expect(can(child, 'ai.lessons.read')).toBe(false)
+    expect(can(child, 'ai.lessons.read', { adultPresent: true })).toBe(true)
+    const strictWorkshop = childWith(
+      chat(),
+      { code: 'courses.read', mode: 'WITH_ADULT' },
+      read('ai.lessons.read'),
+    )
+    expect(can(strictWorkshop, 'ai.lessons.read')).toBe(false)
+    expect(can(strictWorkshop, 'ai.lessons.read', { adultPresent: true })).toBe(
+      true,
+    )
+  })
+
+  it('keeps tiers 3 to 5 closed to a child, whatever is granted', () => {
+    const child = childWith(
+      chat(),
+      ...workshop,
+      { code: 'library.read', mode: 'AUTONOMOUS' },
+      { code: 'library.upload', mode: 'AUTONOMOUS' },
+      ...[
+        'ai.electronics.check',
+        'ai.plan.propose',
+        'ai.bom.propose',
+        'ai.stl',
+        'ai.print.prepare',
+      ].map((code) => read(code)),
+    )
+    for (const code of [
+      'ai.electronics.check',
+      'ai.plan.propose',
+      'ai.bom.propose',
+      'ai.stl',
+      'ai.print.prepare',
+    ] as const)
+      expect(can(child, code, { adultPresent: true })).toBe(false)
+  })
+
+  it('lets a child holding ai.chat reach the assistant routes, mode aside', () => {
+    const rule = { kind: 'assistant' } as const
+    expect(authorize(childWith(chat({ mode: 'WITH_ADULT' })), rule)).toEqual({
+      allowed: true,
+    })
+    expect(authorize(childWith(chat({ childAssentAt: null })), rule)).toEqual({
+      allowed: false,
+      status: 403,
+      code: 'PRIVILEGE_REQUIRED',
+      privilege: 'ai.chat',
+    })
+    expect(authorize(toActor(record({ role: 'PARENT' })), rule)).toEqual({
+      allowed: true,
+    })
+    expect(authorize(toActor(record({ role: 'LEARNER' })), rule)).toMatchObject(
+      { code: 'FORBIDDEN' },
+    )
+  })
+
+  it('reads the birth month as year and month, or nothing', () => {
+    expect(toActor(record({ birthYear: 2016, birthMonth: 3 })).birth).toEqual({
+      year: 2016,
+      month: 3,
+    })
+    expect(toActor(record({ birthYear: 2016, birthMonth: null })).birth).toBe(
+      null,
+    )
   })
 })
 

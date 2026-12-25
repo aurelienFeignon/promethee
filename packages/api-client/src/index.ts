@@ -58,6 +58,7 @@ import {
   agentSettingsSchema,
   agentStreamEventSchema,
   agentUsageSchema,
+  parentCodeStateSchema,
 } from '@promethee/contracts'
 import type {
   ApiErrorBody,
@@ -84,6 +85,7 @@ import type {
   AgentSettings,
   AgentStreamEvent,
   NewAgentConversation,
+  AssistantGrantInput,
 } from '@promethee/contracts'
 
 import type {
@@ -93,6 +95,11 @@ import type {
   TaskUpdate,
 } from '@promethee/contracts'
 export type {
+  AssistantGrantInput,
+  ChildAssistant,
+  OwnAssistant,
+  ParentCodeState,
+  PrivilegeMode,
   AgentContext,
   AgentConversation,
   AgentConversationSummary,
@@ -148,6 +155,13 @@ export type {
 } from '@promethee/contracts'
 
 export {
+  assistantNotice,
+  assistantNoticeVersion,
+  childAgentDailyMessages,
+  childAssistantCodes,
+  childReadCodes,
+  maxChildMessageLength,
+  parentCodeSchema,
   agentModels,
   allowedAssistantLink,
   defaultAgentModel,
@@ -207,6 +221,17 @@ export const agentSettingsKey = (userId: string) =>
   ['agent-settings', userId] as const
 export const agentUsageKey = (userId: string) =>
   ['agent-usage', userId] as const
+/** Whether the signed-in adult set its parent code (T5). */
+export const parentCodeKey = (userId: string) =>
+  ['parent-code', userId] as const
+/** A child's conversations, read by a guardian (T5). */
+export const childConversationsKey = (userId: string, childId: string) =>
+  ['child-conversations', userId, childId] as const
+export const childConversationKey = (
+  userId: string,
+  childId: string,
+  id: string,
+) => ['child-conversation', userId, childId, id] as const
 /** Journal of a child; a child reading its own passes its id twice. */
 export const journalKey = (userId: string, childId: string) =>
   ['privilege-journal', userId, childId] as const
@@ -971,6 +996,52 @@ export function createApiClient(options: ClientOptions) {
       noContent(
         request(`${childPath(child)}/devices/${encodeURIComponent(id)}`, {
           method: 'DELETE',
+        }),
+      ),
+    /**
+     * Opens the assistant to a child with one of the adult's keys, its
+     * consent to the notice; asks for a reconfirmation (T5).
+     */
+    grantAssistant: (child: string, payload: AssistantGrantInput) =>
+      parse(
+        request(`${childPath(child)}/assistant`, { method: 'PUT', payload }),
+        childSchema,
+      ),
+    listChildConversations: (child: string, signal?: AbortSignal) =>
+      parse(
+        request(`${childPath(child)}/agent/conversations`, { signal }),
+        agentConversationsSchema,
+      ),
+    getChildConversation: (child: string, id: string, signal?: AbortSignal) =>
+      parse(
+        request(
+          `${childPath(child)}/agent/conversations/${encodeURIComponent(id)}`,
+          { signal },
+        ),
+        agentConversationDetailSchema,
+      ),
+    deleteChildConversation: (child: string, id: string) =>
+      noContent(
+        request(
+          `${childPath(child)}/agent/conversations/${encodeURIComponent(id)}`,
+          { method: 'DELETE' },
+        ),
+      ),
+    /** The adult's parent code: whether it is set, never the code. */
+    getParentCode: (signal?: AbortSignal) =>
+      parse(request('/me/parent-code', { signal }), parentCodeStateSchema),
+    /** Sets or replaces the parent code; asks for a reconfirmation. */
+    setParentCode: (code: string) =>
+      parse(
+        request('/me/parent-code', { method: 'PUT', payload: { code } }),
+        parentCodeStateSchema,
+      ),
+    /** The child's own agreement to the notice of its assistant. */
+    assentAssistant: (noticeVersion: string) =>
+      noContent(
+        request('/me/assistant/assent', {
+          method: 'POST',
+          payload: { noticeVersion },
         }),
       ),
     /** « What your parents see »: the child's own privileges. */

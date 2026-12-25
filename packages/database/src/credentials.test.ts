@@ -98,7 +98,8 @@ beforeAll(async () => {
         'AUTONOMOUS',
         new Date().toISOString(),
       )
-    await apply(sqlite, (name) => name === target)
+    // The migration, then the later ones, as a deployment applies them.
+    await apply(sqlite, (name) => name >= target)
   } finally {
     sqlite.close()
   }
@@ -122,7 +123,15 @@ describe('keyring migration', () => {
     expect(await database.accounts.listChildIds(ids.papa)).toEqual([ids.louve])
     const louve = await database.auth.findAccount({ username: 'louve' })
     expect(louve?.privileges).toEqual([
-      { code: 'courses.read', mode: 'AUTONOMOUS' },
+      {
+        code: 'courses.read',
+        mode: 'AUTONOMOUS',
+        grantedById: null,
+        config: null,
+        noticeVersion: null,
+        consentAt: null,
+        childAssentAt: null,
+      },
     ])
     expect(await database.credentials.list(ids.papa)).toEqual([])
   })

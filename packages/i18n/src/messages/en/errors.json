@@ -35,5 +35,11 @@
   "TURN_IN_PROGRESS": "An answer is already under way in this conversation. Wait for it or stop it.",
   "TURN_STOPPED": "The answer was stopped before it began. Send your question again.",
   "CREDENTIAL_MISSING": "The key of this conversation no longer exists or cannot be read. Open a new conversation with another key.",
-  "CONVERSATION_FULL": "This conversation is too long ({limit} messages). Open a new one."
+  "CONVERSATION_FULL": "This conversation is too long ({limit} messages). Open a new one.",
+  "PARENT_CODE_REQUIRED": "Your adult must type their parent code to start the session.",
+  "PARENT_CODE_INVALID": "This parent code is not the right one. Your adult can try again.",
+  "PARENT_CODE_UNSET": "Your adult has not chosen a parent code yet. They choose it in « Family and rights ».",
+  "SESSION_CLOSED": "This session is over. Start a new session.",
+  "BIRTH_REQUIRED": "First give the child’s birth month and year.",
+  "NOTICE_OUTDATED": "The information text changed. Reload the page and read it again before you agree."
 }
