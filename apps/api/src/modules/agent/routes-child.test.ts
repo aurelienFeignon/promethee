@@ -3,6 +3,8 @@ import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { agentToolNames, assistantNoticeVersion } from '@promethee/contracts'
+import type { CourseSource } from '@promethee/contracts'
+import { courseDigest } from '@promethee/database'
 import {
   createHarness,
   origin,
@@ -1179,7 +1181,8 @@ describe('the service, for a child', () => {
     expect(escalated).toMatchObject({
       assistantMessage: { content: expect.stringContaining('119') },
     })
-    expect(raced).toMatchObject({ refused: true })
+    // Its session closed by the escalation: refused before it began.
+    expect(raced).toMatchObject({ refused: true, code: 'SESSION_CLOSED' })
     expect(models.calls.length).toBe(calls)
   })
 
@@ -1250,6 +1253,73 @@ describe('the service, for a child', () => {
     await agent.recheckAll(actor.id)
     await call.aborted
     expect(await turn.done).toMatchObject({ failure: 'ACCESS_LOST' })
+  })
+
+  it('injects a published lesson at tier 1, with its source', async () => {
+    const people = await opened('AUTONOMOUS', 1)
+    const id = await session(people, {})
+    const steps = [
+      {
+        title: 'Brancher la LED',
+        instruction: 'Relie la patte longue de la LED au plus de la pile.',
+      },
+    ]
+    const text = { title: 'La LED du test', summary: 'Une LED.', steps }
+    const course: CourseSource = {
+      slug: `palier-un-${randomBytes(4).toString('hex')}`,
+      translations: {
+        fr: { title: 'Palier 1', summary: 'Palier 1.' },
+        en: { title: 'Tier 1', summary: 'Tier 1.' },
+      },
+      modules: [
+        {
+          slug: 'module',
+          translations: { fr: { title: 'Module' }, en: { title: 'Module' } },
+          lessons: [
+            {
+              slug: 'lecon',
+              minutes: 10,
+              translations: { fr: text, en: text },
+            },
+          ],
+        },
+      ],
+    }
+    await harness.database.curriculum.publish(course, courseDigest(course))
+    models.answer([...textParts('Que vois-tu ?'), ...finishParts()])
+    await sseFrames(
+      await fetch(`${base}/api/v1/agent/conversations/${id}/messages`, {
+        method: 'POST',
+        headers: {
+          cookie: people.child.cookie,
+          origin,
+          connection: 'close',
+          'content-type': 'application/json',
+          'accept-language': 'fr',
+        },
+        body: JSON.stringify({
+          content: 'Aide-moi',
+          context: {
+            kind: 'lesson',
+            courseSlug: course.slug,
+            moduleSlug: 'module',
+            lessonSlug: 'lecon',
+          },
+        }),
+      }),
+    ).events()
+    models.answer(null)
+    const call = models.calls.at(-1)!
+    const sent = JSON.stringify(call.options.prompt)
+    // The published instruction, as data marked with its source.
+    expect(sent).toContain(
+      'Relie la patte longue de la LED au plus de la pile.',
+    )
+    expect(sent).toContain('La LED du test')
+    expect(sent).toContain('lesson.step.instruction')
+    expect(sent).toContain(`courseSlug ${course.slug}`)
+    // Tier 1: no tool offered, the lesson needs none.
+    expect(call.options.tools ?? []).toEqual([])
   })
 
   it('gives a published lesson at tier 1 too, and drops a lesson that is not', async () => {

@@ -37,6 +37,7 @@ import { credentialOf } from '../access/access.js'
 import {
   accountAge,
   autonomyAllowed,
+  birthOf,
   effectiveMode,
   isChildBirth,
 } from '../auth/age.js'
@@ -108,13 +109,7 @@ function serializeAssistant(child: ChildRecord, viewerId: string, now: Date) {
   const mine = chat.grantedById === viewerId
   return {
     // The mode it works in now (A3), not the one stored.
-    mode: effectiveMode(
-      chat.mode,
-      child.birthYear === null || child.birthMonth === null
-        ? null
-        : { year: child.birthYear, month: child.birthMonth },
-      now,
-    ),
+    mode: effectiveMode(chat.mode, birthOf(child), now),
     tier: tierOf(reads) as 1 | 2,
     reads,
     grantedBy: chat.grantedBy?.displayName ?? null,
@@ -135,6 +130,7 @@ function serializeChild(child: ChildRecord, viewerId: string, now: Date) {
     displayName: child.displayName,
     username: child.username,
     age: accountAge(child, now),
+    autonomyAllowed: autonomyAllowed(birthOf(child), now),
     guardians: child.guardians.flatMap(({ guardian }) =>
       guardian ? [guardian] : [],
     ),

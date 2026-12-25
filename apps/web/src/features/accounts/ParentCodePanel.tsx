@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import {
   errorCode,
   parentCodeKey,
+  maxParentCodeInput,
   parentCodeSchema,
 } from '@promethee/api-client'
 import { useApiClient } from '../../api'
@@ -89,7 +90,12 @@ export function ParentCodePanel({ userId }: { userId: string }) {
             autoComplete="new-password"
             error={Boolean(code) && !shaped}
             helperText={t('parentCodeShape')}
-            slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 12 } }}
+            slotProps={{
+              htmlInput: {
+                inputMode: 'numeric',
+                maxLength: maxParentCodeInput,
+              },
+            }}
             sx={{ flex: 1 }}
           />
           <TextField
@@ -102,7 +108,12 @@ export function ParentCodePanel({ userId }: { userId: string }) {
             autoComplete="new-password"
             error={mismatch}
             helperText={mismatch ? t('parentCodeMismatch') : ' '}
-            slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 12 } }}
+            slotProps={{
+              htmlInput: {
+                inputMode: 'numeric',
+                maxLength: maxParentCodeInput,
+              },
+            }}
             sx={{ flex: 1 }}
           />
         </Stack>

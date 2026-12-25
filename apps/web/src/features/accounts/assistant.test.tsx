@@ -37,6 +37,7 @@ const child = {
   displayName: 'Louve',
   username: 'louve',
   age: 11,
+  autonomyAllowed: true,
   guardians: [{ id: parent.id, displayName: 'Papa' }],
   privileges: [],
   blocks: [],
@@ -311,6 +312,7 @@ describe('the assistant of a child', () => {
       id: conversationId,
       displayName: 'Ours',
       age: null,
+      autonomyAllowed: false,
     }
     familyApi({ credentials: [], children: [child, noBirth] })
     await renderWithProviders(<FamilyPage userId={parent.id} />)
@@ -372,6 +374,7 @@ describe('the assistant of a child', () => {
     const young = {
       ...child,
       age: 8,
+      autonomyAllowed: false,
       // Stored before the rule: it is not offered again.
       assistant: granted,
     }
@@ -429,6 +432,23 @@ describe('the assistant of a child', () => {
       false,
     )
     expect(within(form).queryByText(/Avant 9 ans/)).toBeNull()
+  })
+
+  it('keeps « Seul » closed in the month of the ninth birthday, as the API does', async () => {
+    // 9 by its years, not yet by the API's count from the next month.
+    familyApi({ children: [{ ...child, age: 9, autonomyAllowed: false }] })
+    await renderWithProviders(<FamilyPage userId={parent.id} />)
+    const card = await screen.findByRole('region', { name: 'Louve' })
+    const form = await within(card).findByRole('form', {
+      name: 'Ouvrir l’assistant',
+    })
+    expect(within(form).getByRole('radio', { name: 'Seul' })).toHaveProperty(
+      'disabled',
+      true,
+    )
+    expect(
+      within(form).getByRole('radio', { name: 'Avec un adulte' }),
+    ).toHaveProperty('checked', true)
   })
 
   it('says the assistant is unavailable without a keyring key', async () => {

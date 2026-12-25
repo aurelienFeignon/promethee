@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { slugSchema } from './curriculum.js'
 import { inventoryUnitSchema } from './inventory.js'
+import { maxParentCodeInput } from './accounts.js'
 import { materialStatusSchema, maxProjectMaterials } from './materials.js'
 
 /**
@@ -157,7 +158,9 @@ export const newAdultConversationSchema = z
  * shape still counts as a wrong one.
  */
 export const newChildConversationSchema = z
-  .object({ parentCode: z.string().min(1).max(32).optional() })
+  .object({
+    parentCode: z.string().min(1).max(maxParentCodeInput).optional(),
+  })
   .strict()
 export const newAgentConversationSchema = z.union([
   newAdultConversationSchema,

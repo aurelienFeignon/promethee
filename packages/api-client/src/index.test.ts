@@ -98,6 +98,7 @@ const child = {
   displayName: 'Louve',
   username: 'louve',
   age: 11,
+  autonomyAllowed: true,
   guardians: [{ id: other, displayName: 'Papa' }],
   privileges: [
     {

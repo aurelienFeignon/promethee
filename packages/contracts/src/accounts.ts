@@ -210,12 +210,18 @@ export const ownAssistantSchema = z.object({
 })
 export type OwnAssistant = z.infer<typeof ownAssistantSchema>
 
+/** The longest parent code a field or the API takes, in characters. */
+export const maxParentCodeInput = 12
+
 /**
  * The parent code (ADR 0003, « Présence de l’adulte »): 6 to 12 digits,
  * typed by the adult on the child's device to open a session of the
  * assistant in WITH_ADULT mode. A ritual, not a lock; only its hash is kept.
  */
-export const parentCodeSchema = z.string().regex(/^\d{6,12}$/)
+export const parentCodeSchema = z
+  .string()
+  .max(maxParentCodeInput)
+  .regex(/^\d{6,12}$/)
 export const parentCodeInputSchema = z
   .object({ code: parentCodeSchema })
   .strict()
@@ -403,6 +409,11 @@ export const childSchema = z.object({
   displayName: z.string(),
   username: z.string(),
   age: z.number().int().min(0).nullable(),
+  /**
+   * The assistant may open without an adult (T5, A3): 9 years counted from
+   * the month after the birth month, by the API's rule.
+   */
+  autonomyAllowed: z.boolean(),
   guardians: z.array(guardianSchema),
   privileges: z.array(privilegeGrantSchema),
   blocks: z.array(privilegeBlockSchema),

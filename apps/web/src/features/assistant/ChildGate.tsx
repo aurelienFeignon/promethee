@@ -4,7 +4,7 @@ import { Alert, Box, Button, Stack, TextField, Typography } from '@mui/material'
 import LockOutlined from '@mui/icons-material/LockOutlined'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { assistantNotice } from '@promethee/api-client'
+import { assistantNotice, maxParentCodeInput } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { raisedSx } from '../../theme'
 import { helpPaths } from '../help/HelpPages'
@@ -160,7 +160,10 @@ export function ParentCodeGate({
           required
           autoComplete="off"
           slotProps={{
-            htmlInput: { inputMode: 'numeric', maxLength: 32 },
+            htmlInput: {
+              inputMode: 'numeric',
+              maxLength: maxParentCodeInput,
+            },
           }}
         />
         <Button

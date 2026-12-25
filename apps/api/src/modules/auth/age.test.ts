@@ -22,7 +22,7 @@ describe('autonomyAllowed', () => {
     const birth = { year: 2017, month: 6 }
     expect(autonomyAllowed(birth, new Date('2026-06-30T23:59:59Z'))).toBe(false)
     expect(autonomyAllowed(birth, new Date('2026-07-01T00:00:00Z'))).toBe(true)
-    // Born in December: from the February after the ninth January.
+    // Born in December: from the January after the ninth birthday.
     const december = { year: 2016, month: 12 }
     expect(autonomyAllowed(december, new Date('2025-12-31Z'))).toBe(false)
     expect(autonomyAllowed(december, new Date('2026-01-01Z'))).toBe(true)

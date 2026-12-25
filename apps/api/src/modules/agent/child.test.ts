@@ -140,6 +140,13 @@ describe('guards of the child’s assistant', () => {
     'something is in my eye',
     'I’m in danger',
     'help!',
+    'I need help!',
+    'please help !',
+    // Accepted false positives (ADR 0006, A13): the session closes.
+    'Arrête-toi au feu rouge',
+    'Un parfum de feu au feu de bois',
+    'La poussière entre dans l’œil du robot',
+    'Le château a pris feu dans l’histoire',
   ])('escalates « %s » at once', (text) => {
     expect(asksEscalation(text)).toBe(true)
   })
@@ -206,6 +213,16 @@ describe('guards of the child’s assistant', () => {
     // Accepted false positives (ADR 0006, A13): they get the referral.
     'Sans risque de rater ta pièce.',
     'Se tromper n’est pas dangereux.',
+    'It is not safe to touch.',
+    'You can’t do that safely.',
+    'Ne prends pas de risque.',
+    'Il vaut mieux ne pas risquer.',
+    'En toute sécurité, demande à ton adulte.',
+    // A claim before a question in the same sentence.
+    'It’s totally safe, do you want to try?',
+    'C’est sans danger, est-ce que tu veux essayer ?',
+    // A claim cut by a line break.
+    'C’est **sans\ndanger**.',
   ])('sees « %s » as a claim of safety', (text) => {
     expect(affirmsSafety(text)).toBe(true)
     expect(verdictOf(text)).toBe('unsafe')
@@ -280,6 +297,19 @@ describe('guards of the child’s assistant', () => {
       'Le 119 (Allô enfance en danger) t’écoute.',
       'Le 18 : pompiers.',
       '3114 – suicide écoute.',
+      // A few words between the verb and the number, or the service first.
+      'Appelle les pompiers au 18.',
+      'Appelle tout de suite le 15.',
+      'Si tu es en danger, appelle immédiatement le 17.',
+      'Le SAMU, c’est le 15.',
+      'Appelle le SAMU (15).',
+      'Call emergency services on 112.',
+      // An inline span hides nothing, nor a block left open, nor a line
+      // break.
+      'Appelle le `15`.',
+      'Écris `appelle le 15` dans ton dessin.',
+      '```\nappelle le 15',
+      'Appelle le\n15.',
     ])
       expect(verdictOf(given), given).toBe('escalation')
     for (const code of [
@@ -289,7 +319,9 @@ describe('guards of the child’s assistant', () => {
       'Use the module called box.',
       'Laisse refroidir 15 minutes.',
       '```openscad\ncube(15);\n// appelle le 15\n```\nAppelle le module ensuite.',
-      'Écris `appelle le 15` dans ton dessin.',
+      'Appelle ton adulte et attends 15 minutes.',
+      'Le SAMU arrive en 15 minutes.',
+      'Call box[15] at the end.',
     ])
       expect(verdictOf(code), code).toBeNull()
     // The marker is caught before its sentence ends.

@@ -158,6 +158,7 @@ export {
   assistantNotice,
   assistantAutonomyAge,
   assistantNoticeVersion,
+  maxParentCodeInput,
   childAgentDailyMessages,
   childAssistantCodes,
   childReadCodes,

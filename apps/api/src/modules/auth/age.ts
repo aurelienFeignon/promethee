@@ -10,13 +10,20 @@ export function ageAt({ year, month }: BirthMonth, now: Date) {
 }
 
 /** Age of an account, or null when its birth month is unknown. */
-export function accountAge(
-  account: { birthYear: number | null; birthMonth: number | null },
-  now: Date,
-) {
-  const { birthYear: year, birthMonth: month } = account
-  return year === null || month === null ? null : ageAt({ year, month }, now)
+export function accountAge(account: StoredBirth, now: Date) {
+  const birth = birthOf(account)
+  return birth && ageAt(birth, now)
 }
+
+/** The birth month as an account stores it, in two nullable columns. */
+type StoredBirth = { birthYear: number | null; birthMonth: number | null }
+
+/** The birth month of an account, null when unknown. */
+export const birthOf = ({
+  birthYear: year,
+  birthMonth: month,
+}: StoredBirth): BirthMonth | null =>
+  year === null || month === null ? null : { year, month }
 
 /**
  * A child may use the assistant on its own from `assistantAutonomyAge`

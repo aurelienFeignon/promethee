@@ -3,6 +3,8 @@ import {
   adultAssistantCodes,
   assistantPrivilegeCodes,
   assistantRequirements,
+  maxParentCodeInput,
+  parentCodeSchema,
 } from './accounts'
 import {
   agentMessageInputSchema,
@@ -12,6 +14,7 @@ import {
   isAgentModel,
   isAgentToolName,
   maxAgentMessageLength,
+  newChildConversationSchema,
 } from './agent'
 
 describe('assistant codes and tools', () => {
@@ -143,6 +146,22 @@ describe('agent contracts', () => {
       agentMessageInputSchema.safeParse({
         content: 'a'.repeat(maxAgentMessageLength + 1),
       }).success,
+    ).toBe(false)
+  })
+})
+
+describe('the parent code', () => {
+  it('is 12 characters at most, set or typed', () => {
+    expect(maxParentCodeInput).toBe(12)
+    const longest = '1'.repeat(maxParentCodeInput)
+    expect(parentCodeSchema.safeParse(longest).success).toBe(true)
+    expect(parentCodeSchema.safeParse(`${longest}1`).success).toBe(false)
+    expect(
+      newChildConversationSchema.safeParse({ parentCode: longest }).success,
+    ).toBe(true)
+    expect(
+      newChildConversationSchema.safeParse({ parentCode: `${longest}1` })
+        .success,
     ).toBe(false)
   })
 })

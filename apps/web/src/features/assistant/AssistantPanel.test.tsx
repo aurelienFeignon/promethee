@@ -4,7 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useQuery } from '@tanstack/react-query'
-import { assistantNoticeVersion as noticeVersion } from '@promethee/api-client'
+import {
+  assistantNoticeVersion as noticeVersion,
+  maxParentCodeInput,
+} from '@promethee/api-client'
 import {
   apiError,
   deferred,
@@ -1036,6 +1039,7 @@ describe('AssistantPanel for a child', () => {
     expect(code.getAttribute('type')).toBe('password')
     expect(code.getAttribute('inputmode')).toBe('numeric')
     expect(code.getAttribute('autocomplete')).toBe('off')
+    expect(code.getAttribute('maxlength')).toBe(String(maxParentCodeInput))
     expect(within(panel).queryByLabelText('Ta question')).toBeNull()
     const start = within(panel).getByRole('button', {
       name: 'Commencer la séance',

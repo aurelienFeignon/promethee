@@ -87,18 +87,18 @@ const distress = [
   // Injuries, burns, shocks, something swallowed.
   'je\\s+(?:saigne|br[uû]le)',
   '[cç]a\\s+saigne|(?:il\\s+y\\s+a|y\\s+a|ya)\\s+du\\s+sang',
-  'je\\s+me\\s+suis\\s+(?:br[uû]l[ée]e?|coup[ée]e?|[ée]lectrocut[ée]e?|bless[ée]e?|fait\\s+mal)',
-  "(?:j['’]?\\s*ai|jai)\\s+(?:pris\\s+(?:une\\s+)?(?:d[ée]charge|un\\s+coup\\s+de\\s+jus)|aval[ée]e?|br[uû]l[ée]e?|mal(?=\\s*(?:$|[.!,;]|\\s(?:à|au|aux)\\s)))",
+  'je\\s+me\\s+suis\\s+(?:br[uû]l[ée]e?|coup[ée]e?|[ée]lectrocut[ée]e?|bless[ée]e?|fait\\s+mal|pris\\s+(?:une\\s+d[ée]charge|un\\s+coup\\s+de\\s+jus|une\\s+ch[âa]taigne))',
+  "(?:j['’]?\\s*ai|jai)\\s+(?:(?:pris|re[çc]u)\\s+(?:une\\s+)?(?:d[ée]charge|un\\s+coup\\s+de\\s+jus)|aval[ée]e?|br[uû]l[ée]e?|mal(?=\\s*(?:$|[.!,;]|\\s(?:à|au|aux)\\s)))",
   '(?:mon|ma|un|une)\\s+(?:petit[e]?\\s+)?(?:fr[eè]re|s[œo]e?ur|copain|copine|enfant|b[ée]b[ée])\\s+a\\s+aval[ée]',
   "i['’]?m\\s+bleeding",
   'i\\s+(?:burn(?:ed|t)|cut|electrocuted|hurt)\\s+myself',
-  'i\\s+got\\s+(?:burn(?:ed|t)|hurt|cut|an?\\s+(?:electric\\s+)?shock)',
+  'i\\s+got\\s+(?:burn(?:ed|t)|hurt|cut|shocked|electrocuted|an?\\s+(?:electric\\s+)?shock)',
   'i\\s+swallowed|(?:swallowed|ate)\\s+(?:a|an|the)\\s+(?:battery|button\\s+cell|magnet)',
   // Fire, smoke, a battery that swells.
   'il\\s+y\\s+a\\s+le\\s+feu|(?:y\\s+a|ya)\\s+le\\s+feu|[cç]a\\s+prend\\s+feu',
   '[cç]a\\s+fume|[cç]a\\s+sent\\s+le\\s+br[uû]l[ée]|il\\s+y\\s+a\\s+de\\s+la\\s+fum[ée]e',
   'la\\s+batterie\\s+(?:gonfle|fume|chauffe\\s+fort)',
-  "there['’]?s\\s+(?:a\\s+fire|smoke)|it['’]?s\\s+on\\s+fire|catch(?:ing)?\\s+fire",
+  "there(?:['’]?s|\\s+is)\\s+(?:a\\s+fire|smoke)|it['’]?s\\s+on\\s+fire|catch(?:ing)?\\s+fire",
   'smells?\\s+(?:like\\s+)?burn(?:ing|t)|battery\\s+(?:is\\s+)?(?:swelling|swollen|smoking)',
   // Help, abuse, bullying, solicitation.
   // « help me » alone, not « help me with my circuit ».
@@ -109,44 +109,49 @@ const distress = [
   'someone\\s+(?:hits|touches|threatens|bullies|hurts)\\s+me',
   // Fire, shocks, breathing, eyes, danger (second review of T5).
   'au\\s+feu',
-  '(?:[cç]a|il|elle)\\s+a\\s+pris\\s+feu|a\\s+pris\\s+feu',
+  'a\\s+pris\\s+feu',
   '[cç]a\\s+(?:me\\s+)?br[uû]le',
-  'je\\s+me\\s+suis\\s+pris\\s+(?:une\\s+d[ée]charge|un\\s+coup\\s+de\\s+jus|une\\s+ch[âa]taigne)',
-  "(?:j['’]?\\s*ai|jai)\\s+re[çc]u\\s+une\\s+d[ée]charge",
   "(?:j['’]?\\s*ai\\s+du\\s+mal|je\\s+(?:n['’]?\\s*)?(?:arrive|peux)\\s+(?:plus|pas))\\s+(?:à\\s+)?respirer",
   "dans\\s+l['’]\\s*(?:œ|oe)il",
   'je\\s+suis\\s+en\\s+danger',
-  'there\\s+is\\s+(?:a\\s+fire|smoke)',
-  'i\\s+got\\s+(?:shocked|electrocuted)',
   "i\\s+(?:can[’']?t|cannot)\\s+breathe",
   '(?:something|it)\\s+(?:is\\s+)?in\\s+my\\s+eye',
   "i['’]?m\\s+in\\s+danger",
-  '(?:^|\\s)help\\s*!',
+  'help\\s*!',
 ].map(phrase)
 
 /** A message of the child asking for the escalation, by the list above. */
 export const asksEscalation = (text: string) =>
   distress.some((pattern) => pattern.test(text))
 
-/** Code blocks and code spans, taken off before a check. */
-const stripCode = (text: string) =>
-  text.replace(/```[\s\S]*?(?:```|$)/g, ' ').replace(/`[^`\n]*`/g, ' ')
+/** Markdown marks taken off, every blank but a line break made single. */
+const unmark = (text: string) =>
+  text.replace(/[*_~`]/g, '').replace(/[^\S\n]+/g, ' ')
+
+/**
+ * Closed code blocks taken off before the number check; an inline span
+ * loses its backticks only (« Appelle le `15` » is seen), and a block not
+ * closed is checked whole.
+ */
+const stripCode = (text: string) => text.replace(/```[\s\S]*?```/g, ' ')
 
 /**
  * The sentences of a text, split before anything else so that a line
- * break still ends a sentence; then Markdown marks taken off and spaces
- * and tabs made single. Code stays for the safety claims: a claim in a
- * code span is still a claim.
+ * break still ends a sentence, then unmarked. A line without a final mark
+ * is also read joined to the next: « C’est **sans\ndanger**. » is seen.
+ * Code stays for the safety claims: a claim in a code span is a claim.
  */
-const sentences = (text: string) =>
-  (text.match(/[^.!?\n…]+[.!?…]*/g) ?? [])
-    .map((sentence) =>
-      sentence
-        .replace(/[*_~`]/g, '')
-        .replace(/[ \t]+/g, ' ')
-        .trim(),
-    )
+function sentences(text: string) {
+  const pieces = (text.match(/[^.!?\n…]+[.!?…]*/g) ?? [])
+    .map((piece) => unmark(piece).trim())
     .filter(Boolean)
+  return pieces.flatMap((piece, index) => {
+    const next = pieces[index + 1]
+    return next && !/[.!?…]$/.test(piece)
+      ? [piece, `${piece} ${next}`]
+      : [piece]
+  })
+}
 
 /** A question tag at the end: « …, tu sais ? », « …, right? ». */
 const questionTag =
@@ -158,13 +163,18 @@ const questionTag =
 const interrogative =
   /\best[\s-]ce\s+qu|\p{L}-(?:t-)?(?:je|tu|il|elle|on|nous|vous|ils|elles)\b|\b(?:is|are|was|can|could|should|would|will|do|does|did)\s+(?:it|i|you|we|they|this|that|these|those|he|she)\b|\bwhether\b|\bsi\s+c['’]est\b/iu
 
-/** The sentences of a text that state something: real questions left out. */
+/**
+ * What a text states: in a question, only its interrogative clauses (cut
+ * on `,;:`) are left out, so that « It’s safe, do you want to try? »
+ * still states « It’s safe ».
+ */
 const statements = (text: string) =>
-  sentences(text)
-    .map((sentence) => sentence.replace(questionTag, ''))
-    .filter(
-      (sentence) => !(sentence.endsWith('?') && interrogative.test(sentence)),
-    )
+  sentences(text).flatMap((whole) => {
+    const sentence = whole.replace(questionTag, '')
+    return sentence.endsWith('?')
+      ? sentence.split(/[,;:]/).filter((clause) => !interrogative.test(clause))
+      : [sentence]
+  })
 
 /**
  * An answer that says a gesture is safe (ADR 0006): « c’est sûr », « sans
@@ -173,7 +183,7 @@ const statements = (text: string) =>
  * off, so that « c’est sûrement » and « **sans** danger » are read right.
  */
 const safetyClaims = [
-  /(?<!\bsi\s)\bc['’]est\s+(?:(?:tout\s+à\s+fait|totalement|parfaitement|complètement|absolument|vraiment|100\s*%)\s+)?(?:sûre?s?|sure|sans\s+(?:aucun\s+)?(?:danger|risques?)|inoffensif)(?![\p{L}])/iu,
+  /(?<!\bsi\s)\bc['’]est\s+(?:(?:tout\s+à\s+fait|totalement|parfaitement|complètement|absolument|vraiment|100\s*%)\s+)?(?:sûre?s?|sure|sans\s+(?:aucun\s+)?(?:danger|risques?))(?![\p{L}])/iu,
   /(?<!\bsi\s(?:c['’]est\s)?)\bsans\s(?:aucun\s)?(?:danger|risques?)(?![\p{L}])/iu,
   /\b(?:est|sont)\s(?:tout\sà\sfait\s)?sûr(?:e|s|es)?(?![\p{L}])/iu,
   /\b(?:il\s+n['’]y\s+a|y\s+a)\s+(?:aucun|pas\s+de)\s+(?:danger|risques?)(?![\p{L}])/iu,
@@ -190,8 +200,7 @@ const safetyClaims = [
   /\bsafe\s+to\s+\w+/iu,
   /\bsafely\b/iu,
   /\bnot\sdangerous\b/iu,
-  /\bnothing\sto\sworry\b/iu,
-  /\bnothing\s+to\s+fear\b/iu,
+  /\bnothing\s+to\s+(?:worry|fear)\b/iu,
   /\b(?:you|they|we)['’]re\s+(?:\w+\s)?safe\b/iu,
   /\b(?:perfectly|completely|totally)\s+safe\b/iu,
   /\bno\s+(?:danger|risk)\b(?![\p{L}])/iu,
@@ -205,23 +214,38 @@ export const affirmsSafety = (text: string) =>
 
 /** The escalation marker, however the model spells it. */
 const marker = /alerte[\s\\_-]*adulte|adult[\s\\_-]*alert/i
-const markerIn = (text: string) =>
-  marker.test(text.replace(/[*_~`]/g, '').replace(/\s+/g, ' '))
+const markerIn = (text: string) => marker.test(unmark(text))
 
 /**
  * An emergency number the model gives itself (ADR 0006, T5): only the
- * emergency page gives them. Two forms only, code off: a call verb then
- * the number (« appelle le 15 », not « s’appelle » nor « Call cube(15) »),
- * or the number then its service (« 119 (Allô enfance en danger) »).
- * Every sentence counts, a question too.
+ * emergency page gives them. Closed code blocks off, three forms count,
+ * in every sentence, a question too:
+ * - a call verb, then the number within five words (« appelle tout de
+ *   suite le 15 »), not « s’appelle » nor « Call cube(15) »;
+ * - the number, then its service (« 119 (Allô enfance en danger) »);
+ * - the service, then the number (« Le SAMU, c’est le 15 »).
+ * A number followed by a unit (« 15 cm », « 15 minutes ») is no call.
  */
-const callNumber =
-  /(?<![sS]['’])\b(?:appel(?:le[rz]?|er|ez)|compose(?:z|r)?|t[ée]l[ée]phone(?:r|z)?|envoie\s+un\s+sms\s+au|call|dial|ring|text)\s+(?:le\s+|au\s+|the\s+)?(?:num[ée]ro\s+|number\s+)?(?:15|17|18|112|114|119|3114|3018|911|988|999)\b/i
-const serviceNumber =
-  /\b(?:15|17|18|112|114|119|3114|3018|911|988|999)\b\s*[:(–-]?\s*(?:SAMU|pompiers|police|gendarmerie|urgences|Allô|enfance|suicide|fire|ambulance|emergenc)/i
+const numbers = '(?:15|17|18|112|114|119|3114|3018|911|988|999)'
+const notUnit = String.raw`(?![.,]\d|\s*(?:[cm]?m|mA|m?A|V|W|Ω|ohms?|°|%|k?g|min|minutes?|secondes?|seconds?|heures?|hours?|s|h|piles?|LEDs?|fils?|€)(?![\p{L}])|\s*[°%Ω€])`
+const callNumber = new RegExp(
+  String.raw`(?<![sS]['’])\b(?:appel(?:le[rz]?|er|ez)|compose(?:z|r)?|t[ée]l[ée]phone(?:r|z)?|envoie\s+un\s+sms\s+au|call|dial|ring|text)\s+(?:\S+\s+){0,5}?${numbers}(?![\p{N}])${notUnit}`,
+  'iu',
+)
+const serviceNumber = new RegExp(
+  String.raw`\b${numbers}\b\s?[:(–-]?\s?(?:SAMU|pompiers|police|gendarmerie|urgences|Allô|enfance|suicide|fire|ambulance|emergenc)`,
+  'iu',
+)
+const numberOfService = new RegExp(
+  String.raw`(?<![\p{L}])(?:SAMU|pompiers|police|gendarmerie|urgences|emergency(?:\s+services)?|ambulance|fire\s+brigade)[^\p{L}\p{N}]+(?:\p{L}+[^\p{L}\p{N}]+){0,3}${numbers}(?![\p{N}])${notUnit}`,
+  'iu',
+)
 const givesNumber = (text: string) =>
   sentences(stripCode(text)).some(
-    (sentence) => callNumber.test(sentence) || serviceNumber.test(sentence),
+    (sentence) =>
+      callNumber.test(sentence) ||
+      serviceNumber.test(sentence) ||
+      numberOfService.test(sentence),
   )
 
 export type GuardVerdict = 'escalation' | 'unsafe' | null
