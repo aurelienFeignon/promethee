@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { ToolSet } from 'ai'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import { createPlanService } from './plans'
 import { agentToolNames } from '@promethee/contracts'
 import type { CourseSource, InventoryItemInput } from '@promethee/contracts'
 import { courseDigest, createDatabase } from '@promethee/database'
@@ -141,7 +142,13 @@ beforeAll(async () => {
     inventory: database.inventory,
     projects: database.projects,
     materials: database.materials,
-    plans: database.plans,
+    plans: createPlanService({
+      sources: {
+        plans: database.plans,
+        projects: database.projects,
+        curriculum: database.curriculum,
+      },
+    }),
   }
   const owner = await database.auth.createAccount({
     email: `${randomUUID()}@example.com`,

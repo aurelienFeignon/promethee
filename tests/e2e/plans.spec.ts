@@ -61,7 +61,9 @@ async function askForPlan(page: Page, turn: number) {
       .last(),
   ).toBeVisible()
   await expect(
-    log.getByText('1 étape refusée par l’atelier.').last(),
+    log
+      .getByText('1 étape refusée par l’atelier. Parles-en avec ton adulte.')
+      .last(),
   ).toBeVisible()
   await panel.getByRole('button', { name: 'Fermer l’assistant' }).click()
 }
@@ -95,7 +97,7 @@ test('a parent validates part of a plan, then meets a board that moved', async (
   ).toBeDisabled()
   await expect(
     card.getByText(
-      'Refusée par l’atelier : hors très basse tension (230 V, secteur).',
+      'Refusée par l’atelier : plus de 24 V, prise de courant ou secteur (230 V).',
     ),
   ).toBeVisible()
   await expect(board.getByText('Aucune tâche.')).toHaveCount(3)

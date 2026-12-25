@@ -867,7 +867,9 @@ describe('assistant tools', () => {
       ),
     ).toBeTruthy()
     expect(
-      within(panel).getByText('1 étape refusée par l’atelier.'),
+      within(panel).getByText(
+        '1 étape refusée par l’atelier. Parles-en avec ton adulte.',
+      ),
     ).toBeTruthy()
     expect(
       within(panel)
@@ -888,7 +890,9 @@ describe('assistant tools', () => {
       },
     })
     expect(
-      await within(panel).findByText('2 étapes refusées par l’atelier.'),
+      await within(panel).findByText(
+        '2 étapes refusées par l’atelier. Parles-en avec ton adulte.',
+      ),
     ).toBeTruthy()
     expect(
       within(panel).getAllByRole('link', { name: 'Ouvrir le projet' }),

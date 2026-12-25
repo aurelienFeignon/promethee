@@ -5,6 +5,7 @@ import { realtimeEventSchema } from '@promethee/api-client'
 import type { RealtimeEvent } from '@promethee/api-client'
 import { inventoryKeys } from '../inventory/useInventory'
 import { allMaterialsKey, materialsKey } from '../materials/useMaterials'
+import { projectBoardKey } from '../projects/ProjectBoard'
 import {
   agentConversationKey,
   agentConversationsKey,
@@ -26,7 +27,7 @@ function queryKeysOf(event: RealtimeEvent, userId: string): QueryKey[] {
     case 'project.created':
       return [['projects', userId]]
     case 'task.changed':
-      return [['project-board', userId, event.projectId]]
+      return [projectBoardKey(userId, event.projectId)]
     case 'project.artifacts.changed':
       return [['project-artifacts', userId, event.projectId]]
     case 'project.materials.changed':

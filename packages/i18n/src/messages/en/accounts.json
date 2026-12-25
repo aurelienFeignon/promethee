@@ -215,7 +215,7 @@
   "parentCodeReconfirm": "Changing the parent code needs your password. It stays confirmed for 10 minutes.",
   "grantPlan": "Tier 4 · Suggest project plans",
   "grantPlanHelp": "The assistant proposes steps. They wait in the card “To validate” of the project: you alone add them, except what follows. It needs tier 2.",
-  "grantPlanSelfApply": "They may add alone the steps “I do it alone” whose lesson is done",
+  "grantPlanSelfApply": "They may add on their own the \"I do it alone\" steps linked to a lesson they have done. The workshop sorts the steps from their text and can be wrong: read their board again.",
   "grantPlanSelfApplyAge": "Before 9, each step is added with you.",
   "grantSummaryPlan": "Project plans: open",
   "grantSummaryPlanSelf": "Project plans: open, steps “I do it alone” added by the child"

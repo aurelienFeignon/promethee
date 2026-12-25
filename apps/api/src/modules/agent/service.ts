@@ -17,7 +17,6 @@ import type {
   AgentModel,
   AgentStreamEvent,
   AgentToolCall,
-  ApiErrorCode,
 } from '@promethee/contracts'
 import type {
   AccountsRepository,
@@ -57,6 +56,11 @@ import {
   toolStatusOf,
 } from './tools.js'
 import type { ToolSources } from './tools.js'
+import { isRefusal, refuse } from './refusal.js'
+import type { Refusal } from './refusal.js'
+
+export { isRefusal } from './refusal.js'
+export type { Refusal } from './refusal.js'
 
 /** Steps of an adult's turn (ADR 0006), tool calls included. */
 export const adultSteps = 8
@@ -96,27 +100,8 @@ const endings: Record<AbortReason, Ending> = {
 const complete: Ending = { status: 'COMPLETE', failure: null }
 const interrupted: Ending = { status: 'FAILED', failure: 'INTERRUPTED' }
 
-/** A refusal before any call to the provider, as the route answers it. */
-export interface Refusal {
-  refused: true
-  status: 400 | 403 | 404 | 409 | 429
-  /** Seconds before another attempt, for a 429 of the parent code. */
-  retryAfter?: number
-  code: ApiErrorCode
-  params?: Record<string, string | number>
-}
-
-const refuse = (
-  status: Refusal['status'],
-  code: ApiErrorCode,
-  params?: Refusal['params'],
-): Refusal => ({ refused: true, status, code, ...(params && { params }) })
-
 /** What a turn already over does when asked anything. */
 const nothing = async () => undefined
-
-export const isRefusal = (value: unknown): value is Refusal =>
-  typeof value === 'object' && value !== null && 'refused' in value
 
 /** The logger of the application: identifiers and counts, never text. */
 export interface AgentLog {
@@ -226,7 +211,7 @@ const baseInstructions = {
  * Version of the adult's instructions: any change bumps it (ADR 0006,
  * « Banc d’essai »). T6 adds the rule of the plans.
  */
-export const adultPromptVersion = 'adult-2026-12-25.1'
+export const adultPromptVersion = 'adult-2026-12-25.2'
 
 /**
  * The rule of `plan_propose` (T6), given only when the turn offers it: to
@@ -236,14 +221,16 @@ const planInstructions = {
   fr: [
     'Pour proposer des étapes à un projet existant, appelle plan_propose : c’est un brouillon, rien n’est créé.',
     'Propose des étapes courtes et concrètes que l’enfant fera lui-même, jamais à sa place, et donne pour une étape la leçon publiée à apprendre d’abord quand il y en a une (ses slugs viennent de lessons_search).',
-    'Ne donne jamais le mode d’une étape : l’atelier le calcule, et il refuse toute étape hors très basse tension, avec une batterie Li-ion nue, une LiPo, une gravure chimique ou un fraisage.',
+    'Si l’adulte ne l’a pas dit, demande pour quelle tranche d’âge est le plan, et adapte le nombre et la taille des étapes.',
+    'Ne donne jamais le mode d’une étape : l’atelier le calcule, et il refuse toute étape au-dessus de 24 V, avec une batterie Li-ion nue, une LiPo, une gravure chimique ou un fraisage.',
     'Dis ensuite que les étapes attendent dans la carte « À valider » du projet : aucune tâche n’existe avant un clic de l’adulte.',
   ].join('\n'),
   en: [
     'To propose steps for an existing project, call plan_propose: it is a draft, nothing is created.',
     'Propose short, concrete steps the child will do themselves, never for them, and give for a step the published lesson to learn first when there is one (its slugs come from lessons_search).',
-    'Never give the mode of a step: the workshop computes it, and refuses any step beyond extra-low voltage, with a bare Li-ion battery, a LiPo, chemical etching or milling.',
-    'Then say that the steps wait in the card « To validate » of the project: no task exists before the adult clicks.',
+    'If the adult has not said it, ask which age range the plan is for, and fit the number and size of the steps to it.',
+    'Never give the mode of a step: the workshop computes it, and refuses any step above 24 V, with a bare Li-ion battery, a LiPo, chemical etching or milling.',
+    'Then say that the steps wait in the "To validate" card of the project: no task exists before the adult clicks.',
   ].join('\n'),
 }
 

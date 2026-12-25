@@ -224,6 +224,38 @@ export function createCurriculumRepository(client: PrismaClient) {
         },
         select: { id: true },
       }),
+    /**
+     * The published lessons of `refs`, by their slugs, in one read: the
+     * ones a plan links to (T6). A reference not published is absent.
+     */
+    findPublishedLessons: (
+      refs: readonly {
+        courseSlug: string
+        moduleSlug: string
+        lessonSlug: string
+      }[],
+      now: Date,
+    ) =>
+      refs.length === 0
+        ? Promise.resolve([])
+        : client.lesson.findMany({
+            where: {
+              OR: refs.map(({ courseSlug, moduleSlug, lessonSlug }) => ({
+                slug: lessonSlug,
+                module: {
+                  slug: moduleSlug,
+                  course: { slug: courseSlug, publishedAt: { lte: now } },
+                },
+              })),
+            },
+            select: {
+              id: true,
+              slug: true,
+              module: {
+                select: { slug: true, course: { select: { slug: true } } },
+              },
+            },
+          }),
     getRealization: (userId: string, lessonId: string) =>
       client.lessonRealization.findUnique({
         where: { userId_lessonId: { userId, lessonId } },

@@ -25,6 +25,13 @@ import { lessonPath } from '../curriculum/lessonPath'
 const isConflict = (error: unknown) =>
   error instanceof ApiError && error.code === 'CONFLICT'
 
+/** Key of the board of a project: a decision on a plan refreshes it. */
+export const projectBoardKey = (userId: string, projectId: string) => [
+  'project-board',
+  userId,
+  projectId,
+]
+
 type Assignee = { id: string; displayName: string }
 type Draft = Pick<ProjectTask, 'status' | 'assigneeId' | 'version'>
 
@@ -61,7 +68,8 @@ function AssigneeField({
 
 /**
  * The mode of a step, computed by the API (ADR 0006, T6): always written,
- * the colour only reinforces it.
+ * the colour only reinforces it. « Je fais seul » stays neutral: it is no
+ * validation.
  */
 export function TaskModeChip({ mode }: { mode: TaskMode }) {
   const { t } = useTranslation('projects')
@@ -69,12 +77,26 @@ export function TaskModeChip({ mode }: { mode: TaskMode }) {
     <Chip
       size="small"
       variant="outlined"
-      color={mode === 'SOLO' ? 'success' : 'warning'}
-      icon={<WorkshopIcon icon={mode === 'SOLO' ? 'check' : 'warning'} />}
+      color={mode === 'SOLO' ? 'default' : 'warning'}
+      icon={<WorkshopIcon icon={mode === 'SOLO' ? 'flag' : 'warning'} />}
       label={t(`mode_${mode}`)}
       sx={{ alignSelf: 'flex-start' }}
     />
   )
+}
+
+/**
+ * The stop rule of a step done with the adult and without a lesson to
+ * tell it (T6): the adult checks first, and the child stops at any sign.
+ */
+export function TaskStopRule({
+  step,
+}: {
+  step: Pick<ProjectTask, 'mode' | 'lesson'>
+}) {
+  const { t } = useTranslation('projects')
+  if (step.mode !== 'WITH_ADULT' || step.lesson) return null
+  return <Alert severity="info">{t('taskStopRule')}</Alert>
 }
 
 /** The lesson linked to a step: « Apprendre d’abord » until it is done. */
@@ -170,6 +192,10 @@ function TaskCard({
             {task.description}
           </Typography>
         )}
+        {task.hazard && (
+          <Alert severity="warning">{t(`proposalHazard_${task.hazard}`)}</Alert>
+        )}
+        <TaskStopRule step={task} />
         {task.lesson && <TaskLessonLink lesson={task.lesson} />}
         <NativeSelectField
           id={`${id}-status`}
@@ -249,7 +275,7 @@ export function ProjectBoard({
   const client = createApiClient({
     getLanguage: () => resolveLocale(i18n.resolvedLanguage),
   })
-  const key = ['project-board', userId, projectId]
+  const key = projectBoardKey(userId, projectId)
   const board = useQuery({
     queryKey: key,
     queryFn: ({ signal }) => client.getProjectBoard(projectId, signal),

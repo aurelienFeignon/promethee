@@ -21,14 +21,25 @@ import { QueryState } from '../../components/QueryState'
 import { SectionTitle } from '../../components/SectionTitle'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { raisedSx } from '../../theme'
-import { TaskLessonLink, TaskModeChip } from './ProjectBoard'
+import {
+  projectBoardKey,
+  TaskLessonLink,
+  TaskModeChip,
+  TaskStopRule,
+} from './ProjectBoard'
 
-/** Key of the proposals of a project: the assistant refreshes it too. */
+/** Prefix of the keys of the proposals: the assistant refreshes them all. */
+export const planProposalsPrefix = ['plan-proposals']
+
+/** Key of the proposals of a project. */
 export const planProposalsKey = (userId: string, projectId: string) => [
-  'plan-proposals',
+  ...planProposalsPrefix,
   userId,
   projectId,
 ]
+
+/** The refusals after which the card is read again: it changed meanwhile. */
+const staleCodes = new Set(['PROPOSAL_CLOSED', 'HAZARD_REFUSED', 'CONFLICT'])
 
 const codeOf = (error: unknown) =>
   error instanceof ApiError ? error.code : null
@@ -76,7 +87,7 @@ function ProposalStep({
           </Typography>
         )}
       </Stack>
-      {step.description && (
+      {step.description && step.hazard === null && (
         <Typography color="text.secondary" sx={{ whiteSpace: 'pre-wrap' }}>
           {step.description}
         </Typography>
@@ -84,6 +95,7 @@ function ProposalStep({
       {step.hazard && (
         <Alert severity="warning">{t(`proposalHazard_${step.hazard}`)}</Alert>
       )}
+      {step.hazard === null && <TaskStopRule step={step} />}
       {step.lesson && <TaskLessonLink lesson={step.lesson} />}
     </Stack>
   )
@@ -96,8 +108,11 @@ function ProposalStep({
 function ProposalCard({
   proposal,
   decide,
+  refresh,
 }: {
   proposal: PlanProposal
+  /** Reads the card again. */
+  refresh: () => void
   decide: (
     proposal: PlanProposal,
     accepted: ReadonlySet<string>,
@@ -111,6 +126,10 @@ function ProposalCard({
   const deciding = useMutation({
     mutationFn: (choice: ReadonlySet<string>) => decide(proposal, choice, code),
     onSettled: () => setCode(''),
+    onError: (error) => {
+      const code = codeOf(error)
+      if (code && staleCodes.has(code)) refresh()
+    },
   })
   const busy = deciding.isPending
   const conflict = codeOf(deciding.error) === 'CONFLICT'
@@ -196,7 +215,8 @@ function ProposalCard({
             {t(busy ? 'proposalDeciding' : 'proposalDecide')}
           </Button>
           <Button
-            color="error"
+            variant="outlined"
+            color="inherit"
             disabled={busy}
             onClick={() => deciding.mutate(new Set())}
           >
@@ -247,7 +267,7 @@ export function PlanProposals({
     await Promise.all([
       queryClient.invalidateQueries({ queryKey: key }),
       queryClient.invalidateQueries({
-        queryKey: ['project-board', userId, projectId],
+        queryKey: projectBoardKey(userId, projectId),
       }),
     ])
     return result.created.length
@@ -273,7 +293,12 @@ export function PlanProposals({
         <Typography color="text.secondary">{t('proposalsHelp')}</Typography>
       )}
       {list.map((proposal) => (
-        <ProposalCard key={proposal.id} proposal={proposal} decide={decide} />
+        <ProposalCard
+          key={proposal.id}
+          proposal={proposal}
+          decide={decide}
+          refresh={() => void queryClient.invalidateQueries({ queryKey: key })}
+        />
       ))}
     </Stack>
   )

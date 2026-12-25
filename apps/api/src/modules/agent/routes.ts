@@ -23,7 +23,9 @@ import { errorResponses, sendError } from '../replies.js'
 import type { Refusal } from './service.js'
 import { createAgentService, isRefusal } from './service.js'
 import type { AgentServiceOptions } from './service.js'
-import { createPlanService, isPlanRefusal } from './plans.js'
+import { createPlanService } from './plans.js'
+import type { PlanSources } from './plans.js'
+import type { ToolSources } from './tools.js'
 
 /** What the API gives the assistant, besides the keyring. */
 export interface AgentOptions {
@@ -42,8 +44,13 @@ interface Options
     AgentOptions,
     Pick<
       AgentServiceOptions,
-      'credentials' | 'accounts' | 'sealer' | 'notify' | 'tools'
+      'credentials' | 'accounts' | 'sealer' | 'notify'
     > {
+  /** The sources of the tools, and of the plans of projects (T6). */
+  tools?: Omit<ToolSources, 'plans' | 'projects' | 'curriculum'> & {
+    projects: ToolSources['projects'] & PlanSources['projects']
+    curriculum: ToolSources['curriculum'] & PlanSources['curriculum']
+  }
   authOf: (request: FastifyRequest) => Authenticated
   /** The account read again, null once its session or key is gone. */
   currentActor: (request: FastifyRequest) => Promise<Actor | null>
@@ -96,13 +103,24 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
   },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
+  // One plan service, for the tool and for the card « À valider » (T6).
+  const planService =
+    plans && tools
+      ? createPlanService({
+          sources: {
+            plans,
+            projects: tools.projects,
+            curriculum: tools.curriculum,
+          },
+        })
+      : undefined
   const service = createAgentService({
     repository,
     credentials,
     accounts,
     sealer,
     models,
-    tools: tools && plans ? { ...tools, plans } : tools,
+    tools: tools && { ...tools, plans: planService },
     notify,
     log: instance.log,
     turnTimeoutMs,
@@ -322,10 +340,7 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
 
   // The card « À valider » of a project (ADR 0006, T6): the proposals of
   // plans waiting for the viewer, and their decision, all at once.
-  if (!plans || !tools) return
-  const planService = createPlanService({
-    sources: { plans, projects: tools.projects, curriculum: tools.curriculum },
-  })
+  if (!planService || !tools) return
   const projectParams = z.object({ id: z.uuid() })
   const localeOf = (request: FastifyRequest) =>
     resolveLocale(request.headers['accept-language'])
@@ -373,17 +388,11 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
         {
           locale: localeOf(request),
           // The parent code of a guardian, under the limits of T5.
-          confirmAdult: async (code) => {
-            const confirmed = await service.checkParentCode(
-              actor,
-              code,
-              sessionOf(request),
-            )
-            return isRefusal(confirmed) ? confirmed : null
-          },
+          confirmAdult: (code) =>
+            service.checkParentCode(actor, code, sessionOf(request)),
         },
       )
-      if (isPlanRefusal(decided)) return fail(reply, decided)
+      if (isRefusal(decided)) return fail(reply, decided)
       for (const task of decided.created)
         notifyTask?.(request, {
           projectId: id,

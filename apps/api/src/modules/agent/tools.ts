@@ -19,13 +19,15 @@ import type {
   AgentToolName,
   AgentToolStatus,
   ApiErrorCode,
+  LessonRef,
+  PlanHazard,
   PrivilegeCode,
+  TaskMode,
 } from '@promethee/contracts'
 import type {
   CurriculumRepository,
   InventoryRepository,
   MaterialsRepository,
-  PlansRepository,
   ProjectsRepository,
 } from '@promethee/database'
 import { can } from '../access/access.js'
@@ -34,7 +36,8 @@ import { readCatalog, readCourse, readLesson } from '../curriculum/read.js'
 import { listItems } from '../inventory/read.js'
 import { readBill } from '../materials/bill.js'
 import { listProjects, readProject } from '../projects/read.js'
-import { createPlanService } from './plans.js'
+import { folded } from '../projects/steps.js'
+import type { PlanService } from './plans.js'
 
 /**
  * Tools of the assistant (ADR 0006): the reads of T4, each through the
@@ -50,19 +53,13 @@ import { createPlanService } from './plans.js'
 export interface ToolSources {
   curriculum: Pick<
     CurriculumRepository,
-    | 'listPublished'
-    | 'getPublished'
-    | 'getPublishedLesson'
-    | 'findPublishedLessonId'
+    'listPublished' | 'getPublished' | 'getPublishedLesson'
   >
   inventory: Pick<InventoryRepository, 'list'>
-  projects: Pick<ProjectsRepository, 'list' | 'get' | 'listTasks' | 'lessonsOf'>
+  projects: Pick<ProjectsRepository, 'list' | 'get' | 'listTasks'>
   materials: Pick<MaterialsRepository, 'list'>
-  /** The proposals of plans (T6); without it, `plan_propose` is absent. */
-  plans?: Pick<
-    PlansRepository,
-    'board' | 'pendingCount' | 'create' | 'listPending' | 'find' | 'decide'
-  >
+  /** The plans of projects (T6); without them, `plan_propose` is absent. */
+  plans?: Pick<PlanService, 'propose'>
 }
 
 /** Items of a page of `inventory_search`, fewer than the route's 50. */
@@ -108,7 +105,12 @@ const optionalUntrusted = (source: string, text: string | null, max: number) =>
 export type ToolError = {
   error: {
     code:
-      'FORBIDDEN' | 'NOT_FOUND' | 'INVALID_REQUEST' | 'LIMIT' | 'UNAVAILABLE'
+      | 'FORBIDDEN'
+      | 'NOT_FOUND'
+      | 'INVALID_REQUEST'
+      | 'LIMIT'
+      | 'TOO_MANY_STEPS'
+      | 'UNAVAILABLE'
   }
 }
 const failure = (code: ToolError['error']['code']): ToolError => ({
@@ -136,13 +138,6 @@ const uuidInput = z.object({ projectId: z.uuid() }).strict()
 export const toolNameOf = (name: string): AgentToolCall['name'] =>
   isAgentToolName(name) ? name : 'unknown'
 
-/** Lowercase and without accents, for a search by title. */
-export const folded = (text: string) =>
-  text
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-
 interface Run {
   sources: ToolSources
   locale: 'fr' | 'en'
@@ -165,6 +160,8 @@ interface Definition<Input extends z.ZodType> {
   run: (input: z.output<Input>, context: Run) => Promise<object>
   /** What the panel shows of a result besides its status, if anything. */
   display?: (output: unknown) => ToolDisplay | undefined
+  /** Whether the sources serve the tool; absent from the registry if not. */
+  available?: (sources: ToolSources) => boolean
 }
 
 const define = <Input extends z.ZodType>(definition: Definition<Input>) =>
@@ -399,17 +396,19 @@ export const toolDefinitions = {
   plan_propose: define({
     codes: ['ai.plan.propose'],
     description:
-      'Propose a plan of steps to add to an existing project, as a draft: it creates nothing. Each step has a short title, and may have a description, a phase (such as « Préparer », « Fabriquer ») and a published lesson to learn first, by the slugs lessons_search gives. Never give a mode: the workshop computes it and refuses any step beyond extra-low voltage, with a bare Li-ion cell, a LiPo, chemical etching or machining. The steps wait in the card « À valider » of the project, where the adult accepts or refuses each of them.',
+      'Propose a plan of steps to add to an existing project, as a draft: it creates nothing. Each step has a short title, and may have a description, a phase (such as « Préparer », « Fabriquer ») and a published lesson to learn first, by the slugs lessons_search gives. Never give a mode: the workshop computes it and refuses any step above 24 V, with a wall socket or the mains, a bare Li-ion cell, a LiPo, chemical etching, machining or a gesture kept for the adult. A child proposes as many steps as its age allows (TOO_MANY_STEPS past them). The steps wait in the card « À valider » of the project, where the adult accepts or refuses each of them.',
     input: planProposeInputSchema,
-    async run({ projectId, steps }, { sources, actor, conversationId }) {
+    available: (sources) => sources.plans !== undefined,
+    async run(
+      { projectId, steps },
+      { sources, actor, conversationId, locale },
+    ) {
       if (!sources.plans) return failure('UNAVAILABLE')
-      const proposed = await createPlanService({
-        sources: {
-          plans: sources.plans,
-          projects: sources.projects,
-          curriculum: sources.curriculum,
-        },
-      }).propose(actor, { projectId, steps }, conversationId)
+      const proposed = await sources.plans.propose(
+        actor,
+        { projectId, steps },
+        { conversationId, locale },
+      )
       if (!proposed.ok) return failure(proposed.error)
       return {
         projectId,
@@ -420,7 +419,7 @@ export const toolDefinitions = {
           title: untrusted('plan.step.title', step.title, textLimits.title),
           mode: step.mode,
           hazard: step.hazard,
-          lesson: proposed.lessons[index],
+          lesson: proposed.lessons[index] ?? null,
         })),
       } satisfies PlanResult
     },
@@ -435,9 +434,9 @@ export interface PlanResult {
   status: 'waiting-for-the-adult' | 'refused'
   steps: {
     title: ReturnType<typeof untrusted>
-    mode: 'SOLO' | 'WITH_ADULT'
-    hazard: string | null
-    lesson: unknown
+    mode: TaskMode
+    hazard: PlanHazard | null
+    lesson: LessonRef | null
   }[]
 }
 
@@ -556,8 +555,10 @@ export function toolRegistry(actor: Actor, options: RegistryOptions): ToolSet {
     .filter(
       (name) =>
         toolDefinitions[name].codes.every((code) => can(actor, code, access)) &&
-        // A proposal needs somewhere to be stored.
-        (name !== 'plan_propose' || options.sources.plans !== undefined),
+        ((toolDefinitions[name] as Definition<z.ZodType>).available?.(
+          options.sources,
+        ) ??
+          true),
     )
     .map((name) => {
       const definition: Definition<z.ZodType> = toolDefinitions[name]

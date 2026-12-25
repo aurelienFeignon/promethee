@@ -55,6 +55,26 @@ export const taskModes = ['SOLO', 'WITH_ADULT'] as const
 export const taskModeSchema = z.enum(taskModes)
 export type TaskMode = z.infer<typeof taskModeSchema>
 
+/**
+ * Families of hazard (ADR 0006, D7A and D8A; ADR 0003, closed list), read
+ * by the API from the text of a step or a task: above 24 V, a wall socket
+ * or the mains, a bare Li-ion cell, a LiPo, chemical etching, machining,
+ * a gesture the safety rule keeps for the adult alone (height, damaged
+ * battery, ABS…), and a text that claims a gesture is safe. A step of a
+ * plan that names one is refused for good.
+ */
+export const planHazards = [
+  'mains-voltage',
+  'li-ion',
+  'lipo',
+  'chemical-etch',
+  'machining',
+  'adult-only',
+  'unsafe-claim',
+] as const
+export const planHazardSchema = z.enum(planHazards)
+export type PlanHazard = z.infer<typeof planHazardSchema>
+
 /** A published lesson, by its slugs. */
 export const lessonRefSchema = z
   .object({
@@ -85,6 +105,8 @@ export const taskSchema = taskInputSchema.extend({
   phase: z.string().nullable().optional(),
   position: z.number().int().min(0).nullable().optional(),
   mode: taskModeSchema.optional(),
+  /** The hazard an adult's own task names: told on its card (T6). */
+  hazard: planHazardSchema.nullable().optional(),
   lesson: taskLessonSchema.nullable().optional(),
 })
 

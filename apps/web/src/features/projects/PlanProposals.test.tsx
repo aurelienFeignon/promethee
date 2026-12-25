@@ -61,6 +61,7 @@ const steps = [
   }),
   step(312, {
     title: 'Brancher sur le secteur',
+    description: 'Texte caché d’une étape refusée.',
     mode: 'WITH_ADULT',
     hazard: 'mains-voltage',
     adultRequired: true,
@@ -108,11 +109,15 @@ it('ticks nothing at first, refuses a hazard and asks the parent code for a step
   ).toHaveProperty('disabled', true)
   expect(
     region.getByText(
-      'Refusée par l’atelier : hors très basse tension (230 V, secteur).',
+      'Refusée par l’atelier : plus de 24 V, prise de courant ou secteur (230 V).',
     ),
   ).toBeTruthy()
+  // A refused step keeps its description out of sight.
+  expect(region.queryByText('Texte caché d’une étape refusée.')).toBeNull()
   expect(region.getByText('Je fais seul')).toBeTruthy()
-  expect(region.getAllByText('Avec un adulte à côté')).toHaveLength(2)
+  expect(
+    region.getAllByText('Avec un adulte à côté, du début à la fin'),
+  ).toHaveLength(2)
   expect(
     region
       .getByRole('link', {
@@ -162,6 +167,10 @@ it('tells a board that moved (409), then lets the proposal be dismissed', async 
   expect(
     await region.findByText(/Le projet a changé depuis cette proposition/),
   ).toBeTruthy()
+  // The card is read again: it changed meanwhile.
+  await vi.waitFor(() =>
+    expect(api.calls.filter(({ method }) => method === 'GET')).toHaveLength(2),
+  )
   expect(
     region.getByRole('button', { name: 'Valider ma sélection' }),
   ).toHaveProperty('disabled', true)
@@ -245,6 +254,11 @@ it('shows the mode, the phase and « Apprendre d’abord » on a task of the boa
             lesson: { ...lesson, completed: true },
           }),
           task(332, { title: 'Ancienne tâche' }),
+          task(333, {
+            title: 'Changer la prise',
+            mode: 'WITH_ADULT',
+            hazard: 'mains-voltage',
+          }),
         ],
         assignees: [],
       },
@@ -256,7 +270,9 @@ it('shows the mode, the phase and « Apprendre d’abord » on a task of the boa
   const solder = within(
     await screen.findByRole('region', { name: 'Souder les fils' }),
   )
-  expect(solder.getByText('Avec un adulte à côté')).toBeTruthy()
+  expect(
+    solder.getByText('Avec un adulte à côté, du début à la fin'),
+  ).toBeTruthy()
   expect(solder.getByText('Phase : Fabriquer')).toBeTruthy()
   expect(solder.getByText('Deux fils sur la LED.')).toBeTruthy()
   expect(
@@ -269,6 +285,15 @@ it('shows the mode, the phase and « Apprendre d’abord » on a task of the boa
   expect(
     draw.getByRole('link', { name: 'Leçon liée : Premier point de soudure' }),
   ).toBeTruthy()
+  // The stop rule comes with a step with the adult and without a lesson.
+  expect(solder.queryByText(/Avant de commencer, ton adulte/)).toBeNull()
+  const plug = within(screen.getByRole('region', { name: 'Changer la prise' }))
+  expect(
+    plug.getByText(
+      'Refusée par l’atelier : plus de 24 V, prise de courant ou secteur (230 V).',
+    ),
+  ).toBeTruthy()
+  expect(plug.getByText(/Avant de commencer, ton adulte/)).toBeTruthy()
   // A task from before T6 shows none of it.
   const old = within(screen.getByRole('region', { name: 'Ancienne tâche' }))
   expect(old.queryByRole('link')).toBeNull()

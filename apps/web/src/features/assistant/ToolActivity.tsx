@@ -2,6 +2,7 @@ import { Alert, Box, Chip, Link, Stack, Typography } from '@mui/material'
 import BlockOutlined from '@mui/icons-material/BlockOutlined'
 import ManageSearchOutlined from '@mui/icons-material/ManageSearchOutlined'
 import { useTranslation } from 'react-i18next'
+import { Link as RouterLink } from 'react-router-dom'
 import { formatQuantity } from '@promethee/api-client'
 import type {
   AgentMissing,
@@ -161,7 +162,10 @@ export function ProposalNotice({ notice }: { notice: AgentProposalNotice }) {
           <span>{t('proposalRefused', { count: notice.refused })}</span>
         )}
         {notice.proposalId && (
-          <Link href={`/projects/${encodeURIComponent(notice.projectId)}`}>
+          <Link
+            component={RouterLink}
+            to={`/projects/${encodeURIComponent(notice.projectId)}`}
+          >
             {t('proposalOpen')}
           </Link>
         )}

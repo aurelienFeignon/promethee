@@ -1,8 +1,13 @@
-import type { ProjectInput, TaskInput, TaskUpdate } from '@promethee/contracts'
+import type {
+  PlanHazard,
+  ProjectInput,
+  TaskInput,
+  TaskMode,
+  TaskUpdate,
+} from '@promethee/contracts'
 import { maxProjectArtifacts } from '@promethee/contracts'
 import type { PrismaClient } from '../generated/prisma/client.js'
 import { artifactMetadata } from './artifacts.js'
-import { planTaskFields } from './plans.js'
 
 const projectFields = {
   id: true,
@@ -12,7 +17,20 @@ const projectFields = {
   createdBy: { select: { displayName: true } },
 } as const
 
-const taskFields = planTaskFields
+/** A task as the board and the decision on a plan give it (T6). */
+export const taskFields = {
+  id: true,
+  title: true,
+  status: true,
+  version: true,
+  assigneeId: true,
+  description: true,
+  phase: true,
+  position: true,
+  lessonId: true,
+  mode: true,
+  hazard: true,
+} as const
 
 const attachmentFields = {
   attachedAt: true,
@@ -86,16 +104,30 @@ export function createProjectsRepository(client: PrismaClient) {
       }),
     assigneeExists: (id: string) =>
       client.user.findUnique({ where: { id }, select: { id: true } }),
-    /** A task written by a person: its mode is computed by the API (T6). */
+    /**
+     * A task written by a person: its mode, and for an adult's the hazard
+     * it names, are computed by the API (T6).
+     */
     createTask: (
       projectId: string,
       input: TaskInput,
-      mode: 'SOLO' | 'WITH_ADULT' = 'WITH_ADULT',
+      {
+        mode = 'WITH_ADULT',
+        hazard = null,
+      }: { mode?: TaskMode; hazard?: PlanHazard | null } = {},
     ) =>
       client.projectTask.create({
-        data: { ...input, projectId, mode },
+        data: { ...input, projectId, mode, hazard },
         select: taskFields,
       }),
+    /** Role and birth month of the accounts `ids`, for their age (T6). */
+    birthsOf: (ids: readonly string[]) =>
+      ids.length === 0
+        ? Promise.resolve([])
+        : client.user.findMany({
+            where: { id: { in: [...ids] } },
+            select: { id: true, role: true, birthYear: true, birthMonth: true },
+          }),
     async updateTask(
       projectId: string,
       id: string,

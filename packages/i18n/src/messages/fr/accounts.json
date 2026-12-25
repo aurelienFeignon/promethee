@@ -215,7 +215,7 @@
   "parentCodeReconfirm": "Changer le code parent demande ton mot de passe. Il reste confirmé 10 minutes.",
   "grantPlan": "Palier 4 · Proposer des plans de projet",
   "grantPlanHelp": "L’assistant propose des étapes. Elles attendent dans la carte « À valider » du projet : toi seul les ajoutes, sauf ce qui suit. Il faut le palier 2.",
-  "grantPlanSelfApply": "Il peut ajouter seul les étapes « Je fais seul » dont la leçon est faite",
+  "grantPlanSelfApply": "Il peut ajouter seul les étapes « Je fais seul » liées à une leçon qu’il a faite. L’atelier classe les étapes d’après leur texte et peut se tromper : relis son tableau.",
   "grantPlanSelfApplyAge": "Avant 9 ans, chaque étape s’ajoute avec toi.",
   "grantSummaryPlan": "Plans de projet : ouverts",
   "grantSummaryPlanSelf": "Plans de projet : ouverts, étapes « Je fais seul » ajoutées par l’enfant"

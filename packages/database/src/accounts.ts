@@ -133,6 +133,41 @@ async function writeGrant(
   })
 }
 
+/**
+ * Grants `code` to a child, or changes its grant: `held` keeps the date of
+ * the grant in force, otherwise the grant starts again at `now`.
+ */
+async function grantCode(
+  transaction: Transaction,
+  childId: string,
+  code: string,
+  data: Omit<
+    Prisma.PrivilegeGrantUncheckedCreateInput,
+    'childId' | 'code' | 'grantedAt'
+  >,
+  held: boolean,
+  now: Date,
+) {
+  await transaction.privilegeGrant.upsert({
+    where: { childId_code: { childId, code } },
+    create: { childId, code, ...data, grantedAt: now },
+    update: held
+      ? data
+      : { ...data, grantedAt: now, revokedAt: null, revokedById: null },
+  })
+}
+
+/**
+ * The plans of a child waiting for a decision stop with its right to
+ * propose them (ADR 0006, T6): cancelled in the transaction of the
+ * revocation, they never come back with a new grant.
+ */
+const cancelPlans = (transaction: Transaction, childId: string, now: Date) =>
+  transaction.agentProposal.updateMany({
+    where: { authorId: childId, status: 'PENDING' },
+    data: { status: 'CANCELLED', decidedAt: now },
+  })
+
 export type LinkChildResult =
   'linked' | 'missing-child' | 'missing-guardian' | 'already-linked' | 'limit'
 
@@ -399,6 +434,8 @@ export function createAccountsRepository(client: PrismaClient) {
             if (changes.grant.some((grant) => grant.code === code)) continue
             const row = byCode.get(code)
             if (!row || row.revokedAt) continue
+            if (code === 'ai.plan.propose')
+              await cancelPlans(transaction, childId, now)
             await transaction.privilegeGrant.update({
               where: { childId_code: { childId, code } },
               data: { revokedAt: now, revokedById: actorId },
@@ -550,6 +587,8 @@ export function createAccountsRepository(client: PrismaClient) {
           for (const code of [...childReadCodes, 'ai.plan.propose']) {
             const row = byCode.get(code)
             if (wanted.includes(code) || !row || row.revokedAt) continue
+            if (code === 'ai.plan.propose')
+              await cancelPlans(transaction, childId, now)
             await transaction.privilegeGrant.update({
               where: { childId_code: { childId, code } },
               data: { revokedAt: now, revokedById: actorId },
@@ -571,18 +610,14 @@ export function createAccountsRepository(client: PrismaClient) {
             childAssentAt: assent,
             grantedById: actorId,
           }
-          await transaction.privilegeGrant.upsert({
-            where: { childId_code: { childId, code: 'ai.chat' } },
-            create: { childId, code: 'ai.chat', ...chatData, grantedAt: now },
-            update: active
-              ? chatData
-              : {
-                  ...chatData,
-                  grantedAt: now,
-                  revokedAt: null,
-                  revokedById: null,
-                },
-          })
+          await grantCode(
+            transaction,
+            childId,
+            'ai.chat',
+            chatData,
+            active,
+            now,
+          )
           await journal('ai.chat', active ? 'CHANGED' : 'GRANTED', grant.mode)
           for (const code of reads) {
             const row = byCode.get(code)
@@ -595,25 +630,14 @@ export function createAccountsRepository(client: PrismaClient) {
               })
               continue
             }
-            await transaction.privilegeGrant.upsert({
-              where: { childId_code: { childId, code } },
-              create: {
-                childId,
-                code,
-                mode: grant.mode,
-                grantedById: actorId,
-                grantedAt: now,
-              },
-              update: held
-                ? { mode: grant.mode, grantedById: actorId }
-                : {
-                    mode: grant.mode,
-                    grantedById: actorId,
-                    grantedAt: now,
-                    revokedAt: null,
-                    revokedById: null,
-                  },
-            })
+            await grantCode(
+              transaction,
+              childId,
+              code,
+              { mode: grant.mode, grantedById: actorId },
+              held,
+              now,
+            )
             await journal(code, held ? 'CHANGED' : 'GRANTED', grant.mode)
           }
           if (plan) {
@@ -623,23 +647,14 @@ export function createAccountsRepository(client: PrismaClient) {
               config: { selfApply: plan.selfApply },
               grantedById: actorId,
             }
-            await transaction.privilegeGrant.upsert({
-              where: { childId_code: { childId, code: 'ai.plan.propose' } },
-              create: {
-                childId,
-                code: 'ai.plan.propose',
-                ...data,
-                grantedAt: now,
-              },
-              update: held
-                ? data
-                : {
-                    ...data,
-                    grantedAt: now,
-                    revokedAt: null,
-                    revokedById: null,
-                  },
-            })
+            await grantCode(
+              transaction,
+              childId,
+              'ai.plan.propose',
+              data,
+              held,
+              now,
+            )
             await journal(
               'ai.plan.propose',
               held ? 'CHANGED' : 'GRANTED',

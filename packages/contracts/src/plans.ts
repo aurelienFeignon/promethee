@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { maxParentCodeInput } from './accounts.js'
 import {
   lessonRefSchema,
+  planHazardSchema,
   taskLessonSchema,
   taskModeSchema,
   taskSchema,
@@ -16,25 +17,24 @@ import {
  * from the model.
  */
 
-/**
- * Families of hazard refused to a child in a plan (ADR 0006, D7A and D8A;
- * ADR 0003, closed list): anything beyond extra-low voltage, a bare Li-ion
- * cell, a LiPo, chemical etching and machining. A step that names one is
- * kept in the proposal as refused, and can never be accepted.
- */
-export const planHazards = [
-  'mains-voltage',
-  'li-ion',
-  'lipo',
-  'chemical-etch',
-  'machining',
-] as const
-export const planHazardSchema = z.enum(planHazards)
-export type PlanHazard = z.infer<typeof planHazardSchema>
-
 /** Steps of one proposal at most. */
 export const maxPlanSteps = 12
-/** Proposals waiting in a project at most: past them, the tool answers LIMIT. */
+
+/**
+ * Steps of one proposal at most for a child of `ageRange` (ADR 0006, T6):
+ * two or three from 3 to 5, four from 6 to 8, five from 9 to 11, eight
+ * from 12. An unknown age counts as the youngest; an adult, `maxPlanSteps`.
+ */
+export function maxPlanStepsFor(ageRange: string | null, child: boolean) {
+  if (!child) return maxPlanSteps
+  const low = Number(ageRange?.split('-')[0] ?? 0)
+  return low >= 12 ? 8 : low >= 9 ? 5 : low >= 6 ? 4 : 3
+}
+
+/**
+ * Proposals of one author waiting in a project at most: past them, the
+ * tool answers LIMIT.
+ */
 export const maxPendingProposals = 5
 /** Longest description of a step, in characters. */
 export const maxPlanStepDescription = 500

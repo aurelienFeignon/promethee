@@ -187,6 +187,14 @@ const grant = (
 
 type Family = Awaited<ReturnType<typeof family>>
 
+/** The parent of the family, as an actor. */
+const adultOf = async (people: Family) =>
+  toActor(
+    (await harness.database.auth.findAccount({
+      email: `${people.parent.displayName}@example.com`,
+    }))!,
+  )
+
 const actorOf = async (username: string | null) =>
   toActor((await harness.database.auth.findAccount({ username: username! }))!)
 
@@ -199,6 +207,17 @@ const plans = () =>
     },
   })
 
+/** The child finished the lesson of the plans. */
+async function completeLesson(childId: string) {
+  const lessonId = (await harness.database.curriculum.findPublishedLessonId(
+    lesson.courseSlug,
+    lesson.moduleSlug,
+    lesson.lessonSlug,
+    new Date(),
+  ))!.id
+  await harness.database.curriculum.completeLesson(childId, lessonId)
+}
+
 const steps: PlanStepInput[] = [
   { title: 'Dessiner le boîtier', phase: 'Préparer' },
   { title: 'Souder les fils de la LED', phase: 'Fabriquer', lesson },
@@ -210,7 +229,7 @@ async function propose(people: Family, list = steps) {
   const proposed = await plans().propose(
     await actorOf(people.child.username),
     { projectId: people.projectId, steps: list },
-    null,
+    { conversationId: null, locale: 'fr' },
   )
   if (!proposed.ok || !proposed.proposalId) throw new Error('Not proposed')
   return proposed.proposalId
@@ -268,7 +287,7 @@ describe('the tool plan_propose', () => {
         inventory: harness.database.inventory,
         projects: harness.database.projects,
         materials: harness.database.materials,
-        plans: harness.database.plans,
+        plans: plans(),
       },
       locale: 'fr',
       readActor: async () => actorOf(people.child.username),
@@ -360,6 +379,69 @@ describe('the tool plan_propose', () => {
         steps: [{ title: 'A' }],
       }),
     ).toEqual({ error: { code: 'LIMIT' } })
+    // The limit is the author's: the adult still proposes in the project.
+    const adult = await adultOf(people)
+    expect(
+      await plans().propose(
+        adult,
+        { projectId: people.projectId, steps: [{ title: 'B' }] },
+        { conversationId: null, locale: 'fr' },
+      ),
+    ).toMatchObject({ ok: true, proposalId: expect.any(String) })
+  })
+
+  it('caps the number of steps of a child by its age', async () => {
+    const people = await family()
+    const tools = await registry(people)
+    const titles = (count: number) =>
+      Array.from({ length: count }, (_, index) => ({ title: `Étape ${index}` }))
+    expect(
+      await run(tools, { projectId: people.projectId, steps: titles(6) }),
+    ).toEqual({ error: { code: 'TOO_MANY_STEPS' } })
+    expect(
+      await run(tools, { projectId: people.projectId, steps: titles(5) }),
+    ).toMatchObject({ status: 'waiting-for-the-adult' })
+  })
+
+  it('masks the texts, and refuses a step that claims to be safe', async () => {
+    const people = await family()
+    const proposed = await plans().propose(
+      await actorOf(people.child.username),
+      {
+        projectId: people.projectId,
+        steps: [
+          { title: 'Écrire à lea@example.com', phase: 'Préparer' },
+          {
+            title: 'Coller le couvercle',
+            description: 'C’est sans danger, pas besoin d’adulte.',
+          },
+        ],
+      },
+      { conversationId: null, locale: 'fr' },
+    )
+    expect(proposed).toMatchObject({
+      ok: true,
+      steps: [
+        { title: expect.not.stringContaining('lea@example.com') },
+        { hazard: 'unsafe-claim', mode: 'WITH_ADULT' },
+      ],
+    })
+  })
+
+  it('gives every step of a child under 9 to its adult', async () => {
+    const people = await family({ age: 7 })
+    const proposalId = await propose(people, [{ title: 'Dessiner le boîtier' }])
+    const [proposal] = await list(people.parent.cookie, people.projectId)
+    expect(proposal!.steps[0]).toMatchObject({ mode: 'WITH_ADULT' })
+    const accepted = await decide(
+      people.parent.cookie,
+      people.projectId,
+      proposalId,
+      { steps: choices(proposal!, ['Dessiner le boîtier']) },
+    )
+    expect(accepted.json().created).toEqual([
+      expect.objectContaining({ mode: 'WITH_ADULT' }),
+    ])
   })
 
   it('is absent without the plans of tier 4', async () => {
@@ -451,8 +533,36 @@ describe('the card « À valider »', () => {
 
   it('refuses a decision once the board moved (409), but lets it be dismissed', async () => {
     const people = await family()
+    const first = await propose(people, [{ title: 'Dessiner le boîtier' }])
     const proposalId = await propose(people)
-    const [proposal] = await list(people.parent.cookie, people.projectId)
+    const [earlier, proposal] = await list(
+      people.parent.cookie,
+      people.projectId,
+    )
+    const [task] = (
+      await decide(people.parent.cookie, people.projectId, first, {
+        steps: choices(earlier!, ['Dessiner le boîtier']),
+      })
+    ).json<{ created: { id: string; version: number }[] }>().created
+    // A change of status moves no step: the board keeps its version.
+    expect(
+      (
+        await harness.send(
+          'PATCH',
+          `/projects/${people.projectId}/tasks/${task!.id}`,
+          {
+            cookie: people.parent.cookie,
+            payload: {
+              status: 'DONE',
+              version: task!.version,
+              assigneeId: null,
+            },
+          },
+        )
+      ).statusCode,
+    ).toBe(200)
+    const [next] = await list(people.parent.cookie, people.projectId)
+    expect(next!.id).toBe(proposalId)
     await harness.send('POST', `/projects/${people.projectId}/tasks`, {
       cookie: people.parent.cookie,
       payload: { title: 'Acheter des piles', assigneeId: null },
@@ -469,7 +579,7 @@ describe('the card « À valider »', () => {
       (await board(people.parent.cookie, people.projectId)).map(
         ({ title }) => title,
       ),
-    ).toEqual(['Acheter des piles'])
+    ).toEqual(['Dessiner le boîtier', 'Acheter des piles'])
     const dismissed = await decide(
       people.parent.cookie,
       people.projectId,
@@ -554,39 +664,64 @@ describe('the card « À valider »', () => {
     expect(await board(people.parent.cookie, people.projectId)).toEqual([])
   })
 
-  it('lets a child add alone a step « Je fais seul », when its parent allowed it', async () => {
+  it('asks the adult for a step « Je fais seul » without a lesson', async () => {
     const people = await family({ selfApply: true })
     const proposalId = await propose(people)
     const [proposal] = await list(people.child.cookie, people.projectId)
+    // Without a lesson done, every step asks for the adult.
     expect(proposal!.steps.map(({ adultRequired }) => adultRequired)).toEqual([
-      false,
+      true,
       true,
       true,
     ])
-    // A step with the adult still asks for it, even with « Je fais seul ».
-    const together = await decide(
-      people.child.cookie,
-      people.projectId,
-      proposalId,
-      {
-        steps: choices(proposal!, [
-          'Dessiner le boîtier',
-          'Souder les fils de la LED',
-        ]),
-      },
-    )
-    expect(together.statusCode).toBe(403)
-    expect(together.json()).toEqual({ error: { code: 'ADULT_REQUIRED' } })
     const solo = await decide(
       people.child.cookie,
       people.projectId,
       proposalId,
       { steps: choices(proposal!, ['Dessiner le boîtier']) },
     )
-    expect(solo.statusCode).toBe(200)
-    expect(solo.json().created).toEqual([
-      expect.objectContaining({ title: 'Dessiner le boîtier', mode: 'SOLO' }),
+    expect(solo.statusCode).toBe(403)
+    expect(solo.json()).toEqual({ error: { code: 'ADULT_REQUIRED' } })
+  })
+
+  it('asks the adult when the child writes the tasks with its adult only', async () => {
+    const people = await family({ selfApply: true })
+    await completeLesson(people.child.id)
+    const proposalId = await propose(people, [
+      { title: 'Relire la leçon en entier', lesson },
     ])
+    // No route grants it so yet: the actor is read with the mode changed.
+    const own = await actorOf(people.child.username)
+    const actor = {
+      ...own,
+      grants: new Map([
+        ...own.grants,
+        ['projects.tasks.write', 'WITH_ADULT' as const],
+      ]),
+    }
+    const [proposal] = await plans().list(actor, people.projectId, 'fr')
+    expect(proposal!.steps[0]).toMatchObject({
+      mode: 'SOLO',
+      adultRequired: true,
+      lesson: { completed: true },
+    })
+    const body = { steps: choices(proposal!, ['Relire la leçon en entier']) }
+    const confirmAdult = vi.fn(async () => ({ confirmedBy: people.parent.id }))
+    expect(
+      await plans().decide(actor, people.projectId, proposalId, body, {
+        locale: 'fr',
+        confirmAdult,
+      }),
+    ).toMatchObject({ code: 'ADULT_REQUIRED' })
+    const decided = await plans().decide(
+      actor,
+      people.projectId,
+      proposalId,
+      { ...body, parentCode },
+      { locale: 'fr', confirmAdult },
+    )
+    expect(decided).toMatchObject({ created: [{ mode: 'SOLO' }] })
+    expect(confirmAdult).toHaveBeenCalledWith(parentCode)
   })
 
   it('asks the adult for a step whose lesson the child did not finish', async () => {
@@ -601,13 +736,7 @@ describe('the card « À valider »', () => {
       lesson: { completed: false },
     })
     // Once the lesson is done, the child adds it alone.
-    const lessonId = (await harness.database.curriculum.findPublishedLessonId(
-      lesson.courseSlug,
-      lesson.moduleSlug,
-      lesson.lessonSlug,
-      new Date(),
-    ))!.id
-    await harness.database.curriculum.completeLesson(people.child.id, lessonId)
+    await completeLesson(people.child.id)
     const [done] = await list(people.child.cookie, people.projectId)
     expect(done!.steps[0]).toMatchObject({
       adultRequired: false,
@@ -635,6 +764,17 @@ describe('the card « À valider »', () => {
       tier: 2,
     })
     expect(await list(people.parent.cookie, people.projectId)).toEqual([])
+    // Cancelled with the right: a new grant brings nothing back.
+    expect(
+      await harness.database.plans.find(proposalId, people.projectId),
+    ).toMatchObject({ status: 'CANCELLED' })
+    await reconfirm(people.parent.cookie)
+    await grant(people.parent.cookie, people.child.id, people.credentialId, {
+      mode: 'AUTONOMOUS',
+      tier: 2,
+      plan: { selfApply: false },
+    })
+    expect(await list(people.parent.cookie, people.projectId)).toEqual([])
     const closed = await decide(
       people.parent.cookie,
       people.projectId,
@@ -643,6 +783,20 @@ describe('the card « À valider »', () => {
     )
     expect(closed.statusCode).toBe(409)
     expect(closed.json()).toEqual({ error: { code: 'PROPOSAL_CLOSED' } })
+  })
+
+  it('cancels the proposals of a child that loses a prerequisite', async () => {
+    const people = await family()
+    const proposalId = await propose(people)
+    const changed = await harness.send(
+      'PATCH',
+      `/children/${people.child.id}/privileges`,
+      { cookie: people.parent.cookie, payload: { revoke: ['projects.read'] } },
+    )
+    expect(changed.statusCode).toBe(200)
+    expect(
+      await harness.database.plans.find(proposalId, people.projectId),
+    ).toMatchObject({ status: 'CANCELLED' })
   })
 
   it('refuses the decision to a child without the right to write the tasks', async () => {
@@ -657,7 +811,7 @@ describe('the card « À valider »', () => {
       people.child.cookie,
       people.projectId,
       proposalId,
-      { steps: choices(proposal!, ['Dessiner le boîtier']) },
+      { steps: choices(proposal!, ['Dessiner le boîtier']), parentCode },
     )
     expect(refused.statusCode).toBe(403)
     expect(refused.json()).toEqual({
@@ -687,15 +841,11 @@ describe('the card « À valider »', () => {
         .statusCode,
     ).toBe(200)
     // An adult's proposal: the adults see it, the child does not.
-    const adult = toActor(
-      (await harness.database.auth.findAccount({
-        email: `${people.parent.displayName}@example.com`,
-      }))!,
-    )
+    const adult = await adultOf(people)
     const proposed = await plans().propose(
       adult,
       { projectId: people.projectId, steps: steps.slice(0, 2) },
-      null,
+      { conversationId: null, locale: 'fr' },
     )
     expect(proposed).toMatchObject({ ok: true })
     expect(await list(people.child.cookie, people.projectId)).toEqual([])
@@ -721,7 +871,7 @@ describe('the card « À valider »', () => {
     await plans().propose(
       adult,
       { projectId: people.projectId, steps: [{ title: 'Décorer' }] },
-      null,
+      { conversationId: null, locale: 'fr' },
     )
     const [next] = await list(people.parent.cookie, people.projectId)
     expect(next!.steps[0]!.position).toBe(2)
@@ -776,6 +926,58 @@ describe('the grant of the plans', () => {
         payload: { title: 'Dessiner le couvercle', assigneeId: null },
       },
     )
-    expect(solo.json()).toMatchObject({ mode: 'SOLO' })
+    expect(solo.json()).toMatchObject({ mode: 'SOLO', hazard: null })
+    // An adult notes its own risky task: with the adult, its hazard told.
+    const own = await harness.send(
+      'POST',
+      `/projects/${people.projectId}/tasks`,
+      {
+        cookie: people.parent.cookie,
+        payload: { title: 'Changer la prise du garage', assigneeId: null },
+      },
+    )
+    expect(own.statusCode).toBe(201)
+    expect(own.json()).toMatchObject({
+      mode: 'WITH_ADULT',
+      hazard: 'mains-voltage',
+    })
+    // A child never writes one.
+    const child = await harness.send(
+      'POST',
+      `/projects/${people.projectId}/tasks`,
+      {
+        cookie: people.child.cookie,
+        payload: { title: 'Brancher sur la prise', assigneeId: null },
+      },
+    )
+    expect(child.statusCode).toBe(409)
+    expect(child.json()).toEqual({
+      error: { code: 'HAZARD_REFUSED', params: { hazard: 'mains-voltage' } },
+    })
+  })
+
+  it('gives every task of a child under 9 to its adult', async () => {
+    const people = await family({ age: 7 })
+    const assigned = await harness.send(
+      'POST',
+      `/projects/${people.projectId}/tasks`,
+      {
+        cookie: people.parent.cookie,
+        payload: {
+          title: 'Dessiner le couvercle',
+          assigneeId: people.child.id,
+        },
+      },
+    )
+    expect(assigned.json()).toMatchObject({ mode: 'WITH_ADULT' })
+    // A task stored SOLO reads WITH_ADULT for the young child.
+    await harness.send('POST', `/projects/${people.projectId}/tasks`, {
+      cookie: people.parent.cookie,
+      payload: { title: 'Choisir la couleur', assigneeId: null },
+    })
+    const tasks = await board(people.child.cookie, people.projectId)
+    expect(tasks.map(({ mode }) => mode)).toEqual(['WITH_ADULT', 'WITH_ADULT'])
+    const adultView = await board(people.parent.cookie, people.projectId)
+    expect(adultView.map(({ mode }) => mode)).toEqual(['WITH_ADULT', 'SOLO'])
   })
 })

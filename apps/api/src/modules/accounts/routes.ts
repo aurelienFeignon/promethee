@@ -33,7 +33,7 @@ import {
 } from '@promethee/contracts'
 import type { Device } from '@promethee/contracts'
 import type { AccountsRepository, AuthRepository } from '@promethee/database'
-import { credentialOf, selfApplyOf } from '../access/access.js'
+import { credentialOf, planOf } from '../access/access.js'
 import {
   accountAge,
   autonomyAllowed,
@@ -107,13 +107,12 @@ function serializeAssistant(child: ChildRecord, viewerId: string, now: Date) {
     .filter((code) => (childReadCodes as readonly string[]).includes(code))
     .filter(isPrivilegeCode)
   const mine = chat.grantedById === viewerId
-  const plan = held.find(({ code }) => code === 'ai.plan.propose')
   return {
     // The mode it works in now (A3), not the one stored.
     mode: effectiveMode(chat.mode, birthOf(child), now),
     tier: tierOf(reads) as 1 | 2,
     reads,
-    plan: plan ? { selfApply: selfApplyOf(plan.config) } : null,
+    plan: planOf(held),
     grantedBy: chat.grantedBy?.displayName ?? null,
     mine,
     credentialId: mine ? credentialOf(chat.config) : null,

@@ -76,18 +76,24 @@ afterAll(async () => {
 
 const propose = async (now: Date, version?: string) => {
   const board = await database.plans.board(ids.project)
-  const id = randomUUID()
-  await database.plans.create({
-    id,
-    projectId: ids.project,
-    authorId: ids.papa,
-    conversationId: null,
-    boardVersion: version ?? boardVersion(board!.tasks),
-    steps: '[]',
-    now,
-  })
-  return id
+  const created = await database.plans.create(
+    {
+      id: randomUUID(),
+      projectId: ids.project,
+      authorId: ids.papa,
+      conversationId: null,
+      boardVersion: version ?? boardVersion(board!.tasks),
+      steps: '[]',
+      now,
+    },
+    100,
+  )
+  if (created.result !== 'CREATED') throw new Error('Not created')
+  return created.id
 }
+
+const pending = async () =>
+  (await database.plans.listPending(ids.project)).length
 
 const planned = (title: string) => ({
   id: randomUUID(),
@@ -113,20 +119,48 @@ describe('plans of projects', () => {
     ])
   })
 
-  it('fingerprints a board by its tasks and their versions, in any order', () => {
-    const a = { id: 'a', version: 1 }
-    const b = { id: 'b', version: 2 }
+  it('fingerprints a board by its tasks and their positions, in any order', () => {
+    const a = { id: 'a', position: 1 }
+    const b = { id: 'b', position: null }
     expect(boardVersion([a, b])).toBe(boardVersion([b, a]))
     expect(boardVersion([a, b])).not.toBe(
-      boardVersion([a, { ...b, version: 3 }]),
+      boardVersion([a, { ...b, position: 3 }]),
     )
+    expect(boardVersion([a])).not.toBe(boardVersion([a, b]))
     expect(boardVersion([])).toHaveLength(32)
+  })
+
+  it('keeps an author under its limit of proposals waiting', async () => {
+    const proposal = (authorId: string) => ({
+      id: randomUUID(),
+      projectId: ids.project,
+      authorId,
+      conversationId: null,
+      boardVersion: 'board',
+      steps: '[]',
+      now: new Date(),
+    })
+    const first = await database.plans.create(proposal(ids.papa), 1)
+    expect(first).toMatchObject({ result: 'CREATED' })
+    expect(await database.plans.create(proposal(ids.papa), 1)).toEqual({
+      result: 'LIMIT',
+    })
+    if (first.result === 'CREATED')
+      await database.plans.decide({
+        id: first.id,
+        projectId: ids.project,
+        tasks: [],
+        steps: '[]',
+        decidedById: ids.papa,
+        confirmedById: null,
+        now: new Date(),
+      })
   })
 
   it('creates the tasks once, on the board it was proposed on', async () => {
     const now = new Date()
     const id = await propose(now)
-    expect(await database.plans.pendingCount(ids.project)).toBe(1)
+    expect(await pending()).toBe(1)
     expect(await database.plans.listPending(ids.project)).toEqual([
       expect.objectContaining({
         id,
@@ -140,6 +174,7 @@ describe('plans of projects', () => {
       tasks: [planned('Dessiner')],
       steps: '["decided"]',
       decidedById: ids.papa,
+      confirmedById: null,
       now,
     })
     expect(decided).toMatchObject({
@@ -161,10 +196,11 @@ describe('plans of projects', () => {
         tasks: [],
         steps: '[]',
         decidedById: ids.papa,
+        confirmedById: null,
         now,
       }),
     ).toEqual({ result: 'CLOSED' })
-    expect(await database.plans.pendingCount(ids.project)).toBe(0)
+    expect(await pending()).toBe(0)
   })
 
   it('refuses a board that moved, unless every step is refused', async () => {
@@ -178,6 +214,7 @@ describe('plans of projects', () => {
         tasks: [planned('Imprimer')],
         steps: '[]',
         decidedById: ids.papa,
+        confirmedById: null,
         now,
       }),
     ).toEqual({ result: 'CONFLICT' })
@@ -189,6 +226,7 @@ describe('plans of projects', () => {
         tasks: [],
         steps: '[]',
         decidedById: ids.papa,
+        confirmedById: null,
         now,
       }),
     ).toEqual({ result: 'DECIDED', created: [] })
@@ -207,6 +245,7 @@ describe('plans of projects', () => {
       tasks: [],
       steps: '[]',
       decidedById: ids.papa,
+      confirmedById: null,
       now: ancient,
     })
     // The decided ones of the tests above are recent: they stay.

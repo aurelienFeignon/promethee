@@ -32,7 +32,7 @@ import { projectsRoutes } from '../projects/routes.js'
 import { inventoryRoutes } from '../inventory/routes.js'
 import { materialsRoutes } from '../materials/routes.js'
 import { curriculumRoutes } from '../curriculum/routes.js'
-import { createEventBus } from '../events/bus.js'
+import { createEventBus, notifier } from '../events/bus.js'
 import type { EventBus } from '../events/bus.js'
 import { eventsRoutes } from '../events/routes.js'
 import { hashPassword, verifyPassword } from './password.js'
@@ -318,6 +318,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
   }
 
   const profileOf = (request: FastifyRequest) => authOf(request).profile
+  const notify = notifier(events, profileOf)
 
   /** Account read again, for the checks of a long event stream. */
   async function currentActor(request: FastifyRequest) {
@@ -487,11 +488,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       currentActor,
       onAccessChange: (listener) => void accessListeners.push(listener),
       notifyTask: (request, task) =>
-        events.publish({
-          type: 'task.changed',
-          ...task,
-          by: profileOf(request).id,
-        }),
+        notify(request, { type: 'task.changed', ...task }),
     })
 
   app.post(

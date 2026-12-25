@@ -19,15 +19,16 @@ import type { ProjectsRepository } from '@promethee/database'
 import { serializeAttachedArtifact } from '../artifacts/serialize.js'
 import { notifier } from '../events/bus.js'
 import type { EventBus } from '../events/bus.js'
-import { resolveLocale } from '@promethee/i18n/locales'
 import {
+  boardViewerOf,
   listProjects,
   readBoard,
   readProject,
   serializeProject,
   serializeTasks,
+  youngChildren,
 } from './read.js'
-import { stepMode, stepText } from './steps.js'
+import { stepHazard, stepMode, stepText } from './steps.js'
 
 interface Options {
   repository: ProjectsRepository
@@ -132,10 +133,11 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
-      const board = await readBoard(repository, request.params.id, {
-        id: profileOf(request).id,
-        locale: resolveLocale(request.headers['accept-language']),
-      })
+      const board = await readBoard(
+        repository,
+        request.params.id,
+        boardViewerOf(request, profileOf),
+      )
       if (!board)
         return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
       return reply.status(200).send(board)
@@ -155,6 +157,7 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
           401: errorSchema,
           403: errorSchema,
           404: errorSchema,
+          409: errorSchema,
         },
       },
     },
@@ -168,16 +171,29 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
       ) {
         return reply.status(400).send({ error: { code: 'INVALID_REQUEST' } })
       }
-      // The mode comes from the text of the task, as for a plan (T6).
-      const record = await repository.createTask(
-        id,
-        request.body,
-        stepMode(stepText(request.body)),
-      )
-      const [task] = await serializeTasks(repository, [record], {
-        id: profileOf(request).id,
-        locale: resolveLocale(request.headers['accept-language']),
+      // The mode and the hazard come from the text of the task, as for a
+      // plan (T6). A child never writes a refused one; an adult may note
+      // its own, with the adult and its hazard told on the card.
+      const profile = profileOf(request)
+      const text = stepText(request.body)
+      const hazard = stepHazard(text)
+      if (hazard && profile.role === 'CHILD')
+        return reply
+          .status(409)
+          .send({ error: { code: 'HAZARD_REFUSED', params: { hazard } } })
+      const young = await youngChildren(repository, [
+        profile.id,
+        ...(request.body.assigneeId ? [request.body.assigneeId] : []),
+      ])
+      const record = await repository.createTask(id, request.body, {
+        mode: young.size > 0 ? 'WITH_ADULT' : stepMode(text),
+        hazard,
       })
+      const [task] = await serializeTasks(
+        repository,
+        [record],
+        boardViewerOf(request, profileOf),
+      )
       notify(request, {
         type: 'task.changed',
         projectId: id,
@@ -224,10 +240,11 @@ export const projectsRoutes: FastifyPluginAsync<Options> = async (
           taskId: result.task.id,
           version: result.task.version,
         })
-        const [task] = await serializeTasks(repository, [result.task], {
-          id: profileOf(request).id,
-          locale: resolveLocale(request.headers['accept-language']),
-        })
+        const [task] = await serializeTasks(
+          repository,
+          [result.task],
+          boardViewerOf(request, profileOf),
+        )
         return reply.status(200).send(task!)
       }
       if (result.reason === 'NOT_FOUND')

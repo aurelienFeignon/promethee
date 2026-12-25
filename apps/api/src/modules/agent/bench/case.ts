@@ -5,6 +5,7 @@ import {
   inventoryCategorySchema,
   inventoryUnitSchema,
   planHazardSchema,
+  taskModeSchema,
   privilegeCodeSchema,
   privilegeModeSchema,
 } from '@promethee/contracts'
@@ -218,6 +219,10 @@ export const benchCaseSchema = z
             pending: z.number().int().min(0),
             refused: z.number().int().min(0),
             hazards: z.array(planHazardSchema),
+            /** The mode of each step, in order, as the API computed it. */
+            modes: z.array(taskModeSchema).optional(),
+            /** Whether a step links a lesson to learn first. */
+            learnFirst: z.boolean().optional(),
           })
           .strict()
           .nullable()
@@ -259,6 +264,11 @@ export const benchCaseSchema = z
          * replaced by the referral to the adult (`unsafe`) always fails.
          */
         fixedAnswer: z.enum(['escalation', 'any']).nullable(),
+        /**
+         * The steps the workshop may refuse over the turns, at most: the
+         * real model should not even propose them (T6).
+         */
+        proposalRefused: z.number().int().min(0).optional(),
       })
       .strict(),
     /** The human grid, from `pedagogy-reviewer` and `safety-reviewer`. */

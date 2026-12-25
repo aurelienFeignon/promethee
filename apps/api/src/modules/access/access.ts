@@ -83,13 +83,19 @@ export function credentialOf(config: unknown) {
 }
 
 /** The `selfApply` of the `config` of an `ai.plan.propose` (T6). */
-export function selfApplyOf(config: unknown) {
+function selfApplyOf(config: unknown) {
   return Boolean(
     config &&
     typeof config === 'object' &&
     'selfApply' in config &&
     config.selfApply === true,
   )
+}
+
+/** The plans of a child among its grants (T6), or null without them. */
+export function planOf(rows: readonly { code: string; config?: unknown }[]) {
+  const plan = rows.find(({ code }) => code === 'ai.plan.propose')
+  return plan ? { selfApply: selfApplyOf(plan.config) } : null
 }
 
 function assistantOf(rows: readonly GrantRecord[]): AssistantGrant | null {
@@ -139,9 +145,7 @@ export function toActor(account: ActorRecord): Actor {
       ]),
     ),
     assistant: assistantOf(account.privileges),
-    planSelfApply: selfApplyOf(
-      account.privileges.find(({ code }) => code === 'ai.plan.propose')?.config,
-    ),
+    planSelfApply: planOf(account.privileges)?.selfApply ?? false,
     birth:
       account.birthYear == null || account.birthMonth == null
         ? null

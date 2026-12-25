@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto'
 import type { PrismaClient } from '../generated/prisma/client.js'
+import type { TaskMode } from '@promethee/contracts'
 import { profile } from './auth.js'
+import { taskFields } from './projects.js'
 
 /**
  * Plans proposed by the assistant (ADR 0006, T6): the proposals waiting
@@ -15,30 +17,17 @@ export const pendingProposalRetentionMs = 30 * day
 /** A decided proposal is kept a year, as the journal (ADR 0006). */
 export const decidedProposalRetentionMs = 365 * day
 
-/** A task as the board and the decision give it. */
-export const planTaskFields = {
-  id: true,
-  title: true,
-  status: true,
-  version: true,
-  assigneeId: true,
-  description: true,
-  phase: true,
-  position: true,
-  lessonId: true,
-  mode: true,
-} as const
-
 /**
- * Version of a board: a fingerprint of the ids and versions of its tasks.
- * It moves when a task is added or changed, so a plan proposed on an older
- * board is refused (409).
+ * Version of a board: a fingerprint of the ids and positions of its tasks.
+ * It moves when a task is added, removed or moved in the plan, so a plan
+ * proposed on an older board is refused (409); a change of status or of
+ * assignee does not move it.
  */
 export function boardVersion(
-  tasks: readonly { id: string; version: number }[],
+  tasks: readonly { id: string; position: number | null }[],
 ) {
   const entries = tasks
-    .map(({ id, version }) => `${id}:${version}`)
+    .map(({ id, position }) => `${id}:${position ?? ''}`)
     .sort()
     .join(',')
   return createHash('sha256').update(entries).digest('hex').slice(0, 32)
@@ -52,7 +41,7 @@ export interface PlannedTask {
   phase: string | null
   position: number
   lessonId: string | null
-  mode: 'SOLO' | 'WITH_ADULT'
+  mode: TaskMode
 }
 
 export function createPlansRepository(client: PrismaClient) {
@@ -74,33 +63,46 @@ export function createPlansRepository(client: PrismaClient) {
         where: { id: projectId },
         select: {
           id: true,
-          tasks: { select: { id: true, version: true, position: true } },
+          tasks: { select: { id: true, position: true } },
         },
       }),
-    pendingCount: (projectId: string) =>
-      client.agentProposal.count({
-        where: { projectId, status: 'PENDING' },
-      }),
-    create: (proposal: {
-      id: string
-      projectId: string
-      authorId: string
-      conversationId: string | null
-      boardVersion: string
-      steps: string
-      now: Date
-    }) =>
-      client.agentProposal.create({
-        data: {
-          id: proposal.id,
-          projectId: proposal.projectId,
-          authorId: proposal.authorId,
-          conversationId: proposal.conversationId,
-          boardVersion: proposal.boardVersion,
-          steps: proposal.steps,
-          createdAt: proposal.now,
-        },
-        select: { id: true },
+    /**
+     * Stores a proposal, unless its author already has `limit` waiting in
+     * the project: counted and written in one transaction.
+     */
+    create: (
+      proposal: {
+        id: string
+        projectId: string
+        authorId: string
+        conversationId: string | null
+        boardVersion: string
+        steps: string
+        now: Date
+      },
+      limit: number,
+    ) =>
+      client.$transaction(async (transaction) => {
+        const waiting = await transaction.agentProposal.count({
+          where: {
+            projectId: proposal.projectId,
+            authorId: proposal.authorId,
+            status: 'PENDING',
+          },
+        })
+        if (waiting >= limit) return { result: 'LIMIT' } as const
+        await transaction.agentProposal.create({
+          data: {
+            id: proposal.id,
+            projectId: proposal.projectId,
+            authorId: proposal.authorId,
+            conversationId: proposal.conversationId,
+            boardVersion: proposal.boardVersion,
+            steps: proposal.steps,
+            createdAt: proposal.now,
+          },
+        })
+        return { result: 'CREATED', id: proposal.id } as const
       }),
     /** The proposals waiting in a project, oldest first, with their author. */
     listPending: (projectId: string) =>
@@ -127,6 +129,8 @@ export function createPlansRepository(client: PrismaClient) {
       tasks: readonly PlannedTask[]
       steps: string
       decidedById: string
+      /** The guardian whose parent code proved the adult, for a child. */
+      confirmedById: string | null
       now: Date
     }) =>
       client.$transaction(async (transaction) => {
@@ -141,7 +145,7 @@ export function createPlansRepository(client: PrismaClient) {
         if (!proposal) return { result: 'CLOSED' } as const
         const tasks = await transaction.projectTask.findMany({
           where: { projectId: decision.projectId },
-          select: { id: true, version: true },
+          select: { id: true, position: true },
         })
         // Refusing every step creates nothing: the board may have moved.
         if (
@@ -154,7 +158,7 @@ export function createPlansRepository(client: PrismaClient) {
           created.push(
             await transaction.projectTask.create({
               data: { ...task, projectId: decision.projectId },
-              select: planTaskFields,
+              select: taskFields,
             }),
           )
         await transaction.agentProposal.update({
@@ -164,34 +168,35 @@ export function createPlansRepository(client: PrismaClient) {
             steps: decision.steps,
             decidedAt: decision.now,
             decidedById: decision.decidedById,
+            confirmedById: decision.confirmedById,
           },
         })
         return { result: 'DECIDED', created } as const
       }),
     /**
-     * Daily purge: the proposals waiting for 30 days, and the decided ones
-     * older than a year.
+     * Daily purge: the proposals waiting for 30 days, and the decided or
+     * cancelled ones older than a year.
      */
-    purge: (now: Date) =>
-      client.$transaction(async (transaction) => {
-        const pending = await transaction.agentProposal.deleteMany({
-          where: {
-            status: 'PENDING',
-            createdAt: {
-              lte: new Date(now.getTime() - pendingProposalRetentionMs),
+    purge: async (now: Date) => {
+      const before = (age: number) => ({
+        lte: new Date(now.getTime() - age),
+      })
+      const { count } = await client.agentProposal.deleteMany({
+        where: {
+          OR: [
+            {
+              status: 'PENDING',
+              createdAt: before(pendingProposalRetentionMs),
             },
-          },
-        })
-        const decided = await transaction.agentProposal.deleteMany({
-          where: {
-            status: 'DECIDED',
-            createdAt: {
-              lte: new Date(now.getTime() - decidedProposalRetentionMs),
+            {
+              status: { in: ['DECIDED', 'CANCELLED'] },
+              createdAt: before(decidedProposalRetentionMs),
             },
-          },
-        })
-        return { proposals: pending.count + decided.count }
-      }),
+          ],
+        },
+      })
+      return { proposals: count }
+    },
   }
 }
 

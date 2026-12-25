@@ -126,6 +126,6 @@
   "tool_plan_propose_ok": "Proposed steps",
   "toolTarget_plan_propose": "the proposal of steps",
   "proposalPending": "{count, plural, one {# step waits} other {# steps wait}} in the card “To validate” of the project. Nothing is added without a click.",
-  "proposalRefused": "{count, plural, one {# step refused} other {# steps refused}} by the workshop.",
+  "proposalRefused": "{count, plural, one {# step refused} other {# steps refused}} by the workshop. Talk about it with your adult.",
   "proposalOpen": "Open the project"
 }

@@ -2,7 +2,7 @@ import { simulateReadableStream } from 'ai'
 import type { AgentModel } from '@promethee/contracts'
 import { anthropicFailure } from './models.js'
 import type { AgentModels, ChatModel } from './models.js'
-import { folded } from './tools.js'
+import { folded } from '../projects/steps.js'
 
 /**
  * Stand-in model of the end-to-end tests (ADR 0006), out of the

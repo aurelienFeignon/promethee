@@ -268,12 +268,13 @@ Ouverte, la section montre un résumé (mode, palier, clé, dates des deux accor
 Aucun nouvel écran Stitch. La carte « À valider » est une section de la page du projet, au-dessus des tâches, cachée tant qu’aucune proposition n’attend. Son titre est un `SectionTitle` (pictogramme `steps`, ton secondaire), suivi d’une ligne d’aide. Chaque proposition est un `SurfacePanel` nommé « Proposé par l’assistant de … ». Ses étapes sont des éléments étagés (`raisedSx`). Chaque étape a :
 
 - une case « Ajouter « … » », décochée au départ ;
-- la puce contour du mode, toujours écrite : « Je fais seul » en vert (`check`), « Avec un adulte à côté » en orange (`warning`) ;
+- la puce contour du mode, toujours écrite : « Je fais seul » neutre (`flag`), car ce n’est pas une validation, « Avec un adulte à côté, du début à la fin » en orange (`warning`) ;
 - la phase et la description en texte secondaire, et « Avec ton adulte » quand la présence de l’adulte est exigée ;
+- la règle d’arrêt en alerte d’information, pour une étape avec l’adulte sans leçon liée (« Avant de commencer, ton adulte regarde l’outil… ») ;
 - le lien « Apprendre d’abord : … ».
 
-Une étape refusée par l’atelier garde sa case désactivée et une alerte d’avertissement qui nomme le refus. Le champ « Code parent » (mot de passe, pavé numérique) n’apparaît que si une étape cochée exige l’adulte. « Valider ma sélection » est plein en accent. « Écarter la proposition » est en texte rouge. Un 409 de tableau affiche une alerte d’avertissement et ne laisse qu’« Écarter ». Le résultat (« 1 tâche ajoutée au projet. ») est annoncé en `role="status"`.
+Une étape refusée par l’atelier garde sa case désactivée et une alerte d’avertissement qui nomme le refus ; sa description n’est pas affichée. Le champ « Code parent » (mot de passe, pavé numérique) n’apparaît que si une étape cochée exige l’adulte. « Valider ma sélection » est plein en accent. « Écarter la proposition » est en contour neutre. Un 409 de tableau affiche une alerte d’avertissement et ne laisse qu’« Écarter ». Le résultat (« 1 tâche ajoutée au projet. ») est annoncé en `role="status"`.
 
-Dans le Kanban, une carte de tâche reprend la puce du mode, la phase, la description et le lien « Apprendre d’abord : … », en gras tant que la leçon n’est pas faite, puis « Leçon liée : … ». Une tâche d’avant T6 ne montre rien de plus.
+Dans le Kanban, une carte de tâche reprend la puce du mode, la phase, la description, l’alerte du danger qu’une tâche d’adulte nomme, la règle d’arrêt et le lien « Apprendre d’abord : … », en gras tant que la leçon n’est pas faite, puis « Leçon liée : … ». Une tâche d’avant T6 ne montre rien de plus.
 
 Dans le panneau de l’assistant, la bulle qui suit `plan_propose` ajoute une alerte d’information : « N étapes attendent dans la carte « À valider » du projet. Rien n’est ajouté sans un clic. », les étapes refusées, et le lien « Ouvrir le projet ». Comme les puces de « il manque X », elle n’est pas conservée après rechargement. Dans « Famille et droits », la case « Palier 4 · Proposer des plans de projet » n’est active qu’au palier 2. La sous-case « Je fais seul » est désactivée avant 9 ans.

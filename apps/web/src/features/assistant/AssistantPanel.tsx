@@ -61,6 +61,7 @@ import { QueryState } from '../../components/QueryState'
 import { monoFontFamily, raisedSx } from '../../theme'
 import { Markdown } from './Markdown'
 import { MissingList, ProposalNotice, ToolCalls } from './ToolActivity'
+import { planProposalsPrefix } from '../projects/PlanProposals'
 import { sessionKey } from '../auth/sessionKey'
 import {
   AssentCard,
@@ -422,7 +423,7 @@ export function AssistantPanel({
             // The card « À valider » of the project shows the new draft.
             if (event.proposal)
               void queryClient.invalidateQueries({
-                queryKey: ['plan-proposals'],
+                queryKey: planProposalsPrefix,
               })
           } else if (event.type === 'start') {
             answer = event.assistantMessage.id

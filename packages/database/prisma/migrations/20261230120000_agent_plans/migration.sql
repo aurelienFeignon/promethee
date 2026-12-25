@@ -8,6 +8,7 @@ ALTER TABLE "ProjectTask" ADD COLUMN "phase" TEXT;
 ALTER TABLE "ProjectTask" ADD COLUMN "position" INTEGER;
 ALTER TABLE "ProjectTask" ADD COLUMN "lessonId" TEXT;
 ALTER TABLE "ProjectTask" ADD COLUMN "mode" TEXT NOT NULL DEFAULT 'WITH_ADULT';
+ALTER TABLE "ProjectTask" ADD COLUMN "hazard" TEXT;
 
 -- CreateTable
 CREATE TABLE "AgentProposal" (
@@ -21,6 +22,7 @@ CREATE TABLE "AgentProposal" (
     "createdAt" DATETIME NOT NULL,
     "decidedAt" DATETIME,
     "decidedById" TEXT,
+    "confirmedById" TEXT,
     CONSTRAINT "AgentProposal_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "Project" ("id") ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT "AgentProposal_authorId_fkey" FOREIGN KEY ("authorId") REFERENCES "User" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );

@@ -11,6 +11,7 @@ import {
   it,
   vi,
 } from 'vitest'
+import { createPlanService } from './plans'
 import { agentToolNames } from '@promethee/contracts'
 import type { AgentContext, PrivilegeCode } from '@promethee/contracts'
 import { courseDigest, createDatabase } from '@promethee/database'
@@ -156,7 +157,13 @@ function service({ withTools = true } = {}) {
         inventory: database.inventory,
         projects: database.projects,
         materials: database.materials,
-        plans: database.plans,
+        plans: createPlanService({
+          sources: {
+            plans: database.plans,
+            projects: database.projects,
+            curriculum: database.curriculum,
+          },
+        }),
       },
     }),
     notify: vi.fn(),
