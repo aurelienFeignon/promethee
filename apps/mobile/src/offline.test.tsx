@@ -39,6 +39,7 @@ import {
   info,
   mockApi,
   offlineServer,
+  parentProfile,
   profile,
   resume,
   secureStore,
@@ -205,7 +206,9 @@ describe('offline start', () => {
   it(
     'never writes the photo nor the devices',
     async () => {
+      // An adult: a child's devices are not listed on its phone.
       homeServer({
+        'GET /me': { body: parentProfile },
         'GET /me/photo': { body: { image: 'aGVsbG8=' } },
         'GET /auth/devices': { body: [device] },
       })
@@ -257,7 +260,7 @@ describe('erasure', () => {
       expect(storedKey()).toBeUndefined()
 
       await fireEvent.changeText(
-        screen.getByLabelText('Adresse e-mail'),
+        screen.getByLabelText('E-mail ou identifiant'),
         'renard@example.com',
       )
       await fireEvent.changeText(screen.getByLabelText('Mot de passe'), 'x')

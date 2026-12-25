@@ -11,9 +11,10 @@ import type { Learner } from '../learning/queries'
  */
 export const devicesKey = (userId: string) => ['devices', userId]
 
-export function useProfilePhoto({ client, userId }: Learner) {
+export function useProfilePhoto({ client, userId }: Learner, enabled = true) {
   return useQuery({
     queryKey: ['profile-photo', userId],
+    enabled,
     queryFn: ({ signal }) => client.getProfilePhoto(signal),
   })
 }

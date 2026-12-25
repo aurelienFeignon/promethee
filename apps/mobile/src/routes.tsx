@@ -6,6 +6,11 @@ import type { Navigate, Route } from './navigation'
 import { AccountScreen } from './screens/AccountScreen'
 import { CatalogScreen } from './screens/CatalogScreen'
 import { CourseScreen } from './screens/CourseScreen'
+import {
+  ApprovalsScreen,
+  FamilyScreen,
+  OversightScreen,
+} from './screens/FamilyScreens'
 import { HomeScreen } from './screens/HomeScreen'
 import { InventoryItemScreen } from './screens/InventoryItemScreen'
 import { InventoryScreen } from './screens/InventoryScreen'
@@ -162,12 +167,34 @@ export const routes: RouteTable = {
   account: {
     title: 'navigation:account',
     key: () => 'account',
-    render: withLearner((_route, { learner, profile, onSignOut }) => (
+    render: withLearner((_route, { learner, profile, onSignOut, navigate }) => (
       <AccountScreen
         learner={learner}
         profile={profile.data!}
         onSignOut={onSignOut}
+        navigate={navigate}
       />
+    )),
+  },
+  family: {
+    title: 'accounts:familyTitle',
+    key: () => 'family',
+    render: withLearner((_route, { learner }) => (
+      <FamilyScreen learner={learner} />
+    )),
+  },
+  approvals: {
+    title: 'accounts:approvalsTitle',
+    key: () => 'approvals',
+    render: withLearner((_route, { learner }) => (
+      <ApprovalsScreen learner={learner} />
+    )),
+  },
+  oversight: {
+    title: 'accounts:transparencyTitle',
+    key: () => 'oversight',
+    render: withLearner((_route, { learner }) => (
+      <OversightScreen learner={learner} />
     )),
   },
 }

@@ -11,6 +11,7 @@ import { kept } from '../cache'
 import { contentStaleTime } from '../learning/queries'
 import type { NetworkStatus } from '../network'
 import type { OfflineCache } from '../offline'
+import { forgetPrivilege, missingPrivilege } from '../privileges'
 import { loadState, saveAccess, saveDevice } from '../storage'
 import type { AccessPass, DeviceCredentials } from '../storage'
 
@@ -201,12 +202,22 @@ export function useSession(
       }
       await forgetDevice(queries, erased)
     },
-    /** Errors of the workshop requests that end the Access pass or the key. */
+    /**
+     * Errors of the workshop requests that end the Access pass or the key.
+     * A privilege refused drops the reads it gave, on the phone too, and
+     * reloads the profile with what is still granted.
+     */
     async handleError(error: unknown, queries: QueryClient) {
       const code = errorCode(error)
+      const privilege = missingPrivilege(error)
       if (code === 'ACCESS_REQUIRED') await reopenAccess()
       else if (code === 'UNAUTHENTICATED' && device.current)
         await forgetDevice(queries)
+      else if (privilege) {
+        forgetPrivilege(queries, privilege)
+        void queries.invalidateQueries({ queryKey: profileKey })
+        await cache.flush(queries)
+      }
     },
   }
 }

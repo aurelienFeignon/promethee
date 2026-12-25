@@ -19,5 +19,8 @@
   "uploaded": "{name} is now in the library.",
   "photoOnSite": "The profile photo is changed on the website.",
   "currentDeviceHelp": "To revoke this device, sign it out: its key is revoked and forgotten.",
-  "offline": "No network: the workshop cannot be reached. What is already shown stays readable. Pull the page down to try again."
+  "offline": "No network: the workshop cannot be reached. What is already shown stays readable. Pull the page down to try again.",
+  "guardianHelp": "This device belongs to a child: a parent linked to the account types their email and password here. They are not kept.",
+  "guardianEmail": "Parent’s email address",
+  "guardianPassword": "Parent’s password"
 }

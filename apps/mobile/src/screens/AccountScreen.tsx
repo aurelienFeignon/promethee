@@ -8,6 +8,7 @@ import {
   Button,
   Chip,
   ChipGroup,
+  LinkRow,
   Message,
   MetaLabel,
   Panel,
@@ -24,6 +25,7 @@ import {
 } from '../account/queries'
 import { useExclusive } from '../exclusive'
 import type { Learner } from '../learning/queries'
+import type { Navigate } from '../navigation'
 import { themeModes } from '../storage'
 import { radius, space, useThemeChoice, usePalette } from '../theme'
 
@@ -36,18 +38,53 @@ export function AccountScreen({
   learner,
   profile,
   onSignOut,
+  navigate,
 }: {
   learner: Learner
   profile: Profile
   onSignOut: () => Promise<void>
+  navigate: Navigate
 }) {
-  const { t } = useTranslation(['auth', 'mobile'])
+  const { t } = useTranslation(['auth', 'mobile', 'accounts'])
   const signOut = useExclusive(useMutation({ mutationFn: onSignOut }))
+  const adult = profile.role === 'PARENT'
+  type Link = [string, string, Parameters<Navigate>[0]]
+  const links: Link[] = adult
+    ? [
+        ['accounts:familyLink', 'accounts:familyHelp', { name: 'family' }],
+        ...(profile.operator
+          ? [
+              [
+                'accounts:approvalsLink',
+                'accounts:approvalsHelp',
+                { name: 'approvals' },
+              ] satisfies Link,
+            ]
+          : []),
+      ]
+    : [
+        [
+          'accounts:transparencyLink',
+          'accounts:transparencyHelp',
+          { name: 'oversight' },
+        ],
+      ]
   return (
     <>
       <ProfileCard learner={learner} profile={profile} />
       <PreferencesPanel />
-      <DevicesPanel learner={learner} />
+      <Panel>
+        {links.map(([title, detail, route]) => (
+          <LinkRow
+            key={title}
+            title={t(title)}
+            detail={t(detail)}
+            onPress={() => navigate(route)}
+          />
+        ))}
+      </Panel>
+      {/* A child's devices are managed by its parents. */}
+      {adult && <DevicesPanel learner={learner} />}
       <Panel>
         <Body muted>{t('mobile:signOutHelp')}</Body>
         {signOut.isError && <RequestError error={signOut.error} />}
@@ -72,7 +109,10 @@ function ProfileCard({
 }) {
   const { t } = useTranslation(['auth', 'mobile'])
   const palette = usePalette()
-  const photo = useProfilePhoto(learner)
+  const photo = useProfilePhoto(
+    learner,
+    profile.privileges.includes('profile.photo'),
+  )
   const image = photo.data?.image
   const size = 64
   return (

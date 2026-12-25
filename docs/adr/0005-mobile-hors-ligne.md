@@ -69,3 +69,13 @@ Avec ces dépendances, le bundle Hermes produit par `expo export --platform andr
 - Chaque écriture rechiffre tout le cache en JavaScript, au plus une fois par seconde. La vitesse sur les téléphones de la famille reste à mesurer.
 - Le `buster` change à chaque APK de la CI : une mise à jour repart sans cache, puis le reconstitue dès que le réseau répond.
 - Les tests jest-expo simulent `expo-file-system`, `expo-crypto` et le magasin sécurisé ; le Keystore réel et l’autolinking sont vérifiés par `expo prebuild` et la CI.
+
+## Amendement du 25/12/2026 : droit retiré (phase 9, T1)
+
+Les comptes enfants ont des privilèges par fonctionnalité (ADR 0003 amendée). Un parent peut retirer un droit pendant que le téléphone garde des lectures de ce droit. Règle ajoutée :
+
+- un 403 `PRIVILEGE_REQUIRED` porte le code refusé (`params.privilege`). `handleError` (`src/session/useSession.ts`) retire alors les lectures qui en dépendent, d’après la table `privilegeQueryRoots` (`src/privileges.ts`), relit le profil et réécrit aussitôt le cache chiffré (`flush`) ;
+- une lecture encore affichée garde son erreur (« Demande à ton parent ») mais perd ses données, qui ne sont donc plus écrites sur le téléphone ; une lecture inactive est retirée. Retirer une requête affichée la ferait relire aussitôt, en boucle sur le même 403 ;
+- un téléphone hors ligne garde ces lectures jusqu’à son retour sur le réseau, dans la limite de 7 jours, comme pour un appareil révoqué.
+
+La table suit les clés de requête de l’app : un nouvel écran qui lit des données sous privilège y ajoute la racine de sa clé.

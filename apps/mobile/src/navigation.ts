@@ -28,6 +28,9 @@ export type Route =
   | { name: 'progress'; view: ProgressView }
   | { name: 'library' }
   | { name: 'account' }
+  | { name: 'family' }
+  | { name: 'approvals' }
+  | { name: 'oversight' }
 
 export type Navigate = (route: Route) => void
 

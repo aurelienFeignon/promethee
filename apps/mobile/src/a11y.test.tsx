@@ -3,7 +3,12 @@ import { App } from './App'
 import { inaccessibleControls } from './test/a11y'
 import {
   accountReads,
+  info,
   learning,
+  mockApi,
+  homeReads,
+  parentProfile,
+  resume,
   lessonPath,
   secureStore,
   server,
@@ -126,9 +131,60 @@ it('names, gives a role and a 48 dp target to every control of each screen', asy
   report.library = await audit('Déposer un fichier STL')
   await home()
   await press('button', 'Mon compte')
-  report.account = await audit('Appareils connectés')
+  report.account = await audit(/^Ce que voient tes parents/, 'link')
 
   // Each screen has controls, all of them accessible.
+  for (const [name, [pressables, ...problems]] of Object.entries(report)) {
+    expect([name, problems]).toEqual([name, []])
+    expect(pressables).toBeGreaterThan(3)
+  }
+}, 60_000)
+
+it('keeps the family screens of a parent accessible', async () => {
+  const child = {
+    id: parentProfile.id.replace(/2$/, '3'),
+    displayName: 'Louve',
+    username: 'louve',
+    age: 11,
+    guardians: [{ id: parentProfile.id, displayName: 'Papa' }],
+    privileges: [],
+    blocks: [{ code: 'projects.read', by: 'Papa', mine: true }],
+  }
+  mockApi({
+    'GET /info': info,
+    'GET /me': { body: parentProfile },
+    ...homeReads,
+    ...accountReads,
+    'GET /me/resume': resume,
+    'GET /children': { body: [child] },
+    [`GET /children/${child.id}/journal`]: {
+      body: { entries: [], hasMore: false },
+    },
+    [`GET /children/${child.id}/devices`]: { body: [] },
+    'GET /accounts/pending': {
+      body: [
+        {
+          id: child.id,
+          displayName: 'Maman',
+          email: 'maman@example.com',
+          createdAt: day,
+        },
+      ],
+    },
+  })
+  await render(<App server={server} retry={false} />)
+  const report: Record<string, [number, ...string[]]> = {}
+  await press('button', 'Mon compte')
+  report.account = await audit('Appareils connectés')
+  await fireEvent.press(
+    await screen.findByRole('link', { name: /^Famille et droits/ }),
+  )
+  report.family = await audit('Louve')
+  await press('button', 'Retour')
+  await fireEvent.press(
+    await screen.findByRole('link', { name: /^Comptes à valider/ }),
+  )
+  report.approvals = await audit('Valider le compte de Maman', 'button')
   for (const [name, [pressables, ...problems]] of Object.entries(report)) {
     expect([name, problems]).toEqual([name, []])
     expect(pressables).toBeGreaterThan(3)

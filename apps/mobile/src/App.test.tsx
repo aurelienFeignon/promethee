@@ -86,7 +86,7 @@ it('connects a device from the first launch to the resume card, then signs out',
   expect(calls[0]!.headers['cf-access-token']).toBe(token)
   expect(stored('access')).toMatchObject({ token })
   await fireEvent.changeText(
-    screen.getByLabelText('Adresse e-mail'),
+    screen.getByLabelText('E-mail ou identifiant'),
     'louve@example.com',
   )
   await fireEvent.changeText(screen.getByLabelText('Mot de passe'), 'secret')
@@ -240,7 +240,7 @@ it('shows sign-in errors and clears the password', async () => {
     'POST /auth/devices': apiError('DEVICE_LIMIT', 409, { limit: 20 }),
   })
   await render(<App server={server} retry={false} />)
-  const email = await screen.findByLabelText('Adresse e-mail')
+  const email = await screen.findByLabelText('E-mail ou identifiant')
   await fireEvent.changeText(email, 'louve@example.com')
   await fireEvent.changeText(screen.getByLabelText('Mot de passe'), 'other')
   await fireEvent.press(screen.getByRole('button', { name: 'Se connecter' }))

@@ -43,6 +43,15 @@ Toutes les écritures de l’app (projets, inventaire, matériel, leçon, valida
 
 La navigation est une pile d’états (`src/navigation.ts`), sans routeur : chaque écran a sa page, remise en haut, et le bouton retour d’Android dépile jusqu’à l’accueil. La table `src/routes.tsx` donne pour chaque route son titre, sa clé et son écran ; un nouvel écran y ajoute son entrée. Le contenu publié (catalogue, parcours, leçon) et le profil restent en cache 5 minutes ; les données de l’apprenant sont rafraîchies par les écritures, et les données partagées de l’atelier ne sont jamais gardées fraîches. Une bibliothèque comme React Navigation n’apporterait rien à onze écrans et alourdirait l’APK. Les composants partagés (`src/components/ui.tsx`), dont `PageControls` pour les listes paginées, `Title` pour les titres, `Tabs` pour les onglets, `LinkRow` pour une ligne de liste qui ouvre un écran, `Chip` et `ChipGroup` pour les filtres et les options courtes, et `Field` avec son aide ou son erreur, respectent la cible tactile de 48 dp, 56 dp pour les réponses, et suivent le thème clair ou sombre du système, ou celui choisi dans « Mon compte », avec `@promethee/design-tokens`.
 
+## Comptes parent et enfant
+
+L’app reprend les écrans de comptes du site (`apps/web/src/features/accounts`), avec les mêmes routes et les mêmes clés (`children`, `privilege-journal`, `child-devices`, `pending-adults`, `oversight`). La création d’un compte et la page d’attente restent sur le site : l’API refuse de connecter un appareil à un compte en attente.
+
+- **Connexion** : un adulte se connecte par son adresse, un enfant par son identifiant. L’appareil d’un enfant demande en plus l’adresse et le mot de passe d’un parent lié (réponse `GUARDIAN_REQUIRED`) ; ils ne sont pas gardés. Renouveler la clé reste libre.
+- **Mon compte** : « Famille et droits » et, pour l’exploitant, « Comptes à valider » ; pour un enfant, « Ce que voient tes parents ». Les appareils d’un enfant sont gérés par ses parents : l’enfant ne voit pas la liste et se déconnecte de son propre appareil. La photo n’est lue qu’avec le droit `profile.photo`.
+- **Famille et droits** : rattacher un enfant par son code, puis une case par fonctionnalité et par extension, les paliers de l’assistant affichés et fermés, la reconfirmation du mot de passe (10 minutes) avant d’ouvrir un droit, le second parent, les appareils et le journal. Le mois de naissance se corrige sur le site.
+- **Droit refusé** : un 403 affiche « Demande à ton parent ». Il retire du cache, sur le téléphone aussi, les lectures du code refusé (amendement de l’ADR 0005, `src/privileges.ts`).
+
 ## Illustrations
 
 Les cartes du catalogue et l’en-tête d’un parcours portent l’illustration Stitch du site, décorative et masquée aux lecteurs d’écran. `courseArt` (`src/learning/presentation.ts`) reprend la correspondance de `apps/web/src/features/curriculum/coursePresentation.ts`. Les images sont des copies de `apps/web/src/assets/stitch` dans `assets/stitch/` (512 × 279, moins de 45 Ko chacune), car une app n’importe pas les sources d’une autre. La maquette mobile de connexion n’a pas d’illustration : l’écran de connexion n’en a pas.

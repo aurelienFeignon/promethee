@@ -1,3 +1,4 @@
+import { workshopPrivilegeCodes } from '@promethee/api-client'
 import * as SecureStore from 'expo-secure-store'
 
 export type Reply = { status?: number; body?: unknown; html?: boolean }
@@ -148,7 +149,20 @@ export const profile = {
   username: 'louve',
   displayName: 'Louve',
   role: 'CHILD',
+  status: 'ACTIVE',
+  operator: false,
   age: 11,
+  privileges: [...workshopPrivilegeCodes],
+}
+/** An approved parent, operator of the workshop. */
+export const parentProfile = {
+  ...profile,
+  id: '9f7d4f08-2d43-4b61-9c39-2f1ab8a0f002',
+  username: 'papa',
+  displayName: 'Papa',
+  role: 'PARENT',
+  operator: true,
+  age: null,
 }
 export const device = {
   id: '5b0f7c1e-8a52-4a3b-9b4e-0c6f0d1a0001',

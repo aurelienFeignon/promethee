@@ -6,6 +6,7 @@ import {
   device,
   info,
   mockApi,
+  parentProfile,
   profile,
   resume,
   secureStore,
@@ -60,7 +61,7 @@ it('shows the profile with its photo, or its initial', async () => {
     uri: 'data:image/jpeg;base64,aGVsbG8gd29ybGQ=',
   })
   expect(screen.getByRole('header', { name: 'Louve' })).toBeOnTheScreen()
-  expect(screen.getByText('Profil apprenant')).toBeOnTheScreen()
+  expect(screen.getByText('Profil enfant')).toBeOnTheScreen()
   expect(
     screen.getByText('La photo de profil se change sur le site.'),
   ).toBeOnTheScreen()
@@ -99,7 +100,7 @@ it('applies the theme kept at launch', async () => {
 })
 
 it('revokes another device, and lets this one sign out', async () => {
-  const calls = accountServer()
+  const calls = accountServer({ 'GET /me': { body: parentProfile } })
   await openAccount()
   expect(await screen.findByText('Tablette du salon')).toBeOnTheScreen()
   expect(screen.getByText('Cet appareil')).toBeOnTheScreen()
@@ -133,6 +134,7 @@ it('revokes another device, and lets this one sign out', async () => {
 
 it('reads the devices again when a revocation fails', async () => {
   const calls = accountServer({
+    'GET /me': { body: parentProfile },
     [`DELETE /auth/devices/${tablet.id}`]: apiError('NOT_FOUND', 404),
   })
   await openAccount()
@@ -148,7 +150,10 @@ it('reads the devices again when a revocation fails', async () => {
 })
 
 it('tells when no device is connected', async () => {
-  accountServer({ 'GET /auth/devices': { body: [] } })
+  accountServer({
+    'GET /me': { body: parentProfile },
+    'GET /auth/devices': { body: [] },
+  })
   await openAccount()
   expect(
     await screen.findByText('Aucun appareil mobile n’est connecté.'),
