@@ -7,6 +7,7 @@ import { workshopPrivilegeCodes } from '@promethee/contracts'
 import type { WorkshopPrivilegeCode } from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
 import { createApp } from '../app'
+import { hashPassword } from '../modules/auth/password'
 import type { AuthOptions } from '../modules/auth/routes'
 
 type Database = Awaited<ReturnType<typeof createDatabase>>
@@ -123,11 +124,71 @@ export async function createHarness(
     return { ...account, guardianId, cookie: 'promethee_session=' + token }
   }
 
+  let address = 0
+  /**
+   * A request of the API under `/api/v1`, from the allowed origin. Each
+   * comes from its own address, under its own attempt limits, unless
+   * `remoteAddress` names one.
+   */
+  function send(
+    method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE',
+    url: string,
+    {
+      cookie,
+      payload,
+      remoteAddress = `10.100.${Math.floor(++address / 250)}.${address % 250}`,
+      headers = {},
+    }: {
+      cookie?: string
+      payload?: object
+      remoteAddress?: string
+      headers?: Record<string, string>
+    } = {},
+  ) {
+    return app.inject({
+      method,
+      url: '/api/v1' + url,
+      remoteAddress,
+      headers: { origin, ...(cookie && { cookie }), ...headers },
+      ...(payload && { payload }),
+    })
+  }
+
+  const hashes = new Map<string, Promise<string>>()
+  /**
+   * Creates an approved adult with `password`, hashed once per harness,
+   * and signs it in by the browser: its session can be reconfirmed.
+   */
+  async function signInWithPassword(
+    password: string,
+    {
+      email = `${randomUUID()}@example.com`,
+      operator = false,
+    }: { email?: string; operator?: boolean } = {},
+  ) {
+    if (!hashes.has(password)) hashes.set(password, hashPassword(password))
+    const account = await database.auth.createAccount({
+      email,
+      displayName: email.split('@')[0]!,
+      role: 'PARENT',
+      passwordHash: await hashes.get(password)!,
+      isOperator: operator,
+      householdId: testHousehold,
+    })
+    const login = await send('POST', '/auth/login', {
+      payload: { email, password },
+    })
+    if (login.statusCode !== 200)
+      throw new Error(`Sign-in refused: ${login.statusCode}`)
+    const cookie = String(login.headers['set-cookie']).split(';')[0]!
+    return { ...account, cookie }
+  }
+
   async function close() {
     await app.close()
     await database.close()
     await rm(folder, { recursive: true, force: true })
   }
 
-  return { app, database, folder, signIn, close }
+  return { app, database, folder, signIn, signInWithPassword, send, close }
 }

@@ -38,7 +38,7 @@ const environmentSchema = z.object({
     .string()
     .optional()
     .transform((value) => value || undefined),
-  /** Stand-in verifier of the end-to-end tests, refused in production. */
+  /** Stand-in verifier of the end-to-end tests, under NODE_ENV=test only. */
   PROMETHEE_TEST_KEY_VERIFIER: z.literal('stub').optional(),
   // The assistant never goes through the Vercel gateway that `ai` embeds
   // (ADR 0006): its credentials stop the start, even empty.
@@ -54,9 +54,9 @@ const environmentSchema = z.object({
 export const environment = environmentSchema
   .refine(
     ({ NODE_ENV, PROMETHEE_TEST_KEY_VERIFIER }) =>
-      !(NODE_ENV === 'production' && PROMETHEE_TEST_KEY_VERIFIER),
+      !PROMETHEE_TEST_KEY_VERIFIER || NODE_ENV === 'test',
     {
-      error: 'PROMETHEE_TEST_KEY_VERIFIER is refused in production',
+      error: 'PROMETHEE_TEST_KEY_VERIFIER is accepted under NODE_ENV=test only',
       path: ['PROMETHEE_TEST_KEY_VERIFIER'],
     },
   )

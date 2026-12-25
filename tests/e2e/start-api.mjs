@@ -7,8 +7,8 @@ import { pathToFileURL } from 'node:url'
 
 const directory = mkdtempSync(join(tmpdir(), 'promethee-e2e-'))
 // A keyring key of the run only, removed with its folder. Provider keys are
-// checked by the stand-in verifier, refused in production: no call to a
-// provider, and only fake keys.
+// checked by the stand-in verifier, accepted under NODE_ENV=test only: no
+// call to a provider, and only fake keys.
 const keyring = join(directory, 'ai-keyring')
 writeFileSync(keyring, randomBytes(32), { mode: 0o400 })
 const env = {
@@ -17,6 +17,7 @@ const env = {
   DATABASE_URL: pathToFileURL(join(directory, 'test.db')).href,
   AI_KEYRING_FILE: keyring,
   PROMETHEE_TEST_KEY_VERIFIER: 'stub',
+  NODE_ENV: 'test',
 }
 process.on('exit', () => rmSync(directory, { recursive: true, force: true }))
 const result = spawnSync('pnpm', ['db:migrate'], { env, stdio: 'inherit' })

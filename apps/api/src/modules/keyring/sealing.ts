@@ -1,4 +1,5 @@
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto'
+import type { SealedKey } from '@promethee/database'
 import { keyringKeyBytes } from './key-file.js'
 
 /** What a sealed key is bound to: its AAD `credentialId|ownerId|provider`. */
@@ -6,12 +7,6 @@ export interface SealingContext {
   id: string
   ownerId: string
   provider: string
-}
-
-export interface Sealed {
-  ciphertext: Uint8Array<ArrayBuffer>
-  iv: Uint8Array<ArrayBuffer>
-  tag: Uint8Array<ArrayBuffer>
 }
 
 const algorithm = 'aes-256-gcm'
@@ -34,7 +29,7 @@ export function createSealer(keyringKey: Uint8Array) {
     throw new Error(`The keyring key must be ${keyringKeyBytes} bytes`)
   const key = Buffer.from(keyringKey)
   return {
-    seal(context: SealingContext, secret: string): Sealed {
+    seal(context: SealingContext, secret: string): SealedKey {
       const iv = randomBytes(ivBytes)
       const cipher = createCipheriv(algorithm, key, iv, {
         authTagLength: tagBytes,
@@ -51,7 +46,7 @@ export function createSealer(keyringKey: Uint8Array) {
       }
     },
     /** The key in clear; throws when the AAD, the KEK or a byte differs. */
-    open(context: SealingContext, { ciphertext, iv, tag }: Sealed): string {
+    open(context: SealingContext, { ciphertext, iv, tag }: SealedKey): string {
       if (iv.length !== ivBytes || tag.length !== tagBytes)
         throw new Error('Malformed sealed key')
       const decipher = createDecipheriv(algorithm, key, iv, {

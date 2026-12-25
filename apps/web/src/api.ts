@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { createApiClient } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
@@ -13,4 +14,18 @@ export function useApiClient() {
       }),
     [i18n],
   )
+}
+
+/**
+ * What the server says of itself, in the interface language: the home
+ * page shows it, the keyring reads whether the assistant may run.
+ */
+export function useInfo() {
+  const { i18n } = useTranslation()
+  const client = useApiClient()
+  return useQuery({
+    queryKey: ['info', resolveLocale(i18n.resolvedLanguage)],
+    queryFn: ({ signal }) => client.getInfo(signal),
+    retry: false,
+  })
 }

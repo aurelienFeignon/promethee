@@ -1,7 +1,6 @@
 import { randomBytes, randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { DatabaseSync } from 'node:sqlite'
 import {
   afterAll,
   afterEach,
@@ -13,9 +12,9 @@ import {
   vi,
 } from 'vitest'
 import type { ProviderCredential } from '@promethee/contracts'
-import { createHarness, origin, testHousehold } from '../../test/harness'
+import type { SealedKey } from '@promethee/database'
+import { createHarness, origin } from '../../test/harness'
 import { toActor } from '../access/access'
-import { hashPassword } from '../auth/password'
 import { createSealer } from './sealing'
 import { credentialServesChild } from './serving'
 import type { KeyCheck, KeyVerifier } from './verifier'
@@ -27,12 +26,13 @@ const sealer = createSealer(randomBytes(32))
 const verify = vi.fn<KeyVerifier>()
 const logs: string[] = []
 let harness: Awaited<ReturnType<typeof createHarness>>
-let passwordHash: string
-let address = 0
 /** Credentials read as gone at replacement, as when deleted meanwhile. */
 const vanishing = new Set<string>()
 /** Every key sent in this file, looked for in the logs and the base. */
 const sent: string[] = []
+/** The sealed keys written to the repository, by credential. */
+const written = new Map<string, SealedKey>()
+const keep = ({ ciphertext, iv, tag }: SealedKey) => ({ ciphertext, iv, tag })
 
 beforeAll(async () => {
   harness = await createHarness(
@@ -40,13 +40,15 @@ beforeAll(async () => {
       keyring: {
         repository: {
           ...database.credentials,
-          replace: ((id, ...rest) =>
-            vanishing.has(id)
-              ? Promise.resolve(null)
-              : database.credentials.replace(
-                  id,
-                  ...rest,
-                )) as typeof database.credentials.replace,
+          create: (data, limit) => {
+            written.set(data.id, keep(data))
+            return database.credentials.create(data, limit)
+          },
+          replace: (id, ownerId, data) => {
+            if (vanishing.has(id)) return Promise.resolve(null)
+            written.set(id, keep(data))
+            return database.credentials.replace(id, ownerId, data)
+          },
         },
         sealer,
         verify,
@@ -55,7 +57,21 @@ beforeAll(async () => {
     undefined,
     logs,
   )
-  passwordHash = await hashPassword(password)
+  // A careless handler: it logs the body of every request, at the top,
+  // one and two levels down. The redaction must hide it all.
+  harness.app.addHook('preHandler', async (request) => {
+    if (request.body === undefined) return
+    // Copies: the redaction must not touch the body the handler reads.
+    const body = () => structuredClone(request.body)
+    request.log.info(
+      {
+        body: body(),
+        request: { body: body() },
+        err: { cause: { body: body() } },
+      },
+      'Test body logged',
+    )
+  })
 })
 afterAll(() => harness?.close())
 beforeEach(() => {
@@ -64,37 +80,11 @@ beforeEach(() => {
 })
 afterEach(() => vi.useRealTimers())
 
-function send(
-  method: 'GET' | 'POST' | 'PUT' | 'DELETE',
-  url: string,
-  { cookie, payload }: { cookie?: string; payload?: object } = {},
-) {
-  return harness.app.inject({
-    method,
-    url: '/api/v1' + url,
-    remoteAddress: `10.30.${Math.floor(++address / 250)}.${address % 250}`,
-    headers: { origin, ...(cookie && { cookie }) },
-    ...(payload && { payload }),
-  })
-}
+const send: (typeof harness)['send'] = (...request) => harness.send(...request)
+const adult = () => harness.signInWithPassword(password)
 
-/** An approved adult signed in by the browser, with its password. */
-async function adult() {
-  const email = `${randomUUID()}@example.com`
-  const account = await harness.database.auth.createAccount({
-    email,
-    displayName: 'Parent',
-    role: 'PARENT',
-    passwordHash,
-    householdId: testHousehold,
-  })
-  const login = await send('POST', '/auth/login', {
-    payload: { email, password },
-  })
-  expect(login.statusCode).toBe(200)
-  const cookie = String(login.headers['set-cookie']).split(';')[0]!
-  return { ...account, cookie }
-}
+/** The sealed key of a credential, as last written. */
+const storedKey = (id: string) => written.get(id)!
 
 async function reconfirmed() {
   const parent = await adult()
@@ -104,6 +94,22 @@ async function reconfirmed() {
   })
   expect(response.statusCode).toBe(200)
   return parent
+}
+
+/** A key stored directly, without the route nor its attempts. */
+async function stored(ownerId: string, id = randomUUID()) {
+  await harness.database.credentials.create(
+    {
+      id,
+      ownerId,
+      provider: 'ANTHROPIC',
+      label: 'Stockée',
+      createdAt: new Date(),
+      ...sealer.seal({ id, ownerId, provider: 'ANTHROPIC' }, fakeKey('stored')),
+    },
+    5,
+  )
+  return id
 }
 
 function add(cookie: string, apiKey = fakeKey('add'), label = 'Atelier') {
@@ -133,16 +139,15 @@ describe('keyring routes', () => {
       createdAt: expect.any(String),
       verifiedAt: created.createdAt,
     })
-    expect(verify).toHaveBeenCalledWith('ANTHROPIC', apiKey)
+    expect(verify).toHaveBeenCalledWith('ANTHROPIC', apiKey, expect.anything())
     expect(response.body).not.toContain(apiKey)
     expect(await list(parent.cookie)).toEqual([created])
 
     // Sealed for this credential, this owner and this provider.
-    const stored = await harness.database.credentials.findForUse(created.id)
     expect(
       sealer.open(
         { id: created.id, ownerId: parent.id, provider: 'ANTHROPIC' },
-        stored!,
+        storedKey(created.id),
       ),
     ).toBe(apiKey)
   })
@@ -180,24 +185,11 @@ describe('keyring routes', () => {
     },
   )
 
-  it.each(['OPENAI', 'MISTRAL'])(
-    'refuses %s until T11, without calling it',
-    async (provider) => {
-      const parent = await reconfirmed()
-      const response = await send('POST', '/provider-credentials', {
-        cookie: parent.cookie,
-        payload: { provider, label: 'Plus tard', apiKey: fakeKey('later') },
-      })
-      expect(response.statusCode).toBe(409)
-      expect(response.json()).toEqual({
-        error: { code: 'FEATURE_UNAVAILABLE', params: { provider } },
-      })
-      expect(verify).not.toHaveBeenCalled()
-    },
-  )
-
   it.each([
     ['an unknown provider', { provider: 'GEMINI' }],
+    // OpenAI and Mistral come in T11.
+    ['OpenAI', { provider: 'OPENAI' }],
+    ['Mistral', { provider: 'MISTRAL' }],
     ['a short key', { apiKey: 'sk-ant-short' }],
     ['a key with a space', { apiKey: 'sk-ant-FAKE with-a-space-000000000' }],
     ['an empty label', { label: '   ' }],
@@ -235,11 +227,10 @@ describe('keyring routes', () => {
     })
     expect(replaced.verifiedAt > created.verifiedAt).toBe(true)
     expect(response.body).not.toContain(apiKey)
-    const stored = await harness.database.credentials.findForUse(created.id)
     expect(
       sealer.open(
         { id: created.id, ownerId: parent.id, provider: 'ANTHROPIC' },
-        stored!,
+        storedKey(created.id),
       ),
     ).toBe(apiKey)
 
@@ -317,17 +308,7 @@ describe('keyring routes', () => {
     // An adult whose session was never reconfirmed.
     const parent = await harness.signIn('PARENT', { operator: false })
     const id = randomUUID()
-    await harness.database.credentials.create({
-      id,
-      ownerId: parent.id,
-      provider: 'ANTHROPIC',
-      label: 'Atelier',
-      createdAt: new Date(),
-      ...sealer.seal(
-        { id, ownerId: parent.id, provider: 'ANTHROPIC' },
-        fakeKey('deleted'),
-      ),
-    })
+    await stored(parent.id, id)
     const remove = () =>
       send('DELETE', `/provider-credentials/${id}`, { cookie: parent.cookie })
     expect((await remove()).statusCode).toBe(204)
@@ -345,6 +326,28 @@ describe('keyring routes', () => {
       error: { code: 'CREDENTIAL_LIMIT', params: { limit: 5 } },
     })
     expect(verify).toHaveBeenCalledTimes(5)
+  })
+
+  it('keeps the limit under concurrent additions', async () => {
+    const parent = await reconfirmed()
+    for (let index = 0; index < 4; index++) await stored(parent.id)
+    // Both additions pass the first count before either is stored.
+    let calls = 0
+    let release!: () => void
+    const both = new Promise<void>((resolve) => (release = resolve))
+    verify.mockImplementation(async () => {
+      if (++calls === 2) release()
+      await both
+      return 'valid'
+    })
+    const answers = await Promise.all([add(parent.cookie), add(parent.cookie)])
+    expect(answers.map(({ statusCode }) => statusCode).sort()).toEqual([
+      201, 409,
+    ])
+    expect(
+      answers.find(({ statusCode }) => statusCode === 409)?.json(),
+    ).toEqual({ error: { code: 'CREDENTIAL_LIMIT', params: { limit: 5 } } })
+    expect(await list(parent.cookie)).toHaveLength(5)
   })
 
   it('limits the checks with the provider per adult', async () => {
@@ -368,71 +371,94 @@ describe('keyring routes', () => {
 })
 
 describe('child served by a credential', () => {
+  const accounts = () => harness.database.accounts
   /** The child's account as `can()` reads it at each request. */
   const actorOf = async (username: string) =>
     toActor((await harness.database.auth.findAccount({ username }))!)
+  /** An `ai.chat` grant, which no route opens before T5. */
+  const chat = (childId: string, actorId: string, on: boolean) =>
+    accounts().changePrivileges(
+      childId,
+      actorId,
+      on
+        ? { grant: [{ code: 'ai.chat', mode: 'WITH_ADULT' }], revoke: [] }
+        : { grant: [], revoke: ['ai.chat'] },
+      new Date(),
+    )
+  const serves = async (username: string, credentialId: string) =>
+    credentialServesChild(
+      harness.database.credentials,
+      await actorOf(username),
+      credentialId,
+    )
 
-  it('holds while the key and its owner, a guardian, remain', async () => {
-    const parent = await reconfirmed()
-    const created = (await add(parent.cookie)).json<ProviderCredential>()
+  it('serves with the key of the adult who granted ai.chat only', async () => {
+    const parent = await adult()
+    const key = await stored(parent.id)
     const child = await harness.signIn('CHILD', { guardian: parent.id })
-    const stranger = await harness.signIn('CHILD')
-    const { credentials } = harness.database
-    expect(
-      await credentialServesChild(
-        credentials,
-        await actorOf(child.username),
-        created.id,
-      ),
-    ).toBe(true)
-    // Not a guardian of this child; an adult is not served either.
-    expect(
-      await credentialServesChild(
-        credentials,
-        await actorOf(stranger.username),
-        created.id,
-      ),
-    ).toBe(false)
-    expect(
-      await credentialServesChild(
-        credentials,
-        await actorOf(parent.username),
-        created.id,
-      ),
-    ).toBe(false)
+    // Without an ai.chat grant, no key serves.
+    expect(await serves(child.username, key)).toBe(false)
+    expect(await chat(child.id, parent.id, true)).toEqual({ result: 'saved' })
+    expect(await serves(child.username, key)).toBe(true)
 
-    // Deleting the key cuts the child at once.
-    await send('DELETE', `/provider-credentials/${created.id}`, {
+    // The second guardian's key does not serve: it did not grant ai.chat.
+    const second = await adult()
+    const hash = randomUUID()
+    await accounts().openGuardianInvitation(
+      child.id,
+      parent.id,
+      hash,
+      new Date(Date.now() + 60_000),
+    )
+    await accounts().claim(second.id, hash, new Date())
+    expect((await actorOf(child.username)).guardianIds).toContain(second.id)
+    expect(await serves(child.username, await stored(second.id))).toBe(false)
+    // Neither another child, nor an adult, is served by it.
+    const stranger = await harness.signIn('CHILD')
+    await chat(stranger.id, stranger.guardianId!, true)
+    expect(await serves(stranger.username, key)).toBe(false)
+    expect(await serves(parent.username, key)).toBe(false)
+
+    // A revoked grant, then a deleted key, cut the child at once.
+    await chat(child.id, parent.id, false)
+    expect(await serves(child.username, key)).toBe(false)
+    await chat(child.id, parent.id, true)
+    expect(await serves(child.username, key)).toBe(true)
+    await send('DELETE', `/provider-credentials/${key}`, {
       cookie: parent.cookie,
     })
-    expect(
-      await credentialServesChild(
-        credentials,
-        await actorOf(child.username),
-        created.id,
-      ),
-    ).toBe(false)
+    expect(await serves(child.username, key)).toBe(false)
   })
 
-  it('stops with the account of its owner', async () => {
-    const parent = await reconfirmed()
-    const created = (await add(parent.cookie)).json<ProviderCredential>()
+  it.each([
+    [
+      'an owner awaiting approval',
+      { role: 'PARENT', status: 'PENDING_APPROVAL' },
+    ],
+    ['an owner who is not an adult', { role: 'CHILD', status: 'ACTIVE' }],
+  ] as const)('refuses the key of %s', async (_name, owner) => {
+    const parent = await adult()
     const child = await harness.signIn('CHILD', { guardian: parent.id })
-    const sqlite = new DatabaseSync(join(harness.folder, 'test.db'))
-    try {
-      sqlite.exec('PRAGMA foreign_keys = ON')
-      sqlite.prepare('DELETE FROM "User" WHERE id = ?').run(parent.id)
-    } finally {
-      sqlite.close()
-    }
-    expect(await harness.database.credentials.findForUse(created.id)).toBeNull()
+    const found = { ownerId: parent.id, grantedById: parent.id, owner }
     expect(
       await credentialServesChild(
-        harness.database.credentials,
+        { findForChild: async () => found },
         await actorOf(child.username),
-        created.id,
+        randomUUID(),
       ),
     ).toBe(false)
+    expect(
+      await credentialServesChild(
+        {
+          findForChild: async () => ({
+            ...found,
+            owner: { role: 'PARENT', status: 'ACTIVE' },
+          }),
+        },
+        await actorOf(child.username),
+        randomUUID(),
+      ),
+    ).toBe(true)
   })
 })
 
@@ -445,10 +471,22 @@ describe('secrecy of the keys', () => {
       body: { apiKey },
       req: { headers: { 'x-api-key': apiKey, authorization: apiKey } },
       headers: { cookie: apiKey, 'cf-access-token': apiKey },
+      err: { cause: { apiKey, body: apiKey } },
     })
     const line = logs.at(-1)!
     expect(line).not.toContain(apiKey)
     expect(line).toContain('[redacted]')
+  })
+
+  it('redacts the bodies a handler logs, down to two levels', () => {
+    const lines = logs.filter((line) => line.includes('Test body logged'))
+    expect(lines.length).toBeGreaterThan(10)
+    for (const line of lines) {
+      const { body, request, err } = JSON.parse(line) as Record<string, unknown>
+      expect(body).toBe('[redacted]')
+      expect(request).toEqual({ body: '[redacted]' })
+      expect(err).toEqual({ cause: { body: '[redacted]' } })
+    }
   })
 
   it('writes no key to the logs nor in clear to the base', async () => {

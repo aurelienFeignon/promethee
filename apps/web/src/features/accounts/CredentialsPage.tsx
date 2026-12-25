@@ -21,8 +21,7 @@ import {
   maxProviderKeyLength,
 } from '@promethee/api-client'
 import type { ProviderCredential } from '@promethee/api-client'
-import { resolveLocale } from '@promethee/i18n'
-import { useApiClient } from '../../api'
+import { useApiClient, useInfo } from '../../api'
 import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
@@ -81,16 +80,11 @@ function KeyFields({
  * password again; deleting never does.
  */
 export function CredentialsPage({ userId }: { userId: string }) {
-  const { t, i18n } = useTranslation(['accounts', 'errors'])
-  const language = resolveLocale(i18n.resolvedLanguage)
+  const { t } = useTranslation(['accounts', 'errors'])
   const client = useApiClient()
   const queryClient = useQueryClient()
   const queryKey = credentialsKey(userId)
-  const info = useQuery({
-    queryKey: ['info', language],
-    queryFn: ({ signal }) => client.getInfo(signal),
-    retry: false,
-  })
+  const info = useInfo()
   const credentials = useQuery({
     queryKey,
     queryFn: ({ signal }) => client.listCredentials(signal),
@@ -98,11 +92,14 @@ export function CredentialsPage({ userId }: { userId: string }) {
   const available = info.data?.aiAvailable === true
   const [fields, setFields] = useState(empty)
   const [replacing, setReplacing] = useState<ProviderCredential | null>(null)
-  const [replacement, setReplacement] = useState(empty)
   const [deleting, setDeleting] = useState<ProviderCredential | null>(null)
   /** The save the password unlocks, retried once it is confirmed. */
   const [waiting, setWaiting] = useState<(() => void) | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+  // The errors outlive the mutations: these are reset once settled, so
+  // that no key stays in clear in the cache of the mutations.
+  const [addError, setAddError] = useState<unknown>(null)
+  const [replaceError, setReplaceError] = useState<unknown>(null)
   const refresh = () => queryClient.invalidateQueries({ queryKey })
   // A save refused for want of a reconfirmation waits for the password.
   const onSaveError = (error: unknown, retry: () => void) => {
@@ -112,24 +109,36 @@ export function CredentialsPage({ userId }: { userId: string }) {
   const add = useMutation({
     mutationFn: (values: Fields) =>
       client.addCredential({ provider: 'ANTHROPIC', ...values }),
+    gcTime: 0,
     onSuccess: (created) => {
       setFields(empty)
       setNotice(t('keyAdded', { label: created.label }))
       return refresh()
     },
-    onError: (error, values) => onSaveError(error, () => add.mutate(values)),
+    onError: (error, values) => {
+      setAddError(error)
+      onSaveError(error, () => save(values))
+    },
+    onSettled: () => {
+      add.reset()
+    },
   })
   const replace = useMutation({
     mutationFn: ({ id, values }: { id: string; values: Fields }) =>
       client.replaceCredential(id, values),
+    gcTime: 0,
     onSuccess: (replaced) => {
       setReplacing(null)
-      setReplacement(empty)
       setNotice(t('keyReplaced', { label: replaced.label }))
       return refresh()
     },
-    onError: (error, variables) =>
-      onSaveError(error, () => replace.mutate(variables)),
+    onError: (error, variables) => {
+      setReplaceError(error)
+      onSaveError(error, () => change(variables))
+    },
+    onSettled: () => {
+      replace.reset()
+    },
   })
   const remove = useMutation({
     mutationFn: async (credential: ProviderCredential) => {
@@ -140,7 +149,10 @@ export function CredentialsPage({ userId }: { userId: string }) {
       setDeleting(null)
       setNotice(t('keyDeleted', { label: credential.label }))
     },
-    // A key already deleted elsewhere is gone too: refresh either way.
+    // A key already deleted elsewhere is gone: the dialog has no object.
+    onError: (error) => {
+      if (errorCode(error) === 'NOT_FOUND') setDeleting(null)
+    },
     onSettled: refresh,
   })
   const failure = (error: unknown) =>
@@ -148,10 +160,19 @@ export function CredentialsPage({ userId }: { userId: string }) {
       <Alert severity="error">{t(`errors:${errorCode(error)}`)}</Alert>
     ) : null
 
+  const save = (values: Fields) => {
+    setNotice(null)
+    setAddError(null)
+    add.mutate(values)
+  }
+  const change = (variables: { id: string; values: Fields }) => {
+    setNotice(null)
+    setReplaceError(null)
+    replace.mutate(variables)
+  }
   const submit = (event: FormEvent) => {
     event.preventDefault()
-    setNotice(null)
-    add.mutate(fields)
+    save(fields)
   }
 
   return (
@@ -160,6 +181,11 @@ export function CredentialsPage({ userId }: { userId: string }) {
       {info.isSuccess && !available && (
         <Alert severity="info">{t('keysUnavailable')}</Alert>
       )}
+      <QueryState
+        error={info.error}
+        fetching={info.isFetching}
+        retry={() => void info.refetch()}
+      />
       {notice && <Typography role="status">{notice}</Typography>}
       {available && (
         <SurfacePanel>
@@ -171,7 +197,7 @@ export function CredentialsPage({ userId }: { userId: string }) {
               {t('keyProvider', { provider: t('provider_ANTHROPIC') })}
             </Typography>
             <Alert severity="warning">{t('keysAdvice')}</Alert>
-            {failure(add.error)}
+            {failure(addError)}
             <KeyFields
               idPrefix="new-key"
               fields={fields}
@@ -198,7 +224,7 @@ export function CredentialsPage({ userId }: { userId: string }) {
       {credentials.data?.length === 0 && (
         <Typography color="text.secondary">{t('keysEmpty')}</Typography>
       )}
-      {failure(remove.error)}
+      {!deleting && failure(remove.error)}
       {credentials.data && credentials.data.length > 0 && (
         <Stack component="ul" spacing={2} sx={{ m: 0, p: 0 }}>
           {credentials.data.map((credential) => (
@@ -231,8 +257,7 @@ export function CredentialsPage({ userId }: { userId: string }) {
                         label: credential.label,
                       })}
                       onClick={() => {
-                        replace.reset()
-                        setReplacement({ label: credential.label, apiKey: '' })
+                        setReplaceError(null)
                         setReplacing(credential)
                       }}
                     >
@@ -262,18 +287,13 @@ export function CredentialsPage({ userId }: { userId: string }) {
       {replacing && (
         <ReplaceDialog
           credential={replacing}
-          fields={replacement}
-          onChange={setReplacement}
           pending={replace.isPending}
-          error={failure(replace.error)}
+          error={failure(replaceError)}
           onCancel={() => {
+            replace.reset()
             setReplacing(null)
-            setReplacement(empty)
           }}
-          onSubmit={() => {
-            setNotice(null)
-            replace.mutate({ id: replacing.id, values: replacement })
-          }}
+          onSubmit={(values) => change({ id: replacing.id, values })}
         />
       )}
       <Dialog
@@ -286,7 +306,10 @@ export function CredentialsPage({ userId }: { userId: string }) {
           {t('keyDeleteTitle', { label: deleting?.label ?? '' })}
         </DialogTitle>
         <DialogContent>
-          <Typography>{t('keyDeleteHelp')}</Typography>
+          <Stack spacing={2}>
+            {failure(remove.error)}
+            <Typography>{t('keyDeleteHelp')}</Typography>
+          </Stack>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setDeleting(null)}>{t('cancel')}</Button>
@@ -302,9 +325,13 @@ export function CredentialsPage({ userId }: { userId: string }) {
       </Dialog>
       <ReconfirmDialog
         open={waiting !== null}
-        id="reconfirm-keys"
         help={t('keyReconfirmHelp')}
-        onCancel={() => setWaiting(null)}
+        onCancel={() => {
+          // The retry holds the key: it goes with the cancellation.
+          setWaiting(null)
+          add.reset()
+          replace.reset()
+        }}
         onConfirmed={() => {
           setWaiting(null)
           waiting?.()
@@ -314,25 +341,23 @@ export function CredentialsPage({ userId }: { userId: string }) {
   )
 }
 
+/** Replacement of a key: its own fields, emptied with the dialog. */
 function ReplaceDialog({
   credential,
-  fields,
-  onChange,
   pending,
   error,
   onCancel,
   onSubmit,
 }: {
   credential: ProviderCredential
-  fields: Fields
-  onChange: (fields: Fields) => void
   pending: boolean
   error: ReactNode
   onCancel: () => void
-  onSubmit: () => void
+  onSubmit: (fields: Fields) => void
 }) {
   const { t } = useTranslation('accounts')
   const titleId = useId()
+  const [fields, setFields] = useState({ label: credential.label, apiKey: '' })
   return (
     <Dialog
       open
@@ -345,7 +370,7 @@ function ReplaceDialog({
         component="form"
         onSubmit={(event) => {
           event.preventDefault()
-          onSubmit()
+          onSubmit(fields)
         }}
       >
         <DialogTitle id={titleId}>
@@ -357,7 +382,7 @@ function ReplaceDialog({
             <KeyFields
               idPrefix="replace-key"
               fields={fields}
-              onChange={onChange}
+              onChange={setFields}
             />
           </Stack>
         </DialogContent>

@@ -5,6 +5,8 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
+import { PrismaClient } from '../generated/prisma/client.js'
 import { createDatabase } from './index'
 
 /**
@@ -17,6 +19,12 @@ const target = '20261226120000_provider_credentials'
 let folder: string
 let filename: string
 let database: Awaited<ReturnType<typeof createDatabase>>
+/**
+ * A second connection through the same SQLite library as the API's: a
+ * connection of another copy (node:sqlite) would break the file locks of
+ * the process once closed.
+ */
+let raw: PrismaClient
 const ids = { papa: randomUUID(), louve: randomUUID(), maman: randomUUID() }
 const sealed = (byte: number) => ({
   ciphertext: new Uint8Array([byte, byte, byte]),
@@ -95,10 +103,15 @@ beforeAll(async () => {
     sqlite.close()
   }
   database = await createDatabase(pathToFileURL(filename).href)
+  raw = new PrismaClient({
+    adapter: new PrismaBetterSqlite3({ url: filename }),
+  })
+  await raw.$executeRawUnsafe('PRAGMA foreign_keys = ON')
 })
 
 afterAll(async () => {
   await database?.close()
+  await raw?.$disconnect()
   await rm(folder, { recursive: true, force: true })
 })
 
@@ -119,14 +132,17 @@ describe('credentials repository', () => {
   it('reaches only the keys of their owner', async () => {
     const now = new Date('2026-12-26T10:00:00.000Z')
     const id = randomUUID()
-    const created = await database.credentials.create({
-      id,
-      ownerId: ids.maman,
-      provider: 'ANTHROPIC',
-      label: 'Atelier',
-      createdAt: now,
-      ...sealed(1),
-    })
+    const created = await database.credentials.create(
+      {
+        id,
+        ownerId: ids.maman,
+        provider: 'ANTHROPIC',
+        label: 'Atelier',
+        createdAt: now,
+        ...sealed(1),
+      },
+      5,
+    )
     // Metadata only: the sealed key never leaves the repository.
     expect(created).toEqual({
       id,
@@ -155,32 +171,94 @@ describe('credentials repository', () => {
         ...sealed(3),
       }),
     ).toMatchObject({ label: 'Atelier 2', createdAt: now, verifiedAt: later })
-    expect(await database.credentials.findForUse(id)).toMatchObject({
-      ownerId: ids.maman,
-      ciphertext: new Uint8Array([3, 3, 3]),
-      owner: { role: 'PARENT', status: 'ACTIVE' },
+    expect(await database.credentials.findOwned(id, ids.maman)).toEqual({
+      provider: 'ANTHROPIC',
     })
+    const [row] = await raw.providerCredential.findMany({
+      where: { id },
+      select: { ciphertext: true },
+    })
+    expect(new Uint8Array(row!.ciphertext)).toEqual(new Uint8Array([3, 3, 3]))
     expect(await database.credentials.remove(id, ids.maman)).toBe(true)
-    expect(await database.credentials.findForUse(id)).toBeNull()
+    expect(await database.credentials.list(ids.maman)).toEqual([])
+    expect(
+      await database.credentials.replace(id, ids.maman, {
+        label: 'Partie',
+        verifiedAt: later,
+        ...sealed(4),
+      }),
+    ).toBeNull()
+  })
+
+  it('stores no key past the limit, counted with the write', async () => {
+    const key = (byte: number) => ({
+      id: randomUUID(),
+      ownerId: ids.maman,
+      provider: 'ANTHROPIC' as const,
+      label: `Clé ${byte}`,
+      createdAt: new Date(),
+      ...sealed(byte),
+    })
+    const [first, second] = await Promise.all([
+      database.credentials.create(key(5), 1),
+      database.credentials.create(key(6), 1),
+    ])
+    expect([first, second].filter(Boolean)).toHaveLength(1)
+    expect(await database.credentials.count(ids.maman)).toBe(1)
+    for (const { id } of await database.credentials.list(ids.maman))
+      await database.credentials.remove(id, ids.maman)
+  })
+
+  it('names the owner and the author of ai.chat, never the sealed key', async () => {
+    const id = randomUUID()
+    await database.credentials.create(
+      {
+        id,
+        ownerId: ids.maman,
+        provider: 'ANTHROPIC',
+        label: 'Enfant',
+        createdAt: new Date(),
+        ...sealed(7),
+      },
+      5,
+    )
+    // No ai.chat grant yet: nothing to serve.
+    expect(await database.credentials.findForChild(id, ids.louve)).toBeNull()
+    await raw.privilegeGrant.create({
+      data: {
+        childId: ids.louve,
+        code: 'ai.chat',
+        mode: 'WITH_ADULT',
+        grantedById: ids.maman,
+        grantedAt: new Date(),
+      },
+    })
+    expect(await database.credentials.findForChild(id, ids.louve)).toEqual({
+      ownerId: ids.maman,
+      owner: { role: 'PARENT', status: 'ACTIVE' },
+      grantedById: ids.maman,
+    })
+    expect(
+      await database.credentials.findForChild(randomUUID(), ids.louve),
+    ).toBeNull()
   })
 
   it('deletes the keys with the account of their owner', async () => {
     const id = randomUUID()
-    await database.credentials.create({
-      id,
-      ownerId: ids.papa,
-      provider: 'ANTHROPIC',
-      label: 'Maison',
-      createdAt: new Date(),
-      ...sealed(4),
-    })
-    const sqlite = new DatabaseSync(filename)
-    try {
-      sqlite.exec('PRAGMA foreign_keys = ON')
-      sqlite.prepare('DELETE FROM "User" WHERE id = ?').run(ids.papa)
-    } finally {
-      sqlite.close()
-    }
-    expect(await database.credentials.findForUse(id)).toBeNull()
+    await database.credentials.create(
+      {
+        id,
+        ownerId: ids.papa,
+        provider: 'ANTHROPIC',
+        label: 'Maison',
+        createdAt: new Date(),
+        ...sealed(4),
+      },
+      5,
+    )
+    expect(await database.credentials.list(ids.papa)).toHaveLength(1)
+    await raw.user.delete({ where: { id: ids.papa } })
+    expect(await database.credentials.list(ids.papa)).toEqual([])
+    expect(await database.credentials.findOwned(id, ids.papa)).toBeNull()
   })
 })

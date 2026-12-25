@@ -20,26 +20,31 @@ import { authRoutes } from './modules/auth/routes.js'
 import type { AuthOptions } from './modules/auth/routes.js'
 
 /**
- * Secrets never written to the logs (ADR 0006): the provider keys, the
- * session and Access credentials, and the bodies, the keyring's included.
+ * Secrets never written to the logs (ADR 0006): the provider keys and the
+ * bodies, the keyring's included, down to two levels of nesting (as in
+ * `err.cause.body`), and the session and Access headers of a request or of
+ * an object one level down (as in `req.headers`). Deeper paths are not
+ * covered: never log a secret there.
  */
-const secretHeaders = [
-  'authorization',
-  'cookie',
-  '["set-cookie"]',
-  '["x-api-key"]',
-  '["cf-access-token"]',
-  '["cf-access-jwt-assertion"]',
-]
-export const redactedPaths = [
+const redactedPaths = [
   'apiKey',
   '*.apiKey',
+  '*.*.apiKey',
   'body',
   '*.body',
-  ...secretHeaders.flatMap((header) => {
-    const path = header.startsWith('[') ? header : `.${header}`
-    return [`headers${path}`, `*.headers${path}`]
-  }),
+  '*.*.body',
+  'headers.authorization',
+  'headers.cookie',
+  'headers["set-cookie"]',
+  'headers["x-api-key"]',
+  'headers["cf-access-token"]',
+  'headers["cf-access-jwt-assertion"]',
+  '*.headers.authorization',
+  '*.headers.cookie',
+  '*.headers["set-cookie"]',
+  '*.headers["x-api-key"]',
+  '*.headers["cf-access-token"]',
+  '*.headers["cf-access-jwt-assertion"]',
 ]
 
 interface AppOptions {

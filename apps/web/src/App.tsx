@@ -16,6 +16,7 @@ import { ResumeCard } from './features/curriculum/ResumeCard'
 import { featuredCourse } from './features/curriculum/coursePresentation'
 import { lessonPath } from './features/curriculum/lessonPath'
 import { raisedSx } from './theme'
+import { useInfo } from './api'
 
 // A row of two tiles on small screens, a column beside the welcome text.
 const metricSx = {
@@ -33,11 +34,7 @@ export default function App({ profile }: { profile?: Profile }) {
   ])
   const language = resolveLocale(i18n.resolvedLanguage)
   const client = createApiClient({ getLanguage: () => language })
-  const info = useQuery({
-    queryKey: ['info', language],
-    queryFn: ({ signal }) => client.getInfo(signal),
-    retry: false,
-  })
+  const info = useInfo()
   const catalog = useQuery({
     queryKey: ['catalog', language],
     queryFn: ({ signal }) => client.getCatalog(signal),

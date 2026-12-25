@@ -137,8 +137,6 @@
   "keyAddTitle": "Ajouter une clé",
   "keyProvider": "Fournisseur : {provider}",
   "provider_ANTHROPIC": "Anthropic",
-  "provider_OPENAI": "OpenAI",
-  "provider_MISTRAL": "Mistral",
   "keyLabel": "Nom de la clé",
   "keySecret": "Clé d’API",
   "keySecretHelp": "Copie-la depuis la console du fournisseur. Elle ne sera plus affichée.",

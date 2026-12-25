@@ -1,19 +1,12 @@
 import { z } from 'zod'
 
 /**
- * Keyring of the provider keys (ADR 0006, T2). OpenAI and Mistral are
- * known for T11, for the adults only, and refused until then.
+ * Keyring of the provider keys (ADR 0006, T2). OpenAI and Mistral come in
+ * T11, for the adults only: they join this list and the Prisma enum then.
  */
-export const aiProviders = ['ANTHROPIC', 'OPENAI', 'MISTRAL'] as const
-export const enabledAiProviders = ['ANTHROPIC'] as const
+export const aiProviders = ['ANTHROPIC'] as const
 export const aiProviderSchema = z.enum(aiProviders)
 export type AiProvider = z.infer<typeof aiProviderSchema>
-export type EnabledAiProvider = (typeof enabledAiProviders)[number]
-
-export const isEnabledAiProvider = (
-  provider: AiProvider,
-): provider is EnabledAiProvider =>
-  (enabledAiProviders as readonly string[]).includes(provider)
 
 /** Keys an adult may hold at once. */
 export const maxCredentialsPerAdult = 5

@@ -47,7 +47,7 @@ import type { Actor } from '../access/access.js'
 import { ruleOf } from '../access/route-privileges.js'
 import { accountsRoutes } from '../accounts/routes.js'
 import { startPurge } from '../accounts/purge.js'
-import { createAttemptLimiter } from './attempts.js'
+import { createAttemptLimiter, refuseAttempt } from './attempts.js'
 import { createReconfirmations } from './reconfirmations.js'
 import { keyringRoutes } from '../keyring/routes.js'
 import type { KeyringOptions } from '../keyring/routes.js'
@@ -319,8 +319,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
         ? ({ allowed: false, retryAfter: 5 } as const)
         : signIns.take(request.ip, now)
     if (!attempt.allowed) {
-      reply.header('Retry-After', attempt.retryAfter)
-      reply.status(429).send({ error: { code: 'TOO_MANY_ATTEMPTS' } })
+      void refuseAttempt(reply, attempt)
       return
     }
     activeChecks++
@@ -477,10 +476,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
     },
     async (request, reply) => {
       const attempt = signUps.take(request.ip)
-      if (!attempt.allowed) {
-        reply.header('Retry-After', attempt.retryAfter)
-        return reply.status(429).send({ error: { code: 'TOO_MANY_ATTEMPTS' } })
-      }
+      if (!attempt.allowed) return refuseAttempt(reply, attempt)
       const now = new Date()
       const body = request.body
       if (body.role === 'CHILD') {

@@ -201,7 +201,6 @@ export function PrivilegesPanel({
       </Stack>
       <ReconfirmDialog
         open={waiting !== null}
-        id={`reconfirm-${child.id}`}
         help={t('reconfirmHelp')}
         onCancel={() => setWaiting(null)}
         onConfirmed={() => {

@@ -125,7 +125,6 @@ export type {
 
 export {
   accountPages,
-  enabledAiProviders,
   maxCredentialLabelLength,
   maxCredentialsPerAdult,
   maxProviderKeyLength,

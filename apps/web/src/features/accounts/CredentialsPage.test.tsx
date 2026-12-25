@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type { QueryClient } from '@tanstack/react-query'
 import { SessionGate } from '../auth/SessionGate'
 import { CredentialsPage } from './CredentialsPage'
 import {
@@ -36,6 +37,15 @@ const credential = (id: string, label: string) => ({
 })
 const first = credential('9f7d4f08-2d43-4b61-9c39-2f1ab8a0f101', 'Atelier')
 
+/** The mutations cached by the page: none may hold a key in clear. */
+const cachedVariables = (client: QueryClient) =>
+  JSON.stringify(
+    client
+      .getMutationCache()
+      .getAll()
+      .map(({ state }) => state.variables),
+  )
+
 async function typeKey(scope: HTMLElement, label: string, key: string) {
   const name = within(scope).getByLabelText(/^Nom de la clé/)
   await userEvent.clear(name)
@@ -59,7 +69,9 @@ it('adds a key after the password and never shows it again', async () => {
       return { status: 201, body: stored[0] }
     },
   })
-  await renderWithProviders(<CredentialsPage userId={parent.id} />)
+  const { client } = await renderWithProviders(
+    <CredentialsPage userId={parent.id} />,
+  )
   expect(
     await screen.findByRole('heading', {
       level: 1,
@@ -92,6 +104,8 @@ it('adds a key after the password and never shows it again', async () => {
   expect(within(item).getByText('Atelier')).toBeTruthy()
   expect(document.body.textContent).not.toContain(fakeKey)
   expect(screen.getByLabelText(/^Clé d’API/)).toHaveProperty('value', '')
+  // Neither the refused attempt nor the saved one keeps the key.
+  expect(cachedVariables(client)).not.toContain(fakeKey)
   const posts = api.calls.filter(({ method }) => method === 'POST')
   expect(posts.at(-1)).toMatchObject({
     path: '/provider-credentials',
@@ -105,7 +119,9 @@ it('shows a refused key and stores nothing', async () => {
     'GET /provider-credentials': { body: [] },
     'POST /provider-credentials': apiError('CREDENTIAL_REFUSED', 400),
   })
-  await renderWithProviders(<CredentialsPage userId={parent.id} />)
+  const { client } = await renderWithProviders(
+    <CredentialsPage userId={parent.id} />,
+  )
   await screen.findByText('Aucune clé enregistrée.')
   await typeKey(document.body, 'Atelier', fakeKey)
   await userEvent.click(
@@ -115,6 +131,10 @@ it('shows a refused key and stores nothing', async () => {
     await screen.findByText(/Le fournisseur a refusé cette clé/),
   ).toBeTruthy()
   expect(screen.queryByRole('dialog')).toBeNull()
+  expect(cachedVariables(client)).not.toContain(fakeKey)
+  expect(
+    screen.getByRole('button', { name: 'Vérifier et enregistrer' }),
+  ).toHaveProperty('disabled', false)
 })
 
 it('replaces a key and deletes another after confirming', async () => {
@@ -204,7 +224,47 @@ it('shows the assistant unavailable and still lets a key be deleted', async () =
       name: 'Supprimer',
     }),
   )
+  // Gone elsewhere: the dialog closes on the error, the list refreshes.
   expect(await screen.findByText('La ressource est introuvable.')).toBeTruthy()
+  await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+})
+
+it('shows a failed deletion in its dialog, which stays open', async () => {
+  mockApi({
+    'GET /info': info(true),
+    'GET /provider-credentials': { body: [first] },
+    [`DELETE /provider-credentials/${first.id}`]: apiError(
+      'INTERNAL_ERROR',
+      500,
+    ),
+  })
+  await renderWithProviders(<CredentialsPage userId={parent.id} />)
+  await userEvent.click(
+    await screen.findByRole('button', { name: 'Supprimer la clé Atelier' }),
+  )
+  const dialog = await screen.findByRole('dialog')
+  await userEvent.click(
+    within(dialog).getByRole('button', { name: 'Supprimer' }),
+  )
+  expect(
+    await within(dialog).findByText('Une erreur est survenue.'),
+  ).toBeTruthy()
+  expect(screen.getByRole('dialog')).toBe(dialog)
+})
+
+it('tells when the server cannot say whether the assistant runs', async () => {
+  let infos = 0
+  mockApi({
+    'GET /info': () =>
+      ++infos === 1 ? apiError('INTERNAL_ERROR', 500) : info(true),
+    'GET /provider-credentials': { body: [] },
+  })
+  await renderWithProviders(<CredentialsPage userId={parent.id} />)
+  expect(await screen.findByText('Une erreur est survenue.')).toBeTruthy()
+  expect(screen.queryByLabelText(/^Clé d’API/)).toBeNull()
+  await userEvent.click(screen.getByRole('button', { name: 'Réessayer' }))
+  expect(await screen.findByLabelText(/^Clé d’API/)).toBeTruthy()
+  expect(screen.queryByText('Une erreur est survenue.')).toBeNull()
 })
 
 it('links the keys from « Mon compte » for an adult only', async () => {
@@ -275,7 +335,9 @@ it('asks the password before a replacement, and forgets a cancelled one', async 
     [`PUT /provider-credentials/${first.id}`]: () =>
       confirmed ? { body: first } : apiError('REAUTH_REQUIRED', 403),
   })
-  await renderWithProviders(<CredentialsPage userId={parent.id} />)
+  const { client } = await renderWithProviders(
+    <CredentialsPage userId={parent.id} />,
+  )
   // A list that fails to load offers to try again.
   await userEvent.click(
     await screen.findByRole('button', { name: 'Réessayer' }),
@@ -309,6 +371,7 @@ it('asks the password before a replacement, and forgets a cancelled one', async 
     ).toBeNull(),
   )
   expect(api.calls.filter(({ method }) => method === 'PUT')).toHaveLength(1)
+  expect(cachedVariables(client)).not.toContain(fakeKey)
 
   await userEvent.click(screen.getByRole('button', { name: 'Remplacer' }))
   password = await screen.findByRole('dialog', {
@@ -320,6 +383,7 @@ it('asks the password before a replacement, and forgets a cancelled one', async 
   )
   expect(await screen.findByText('Clé « Atelier » remplacée.')).toBeTruthy()
   expect(api.calls.filter(({ method }) => method === 'PUT')).toHaveLength(3)
+  expect(cachedVariables(client)).not.toContain(fakeKey)
   await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 
   // Escape closes the deletion without deleting.

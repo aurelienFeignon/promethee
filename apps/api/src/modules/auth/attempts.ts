@@ -1,3 +1,5 @@
+import type { FastifyReply } from 'fastify'
+
 /**
  * Counts the attempts of a key (an address, an account) over a window. At
  * most `maxKeys` keys are followed: past that, a new key waits 5 seconds.
@@ -41,3 +43,12 @@ export function createAttemptLimiter({
 }
 
 export type AttemptLimiter = ReturnType<typeof createAttemptLimiter>
+
+/** Answers 429 with the delay before the next attempt. */
+export function refuseAttempt(
+  reply: FastifyReply,
+  { retryAfter }: { retryAfter: number },
+) {
+  reply.header('Retry-After', retryAfter)
+  return reply.status(429).send({ error: { code: 'TOO_MANY_ATTEMPTS' } })
+}

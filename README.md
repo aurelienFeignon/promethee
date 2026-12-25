@@ -79,7 +79,7 @@ La connexion et la déconnexion exigent une origine autorisée exacte. `AUTH_ORI
 
 Chaque adulte enregistre ses clés de fournisseur dans « Mon compte », section « Assistant : clés de fournisseur » (ADR 0006). La clé est vérifiée auprès du fournisseur par la liste de ses modèles, sans consommer de jeton, puis chiffrée en AES-256-GCM avant d’entrer en base. Elle n’est jamais renvoyée ni journalisée : on la remplace ou on la supprime. Seul Anthropic est accepté en T2. Conseiller un workspace Anthropic réservé à Prométhée, avec une limite de dépense mensuelle : c’est le seul plafond dur.
 
-Le chiffrement repose sur une clé de coffre (KEK) de 32 octets, lue au démarrage dans le fichier désigné par `AI_KEYRING_FILE`. Sans cette variable, l’assistant est désactivé (`aiAvailable: false` dans `GET /api/v1/info`) et le reste de l’atelier fonctionne. Si la variable désigne un fichier absent, illisible, de mauvaise taille, ou ouvert au groupe ou aux autres, l’API refuse de démarrer. Le fichier contient soit les 32 octets bruts, soit leur base64 sur une ligne.
+Le chiffrement repose sur une clé de coffre (KEK) de 32 octets, lue au démarrage dans le fichier désigné par `AI_KEYRING_FILE`. Sans cette variable, l’assistant est désactivé (`aiAvailable: false` dans `GET /api/v1/info`) et le reste de l’atelier fonctionne. Si la variable désigne un fichier absent, illisible, de mauvaise taille, ou ouvert au groupe ou aux autres, l’API refuse de démarrer. Le fichier contient soit les 32 octets bruts, soit leur base64 sur une ligne. Le générer avec `/dev/urandom`, jamais à partir d’une phrase tapée.
 
 ```sh
 umask 077
@@ -92,7 +92,7 @@ chmod 400 ai-keyring
 - **Perte ou rotation** : la rotation n’est pas prévue au MVP. Pour changer de KEK, ou après sa perte, supprimer les clés enregistrées dans « Mon compte », installer la nouvelle KEK, redémarrer l’API, puis ressaisir les clés. Révoquer aussi l’ancienne clé dans la console du fournisseur si elle a pu fuiter.
 - **Passerelle Vercel interdite** : l’API refuse de démarrer si `AI_GATEWAY_API_KEY` ou `VERCEL_OIDC_TOKEN` est défini, même vide.
 
-Les tests n’appellent jamais un fournisseur. Les tests Vitest injectent un vérificateur simulé. Le parcours Playwright crée une KEK temporaire et définit `PROMETHEE_TEST_KEY_VERIFIER=stub`, un vérificateur local qui accepte toute clé sauf celles qui contiennent `refused` ou `unreachable`. L’API refuse de démarrer avec cette variable sous `NODE_ENV=production`, valeur fixée par l’image Docker. Les clés des tests sont factices (`sk-ant-FAKE-…`).
+Les tests n’appellent jamais un fournisseur. Les tests Vitest injectent un vérificateur simulé. Le parcours Playwright crée une KEK temporaire et définit `PROMETHEE_TEST_KEY_VERIFIER=stub`, un vérificateur local qui accepte toute clé sauf celles qui contiennent `refused` ou `unreachable`. L’API n’accepte cette variable que sous `NODE_ENV=test`, que le parcours définit : elle refuse de démarrer avec elle partout ailleurs, y compris sans `NODE_ENV`. Les clés des tests sont factices (`sk-ant-FAKE-…`).
 
 ## Publier un parcours
 

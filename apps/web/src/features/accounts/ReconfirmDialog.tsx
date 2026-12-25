@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import {
   Alert,
   Box,
@@ -23,20 +23,18 @@ import { useApiClient } from '../../api'
  */
 export function ReconfirmDialog({
   open,
-  id,
   help,
   onCancel,
   onConfirmed,
 }: {
   open: boolean
-  /** Identifier of the password field. */
-  id: string
   help: string
   onCancel: () => void
   onConfirmed: () => void
 }) {
   const { t } = useTranslation(['accounts', 'errors'])
   const client = useApiClient()
+  const id = useId()
   const [password, setPassword] = useState('')
   const attempt = useRef<object | null>(null)
   const reconfirm = useMutation({

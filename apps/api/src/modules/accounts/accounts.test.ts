@@ -9,17 +9,15 @@ import {
   vi,
 } from 'vitest'
 import type { Child, Invitation, Profile } from '@promethee/contracts'
-import { createHarness, origin, testHousehold } from '../../test/harness'
-import { hashPassword } from '../auth/password'
+import { createHarness, origin } from '../../test/harness'
 
 const password = 'accounts-test-password'
 let harness: Awaited<ReturnType<typeof createHarness>>
 /** Children read as gone, as when deleted between the check and the read. */
 const gone = new Set<string>()
 let address = 0
-let passwordHash: string
 
-/** Each request comes from its own address, under its own limits. */
+/** An address of its own, for the requests that must share one. */
 const nextAddress = () =>
   `10.20.${Math.floor(++address / 250)}.${address % 250}`
 
@@ -36,55 +34,19 @@ beforeAll(async () => {
             )) as typeof database.accounts.getChild,
     },
   }))
-  passwordHash = await hashPassword(password)
 })
 
 afterAll(() => harness?.close())
 afterEach(() => vi.useRealTimers())
 
-function send(
-  method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE',
-  url: string,
-  {
-    cookie,
-    payload,
-    remoteAddress = nextAddress(),
-    headers = {},
-  }: {
-    cookie?: string
-    payload?: object
-    remoteAddress?: string
-    headers?: Record<string, string>
-  } = {},
-) {
-  return harness.app.inject({
-    method,
-    url: '/api/v1' + url,
-    remoteAddress,
-    headers: { origin, ...(cookie && { cookie }), ...headers },
-    ...(payload && { payload }),
-  })
-}
+const send: (typeof harness)['send'] = (...request) => harness.send(...request)
 
 const cookieOf = (response: { headers: Record<string, unknown> }) =>
   String(response.headers['set-cookie']).split(';')[0]!
 
 /** An approved adult with a password, signed in by the browser. */
-async function adult(email: string, operator = false) {
-  const account = await harness.database.auth.createAccount({
-    email,
-    displayName: email.split('@')[0]!,
-    role: 'PARENT',
-    passwordHash,
-    isOperator: operator,
-    householdId: testHousehold,
-  })
-  const login = await send('POST', '/auth/login', {
-    payload: { email, password },
-  })
-  expect(login.statusCode).toBe(200)
-  return { ...account, cookie: cookieOf(login) }
-}
+const adult = (email: string, operator = false) =>
+  harness.signInWithPassword(password, { email, operator })
 
 let children = 0
 /** A child signed up on the site, waiting to be claimed. */

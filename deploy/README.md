@@ -53,7 +53,7 @@ L’assistant reste désactivé tant que l’API n’a pas de clé de coffre (KE
 
 4. Déployer, puis vérifier que `GET /api/v1/info` renvoie `"aiAvailable": true` et qu’un adulte voit le formulaire d’ajout dans « Mon compte ».
 
-Ce montage n’est pas dans `deploy/compose.yaml` : si le fichier manquait, Docker créerait à sa place un répertoire appartenant à root, et l’API refuserait alors de démarrer. Il y entrera une fois la KEK installée sur le VPS. Ne jamais définir `AI_GATEWAY_API_KEY`, `VERCEL_OIDC_TOKEN` ni `PROMETHEE_TEST_KEY_VERIFIER` dans `.env` : l’API refuse de démarrer avec les deux premières, et avec la troisième en production. La rotation de la KEK n’est pas prévue au MVP : supprimer les clés dans « Mon compte », remplacer le fichier, redémarrer, puis ressaisir les clés.
+Ce montage n’est pas dans `deploy/compose.yaml` : si le fichier manquait, Docker créerait à sa place un répertoire appartenant à root, et l’API refuserait alors de démarrer. Il y entrera une fois la KEK installée sur le VPS. Ne jamais définir `AI_GATEWAY_API_KEY`, `VERCEL_OIDC_TOKEN` ni `PROMETHEE_TEST_KEY_VERIFIER` dans `.env` : l’API refuse de démarrer avec les deux premières, et avec la troisième hors de `NODE_ENV=test`. La rotation de la KEK n’est pas prévue au MVP : supprimer les clés dans « Mon compte », remplacer le fichier, redémarrer, puis ressaisir les clés.
 
 ## Publier une version
 

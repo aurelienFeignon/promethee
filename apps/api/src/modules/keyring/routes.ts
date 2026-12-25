@@ -5,15 +5,14 @@ import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import {
   credentialReplacementSchema,
   errorSchema,
-  isEnabledAiProvider,
   maxCredentialsPerAdult,
   newCredentialSchema,
   providerCredentialSchema,
   providerCredentialsSchema,
 } from '@promethee/contracts'
-import type { EnabledAiProvider } from '@promethee/contracts'
+import type { AiProvider } from '@promethee/contracts'
 import type { CredentialsRepository } from '@promethee/database'
-import { createAttemptLimiter } from '../auth/attempts.js'
+import { createAttemptLimiter, refuseAttempt } from '../auth/attempts.js'
 import type { Reconfirmations } from '../auth/reconfirmations.js'
 import type { Authenticated } from '../auth/routes.js'
 import type { Sealer } from './sealing.js'
@@ -31,9 +30,7 @@ interface Options extends KeyringOptions {
   reconfirmations: Reconfirmations
 }
 
-type Metadata = NonNullable<
-  Awaited<ReturnType<CredentialsRepository['findOwned']>>
->
+type Metadata = Awaited<ReturnType<CredentialsRepository['list']>>[number]
 
 /** A credential as its owner sees it: never the key, nor a part of it. */
 const serialize = (credential: Metadata) => ({
@@ -88,13 +85,17 @@ export const keyringRoutes: FastifyPluginAsync<Options> = async (
    */
   function readyToCheck(request: FastifyRequest, reply: FastifyReply) {
     const { actor, credential } = authOf(request)
-    if (!sealer) return (void fail(reply, 409, 'FEATURE_UNAVAILABLE'), null)
-    if (!reconfirmations.isFresh(credential))
-      return (void fail(reply, 403, 'REAUTH_REQUIRED'), null)
+    if (!sealer) {
+      void fail(reply, 409, 'FEATURE_UNAVAILABLE')
+      return null
+    }
+    if (!reconfirmations.isFresh(credential)) {
+      void fail(reply, 403, 'REAUTH_REQUIRED')
+      return null
+    }
     const attempt = checks.take(actor.id)
     if (!attempt.allowed) {
-      reply.header('Retry-After', attempt.retryAfter)
-      void reply.status(429).send({ error: { code: 'TOO_MANY_ATTEMPTS' } })
+      void refuseAttempt(reply, attempt)
       return null
     }
     return sealer
@@ -102,11 +103,12 @@ export const keyringRoutes: FastifyPluginAsync<Options> = async (
 
   /** Checks the key with its provider; false once the refusal is sent. */
   async function verified(
+    request: FastifyRequest,
     reply: FastifyReply,
-    provider: EnabledAiProvider,
+    provider: AiProvider,
     apiKey: string,
   ) {
-    const check = await verify(provider, apiKey)
+    const check = await verify(provider, apiKey, request.log)
     if (check === 'valid') return true
     if (check === 'refused') fail(reply, 400, 'CREDENTIAL_REFUSED')
     else fail(reply, 503, 'VERIFICATION_UNAVAILABLE')
@@ -140,25 +142,28 @@ export const keyringRoutes: FastifyPluginAsync<Options> = async (
     async (request, reply) => {
       const { actor } = authOf(request)
       const { provider, label, apiKey } = request.body
-      // OpenAI and Mistral come in T11, for the adults only.
-      if (!isEnabledAiProvider(provider))
-        return fail(reply, 409, 'FEATURE_UNAVAILABLE', { provider })
+      const limited = () =>
+        fail(reply, 409, 'CREDENTIAL_LIMIT', { limit: maxCredentialsPerAdult })
+      // A first count spares the provider call; the store counts again.
       if ((await repository.count(actor.id)) >= maxCredentialsPerAdult)
-        return fail(reply, 409, 'CREDENTIAL_LIMIT', {
-          limit: maxCredentialsPerAdult,
-        })
+        return limited()
       const ready = readyToCheck(request, reply)
       if (!ready) return reply
-      if (!(await verified(reply, provider, apiKey))) return reply
+      if (!(await verified(request, reply, provider, apiKey))) return reply
       const id = randomUUID()
-      const created = await repository.create({
-        id,
-        ownerId: actor.id,
-        provider,
-        label,
-        createdAt: new Date(),
-        ...ready.seal({ id, ownerId: actor.id, provider }, apiKey),
-      })
+      const created = await repository.create(
+        {
+          id,
+          ownerId: actor.id,
+          provider,
+          label,
+          createdAt: new Date(),
+          ...ready.seal({ id, ownerId: actor.id, provider }, apiKey),
+        },
+        maxCredentialsPerAdult,
+      )
+      // Reached meanwhile by concurrent additions.
+      if (!created) return limited()
       return reply.status(201).send(serialize(created))
     },
   )
@@ -184,7 +189,7 @@ export const keyringRoutes: FastifyPluginAsync<Options> = async (
       const ready = readyToCheck(request, reply)
       if (!ready) return reply
       const { provider } = current
-      if (!(await verified(reply, provider, apiKey))) return reply
+      if (!(await verified(request, reply, provider, apiKey))) return reply
       const replaced = await repository.replace(id, actor.id, {
         label,
         verifiedAt: new Date(),

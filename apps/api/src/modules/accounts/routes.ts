@@ -28,7 +28,7 @@ import {
 import type { Device } from '@promethee/contracts'
 import type { AccountsRepository, AuthRepository } from '@promethee/database'
 import { accountAge, isChildBirth } from '../auth/age.js'
-import { createAttemptLimiter } from '../auth/attempts.js'
+import { createAttemptLimiter, refuseAttempt } from '../auth/attempts.js'
 import type { Reconfirmations } from '../auth/reconfirmations.js'
 import type { Authenticated } from '../auth/routes.js'
 
@@ -321,12 +321,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
         claimsByAdult.take(actor.id),
         claimsByAddress.take(request.ip),
       ])
-        if (!attempt.allowed) {
-          reply.header('Retry-After', attempt.retryAfter)
-          return reply
-            .status(429)
-            .send({ error: { code: 'TOO_MANY_ATTEMPTS' } })
-        }
+        if (!attempt.allowed) return refuseAttempt(reply, attempt)
       const code = normalizeInvitationCode(request.body.code)
       const result = await accounts.claim(
         actor.id,

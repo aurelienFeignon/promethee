@@ -16,8 +16,12 @@ export interface SealedKey {
   tag: Uint8Array<ArrayBuffer>
 }
 
+/** No row matched an update: the credential is not, or no longer, there. */
+const isMissing = (error: unknown) =>
+  error instanceof Error && 'code' in error && error.code === 'P2025'
+
 /**
- * Provider keys of the adults (ADR 0006). Every call but `findForUse`
+ * Provider keys of the adults (ADR 0006). Every call but `findForChild`
  * names the owner: an adult reaches only its own keys.
  */
 export function createCredentialsRepository(client: PrismaClient) {
@@ -30,6 +34,10 @@ export function createCredentialsRepository(client: PrismaClient) {
       }),
     count: (ownerId: string) =>
       client.providerCredential.count({ where: { ownerId } }),
+    /**
+     * Stores a key while its owner holds fewer than `limit`, counted in
+     * the same transaction; null once the limit is reached.
+     */
     create: (
       data: {
         id: string
@@ -38,33 +46,40 @@ export function createCredentialsRepository(client: PrismaClient) {
         label: string
         createdAt: Date
       } & SealedKey,
+      limit: number,
     ) =>
-      client.providerCredential.create({
-        data: { ...data, verifiedAt: data.createdAt },
-        select: metadata,
+      client.$transaction(async (transaction) => {
+        const held = await transaction.providerCredential.count({
+          where: { ownerId: data.ownerId },
+        })
+        if (held >= limit) return null
+        return transaction.providerCredential.create({
+          data: { ...data, verifiedAt: data.createdAt },
+          select: metadata,
+        })
       }),
-    /** The key of the credential and its label replaced; null when not the owner's. */
+    /** The key and the label replaced; null when not the owner's. */
     async replace(
       id: string,
       ownerId: string,
       data: { label: string; verifiedAt: Date } & SealedKey,
     ) {
-      const result = await client.providerCredential.updateMany({
-        where: { id, ownerId },
-        data,
-      })
-      return result.count
-        ? client.providerCredential.findUnique({
-            where: { id },
-            select: metadata,
-          })
-        : null
+      try {
+        return await client.providerCredential.update({
+          where: { id, ownerId },
+          data,
+          select: metadata,
+        })
+      } catch (error) {
+        if (isMissing(error)) return null
+        throw error
+      }
     },
     /** The provider of the owner's credential, to seal its new key. */
     findOwned: (id: string, ownerId: string) =>
       client.providerCredential.findFirst({
         where: { id, ownerId },
-        select: metadata,
+        select: { provider: true },
       }),
     async remove(id: string, ownerId: string) {
       const result = await client.providerCredential.deleteMany({
@@ -73,21 +88,28 @@ export function createCredentialsRepository(client: PrismaClient) {
       return result.count > 0
     },
     /**
-     * A credential with the sealed key and the state of its owner, for the
-     * assistant (T5) to check it still serves a child.
+     * The owner of a credential and the author of the child's `ai.chat`
+     * grant still in force, for the assistant (T5) to check the key serves
+     * the child. Never the sealed key.
      */
-    findForUse: (id: string) =>
-      client.providerCredential.findUnique({
-        where: { id },
-        select: {
-          ...metadata,
-          ownerId: true,
-          ciphertext: true,
-          iv: true,
-          tag: true,
-          owner: { select: { role: true, status: true } },
-        },
-      }),
+    async findForChild(id: string, childId: string) {
+      const [credential, grant] = await Promise.all([
+        client.providerCredential.findUnique({
+          where: { id },
+          select: {
+            ownerId: true,
+            owner: { select: { role: true, status: true } },
+          },
+        }),
+        client.privilegeGrant.findUnique({
+          where: { childId_code: { childId, code: 'ai.chat' } },
+          select: { grantedById: true, revokedAt: true },
+        }),
+      ])
+      return credential && grant && !grant.revokedAt
+        ? { ...credential, grantedById: grant.grantedById }
+        : null
+    },
   }
 }
 

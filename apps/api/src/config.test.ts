@@ -71,15 +71,18 @@ describe('environment', () => {
     )
   })
 
-  it('keeps the stand-in verifier outside production only', async () => {
+  it('keeps the stand-in verifier under NODE_ENV=test only', async () => {
     expect(
       await load({ PROMETHEE_TEST_KEY_VERIFIER: 'stub', NODE_ENV: 'test' }),
     ).toMatchObject({ PROMETHEE_TEST_KEY_VERIFIER: 'stub' })
+    for (const NODE_ENV of ['production', 'development', undefined])
+      await expect(
+        load({ PROMETHEE_TEST_KEY_VERIFIER: 'stub', NODE_ENV }),
+      ).rejects.toThrow(
+        'PROMETHEE_TEST_KEY_VERIFIER is accepted under NODE_ENV=test only',
+      )
     await expect(
-      load({ PROMETHEE_TEST_KEY_VERIFIER: 'stub', NODE_ENV: 'production' }),
-    ).rejects.toThrow('PROMETHEE_TEST_KEY_VERIFIER is refused in production')
-    await expect(
-      load({ PROMETHEE_TEST_KEY_VERIFIER: 'real' }),
+      load({ PROMETHEE_TEST_KEY_VERIFIER: 'real', NODE_ENV: 'test' }),
     ).rejects.toThrow()
   })
 
