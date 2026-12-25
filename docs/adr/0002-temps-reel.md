@@ -11,3 +11,12 @@ Statut accepté pour la collaboration sur les projets, étendu à l’inventaire
 | Reprise par invalidation | Après une reconnexion, le client invalide ses requêtes actives au lieu de rejouer les événements manqués. Les événements ne sont pas conservés.                                                                                                                  |
 | Version toujours requise | Les avis réduisent les conflits sans les supprimer. La version de chaque tâche, article ou ligne de nomenclature reste la protection contre l’écrasement.                                                                                                        |
 | Proxy                    | L’API envoie `X-Accel-Buffering: no`, que nginx applique sans changer sa configuration. Un commentaire toutes les 25 secondes maintient la connexion ouverte sous le délai de lecture par défaut de 60 secondes.                                                 |
+
+## Amendement (25/12/2026)
+
+Décidé par Aurélien avec l’ADR 0006. Les lignes ci-dessus restent valables pour le bus.
+
+- **Flux de l’assistant.** La réponse à `POST /api/v1/agent/conversations/:id/messages` est un flux `text/event-stream` **propre à la requête**, distinct de `GET /api/v1/events`. Il porte le texte du tour et se ferme à la fin du tour, à l’arrêt demandé, au retrait du privilège ou à l’expiration de la session. Il garde `X-Accel-Buffering: no` et le commentaire toutes les 25 secondes. Après une coupure, le client relit la conversation par REST.
+- **Le bus reste sans données.** Il ne porte que des identifiants : `agent.proposal.pending`, `agent.message.completed`, puis `fabrication.job.updated` avec sa version si le tranchage serveur arrive. Aucun texte de conversation n’y passe.
+- **Droits.** Un compte ne reçoit que les types d’avis que ses privilèges lui permettent de lire (ADR 0003).
+- **Diffusion en mémoire.** Inchangée : seule l’API publie.

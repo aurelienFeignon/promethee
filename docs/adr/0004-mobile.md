@@ -46,3 +46,12 @@ L’atelier sert deux personnes : un enfant et son parent. Le site est une SPA R
 - **Intl.** Hermes n’a pas `Intl.PluralRules` sur Android : l’app charge en premier le polyfill conditionnel `@formatjs/intl-pluralrules` (données `fr` et `en`), seule dépendance légère qui permet aux messages ICU partagés d’afficher leurs pluriels.
 - **Hors ligne.** L’ADR 0005 garde sur le téléphone, chiffrées, les lectures de l’app pendant 7 jours au plus, et les efface à la déconnexion, au premier 401 de la clé, au changement de compte ou de format. Les écritures restent impossibles hors ligne, sans file d’attente (décision M2).
 - **Suite possible.** Le contrôle d’origine et l’authentification par cookie ou par clé d’appareil sont aujourd’hui dans le module `auth` de l’API. Les regrouper dans un plugin Fastify d’authentification qui décore la requête est un changement d’architecture, réservé à une tranche dédiée.
+
+## Amendement (25/12/2026)
+
+Décidé par Aurélien avec l’ADR 0003 amendée et l’ADR 0006. Les décisions ci-dessus restent valables.
+
+- **Assistant sur Android.** L’app offre la conversation et les outils de lecture de l’assistant, dans un écran plein qui tient lieu de panneau. Elle lit la réponse en flux par `expo/fetch`, faute d’`EventSource`, avec `cf-access-token` et `Authorization: Bearer`.
+- **Sans géométrie.** Hermes n’exécute pas WebAssembly : ni OpenSCAD, ni aperçu 3D, ni G-code dans l’app. Les outils 3D et le bon d’impression renvoient au site. La limite de 5 Mio et l’absence d’autre module de fichiers sont maintenues.
+- **Clés et comptes.** La saisie d’une clé de fournisseur reste sur le site, et l’enfant n’a aucun écran de clé. Aucun compte ne se crée depuis l’app. La connexion d’un compte enfant sur l’app suit l’ADR 0003, avec identifiant et appareil enrôlé, et son détail est fixé en T1.
+- **Hors ligne.** Les conversations de l’assistant ne sont jamais gardées sur le téléphone.
