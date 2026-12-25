@@ -8,6 +8,8 @@ import { createMobileClient } from '../api'
 import type { MobileClient } from '../api'
 import { deviceKeyRotationMs } from '../config'
 import { contentStaleTime } from '../learning/queries'
+import type { NetworkStatus } from '../network'
+import type { OfflineCache } from '../offline'
 import { loadState, saveAccess, saveDevice } from '../storage'
 import type { AccessPass, DeviceCredentials } from '../storage'
 
@@ -35,9 +37,15 @@ export function useProfile(client: MobileClient) {
 
 /**
  * State of the connection to the workshop at `server`. The secrets live in
- * the secure store; this hook keeps a copy in memory for the headers.
+ * the secure store; this hook keeps a copy in memory for the headers. The
+ * reads kept on the phone (`cache`) end with the device key; `network`
+ * hears the probe of the start.
  */
-export function useSession(server: string, getLanguage: () => string) {
+export function useSession(
+  server: string,
+  getLanguage: () => string,
+  { cache, network }: { cache: OfflineCache; network: NetworkStatus },
+) {
   const [phase, setPhase] = useState<Phase>({ name: 'loading' })
   const [restored, setRestored] = useState(false)
   const access = useRef<AccessPass | null>(null)
@@ -60,12 +68,17 @@ export function useSession(server: string, getLanguage: () => string) {
     [server],
   )
 
-  const forgetDevice = useCallback(async (queries: QueryClient) => {
-    device.current = null
-    await saveDevice(null)
-    queries.clear()
-    setPhase({ name: 'signIn' })
-  }, [])
+  /** Forgets the key and every read of the account, memory and phone. */
+  const forgetDevice = useCallback(
+    async (queries: QueryClient) => {
+      device.current = null
+      const erased = cache.wipe()
+      queries.clear()
+      await Promise.all([erased, saveDevice(null)])
+      setPhase({ name: 'signIn' })
+    },
+    [cache],
+  )
 
   const reopenAccess = useCallback(async () => {
     access.current = null
@@ -73,12 +86,25 @@ export function useSession(server: string, getLanguage: () => string) {
     setPhase({ name: 'access', expired: true })
   }, [])
 
-  /** Reaches the API, renews an old key, then opens home or sign-in. */
+  /**
+   * Reaches the API, renews an old key, then opens home or sign-in. Out of
+   * reach, a signed-in device opens home on the reads kept on the phone.
+   */
   const probe = useCallback(async () => {
+    const sent = network.start()
     try {
       await client.getInfo()
+      network.settled(sent)
     } catch (error) {
-      if (errorCode(error) === 'ACCESS_REQUIRED') return reopenAccess()
+      network.settled(sent, error)
+      const code = errorCode(error)
+      if (code === 'ACCESS_REQUIRED') return reopenAccess()
+      if (
+        code === 'NETWORK_ERROR' &&
+        device.current &&
+        (await cache.hasRestored())
+      )
+        return setPhase({ name: 'home' })
       return setPhase({ name: 'unreachable', error })
     }
     const key = device.current
@@ -99,7 +125,7 @@ export function useSession(server: string, getLanguage: () => string) {
       }
     }
     setPhase(device.current ? { name: 'home' } : { name: 'signIn' })
-  }, [client, reopenAccess])
+  }, [client, reopenAccess, network, cache])
 
   // Restores the stored Access pass and device key once, at start.
   useEffect(() => {
@@ -146,11 +172,19 @@ export function useSession(server: string, getLanguage: () => string) {
         issuedAt: Date.now(),
       }
       await saveDevice(device.current)
+      // Nothing read before this account may show or stay on the phone.
+      await cache.wipe()
+      queries.clear()
       queries.setQueryData<Profile>(profileKey, result.profile)
+      await cache.claim(result.profile.id, queries)
       setPhase({ name: 'home' })
     },
-    /** Revokes the key of this device, then forgets it. */
+    /**
+     * Revokes the key of this device, then forgets it. The reads kept on
+     * the phone go first, even when the revocation fails.
+     */
     async signOut(queries: QueryClient) {
+      await cache.wipe()
       const key = device.current
       if (key) {
         try {

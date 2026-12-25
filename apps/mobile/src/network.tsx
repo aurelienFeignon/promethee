@@ -15,7 +15,7 @@ import { Message } from './components/ui'
  * Whether the workshop answers, as the requests of the app tell it: a
  * network error means it is out of reach, any reply that it answers again,
  * even an error from the API. A request sent before the last reply tells
- * nothing new when it fails. Nothing is kept on the phone.
+ * nothing new when it fails. The status is never stored.
  */
 export function createNetworkStatus() {
   let offline = false

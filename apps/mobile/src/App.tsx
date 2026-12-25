@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { i18n as I18n } from 'i18next'
 import { I18nextProvider, useTranslation } from 'react-i18next'
@@ -8,9 +8,9 @@ import {
   MutationCache,
   QueryCache,
   QueryClient,
-  QueryClientProvider,
   useQueryClient,
 } from '@tanstack/react-query'
+import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
 import { createI18n, resolveLocale } from '@promethee/i18n'
 import {
   Body,
@@ -26,6 +26,8 @@ import type { MobileClient } from './api'
 import { useAppFocus } from './focus'
 import { createNetworkStatus, Network, OfflineNotice } from './network'
 import { useNavigator } from './navigation'
+import { createOfflineCache } from './offline'
+import type { OfflineCache } from './offline'
 import { routeEntry } from './routes'
 import { AccessScreen } from './screens/AccessScreen'
 import { SignInScreen } from './screens/SignInScreen'
@@ -57,13 +59,20 @@ function Workshop({
   server,
   queries,
   onError,
+  cache,
 }: {
   server: string
   queries: QueryClient
   onError: ErrorHandler
+  cache: OfflineCache
 }) {
   const { t, i18n } = useTranslation(['mobile', 'errors', 'common'])
-  const session = useSession(server, () => resolveLocale(i18n.resolvedLanguage))
+  const network = useContext(Network)!
+  const session = useSession(
+    server,
+    () => resolveLocale(i18n.resolvedLanguage),
+    { cache, network },
+  )
   // Any request may find the Access pass or the device key ended.
   useEffect(() => {
     onError.current = (error) => void session.handleError(error, queries)
@@ -110,6 +119,7 @@ function Workshop({
         <SignedIn
           client={session.client}
           server={server}
+          cache={cache}
           onSignOut={() => session.signOut(queries)}
         />
       )
@@ -123,16 +133,23 @@ function Workshop({
 function SignedIn({
   client,
   server,
+  cache,
   onSignOut,
 }: {
   client: MobileClient
   server: string
+  cache: OfflineCache
   onSignOut: () => Promise<void>
 }) {
   const { t } = useTranslation(['mobile', 'common', 'navigation'])
   const queries = useQueryClient()
   const { route, navigate, back, canGoBack } = useNavigator()
   const profile = useProfile(client)
+  // The reads of this account may now be kept on the phone.
+  const userId = profile.data?.id
+  useEffect(() => {
+    if (userId) cache.claim(userId, queries).catch(() => undefined)
+  }, [cache, queries, userId])
   // Sent back in the foreground while offline, outside the cache: a failed
   // read of the profile would turn home into its error.
   const probe = useCallback(() => client.getInfo(), [client])
@@ -195,6 +212,7 @@ export function App({
   const { choice: theme, restore: restoreTheme } = useThemeState()
   const onError = useRef<ErrorHandler['current']>(() => {})
   const [network] = useState(createNetworkStatus)
+  const [cache] = useState(() => createOfflineCache())
   const [queries] = useState(() => {
     const report = (error: unknown) => onError.current(error)
     const client = new QueryClient({
@@ -208,6 +226,7 @@ export function App({
       },
     })
     network.watch(client)
+    cache.configure(client)
     return client
   })
   useEffect(() => {
@@ -218,7 +237,14 @@ export function App({
       })
       .then(setI18n)
   }, [restoreTheme])
-  useEffect(() => () => queries.clear(), [queries])
+  // Closing the app keeps the reads written on the phone.
+  useEffect(
+    () => () => {
+      cache.stop()
+      queries.clear()
+    },
+    [cache, queries],
+  )
   useAppFocus()
   if (!i18n) return null
   return (
@@ -226,13 +252,21 @@ export function App({
       <I18nextProvider i18n={i18n}>
         <ThemeChoice.Provider value={theme}>
           <Network.Provider value={network}>
-            <QueryClientProvider client={queries}>
+            <PersistQueryClientProvider
+              client={queries}
+              persistOptions={cache.options}
+            >
               {server ? (
-                <Workshop server={server} queries={queries} onError={onError} />
+                <Workshop
+                  server={server}
+                  queries={queries}
+                  onError={onError}
+                  cache={cache}
+                />
               ) : (
                 <MissingServer />
               )}
-            </QueryClientProvider>
+            </PersistQueryClientProvider>
           </Network.Provider>
         </ThemeChoice.Provider>
       </I18nextProvider>

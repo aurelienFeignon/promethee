@@ -18,6 +18,45 @@ jest.mock('expo-secure-store', () => {
   }
 })
 
+// The app's files in memory, by URI: enough of expo-file-system for the
+// offline cache.
+jest.mock('expo-file-system', () => {
+  const files = new Map<string, Uint8Array>()
+  class File {
+    uri: string
+    constructor(...parts: (string | { uri: string })[]) {
+      this.uri = parts
+        .map((part) => (typeof part === 'string' ? part : part.uri))
+        .join('/')
+    }
+    get exists() {
+      return files.has(this.uri)
+    }
+    delete() {
+      if (!files.delete(this.uri)) throw new Error('No such file')
+    }
+    async bytes() {
+      const content = files.get(this.uri)
+      if (!content) throw new Error('No such file')
+      return content.slice()
+    }
+    async write(content: Uint8Array) {
+      files.set(this.uri, content.slice())
+    }
+  }
+  return {
+    __files: files,
+    File,
+    Paths: { document: { uri: 'file:///data/documents' } },
+  }
+})
+
+// Random bytes of Node in place of the system's.
+jest.mock('expo-crypto', () => ({
+  getRandomBytes: (count: number) =>
+    new Uint8Array(jest.requireActual('crypto').randomBytes(count)),
+}))
+
 jest.mock('expo-localization', () => ({
   getLocales: () => [{ languageTag: 'fr-FR' }],
 }))
@@ -41,6 +80,13 @@ jest.mock(
   'react-native-safe-area-context',
   () => jest.requireActual('react-native-safe-area-context/jest/mock').default,
 )
+
+// Each test starts without a cache on the phone.
+beforeEach(() => {
+  ;(
+    jest.requireMock('expo-file-system') as { __files: Map<string, unknown> }
+  ).__files.clear()
+})
 
 // The CI runner and the shared server can be slow: wait up to 5 s.
 configure({ asyncUtilTimeout: 5000 })

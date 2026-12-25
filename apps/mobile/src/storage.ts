@@ -85,6 +85,31 @@ function save(key: string, value: unknown) {
       )
 }
 
+/** Key of the offline cache (ADR 0005), with the account it belongs to. */
+export interface CacheKey {
+  /** 32 random bytes, in hexadecimal. */
+  key: string
+  owner: string
+}
+
+const cacheKeyName = 'promethee.cache'
+
+export async function loadCacheKey() {
+  return parse<CacheKey>(
+    await SecureStore.getItemAsync(cacheKeyName, options),
+    (record) =>
+      typeof record.key === 'string' &&
+      /^[0-9a-f]{64}$/.test(record.key) &&
+      typeof record.owner === 'string',
+  )
+}
+
+export const saveCacheKey = (record: CacheKey | null) =>
+  save(cacheKeyName, record)
+
+/** Whether a device key is stored: someone is signed in. */
+export const hasDevice = async () => (await loadState()).device !== null
+
 export const saveAccess = (pass: AccessPass | null) => save(keys.access, pass)
 export const saveDevice = (device: DeviceCredentials | null) =>
   save(keys.device, device)

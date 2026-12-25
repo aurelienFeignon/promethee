@@ -12,7 +12,7 @@ module.exports = {
   setupFilesAfterEnv: ['<rootDir>/jest.settle.ts', '<rootDir>/jest.setup.ts'],
   moduleNameMapper: { '^(\\.{1,2}/.*)\\.js$': '$1' },
   transformIgnorePatterns: [
-    'node_modules/(?!(?:\\.pnpm/[^/]+/node_modules/)?(?:(?:jest-)?react-native|@react-native(?:-community)?|expo(?:nent)?|@expo(?:nent)?/.*|react-native-webview|react-native-safe-area-context|intl-messageformat|@formatjs/.*|i18next-icu))',
+    'node_modules/(?!(?:\\.pnpm/[^/]+/node_modules/)?(?:(?:jest-)?react-native|@react-native(?:-community)?|expo(?:nent)?|@expo(?:nent)?/.*|react-native-webview|react-native-safe-area-context|intl-messageformat|@formatjs/.*|i18next-icu|@noble/.*))',
   ],
   collectCoverageFrom: [
     'src/**/*.{ts,tsx}',
