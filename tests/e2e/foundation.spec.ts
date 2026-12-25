@@ -45,7 +45,7 @@ test('validates the real API, local preferences and network recovery', async ({
     page.getByRole('heading', { name: 'Connexion à l’atelier' }),
   ).toBeVisible()
   await expect(page.getByText('État de l’API')).toHaveCount(0)
-  await page.getByLabel('Adresse e-mail').fill('tester@example.com')
+  await page.getByLabel('E-mail ou identifiant').fill('tester')
   await page.getByLabel('Mot de passe').fill('test-only-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await expect(page.getByText('Bonjour Test Learner !')).toBeVisible()
@@ -491,7 +491,7 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('heading', { name: 'Connexion à l’atelier' }),
   ).toBeVisible()
-  await page.getByLabel('Adresse e-mail').fill('reviewer@example.com')
+  await page.getByLabel('E-mail ou identifiant').fill('reviewer@example.com')
   await page.getByLabel('Mot de passe').fill('admin-test-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()
@@ -508,7 +508,7 @@ test('validates the real API, local preferences and network recovery', async ({
   await page.getByRole('button', { name: 'Valider l’autonomie' }).click()
   await expect(page.getByText(/Validée le/)).toBeVisible()
   await signOut()
-  await page.getByLabel('Adresse e-mail').fill('tester@example.com')
+  await page.getByLabel('E-mail ou identifiant').fill('tester')
   await page.getByLabel('Mot de passe').fill('test-only-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await expect(page.getByText('Autonomie', { exact: true })).toBeVisible()
@@ -516,7 +516,7 @@ test('validates the real API, local preferences and network recovery', async ({
     page.getByRole('heading', { name: 'Défi de maîtrise' }),
   ).toBeVisible()
   await signOut()
-  await page.getByLabel('Adresse e-mail').fill('reviewer@example.com')
+  await page.getByLabel('E-mail ou identifiant').fill('reviewer@example.com')
   await page.getByLabel('Mot de passe').fill('admin-test-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await expect(
@@ -528,7 +528,7 @@ test('validates the real API, local preferences and network recovery', async ({
   await page.getByRole('button', { name: 'Valider la maîtrise' }).click()
   await expect(page.getByText(/Maîtrise validée le/)).toBeVisible()
   await signOut()
-  await page.getByLabel('Adresse e-mail').fill('tester@example.com')
+  await page.getByLabel('E-mail ou identifiant').fill('tester')
   await page.getByLabel('Mot de passe').fill('test-only-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await expect(page.getByText('Maîtrise', { exact: true })).toBeVisible()
@@ -656,7 +656,7 @@ test('validates the real API, local preferences and network recovery', async ({
     realization.getByRole('heading', { name: 'Ma réalisation' }),
   ).toBeFocused()
   await signOut()
-  await page.getByLabel('Adresse e-mail').fill('reviewer@example.com')
+  await page.getByLabel('E-mail ou identifiant').fill('reviewer@example.com')
   await page.getByLabel('Mot de passe').fill('admin-test-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()
@@ -674,7 +674,7 @@ test('tells surfaces apart without contours, unless contrast is forced', async (
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.goto('/')
-  await page.getByLabel('Adresse e-mail').fill('tester@example.com')
+  await page.getByLabel('E-mail ou identifiant').fill('tester')
   await page.getByLabel('Mot de passe').fill('test-only-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await page.getByRole('link', { name: 'Projets', exact: true }).click()
@@ -730,13 +730,13 @@ test('shows the board changes of another account without reloading', async ({
     const context = await browser.newContext()
     const page = await context.newPage()
     await page.goto('/')
-    await page.getByLabel('Adresse e-mail').fill(email)
+    await page.getByLabel('E-mail ou identifiant').fill(email)
     await page.getByLabel('Mot de passe').fill(password)
     await page.getByRole('button', { name: 'Se connecter' }).click()
     await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()
     return { context, page }
   }
-  const learner = await signIn('tester@example.com', 'test-only-password')
+  const learner = await signIn('tester', 'test-only-password')
   const admin = await signIn('reviewer@example.com', 'admin-test-password')
   try {
     await learner.page
@@ -788,7 +788,7 @@ test('keeps the welcome headline large and long chip labels inside their pill', 
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/')
-  await page.getByLabel('Adresse e-mail').fill('tester@example.com')
+  await page.getByLabel('E-mail ou identifiant').fill('tester')
   await page.getByLabel('Mot de passe').fill('test-only-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
   // The welcome banner keeps its 48 px headline beside the h1 breakpoint.

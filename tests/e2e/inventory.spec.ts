@@ -5,7 +5,7 @@ async function signIn(browser: Browser, email: string, password: string) {
   const context = await browser.newContext()
   const page = await context.newPage()
   await page.goto('/')
-  await page.getByLabel('Adresse e-mail').fill(email)
+  await page.getByLabel('E-mail ou identifiant').fill(email)
   await page.getByLabel('Mot de passe').fill(password)
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()
@@ -36,11 +36,7 @@ test('shares the workshop stock and resolves a concurrent adjustment', async ({
   browser,
 }) => {
   test.setTimeout(60_000)
-  const learner = await signIn(
-    browser,
-    'tester@example.com',
-    'test-only-password',
-  )
+  const learner = await signIn(browser, 'tester', 'test-only-password')
   const admin = await signIn(
     browser,
     'reviewer@example.com',
@@ -158,11 +154,7 @@ test('shows the stock changes of another account without reloading', async ({
   test.setTimeout(60_000)
   // The inventory is shared by the specs running in parallel: a unique name.
   const name = `Écrous direct ${Date.now().toString(36)}`
-  const learner = await signIn(
-    browser,
-    'tester@example.com',
-    'test-only-password',
-  )
+  const learner = await signIn(browser, 'tester', 'test-only-password')
   const admin = await signIn(
     browser,
     'reviewer@example.com',

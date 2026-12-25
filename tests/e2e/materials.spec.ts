@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test'
 
 async function signIn(page: Page) {
   await page.goto('/')
-  await page.getByLabel('Adresse e-mail').fill('maker@example.com')
+  await page.getByLabel('E-mail ou identifiant').fill('maker')
   await page.getByLabel('Mot de passe').fill('maker-test-password')
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()

@@ -22,23 +22,35 @@ L’interface écoute sur `http://127.0.0.1:5173` et l’API sur `http://127.0.0
 
 ## Premiers comptes
 
-Après `pnpm db:generate` et `pnpm db:migrate`, créer les deux comptes depuis Bash. Choisir deux mots de passe distincts de 12 à 256 caractères. Les saisies ci-dessous sont masquées et transmises sur l’entrée standard.
+Les comptes sont des parents (`PARENT`) et des enfants (`CHILD`). Un parent porte le drapeau d’exploitant : il valide les adultes inscrits sur le site. Chaque fonctionnalité de l’atelier s’ouvre séparément pour chaque enfant (ADR 0003, amendement du 25/12/2026).
+
+Après `pnpm db:generate` et `pnpm db:migrate`, créer l’exploitant, puis éventuellement des enfants, depuis Bash. Choisir des mots de passe distincts de 12 à 256 caractères. Les saisies ci-dessous sont masquées et transmises sur l’entrée standard.
 
 ```bash
-read -rsp 'Mot de passe admin : ' promethee_password
+read -rsp 'Mot de passe de l’exploitant : ' promethee_password
 printf '\n'
-printf '%s' "$promethee_password" | pnpm user:create ADMIN papa@example.com "Papa"
+printf '%s' "$promethee_password" | pnpm user:create PARENT papa@example.com "Papa" --operator
 unset promethee_password
 
 read -rsp 'Mot de passe de Louve : ' promethee_password
 printf '\n'
-printf '%s' "$promethee_password" | pnpm user:create LEARNER louve@example.com "Louve"
+printf '%s' "$promethee_password" | pnpm user:create CHILD louve "Louve" --guardian papa@example.com --born 2015-06
 unset promethee_password
 ```
 
-Pour un compte apprenant, l’option `--born AAAA-MM` enregistre l’année et le mois de naissance, par exemple `pnpm user:create LEARNER louve@example.com "Louve" --born 2015-06`. Le jour n’est jamais demandé ni stocké. Le mois doit être passé et donner un âge de 3 à 18 ans. L’option est refusée pour un compte ADMIN.
+L’atelier n’a qu’un exploitant, créé avant tout autre compte ; un second `--operator` est refusé. Un parent créé par la commande est validé d’office. Un enfant a un identifiant (3 à 32 caractères : minuscules, chiffres, tirets) et pas d’adresse e-mail. `--guardian` le rattache à un adulte validé. `--born AAAA-MM` enregistre l’année et le mois de naissance, jamais le jour, pour un âge de 3 à 17 ans. Sans `--grant all`, l’enfant n’a aucun droit : son parent les ouvre dans « Mon compte », « Famille et droits ». `--grant all` ouvre les 13 codes de l’atelier, comme la migration pour les comptes existants.
 
-Pour une base Compose, remplacer `pnpm user:create` dans les deux pipelines par `docker compose run --rm --no-deps -T promethee-api pnpm user:create` après avoir migré le volume. Après démarrage, se connecter sur l’interface web avec l’adresse e-mail et le mot de passe. L’écran public affiche le formulaire et les préférences de thème et de langue.
+Pour une base Compose, remplacer `pnpm user:create` dans les pipelines par `docker compose run --rm --no-deps -T promethee-api pnpm user:create` après avoir migré le volume. Après démarrage, se connecter sur l’interface web avec l’adresse e-mail, ou l’identifiant pour un enfant, et le mot de passe.
+
+### Inscription, validation et rattachement
+
+L’écran de connexion propose « Créer un compte », avec les protections de la connexion (origine exacte, dix essais en quinze minutes par adresse source) :
+
+- un **adulte** s’inscrit avec son adresse. Il ne voit qu’une page d’attente jusqu’à ce que l’exploitant le valide dans « Mon compte », « Comptes à valider ». Un refus supprime le compte ;
+- un **enfant** s’inscrit avec un identifiant et son mois de naissance. Sa page d’attente affiche un code de 8 caractères, valable 7 jours et une seule fois. Un adulte validé le saisit dans « Famille et droits » pour le rattacher. Cinq codes erronés mettent fin aux codes ouverts ; un adulte et une adresse source sont limités à dix essais en quinze minutes. L’enfant rattaché n’a encore aucun droit ;
+- un parent invite un **second parent** avec un code du même format. Un droit retiré par l’un ne peut pas être rouvert par l’autre tant que le premier n’a pas levé son retrait.
+
+Ouvrir un droit demande de ressaisir son mot de passe, valable 10 minutes ; retirer un droit ne le demande pas et vaut dès la requête suivante. L’enfant voit « Ce que voient tes parents » et le même journal que ses parents. Une tâche de l’API, au démarrage puis chaque jour, supprime les comptes en attente depuis 30 jours, les codes expirés et les entrées du journal de plus d’un an.
 
 Pour rattacher une adresse à un compte créé avant la migration, utiliser son ancien identifiant après `pnpm db:migrate`.
 
@@ -48,16 +60,16 @@ pnpm user:set-email louve louve@example.com
 
 Le compte conserve son mot de passe, sa photo et sa progression. L’adresse est unique et la connexion ignore les majuscules. Sur le VPS, préfixer cette commande par la commande Compose du [guide de déploiement](deploy/README.md).
 
-Pour renseigner ou corriger le mois de naissance d’un apprenant, ou l’effacer avec `none`, utiliser son identifiant.
+Pour renseigner ou corriger le mois de naissance d’un enfant, ou l’effacer avec `none`, utiliser son identifiant. Un parent peut aussi le corriger dans « Famille et droits ».
 
 ```bash
 pnpm user:set-birth louve 2015-06
 pnpm user:set-birth louve none
 ```
 
-Les mêmes règles s’appliquent qu’à la création, et seul un compte LEARNER accepte une date. `GET /api/v1/me` renvoie l’âge en années entières, calculé à chaque requête, ou `null` sans date. L’anniversaire est compté à partir du premier jour du mois de naissance, en UTC. L’année et le mois ne sont jamais renvoyés par l’API. Un parcours d’inscription autonome remplacera plus tard cette saisie en ligne de commande. Sur le VPS, préfixer aussi ces commandes par la commande Compose.
+Les mêmes règles s’appliquent qu’à la création, et seul un compte enfant accepte une date. `GET /api/v1/me` renvoie l’âge en années entières, calculé à chaque requête, ou `null` sans date. L’anniversaire est compté à partir du premier jour du mois de naissance, en UTC. L’année et le mois ne sont jamais renvoyés par l’API. Sur le VPS, préfixer aussi ces commandes par la commande Compose.
 
-Les sessions durent 12 heures. La déconnexion révoque la session courante côté SQLite. L’API fournit son propre profil à chaque utilisateur via `GET /api/v1/me`. Le répertoire `GET /api/v1/users` exige le rôle ADMIN et indique aussi l’âge de chaque compte. Le rôle ADMIN conserve l’accès destiné aux apprenants.
+Les sessions durent 12 heures. La déconnexion révoque la session courante côté SQLite. L’API fournit son propre profil à chaque utilisateur via `GET /api/v1/me`. Le répertoire `GET /api/v1/users` est réservé aux adultes : l’exploitant y voit le foyer, un autre parent lui-même et ses enfants. Chaque route de l’API déclare sa règle d’accès dans `apps/api/src/modules/access/route-privileges.ts` ; une route absente de ce tableau empêche l’API de démarrer.
 
 La connexion et la déconnexion exigent une origine autorisée exacte. `AUTH_ORIGINS` accepte une liste d’origines séparées par des virgules, sans chemin ni barre finale. Les valeurs par défaut couvrent localhost et 127.0.0.1 pour les ports web 5173 et 8080. Sur tout autre hôte, configurer l’origine HTTPS exacte pour que le cookie soit `Secure`. Les échecs de connexion sont limités par adresse source dans le processus API. Derrière le proxy Compose, les utilisateurs partagent le quota du proxy. Après dix tentatives en quinze minutes, la réponse indique le délai de reprise.
 
@@ -161,7 +173,7 @@ docker compose run --rm --no-deps promethee-api pnpm db:migrate
 docker compose up -d --wait
 ```
 
-Le serveur statique Nginx assure le repli SPA et relaie l’API sur le même domaine. Le seul port publié est `127.0.0.1:8080`. Le flux d’événements envoie l’en-tête `X-Accel-Buffering: no`, qui désactive la mise en tampon de Nginx, et un commentaire toutes les 25 secondes, sous le délai de lecture par défaut de 60 secondes. Un autre proxy ne doit ni mettre en tampon ni compresser `/api/v1/events`. Pour Traefik, le routage cible est `/` vers le web et `/api` vers l’API. Garder la phase 0 sur une interface locale. La migration `deploy` est une opération explicite, à exécuter après sauvegarde lors d’une mise à jour. Créer les nouvelles migrations avec `pnpm db:migrate:dev --name nom` sur une base de développement. Si SQLite signale `database is locked` alors qu’une migration est en attente, arrêter temporairement l’API, relancer la migration, puis redémarrer l’API.
+Le serveur statique Nginx assure le repli SPA et relaie l’API sur le même domaine. Le seul port publié est `127.0.0.1:8080`. Le flux d’événements envoie l’en-tête `X-Accel-Buffering: no`, qui désactive la mise en tampon de Nginx, et un commentaire toutes les 25 secondes, sous le délai de lecture par défaut de 60 secondes. Un autre proxy ne doit ni mettre en tampon ni compresser `/api/v1/events`. Pour Traefik, le routage cible est `/` vers le web et `/api` vers l’API. Garder la phase 0 sur une interface locale. La migration `deploy` est une opération explicite, à exécuter après sauvegarde lors d’une mise à jour. La migration `20261225120000_accounts_privileges` convertit les comptes existants : le premier ADMIN créé devient l’exploitant, chaque ADMIN un parent validé, chaque LEARNER majeur un parent validé et chaque autre LEARNER un enfant rattaché à l’exploitant avec les 13 codes de l’atelier ouverts. L’ancien rôle reste dans la colonne `legacyRole` pour un retour arrière. Sauvegarder la base avant (voir ci-dessous), puis vérifier dans « Famille et droits » les enfants et leurs droits. Créer les nouvelles migrations avec `pnpm db:migrate:dev --name nom` sur une base de développement. Si SQLite signale `database is locked` alors qu’une migration est en attente, arrêter temporairement l’API, relancer la migration, puis redémarrer l’API.
 
 ## Sauvegarde et restauration
 

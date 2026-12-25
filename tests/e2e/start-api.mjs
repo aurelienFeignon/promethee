@@ -14,34 +14,10 @@ process.on('exit', () => rmSync(directory, { recursive: true, force: true }))
 const result = spawnSync('pnpm', ['db:migrate'], { env, stdio: 'inherit' })
 if (result.status !== 0) process.exit(result.status ?? 1)
 
-// January ten years ago: the learner is 10 for the whole current year.
-const born = `${new Date().getUTCFullYear() - 10}-01`
-const seed = spawnSync(
-  'pnpm',
-  [
-    'user:create',
-    'LEARNER',
-    'tester@example.com',
-    'Test Learner',
-    '--born',
-    born,
-  ],
-  { env, input: 'test-only-password', stdio: ['pipe', 'inherit', 'inherit'] },
-)
-if (seed.status !== 0) process.exit(seed.status ?? 1)
-
-// A learner of its own for the project materials, so that its projects
-// never show up in the other specs, which run in parallel.
-const seedMaker = spawnSync(
-  'pnpm',
-  ['user:create', 'LEARNER', 'maker@example.com', 'Test Maker', '--born', born],
-  { env, input: 'maker-test-password', stdio: ['pipe', 'inherit', 'inherit'] },
-)
-if (seedMaker.status !== 0) process.exit(seedMaker.status ?? 1)
-
+// The operator first: the children are linked to it.
 const seedAdmin = spawnSync(
   'pnpm',
-  ['user:create', 'ADMIN', 'reviewer@example.com', 'Test Admin'],
+  ['user:create', 'PARENT', 'reviewer@example.com', 'Test Admin', '--operator'],
   {
     env,
     input: 'admin-test-password',
@@ -49,6 +25,33 @@ const seedAdmin = spawnSync(
   },
 )
 if (seedAdmin.status !== 0) process.exit(seedAdmin.status ?? 1)
+
+// January ten years ago: the learner is 10 for the whole current year.
+const born = `${new Date().getUTCFullYear() - 10}-01`
+const child = (username, displayName, password) =>
+  spawnSync(
+    'pnpm',
+    [
+      'user:create',
+      'CHILD',
+      username,
+      displayName,
+      '--guardian',
+      'reviewer@example.com',
+      '--born',
+      born,
+      '--grant',
+      'all',
+    ],
+    { env, input: password, stdio: ['pipe', 'inherit', 'inherit'] },
+  )
+const seed = child('tester', 'Test Learner', 'test-only-password')
+if (seed.status !== 0) process.exit(seed.status ?? 1)
+
+// A learner of its own for the project materials, so that its projects
+// never show up in the other specs, which run in parallel.
+const seedMaker = child('maker', 'Test Maker', 'maker-test-password')
+if (seedMaker.status !== 0) process.exit(seedMaker.status ?? 1)
 
 const publish = spawnSync(
   'pnpm',

@@ -1,6 +1,6 @@
 # Feuille de route
 
-Le MVP couvre les phases 0 à 4. Les phases 0 à 3 sont implémentées pour le premier parcours. La première tranche des projets collaboratifs est validée. La première compétence FreeCAD couvre les quatre niveaux. La phase 6 est livrée. La phase 7 a livré l’inventaire de l’atelier et la nomenclature des projets. La phase 8 a livré le socle de l’application Android et sa lecture hors ligne chiffrée. La phase 9 a ses décisions rédigées (T0), à relire par Aurélien.
+Le MVP couvre les phases 0 à 4. Les phases 0 à 3 sont implémentées pour le premier parcours. La première tranche des projets collaboratifs est validée. La première compétence FreeCAD couvre les quatre niveaux. La phase 6 est livrée. La phase 7 a livré l’inventaire de l’atelier et la nomenclature des projets. La phase 8 a livré le socle de l’application Android et sa lecture hors ligne chiffrée. La phase 9 a ses décisions rédigées (T0) et sa tranche T1 (comptes parent et enfant, privilèges par fonctionnalité) réalisée, à relire par Aurélien.
 
 | Phase                           | État et objectif                                                                                                                             | Critère d’acceptation                                                                                                                           | Dépendances                                             |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
@@ -152,8 +152,11 @@ La huitième tranche, « Hors-ligne chiffré », applique la décision d’Auré
 
 Les décisions sont rédigées avant tout code : l’amendement de l’ADR 0003 (comptes parent et enfant, privilèges) et l’ADR 0006 (assistant IA), avec un amendement des ADR 0001, 0002 et 0004. Le contenu et les critères de chaque tranche sont dans l’ADR 0006.
 
+T1 livre les rôles PARENT et CHILD, l’exploitant, la migration des comptes existants, `can()` et le tableau route → code vérifié au démarrage et par un test par route, l’inscription publique, la validation par l’exploitant, le rattachement par code, le second parent, la reconfirmation de 10 minutes, le journal partagé, la purge quotidienne, les écrans web et Android et la règle du cache hors ligne sur un 403 (ADR 0005 amendée). Les paliers de l’assistant sont affichés et restent fermés.
+
 | Tranche  | État                           |
 | -------- | ------------------------------ |
 | T0       | Rédigée, à relire par Aurélien |
-| T1 à T9  | À réaliser                     |
+| T1       | Réalisée sur la branche `feat/accounts-privileges`, à relire et valider par Aurélien avant fusion et migration de la base |
+| T2 à T9  | À réaliser                     |
 | T10, T11 | Après mesures et GO d’Aurélien |
