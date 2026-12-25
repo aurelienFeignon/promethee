@@ -176,6 +176,11 @@ export interface Turn {
   /** Resolves with the final assistant message, once it is stored. */
   done: Promise<AgentMessage>
   abort: (reason: AbortReason) => void
+  /**
+   * Hands the pieces of text to `onDelta`, those received before first:
+   * the route listens once its stream is open.
+   */
+  listen: (onDelta: (text: string) => void) => void
 }
 
 /**
@@ -217,10 +222,7 @@ export function createAgentService({
     actor: Actor,
     conversationId: string,
     content: string,
-    {
-      locale,
-      onDelta,
-    }: { locale: 'fr' | 'en'; onDelta: (text: string) => void },
+    { locale }: { locale: 'fr' | 'en' },
   ): Promise<Refusal | Turn> {
     const conversation = await owned(actor, conversationId)
     if ('refused' in conversation) return conversation
@@ -282,6 +284,9 @@ export function createAgentService({
       })
       if (!begun) return refuse(429, 'DAILY_LIMIT', { limit })
       started = true
+      // Pieces of text that came before the route listened.
+      const early: string[] = []
+      let listener: ((text: string) => void) | null = null
       const done = run({
         actor,
         conversationId,
@@ -295,7 +300,10 @@ export function createAgentService({
         signal: controller.signal,
         reasonOf: () => reason,
         abort,
-        onDelta,
+        onDelta: (text) => {
+          if (listener) listener(text)
+          else early.push(text)
+        },
         ids,
         initial: serializeMessage(begun.assistantMessage),
       }).finally(() => running.delete(conversationId))
@@ -304,6 +312,10 @@ export function createAgentService({
         assistantMessage: serializeMessage(begun.assistantMessage),
         done,
         abort,
+        listen: (onDelta) => {
+          for (const text of early.splice(0)) onDelta(text)
+          listener = onDelta
+        },
       }
     } finally {
       if (!started) running.delete(conversationId)
@@ -340,7 +352,6 @@ export function createAgentService({
   }): Promise<AgentMessage> {
     const deadline = setTimeout(() => abort('timeout'), timeoutMs)
     let text = ''
-    let saved = ''
     let writing: Promise<unknown> = Promise.resolve()
     let pending: NodeJS.Timeout | undefined
     let error: { failure: AgentFailure; cause: string } | null = null
@@ -351,8 +362,7 @@ export function createAgentService({
     // The text is saved by pieces: after a cut, REST shows it partial.
     const flush = () => {
       pending = undefined
-      if (text === saved) return
-      const snapshot = (saved = text)
+      const snapshot = text
       writing = writing.then(() =>
         repository
           .saveProgress(ids.assistant, snapshot)

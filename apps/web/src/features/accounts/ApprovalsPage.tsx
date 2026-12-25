@@ -8,6 +8,7 @@ import { PageHeading } from '../../components/PageHeading'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { raisedSx } from '../../theme'
+import { AgentLimitPanel } from '../assistant/AgentLimitPanel'
 
 /** Operator's screen: the adults who signed up, approved or refused. */
 export function ApprovalsPage({ userId }: { userId: string }) {
@@ -100,6 +101,7 @@ export function ApprovalsPage({ userId }: { userId: string }) {
           )}
         </Stack>
       </SurfacePanel>
+      <AgentLimitPanel userId={userId} />
     </Stack>
   )
 }

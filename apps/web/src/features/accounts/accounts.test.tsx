@@ -47,6 +47,9 @@ const grant = (code: string) => ({
 })
 const emptyJournal = { body: { entries: [], hasMore: false } }
 
+/** The assistant's limit, shown under the accounts to approve. */
+const agentSettings = { body: { dailyMessages: 50 } }
+
 it('signs up a child, then shows its waiting page and its code', async () => {
   const api = mockApi({
     'GET /me': apiError('UNAUTHENTICATED', 401),
@@ -212,6 +215,7 @@ it('approves and refuses the adults who signed up', async () => {
   ]
   const api = mockApi({
     'GET /accounts/pending': () => ({ body: pending }),
+    'GET /settings/agent': agentSettings,
     [`POST /accounts/${parent.id}/approval`]: () => {
       pending.shift()
       return { status: 204 }
@@ -232,7 +236,10 @@ it('approves and refuses the adults who signed up', async () => {
 })
 
 it('says when no adult waits', async () => {
-  mockApi({ 'GET /accounts/pending': { body: [] } })
+  mockApi({
+    'GET /accounts/pending': { body: [] },
+    'GET /settings/agent': agentSettings,
+  })
   await renderWithProviders(<ApprovalsPage userId={parent.id} />)
   expect(
     await screen.findByText('Aucun compte n’attend de validation.'),
@@ -640,6 +647,7 @@ it('retries the pages of the operator and of the child', async () => {
         ? apiError('DATABASE_UNAVAILABLE', 503)
         : { body: { guardians: [], privileges: [] } },
     'GET /me/journal': emptyJournal,
+    'GET /settings/agent': agentSettings,
   })
   await renderWithProviders(<ApprovalsPage userId={parent.id} />)
   await userEvent.click(

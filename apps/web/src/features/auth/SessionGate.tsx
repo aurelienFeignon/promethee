@@ -38,6 +38,7 @@ import {
   credentialsPath,
 } from '../accounts/AccountLinks'
 import { CredentialsPage } from '../accounts/CredentialsPage'
+import { AssistantAction } from '../assistant/AssistantAction'
 import { ApprovalsPage } from '../accounts/ApprovalsPage'
 import { FamilyPage } from '../accounts/FamilyPage'
 import { SignUpForm } from '../accounts/SignUpForm'
@@ -188,6 +189,17 @@ export function SessionGate() {
       <WorkshopLayout
         displayName={profile.displayName}
         role={profile.role}
+        headerAction={
+          adult
+            ? (context) => (
+                <AssistantAction
+                  key={profile.id}
+                  userId={profile.id}
+                  context={context}
+                />
+              )
+            : undefined
+        }
         photoSrc={
           photo.data?.image
             ? `data:image/jpeg;base64,${photo.data.image}`

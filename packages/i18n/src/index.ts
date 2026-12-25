@@ -29,6 +29,8 @@ import frMobile from './messages/fr/mobile.json'
 import frAccounts from './messages/fr/accounts.json'
 import enAccounts from './messages/en/accounts.json'
 import enMobile from './messages/en/mobile.json'
+import frAssistant from './messages/fr/assistant.json'
+import enAssistant from './messages/en/assistant.json'
 
 export * from './locales.js'
 
@@ -47,6 +49,7 @@ export const resources = {
     curriculum: frCurriculum,
     mobile: frMobile,
     accounts: frAccounts,
+    assistant: frAssistant,
   },
   en: {
     common: enCommon,
@@ -62,6 +65,7 @@ export const resources = {
     curriculum: enCurriculum,
     mobile: enMobile,
     accounts: enAccounts,
+    assistant: enAssistant,
   },
 }
 

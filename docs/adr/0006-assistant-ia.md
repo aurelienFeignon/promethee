@@ -94,6 +94,24 @@ Là où la section précédente est muette, T2 retient ces choix prudents, tous 
 - **Tests** : aucun appel réel à un fournisseur. Vitest injecte un vérificateur simulé. Le parcours Playwright utilise une KEK temporaire et le vérificateur local `PROMETHEE_TEST_KEY_VERIFIER=stub`, que `config.ts` n’accepte que sous `NODE_ENV=test`, et refuse même sans `NODE_ENV`.
 - **Interface** : une page « Assistant : clés de fournisseur » du site, liée depuis « Mon compte » d’un adulte. L’app Android ne la reprend pas, la saisie d’une clé restant sur le site.
 
+#### Précisions de T3 (25/12/2026)
+
+T3 ouvre la conversation de l’adulte, en flux et sans outils. Là où l’ADR est muette, ces choix prudents sont retenus, tous réversibles :
+
+- **Droit** : `can()` accorde `ai.chat` à un adulte `ACTIVE` et à lui seul ; les autres codes `ai.*` restent fermés, et un enfant n’a aucun code `ai.*` avant T5.
+- **Routes**, toutes de règle `adult` : `GET` et `POST /api/v1/agent/conversations`, `GET` et `DELETE /api/v1/agent/conversations/:id`, `POST /api/v1/agent/conversations/:id/messages` (le flux), `POST /api/v1/agent/conversations/:id/stop`, `GET /api/v1/agent/usage`. `GET` et `PUT /api/v1/settings/agent` sont de règle `operator`. La conversation d’un autre adulte répond 404.
+- **Flux** : `text/event-stream` avec `X-Accel-Buffering: no` et `Cache-Control: no-store, no-transform`, un événement JSON `start`, `delta` ou `end` par trame, un commentaire toutes les 25 s. Le site le lit avec `fetch` et un lecteur, pas `EventSource`. Un seul tour à la fois par conversation (409 `TURN_IN_PROGRESS`). Le texte est enregistré par morceaux toutes les 500 ms ; après une coupure, le site relit la conversation par REST.
+- **Arrêts** : « Arrêter » (`STOPPED`), fermeture de la connexion (`STOPPED`, `DISCONNECTED`), 60 s dépassées (`FAILED`, `PROVIDER_TIMEOUT`), session ou droit perdus, revérifiés à chaque commentaire de 25 s (`STOPPED`, `ACCESS_LOST`), plafond (`STOPPED`, `DAILY_LIMIT`), suppression de la conversation, arrêt du serveur (`FAILED`, `INTERRUPTED`). Un message resté `STREAMING` après un redémarrage passe à `FAILED`, `INTERRUPTED` au démarrage suivant.
+- **Modèle** : une instance `createAnthropic({ apiKey, baseURL: 'https://api.anthropic.com/v1' })` par tour : l’URL explicite ignore `ANTHROPIC_BASE_URL` et toute passerelle. `streamText` avec `isStepCount(8)`, `maxOutputTokens` 4096, `maxRetries` 0 et un `AbortSignal` lié aux arrêts. Modèles proposés : `claude-sonnet-5-6` par défaut, `claude-haiku-5-5` et `claude-opus-5-6` ; le modèle est gardé en texte pour qu’un retrait de la liste ne casse pas l’historique.
+- **Plafond** : 50 messages par jour (UTC) et par adulte, de 0 à 1000, fixé par l’exploitant sur la page des comptes à valider. Il compte les messages envoyés dans un journal d’usage qui survit à la suppression des conversations, garde les jetons d’entrée et de sortie et aucun texte, et se purge à un an. Au plafond, l’envoi répond 429 `DAILY_LIMIT` ; un abaissement en cours de tour arrête le flux au commentaire suivant. Une conversation compte au plus 50 tours (409 `CONVERSATION_FULL`).
+- **Erreurs du fournisseur** : 401 et 403 donnent `KEY_REFUSED`, 429, 503 et 529 `PROVIDER_BUSY`, le reste `PROVIDER_ERROR`. Le journal garde la seule cause (statut HTTP ou nom de l’erreur), jamais le message, la clé ni le texte. Le texte reçu avant l’erreur est gardé.
+- **Clé supprimée** : la conversation reste lisible (`credentialId` mis à null) mais ne reçoit plus de message (409 `CREDENTIAL_MISSING`).
+- **Rétention** : conversations et messages purgés chaque jour à 30 jours de leur création, avec la purge des comptes de T1, et supprimés avec le compte.
+- **Bus** : seul `agent.message.completed` y passe, avec les identifiants de la conversation, du message et de l’auteur, et il n’est remis qu’à l’auteur.
+- **Markdown restreint** : rendu en éléments React, jamais en HTML : paragraphes, titres en gras, gras, italique, listes, code en ligne et blocs. Un lien ne s’ouvre que vers un chemin relatif de l’instance ou, en HTTPS, `freecad.org`, `openscad.org`, `kicad.org`, `arduino.cc` et leurs sous-domaines (`assistantLinkDomains` des contrats) ; les autres liens et les images restent du texte.
+- **Instructions** : FR ou EN selon la langue du site. Elles rappellent que l’assistant est un programme sans persona, qu’il répond en Markdown simple sans HTML ni image, qu’il ne cite que la documentation officielle et ne déclare jamais une opération sûre.
+- **Tests** : aucun appel réel. Vitest injecte une fabrique de modèle simulée ; le parcours Playwright utilise `PROMETHEE_TEST_AGENT_MODEL=echo`, un modèle local qui répond par morceaux, accepté sous `NODE_ENV=test` seulement.
+
 ### Fournisseurs, plafonds et rétention (D3A)
 
 | Compte | Fournisseurs                                                                                                  | Plafonds                                                                                    |
@@ -174,7 +192,7 @@ D’après l’article d’Anthropic du 16/03/2026 sur les organisations qui ser
 - **Pas de sixième destination** (`design.md`). Une action « Demander à l’assistant » ouvre un **panneau contextuel** dans la leçon, le projet et la bibliothèque : un tiroir à droite au large, plein écran sous 1024 px et sur l’app.
 - L’adulte gère ses clés dans « Assistant et clés », sous « Mon compte ». La saisie d’une clé reste sur le site.
 - La carte « À valider » réunit les propositions en attente (ADR 0003).
-- **Maquette Stitch à demander** avant T3, avec le GO d’Aurélien puisque Stitch est en lecture seule, puis alignement par `stitch-designer`. Les arbitrages sont consignés dans `design.md`.
+- **Maquettes Stitch** du tiroir et du plein écran produites avec le GO d’Aurélien avant T3. Le panneau s’y aligne ; les arbitrages sont consignés dans `design.md`.
 
 ## Dépendances prévues
 
@@ -236,8 +254,9 @@ Chaque tranche se livre avec ses tests Vitest, jest-expo s’il y a lieu, et son
 
 ## Points tranchés par défaut, à confirmer par Aurélien
 
-- Le plafond quotidien de l’adulte est fixé par l’exploitant, sans valeur arrêtée.
+- Le plafond quotidien de l’adulte est fixé par l’exploitant, 50 messages par jour par défaut.
 - La saisie d’une clé de fournisseur reste sur le site.
 - Les choix de T2 sur le coffre (« Précisions de T2 ») : aucun fragment de clé gardé, 5 clés et 5 vérifications par quart d’heure par adulte, démarrage refusé sur une KEK invalide.
+- Les choix de T3 (« Précisions de T3 ») : modèle par défaut, liste des domaines des liens, plafond compté en messages par jour UTC, arrêt du tour à la fermeture de la connexion.
 - Les bornes du contrôle `manifold-3d` côté API.
 - Les comptes, les modes par défaut et la purge des adultes non approuvés : voir l’ADR 0003.

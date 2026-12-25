@@ -1,0 +1,634 @@
+import { useEffect, useRef, useState } from 'react'
+import type { FormEvent, KeyboardEvent } from 'react'
+import {
+  Alert,
+  Box,
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
+  Drawer,
+  IconButton,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material'
+import useMediaQuery from '@mui/material/useMediaQuery'
+import type { Theme } from '@mui/material/styles'
+import ArrowBack from '@mui/icons-material/ArrowBack'
+import Close from '@mui/icons-material/Close'
+import InfoOutlined from '@mui/icons-material/InfoOutlined'
+import PauseCircleOutlined from '@mui/icons-material/PauseCircleOutlined'
+import StopOutlined from '@mui/icons-material/StopOutlined'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useTranslation } from 'react-i18next'
+import {
+  agentConversationKey,
+  agentConversationsKey,
+  agentModels,
+  agentUsageKey,
+  defaultAgentModel,
+  errorCode,
+  maxAgentMessageLength,
+} from '@promethee/api-client'
+import type {
+  AgentConversationDetail,
+  ApiError,
+  ProviderCredential,
+  AgentMessage,
+  AgentModel,
+} from '@promethee/api-client'
+import { useApiClient } from '../../api'
+import { NativeSelectField } from '../../components/NativeSelectField'
+import { QueryState } from '../../components/QueryState'
+import { monoFontFamily, raisedSx } from '../../theme'
+import { Markdown } from './Markdown'
+
+/** Width of the drawer on large screens. */
+const drawerWidth = 480
+
+const monoNoteSx = {
+  fontFamily: monoFontFamily,
+  fontSize: '0.75rem',
+  letterSpacing: '0.02em',
+} as const
+
+/**
+ * The messages with `changed` put in place, or added at the end: a read
+ * of REST may already hold them.
+ */
+function upsert(messages: AgentMessage[], ...changed: AgentMessage[]) {
+  const next = messages.map(
+    (message) => changed.find(({ id }) => id === message.id) ?? message,
+  )
+  for (const message of changed)
+    if (!messages.some(({ id }) => id === message.id)) next.push(message)
+  return next
+}
+
+/** A refusal or a failure of the panel, told by its code. */
+type Problem = { code: string; params?: Record<string, unknown> }
+
+/** The problem told by an error of the API client. */
+const problemOf = (error: unknown): Problem => ({
+  code: `errors:${errorCode(error)}`,
+  params: (error as Partial<ApiError>).params,
+})
+
+function MessageBubble({
+  message,
+  onResume,
+  resumable,
+}: {
+  message: AgentMessage
+  onResume: () => void
+  resumable: boolean
+}) {
+  const { t } = useTranslation('assistant')
+  const mine = message.role === 'USER'
+  const ended = message.status === 'STOPPED' || message.status === 'FAILED'
+  return (
+    <Box
+      component="li"
+      sx={{
+        listStyle: 'none',
+        alignSelf: mine ? 'flex-end' : 'flex-start',
+        maxWidth: mine ? '85%' : '92%',
+        display: 'grid',
+        gap: 1,
+      }}
+    >
+      <Typography component="span" sx={visuallyHidden}>
+        {t(mine ? 'you' : 'assistant')}
+      </Typography>
+      <Box
+        sx={{
+          ...raisedSx,
+          px: 4,
+          py: 3,
+          borderRadius: 4,
+          ...(mine
+            ? { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }
+            : { bgcolor: 'background.paper' }),
+        }}
+      >
+        {mine ? message.content : <Markdown source={message.content} />}
+        {!mine && message.status === 'STREAMING' && !message.content && '…'}
+      </Box>
+      {!mine && ended && (
+        <Stack spacing={1} sx={{ px: 1 }}>
+          {message.failure && (
+            <Typography variant="body2" color="warning.main">
+              {t(`failure_${message.failure}`)}
+            </Typography>
+          )}
+          <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+            <PauseCircleOutlined fontSize="small" color="disabled" />
+            <Typography sx={monoNoteSx} color="text.secondary">
+              {t('interrupted')}
+            </Typography>
+            {resumable && (
+              <Button size="small" onClick={onResume}>
+                {t('resume')}
+              </Button>
+            )}
+          </Stack>
+        </Stack>
+      )}
+    </Box>
+  )
+}
+
+const visuallyHidden = {
+  position: 'absolute',
+  width: 1,
+  height: 1,
+  overflow: 'hidden',
+  clip: 'rect(0 0 0 0)',
+  whiteSpace: 'nowrap',
+} as const
+
+/**
+ * The assistant's panel (ADR 0006, T3), aligned on the Stitch screens
+ * « Assistant (tiroir) » and « Assistant plein écran »: a drawer on the
+ * right of large screens, the whole screen under 1024 px. It holds one
+ * conversation at a time, the latest one when it opens, so that a reload
+ * finds it again; the text of a turn comes as a stream and REST reads the
+ * conversation again after a cut.
+ */
+export function AssistantPanel({
+  userId,
+  keys,
+  open,
+  onClose,
+  context,
+}: {
+  userId: string
+  /** The adult's provider keys, one at least. */
+  keys: readonly ProviderCredential[]
+  open: boolean
+  onClose: () => void
+  /** What the panel is about: the destination it was opened from. */
+  context: string
+}) {
+  const { t } = useTranslation(['assistant', 'errors', 'common'])
+  const client = useApiClient()
+  const queryClient = useQueryClient()
+  const fullScreen = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down('lg'),
+  )
+  const input = useRef<HTMLTextAreaElement>(null)
+  /** The conversation shown: undefined picks the latest, null a new one. */
+  const [chosen, setChosen] = useState<string | null | undefined>(undefined)
+  const [draft, setDraft] = useState('')
+  const [credentialId, setCredentialId] = useState('')
+  const [model, setModel] = useState<AgentModel>(defaultAgentModel)
+  /** The text of the turn under way, as it streams. */
+  const [streaming, setStreaming] = useState<{
+    id: string | null
+    text: string
+  } | null>(null)
+  const [problem, setProblem] = useState<Problem | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
+  const [clearing, setClearing] = useState(false)
+
+  const conversations = useQuery({
+    queryKey: agentConversationsKey(userId),
+    queryFn: ({ signal }) => client.listAgentConversations(signal),
+    enabled: open,
+  })
+  const usage = useQuery({
+    queryKey: agentUsageKey(userId),
+    queryFn: ({ signal }) => client.getAgentUsage(signal),
+    enabled: open,
+  })
+  const current =
+    chosen === undefined ? (conversations.data?.[0]?.id ?? null) : chosen
+  const detail = useQuery({
+    queryKey: agentConversationKey(userId, current ?? ''),
+    queryFn: ({ signal }) => client.getAgentConversation(current!, signal),
+    enabled: open && Boolean(current),
+    // A turn of another tab streams: its text is read again until it ends.
+    refetchInterval: (query) =>
+      !streaming &&
+      query.state.data?.messages.some(({ status }) => status === 'STREAMING')
+        ? 2000
+        : false,
+  })
+  const conversation = current ? detail.data : undefined
+  const loading = Boolean(current) && detail.isPending
+  const keyValue = conversation
+    ? (conversation.credentialId ?? '')
+    : credentialId || keys[0]!.id
+
+  // The question field takes the focus once the panel opens; MUI gives it
+  // back to the button that opened it on close.
+  useEffect(() => {
+    if (!open) return
+    setNotice(null)
+    const timer = setTimeout(() => input.current?.focus())
+    return () => clearTimeout(timer)
+  }, [open])
+
+  const detailKey = (id: string) => agentConversationKey(userId, id)
+  const patch = (
+    id: string,
+    change: (messages: AgentMessage[]) => AgentMessage[],
+  ) =>
+    queryClient.setQueryData<AgentConversationDetail>(
+      detailKey(id),
+      (data) => data && { ...data, messages: change(data.messages) },
+    )
+
+  async function send(content: string) {
+    const text = content.trim()
+    if (!text || streaming) return
+    setProblem(null)
+    setNotice(null)
+    setStreaming({ id: null, text: '' })
+    let id = current
+    try {
+      if (!id) {
+        const created = await client.createAgentConversation({
+          credentialId: keyValue,
+          model,
+        })
+        id = created.id
+        queryClient.setQueryData(detailKey(id), { ...created, messages: [] })
+        setChosen(id)
+      }
+      const conversationId = id
+      const final = await client.sendAgentMessage(conversationId, text, {
+        onEvent: (event) => {
+          if (event.type === 'start') {
+            patch(conversationId, (messages) =>
+              upsert(messages, event.userMessage, event.assistantMessage),
+            )
+            setStreaming({ id: event.assistantMessage.id, text: '' })
+            // Accepted: the field is emptied, unless it holds a new text.
+            setDraft((value) => (value.trim() === text ? '' : value))
+          } else if (event.type === 'delta')
+            setStreaming(
+              (state) => state && { ...state, text: state.text + event.text },
+            )
+          else
+            patch(conversationId, (messages) => upsert(messages, event.message))
+        },
+      })
+      // Cut before its end: the text received so far is stored.
+      if (!final) setProblem({ code: 'failure_DISCONNECTED' })
+    } catch (error) {
+      setProblem(problemOf(error))
+    } finally {
+      setStreaming(null)
+      if (id) void queryClient.invalidateQueries({ queryKey: detailKey(id) })
+      void queryClient.invalidateQueries({
+        queryKey: agentConversationsKey(userId),
+      })
+      void queryClient.invalidateQueries({ queryKey: agentUsageKey(userId) })
+      input.current?.focus()
+    }
+  }
+
+  // Both run on a conversation shown: their buttons wait for one.
+  async function stop() {
+    try {
+      await client.stopAgentTurn(current!)
+    } catch (error) {
+      setProblem(problemOf(error))
+    }
+  }
+
+  async function clear() {
+    setClearing(false)
+    try {
+      await client.deleteAgentConversation(current!)
+      queryClient.removeQueries({ queryKey: detailKey(current!) })
+      setChosen(null)
+      setNotice(t('cleared'))
+      await queryClient.invalidateQueries({
+        queryKey: agentConversationsKey(userId),
+      })
+    } catch (error) {
+      setProblem(problemOf(error))
+    }
+    input.current?.focus()
+  }
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault()
+    void send(draft)
+  }
+  // Enter sends; Shift + Enter goes to the next line.
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (
+      event.key === 'Enter' &&
+      !event.shiftKey &&
+      !event.nativeEvent.isComposing
+    ) {
+      event.preventDefault()
+      void send(draft)
+    }
+  }
+
+  const messages = (conversation?.messages ?? []).map((message) =>
+    streaming && message.id === streaming.id
+      ? { ...message, content: streaming.text }
+      : message,
+  )
+  const lastId = messages.at(-1)?.id
+  const canSend =
+    Boolean(draft.trim()) &&
+    !streaming &&
+    (current ? Boolean(conversation?.credentialId) : Boolean(keyValue))
+
+  return (
+    <Drawer
+      anchor="right"
+      open={open}
+      onClose={onClose}
+      keepMounted
+      slotProps={{
+        paper: {
+          'aria-labelledby': 'assistant-title',
+          sx: {
+            width: fullScreen ? '100%' : drawerWidth,
+            maxWidth: '100%',
+            bgcolor: 'background.default',
+          },
+        },
+      }}
+    >
+      <Stack sx={{ height: '100%', minHeight: 0 }}>
+        <Stack
+          component="header"
+          direction="row"
+          spacing={2}
+          sx={{
+            alignItems: 'center',
+            px: { xs: 3, lg: 5 },
+            py: 3,
+            bgcolor: 'background.paper',
+          }}
+        >
+          {fullScreen && (
+            <IconButton onClick={onClose} aria-label={t('close')}>
+              <ArrowBack />
+            </IconButton>
+          )}
+          <Box
+            sx={{
+              flex: 1,
+              minWidth: 0,
+              textAlign: fullScreen ? 'center' : 'left',
+            }}
+          >
+            <Typography id="assistant-title" component="h2" variant="h5">
+              {t('title')}
+            </Typography>
+            <Typography
+              color="text.secondary"
+              sx={{
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {t('about', { context })}
+            </Typography>
+          </Box>
+          {!fullScreen && (
+            <IconButton onClick={onClose} aria-label={t('close')}>
+              <Close />
+            </IconButton>
+          )}
+        </Stack>
+        <Stack
+          direction="row"
+          spacing={2}
+          sx={{
+            px: { xs: 3, lg: 5 },
+            py: 3,
+            bgcolor: 'background.paper',
+            borderTop: 1,
+            borderBottom: 1,
+            borderColor: 'divider',
+          }}
+        >
+          <InfoOutlined color="info" fontSize="small" sx={{ mt: '2px' }} />
+          <Typography variant="body2">{t('transparency')}</Typography>
+        </Stack>
+        <Stack spacing={2} sx={{ px: { xs: 3, lg: 5 }, py: 3 }}>
+          {/* Key and model on two lines: on one, the labels overlap (design.md). */}
+          <Stack spacing={3} sx={{ pt: 1 }}>
+            <NativeSelectField
+              id="assistant-key"
+              label={t('key')}
+              size="small"
+              value={keyValue}
+              disabled={Boolean(conversation) || Boolean(streaming)}
+              onChange={(event) => setCredentialId(event.target.value)}
+            >
+              {conversation && !conversation.credentialId && (
+                <option value="">{t('keyGone')}</option>
+              )}
+              {keys.map((key) => (
+                <option key={key.id} value={key.id}>
+                  {key.label}
+                </option>
+              ))}
+            </NativeSelectField>
+            <NativeSelectField
+              id="assistant-model"
+              label={t('model')}
+              size="small"
+              value={conversation ? conversation.model : model}
+              disabled={Boolean(conversation) || Boolean(streaming)}
+              onChange={(event) => setModel(event.target.value as AgentModel)}
+            >
+              {(conversation &&
+              !agentModels.includes(conversation.model as AgentModel)
+                ? [conversation.model, ...agentModels]
+                : agentModels
+              ).map((id) => (
+                <option key={id} value={id}>
+                  {agentModels.includes(id as AgentModel)
+                    ? t(`model_${id}`)
+                    : id}
+                </option>
+              ))}
+            </NativeSelectField>
+          </Stack>
+          <Stack
+            direction="row"
+            spacing={2}
+            sx={{
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+            }}
+            useFlexGap
+          >
+            <Button
+              size="small"
+              disabled={!current || Boolean(streaming)}
+              onClick={() => {
+                setChosen(null)
+                setProblem(null)
+                input.current?.focus()
+              }}
+            >
+              {t('newConversation')}
+            </Button>
+            <Button
+              size="small"
+              color="error"
+              disabled={!current || Boolean(streaming)}
+              onClick={() => setClearing(true)}
+            >
+              {t('clear')}
+            </Button>
+          </Stack>
+        </Stack>
+        <Box
+          sx={{
+            flex: 1,
+            minHeight: 0,
+            overflowY: 'auto',
+            px: { xs: 3, lg: 5 },
+            pb: 3,
+          }}
+        >
+          <QueryState
+            loading={loading}
+            loadingText={t('loading')}
+            error={detail.error ?? conversations.error}
+            fetching={detail.isFetching}
+            retry={() =>
+              void (current ? detail.refetch() : conversations.refetch())
+            }
+          />
+          {notice && (
+            <Alert severity="success" role="status" sx={{ mb: 3 }}>
+              {notice}
+            </Alert>
+          )}
+          {!messages.length && !loading && (
+            <Typography color="text.secondary" sx={{ py: 4 }}>
+              {t('empty')}
+            </Typography>
+          )}
+          <Stack
+            component="ol"
+            role="log"
+            aria-live="polite"
+            aria-busy={Boolean(streaming)}
+            aria-label={t('conversation')}
+            spacing={4}
+            sx={{ m: 0, p: 0 }}
+          >
+            {messages.map((message) => (
+              <MessageBubble
+                key={message.id}
+                message={message}
+                resumable={
+                  message.id === lastId &&
+                  !streaming &&
+                  Boolean(conversation?.credentialId)
+                }
+                onResume={() => void send(t('resumePrompt'))}
+              />
+            ))}
+          </Stack>
+          {streaming && (
+            <Typography sx={{ ...monoNoteSx, mt: 3 }} color="info.main">
+              {t('writing')}
+            </Typography>
+          )}
+        </Box>
+        <Stack
+          component="form"
+          onSubmit={submit}
+          spacing={2}
+          sx={{
+            px: { xs: 3, lg: 5 },
+            py: 3,
+            bgcolor: 'background.paper',
+            borderTop: 1,
+            borderColor: 'divider',
+          }}
+        >
+          {problem && (
+            <Alert severity="error">
+              {t(problem.code, { ...problem.params })}
+            </Alert>
+          )}
+          <TextField
+            id="assistant-input"
+            label={t('input')}
+            placeholder={t('placeholder')}
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            onKeyDown={onKeyDown}
+            multiline
+            minRows={2}
+            maxRows={6}
+            inputRef={input}
+            slotProps={{
+              htmlInput: { maxLength: maxAgentMessageLength },
+              formHelperText: { sx: monoNoteSx },
+            }}
+            helperText={t('privacy')}
+          />
+          <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+            <Button
+              type="submit"
+              variant="contained"
+              disabled={!canSend}
+              sx={{ flex: 1 }}
+            >
+              {t('send')}
+            </Button>
+            <Button
+              variant="outlined"
+              startIcon={<StopOutlined />}
+              disabled={!streaming?.id}
+              onClick={() => void stop()}
+            >
+              {t('stop')}
+            </Button>
+          </Stack>
+          {usage.data && (
+            <Typography sx={monoNoteSx} color="text.secondary">
+              {t('usage', usage.data)}
+            </Typography>
+          )}
+        </Stack>
+      </Stack>
+      <Dialog
+        open={clearing}
+        onClose={() => setClearing(false)}
+        aria-labelledby="assistant-clear-title"
+      >
+        <DialogTitle id="assistant-clear-title">{t('clearTitle')}</DialogTitle>
+        <DialogContent>
+          <DialogContentText>{t('clearHelp')}</DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setClearing(false)}>
+            {t('common:cancel')}
+          </Button>
+          <Button
+            color="error"
+            variant="contained"
+            onClick={() => void clear()}
+          >
+            {t('clear')}
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </Drawer>
+  )
+}

@@ -155,6 +155,18 @@ it('refreshes only the queries named by each notice', async () => {
   )
   await waitFor(() => expect(counts().files).toBe(2))
   expect(counts()).toEqual({ projects: 2, board: 2, otherBoard: 1, files: 2 })
+
+  // The end of an assistant turn refreshes the assistant's queries only.
+  source.send(
+    JSON.stringify({
+      type: 'agent.message.completed',
+      conversationId: uuid(2),
+      messageId: uuid(3),
+      by: parent.id,
+    }),
+  )
+  await new Promise((resolve) => setTimeout(resolve, 20))
+  expect(counts()).toEqual({ projects: 2, board: 2, otherBoard: 1, files: 2 })
 })
 
 it('ignores messages that are not valid notices', async () => {

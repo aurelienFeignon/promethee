@@ -81,8 +81,14 @@ export function WorkshopLayout({
   photoSrc,
   displayName,
   role,
+  headerAction,
 }: {
   children: ReactNode
+  /**
+   * Action of the header bar, beside the account: the assistant's, given
+   * the destination it is opened from (ADR 0006).
+   */
+  headerAction?: (context: string) => ReactNode
   accountActions: ReactNode
   profileActions: ReactNode
   photoSrc?: string
@@ -197,62 +203,69 @@ export function WorkshopLayout({
             {t('common:brand')} /{' '}
             {current ? t(current.label) : t('common:workshop')}
           </Typography>
-          <ButtonBase
-            aria-label={t('navigation:account')}
-            onClick={() => setOpen(true)}
-            sx={{
-              ...surfaceEdgeSx,
-              gap: 2,
-              minHeight: designTokens.touchSize,
-              minWidth: 0,
-              // The brand gives way first: the role stays readable.
-              flexShrink: 0,
-              pl: 1,
-              pr: 4,
-              borderRadius: `${designTokens.radius.pill}px`,
-              bgcolor: 'background.raised',
-              fontFamily: bodyFontFamily,
-              fontSize: '0.875rem',
-              color: 'text.primary',
-              textAlign: 'left',
-              boxShadow: `0 0 12px -2px ${glow(20)}`,
-              '&:hover': { bgcolor: 'action.hover' },
-              '&.Mui-focusVisible': {
-                outline: '2px solid currentColor',
-                outlineOffset: 3,
-              },
-              '& .MuiAvatar-root': {
-                width: 36,
-                height: 36,
-                bgcolor: 'primary.main',
-                color: 'primary.contrastText',
-                fontWeight: 700,
-              },
-            }}
+          <Stack
+            direction="row"
+            spacing={2}
+            sx={{ alignItems: 'center', minWidth: 0, flexShrink: 0 }}
           >
-            {avatar}
-            <Stack sx={{ minWidth: 0, maxWidth: { xs: 120, sm: 220 } }}>
-              <Box component="span" sx={ellipsisSx}>
-                <Box component="span" sx={{ fontWeight: 600 }}>
-                  {displayName}
+            {headerAction?.(current ? t(current.label) : t('common:workshop'))}
+            <ButtonBase
+              aria-label={t('navigation:account')}
+              onClick={() => setOpen(true)}
+              sx={{
+                ...surfaceEdgeSx,
+                gap: 2,
+                minHeight: designTokens.touchSize,
+                minWidth: 0,
+                // The brand gives way first: the role stays readable.
+                flexShrink: 0,
+                pl: 1,
+                pr: 4,
+                borderRadius: `${designTokens.radius.pill}px`,
+                bgcolor: 'background.raised',
+                fontFamily: bodyFontFamily,
+                fontSize: '0.875rem',
+                color: 'text.primary',
+                textAlign: 'left',
+                boxShadow: `0 0 12px -2px ${glow(20)}`,
+                '&:hover': { bgcolor: 'action.hover' },
+                '&.Mui-focusVisible': {
+                  outline: '2px solid currentColor',
+                  outlineOffset: 3,
+                },
+                '& .MuiAvatar-root': {
+                  width: 36,
+                  height: 36,
+                  bgcolor: 'primary.main',
+                  color: 'primary.contrastText',
+                  fontWeight: 700,
+                },
+              }}
+            >
+              {avatar}
+              <Stack sx={{ minWidth: 0, maxWidth: { xs: 120, sm: 220 } }}>
+                <Box component="span" sx={ellipsisSx}>
+                  <Box component="span" sx={{ fontWeight: 600 }}>
+                    {displayName}
+                  </Box>
                 </Box>
-              </Box>
-              <Box
-                component="span"
-                sx={{
-                  ...ellipsisSx,
-                  color: 'secondary.main',
-                  fontFamily: monoFontFamily,
-                  fontSize: '0.6875rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.02em',
-                  textTransform: 'uppercase',
-                }}
-              >
-                {t(`auth:${role}`)}
-              </Box>
-            </Stack>
-          </ButtonBase>
+                <Box
+                  component="span"
+                  sx={{
+                    ...ellipsisSx,
+                    color: 'secondary.main',
+                    fontFamily: monoFontFamily,
+                    fontSize: '0.6875rem',
+                    fontWeight: 600,
+                    letterSpacing: '0.02em',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  {t(`auth:${role}`)}
+                </Box>
+              </Stack>
+            </ButtonBase>
+          </Stack>
         </Stack>
         <Box
           sx={{

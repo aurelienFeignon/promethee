@@ -8,7 +8,8 @@ import { pathToFileURL } from 'node:url'
 const directory = mkdtempSync(join(tmpdir(), 'promethee-e2e-'))
 // A keyring key of the run only, removed with its folder. Provider keys are
 // checked by the stand-in verifier, accepted under NODE_ENV=test only: no
-// call to a provider, and only fake keys.
+// call to a provider, and only fake keys. The assistant answers with the
+// echo model, accepted under NODE_ENV=test only as well.
 const keyring = join(directory, 'ai-keyring')
 writeFileSync(keyring, randomBytes(32), { mode: 0o400 })
 const env = {
@@ -17,6 +18,7 @@ const env = {
   DATABASE_URL: pathToFileURL(join(directory, 'test.db')).href,
   AI_KEYRING_FILE: keyring,
   PROMETHEE_TEST_KEY_VERIFIER: 'stub',
+  PROMETHEE_TEST_AGENT_MODEL: 'echo',
   NODE_ENV: 'test',
 }
 process.on('exit', () => rmSync(directory, { recursive: true, force: true }))

@@ -186,22 +186,11 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
     },
     async (request, reply) => {
       const actor = actorOf(request)
-      // The events wait for the stream to open, then go out in order.
-      let response: ServerResponse | null = null
-      const queued: AgentStreamEvent[] = []
-      const send = (event: AgentStreamEvent) => {
-        if (!response) queued.push(event)
-        else if (!response.writableEnded)
-          response.write(`data: ${JSON.stringify(event)}\n\n`)
-      }
       const turn = await service.startTurn(
         actor,
         request.params.id,
         request.body.content,
-        {
-          locale: resolveLocale(request.headers['accept-language']),
-          onDelta: (text) => send({ type: 'delta', text }),
-        },
+        { locale: resolveLocale(request.headers['accept-language']) },
       )
       if (turn.refused) return fail(reply, turn)
 
@@ -214,13 +203,15 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
         Connection: 'keep-alive',
         'X-Accel-Buffering': 'no',
       })
-      response = raw
+      // A write after a cut goes nowhere, without an error.
+      const send = (event: AgentStreamEvent) =>
+        raw.write(`data: ${JSON.stringify(event)}\n\n`)
       send({
         type: 'start',
         userMessage: turn.userMessage,
         assistantMessage: turn.assistantMessage,
       })
-      for (const event of queued.splice(0)) send(event)
+      turn.listen((text) => send({ type: 'delta', text }))
 
       let ended = false
       // The connection closed before the end: the turn stops at the provider.
@@ -231,7 +222,7 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
       // A comment keeps the proxies open; the account, its right and the
       // daily limit are read again at each tick.
       const heartbeat = setInterval(() => {
-        if (!raw.writableEnded) raw.write(': ping\n\n')
+        raw.write(': ping\n\n')
         void currentActor(request)
           .then(async (current) => {
             if (!current || !service.mayConverse(current)) turn.abort('access')

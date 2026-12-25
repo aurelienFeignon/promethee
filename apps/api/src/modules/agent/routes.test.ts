@@ -586,3 +586,154 @@ describe('provider errors', () => {
     expect(all).not.toContain('Provider said no')
   })
 })
+
+describe('failures of the record', () => {
+  const failing = { usage: false, finish: false }
+  const failingLogs: string[] = []
+  const failingModels = simulatedModels()
+  let other: Harness
+  let otherBase: string
+
+  beforeAll(async () => {
+    other = await createHarness(
+      (database) => ({
+        keyring: {
+          repository: database.credentials,
+          sealer,
+          verify: async () => 'valid' as const,
+        },
+        agent: {
+          repository: {
+            ...database.agent,
+            // Turns left streaming by a previous run.
+            failInterrupted: async () => 2,
+            usedSince: ((
+              ...args: Parameters<typeof database.agent.usedSince>
+            ) =>
+              failing.usage
+                ? Promise.reject(new Error('busy'))
+                : database.agent.usedSince(
+                    ...args,
+                  )) as typeof database.agent.usedSince,
+            finishTurn: (
+              ...args: Parameters<typeof database.agent.finishTurn>
+            ) =>
+              failing.finish
+                ? Promise.reject(new Error('busy'))
+                : database.agent.finishTurn(...args),
+          },
+          models: failingModels.factory,
+          flushMs: 5,
+          heartbeatMs: 20,
+        },
+      }),
+      [origin],
+      failingLogs,
+    )
+    otherBase = await other.app.listen({ port: 0, host: '127.0.0.1' })
+  })
+
+  afterAll(() => other?.close())
+
+  it('tells the turns interrupted, a failed check and a turn not recorded', async () => {
+    expect(failingLogs.join('')).toContain('Assistant turns interrupted')
+    const adult = await other.signIn('PARENT', { operator: false })
+    const credentialId = randomUUID()
+    await other.database.credentials.create(
+      {
+        id: credentialId,
+        ownerId: adult.id,
+        provider: 'ANTHROPIC',
+        label: 'Atelier',
+        createdAt: new Date(),
+        ...sealer.seal(
+          { id: credentialId, ownerId: adult.id, provider: 'ANTHROPIC' },
+          fakeKey,
+        ),
+      },
+      5,
+    )
+    const created = await other.send('POST', '/agent/conversations', {
+      cookie: adult.cookie,
+      payload: { credentialId, model: 'claude-sonnet-5-6' },
+    })
+    const calling = failingModels.nextCall()
+    const response = await fetch(
+      `${otherBase}/api/v1/agent/conversations/${created.json<{ id: string }>().id}/messages`,
+      {
+        method: 'POST',
+        headers: {
+          cookie: adult.cookie,
+          origin,
+          connection: 'close',
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({ content: secretText }),
+      },
+    )
+    const call = await calling
+    // The limit cannot be read: the turn goes on, the cause is logged.
+    failing.usage = true
+    await expect
+      .poll(() => failingLogs.join(''))
+      .toContain('Assistant stream check failed')
+    failing.usage = false
+    // The end cannot be stored: the stream closes without its end.
+    failing.finish = true
+    call.push(...textParts('ok'), ...finishParts())
+    call.close()
+    const received = await events(response)
+    expect(received.map(({ type }) => type)).toEqual(['start', 'delta'])
+    failing.finish = false
+    expect(failingLogs.join('')).toContain('Assistant turn not recorded')
+    expect(failingLogs.join('')).not.toContain(fakeKey)
+  })
+
+  it('ends the open streams when the API closes', async () => {
+    const adult = await other.signIn('PARENT', { operator: false })
+    const credentialId = randomUUID()
+    await other.database.credentials.create(
+      {
+        id: credentialId,
+        ownerId: adult.id,
+        provider: 'ANTHROPIC',
+        label: 'Atelier',
+        createdAt: new Date(),
+        ...sealer.seal(
+          { id: credentialId, ownerId: adult.id, provider: 'ANTHROPIC' },
+          fakeKey,
+        ),
+      },
+      5,
+    )
+    const created = await other.send('POST', '/agent/conversations', {
+      cookie: adult.cookie,
+      payload: { credentialId, model: 'claude-sonnet-5-6' },
+    })
+    const id = created.json<{ id: string }>().id
+    const calling = failingModels.nextCall()
+    const response = await fetch(
+      `${otherBase}/api/v1/agent/conversations/${id}/messages`,
+      {
+        method: 'POST',
+        headers: {
+          cookie: adult.cookie,
+          origin,
+          connection: 'close',
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({ content: secretText }),
+      },
+    )
+    await calling
+    const closing = other.app.close()
+    // The stream is cut: the turn is told interrupted in the base.
+    await expect(response.text()).rejects.toThrow()
+    await closing
+    const messages = await other.database.agent.messages(id)
+    expect(messages.at(-1)).toMatchObject({
+      status: 'FAILED',
+      failure: 'INTERRUPTED',
+    })
+  })
+})

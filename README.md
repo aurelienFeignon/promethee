@@ -94,6 +94,17 @@ chmod 400 ai-keyring
 
 Les tests n’appellent jamais un fournisseur. Les tests Vitest injectent un vérificateur simulé. Le parcours Playwright crée une KEK temporaire et définit `PROMETHEE_TEST_KEY_VERIFIER=stub`, un vérificateur local qui accepte toute clé sauf celles qui contiennent `refused` ou `unreachable`. L’API n’accepte cette variable que sous `NODE_ENV=test`, que le parcours définit : elle refuse de démarrer avec elle partout ailleurs, y compris sans `NODE_ENV`. Les clés des tests sont factices (`sk-ant-FAKE-…`).
 
+## Assistant : conversation de l’adulte
+
+Un adulte validé qui a enregistré une clé ouvre l’assistant par « Demander à l’assistant », dans la barre d’en-tête. La réponse arrive en flux ; « Arrêter » l’interrompt, et une réponse coupée reste lisible après un rechargement. Les modèles proposés sont `claude-sonnet-5-6` (par défaut), `claude-haiku-5-5` et `claude-opus-5-6`. Chaque tour est borné à 8 étapes, 4096 jetons de sortie et 60 secondes, sans nouvelle tentative. L’API n’appelle que `https://api.anthropic.com/v1`, quel que soit `ANTHROPIC_BASE_URL`.
+
+- **Plafond** : 50 messages par jour (UTC) et par adulte par défaut. L’exploitant le change dans « Comptes à valider », section « Assistant : plafond quotidien » (de 0 à 1000 ; 0 ferme l’assistant). Le plafond se compte dans un journal d’usage, sans texte, que la suppression d’une conversation ne remet pas à zéro.
+- **Purge** : chaque jour, avec celle des comptes, les conversations de plus de 30 jours sont supprimées, et le journal d’usage au-delà d’un an. Un adulte peut effacer une conversation à tout moment ; la suppression du compte emporte tout.
+- **Journaux** : un tour journalise ses identifiants, le modèle, l’état et les jetons, jamais le texte ni la clé ; une erreur du fournisseur ne garde que son statut HTTP.
+- **Proxy** : le flux envoie `X-Accel-Buffering: no` et un commentaire toutes les 25 s ; un proxy devant l’API ne doit pas mettre `text/event-stream` en tampon.
+
+Les tests n’appellent jamais un fournisseur : Vitest injecte un modèle simulé et le parcours Playwright définit `PROMETHEE_TEST_AGENT_MODEL=echo`, un modèle local qui répond un texte fixe par morceaux. Comme le vérificateur de clés, l’API n’accepte cette variable que sous `NODE_ENV=test`.
+
 ## Publier un parcours
 
 Depuis la racine, après migration de la base, publier le premier parcours.

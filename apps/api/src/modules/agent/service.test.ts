@@ -14,7 +14,7 @@ import {
 } from '../../test/agent-models'
 import { toActor } from '../access/access'
 import { createSealer } from '../keyring/sealing'
-import { echoAnswer, echoModels } from './models'
+import { anthropicModels, echoAnswer, echoModels } from './models'
 import { createAgentService, dayStart, failureOf } from './service'
 import type { AgentServiceOptions } from './service'
 
@@ -104,8 +104,7 @@ const turn = (
   agent: ReturnType<typeof service>['agent'],
   actor: ReturnType<typeof actorOf>,
   id: string,
-  onDelta = () => {},
-) => agent.startTurn(actor, id, 'Bonjour', { locale: 'en', onDelta })
+) => agent.startTurn(actor, id, 'Bonjour', { locale: 'en' })
 
 describe('agent service', () => {
   it('ends a turn on its total delay, as a failure', async () => {
@@ -193,6 +192,75 @@ describe('agent service', () => {
       failure: 'INTERRUPTED',
     })
     expect(agent.isRunning(id)).toBe(false)
+  })
+
+  it('keeps the first reason of a stop, and logs a piece not saved', async () => {
+    const repository = {
+      ...database.agent,
+      saveProgress: (() =>
+        Promise.reject(
+          new Error('busy'),
+        )) as unknown as typeof database.agent.saveProgress,
+    }
+    const { agent, models } = service({ repository })
+    const { actor, id } = await setUp()
+    const calling = models.nextCall()
+    const started = await turn(agent, actor, id)
+    if (started.refused) throw new Error('refused')
+    const call = await calling
+    call.push(...textParts('Un ', 'morceau'))
+    await vi.waitFor(() =>
+      expect(log.warn).toHaveBeenCalledWith(
+        { conversationId: id, cause: 'Error' },
+        'Assistant progress not saved',
+      ),
+    )
+    // The pieces received before the route listens are handed first.
+    const pieces: string[] = []
+    started.listen((text) => pieces.push(text))
+    call.push({ type: 'text-delta', id: 't', delta: '.' })
+    await vi.waitFor(() => expect(pieces).toEqual(['Un ', 'morceau', '.']))
+    started.abort('stopped')
+    started.abort('disconnected')
+    expect(await started.done).toMatchObject({
+      status: 'STOPPED',
+      failure: null,
+      content: 'Un morceau.',
+    })
+  })
+
+  it('fails a turn whose model cannot be built, and skips empty answers', async () => {
+    const broken = service({
+      models: () => {
+        throw new Error('no model')
+      },
+    })
+    const { actor, id } = await setUp()
+    const first = await turn(broken.agent, actor, id)
+    if (first.refused) throw new Error('refused')
+    expect(await first.done).toMatchObject({
+      status: 'FAILED',
+      failure: 'PROVIDER_ERROR',
+      content: '',
+    })
+    // The empty answer is not sent back to the model.
+    const { agent, models } = service()
+    models.answer([...textParts('ok'), ...finishParts()])
+    const second = await turn(agent, actor, id)
+    if (second.refused) throw new Error('refused')
+    await second.done
+    const roles = models.calls[0]!.options.prompt.map(({ role }) => role)
+    expect(roles).not.toContain('assistant')
+    expect(roles.filter((role) => role === 'user')).toHaveLength(2)
+  })
+
+  it('builds the Anthropic model on the official address, without a call', () => {
+    const model = anthropicModels('sk-ant-FAKE-unused', 'claude-haiku-5-5')
+    expect(typeof model).toBe('object')
+    expect(model).toMatchObject({ modelId: 'claude-haiku-5-5' })
+    expect(String((model as { provider: string }).provider)).toContain(
+      'anthropic',
+    )
   })
 
   it('reads a provider failure from its status only', () => {
