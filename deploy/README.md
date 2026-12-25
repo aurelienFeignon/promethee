@@ -27,6 +27,34 @@ Prométhée utilise une pile Compose autonome sous `/srv/promethee`. Le web rejo
    restrict,command="/srv/promethee/deploy.sh" ssh-ed25519 AAAA… promethee-ci
    ```
 
+## Activer l’assistant : clé de coffre
+
+L’assistant reste désactivé tant que l’API n’a pas de clé de coffre (KEK, ADR 0006 et `README.md`). Le reste de l’atelier fonctionne sans elle. Pour l’activer, Aurélien fait ce geste une fois sur le VPS, avant le déploiement qui doit la lire :
+
+1. Créer la KEK hors de `data/`, lisible par le seul UID 1000 du conteneur :
+
+   ```sh
+   cd /srv/promethee
+   install -d -m 700 -o 1000 -g 1000 secrets
+   (umask 077 && head -c 32 /dev/urandom > secrets/ai-keyring)
+   chown 1000:1000 secrets/ai-keyring && chmod 400 secrets/ai-keyring
+   ```
+
+2. Copier `secrets/ai-keyring` hors du VPS, dans un coffre distinct des sauvegardes SQLite (gestionnaire de mots de passe, support chiffré). Sans cette copie, une restauration de la base ne relit aucune clé et les adultes devront les ressaisir.
+3. Ajouter au service `promethee-api` du `compose.yaml` installé dans `/srv/promethee` le montage en lecture seule et la variable :
+
+   ```yaml
+   environment:
+     AI_KEYRING_FILE: /run/secrets/promethee/ai-keyring
+   volumes:
+     - ./data:/data
+     - ./secrets/ai-keyring:/run/secrets/promethee/ai-keyring:ro
+   ```
+
+4. Déployer, puis vérifier que `GET /api/v1/info` renvoie `"aiAvailable": true` et qu’un adulte voit le formulaire d’ajout dans « Mon compte ».
+
+Ce montage n’est pas dans `deploy/compose.yaml` : si le fichier manquait, Docker créerait à sa place un répertoire appartenant à root, et l’API refuserait alors de démarrer. Il y entrera une fois la KEK installée sur le VPS. Ne jamais définir `AI_GATEWAY_API_KEY`, `VERCEL_OIDC_TOKEN` ni `PROMETHEE_TEST_KEY_VERIFIER` dans `.env` : l’API refuse de démarrer avec les deux premières, et avec la troisième en production. La rotation de la KEK n’est pas prévue au MVP : supprimer les clés dans « Mon compte », remplacer le fichier, redémarrer, puis ressaisir les clés.
+
 ## Publier une version
 
 Depuis GitHub Actions, lancer manuellement le workflow **CI** sur `main`. Cocher l’option de déploiement pour appliquer la version sur le VPS. Par défaut, le workflow publie seulement les images. Après validation, GitHub construit les deux images et les publie dans GHCR avec le SHA du commit. Le VPS tire les deux digests avant d’arrêter les conteneurs Prométhée. Le script vérifie une sauvegarde SQLite et applique les migrations avant de redémarrer la pile. Les sondes Compose vérifient l’application depuis le VPS. Une dernière requête publique vérifie le contrôle d’accès.

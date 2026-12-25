@@ -1,14 +1,22 @@
 import { spawn, spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { randomBytes } from 'node:crypto'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const directory = mkdtempSync(join(tmpdir(), 'promethee-e2e-'))
+// A keyring key of the run only, removed with its folder. Provider keys are
+// checked by the stand-in verifier, refused in production: no call to a
+// provider, and only fake keys.
+const keyring = join(directory, 'ai-keyring')
+writeFileSync(keyring, randomBytes(32), { mode: 0o400 })
 const env = {
   ...process.env,
   ARTIFACTS_DIR: join(directory, 'artifacts'),
   DATABASE_URL: pathToFileURL(join(directory, 'test.db')).href,
+  AI_KEYRING_FILE: keyring,
+  PROMETHEE_TEST_KEY_VERIFIER: 'stub',
 }
 process.on('exit', () => rmSync(directory, { recursive: true, force: true }))
 const result = spawnSync('pnpm', ['db:migrate'], { env, stdio: 'inherit' })

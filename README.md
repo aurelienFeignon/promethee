@@ -75,6 +75,25 @@ Les sessions durent 12 heures. La déconnexion révoque la session courante côt
 
 La connexion et la déconnexion exigent une origine autorisée exacte. `AUTH_ORIGINS` accepte une liste d’origines séparées par des virgules, sans chemin ni barre finale. Les valeurs par défaut couvrent localhost et 127.0.0.1 pour les ports web 5173 et 8080. Sur tout autre hôte, configurer l’origine HTTPS exacte pour que le cookie soit `Secure`. Les échecs de connexion sont limités par adresse source dans le processus API. Derrière le proxy Compose, les utilisateurs partagent le quota du proxy. Après dix tentatives en quinze minutes, la réponse indique le délai de reprise.
 
+## Assistant : coffre de clés
+
+Chaque adulte enregistre ses clés de fournisseur dans « Mon compte », section « Assistant : clés de fournisseur » (ADR 0006). La clé est vérifiée auprès du fournisseur par la liste de ses modèles, sans consommer de jeton, puis chiffrée en AES-256-GCM avant d’entrer en base. Elle n’est jamais renvoyée ni journalisée : on la remplace ou on la supprime. Seul Anthropic est accepté en T2. Conseiller un workspace Anthropic réservé à Prométhée, avec une limite de dépense mensuelle : c’est le seul plafond dur.
+
+Le chiffrement repose sur une clé de coffre (KEK) de 32 octets, lue au démarrage dans le fichier désigné par `AI_KEYRING_FILE`. Sans cette variable, l’assistant est désactivé (`aiAvailable: false` dans `GET /api/v1/info`) et le reste de l’atelier fonctionne. Si la variable désigne un fichier absent, illisible, de mauvaise taille, ou ouvert au groupe ou aux autres, l’API refuse de démarrer. Le fichier contient soit les 32 octets bruts, soit leur base64 sur une ligne.
+
+```sh
+umask 077
+head -c 32 /dev/urandom > ai-keyring
+chmod 400 ai-keyring
+```
+
+- **Hors base et hors image** : ne jamais placer le fichier dans `data/`, dans le dépôt ni dans une image. Le monter en lecture seule dans le conteneur, propriété de l’UID 1000 (`node`), puis définir `AI_KEYRING_FILE` sur son chemin dans le conteneur. Le geste sur le VPS est décrit dans `deploy/README.md`.
+- **Sauvegarde à part** : conserver une copie de la KEK hors du VPS et séparément des sauvegardes SQLite. Une sauvegarde de la base sans sa KEK ne permet de relire aucune clé, et c’est le but : une fuite de la base seule n’expose pas les clés. La KEK étant sur le même hôte que la base, elle ne protège pas d’une compromission du VPS.
+- **Perte ou rotation** : la rotation n’est pas prévue au MVP. Pour changer de KEK, ou après sa perte, supprimer les clés enregistrées dans « Mon compte », installer la nouvelle KEK, redémarrer l’API, puis ressaisir les clés. Révoquer aussi l’ancienne clé dans la console du fournisseur si elle a pu fuiter.
+- **Passerelle Vercel interdite** : l’API refuse de démarrer si `AI_GATEWAY_API_KEY` ou `VERCEL_OIDC_TOKEN` est défini, même vide.
+
+Les tests n’appellent jamais un fournisseur. Les tests Vitest injectent un vérificateur simulé. Le parcours Playwright crée une KEK temporaire et définit `PROMETHEE_TEST_KEY_VERIFIER=stub`, un vérificateur local qui accepte toute clé sauf celles qui contiennent `refused` ou `unreachable`. L’API refuse de démarrer avec cette variable sous `NODE_ENV=production`, valeur fixée par l’image Docker. Les clés des tests sont factices (`sk-ant-FAKE-…`).
+
 ## Publier un parcours
 
 Depuis la racine, après migration de la base, publier le premier parcours.

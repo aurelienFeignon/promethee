@@ -79,6 +79,21 @@ Conversation d’une séance, sans mémoire entre séances. Clés chiffrées en 
 - La clé disparaît avec le compte de l’adulte. Son retrait coupe `ai.chat` chez l’enfant.
 - Limite assumée : la KEK est sur le même hôte que la base. Elle protège d’une fuite du fichier SQLite ou d’une sauvegarde, pas d’une compromission du VPS.
 
+#### Précisions de T2 (26/12/2026)
+
+Là où la section précédente est muette, T2 retient ces choix prudents, tous réversibles :
+
+- **Routes** : `GET` et `POST /api/v1/provider-credentials`, `PUT` et `DELETE /api/v1/provider-credentials/:id`, toutes de règle `adult` dans la table « route → code ». Un enfant reçoit 403. Un adulte n’atteint que ses propres clés : celle d’un autre répond 404, sans révéler qu’elle existe.
+- **Aucun fragment de la clé** n’est gardé, pas même ses quatre derniers caractères : le nom choisi par l’adulte suffit à distinguer ses clés. La liste ne montre que le nom, le fournisseur et les dates d’ajout et de vérification.
+- **Fournisseurs** : les contrats connaissent `ANTHROPIC`, `OPENAI` et `MISTRAL`, mais seul `ANTHROPIC` est accepté. Les deux autres répondent 409 `FEATURE_UNAVAILABLE` jusqu’en T11, sans appel. L’énumération Prisma ne porte qu’`ANTHROPIC`.
+- **Ajout et remplacement** : ils exigent la reconfirmation du mot de passe de 10 minutes, partagée avec l’octroi des privilèges. La suppression ne l’exige jamais et fonctionne même sans KEK. Un adulte garde au plus 5 clés (409 `CREDENTIAL_LIMIT`), et ses vérifications auprès du fournisseur sont limitées à 5 par quart d’heure, ajouts et remplacements confondus (429).
+- **Vérification** : `GET https://api.anthropic.com/v1/models?limit=1`, avec `x-api-key` et `anthropic-version: 2023-06-01`, un délai de 5 s et les redirections refusées. Un 200 garde la clé. Un 401 ou un 403 la refuse (400 `CREDENTIAL_REFUSED`). Toute autre réponse, un échec réseau ou le délai dépassé donnent 503 `VERIFICATION_UNAVAILABLE`. Dans ces deux derniers cas, rien n’est stocké. Le remplacement garde l’ancienne clé si la nouvelle échoue.
+- **KEK** : 32 octets bruts ou leur base64 sur une ligne, dans un fichier régulier fermé au groupe et aux autres. Sans `AI_KEYRING_FILE`, l’assistant est désactivé : `GET /api/v1/info` répond `aiAvailable: false`, l’ajout et le remplacement répondent 409 `FEATURE_UNAVAILABLE`. Une variable qui désigne un fichier refusé arrête le démarrage, pour qu’une erreur de montage ne passe pas pour un choix.
+- **Journaux** : en plus des en-têtes cités, les chemins `apiKey`, `body` et `set-cookie` sont rédigés, à tous les niveaux d’un objet journalisé. Un test journalise au niveau `trace` toutes les requêtes du coffre et vérifie qu’aucune clé factice n’apparaît dans les journaux, les réponses, ni en clair dans le fichier SQLite et son WAL.
+- **Coupure côté enfant** : `credentialServesChild` vérifie à chaque usage que le `credentialId` existe et appartient à un adulte validé lié à l’enfant par un lien `ACTIVE`, sans cache. La suppression de la clé, du compte de l’adulte (cascade) ou du lien coupe donc l’enfant à la requête suivante. La fonction est testée, mais aucun code `ai.*` ne s’ouvre avant T5 : `can()` les refuse tous.
+- **Tests** : aucun appel réel à un fournisseur. Vitest injecte un vérificateur simulé. Le parcours Playwright utilise une KEK temporaire et le vérificateur local `PROMETHEE_TEST_KEY_VERIFIER=stub`, que `config.ts` refuse sous `NODE_ENV=production`.
+- **Interface** : une page « Assistant : clés de fournisseur » du site, liée depuis « Mon compte » d’un adulte. L’app Android ne la reprend pas, la saisie d’une clé restant sur le site.
+
 ### Fournisseurs, plafonds et rétention (D3A)
 
 | Compte | Fournisseurs                                                                                                  | Plafonds                                                                                    |
@@ -223,5 +238,6 @@ Chaque tranche se livre avec ses tests Vitest, jest-expo s’il y a lieu, et son
 
 - Le plafond quotidien de l’adulte est fixé par l’exploitant, sans valeur arrêtée.
 - La saisie d’une clé de fournisseur reste sur le site.
+- Les choix de T2 sur le coffre (« Précisions de T2 ») : aucun fragment de clé gardé, 5 clés et 5 vérifications par quart d’heure par adulte, démarrage refusé sur une KEK invalide.
 - Les bornes du contrôle `manifold-3d` côté API.
 - Les comptes, les modes par défaut et la purge des adultes non approuvés : voir l’ADR 0003.
