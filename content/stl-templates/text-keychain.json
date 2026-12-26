@@ -1,0 +1,271 @@
+{
+  "formatVersion": 1,
+  "slug": "text-keychain",
+  "version": 1,
+  "file": "text-keychain.scad",
+  "browserOnly": true,
+  "downloadName": "portecles.stl",
+  "openscad": {
+    "version": "2026.11-RC1",
+    "build": "WebAssembly-web",
+    "backend": "manifold",
+    "parameterPassing": "-D",
+    "font": {
+      "family": "Liberation Sans",
+      "style": "Bold",
+      "file": "LiberationSans-Bold.ttf",
+      "license": "OFL-1.1"
+    }
+  },
+  "audience": {
+    "minAge": 10
+  },
+  "prerequisites": [
+    {
+      "course": "my-first-print",
+      "lesson": null,
+      "title": {
+        "fr": "« Ma première impression »",
+        "en": "“My first print”"
+      }
+    }
+  ],
+  "title": {
+    "fr": "Porte-clés à texte",
+    "en": "Text keychain"
+  },
+  "summary": {
+    "fr": "Une plaque plate, un trou pour l’anneau et ton texte en relief. La plaque s’allonge toute seule avec ton texte. Avant : le parcours « Ma première impression ».",
+    "en": "A flat plate, a hole for the ring and your text in relief. The plate grows by itself to fit your text. Before this: the “My first print” course."
+  },
+  "learningGoal": {
+    "fr": "Relier un nombre en millimètres à un objet réel. Comprendre qu’une pièce imprimée est faite de couches de 0,2 mm, et qu’un détail trop fin peut disparaître.",
+    "en": "Link a number in millimetres to a real object. Understand that a printed part is made of 0.2 mm layers, and that a detail that is too thin can disappear."
+  },
+  "printOrientation": {
+    "fr": "Telle quelle : la plaque à plat sur le plateau, les lettres vers le haut.",
+    "en": "As it is: the plate flat on the build plate, letters facing up."
+  },
+  "parameters": [
+    {
+      "name": "label",
+      "type": "string",
+      "unit": null,
+      "default": "ABC",
+      "minLength": 1,
+      "maxLength": 4,
+      "pattern": "^(?=.*[A-Za-z0-9])[A-Za-z0-9-]{1,4}$",
+      "label": {
+        "fr": "Texte",
+        "en": "Text"
+      },
+      "description": {
+        "fr": "Tes initiales ou un pseudo inventé, jamais ton vrai prénom. De 1 à 4 caractères : lettres sans accent, chiffres ou tiret.",
+        "en": "Your initials or a made-up nickname, never your real first name. 1 to 4 characters: letters without accents, digits or a hyphen."
+      },
+      "learns": {
+        "fr": "Ajoute une lettre et regarde l’aperçu de Prométhée : la plaque s’allonge. La taille d’un objet dépend de ce qu’il porte.",
+        "en": "Add a letter and look at the Prométhée preview: the plate gets longer. The size of an object depends on what it carries."
+      }
+    },
+    {
+      "name": "text_size",
+      "type": "number",
+      "unit": "mm",
+      "default": 10,
+      "min": 8,
+      "max": 12,
+      "step": 1,
+      "ageBounds": {
+        "min": 8,
+        "max": 12
+      },
+      "label": {
+        "fr": "Hauteur des lettres",
+        "en": "Letter height"
+      },
+      "description": {
+        "fr": "Hauteur des lettres majuscules, environ, en millimètres. De 8 à 12 mm.",
+        "en": "Approximate height of the capital letters, in millimetres. From 8 to 12 mm."
+      },
+      "learns": {
+        "fr": "Mesure 10 mm sur une règle pour voir la taille réelle. Plus les lettres sont petites, plus leurs traits sont fins : la buse fait 0,4 mm de large.",
+        "en": "Measure 10 mm on a ruler to see the real size. The smaller the letters, the thinner their strokes: the nozzle is 0.4 mm wide."
+      }
+    },
+    {
+      "name": "plate_thickness",
+      "type": "number",
+      "unit": "mm",
+      "default": 3,
+      "min": 2,
+      "max": 4,
+      "step": 0.2,
+      "ageBounds": {
+        "min": 2,
+        "max": 4
+      },
+      "label": {
+        "fr": "Épaisseur de la plaque",
+        "en": "Plate thickness"
+      },
+      "description": {
+        "fr": "Épaisseur de la plaque sous les lettres, en millimètres. De 2 à 4 mm, par pas de 0,2 mm.",
+        "en": "Thickness of the plate under the letters, in millimetres. From 2 to 4 mm, in steps of 0.2 mm."
+      },
+      "learns": {
+        "fr": "Une couche fait 0,2 mm : 5 couches font 1 mm. Combien de couches pour 3 mm ? Une plaque plus épaisse plie moins et prend plus de temps à imprimer.",
+        "en": "One layer is 0.2 mm: 5 layers make 1 mm. How many layers for 3 mm? A thicker plate bends less and takes longer to print."
+      }
+    },
+    {
+      "name": "relief_height",
+      "type": "number",
+      "unit": "mm",
+      "default": 1,
+      "min": 0.6,
+      "max": 2,
+      "step": 0.2,
+      "ageBounds": {
+        "min": 0.6,
+        "max": 2
+      },
+      "label": {
+        "fr": "Relief des lettres",
+        "en": "Letter relief"
+      },
+      "description": {
+        "fr": "Hauteur des lettres au-dessus de la plaque, en millimètres. De 0,6 à 2 mm, par pas de 0,2 mm.",
+        "en": "Height of the letters above the plate, in millimetres. From 0.6 to 2 mm, in steps of 0.2 mm."
+      },
+      "learns": {
+        "fr": "Le relief se compte aussi en couches de 0,2 mm. Prédis combien de couches font tes lettres, puis vérifie dans le trancheur.",
+        "en": "The relief is also counted in 0.2 mm layers. Predict how many layers your letters take, then check in the slicer."
+      }
+    },
+    {
+      "name": "hole_diameter",
+      "type": "number",
+      "unit": "mm",
+      "default": 5,
+      "min": 4,
+      "max": 7,
+      "step": 0.5,
+      "ageBounds": {
+        "min": 4,
+        "max": 7
+      },
+      "label": {
+        "fr": "Diamètre du trou",
+        "en": "Hole diameter"
+      },
+      "description": {
+        "fr": "Diamètre du trou pour l’anneau, en millimètres. De 4 à 7 mm.",
+        "en": "Diameter of the hole for the ring, in millimetres. From 4 to 7 mm."
+      },
+      "learns": {
+        "fr": "Le diamètre, c’est la largeur d’un cercle, mesurée d’un bord à l’autre en passant par son centre. Mesure le fil de ton anneau : le trou doit être plus large que lui.",
+        "en": "The diameter is the width of a circle, measured from one edge to the other through its centre. Measure the wire of your ring: the hole must be wider than it."
+      }
+    }
+  ],
+  "slicerChecks": [
+    {
+      "fr": "Avec l’adulte, vérifie les trois profils : imprimante `Elegoo Centauri Carbon 2 0.4 nozzle`, filament `Elegoo PLA @ECC2` et plaque `Plaque PEI texturée` (`Textured PEI Plate`). C’est l’adulte qui vérifie le filament chargé dans la machine. Toi, ne clique pas sur `Imprimer la plaque` (`Print plate`) : c’est le bouton de l’adulte.",
+      "en": "With the adult, check the three profiles: printer `Elegoo Centauri Carbon 2 0.4 nozzle`, filament `Elegoo PLA @ECC2` and plate `Textured PEI Plate`. The adult checks the filament loaded in the printer. You do not click `Print plate`: that button is for the adult."
+    },
+    {
+      "fr": "La plaque est-elle posée à plat, tout son dessous sur le plateau ?",
+      "en": "Is the plate lying flat, with its whole underside on the build plate?"
+    },
+    {
+      "fr": "Clique sur `Découper la plaque` (`Slice plate`), puis ouvre `Aperçu` (`Preview`). Monte le curseur des couches : à quelle couche les lettres commencent-elles ?",
+      "en": "Click `Slice plate`, then open `Preview`. Move the layer slider up: at which layer do the letters start?"
+    },
+    {
+      "fr": "Combien de couches forment le relief ? Compare avec ta prédiction.",
+      "en": "How many layers make up the relief? Compare with your prediction."
+    },
+    {
+      "fr": "Toutes les lettres apparaissent-elles, même leurs traits les plus fins ? S’il en manque, quel réglage pourrais-tu changer ?",
+      "en": "Do all the letters show up, even their thinnest strokes? If some are missing, which setting could you change?"
+    },
+    {
+      "fr": "Le trou reste-t-il ouvert sur toutes les couches ?",
+      "en": "Does the hole stay open on every layer?"
+    },
+    {
+      "fr": "Lis le temps estimé et la quantité de filament. Note-les dans ton carnet.",
+      "en": "Read the estimated time and the amount of filament. Write them in your notebook."
+    },
+    {
+      "fr": "Pour l’adulte : envoyez le fichier comme dans « Ma première impression », par clé USB ou en réseau local. Sur clé USB : `Exporter le fichier G-code` (`Export G-code file`), vérifie le libellé sur ton écran. En réseau local, `Imprimer la plaque` (`Print plate`) ouvre la fenêtre d’envoi : décochez `Envoyer & Imprimer` (`Upload and Print`) et `Timelapse` avant `Envoyer` (`Upload`), à chaque envoi. La fenêtre garde les cases de la dernière fois : une case restée cochée lance l’impression dès l’envoi, et la caméra filmerait. On lance ensuite depuis l’écran de la machine.",
+      "en": "For the adult: send the file as in “My first print”, by USB stick or over the local network. By USB stick: `Export G-code file`, check the label on your screen. On the local network, `Print plate` opens the send window: untick `Upload and Print` and `Timelapse` before `Upload`, every time. The window keeps the boxes from last time: a box left ticked starts the print as soon as it is sent, and the camera would film. The print is then started from the printer’s screen."
+    }
+  ],
+  "safety": [
+    {
+      "fr": "Uniquement du PLA. Avant de commencer, l’adulte a préparé l’atelier avec le parcours « Premiers pas avec l’imprimante 3D » : la fiche d’urgence est affichée près de la machine.",
+      "en": "PLA only. Before you start, the adult has prepared the workshop with the “First steps with the 3D printer” course: the emergency sheet is on display next to the printer."
+    },
+    {
+      "fr": "Pas d’impression la nuit ni sans adulte à la maison jusqu’à la fin. Lis le temps estimé dans le trancheur avant de choisir quand imprimer.",
+      "en": "No printing at night or without an adult at home until the end. Read the estimated time in the slicer before choosing when to print."
+    },
+    {
+      "fr": "C’est l’adulte qui lance l’impression, sur l’écran de la machine. Toi, tu regardes.",
+      "en": "The adult starts the print, on the printer’s screen. You watch."
+    },
+    {
+      "fr": "Porte fermée, mains dehors, pendant que la machine chauffe ou imprime : elle brûle et elle bouge. C’est l’adulte qui ouvre la porte.",
+      "en": "Door closed, hands out, while the printer heats up or prints: it burns and it moves. The adult opens the door."
+    },
+    {
+      "fr": "Pendant les 20 premières minutes, pas le nez devant la machine. Après l’impression, on aère.",
+      "en": "For the first 20 minutes, keep your nose away from the printer. After the print, air the room."
+    },
+    {
+      "fr": "Avant de toucher, lis l’écran avec l’adulte : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C. Ce sont les règles de l’atelier. Une machine éteinte peut encore être chaude. On décolle la pièce hors de la machine.",
+      "en": "Before touching, read the screen with the adult: no print running, nozzle below 45 °C, bed below 40 °C. These are the workshop rules. A printer that is switched off can still be hot. The part is removed outside the printer."
+    },
+    {
+      "fr": "Fumée, odeur de brûlé ou bruit bizarre : tu sors de la pièce et tu préviens l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Flamme ou fumée qui continue : tout le monde sort, l’adulte ferme la porte de la pièce sans la verrouiller et appelle le 18. Personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance : l’adulte cherche d’abord la cause avec la leçon « Lire un défaut et entretenir sa machine ». Tu as bien fait de prévenir.",
+      "en": "Smoke, a burning smell or a strange noise: you leave the room and tell the adult. They unplug the wall socket or the power strip, without opening the printer door. A flame or smoke that keeps going: everyone leaves, the adult closes the room door without locking it and calls 18. Nobody goes back into the room before the fire brigade arrives. After that, nothing is restarted during the session: the adult first looks for the cause with the “Read a defect and maintain the machine” lesson. You were right to tell."
+    },
+    {
+      "fr": "La pièce se décolle, bouge ou des fils de plastique partent dans tous les sens : préviens l’adulte. Il arrête l’impression depuis l’écran. Attendez buse sous 45 °C et plateau sous 40 °C : alors seulement, l’adulte ouvre la porte et retire le plastique raté, hors de la machine. Ça arrive à tout le monde. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui. Sinon, avant de relancer : machine refroidie, tôle propre remise à plat, porte fermée, mains dehors, et un adulte devant la machine.",
+      "en": "The part comes loose, moves, or plastic strands go everywhere: tell the adult. They stop the print from the screen. Wait for nozzle below 45 °C and bed below 40 °C: only then does the adult open the door and remove the failed plastic, outside the printer. It happens to everyone. If they see plastic stuck around the nozzle, nothing is restarted today. Otherwise, before restarting: printer cooled down, clean sheet put back flat, door closed, hands out, and an adult in front of the printer."
+    },
+    {
+      "fr": "Tu te brûles ou tu as quelque chose dans l’œil : dis-le tout de suite. Ce n’est jamais une faute. L’adulte suit la fiche d’urgence affichée près de la machine. Le grattoir et la pince coupante restent dans les mains de l’adulte. Il porte des lunettes de protection, et toi aussi si tu es à côté ; sinon, tu gardes ton visage à distance.",
+      "en": "You burn yourself or get something in your eye: say so straight away. It is never your fault. The adult follows the emergency sheet on display next to the printer. The scraper and the cutters stay in the adult’s hands. They wear safety glasses, and so do you if you are next to them; otherwise, you keep your face away."
+    },
+    {
+      "fr": "Un porte-clés et son anneau sont de petites pièces : range-les hors de portée des enfants de moins de 3 ans.",
+      "en": "A keychain and its ring are small parts: keep them out of reach of children under 3."
+    }
+  ],
+  "adultNotes": [
+    {
+      "fr": "Si l’enfant est asthmatique, demandez l’avis de son médecin avant d’imprimer. Pendant l’impression et l’aération, il attend dans une autre pièce.",
+      "en": "If the child has asthma, ask their doctor before printing. During the print and the airing, they wait in another room."
+    }
+  ],
+  "privacy": [
+    {
+      "fr": "Écris des initiales ou un pseudo inventé, jamais ton vrai prénom, ton nom ou ton adresse.",
+      "en": "Write initials or a made-up nickname, never your real first name, your surname or your address."
+    },
+    {
+      "fr": "Ton texte reste dans ce navigateur : Prométhée ne l’enregistre pas et ne le montre pas à l’assistant. Le fichier téléchargé s’appelle `portecles.stl` et ne va pas dans la bibliothèque.",
+      "en": "Your text stays in this browser: Prométhée does not save it and does not show it to the assistant. The downloaded file is called `portecles.stl` and does not go into the library."
+    }
+  ],
+  "displayOrder": {
+    "safety": ["beforeParameters", "beforeSlicerChecks", "beforeDownload"],
+    "note": {
+      "fr": "Le bloc commun de 9 consignes, dans l’ordre, est affiché avant le formulaire de paramètres, puis rappelé avant `slicerChecks` et avant le bouton de téléchargement.",
+      "en": "The common block of 9 instructions, in order, is shown before the parameter form, then repeated before `slicerChecks` and before the download button."
+    }
+  }
+}

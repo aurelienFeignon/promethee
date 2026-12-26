@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -11,27 +12,52 @@ import {
   templateSourceSchema,
   templateValuesSchema,
 } from '@promethee/contracts'
-import type { TemplateSource } from '@promethee/contracts'
+import type {
+  TemplateNumberParameter,
+  TemplateSource,
+  TemplateValues,
+} from '@promethee/contracts'
 import {
+  libraryTemplateSources,
   templateSource,
   templateSources,
 } from '@promethee/contracts/template-catalog'
 
 const folder = join(import.meta.dirname, '../../../../../content/stl-templates')
-const slugs = ['box-with-lid', 'phone-stand'] as const
+const slugs = ['box-with-lid', 'phone-stand', 'text-keychain'] as const
 const sheet = (slug: string): unknown =>
   JSON.parse(readFileSync(join(folder, `${slug}.json`), 'utf8'))
 const scad = (slug: string) =>
   readFileSync(join(folder, `${slug}.scad`), 'utf8')
 const box = templateSourceSchema.parse(sheet('box-with-lid'))
 const stand = templateSourceSchema.parse(sheet('phone-stand'))
+const keychain = templateSourceSchema.parse(sheet('text-keychain'))
+/** A sheet whose parameters are all numbers, to change in a test. */
+type NumberSheet = Omit<TemplateSource, 'parameters'> & {
+  parameters: TemplateNumberParameter[]
+}
 
 describe('the catalog of the templates', () => {
   it('holds every sheet of the folder, in the order of the library', () => {
-    expect(templateSources).toEqual([box, stand])
+    expect(templateSources).toEqual([box, stand, keychain])
     expect(templateSource('phone-stand')).toBe(templateSources[1])
-    expect(templateSource('text-keychain')).toBeUndefined()
+    expect(templateSource('text-keychain')).toBe(templateSources[2])
+    expect(templateSource('other')).toBeUndefined()
     expect(templateSource(undefined)).toBeUndefined()
+  })
+
+  it('keeps the keychain out of the library (A14 révisée)', () => {
+    expect(libraryTemplateSources).toEqual([box, stand])
+    expect(keychain).toMatchObject({
+      browserOnly: true,
+      downloadName: 'portecles.stl',
+      audience: { minAge: 10 },
+      openscad: {
+        parameterPassing: '-D',
+        font: { file: 'LiberationSans-Bold.ttf', license: 'OFL-1.1' },
+      },
+    })
+    expect(keychain.privacy).toHaveLength(2)
   })
 
   it('shows its safety block at exactly the three places of the page', () => {
@@ -85,13 +111,11 @@ describe('the reviewed templates', () => {
     (slug) => {
       const source = templateSourceSchema.parse(sheet(slug))
       const text = scad(slug)
-      for (const {
-        name,
-        default: value,
-        min,
-        step,
-        max,
-      } of source.parameters) {
+      const numbers = source.parameters.filter(
+        (parameter): parameter is TemplateNumberParameter =>
+          parameter.type === 'number',
+      )
+      for (const { name, default: value, min, step, max } of numbers) {
         const line = new RegExp(
           `^${name} = (-?[\\d.]+); // \\[(-?[\\d.]+):(-?[\\d.]+):(-?[\\d.]+)\\]$`,
           'm',
@@ -113,9 +137,48 @@ describe('the reviewed templates', () => {
       const declared = [...text.matchAll(/^([a-z_]+) = .*\/\/ \[/gm)].map(
         ([, name]) => name,
       )
-      expect(declared).toEqual(source.parameters.map(({ name }) => name))
+      expect(declared).toEqual(numbers.map(({ name }) => name))
     },
   )
+
+  it('keeps the text of the keychain to the bounds of its .scad', () => {
+    const [label] = keychain.parameters
+    expect(label).toMatchObject({
+      name: 'label',
+      type: 'string',
+      default: 'ABC',
+      minLength: 1,
+      maxLength: 4,
+    })
+    const text = scad('text-keychain')
+    // Its default and its length, as the Customizer reads them.
+    expect(text).toMatch(/^label = "ABC"; \/\/ 4$/m)
+    expect(text).toContain('max_label_length = 4;')
+    expect(text).toContain('assert(label_is_valid(label),')
+    expect(text).toContain('font_name = "Liberation Sans:style=Bold";')
+    // Pure OpenSCAD: nothing read from a file.
+    expect(text).not.toMatch(/\b(?:import|include|use|surface)\s*[(<]/)
+  })
+
+  it('ships the font of the keychain unchanged, with its licence', () => {
+    const fonts = join(folder, 'fonts')
+    const digest = (file: string) =>
+      createHash('sha256')
+        .update(readFileSync(join(fonts, file)))
+        .digest('hex')
+    // LiberationSans-Bold.ttf of liberation-fonts-ttf-2.1.5.tar.gz (sha256
+    // 7191c669…f25d0), attached to the 2.1.5 release of
+    // github.com/liberationfonts/liberation-fonts, read on 26/12/2026.
+    expect(digest('LiberationSans-Bold.ttf')).toBe(
+      '788abee4c806d660e8aee46689dd8540cd4bb98da03dcc9d171ce3efd99a9173',
+    )
+    const licence = readFileSync(
+      join(fonts, 'LiberationSans-LICENSE.txt'),
+      'utf8',
+    )
+    expect(licence).toContain('SIL Open Font License,\nVersion 1.1.')
+    expect(licence).toContain('Reserved Font Name Liberation')
+  })
 
   it('keeps the rule of the phone stand in its .scad', () => {
     expect(scad('phone-stand')).toContain(
@@ -125,8 +188,8 @@ describe('the reviewed templates', () => {
   })
 
   it('refuses a sheet that strays from the format', () => {
-    const raw = sheet('phone-stand') as TemplateSource
-    const refused = (change: (copy: TemplateSource) => void) => {
+    const raw = sheet('phone-stand') as NumberSheet
+    const refused = (change: (copy: NumberSheet) => void) => {
       const copy = structuredClone(raw)
       change(copy)
       return templateSourceSchema.safeParse(copy).success
@@ -177,6 +240,45 @@ describe('the reviewed templates', () => {
     ).toBe(false)
     expect(refused((copy) => copy.displayOrder.safety.reverse())).toBe(false)
     expect(refused((copy) => (copy.title.en = ' '))).toBe(false)
+    expect(refused((copy) => (copy.downloadName = '../x.stl'))).toBe(false)
+    expect(
+      refused((copy) =>
+        Object.assign(copy.openscad, {
+          font: {
+            family: 'Arial',
+            style: 'Bold',
+            file: 'arial.ttf',
+            license: 'OFL-1.1',
+          },
+        }),
+      ),
+    ).toBe(false)
+  })
+
+  it('keeps a text in the browser, with its privacy notes', () => {
+    const raw = sheet('text-keychain') as TemplateSource
+    const accepted = (change: (copy: Record<string, unknown>) => void) => {
+      const copy = structuredClone(raw) as unknown as Record<string, unknown>
+      change(copy)
+      return templateSourceSchema.safeParse(copy).success
+    }
+    const label = (copy: Record<string, unknown>) =>
+      (copy.parameters as Record<string, unknown>[])[0]!
+    expect(accepted(() => undefined)).toBe(true)
+    expect(accepted((copy) => delete copy.browserOnly)).toBe(false)
+    expect(accepted((copy) => (copy.browserOnly = false))).toBe(false)
+    expect(accepted((copy) => delete copy.privacy)).toBe(false)
+    expect(accepted((copy) => delete copy.downloadName)).toBe(false)
+    expect(accepted((copy) => (label(copy).pattern = '^.*$'))).toBe(false)
+    expect(accepted((copy) => (label(copy).default = 'ABCDE'))).toBe(false)
+    expect(accepted((copy) => (label(copy).default = '--'))).toBe(false)
+    expect(accepted((copy) => (label(copy).minLength = 5))).toBe(false)
+    expect(accepted((copy) => (label(copy).maxLength = 40))).toBe(false)
+    expect(accepted((copy) => (label(copy).unit = 'mm'))).toBe(false)
+    // A course as a whole, without a lesson, is a prerequisite.
+    expect(keychain.prerequisites).toEqual([
+      expect.objectContaining({ course: 'my-first-print', lesson: null }),
+    ])
   })
 })
 
@@ -210,7 +312,7 @@ describe('the values of a template', () => {
       { name: 'wall', code: 'NOT_A_NUMBER' },
       { name: 'clearance', code: 'NOT_A_NUMBER' },
     ])
-    const missing: Record<string, number> = { ...values }
+    const missing: TemplateValues = { ...values }
     delete missing.wall
     expect(templateIssues(box, missing)).toEqual([
       { name: 'wall', code: 'MISSING' },
@@ -279,6 +381,65 @@ describe('the values of a template', () => {
     expect(refused.error?.issues).toEqual([
       expect.objectContaining({ path: ['wall'], message: 'ABOVE_MAX' }),
     ])
+  })
+})
+
+describe('the text of the keychain', () => {
+  const values = defaultValues(keychain)
+
+  it('takes 1 to 4 ASCII letters, digits or hyphens, one at least alnum', () => {
+    expect(values.label).toBe('ABC')
+    for (const label of ['A', 'ab-1', 'W-8m', '2026'])
+      expect(templateIssues(keychain, { ...values, label })).toEqual([])
+    for (const label of [
+      '',
+      'ABCDE',
+      'Éa',
+      '--',
+      'A B',
+      'A"B',
+      'A\\B',
+      'A);',
+      '\u0041\u200b',
+      5,
+      null,
+    ])
+      expect(templateIssues(keychain, { ...values, label })).toEqual([
+        { name: 'label', code: 'TEXT_REFUSED' },
+      ])
+  })
+
+  it('passes the text between quotes, never one it refuses', () => {
+    expect(openscadDefines(keychain, { ...values, label: 'W-8m' })).toEqual([
+      '-D',
+      'label="W-8m"',
+      '-D',
+      'text_size=10',
+      '-D',
+      'plate_thickness=3',
+      '-D',
+      'relief_height=1',
+      '-D',
+      'hole_diameter=5',
+    ])
+    expect(() =>
+      openscadDefines(keychain, { ...values, label: '");x' }),
+    ).toThrow('TEXT_REFUSED')
+  })
+
+  it('never puts a text in the address of the form', () => {
+    expect(
+      templatePath('text-keychain', {
+        text_size: 12,
+        label: 'AB' as unknown as number,
+      }),
+    ).toBe('/library/templates/text-keychain?text_size=12')
+  })
+
+  it('has no age bound on a text', () => {
+    expect(crossedAgeBounds(keychain, values).map(({ name }) => name)).toEqual(
+      [],
+    )
   })
 })
 

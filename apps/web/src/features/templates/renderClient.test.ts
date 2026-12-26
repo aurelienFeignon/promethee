@@ -30,7 +30,7 @@ function worker() {
   return { fake, answer, create: () => fake }
 }
 
-const request = { scad: 'cube(1);', defines: ['-D', 'wall=2'] }
+const request = { scad: 'cube(1);', defines: ['-D', 'wall=2'], fonts: [] }
 
 describe('renderInWorker', () => {
   it('posts the request, and keeps the worker for the next render', async () => {

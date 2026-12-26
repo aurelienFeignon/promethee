@@ -13,7 +13,11 @@ it('lists the reviewed templates, each with a link to its form', async () => {
     within(section)
       .getAllByRole('heading', { level: 3 })
       .map(({ textContent }) => textContent),
-  ).toEqual(['Boîte avec couvercle à emboîter', 'Support de téléphone'])
+  ).toEqual([
+    'Boîte avec couvercle à emboîter',
+    'Support de téléphone',
+    'Porte-clés à texte',
+  ])
   expect(
     within(section)
       .getByRole('link', { name: 'Régler « Support de téléphone »' })

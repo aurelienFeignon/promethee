@@ -19,7 +19,21 @@ import { serializeArtifact as serialize } from './serialize.js'
 import type { ArtifactMetadata as Metadata } from './serialize.js'
 import { meshRefusal } from './mesh-check.js'
 import type { MeshChecker } from './mesh-check.js'
-import { templateSources } from '@promethee/contracts/template-catalog'
+import {
+  templateSource,
+  templateSources,
+} from '@promethee/contracts/template-catalog'
+
+/**
+ * The names of the parts that stay in the browser (A14 révisée): the
+ * library refuses a file of that name, as a last reminder, not a
+ * frontier (a file renamed passes).
+ */
+const browserOnlyNames = new Set(
+  templateSources.flatMap(({ browserOnly, downloadName }) =>
+    browserOnly && downloadName ? [downloadName.toLowerCase()] : [],
+  ),
+)
 
 export interface ArtifactStorage {
   repository: ArtifactsRepository
@@ -166,6 +180,10 @@ export const artifactsRoutes: FastifyPluginAsync<Options> = async (
       const body = request.body
       if (!filename || !Buffer.isBuffer(body))
         return reply.status(400).send({ error: { code: 'INVALID_ARTIFACT' } })
+      if (browserOnlyNames.has(filename.trim().toLowerCase()))
+        return reply
+          .status(400)
+          .send({ error: { code: 'TEMPLATE_BROWSER_ONLY' } })
       const triangles = triangleCount(body)
       if (!triangles)
         return reply.status(400).send({ error: { code: 'INVALID_ARTIFACT' } })
@@ -175,7 +193,8 @@ export const artifactsRoutes: FastifyPluginAsync<Options> = async (
 
   // The part a reviewed template rendered in the browser (T7): it passes
   // the two blocking checks again, here, manifold and inside the build
-  // plate. Nothing is repaired; the API never runs a `.scad`.
+  // plate. Nothing is repaired; the API never runs a `.scad`. A part that
+  // stays in the browser (the keychain) is refused before anything.
   app.post(
     '/artifacts/templates/:slug',
     {
@@ -188,6 +207,10 @@ export const artifactsRoutes: FastifyPluginAsync<Options> = async (
       },
     },
     async (request, reply) => {
+      if (templateSource(request.params.slug)?.browserOnly)
+        return reply
+          .status(400)
+          .send({ error: { code: 'TEMPLATE_BROWSER_ONLY' } })
       const body = request.body
       const triangles = Buffer.isBuffer(body) ? triangleCount(body) : 0
       if (!triangles)

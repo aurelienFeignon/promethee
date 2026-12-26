@@ -5,14 +5,17 @@ import type { MeshCheck, MeshKernel } from '@promethee/api-client'
  * Runs a reviewed template with the pinned OpenSCAD build (ADR 0006, T7),
  * then checks its STL with `manifold-3d`. Pure: the Web Worker passes the
  * build and the kernel it loaded, and the tests pass the same files in
- * Node. Only `-D` reaches OpenSCAD, never `-p` nor `-P`.
+ * Node. Only `-D` reaches OpenSCAD, never `-p` nor `-P`. A font the
+ * sheet names is written to `/fonts`, which the build's fontconfig reads:
+ * the build ships none, and a missing font stops the render.
  */
 
 /** What the run needs of an instance of the Emscripten module. */
 export interface OpenscadInstance {
   FS: {
-    writeFile(path: string, data: string): void
+    writeFile(path: string, data: string | Uint8Array): void
     readFile(path: string): Uint8Array
+    mkdir(path: string): void
   }
   callMain(args: string[]): number
 }
@@ -36,16 +39,27 @@ export type RenderResult =
 
 const input = '/template.scad'
 const output = '/template.stl'
-/** `-D name=number`, the only definition a template takes. */
-const definition = /^[a-z][a-z0-9_]{0,39}=-?\d{1,4}(\.\d)?$/
+/**
+ * `-D name=number` or `-D name="text"`, the only definitions a template
+ * takes: a text of ASCII letters, digits and hyphens, nothing to escape.
+ */
+const definition =
+  /^[a-z][a-z0-9_]{0,39}=(?:-?\d{1,4}(\.\d)?|"[A-Za-z0-9-]{1,16}")$/
 
-/** Throws unless `defines` holds `-D name=number` pairs only. */
+/** Throws unless `defines` holds `-D name=number` or text pairs only. */
 export function assertDefines(defines: readonly string[]) {
   if (defines.length % 2) throw new Error('Unpaired OpenSCAD arguments')
   for (let index = 0; index < defines.length; index += 2)
     if (defines[index] !== '-D' || !definition.test(defines[index + 1]!))
-      throw new Error('Only -D name=number reaches OpenSCAD')
+      throw new Error('Only -D name=value reaches OpenSCAD')
 }
+
+/** A font for the run: the name of its file and its bytes. */
+export interface RenderFont {
+  file: string
+  data: Uint8Array
+}
+const fontFile = /^[A-Za-z0-9-]{1,60}\.ttf$/
 
 /**
  * The arguments of the run: binary STL, the Manifold backend, and every
@@ -70,8 +84,11 @@ export async function renderTemplate(
   scad: string,
   defines: readonly string[],
   now: () => number = () => performance.now(),
+  fonts: readonly RenderFont[] = [],
 ): Promise<RenderResult> {
   assertDefines(defines)
+  if (fonts.some(({ file }) => !fontFile.test(file)))
+    throw new Error('Unexpected font file')
   const log: string[] = []
   // One instance per run: `callMain` runs once.
   const instance = await factory({
@@ -80,6 +97,11 @@ export async function renderTemplate(
     printErr: (line) => log.push(line),
   })
   instance.FS.writeFile(input, scad)
+  if (fonts.length) {
+    instance.FS.mkdir('/fonts')
+    for (const { file, data } of fonts)
+      instance.FS.writeFile(`/fonts/${file}`, data)
+  }
   const started = now()
   let status: number
   try {

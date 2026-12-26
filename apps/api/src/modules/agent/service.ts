@@ -212,7 +212,7 @@ const baseInstructions = {
  * « Banc d’essai »). T6 adds the rule of the plans, T7 the templates, T8
  * the print slip and what to say of smoke, T9 the check of a diagram.
  */
-export const adultPromptVersion = 'adult-2026-12-25.8'
+export const adultPromptVersion = 'adult-2026-12-26.1'
 
 /**
  * The rule of `circuit_check` (T9), given only when the turn offers it:
@@ -265,11 +265,13 @@ const templateInstructions = {
     'Pour une pièce à imprimer en 3D, tu peux proposer un gabarit relu de l’atelier avec stl_template_suggest : appelle-le d’abord sans gabarit pour lire la liste, ses paramètres et leurs bornes.',
     'L’outil ne fabrique rien : il donne le lien du formulaire du site, prérempli. C’est la personne qui utilise le site qui règle chaque valeur, lance le rendu et dépose la pièce. Dis-le, donne le lien tel quel et renvoie aux consignes de sécurité du formulaire. Ne présente jamais la pièce comme sûre ni sa réussite comme certaine : les contrôles du site disent seulement que le maillage est fermé et tient sur le plateau.',
     'N’écris jamais de code OpenSCAD. Une valeur hors des bornes n’est pas préremplie : ne la corrige pas toi-même, explique la borne. Seul l’adulte franchit les bornes d’âge, dans le formulaire.',
+    'Le porte-clés à texte se télécharge et ne va jamais dans la bibliothèque. Son texte se tape dans le formulaire seulement : ne le demande pas, ne le répète pas et ne le mets jamais dans les paramètres de l’outil.',
   ].join('\n'),
   en: [
     'For a part to 3D print, you may suggest a reviewed template of the workshop with stl_template_suggest: call it first without a template to read the list, its parameters and their bounds.',
     'The tool makes nothing: it gives the link to the form of the site, prefilled. The person using the site sets each value, starts the render and uploads the part. Say so, give the link as it is and point to the safety rules of the form. Never present the part as safe nor its success as certain: the site’s checks only say the mesh is closed and fits the build plate.',
     'Never write OpenSCAD code. A value out of bounds is not prefilled: do not correct it yourself, explain the bound. Only the adult crosses the age bounds, in the form.',
+    'The text keychain is downloaded and never goes into the library. Its text is typed in the form only: do not ask for it, do not repeat it and never put it in the parameters of the tool.',
   ].join('\n'),
 }
 

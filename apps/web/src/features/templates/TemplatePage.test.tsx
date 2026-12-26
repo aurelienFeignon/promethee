@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { cleanup, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { useLocation } from 'react-router-dom'
 import type { MeshCheck, Profile } from '@promethee/api-client'
 import { TemplatePage } from './TemplatePage'
 import { RenderError } from './renderClient'
@@ -18,14 +19,14 @@ import { artifact } from '../../test/library-fixtures'
 
 const render = vi.hoisted(() => ({
   next: vi.fn<() => Promise<RenderResult>>(),
-  requests: [] as { scad: string; defines: string[] }[],
+  requests: [] as { scad: string; defines: string[]; fonts: string[] }[],
   signals: [] as AbortSignal[],
   released: 0,
 }))
 vi.mock('./renderClient', async (actual) => ({
   ...(await actual<typeof import('./renderClient')>()),
   renderInWorker: (
-    request: { scad: string; defines: string[] },
+    request: { scad: string; defines: string[]; fonts: string[] },
     { signal }: { signal: AbortSignal },
   ) => {
     render.requests.push(request)
@@ -119,7 +120,7 @@ it('shows the sheet in its order: safety first, then again before the slicer and
   expect(
     screen
       .getByRole('link', {
-        name: 'Sources et licences d’OpenSCAD et de manifold-3d',
+        name: 'Sources et licences d’OpenSCAD, de manifold-3d et de la police',
       })
       .getAttribute('href'),
   ).toBe('/help/about')
@@ -469,9 +470,98 @@ it('tells a refused upload, and offers none without the right', async () => {
   expect(screen.queryByRole('button', { name: /Déposer/ })).toBeNull()
 })
 
+/** The address of the page, as the router holds it. */
+const address = { search: '' }
+function Address() {
+  address.search = useLocation().search
+  return null
+}
+
+it('keeps the text of the keychain in the page: never sent, kept nor logged', async () => {
+  const user = userEvent.setup()
+  const api = mockApi({})
+  const logs = (['log', 'info', 'warn', 'error', 'debug'] as const).map(
+    (level) => vi.spyOn(console, level),
+  )
+  render.next.mockResolvedValue(
+    rendered({ ok: true, triangles: 1552, size: [44.5, 18, 4] }),
+  )
+  // A text in the address is never read, and leaves it at once.
+  await renderWithProviders(
+    <>
+      <TemplatePage profile={child} />
+      <Address />
+    </>,
+    {
+      route: '/library/templates/text-keychain?label=Marie&text_size=12',
+      path: '/library/templates/:templateSlug',
+    },
+  )
+  const label = screen.getByRole('textbox', { name: 'Texte' })
+  expect((label as HTMLInputElement).value).toBe('ABC')
+  expect(field(/Hauteur des lettres/).value).toBe('12')
+  await waitFor(() => expect(address.search).toBe('?text_size=12'))
+  // No name the browser could keep it under, no autofill.
+  expect(label.getAttribute('name')).toBeNull()
+  expect(label.getAttribute('autocomplete')).toBe('off')
+  expect(label.getAttribute('spellcheck')).toBe('false')
+  expect(
+    screen.getByText(/Ton texte reste dans ce navigateur/).textContent,
+  ).toContain('portecles.stl')
+  expect(
+    screen
+      .getAllByRole('heading', { level: 2 })
+      .map(({ textContent }) => textContent)
+      .slice(1, 4),
+  ).toEqual([
+    'Sécurité : à lire avec ton adulte avant de régler',
+    'Ton texte',
+    'Pour l’adulte',
+  ])
+  // A text it refuses is never rendered.
+  await user.clear(label)
+  await user.type(label, 'Éa')
+  expect(
+    screen.getByText(
+      'Ce texte n’est pas accepté : relis la règle juste en dessous.',
+    ),
+  ).toBeTruthy()
+  expect(screen.getByText(/De 1 à 4 caractères\./)).toBeTruthy()
+  expect(renderButton().disabled).toBe(true)
+  await user.clear(label)
+  await user.type(label, 'Q7Z')
+  await user.click(renderButton())
+  expect(render.requests).toEqual([
+    {
+      scad: expect.stringContaining('text_size'),
+      defines: expect.arrayContaining(['label="Q7Z"', 'text_size=12']),
+      fonts: ['LiberationSans-Bold.ttf'],
+    },
+  ])
+  // Downloaded under its neutral name, never uploaded.
+  const download = await screen.findByRole('link', {
+    name: 'Télécharger portecles.stl',
+  })
+  expect(download.getAttribute('download')).toBe('portecles.stl')
+  expect(
+    screen.queryByRole('button', { name: 'Déposer dans la bibliothèque' }),
+  ).toBeNull()
+  // Nothing left the page with the text.
+  expect(api.calls).toEqual([])
+  for (const store of [localStorage, sessionStorage])
+    for (let index = 0; index < store.length; index += 1)
+      expect(store.getItem(store.key(index)!)).not.toContain('Q7Z')
+  expect(document.cookie).not.toContain('Q7Z')
+  expect(address.search).not.toContain('Q7Z')
+  for (const log of logs)
+    for (const call of log.mock.calls)
+      expect(JSON.stringify(call)).not.toContain('Q7Z')
+  logs.forEach((log) => log.mockRestore())
+})
+
 it('says when a template does not exist', async () => {
   mockApi({})
-  await open('text-keychain')
+  await open('bird-feeder')
   expect(screen.getByText('Ce gabarit n’existe pas.')).toBeTruthy()
   expect(
     screen

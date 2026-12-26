@@ -132,7 +132,30 @@ it('checks the STL of a template again, manifold and inside the plate, before ke
       error: { code: 'INVALID_ARTIFACT' },
     })
     // Only a reviewed template has a route.
-    expect((await upload(cubeStl(20), 'text-keychain')).statusCode).toBe(400)
+    expect((await upload(cubeStl(20), 'bird-feeder')).statusCode).toBe(400)
+    // The keychain stays in the browser: never in the library (A14
+    // révisée), by its route or by its name.
+    const keychain = await upload(cubeStl(20), 'text-keychain')
+    expect(keychain.statusCode).toBe(400)
+    expect(keychain.json()).toEqual({
+      error: { code: 'TEMPLATE_BROWSER_ONLY' },
+    })
+    for (const name of ['portecles.stl', 'PorteCles.STL'])
+      expect(
+        (
+          await app.inject({
+            method: 'POST',
+            url: '/api/v1/artifacts',
+            headers: {
+              cookie: learner,
+              origin,
+              'content-type': 'application/octet-stream',
+              'x-artifact-name': name,
+            },
+            payload: cubeStl(20),
+          })
+        ).json(),
+      ).toEqual({ error: { code: 'TEMPLATE_BROWSER_ONLY' } })
     const kept = await upload(cubeStl(20), 'box-with-lid')
     expect(kept.statusCode).toBe(201)
     expect(kept.json()).toMatchObject({

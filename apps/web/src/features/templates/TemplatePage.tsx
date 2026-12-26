@@ -29,8 +29,10 @@ import type {
   Localized,
   Profile,
   TemplateIssue,
+  TemplateNumberParameter,
   TemplateParameter,
   TemplateSource,
+  TemplateTextParameter,
 } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { useApiClient } from '../../api'
@@ -94,7 +96,7 @@ function parsed(text: string): unknown {
 function useIssueText(locale: Locale) {
   const { t } = useTranslation('library')
   return (issue: TemplateIssue, parameter: TemplateParameter) => {
-    const unit = parameter.unit
+    const unit = parameter.unit ?? undefined
     switch (issue.code) {
       case 'RULE':
         return issue.message[locale].replace('{min}', String(issue.min))
@@ -109,6 +111,43 @@ function useIssueText(locale: Locale) {
     }
   }
 }
+
+/** The bounds of a field, as the child reads them under it. */
+function useBoundsText() {
+  const { t } = useTranslation('library')
+  return (parameter: TemplateParameter) =>
+    parameter.type === 'string'
+      ? t('templateTextBounds', {
+          min: parameter.minLength,
+          max: parameter.maxLength,
+        })
+      : t('templateBounds', {
+          min: parameter.min,
+          max: parameter.max,
+          step: parameter.step,
+          unit: parameter.unit,
+        })
+}
+
+/**
+ * What the input of a field is: a number in the address and in the form
+ * history; a text nowhere but in this page (A14 révisée), so no name the
+ * browser could keep it under, no autofill, no spelling check.
+ */
+const inputOf = (parameter: TemplateParameter) =>
+  parameter.type === 'string'
+    ? {
+        inputMode: 'text' as const,
+        autoComplete: 'off',
+        autoCorrect: 'off',
+        autoCapitalize: 'characters',
+        spellCheck: false,
+      }
+    : {
+        inputMode: 'decimal' as const,
+        name: parameter.name,
+        autoComplete: 'off',
+      }
 
 function ParameterField({
   parameter,
@@ -125,13 +164,20 @@ function ParameterField({
 }) {
   const { t } = useTranslation('library')
   const issueText = useIssueText(locale)
+  const boundsText = useBoundsText()
   const id = useId()
-  const { name, unit, min, max, step } = parameter
   return (
     <Stack spacing={1}>
       <TextField
         id={id}
-        label={t('templateField', { label: parameter.label[locale], unit })}
+        label={
+          parameter.type === 'string'
+            ? parameter.label[locale]
+            : t('templateField', {
+                label: parameter.label[locale],
+                unit: parameter.unit,
+              })
+        }
         value={text}
         onChange={(event) => onChange(event.target.value)}
         error={issue !== undefined && issue.code !== 'AGE_BOUND'}
@@ -142,13 +188,10 @@ function ParameterField({
                 {issueText(issue, parameter)}
               </Box>
             )}
-            {parameter.description[locale]}{' '}
-            {t('templateBounds', { min, max, step, unit })}
+            {parameter.description[locale]} {boundsText(parameter)}
           </>
         }
-        slotProps={{
-          htmlInput: { inputMode: 'decimal', name, autoComplete: 'off' },
-        }}
+        slotProps={{ htmlInput: inputOf(parameter) }}
       />
       <Typography variant="body2" color="text.secondary">
         <SheetText
@@ -172,7 +215,7 @@ function AgeConfirmation({
   confirmKey,
   onConfirmed,
 }: {
-  crossed: TemplateParameter[]
+  crossed: TemplateNumberParameter[]
   /** The age of the template, when the child is younger or of unknown age. */
   youngerThan: number | null
   adult: boolean
@@ -250,12 +293,22 @@ function AgeConfirmation({
   )
 }
 
-/** The values of the address, for the declared names only: unchecked. */
+/** Whether a parameter is a text, which never comes from an address. */
+const isText = (
+  parameter: TemplateParameter,
+): parameter is TemplateTextParameter => parameter.type === 'string'
+
+/**
+ * The values of the address, for the declared numbers only: unchecked. A
+ * text always starts from the sheet's default (A14 révisée).
+ */
 function initialTexts(source: TemplateSource, search: URLSearchParams) {
   return Object.fromEntries(
-    source.parameters.map(({ name, default: value }) => [
-      name,
-      search.get(name) ?? String(value),
+    source.parameters.map((parameter) => [
+      parameter.name,
+      isText(parameter)
+        ? parameter.default
+        : (search.get(parameter.name) ?? String(parameter.default)),
     ]),
   )
 }
@@ -270,15 +323,37 @@ function TemplateForm({
   const { t, i18n } = useTranslation(['library', 'errors'])
   const locale = resolveLocale(i18n.resolvedLanguage)
   const client = useApiClient()
-  const [search] = useSearchParams()
-  const suggested = source.parameters.some(({ name }) => search.has(name))
+  const [search, setSearch] = useSearchParams()
+  const suggested = source.parameters.some(
+    (parameter) => !isText(parameter) && search.has(parameter.name),
+  )
   const [texts, setTexts] = useState(() => initialTexts(source, search))
+  // A text put in the address is dropped from it, and from the history.
+  const textNames = useMemo(
+    () => source.parameters.filter(isText).map(({ name }) => name),
+    [source],
+  )
+  const textInAddress = textNames.some((name) => search.has(name))
+  useEffect(() => {
+    if (!textInAddress) return
+    setSearch(
+      (current) => {
+        const kept = new URLSearchParams(current)
+        for (const name of textNames) kept.delete(name)
+        return kept
+      },
+      { replace: true },
+    )
+  }, [textInAddress, textNames, setSearch])
   const values = useMemo(
     () =>
       Object.fromEntries(
-        Object.entries(texts).map(([name, text]) => [name, parsed(text)]),
+        source.parameters.map((parameter) => {
+          const text = texts[parameter.name] ?? ''
+          return [parameter.name, isText(parameter) ? text : parsed(text)]
+        }),
       ),
-    [texts],
+    [source, texts],
   )
   const key = JSON.stringify(values)
   // The adult confirms these very values: any change asks again.
@@ -294,7 +369,7 @@ function TemplateForm({
   const physical = issues.filter(({ code }) => code !== 'AGE_BOUND')
   const crossed = physical.length
     ? []
-    : crossedAgeBounds(source, values as Record<string, number>)
+    : crossedAgeBounds(source, values as Record<string, number | string>)
   const asksAdult =
     (crossed.length > 0 && !confirmed) || (young && !youngConfirmed)
   // The render under way is given up when a value changes or the page
@@ -310,7 +385,11 @@ function TemplateForm({
   const render = useMutation({
     mutationFn: (signal: AbortSignal) =>
       renderInWorker(
-        { scad, defines: openscadDefines(source, values) },
+        {
+          scad,
+          defines: openscadDefines(source, values),
+          fonts: source.openscad.font ? [source.openscad.font.file] : [],
+        },
         { signal },
       ),
   })
@@ -349,7 +428,10 @@ function TemplateForm({
     return () => URL.revokeObjectURL(url)
   }, [file])
   const descriptionId = useId()
-  const filename = `${source.slug}.stl`
+  const filename = source.downloadName ?? `${source.slug}.stl`
+  // A browser-only part is downloaded, never uploaded (A14 révisée).
+  const uploads =
+    !source.browserOnly && profile.privileges.includes('library.upload')
   const change = (name: string, text: string) => {
     // A new value leaves the last render and upload behind.
     running.current?.abort()
@@ -373,6 +455,11 @@ function TemplateForm({
         locale={locale}
         adult={adult}
       />
+      {source.privacy && (
+        <Section title={t('templatePrivacy')}>
+          <SheetList items={source.privacy} locale={locale} />
+        </Section>
+      )}
       {source.adultNotes.length > 0 && (
         <Section title={t('templateAdultNotes')}>
           <SheetList items={source.adultNotes} locale={locale} />
@@ -529,7 +616,7 @@ function TemplateForm({
                 {t('templateDownload', { name: filename })}
               </Button>
             )}
-            {profile.privileges.includes('library.upload') && (
+            {uploads && (
               <Button
                 variant="outlined"
                 disabled={upload.isPending || upload.isSuccess}

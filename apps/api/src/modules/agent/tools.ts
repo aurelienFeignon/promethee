@@ -468,7 +468,7 @@ export const toolDefinitions = {
   stl_template_suggest: define({
     codes: ['ai.stl'],
     description:
-      'Suggest one of the reviewed 3D templates of the workshop, with values for its parameters. Without templateSlug, lists the templates, their parameters and their bounds. The tool renders nothing, checks nothing and writes nothing: it gives the link to the form of the site, prefilled, where the child sets each value, then renders and checks the part. A value outside the physical bounds, off the step or past the bounds of the age is not prefilled; the child sets it, and only its adult may cross the age bounds. Never write OpenSCAD code.',
+      'Suggest one of the reviewed 3D templates of the workshop, with values for its parameters. Without templateSlug, lists the templates, their parameters and their bounds. The tool renders nothing, checks nothing and writes nothing: it gives the link to the form of the site, prefilled, where the child sets each value, then renders and checks the part. A value outside the physical bounds, off the step or past the bounds of the age is not prefilled; the child sets it, and only its adult may cross the age bounds. A text parameter (the letters of the keychain) is never prefilled: the child types it on the form only, the tool takes numbers only, and you never ask for the text, never repeat it and never put it in parameters. The keychain is downloaded, never uploaded to the library. Never write OpenSCAD code.',
     input: z
       .object({
         templateSlug: z
@@ -499,20 +499,33 @@ export const toolDefinitions = {
               textLimits.title,
             ),
             minAge: each.audience.minAge,
-            parameters: each.parameters.map((parameter) => ({
-              name: parameter.name,
-              label: untrusted(
+            parameters: each.parameters.map((parameter) => {
+              const label = untrusted(
                 'template.parameter.label',
                 parameter.label[locale],
                 textLimits.name,
-              ),
-              unit: parameter.unit,
-              default: parameter.default,
-              min: parameter.min,
-              max: parameter.max,
-              step: parameter.step,
-              ageBounds: parameter.ageBounds,
-            })),
+              )
+              // A text: its lengths only, never a value (A14 révisée).
+              if (parameter.type === 'string')
+                return {
+                  name: parameter.name,
+                  label,
+                  type: 'text' as const,
+                  minLength: parameter.minLength,
+                  maxLength: parameter.maxLength,
+                  setOnTheFormOnly: true as const,
+                }
+              return {
+                name: parameter.name,
+                label,
+                unit: parameter.unit,
+                default: parameter.default,
+                min: parameter.min,
+                max: parameter.max,
+                step: parameter.step,
+                ageBounds: parameter.ageBounds,
+              }
+            }),
           })),
         }
       const { refused, prefilled } = prefill(source, parameters)

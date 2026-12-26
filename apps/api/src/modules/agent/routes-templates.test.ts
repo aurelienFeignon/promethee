@@ -226,8 +226,26 @@ describe('the tool stl_template_suggest', () => {
           ]),
         },
         { slug: 'phone-stand' },
+        {
+          slug: 'text-keychain',
+          minAge: 10,
+          // The text: its lengths, never a value (A14 révisée).
+          parameters: expect.arrayContaining([
+            {
+              name: 'label',
+              label: expect.objectContaining({
+                source: 'template.parameter.label',
+              }),
+              type: 'text',
+              minLength: 1,
+              maxLength: 4,
+              setOnTheFormOnly: true,
+            },
+          ]),
+        },
       ],
     })
+    expect(JSON.stringify(result)).not.toContain('ABC')
     expect(toolDisplay('stl_template_suggest', 'ok', result)).toBeUndefined()
   })
 
@@ -273,8 +291,38 @@ describe('the tool stl_template_suggest', () => {
       ],
     })
     expect(
-      (await run(tools, { templateSlug: 'text-keychain' })).error,
+      (await run(tools, { templateSlug: 'bird-feeder' })).error,
     ).toBeDefined()
+  })
+
+  it('never takes nor gives the text of the keychain', async () => {
+    const people = await opened()
+    const tools = await registry(await actorOf(people.child.username))
+    // A text is no number: the input refuses it.
+    expect(
+      (
+        await run(tools, {
+          templateSlug: 'text-keychain',
+          parameters: { label: 'Marie' },
+        })
+      ).error,
+    ).toBeDefined()
+    // A number in its place is not prefilled; the numbers that pass are.
+    const result = await run(tools, {
+      templateSlug: 'text-keychain',
+      parameters: { label: 4, text_size: 12, hole_diameter: 9 },
+    })
+    expect(result).toEqual({
+      templateSlug: 'text-keychain',
+      title: expect.objectContaining({ source: 'template.title' }),
+      status: 'to-be-set-by-the-child',
+      path: '/library/templates/text-keychain?text_size=12',
+      prefilled: { text_size: 12 },
+      notPrefilled: [
+        { name: 'label', code: 'TEXT_REFUSED' },
+        { name: 'hole_diameter', code: 'ABOVE_MAX' },
+      ],
+    })
   })
 
   it('drops every suggested value a broken rule reads, after the others', async () => {

@@ -8,8 +8,10 @@ import type { RenderResult } from './openscad'
  */
 export interface RenderRequest {
   scad: string
-  /** `-D name=number` pairs, from `openscadDefines`. */
+  /** `-D name=value` pairs, from `openscadDefines`. */
   defines: string[]
+  /** Font files the sheet names, served by the site (`templateFonts`). */
+  fonts: string[]
 }
 
 /** The answer of the worker: its result, or a failure of the build. */

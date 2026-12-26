@@ -255,6 +255,8 @@ export {
   openscadAssetPath,
   openscadDefines,
   openscadVersion,
+  numberParameters,
+  templateFontFile,
   templateIssues,
   templatePath,
   templateSafetyPlaces,
@@ -295,7 +297,9 @@ export type {
   MeshCheck,
   MeshKernel,
   TemplateIssue,
+  TemplateNumberParameter,
   TemplateParameter,
+  TemplateTextParameter,
   TemplateSource,
   TemplateValues,
 } from '@promethee/contracts'

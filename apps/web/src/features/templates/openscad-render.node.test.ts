@@ -9,10 +9,14 @@ import {
   openscadDefines,
   templateIssues,
 } from '@promethee/api-client'
-import type { MeshKernel, TemplateSource } from '@promethee/api-client'
+import type {
+  MeshKernel,
+  TemplateSource,
+  TemplateValues,
+} from '@promethee/api-client'
 import { stlTemplates } from './catalog'
 import { renderTemplate } from './openscad'
-import type { OpenscadFactory } from './openscad'
+import type { OpenscadFactory, RenderFont } from './openscad'
 
 /**
  * The real render of the reviewed templates with the pinned OpenSCAD
@@ -31,20 +35,45 @@ const factory: OpenscadFactory = (options) =>
 const manifold = await Module()
 manifold.setup()
 const kernel = manifold as unknown as MeshKernel
+// The font the site serves to the keychain, as the Worker writes it.
+const fonts: RenderFont[] = [
+  {
+    file: 'LiberationSans-Bold.ttf',
+    data: await readFile(
+      fileURLToPath(
+        new URL(
+          '../../../../../content/stl-templates/fonts/LiberationSans-Bold.ttf',
+          import.meta.url,
+        ),
+      ),
+    ),
+  },
+]
+const fontsOf = (source: TemplateSource) => (source.openscad.font ? fonts : [])
 
+/** The widest text a text parameter takes, and the shortest. */
+const texts = { min: 'I', max: 'WWWW' } as const
 const extremes = (source: TemplateSource, pick: 'min' | 'max') =>
-  Object.fromEntries(source.parameters.map((p) => [p.name, p[pick]]))
+  Object.fromEntries(
+    source.parameters.map((p) => [
+      p.name,
+      p.type === 'string' ? texts[pick] : p[pick],
+    ]),
+  )
 
 /** The defaults, each bound alone, then every bound together. */
 function settings(source: TemplateSource) {
   const defaults = defaultValues(source)
-  const cases: [string, Record<string, number>][] = [['defaults', defaults]]
+  const cases: [string, TemplateValues][] = [['defaults', defaults]]
   for (const parameter of source.parameters)
-    for (const bound of ['min', 'max'] as const)
+    for (const bound of ['min', 'max'] as const) {
+      const value =
+        parameter.type === 'string' ? texts[bound] : parameter[bound]
       cases.push([
-        `${parameter.name}=${parameter[bound]}`,
-        { ...defaults, [parameter.name]: parameter[bound] },
+        `${parameter.name}=${value}`,
+        { ...defaults, [parameter.name]: value },
       ])
+    }
   cases.push(['all min', { ...defaults, ...extremes(source, 'min') }])
   cases.push(['all max', { ...defaults, ...extremes(source, 'max') }])
   return cases
@@ -67,6 +96,8 @@ describe.each(
           kernel,
           scad,
           openscadDefines({ ...source, constraints: [] }, values),
+          undefined,
+          fontsOf(source),
         )
         expect(refused.ok).toBe(false)
         return
@@ -76,6 +107,8 @@ describe.each(
         kernel,
         scad,
         openscadDefines(source, values),
+        undefined,
+        fontsOf(source),
       )
       expect(result.ok).toBe(true)
       if (!result.ok) return
@@ -93,19 +126,53 @@ describe.each(
 
 describe('the default parts', () => {
   it('match the sheets: the box and its lid, the stand and its slot', async () => {
-    const [box, stand] = await Promise.all(
+    const [box, stand, keychain] = await Promise.all(
       stlTemplates.map(({ source, scad }) =>
         renderTemplate(
           factory,
           kernel,
           scad,
           openscadDefines(source, defaultValues(source)),
+          undefined,
+          fontsOf(source),
         ),
       ),
     )
     expect(box?.ok && box.check).toMatchObject({ size: [138, 44, 33] })
     expect(stand?.ok && stand.check).toMatchObject({ size: [74.69, 85.57, 70] })
+    // « ABC », 10 mm: a plate of about 45 mm, 3 + 1 mm high.
+    expect(keychain?.ok && keychain.check).toMatchObject({ ok: true })
+    if (keychain?.ok && keychain.check.ok) {
+      const [x, y, z] = keychain.check.size
+      expect(x).toBeGreaterThan(40)
+      expect(x).toBeLessThan(50)
+      expect(y).toBeGreaterThan(10)
+      expect(z).toBeCloseTo(4, 1)
+    }
     console.info(timings.join('\n'))
+  })
+
+  it('stops the keychain without its font, and on a text it refuses', async () => {
+    const { source, scad } = stlTemplates[2]!
+    const defines = openscadDefines(source, defaultValues(source))
+    // The build has no font: a missing one is a warning, which stops it.
+    expect(await renderTemplate(factory, kernel, scad, defines)).toEqual({
+      ok: false,
+      messages: [expect.stringContaining("Can't get font Liberation Sans")],
+    })
+    // Past the form's check, the `.scad` still refuses the text.
+    const refused = await renderTemplate(
+      factory,
+      kernel,
+      scad,
+      ['-D', 'label="--"'],
+      undefined,
+      fonts,
+    )
+    expect(refused).toEqual({
+      ok: false,
+      messages: [expect.stringContaining('Texte refusé')],
+    })
   })
 
   it('stops on an assert() of the .scad, with its message', async () => {

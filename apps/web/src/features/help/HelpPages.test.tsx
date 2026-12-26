@@ -89,13 +89,16 @@ it('states what the assistant sends and keeps, in English too', async () => {
   expect(document.body.textContent).not.toMatch(/complies with/)
 })
 
-it('names the sources and the licences of OpenSCAD and manifold-3d', async () => {
+it('names the sources and the licences of OpenSCAD, manifold-3d and the font', async () => {
   await renderWithProviders(<AboutPage />)
   expect(
     screen.getByRole('heading', { level: 1, name: 'À propos des gabarits 3D' }),
   ).toBeTruthy()
   expect(screen.getByText(/licence publique générale GNU \(GPL\)/)).toBeTruthy()
   expect(screen.getByText(/distribué sous la licence Apache 2\.0/)).toBeTruthy()
+  expect(
+    screen.getByText(/SIL Open Font License, version 1\.1 \(OFL 1\.1\)/),
+  ).toBeTruthy()
   const links = screen
     .getAllByRole('link')
     .map((link) => link.getAttribute('href'))
@@ -104,5 +107,7 @@ it('names the sources and the licences of OpenSCAD and manifold-3d', async () =>
     'https://github.com/openscad/openscad/blob/openscad-2026.11-RC1/COPYING',
     'https://github.com/elalish/manifold',
     'https://www.apache.org/licenses/LICENSE-2.0',
+    'https://github.com/liberationfonts/liberation-fonts/releases/tag/2.1.5',
+    'https://github.com/liberationfonts/liberation-fonts/blob/2.1.5/LICENSE',
   ])
 })

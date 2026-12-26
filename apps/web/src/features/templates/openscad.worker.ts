@@ -2,8 +2,9 @@ import Module from 'manifold-3d'
 import manifoldWasm from 'manifold-3d/manifold.wasm?url'
 import { openscadAssetPath } from '@promethee/api-client'
 import type { MeshKernel } from '@promethee/api-client'
+import { templateFonts } from './fonts'
 import { renderTemplate } from './openscad'
-import type { OpenscadFactory } from './openscad'
+import type { OpenscadFactory, RenderFont } from './openscad'
 import type { RenderRequest, WorkerAnswer } from './renderClient'
 
 /**
@@ -52,18 +53,42 @@ const load = async () => {
   return { openscad, kernel: manifold as unknown as MeshKernel }
 }
 
+// The fonts the site serves, fetched once each: no other address.
+const fonts = new Map<string, Promise<RenderFont>>()
+const font = (file: string) => {
+  const url = templateFonts[file]
+  if (!url) return Promise.reject(new Error('Unknown font'))
+  let loading = fonts.get(file)
+  if (!loading) {
+    loading = fetch(url)
+      .then((response) => {
+        if (!response.ok) throw new Error('Font unavailable')
+        return response.arrayBuffer()
+      })
+      .then((buffer) => ({ file, data: new Uint8Array(buffer) }))
+    loading.catch(() => fonts.delete(file))
+    fonts.set(file, loading)
+  }
+  return loading
+}
+
 scope.onmessage = async ({ data }) => {
   try {
     loaded ??= load()
-    const { openscad, kernel } = await loaded.catch((error: unknown) => {
-      loaded = null
-      throw error
-    })
+    const [{ openscad, kernel }, files] = await Promise.all([
+      loaded.catch((error: unknown) => {
+        loaded = null
+        throw error
+      }),
+      Promise.all(data.fonts.map(font)),
+    ])
     const result = await renderTemplate(
       openscad,
       kernel,
       data.scad,
       data.defines,
+      undefined,
+      files,
     )
     scope.postMessage(
       { ok: true, result },

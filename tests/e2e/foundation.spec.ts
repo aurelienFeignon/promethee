@@ -919,6 +919,85 @@ test('renders a template in the browser, refuses a bound, uploads the part', asy
 })
 
 /**
+ * The text keychain (A14 révisée, A15): rendered, checked and downloaded
+ * in the browser only. Its text never leaves the page: no request, no
+ * address, no storage, no log; no upload to the library.
+ */
+test('keeps the text of the keychain in the browser, and downloads it', async ({
+  page,
+}) => {
+  test.setTimeout(120_000)
+  const secret = 'Q7Z'
+  const leaks: string[] = []
+  page.on('request', (request) => {
+    const sent = `${request.url()} ${request.postData() ?? ''}`
+    if (sent.includes(secret)) leaks.push(sent)
+  })
+  page.on('console', (message) => {
+    if (message.text().includes(secret)) leaks.push(message.text())
+  })
+  await page.goto('/')
+  await page.getByLabel('E-mail ou identifiant').fill('maker')
+  await page.getByLabel('Mot de passe').fill('maker-test-password')
+  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await page.getByRole('link', { name: 'Bibliothèque' }).click()
+  await page
+    .getByRole('region', { name: 'Gabarits à régler' })
+    .getByRole('link', { name: 'Régler « Porte-clés à texte »' })
+    .click()
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Porte-clés à texte' }),
+  ).toBeVisible()
+  await expect(
+    page.getByText(/Ton texte reste dans ce navigateur/),
+  ).toBeVisible()
+  const label = page.getByRole('textbox', { name: 'Texte', exact: true })
+  await expect(label).toHaveValue('ABC')
+  // A text it refuses is never rendered.
+  const render = page.getByRole('button', { name: 'Lancer le rendu' })
+  await label.fill('Éa')
+  await expect(
+    page.getByText(
+      'Ce texte n’est pas accepté : relis la règle juste en dessous.',
+    ),
+  ).toBeVisible()
+  await expect(render).toBeDisabled()
+  await label.fill(secret)
+  await expect(render).toBeEnabled()
+  await render.click()
+  // The font the site serves, then the two checks of the workshop.
+  await expect(
+    page.getByText('Maillage fermé : contrôlé par manifold-3d.'),
+  ).toBeVisible({ timeout: 60_000 })
+  const size = await page
+    .getByText(/^Taille .* dans le plateau de 256 × 256 × 256 mm\.$/)
+    .textContent()
+  const openscadMs = await page.getByText(/^Rendu en .* ms\.$/).textContent()
+  console.log(`Keychain « ${secret} » in Chromium: ${size} ${openscadMs}`)
+  const download = page.waitForEvent('download')
+  await page.getByRole('link', { name: 'Télécharger portecles.stl' }).click()
+  expect((await download).suggestedFilename()).toBe('portecles.stl')
+  await expect(
+    page.getByRole('button', { name: 'Déposer dans la bibliothèque' }),
+  ).toHaveCount(0)
+  expect(page.url()).not.toContain(secret)
+  const stored = await page.evaluate(() =>
+    JSON.stringify([
+      Object.entries(localStorage),
+      Object.entries(sessionStorage),
+      document.cookie,
+    ]),
+  )
+  expect(stored).not.toContain(secret)
+  expect(leaks).toEqual([])
+  // The licence of the font, beside OpenSCAD's.
+  await page.goto('/help/about')
+  await expect(
+    page.getByRole('heading', { name: 'Liberation Sans Bold 2.1.5' }),
+  ).toBeVisible()
+})
+
+/**
  * The print slip of a library file (ADR 0006, T8), on the part the test
  * above uploaded: the child without the slicing lesson learns first; the
  * adult reads the slip, prints it, and notes that it started the print on

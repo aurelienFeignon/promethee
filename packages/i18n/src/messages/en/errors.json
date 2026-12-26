@@ -50,6 +50,7 @@
   "MESH_OUT_OF_BED": "The part does not fit the 256 × 256 × 256 mm build plate.",
   "MESH_CHECK_FAILED": "The mesh check did not finish: the part is not uploaded.",
   "MESH_CHECK_BUSY": "Too many parts are being checked: try again in a moment.",
+  "TEMPLATE_BROWSER_ONLY": "This file comes from a template that stays in your browser: it does not go into the library.",
   "UPLOAD_REQUIRED": "Tier 5 needs your child to have the right to upload to the library: grant it first.",
   "LESSON_REQUIRED": "First do the missing lessons with your adult: the workshop rules, starting a print and “Choose the profile and slice the cube” (First steps with the 3D printer).",
   "LIBRARY_REQUIRED": "The print slip needs your child to have the right to read the library: grant it first.",

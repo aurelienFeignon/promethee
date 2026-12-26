@@ -66,6 +66,7 @@ export const errorCodeSchema = z.enum([
   'MESH_OUT_OF_BED',
   'MESH_CHECK_FAILED',
   'MESH_CHECK_BUSY',
+  'TEMPLATE_BROWSER_ONLY',
   'UPLOAD_REQUIRED',
   'LIBRARY_REQUIRED',
   'LESSON_REQUIRED',

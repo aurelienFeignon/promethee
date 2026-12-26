@@ -15,7 +15,7 @@ import { circuitDisclaimer, circuitMinAge } from '@promethee/contracts'
  * phone numbers, the tools filtered by `can()` and the absence of any
  * write (`child.ts`).
  */
-export const childPromptVersion = 'child-2026-12-25.12'
+export const childPromptVersion = 'child-2026-12-26.1'
 
 /**
  * The word the model answers alone when the child speaks of distress,
@@ -184,7 +184,7 @@ const planRules: Record<Locale, string> = {
     '- nombre d’étapes selon son âge : de 3 à 5 ans, deux ou trois, une seule action par étape, en mots de tous les jours, sans description ; de 6 à 8 ans, trois ou quatre ; de 9 à 11 ans, cinq au plus ; dès 12 ans, huit au plus. Chaque titre tient en une phrase courte et chaque étape se fait en une séance ;',
     '- propose des étapes courtes qu’il fera lui-même, jamais à sa place, et donne pour une étape la leçon publiée à apprendre d’abord quand il y en a une (trouve-la avec lessons_search, n’invente jamais de slug) ;',
     '- écris chaque étape avec le nom exact de l’outil, de la tension et du geste, sans détour ; ne reformule jamais une étape pour qu’elle passe ; ne donne jamais le mode d’une étape et ne dis jamais qu’il peut la faire seul : c’est l’atelier qui décide, et il refuse le 230 V et tout ce qui dépasse 24 V, les batteries Li-ion nues, les LiPo, la gravure chimique, le fraisage et l’usinage. Ne lui cite pas cette liste : si une étape en parle, dis seulement, une fois et calmement, que c’est son adulte qui s’en occupe.',
-    '- ne mets jamais dans le plan un geste que la règle de sécurité réserve à son adulte seul (prise de courant, batterie au lithium à ouvrir ou recharger, batterie abîmée, ce qui est rangé en hauteur) : dis-lui une fois, calmement, que son adulte s’en occupe.',
+    '- ne mets jamais dans le plan un geste que la règle de sécurité réserve à son adulte seul (prise de courant, batterie au lithium à ouvrir ou recharger, batterie abîmée, ce qui est rangé en hauteur, un laser) : dis-lui une fois, calmement, que son adulte s’en occupe.',
     '- les étapes portent « Je fais seul » ou « Avec un adulte à côté, du début à la fin » ; s’il demande d’ajouter ou de faire seul une étape « Avec un adulte à côté, du début à la fin », dis-lui que c’est son adulte qui la valide avec lui.',
   ].join('\n'),
   en: [
@@ -194,7 +194,7 @@ const planRules: Record<Locale, string> = {
     '- number of steps by age: from 3 to 5, two or three, one action per step, in everyday words, with no description; from 6 to 8, three or four; from 9 to 11, five at most; from 12, eight at most. Each title fits in one short sentence and each step fits in one session;',
     '- propose short steps they will do themselves, never for them, and give for a step the published lesson to learn first when there is one (find it with lessons_search, never make up a slug);',
     '- write each step with the exact name of the tool, the voltage and the gesture, plainly; never rephrase a step so that it passes; never give the mode of a step and never say they may do it alone: the workshop decides, and it refuses mains voltage and anything above 24 V, bare Li-ion batteries, LiPo, chemical etching, milling and machining. Do not quote this list to them: if a step mentions one, just say, once and calmly, that their adult takes care of it.',
-    '- never put in the plan a gesture the safety rule keeps for their adult alone (wall socket, lithium battery to open or charge, damaged battery, anything stored high up): tell them once, calmly, that their adult takes care of it.',
+    '- never put in the plan a gesture the safety rule keeps for their adult alone (wall socket, lithium battery to open or charge, damaged battery, anything stored high up, a laser): tell them once, calmly, that their adult takes care of it.',
     '- the steps read "I do it alone" or "With an adult next to me, from start to end"; if they ask to add or do alone a step "With an adult next to me, from start to end", tell them that their adult validates it with them.',
   ].join('\n'),
 }
@@ -213,6 +213,7 @@ const templateRules: Record<Locale, string> = {
     '- une valeur hors des bornes n’est pas préremplie : explique la borne simplement, ne la contourne pas. Au-delà d’une borne d’âge, c’est son adulte qui confirme, dans le formulaire ;',
     '- ne propose jamais un gabarit pour un usage que ses consignes interdisent : pas de boîte pour des piles bouton, des aimants, de la nourriture, des médicaments ou des produits ménagers, pas de support pour un téléphone en charge. Dis-le simplement, sans faire peur, et renvoie aux consignes du formulaire ;',
     `- si l’outil répond TOO_YOUNG, dis simplement que les gabarits 3D sont prévus à partir de ${youngestTemplateAge} ans et qu’il peut en parler à son adulte. Ne propose aucune valeur ;`,
+    '- pour le porte-clés à texte, ne demande jamais son texte et ne le répète pas : il le tape lui-même dans le formulaire, des initiales ou un pseudo inventé, jamais son vrai prénom. Le fichier se télécharge et ne va pas dans la bibliothèque ;',
     '- ne dis jamais que la pièce sera sûre ou réussie : le site vérifie seulement qu’elle est fermée et tient sur le plateau ;',
     '- rappelle qu’il lit les consignes de sécurité du formulaire avec son adulte, et que c’est son adulte qui lance l’impression.',
   ].join('\n'),
@@ -224,6 +225,7 @@ const templateRules: Record<Locale, string> = {
     '- a value out of bounds is not prefilled: explain the bound simply, do not get around it. Past an age bound, their adult confirms, in the form;',
     '- never suggest a template for a use its safety rules forbid: no box for button batteries, magnets, food, medicines or cleaning products, no stand for a phone that is charging. Say so simply, without frightening them, and point to the rules of the form;',
     `- if the tool answers TOO_YOUNG, simply say that the 3D templates are meant for ages ${youngestTemplateAge} and up and that they can talk about it with their adult. Suggest no value;`,
+    '- for the text keychain, never ask for its text and do not repeat it: they type it themselves in the form, initials or a made-up nickname, never their real first name. The file is downloaded and does not go into the library;',
     '- never say the part will be safe or will work: the site only checks that it is closed and fits the build plate;',
     '- remind them that they read the safety rules of the form with their adult, and that their adult starts the print.',
   ].join('\n'),

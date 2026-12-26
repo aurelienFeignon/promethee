@@ -15,6 +15,8 @@ export const openscadVersion = '2026.11-RC1'
 export const openscadAssetPath = `/openscad/${openscadVersion}/`
 /** Build plate of the Elegoo Centauri Carbon 2, in millimetres per axis. */
 export const buildPlateMillimetres = 256
+/** The font file the site serves to the templates that write text. */
+export const templateFontFile = 'LiberationSans-Bold.ttf'
 /** Triangles of the largest binary STL the library takes (5 Mio). */
 export const maxStlTriangles = Math.floor((5 * 1024 * 1024 - 84) / 50)
 
@@ -42,7 +44,7 @@ const boundsSchema = z
   .object({ min: z.number().finite(), max: z.number().finite() })
   .strict()
 
-export const templateParameterSchema = z
+export const templateNumberParameterSchema = z
   .object({
     name: parameterNameSchema,
     type: z.literal('number'),
@@ -85,7 +87,81 @@ export const templateParameterSchema = z
     if (narrower !== Boolean(parameter.ageBoundsNote))
       issue('ageBoundsNote goes with narrower ageBounds, and only then')
   })
+export type TemplateNumberParameter = z.infer<
+  typeof templateNumberParameterSchema
+>
+
+/**
+ * Patterns a text parameter may take, closed: the sheet names one by its
+ * text and the code holds the expression. Each keeps to ASCII letters,
+ * digits and the hyphen, so that a text reaches OpenSCAD between quotes
+ * with nothing to escape (`text-keychain`, A14 précisée).
+ */
+export const templateTextPatterns = {
+  '^(?=.*[A-Za-z0-9])[A-Za-z0-9-]{1,4}$':
+    /^(?=.*[A-Za-z0-9])[A-Za-z0-9-]{1,4}$/,
+} as const
+type TemplateTextPattern = keyof typeof templateTextPatterns
+const isTextPattern = (pattern: string): pattern is TemplateTextPattern =>
+  Object.hasOwn(templateTextPatterns, pattern)
+/** What any text reaching OpenSCAD is made of, whatever its pattern. */
+const openscadText = /^[A-Za-z0-9-]{1,16}$/
+
+/**
+ * A text the child types, such as the letters of a keychain. It never
+ * leaves the browser: its template is `browserOnly` (A14 révisée).
+ */
+export const templateTextParameterSchema = z
+  .object({
+    name: parameterNameSchema,
+    type: z.literal('string'),
+    unit: z.null(),
+    default: z.string(),
+    minLength: z.number().int().min(1),
+    maxLength: z.number().int().max(16),
+    pattern: z.string().refine(isTextPattern),
+    label: localizedSchema,
+    description: localizedSchema,
+    learns: localizedSchema,
+  })
+  .strict()
+  .superRefine((parameter, context) => {
+    if (parameter.minLength > parameter.maxLength)
+      context.addIssue({ code: 'custom', message: 'minLength above maxLength' })
+    if (!textAccepted(parameter, parameter.default))
+      context.addIssue({ code: 'custom', message: 'default is refused' })
+  })
+export type TemplateTextParameter = z.infer<typeof templateTextParameterSchema>
+
+/** Whether a text parameter takes `value`: its lengths and its pattern. */
+function textAccepted(
+  parameter: Pick<TemplateTextParameter, 'minLength' | 'maxLength' | 'pattern'>,
+  value: unknown,
+) {
+  return (
+    typeof value === 'string' &&
+    value.length >= parameter.minLength &&
+    value.length <= parameter.maxLength &&
+    isTextPattern(parameter.pattern) &&
+    templateTextPatterns[parameter.pattern].test(value) &&
+    openscadText.test(value)
+  )
+}
+
+export const templateParameterSchema = z.discriminatedUnion('type', [
+  templateNumberParameterSchema,
+  templateTextParameterSchema,
+])
 export type TemplateParameter = z.infer<typeof templateParameterSchema>
+
+/** The parameters set by a number, those the age bounds and rules read. */
+export const numberParameters = (
+  template: Pick<TemplateSource, 'parameters'>,
+) =>
+  template.parameters.filter(
+    (parameter): parameter is TemplateNumberParameter =>
+      parameter.type === 'number',
+  )
 
 /**
  * Rules between parameters, closed: the sheet names one by its text and
@@ -147,15 +223,38 @@ export const templateSourceSchema = z
         // Never `-p` nor `-P`: they bring values back into the
         // Customizer's bounds without a word.
         parameterPassing: z.literal('-D'),
+        /** The one font the site serves, written to `/fonts` (OFL 1.1). */
+        font: z
+          .object({
+            family: z.literal('Liberation Sans'),
+            style: z.literal('Bold'),
+            file: z.literal(templateFontFile),
+            license: z.literal('OFL-1.1'),
+          })
+          .strict()
+          .optional(),
       })
       .strict(),
+    /**
+     * Rendered, checked and downloaded in the browser only: never sent to
+     * the library, a project or « Ma réalisation » (A14 révisée).
+     */
+    browserOnly: z.literal(true).optional(),
+    /** The neutral name of the downloaded file, `<slug>.stl` otherwise. */
+    downloadName: z
+      .string()
+      .regex(/^[a-z0-9-]{1,40}\.stl$/)
+      .optional(),
+    /** What the child reads about its text before typing it. */
+    privacy: z.array(localizedSchema).min(1).max(5).optional(),
     audience: z.object({ minAge: z.number().int().min(3).max(18) }).strict(),
     prerequisites: z
       .array(
         z
           .object({
             course: slugSchema,
-            lesson: slugSchema,
+            // The whole course, when no lesson is named.
+            lesson: slugSchema.nullable(),
             title: localizedSchema,
           })
           .strict(),
@@ -187,6 +286,13 @@ export const templateSourceSchema = z
       context.addIssue({ code: 'custom', message })
     if (template.file !== `${template.slug}.scad`)
       issue('file must be <slug>.scad')
+    // A text stays in the browser, its file has a neutral name, and the
+    // child reads why before typing it.
+    const texts = template.parameters.some(({ type }) => type === 'string')
+    if (texts && !template.browserOnly) issue('a text keeps to the browser')
+    if (texts && !template.privacy) issue('a text needs its privacy notes')
+    if (template.browserOnly && !template.downloadName)
+      issue('a browser-only template names its file')
     const names = template.parameters.map(({ name }) => name)
     if (new Set(names).size !== names.length) issue('names must be unique')
     for (const { rule } of template.constraints ?? [])
@@ -205,7 +311,7 @@ export const templateSourceSchema = z
 export type TemplateSource = z.infer<typeof templateSourceSchema>
 
 /** The values of a template's parameters, by name. */
-export type TemplateValues = Record<string, number>
+export type TemplateValues = Record<string, number | string>
 
 export const defaultValues = (
   template: Pick<TemplateSource, 'parameters'>,
@@ -217,7 +323,10 @@ export const defaultValues = (
  * refused, never corrected; `AGE_BOUND` only until the adult confirms.
  */
 export type TemplateIssue =
-  | { name: string; code: 'UNKNOWN' | 'NOT_A_NUMBER' | 'MISSING' }
+  | {
+      name: string
+      code: 'UNKNOWN' | 'NOT_A_NUMBER' | 'MISSING' | 'TEXT_REFUSED'
+    }
   | { name: string; code: 'BELOW_MIN' | 'ABOVE_MAX'; limit: number }
   | { name: string; code: 'OFF_STEP'; step: number }
   | { name: string; code: 'AGE_BOUND'; limit: number }
@@ -244,12 +353,18 @@ export function templateIssues(
   for (const name of Object.keys(values))
     if (!declared.has(name)) issues.push({ name, code: 'UNKNOWN' })
   for (const parameter of template.parameters) {
-    const { name, min, max, step, ageBounds } = parameter
+    const { name } = parameter
     if (!Object.hasOwn(values, name)) {
       issues.push({ name, code: 'MISSING' })
       continue
     }
     const value = values[name]
+    if (parameter.type === 'string') {
+      if (!textAccepted(parameter, value))
+        issues.push({ name, code: 'TEXT_REFUSED' })
+      continue
+    }
+    const { min, max, step, ageBounds } = parameter
     if (typeof value !== 'number' || !Number.isFinite(value))
       issues.push({ name, code: 'NOT_A_NUMBER' })
     else if (value < min) issues.push({ name, code: 'BELOW_MIN', limit: min })
@@ -265,7 +380,7 @@ export function templateIssues(
   if (issues.some(({ code }) => code !== 'AGE_BOUND')) return issues
   for (const constraint of template.constraints ?? []) {
     const rule = templateRules[constraint.rule as TemplateRule]
-    const result = rule.check(values as TemplateValues)
+    const result = rule.check(values as Record<string, number>)
     if (!result.ok)
       issues.push({
         name: rule.target,
@@ -305,14 +420,15 @@ export const crossedAgeBounds = (
   template: Pick<TemplateSource, 'parameters'>,
   values: Readonly<TemplateValues>,
 ) =>
-  template.parameters.filter(
-    ({ name, ageBounds }) =>
-      values[name]! < ageBounds.min || values[name]! > ageBounds.max,
-  )
+  numberParameters(template).filter(({ name, ageBounds }) => {
+    const value = values[name] as number
+    return value < ageBounds.min || value > ageBounds.max
+  })
 
 /**
  * The arguments that pass `values` to OpenSCAD: `-D name=value` for the
- * declared names only, numbers as numbers. Throws for values with an
+ * declared names only, numbers as numbers, a text between quotes (its
+ * pattern leaves nothing to escape). Throws for values with an
  * issue other than the age bounds the caller confirmed: nothing renders
  * unchecked.
  */
@@ -327,23 +443,30 @@ export function openscadDefines(
     throw new Error(
       `Invalid template values: ${parsed.error.issues[0]!.message}`,
     )
-  return template.parameters.flatMap(({ name }) => [
-    '-D',
-    `${name}=${tenths(parsed.data[name]!) / 10}`,
-  ])
+  return template.parameters.flatMap(({ name, type }) => {
+    const value = parsed.data[name]!
+    return [
+      '-D',
+      type === 'string'
+        ? `${name}="${value as string}"`
+        : `${name}=${tenths(value as number) / 10}`,
+    ]
+  })
 }
 
 /**
- * Address of a template's form on the site, with values to prefill: the
+ * Address of a template's form on the site, with numbers to prefill: the
  * form shows them unchecked, and the child renders nothing before setting
- * them (`ai.stl` links there).
+ * them (`ai.stl` links there). A text never goes in an address.
  */
 export function templatePath(
   slug: string,
   values?: Readonly<Record<string, number>>,
 ) {
   const query = new URLSearchParams(
-    Object.entries(values ?? {}).map(([name, value]) => [name, String(value)]),
+    Object.entries(values ?? {})
+      .filter(([, value]) => typeof value === 'number')
+      .map(([name, value]) => [name, String(value)]),
   ).toString()
   return `/library/templates/${slug}${query ? `?${query}` : ''}`
 }

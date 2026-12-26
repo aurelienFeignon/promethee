@@ -136,6 +136,19 @@ const aboutSections = [
       },
     ],
   },
+  {
+    key: 'font',
+    links: [
+      {
+        key: 'source',
+        href: 'https://github.com/liberationfonts/liberation-fonts/releases/tag/2.1.5',
+      },
+      {
+        key: 'license',
+        href: 'https://github.com/liberationfonts/liberation-fonts/blob/2.1.5/LICENSE',
+      },
+    ],
+  },
   { key: 'templates', links: [] },
 ] as const
 
