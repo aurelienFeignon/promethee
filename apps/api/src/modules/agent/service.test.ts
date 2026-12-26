@@ -456,6 +456,45 @@ describe('echo model', () => {
     ).rejects.toThrow('only streams')
   })
 
+  it('calls its tools at once and paces only the text it streams', async () => {
+    vi.useFakeTimers()
+    try {
+      const model = echoModels(60_000).model('unused', 'claude-haiku-5-5')
+      const prompt = [
+        {
+          role: 'user' as const,
+          content: [
+            { type: 'text' as const, text: 'Un plan pour la Veilleuse ?' },
+          ],
+        },
+      ]
+      const types = async (stream: ReadableStream<{ type: string }>) => {
+        const seen: string[] = []
+        for await (const part of stream) seen.push(part.type)
+        return seen
+      }
+      const call = await model.doStream({
+        prompt,
+        tools: [{ type: 'function', name: 'projects_list', inputSchema: {} }],
+      })
+      expect(await types(call.stream)).toEqual([
+        'stream-start',
+        'tool-call',
+        'finish',
+      ])
+      let streamed = false
+      const text = types((await model.doStream({ prompt })).stream).then(
+        (seen) => ((streamed = true), seen),
+      )
+      await vi.advanceTimersByTimeAsync(59_999)
+      expect(streamed).toBe(false)
+      await vi.runAllTimersAsync()
+      expect(await text).toContain('text-delta')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('asked what a project lacks, lists the projects then calls project_missing', async () => {
     const projectId = randomUUID()
     const seen: unknown[] = []

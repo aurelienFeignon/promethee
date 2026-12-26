@@ -63,6 +63,19 @@ const seedPlanner = spawnSync(
 )
 if (seedPlanner.status !== 0) process.exit(seedPlanner.status ?? 1)
 
+// A second one for the board that moved: each plan scenario has its own
+// conversation, its own key and its own board.
+const seedReplanner = spawnSync(
+  'pnpm',
+  ['user:create', 'PARENT', 'replanner@example.com', 'Test Replanner'],
+  {
+    env,
+    input: 'replanner-test-password',
+    stdio: ['pipe', 'inherit', 'inherit'],
+  },
+)
+if (seedReplanner.status !== 0) process.exit(seedReplanner.status ?? 1)
+
 // A parent and a child of their own for the child's assistant: the grant
 // and its revocation never touch the other specs, which run in parallel.
 const seedGuardian = spawnSync(

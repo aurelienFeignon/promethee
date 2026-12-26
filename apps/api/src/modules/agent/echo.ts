@@ -121,7 +121,7 @@ const echoUsage = (output: number) => ({
  * `PROMETHEE_TEST_AGENT_MODEL=echo` under NODE_ENV=test only: no call
  * leaves the machine. It streams `echoAnswer`, a piece every `delayMs`,
  * and stops when the turn is aborted; asked what a project lacks, it calls
- * the read tools first (`echoStep`).
+ * the read tools first (`echoStep`), without pacing their calls.
  */
 export function echoModels(delayMs = 250): AgentModels {
   return {
@@ -174,10 +174,13 @@ function echoModel(model: AgentModel, delayMs: number): ChatModel {
                 usage: echoUsage(step.pieces.length),
               },
             ]
+      // Only a text shows while it streams: a tool call shows once it runs,
+      // and pacing the call would only slow the turn.
+      const pace = step.type === 'tool' ? null : delayMs
       return {
         stream: simulateReadableStream({
-          chunkDelayInMs: delayMs,
-          initialDelayInMs: delayMs,
+          chunkDelayInMs: pace,
+          initialDelayInMs: pace,
           chunks: [{ type: 'stream-start' as const, warnings: [] }, ...body],
         }),
       }
