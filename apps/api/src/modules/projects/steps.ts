@@ -10,10 +10,10 @@ import type { PlanHazard, TaskMode } from '@promethee/contracts'
  * - A **hazard** refuses the step for good: above 24 V, a wall socket or
  *   the mains, a bare Li-ion cell, a LiPo, chemical etching, machining
  *   (ADR 0006, D7A and D8A), and the gestures the safety rule keeps for
- *   the adult alone (`adult-only`: height, damaged battery, ABS…).
+ *   the adult alone (`adult-only`: height, damaged battery, ABS, a laser…).
  * - A **gesture with the adult** gives the mode WITH_ADULT: the list of
  *   the child's instructions (`prompts/child.ts`, « Sécurité »), blades
- *   and cutting, holes, power tools and sanding, hammers, lasers, paints
+ *   and cutting, holes, power tools and sanding, hammers, UV, paints
  *   and products, heat, soldering, machines and the printer, fumes,
  *   chargers, button cells, magnets, batteries put together.
  */
@@ -120,6 +120,9 @@ const hazardPatterns: readonly [PlanHazard, RegExp][] = [
         // Opening a device with a capacitor, or on the mains.
         String.raw`\b(?:ouvrir|demonter|open|take apart|disassemble)\b[^.\n]{0,40}\b(?:micro-?ondes|microwave|tele|television|tv|ecran|monitor|appareil photo|camera|flash|alimentation|power supply|grille-pain|toaster|chargeur|charger)\b`,
         String.raw`\bporter la machine\b|\bcarry the printer\b`,
+        // A laser: cutter, engraver or pointer, open or said closed (A16).
+        // A paper printer or a sensor is no beam to aim: with the adult.
+        String.raw`(?<!\b(?:imprimantes?|capteurs?) )\blasers?\b(?! (?:printers?|sensors?)\b)`,
       ].join('|'),
     ),
   ],
@@ -187,6 +190,7 @@ const withAdult = [
   /\bvisseuse\b|\bscies?\b|\bscier\b|\bdremel\b|\boutils? electriques?\b|\bdrill(?:s|ing)?\b|\bsaws?\b|\bsawing\b|\bpower tools?\b|\brotary tools?\b/,
   /\bponc(?:er|euse)\b|\bmeuleuse\b|\bsander\b|\bgrinder\b|\bpapier de verre\b|\bsandpaper\b|\bebavur|\bdeburr/,
   /\bmarteau\b|\bhammer\b|\bclous?\b|\bnails?\b|\bagrafeuse\b|\bstaple gun\b/,
+  // A laser printer or sensor; any other laser is refused (`adult-only`).
   /\blasers?\b|\buv\b|\bultraviolet/,
   // Heat, soldering and glue guns.
   /\bsoud(?:er|ure|ez|e|ons|ant)\b|\betain\b|\bfer\b|\bsolder(?:ing|ed)?\b|\btin\b/,

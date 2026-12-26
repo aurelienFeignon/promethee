@@ -110,6 +110,15 @@ describe('hazard of a step', () => {
     ['Prendre le carton sur l’étagère du haut', 'adult-only'],
     ['Regarder la batterie gonflée', 'adult-only'],
     ['Imprimer en ABS', 'adult-only'],
+    // A laser, open or said closed, is the adult's alone (A16).
+    ['Graver le logo au laser', 'adult-only'],
+    ['Découper le contreplaqué à la découpe laser fermée', 'adult-only'],
+    ['Utiliser la graveuse laser du fab lab', 'adult-only'],
+    ['Viser le mur avec le pointeur laser', 'adult-only'],
+    ['Brancher le module LASER', 'adult-only'],
+    ['Engrave the lid with the laser cutter', 'adult-only'],
+    ['Use a laser pointer', 'adult-only'],
+    ['Lasers at the makerspace', 'adult-only'],
   ])('refuses « %s » as %s', (text, hazard) => {
     expect(stepHazard(text)).toBe(hazard)
     // A step refused always needs the adult besides.
@@ -205,6 +214,10 @@ describe('a word read in context only', () => {
     'Allumer le grille-pain',
     'Le fichier, c’est sur Tinkercad',
     'Grimpe vite',
+    'Imprimer le plan sur l’imprimante laser',
+    'Print the drawing on the laser printer',
+    'Lire la distance du capteur laser',
+    'Wire the laser sensor',
   ])('reads « %s » with the adult, without refusing it', (text) => {
     expect(stepHazard(text)).toBeNull()
     expect(stepMode(text)).toBe('WITH_ADULT')
@@ -223,7 +236,6 @@ describe('mode of a step', () => {
     'Scier la planche',
     'Poncer le bord',
     'Planter les clous au marteau',
-    'Graver le logo au laser',
     'Mettre une couche de peinture',
     'Allumer une bougie',
     'Laisser la pièce chauffée refroidir',
