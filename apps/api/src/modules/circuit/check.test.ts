@@ -93,6 +93,10 @@ describe('the refusals of a diagram', () => {
     ['Li\uFE0F-ion', 'li-ion'],
     ['sec\u200Eteur', 'mains-voltage'],
     ['LiPo 11v1', 'lipo'],
+    ['chargeur', 'charger'],
+    ['power bank', 'charger'],
+    ['batterie externe', 'charger'],
+    ['phone charger', 'charger'],
     ['LiPo', 'lipo'],
     ['LiPo de drone', 'lipo'],
     ['batterie LiPo 7.4V', 'lipo'],
@@ -138,6 +142,10 @@ describe('the refusals of a diagram', () => {
     'print du score',
     'c’est sûr',
     'sans danger',
+    // A name glued to a version is no voltage.
+    'esp32v2',
+    'rp2040v1',
+    'charger le programme sur la carte',
   ])('reads « %s » as no refusal', (label) => {
     expect(textRefusals(label)).toEqual([])
     expect(check(labelled(label)).verdict).not.toBe('refused')
@@ -186,6 +194,26 @@ describe('the refusals of a diagram', () => {
         label: 'pile 9 V',
       }),
     ).toEqual([{ code: 'source-not-allowed', part: 'B1' }])
+    // A written 12v on a holder: above 6 V.
+    expect(
+      refusal({
+        id: 'B1',
+        kind: 'battery',
+        cell: 'AA',
+        count: 2,
+        label: '12v',
+      }),
+    ).toEqual([{ code: 'source-not-allowed', part: 'B1' }])
+    // A power bank said to be AA cells: refused by its label.
+    expect(
+      refusal({
+        id: 'B1',
+        kind: 'battery',
+        cell: 'AA',
+        count: 4,
+        label: 'power bank',
+      }),
+    ).toEqual([{ code: 'charger', part: 'B1' }])
     for (const kind of ['board', 'other'])
       expect(
         refusal({ id: 'C1', kind, pins: ['VIN'], label: 'entrée 12 V' }),

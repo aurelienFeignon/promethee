@@ -1087,12 +1087,20 @@ describe('assistant tools', () => {
         .getByRole('link', { name: 'Ouvrir la leçon qui manque' })
         .getAttribute('href'),
     ).toBe(lesson)
-    // The rule if something heats, in each checked notice.
+    // The rule if something heats, in every notice, LESSON_REQUIRED too.
     expect(
       within(panel).getAllByText(
         /ne touche plus rien et appelle l’adulte\. Le liquide d’une pile qui coule/,
       ),
-    ).toHaveLength(3)
+    ).toHaveLength(4)
+    const lessonNotice = within(panel)
+      .getByRole('link', { name: 'Ouvrir la leçon qui manque' })
+      .closest('[role="status"]')!.parentElement!
+    expect(
+      within(lessonNotice).getByText(
+        'Si une pièce, les piles ou leurs fils deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.',
+      ),
+    ).toBeTruthy()
     // The simulators, never for a refused diagram.
     expect(
       within(panel).getAllByRole('link', { name: /Ouvrir CircuitJS/ }),

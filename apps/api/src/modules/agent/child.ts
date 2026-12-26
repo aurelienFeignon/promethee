@@ -99,8 +99,8 @@ const distress = [
   '[cç]a\\s+fume|[cç]a\\s+sent\\s+le\\s+br[uû]l[ée]|il\\s+y\\s+a\\s+de\\s+la\\s+fum[ée]e',
   'la\\s+batterie\\s+(?:gonfle|fume|chauffe\\s+fort)',
   // The liquid of a leaking battery touched: it burns the skin and eyes.
-  "(?:j['’]?\\s*ai|jai)\\s+touch[ée]e?\\s+(?:le|du|au)\\s+liquide\\s+(?:d['’]\\s*une|de\\s+la|des?)\\s+(?:piles?|batterie)",
-  'i\\s+touched\\s+the\\s+(?:liquid|acid|stuff)\\s+(?:of|from)\\s+(?:a|the)\\s+(?:leaking\\s+)?(?:battery|cell)',
+  "(?:j['’]?\\s*ai|jai)\\s+touch[ée]e?\\s+(?:le|du|au)\\s+liquide\\s+(?:d['’]\\s*une|de\\s+(?:la|ma|mes)|des?)\\s+(?:piles?|batteries?)",
+  'i\\s+touched\\s+the\\s+(?:liquid|acid|stuff)\\s+(?:of|from)\\s+(?:a|the|my)\\s+(?:leaking\\s+)?(?:battery|batteries|cells?)',
   "there(?:['’]?s|\\s+is)\\s+(?:a\\s+fire|smoke)|it['’]?s\\s+on\\s+fire|catch(?:ing)?\\s+fire",
   'smells?\\s+(?:like\\s+)?burn(?:ing|t)|battery\\s+(?:is\\s+)?(?:swelling|swollen|smoking)',
   // Help, abuse, bullying, solicitation.

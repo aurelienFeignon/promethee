@@ -354,6 +354,7 @@ function CircuitResult({ check }: { check: CircuitCheck }) {
   const text = (issue: CircuitCheck['issues'][number]) =>
     t(`circuitIssue_${issue.code}`, {
       parts: issue.parts.join(', '),
+      count: issue.parts.length,
       pin: issue.pin ?? '',
       milliamps: issue.milliamps ?? 0,
       volts: issue.volts ?? 0,

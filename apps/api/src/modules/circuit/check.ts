@@ -79,11 +79,13 @@ const labelHazards: readonly [CircuitRefusal, RegExp][] = [
   ],
   ['li-ion', /\b(?:(?:3[.,][67]|4[.,]2) ?v(?:olts?)?|3v[67]|4v2)\b/],
   ['lipo', /\b(?:(?:7[.,]4|11[.,]1) ?v(?:olts?)?|7v4|11v1)\b/],
+  // A charger or a power bank, on any part: USB comes from the computer.
+  // « charger » alone is also the French verb (« charger le programme »).
+  [
+    'charger',
+    /\bchargeurs?\b|\bpower ?banks?\b|\bbatteries? (?:externes?|usb|portables?)\b|\b(?:a|the|my|phone|usb|wall) chargers?\b|\b(?:external|usb|portable) batter(?:y|ies)\b/,
+  ],
 ]
-
-/** A USB source a label names as a charger or a power bank, not a computer. */
-const charger =
-  /\bchargeurs?\b|\bpower ?banks?\b|\bbatteries? (?:externes?|usb|portables?)\b|\bchargers?\b|\b(?:external|usb|portable) batter(?:y|ies)\b/
 
 /** The refusals a free text names: its label, or the note of the diagram. */
 export function textRefusals(text: string): CircuitRefusal[] {
@@ -106,7 +108,6 @@ function sourceRefusal(part: CircuitPart): CircuitRefusal | null {
   if (part.kind === 'usb') {
     if (part.volts !== undefined && part.volts !== usbVolts)
       return part.volts > maxStepVolts ? 'mains-voltage' : 'source-not-allowed'
-    if (charger.test(folded(part.label ?? ''))) return 'charger'
     return written.some((volts) => volts !== usbVolts)
       ? 'source-not-allowed'
       : null

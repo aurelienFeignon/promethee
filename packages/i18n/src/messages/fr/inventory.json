@@ -189,7 +189,7 @@
   "circuitLoading": "Chargement de « Vérifier mon schéma »…",
   "circuitStopRule": "Si une pièce, les piles ou leurs fils deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.",
   "circuitLessonOpen": "Ouvrir la leçon qui manque",
-  "circuitIssue_resistor-hot": "{parts} relie seule les deux bornes de la source : environ {milliamps, number} mA la traversent, assez pour la faire chauffer. Si c’est déjà monté, ne touche plus rien et appelle ton adulte. Sur le schéma : quelle pièce devrait aussi être sur ce chemin ?",
+  "circuitIssue_resistor-hot": "{parts} {count, plural, one {relie seule les deux bornes de la source : environ {milliamps, number} mA la traversent, assez pour la faire chauffer} other {relient seules les deux bornes de la source : environ {milliamps, number} mA les traversent, assez pour les faire chauffer}}. Si c’est déjà monté, ne touche plus rien et appelle ton adulte. Sur le schéma : quelle pièce devrait aussi être sur ce chemin ?",
   "circuitIssue_board-reversed": "Le + de la source arrive sur la broche GND de la micro:bit : la carte est branchée à l’envers. Si c’est déjà monté, ne touche plus rien et appelle ton adulte. Sur le schéma : où doit aller le + ?",
   "circuitIssue_motor-with-adult": "Un moteur qui tourne se monte avec ton adulte à côté : doigts, cheveux et fils loin de l’axe.",
   "circuitIssue_cut-legs": "Pour couper les pattes d’une pièce : lunettes, avec ton adulte à côté.",

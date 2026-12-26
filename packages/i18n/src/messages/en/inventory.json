@@ -189,7 +189,7 @@
   "circuitLoading": "Loading “Check my diagram”…",
   "circuitStopRule": "If a part, the batteries or their wires get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.",
   "circuitLessonOpen": "Open the missing lesson",
-  "circuitIssue_resistor-hot": "{parts} alone joins the two terminals of the source: about {milliamps, number} mA go through it, enough to make it heat up. If it is already built, stop touching anything and call your adult. On the diagram: which part should also be on this path?",
+  "circuitIssue_resistor-hot": "{parts} {count, plural, one {alone joins the two terminals of the source: about {milliamps, number} mA go through it, enough to make it heat up} other {alone join the two terminals of the source: about {milliamps, number} mA go through them, enough to make them heat up}}. If it is already built, stop touching anything and call your adult. On the diagram: which part should also be on this path?",
   "circuitIssue_board-reversed": "The + of the source reaches the GND pin of the micro:bit: the board is plugged the wrong way round. If it is already built, stop touching anything and call your adult. On the diagram: where should the + go?",
   "circuitIssue_motor-with-adult": "A spinning motor is built with your adult next to you: fingers, hair and wires away from the shaft.",
   "circuitIssue_cut-legs": "To cut the legs of a part: glasses on, with your adult next to you.",

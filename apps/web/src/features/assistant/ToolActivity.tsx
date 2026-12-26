@@ -236,7 +236,16 @@ export function PrintNotice({ notice }: { notice: AgentPrintNotice }) {
 export function CircuitNotice({ notice }: { notice: AgentCircuitNotice }) {
   const { t, i18n } = useTranslation(['assistant', 'inventory'])
   const locale = resolveLocale(i18n.resolvedLanguage)
-  if (notice.lessonRequired) return <CircuitLessonAlert path={notice.path} />
+  // The rule if something heats stays in sight, even before the lessons.
+  if (notice.lessonRequired)
+    return (
+      <Stack spacing={1}>
+        <CircuitLessonAlert path={notice.path} />
+        <Typography sx={{ fontWeight: 600 }}>
+          {t('inventory:circuitStopRule')}
+        </Typography>
+      </Stack>
+    )
   return (
     <Alert severity="info" role="status">
       <Stack spacing={1}>

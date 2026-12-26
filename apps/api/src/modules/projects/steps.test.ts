@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { folded, stepHazard, stepMode, stepText } from './steps'
+import { folded, stepHazard, stepMode, stepText, writtenVolts } from './steps'
 
 /**
  * Mode and hazard of a step (ADR 0006, T6): computed from the text only,
@@ -274,5 +274,16 @@ describe('mode of a step', () => {
       ),
     ).toBe('WITH_ADULT')
     expect(stepText({ title: 'A' })).toBe('A\n\n')
+  })
+})
+
+describe('a voltage written in a text', () => {
+  it('reads « 3V7 » and « 12v », not a name glued to a version', () => {
+    expect(writtenVolts('accu 3V7')).toEqual([3.7])
+    expect(writtenVolts('12v')).toEqual([12])
+    expect(writtenVolts('pile 9 V et 230VAC')).toEqual([9, 230])
+    expect(writtenVolts('esp32v2')).toEqual([])
+    expect(writtenVolts('rp2040v1')).toEqual([])
+    expect(writtenVolts('carte esp32 v2, sur 5 V')).toEqual([5])
   })
 })

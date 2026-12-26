@@ -28,4 +28,27 @@ describe('translations', () => {
       i18n.t('dashboard:connected', { name: 'Prométhée', version: 1 }),
     ).toContain('Connected to')
   })
+
+  it('agrees the resistors that heat with their number', async () => {
+    const i18n = await createI18n('fr')
+    const hot = (parts: string, count: number) =>
+      i18n.t('inventory:circuitIssue_resistor-hot', {
+        parts,
+        count,
+        milliamps: 300,
+      })
+    expect(hot('R1', 1)).toMatch(
+      /^R1 relie seule les deux bornes de la source : environ 300 mA la traversent, assez pour la faire chauffer\./,
+    )
+    expect(hot('R1, R2', 2)).toMatch(
+      /^R1, R2 relient seules les deux bornes de la source : environ 300 mA les traversent, assez pour les faire chauffer\./,
+    )
+    await i18n.changeLanguage('en')
+    expect(hot('R1', 1)).toMatch(
+      /^R1 alone joins .* go through it, enough to make it heat up\./,
+    )
+    expect(hot('R1, R2', 2)).toMatch(
+      /^R1, R2 alone join .* go through them, enough to make them heat up\./,
+    )
+  })
 })
