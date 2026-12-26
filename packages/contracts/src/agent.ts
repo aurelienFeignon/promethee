@@ -4,6 +4,7 @@ import { inventoryUnitSchema } from './inventory.js'
 import { parentCodeAttemptSchema } from './accounts.js'
 import { materialStatusSchema, maxProjectMaterials } from './materials.js'
 import { agentProposalNoticeSchema } from './plans.js'
+import { printLessonPaths } from './print-slip.js'
 
 /**
  * Conversation of an adult with the assistant (ADR 0006): a stream of text
@@ -242,17 +243,15 @@ export type AgentTemplateNotice = z.infer<typeof agentTemplateNoticeSchema>
 
 /**
  * The page `slip_prepare` links to (T8): the print slip of a file of
- * the library, or the slicing lesson a child must do first. It starts
+ * the library, or the first lesson a child must do first. It starts
  * nothing: Prométhée sends nothing to the printer.
  */
 export const agentPrintNoticeSchema = z.object({
   lessonRequired: z.boolean(),
-  path: z
-    .string()
-    .max(300)
-    .regex(
-      /^\/(?:library\/[0-9a-f-]{36}\/print|paths\/[a-z0-9-]+\/modules\/[a-z0-9-]+\/lessons\/[a-z0-9-]+)$/,
-    ),
+  path: z.union([
+    z.string().regex(/^\/library\/[0-9a-f-]{36}\/print$/),
+    z.enum(printLessonPaths),
+  ]),
 })
 export type AgentPrintNotice = z.infer<typeof agentPrintNoticeSchema>
 

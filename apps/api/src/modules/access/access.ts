@@ -171,8 +171,9 @@ const openToAdults = new Set<string>(adultAssistantCodes)
 const openToChildren = new Set<string>(childAssistantCodes)
 
 /**
- * A child's code of the assistant, mode aside (ADR 0006, T5 and T6):
- * tiers 1 and 2 and the plans of tier 4 only, granted by a guardian still
+ * A child's code of the assistant, mode aside (ADR 0006, T5 to T8):
+ * tiers 1 and 2, the plans of tier 4, the templates and the print slip
+ * of tier 5 (`childAssistantCodes`), granted by a guardian still
  * linked ACTIVE; `ai.chat` with a key and both accords to the current
  * notice, another code with the codes it requires (`assistantRequirements`).
  */
@@ -195,11 +196,12 @@ function childAssistantHolds(
 /**
  * Whether `actor` may use `code` now. A pending account holds nothing. An
  * approved adult holds the workshop, the conversation with the assistant
- * (`ai.chat`, T3), its read tools (T4) and its plans (T6), each with the
- * codes it requires (`assistantRequirements`). A child holds a code only
- * with an ACTIVE link and a grant whose mode the session satisfies; a
- * code of the assistant also needs `childAssistantHolds` (T5). Tiers 3,
- * 5 and the bill of materials stay closed to everyone.
+ * (`ai.chat`, T3), its read tools (T4), its plans (T6), the templates
+ * (T7) and the print slip (T8) of tier 5 (`adultAssistantCodes`), each
+ * with the codes it requires (`assistantRequirements`). A child holds a
+ * code only with an ACTIVE link and a grant whose mode the session
+ * satisfies; a code of the assistant also needs `childAssistantHolds`
+ * (T5). Tier 3 and the bill of materials stay closed to everyone.
  */
 export function can(
   actor: Actor,

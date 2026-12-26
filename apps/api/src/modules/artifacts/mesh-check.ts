@@ -1,5 +1,11 @@
 import { Worker } from 'node:worker_threads'
-import type { MeshCheck } from '@promethee/contracts'
+import type {
+  ApiErrorCode,
+  MeshCheck,
+  ServerMeshCheck,
+} from '@promethee/contracts'
+
+export type { ServerMeshCheck } from '@promethee/contracts'
 
 /**
  * The check of `manifold-3d` on the API (ADR 0006, T7), for an STL a
@@ -24,13 +30,35 @@ export const meshCheckLimits: MeshCheckLimits = {
   threadHeapMb: 128,
 }
 
-/** Past a bound, or when the module aborts: the mesh is refused. */
-export type ServerMeshCheck =
-  MeshCheck | { ok: false; code: 'CHECK_FAILED'; reason: 'timeout' | 'memory' }
+/**
+ * The refusal of a mesh, by the reason of the check: a template's STL
+ * (T7), a start recorded on a file that did not pass (T8).
+ */
+export function meshRefusal(check: Exclude<ServerMeshCheck, { ok: true }>): {
+  code: ApiErrorCode
+  params?: Record<string, string | number>
+} {
+  if (check.code === 'NOT_MANIFOLD')
+    return { code: 'MESH_NOT_MANIFOLD', params: { reason: check.reason } }
+  if (check.code === 'OUT_OF_BED') {
+    const [x, y, z] = check.size
+    return { code: 'MESH_OUT_OF_BED', params: { x, y, z } }
+  }
+  if (check.code === 'CHECK_FAILED')
+    return { code: 'MESH_CHECK_FAILED', params: { reason: check.reason } }
+  return { code: 'INVALID_ARTIFACT' }
+}
+
+/** What a check serves: a template's upload (T7), a print slip (T8). */
+export type MeshCheckPurpose = 'template' | 'slip'
 
 export interface MeshChecker {
   /** `busy` when `maxQueuedChecks` already wait or run: nothing starts. */
-  check(stl: Uint8Array): Promise<ServerMeshCheck | 'busy'>
+  /** `purpose` says in the log what the check serves. */
+  check(
+    stl: Uint8Array,
+    purpose: MeshCheckPurpose,
+  ): Promise<ServerMeshCheck | 'busy'>
 }
 
 /** Checks waiting or running at once; the next upload is refused (503). */
@@ -50,7 +78,7 @@ export function createMeshChecker(
   // One check at a time: their memory never adds up.
   let queue: Promise<unknown> = Promise.resolve()
   let queued = 0
-  const run = (stl: Uint8Array) =>
+  const run = (stl: Uint8Array, purpose: MeshCheckPurpose) =>
     new Promise<ServerMeshCheck>((resolve) => {
       const started = performance.now()
       const worker = new Worker(workerUrl, {
@@ -68,6 +96,7 @@ export function createMeshChecker(
         // The next check starts once this thread and its memory are gone.
         await worker.terminate()
         log?.({
+          purpose,
           ok: result.ok,
           code: result.ok ? null : result.code,
           ms: Math.round(performance.now() - started),
@@ -109,10 +138,10 @@ export function createMeshChecker(
       worker.postMessage(stl)
     })
   return {
-    async check(stl) {
+    async check(stl, purpose) {
       if (queued >= maxQueuedChecks) return 'busy'
       queued += 1
-      const next = queue.then(() => run(stl))
+      const next = queue.then(() => run(stl, purpose))
       queue = next.catch(() => undefined)
       try {
         return await next

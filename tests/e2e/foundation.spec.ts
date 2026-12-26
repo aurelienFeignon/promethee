@@ -943,11 +943,12 @@ test('gives the print slip to the adult, the lesson first to the child', async (
   await expect(
     page.getByRole('heading', { level: 1, name: 'Apprendre d’abord' }),
   ).toBeVisible()
+  // The first lesson missing: the rules of the workshop.
   await expect(
     page.getByRole('link', { name: 'Ouvrir la leçon' }),
   ).toHaveAttribute(
     'href',
-    '/paths/3d-printer-start/modules/my-own-print/lessons/slice-calibration-cube',
+    '/paths/my-first-print/modules/meet-the-machine/lessons/hello-printer',
   )
   await expect(page.getByText('Par clé USB')).toHaveCount(0)
 
@@ -966,10 +967,11 @@ test('gives the print slip to the adult, the lesson first to the child', async (
     page.getByText('Maillage fermé : contrôlé par manifold-3d.'),
   ).toBeVisible({ timeout: 30_000 })
   for (const heading of [
-    'Les quatre réglages de la leçon',
-    'Par clé USB',
+    'Les quatre réglages des leçons',
     'Le rôle de l’adulte',
     'Check-list à suivre avec l’enfant',
+    'Si quelque chose ne va pas : on arrête',
+    'Par clé USB',
   ])
     await expect(page.getByRole('heading', { name: heading })).toBeVisible()
   await expect(

@@ -3,9 +3,11 @@ import { describe, expect, it } from 'vitest'
 import {
   courseSourceSchema,
   printLaunchInputSchema,
+  printChecklistMoments,
+  printLessonPath,
+  printLessonPaths,
   printSettingIds,
-  printSlipLesson,
-  printSlipLessonPath,
+  printSlipLessons,
   printSlipPath,
   printSlipSheetSchema,
   templateSourceSchema,
@@ -44,11 +46,12 @@ function sourceOf({ source }: PrintQuote) {
   return { fr: step('fr'), en: step('en') }
 }
 
+const checklist = printSlipSheet.checklist.flatMap(({ quotes }) => quotes)
 const quotes = [
   ...printSlipSheet.settings.flatMap(({ quotes }) => quotes),
-  ...printSlipSheet.usb,
   ...printSlipSheet.adult,
-  ...printSlipSheet.checklist,
+  ...checklist,
+  ...printSlipSheet.usb,
 ]
 
 describe('the sheet of the print slip (T8)', () => {
@@ -72,6 +75,38 @@ describe('the sheet of the print slip (T8)', () => {
     expect(printSlipSheetSchema.safeParse(reordered).success).toBe(false)
   })
 
+  it('groups the checklist in its four moments, each line once', () => {
+    expect(printSlipSheet.checklist.map(({ id }) => id)).toEqual([
+      ...printChecklistMoments,
+    ])
+    const texts = checklist.map(({ fr }) => fr)
+    expect(new Set(texts).size).toBe(texts.length)
+    // The door and the temperatures before touching: one line, after.
+    expect(texts.filter((text) => text.includes('lis l’écran'))).toHaveLength(1)
+    expect(
+      texts.filter((text) => text.startsWith('Porte fermée, mains dehors')),
+    ).toEqual([])
+    const reordered = {
+      ...printSlipSheet,
+      checklist: [...printSlipSheet.checklist].reverse(),
+    }
+    expect(printSlipSheetSchema.safeParse(reordered).success).toBe(false)
+  })
+
+  it('says the brim cuts and asks the doctor for asthma', () => {
+    const brim = printSlipSheet.settings.find(
+      ({ id }) => id === 'supportsAndBrim',
+    )!
+    expect(brim.quotes.at(-1)!.source).toEqual({
+      course: '3d-printer-start',
+      lesson: 'print-freecad-plate',
+      step: 0,
+    })
+    expect(printSlipSheet.adult.at(-1)!.fr).toMatch(
+      /^Si quelqu’un de la maison a de l’asthme/,
+    )
+  })
+
   it('checks the USB label as the template does, and lets only the adult start', () => {
     const texts = quotes.map(({ fr }) => fr)
     expect(texts).toContain(
@@ -80,7 +115,13 @@ describe('the sheet of the print slip (T8)', () => {
     expect(texts).toContain(
       'C’est l’adulte qui lance l’impression, sur l’écran de la machine. Toi, tu regardes.',
     )
-    expect(texts.some((text) => text.includes('FAT32'))).toBe(true)
+    // FAT32 before the export, the screen read just before the start.
+    const usb = printSlipSheet.usb.map(({ fr }) => fr)
+    expect(usb.findIndex((text) => text.includes('FAT32'))).toBeLessThan(
+      usb.findIndex((text) => text.startsWith('Exporte le G-code')),
+    )
+    expect(usb.at(-2)).toMatch(/^Sur l’écran de la machine, lis la durée/)
+    expect(usb.at(-1)).toMatch(/^C’est l’adulte qui lance/)
     // The child never presses the start, and nothing is promised.
     for (const { fr, en } of quotes) {
       expect(fr).not.toMatch(/appuyer sur le bouton de lancement/)
@@ -90,13 +131,21 @@ describe('the sheet of the print slip (T8)', () => {
     }
   })
 
-  it('points to the slicing lesson and to the page of a slip', () => {
-    expect(printSlipLesson).toEqual({
-      courseSlug: '3d-printer-start',
-      moduleSlug: 'my-own-print',
-      lessonSlug: 'slice-calibration-cube',
-    })
-    expect(printSlipLessonPath).toBe(
+  it('asks lessons of the content, and points to them and to a slip', () => {
+    expect(printSlipLessons.map(({ id }) => id)).toEqual([
+      'rules',
+      'start',
+      'slicing',
+    ])
+    for (const { lessons } of printSlipLessons)
+      for (const { courseSlug, moduleSlug, lessonSlug } of lessons) {
+        const module = courseOf(courseSlug).modules.find(
+          ({ slug }) => slug === moduleSlug,
+        )
+        expect(module?.lessons.map(({ slug }) => slug)).toContain(lessonSlug)
+      }
+    expect(printLessonPaths).toHaveLength(5)
+    expect(printLessonPath(printSlipLessons[2].lessons[0])).toBe(
       '/paths/3d-printer-start/modules/my-own-print/lessons/slice-calibration-cube',
     )
     expect(printSlipPath('abc')).toBe('/library/abc/print')

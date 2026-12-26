@@ -55,7 +55,7 @@ const open = (profile: Profile, language: 'fr' | 'en' = 'fr') =>
     language,
   })
 
-it('shows the checks, the four settings, the USB stick, the adult and the checklist', async () => {
+it('shows the checks, the settings, the adult, the checklist, then the USB stick', async () => {
   mockApi({ [slipPath]: passed })
   await open(child)
   expect(
@@ -65,10 +65,10 @@ it('shows the checks, the four settings, the USB stick, the adult and the checkl
     screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent),
   ).toEqual([
     'Les deux contrôles bloquants de l’atelier',
-    'Les quatre réglages de la leçon',
-    'Par clé USB',
+    'Les quatre réglages des leçons',
     'Le rôle de l’adulte',
     'Check-list à suivre avec ton adulte',
+    'Par clé USB',
     'Qui a lancé l’impression ?',
   ])
   expect(
@@ -78,6 +78,10 @@ it('shows the checks, the four settings, the USB stick, the adult and the checkl
     'La hauteur de couche',
     'Le remplissage',
     'Les supports et la bordure',
+    'Avant de lancer',
+    'Pendant',
+    'Si quelque chose ne va pas : on arrête',
+    'Après',
   ])
   expect(
     screen.getByText(
@@ -117,29 +121,54 @@ it('reads in English too', async () => {
   await open(child, 'en')
   expect(
     await screen.findByRole('heading', {
-      name: 'The four settings of the lesson',
+      name: 'The four settings of the lessons',
     }),
+  ).toBeTruthy()
+  expect(
+    screen.getByRole('heading', { name: 'If something goes wrong: we stop' }),
   ).toBeTruthy()
   expect(screen.getByText('Export G-code file').tagName).toBe('CODE')
 })
 
-it('sends a child to the lesson first', async () => {
+it('sends a child to the first missing lesson', async () => {
   mockApi({
     [slipPath]: apiError('LESSON_REQUIRED', 409, {
-      courseSlug: '3d-printer-start',
+      missing: 'start,slicing',
+      path: '/paths/my-first-print/modules/meet-the-machine/lessons/start-and-watch',
     }),
   })
   await open(child)
-  const link = await screen.findByRole('link', { name: 'Ouvrir la leçon' })
+  expect(
+    await screen.findByText(/les règles de l’atelier, le lancement/),
+  ).toBeTruthy()
+  const link = screen.getByRole('link', { name: 'Ouvrir la leçon' })
   expect(link.getAttribute('href')).toBe(
-    '/paths/3d-printer-start/modules/my-own-print/lessons/slice-calibration-cube',
+    '/paths/my-first-print/modules/meet-the-machine/lessons/start-and-watch',
   )
   expect(screen.queryByText('Par clé USB')).toBeNull()
+  cleanup()
+  // Only a page of the lessons asked: none other is linked.
+  mockApi({
+    [slipPath]: apiError('LESSON_REQUIRED', 409, {
+      path: 'https://example.com/',
+    }),
+  })
+  await open(child)
+  expect(
+    await screen.findByText(/les règles de l’atelier, le lancement/),
+  ).toBeTruthy()
+  expect(screen.queryByRole('link', { name: 'Ouvrir la leçon' })).toBeNull()
 })
 
 it('gives no slip for a file that fails a check', async () => {
   const failed = (check: object) => ({ body: { artifact: file, check } })
-  mockApi({ [slipPath]: failed({ ok: false, code: 'NOT_MANIFOLD' }) })
+  mockApi({
+    [slipPath]: failed({
+      ok: false,
+      code: 'NOT_MANIFOLD',
+      reason: 'NotManifold',
+    }),
+  })
   await open(child)
   expect(await screen.findByText(/Le maillage n’est pas fermé/)).toBeTruthy()
   expect(screen.queryByText('Par clé USB')).toBeNull()
@@ -150,7 +179,7 @@ it('gives no slip for a file that fails a check', async () => {
   await open(child)
   expect(
     await screen.findByText(
-      'La pièce mesure 300 × 20 × 20 mm : elle dépasse le plateau.',
+      'La pièce mesure 300 × 20 × 20 mm : elle dépasse le plateau. Ce n’est pas ta faute : montre-la à ton adulte.',
     ),
   ).toBeTruthy()
   cleanup()

@@ -229,7 +229,7 @@
   "printLaunchEntry": "{adult} a lancé l’impression de « {name} ».",
   "printLaunchAdultGone": "Un adulte (compte supprimé)",
   "grantPrint": "Palier 5 · Préparer le bon d’impression",
-  "grantPrintHelp": "L’assistant donne le lien du bon d’impression d’un fichier de la bibliothèque : les réglages et la check-list des leçons, et la procédure par clé USB. Il ne lance rien : toi seul lances l’impression, sur l’écran de la machine. Ton enfant fait d’abord la leçon « Choisir le profil et trancher le cube ». Il faut le palier 2 et le droit de lire la bibliothèque.",
+  "grantPrintHelp": "L’assistant donne le lien du bon d’impression d’un fichier de la bibliothèque : les réglages et la check-list des leçons, et la procédure par clé USB. Il ne lance rien : toi seul lances l’impression, sur l’écran de la machine. Ton enfant fait d’abord avec toi les leçons des règles de l’atelier, du lancement d’une impression et « Choisir le profil et trancher le cube ». Il faut le palier 2 et le droit de lire la bibliothèque.",
   "grantSummaryPrint": "Bon d’impression : ouvert",
   "grantPrintNoLibrary": "Indisponible : ton enfant n’a pas le droit de lire la bibliothèque. Accorde-le d’abord dans ses droits."
 }

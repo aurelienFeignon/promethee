@@ -97,8 +97,8 @@ describe('the bounded check of the API', () => {
       logs.push(details),
     )
     const [good, bad] = await Promise.all([
-      checker.check(bytes(cubeStl(20))),
-      checker.check(bytes(binaryStl([[0, 0, 0, 1, 0, 0, 0, 1, 0]]))),
+      checker.check(bytes(cubeStl(20)), 'template'),
+      checker.check(bytes(binaryStl([[0, 0, 0, 1, 0, 0, 0, 1, 0]])), 'slip'),
     ])
     expect(good).toEqual({ ok: true, triangles: 12, size: [20, 20, 20] })
     expect(bad).toEqual({
@@ -107,8 +107,12 @@ describe('the bounded check of the API', () => {
       reason: 'NotManifold',
     })
     expect(logs).toEqual([
-      expect.objectContaining({ ok: true, code: null }),
-      expect.objectContaining({ ok: false, code: 'NOT_MANIFOLD' }),
+      expect.objectContaining({ purpose: 'template', ok: true, code: null }),
+      expect.objectContaining({
+        purpose: 'slip',
+        ok: false,
+        code: 'NOT_MANIFOLD',
+      }),
     ])
   })
 
@@ -116,17 +120,20 @@ describe('the bounded check of the API', () => {
     expect(
       await createMeshChecker({ ...meshCheckLimits, timeoutMs: 1 }).check(
         bytes(cubeStl(20)),
+        'template',
       ),
     ).toEqual({ ok: false, code: 'CHECK_FAILED', reason: 'timeout' })
     expect(
       await createMeshChecker({ ...meshCheckLimits, heapBytes: 1 }).check(
         bytes(cubeStl(20)),
+        'template',
       ),
     ).toEqual({ ok: false, code: 'CHECK_FAILED', reason: 'memory' })
     // A thread that dies on its own V8 heap refuses the mesh too.
     expect(
       await createMeshChecker({ ...meshCheckLimits, threadHeapMb: 4 }).check(
         bytes(cubeStl(20)),
+        'template',
       ),
     ).toEqual({ ok: false, code: 'CHECK_FAILED', reason: 'memory' })
   })
@@ -135,13 +142,15 @@ describe('the bounded check of the API', () => {
     const checker = createMeshChecker()
     const cube = bytes(cubeStl(20))
     const results = await Promise.all(
-      Array.from({ length: maxQueuedChecks + 1 }, () => checker.check(cube)),
+      Array.from({ length: maxQueuedChecks + 1 }, () =>
+        checker.check(cube, 'template'),
+      ),
     )
     expect(maxQueuedChecks).toBe(4)
     expect(results.filter((result) => result === 'busy')).toHaveLength(1)
     expect(results.at(-1)).toBe('busy')
     // Once the queue is empty, checks start again.
-    expect(await checker.check(cube)).toMatchObject({ ok: true })
+    expect(await checker.check(cube, 'template')).toMatchObject({ ok: true })
   })
 
   it('stops a heavy check at its heap ceiling, under real limits', async () => {
@@ -149,8 +158,10 @@ describe('the bounded check of the API', () => {
     const limits = { ...meshCheckLimits, heapBytes: 16 * 1024 * 1024 }
     const logs: Record<string, unknown>[] = []
     const checker = createMeshChecker(limits, (details) => logs.push(details))
-    expect(await checker.check(bytes(cubeStl(20)))).toMatchObject({ ok: true })
-    expect(await checker.check(bytes(cubesStl(8000)))).toEqual({
+    expect(await checker.check(bytes(cubeStl(20)), 'template')).toMatchObject({
+      ok: true,
+    })
+    expect(await checker.check(bytes(cubesStl(8000)), 'template')).toEqual({
       ok: false,
       code: 'CHECK_FAILED',
       reason: 'memory',
@@ -163,6 +174,7 @@ describe('the bounded check of the API', () => {
     const logs: Record<string, unknown>[] = []
     await createMeshChecker(undefined, (details) => logs.push(details)).check(
       bytes(cubeStl(20)),
+      'template',
     )
     const start = logs[0]!.ms as number
     // The heaviest file allowed: its check takes seconds past the start.
@@ -174,8 +186,8 @@ describe('the bounded check of the API', () => {
       (details) => cut.push(details),
     )
     const [result, next] = await Promise.all([
-      checker.check(heavy),
-      checker.check(bytes(cubeStl(20))),
+      checker.check(heavy, 'template'),
+      checker.check(bytes(cubeStl(20)), 'template'),
     ])
     expect(result).toEqual({
       ok: false,

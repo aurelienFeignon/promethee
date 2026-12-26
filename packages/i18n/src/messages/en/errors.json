@@ -51,6 +51,6 @@
   "MESH_CHECK_FAILED": "The mesh check did not finish: the part is not uploaded.",
   "MESH_CHECK_BUSY": "Too many parts are being checked: try again in a moment.",
   "UPLOAD_REQUIRED": "Tier 5 needs your child to have the right to upload to the library: grant it first.",
-  "LESSON_REQUIRED": "First do the lesson “Choose the profile and slice the cube” with your adult.",
+  "LESSON_REQUIRED": "First do the missing lessons with your adult: the workshop rules, starting a print and “Choose the profile and slice the cube” (First steps with the 3D printer).",
   "LIBRARY_REQUIRED": "The print slip needs your child to have the right to read the library: grant it first."
 }

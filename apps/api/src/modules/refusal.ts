@@ -1,8 +1,9 @@
 import type { ApiErrorCode } from '@promethee/contracts'
 
 /**
- * A refusal of the assistant's services, apart from Fastify, as the route
- * answers it: the conversations and turns (T3, T5) and the plans (T6).
+ * A refusal of a service, apart from Fastify, as the route answers it:
+ * the conversations and turns (T3, T5), the plans (T6), the parent code
+ * and the print slip (T8).
  */
 export interface Refusal {
   refused: true

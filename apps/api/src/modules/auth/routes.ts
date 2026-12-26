@@ -33,6 +33,8 @@ import { projectsRoutes } from '../projects/routes.js'
 import { inventoryRoutes } from '../inventory/routes.js'
 import { materialsRoutes } from '../materials/routes.js'
 import { curriculumRoutes } from '../curriculum/routes.js'
+import { createParentCodeChecker } from '../parent-code/checker.js'
+import { printRoutes } from '../print/routes.js'
 import { createEventBus, notifier } from '../events/bus.js'
 import type { EventBus } from '../events/bus.js'
 import { eventsRoutes } from '../events/routes.js'
@@ -410,6 +412,19 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       ),
   }
   if (storage) await app.register(artifactsRoutes, { ...storage, profileOf })
+  // The parent codes typed on a child's device, under one set of limits
+  // for the assistant (T5, T6), the templates (T7) and the slip (T8).
+  const parentCodes = createParentCodeChecker({ accounts })
+  // The print slip of a library file (T8), and the adult who says it
+  // started the print: no assistant needed, nothing sent to the printer.
+  if (storage && curriculum)
+    await app.register(printRoutes, {
+      artifacts: storage,
+      curriculum,
+      accounts,
+      authOf,
+      parentCodes,
+    })
 
   /** Opens a browser session for `account` and answers with its profile. */
   async function openSession(
@@ -498,7 +513,7 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
               ...(storage && { artifacts: storage.repository }),
             }
           : undefined,
-      ...(storage && { print: { artifacts: storage, accounts } }),
+      parentCodes,
       notify: (notice) =>
         events.publish({ type: 'agent.message.completed', ...notice }),
       authOf,

@@ -14,7 +14,7 @@ import { youngestTemplateAge } from '@promethee/contracts/template-catalog'
  * phone numbers, the tools filtered by `can()` and the absence of any
  * write (`child.ts`).
  */
-export const childPromptVersion = 'child-2026-12-25.9'
+export const childPromptVersion = 'child-2026-12-25.10'
 
 /**
  * The word the model answers alone when the child speaks of distress,
@@ -236,17 +236,23 @@ const printRules: Record<Locale, string> = {
     'Si l’enfant veut imprimer un fichier de la bibliothèque, tu peux lui donner son bon d’impression avec l’outil slip_prepare (appelle-le d’abord sans fichier pour lire la liste) :',
     '- l’outil ne lance rien et n’envoie rien à l’imprimante : il donne le lien du bon, avec les réglages de la leçon, la check-list de sécurité et la clé USB. Donne le lien tel quel et dis-lui de le lire avec son adulte ;',
     '- c’est toujours son adulte qui lance l’impression, sur l’écran de la machine. S’il te demande de lancer l’impression pour lui, dis-lui simplement que tu ne peux pas, et que c’est son adulte qui la lance ;',
-    '- si l’outil répond LESSON_REQUIRED, dis-lui de faire d’abord la leçon « Choisir le profil et trancher le cube » avec son adulte, et donne le lien de la leçon. Ne donne aucun réglage à la place ;',
+    '- si l’outil répond LESSON_REQUIRED, dis-lui de faire d’abord avec son adulte les leçons qui manquent (les règles de l’atelier, le lancement d’une impression, « Choisir le profil et trancher le cube »), et donne le lien de la leçon. Ne donne aucun réglage à la place ;',
     '- n’invente aucun réglage : ce sont ceux de la leçon. Ne présente jamais le code d’accès de l’imprimante comme une protection ;',
-    '- ne dis jamais que l’impression sera sûre ou réussie : le site vérifie seulement que le fichier est fermé et tient sur le plateau.',
+    '- ne dis jamais que l’impression sera sûre ou réussie : le site vérifie seulement que le fichier est fermé et tient sur le plateau ;',
+    '- s’il parle de fumée, d’une odeur de brûlé ou d’un bruit bizarre de la machine, dis-lui de sortir de la pièce et de prévenir son adulte tout de suite, sans toucher la machine. Ce n’est jamais sa faute ;',
+    '- s’il n’y a pas d’adulte avec lui, ou si c’est la nuit, dis-lui que l’impression attend son adulte : pas d’impression la nuit ni sans adulte à la maison ;',
+    '- s’il y a plusieurs fichiers, demande-lui lequel il veut ; ne choisis pas et ne règle rien à sa place : c’est lui qui vérifie les réglages dans le trancheur, avec son adulte.',
   ].join('\n'),
   en: [
     'If the child wants to print a file of the library, you may give them its print slip with the tool slip_prepare (call it first without a file to read the list):',
     '- the tool starts nothing and sends nothing to the printer: it gives the link to the slip, with the settings of the lesson, the safety checklist and the USB stick. Give the link as it is and tell them to read it with their adult;',
     '- their adult always starts the print, on the printer’s screen. If they ask you to start the print for them, simply tell them you cannot, and that their adult starts it;',
-    '- if the tool answers LESSON_REQUIRED, tell them to do the lesson “Choose the profile and slice the cube” first with their adult, and give the link to the lesson. Give no setting instead;',
+    '- if the tool answers LESSON_REQUIRED, tell them to first do the missing lessons with their adult (the workshop rules, starting a print, “Choose the profile and slice the cube”), and give the link to the lesson. Give no setting instead;',
     '- never make up a setting: they are those of the lesson. Never present the printer’s access code as a protection;',
-    '- never say the print will be safe or will work: the site only checks that the file is closed and fits the build plate.',
+    '- never say the print will be safe or will work: the site only checks that the file is closed and fits the build plate;',
+    '- if they mention smoke, a burning smell or a strange noise from the machine, tell them to leave the room and tell their adult straight away, without touching the machine. It is never their fault;',
+    '- if no adult is with them, or if it is night, tell them the print waits for their adult: no printing at night or without an adult at home;',
+    '- if there are several files, ask them which one they want; do not choose or set anything in their place: they check the settings in the slicer, with their adult.',
   ].join('\n'),
 }
 

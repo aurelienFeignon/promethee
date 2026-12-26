@@ -168,6 +168,34 @@ export const childReadCodes = [
   'ai.projects.read',
 ] as const satisfies readonly AssistantPrivilegeCode[]
 
+/**
+ * The tools of tier 5 a parent opens to a child, over tier 2 (ADR 0006):
+ * each code, the workshop code the child must hold, and the refusal of a
+ * grant without it. T9 adds one line here.
+ */
+export const tierFiveTools = {
+  stl: { code: 'ai.stl', needs: 'library.upload', error: 'UPLOAD_REQUIRED' },
+  print: {
+    code: 'ai.print.prepare',
+    needs: 'library.read',
+    error: 'LIBRARY_REQUIRED',
+  },
+} as const satisfies Record<
+  string,
+  {
+    code: AssistantPrivilegeCode
+    needs: WorkshopPrivilegeCode
+    error: string
+  }
+>
+export type TierFiveTool = keyof typeof tierFiveTools
+export const tierFiveKeys = Object.keys(tierFiveTools) as TierFiveTool[]
+
+/** One flag per tool of tier 5: absent or false, closed. */
+const tierFiveFlags = Object.fromEntries(
+  tierFiveKeys.map((key) => [key, z.boolean().optional()]),
+) as { [Key in TierFiveTool]: z.ZodOptional<z.ZodBoolean> }
+
 /** Tiers a parent may choose for a child: the conversation, or the reads too. */
 export const childAssistantTierSchema = z.union([z.literal(1), z.literal(2)])
 
@@ -193,15 +221,10 @@ export const assistantGrantSchema = z
     /** The plans of tier 4 (T6), over tier 2 only; absent or null: closed. */
     plan: assistantPlanSchema.nullable().optional(),
     /**
-     * The templates of tier 5 (T7, `ai.stl`), over tier 2 only and with
-     * the child's `library.upload`; absent or false: closed.
+     * The tools of tier 5 (`tierFiveTools`): the templates (T7) and the
+     * print slip (T8), over tier 2 only and with their workshop code.
      */
-    stl: z.boolean().optional(),
-    /**
-     * The print slip of tier 5 (T8, `ai.print.prepare`), over tier 2 only
-     * and with the child's `library.read`; absent or false: closed.
-     */
-    print: z.boolean().optional(),
+    ...tierFiveFlags,
     noticeVersion: z.string().min(1).max(64),
     consent: z.literal(true),
   })
@@ -210,13 +233,14 @@ export const assistantGrantSchema = z
     message: 'The plans sit above tier 2',
     path: ['plan'],
   })
-  .refine((grant) => !grant.stl || grant.tier === 2, {
-    message: 'The templates sit above tier 2',
-    path: ['stl'],
-  })
-  .refine((grant) => !grant.print || grant.tier === 2, {
-    message: 'The print slip sits above tier 2',
-    path: ['print'],
+  .superRefine((grant, context) => {
+    for (const key of tierFiveKeys)
+      if (grant[key] && grant.tier !== 2)
+        context.addIssue({
+          code: 'custom',
+          message: 'Tier 5 sits above tier 2',
+          path: [key],
+        })
   })
 export type AssistantGrantInput = z.input<typeof assistantGrantSchema>
 
@@ -233,10 +257,8 @@ export const childAssistantSchema = z.object({
   reads: z.array(privilegeCodeSchema),
   /** The plans of tier 4 (T6), or null; absent before T6. */
   plan: assistantPlanSchema.nullable().optional(),
-  /** The templates of tier 5 (T7) are open; absent before T7. */
-  stl: z.boolean().optional(),
-  /** The print slip of tier 5 (T8) is open; absent before T8. */
-  print: z.boolean().optional(),
+  /** The tools of tier 5 open (T7, T8); each absent before its slice. */
+  ...tierFiveFlags,
   /** Display name of the parent whose key serves the child. */
   grantedBy: z.string().nullable(),
   /** The key is the viewer's own: only then is it named. */

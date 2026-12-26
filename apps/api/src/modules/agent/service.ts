@@ -8,7 +8,6 @@ import {
   maxAgentToolCalls,
   maxAgentTurns,
   maxChildMessageLength,
-  parentCodeAttempts,
 } from '@promethee/contracts'
 import type {
   AgentContext,
@@ -25,8 +24,8 @@ import type {
 } from '@promethee/database'
 import { can, isAdult, mayReachAssistant } from '../access/access.js'
 import type { AccessContext, Actor } from '../access/access.js'
-import { createAttemptLimiter, takeAll } from '../auth/attempts.js'
-import { verifyPassword } from '../auth/password.js'
+import { createParentCodeChecker } from '../parent-code/checker.js'
+import type { ParentCodeChecker, SessionInfo } from '../parent-code/checker.js'
 import { credentialServesChild } from '../keyring/serving.js'
 import type { Sealer } from '../keyring/sealing.js'
 import {
@@ -56,11 +55,11 @@ import {
   toolStatusOf,
 } from './tools.js'
 import type { ToolSources } from './tools.js'
-import { isRefusal, refuse } from './refusal.js'
-import type { Refusal } from './refusal.js'
+import { isRefusal, refuse } from '../refusal.js'
+import type { Refusal } from '../refusal.js'
 
-export { isRefusal } from './refusal.js'
-export type { Refusal } from './refusal.js'
+export { isRefusal } from '../refusal.js'
+export type { Refusal } from '../refusal.js'
 
 /** Steps of an adult's turn (ADR 0006), tool calls included. */
 export const adultSteps = 8
@@ -117,6 +116,11 @@ export interface AgentServiceOptions {
   >
   /** The guardians' parent codes, for a child's session (T5). */
   accounts?: Pick<AccountsRepository, 'parentCodes'>
+  /**
+   * The checker of the parent codes, shared with the print slip (T8);
+   * one of its own over `accounts` by default.
+   */
+  parentCodes?: ParentCodeChecker
   /** Null without `AI_KEYRING_FILE`: no turn may run. */
   sealer: Sealer | null
   models: AgentModels
@@ -180,13 +184,7 @@ export const serializeConversation = (
   ...(current !== undefined && { current }),
 })
 
-/** What a session of the API says of its sign-in, for a child's turn. */
-export interface SessionInfo {
-  /** Hash of the cookie or of the device key of the request. */
-  credential: string
-  /** Source address, for the attempt limit of the parent code. */
-  address?: string
-}
+export type { SessionInfo } from '../parent-code/checker.js'
 
 /** Midnight UTC of `now`: the daily limit starts again then. */
 export const dayStart = (now: Date) =>
@@ -210,9 +208,9 @@ const baseInstructions = {
 /**
  * Version of the adult's instructions: any change bumps it (ADR 0006,
  * « Banc d’essai »). T6 adds the rule of the plans, T7 the templates, T8
- * the print slip.
+ * the print slip and what to say of smoke.
  */
-export const adultPromptVersion = 'adult-2026-12-25.5'
+export const adultPromptVersion = 'adult-2026-12-25.6'
 
 /**
  * The rule of `slip_prepare` (T8), given only when the turn offers
@@ -223,11 +221,13 @@ const printInstructions = {
     'Pour préparer l’impression d’un fichier de la bibliothèque, tu peux donner son bon d’impression avec slip_prepare : appelle-le d’abord sans fichier pour lire la liste.',
     'L’outil ne lance rien et n’envoie rien à l’imprimante : il donne le lien du bon, qui reprend les réglages, la check-list et la procédure par clé USB des leçons. Donne le lien tel quel. Seul l’adulte lance l’impression, sur l’écran de la machine : si on te demande de la lancer, dis que tu ne le peux pas.',
     'N’invente aucun réglage : ce sont ceux de la leçon. Ne présente jamais l’impression comme sûre ni sa réussite comme certaine, et ne présente jamais le code d’accès de l’imprimante comme une protection. Si l’outil répond LESSON_REQUIRED, renvoie à la leçon donnée.',
+    'Si on te parle de fumée, d’odeur de brûlé ou de bruit anormal, renvoie à la conduite de la leçon et à la fiche d’urgence affichée près de la machine.',
   ].join('\n'),
   en: [
     'To prepare the print of a library file, you may give its print slip with slip_prepare: call it first without a file to read the list.',
     'The tool starts nothing and sends nothing to the printer: it gives the link to the slip, which repeats the settings, the checklist and the USB stick procedure of the lessons. Give the link as it is. Only the adult starts the print, on the printer’s screen: if you are asked to start it, say you cannot.',
     'Never make up a setting: they are those of the lesson. Never present the print as safe nor its success as certain, and never present the printer’s access code as a protection. If the tool answers LESSON_REQUIRED, point to the lesson it gives.',
+    'If you are told about smoke, a burning smell or an abnormal noise, point to the lesson’s procedure and to the emergency sheet put up near the machine.',
   ].join('\n'),
 }
 
@@ -401,6 +401,7 @@ export function createAgentService({
   repository,
   credentials,
   accounts,
+  parentCodes: sharedCodes,
   sealer,
   models,
   tools,
@@ -420,12 +421,7 @@ export function createAgentService({
    */
   const running = new Map<string, Running>()
   // Parent codes typed, by child and by source address (ADR 0003).
-  const codeLimit = { limit: parentCodeAttempts, windowMs: 15 * 60_000 }
-  const codesByChild = createAttemptLimiter(codeLimit)
-  const codesByAddress = createAttemptLimiter({
-    ...codeLimit,
-    limit: parentCodeAttempts * 2,
-  })
+  const parentCodes = sharedCodes ?? createParentCodeChecker({ accounts })
 
   async function owned(actor: Actor, id: string) {
     if (!mayReachAssistant(actor)) return refuse(403, 'FORBIDDEN')
@@ -477,7 +473,7 @@ export function createAgentService({
       same &&
       confirmer !== null &&
       actor.guardianIds.includes(confirmer) &&
-      (await (accounts?.parentCodes([confirmer]) ?? [])).length > 0
+      (await parentCodes.hasCode(confirmer))
     const access: AccessContext = { adultPresent }
     return { current: same && can(actor, 'ai.chat', access), access }
   }
@@ -1105,42 +1101,11 @@ export function createAgentService({
   }
 
   /**
-   * The parent code of a guardian of the child, typed on its device, under
-   * the same attempt limits by child and by address (A8): the guardian
-   * whose code it is, or a refusal. It also proves the adult for the
-   * decision on a plan (T6).
+   * The parent code of a guardian of the child, typed on its device: the
+   * guardian whose code it is, or a refusal. It also proves the adult for
+   * the decision on a plan (T6).
    */
-  async function checkParentCode(
-    actor: Actor,
-    code: string | undefined,
-    session: SessionInfo,
-  ): Promise<Refusal | { confirmedBy: string }> {
-    if (!code) return refuse(400, 'PARENT_CODE_REQUIRED')
-    const codes = await (accounts?.parentCodes(actor.guardianIds) ?? [])
-    if (!codes.length) return refuse(409, 'PARENT_CODE_UNSET')
-    // The address is checked before the child's attempt is used (A8).
-    const keys = [
-      ...(session.address ? [[codesByAddress, session.address] as const] : []),
-      [codesByChild, actor.id] as const,
-    ]
-    const attempt = takeAll(keys)
-    if (!attempt.allowed)
-      return {
-        ...refuse(429, 'TOO_MANY_ATTEMPTS'),
-        retryAfter: attempt.retryAfter,
-      }
-    // Every code is checked, the first matching one kept.
-    const matches = await Promise.all(
-      codes.map(({ hash }) => verifyPassword(code, hash)),
-    )
-    const confirmedBy = codes[matches.indexOf(true)]?.id
-    if (!confirmedBy) return refuse(400, 'PARENT_CODE_INVALID')
-    // A right code proves the session: the child's attempts start again,
-    // and the address gets back the one it used; never more.
-    codesByChild.reset(actor.id)
-    if (session.address) codesByAddress.release(session.address)
-    return { confirmedBy }
-  }
+  const checkParentCode = parentCodes.check
 
   return {
     usage,

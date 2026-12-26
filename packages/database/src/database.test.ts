@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import type { MeshCheck } from '@promethee/contracts'
 import { PrismaClient } from '../generated/prisma/client.js'
 import { createDatabase } from './index'
 import { createProjectsRepository } from './projects'
@@ -177,6 +178,43 @@ describe('birth month', () => {
       'updated',
     )
     expect(await database.auth.setBirthMonth('nobody', null)).toBe('missing')
+  })
+})
+
+describe('the verdict kept on a file (T8)', () => {
+  it('keeps each verdict of the checks, and none that no longer reads', async () => {
+    const user = await database.auth.createAccount({
+      email: `${randomUUID()}@example.com`,
+      displayName: 'Checker',
+      role: 'PARENT',
+      passwordHash: 'unused',
+    })
+    const file = async () =>
+      (
+        await database.artifacts.create({
+          id: randomUUID(),
+          filename: 'part.stl',
+          size: 134,
+          triangles: 1,
+          uploadedById: user.id,
+        })
+      ).id
+    const id = await file()
+    expect(await database.artifacts.meshCheck(id)).toBeNull()
+    expect(await database.artifacts.meshCheck(randomUUID())).toBeNull()
+    const checks: MeshCheck[] = [
+      { ok: false, code: 'NOT_MANIFOLD', reason: 'NotManifold' },
+      { ok: false, code: 'OUT_OF_BED', size: [300, 20, 20.5] },
+      { ok: false, code: 'INVALID_STL' },
+      { ok: true, triangles: 12, size: [20, 20, 20] },
+    ]
+    for (const check of checks) {
+      await database.artifacts.recordMeshCheck(id, check)
+      expect(await database.artifacts.meshCheck(id)).toEqual(check)
+    }
+    // A row that no longer reads as a verdict: the file is checked again.
+    await raw.artifact.update({ where: { id }, data: { meshCheck: 'GONE' } })
+    expect(await database.artifacts.meshCheck(id)).toBeNull()
   })
 })
 

@@ -111,6 +111,8 @@ export type {
   PrintQuote,
   PrintSlip,
   PrintSlipSheet,
+  PrintLessonNeed,
+  TierFiveTool,
   AssistantPlan,
   PlanDecision,
   PlanHazard,
@@ -197,6 +199,8 @@ export {
   maxCredentialsPerAdult,
   maxProviderKeyLength,
   assistantTiers,
+  tierFiveKeys,
+  tierFiveTools,
   childAgeRange,
   featureChanges,
   featureState,
@@ -245,9 +249,11 @@ export {
   templateSafetyPlaces,
   templateSourceSchema,
   templateValuesSchema,
+  printChecklistMoments,
+  printLessonPath,
+  printLessonPaths,
   printSettingIds,
-  printSlipLesson,
-  printSlipLessonPath,
+  printSlipLessons,
   printSlipPath,
   printSlipSheetSchema,
 } from '@promethee/contracts'
@@ -289,6 +295,9 @@ export const childConversationKey = (
 /** Journal of a child; a child reading its own passes its id twice. */
 export const journalKey = (userId: string, childId: string) =>
   ['privilege-journal', userId, childId] as const
+/** The print slip of a library file (T8), as one account sees it. */
+export const printSlipKey = (userId: string, artifactId: string) =>
+  ['print-slip', userId, artifactId] as const
 /** Prints started for a child (T8); a child passes its id twice. */
 export const printLaunchesKey = (userId: string, childId: string) =>
   ['print-launches', userId, childId] as const

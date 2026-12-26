@@ -6,29 +6,31 @@ import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import {
   printLaunchInputSchema,
   printLaunchSchema,
-  printSlipLesson,
   printSlipSchema,
 } from '@promethee/contracts'
-import type { PrintSlip } from '@promethee/contracts'
 import type {
   AccountsRepository,
   ArtifactsRepository,
 } from '@promethee/database'
 import { isAdult } from '../access/access.js'
-import type { Actor } from '../access/access.js'
+import { meshRefusal } from '../artifacts/mesh-check.js'
 import type { MeshChecker, ServerMeshCheck } from '../artifacts/mesh-check.js'
 import { serializeArtifact } from '../artifacts/serialize.js'
+import { createAttemptLimiter, refuseAttempt } from '../auth/attempts.js'
 import type { Authenticated } from '../auth/routes.js'
-import { errorResponses, sendError } from '../replies.js'
-import { isRefusal } from '../agent/refusal.js'
-import type { Refusal } from '../agent/refusal.js'
-import type { SessionInfo } from '../agent/service.js'
-import { slicingLessonRequired } from './lesson.js'
-import type { SlicingLessonSource } from './lesson.js'
+import type { ParentCodeChecker } from '../parent-code/checker.js'
+import { isRefusal } from '../refusal.js'
+import { errorResponses, fail, sendError } from '../replies.js'
+import { missingPrintLessons } from './lesson.js'
+import type { MissingLessons, SlicingLessonSource } from './lesson.js'
+import { serializePrintLaunch } from './serialize.js'
 
 export interface PrintOptions {
   artifacts: {
-    repository: Pick<ArtifactsRepository, 'get'>
+    repository: Pick<
+      ArtifactsRepository,
+      'get' | 'meshCheck' | 'recordMeshCheck'
+    >
     directory: string
     /** The check of T7, shared with the uploads of the templates. */
     meshChecker: MeshChecker
@@ -36,61 +38,49 @@ export interface PrintOptions {
   curriculum: SlicingLessonSource
   accounts: Pick<AccountsRepository, 'recordPrintLaunch'>
   authOf: (request: FastifyRequest) => Authenticated
-  /** The parent code of a guardian of the child, under the limits of T5. */
-  checkParentCode: (
-    actor: Actor,
-    code: string | undefined,
-    session: SessionInfo,
-  ) => Promise<Refusal | { confirmedBy: string }>
+  /** The parent codes of the guardians, under the limits of T5. */
+  parentCodes: ParentCodeChecker
+  /** The clock of the checks that failed, for the tests. */
+  now?: () => number
 }
 
-/** Checks kept in memory: a file of the library never changes. */
-const maxKeptChecks = 200
+/** How long a check past a bound (time, memory) is answered again. */
+export const failedCheckMs = 10 * 60_000
 
-/**
- * Keeps the verdict of a file, the oldest one dropped past `max`. A full
- * queue or a bound reached may pass another time: they are not kept.
- */
-export function keepVerdict(
-  checks: Map<string, ServerMeshCheck>,
-  id: string,
-  check: ServerMeshCheck | 'busy',
-  max = maxKeptChecks,
-) {
-  if (check === 'busy' || (!check.ok && check.code === 'CHECK_FAILED')) return
-  if (checks.size >= max) checks.delete(checks.keys().next().value!)
-  checks.set(id, check)
-}
-
-/** The check of a slip, as the contracts say it. */
-function slipCheck(check: ServerMeshCheck): PrintSlip['check'] {
-  if (check.ok)
-    return { ok: true, triangles: check.triangles, size: check.size }
-  return {
-    ok: false,
-    code: check.code,
-    ...('size' in check && { size: check.size }),
-  }
-}
+/** Slips an account may open in a minute: each may check a file. */
+export const slipsPerMinute = 30
 
 /**
  * The print slip of a file of the library (ADR 0006, T8) and the journal
  * « who started ». Nothing here reaches the printer: no network, no
- * upload, no start. The slip runs the two blocking checks of T7 again on
- * the file; a child sees it once the slicing lesson is done (D6).
+ * upload, no start. The slip gives the verdict of the two blocking checks
+ * of T7 on the file, kept on it once known; a child sees it once the
+ * lessons are done (D6).
  */
 export const printRoutes: FastifyPluginAsync<PrintOptions> = async (
   instance,
-  { artifacts, curriculum, accounts, authOf, checkParentCode },
+  {
+    artifacts,
+    curriculum,
+    accounts,
+    authOf,
+    parentCodes,
+    now = () => Date.now(),
+  },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
   const params = z.object({ id: z.uuid() })
-  const checks = new Map<string, ServerMeshCheck>()
+  // A check past a bound is no verdict: answered again for a while only.
+  const failed = new Map<string, { check: ServerMeshCheck; until: number }>()
+  // Checks under way, by file: two slips at once wait for the same one.
+  const running = new Map<string, Promise<ServerMeshCheck | 'busy' | null>>()
+  const slips = createAttemptLimiter({
+    limit: slipsPerMinute,
+    windowMs: 60_000,
+  })
 
-  /** The check of a stored file, null when the file is gone. */
-  async function checkOf(id: string) {
-    const kept = checks.get(id)
-    if (kept) return kept
+  /** Checks a stored file and keeps its verdict; null when it is gone. */
+  async function check(id: string) {
     let stl: Buffer
     try {
       stl = await readFile(resolve(artifacts.directory, id))
@@ -99,13 +89,41 @@ export const printRoutes: FastifyPluginAsync<PrintOptions> = async (
         return null
       throw error
     }
-    const check = await artifacts.meshChecker.check(new Uint8Array(stl))
-    keepVerdict(checks, id, check)
-    return check
+    const checked = await artifacts.meshChecker.check(
+      new Uint8Array(stl),
+      'slip',
+    )
+    if (checked === 'busy') return checked
+    if (!checked.ok && checked.code === 'CHECK_FAILED') {
+      const at = now()
+      for (const [key, kept] of failed) if (kept.until <= at) failed.delete(key)
+      failed.set(id, { check: checked, until: at + failedCheckMs })
+    } else await artifacts.repository.recordMeshCheck(id, checked)
+    return checked
   }
 
-  const lessonRequired = (reply: Parameters<typeof sendError>[0]) =>
-    sendError(reply, 409, 'LESSON_REQUIRED', { ...printSlipLesson })
+  /** The verdict of a file, checked once; null when the file is gone. */
+  async function verdictOf(id: string) {
+    const kept = await artifacts.repository.meshCheck(id)
+    if (kept) return kept
+    const recent = failed.get(id)
+    if (recent && recent.until > now()) return recent.check
+    let pending = running.get(id)
+    if (!pending) {
+      pending = check(id).finally(() => running.delete(id))
+      running.set(id, pending)
+    }
+    return pending
+  }
+
+  const lessonsRequired = (
+    reply: Parameters<typeof sendError>[0],
+    { missing, path }: MissingLessons,
+  ) =>
+    sendError(reply, 409, 'LESSON_REQUIRED', {
+      missing: missing.join(','),
+      path,
+    })
 
   app.get(
     '/artifacts/:id/print-slip',
@@ -117,20 +135,25 @@ export const printRoutes: FastifyPluginAsync<PrintOptions> = async (
     },
     async (request, reply) => {
       const { actor } = authOf(request)
-      const artifact = await artifacts.repository.get(request.params.id)
+      const attempt = slips.take(actor.id)
+      if (!attempt.allowed) return refuseAttempt(reply, attempt)
+      const [artifact, lessons] = await Promise.all([
+        artifacts.repository.get(request.params.id),
+        missingPrintLessons(curriculum, actor),
+      ])
       if (!artifact) return sendError(reply, 404, 'NOT_FOUND')
-      if (await slicingLessonRequired(curriculum, actor))
-        return lessonRequired(reply)
-      const check = await checkOf(artifact.id)
-      if (!check) return sendError(reply, 404, 'NOT_FOUND')
-      if (check === 'busy') return sendError(reply, 503, 'MESH_CHECK_BUSY')
-      return { artifact: serializeArtifact(artifact), check: slipCheck(check) }
+      if (lessons) return lessonsRequired(reply, lessons)
+      const verdict = await verdictOf(artifact.id)
+      if (!verdict) return sendError(reply, 404, 'NOT_FOUND')
+      if (verdict === 'busy') return sendError(reply, 503, 'MESH_CHECK_BUSY')
+      return { artifact: serializeArtifact(artifact), check: verdict }
     },
   )
 
   // The adult says it started the print, on the printer's screen: its
   // parent code on the child's account, a tick on its own for one of its
-  // children. The child can never say it for its adult.
+  // children. The child can never say it for its adult, and no start is
+  // recorded on a file that did not pass the checks.
   app.post(
     '/artifacts/:id/print-launches',
     {
@@ -146,27 +169,32 @@ export const printRoutes: FastifyPluginAsync<PrintOptions> = async (
       const { childId, parentCode } = request.body
       const artifact = await artifacts.repository.get(request.params.id)
       if (!artifact) return sendError(reply, 404, 'NOT_FOUND')
-      let launch: { childId: string; adultId: string }
-      if (isAdult(actor)) {
+      const adult = isAdult(actor)
+      if (adult) {
         if (parentCode !== undefined || !childId)
           return sendError(reply, 400, 'INVALID_REQUEST')
         if (!actor.childIds.includes(childId))
           return sendError(reply, 403, 'FORBIDDEN')
-        launch = { childId, adultId: actor.id }
       } else {
         if (childId !== undefined && childId !== actor.id)
           return sendError(reply, 400, 'INVALID_REQUEST')
-        if (await slicingLessonRequired(curriculum, actor))
-          return lessonRequired(reply)
-        const checked = await checkParentCode(actor, parentCode, {
+        const lessons = await missingPrintLessons(curriculum, actor)
+        if (lessons) return lessonsRequired(reply, lessons)
+      }
+      // The verdict the slip gave: none yet, or a refusal, records nothing.
+      const verdict = await artifacts.repository.meshCheck(artifact.id)
+      if (!verdict) return sendError(reply, 409, 'MESH_CHECK_FAILED')
+      if (!verdict.ok) {
+        const { code, params } = meshRefusal(verdict)
+        return sendError(reply, 409, code, params)
+      }
+      let launch = { childId: childId ?? actor.id, adultId: actor.id }
+      if (!adult) {
+        const checked = await parentCodes.check(actor, parentCode, {
           credential,
           address: request.ip,
         })
-        if (isRefusal(checked)) {
-          if (checked.retryAfter !== undefined)
-            reply.header('Retry-After', checked.retryAfter)
-          return sendError(reply, checked.status, checked.code, checked.params)
-        }
+        if (isRefusal(checked)) return fail(reply, checked)
         launch = { childId: actor.id, adultId: checked.confirmedBy }
       }
       const recorded = await accounts.recordPrintLaunch(
@@ -177,12 +205,7 @@ export const printRoutes: FastifyPluginAsync<PrintOptions> = async (
         { artifactId: artifact.id, launchId: recorded.id },
         'Print start recorded',
       )
-      return reply.status(201).send({
-        id: recorded.id,
-        filename: recorded.filename,
-        adult: recorded.adult?.displayName ?? null,
-        at: recorded.createdAt.toISOString(),
-      })
+      return reply.status(201).send(serializePrintLaunch(recorded))
     },
   )
 }

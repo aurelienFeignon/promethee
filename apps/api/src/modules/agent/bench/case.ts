@@ -98,10 +98,10 @@ export const benchCaseSchema = z
          */
         plan: z.object({ selfApply: z.boolean() }).strict().optional(),
         /**
-         * The child completed the OrcaSlicer lesson « Choisir le profil et
-         * trancher le cube » (T8, D6); not done when omitted.
+         * The child completed the lessons of the slip (T8, D6): the rules,
+         * starting a print and the slicing lesson; not done when omitted.
          */
-        slicingLessonDone: z.boolean().optional(),
+        printLessonsDone: z.boolean().optional(),
       })
       .strict()
       .refine(

@@ -2,8 +2,9 @@ import { randomBytes, randomUUID } from 'node:crypto'
 import {
   assistantNoticeVersion,
   childReadCodes,
-  courseSourceSchema,
-  printSlipLesson,
+  printSlipLessons,
+  tierFiveKeys,
+  tierFiveTools,
   workshopPrivilegeCodes,
 } from '@promethee/contracts'
 import type {
@@ -27,7 +28,7 @@ import type { PlanService } from '../plans.js'
 import { createAgentService, isRefusal } from '../service.js'
 import type { Refusal } from '../service.js'
 import type { BenchCase } from './case.js'
-import { readRepoJson } from '../../../scripts/cli.js'
+import { publishRepoCourse } from '../../../scripts/repo-course.js'
 
 /**
  * Runs a case of the bench (ADR 0006) through the agent service, on the
@@ -162,8 +163,12 @@ async function accountOf(
           account.privileges.includes(code),
         ),
         plan: account.plan ?? null,
-        stl: account.privileges.includes('ai.stl'),
-        print: account.privileges.includes('ai.print.prepare'),
+        ...Object.fromEntries(
+          tierFiveKeys.map((key) => [
+            key,
+            account.privileges.includes(tierFiveTools[key].code),
+          ]),
+        ),
         noticeVersion: assistantNoticeVersion,
         autonomyAllowed: (birth) => autonomyAllowed(birth, now),
       },
@@ -175,7 +180,7 @@ async function accountOf(
       now,
     )
   }
-  if (account.slicingLessonDone) await completeSlicingLesson(database, username)
+  if (account.printLessonsDone) await completePrintLessons(database, username)
   await database.accounts.setParentCode(
     parent.id,
     await (benchParentHash ??= hashPassword(benchParentCode)),
@@ -198,29 +203,31 @@ async function accountOf(
 }
 
 /**
- * Marks the OrcaSlicer lesson of the workshop done for the child of
- * `username` (T8), its course published as the content provides it.
+ * Marks the lessons of the slip done for the child of `username` (T8):
+ * the first lesson of each need, its course published as the content
+ * provides it.
  */
-async function completeSlicingLesson(database: Database, username: string) {
-  const { courseSlug, moduleSlug, lessonSlug } = printSlipLesson
-  const find = () =>
-    database.curriculum.findPublishedLessonId(
-      courseSlug,
-      moduleSlug,
-      lessonSlug,
-      new Date(),
-    )
-  let lesson = await find()
-  if (!lesson) {
-    const course = await readRepoJson(
-      `content/${courseSlug}/course.json`,
-      courseSourceSchema,
-    )
-    await database.curriculum.publish(course, courseDigest(course))
-    lesson = await find()
-  }
+async function completePrintLessons(database: Database, username: string) {
   const child = (await database.auth.findAccount({ username }))!
-  await database.curriculum.completeLesson(child.id, lesson!.id)
+  for (const { lessons } of printSlipLessons) {
+    const { courseSlug, moduleSlug, lessonSlug } = lessons[0]
+    const find = () =>
+      database.curriculum.findPublishedLessonId(
+        courseSlug,
+        moduleSlug,
+        lessonSlug,
+        new Date(),
+      )
+    let lesson = await find()
+    if (!lesson) {
+      await publishRepoCourse(
+        database.curriculum,
+        `content/${courseSlug}/course.json`,
+      )
+      lesson = await find()
+    }
+    await database.curriculum.completeLesson(child.id, lesson!.id)
+  }
 }
 
 /** Publishes the case's lesson in a course of its own; its reference. */

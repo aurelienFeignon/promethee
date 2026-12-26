@@ -197,7 +197,7 @@ export function TemplateNotice({ notice }: { notice: AgentTemplateNotice }) {
 
 /**
  * What `slip_prepare` left (ADR 0006, T8): a link to the slip of a
- * file, or to the slicing lesson first. Nothing reached the printer.
+ * file, or to the first lesson missing. Nothing reached the printer.
  */
 export function PrintNotice({ notice }: { notice: AgentPrintNotice }) {
   const { t } = useTranslation(['assistant', 'library'])

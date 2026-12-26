@@ -1,11 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
 import { toActor } from '../access/access'
 import type { ActorRecord } from '../access/access'
-import { keepVerdict } from './routes'
-import { slicingLessonRequired } from './lesson'
-import type { ServerMeshCheck } from '../artifacts/mesh-check'
+import { missingPrintLessons } from './lesson'
 
-describe('the slicing lesson first (D6)', () => {
+describe('the lessons first (D6)', () => {
   const record = (role: string): ActorRecord => ({
     id: role,
     role,
@@ -23,38 +21,31 @@ describe('the slicing lesson first (D6)', () => {
       findPublishedLessonId: vi.fn(async () => null),
       getCompletion: vi.fn(async () => null),
     }
-    expect(await slicingLessonRequired(curriculum as never, child)).toBe(true)
+    expect(await missingPrintLessons(curriculum as never, child)).toEqual({
+      missing: ['rules', 'start', 'slicing'],
+      path: '/paths/my-first-print/modules/meet-the-machine/lessons/hello-printer',
+    })
     expect(curriculum.getCompletion).not.toHaveBeenCalled()
     expect(
-      await slicingLessonRequired(
-        curriculum as never,
-        toActor(record('PARENT')),
-      ),
-    ).toBe(false)
-    expect(curriculum.findPublishedLessonId).toHaveBeenCalledOnce()
+      await missingPrintLessons(curriculum as never, toActor(record('PARENT'))),
+    ).toBeNull()
+    expect(curriculum.findPublishedLessonId).toHaveBeenCalledTimes(5)
   })
-})
 
-describe('the verdicts kept of the slips', () => {
-  const passed: ServerMeshCheck = { ok: true, triangles: 12, size: [1, 1, 1] }
-
-  it('keeps a verdict only, the oldest dropped past the bound', () => {
-    const checks = new Map<string, ServerMeshCheck>()
-    keepVerdict(checks, 'busy', 'busy')
-    keepVerdict(checks, 'failed', {
-      ok: false,
-      code: 'CHECK_FAILED',
-      reason: 'timeout',
+  it('takes one lesson of a need, and links to one the child can open', async () => {
+    // Only « Premiers pas » is published; its rules are done.
+    const curriculum = {
+      findPublishedLessonId: vi.fn(
+        async (course: string, _m, lesson: string) =>
+          course === '3d-printer-start' ? { id: lesson } : null,
+      ),
+      getCompletion: vi.fn(async (_user: string, lesson: string) =>
+        lesson === 'workshop-rules' ? { completedAt: new Date() } : null,
+      ),
+    }
+    expect(await missingPrintLessons(curriculum as never, child)).toEqual({
+      missing: ['start', 'slicing'],
+      path: '/paths/3d-printer-start/modules/first-print/lessons/print-preloaded-model',
     })
-    expect(checks.size).toBe(0)
-    keepVerdict(checks, 'a', passed, 2)
-    keepVerdict(
-      checks,
-      'b',
-      { ok: false, code: 'NOT_MANIFOLD', reason: 'NotManifold' },
-      2,
-    )
-    keepVerdict(checks, 'c', passed, 2)
-    expect([...checks.keys()]).toEqual(['b', 'c'])
   })
 })

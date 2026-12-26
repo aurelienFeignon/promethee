@@ -13,11 +13,12 @@ import {
   maxArtifactPageSize,
   binaryStlTriangles,
 } from '@promethee/contracts'
-import type { ApiErrorCode, Profile } from '@promethee/contracts'
+import type { MeshCheck, Profile } from '@promethee/contracts'
 import type { ArtifactsRepository } from '@promethee/database'
 import { serializeArtifact as serialize } from './serialize.js'
 import type { ArtifactMetadata as Metadata } from './serialize.js'
-import type { MeshChecker, ServerMeshCheck } from './mesh-check.js'
+import { meshRefusal } from './mesh-check.js'
+import type { MeshChecker } from './mesh-check.js'
 import { templateSources } from '@promethee/contracts/template-catalog'
 
 export interface ArtifactStorage {
@@ -44,22 +45,6 @@ function filenameHeader(encoded: string | string[] | undefined) {
   } catch {
     return null
   }
-}
-
-/** The refusal of a template's STL, by the reason of the check. */
-function meshRefusal(check: Exclude<ServerMeshCheck, { ok: true }>): {
-  code: ApiErrorCode
-  params?: Record<string, string | number>
-} {
-  if (check.code === 'NOT_MANIFOLD')
-    return { code: 'MESH_NOT_MANIFOLD', params: { reason: check.reason } }
-  if (check.code === 'OUT_OF_BED') {
-    const [x, y, z] = check.size
-    return { code: 'MESH_OUT_OF_BED', params: { x, y, z } }
-  }
-  if (check.code === 'CHECK_FAILED')
-    return { code: 'MESH_CHECK_FAILED', params: { reason: check.reason } }
-  return { code: 'INVALID_ARTIFACT' }
 }
 
 export const artifactsRoutes: FastifyPluginAsync<Options> = async (
@@ -126,6 +111,7 @@ export const artifactsRoutes: FastifyPluginAsync<Options> = async (
     filename: string,
     body: Buffer,
     triangles: number,
+    check?: MeshCheck,
   ) {
     const profile = profileOf(request)
     const id = randomUUID()
@@ -140,13 +126,16 @@ export const artifactsRoutes: FastifyPluginAsync<Options> = async (
       } finally {
         await file.close()
       }
-      artifact = await repository.create({
-        id,
-        filename,
-        size: body.length,
-        triangles,
-        uploadedById: profile.id,
-      })
+      artifact = await repository.create(
+        {
+          id,
+          filename,
+          size: body.length,
+          triangles,
+          uploadedById: profile.id,
+        },
+        check,
+      )
     } catch (error) {
       await unlink(path).catch((cleanup: unknown) =>
         request.log.warn(
@@ -203,7 +192,10 @@ export const artifactsRoutes: FastifyPluginAsync<Options> = async (
       const triangles = Buffer.isBuffer(body) ? triangleCount(body) : 0
       if (!triangles)
         return reply.status(400).send({ error: { code: 'INVALID_ARTIFACT' } })
-      const check = await meshes.check(new Uint8Array(body as Buffer))
+      const check = await meshes.check(
+        new Uint8Array(body as Buffer),
+        'template',
+      )
       if (check === 'busy')
         return reply.status(503).send({ error: { code: 'MESH_CHECK_BUSY' } })
       if (!check.ok)
@@ -214,6 +206,8 @@ export const artifactsRoutes: FastifyPluginAsync<Options> = async (
         `${request.params.slug}.stl`,
         body as Buffer,
         triangles,
+        // The verdict of the slip of this file (T8), known already.
+        check,
       )
     },
   )

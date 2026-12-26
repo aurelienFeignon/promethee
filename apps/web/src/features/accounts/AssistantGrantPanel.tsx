@@ -23,11 +23,14 @@ import {
   credentialsKey,
   errorCode,
   journalKey,
+  tierFiveKeys,
+  tierFiveTools,
 } from '@promethee/api-client'
 import type {
   AssistantGrantInput,
   Child,
   PrivilegeMode,
+  TierFiveTool,
 } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { useApiClient, useInfo } from '../../api'
@@ -111,6 +114,57 @@ export function AssistantGrantPanel({
   )
 }
 
+/** The texts of each tool of tier 5, in `accounts`. */
+const tierFiveTexts = {
+  stl: {
+    label: 'grantStl',
+    help: 'grantStlHelp',
+    missing: 'grantStlNoUpload',
+    summary: 'grantSummaryStl',
+  },
+  print: {
+    label: 'grantPrint',
+    help: 'grantPrintHelp',
+    missing: 'grantPrintNoLibrary',
+    summary: 'grantSummaryPrint',
+  },
+} as const satisfies Record<TierFiveTool, Record<string, string>>
+
+/** A tool of tier 5, closed without its workshop code (`held`). */
+function TierFiveOption({
+  tool,
+  checked,
+  disabled,
+  held,
+  onChange,
+}: {
+  tool: TierFiveTool
+  checked: boolean
+  disabled: boolean
+  held: boolean
+  onChange: (checked: boolean) => void
+}) {
+  const { t } = useTranslation('accounts')
+  const texts = tierFiveTexts[tool]
+  return (
+    <Stack spacing={1}>
+      <FormControlLabel
+        control={
+          <Checkbox
+            checked={checked}
+            disabled={disabled}
+            onChange={(_event, on) => onChange(on)}
+          />
+        }
+        label={t(texts.label)}
+      />
+      <Typography variant="body2" color="text.secondary">
+        {t(held ? texts.help : texts.missing)}
+      </Typography>
+    </Stack>
+  )
+}
+
 /** What the assistant of the child is now, and both agreements. */
 function GrantSummary({
   child,
@@ -148,13 +202,13 @@ function GrantSummary({
             )}
           </Typography>
         )}
-        {assistant.stl && (
-          <Typography color="text.secondary">{t('grantSummaryStl')}</Typography>
-        )}
-        {assistant.print && (
-          <Typography color="text.secondary">
-            {t('grantSummaryPrint')}
-          </Typography>
+        {tierFiveKeys.map(
+          (key) =>
+            assistant[key] && (
+              <Typography key={key} color="text.secondary">
+                {t(tierFiveTexts[key].summary)}
+              </Typography>
+            ),
         )}
         <Typography color="text.secondary">
           {assistant.credentialId === null
@@ -228,15 +282,18 @@ function GrantForm({
     !young && (assistant?.plan?.selfApply ?? false),
   )
   const planOpen = tier === 2 && plan
-  // The templates of tier 5 (T7), over tier 2 only, and only for a child
-  // who may upload to the library.
-  const uploads = child.privileges.some(({ code }) => code === 'library.upload')
-  const [stl, setStl] = useState(Boolean(assistant?.stl))
-  const stlOpen = tier === 2 && uploads && stl
-  // The print slip of tier 5 (T8) reads the library, nothing more.
-  const library = child.privileges.some(({ code }) => code === 'library.read')
-  const [print, setPrint] = useState(Boolean(assistant?.print))
-  const printOpen = tier === 2 && library && print
+  // The tools of tier 5 (T7, T8), over tier 2 only, each for a child who
+  // holds its workshop code.
+  const [tierFive, setTierFive] = useState(
+    () =>
+      Object.fromEntries(
+        tierFiveKeys.map((key) => [key, Boolean(assistant?.[key])]),
+      ) as Record<TierFiveTool, boolean>,
+  )
+  const holds = (key: TierFiveTool) =>
+    child.privileges.some(({ code }) => code === tierFiveTools[key].needs)
+  const tierFiveOpen = (key: TierFiveTool) =>
+    tier === 2 && holds(key) && tierFive[key]
   const [consent, setConsent] = useState(false)
   const [waiting, setWaiting] = useState<AssistantGrantInput | null>(null)
   const grant = useMutation({
@@ -306,8 +363,9 @@ function GrantForm({
             mode,
             tier,
             plan: planOpen ? { selfApply: selfApply && !young } : null,
-            stl: stlOpen,
-            print: printOpen,
+            ...Object.fromEntries(
+              tierFiveKeys.map((key) => [key, tierFiveOpen(key)]),
+            ),
             noticeVersion: assistantNoticeVersion,
             consent: true,
           })
@@ -414,36 +472,18 @@ function GrantForm({
             </Box>
           )}
         </Stack>
-        <Stack spacing={1}>
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={stlOpen}
-                disabled={tier !== 2 || !uploads}
-                onChange={(_event, checked) => setStl(checked)}
-              />
+        {tierFiveKeys.map((key) => (
+          <TierFiveOption
+            key={key}
+            tool={key}
+            checked={tierFiveOpen(key)}
+            disabled={tier !== 2 || !holds(key)}
+            held={holds(key)}
+            onChange={(checked) =>
+              setTierFive((current) => ({ ...current, [key]: checked }))
             }
-            label={t('grantStl')}
           />
-          <Typography variant="body2" color="text.secondary">
-            {t(uploads ? 'grantStlHelp' : 'grantStlNoUpload')}
-          </Typography>
-        </Stack>
-        <Stack spacing={1}>
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={printOpen}
-                disabled={tier !== 2 || !library}
-                onChange={(_event, checked) => setPrint(checked)}
-              />
-            }
-            label={t('grantPrint')}
-          />
-          <Typography variant="body2" color="text.secondary">
-            {t(library ? 'grantPrintHelp' : 'grantPrintNoLibrary')}
-          </Typography>
-        </Stack>
+        ))}
         <Box sx={{ ...raisedSx, p: 3 }}>
           <Stack spacing={2}>
             <Typography component="h4" variant="subtitle1">

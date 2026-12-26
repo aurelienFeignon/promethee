@@ -99,82 +99,17 @@
           },
           "fr": "Si le cube s’est décollé, ajoute une bordure (Type de bordure, en anglais Brim type) : quelques lignes autour de la pièce qui l’aident à tenir. Sinon, n’en mets pas.",
           "en": "If the cube came loose, add a brim (Brim type): a few lines around the part that help it stay down. Otherwise, do not add one."
+        },
+        {
+          "source": {
+            "course": "3d-printer-start",
+            "lesson": "print-freecad-plate",
+            "step": 0
+          },
+          "fr": "Les bords d’une pièce imprimée et la bordure éventuelle peuvent couper. On les ébavure avec l’adulte, jamais au cutter par toi. Quand on coupe à la pince, l’adulte porte des lunettes de protection, et toi aussi si tu es à côté ; sinon, tu gardes ton visage à distance.",
+          "en": "The edges of a printed part and any brim can be sharp. They are trimmed with the adult, never with a craft knife by you. When cutting with the cutters, the adult wears safety glasses, and so do you if you are next to them; otherwise, you keep your face away."
         }
       ]
-    }
-  ],
-  "usb": [
-    {
-      "source": {
-        "course": "3d-printer-start",
-        "lesson": "slice-calibration-cube",
-        "step": 6
-      },
-      "fr": "Tranche avec Découper la plaque (Slice plate). Dans l’aperçu, lis la durée estimée et la masse de filament en grammes. Recopie-les dans le carnet.",
-      "en": "Slice with Slice plate. In the preview, read the estimated time and the filament weight in grams. Copy them into the notebook."
-    },
-    {
-      "source": {
-        "course": "3d-printer-start",
-        "lesson": "slice-calibration-cube",
-        "step": 8
-      },
-      "fr": "Exporte le G-code : Exporter le fichier G-code (Export G-code file) dans OrcaSlicer, Export G-code dans ElegooSlicer. Enregistre le fichier à la racine de la clé, c’est-à-dire pas dans un dossier, avec un nom court sans accent ni caractère spécial, par exemple cube20.gcode.",
-      "en": "Export the G-code: Export G-code file in OrcaSlicer, Export G-code in ElegooSlicer. Save the file at the root of the stick, meaning not inside a folder, with a short name without accents or special characters, for example cube20.gcode."
-    },
-    {
-      "source": {
-        "template": "phone-stand",
-        "field": "slicerChecks",
-        "index": 7
-      },
-      "fr": "Sur clé USB : `Exporter le fichier G-code` (`Export G-code file`), vérifie le libellé sur ton écran.",
-      "en": "By USB stick: `Export G-code file`, check the label on your screen."
-    },
-    {
-      "source": {
-        "course": "my-first-print",
-        "lesson": "design-my-keychain",
-        "step": 7
-      },
-      "fr": "Jamais ton prénom dans le nom du fichier.",
-      "en": "Never your first name in the file name."
-    },
-    {
-      "source": {
-        "course": "3d-printer-start",
-        "lesson": "slice-calibration-cube",
-        "step": 8
-      },
-      "fr": "La clé doit être formatée en FAT32, un format que la machine sait lire, et faire 16 Go au plus. L’adulte vérifie ce point.",
-      "en": "The stick must be formatted as FAT32, a format the machine can read, and be 16 GB or smaller. The adult checks this."
-    },
-    {
-      "source": {
-        "course": "my-first-print",
-        "lesson": "start-and-watch",
-        "step": 3
-      },
-      "fr": "L’adulte branche la clé sur le port USB de la machine.",
-      "en": "The adult plugs the stick into the machine’s USB port."
-    },
-    {
-      "source": {
-        "course": "3d-printer-start",
-        "lesson": "print-preloaded-model",
-        "step": 6
-      },
-      "fr": "L’adulte vérifie que la tôle est en place, que la porte est fermée et que les mains sont dehors, et il reste devant la machine.",
-      "en": "The adult checks that the sheet is in place, that the door is closed and that hands are out, and stays in front of the machine."
-    },
-    {
-      "source": {
-        "template": "phone-stand",
-        "field": "safety",
-        "index": 2
-      },
-      "fr": "C’est l’adulte qui lance l’impression, sur l’écran de la machine. Toi, tu regardes.",
-      "en": "The adult starts the print, on the printer’s screen. You watch."
     }
   ],
   "adult": [
@@ -213,143 +148,318 @@
       },
       "fr": "Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps.",
       "en": "An adult stays in the house until the end and checks on the machine from time to time."
+    },
+    {
+      "source": {
+        "course": "my-first-print",
+        "lesson": "hello-printer",
+        "step": 1
+      },
+      "fr": "Si quelqu’un de la maison a de l’asthme ou respire mal, demandez l’avis de son médecin avant que cette personne participe. Par prudence, elle n’attend pas dans la pièce pendant l’impression. C’est une précaution, pas une règle médicale officielle.",
+      "en": "If someone at home has asthma or breathing problems, ask their doctor for advice before that person takes part. To be careful, they do not wait in the room during the print. This is a precaution, not an official medical rule."
     }
   ],
   "checklist": [
     {
+      "id": "before",
+      "quotes": [
+        {
+          "source": {
+            "template": "phone-stand",
+            "field": "safety",
+            "index": 0
+          },
+          "fr": "Uniquement du PLA.",
+          "en": "PLA only."
+        },
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "hello-printer",
+            "step": 14
+          },
+          "fr": "La fiche d’urgence est affichée près de la machine.",
+          "en": "The emergency sheet is put up near the machine."
+        },
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "hello-printer",
+            "step": 2
+          },
+          "fr": "l’adulte atteint la prise murale de la machine sans passer le bras au-dessus",
+          "en": "the adult can reach the machine’s wall socket without reaching over it"
+        },
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "hello-printer",
+            "step": 2
+          },
+          "fr": "un détecteur de fumée dans le logement, testé chaque mois, et un autre près de l’atelier",
+          "en": "a smoke alarm in the home, tested every month, and another one near the workshop"
+        },
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "hello-printer",
+            "step": 2
+          },
+          "fr": "rien qui brûle facilement sur la machine ni autour (papier, tissu, rideaux)",
+          "en": "nothing that burns easily on or around the machine (paper, fabric, curtains)"
+        },
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "hello-printer",
+            "step": 7
+          },
+          "fr": "Tu ne montes jamais sur une chaise ni sur un escabeau : les gestes en hauteur, c’est l’adulte qui les fait.",
+          "en": "You never climb on a chair or a stepladder: the adult does anything up high."
+        },
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "hello-printer",
+            "step": 5
+          },
+          "fr": "Lisez ensemble seulement deux lignes : la fumée (tu sors de la pièce, l’adulte débranche la prise murale ou la multiprise) et la brûlure (tout de suite sous l’eau du robinet, et tu le dis à l’adulte).",
+          "en": "Read only two lines together: smoke (you leave the room, the adult unplugs it at the wall socket or power strip) and burns (straight under the tap, and you tell the adult)."
+        },
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "start-and-watch",
+            "step": 1
+          },
+          "fr": "Vérifie que la face tournée vers le haut est celle choisie dans le trancheur",
+          "en": "Check that the side facing up is the one chosen in the slicer"
+        }
+      ]
+    },
+    {
+      "id": "during",
+      "quotes": [
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "start-and-watch",
+            "step": 0
+          },
+          "fr": "Pendant toute l’impression, la porte reste fermée et les mains restent dehors. On ne retire jamais une pièce pendant que la machine tourne.",
+          "en": "During the whole print, the door stays closed and hands stay out. We never remove a part while the machine is running."
+        },
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "hello-printer",
+            "step": 4
+          },
+          "fr": "20 premières minutes : pas le nez devant, la machine rejette alors le plus de poussières. Après, on aère.",
+          "en": "First 20 minutes: no nose in front, the machine gives off the most dust then. Afterwards, we air the room."
+        },
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "start-and-watch",
+            "step": 0
+          },
+          "fr": "Une caméra est aussi dans la machine : ne colle pas ton visage à la vitre.",
+          "en": "There is also a camera inside the machine: do not press your face against the glass."
+        },
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "start-and-watch",
+            "step": 8
+          },
+          "fr": "Une bonne première couche est continue et bien collée, sans fil qui traîne et sans coin qui se soulève.",
+          "en": "A good first layer is continuous and well stuck, with no loose strands and no corner lifting."
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "quotes": [
+        {
+          "source": {
+            "course": "3d-printer-start",
+            "lesson": "print-preloaded-model",
+            "step": 8
+          },
+          "fr": "Si la pièce se décolle ou si une boule de plastique se forme, préviens l’adulte : il arrête l’impression depuis l’écran. Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte, sort la tôle et retire le plastique raté, hors de la machine. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui. Sinon, avant de relancer : tôle propre remise à plat, porte fermée, mains dehors, et un adulte devant la machine.",
+          "en": "If the part comes loose or a blob of plastic forms, tell the adult: they stop the print from the screen. Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door, take out the sheet and remove the failed plastic, outside the machine. If they see plastic stuck around the nozzle, nothing is restarted today. Otherwise, before restarting: clean sheet put back flat, door closed, hands out, and an adult in front of the machine."
+        },
+        {
+          "source": {
+            "template": "phone-stand",
+            "field": "safety",
+            "index": 7
+          },
+          "fr": "La pièce se décolle, bouge ou des fils de plastique partent dans tous les sens : préviens l’adulte. Il arrête l’impression depuis l’écran. Attendez buse sous 45 °C et plateau sous 40 °C : alors seulement, l’adulte ouvre la porte et retire le plastique raté, hors de la machine. Ça arrive à tout le monde. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui. Sinon, avant de relancer : machine refroidie, tôle propre remise à plat, porte fermée, mains dehors, et un adulte devant la machine.",
+          "en": "The part comes loose, moves, or plastic strands go everywhere: tell the adult. They stop the print from the screen. Wait for nozzle below 45 °C and bed below 40 °C: only then does the adult open the door and remove the failed plastic, outside the printer. It happens to everyone. If they see plastic stuck around the nozzle, nothing is restarted today. Otherwise, before restarting: printer cooled down, clean sheet put back flat, door closed, hands out, and an adult in front of the printer."
+        },
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "hello-printer",
+            "step": 4
+          },
+          "fr": "Fumée, odeur de brûlé ou bruit bizarre : je sors de la pièce et j’appelle l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance.",
+          "en": "Smoke, a burning smell or a strange noise: I leave the room and call the adult. They unplug the machine at the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade. After that, nothing is restarted during the session."
+        },
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "start-and-watch",
+            "step": 0
+          },
+          "fr": "Quand il rallume la machine, l’écran peut proposer de reprendre l’impression coupée : il refuse. Vérifie sur ton écran ce qu’il affiche.",
+          "en": "When they switch the machine back on, the screen may offer to resume the interrupted print: they refuse. Check on your screen what it shows."
+        },
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "hello-printer",
+            "step": 4
+          },
+          "fr": "Je me brûle ou j’ai quelque chose dans l’œil : je le dis tout de suite. Ce n’est jamais une faute.",
+          "en": "I burn myself or something gets in my eye: I say so straight away. It is never my fault."
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "quotes": [
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "start-and-watch",
+            "step": 0
+          },
+          "fr": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.",
+          "en": "Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait. The adult opens the door."
+        },
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "start-and-watch",
+            "step": 10
+          },
+          "fr": "Laisse l’objet refroidir sur le plateau, porte fermée, et aérez la pièce.",
+          "en": "Leave the object to cool on the bed, door closed, and air the room."
+        },
+        {
+          "source": {
+            "course": "3d-printer-start",
+            "lesson": "workshop-rules",
+            "step": 7
+          },
+          "fr": "On décolle la pièce hors de la machine, une fois tout refroidi.",
+          "en": "Remove the part outside the machine, once everything has cooled."
+        },
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "hello-printer",
+            "step": 4
+          },
+          "fr": "Petites pièces et chutes rangées : un petit enfant pourrait les avaler.",
+          "en": "Small parts and scraps put away: a little child could swallow them."
+        }
+      ]
+    }
+  ],
+  "usb": [
+    {
+      "source": {
+        "course": "3d-printer-start",
+        "lesson": "slice-calibration-cube",
+        "step": 6
+      },
+      "fr": "Tranche avec Découper la plaque (Slice plate). Dans l’aperçu, lis la durée estimée et la masse de filament en grammes. Recopie-les dans le carnet.",
+      "en": "Slice with Slice plate. In the preview, read the estimated time and the filament weight in grams. Copy them into the notebook."
+    },
+    {
       "source": {
         "template": "phone-stand",
         "field": "safety",
-        "index": 0
+        "index": 1
       },
-      "fr": "Uniquement du PLA.",
-      "en": "PLA only."
+      "fr": "Pas d’impression la nuit ni sans adulte à la maison jusqu’à la fin. Lis le temps estimé dans le trancheur avant de choisir quand imprimer.",
+      "en": "No printing at night or without an adult at home until the end. Read the estimated time in the slicer before choosing when to print."
     },
     {
       "source": {
-        "course": "my-first-print",
-        "lesson": "hello-printer",
-        "step": 14
-      },
-      "fr": "La fiche d’urgence est affichée près de la machine.",
-      "en": "The emergency sheet is put up near the machine."
-    },
-    {
-      "source": {
-        "course": "my-first-print",
-        "lesson": "start-and-watch",
-        "step": 0
-      },
-      "fr": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.",
-      "en": "Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait. The adult opens the door."
-    },
-    {
-      "source": {
-        "course": "my-first-print",
-        "lesson": "hello-printer",
-        "step": 4
-      },
-      "fr": "Porte fermée, mains dehors, pendant que la machine chauffe ou imprime : elle brûle et elle bouge. C’est l’adulte qui ouvre la porte.",
-      "en": "Door closed, hands out, while the machine heats up or prints: it burns and it moves. The adult opens the door."
-    },
-    {
-      "source": {
-        "course": "my-first-print",
-        "lesson": "start-and-watch",
-        "step": 0
-      },
-      "fr": "Pendant toute l’impression, la porte reste fermée et les mains restent dehors. On ne retire jamais une pièce pendant que la machine tourne.",
-      "en": "During the whole print, the door stays closed and hands stay out. We never remove a part while the machine is running."
-    },
-    {
-      "source": {
-        "course": "my-first-print",
-        "lesson": "hello-printer",
-        "step": 4
-      },
-      "fr": "Je lis l’écran avant de toucher : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C. Une machine éteinte peut encore être chaude.",
-      "en": "I read the screen before touching: no print running, nozzle below 45 °C, bed below 40 °C. A machine that is switched off can still be hot."
-    },
-    {
-      "source": {
-        "course": "my-first-print",
-        "lesson": "start-and-watch",
+        "course": "3d-printer-start",
+        "lesson": "slice-calibration-cube",
         "step": 8
       },
-      "fr": "Une bonne première couche est continue et bien collée, sans fil qui traîne et sans coin qui se soulève.",
-      "en": "A good first layer is continuous and well stuck, with no loose strands and no corner lifting."
+      "fr": "La clé doit être formatée en FAT32, un format que la machine sait lire, et faire 16 Go au plus. L’adulte vérifie ce point.",
+      "en": "The stick must be formatted as FAT32, a format the machine can read, and be 16 GB or smaller. The adult checks this."
+    },
+    {
+      "source": {
+        "course": "3d-printer-start",
+        "lesson": "slice-calibration-cube",
+        "step": 8
+      },
+      "fr": "Exporte le G-code : Exporter le fichier G-code (Export G-code file) dans OrcaSlicer, Export G-code dans ElegooSlicer. Enregistre le fichier à la racine de la clé, c’est-à-dire pas dans un dossier, avec un nom court sans accent ni caractère spécial, par exemple cube20.gcode.",
+      "en": "Export the G-code: Export G-code file in OrcaSlicer, Export G-code in ElegooSlicer. Save the file at the root of the stick, meaning not inside a folder, with a short name without accents or special characters, for example cube20.gcode."
+    },
+    {
+      "source": {
+        "template": "phone-stand",
+        "field": "slicerChecks",
+        "index": 7
+      },
+      "fr": "Sur clé USB : `Exporter le fichier G-code` (`Export G-code file`), vérifie le libellé sur ton écran.",
+      "en": "By USB stick: `Export G-code file`, check the label on your screen."
+    },
+    {
+      "source": {
+        "course": "my-first-print",
+        "lesson": "design-my-keychain",
+        "step": 7
+      },
+      "fr": "Jamais ton prénom dans le nom du fichier.",
+      "en": "Never your first name in the file name."
+    },
+    {
+      "source": {
+        "course": "my-first-print",
+        "lesson": "start-and-watch",
+        "step": 3
+      },
+      "fr": "L’adulte branche la clé sur le port USB de la machine.",
+      "en": "The adult plugs the stick into the machine’s USB port."
     },
     {
       "source": {
         "course": "3d-printer-start",
         "lesson": "print-preloaded-model",
-        "step": 8
+        "step": 6
       },
-      "fr": "Si la pièce se décolle ou si une boule de plastique se forme, préviens l’adulte : il arrête l’impression depuis l’écran. Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte, sort la tôle et retire le plastique raté, hors de la machine. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui. Sinon, avant de relancer : tôle propre remise à plat, porte fermée, mains dehors, et un adulte devant la machine.",
-      "en": "If the part comes loose or a blob of plastic forms, tell the adult: they stop the print from the screen. Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door, take out the sheet and remove the failed plastic, outside the machine. If they see plastic stuck around the nozzle, nothing is restarted today. Otherwise, before restarting: clean sheet put back flat, door closed, hands out, and an adult in front of the machine."
-    },
-    {
-      "source": {
-        "course": "my-first-print",
-        "lesson": "hello-printer",
-        "step": 4
-      },
-      "fr": "Fumée, odeur de brûlé ou bruit bizarre : je sors de la pièce et j’appelle l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance.",
-      "en": "Smoke, a burning smell or a strange noise: I leave the room and call the adult. They unplug the machine at the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade. After that, nothing is restarted during the session."
+      "fr": "L’adulte vérifie que la tôle est en place, que la porte est fermée et que les mains sont dehors, et il reste devant la machine.",
+      "en": "The adult checks that the sheet is in place, that the door is closed and that hands are out, and stays in front of the machine."
     },
     {
       "source": {
         "course": "my-first-print",
         "lesson": "start-and-watch",
-        "step": 0
+        "step": 6
       },
-      "fr": "Quand il rallume la machine, l’écran peut proposer de reprendre l’impression coupée : il refuse. Vérifie sur ton écran ce qu’il affiche.",
-      "en": "When they switch the machine back on, the screen may offer to resume the interrupted print: they refuse. Check on your screen what it shows."
+      "fr": "Sur l’écran de la machine, lis la durée prévue et le nombre de couches. Compare-les avec ton carnet : ils sont proches de ceux du trancheur.",
+      "en": "On the machine’s screen, read the estimated time and the number of layers. Compare them with your notebook: they are close to the slicer’s."
     },
     {
       "source": {
-        "course": "my-first-print",
-        "lesson": "hello-printer",
-        "step": 4
+        "template": "phone-stand",
+        "field": "safety",
+        "index": 2
       },
-      "fr": "Je me brûle ou j’ai quelque chose dans l’œil : je le dis tout de suite. Ce n’est jamais une faute.",
-      "en": "I burn myself or something gets in my eye: I say so straight away. It is never my fault."
-    },
-    {
-      "source": {
-        "course": "my-first-print",
-        "lesson": "hello-printer",
-        "step": 4
-      },
-      "fr": "20 premières minutes : pas le nez devant, la machine rejette alors le plus de poussières. Après, on aère.",
-      "en": "First 20 minutes: no nose in front, the machine gives off the most dust then. Afterwards, we air the room."
-    },
-    {
-      "source": {
-        "course": "my-first-print",
-        "lesson": "start-and-watch",
-        "step": 0
-      },
-      "fr": "Une caméra est aussi dans la machine : ne colle pas ton visage à la vitre.",
-      "en": "There is also a camera inside the machine: do not press your face against the glass."
-    },
-    {
-      "source": {
-        "course": "3d-printer-start",
-        "lesson": "workshop-rules",
-        "step": 7
-      },
-      "fr": "On décolle la pièce hors de la machine, une fois tout refroidi.",
-      "en": "Remove the part outside the machine, once everything has cooled."
-    },
-    {
-      "source": {
-        "course": "my-first-print",
-        "lesson": "hello-printer",
-        "step": 4
-      },
-      "fr": "Petites pièces et chutes rangées : un petit enfant pourrait les avaler.",
-      "en": "Small parts and scraps put away: a little child could swallow them."
+      "fr": "C’est l’adulte qui lance l’impression, sur l’écran de la machine. Toi, tu regardes.",
+      "en": "The adult starts the print, on the printer’s screen. You watch."
     }
   ]
 }

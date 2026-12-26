@@ -1,5 +1,4 @@
 import { useEffect, useId, useState } from 'react'
-import type { ReactNode } from 'react'
 import {
   Alert,
   Box,
@@ -15,17 +14,14 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Link as RouterLink, useParams } from 'react-router-dom'
 import {
+  ApiError,
   childrenKey,
   errorCode,
   printLaunchesKey,
-  printSlipLessonPath,
+  printLessonPaths,
+  printSlipKey,
 } from '@promethee/api-client'
-import type {
-  PrintLaunch,
-  PrintQuote,
-  PrintSlip,
-  Profile,
-} from '@promethee/api-client'
+import type { PrintLaunch, PrintSlip, Profile } from '@promethee/api-client'
 import { printSlipSheet } from '@promethee/api-client/print-slip-sheet'
 import { resolveLocale } from '@promethee/i18n'
 import { useApiClient } from '../../api'
@@ -35,9 +31,7 @@ import { ParentCodeField } from '../../components/ParentCodeField'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { WorkshopIcon } from '../../components/WorkshopIcon'
-import { SheetText } from '../templates/SheetText'
-
-type Locale = 'fr' | 'en'
+import { Section, SheetList, sizeOf } from '../templates/Sheet'
 
 /**
  * On paper, the slip alone: the rest of the page is hidden, and what
@@ -60,109 +54,28 @@ const printStyles = (
   />
 )
 
-/** A quote of a lesson, its paragraphs and its lists kept. */
-function Quote({ text }: { text: string }) {
-  const blocks = text.split('\n\n')
-  return (
-    <>
-      {blocks.map((block) => {
-        const lines = block.split('\n')
-        if (lines.every((line) => line.startsWith('- ')))
-          return (
-            <Box
-              component="ul"
-              key={block}
-              sx={{ m: 0, pl: 5, display: 'grid', gap: 1 }}
-            >
-              {lines.map((line) => (
-                <Typography component="li" key={line}>
-                  <SheetText text={line.slice(2)} />
-                </Typography>
-              ))}
-            </Box>
-          )
-        return (
-          <Typography key={block}>
-            <SheetText text={block} />
-          </Typography>
-        )
-      })}
-    </>
-  )
-}
-
-function Quotes({
-  quotes,
-  locale,
-  ordered = false,
-}: {
-  quotes: readonly PrintQuote[]
-  locale: Locale
-  ordered?: boolean
-}) {
-  return (
-    <Box
-      component={ordered ? 'ol' : 'ul'}
-      sx={{ m: 0, pl: 5, display: 'grid', gap: 2 }}
-    >
-      {quotes.map((quote) => (
-        <Box component="li" key={quote.fr}>
-          <Stack spacing={1}>
-            <Quote text={quote[locale]} />
-          </Stack>
-        </Box>
-      ))}
-    </Box>
-  )
-}
-
-function Section({
-  title,
-  children,
-  warning = false,
-}: {
-  title: string
-  children: ReactNode
-  warning?: boolean
-}) {
-  const id = useId()
-  return (
-    <SurfacePanel labelId={id}>
-      <Stack spacing={3}>
-        <Typography
-          id={id}
-          component="h2"
-          variant="h5"
-          color={warning ? 'warning.main' : undefined}
-        >
-          {title}
-        </Typography>
-        {children}
-      </Stack>
-    </SurfacePanel>
-  )
-}
-
-/** The two blocking checks of T7, run again by the API on the file. */
+/** The two blocking checks of T7, by the API on the file. */
 function Checks({ check }: { check: PrintSlip['check'] }) {
   const { t } = useTranslation('library')
-  if (!check.ok) {
-    const [x, y, z] = check.size ?? [0, 0, 0]
-    const text =
-      check.code === 'NOT_MANIFOLD'
-        ? t('printCheck_NOT_MANIFOLD')
-        : check.code === 'OUT_OF_BED'
-          ? t('templateCheck_OUT_OF_BED', { x, y, z })
-          : t('printCheck_other')
-    return <Alert severity="error">{text}</Alert>
-  }
-  const [x, y, z] = check.size
+  if (!check.ok)
+    return (
+      <Alert severity="error">
+        {t(
+          [
+            `printCheck_${check.code}`,
+            `templateCheck_${check.code}`,
+            'printCheck_other',
+          ],
+          'size' in check ? sizeOf(check.size) : {},
+        )}
+      </Alert>
+    )
   return (
     <Section title={t('templateChecks')}>
       <Box component="ul" sx={{ m: 0, pl: 5, display: 'grid', gap: 1 }}>
         <Typography component="li">{t('templateCheckManifold')}</Typography>
         <Typography component="li">
-          {t('templateCheckBed', { x, y, z })}
+          {t('templateCheckBed', sizeOf(check.size))}
         </Typography>
       </Box>
       <Typography color="text.secondary">{t('printChecksLimit')}</Typography>
@@ -307,11 +220,31 @@ function LaunchRecord({
   )
 }
 
+/** Where the lessons a child must do first lead (D6). */
+function LessonsRequired({ error }: { error: unknown }) {
+  const { t } = useTranslation('library')
+  const params = error instanceof ApiError ? error.params : undefined
+  // Only a page of the lessons the slip asks for.
+  const path = printLessonPaths.find((known) => known === params?.path)
+  return (
+    <Alert severity="info">
+      <Stack spacing={1}>
+        <span>{t('printLessonRequired')}</span>
+        {path && (
+          <Link component={RouterLink} to={path}>
+            {t('printLessonOpen')}
+          </Link>
+        )}
+      </Stack>
+    </Alert>
+  )
+}
+
 /**
- * The print slip of a library file (ADR 0006, T8): the four settings the
- * OrcaSlicer lesson teaches, the USB stick procedure, the role of the
- * adult and the checklist, quoted word for word. Prométhée sends nothing
- * to the printer.
+ * The print slip of a library file (ADR 0006, T8): the verdict of the two
+ * checks, the four settings the lessons teach, the role of the adult, the
+ * checklist in its four moments and the USB stick procedure, quoted word
+ * for word. Prométhée sends nothing to the printer.
  */
 export function PrintSlipPage({ profile }: { profile: Profile }) {
   const { t, i18n } = useTranslation('library')
@@ -319,7 +252,7 @@ export function PrintSlipPage({ profile }: { profile: Profile }) {
   const client = useApiClient()
   const { artifactId = '' } = useParams()
   const slip = useQuery({
-    queryKey: ['print-slip', profile.id, artifactId],
+    queryKey: printSlipKey(profile.id, artifactId),
     queryFn: ({ signal }) => client.getPrintSlip(artifactId, signal),
     retry: false,
   })
@@ -347,14 +280,7 @@ export function PrintSlipPage({ profile }: { profile: Profile }) {
           eyebrow={t('printEyebrow')}
           title={t('printLessonTitle')}
         />
-        <Alert severity="info">
-          <Stack spacing={1}>
-            <span>{t('printLessonRequired')}</span>
-            <Link component={RouterLink} to={printSlipLessonPath}>
-              {t('printLessonOpen')}
-            </Link>
-          </Stack>
-        </Alert>
+        <LessonsRequired error={slip.error} />
         {back}
       </Stack>
     )
@@ -410,21 +336,32 @@ export function PrintSlipPage({ profile }: { profile: Profile }) {
                 <Typography component="h3" variant="subtitle1">
                   {t(`printSetting_${id}`)}
                 </Typography>
-                <Quotes quotes={quotes} locale={locale} />
+                <SheetList items={quotes} locale={locale} ordered={false} />
               </Stack>
             ))}
           </Section>
-          <Section title={t('printUsb')}>
-            <Quotes quotes={printSlipSheet.usb} locale={locale} ordered />
-          </Section>
           <Section title={t('printAdult')}>
-            <Quotes quotes={printSlipSheet.adult} locale={locale} />
+            <SheetList
+              items={printSlipSheet.adult}
+              locale={locale}
+              ordered={false}
+            />
           </Section>
           <Section
             title={t(adult ? 'printChecklist_adult' : 'printChecklist')}
             warning
           >
-            <Quotes quotes={printSlipSheet.checklist} locale={locale} />
+            {printSlipSheet.checklist.map(({ id, quotes }) => (
+              <Stack key={id} spacing={2}>
+                <Typography component="h3" variant="subtitle1">
+                  {t(`printMoment_${id}`)}
+                </Typography>
+                <SheetList items={quotes} locale={locale} ordered={false} />
+              </Stack>
+            ))}
+          </Section>
+          <Section title={t('printUsb')}>
+            <SheetList items={printSlipSheet.usb} locale={locale} />
           </Section>
           <LaunchRecord artifactId={artifact.id} profile={profile} />
         </>

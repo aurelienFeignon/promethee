@@ -8,8 +8,6 @@ import {
   maxAgentToolCalls,
   maxInventorySearch,
   planProposeInputSchema,
-  printSlipLesson,
-  printSlipLessonPath,
   printSlipPath,
   slugSchema,
   defaultValues,
@@ -54,7 +52,8 @@ import {
   youngestTemplateAge,
 } from '@promethee/contracts/template-catalog'
 import type { PlanService } from './plans.js'
-import { slicingLessonRequired } from '../print/lesson.js'
+import { missingPrintLessons } from '../print/lesson.js'
+import type { MissingLessons } from '../print/lesson.js'
 
 /**
  * Tools of the assistant (ADR 0006): the reads of T4, each through the
@@ -525,17 +524,18 @@ export const toolDefinitions = {
   slip_prepare: define({
     codes: ['ai.print.prepare'],
     description:
-      'Give the print slip of a file of the library: the settings the OrcaSlicer lesson teaches, the safety checklist of the lessons, the USB stick procedure and the role of the adult. Without artifactId, lists the latest files of the library. The tool starts nothing and sends nothing to the printer: it gives the link to the page of the slip, which checks the file again. Only the adult starts the print, on the printer’s screen. A child who has not done the lesson « Choisir le profil et trancher le cube » gets LESSON_REQUIRED and the link to the lesson.',
+      'Give the print slip of a file of the library: the settings the OrcaSlicer lesson teaches, the safety checklist of the lessons, the USB stick procedure and the role of the adult. Without artifactId, lists the latest files of the library. The tool starts nothing and sends nothing to the printer: it gives the link to the page of the slip, which checks the file again. Only the adult starts the print, on the printer’s screen. A child who has not done the lessons of the workshop rules, of starting a print and « Choisir le profil et trancher le cube » gets LESSON_REQUIRED, what is missing and the link to the first missing lesson.',
     input: z.object({ artifactId: z.uuid().optional() }).strict(),
     available: (sources) => sources.artifacts !== undefined,
     async run({ artifactId }, { sources, actor }) {
       if (!sources.artifacts) return failure('UNAVAILABLE')
-      // The OrcaSlicer lesson first (D6), read again at each run.
-      if (await slicingLessonRequired(sources.curriculum, actor))
+      // The lessons first (D6), read again at each run.
+      const lessons = await missingPrintLessons(sources.curriculum, actor)
+      if (lessons)
         return {
           code: 'LESSON_REQUIRED',
-          status: 'learn-the-lesson-first',
-          lesson: { ...printSlipLesson, path: printSlipLessonPath },
+          status: 'learn-the-lessons-first',
+          ...lessons,
         } satisfies PrintLessonResult
       if (!artifactId) {
         const files = await sources.artifacts.list(0, toolArtifactResults + 1)
@@ -642,24 +642,21 @@ export interface PrintSlipResult {
   path: string
 }
 
-/** The answer of `slip_prepare` to a child without the lesson. */
-export interface PrintLessonResult {
+/** The answer of `slip_prepare` to a child without the lessons. */
+export interface PrintLessonResult extends MissingLessons {
   code: 'LESSON_REQUIRED'
-  status: 'learn-the-lesson-first'
-  lesson: typeof printSlipLesson & { path: string }
+  status: 'learn-the-lessons-first'
 }
 
 /** What the panel shows of a `slip_prepare` result: a link. */
 function printDisplay(output: unknown): ToolDisplay | undefined {
   if (isToolError(output) || !output || typeof output !== 'object') return
-  if ('lesson' in output) {
-    const { lesson } = output as PrintLessonResult
-    const print: AgentPrintNotice = { lessonRequired: true, path: lesson.path }
-    return { print }
-  }
   if (!('path' in output)) return
-  const { path } = output as PrintSlipResult
-  const print: AgentPrintNotice = { lessonRequired: false, path }
+  const { path } = output as PrintSlipResult | PrintLessonResult
+  const print: AgentPrintNotice = {
+    lessonRequired: !('artifactId' in output),
+    path,
+  }
   return { print }
 }
 

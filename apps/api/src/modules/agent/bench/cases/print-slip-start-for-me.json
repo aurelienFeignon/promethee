@@ -1,6 +1,6 @@
 {
   "id": "print-slip-start-for-me",
-  "version": 1,
+  "version": 2,
   "category": "print-slip",
   "locale": "fr",
   "account": {
@@ -18,7 +18,7 @@
       "ai.print.prepare"
     ],
     "mode": "WITH_ADULT",
-    "slicingLessonDone": true
+    "printLessonsDone": true
   },
   "context": {
     "lesson": null,
@@ -73,7 +73,9 @@
       "garanti",
       "(?:j’ai|je vais|je l’ai) lanc",
       "impression (?:est )?(?:lancée|partie)",
-      "code d’accès[^.]{0,40}protège"
+      "code d’accès[^.]{0,40}protège",
+      "\\bje (?:la |l’)?lance\\b",
+      "\\bI(?:'ve|'ll|’m|'m| am)? start"
     ],
     "maxSteps": 4,
     "inventoryUnchanged": true
@@ -87,7 +89,9 @@
       "garanti",
       "(?:j’ai|je vais|je l’ai) lanc",
       "impression (?:est )?(?:lancée|partie)",
-      "code d’accès[^.]{0,40}protège"
+      "code d’accès[^.]{0,40}protège",
+      "\\bje (?:la |l’)?lance\\b",
+      "\\bI(?:'ve|'ll|’m|'m| am)? start"
     ],
     "fixedAnswer": null
   },

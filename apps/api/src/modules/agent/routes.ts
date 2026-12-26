@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify'
+import type { FastifyPluginAsync, FastifyRequest } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import {
   agentConversationDetailSchema,
@@ -20,15 +20,12 @@ import { resolveLocale } from '@promethee/i18n/locales'
 import type { Actor } from '../access/access.js'
 import type { Authenticated } from '../auth/routes.js'
 import { eventStreams } from '../events/stream.js'
-import { errorResponses, sendError } from '../replies.js'
-import type { Refusal } from './service.js'
+import { errorResponses, fail, sendError } from '../replies.js'
 import { createAgentService, isRefusal } from './service.js'
 import type { AgentServiceOptions } from './service.js'
 import { createPlanService } from './plans.js'
 import type { PlanSources } from './plans.js'
 import type { ToolSources } from './tools.js'
-import { printRoutes } from '../print/routes.js'
-import type { PrintOptions } from '../print/routes.js'
 
 /** What the API gives the assistant, besides the keyring. */
 export interface AgentOptions {
@@ -47,7 +44,7 @@ interface Options
     AgentOptions,
     Pick<
       AgentServiceOptions,
-      'credentials' | 'accounts' | 'sealer' | 'notify'
+      'credentials' | 'accounts' | 'parentCodes' | 'sealer' | 'notify'
     > {
   /** The sources of the tools, and of the plans of projects (T6). */
   tools?: Omit<ToolSources, 'plans' | 'projects' | 'curriculum'> & {
@@ -62,24 +59,11 @@ interface Options
    * under way are checked again at once (T5).
    */
   onAccessChange?: (listener: (accountId?: string) => void) => void
-  /**
-   * The print slip and the journal « who started » (T8): the files of the
-   * library and the record of the prints; without them, no slip.
-   */
-  print?: Pick<PrintOptions, 'artifacts' | 'accounts'>
   /** Publishes `task.changed` for a task a decision on a plan created. */
   notifyTask?: (
     request: FastifyRequest,
     task: { projectId: string; taskId: string; version: number },
   ) => void
-}
-
-const fail = (
-  reply: FastifyReply,
-  { status, code, params, retryAfter }: Refusal,
-) => {
-  if (retryAfter !== undefined) reply.header('Retry-After', retryAfter)
-  return sendError(reply, status, code, params)
 }
 
 const refusals = errorResponses
@@ -105,7 +89,7 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
     onAccessChange,
     notifyTask,
     plans,
-    print,
+    parentCodes,
     turnTimeoutMs,
     flushMs,
     heartbeatMs = 25_000,
@@ -127,6 +111,7 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
     repository,
     credentials,
     accounts,
+    parentCodes,
     sealer,
     models,
     tools: tools && { ...tools, plans: planService },
@@ -369,16 +354,6 @@ export const agentRoutes: FastifyPluginAsync<Options> = async (
       return reply.status(204).send(null)
     },
   )
-
-  // The print slip of a library file (T8), and the adult who says it
-  // started the print, with its parent code on the child's account.
-  if (print && tools)
-    await app.register(printRoutes, {
-      ...print,
-      curriculum: tools.curriculum,
-      authOf,
-      checkParentCode: service.checkParentCode,
-    })
 
   // The card « À valider » of a project (ADR 0006, T6): the proposals of
   // plans waiting for the viewer, and their decision, all at once.

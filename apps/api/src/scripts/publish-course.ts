@@ -1,6 +1,7 @@
 import { courseSourceSchema } from '@promethee/contracts'
-import { courseDigest, createDatabase } from '@promethee/database'
+import { createDatabase } from '@promethee/database'
 import { readRepoJson, runCli, type ScriptIo } from './cli.js'
+import { publishRepoCourse } from './repo-course.js'
 
 /** Publishes, extends or revises a course; throws when nothing may change. */
 export async function publishCourse(
@@ -16,13 +17,15 @@ export async function publishCourse(
       'Usage: pnpm content:publish path/to/course.json [--extend | --revise-from previous.json]',
     )
 
-  const source = await readRepoJson(filename, courseSourceSchema)
   const previous = previousFilename
     ? await readRepoJson(previousFilename, courseSourceSchema)
     : undefined
   const database = await createDatabase(io.databaseUrl)
   try {
+    let slug: string
     if (previous || extend) {
+      const source = await readRepoJson(filename, courseSourceSchema)
+      slug = source.slug
       const result = previous
         ? await database.curriculum.reviseLessons(source, previous)
         : await database.curriculum.extend(source)
@@ -37,15 +40,18 @@ export async function publishCourse(
             : `Course "${source.slug}" extension changes existing content or order. No changes were made.`,
         )
     } else {
-      const sourceDigest = courseDigest(source)
-      const published = await database.curriculum.publish(source, sourceDigest)
+      const { source, sourceDigest, published } = await publishRepoCourse(
+        database.curriculum,
+        filename,
+      )
+      slug = source.slug
       if (published.sourceDigest !== sourceDigest) {
         throw new Error(
           `Course "${source.slug}" already exists with different content. No changes were made.`,
         )
       }
     }
-    io.stdout.write(`Published: ${source.slug}\n`)
+    io.stdout.write(`Published: ${slug}\n`)
   } finally {
     await database.close()
   }

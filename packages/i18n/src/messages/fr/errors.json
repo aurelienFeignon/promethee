@@ -51,6 +51,6 @@
   "MESH_CHECK_FAILED": "Le contrôle du maillage n’a pas abouti : la pièce n’est pas déposée.",
   "MESH_CHECK_BUSY": "Trop de pièces sont en cours de contrôle : réessaie dans un instant.",
   "UPLOAD_REQUIRED": "Le palier 5 demande que ton enfant ait le droit de déposer dans la bibliothèque : accorde-le d’abord.",
-  "LESSON_REQUIRED": "Fais d’abord la leçon « Choisir le profil et trancher le cube » avec ton adulte.",
+  "LESSON_REQUIRED": "Fais d’abord avec ton adulte les leçons qui manquent : les règles de l’atelier, le lancement d’une impression et « Choisir le profil et trancher le cube » (Premiers pas avec l’imprimante 3D).",
   "LIBRARY_REQUIRED": "Le bon d’impression demande que ton enfant ait le droit de lire la bibliothèque : accorde-le d’abord."
 }

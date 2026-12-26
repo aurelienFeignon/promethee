@@ -1,6 +1,7 @@
 import type { FastifyReply } from 'fastify'
 import { errorSchema } from '@promethee/contracts'
 import type { ApiErrorCode } from '@promethee/contracts'
+import type { Refusal } from './refusal.js'
 
 /** 404 of a resource that does not exist (or no longer does). */
 export const notFound = (reply: FastifyReply) =>
@@ -33,6 +34,15 @@ export const sendError = (
   code: ApiErrorCode,
   params?: Record<string, string | number>,
 ) => reply.status(status).send({ error: { code, ...(params && { params }) } })
+
+/** A refusal of a service, its delay before another attempt included. */
+export const fail = (
+  reply: FastifyReply,
+  { status, code, params, retryAfter }: Refusal,
+) => {
+  if (retryAfter !== undefined) reply.header('Retry-After', retryAfter)
+  return sendError(reply, status, code, params)
+}
 
 /** The error replies a route may answer, for its response schema. */
 export const errorResponses = {

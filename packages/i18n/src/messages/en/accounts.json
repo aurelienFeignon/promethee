@@ -229,7 +229,7 @@
   "printLaunchEntry": "{adult} started the print of “{name}”.",
   "printLaunchAdultGone": "An adult (account deleted)",
   "grantPrint": "Tier 5 · Prepare the print slip",
-  "grantPrintHelp": "The assistant gives the link to the print slip of a library file: the settings and the checklist of the lessons, and the USB stick procedure. It starts nothing: you alone start the print, on the printer’s screen. Your child first does the lesson “Choose the profile and slice the cube”. It needs tier 2 and the right to read the library.",
+  "grantPrintHelp": "The assistant gives the link to the print slip of a library file: the settings and the checklist of the lessons, and the USB stick procedure. It starts nothing: you alone start the print, on the printer’s screen. Your child first does with you the lessons on the workshop rules, on starting a print and “Choose the profile and slice the cube”. It needs tier 2 and the right to read the library.",
   "grantSummaryPrint": "Print slip: open",
   "grantPrintNoLibrary": "Unavailable: your child does not have the right to read the library. Grant it first in their rights."
 }

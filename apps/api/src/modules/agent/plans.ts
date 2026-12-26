@@ -35,8 +35,8 @@ import {
   visibleText,
 } from '../projects/steps.js'
 import { affirmsSafety, ageRangeOf, maskPersonalData } from './child.js'
-import { refuse } from './refusal.js'
-import type { Refusal } from './refusal.js'
+import { refuse } from '../refusal.js'
+import type { Refusal } from '../refusal.js'
 
 /**
  * Plans of projects proposed by the assistant (ADR 0006, T6), apart from

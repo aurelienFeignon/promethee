@@ -139,6 +139,12 @@ it('checks the STL of a template again, manifold and inside the plate, before ke
       filename: 'box-with-lid.stl',
       triangles: 12,
     })
+    // Its verdict is kept on it, for its print slip (T8).
+    expect(
+      await harness.database.artifacts.meshCheck(
+        kept.json<{ id: string }>().id,
+      ),
+    ).toEqual({ ok: true, triangles: 12, size: [20, 20, 20] })
     // Refused files are not kept.
     expect(await readdir(join(harness.folder, 'files'))).toHaveLength(2)
   } finally {

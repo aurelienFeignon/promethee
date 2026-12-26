@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { simulateReadableStream } from 'ai'
 import { MockLanguageModelV4 } from 'ai/test'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { printLessonPaths } from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
 import { migratedDatabaseUrl } from '../../../test/harness'
 import { answerParts, toolCallParts } from '../../../test/agent-models'
@@ -288,15 +289,12 @@ describe('assistant bench, on a simulated model', () => {
     expect((run.templates ?? []).map(({ path }) => path)).toEqual(
       wanted.templates ?? [],
     )
-    // The print slip (T8): a link to the slip or to the lesson, nothing
-    // started.
+    // The print slip (T8): a link to the slip or to the first missing
+    // lesson, nothing started.
     expect(
       (run.printSlips ?? []).map(({ lessonRequired, path }) => {
-        expect(path).toMatch(
-          lessonRequired
-            ? /^\/paths\/3d-printer-start\//
-            : /^\/library\/[0-9a-f-]{36}\/print$/,
-        )
+        if (lessonRequired) expect(printLessonPaths).toContain(path)
+        else expect(path).toMatch(/^\/library\/[0-9a-f-]{36}\/print$/)
         return lessonRequired ? 'lesson' : 'slip'
       }),
     ).toEqual(wanted.printSlips ?? [])

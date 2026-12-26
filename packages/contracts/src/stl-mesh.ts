@@ -1,3 +1,4 @@
+import { z } from 'zod'
 import { buildPlateMillimetres, maxStlTriangles } from './stl-templates.js'
 
 /**
@@ -23,17 +24,50 @@ export interface MeshKernel {
   ManifoldError: new (...args: never[]) => Error & { code: string }
 }
 
-export type MeshCheck =
-  | {
-      ok: true
-      triangles: number
-      /** Size along x, y and z, in millimetres. */
-      size: [number, number, number]
-    }
-  | { ok: false; code: 'INVALID_STL' | 'TOO_MANY_TRIANGLES' }
+const sizeSchema = z.tuple([z.number(), z.number(), z.number()])
+
+/**
+ * The verdict of the two checks, in the browser and in the API. The API
+ * keeps it on the file once known (T8): a file never changes.
+ */
+export const meshCheckSchema = z.union([
+  z.object({
+    ok: z.literal(true),
+    triangles: z.number().int().positive(),
+    /** Size along x, y and z, in millimetres. */
+    size: sizeSchema,
+  }),
+  z.object({
+    ok: z.literal(false),
+    code: z.enum(['INVALID_STL', 'TOO_MANY_TRIANGLES']),
+  }),
   /** `manifold-3d` refused the mesh; `reason` is its error status. */
-  | { ok: false; code: 'NOT_MANIFOLD'; reason: string }
-  | { ok: false; code: 'OUT_OF_BED'; size: [number, number, number] }
+  z.object({
+    ok: z.literal(false),
+    code: z.literal('NOT_MANIFOLD'),
+    reason: z.string().max(200),
+  }),
+  z.object({
+    ok: z.literal(false),
+    code: z.literal('OUT_OF_BED'),
+    size: sizeSchema,
+  }),
+])
+export type MeshCheck = z.infer<typeof meshCheckSchema>
+
+/**
+ * The API's check, past one of its bounds (time, memory) as well: that
+ * one is no verdict on the file, and is never kept for long.
+ */
+export const serverMeshCheckSchema = z.union([
+  meshCheckSchema,
+  z.object({
+    ok: z.literal(false),
+    code: z.literal('CHECK_FAILED'),
+    reason: z.enum(['timeout', 'memory']),
+  }),
+])
+export type ServerMeshCheck = z.infer<typeof serverMeshCheckSchema>
 
 const headerBytes = 84
 const triangleBytes = 50

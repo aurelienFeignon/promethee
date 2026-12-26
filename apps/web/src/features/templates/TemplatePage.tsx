@@ -1,5 +1,4 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
 import {
   Alert,
   Box,
@@ -43,7 +42,7 @@ import { helpPaths } from '../help/HelpPages'
 import { parseBinaryStl } from '../library/stl'
 import { StlPreview } from '../library/StlPreview'
 import { findTemplate } from './catalog'
-import { SheetText } from './SheetText'
+import { Section, SheetList, SheetText, sizeOf } from './Sheet'
 import type { StlTemplate } from './catalog'
 import {
   RenderError,
@@ -53,19 +52,6 @@ import {
 
 type Locale = keyof Localized
 type SafetyPlace = (typeof templateSafetyPlaces)[number]
-
-/** A list of reviewed texts, in their order. */
-function SheetList({ items, locale }: { items: Localized[]; locale: Locale }) {
-  return (
-    <Box component="ol" sx={{ m: 0, pl: 5, display: 'grid', gap: 2 }}>
-      {items.map((item) => (
-        <Typography component="li" key={item.fr}>
-          <SheetText text={item[locale]} />
-        </Typography>
-      ))}
-    </Box>
-  )
-}
 
 /** The safety block of the sheet, shown in full at each of its places. */
 function SafetyBlock({
@@ -81,27 +67,21 @@ function SafetyBlock({
   adult: boolean
 }) {
   const { t } = useTranslation('library')
-  const id = useId()
   // The sheet says where its block goes; nowhere else.
   if (!source.displayOrder.safety.includes(place)) return null
   return (
-    <SurfacePanel labelId={id}>
-      <Stack spacing={3}>
-        <Typography id={id} component="h2" variant="h5" color="warning.main">
-          {t(
-            adult && place === 'beforeParameters'
-              ? 'templateSafety_beforeParameters_adult'
-              : `templateSafety_${place}`,
-          )}
-        </Typography>
-        <SheetList items={source.safety} locale={locale} />
-      </Stack>
-    </SurfacePanel>
+    <Section
+      title={t(
+        adult && place === 'beforeParameters'
+          ? 'templateSafety_beforeParameters_adult'
+          : `templateSafety_${place}`,
+      )}
+      warning
+    >
+      <SheetList items={source.safety} locale={locale} />
+    </Section>
   )
 }
-
-/** The size of a part, as the texts name its three axes. */
-const sizeOf = ([x, y, z]: readonly [number, number, number]) => ({ x, y, z })
 
 /** A number as typed: a comma or a point, nothing else. */
 function parsed(text: string): unknown {
@@ -277,20 +257,6 @@ function initialTexts(source: TemplateSource, search: URLSearchParams) {
       name,
       search.get(name) ?? String(value),
     ]),
-  )
-}
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  const id = useId()
-  return (
-    <SurfacePanel labelId={id}>
-      <Stack spacing={3}>
-        <Typography id={id} component="h2" variant="h5">
-          {title}
-        </Typography>
-        {children}
-      </Stack>
-    </SurfacePanel>
   )
 }
 

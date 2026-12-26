@@ -575,16 +575,28 @@ model PracticalReview {
 }
 
 model Artifact {
-  id            String              @id
-  filename      String
-  size          Int
-  triangles     Int
-  createdAt     DateTime            @default(now())
-  uploadedById  String
-  uploadedBy    User                @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
-  projects      ProjectArtifact[]
-  realizations  LessonRealization[]
-  printLaunches PrintLaunch[]
+  id              String              @id
+  filename        String
+  size            Int
+  triangles       Int
+  createdAt       DateTime            @default(now())
+  uploadedById    String
+  uploadedBy      User                @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+  /// Verdict of the two blocking checks of T7 (ADR 0006, T8), kept once
+  /// known: a file never changes. `OK` or the code of the refusal, null
+  /// before any check; a check that failed (time, memory) is never kept.
+  meshCheck       String?
+  /// Triangles of the solid `manifold-3d` read, for `OK`.
+  meshTriangles   Int?
+  /// Error status of `manifold-3d` for `NOT_MANIFOLD`.
+  meshCheckReason String?
+  /// Size along x, y and z in millimetres, for `OK` and `OUT_OF_BED`.
+  meshSizeX       Float?
+  meshSizeY       Float?
+  meshSizeZ       Float?
+  projects        ProjectArtifact[]
+  realizations    LessonRealization[]
+  printLaunches   PrintLaunch[]
 
   @@index([createdAt, id])
   @@index([uploadedById])

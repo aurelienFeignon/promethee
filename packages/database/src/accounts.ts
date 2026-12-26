@@ -4,8 +4,11 @@ import {
   childAssistantCodes,
   childReadCodes,
   privilegeRequirements,
+  tierFiveKeys,
+  tierFiveTools,
 } from '@promethee/contracts'
 import type {
+  TierFiveTool,
   PrivilegeCode,
   PrivilegeMode,
   WorkshopPrivilegeCode,
@@ -188,7 +191,9 @@ export type PrivilegeChangeResult =
 export type AssistantGrantResult =
   | { result: 'saved' }
   | { result: 'blocked'; code: string }
-  | { result: 'credential' | 'birth' | 'autonomy' | 'upload' | 'library' }
+  | { result: 'credential' | 'birth' | 'autonomy' }
+  /** A tool of tier 5 asked without its workshop code: refused, not trimmed. */
+  | { result: 'tier-five'; tool: TierFiveTool }
 
 export type ClaimResult =
   | { result: 'claimed' | 'joined'; childId: string }
@@ -520,19 +525,16 @@ export function createAccountsRepository(client: PrismaClient) {
          * opened with the read of the projects only; null revokes it.
          */
         plan?: { selfApply: boolean } | null
-        /**
-         * The templates of tier 5 (T7): `ai.stl`, opened with the child's
-         * `library.upload` only; false revokes it.
-         */
-        stl?: boolean
-        /**
-         * The print slip of tier 5 (T8): `ai.print.prepare`, opened with
-         * the child's `library.read` only; false revokes it.
-         */
-        print?: boolean
         noticeVersion: string
         /** Whether the child's birth month allows the mode AUTONOMOUS. */
         autonomyAllowed: (birth: BirthMonth) => boolean
+      } & {
+        /**
+         * The tools of tier 5 (`tierFiveTools`): the templates (T7) and
+         * the print slip (T8), each opened with its workshop code only;
+         * false revokes it.
+         */
+        [Key in TierFiveTool]?: boolean
       },
       now: Date,
     ) =>
@@ -586,20 +588,19 @@ export function createAccountsRepository(client: PrismaClient) {
           const plan =
             grant.plan && reads.includes('ai.projects.read') ? grant.plan : null
           const guardians = await guardianIds(transaction, childId)
-          // The templates upload their part: they need the child's upload,
-          // and a grant that asks them without it is refused, not trimmed.
-          if (grant.stl && !holds('library.upload')) return { result: 'upload' }
-          // The print slip reads the library: refused without it, too.
-          if (grant.print && !holds('library.read'))
-            return { result: 'library' }
-          const stl = Boolean(grant.stl)
-          const print = Boolean(grant.print)
+          // A tool of tier 5 needs its workshop code (the upload of the
+          // templates, the read of the library for the slip): a grant that
+          // asks one without it is refused, not trimmed.
+          const tierFive = tierFiveKeys.filter((key) => grant[key])
+          const missing = tierFive.find(
+            (key) => !holds(tierFiveTools[key].needs),
+          )
+          if (missing) return { result: 'tier-five', tool: missing }
           const wanted = [
             'ai.chat',
             ...reads,
             ...(plan ? ['ai.plan.propose'] : []),
-            ...(stl ? ['ai.stl'] : []),
-            ...(print ? ['ai.print.prepare'] : []),
+            ...tierFive.map((key) => tierFiveTools[key].code),
           ]
           const blocked = wanted.find((code) =>
             blockedFor(byCode.get(code), actorId, guardians),
@@ -694,8 +695,8 @@ export function createAccountsRepository(client: PrismaClient) {
             await grantAndJournal('ai.plan.propose', {
               selfApply: plan.selfApply,
             })
-          if (stl) await grantAndJournal('ai.stl')
-          if (print) await grantAndJournal('ai.print.prepare')
+          for (const key of tierFive)
+            await grantAndJournal(tierFiveTools[key].code)
           return { result: 'saved' }
         },
       ),

@@ -31,10 +31,13 @@ import {
   parentCodeInputSchema,
   parentCodeStateSchema,
   printLaunchesSchema,
+  tierFiveKeys,
+  tierFiveTools,
 } from '@promethee/contracts'
 import type { Device } from '@promethee/contracts'
 import type { AccountsRepository, AuthRepository } from '@promethee/database'
 import { credentialOf, planOf } from '../access/access.js'
+import { serializePrintLaunch } from '../print/serialize.js'
 import {
   accountAge,
   autonomyAllowed,
@@ -114,8 +117,12 @@ function serializeAssistant(child: ChildRecord, viewerId: string, now: Date) {
     tier: tierOf(reads) as 1 | 2,
     reads,
     plan: planOf(held),
-    stl: held.some(({ code }) => code === 'ai.stl'),
-    print: held.some(({ code }) => code === 'ai.print.prepare'),
+    ...Object.fromEntries(
+      tierFiveKeys.map((key) => [
+        key,
+        held.some(({ code }) => code === tierFiveTools[key].code),
+      ]),
+    ),
     grantedBy: chat.grantedBy?.displayName ?? null,
     mine,
     credentialId: mine ? credentialOf(chat.config) : null,
@@ -171,25 +178,37 @@ function serializeGrants(rows: ChildRecord['privileges']) {
   )
 }
 
-function serializeJournal(records: JournalRecord[]) {
+/**
+ * A page of a journal, newest first: `read` takes one row more than the
+ * page, which says whether another page follows.
+ */
+async function pageOf<Row, Entry>(
+  read: (skip: number, take: number) => Promise<Row[]>,
+  page: number,
+  serialize: (rows: Row[]) => Entry[],
+) {
+  const rows = await read((page - 1) * journalPageSize, journalPageSize + 1)
   return {
-    entries: records.slice(0, journalPageSize).flatMap((record) =>
-      isPrivilegeCode(record.code)
-        ? [
-            {
-              id: record.id,
-              type: record.type,
-              code: record.code,
-              mode: record.mode,
-              actor: record.actor?.displayName ?? null,
-              at: record.createdAt.toISOString(),
-            },
-          ]
-        : [],
-    ),
-    hasMore: records.length > journalPageSize,
+    entries: serialize(rows.slice(0, journalPageSize)),
+    hasMore: rows.length > journalPageSize,
   }
 }
+
+const serializeJournal = (records: JournalRecord[]) =>
+  records.flatMap((record) =>
+    isPrivilegeCode(record.code)
+      ? [
+          {
+            id: record.id,
+            type: record.type,
+            code: record.code,
+            mode: record.mode,
+            actor: record.actor?.displayName ?? null,
+            at: record.createdAt.toISOString(),
+          },
+        ]
+      : [],
+  )
 
 const forbidden = (reply: FastifyReply) =>
   reply.status(403).send({ error: { code: 'FORBIDDEN' } })
@@ -233,35 +252,23 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
   }
 
   /** A page of the journal of a child, newest first. */
-  const journalPage = async (childId: string, page: number) =>
-    serializeJournal(
-      await accounts.journal(
-        childId,
-        (page - 1) * journalPageSize,
-        journalPageSize + 1,
-      ),
+  const journalPage = (childId: string, page: number) =>
+    pageOf(
+      (skip, take) => accounts.journal(childId, skip, take),
+      page,
+      serializeJournal,
     )
 
   /**
    * A page of the prints started for a child, newest first (T8): the
    * journal « who started », alike for the child and its guardians.
    */
-  const printLaunchPage = async (childId: string, page: number) => {
-    const records = await accounts.printLaunches(
-      childId,
-      (page - 1) * journalPageSize,
-      journalPageSize + 1,
+  const printLaunchPage = (childId: string, page: number) =>
+    pageOf(
+      (skip, take) => accounts.printLaunches(childId, skip, take),
+      page,
+      (records) => records.map(serializePrintLaunch),
     )
-    return {
-      entries: records.slice(0, journalPageSize).map((record) => ({
-        id: record.id,
-        filename: record.filename,
-        adult: record.adult?.displayName ?? null,
-        at: record.createdAt.toISOString(),
-      })),
-      hasMore: records.length > journalPageSize,
-    }
-  }
 
   /** Opens an invitation with `open`; false refuses it with `refuse`. */
   async function sendInvitation(
@@ -557,8 +564,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
     async (request, reply) => {
       const { childId } = request.params
       const { actor, credential } = authOf(request)
-      const { credentialId, mode, tier, plan, stl, print, noticeVersion } =
-        request.body
+      const { credentialId, mode, tier, plan, noticeVersion } = request.body
       if (!reconfirmations.isFresh(credential))
         return reply.status(403).send({ error: { code: 'REAUTH_REQUIRED' } })
       if (noticeVersion !== assistantNoticeVersion)
@@ -574,8 +580,9 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
           mode,
           reads,
           plan: plan ?? null,
-          stl: stl ?? false,
-          print: print ?? false,
+          ...Object.fromEntries(
+            tierFiveKeys.map((key) => [key, request.body[key] ?? false]),
+          ),
           noticeVersion,
           autonomyAllowed: (birth) => autonomyAllowed(birth, new Date()),
         },
@@ -587,10 +594,10 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
         return reply.status(409).send({ error: { code: 'BIRTH_REQUIRED' } })
       if (result.result === 'autonomy')
         return reply.status(409).send({ error: { code: 'AUTONOMY_AGE' } })
-      if (result.result === 'upload')
-        return reply.status(409).send({ error: { code: 'UPLOAD_REQUIRED' } })
-      if (result.result === 'library')
-        return reply.status(409).send({ error: { code: 'LIBRARY_REQUIRED' } })
+      if (result.result === 'tier-five')
+        return reply
+          .status(409)
+          .send({ error: { code: tierFiveTools[result.tool].error } })
       if (result.result === 'blocked')
         return reply.status(409).send({
           error: {

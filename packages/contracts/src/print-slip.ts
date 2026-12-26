@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { parentCodeAttemptSchema } from './accounts.js'
 import { artifactSchema } from './artifacts.js'
 import { slugSchema } from './curriculum.js'
+import { serverMeshCheckSchema } from './stl-mesh.js'
 
 /**
  * The print slip of a file of the library (ADR 0006, T8): the settings
@@ -11,18 +12,63 @@ import { slugSchema } from './curriculum.js'
  * inserts the stick and starts the print on the printer's screen.
  */
 
-/**
- * The OrcaSlicer lesson a child does first (D6): « Choisir le profil et
- * trancher le cube ». Without its completion, no slip for a child.
- */
-export const printSlipLesson = {
-  courseSlug: '3d-printer-start',
-  moduleSlug: 'my-own-print',
-  lessonSlug: 'slice-calibration-cube',
-} as const
+/** A lesson of the workshop, by its slugs. */
+export interface PrintLessonRef {
+  courseSlug: string
+  moduleSlug: string
+  lessonSlug: string
+}
 
-/** The page of the slicing lesson, on the site. */
-export const printSlipLessonPath = `/paths/${printSlipLesson.courseSlug}/modules/${printSlipLesson.moduleSlug}/lessons/${printSlipLesson.lessonSlug}`
+const ref = (
+  courseSlug: string,
+  moduleSlug: string,
+  lessonSlug: string,
+): PrintLessonRef => ({ courseSlug, moduleSlug, lessonSlug })
+
+/**
+ * The lessons a child does first (D6), each met by one of its lessons:
+ * the rules of the workshop, starting a print, and « Choisir le profil et
+ * trancher le cube ». In this order; a completion is the child's word.
+ */
+export const printSlipLessons = [
+  {
+    id: 'rules',
+    lessons: [
+      ref('my-first-print', 'meet-the-machine', 'hello-printer'),
+      ref('3d-printer-start', 'prepare-workshop', 'workshop-rules'),
+    ],
+  },
+  {
+    id: 'start',
+    lessons: [
+      ref('my-first-print', 'meet-the-machine', 'start-and-watch'),
+      ref('3d-printer-start', 'first-print', 'print-preloaded-model'),
+    ],
+  },
+  {
+    id: 'slicing',
+    lessons: [
+      ref('3d-printer-start', 'my-own-print', 'slice-calibration-cube'),
+    ],
+  },
+] as const satisfies readonly {
+  id: string
+  lessons: readonly PrintLessonRef[]
+}[]
+export type PrintLessonNeed = (typeof printSlipLessons)[number]['id']
+
+/** The page of a lesson, on the site. */
+export const printLessonPath = ({
+  courseSlug,
+  moduleSlug,
+  lessonSlug,
+}: PrintLessonRef) =>
+  `/paths/${courseSlug}/modules/${moduleSlug}/lessons/${lessonSlug}`
+
+/** Every lesson a link of `LESSON_REQUIRED` may lead to. */
+export const printLessonPaths = printSlipLessons.flatMap(({ lessons }) =>
+  lessons.map(printLessonPath),
+)
 
 /** The page of the slip of a file, on the site. */
 export const printSlipPath = (artifactId: string) =>
@@ -34,6 +80,14 @@ export const printSettingIds = [
   'layerHeight',
   'infill',
   'supportsAndBrim',
+] as const
+
+/** The four moments of the checklist, in their order. */
+export const printChecklistMoments = [
+  'before',
+  'during',
+  'stop',
+  'after',
 ] as const
 
 const text = z.string().trim().min(1).max(2000)
@@ -79,40 +133,28 @@ export const printSlipSheetSchema = z
           settings.every(({ id }, index) => id === printSettingIds[index]),
         { message: 'The four settings, in the order of the lesson' },
       ),
-    usb: quotes,
     adult: quotes,
-    checklist: quotes,
+    checklist: z
+      .array(z.object({ id: z.enum(printChecklistMoments), quotes }).strict())
+      .length(printChecklistMoments.length)
+      .refine(
+        (moments) =>
+          moments.every(({ id }, index) => id === printChecklistMoments[index]),
+        { message: 'The four moments, in their order' },
+      ),
+    usb: quotes,
   })
   .strict()
 export type PrintSlipSheet = z.infer<typeof printSlipSheetSchema>
 
-const sizeSchema = z.tuple([z.number(), z.number(), z.number()])
-
 /**
  * The slip of a file as the API gives it: the file and the two blocking
- * checks of T7, run again on it (manifold, inside the build plate). The
- * checks say nothing of the success of a print.
+ * checks of T7, on it (manifold, inside the build plate). The checks say
+ * nothing of the success of a print.
  */
 export const printSlipSchema = z.object({
   artifact: artifactSchema,
-  check: z.union([
-    z.object({
-      ok: z.literal(true),
-      triangles: z.number().int().positive(),
-      size: sizeSchema,
-    }),
-    z.object({
-      ok: z.literal(false),
-      code: z.enum([
-        'INVALID_STL',
-        'TOO_MANY_TRIANGLES',
-        'NOT_MANIFOLD',
-        'OUT_OF_BED',
-        'CHECK_FAILED',
-      ]),
-      size: sizeSchema.optional(),
-    }),
-  ]),
+  check: serverMeshCheckSchema,
 })
 export type PrintSlip = z.infer<typeof printSlipSchema>
 
