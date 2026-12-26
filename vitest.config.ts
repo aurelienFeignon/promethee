@@ -12,6 +12,7 @@ export default defineConfig({
       'apps/mobile/**',
     ],
     globalSetup: ['./vitest.global-setup.ts'],
+    setupFiles: ['./vitest.setup.ts'],
     coverage: {
       provider: 'v8',
       include: [
