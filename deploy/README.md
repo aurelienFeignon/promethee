@@ -41,16 +41,7 @@ L’assistant reste désactivé tant que l’API n’a pas de clé de coffre (KE
    ```
 
 2. Copier `secrets/ai-keyring` hors du VPS, dans un coffre distinct des sauvegardes SQLite (gestionnaire de mots de passe, support chiffré). Sans cette copie, une restauration de la base ne relit aucune clé et les adultes devront les ressaisir.
-3. Ajouter au service `promethee-api` du `compose.yaml` installé dans `/srv/promethee` le montage en lecture seule et la variable :
-
-   ```yaml
-   environment:
-     AI_KEYRING_FILE: /run/secrets/promethee/ai-keyring
-   volumes:
-     - ./data:/data
-     - ./secrets/ai-keyring:/run/secrets/promethee/ai-keyring:ro
-   ```
-
+3. Vérifier que le `compose.yaml` installé dans `/srv/promethee` est celui de `deploy/compose.yaml`, qui monte la KEK en lecture seule sur `/run/secrets/promethee/ai-keyring` et définit `AI_KEYRING_FILE`.
 4. Déployer, puis vérifier que `GET /api/v1/info` renvoie `"aiAvailable": true` et qu’un adulte voit le formulaire d’ajout dans « Mon compte ».
 
 Depuis le 26/12, la KEK est installée sur le VPS et ce montage est dans `deploy/compose.yaml`. Sur une nouvelle installation, créer la KEK (étape 1) **avant** le premier démarrage : si le fichier manquait, Docker créerait à sa place un répertoire appartenant à root, et l’API refuserait alors de démarrer. Ne jamais définir `AI_GATEWAY_API_KEY`, `VERCEL_OIDC_TOKEN` ni `PROMETHEE_TEST_KEY_VERIFIER` dans `.env` : l’API refuse de démarrer avec les deux premières, et avec la troisième hors de `NODE_ENV=test`. La rotation de la KEK n’est pas prévue au MVP : supprimer les clés dans « Mon compte », remplacer le fichier, redémarrer, puis ressaisir les clés.
