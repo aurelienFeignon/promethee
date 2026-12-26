@@ -943,6 +943,65 @@ describe('assistant tools', () => {
     ).toBe('/library/templates/box-with-lid?inner_length=70')
     stream.close()
   })
+
+  it('links the print slip, or the lesson first, and starts nothing', async () => {
+    const stream = turnStream()
+    const { calls } = api({ messages: () => stream.response })
+    await renderWithProviders(
+      <AssistantSubjectProvider>
+        <AssistantAction userId={parent.id} context="Bibliothèque" />
+      </AssistantSubjectProvider>,
+    )
+    const panel = await openPanel()
+    await userEvent.type(
+      within(panel).getByLabelText('Ta question'),
+      'Comment j’imprime mon support ?{Enter}',
+    )
+    await waitFor(() =>
+      expect(calls.some(({ path }) => path.endsWith('/messages'))).toBe(true),
+    )
+    stream.send({
+      type: 'start',
+      userMessage: question,
+      assistantMessage: message(),
+    })
+    const slip = '/library/3b1f6c2e-8d4a-4f0b-9a1c-000000000001/print'
+    stream.send({
+      type: 'tool',
+      id: 'c1',
+      name: 'slip_prepare',
+      status: 'ok',
+      print: { lessonRequired: false, path: slip },
+    })
+    stream.send({
+      type: 'tool',
+      id: 'c2',
+      name: 'slip_prepare',
+      status: 'ok',
+      print: {
+        lessonRequired: true,
+        path: '/paths/3d-printer-start/modules/my-own-print/lessons/slice-calibration-cube',
+      },
+    })
+    expect(
+      await within(panel).findByText(
+        'L’assistant donne le bon d’impression. Rien n’est envoyé à l’imprimante : lis-le avec ton adulte, c’est lui qui lance l’impression.',
+      ),
+    ).toBeTruthy()
+    expect(
+      within(panel)
+        .getByRole('link', { name: 'Ouvrir le bon d’impression' })
+        .getAttribute('href'),
+    ).toBe(slip)
+    expect(
+      within(panel)
+        .getByRole('link', { name: 'Ouvrir la leçon' })
+        .getAttribute('href'),
+    ).toBe(
+      '/paths/3d-printer-start/modules/my-own-print/lessons/slice-calibration-cube',
+    )
+    stream.close()
+  })
 })
 
 describe('assistant subject', () => {

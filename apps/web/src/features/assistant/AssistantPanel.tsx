@@ -48,6 +48,7 @@ import type {
   AgentConversationDetail,
   AgentMissing,
   AgentProposalNotice,
+  AgentPrintNotice,
   AgentTemplateNotice,
   ApiError,
   ProviderCredential,
@@ -64,6 +65,7 @@ import { Markdown } from './Markdown'
 import {
   MissingList,
   ProposalNotice,
+  PrintNotice,
   TemplateNotice,
   ToolCalls,
 } from './ToolActivity'
@@ -137,14 +139,16 @@ export function streamingPoll(messages: AgentMessage[], now: number) {
 
 /**
  * What the stream told of the tools of an answer: its calls as they go,
- * by identifier, and the results of `project_missing`, `plan_propose` and
- * `stl_template_suggest`, which REST never gives back.
+ * by identifier, and the results of `project_missing`, `plan_propose`,
+ * `stl_template_suggest` and `slip_prepare`, which REST never gives
+ * back.
  */
 export interface LiveTools {
   calls: (ShownCall & { id: string })[]
   missing: AgentMissing[]
   proposals?: AgentProposalNotice[]
   templates?: AgentTemplateNotice[]
+  prints?: AgentPrintNotice[]
 }
 
 /** The tools of a turn after one more event of its stream. */
@@ -157,6 +161,7 @@ function withToolEvent(
     missing = [],
     proposals = [],
     templates = [],
+    prints = [],
   } = live ?? {}
   const call = { id: event.id, name: event.name, status: event.status }
   return {
@@ -166,6 +171,7 @@ function withToolEvent(
     missing: event.missing ? [...missing, event.missing] : missing,
     proposals: event.proposal ? [...proposals, event.proposal] : proposals,
     templates: event.template ? [...templates, event.template] : templates,
+    prints: event.print ? [...prints, event.print] : prints,
   }
 }
 
@@ -234,6 +240,11 @@ const MessageBubble = memo(function MessageBubble({
         {live?.templates?.map((notice, index) => (
           <Box key={index} sx={{ mt: 3 }}>
             <TemplateNotice notice={notice} />
+          </Box>
+        ))}
+        {live?.prints?.map((notice, index) => (
+          <Box key={index} sx={{ mt: 3 }}>
+            <PrintNotice notice={notice} />
           </Box>
         ))}
       </Box>

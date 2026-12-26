@@ -60,6 +60,12 @@ const TemplatePage = lazy(() =>
     default: module.TemplatePage,
   })),
 )
+// The slip of a print and its sheet load with their page (T8).
+const PrintSlipPage = lazy(() =>
+  import('../print/PrintSlipPage').then((module) => ({
+    default: module.PrintSlipPage,
+  })),
+)
 const LessonPlayerPage = lazy(() =>
   import('../curriculum/player/LessonPlayerPage').then((module) => ({
     default: module.LessonPlayerPage,
@@ -286,6 +292,20 @@ export function SessionGate() {
                   }
                 >
                   <TemplatePage profile={profile} />
+                </Suspense>
+              }
+            />
+            <Route
+              path="library/:artifactId/print"
+              element={
+                <Suspense
+                  fallback={
+                    <Typography role="status">
+                      {t('library:printLoading')}
+                    </Typography>
+                  }
+                >
+                  <PrintSlipPage profile={profile} />
                 </Suspense>
               }
             />

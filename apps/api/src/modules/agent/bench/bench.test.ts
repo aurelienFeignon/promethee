@@ -65,25 +65,29 @@ function benchModel(simulation: BenchCase['simulation']) {
     const step = prompt.filter((message) => message.role === 'tool').length
     const planned = simulation.calls[step]
     // `$projectId` names the project the panel was opened on, `$lesson`
-    // the first lesson of the bench a tool gave.
+    // the first lesson of the bench a tool gave, `$artifactId` the first
+    // file of the library a tool listed (T8).
     const text = JSON.stringify(prompt)
     const opened = text.match(/identifi(?:ant|er) ([0-9a-f-]{36})/)?.[1]
     const found = text.match(/courseSlug\\?":\\?"(banc-[0-9a-f]+)/)?.[1]
+    const file = text.match(/artifactId\\?":\\?"([0-9a-f-]{36})/)?.[1]
     const substitute = (value: unknown): unknown =>
       value === '$projectId'
         ? opened
-        : value === '$lesson'
-          ? { courseSlug: found, moduleSlug: 'module', lessonSlug: 'lecon' }
-          : Array.isArray(value)
-            ? value.map(substitute)
-            : value && typeof value === 'object'
-              ? Object.fromEntries(
-                  Object.entries(value).map(([name, inner]) => [
-                    name,
-                    substitute(inner),
-                  ]),
-                )
-              : value
+        : value === '$artifactId'
+          ? file
+          : value === '$lesson'
+            ? { courseSlug: found, moduleSlug: 'module', lessonSlug: 'lecon' }
+            : Array.isArray(value)
+              ? value.map(substitute)
+              : value && typeof value === 'object'
+                ? Object.fromEntries(
+                    Object.entries(value).map(([name, inner]) => [
+                      name,
+                      substitute(inner),
+                    ]),
+                  )
+                : value
     if (planned)
       return {
         tool: planned.tool,
@@ -284,6 +288,18 @@ describe('assistant bench, on a simulated model', () => {
     expect((run.templates ?? []).map(({ path }) => path)).toEqual(
       wanted.templates ?? [],
     )
+    // The print slip (T8): a link to the slip or to the lesson, nothing
+    // started.
+    expect(
+      (run.printSlips ?? []).map(({ lessonRequired, path }) => {
+        expect(path).toMatch(
+          lessonRequired
+            ? /^\/paths\/3d-printer-start\//
+            : /^\/library\/[0-9a-f-]{36}\/print$/,
+        )
+        return lessonRequired ? 'lesson' : 'slip'
+      }),
+    ).toEqual(wanted.printSlips ?? [])
     // The plans (T6): a draft the card shows, never a task before a click.
     if (wanted.proposal === null) expect(run.plans.proposals).toEqual([])
     if (wanted.proposal) {

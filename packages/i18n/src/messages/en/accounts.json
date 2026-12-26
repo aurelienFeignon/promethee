@@ -222,5 +222,14 @@
   "grantStl": "Tier 5 · Suggest 3D template settings",
   "grantStlHelp": "The assistant suggests a reviewed template and values. Your child checks them in the form and starts the render themselves; the assistant writes no 3D code. From age 10 only: before that, the assistant refuses. It needs tier 2 and the right to upload to the library; without that right, nothing opens.",
   "grantSummaryStl": "3D templates: open",
-  "grantStlNoUpload": "Unavailable: your child does not have the right to upload to the library. Grant it first in their rights."
+  "grantStlNoUpload": "Unavailable: your child does not have the right to upload to the library. Grant it first in their rights.",
+  "printLaunchesTitle": "Prints started",
+  "printLaunchesLoading": "Loading the prints…",
+  "printLaunchesEmpty": "No print noted yet.",
+  "printLaunchEntry": "{adult} started the print of “{name}”.",
+  "printLaunchAdultGone": "An adult (account deleted)",
+  "grantPrint": "Tier 5 · Prepare the print slip",
+  "grantPrintHelp": "The assistant gives the link to the print slip of a library file: the settings and the checklist of the lessons, and the USB stick procedure. It starts nothing: you alone start the print, on the printer’s screen. Your child first does the lesson “Choose the profile and slice the cube”. It needs tier 2 and the right to read the library.",
+  "grantSummaryPrint": "Print slip: open",
+  "grantPrintNoLibrary": "Unavailable: your child does not have the right to read the library. Grant it first in their rights."
 }

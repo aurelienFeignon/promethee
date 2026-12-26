@@ -209,9 +209,27 @@ const baseInstructions = {
 
 /**
  * Version of the adult's instructions: any change bumps it (ADR 0006,
- * « Banc d’essai »). T6 adds the rule of the plans, T7 the templates.
+ * « Banc d’essai »). T6 adds the rule of the plans, T7 the templates, T8
+ * the print slip.
  */
-export const adultPromptVersion = 'adult-2026-12-25.4'
+export const adultPromptVersion = 'adult-2026-12-25.5'
+
+/**
+ * The rule of `slip_prepare` (T8), given only when the turn offers
+ * it: a slip to read with the adult, never a print started by the tool.
+ */
+const printInstructions = {
+  fr: [
+    'Pour préparer l’impression d’un fichier de la bibliothèque, tu peux donner son bon d’impression avec slip_prepare : appelle-le d’abord sans fichier pour lire la liste.',
+    'L’outil ne lance rien et n’envoie rien à l’imprimante : il donne le lien du bon, qui reprend les réglages, la check-list et la procédure par clé USB des leçons. Donne le lien tel quel. Seul l’adulte lance l’impression, sur l’écran de la machine : si on te demande de la lancer, dis que tu ne le peux pas.',
+    'N’invente aucun réglage : ce sont ceux de la leçon. Ne présente jamais l’impression comme sûre ni sa réussite comme certaine, et ne présente jamais le code d’accès de l’imprimante comme une protection. Si l’outil répond LESSON_REQUIRED, renvoie à la leçon donnée.',
+  ].join('\n'),
+  en: [
+    'To prepare the print of a library file, you may give its print slip with slip_prepare: call it first without a file to read the list.',
+    'The tool starts nothing and sends nothing to the printer: it gives the link to the slip, which repeats the settings, the checklist and the USB stick procedure of the lessons. Give the link as it is. Only the adult starts the print, on the printer’s screen: if you are asked to start it, say you cannot.',
+    'Never make up a setting: they are those of the lesson. Never present the print as safe nor its success as certain, and never present the printer’s access code as a protection. If the tool answers LESSON_REQUIRED, point to the lesson it gives.',
+  ].join('\n'),
+}
 
 /**
  * The rule of `stl_template_suggest` (T7), given only when the turn
@@ -287,12 +305,14 @@ function instructions(
   context: AgentContext | undefined,
   withPlans = false,
   withTemplates = false,
+  withPrint = false,
 ) {
   return [
     baseInstructions[locale],
     ...(withTools ? [toolInstructions[locale]] : []),
     ...(withPlans ? [planInstructions[locale]] : []),
     ...(withTemplates ? [templateInstructions[locale]] : []),
+    ...(withPrint ? [printInstructions[locale]] : []),
     ...(context ? [contextLine(context, locale)] : []),
   ].join('\n')
 }
@@ -307,6 +327,8 @@ interface Instructed {
   withTemplates: boolean
   /** The child holds `ai.stl` but is too young for every template. */
   templatesTooYoung: boolean
+  /** The turn offers `slip_prepare` (T8). */
+  withPrint: boolean
   context: AgentContext | undefined
   /** The published lesson of a child's page (T5, A1). */
   lesson?: object
@@ -583,6 +605,7 @@ export function createAgentService({
             options.context,
             options.withPlans,
             options.withTemplates,
+            options.withPrint,
           ),
       }
     return {
@@ -798,6 +821,7 @@ export function createAgentService({
           withTools &&
           !('stl_template_suggest' in toolSet) &&
           can(actor, 'ai.stl', access),
+        withPrint: 'slip_prepare' in toolSet,
         context,
         ...(lesson && { lesson }),
         at,

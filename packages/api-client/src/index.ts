@@ -61,6 +61,9 @@ import {
   parentCodeStateSchema,
   planDecisionResultSchema,
   planProposalsSchema,
+  printLaunchSchema,
+  printLaunchesSchema,
+  printSlipSchema,
 } from '@promethee/contracts'
 import type {
   PlanDecision,
@@ -93,13 +96,21 @@ import type {
 
 import type {
   PracticalStage,
+  PrintLaunchInput,
   ProjectInput,
   TaskInput,
   TaskUpdate,
 } from '@promethee/contracts'
 export type {
+  AgentPrintNotice,
   AgentProposalNotice,
   AgentTemplateNotice,
+  PrintLaunch,
+  PrintLaunches,
+  PrintLaunchInput,
+  PrintQuote,
+  PrintSlip,
+  PrintSlipSheet,
   AssistantPlan,
   PlanDecision,
   PlanHazard,
@@ -234,6 +245,11 @@ export {
   templateSafetyPlaces,
   templateSourceSchema,
   templateValuesSchema,
+  printSettingIds,
+  printSlipLesson,
+  printSlipLessonPath,
+  printSlipPath,
+  printSlipSheetSchema,
 } from '@promethee/contracts'
 export type {
   Localized,
@@ -273,6 +289,9 @@ export const childConversationKey = (
 /** Journal of a child; a child reading its own passes its id twice. */
 export const journalKey = (userId: string, childId: string) =>
   ['privilege-journal', userId, childId] as const
+/** Prints started for a child (T8); a child passes its id twice. */
+export const printLaunchesKey = (userId: string, childId: string) =>
+  ['print-launches', userId, childId] as const
 
 /** Error code of a failed request, INTERNAL_ERROR when it is unexpected. */
 export function errorCode(error: unknown): ApiErrorCode {
@@ -671,6 +690,27 @@ export function createApiClient(options: ClientOptions) {
         throw new ApiError('INVALID_RESPONSE', status)
       return body
     },
+    /**
+     * The print slip of a file (T8): the API checks the file again. It
+     * starts nothing: Prométhée sends nothing to the printer.
+     */
+    getPrintSlip: (id: string, signal?: AbortSignal) =>
+      parse(
+        request(`/artifacts/${encodeURIComponent(id)}/print-slip`, { signal }),
+        printSlipSchema,
+      ),
+    /**
+     * The adult says it started the print: its parent code on a child's
+     * account, a tick and the child on its own.
+     */
+    recordPrintLaunch: (id: string, payload: PrintLaunchInput) =>
+      parse(
+        request(`/artifacts/${encodeURIComponent(id)}/print-launches`, {
+          method: 'POST',
+          payload,
+        }),
+        printLaunchSchema,
+      ),
     artifactDownloadUrl: (id: string) =>
       `${prefix}/artifacts/${encodeURIComponent(id)}/download`,
     /** Server-Sent Events stream of the realtime notices (ADR 0002). */
@@ -1058,6 +1098,15 @@ export function createApiClient(options: ClientOptions) {
         request(`${childPath(child)}/journal?page=${page}`, { signal }),
         journalSchema,
       ),
+    getChildPrintLaunches: (
+      child: string,
+      page: number,
+      signal?: AbortSignal,
+    ) =>
+      parse(
+        request(`${childPath(child)}/print-launches?page=${page}`, { signal }),
+        printLaunchesSchema,
+      ),
     listChildDevices: (child: string, signal?: AbortSignal) =>
       parse(request(`${childPath(child)}/devices`, { signal }), devicesSchema),
     revokeChildDevice: (child: string, id: string) =>
@@ -1128,6 +1177,11 @@ export function createApiClient(options: ClientOptions) {
       parse(request('/me/oversight', { signal }), oversightSchema),
     getMyJournal: (page: number, signal?: AbortSignal) =>
       parse(request(`/me/journal?page=${page}`, { signal }), journalSchema),
+    getMyPrintLaunches: (page: number, signal?: AbortSignal) =>
+      parse(
+        request(`/me/print-launches?page=${page}`, { signal }),
+        printLaunchesSchema,
+      ),
     /** The adult's provider keys: metadata only, never the key. */
     listCredentials: (signal?: AbortSignal) =>
       parse(

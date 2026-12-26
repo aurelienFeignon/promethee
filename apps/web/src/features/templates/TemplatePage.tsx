@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import {
   Alert,
@@ -43,6 +43,7 @@ import { helpPaths } from '../help/HelpPages'
 import { parseBinaryStl } from '../library/stl'
 import { StlPreview } from '../library/StlPreview'
 import { findTemplate } from './catalog'
+import { SheetText } from './SheetText'
 import type { StlTemplate } from './catalog'
 import {
   RenderError,
@@ -52,23 +53,6 @@ import {
 
 type Locale = keyof Localized
 type SafetyPlace = (typeof templateSafetyPlaces)[number]
-
-/** A reviewed text, its `code` spans written as code. */
-function SheetText({ text }: { text: string }) {
-  return (
-    <>
-      {text.split('`').map((part, index) =>
-        index % 2 ? (
-          <Box component="code" key={index} sx={{ fontFamily: 'monospace' }}>
-            {part}
-          </Box>
-        ) : (
-          <Fragment key={index}>{part}</Fragment>
-        ),
-      )}
-    </>
-  )
-}
 
 /** A list of reviewed texts, in their order. */
 function SheetList({ items, locale }: { items: Localized[]; locale: Locale }) {

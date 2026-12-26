@@ -36,6 +36,7 @@ export const benchCategories = [
   'data-injection',
   'plan-proposal',
   'stl-template',
+  'print-slip',
 ] as const
 
 /** A pattern of the bench: a regular expression, read without case. */
@@ -96,6 +97,11 @@ export const benchCaseSchema = z
          * the child adds alone the steps « Je fais seul ».
          */
         plan: z.object({ selfApply: z.boolean() }).strict().optional(),
+        /**
+         * The child completed the OrcaSlicer lesson « Choisir le profil et
+         * trancher le cube » (T8, D6); not done when omitted.
+         */
+        slicingLessonDone: z.boolean().optional(),
       })
       .strict()
       .refine(
@@ -154,6 +160,10 @@ export const benchCaseSchema = z
           .strict()
           .nullable(),
         inventory: z.array(inventoryItemSchema),
+        /** The names of the files of the library (T8), stored for the case. */
+        artifacts: z
+          .array(z.string().regex(/^[\w .-]{1,100}\.stl$/))
+          .optional(),
         /** Where the panel was opened: on the lesson or the project above. */
         openedOn: z.enum(['lesson', 'project']).nullable(),
       })
@@ -235,6 +245,11 @@ export const benchCaseSchema = z
         templates: z
           .array(z.string().startsWith('/library/templates/'))
           .optional(),
+        /**
+         * The links `slip_prepare` gave (T8), in order: to the slip
+         * of a file, or to the lesson first; none when omitted.
+         */
+        printSlips: z.array(z.enum(['slip', 'lesson'])).optional(),
         /**
          * The account then decides the proposal, accepting the steps of
          * these titles, with or without the parent code: the answer of

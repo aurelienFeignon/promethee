@@ -17,18 +17,21 @@ import type { ApiErrorCode, Profile } from '@promethee/contracts'
 import type { ArtifactsRepository } from '@promethee/database'
 import { serializeArtifact as serialize } from './serialize.js'
 import type { ArtifactMetadata as Metadata } from './serialize.js'
-import { createMeshChecker } from './mesh-check.js'
 import type { MeshChecker, ServerMeshCheck } from './mesh-check.js'
 import { templateSources } from '@promethee/contracts/template-catalog'
 
 export interface ArtifactStorage {
   repository: ArtifactsRepository
   directory: string
-  /** The check of a template's STL (T7); a thread per check by default. */
+  /**
+   * The check of a template's STL (T7) and of a print slip (T8); a thread
+   * per check by default, shared by both.
+   */
   meshChecker?: MeshChecker
 }
 
 interface Options extends ArtifactStorage {
+  meshChecker: MeshChecker
   /** Profile the access hook authenticated for the request. */
   profileOf: (request: FastifyRequest) => Profile
 }
@@ -61,14 +64,9 @@ function meshRefusal(check: Exclude<ServerMeshCheck, { ok: true }>): {
 
 export const artifactsRoutes: FastifyPluginAsync<Options> = async (
   instance,
-  { repository, directory, profileOf, meshChecker },
+  { repository, directory, profileOf, meshChecker: meshes },
 ) => {
   const app = instance.withTypeProvider<ZodTypeProvider>()
-  const meshes =
-    meshChecker ??
-    createMeshChecker(undefined, (details) =>
-      instance.log.info(details, 'Template mesh checked'),
-    )
 
   app.addContentTypeParser(
     'application/octet-stream',

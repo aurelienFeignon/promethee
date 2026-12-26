@@ -63,6 +63,12 @@ it('announces loading, then lists files with their metadata', async () => {
     `/api/v1/artifacts/${uuid(1)}/download`,
   )
   expect(download.hasAttribute('download')).toBe(true)
+  // The print slip of the file (T8): a page, never a start.
+  expect(
+    screen
+      .getByRole('link', { name: 'Préparer l’impression de engrenage.stl' })
+      .getAttribute('href'),
+  ).toBe(`/library/${uuid(1)}/print`)
   expect(api.calls[0].url.searchParams.get('page')).toBe('1')
   expect(api.calls[0].url.searchParams.has('size')).toBe(false)
 })

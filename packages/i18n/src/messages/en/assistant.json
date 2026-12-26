@@ -132,5 +132,10 @@
   "templateOpen": "Open the template",
   "tool_stl_template_suggest_running": "Looking for a 3D template…",
   "tool_stl_template_suggest_ok": "Suggested 3D template settings",
-  "toolTarget_stl_template_suggest": "the 3D templates"
+  "toolTarget_stl_template_suggest": "the 3D templates",
+  "printSlipReady": "The assistant gives the print slip. Nothing is sent to the printer: read it with your adult, they are the one who starts the print.",
+  "printSlipOpen": "Open the print slip",
+  "tool_slip_prepare_running": "Preparing the print slip…",
+  "tool_slip_prepare_ok": "Gave the print slip",
+  "toolTarget_slip_prepare": "the print slip"
 }

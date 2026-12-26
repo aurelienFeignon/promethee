@@ -59,6 +59,14 @@ const childFields = {
   },
 } as const satisfies Prisma.UserSelect
 
+/** A print started, as the journal « who started » shows it (T8). */
+const printLaunchFields = {
+  id: true,
+  filename: true,
+  createdAt: true,
+  adult: { select: { displayName: true } },
+} as const satisfies Prisma.PrintLaunchSelect
+
 /**
  * Codes that need `code`, directly or not: revoked along with it. The
  * assistant's reads need `ai.chat` and their workshop code (ADR 0006).
@@ -180,7 +188,7 @@ export type PrivilegeChangeResult =
 export type AssistantGrantResult =
   | { result: 'saved' }
   | { result: 'blocked'; code: string }
-  | { result: 'credential' | 'birth' | 'autonomy' | 'upload' }
+  | { result: 'credential' | 'birth' | 'autonomy' | 'upload' | 'library' }
 
 export type ClaimResult =
   | { result: 'claimed' | 'joined'; childId: string }
@@ -517,6 +525,11 @@ export function createAccountsRepository(client: PrismaClient) {
          * `library.upload` only; false revokes it.
          */
         stl?: boolean
+        /**
+         * The print slip of tier 5 (T8): `ai.print.prepare`, opened with
+         * the child's `library.read` only; false revokes it.
+         */
+        print?: boolean
         noticeVersion: string
         /** Whether the child's birth month allows the mode AUTONOMOUS. */
         autonomyAllowed: (birth: BirthMonth) => boolean
@@ -576,12 +589,17 @@ export function createAccountsRepository(client: PrismaClient) {
           // The templates upload their part: they need the child's upload,
           // and a grant that asks them without it is refused, not trimmed.
           if (grant.stl && !holds('library.upload')) return { result: 'upload' }
+          // The print slip reads the library: refused without it, too.
+          if (grant.print && !holds('library.read'))
+            return { result: 'library' }
           const stl = Boolean(grant.stl)
+          const print = Boolean(grant.print)
           const wanted = [
             'ai.chat',
             ...reads,
             ...(plan ? ['ai.plan.propose'] : []),
             ...(stl ? ['ai.stl'] : []),
+            ...(print ? ['ai.print.prepare'] : []),
           ]
           const blocked = wanted.find((code) =>
             blockedFor(byCode.get(code), actorId, guardians),
@@ -677,6 +695,7 @@ export function createAccountsRepository(client: PrismaClient) {
               selfApply: plan.selfApply,
             })
           if (stl) await grantAndJournal('ai.stl')
+          if (print) await grantAndJournal('ai.print.prepare')
           return { result: 'saved' }
         },
       ),
@@ -730,6 +749,32 @@ export function createAccountsRepository(client: PrismaClient) {
       })
       return result.count === 1
     },
+    /**
+     * Records that the adult `adultId` started the print of a library
+     * file for `childId` (ADR 0006, T8): its name is kept with it.
+     */
+    recordPrintLaunch: (
+      launch: {
+        childId: string
+        adultId: string
+        artifactId: string
+        filename: string
+      },
+      now: Date,
+    ) =>
+      client.printLaunch.create({
+        data: { ...launch, createdAt: now },
+        select: printLaunchFields,
+      }),
+    /** One page of the prints started for a child, newest first. */
+    printLaunches: (childId: string, skip: number, take: number) =>
+      client.printLaunch.findMany({
+        where: { childId },
+        select: printLaunchFields,
+        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        skip,
+        take,
+      }),
     /** One page of the journal of a child, newest first. */
     journal: (childId: string, skip: number, take: number) =>
       client.privilegeEvent.findMany({
@@ -917,7 +962,8 @@ export function createAccountsRepository(client: PrismaClient) {
     /**
      * Daily purge: accounts pending for 30 days with their data (the
      * accounts from before the migration have no date and are all
-     * approved), expired invitations and the journal older than a year.
+     * approved), expired invitations, and the journal and the prints
+     * started older than a year.
      */
     purge: (now: Date) =>
       client.$transaction(async (transaction) => {
@@ -930,15 +976,19 @@ export function createAccountsRepository(client: PrismaClient) {
         const invitations = await transaction.guardianLink.deleteMany({
           where: { status: 'PENDING', inviteExpiresAt: { lte: now } },
         })
+        const yearAgo = new Date(now.getTime() - journalRetentionMs)
         const events = await transaction.privilegeEvent.deleteMany({
-          where: {
-            createdAt: { lte: new Date(now.getTime() - journalRetentionMs) },
-          },
+          where: { createdAt: { lte: yearAgo } },
+        })
+        // The prints started are kept as long as the journal (T8).
+        const prints = await transaction.printLaunch.deleteMany({
+          where: { createdAt: { lte: yearAgo } },
         })
         return {
           accounts: accounts.count,
           invitations: invitations.count,
           events: events.count,
+          prints: prints.count,
         }
       }),
   }

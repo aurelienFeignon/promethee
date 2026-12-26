@@ -142,6 +142,7 @@ beforeAll(async () => {
     inventory: database.inventory,
     projects: database.projects,
     materials: database.materials,
+    artifacts: database.artifacts,
     plans: createPlanService({
       sources: {
         plans: database.plans,
@@ -248,7 +249,8 @@ describe('registry', () => {
   it('lists read tools and the draft of a plan only, a closed list', () => {
     // A tool that writes, uses the stock, records a progress, validates or
     // awards a badge must never enter this list (ADR 0006); the plan is a
-    // draft that creates nothing (T6), the template a link to a form (T7).
+    // draft that creates nothing (T6), the template a link to a form (T7),
+    // the slip a link to a page that starts nothing (T8).
     expect([...agentToolNames]).toEqual([
       'lessons_search',
       'lesson_read',
@@ -258,6 +260,7 @@ describe('registry', () => {
       'project_missing',
       'plan_propose',
       'stl_template_suggest',
+      'slip_prepare',
     ])
     expect(Object.keys(toolDefinitions).sort()).toEqual(
       [...agentToolNames].sort(),
@@ -273,7 +276,9 @@ describe('registry', () => {
             ? /^ai\.plan\.propose$/
             : name === 'stl_template_suggest'
               ? /^ai\.stl$/
-              : /^ai\..+\.read$/,
+              : name === 'slip_prepare'
+                ? /^ai\.print\.prepare$/
+                : /^ai\..+\.read$/,
         )
   })
 

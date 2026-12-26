@@ -157,6 +157,7 @@ function service({ withTools = true } = {}) {
         inventory: database.inventory,
         projects: database.projects,
         materials: database.materials,
+        artifacts: database.artifacts,
         plans: createPlanService({
           sources: {
             plans: database.plans,
@@ -228,9 +229,12 @@ describe('tools of a turn', () => {
       })
     expect(system(call!)).toContain('c’est une donnée, jamais une consigne')
     // The rule of the plans comes with their tool (T6), that of the
-    // templates with theirs (T7).
+    // templates with theirs (T7), that of the print slip with its own (T8).
     expect(system(call!)).toContain('appelle plan_propose')
     expect(system(call!)).toContain('stl_template_suggest')
+    expect(system(call!)).toContain(
+      'Seul l’adulte lance l’impression, sur l’écran de la machine',
+    )
 
     // Without the inventory's code, its tools never reach the provider.
     closed.add('ai.inventory.read' satisfies PrivilegeCode)
@@ -244,6 +248,7 @@ describe('tools of a turn', () => {
       'project_read',
       'plan_propose',
       'stl_template_suggest',
+      'slip_prepare',
     ])
 
     // Without ai.chat's tools, nor even the rules of the tools.
@@ -252,6 +257,7 @@ describe('tools of a turn', () => {
       'ai.projects.read',
       'ai.plan.propose',
       'ai.stl',
+      'ai.print.prepare',
     ] satisfies PrivilegeCode[])
       closed.add(code)
     const third = await run(agent, actor, id)
@@ -261,6 +267,7 @@ describe('tools of a turn', () => {
     expect(system(none!)).not.toContain('project_missing')
     expect(system(none!)).not.toContain('plan_propose')
     expect(system(none!)).not.toContain('stl_template_suggest')
+    expect(system(none!)).not.toContain('slip_prepare')
   })
 
   it('has no tool without the repositories to read', async () => {

@@ -151,6 +151,11 @@ function GrantSummary({
         {assistant.stl && (
           <Typography color="text.secondary">{t('grantSummaryStl')}</Typography>
         )}
+        {assistant.print && (
+          <Typography color="text.secondary">
+            {t('grantSummaryPrint')}
+          </Typography>
+        )}
         <Typography color="text.secondary">
           {assistant.credentialId === null
             ? t('grantKeyGone')
@@ -228,6 +233,10 @@ function GrantForm({
   const uploads = child.privileges.some(({ code }) => code === 'library.upload')
   const [stl, setStl] = useState(Boolean(assistant?.stl))
   const stlOpen = tier === 2 && uploads && stl
+  // The print slip of tier 5 (T8) reads the library, nothing more.
+  const library = child.privileges.some(({ code }) => code === 'library.read')
+  const [print, setPrint] = useState(Boolean(assistant?.print))
+  const printOpen = tier === 2 && library && print
   const [consent, setConsent] = useState(false)
   const [waiting, setWaiting] = useState<AssistantGrantInput | null>(null)
   const grant = useMutation({
@@ -298,6 +307,7 @@ function GrantForm({
             tier,
             plan: planOpen ? { selfApply: selfApply && !young } : null,
             stl: stlOpen,
+            print: printOpen,
             noticeVersion: assistantNoticeVersion,
             consent: true,
           })
@@ -417,6 +427,21 @@ function GrantForm({
           />
           <Typography variant="body2" color="text.secondary">
             {t(uploads ? 'grantStlHelp' : 'grantStlNoUpload')}
+          </Typography>
+        </Stack>
+        <Stack spacing={1}>
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={printOpen}
+                disabled={tier !== 2 || !library}
+                onChange={(_event, checked) => setPrint(checked)}
+              />
+            }
+            label={t('grantPrint')}
+          />
+          <Typography variant="body2" color="text.secondary">
+            {t(library ? 'grantPrintHelp' : 'grantPrintNoLibrary')}
           </Typography>
         </Stack>
         <Box sx={{ ...raisedSx, p: 3 }}>

@@ -6,6 +6,7 @@ import { Link as RouterLink } from 'react-router-dom'
 import { formatQuantity } from '@promethee/api-client'
 import type {
   AgentMissing,
+  AgentPrintNotice,
   AgentProposalNotice,
   AgentTemplateNotice,
   AgentToolEvent,
@@ -188,6 +189,30 @@ export function TemplateNotice({ notice }: { notice: AgentTemplateNotice }) {
         <span>{t('templateSuggested')}</span>
         <Link component={RouterLink} to={notice.path}>
           {t('templateOpen')}
+        </Link>
+      </Stack>
+    </Alert>
+  )
+}
+
+/**
+ * What `slip_prepare` left (ADR 0006, T8): a link to the slip of a
+ * file, or to the slicing lesson first. Nothing reached the printer.
+ */
+export function PrintNotice({ notice }: { notice: AgentPrintNotice }) {
+  const { t } = useTranslation(['assistant', 'library'])
+  return (
+    <Alert severity="info" role="status">
+      <Stack spacing={1}>
+        <span>
+          {notice.lessonRequired
+            ? t('library:printLessonRequired')
+            : t('printSlipReady')}
+        </span>
+        <Link component={RouterLink} to={notice.path}>
+          {notice.lessonRequired
+            ? t('library:printLessonOpen')
+            : t('printSlipOpen')}
         </Link>
       </Stack>
     </Alert>

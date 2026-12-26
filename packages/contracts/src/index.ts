@@ -67,6 +67,8 @@ export const errorCodeSchema = z.enum([
   'MESH_CHECK_FAILED',
   'MESH_CHECK_BUSY',
   'UPLOAD_REQUIRED',
+  'LIBRARY_REQUIRED',
+  'LESSON_REQUIRED',
 ])
 export const errorSchema = z.object({
   error: z.object({
@@ -269,3 +271,5 @@ export * from './assistant-notice.js'
 export * from './stl-templates.js'
 
 export * from './stl-mesh.js'
+
+export * from './print-slip.js'

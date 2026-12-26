@@ -332,6 +332,29 @@ it('loads the lesson player on demand', async () => {
   expect(screen.getByRole('button', { name: 'Continuer' })).toBeTruthy()
 })
 
+it('loads the page of a template and of a print slip on demand', async () => {
+  const id = '3b1f6c2e-8d4a-4f0b-9a1c-000000000001'
+  mockApi({
+    ...workshopRoutes,
+    'GET /me': { body: learner },
+    [`GET /artifacts/${id}/print-slip`]: apiError('LESSON_REQUIRED', 409),
+  })
+  await renderWithProviders(<SessionGate />, { route: `/library/${id}/print` })
+  expect(
+    await screen.findByRole('heading', { level: 1, name: 'Apprendre d’abord' }),
+  ).toBeTruthy()
+  cleanup()
+  await renderWithProviders(<SessionGate />, {
+    route: '/library/templates/phone-stand',
+  })
+  expect(
+    await screen.findByRole('heading', {
+      level: 1,
+      name: 'Support de téléphone',
+    }),
+  ).toBeTruthy()
+})
+
 it('reads the profile again when a privilege is refused', async () => {
   let privileges: string[] = [...learner.privileges]
   const api = mockApi({

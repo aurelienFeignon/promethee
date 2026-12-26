@@ -83,6 +83,8 @@ model User {
   agentConversations       AgentConversation[]
   agentUsage               AgentUsage[]
   agentProposals           AgentProposal[]       @relation("ProposalAuthor")
+  printLaunches            PrintLaunch[]         @relation("PrintLaunchChild")
+  launchedPrints           PrintLaunch[]         @relation("PrintLaunchAdult")
 
   /// The daily purge looks up the accounts pending for 30 days.
   @@index([status, createdAt])
@@ -573,18 +575,46 @@ model PracticalReview {
 }
 
 model Artifact {
-  id           String              @id
-  filename     String
-  size         Int
-  triangles    Int
-  createdAt    DateTime            @default(now())
-  uploadedById String
-  uploadedBy   User                @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
-  projects     ProjectArtifact[]
-  realizations LessonRealization[]
+  id            String              @id
+  filename      String
+  size          Int
+  triangles     Int
+  createdAt     DateTime            @default(now())
+  uploadedById  String
+  uploadedBy    User                @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+  projects      ProjectArtifact[]
+  realizations  LessonRealization[]
+  printLaunches PrintLaunch[]
 
   @@index([createdAt, id])
   @@index([uploadedById])
+}
+
+/// Journal « who started » of a print (ADR 0006, T8): the adult says it
+/// started the print of a library file on the printer's screen, for a
+/// child; Prométhée sends nothing to the printer. Append-only, shown alike
+/// to the child and its guardians, kept a year like the privilege journal.
+model PrintLaunch {
+  id         String    @id @default(uuid())
+  childId    String
+  /// The adult who started it: the one whose parent code was typed on the
+  /// child's account, or who ticked on its own; null once it is deleted.
+  adultId    String?
+  /// Null once the file is gone; its name stays below.
+  artifactId String?
+  /// The name of the file when the print was started.
+  filename   String
+  createdAt  DateTime
+  child      User      @relation("PrintLaunchChild", fields: [childId], references: [id], onDelete: Cascade)
+  adult      User?     @relation("PrintLaunchAdult", fields: [adultId], references: [id], onDelete: SetNull)
+  artifact   Artifact? @relation(fields: [artifactId], references: [id], onDelete: SetNull)
+
+  /// The journal of a child, newest first.
+  @@index([childId, createdAt, id])
+  @@index([adultId])
+  @@index([artifactId])
+  /// The purge of the entries older than a year.
+  @@index([createdAt])
 }
 
 model ProjectArtifact {

@@ -73,7 +73,9 @@ export type AgentFailure = z.infer<typeof agentFailureSchema>
 /**
  * Tools of the assistant (ADR 0006): the reads (T4), the proposal of a
  * plan (T6), a draft that creates nothing by itself, and the suggestion
- * of a reviewed 3D template (T7), a link to a form the child fills in. Names follow the
+ * of a reviewed 3D template (T7), a link to a form the child fills in,
+ * and the print slip of a library file (T8), a link to a page that starts
+ * nothing. Names follow the
  * providers' rule (letters, digits, `_` and `-`). A write, a use of the
  * stock, a progress, a validation or a badge never enters this list
  * (« Ce que l'agent ne fait jamais »).
@@ -87,6 +89,7 @@ export const agentToolNames = [
   'project_missing',
   'plan_propose',
   'stl_template_suggest',
+  'slip_prepare',
 ] as const
 export type AgentToolName = (typeof agentToolNames)[number]
 export const isAgentToolName = (name: string): name is AgentToolName =>
@@ -238,6 +241,22 @@ export const agentTemplateNoticeSchema = z.object({
 export type AgentTemplateNotice = z.infer<typeof agentTemplateNoticeSchema>
 
 /**
+ * The page `slip_prepare` links to (T8): the print slip of a file of
+ * the library, or the slicing lesson a child must do first. It starts
+ * nothing: Prométhée sends nothing to the printer.
+ */
+export const agentPrintNoticeSchema = z.object({
+  lessonRequired: z.boolean(),
+  path: z
+    .string()
+    .max(300)
+    .regex(
+      /^\/(?:library\/[0-9a-f-]{36}\/print|paths\/[a-z0-9-]+\/modules\/[a-z0-9-]+\/lessons\/[a-z0-9-]+)$/,
+    ),
+})
+export type AgentPrintNotice = z.infer<typeof agentPrintNoticeSchema>
+
+/**
  * A tool call as the stream tells it: `running` once the model asked for
  * it, then its end. `missing` carries the structured result of
  * `project_missing`, which the panel shows as chips; the stored message
@@ -253,6 +272,8 @@ export const agentToolEventSchema = z.object({
   proposal: agentProposalNoticeSchema.optional(),
   /** The form `stl_template_suggest` links to, prefilled, not checked. */
   template: agentTemplateNoticeSchema.optional(),
+  /** The print slip `slip_prepare` links to, or its lesson (T8). */
+  print: agentPrintNoticeSchema.optional(),
 })
 
 /**

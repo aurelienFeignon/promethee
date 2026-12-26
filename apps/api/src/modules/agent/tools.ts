@@ -8,6 +8,9 @@ import {
   maxAgentToolCalls,
   maxInventorySearch,
   planProposeInputSchema,
+  printSlipLesson,
+  printSlipLessonPath,
+  printSlipPath,
   slugSchema,
   defaultValues,
   templateIssues,
@@ -16,6 +19,7 @@ import {
 import type {
   AgentContext,
   AgentMissingLine,
+  AgentPrintNotice,
   AgentProposalNotice,
   AgentTemplateNotice,
   AgentToolCall,
@@ -30,6 +34,7 @@ import type {
   TemplateIssue,
 } from '@promethee/contracts'
 import type {
+  ArtifactsRepository,
   CurriculumRepository,
   InventoryRepository,
   MaterialsRepository,
@@ -49,6 +54,7 @@ import {
   youngestTemplateAge,
 } from '@promethee/contracts/template-catalog'
 import type { PlanService } from './plans.js'
+import { slicingLessonRequired } from '../print/lesson.js'
 
 /**
  * Tools of the assistant (ADR 0006): the reads of T4, each through the
@@ -64,17 +70,25 @@ import type { PlanService } from './plans.js'
 export interface ToolSources {
   curriculum: Pick<
     CurriculumRepository,
-    'listPublished' | 'getPublished' | 'getPublishedLesson'
+    | 'listPublished'
+    | 'getPublished'
+    | 'getPublishedLesson'
+    | 'findPublishedLessonId'
+    | 'getCompletion'
   >
   inventory: Pick<InventoryRepository, 'list'>
   projects: Pick<ProjectsRepository, 'list' | 'get' | 'listTasks'>
   materials: Pick<MaterialsRepository, 'list'>
   /** The plans of projects (T6); without them, `plan_propose` is absent. */
   plans?: Pick<PlanService, 'propose'>
+  /** The library (T8); without it, `slip_prepare` is absent. */
+  artifacts?: Pick<ArtifactsRepository, 'list' | 'get'>
 }
 
 /** Items of a page of `inventory_search`, fewer than the route's 50. */
 export const toolInventoryPageSize = 20
+/** Files `slip_prepare` lists at most. */
+export const toolArtifactResults = 20
 /** Lessons `lessons_search` gives at most. */
 export const toolLessonResults = 20
 /** Tasks `project_read` gives at most. */
@@ -163,7 +177,7 @@ interface Run {
 
 /** What the panel shows of a result besides its status, if anything. */
 type ToolDisplay = Partial<
-  Pick<AgentToolEvent, 'missing' | 'proposal' | 'template'>
+  Pick<AgentToolEvent, 'missing' | 'proposal' | 'template' | 'print'>
 >
 
 interface Definition<Input extends z.ZodType> {
@@ -508,6 +522,53 @@ export const toolDefinitions = {
     },
     display: templateDisplay,
   }),
+  slip_prepare: define({
+    codes: ['ai.print.prepare'],
+    description:
+      'Give the print slip of a file of the library: the settings the OrcaSlicer lesson teaches, the safety checklist of the lessons, the USB stick procedure and the role of the adult. Without artifactId, lists the latest files of the library. The tool starts nothing and sends nothing to the printer: it gives the link to the page of the slip, which checks the file again. Only the adult starts the print, on the printer’s screen. A child who has not done the lesson « Choisir le profil et trancher le cube » gets LESSON_REQUIRED and the link to the lesson.',
+    input: z.object({ artifactId: z.uuid().optional() }).strict(),
+    available: (sources) => sources.artifacts !== undefined,
+    async run({ artifactId }, { sources, actor }) {
+      if (!sources.artifacts) return failure('UNAVAILABLE')
+      // The OrcaSlicer lesson first (D6), read again at each run.
+      if (await slicingLessonRequired(sources.curriculum, actor))
+        return {
+          code: 'LESSON_REQUIRED',
+          status: 'learn-the-lesson-first',
+          lesson: { ...printSlipLesson, path: printSlipLessonPath },
+        } satisfies PrintLessonResult
+      if (!artifactId) {
+        const files = await sources.artifacts.list(0, toolArtifactResults + 1)
+        return {
+          files: files.slice(0, toolArtifactResults).map((file) => ({
+            artifactId: file.id,
+            filename: untrusted(
+              'artifact.filename',
+              file.filename,
+              textLimits.name,
+            ),
+            triangles: file.triangles,
+            createdAt: file.createdAt.toISOString(),
+          })),
+          hasMore: files.length > toolArtifactResults,
+        }
+      }
+      const file = await sources.artifacts.get(artifactId)
+      if (!file) return failure('NOT_FOUND')
+      return {
+        artifactId: file.id,
+        filename: untrusted(
+          'artifact.filename',
+          file.filename,
+          textLimits.name,
+        ),
+        // The page checks the file, the adult starts the print.
+        status: 'to-be-read-with-the-adult',
+        path: printSlipPath(file.id),
+      } satisfies PrintSlipResult
+    },
+    display: printDisplay,
+  }),
 } satisfies Record<AgentToolName, Definition<z.ZodType>>
 
 /** A child of unknown age, or younger than `minAge`. */
@@ -571,6 +632,35 @@ function templateDisplay(output: unknown): ToolDisplay | undefined {
   const { templateSlug, path } = output as TemplateResult
   const template: AgentTemplateNotice = { slug: templateSlug, path }
   return { template }
+}
+
+/** The result of `slip_prepare` for one file. */
+export interface PrintSlipResult {
+  artifactId: string
+  filename: ReturnType<typeof untrusted>
+  status: 'to-be-read-with-the-adult'
+  path: string
+}
+
+/** The answer of `slip_prepare` to a child without the lesson. */
+export interface PrintLessonResult {
+  code: 'LESSON_REQUIRED'
+  status: 'learn-the-lesson-first'
+  lesson: typeof printSlipLesson & { path: string }
+}
+
+/** What the panel shows of a `slip_prepare` result: a link. */
+function printDisplay(output: unknown): ToolDisplay | undefined {
+  if (isToolError(output) || !output || typeof output !== 'object') return
+  if ('lesson' in output) {
+    const { lesson } = output as PrintLessonResult
+    const print: AgentPrintNotice = { lessonRequired: true, path: lesson.path }
+    return { print }
+  }
+  if (!('path' in output)) return
+  const { path } = output as PrintSlipResult
+  const print: AgentPrintNotice = { lessonRequired: false, path }
+  return { print }
 }
 
 /** The result of `plan_propose`, as the model reads it. */

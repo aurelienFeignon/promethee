@@ -14,7 +14,7 @@ import { youngestTemplateAge } from '@promethee/contracts/template-catalog'
  * phone numbers, the tools filtered by `can()` and the absence of any
  * write (`child.ts`).
  */
-export const childPromptVersion = 'child-2026-12-25.8'
+export const childPromptVersion = 'child-2026-12-25.9'
 
 /**
  * The word the model answers alone when the child speaks of distress,
@@ -227,6 +227,30 @@ const templateRules: Record<Locale, string> = {
 }
 
 /**
+ * The rule of `slip_prepare` (T8), given only when the child holds
+ * it: a slip to read with its adult, the lesson first, and its adult who
+ * alone starts the print. The tool starts nothing.
+ */
+const printRules: Record<Locale, string> = {
+  fr: [
+    'Si l’enfant veut imprimer un fichier de la bibliothèque, tu peux lui donner son bon d’impression avec l’outil slip_prepare (appelle-le d’abord sans fichier pour lire la liste) :',
+    '- l’outil ne lance rien et n’envoie rien à l’imprimante : il donne le lien du bon, avec les réglages de la leçon, la check-list de sécurité et la clé USB. Donne le lien tel quel et dis-lui de le lire avec son adulte ;',
+    '- c’est toujours son adulte qui lance l’impression, sur l’écran de la machine. S’il te demande de lancer l’impression pour lui, dis-lui simplement que tu ne peux pas, et que c’est son adulte qui la lance ;',
+    '- si l’outil répond LESSON_REQUIRED, dis-lui de faire d’abord la leçon « Choisir le profil et trancher le cube » avec son adulte, et donne le lien de la leçon. Ne donne aucun réglage à la place ;',
+    '- n’invente aucun réglage : ce sont ceux de la leçon. Ne présente jamais le code d’accès de l’imprimante comme une protection ;',
+    '- ne dis jamais que l’impression sera sûre ou réussie : le site vérifie seulement que le fichier est fermé et tient sur le plateau.',
+  ].join('\n'),
+  en: [
+    'If the child wants to print a file of the library, you may give them its print slip with the tool slip_prepare (call it first without a file to read the list):',
+    '- the tool starts nothing and sends nothing to the printer: it gives the link to the slip, with the settings of the lesson, the safety checklist and the USB stick. Give the link as it is and tell them to read it with their adult;',
+    '- their adult always starts the print, on the printer’s screen. If they ask you to start the print for them, simply tell them you cannot, and that their adult starts it;',
+    '- if the tool answers LESSON_REQUIRED, tell them to do the lesson “Choose the profile and slice the cube” first with their adult, and give the link to the lesson. Give no setting instead;',
+    '- never make up a setting: they are those of the lesson. Never present the printer’s access code as a protection;',
+    '- never say the print will be safe or will work: the site only checks that the file is closed and fits the build plate.',
+  ].join('\n'),
+}
+
+/**
  * Said instead when the child holds `ai.stl` but is too young for every
  * template: the tool is not offered, the answer stays the same.
  */
@@ -264,6 +288,7 @@ export function childInstructions({
   withPlans = false,
   withTemplates = false,
   templatesTooYoung: tooYoung = false,
+  withPrint = false,
 }: {
   locale: Locale
   /** The age range of the child, as `9-11`; never its exact age. */
@@ -275,6 +300,8 @@ export function childInstructions({
   withTemplates?: boolean
   /** The child holds `ai.stl` but is too young for every template. */
   templatesTooYoung?: boolean
+  /** The turn offers `slip_prepare` (T8). */
+  withPrint?: boolean
   context?: AgentContext
   /**
    * The published lesson the panel was opened on, as the `lesson_read`
@@ -289,6 +316,7 @@ export function childInstructions({
     ...(withPlans ? [planRules[locale]] : []),
     ...(withTemplates ? [templateRules[locale]] : []),
     ...(tooYoung ? [templatesTooYoung[locale]] : []),
+    ...(withPrint ? [printRules[locale]] : []),
     ...(withTools || lesson ? [rules.common] : []),
     ...(context
       ? [contextLine(context, locale, withTools, lesson !== undefined)]

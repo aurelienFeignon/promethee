@@ -27,6 +27,7 @@ import type {
   ProjectsRepository,
 } from '@promethee/database'
 import { artifactsRoutes } from '../artifacts/routes.js'
+import { createMeshChecker } from '../artifacts/mesh-check.js'
 import type { ArtifactStorage } from '../artifacts/routes.js'
 import { projectsRoutes } from '../projects/routes.js'
 import { inventoryRoutes } from '../inventory/routes.js'
@@ -398,8 +399,17 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
     heartbeatMs: eventHeartbeatMs,
   })
 
-  if (artifacts)
-    await app.register(artifactsRoutes, { ...artifacts, profileOf })
+  // One check of the meshes, one at a time, for the uploads of the
+  // templates (T7) and the print slips (T8).
+  const storage = artifacts && {
+    ...artifacts,
+    meshChecker:
+      artifacts.meshChecker ??
+      createMeshChecker(undefined, (details) =>
+        instance.log.info(details, 'Mesh checked'),
+      ),
+  }
+  if (storage) await app.register(artifactsRoutes, { ...storage, profileOf })
 
   /** Opens a browser session for `account` and answers with its profile. */
   async function openSession(
@@ -480,8 +490,15 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       // The read tools read through the same functions as the routes.
       tools:
         curriculum && projects && inventory && materials
-          ? { curriculum, projects, inventory, materials }
+          ? {
+              curriculum,
+              projects,
+              inventory,
+              materials,
+              ...(storage && { artifacts: storage.repository }),
+            }
           : undefined,
+      ...(storage && { print: { artifacts: storage, accounts } }),
       notify: (notice) =>
         events.publish({ type: 'agent.message.completed', ...notice }),
       authOf,

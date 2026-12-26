@@ -81,6 +81,7 @@ function familyApi({
     ...Object.fromEntries(
       ids.flatMap((id) => [
         [`GET /children/${id}/journal`, emptyJournal],
+        [`GET /children/${id}/print-launches`, emptyJournal],
         [`GET /children/${id}/devices`, { body: [] }],
         [`GET /children/${id}/agent/conversations`, { body: conversations }],
       ]),
@@ -197,6 +198,7 @@ describe('the assistant of a child', () => {
         tier: 2,
         plan: null,
         stl: false,
+        print: false,
         noticeVersion: assistantNoticeVersion,
         consent: true,
       })
@@ -522,6 +524,80 @@ describe('the assistant of a child', () => {
       within(form).getByText(
         /n’a pas le droit de déposer dans la bibliothèque/,
       ),
+    ).toBeTruthy()
+  })
+
+  it('opens the print slip of tier 5 with the library, and says why not without it', async () => {
+    const reader = {
+      ...child,
+      privileges: [
+        {
+          code: 'library.read' as const,
+          mode: 'AUTONOMOUS' as const,
+          grantedAt: '2026-12-01T10:00:00.000Z',
+          grantedBy: 'Maman',
+        },
+      ],
+      assistant: { ...granted, tier: 2, plan: null, print: true },
+    }
+    const { calls } = familyApi({
+      children: [reader],
+      routes: {
+        [`PUT /children/${child.id}/assistant`]: () =>
+          apiError('NOTICE_OUTDATED', 409),
+      },
+    })
+    await renderWithProviders(<FamilyPage userId={parent.id} />)
+    const card = await screen.findByRole('region', { name: 'Louve' })
+    expect(
+      await within(card).findByText('Bon d’impression : ouvert'),
+    ).toBeTruthy()
+    expect(
+      await within(card).findByText('Aucune impression notée pour l’instant.'),
+    ).toBeTruthy()
+    await userEvent.click(
+      within(card).getByRole('button', { name: 'Modifier' }),
+    )
+    const form = await within(card).findByRole('form', {
+      name: 'Ouvrir l’assistant',
+    })
+    const print = within(form).getByRole('checkbox', {
+      name: 'Palier 5 · Préparer le bon d’impression',
+    })
+    expect(print).toHaveProperty('checked', true)
+    expect(within(form).getByText(/toi seul lances l’impression/)).toBeTruthy()
+    await userEvent.click(print)
+    await userEvent.click(
+      within(form).getByRole('checkbox', { name: /je donne mon accord/ }),
+    )
+    await userEvent.click(
+      within(form).getByRole('button', { name: 'Enregistrer' }),
+    )
+    await waitFor(() =>
+      expect(calls.find(({ method }) => method === 'PUT')?.body).toMatchObject({
+        tier: 2,
+        print: false,
+      }),
+    )
+    cleanup()
+    familyApi({
+      children: [{ ...child, assistant: { ...granted, tier: 2, plan: null } }],
+    })
+    await renderWithProviders(<FamilyPage userId={parent.id} />)
+    const other = await screen.findByRole('region', { name: 'Louve' })
+    await userEvent.click(
+      within(other).getByRole('button', { name: 'Modifier' }),
+    )
+    const closed = await within(other).findByRole('form', {
+      name: 'Ouvrir l’assistant',
+    })
+    expect(
+      within(closed).getByRole('checkbox', {
+        name: 'Palier 5 · Préparer le bon d’impression',
+      }),
+    ).toHaveProperty('disabled', true)
+    expect(
+      within(closed).getByText(/n’a pas le droit de lire la bibliothèque/),
     ).toBeTruthy()
   })
 

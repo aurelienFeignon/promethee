@@ -2,7 +2,8 @@ import { useId, useRef, useState } from 'react'
 import { Button, Stack, Typography } from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { createApiClient } from '@promethee/api-client'
+import { Link as RouterLink } from 'react-router-dom'
+import { createApiClient, printSlipPath } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { PageControls } from '../../components/PageControls'
 import { PageHeading } from '../../components/PageHeading'
@@ -65,6 +66,15 @@ export function LibraryPage({ userId }: { userId: string }) {
               client={client}
               heading="h2"
               details={t('by', { name: artifact.uploadedBy })}
+              action={
+                <Button
+                  component={RouterLink}
+                  to={printSlipPath(artifact.id)}
+                  startIcon={<WorkshopIcon icon="steps" />}
+                >
+                  {t('printPrepare', { name: artifact.filename })}
+                </Button>
+              }
               onPreview={() => {
                 setPreviewed(artifact)
                 setPreviewOpen(true)

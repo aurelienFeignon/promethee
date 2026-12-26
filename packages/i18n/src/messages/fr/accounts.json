@@ -222,5 +222,14 @@
   "grantStl": "Palier 5 · Proposer des réglages de gabarit 3D",
   "grantStlHelp": "L’assistant propose un gabarit relu et des valeurs. Ton enfant les vérifie dans le formulaire et lance lui-même le rendu ; l’assistant n’écrit aucun code 3D. À partir de 10 ans seulement : avant, l’assistant refuse. Il faut le palier 2 et le droit de déposer dans la bibliothèque ; sans ce droit, rien ne s’ouvre.",
   "grantSummaryStl": "Gabarits 3D : ouverts",
-  "grantStlNoUpload": "Indisponible : ton enfant n’a pas le droit de déposer dans la bibliothèque. Accorde-le d’abord dans ses droits."
+  "grantStlNoUpload": "Indisponible : ton enfant n’a pas le droit de déposer dans la bibliothèque. Accorde-le d’abord dans ses droits.",
+  "printLaunchesTitle": "Impressions lancées",
+  "printLaunchesLoading": "Chargement des impressions…",
+  "printLaunchesEmpty": "Aucune impression notée pour l’instant.",
+  "printLaunchEntry": "{adult} a lancé l’impression de « {name} ».",
+  "printLaunchAdultGone": "Un adulte (compte supprimé)",
+  "grantPrint": "Palier 5 · Préparer le bon d’impression",
+  "grantPrintHelp": "L’assistant donne le lien du bon d’impression d’un fichier de la bibliothèque : les réglages et la check-list des leçons, et la procédure par clé USB. Il ne lance rien : toi seul lances l’impression, sur l’écran de la machine. Ton enfant fait d’abord la leçon « Choisir le profil et trancher le cube ». Il faut le palier 2 et le droit de lire la bibliothèque.",
+  "grantSummaryPrint": "Bon d’impression : ouvert",
+  "grantPrintNoLibrary": "Indisponible : ton enfant n’a pas le droit de lire la bibliothèque. Accorde-le d’abord dans ses droits."
 }

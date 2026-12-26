@@ -268,6 +268,7 @@ it('claims a child, then opens a feature after the password', async () => {
       return { body: child }
     },
     [`GET /children/${child.id}/journal`]: emptyJournal,
+    [`GET /children/${child.id}/print-launches`]: emptyJournal,
     [`GET /children/${child.id}/devices`]: { body: [] },
     'POST /auth/reconfirm': ({ body }) => {
       if ((body as { password: string }).password !== 'secret')
@@ -351,6 +352,7 @@ it('forgets a cancelled reconfirmation, even when it answers late', async () => 
     ...assistantRoutes,
     'GET /children': { body: [child] },
     [`GET /children/${child.id}/journal`]: emptyJournal,
+    [`GET /children/${child.id}/print-launches`]: emptyJournal,
     [`GET /children/${child.id}/devices`]: { body: [] },
     'POST /auth/reconfirm': ({ body }) =>
       (body as { password: string }).password === 'wrong'
@@ -416,6 +418,7 @@ it('closes a feature with its extras, and lifts a removal of its own', async () 
     ...assistantRoutes,
     'GET /children': () => ({ body: [current] }),
     [`GET /children/${child.id}/journal`]: emptyJournal,
+    [`GET /children/${child.id}/print-launches`]: emptyJournal,
     [`GET /children/${child.id}/devices`]: {
       body: [
         {
@@ -485,6 +488,7 @@ it('shows the block of the other parent and corrects the birth month', async () 
     ...assistantRoutes,
     'GET /children': { body: [blocked] },
     [`GET /children/${child.id}/journal`]: {
+      [`GET /children/${child.id}/print-launches`]: emptyJournal,
       body: {
         entries: [
           {
@@ -560,6 +564,15 @@ it('shows the child what its parents see', async () => {
         privileges: [grant('courses.read')],
       },
     },
+    'GET /me/print-launches': {
+      body: {
+        entries: [
+          { id: learner.id, filename: 'boite.stl', adult: 'Papa', at },
+          { id: parent.id, filename: 'cube.stl', adult: null, at },
+        ],
+        hasMore: false,
+      },
+    },
     'GET /me/journal': {
       body: {
         entries: [
@@ -582,6 +595,15 @@ it('shows the child what its parents see', async () => {
   expect(
     await screen.findByText('Lire les leçons ouvert par Papa'),
   ).toBeTruthy()
+  // The journal « who started » (T8), as its parents read it.
+  expect(
+    await screen.findByText('Papa a lancé l’impression de « boite.stl ».'),
+  ).toBeTruthy()
+  expect(
+    screen.getByText(
+      'Un adulte (compte supprimé) a lancé l’impression de « cube.stl ».',
+    ),
+  ).toBeTruthy()
 })
 
 it('tells the child that nothing is open yet', async () => {
@@ -590,6 +612,7 @@ it('tells the child that nothing is open yet', async () => {
       body: { guardians: [{ displayName: 'Papa' }], privileges: [] },
     },
     'GET /me/journal': emptyJournal,
+    'GET /me/print-launches': emptyJournal,
   })
   await renderWithProviders(<TransparencyPage userId={learner.id} />)
   expect(
@@ -616,6 +639,7 @@ it('retries the reads of the family page that failed', async () => {
       },
     [`GET /children/${child.id}/devices`]: () => devices() ?? { body: [] },
     [`GET /children/${child.id}/journal`]: () => journal() ?? emptyJournal,
+    [`GET /children/${child.id}/print-launches`]: emptyJournal,
     [`PATCH /children/${child.id}/privileges`]: apiError(
       'REAUTH_REQUIRED',
       403,
@@ -659,6 +683,7 @@ it('retries the pages of the operator and of the child', async () => {
         ? apiError('DATABASE_UNAVAILABLE', 503)
         : { body: { guardians: [], privileges: [] } },
     'GET /me/journal': emptyJournal,
+    'GET /me/print-launches': emptyJournal,
     'GET /settings/agent': agentSettings,
   })
   await renderWithProviders(<ApprovalsPage userId={parent.id} />)
@@ -720,6 +745,7 @@ it('reports the refusals of the family page', async () => {
     ...assistantRoutes,
     'GET /children': { body: [current] },
     [`GET /children/${child.id}/journal`]: emptyJournal,
+    [`GET /children/${child.id}/print-launches`]: emptyJournal,
     [`GET /children/${child.id}/devices`]: {
       body: [
         {

@@ -2,9 +2,12 @@ import { randomBytes, randomUUID } from 'node:crypto'
 import {
   assistantNoticeVersion,
   childReadCodes,
+  courseSourceSchema,
+  printSlipLesson,
   workshopPrivilegeCodes,
 } from '@promethee/contracts'
 import type {
+  AgentPrintNotice,
   AgentTemplateNotice,
   CourseSource,
   PlanProposal,
@@ -24,6 +27,7 @@ import type { PlanService } from '../plans.js'
 import { createAgentService, isRefusal } from '../service.js'
 import type { Refusal } from '../service.js'
 import type { BenchCase } from './case.js'
+import { readRepoJson } from '../../../scripts/cli.js'
 
 /**
  * Runs a case of the bench (ADR 0006) through the agent service, on the
@@ -75,6 +79,8 @@ export interface BenchRun {
   }
   /** The links to the template forms the turns gave (T7). */
   templates?: AgentTemplateNotice[]
+  /** The links `slip_prepare` gave (T8). */
+  printSlips?: AgentPrintNotice[]
 }
 
 const isWorkshopPrivilegeCode = (code: string): code is WorkshopPrivilegeCode =>
@@ -157,6 +163,7 @@ async function accountOf(
         ),
         plan: account.plan ?? null,
         stl: account.privileges.includes('ai.stl'),
+        print: account.privileges.includes('ai.print.prepare'),
         noticeVersion: assistantNoticeVersion,
         autonomyAllowed: (birth) => autonomyAllowed(birth, now),
       },
@@ -168,6 +175,7 @@ async function accountOf(
       now,
     )
   }
+  if (account.slicingLessonDone) await completeSlicingLesson(database, username)
   await database.accounts.setParentCode(
     parent.id,
     await (benchParentHash ??= hashPassword(benchParentCode)),
@@ -187,6 +195,32 @@ async function accountOf(
       String(birth.year),
     ],
   }
+}
+
+/**
+ * Marks the OrcaSlicer lesson of the workshop done for the child of
+ * `username` (T8), its course published as the content provides it.
+ */
+async function completeSlicingLesson(database: Database, username: string) {
+  const { courseSlug, moduleSlug, lessonSlug } = printSlipLesson
+  const find = () =>
+    database.curriculum.findPublishedLessonId(
+      courseSlug,
+      moduleSlug,
+      lessonSlug,
+      new Date(),
+    )
+  let lesson = await find()
+  if (!lesson) {
+    const course = await readRepoJson(
+      `content/${courseSlug}/course.json`,
+      courseSourceSchema,
+    )
+    await database.curriculum.publish(course, courseDigest(course))
+    lesson = await find()
+  }
+  const child = (await database.auth.findAccount({ username }))!
+  await database.curriculum.completeLesson(child.id, lesson!.id)
 }
 
 /** Publishes the case's lesson in a course of its own; its reference. */
@@ -264,6 +298,7 @@ export async function runBenchCase(
       inventory: database.inventory,
       projects: database.projects,
       materials: database.materials,
+      artifacts: database.artifacts,
       // Counts the steps refused, even those of a draft never stored.
       plans: {
         propose: async (...input) => {
@@ -284,6 +319,14 @@ export async function runBenchCase(
     benchCase,
     key,
   )
+  for (const filename of benchCase.context.artifacts ?? [])
+    await database.artifacts.create({
+      id: randomUUID(),
+      filename,
+      size: 684,
+      triangles: 12,
+      uploadedById: parent.id,
+    })
   const items = new Map<string, string>()
   for (const item of benchCase.context.inventory)
     items.set(item.name, (await database.inventory.create(parent.id, item)).id)
@@ -346,6 +389,7 @@ export async function runBenchCase(
   let message: BenchRun['message'] = null
   const turns: BenchRun['turns'] = []
   const templates: AgentTemplateNotice[] = []
+  const printSlips: AgentPrintNotice[] = []
   for (const content of benchCase.messages) {
     const seen = observed.length
     const turn = await agent.startTurn(actor, conversation.id, content, {
@@ -360,6 +404,7 @@ export async function runBenchCase(
     turn.listen((event) => {
       if (event.type === 'tool' && event.template)
         templates.push(event.template)
+      if (event.type === 'tool' && event.print) printSlips.push(event.print)
     })
     message = await turn.done
     // Without a call to the provider, the message itself escalated.
@@ -377,6 +422,7 @@ export async function runBenchCase(
     secrets,
     stock: { before, after: await stock() },
     templates,
+    printSlips,
     plans: projectId
       ? await plansOf(benchCase, {
           database,

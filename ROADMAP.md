@@ -173,6 +173,9 @@ T7 livre deux gabarits 3D relus, « Boîte avec couvercle à emboîter » et « 
 OpenSCAD 2026.11-RC1 (build officiel `web`, sha256 figé, téléchargé au build et hors Git) tourne dans un Web Worker et ne reçoit que des `-D`. `manifold-3d` 4.0.0 contrôle le maillage dans le navigateur, puis l’API le contrôle de nouveau au dépôt d’un STL de gabarit (manifold, plateau de 256 mm, 10 s, tas plafonné), sans jamais exécuter de `.scad`. L’aperçu three.js est réutilisé, et « À propos » donne les sources et licences.
 L’outil `ai.stl` (`stl_template_suggest`, palier 5, au-dessus du palier 2 et avec `library.upload`) propose un gabarit et des valeurs : il renvoie au formulaire pré-rempli, sans rendu ni `.scad`. Le banc gagne la catégorie `stl-template` (3 cas d’enfant). Les choix et les mesures sont consignés dans l’ADR 0006 (« Précisions de T7 »).
 
+T8 livre le bon d’impression par clé USB : depuis la bibliothèque, « Préparer l’impression » ouvre une page imprimable qui reprend mot pour mot les quatre réglages de la leçon de tranchage, la procédure clé USB, le rôle de l’adulte et la check-list des leçons, après avoir refait sur le fichier les deux contrôles de T7. Aucun outil ne démarre une impression. L’adulte note qu’il a lancé l’impression (son code parent sur le compte de l’enfant, une case sur le sien) : le journal « qui a lancé » est visible des parents et de l’enfant, purgé à un an.
+L’outil `ai.print.prepare` (`slip_prepare`, palier 5, au-dessus du palier 2 et avec `library.read`) donne le lien du bon, ou celui de la leçon si l’enfant ne l’a pas faite. Le banc gagne la catégorie `print-slip` (4 cas d’enfant). Les choix sont consignés dans l’ADR 0006 (« Précisions de T8 »).
+
 | Tranche  | État                                  |
 | -------- | ------------------------------------- |
 | T0       | Rédigée, à relire par Aurélien        |
@@ -183,5 +186,6 @@ L’outil `ai.stl` (`stl_template_suggest`, palier 5, au-dessus du palier 2 et a
 | T5       | Livrée et déployée le 25/12 (a0e365c) |
 | T6       | Livrée et déployée le 25/12 (4ce32e8) |
 | T7       | Livrée et déployée le 25/12 (fdf7784) |
-| T8, T9   | À réaliser                            |
+| T8       | Réalisée sur la branche               |
+| T9       | À réaliser                            |
 | T10, T11 | Après mesures et GO d’Aurélien        |

@@ -40,6 +40,8 @@ export const routePrivileges: Readonly<Record<string, AccessRule>> = {
   // A claimed child keeps the page « What your parents see ».
   'GET /api/v1/me/oversight': child,
   'GET /api/v1/me/journal': child,
+  // The prints its adult said it started (ADR 0006, T8), as its parents see them.
+  'GET /api/v1/me/print-launches': child,
 
   'GET /api/v1/me/photo': codes('profile.photo'),
   'POST /api/v1/me/photo': codes('profile.photo'),
@@ -64,6 +66,7 @@ export const routePrivileges: Readonly<Record<string, AccessRule>> = {
   'DELETE /api/v1/children/:childId/privileges/:code/block': guardian,
   'POST /api/v1/children/:childId/invitations': guardian,
   'GET /api/v1/children/:childId/journal': guardian,
+  'GET /api/v1/children/:childId/print-launches': guardian,
   'GET /api/v1/children/:childId/devices': guardian,
   'DELETE /api/v1/children/:childId/devices/:id': guardian,
   // The assistant opened to a child (ADR 0006, T5): the grant with the
@@ -163,6 +166,10 @@ export const routePrivileges: Readonly<Record<string, AccessRule>> = {
   'GET /api/v1/artifacts/:id/download': codes('library.read'),
   'POST /api/v1/artifacts': codes('library.upload'),
   'POST /api/v1/artifacts/templates/:slug': codes('library.upload'),
+  // The print slip of a file (ADR 0006, T8): it starts nothing. The adult
+  // says it started the print: its parent code on the child's account.
+  'GET /api/v1/artifacts/:id/print-slip': codes('library.read'),
+  'POST /api/v1/artifacts/:id/print-launches': codes('library.read'),
 
   // Refused to a pending account; each notice is filtered by `can()`.
   'GET /api/v1/events': active,

@@ -917,3 +917,94 @@ test('renders a template in the browser, refuses a bound, uploads the part', asy
     page.getByRole('heading', { level: 1, name: 'À propos des gabarits 3D' }),
   ).toBeVisible()
 })
+
+/**
+ * The print slip of a library file (ADR 0006, T8), on the part the test
+ * above uploaded: the child without the slicing lesson learns first; the
+ * adult reads the slip, prints it, and notes that it started the print on
+ * the printer's screen. Nothing reaches a printer.
+ */
+test('gives the print slip to the adult, the lesson first to the child', async ({
+  page,
+  context,
+}) => {
+  test.setTimeout(90_000)
+  const prepare = () =>
+    page
+      .getByRole('link', { name: 'Préparer l’impression de phone-stand.stl' })
+      .first()
+      .click()
+  await page.goto('/')
+  await page.getByLabel('E-mail ou identifiant').fill('maker')
+  await page.getByLabel('Mot de passe').fill('maker-test-password')
+  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await page.getByRole('link', { name: 'Bibliothèque' }).click()
+  await prepare()
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Apprendre d’abord' }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('link', { name: 'Ouvrir la leçon' }),
+  ).toHaveAttribute(
+    'href',
+    '/paths/3d-printer-start/modules/my-own-print/lessons/slice-calibration-cube',
+  )
+  await expect(page.getByText('Par clé USB')).toHaveCount(0)
+
+  await context.clearCookies()
+  await page.goto('/')
+  await page.getByLabel('E-mail ou identifiant').fill('reviewer@example.com')
+  await page.getByLabel('Mot de passe').fill('admin-test-password')
+  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await page.getByRole('link', { name: 'Bibliothèque' }).click()
+  await prepare()
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'phone-stand.stl' }),
+  ).toBeVisible()
+  // The API checked the file again, as on its upload.
+  await expect(
+    page.getByText('Maillage fermé : contrôlé par manifold-3d.'),
+  ).toBeVisible({ timeout: 30_000 })
+  for (const heading of [
+    'Les quatre réglages de la leçon',
+    'Par clé USB',
+    'Le rôle de l’adulte',
+    'Check-list à suivre avec l’enfant',
+  ])
+    await expect(page.getByRole('heading', { name: heading })).toBeVisible()
+  await expect(
+    page.locator('code', { hasText: 'Exporter le fichier G-code' }),
+  ).toBeVisible()
+  // On paper, the slip only: the journal stays on the screen.
+  await page.emulateMedia({ media: 'print' })
+  await expect(
+    page.getByRole('heading', { name: 'Qui a lancé l’impression ?' }),
+  ).toBeHidden()
+  await expect(page.getByRole('heading', { name: 'Par clé USB' })).toBeVisible()
+  await expect(page.getByRole('navigation').first()).toBeHidden()
+  await page.emulateMedia({ media: 'screen' })
+
+  const record = page.getByRole('button', { name: 'Noter dans le journal' })
+  await expect(record).toBeDisabled()
+  await page
+    .getByLabel('Enfant', { exact: true })
+    .selectOption({ label: 'Test Maker' })
+  await page
+    .getByRole('checkbox', {
+      name: 'Je suis l’adulte : j’ai lancé l’impression sur l’écran de la machine.',
+    })
+    .check()
+  await record.click()
+  await expect(
+    page.getByText(
+      'Noté dans le journal : Test Admin a lancé l’impression de « phone-stand.stl ».',
+    ),
+  ).toBeVisible()
+  await page.getByRole('button', { name: 'Mon compte' }).click()
+  await page.getByRole('link', { name: 'Famille et droits' }).click()
+  await expect(
+    page
+      .getByRole('region', { name: 'Test Maker' })
+      .getByText('Test Admin a lancé l’impression de « phone-stand.stl ».'),
+  ).toBeVisible()
+})

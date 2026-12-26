@@ -30,6 +30,7 @@ import {
   childReadCodes,
   parentCodeInputSchema,
   parentCodeStateSchema,
+  printLaunchesSchema,
 } from '@promethee/contracts'
 import type { Device } from '@promethee/contracts'
 import type { AccountsRepository, AuthRepository } from '@promethee/database'
@@ -114,6 +115,7 @@ function serializeAssistant(child: ChildRecord, viewerId: string, now: Date) {
     reads,
     plan: planOf(held),
     stl: held.some(({ code }) => code === 'ai.stl'),
+    print: held.some(({ code }) => code === 'ai.print.prepare'),
     grantedBy: chat.grantedBy?.displayName ?? null,
     mine,
     credentialId: mine ? credentialOf(chat.config) : null,
@@ -239,6 +241,27 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
         journalPageSize + 1,
       ),
     )
+
+  /**
+   * A page of the prints started for a child, newest first (T8): the
+   * journal « who started », alike for the child and its guardians.
+   */
+  const printLaunchPage = async (childId: string, page: number) => {
+    const records = await accounts.printLaunches(
+      childId,
+      (page - 1) * journalPageSize,
+      journalPageSize + 1,
+    )
+    return {
+      entries: records.slice(0, journalPageSize).map((record) => ({
+        id: record.id,
+        filename: record.filename,
+        adult: record.adult?.displayName ?? null,
+        at: record.createdAt.toISOString(),
+      })),
+      hasMore: records.length > journalPageSize,
+    }
+  }
 
   /** Opens an invitation with `open`; false refuses it with `refuse`. */
   async function sendInvitation(
@@ -534,7 +557,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
     async (request, reply) => {
       const { childId } = request.params
       const { actor, credential } = authOf(request)
-      const { credentialId, mode, tier, plan, stl, noticeVersion } =
+      const { credentialId, mode, tier, plan, stl, print, noticeVersion } =
         request.body
       if (!reconfirmations.isFresh(credential))
         return reply.status(403).send({ error: { code: 'REAUTH_REQUIRED' } })
@@ -552,6 +575,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
           reads,
           plan: plan ?? null,
           stl: stl ?? false,
+          print: print ?? false,
           noticeVersion,
           autonomyAllowed: (birth) => autonomyAllowed(birth, new Date()),
         },
@@ -565,6 +589,8 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
         return reply.status(409).send({ error: { code: 'AUTONOMY_AGE' } })
       if (result.result === 'upload')
         return reply.status(409).send({ error: { code: 'UPLOAD_REQUIRED' } })
+      if (result.result === 'library')
+        return reply.status(409).send({ error: { code: 'LIBRARY_REQUIRED' } })
       if (result.result === 'blocked')
         return reply.status(409).send({
           error: {
@@ -726,6 +752,24 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
   )
 
   app.get(
+    '/children/:childId/print-launches',
+    {
+      schema: {
+        params: childParams,
+        querystring: journalQuery,
+        response: {
+          200: printLaunchesSchema,
+          400: errorSchema,
+          401: errorSchema,
+          403: errorSchema,
+        },
+      },
+    },
+    async (request) =>
+      printLaunchPage(request.params.childId, request.query.page),
+  )
+
+  app.get(
     '/children/:childId/devices',
     {
       schema: {
@@ -804,5 +848,22 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
     },
     async (request) =>
       journalPage(authOf(request).actor.id, request.query.page),
+  )
+
+  app.get(
+    '/me/print-launches',
+    {
+      schema: {
+        querystring: journalQuery,
+        response: {
+          200: printLaunchesSchema,
+          400: errorSchema,
+          401: errorSchema,
+          403: errorSchema,
+        },
+      },
+    },
+    async (request) =>
+      printLaunchPage(authOf(request).actor.id, request.query.page),
   )
 }

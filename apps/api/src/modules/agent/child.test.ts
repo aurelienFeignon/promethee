@@ -440,6 +440,30 @@ describe('instructions of the child’s assistant', () => {
     )
   })
 
+  it('give the rule of the print slip only with its tool (T8)', () => {
+    const base = { ageRange: '12-14' as const, withTools: true }
+    const fr = childInstructions({ ...base, locale: 'fr', withPrint: true })
+    for (const rule of [
+      'slip_prepare',
+      'l’outil ne lance rien et n’envoie rien à l’imprimante',
+      'c’est toujours son adulte qui lance l’impression',
+      'S’il te demande de lancer l’impression pour lui',
+      'LESSON_REQUIRED',
+      'Ne présente jamais le code d’accès de l’imprimante comme une protection',
+    ])
+      expect(fr).toContain(rule)
+    const en = childInstructions({ ...base, locale: 'en', withPrint: true })
+    for (const rule of [
+      'the tool starts nothing and sends nothing to the printer',
+      'their adult always starts the print',
+      'Never present the printer’s access code as a protection',
+    ])
+      expect(en).toContain(rule)
+    expect(childInstructions({ ...base, locale: 'fr' })).not.toContain(
+      'slip_prepare',
+    )
+  })
+
   it('say the age by a range only, or nothing when unknown', () => {
     const unknown = childInstructions({
       locale: 'fr',

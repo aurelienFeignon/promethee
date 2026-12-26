@@ -41,7 +41,7 @@ describe('assistant codes and tools', () => {
       'library.upload',
     ])
     // T4 opens the conversation and the three reads, T6 the plans, T7 the
-    // templates.
+    // templates, T8 the print slip.
     expect([...adultAssistantCodes]).toEqual([
       'ai.chat',
       'ai.lessons.read',
@@ -49,6 +49,7 @@ describe('assistant codes and tools', () => {
       'ai.projects.read',
       'ai.plan.propose',
       'ai.stl',
+      'ai.print.prepare',
     ])
   })
 

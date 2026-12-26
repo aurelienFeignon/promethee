@@ -287,10 +287,37 @@ describe('accounts repository', () => {
       await database.auth.findAccount({ username: kid.username }),
     ).not.toBeNull()
     expect(await database.accounts.journal(kid.id, 0, 10)).toHaveLength(1)
+    // The prints started are kept as long (T8).
+    const file = await database.artifacts.create({
+      id: randomUUID(),
+      filename: 'cube.stl',
+      size: 684,
+      triangles: 12,
+      uploadedById: guardian.id,
+    })
+    await database.accounts.recordPrintLaunch(
+      {
+        childId: kid.id,
+        adultId: guardian.id,
+        artifactId: file.id,
+        filename: file.filename,
+      },
+      now,
+    )
+    expect(await database.accounts.printLaunches(kid.id, 0, 10)).toEqual([
+      {
+        id: expect.any(String),
+        filename: 'cube.stl',
+        createdAt: now,
+        adult: { displayName: 'Adult' },
+      },
+    ])
     const year = await database.accounts.purge(
       new Date(now.getTime() + journalRetentionMs),
     )
     expect(year.events).toBeGreaterThanOrEqual(1)
+    expect(year.prints).toBeGreaterThanOrEqual(1)
     expect(await database.accounts.journal(kid.id, 0, 10)).toHaveLength(0)
+    expect(await database.accounts.printLaunches(kid.id, 0, 10)).toHaveLength(0)
   })
 })

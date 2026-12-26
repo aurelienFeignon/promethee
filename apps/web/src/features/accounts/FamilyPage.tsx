@@ -3,7 +3,12 @@ import { Alert, Box, Button, Stack, TextField, Typography } from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { childrenKey, errorCode, journalKey } from '@promethee/api-client'
+import {
+  childrenKey,
+  errorCode,
+  journalKey,
+  printLaunchesKey,
+} from '@promethee/api-client'
 import type { Child } from '@promethee/api-client'
 import { useApiClient } from '../../api'
 import { PageHeading } from '../../components/PageHeading'
@@ -11,7 +16,7 @@ import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { raisedSx } from '../../theme'
 import { BirthFields, type BirthValues } from './BirthFields'
-import { JournalList } from './JournalList'
+import { JournalList, PrintLaunchList } from './JournalList'
 import { AssistantGrantPanel } from './AssistantGrantPanel'
 import { ParentCodePanel } from './ParentCodePanel'
 import { PrivilegesPanel } from './PrivilegesPanel'
@@ -141,6 +146,17 @@ function ChildCard({ child, userId }: { child: Child; userId: string }) {
             queryKey={journalKey(userId, child.id)}
             load={(page, signal) =>
               client.getChildJournal(child.id, page, signal)
+            }
+          />
+        </Stack>
+        <Stack spacing={2}>
+          <Typography component="h3" variant="h6">
+            {t('printLaunchesTitle')}
+          </Typography>
+          <PrintLaunchList
+            queryKey={printLaunchesKey(userId, child.id)}
+            load={(page, signal) =>
+              client.getChildPrintLaunches(child.id, page, signal)
             }
           />
         </Stack>

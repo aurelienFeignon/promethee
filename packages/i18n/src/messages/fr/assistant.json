@@ -132,5 +132,10 @@
   "templateOpen": "Ouvrir le gabarit",
   "tool_stl_template_suggest_running": "Cherche un gabarit 3D…",
   "tool_stl_template_suggest_ok": "A proposé des réglages de gabarit 3D",
-  "toolTarget_stl_template_suggest": "les gabarits 3D"
+  "toolTarget_stl_template_suggest": "les gabarits 3D",
+  "printSlipReady": "L’assistant donne le bon d’impression. Rien n’est envoyé à l’imprimante : lis-le avec ton adulte, c’est lui qui lance l’impression.",
+  "printSlipOpen": "Ouvrir le bon d’impression",
+  "tool_slip_prepare_running": "Prépare le bon d’impression…",
+  "tool_slip_prepare_ok": "A donné le bon d’impression",
+  "toolTarget_slip_prepare": "le bon d’impression"
 }
