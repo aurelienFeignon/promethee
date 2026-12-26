@@ -26,7 +26,9 @@ function meshData(check: MeshCheck) {
   return {
     meshCheck: check.ok ? 'OK' : check.code,
     meshTriangles: check.ok ? check.triangles : null,
-    meshCheckReason: 'reason' in check ? check.reason : null,
+    // The schema reads at most 200 characters: a longer status of
+    // `manifold-3d` would make the verdict unreadable, checked again.
+    meshCheckReason: 'reason' in check ? check.reason.slice(0, 200) : null,
     meshSizeX: size?.[0] ?? null,
     meshSizeY: size?.[1] ?? null,
     meshSizeZ: size?.[2] ?? null,

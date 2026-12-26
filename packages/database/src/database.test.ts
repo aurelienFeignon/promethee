@@ -212,6 +212,17 @@ describe('the verdict kept on a file (T8)', () => {
       await database.artifacts.recordMeshCheck(id, check)
       expect(await database.artifacts.meshCheck(id)).toEqual(check)
     }
+    // A long status of `manifold-3d` is cut, so the verdict still reads.
+    await database.artifacts.recordMeshCheck(id, {
+      ok: false,
+      code: 'NOT_MANIFOLD',
+      reason: 'x'.repeat(500),
+    })
+    expect(await database.artifacts.meshCheck(id)).toEqual({
+      ok: false,
+      code: 'NOT_MANIFOLD',
+      reason: 'x'.repeat(200),
+    })
     // A row that no longer reads as a verdict: the file is checked again.
     await raw.artifact.update({ where: { id }, data: { meshCheck: 'GONE' } })
     expect(await database.artifacts.meshCheck(id)).toBeNull()

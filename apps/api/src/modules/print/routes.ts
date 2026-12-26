@@ -98,8 +98,11 @@ export const printRoutes: FastifyPluginAsync<PrintOptions> = async (
       const at = now()
       for (const [key, kept] of failed) if (kept.until <= at) failed.delete(key)
       failed.set(id, { check: checked, until: at + failedCheckMs })
-    } else await artifacts.repository.recordMeshCheck(id, checked)
-    return checked
+      return checked
+    }
+    await artifacts.repository.recordMeshCheck(id, checked)
+    // The verdict as kept: a long status of `manifold-3d` cut, as read.
+    return (await artifacts.repository.meshCheck(id)) ?? checked
   }
 
   /** The verdict of a file, checked once; null when the file is gone. */

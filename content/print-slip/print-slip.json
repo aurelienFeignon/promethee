@@ -229,11 +229,29 @@
         {
           "source": {
             "course": "my-first-print",
+            "lesson": "hello-printer",
+            "step": 4
+          },
+          "fr": "Je lis l’écran avant de toucher : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C. Une machine éteinte peut encore être chaude.",
+          "en": "I read the screen before touching: no print running, nozzle below 45 °C, bed below 40 °C. A machine that is switched off can still be hot."
+        },
+        {
+          "source": {
+            "course": "my-first-print",
             "lesson": "start-and-watch",
             "step": 1
           },
           "fr": "Vérifie que la face tournée vers le haut est celle choisie dans le trancheur",
           "en": "Check that the side facing up is the one chosen in the slicer"
+        },
+        {
+          "source": {
+            "course": "my-first-print",
+            "lesson": "hello-printer",
+            "step": 2
+          },
+          "fr": "Si une case manque, arrêtez-vous ici.",
+          "en": "If a box is missing, stop here."
         }
       ]
     },

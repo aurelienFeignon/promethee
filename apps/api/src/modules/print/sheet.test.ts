@@ -81,8 +81,25 @@ describe('the sheet of the print slip (T8)', () => {
     ])
     const texts = checklist.map(({ fr }) => fr)
     expect(new Set(texts).size).toBe(texts.length)
-    // The door and the temperatures before touching: one line, after.
-    expect(texts.filter((text) => text.includes('lis l’écran'))).toHaveLength(1)
+    // The screen read before touching: one line before the start, ahead
+    // of the side of the sheet, and one line after the print.
+    const moment = (id: string) =>
+      printSlipSheet.checklist
+        .find((entry) => entry.id === id)!
+        .quotes.map(({ fr }) => fr)
+    const before = moment('before')
+    const reads = (lines: string[]) =>
+      lines.filter((text) => text.includes('lis l’écran'))
+    expect(reads(before)).toHaveLength(1)
+    expect(
+      before.findIndex((text) => text.includes('lis l’écran')),
+    ).toBeLessThan(
+      before.findIndex((text) => text.startsWith('Vérifie que la face')),
+    )
+    expect(reads(moment('after'))).toHaveLength(1)
+    expect(reads([...moment('during'), ...moment('stop')])).toEqual([])
+    // A box missing stops everything: the last line before the start.
+    expect(before.at(-1)).toBe('Si une case manque, arrêtez-vous ici.')
     expect(
       texts.filter((text) => text.startsWith('Porte fermée, mains dehors')),
     ).toEqual([])
