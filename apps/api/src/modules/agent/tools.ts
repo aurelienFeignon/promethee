@@ -52,7 +52,7 @@ import { listItems } from '../inventory/read.js'
 import { readBill } from '../materials/bill.js'
 import { listProjects, readProject } from '../projects/read.js'
 import { folded } from '../projects/steps.js'
-import { ageAt } from '../auth/age.js'
+import { tooYoung } from '../auth/age.js'
 import {
   templateSource,
   templateSources,
@@ -60,7 +60,7 @@ import {
 } from '@promethee/contracts/template-catalog'
 import type { PlanService } from './plans.js'
 import { missingPrintLessons } from '../print/lesson.js'
-import type { MissingLessons } from '../print/lesson.js'
+import type { MissingLessons } from '../curriculum/lesson-gate.js'
 import { checkCircuitFor, tooYoungForCircuits } from '../circuit/service.js'
 
 /**
@@ -542,12 +542,7 @@ export const toolDefinitions = {
       if (!sources.artifacts) return failure('UNAVAILABLE')
       // The lessons first (D6), read again at each run.
       const lessons = await missingPrintLessons(sources.curriculum, actor)
-      if (lessons)
-        return {
-          code: 'LESSON_REQUIRED',
-          status: 'learn-the-lessons-first',
-          ...lessons,
-        } satisfies PrintLessonResult
+      if (lessons) return lessonRequired(lessons)
       if (!artifactId) {
         const files = await sources.artifacts.list(0, toolArtifactResults + 1)
         return {
@@ -583,7 +578,7 @@ export const toolDefinitions = {
   circuit_check: define({
     codes: ['ai.electronics.check'],
     description:
-      'Check an electronics diagram the child described, put by you as a netlist: its parts (a holder of AA or AAA cells, USB 5 V, resistors, LEDs with anode and cathode, buttons, switches, buzzers, motors, a micro:bit, a board) and the connections between their pins, like « R1.2 » and « LED1.anode ». Describe only what the child said; never add a part or a connection to fix the diagram. The workshop computes everything and runs nothing: it refuses any source other than AA or AAA cells (four at most) or USB 5 V, the mains, a bare lithium cell, a LiPo, etching or milling a board; otherwise it gives the problems and warnings, each with a hint, and the parts against the inventory (short: what is missing). Ask the hints as questions, one at a time. Repeat the disclaimer as it is: the tool checked the diagram, not the build. A refused diagram comes with a fixed answer: give it as it is. A child who has not done the lesson « Orienter une LED en simulation » gets LESSON_REQUIRED and the link to the lesson.',
+      'Check an electronics diagram the child described, put by you as a netlist: its parts (a holder of AA or AAA cells, USB 5 V, resistors, LEDs with anode and cathode, buttons, switches, buzzers, motors, a micro:bit, a board) and the connections between their pins, like « R1.2 » and « LED1.anode ». Describe only what the child said; never add a part or a connection to fix the diagram. The workshop computes everything and runs nothing: it refuses any source other than AA or AAA cells (four at most) or the computer’s USB 5 V, more than one source, a charger or a power bank, a button cell, the mains, a bare lithium cell, a LiPo, etching or milling a board; a cell that is not an AA or AAA marked 1.5 V, or one the child is unsure of, is put as cell « other »; otherwise it gives the problems and warnings, each with a hint, and the parts against the inventory (short: what is missing). Ask the hints as questions, one at a time. Repeat the disclaimer as it is: the tool checked the diagram, not the build. A refused diagram comes with a fixed answer: give it as it is. A child who has not done the lessons « Orienter une LED en simulation » and « Faire marcher la carte sur piles » gets LESSON_REQUIRED and the link to the first missing one.',
     input: circuitNetlistSchema,
     // A child below the course's age, or of unknown age, is not offered it.
     offeredTo: (actor) => !tooYoungForCircuits(actor),
@@ -592,12 +587,7 @@ export const toolDefinitions = {
       if ('gate' in result) {
         const { gate } = result
         if (gate.code === 'TOO_YOUNG') return failure('TOO_YOUNG')
-        return {
-          code: 'LESSON_REQUIRED',
-          status: 'learn-the-lesson-first',
-          missing: gate.missing,
-          path: gate.path,
-        } satisfies CircuitLessonResult
+        return lessonRequired(gate)
       }
       const { check } = result
       return {
@@ -633,36 +623,38 @@ export const toolDefinitions = {
  * corrected diagram, always the child's own look at it.
  */
 export const circuitHints: Record<CircuitIssueCode, string> = {
-  'short-circuit':
-    'The two terminals of this source are joined with nothing between them: ask where the current goes once it leaves the source. Batteries joined like this heat up: tell them to keep it on paper and to show it to their adult.',
-  'short-when-closed':
-    'Once the switch or button is closed, the two terminals of this source are joined with nothing between them: ask what the current crosses when it is pressed.',
+  'short-circuit': `The two terminals of this source are joined with nothing between them, more than 0.5 A estimated: a short circuit, which heats the source and the wires. If it is already built, tell them first to stop touching anything and call their adult. Otherwise ask where the current goes once it leaves the source, and tell them to keep it on paper.`,
+  'short-when-closed': `Once the switch or button is closed, the two terminals of this source are joined with nothing between them, more than 0.5 A estimated. If it is already built, tell them first to stop touching anything and call their adult. Otherwise ask what the current crosses when it is pressed.`,
+  'resistor-hot': `Resistors alone join the two terminals of this source and take more than an estimated 0.125 W: they heat up. If it is already built, tell them first to stop touching anything and call their adult. Otherwise ask which part should also be on this path.`,
   'led-no-resistor':
     'This LED has no resistor in series: ask which part limits the current, as in the lesson « Orienter une LED en simulation ».',
   'led-reversed':
     'This LED is the wrong way round: ask which of its pins, the anode or the cathode, faces the positive side.',
   'led-current-high':
-    'The estimated current, (V − Vf) / R, is above a prudent 15 mA: ask what happens to the current with a larger resistor, as in « Estimer le courant dans une LED ». It is an estimate, not a measure.',
+    'The estimated current, (source voltage − LED voltage) / R, is above a prudent 15 mA: ask what happens to the current with a larger resistor, as in « Estimer le courant dans une LED ». It is an estimate, not a measure.',
   'led-too-dim':
-    'The estimated current is under 1 mA: the LED may stay too dim to be seen. Ask what a smaller resistor, or a higher voltage within the workshop’s sources, would change.',
+    'The estimated current is under 1 mA: the LED may stay too dim to be seen. Ask what a smaller resistor would change.',
   'led-open-loop':
     'This LED is in no closed loop with a source: ask them to follow the loop with a pencil, from the positive terminal back to the negative one.',
   'pin-unconnected':
     'This pin is connected to nothing: ask where it should go, or whether the part is needed.',
   'no-source':
-    'The diagram has no source: ask what gives the current, AA or AAA cells in a holder, or USB 5 V.',
-  'two-sources':
-    'Two sources are in the diagram: the lessons unplug the batteries before plugging the USB cable. Ask them to choose one, with their adult.',
-  'board-voltage':
-    'More than 3 V reaches the 3V pin of the micro:bit: ask them to check with their adult how the board is powered (two AA or AAA cells, or its USB cable).',
+    'The diagram has no source: ask what gives the current, AA or AAA cells in a holder, or the computer’s USB 5 V.',
+  'board-voltage': `More than 3.3 V reaches a pin of the micro:bit: too much for the board. If it is already built, tell them first to stop touching anything and call their adult. Otherwise ask them to check with their adult how the board is powered (two AA or AAA cells, or its USB cable).`,
+  'board-reversed': `The + of the source reaches the GND pin of the micro:bit: the board is powered the wrong way round. If it is already built, tell them first to stop touching anything and call their adult. Otherwise ask where the + should go.`,
   'motor-on-board-pin':
     'A motor is connected straight to a pin of the micro:bit, which cannot give it enough current: ask them to check with their adult how the motor is driven.',
   'unknown-part':
     'The workshop cannot read this part: ask them to check its pins with their adult, in its documentation.',
   'label-voltage':
-    'A label names a voltage above the 6 V the workshop admits: ask them to show it to their adult. The workshop admits AA or AAA cells (four at most) and USB 5 V only.',
+    'A label names a voltage above the 6 V the workshop admits: ask them to show it to their adult. The workshop admits AA or AAA cells (four at most) or the computer’s USB 5 V only, one source per build.',
   'soldering-with-adult':
-    'The kit is soldered on a board: soldering is always done with the adult next to them, with lead-free solder, the iron on its stand, glasses on and fresh air.',
+    'The kit is soldered on a board: the adult switches the iron on and off, and the child solders only with the adult next to them, from start to end. Lead-free solder, a regulated iron on its stand, glasses on, fumes extracted or a window open, no food on the table. The iron stays hot long after it is switched off: never touch its tip.',
+  'motor-with-adult':
+    'A spinning motor is built with the adult next to them: fingers, hair and wires away from the shaft.',
+  'cut-legs':
+    'To cut the legs of a part: glasses on, with the adult next to them.',
+  'buzzer-ear': 'Tell them not to hold the buzzer against their ear.',
 }
 
 /** The result of `circuit_check` for a diagram checked. */
@@ -679,17 +671,11 @@ export interface CircuitResult {
   })[]
 }
 
-/** The answer of `circuit_check` to a child without the lesson. */
-export interface CircuitLessonResult extends MissingLessons<string> {
-  code: 'LESSON_REQUIRED'
-  status: 'learn-the-lesson-first'
-}
-
 /** What the panel shows of a `circuit_check` result: counts and a link. */
 function circuitDisplay(output: unknown): ToolDisplay | undefined {
   if (isToolError(output) || !output || typeof output !== 'object') return
-  if ('code' in output) {
-    const { path } = output as CircuitLessonResult
+  if (isLessonRequired(output)) {
+    const { path } = output
     return {
       circuit: {
         verdict: null,
@@ -714,13 +700,6 @@ function circuitDisplay(output: unknown): ToolDisplay | undefined {
       path: circuitCheckPath,
     },
   }
-}
-
-/** A child of unknown age, or younger than `minAge`. */
-const tooYoung = (actor: Actor, minAge: number) => {
-  if (actor.role !== 'CHILD') return false
-  const age = actor.birth && ageAt(actor.birth, new Date())
-  return age === null || age < minAge
 }
 
 /**
@@ -787,19 +766,34 @@ export interface PrintSlipResult {
   path: string
 }
 
-/** The answer of `slip_prepare` to a child without the lessons. */
-export interface PrintLessonResult extends MissingLessons {
+/**
+ * The answer of a tool to a child without its lessons (T8, T9): what is
+ * missing and the link to the first lesson, nothing done in their place.
+ */
+export interface LessonRequiredResult extends MissingLessons {
   code: 'LESSON_REQUIRED'
   status: 'learn-the-lessons-first'
 }
+const lessonRequired = ({
+  missing,
+  path,
+}: MissingLessons): LessonRequiredResult => ({
+  code: 'LESSON_REQUIRED',
+  status: 'learn-the-lessons-first',
+  missing,
+  path,
+})
+/** Whether a tool result is `lessonRequired`. */
+const isLessonRequired = (output: object): output is LessonRequiredResult =>
+  'code' in output && output.code === 'LESSON_REQUIRED'
 
 /** What the panel shows of a `slip_prepare` result: a link. */
 function printDisplay(output: unknown): ToolDisplay | undefined {
   if (isToolError(output) || !output || typeof output !== 'object') return
   if (!('path' in output)) return
-  const { path } = output as PrintSlipResult | PrintLessonResult
+  const { path } = output as PrintSlipResult | LessonRequiredResult
   const print: AgentPrintNotice = {
-    lessonRequired: !('artifactId' in output),
+    lessonRequired: isLessonRequired(output),
     path,
   }
   return { print }

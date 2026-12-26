@@ -2,6 +2,9 @@ import { z } from 'zod'
 import { parentCodeAttemptSchema } from './accounts.js'
 import { artifactSchema } from './artifacts.js'
 import { slugSchema } from './curriculum.js'
+import { lessonPathsOf } from './lesson-gate.js'
+import type { LessonNeeds } from './lesson-gate.js'
+import type { LessonRef } from './projects.js'
 import { serverMeshCheckSchema } from './stl-mesh.js'
 
 /**
@@ -12,18 +15,11 @@ import { serverMeshCheckSchema } from './stl-mesh.js'
  * inserts the stick and starts the print on the printer's screen.
  */
 
-/** A lesson of the workshop, by its slugs. */
-export interface PrintLessonRef {
-  courseSlug: string
-  moduleSlug: string
-  lessonSlug: string
-}
-
 const ref = (
   courseSlug: string,
   moduleSlug: string,
   lessonSlug: string,
-): PrintLessonRef => ({ courseSlug, moduleSlug, lessonSlug })
+): LessonRef => ({ courseSlug, moduleSlug, lessonSlug })
 
 /**
  * The lessons a child does first (D6), each met by one of its lessons:
@@ -51,24 +47,11 @@ export const printSlipLessons = [
       ref('3d-printer-start', 'my-own-print', 'slice-calibration-cube'),
     ],
   },
-] as const satisfies readonly {
-  id: string
-  lessons: readonly PrintLessonRef[]
-}[]
+] as const satisfies LessonNeeds
 export type PrintLessonNeed = (typeof printSlipLessons)[number]['id']
 
-/** The page of a lesson, on the site. */
-export const printLessonPath = ({
-  courseSlug,
-  moduleSlug,
-  lessonSlug,
-}: PrintLessonRef) =>
-  `/paths/${courseSlug}/modules/${moduleSlug}/lessons/${lessonSlug}`
-
 /** Every lesson a link of `LESSON_REQUIRED` may lead to. */
-export const printLessonPaths = printSlipLessons.flatMap(({ lessons }) =>
-  lessons.map(printLessonPath),
-)
+export const printLessonPaths = lessonPathsOf(printSlipLessons)
 
 /** The page of the slip of a file, on the site. */
 export const printSlipPath = (artifactId: string) =>

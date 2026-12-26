@@ -142,6 +142,6 @@
   "tool_circuit_check_ok": "Checked the diagram",
   "toolTarget_circuit_check": "the check of the diagram",
   "circuitChecked": "The assistant checked the diagram: {problems, plural, =0 {nothing to correct} one {# thing to correct} other {# things to correct}}, {warnings, plural, =0 {no point to look at} one {# point to look at} other {# points to look at}}.",
-  "circuitNothingFound": "The assistant found no problem in the diagram. It is no guarantee: show your build to your adult.",
+  "circuitNothingFound": "The assistant found no problem in the diagram. It is no guarantee: show your build to your adult before plugging it in.",
   "circuitPageOpen": "Open “Check my diagram”"
 }

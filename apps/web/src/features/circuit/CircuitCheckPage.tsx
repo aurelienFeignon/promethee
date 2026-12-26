@@ -5,7 +5,6 @@ import {
   Button,
   Chip,
   IconButton,
-  Link,
   Stack,
   TextField,
   Typography,
@@ -17,13 +16,15 @@ import { useTranslation } from 'react-i18next'
 import { Link as RouterLink } from 'react-router-dom'
 import {
   ApiError,
+  circuitBuilds,
   circuitCells,
   circuitDisclaimer,
-  circuitLessonPaths,
   circuitMinAge,
   circuitNetlistSchema,
+  circuitPartIdPattern,
+  circuitPartKinds,
+  circuitPinPattern,
   circuitPins,
-  circuitRefusalText,
   ledColors,
   ledCurrentLimitMa,
   maxCircuitLabel,
@@ -45,24 +46,18 @@ import { NativeSelectField } from '../../components/NativeSelectField'
 import { PageHeading } from '../../components/PageHeading'
 import { WorkshopIcon } from '../../components/WorkshopIcon'
 import { monoFontFamily, raisedSx } from '../../theme'
-import { SimulatorLinks } from '../assistant/ToolActivity'
+import { inventoryPickerKey } from '../inventory/useInventory'
+import {
+  CircuitLessonAlert,
+  CircuitRefusal,
+  CircuitStopRule,
+  SimulatorLinks,
+} from './CircuitAlerts'
 import { Section } from '../templates/Sheet'
 
+type Kind = Exclude<CircuitPartKind, 'supply'>
 /** The kinds a child picks: a mains supply is never one of them. */
-const kinds = [
-  'battery',
-  'usb',
-  'resistor',
-  'led',
-  'button',
-  'switch',
-  'buzzer',
-  'motor',
-  'microbit',
-  'board',
-  'other',
-] as const satisfies readonly CircuitPartKind[]
-type Kind = (typeof kinds)[number]
+const kinds = circuitPartKinds.filter((kind): kind is Kind => kind !== 'supply')
 
 /** The first letters of a part's name, by kind, as diagrams name them. */
 const prefixes: Record<Kind, string> = {
@@ -79,19 +74,24 @@ const prefixes: Record<Kind, string> = {
   other: 'X',
 }
 
+type Cell = 'AA' | 'AAA' | 'other'
 /** Cells the form offers: AA, AAA, or another one, which is refused. */
-const cells = [
-  'AA',
-  'AAA',
-  'other',
-] as const satisfies readonly (typeof circuitCells)[number][]
+const cells = circuitCells.filter(
+  (cell): cell is Cell => cell === 'AA' || cell === 'AAA' || cell === 'other',
+)
+type Build = Exclude<
+  (typeof circuitBuilds)[number],
+  'etched-pcb' | 'milled-pcb'
+>
 /** How the form offers to build it: etching and milling are never offered. */
-const builds = ['paper', 'simulator', 'breadboard', 'clips', 'kit-pcb'] as const
+const builds = circuitBuilds.filter(
+  (build): build is Build => build !== 'etched-pcb' && build !== 'milled-pcb',
+)
 
 interface PartRow {
   id: string
   kind: Kind
-  cell: (typeof cells)[number]
+  cell: Cell
   count: string
   ohms: string
   color: (typeof ledColors)[number]
@@ -106,12 +106,9 @@ interface LinkRow {
 interface Values {
   parts: PartRow[]
   links: LinkRow[]
-  build: '' | (typeof builds)[number]
+  build: '' | Build
   note: string
 }
-
-const partIdPattern = /^[A-Za-z][A-Za-z0-9_-]{0,11}$/
-const pinPattern = /^[A-Za-z0-9+-]{1,8}$/
 
 /** The declared pins of a board, from the text the child wrote. */
 const declared = (text: string) =>
@@ -225,7 +222,6 @@ function PartFields({
 }) {
   const { t } = useTranslation('inventory')
   const row = useWatch({ control, name: `parts.${index}` })
-  const parts = useWatch({ control, name: 'parts' })
   return (
     <Stack
       component="li"
@@ -248,15 +244,7 @@ function PartFields({
           error={Boolean(errors)}
           helperText={errors}
           slotProps={{ htmlInput: { maxLength: 12, spellCheck: false } }}
-          {...register(`parts.${index}.id`, {
-            validate: (value) =>
-              !partIdPattern.test(value.trim())
-                ? t('circuitPartIdInvalid')
-                : parts.filter(({ id }) => id.trim() === value.trim()).length >
-                    1
-                  ? t('circuitPartIdTaken')
-                  : true,
-          })}
+          {...register(`parts.${index}.id`)}
         />
         <NativeSelectField
           label={t('circuitPartKind')}
@@ -352,14 +340,13 @@ function CircuitResult({ check }: { check: CircuitCheck }) {
     return (
       <Section title={t('circuitRefusedTitle')}>
         <Alert severity="info">
-          {circuitRefusalText(
-            check.refusals.map(({ code }) => code),
-            locale,
-          )}
+          <CircuitRefusal
+            codes={check.refusals.map(({ code }) => code)}
+            sources={check.refusals.flatMap(({ code, part }) =>
+              code === 'several-sources' && part ? [part] : [],
+            )}
+          />
         </Alert>
-        <Link component={RouterLink} to={circuitLessonPaths[0]!}>
-          {t('circuitLessonLink')}
-        </Link>
       </Section>
     )
   const problems = check.issues.filter(({ severity }) => severity === 'problem')
@@ -472,7 +459,7 @@ export function CircuitCheckPage({ profile }: { profile: Profile }) {
   const links = useFieldArray({ control: form.control, name: 'links' })
   const rows = useWatch({ control: form.control, name: 'parts' })
   const items = useQuery({
-    queryKey: ['circuit-items', profile.id],
+    queryKey: [...inventoryPickerKey(profile.id), 'circuit'],
     queryFn: ({ signal }) =>
       client.listInventory(1, { category: 'ELECTRONICS' }, signal),
     retry: false,
@@ -485,7 +472,7 @@ export function CircuitCheckPage({ profile }: { profile: Profile }) {
   }, [t])
   const pins = rows.flatMap((row) =>
     pinsOfRow(row)
-      .filter((pin) => pinPattern.test(pin))
+      .filter((pin) => circuitPinPattern.test(pin))
       .map((pin) => ({
         value: `${row.id.trim()}.${pin}`,
         label: t('circuitPinOption', { part: row.id.trim(), pin }),
@@ -510,19 +497,34 @@ export function CircuitCheckPage({ profile }: { profile: Profile }) {
         summary={t('circuitSummary')}
       />
       <Typography color="text.secondary">{t('circuitSources')}</Typography>
+      <CircuitStopRule />
       <Stack
         component="form"
         noValidate
         spacing={4}
-        onSubmit={form.handleSubmit(
-          (values) => {
-            const netlist = netlistOf(values)
-            const valid = circuitNetlistSchema.safeParse(netlist).success
-            setInvalid(!valid)
-            if (valid && !check.isPending) check.mutate(netlist)
-          },
-          () => setInvalid(true),
-        )}
+        onSubmit={form.handleSubmit((values) => {
+          // One way to validate: the schema of the API, its issues on the
+          // names of the parts shown next to them.
+          const netlist = netlistOf(values)
+          const parsed = circuitNetlistSchema.safeParse(netlist)
+          form.clearErrors()
+          setInvalid(!parsed.success)
+          if (parsed.success) {
+            if (!check.isPending) check.mutate(netlist)
+            return
+          }
+          for (const issue of parsed.error.issues) {
+            const [list, index, field] = issue.path
+            if (list === 'parts' && typeof index === 'number' && field === 'id')
+              form.setError(`parts.${index}.id`, {
+                message: circuitPartIdPattern.test(
+                  values.parts[index]!.id.trim(),
+                )
+                  ? t('circuitPartIdTaken')
+                  : t('circuitPartIdInvalid'),
+              })
+          }
+        })}
       >
         <Section title={t('circuitParts')}>
           <Typography id={partsId} color="text.secondary">
@@ -678,20 +680,9 @@ export function CircuitCheckPage({ profile }: { profile: Profile }) {
       </Stack>
       <Box aria-live="polite">
         {gate === 'LESSON_REQUIRED' && (
-          <Alert severity="info">
-            <Stack spacing={1}>
-              <span>{t('circuitLessonRequired')}</span>
-              <Link
-                component={RouterLink}
-                to={
-                  circuitLessonPaths.find((path) => path === params?.path) ??
-                  circuitLessonPaths[0]!
-                }
-              >
-                {t('circuitLessonLink')}
-              </Link>
-            </Stack>
-          </Alert>
+          <CircuitLessonAlert
+            path={typeof params?.path === 'string' ? params.path : undefined}
+          />
         )}
         {gate === 'TOO_YOUNG' && (
           <Alert severity="info">

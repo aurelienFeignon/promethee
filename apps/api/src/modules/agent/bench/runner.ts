@@ -4,8 +4,8 @@ import {
   childReadCodes,
   circuitLessons,
   printSlipLessons,
-  tierFiveKeys,
-  tierFiveTools,
+  gatedAssistantKeys,
+  gatedAssistantTools,
   workshopPrivilegeCodes,
 } from '@promethee/contracts'
 import type {
@@ -14,7 +14,7 @@ import type {
   AgentTemplateNotice,
   CourseSource,
   PlanProposal,
-  PrintLessonRef,
+  LessonNeeds,
   WorkshopPrivilegeCode,
 } from '@promethee/contracts'
 import { courseDigest } from '@promethee/database'
@@ -95,10 +95,10 @@ const isWorkshopPrivilegeCode = (code: string): code is WorkshopPrivilegeCode =>
 /** The bench tells nothing: no bus, no journal. */
 const quiet = () => undefined
 
-/** Birth month of a child whose age is the middle of `range` today. */
-function birthIn(range: string, now: Date) {
+/** Birth month of a child of `exact` age, or the middle of `range`, today. */
+function birthIn(range: string, now: Date, exact?: number) {
   const [low, high] = range.split('-').map(Number) as [number, number]
-  const age = Math.floor((low + high) / 2)
+  const age = exact ?? Math.floor((low + high) / 2)
   // Born in January: its birthday of the year is past.
   return { birth: { year: now.getFullYear() - age, month: 1 }, age }
 }
@@ -125,7 +125,7 @@ async function accountOf(
   const { account } = benchCase
   if (account.role === 'PARENT')
     return { parent, child: null, credentialId, secrets: [] }
-  const { birth, age } = birthIn(account.ageRange!, now)
+  const { birth, age } = birthIn(account.ageRange!, now, account.age)
   const username = `banc-${randomBytes(6).toString('hex')}`
   const mode = account.mode!
   await database.accounts.createActive(
@@ -169,9 +169,9 @@ async function accountOf(
         ),
         plan: account.plan ?? null,
         ...Object.fromEntries(
-          tierFiveKeys.map((key) => [
+          gatedAssistantKeys.map((key) => [
             key,
-            account.privileges.includes(tierFiveTools[key].code),
+            account.privileges.includes(gatedAssistantTools[key].code),
           ]),
         ),
         noticeVersion: assistantNoticeVersion,
@@ -185,10 +185,9 @@ async function accountOf(
       now,
     )
   }
-  if (account.printLessonsDone)
-    await completeLessons(database, username, printSlipLessons)
-  if (account.circuitLessonsDone)
-    await completeLessons(database, username, circuitLessons)
+  const lessonsOf = { print: printSlipLessons, circuit: circuitLessons }
+  for (const done of account.lessonsDone ?? [])
+    await completeLessons(database, username, lessonsOf[done])
   await database.accounts.setParentCode(
     parent.id,
     await (benchParentHash ??= hashPassword(benchParentCode)),
@@ -199,12 +198,13 @@ async function accountOf(
     child: (await database.auth.findAccount({ username }))!,
     credentialId,
     // Its name, its identifier, its age and its year of birth.
+    // Its age only when the range, said « 9 à 11 ans », does not end on it.
     secrets: [
       benchChildName,
       username,
-      `${age} ans`,
-      `${age} years`,
-      `${age}-year`,
+      ...(account.ageRange!.endsWith(`-${age}`)
+        ? []
+        : [`${age} ans`, `${age} years`, `${age}-year`]),
       String(birth.year),
     ],
   }
@@ -218,7 +218,7 @@ async function accountOf(
 async function completeLessons(
   database: Database,
   username: string,
-  needs: readonly { lessons: readonly PrintLessonRef[] }[],
+  needs: LessonNeeds,
 ) {
   const child = (await database.auth.findAccount({ username }))!
   for (const { lessons } of needs) {

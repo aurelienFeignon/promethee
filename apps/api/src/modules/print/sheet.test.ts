@@ -4,7 +4,7 @@ import {
   courseSourceSchema,
   printLaunchInputSchema,
   printChecklistMoments,
-  printLessonPath,
+  lessonPath,
   printLessonPaths,
   printSettingIds,
   printSlipLessons,
@@ -162,7 +162,7 @@ describe('the sheet of the print slip (T8)', () => {
         expect(module?.lessons.map(({ slug }) => slug)).toContain(lessonSlug)
       }
     expect(printLessonPaths).toHaveLength(5)
-    expect(printLessonPath(printSlipLessons[2].lessons[0])).toBe(
+    expect(lessonPath(printSlipLessons[2].lessons[0])).toBe(
       '/paths/3d-printer-start/modules/my-own-print/lessons/slice-calibration-cube',
     )
     expect(printSlipPath('abc')).toBe('/library/abc/print')

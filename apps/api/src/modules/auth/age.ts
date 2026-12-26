@@ -9,6 +9,16 @@ export function ageAt({ year, month }: BirthMonth, now: Date) {
   return now.getUTCFullYear() - year - (now.getUTCMonth() + 1 < month ? 1 : 0)
 }
 
+/**
+ * A child of unknown age, or younger than `minAge` at `now`: the gate of
+ * the templates (T7) and of the check of a diagram (T9). Never an adult.
+ */
+export const tooYoung = (
+  { role, birth }: { role: string; birth: BirthMonth | null },
+  minAge: number,
+  now = new Date(),
+) => role === 'CHILD' && (birth === null || ageAt(birth, now) < minAge)
+
 /** Age of an account, or null when its birth month is unknown. */
 export function accountAge(account: StoredBirth, now: Date) {
   const birth = birthOf(account)

@@ -4,6 +4,7 @@ import { circuitCheckSchema, circuitNetlistSchema } from '@promethee/contracts'
 import { createAttemptLimiter, refuseAttempt } from '../auth/attempts.js'
 import type { Authenticated } from '../auth/routes.js'
 import { errorResponses, sendError } from '../replies.js'
+import { sendLessonsRequired } from '../curriculum/lesson-gate.js'
 import { checkCircuitFor } from './service.js'
 import type { CircuitGate, CircuitSources } from './service.js'
 
@@ -21,10 +22,7 @@ export const circuitBodyLimit = 32 * 1024
 export const sendGate = (reply: FastifyReply, gate: CircuitGate) =>
   gate.code === 'TOO_YOUNG'
     ? sendError(reply, 409, 'TOO_YOUNG', { minAge: gate.minAge })
-    : sendError(reply, 409, 'LESSON_REQUIRED', {
-        missing: gate.missing.join(','),
-        path: gate.path,
-      })
+    : sendLessonsRequired(reply, gate)
 
 /**
  * The page « Vérifier mon schéma » (ADR 0006, T9): the check of a diagram

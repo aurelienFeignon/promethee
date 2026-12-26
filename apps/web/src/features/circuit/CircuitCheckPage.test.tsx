@@ -151,6 +151,18 @@ describe('the page « Vérifier mon schéma »', () => {
     expect(
       screen.getByText('L’outil a vérifié le schéma, pas ton montage.'),
     ).toBeTruthy()
+    // So does the rule of the lessons if something heats.
+    expect(
+      screen.getByText(
+        'Si une pièce, les piles ou leurs fils deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.',
+      ),
+    ).toBeTruthy()
+    expect(
+      screen.getByText(
+        'L’atelier n’admet que des piles AA ou AAA marquées 1,5 V, dans un coupleur de quatre au plus (6 V), ou l’USB 5 V de l’ordinateur. Jamais de chargeur ni de prise de courant.',
+      ),
+    ).toBeTruthy()
+
     expect(
       screen.getByRole('button', { name: 'Vérifier le schéma' }),
     ).toHaveProperty('disabled', true)
@@ -168,6 +180,10 @@ describe('the page « Vérifier mon schéma »', () => {
     // Etching and milling are never offered, nor a mains supply.
     expect(screen.queryByRole('option', { name: /grav|frais/i })).toBeNull()
     await lessonLoop()
+    expect(
+      screen.getAllByRole('option', { name: 'USB 5 V de l’ordinateur' }),
+    ).toHaveLength(3)
+    expect(screen.queryByRole('option', { name: /secteur/i })).toBeNull()
     // A connection added by mistake, then removed.
     await link('B1.+', 'LED1.cathode')
     await userEvent.click(
@@ -210,7 +226,7 @@ describe('the page « Vérifier mon schéma »', () => {
     })
     expect(
       within(result).getByText(
-        'L’outil n’a pas trouvé d’erreur certaine, mais il ne peut pas tout trancher.',
+        'L’outil n’a pas trouvé d’erreur certaine, mais il ne peut pas tout trancher. Regarde chaque point avec ton adulte avant de brancher.',
       ),
     ).toBeTruthy()
     expect(
@@ -234,6 +250,8 @@ describe('the page « Vérifier mon schéma »', () => {
           refusals: [
             { code: 'li-ion', part: 'B1' },
             { code: 'mains-voltage', part: null },
+            { code: 'several-sources', part: 'B1' },
+            { code: 'several-sources', part: 'U1' },
           ],
           issues: [],
           materials: [],
@@ -254,7 +272,13 @@ describe('the page « Vérifier mon schéma »', () => {
     })
     expect(
       within(refused).getByText(
-        /Ce schéma utilise une batterie au lithium nue \(Li-ion, 18650\) et le courant de la prise ou du secteur \(230 V\)\. .*pas une erreur de ta part/,
+        /Ce schéma utilise une batterie au lithium nue \(Li-ion, 18650\), le courant de la prise ou du secteur \(230 V\) et plusieurs sources à la fois\. .*pas une erreur de ta part\. Si c’est déjà monté ou branché, ne touche plus rien et appelle ton adulte\./,
+      ),
+    ).toBeTruthy()
+    // Which sources, when there are several.
+    expect(
+      within(refused).getByText(
+        'Il y a plusieurs sources : B1, U1. L’atelier garde une seule source par montage : un coupleur de piles AA ou AAA, ou l’USB 5 V. Dans les leçons, on débranche les piles avant de brancher le câble USB. Choisis-en une avec ton adulte.',
       ),
     ).toBeTruthy()
     expect(
@@ -273,8 +297,8 @@ describe('the page « Vérifier mon schéma »', () => {
     mockApi({
       'GET /inventory': stock,
       'POST /circuits/check': apiError('LESSON_REQUIRED', 409, {
-        missing: 'led-polarity',
-        path: '/paths/electronics/modules/first-circuits/lessons/led-polarity',
+        missing: 'run-on-batteries',
+        path: '/paths/microbit-night-light/modules/get-to-know-the-board/lessons/run-on-batteries',
       }),
     })
     await open()
@@ -283,15 +307,17 @@ describe('the page « Vérifier mon schéma »', () => {
       screen.getByRole('button', { name: 'Vérifier le schéma' }),
     )
     expect(
-      await screen.findByText(/Fais d’abord avec ton adulte la leçon/),
+      await screen.findByText(
+        /Fais d’abord avec ton adulte les leçons « Orienter une LED en simulation » et « Faire marcher la carte sur piles »/,
+      ),
     ).toBeTruthy()
     expect(
       screen
-        .getByRole('link', {
-          name: 'Ouvrir la leçon « Orienter une LED en simulation »',
-        })
+        .getByRole('link', { name: 'Ouvrir la leçon qui manque' })
         .getAttribute('href'),
-    ).toBe('/paths/electronics/modules/first-circuits/lessons/led-polarity')
+    ).toBe(
+      '/paths/microbit-night-light/modules/get-to-know-the-board/lessons/run-on-batteries',
+    )
     cleanup()
     mockApi({
       'GET /inventory': apiError('FORBIDDEN', 403),

@@ -88,6 +88,11 @@ describe('the refusals of a diagram', () => {
     ['lithium-ion', 'li-ion'],
     ['batterie lithium', 'li-ion'],
     ['accu 3,7 V', 'li-ion'],
+    ['accu 3V7', 'li-ion'],
+    ['4v2', 'li-ion'],
+    ['Li\uFE0F-ion', 'li-ion'],
+    ['sec\u200Eteur', 'mains-voltage'],
+    ['LiPo 11v1', 'lipo'],
     ['LiPo', 'lipo'],
     ['LiPo de drone', 'lipo'],
     ['batterie LiPo 7.4V', 'lipo'],
@@ -154,10 +159,53 @@ describe('the refusals of a diagram', () => {
     expect(
       refusal({ id: 'B1', kind: 'battery', cell: 'lipo', count: 1 }),
     ).toEqual([{ code: 'lipo', part: 'B1' }])
-    for (const cell of ['9V', 'button', 'other'])
+    for (const cell of ['9V', 'other'])
       expect(refusal({ id: 'B1', kind: 'battery', cell, count: 1 })).toEqual([
         { code: 'source-not-allowed', part: 'B1' },
       ])
+    // A button cell, which a younger child could swallow.
+    expect(
+      refusal({ id: 'B1', kind: 'battery', cell: 'button', count: 1 }),
+    ).toEqual([{ code: 'button-cell', part: 'B1' }])
+    // A cell said AA, whose label names a lithium or above 6 V.
+    expect(
+      refusal({
+        id: 'B1',
+        kind: 'battery',
+        cell: 'AA',
+        count: 1,
+        label: 'accu 3V7',
+      }),
+    ).toEqual([{ code: 'li-ion', part: 'B1' }])
+    expect(
+      refusal({
+        id: 'B1',
+        kind: 'battery',
+        cell: 'AA',
+        count: 2,
+        label: 'pile 9 V',
+      }),
+    ).toEqual([{ code: 'source-not-allowed', part: 'B1' }])
+    for (const kind of ['board', 'other'])
+      expect(
+        refusal({ id: 'C1', kind, pins: ['VIN'], label: 'entrée 12 V' }),
+      ).toEqual([{ code: 'source-not-allowed', part: 'C1' }])
+    // USB is the computer's 5 V: never a charger nor a power bank.
+    for (const label of [
+      'chargeur de téléphone',
+      'power bank',
+      'batterie externe',
+      'batterie USB',
+    ])
+      expect(refusal({ id: 'U1', kind: 'usb', label })).toEqual([
+        { code: 'charger', part: 'U1' },
+      ])
+    expect(refusal({ id: 'U1', kind: 'usb', label: 'USB 9 V' })).toEqual([
+      { code: 'source-not-allowed', part: 'U1' },
+    ])
+    expect(
+      refusal({ id: 'U1', kind: 'usb', label: 'USB de l’ordinateur, 5 V' }),
+    ).toEqual([])
     // Four AA cells, 6 V, at most.
     expect(
       refusal({ id: 'B1', kind: 'battery', cell: 'AA', count: 4 }),
@@ -182,6 +230,60 @@ describe('the refusals of a diagram', () => {
     ])
   })
 
+  it('keeps one source per build, and six volts in all', () => {
+    const holder = (id: string) =>
+      ({ id, kind: 'battery', cell: 'AA', count: 4 }) as const
+    // Two holders of four AA cells in series: 12 V.
+    const series = check({
+      parts: [
+        holder('B1'),
+        holder('B2'),
+        { id: 'R1', kind: 'resistor', ohms: 330 },
+        { id: 'LED1', kind: 'led', color: 'red' },
+      ],
+      nets: [
+        { pins: ['B1.+', 'B2.-'] },
+        { pins: ['B2.+', 'R1.1'] },
+        { pins: ['R1.2', 'LED1.anode'] },
+        { pins: ['LED1.cathode', 'B1.-'] },
+      ],
+    })
+    expect(series.verdict).toBe('refused')
+    expect(series.refusals).toEqual([
+      { code: 'source-not-allowed', part: null },
+      { code: 'several-sources', part: 'B1' },
+      { code: 'several-sources', part: 'B2' },
+    ])
+    expect(series.issues).toEqual([])
+    // Four AA cells and USB, in parallel.
+    const parallel = check({
+      parts: [holder('B1'), { id: 'U1', kind: 'usb' }],
+      nets: [{ pins: ['B1.+', 'U1.5V'] }, { pins: ['B1.-', 'U1.GND'] }],
+    })
+    expect(parallel.refusals).toEqual([
+      { code: 'several-sources', part: 'B1' },
+      { code: 'several-sources', part: 'U1' },
+    ])
+    // Twenty-four holders, the most parts there can be.
+    const many = check({
+      parts: Array.from({ length: 24 }, (_, index) => holder(`B${index}`)),
+      nets: [],
+    })
+    expect(codes(many)).toContain('source-not-allowed')
+    expect(
+      codes(many).filter((code) => code === 'several-sources'),
+    ).toHaveLength(24)
+    // A micro:bit fed by the cells is no source of its own.
+    const board = check({
+      parts: [
+        { id: 'MB1', kind: 'microbit' },
+        { id: 'B1', kind: 'battery', cell: 'AAA', count: 2 },
+      ],
+      nets: [{ pins: ['B1.+', 'MB1.3V'] }, { pins: ['B1.-', 'MB1.GND'] }],
+    })
+    expect(board.refusals).toEqual([])
+  })
+
   it('refuses etching and milling a board, and the hazards of the note', () => {
     expect(check(ledLoop(330, { build: 'etched-pcb' })).refusals).toEqual([
       { code: 'chemical-etch', part: null },
@@ -201,7 +303,13 @@ describe('the refusals of a diagram', () => {
 
   it('gives the fixed answer of a refusal, no blame, the adult and the lesson', () => {
     expect(circuitRefusalText(['mains-voltage'], 'fr')).toBe(
-      'Ce schéma utilise le courant de la prise ou du secteur (230 V). L’atelier ne le fait jamais avec un enfant : c’est une règle de l’atelier, pas une erreur de ta part. Montre ton schéma à ton adulte, et relisez ensemble la leçon « Orienter une LED en simulation » : on y monte une LED avec une source de 5 V et une résistance.',
+      'Ce schéma utilise le courant de la prise ou du secteur (230 V). L’atelier ne le fait jamais avec un enfant : c’est une règle de l’atelier, pas une erreur de ta part. Si c’est déjà monté ou branché, ne touche plus rien et appelle ton adulte. Sinon, montre ton schéma à ton adulte, et relisez ensemble la leçon « Orienter une LED en simulation » : on y place, dans le simulateur, une LED avec une source de 5 V et une résistance.',
+    )
+    expect(circuitRefusalText(['charger'], 'en')).toBe(
+      'This diagram uses a charger or a power bank (USB comes from the computer). The workshop never does that with a child: it is a rule of the workshop, not a mistake of yours. If it is already built or plugged in, stop touching anything and call your adult. Otherwise, show your diagram to your adult, and read the lesson “Orient an LED in a simulator” again together: in the simulator, it places an LED with a 5 V source and a resistor.',
+    )
+    expect(circuitRefusalText(['button-cell'], 'fr')).toContain(
+      'une pile bouton, qu’un enfant plus petit pourrait avaler.',
     )
     expect(circuitRefusalText(['li-ion', 'lipo', 'li-ion'], 'en')).toContain(
       'uses a bare lithium battery (Li-ion, 18650) and a LiPo battery.',
@@ -273,6 +381,25 @@ describe('the problems and warnings of a diagram', () => {
       forwardVolts: 1.8,
     }
     expect(check(given).issues).toEqual([])
+    // A forward voltage above the colour's: the colour's, more current.
+    const higher = ledLoop(100)
+    higher.parts[2] = {
+      id: 'LED1',
+      kind: 'led',
+      color: 'red',
+      forwardVolts: 2.9,
+    }
+    expect(issueCodes(check(higher))).toEqual([])
+    const lower = ledLoop(33)
+    lower.parts[2] = {
+      id: 'LED1',
+      kind: 'led',
+      color: 'red',
+      forwardVolts: 2.9,
+    }
+    expect(check(lower).issues).toEqual([
+      expect.objectContaining({ code: 'led-current-high', milliamps: 30.3 }),
+    ])
     expect(check(ledLoop(330)).verdict).toBe('nothing-found')
   })
 
@@ -344,7 +471,51 @@ describe('the problems and warnings of a diagram', () => {
         { pins: ['M1.2', 'B1.-'] },
       ],
     })
-    expect(motor.verdict).toBe('nothing-found')
+    expect(issueCodes(motor)).toEqual(['warning:motor-with-adult'])
+  })
+
+  it('finds a resistor too low across a source', () => {
+    const across = (ohms: number) =>
+      check({
+        parts: [
+          { id: 'B1', kind: 'battery', cell: 'AA', count: 2 },
+          { id: 'R1', kind: 'resistor', ohms },
+        ],
+        nets: [{ pins: ['B1.+', 'R1.1'] }, { pins: ['R1.2', 'B1.-'] }],
+      })
+    // 3 V on 0.01 Ω or 0.1 Ω: far above 0.5 A, a short circuit.
+    expect(issueCodes(across(0.01))).toEqual(['problem:short-circuit'])
+    expect(issueCodes(across(0.1))).toEqual(['problem:short-circuit'])
+    // 3 V on 10 Ω: 300 mA, 0.9 W, it heats up.
+    expect(across(10).issues).toEqual([
+      {
+        code: 'resistor-hot',
+        severity: 'problem',
+        parts: ['R1'],
+        milliamps: 300,
+        volts: 3,
+      },
+    ])
+    // 3 V on 100 Ω: 0.09 W, under 0.125 W.
+    expect(across(100).issues).toEqual([])
+    // A button that closes on 1 Ω: 3 A once pressed.
+    const button = check({
+      parts: [
+        { id: 'B1', kind: 'battery', cell: 'AA', count: 2 },
+        { id: 'BP1', kind: 'button' },
+        { id: 'R1', kind: 'resistor', ohms: 1 },
+      ],
+      nets: [
+        { pins: ['B1.+', 'BP1.1'] },
+        { pins: ['BP1.2', 'R1.1'] },
+        { pins: ['R1.2', 'B1.-'] },
+      ],
+    })
+    expect(issueCodes(button)).toEqual(['problem:short-when-closed'])
+    // Through a LED, the resistor is not alone across the source.
+    expect(check(ledLoop(10)).issues).toEqual([
+      expect.objectContaining({ code: 'led-current-high' }),
+    ])
   })
 
   it('reads a micro:bit: a LED on a pin, its 3V pin, a motor on a pin', () => {
@@ -384,16 +555,82 @@ describe('the problems and warnings of a diagram', () => {
         { pins: ['MB1.P2', 'M1.1'] },
       ],
     })
+    expect(fed.verdict).toBe('problems')
     expect(fed.issues).toEqual([
-      { code: 'motor-on-board-pin', severity: 'warning', parts: ['M1'] },
       {
         code: 'board-voltage',
-        severity: 'warning',
+        severity: 'problem',
         parts: ['MB1', 'B1'],
+        pin: '3V',
         volts: 4.5,
       },
+      { code: 'motor-on-board-pin', severity: 'warning', parts: ['M1'] },
+      { code: 'motor-with-adult', severity: 'warning', parts: ['M1'] },
     ])
-    // Two AA cells on its 3V pin: no more than its 3 V.
+    // Above 3.3 V on a pin P0 to P2, and the + on GND.
+    for (const pin of ['P0', 'P1', 'P2'])
+      expect(
+        check({
+          parts: [
+            { id: 'MB1', kind: 'microbit' },
+            { id: 'U1', kind: 'usb' },
+          ],
+          nets: [
+            { pins: ['U1.5V', `MB1.${pin}`] },
+            { pins: ['U1.GND', 'MB1.GND'] },
+          ],
+        }).issues,
+      ).toContainEqual({
+        code: 'board-voltage',
+        severity: 'problem',
+        parts: ['MB1', 'U1'],
+        pin,
+        volts: 5,
+      })
+    const reversed = check({
+      parts: [
+        { id: 'MB1', kind: 'microbit' },
+        { id: 'B1', kind: 'battery', cell: 'AA', count: 2 },
+      ],
+      nets: [{ pins: ['B1.+', 'MB1.GND'] }, { pins: ['B1.-', 'MB1.3V'] }],
+    })
+    expect(issueCodes(reversed)).toEqual(['problem:board-reversed'])
+    // USB on P0 once a switch is closed; through a resistor, not settled.
+    const through = (part: CircuitNetlistInput['parts'][number]) =>
+      check({
+        parts: [
+          { id: 'MB1', kind: 'microbit' },
+          { id: 'U1', kind: 'usb' },
+          part,
+        ],
+        nets: [
+          { pins: ['U1.5V', `${part.id}.1`] },
+          { pins: [`${part.id}.2`, 'MB1.P0'] },
+          { pins: ['U1.GND', 'MB1.GND'] },
+        ],
+      })
+    expect(issueCodes(through({ id: 'S1', kind: 'switch' }))).toEqual([
+      'problem:board-voltage',
+    ])
+    expect(
+      issueCodes(through({ id: 'R1', kind: 'resistor', ohms: 330 })),
+    ).toEqual([])
+    // A LED fed by the cells and by the 3V pin they feed: the most current.
+    const fedLed = check({
+      parts: [
+        { id: 'MB1', kind: 'microbit' },
+        { id: 'B1', kind: 'battery', cell: 'AA', count: 2 },
+        { id: 'R1', kind: 'resistor', ohms: 330 },
+        { id: 'LED1', kind: 'led', color: 'red' },
+      ],
+      nets: [
+        { pins: ['B1.+', 'MB1.3V', 'R1.1'] },
+        { pins: ['R1.2', 'LED1.anode'] },
+        { pins: ['LED1.cathode', 'B1.-', 'MB1.GND'] },
+      ],
+    })
+    expect(fedLed.issues).toEqual([])
+    // Two AA cells on its 3V pin: no more than its 3.3 V.
     const two = check({
       parts: [
         { id: 'MB1', kind: 'microbit' },
@@ -404,28 +641,25 @@ describe('the problems and warnings of a diagram', () => {
     expect(two.verdict).toBe('nothing-found')
   })
 
-  it('estimates a LED on two sources by the way of most current', () => {
-    const both = check({
+  it('estimates a LED on USB, (5 − 2) / 100 = 30 mA', () => {
+    const usb = check({
       parts: [
-        { id: 'B1', kind: 'battery', cell: 'AA', count: 2 },
         { id: 'U1', kind: 'usb' },
         { id: 'R1', kind: 'resistor', ohms: 100 },
         { id: 'LED1', kind: 'led', color: 'red' },
       ],
       nets: [
-        { pins: ['B1.+', 'U1.5V', 'R1.1'] },
+        { pins: ['U1.5V', 'R1.1'] },
         { pins: ['R1.2', 'LED1.anode'] },
-        { pins: ['LED1.cathode', 'B1.-', 'U1.GND'] },
+        { pins: ['LED1.cathode', 'U1.GND'] },
       ],
     })
-    // (5 − 2) / 100 = 30 mA, by USB rather than 10 mA by the cells.
-    expect(both.issues).toEqual([
+    expect(usb.issues).toEqual([
       expect.objectContaining({
         code: 'led-current-high',
         milliamps: 30,
         volts: 5,
       }),
-      { code: 'two-sources', severity: 'warning', parts: ['B1', 'U1'] },
     ])
   })
 
@@ -433,8 +667,8 @@ describe('the problems and warnings of a diagram', () => {
     const result = check({
       parts: [
         { id: 'C1', kind: 'board', pins: ['5V', 'GND', 'D13'] },
-        { id: 'B1', kind: 'battery', cell: 'AA', count: 2, label: 'pile 9 V' },
-        { id: 'U1', kind: 'usb' },
+        { id: 'B1', kind: 'battery', cell: 'AA', count: 2 },
+        { id: 'R1', kind: 'resistor', ohms: 330, label: 'pour 12 V' },
       ],
       nets: [{ pins: ['B1.+', 'C1.5V'] }, { pins: ['B1.-', 'C1.GND'] }],
       build: 'kit-pcb',
@@ -443,22 +677,27 @@ describe('the problems and warnings of a diagram', () => {
     expect(result.verdict).toBe('warnings')
     expect(result.issues).toEqual([
       { code: 'unknown-part', severity: 'warning', parts: ['C1'] },
-      {
-        code: 'pin-unconnected',
-        severity: 'warning',
-        parts: ['U1'],
-        pin: '5V',
-      },
-      {
-        code: 'pin-unconnected',
-        severity: 'warning',
-        parts: ['U1'],
-        pin: 'GND',
-      },
-      { code: 'two-sources', severity: 'warning', parts: ['B1', 'U1'] },
-      { code: 'label-voltage', severity: 'warning', parts: ['B1'], volts: 9 },
+      { code: 'pin-unconnected', severity: 'warning', parts: ['R1'], pin: '1' },
+      { code: 'pin-unconnected', severity: 'warning', parts: ['R1'], pin: '2' },
+      { code: 'label-voltage', severity: 'warning', parts: ['R1'], volts: 12 },
       { code: 'label-voltage', severity: 'warning', parts: [], volts: 12 },
       { code: 'soldering-with-adult', severity: 'warning', parts: [] },
+    ])
+    // Cutting the legs on a breadboard, a buzzer near the ear.
+    const buzzer = check({
+      parts: [
+        { id: 'B1', kind: 'battery', cell: 'AA', count: 2 },
+        { id: 'BZ1', kind: 'buzzer' },
+      ],
+      nets: [{ pins: ['B1.+', 'BZ1.+'] }, { pins: ['BZ1.-', 'B1.-'] }],
+      build: 'breadboard',
+    })
+    expect(issueCodes(buzzer)).toEqual([
+      'warning:cut-legs',
+      'warning:buzzer-ear',
+    ])
+    expect(issueCodes(check(ledLoop(330, { build: 'clips' })))).toEqual([
+      'warning:cut-legs',
     ])
     expect(
       issueCodes(

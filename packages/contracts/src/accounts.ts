@@ -150,7 +150,7 @@ export const adultAssistantCodes = [
 /**
  * Codes of the assistant a parent may open to a child: the conversation
  * (tier 1) and the reads (tier 2) of T5, the plans of tier 4 (T6), and the
- * tools of tier 5 (`tierFiveTools`): the templates (T7, `ai.stl`), the
+ * tools of tier 5 (`gatedAssistantTools`): the templates (T7, `ai.stl`), the
  * print slip (T8, `ai.print.prepare`) and the check of a diagram (T9,
  * `ai.electronics.check`). The bill of materials of tier 4 stays closed
  * to everyone until its slice.
@@ -173,23 +173,34 @@ export const childReadCodes = [
   'ai.projects.read',
 ] as const satisfies readonly AssistantPrivilegeCode[]
 
+/** The workshop code an assistant code needs, as `assistantRequirements` names it. */
+const workshopNeed = (code: AssistantPrivilegeCode): WorkshopPrivilegeCode =>
+  assistantRequirements[code].find((need): need is WorkshopPrivilegeCode =>
+    (workshopPrivilegeCodes as readonly string[]).includes(need),
+  )!
+
 /**
- * The tools of tier 5 a parent opens to a child, over tier 2 (ADR 0006):
- * each code, the workshop code the child must hold, and the refusal of a
- * grant without it. The check of a diagram (T9) sits here too, though the
- * table of D2A names it tier 3: it opens like them, over tier 2, with a
- * workshop code, the read of the inventory its « il manque » compares to.
+ * The tools a parent opens one by one to a child, over tier 2 (ADR 0006,
+ * tier 5): each code, the workshop code the child must hold, read from
+ * `assistantRequirements`, and the refusal of a grant without it. The
+ * check of a diagram (T9) sits here too, though the table of D2A names it
+ * tier 3 (a conflict left to Aurélien): it opens like them, over tier 2,
+ * with the read of the inventory its « il manque » compares to.
  */
-export const tierFiveTools = {
-  stl: { code: 'ai.stl', needs: 'library.upload', error: 'UPLOAD_REQUIRED' },
+export const gatedAssistantTools = {
+  stl: {
+    code: 'ai.stl',
+    needs: workshopNeed('ai.stl'),
+    error: 'UPLOAD_REQUIRED',
+  },
   print: {
     code: 'ai.print.prepare',
-    needs: 'library.read',
+    needs: workshopNeed('ai.print.prepare'),
     error: 'LIBRARY_REQUIRED',
   },
   circuit: {
     code: 'ai.electronics.check',
-    needs: 'inventory.read',
+    needs: workshopNeed('ai.electronics.check'),
     error: 'INVENTORY_REQUIRED',
   },
 } as const satisfies Record<
@@ -200,13 +211,15 @@ export const tierFiveTools = {
     error: string
   }
 >
-export type TierFiveTool = keyof typeof tierFiveTools
-export const tierFiveKeys = Object.keys(tierFiveTools) as TierFiveTool[]
+export type GatedAssistantTool = keyof typeof gatedAssistantTools
+export const gatedAssistantKeys = Object.keys(
+  gatedAssistantTools,
+) as GatedAssistantTool[]
 
 /** One flag per tool of tier 5: absent or false, closed. */
-const tierFiveFlags = Object.fromEntries(
-  tierFiveKeys.map((key) => [key, z.boolean().optional()]),
-) as { [Key in TierFiveTool]: z.ZodOptional<z.ZodBoolean> }
+const gatedFlags = Object.fromEntries(
+  gatedAssistantKeys.map((key) => [key, z.boolean().optional()]),
+) as { [Key in GatedAssistantTool]: z.ZodOptional<z.ZodBoolean> }
 
 /** Tiers a parent may choose for a child: the conversation, or the reads too. */
 export const childAssistantTierSchema = z.union([z.literal(1), z.literal(2)])
@@ -233,10 +246,10 @@ export const assistantGrantSchema = z
     /** The plans of tier 4 (T6), over tier 2 only; absent or null: closed. */
     plan: assistantPlanSchema.nullable().optional(),
     /**
-     * The tools of tier 5 (`tierFiveTools`): the templates (T7) and the
+     * The tools of tier 5 (`gatedAssistantTools`): the templates (T7) and the
      * print slip (T8), over tier 2 only and with their workshop code.
      */
-    ...tierFiveFlags,
+    ...gatedFlags,
     noticeVersion: z.string().min(1).max(64),
     consent: z.literal(true),
   })
@@ -246,7 +259,7 @@ export const assistantGrantSchema = z
     path: ['plan'],
   })
   .superRefine((grant, context) => {
-    for (const key of tierFiveKeys)
+    for (const key of gatedAssistantKeys)
       if (grant[key] && grant.tier !== 2)
         context.addIssue({
           code: 'custom',
@@ -270,7 +283,7 @@ export const childAssistantSchema = z.object({
   /** The plans of tier 4 (T6), or null; absent before T6. */
   plan: assistantPlanSchema.nullable().optional(),
   /** The tools of tier 5 open (T7, T8); each absent before its slice. */
-  ...tierFiveFlags,
+  ...gatedFlags,
   /** Display name of the parent whose key serves the child. */
   grantedBy: z.string().nullable(),
   /** The key is the viewer's own: only then is it named. */

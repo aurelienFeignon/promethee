@@ -1,8 +1,8 @@
 import { z } from 'zod'
 import { inventoryUnitSchema } from './inventory.js'
 import { materialStatusSchema } from './materials.js'
-import { printLessonPath } from './print-slip.js'
-import type { PrintLessonRef } from './print-slip.js'
+import { lessonPathsOf } from './lesson-gate.js'
+import type { LessonNeeds } from './lesson-gate.js'
 
 /**
  * The check of an electronics diagram (ADR 0006, T9, D7A): a netlist the
@@ -38,16 +38,37 @@ export const usbVolts = 5
 export const ledCurrentLimitMa = 15
 /** Below this current, a LED may stay too dim to be seen. */
 export const ledDimCurrentMa = 1
+/**
+ * Above this current between the terminals of a source, the check reads a
+ * short circuit: a prudent estimate, not a sourced value (ADR 0006, T9).
+ */
+export const shortCircuitAmps = 0.5
+/**
+ * Above this power in a path of resistors alone across a source, the
+ * resistor heats: a prudent estimate, half the ¼ W of a usual resistor,
+ * not a sourced value (ADR 0006, T9).
+ */
+export const resistorHotWatts = 0.125
+/**
+ * The voltage a micro:bit gives on its pins and takes on its 3V pin: a
+ * prudent bound, to check in the documentation of the micro:bit.
+ */
+export const boardVolts = 3.3
 
-/** A part, by a short name the child gives it: `R1`, `LED1`, `B1`. */
-export const circuitPartIdSchema = z
-  .string()
-  .regex(/^[A-Za-z][A-Za-z0-9_-]{0,11}$/)
+/** The short name of a part the child gives it: `R1`, `LED1`, `B1`. */
+export const circuitPartIdPattern = /^[A-Za-z][A-Za-z0-9_-]{0,11}$/
+/** The name of a pin: `1`, `anode`, `+`. */
+export const circuitPinPattern = /^[A-Za-z0-9+-]{1,8}$/
+export const circuitPartIdSchema = z.string().regex(circuitPartIdPattern)
 /** A pin of a part: `R1.1`, `LED1.anode`, `B1.+`. */
 export const circuitPinRefSchema = z
   .string()
-  .regex(/^[A-Za-z][A-Za-z0-9_-]{0,11}\.[A-Za-z0-9+-]{1,8}$/)
-const pinNameSchema = z.string().regex(/^[A-Za-z0-9+-]{1,8}$/)
+  .regex(
+    new RegExp(
+      `^${circuitPartIdPattern.source.slice(1, -1)}\\.${circuitPinPattern.source.slice(1, -1)}$`,
+    ),
+  )
+const pinNameSchema = z.string().regex(circuitPinPattern)
 
 /** Cells a holder may name; only AA and AAA are admitted. */
 export const circuitCells = [
@@ -251,6 +272,9 @@ export const circuitRefusals = [
   'machining',
   'adult-only',
   'source-not-allowed',
+  'several-sources',
+  'charger',
+  'button-cell',
 ] as const
 export const circuitRefusalSchema = z.enum(circuitRefusals)
 export type CircuitRefusal = z.infer<typeof circuitRefusalSchema>
@@ -270,12 +294,16 @@ export const circuitIssueCodes = [
   'led-open-loop',
   'pin-unconnected',
   'no-source',
-  'two-sources',
+  'resistor-hot',
   'board-voltage',
+  'board-reversed',
   'motor-on-board-pin',
   'unknown-part',
   'label-voltage',
   'soldering-with-adult',
+  'motor-with-adult',
+  'cut-legs',
+  'buzzer-ear',
 ] as const
 export const circuitIssueSchema = z.object({
   code: z.enum(circuitIssueCodes),
@@ -355,9 +383,11 @@ export const circuitSimulators = {
 } as const
 
 /**
- * The lesson a child does first: « Orienter une LED en simulation », the
- * polarity of a LED and the role of the resistor in series. A completion
- * is the child's word; a lesson not published counts as not done.
+ * The lessons a child does first, both: « Orienter une LED en simulation »,
+ * the polarity of a LED and the role of the resistor in series, and
+ * « Faire marcher la carte sur piles », what to do if a battery heats. A
+ * completion is the child's word; a lesson not published counts as not
+ * done.
  */
 export const circuitLessons = [
   {
@@ -370,16 +400,21 @@ export const circuitLessons = [
       },
     ],
   },
-] as const satisfies readonly {
-  id: string
-  lessons: readonly PrintLessonRef[]
-}[]
+  {
+    id: 'run-on-batteries',
+    lessons: [
+      {
+        courseSlug: 'microbit-night-light',
+        moduleSlug: 'get-to-know-the-board',
+        lessonSlug: 'run-on-batteries',
+      },
+    ],
+  },
+] as const satisfies LessonNeeds
 export type CircuitLessonNeed = (typeof circuitLessons)[number]['id']
 
 /** Every lesson a link of `LESSON_REQUIRED` may lead to. */
-export const circuitLessonPaths = circuitLessons.flatMap(({ lessons }) =>
-  lessons.map(printLessonPath),
-)
+export const circuitLessonPaths = lessonPathsOf(circuitLessons)
 
 /**
  * The youngest child the check opens to: the age of the course of its
@@ -401,6 +436,10 @@ export const circuitRefusalNames: Record<
     'adult-only': 'un geste que seul ton adulte fait',
     'source-not-allowed':
       'une source autre que des piles AA ou AAA (6 V au plus) ou l’USB 5 V',
+    'several-sources': 'plusieurs sources à la fois',
+    charger:
+      'un chargeur ou une batterie externe (l’USB vient de l’ordinateur)',
+    'button-cell': 'une pile bouton, qu’un enfant plus petit pourrait avaler',
   },
   en: {
     'mains-voltage': 'mains power or a wall socket (230 V)',
@@ -411,6 +450,9 @@ export const circuitRefusalNames: Record<
     'adult-only': 'a gesture only your adult does',
     'source-not-allowed':
       'a source other than AA or AAA cells (6 V at most) or USB 5 V',
+    'several-sources': 'several sources at once',
+    charger: 'a charger or a power bank (USB comes from the computer)',
+    'button-cell': 'a button cell, which a younger child could swallow',
   },
 }
 
@@ -420,8 +462,8 @@ export const circuitRefusalNames: Record<
  * and the lesson.
  */
 export const circuitRefusalAnswer = {
-  fr: 'Ce schéma utilise {things}. L’atelier ne le fait jamais avec un enfant : c’est une règle de l’atelier, pas une erreur de ta part. Montre ton schéma à ton adulte, et relisez ensemble la leçon « Orienter une LED en simulation » : on y monte une LED avec une source de 5 V et une résistance.',
-  en: 'This diagram uses {things}. The workshop never does that with a child: it is a rule of the workshop, not a mistake of yours. Show your diagram to your adult, and read the lesson “Orient an LED in a simulator” again together: it builds an LED with a 5 V source and a resistor.',
+  fr: 'Ce schéma utilise {things}. L’atelier ne le fait jamais avec un enfant : c’est une règle de l’atelier, pas une erreur de ta part. Si c’est déjà monté ou branché, ne touche plus rien et appelle ton adulte. Sinon, montre ton schéma à ton adulte, et relisez ensemble la leçon « Orienter une LED en simulation » : on y place, dans le simulateur, une LED avec une source de 5 V et une résistance.',
+  en: 'This diagram uses {things}. The workshop never does that with a child: it is a rule of the workshop, not a mistake of yours. If it is already built or plugged in, stop touching anything and call your adult. Otherwise, show your diagram to your adult, and read the lesson “Orient an LED in a simulator” again together: in the simulator, it places an LED with a 5 V source and a resistor.',
 } as const
 
 /** The fixed answer to `refusals`, in `locale`, their names joined. */

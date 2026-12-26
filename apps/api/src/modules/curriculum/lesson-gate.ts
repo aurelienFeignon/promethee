@@ -1,0 +1,76 @@
+import { lessonPath } from '@promethee/contracts'
+import type { LessonNeeds, LessonRef } from '@promethee/contracts'
+import type { CurriculumRepository } from '@promethee/database'
+import { isAdult } from '../access/access.js'
+import type { Actor } from '../access/access.js'
+import { sendError } from '../replies.js'
+
+/** What the check of the lessons reads of the courses. */
+export type LessonSource = Pick<
+  CurriculumRepository,
+  'findPublishedLessonId' | 'getCompletion'
+>
+
+/** The lessons a child still has to do, and the page of the first one. */
+export interface MissingLessons<Need extends string = string> {
+  missing: Need[]
+  path: string
+}
+
+/**
+ * The lessons `actor` must do first among `needs`, each met by one of its
+ * lessons completed; null for an approved adult, or once all are done. A
+ * completion is the child's word, no review of its adult. Without a sure
+ * way to know, the answer is the prudent one: a lesson not published
+ * counts as not done. The print slip (T8) and the check of a diagram
+ * (T9) read it.
+ */
+export async function missingLessons<Need extends string>(
+  curriculum: LessonSource,
+  actor: Actor,
+  needs: LessonNeeds<Need>,
+  now = new Date(),
+): Promise<MissingLessons<Need> | null> {
+  if (isAdult(actor)) return null
+  const state = async (lesson: LessonRef) => {
+    const found = await curriculum.findPublishedLessonId(
+      lesson.courseSlug,
+      lesson.moduleSlug,
+      lesson.lessonSlug,
+      now,
+    )
+    return {
+      lesson,
+      published: Boolean(found),
+      done: Boolean(
+        found && (await curriculum.getCompletion(actor.id, found.id)),
+      ),
+    }
+  }
+  const states = await Promise.all(
+    needs.map(async ({ id, lessons }) => ({
+      id,
+      lessons: await Promise.all(lessons.map(state)),
+    })),
+  )
+  const missing = states.filter(({ lessons }) => !lessons.some((l) => l.done))
+  const [first] = missing
+  if (!first) return null
+  // The first lesson of the first need a child can open, published.
+  const lesson =
+    first.lessons.find(({ published }) => published) ?? first.lessons[0]!
+  return {
+    missing: missing.map(({ id }) => id),
+    path: lessonPath(lesson.lesson),
+  }
+}
+
+/** The refusal of a tool whose lessons a child has not done: 409. */
+export const sendLessonsRequired = (
+  reply: Parameters<typeof sendError>[0],
+  { missing, path }: MissingLessons,
+) =>
+  sendError(reply, 409, 'LESSON_REQUIRED', {
+    missing: missing.join(','),
+    path,
+  })

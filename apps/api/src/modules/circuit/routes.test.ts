@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import {
   assistantNoticeVersion,
   circuitLessonPaths,
+  circuitLessons,
   circuitMinAge,
   workshopPrivilegeCodes,
 } from '@promethee/contracts'
@@ -51,10 +52,11 @@ beforeAll(async () => {
       heartbeatMs: 60_000,
     },
   }))
-  await publishRepoCourse(
-    harness.database.curriculum,
-    'content/electronics/course.json',
-  )
+  for (const course of ['electronics', 'microbit-night-light'])
+    await publishRepoCourse(
+      harness.database.curriculum,
+      `content/${course}/course.json`,
+    )
 })
 
 afterAll(() => harness?.close())
@@ -89,10 +91,13 @@ async function family({
   grants = workshopPrivilegeCodes,
   age = 12 as number | null,
   lesson = true,
+  lessons = lesson ? circuitLessons.map(({ id }) => id) : [],
 }: {
   grants?: readonly WorkshopPrivilegeCode[]
   age?: number | null
   lesson?: boolean
+  /** The lessons of the check the child completed: both by default. */
+  lessons?: readonly string[]
 } = {}) {
   const parent = await harness.signInWithPassword(password, {
     email: `circuit-${++counter}@example.com`,
@@ -113,11 +118,12 @@ async function family({
         })
       ).statusCode,
     ).toBe(200)
-  if (lesson) {
+  for (const need of circuitLessons.filter(({ id }) => lessons.includes(id))) {
+    const { courseSlug, moduleSlug, lessonSlug } = need.lessons[0]
     const found = await harness.database.curriculum.findPublishedLessonId(
-      'electronics',
-      'first-circuits',
-      'led-polarity',
+      courseSlug,
+      moduleSlug,
+      lessonSlug,
       new Date(),
     )
     await harness.database.curriculum.completeLesson(child.id, found!.id)
@@ -239,7 +245,18 @@ describe('the page « Vérifier mon schéma »', () => {
     expect(lesson.json()).toEqual({
       error: {
         code: 'LESSON_REQUIRED',
-        params: { missing: 'led-polarity', path: circuitLessonPaths[0] },
+        params: {
+          missing: 'led-polarity,run-on-batteries',
+          path: circuitLessonPaths[0],
+        },
+      },
+    })
+    // The lesson of the LED alone: the batteries' lesson is still missing.
+    const half = await family({ lessons: ['led-polarity'] })
+    expect((await checkAs(half.child.cookie, loop())).json()).toEqual({
+      error: {
+        code: 'LESSON_REQUIRED',
+        params: { missing: 'run-on-batteries', path: circuitLessonPaths[1] },
       },
     })
     // The adult checks with no lesson and no age.
@@ -416,8 +433,8 @@ describe('the tool circuit_check', () => {
     const result = await run(tools, loop())
     expect(result).toEqual({
       code: 'LESSON_REQUIRED',
-      status: 'learn-the-lesson-first',
-      missing: ['led-polarity'],
+      status: 'learn-the-lessons-first',
+      missing: ['led-polarity', 'run-on-batteries'],
       path: circuitLessonPaths[0],
     })
     expect(toolDisplay('circuit_check', 'ok', result)).toEqual({

@@ -31,8 +31,8 @@ import {
   parentCodeInputSchema,
   parentCodeStateSchema,
   printLaunchesSchema,
-  tierFiveKeys,
-  tierFiveTools,
+  gatedAssistantKeys,
+  gatedAssistantTools,
 } from '@promethee/contracts'
 import type { Device } from '@promethee/contracts'
 import type { AccountsRepository, AuthRepository } from '@promethee/database'
@@ -118,9 +118,9 @@ function serializeAssistant(child: ChildRecord, viewerId: string, now: Date) {
     reads,
     plan: planOf(held),
     ...Object.fromEntries(
-      tierFiveKeys.map((key) => [
+      gatedAssistantKeys.map((key) => [
         key,
-        held.some(({ code }) => code === tierFiveTools[key].code),
+        held.some(({ code }) => code === gatedAssistantTools[key].code),
       ]),
     ),
     grantedBy: chat.grantedBy?.displayName ?? null,
@@ -581,7 +581,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
           reads,
           plan: plan ?? null,
           ...Object.fromEntries(
-            tierFiveKeys.map((key) => [key, request.body[key] ?? false]),
+            gatedAssistantKeys.map((key) => [key, request.body[key] ?? false]),
           ),
           noticeVersion,
           autonomyAllowed: (birth) => autonomyAllowed(birth, new Date()),
@@ -597,7 +597,7 @@ export const accountsRoutes: FastifyPluginAsync<Options> = async (
       if (result.result === 'tier-five')
         return reply
           .status(409)
-          .send({ error: { code: tierFiveTools[result.tool].error } })
+          .send({ error: { code: gatedAssistantTools[result.tool].error } })
       if (result.result === 'blocked')
         return reply.status(409).send({
           error: {

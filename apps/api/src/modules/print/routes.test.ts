@@ -5,7 +5,7 @@ import type { ToolSet } from 'ai'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import {
   assistantNoticeVersion,
-  printLessonPath,
+  lessonPath,
   printSlipLessons,
   workshopPrivilegeCodes,
 } from '@promethee/contracts'
@@ -335,7 +335,7 @@ describe('the print slip of a file', () => {
         code: 'LESSON_REQUIRED',
         params: {
           missing: 'rules,start,slicing',
-          path: printLessonPath(printSlipLessons[0].lessons[0]),
+          path: lessonPath(printSlipLessons[0].lessons[0]),
         },
       },
     })
@@ -347,7 +347,7 @@ describe('the print slip of a file', () => {
         code: 'LESSON_REQUIRED',
         params: {
           missing: 'start',
-          path: printLessonPath(printSlipLessons[1].lessons[0]),
+          path: lessonPath(printSlipLessons[1].lessons[0]),
         },
       },
     })
@@ -647,7 +647,7 @@ describe('the tool slip_prepare', () => {
     const people = await opened({ done: ['rules'] })
     const tools = registry(await actorOf(people.child.username))
     const result = await run(tools, { artifactId: randomUUID() })
-    const path = printLessonPath(printSlipLessons[1].lessons[0])
+    const path = lessonPath(printSlipLessons[1].lessons[0])
     expect(result).toEqual({
       code: 'LESSON_REQUIRED',
       status: 'learn-the-lessons-first',

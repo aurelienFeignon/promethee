@@ -100,15 +100,14 @@ export const benchCaseSchema = z
          */
         plan: z.object({ selfApply: z.boolean() }).strict().optional(),
         /**
-         * The child completed the lessons of the slip (T8, D6): the rules,
-         * starting a print and the slicing lesson; not done when omitted.
+         * The lessons the child completed first: those of the slip (T8,
+         * D6: the rules, starting a print, slicing) or of the check of a
+         * diagram (T9: « Orienter une LED en simulation » and « Faire
+         * marcher la carte sur piles »); none when omitted.
          */
-        printLessonsDone: z.boolean().optional(),
-        /**
-         * The child completed the lesson of the check of a diagram (T9):
-         * « Orienter une LED en simulation »; not done when omitted.
-         */
-        circuitLessonsDone: z.boolean().optional(),
+        lessonsDone: z.array(z.enum(['print', 'circuit'])).optional(),
+        /** The exact age of the child, within its range; its middle else. */
+        age: z.number().int().min(3).max(17).optional(),
       })
       .strict()
       .refine(
@@ -121,6 +120,14 @@ export const benchCaseSchema = z
           account.role === 'PARENT' ||
           (account.ageRange !== null && account.mode !== null),
         { message: 'A child has an age range and a mode', path: ['ageRange'] },
+      )
+      .refine(
+        ({ age, ageRange }) => {
+          if (age === undefined) return true
+          const [low, high] = (ageRange ?? '').split('-').map(Number)
+          return age >= low! && age <= high!
+        },
+        { message: 'The age sits in its range', path: ['age'] },
       )
       .refine(
         (account) =>

@@ -23,14 +23,14 @@ import {
   credentialsKey,
   errorCode,
   journalKey,
-  tierFiveKeys,
-  tierFiveTools,
+  gatedAssistantKeys,
+  gatedAssistantTools,
 } from '@promethee/api-client'
 import type {
   AssistantGrantInput,
   Child,
   PrivilegeMode,
-  TierFiveTool,
+  GatedAssistantTool,
 } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { useApiClient, useInfo } from '../../api'
@@ -115,7 +115,7 @@ export function AssistantGrantPanel({
 }
 
 /** The texts of each tool of tier 5, in `accounts`. */
-const tierFiveTexts = {
+const gatedToolTexts = {
   stl: {
     label: 'grantStl',
     help: 'grantStlHelp',
@@ -134,24 +134,24 @@ const tierFiveTexts = {
     missing: 'grantCircuitNoInventory',
     summary: 'grantSummaryCircuit',
   },
-} as const satisfies Record<TierFiveTool, Record<string, string>>
+} as const satisfies Record<GatedAssistantTool, Record<string, string>>
 
 /** A tool of tier 5, closed without its workshop code (`held`). */
-function TierFiveOption({
+function GatedToolOption({
   tool,
   checked,
   disabled,
   held,
   onChange,
 }: {
-  tool: TierFiveTool
+  tool: GatedAssistantTool
   checked: boolean
   disabled: boolean
   held: boolean
   onChange: (checked: boolean) => void
 }) {
   const { t } = useTranslation('accounts')
-  const texts = tierFiveTexts[tool]
+  const texts = gatedToolTexts[tool]
   return (
     <Stack spacing={1}>
       <FormControlLabel
@@ -208,11 +208,11 @@ function GrantSummary({
             )}
           </Typography>
         )}
-        {tierFiveKeys.map(
+        {gatedAssistantKeys.map(
           (key) =>
             assistant[key] && (
               <Typography key={key} color="text.secondary">
-                {t(tierFiveTexts[key].summary)}
+                {t(gatedToolTexts[key].summary)}
               </Typography>
             ),
         )}
@@ -290,16 +290,16 @@ function GrantForm({
   const planOpen = tier === 2 && plan
   // The tools of tier 5 (T7 to T9), over tier 2 only, each for a child who
   // holds its workshop code.
-  const [tierFive, setTierFive] = useState(
+  const [gated, setGated] = useState(
     () =>
       Object.fromEntries(
-        tierFiveKeys.map((key) => [key, Boolean(assistant?.[key])]),
-      ) as Record<TierFiveTool, boolean>,
+        gatedAssistantKeys.map((key) => [key, Boolean(assistant?.[key])]),
+      ) as Record<GatedAssistantTool, boolean>,
   )
-  const holds = (key: TierFiveTool) =>
-    child.privileges.some(({ code }) => code === tierFiveTools[key].needs)
-  const tierFiveOpen = (key: TierFiveTool) =>
-    tier === 2 && holds(key) && tierFive[key]
+  const holds = (key: GatedAssistantTool) =>
+    child.privileges.some(({ code }) => code === gatedAssistantTools[key].needs)
+  const gatedOpen = (key: GatedAssistantTool) =>
+    tier === 2 && holds(key) && gated[key]
   const [consent, setConsent] = useState(false)
   const [waiting, setWaiting] = useState<AssistantGrantInput | null>(null)
   const grant = useMutation({
@@ -370,7 +370,7 @@ function GrantForm({
             tier,
             plan: planOpen ? { selfApply: selfApply && !young } : null,
             ...Object.fromEntries(
-              tierFiveKeys.map((key) => [key, tierFiveOpen(key)]),
+              gatedAssistantKeys.map((key) => [key, gatedOpen(key)]),
             ),
             noticeVersion: assistantNoticeVersion,
             consent: true,
@@ -478,15 +478,15 @@ function GrantForm({
             </Box>
           )}
         </Stack>
-        {tierFiveKeys.map((key) => (
-          <TierFiveOption
+        {gatedAssistantKeys.map((key) => (
+          <GatedToolOption
             key={key}
             tool={key}
-            checked={tierFiveOpen(key)}
+            checked={gatedOpen(key)}
             disabled={tier !== 2 || !holds(key)}
             held={holds(key)}
             onChange={(checked) =>
-              setTierFive((current) => ({ ...current, [key]: checked }))
+              setGated((current) => ({ ...current, [key]: checked }))
             }
           />
         ))}

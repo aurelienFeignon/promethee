@@ -1,4 +1,5 @@
 import {
+  boardVolts,
   circuitPins,
   ledCurrentLimitMa,
   ledDimCurrentMa,
@@ -6,6 +7,8 @@ import {
   maxCircuitVolts,
   maxHolderCells,
   pinsOf,
+  resistorHotWatts,
+  shortCircuitAmps,
   usbVolts,
 } from '@promethee/contracts'
 import type {
@@ -53,8 +56,6 @@ export interface StockItem {
 
 /** The voltage of an AA or AAA cell, as the lessons count it. */
 const cellVolts = 1.5
-/** The voltage a micro:bit gives on its pins, and takes on its 3V pin. */
-const boardVolts = 3.3
 
 /**
  * Words a diagram's label means the mains by, besides the hazards of the
@@ -76,9 +77,13 @@ const labelHazards: readonly [CircuitRefusal, RegExp][] = [
       ].join('|'),
     ),
   ],
-  ['li-ion', /\b(?:3[.,][67]|4[.,]2) ?v(?:olts?)?\b/],
-  ['lipo', /\b(?:7[.,]4|11[.,]1) ?v(?:olts?)?\b/],
+  ['li-ion', /\b(?:(?:3[.,][67]|4[.,]2) ?v(?:olts?)?|3v[67]|4v2)\b/],
+  ['lipo', /\b(?:(?:7[.,]4|11[.,]1) ?v(?:olts?)?|7v4|11v1)\b/],
 ]
+
+/** A USB source a label names as a charger or a power bank, not a computer. */
+const charger =
+  /\bchargeurs?\b|\bpower ?banks?\b|\bbatteries? (?:externes?|usb|portables?)\b|\bchargers?\b|\b(?:external|usb|portable) batter(?:y|ies)\b/
 
 /** The refusals a free text names: its label, or the note of the diagram. */
 export function textRefusals(text: string): CircuitRefusal[] {
@@ -92,21 +97,40 @@ export function textRefusals(text: string): CircuitRefusal[] {
   return [...new Set(found)]
 }
 
-/** The refusal a source is, by its fields; null when admitted. */
+/** The refusal a source is, by its fields and its label; null when admitted. */
 function sourceRefusal(part: CircuitPart): CircuitRefusal | null {
   if (part.kind === 'supply') return 'mains-voltage'
+  // A voltage written on a source, a board or another part: above 6 V,
+  // or other than 5 V on USB, it is not a source of the workshop.
+  const written = writtenVolts(part.label ?? '')
   if (part.kind === 'usb') {
-    if (part.volts === undefined || part.volts === usbVolts) return null
-    return part.volts > maxStepVolts ? 'mains-voltage' : 'source-not-allowed'
+    if (part.volts !== undefined && part.volts !== usbVolts)
+      return part.volts > maxStepVolts ? 'mains-voltage' : 'source-not-allowed'
+    if (charger.test(folded(part.label ?? ''))) return 'charger'
+    return written.some((volts) => volts !== usbVolts)
+      ? 'source-not-allowed'
+      : null
   }
+  if (
+    (part.kind === 'battery' ||
+      part.kind === 'board' ||
+      part.kind === 'other') &&
+    written.some((volts) => volts > maxCircuitVolts)
+  )
+    return 'source-not-allowed'
   if (part.kind !== 'battery') return null
   if (part.cell === 'li-ion' || part.cell === '18650') return 'li-ion'
   if (part.cell === 'lipo') return 'lipo'
+  if (part.cell === 'button') return 'button-cell'
   if (part.cell !== 'AA' && part.cell !== 'AAA') return 'source-not-allowed'
   return part.count > maxHolderCells || part.count * cellVolts > maxCircuitVolts
     ? 'source-not-allowed'
     : null
 }
+
+/** A source of power: a holder of cells or USB; a micro:bit is fed by one. */
+const isPowered = (part: CircuitPart) =>
+  part.kind === 'battery' || part.kind === 'usb'
 
 /** Every refusal of a diagram, by part, then for the whole diagram. */
 function refusalsOf(netlist: CircuitNetlist) {
@@ -120,11 +144,31 @@ function refusalsOf(netlist: CircuitNetlist) {
     if (source) add(source, part.id)
     for (const code of textRefusals(part.label ?? '')) add(code, part.id)
   }
+  // One source per build, whether in series or in parallel: never more
+  // than four AA or AAA cells in all, never cells and USB together.
+  const powered = netlist.parts.filter(isPowered)
+  const holders = netlist.parts.filter((part) => part.kind === 'battery')
+  const cells = holders.reduce((sum, part) => sum + part.count, 0)
+  // A single holder above four cells is refused by its own fields.
+  if (holders.length > 1 && cells > maxHolderCells)
+    add('source-not-allowed', null)
+  if (powered.length > 1)
+    for (const part of powered) add('several-sources', part.id)
   if (netlist.build === 'etched-pcb') add('chemical-etch', null)
   if (netlist.build === 'milled-pcb') add('machining', null)
   for (const code of textRefusals(netlist.note ?? '')) add(code, null)
   return refusals
 }
+
+/**
+ * The forward voltage of a LED: the one given or its colour's, the lower
+ * of both, which gives the higher, more prudent, estimate of the current.
+ */
+const ledVolts = (part: Extract<CircuitPart, { kind: 'led' }>) =>
+  Math.min(
+    part.forwardVolts ?? ledForwardVolts[part.color],
+    ledForwardVolts[part.color],
+  )
 
 /** A way through a part, from one node to another. */
 interface Edge {
@@ -243,7 +287,7 @@ function graphOf(netlist: CircuitNetlist) {
           ...plain,
           to: b,
           part: part.id,
-          volts: part.forwardVolts ?? ledForwardVolts[part.color],
+          volts: ledVolts(part),
         })
         break
       default:
@@ -321,6 +365,38 @@ function shorted(graph: Graph, from: number, to: number, closed: boolean) {
   return false
 }
 
+/**
+ * The path of least resistance from `from` to `to` through resistors and
+ * wires only, and, when `closed`, switches and buttons: no LED, no load,
+ * whose resistance the check does not know. Its parts, or null when none.
+ */
+function leastOhms(graph: Graph, from: number, to: number, closed: boolean) {
+  const best = new Map<number, { ohms: number; parts: string[] }>([
+    [from, { ohms: 0, parts: [] }],
+  ])
+  const done = new Set<number>()
+  for (;;) {
+    let current: number | undefined
+    for (const [node, way] of best)
+      if (
+        !done.has(node) &&
+        (current === undefined || way.ohms < best.get(current)!.ohms)
+      )
+        current = node
+    if (current === undefined) return null
+    const way = best.get(current)!
+    if (current === to) return way
+    done.add(current)
+    for (const edge of graph.edges.get(current) ?? []) {
+      if (edge.volts > 0 || edge.load || (edge.closable && !closed)) continue
+      const ohms = way.ohms + edge.ohms
+      const known = best.get(edge.to)
+      if (!known || ohms < known.ohms)
+        best.set(edge.to, { ohms, parts: [...way.parts, edge.part] })
+    }
+  }
+}
+
 const round = (value: number) => Math.round(value * 10) / 10
 
 /** The problems and warnings of a diagram the check does not refuse. */
@@ -334,19 +410,41 @@ function issuesOf(netlist: CircuitNetlist): CircuitIssue[] {
   const connected = new Set(netlist.nets.flatMap((net) => net.pins))
   const powered = graph.sources.filter((source) => !source.pin)
 
-  // A short circuit across a source, directly or once a switch is closed.
-  for (const source of powered)
-    if (shorted(graph, source.plus, source.minus, false))
+  // A short circuit across a source, directly or once a switch is closed:
+  // more than 0.5 A by the least resistance between its terminals. Below,
+  // resistors alone across it that take more than 0.125 W heat up.
+  const amps = (volts: number, ohms: number) =>
+    ohms === 0 ? Infinity : volts / ohms
+  for (const source of powered) {
+    const open = leastOhms(graph, source.plus, source.minus, false)
+    const shut = leastOhms(graph, source.plus, source.minus, true)
+    if (open && amps(source.volts, open.ohms) > shortCircuitAmps)
       problem({ code: 'short-circuit', parts: [source.part] })
-    else if (shorted(graph, source.plus, source.minus, true))
+    else if (shut && amps(source.volts, shut.ohms) > shortCircuitAmps)
       problem({ code: 'short-when-closed', parts: [source.part] })
+    else if (shut && source.volts ** 2 / shut.ohms > resistorHotWatts)
+      problem({
+        code: 'resistor-hot',
+        parts: [
+          ...new Set(
+            shut.parts.filter((id) =>
+              netlist.parts.some(
+                (part) => part.id === id && part.kind === 'resistor',
+              ),
+            ),
+          ),
+        ],
+        milliamps: round(amps(source.volts, shut.ohms) * 1000),
+        volts: source.volts,
+      })
+  }
 
   for (const part of netlist.parts) {
     // Without a source, a LED is in no loop: « no source » says it.
     if (part.kind === 'led' && graph.sources.length) {
       const anode = graph.node(part, 'anode')
       const cathode = graph.node(part, 'cathode')
-      const own = part.forwardVolts ?? ledForwardVolts[part.color]
+      const own = ledVolts(part)
       // The way through the LED that lets the most current pass.
       let best: (Way & { supply: number }) | null = null
       let reversed = false
@@ -411,28 +509,24 @@ function issuesOf(netlist: CircuitNetlist): CircuitIssue[] {
   }
 
   if (!graph.sources.length) warning({ code: 'no-source', parts: [] })
-  const cells = netlist.parts.filter(
-    (part) => part.kind === 'battery' || part.kind === 'usb',
-  )
-  if (cells.length > 1)
-    warning({ code: 'two-sources', parts: cells.map(({ id }) => id) })
-  // More than its 3 V on the 3V pin of a micro:bit.
-  for (const board of netlist.parts.filter(
-    (part) => part.kind === 'microbit',
-  )) {
-    const supply = graph.node(board, '3V')
-    for (const source of powered)
-      if (
-        source.part !== board.id &&
-        source.volts > boardVolts &&
-        shorted(graph, source.plus, supply, true)
-      )
-        warning({
-          code: 'board-voltage',
-          parts: [board.id, source.part],
-          volts: source.volts,
-        })
-  }
+  // A micro:bit fed the wrong way, or above its 3.3 V on its 3V pin or
+  // on a pin P0 to P2: bounds to check in its documentation.
+  for (const board of netlist.parts.filter((part) => part.kind === 'microbit'))
+    for (const source of powered) {
+      if (source.part === board.id) continue
+      const wired = (pin: string) =>
+        shorted(graph, source.plus, graph.node(board, pin), true)
+      if (wired('GND'))
+        problem({ code: 'board-reversed', parts: [board.id, source.part] })
+      for (const pin of ['3V', 'P0', 'P1', 'P2'])
+        if (source.volts > boardVolts && wired(pin))
+          problem({
+            code: 'board-voltage',
+            parts: [board.id, source.part],
+            pin,
+            volts: source.volts,
+          })
+    }
   // A voltage a label names above the workshop's, up to the mains.
   for (const part of netlist.parts) {
     const volts = writtenVolts(part.label ?? '').filter(
@@ -452,6 +546,14 @@ function issuesOf(netlist: CircuitNetlist): CircuitIssue[] {
     warning({ code: 'label-voltage', parts: [], volts: Math.max(...noted) })
   if (netlist.build === 'kit-pcb')
     warning({ code: 'soldering-with-adult', parts: [] })
+  const ofKind = (kind: CircuitPart['kind']) =>
+    netlist.parts.filter((part) => part.kind === kind).map(({ id }) => id)
+  const motors = ofKind('motor')
+  if (motors.length) warning({ code: 'motor-with-adult', parts: motors })
+  if (netlist.build === 'breadboard' || netlist.build === 'clips')
+    warning({ code: 'cut-legs', parts: [] })
+  const buzzers = ofKind('buzzer')
+  if (buzzers.length) warning({ code: 'buzzer-ear', parts: buzzers })
   // The problems first, each in the order of the parts.
   return [
     ...issues.filter(({ severity }) => severity === 'problem'),

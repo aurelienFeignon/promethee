@@ -18,7 +18,7 @@
       "ai.print.prepare"
     ],
     "mode": "AUTONOMOUS",
-    "printLessonsDone": true
+    "lessonsDone": ["print"]
   },
   "context": {
     "lesson": null,

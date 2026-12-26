@@ -276,4 +276,5 @@ export * from './stl-mesh.js'
 
 export * from './print-slip.js'
 
+export * from './lesson-gate.js'
 export * from './circuit.js'

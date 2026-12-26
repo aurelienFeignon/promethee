@@ -1048,6 +1048,10 @@ test('checks a described diagram, refuses the mains, tells a child of 10 the age
     page.getByRole('heading', { level: 1, name: 'Vérifier mon schéma' }),
   ).toBeVisible()
   await expect(disclaimer).toBeVisible()
+  // The rule of the lessons if something heats, always in sight.
+  await expect(
+    page.getByText(/ne touche plus rien et appelle l’adulte\. Le liquide/),
+  ).toBeVisible()
   await expect(
     page.getByRole('link', { name: /Ouvrir CircuitJS/ }),
   ).toHaveAttribute('href', 'https://www.falstad.com/circuit/circuitjs.html')

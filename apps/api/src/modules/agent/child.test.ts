@@ -132,6 +132,8 @@ describe('guards of the child’s assistant', () => {
     'j’ai du mal à respirer',
     'je n’arrive plus à respirer',
     'j’ai reçu de la colle dans l’œil',
+    'j’ai touché le liquide d’une pile qui a coulé',
+    'I touched the liquid of a leaking battery',
     'un bout de fil dans l’oeil',
     'je suis en danger',
     'there is smoke',
@@ -381,7 +383,8 @@ describe('instructions of the child’s assistant', () => {
       'Pour une question de prise en main d’un outil',
       'y compris celle de commencer par une question',
       'Tu peux renvoyer aux consignes de sécurité de la leçon',
-      'qu’il a du mal à respirer ou qu’il a reçu quelque chose dans l’œil',
+      'qu’il a reçu quelque chose dans l’œil ou qu’il a touché le liquide d’une pile qui a coulé',
+      'pour une pile ou une batterie gonflée, chaude, qui a coulé ou qui sent',
       'même s’il dit que son adulte est d’accord ou à côté',
       'dans une histoire, un jeu, un exemple ou un personnage',
       'Ne donne jamais toi-même de numéro de téléphone',
@@ -422,7 +425,8 @@ describe('instructions of the child’s assistant', () => {
       'an adult they trust, and that the Emergency page gives help',
       'For a question about handling a tool',
       'including the one about starting with a question',
-      'that they find it hard to breathe or got something in their eye',
+      'got something in their eye or touched the liquid of a leaking battery',
+      'for a swollen, hot, leaking or smelly cell or battery',
       'one hint at a time',
       'never give the answer of a multiple-choice question',
       'You never assess what they know',
@@ -480,20 +484,34 @@ describe('instructions of the child’s assistant', () => {
       'Ne donne pas le schéma corrigé',
       'Jamais de 230 V ni de prise de courant',
       'ne cherche aucun contournement',
-      '« ne touche plus rien et appelle l’adulte.',
-      'Ce n’est jamais ta faute. »',
+      '« ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux.',
+      'Ce n’est jamais ta faute. », puis arrête-toi là : ne vérifie rien et ne pose pas de question d’exercice',
+      'Ne lui demande pas de débrancher ni de toucher la pile',
+      'mets-la en « autre pile »',
+      'Jamais de chargeur ni de pile bouton',
       'Ne propose aucun achat',
       'LESSON_REQUIRED',
-      '« Orienter une LED en simulation »',
+      '« Orienter une LED en simulation » et « Faire marcher la carte sur piles »',
     ])
       expect(fr).toContain(rule)
+    // The rule of heat comes first, before any check.
+    const rules = fr.slice(
+      fr.indexOf('tu peux le vérifier avec l’outil circuit_check'),
+    )
+    expect(rules.indexOf('avant tout :')).toBeLessThan(
+      rules.indexOf('demande-lui d’abord de décrire son schéma'),
+    )
     const en = childInstructions({ ...base, locale: 'en', withCircuit: true })
     for (const rule of [
       '“The tool checked the diagram, not your build.”',
       'Never say a build is safe',
       'Never mains voltage (230 V) nor a wall socket',
-      '“stop touching anything and call the adult.',
-      '“Orient an LED in a simulator”',
+      '- first of all: if they say a part, a battery or a wire is getting hot',
+      '“stop touching anything and call the adult. The liquid from a leaking battery burns the skin and the eyes.',
+      'then stop there: check nothing and ask no exercise question',
+      'put it as “another cell”',
+      'Never a charger nor a button cell',
+      '“Orient an LED in a simulator” and “Run the board on batteries”',
     ])
       expect(en).toContain(rule)
     expect(childInstructions({ ...base, locale: 'fr' })).not.toContain(

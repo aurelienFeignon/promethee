@@ -1053,7 +1053,7 @@ describe('assistant tools', () => {
     ).toBeTruthy()
     expect(
       within(panel).getByText(
-        'L’assistant n’a trouvé aucun problème dans le schéma. Ce n’est pas une garantie : montre ton montage à ton adulte.',
+        'L’assistant n’a trouvé aucun problème dans le schéma. Ce n’est pas une garantie : montre ton montage à ton adulte avant de le brancher.',
       ),
     ).toBeTruthy()
     expect(
@@ -1075,10 +1075,24 @@ describe('assistant tools', () => {
           name: 'Ouvrir la leçon « Orienter une LED en simulation »',
         })
         .map((link) => link.getAttribute('href')),
-    ).toEqual([lesson, lesson])
+    ).toEqual([lesson])
+    // The lessons first: the missing one linked.
     expect(
-      within(panel).getByText(/Fais d’abord avec ton adulte la leçon/),
+      within(panel).getByText(
+        /Fais d’abord avec ton adulte les leçons « Orienter une LED en simulation » et « Faire marcher la carte sur piles »/,
+      ),
     ).toBeTruthy()
+    expect(
+      within(panel)
+        .getByRole('link', { name: 'Ouvrir la leçon qui manque' })
+        .getAttribute('href'),
+    ).toBe(lesson)
+    // The rule if something heats, in each checked notice.
+    expect(
+      within(panel).getAllByText(
+        /ne touche plus rien et appelle l’adulte\. Le liquide d’une pile qui coule/,
+      ),
+    ).toHaveLength(3)
     // The simulators, never for a refused diagram.
     expect(
       within(panel).getAllByRole('link', { name: /Ouvrir CircuitJS/ }),

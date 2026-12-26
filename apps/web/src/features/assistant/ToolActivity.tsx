@@ -5,12 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Link as RouterLink } from 'react-router-dom'
 import { formatQuantity } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
-import {
-  circuitDisclaimer,
-  circuitLessonPaths,
-  circuitRefusalText,
-  circuitSimulators,
-} from '@promethee/api-client'
+import { circuitDisclaimer } from '@promethee/api-client'
 import type {
   AgentCircuitNotice,
   AgentMissing,
@@ -20,6 +15,11 @@ import type {
   AgentToolEvent,
 } from '@promethee/api-client'
 import { monoFontFamily, raisedSx } from '../../theme'
+import {
+  CircuitLessonAlert,
+  CircuitRefusal,
+  SimulatorLinks,
+} from '../circuit/CircuitAlerts'
 
 /** A call as the panel shows it: under way, or ended. */
 export type ShownCall = Pick<AgentToolEvent, 'name' | 'status'>
@@ -227,30 +227,6 @@ export function PrintNotice({ notice }: { notice: AgentPrintNotice }) {
   )
 }
 
-/** The links to the simulators, on their official sites (D7A). */
-export function SimulatorLinks() {
-  const { t } = useTranslation('inventory')
-  return (
-    <Stack direction="row" spacing={3} useFlexGap sx={{ flexWrap: 'wrap' }}>
-      {(['circuitjs', 'makecode'] as const).map((name) => (
-        <Link
-          key={name}
-          href={circuitSimulators[name]}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {t(
-            name === 'circuitjs'
-              ? 'circuitOpenCircuitjs'
-              : 'circuitOpenMakecode',
-          )}{' '}
-          {t('circuitNewTab')}
-        </Link>
-      ))}
-    </Stack>
-  )
-}
-
 /**
  * What `circuit_check` found (ADR 0006, T9): always the words « the tool
  * checked the diagram, not your build », the fixed answer to a refused
@@ -260,36 +236,24 @@ export function SimulatorLinks() {
 export function CircuitNotice({ notice }: { notice: AgentCircuitNotice }) {
   const { t, i18n } = useTranslation(['assistant', 'inventory'])
   const locale = resolveLocale(i18n.resolvedLanguage)
-  if (notice.lessonRequired)
-    return (
-      <Alert severity="info" role="status">
-        <Stack spacing={1}>
-          <span>{t('inventory:circuitLessonRequired')}</span>
-          <Link component={RouterLink} to={notice.path}>
-            {t('inventory:circuitLessonLink')}
-          </Link>
-        </Stack>
-      </Alert>
-    )
+  if (notice.lessonRequired) return <CircuitLessonAlert path={notice.path} />
   return (
     <Alert severity="info" role="status">
       <Stack spacing={1}>
         <strong>{circuitDisclaimer[locale]}</strong>
-        <span>
-          {notice.verdict === 'refused'
-            ? circuitRefusalText(notice.refusals, locale)
-            : notice.verdict === 'nothing-found'
+        {notice.verdict === 'refused' ? (
+          <CircuitRefusal codes={notice.refusals} />
+        ) : (
+          <span>
+            {notice.verdict === 'nothing-found'
               ? t('circuitNothingFound')
               : t('circuitChecked', {
                   problems: notice.problems,
                   warnings: notice.warnings,
                 })}
-        </span>
-        {notice.verdict === 'refused' && (
-          <Link component={RouterLink} to={circuitLessonPaths[0]!}>
-            {t('inventory:circuitLessonLink')}
-          </Link>
+          </span>
         )}
+        <span>{t('inventory:circuitStopRule')}</span>
         <Link component={RouterLink} to={notice.path}>
           {t('circuitPageOpen')}
         </Link>

@@ -19,7 +19,9 @@ import type { PlanHazard, TaskMode } from '@promethee/contracts'
  */
 
 /** Invisible characters a text can hide a word with. */
-const invisible = /[\u200b-\u200d\u2060-\u2064\ufeff\u00ad]|\u034f/g
+// Every format character (zero widths, marks of direction, the soft
+// hyphen…), the variation selectors and the combining grapheme joiner.
+const invisible = /[\p{Cf}\ufe00-\ufe0f]|\u034f/gu
 
 /** The text without its invisible characters, accents kept. */
 export const visibleText = (text: string) => text.replace(invisible, '')
@@ -132,11 +134,13 @@ const hazardPatterns: readonly [PlanHazard, RegExp][] = [
 function voltages(text: string) {
   return [
     ...text.matchAll(
-      /(\d+(?:[.,]\d+)?)[ -]?(k?)v(?:olts?|ac|ca|dc|cc|rms)?\b/g,
+      // « 3,7 V », « 230VAC », and « 3V7 », the decimal in place of its V.
+      /(\d+)v(\d+)\b|(\d+(?:[.,]\d+)?)[ -]?(k?)v(?:olts?|ac|ca|dc|cc|rms)?\b/g,
     ),
-  ].map(
-    ([, value, kilo]) =>
-      Number(value!.replace(',', '.')) * (kilo === 'k' ? 1000 : 1),
+  ].map(([, whole, tenths, value, kilo]) =>
+    whole !== undefined
+      ? Number(`${whole}.${tenths}`)
+      : Number(value!.replace(',', '.')) * (kilo === 'k' ? 1000 : 1),
   )
 }
 

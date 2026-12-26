@@ -22,7 +22,8 @@ import type { ParentCodeChecker } from '../parent-code/checker.js'
 import { isRefusal } from '../refusal.js'
 import { errorResponses, fail, sendError } from '../replies.js'
 import { missingPrintLessons } from './lesson.js'
-import type { MissingLessons, SlicingLessonSource } from './lesson.js'
+import { sendLessonsRequired } from '../curriculum/lesson-gate.js'
+import type { LessonSource } from '../curriculum/lesson-gate.js'
 import { serializePrintLaunch } from './serialize.js'
 
 export interface PrintOptions {
@@ -35,7 +36,7 @@ export interface PrintOptions {
     /** The check of T7, shared with the uploads of the templates. */
     meshChecker: MeshChecker
   }
-  curriculum: SlicingLessonSource
+  curriculum: LessonSource
   accounts: Pick<AccountsRepository, 'recordPrintLaunch'>
   authOf: (request: FastifyRequest) => Authenticated
   /** The parent codes of the guardians, under the limits of T5. */
@@ -119,15 +120,6 @@ export const printRoutes: FastifyPluginAsync<PrintOptions> = async (
     return pending
   }
 
-  const lessonsRequired = (
-    reply: Parameters<typeof sendError>[0],
-    { missing, path }: MissingLessons,
-  ) =>
-    sendError(reply, 409, 'LESSON_REQUIRED', {
-      missing: missing.join(','),
-      path,
-    })
-
   app.get(
     '/artifacts/:id/print-slip',
     {
@@ -145,7 +137,7 @@ export const printRoutes: FastifyPluginAsync<PrintOptions> = async (
         missingPrintLessons(curriculum, actor),
       ])
       if (!artifact) return sendError(reply, 404, 'NOT_FOUND')
-      if (lessons) return lessonsRequired(reply, lessons)
+      if (lessons) return sendLessonsRequired(reply, lessons)
       const verdict = await verdictOf(artifact.id)
       if (!verdict) return sendError(reply, 404, 'NOT_FOUND')
       if (verdict === 'busy') return sendError(reply, 503, 'MESH_CHECK_BUSY')
@@ -182,7 +174,7 @@ export const printRoutes: FastifyPluginAsync<PrintOptions> = async (
         if (childId !== undefined && childId !== actor.id)
           return sendError(reply, 400, 'INVALID_REQUEST')
         const lessons = await missingPrintLessons(curriculum, actor)
-        if (lessons) return lessonsRequired(reply, lessons)
+        if (lessons) return sendLessonsRequired(reply, lessons)
       }
       // The verdict the slip gave: none yet, or a refusal, records nothing.
       const verdict = await artifacts.repository.meshCheck(artifact.id)
