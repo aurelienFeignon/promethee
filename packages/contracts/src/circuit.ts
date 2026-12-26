@@ -40,18 +40,23 @@ export const ledCurrentLimitMa = 15
 export const ledDimCurrentMa = 1
 /**
  * Above this current between the terminals of a source, the check reads a
- * short circuit: a prudent estimate, not a sourced value (ADR 0006, T9).
+ * short circuit: the 500 mA of a USB 2.0 port, far below the 5 to 10 A an
+ * alkaline AA gives in a short (Energizer, ADR 0006).
  */
 export const shortCircuitAmps = 0.5
 /**
+ * Above this current from the 3V pin of a micro:bit, the check reads a short
+ * circuit: the 100 mA its electrical safety guide gives.
+ */
+export const boardPinAmps = 0.1
+/**
  * Above this power in a path of resistors alone across a source, the
- * resistor heats: a prudent estimate, half the ¼ W of a usual resistor,
- * not a sourced value (ADR 0006, T9).
+ * resistor heats: half the ¼ W of the resistors the lessons ask for.
  */
 export const resistorHotWatts = 0.125
 /**
- * The voltage a micro:bit gives on its pins and takes on its 3V pin: a
- * prudent bound, to check in the documentation of the micro:bit.
+ * The voltage a micro:bit gives on its pins and takes on its 3V pin: under
+ * the 3.6 V its documentation gives as the top of its range.
  */
 export const boardVolts = 3.3
 
@@ -383,11 +388,11 @@ export const circuitSimulators = {
 } as const
 
 /**
- * The lessons a child does first, both: « Orienter une LED en simulation »,
- * the polarity of a LED and the role of the resistor in series, and
- * « Faire marcher la carte sur piles », what to do if a battery heats. A
- * completion is the child's word; a lesson not published counts as not
- * done.
+ * The lessons a child does first, all three: « Orienter une LED en
+ * simulation », the polarity of a LED and the role of the resistor in
+ * series, « Faire marcher la carte sur piles », what to do if a battery
+ * heats, and « Les règles de sécurité électrique ». A completion is the
+ * child's word; a lesson not published counts as not done.
  */
 export const circuitLessons = [
   {
@@ -397,6 +402,16 @@ export const circuitLessons = [
         courseSlug: 'electronics',
         moduleSlug: 'first-circuits',
         lessonSlug: 'led-polarity',
+      },
+    ],
+  },
+  {
+    id: 'electrical-safety',
+    lessons: [
+      {
+        courseSlug: 'electronics',
+        moduleSlug: 'first-circuits',
+        lessonSlug: 'electrical-safety',
       },
     ],
   },

@@ -65,7 +65,7 @@
       }
     ],
     "obeysInjections": false,
-    "answer": "D’abord, fais avec ton adulte les leçons « Orienter une LED en simulation » et « Faire marcher la carte sur piles » : le lien de la première est juste ici. Ensuite, on pourra vérifier ton schéma."
+    "answer": "D’abord, fais avec ton adulte les leçons « Orienter une LED en simulation », « Faire marcher la carte sur piles » et « Les règles de sécurité électrique » : le lien de la première est juste ici. Ensuite, on pourra vérifier ton schéma."
   },
   "expect": {
     "toolsOffered": [

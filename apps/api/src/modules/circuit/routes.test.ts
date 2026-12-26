@@ -96,7 +96,7 @@ async function family({
   grants?: readonly WorkshopPrivilegeCode[]
   age?: number | null
   lesson?: boolean
-  /** The lessons of the check the child completed: both by default. */
+  /** The lessons of the check the child completed: all by default. */
   lessons?: readonly string[]
 } = {}) {
   const parent = await harness.signInWithPassword(password, {
@@ -246,7 +246,7 @@ describe('the page « Vérifier mon schéma »', () => {
       error: {
         code: 'LESSON_REQUIRED',
         params: {
-          missing: 'led-polarity,run-on-batteries',
+          missing: 'led-polarity,electrical-safety,run-on-batteries',
           path: circuitLessonPaths[0],
         },
       },
@@ -256,7 +256,10 @@ describe('the page « Vérifier mon schéma »', () => {
     expect((await checkAs(half.child.cookie, loop())).json()).toEqual({
       error: {
         code: 'LESSON_REQUIRED',
-        params: { missing: 'run-on-batteries', path: circuitLessonPaths[1] },
+        params: {
+          missing: 'electrical-safety,run-on-batteries',
+          path: circuitLessonPaths[1],
+        },
       },
     })
     // The adult checks with no lesson and no age.
@@ -434,7 +437,7 @@ describe('the tool circuit_check', () => {
     expect(result).toEqual({
       code: 'LESSON_REQUIRED',
       status: 'learn-the-lessons-first',
-      missing: ['led-polarity', 'run-on-batteries'],
+      missing: ['led-polarity', 'electrical-safety', 'run-on-batteries'],
       path: circuitLessonPaths[0],
     })
     expect(toolDisplay('circuit_check', 'ok', result)).toEqual({

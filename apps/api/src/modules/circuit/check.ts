@@ -1,4 +1,5 @@
 import {
+  boardPinAmps,
   boardVolts,
   circuitPins,
   ledCurrentLimitMa,
@@ -197,6 +198,8 @@ interface Source {
   plus: number
   minus: number
   volts: number
+  /** Above this current between its terminals, a short circuit. */
+  maxAmps: number
   /** A pin of a micro:bit: it gives current, it is no short circuit. */
   pin: boolean
 }
@@ -242,6 +245,7 @@ function graphOf(netlist: CircuitNetlist) {
           plus: a,
           minus: b,
           volts: part.count * cellVolts,
+          maxAmps: shortCircuitAmps,
           pin: false,
         })
         break
@@ -251,6 +255,7 @@ function graphOf(netlist: CircuitNetlist) {
           plus: a,
           minus: b,
           volts: usbVolts,
+          maxAmps: shortCircuitAmps,
           pin: false,
         })
         break
@@ -260,6 +265,7 @@ function graphOf(netlist: CircuitNetlist) {
           plus: a,
           minus: b,
           volts: boardVolts,
+          maxAmps: boardPinAmps,
           pin: false,
         })
         for (const io of rest)
@@ -268,6 +274,7 @@ function graphOf(netlist: CircuitNetlist) {
             plus: io,
             minus: b,
             volts: boardVolts,
+            maxAmps: boardPinAmps,
             pin: true,
           })
         break
@@ -412,16 +419,17 @@ function issuesOf(netlist: CircuitNetlist): CircuitIssue[] {
   const powered = graph.sources.filter((source) => !source.pin)
 
   // A short circuit across a source, directly or once a switch is closed:
-  // more than 0.5 A by the least resistance between its terminals. Below,
+  // more than its limit (0.5 A, 0.1 A for the 3V pin of a micro:bit) by the
+  // least resistance between its terminals. Below,
   // resistors alone across it that take more than 0.125 W heat up.
   const amps = (volts: number, ohms: number) =>
     ohms === 0 ? Infinity : volts / ohms
   for (const source of powered) {
     const open = leastOhms(graph, source.plus, source.minus, false)
     const shut = leastOhms(graph, source.plus, source.minus, true)
-    if (open && amps(source.volts, open.ohms) > shortCircuitAmps)
+    if (open && amps(source.volts, open.ohms) > source.maxAmps)
       problem({ code: 'short-circuit', parts: [source.part] })
-    else if (shut && amps(source.volts, shut.ohms) > shortCircuitAmps)
+    else if (shut && amps(source.volts, shut.ohms) > source.maxAmps)
       problem({ code: 'short-when-closed', parts: [source.part] })
     else if (shut && source.volts ** 2 / shut.ohms > resistorHotWatts)
       problem({

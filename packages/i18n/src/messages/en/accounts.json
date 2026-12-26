@@ -233,7 +233,7 @@
   "grantSummaryPrint": "Print slip: open",
   "grantPrintNoLibrary": "Unavailable: your child does not have the right to read the library. Grant it first in their rights.",
   "grantCircuit": "Tier 5 · Check an electronics diagram",
-  "grantCircuitHelp": "The assistant puts the diagram your child describes into shape and checks it, without drawing it for them. Only AA or AAA cells (6 V at most) and the computer’s USB 5 V are admitted, one source at a time: the mains, chargers, bare lithium batteries, LiPo, etching and milling a board are refused. It never vouches for a build: the tool checks the diagram, not the build. From age 11, once the lessons “Orient an LED in a simulator” and “Run the board on batteries” are done. It needs tier 2 and the right to read the inventory.",
+  "grantCircuitHelp": "The assistant puts the diagram your child describes into shape and checks it, without drawing it for them. Only AA or AAA cells (6 V at most) and the computer’s USB 5 V are admitted, one source at a time: the mains, chargers, bare lithium batteries, LiPo, etching and milling a board are refused. It never vouches for a build: the tool checks the diagram, not the build. From age 11, once the lessons “Orient an LED in a simulator”, “Run the board on batteries” and “Electrical safety rules” are done. It needs tier 2 and the right to read the inventory.",
   "grantSummaryCircuit": "Diagram check: open",
   "grantCircuitNoInventory": "Unavailable: your child does not hold the right to read the inventory. Grant it first in their rights."
 }

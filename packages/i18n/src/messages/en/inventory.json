@@ -184,7 +184,7 @@
   "circuitOpenCircuitjs": "Open CircuitJS (Falstad’s site)",
   "circuitOpenMakecode": "Open MakeCode for micro:bit (its simulator shows the board, not your circuit)",
   "circuitNewTab": "(new tab)",
-  "circuitLessonRequired": "First do with your adult the lessons “Orient an LED in a simulator” and “Run the board on batteries”: they show the direction of an LED, the role of the resistor and what to do if a battery gets hot.",
+  "circuitLessonRequired": "First do with your adult the lessons “Orient an LED in a simulator”, “Run the board on batteries” and “Electrical safety rules”: they show the direction of an LED, the role of the resistor and what to do if a battery gets hot.",
   "circuitTooYoung": "The check of a diagram is meant for ages {minAge} and up. You can talk about it with your adult.",
   "circuitLoading": "Loading “Check my diagram”…",
   "circuitStopRule": "If a part, the batteries or their wires get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.",

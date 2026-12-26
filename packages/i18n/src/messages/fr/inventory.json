@@ -184,7 +184,7 @@
   "circuitOpenCircuitjs": "Ouvrir CircuitJS (site de Falstad)",
   "circuitOpenMakecode": "Ouvrir MakeCode pour micro:bit (son simulateur montre la carte, pas ton circuit)",
   "circuitNewTab": "(nouvel onglet)",
-  "circuitLessonRequired": "Fais d’abord avec ton adulte les leçons « Orienter une LED en simulation » et « Faire marcher la carte sur piles » : on y voit le sens d’une LED, le rôle de la résistance et quoi faire si une pile chauffe.",
+  "circuitLessonRequired": "Fais d’abord avec ton adulte les leçons « Orienter une LED en simulation », « Faire marcher la carte sur piles » et « Les règles de sécurité électrique » : on y voit le sens d’une LED, le rôle de la résistance et quoi faire si une pile chauffe.",
   "circuitTooYoung": "La vérification de schéma est prévue à partir de {minAge} ans. Tu peux en parler à ton adulte.",
   "circuitLoading": "Chargement de « Vérifier mon schéma »…",
   "circuitStopRule": "Si une pièce, les piles ou leurs fils deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.",
