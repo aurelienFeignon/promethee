@@ -97,15 +97,25 @@ export type TemplateNumberParameter = z.infer<
  * digits and the hyphen, so that a text reaches OpenSCAD between quotes
  * with nothing to escape (`text-keychain`, A14 précisée).
  */
-export const templateTextPatterns = {
-  '^(?=.*[A-Za-z0-9])[A-Za-z0-9-]{1,4}$':
-    /^(?=.*[A-Za-z0-9])[A-Za-z0-9-]{1,4}$/,
-} as const
-type TemplateTextPattern = keyof typeof templateTextPatterns
-const isTextPattern = (pattern: string): pattern is TemplateTextPattern =>
+export const templateTextPatterns: Readonly<Record<string, RegExp>> =
+  Object.fromEntries(
+    [/^(?=.*[A-Za-z0-9])[A-Za-z0-9-]{1,4}$/].map((pattern) => [
+      pattern.source,
+      pattern,
+    ]),
+  )
+const isTextPattern = (pattern: string) =>
   Object.hasOwn(templateTextPatterns, pattern)
-/** What any text reaching OpenSCAD is made of, whatever its pattern. */
-const openscadText = /^[A-Za-z0-9-]{1,16}$/
+
+/**
+ * What any text reaching OpenSCAD is made of, whatever its pattern: the
+ * characters of a class and a length, which the Worker checks again.
+ */
+export const openscadTextCharacters = 'A-Za-z0-9-'
+export const maxOpenscadTextLength = 16
+const openscadText = new RegExp(
+  `^[${openscadTextCharacters}]{1,${maxOpenscadTextLength}}$`,
+)
 
 /**
  * A text the child types, such as the letters of a keychain. It never
@@ -118,7 +128,7 @@ export const templateTextParameterSchema = z
     unit: z.null(),
     default: z.string(),
     minLength: z.number().int().min(1),
-    maxLength: z.number().int().max(16),
+    maxLength: z.number().int().max(maxOpenscadTextLength),
     pattern: z.string().refine(isTextPattern),
     label: localizedSchema,
     description: localizedSchema,
@@ -143,7 +153,7 @@ function textAccepted(
     value.length >= parameter.minLength &&
     value.length <= parameter.maxLength &&
     isTextPattern(parameter.pattern) &&
-    templateTextPatterns[parameter.pattern].test(value) &&
+    templateTextPatterns[parameter.pattern]!.test(value) &&
     openscadText.test(value)
   )
 }
@@ -154,13 +164,18 @@ export const templateParameterSchema = z.discriminatedUnion('type', [
 ])
 export type TemplateParameter = z.infer<typeof templateParameterSchema>
 
+/** Whether a parameter is a text, which never leaves the browser. */
+export const isTextParameter = (
+  parameter: TemplateParameter,
+): parameter is TemplateTextParameter => parameter.type === 'string'
+
 /** The parameters set by a number, those the age bounds and rules read. */
 export const numberParameters = (
   template: Pick<TemplateSource, 'parameters'>,
 ) =>
   template.parameters.filter(
     (parameter): parameter is TemplateNumberParameter =>
-      parameter.type === 'number',
+      !isTextParameter(parameter),
   )
 
 /**
@@ -288,7 +303,7 @@ export const templateSourceSchema = z
       issue('file must be <slug>.scad')
     // A text stays in the browser, its file has a neutral name, and the
     // child reads why before typing it.
-    const texts = template.parameters.some(({ type }) => type === 'string')
+    const texts = template.parameters.some(isTextParameter)
     if (texts && !template.browserOnly) issue('a text keeps to the browser')
     if (texts && !template.privacy) issue('a text needs its privacy notes')
     if (template.browserOnly && !template.downloadName)
@@ -359,7 +374,7 @@ export function templateIssues(
       continue
     }
     const value = values[name]
-    if (parameter.type === 'string') {
+    if (isTextParameter(parameter)) {
       if (!textAccepted(parameter, value))
         issues.push({ name, code: 'TEXT_REFUSED' })
       continue
@@ -443,13 +458,13 @@ export function openscadDefines(
     throw new Error(
       `Invalid template values: ${parsed.error.issues[0]!.message}`,
     )
-  return template.parameters.flatMap(({ name, type }) => {
-    const value = parsed.data[name]!
+  return template.parameters.flatMap((parameter) => {
+    const value = parsed.data[parameter.name]!
     return [
       '-D',
-      type === 'string'
-        ? `${name}="${value as string}"`
-        : `${name}=${tenths(value as number) / 10}`,
+      isTextParameter(parameter)
+        ? `${parameter.name}="${value as string}"`
+        : `${parameter.name}=${tenths(value as number) / 10}`,
     ]
   })
 }

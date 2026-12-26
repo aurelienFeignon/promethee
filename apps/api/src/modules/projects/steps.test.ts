@@ -119,6 +119,10 @@ describe('hazard of a step', () => {
     ['Engrave the lid with the laser cutter', 'adult-only'],
     ['Use a laser pointer', 'adult-only'],
     ['Lasers at the makerspace', 'adult-only'],
+    ['Passer la planche à la lasergravure', 'adult-only'],
+    ['Utiliser la lasercutter du fab lab', 'adult-only'],
+    ['Lasercut the box', 'adult-only'],
+    ['Laserengrave the lid', 'adult-only'],
   ])('refuses « %s » as %s', (text, hazard) => {
     expect(stepHazard(text)).toBe(hazard)
     // A step refused always needs the adult besides.

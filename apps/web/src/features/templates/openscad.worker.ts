@@ -87,8 +87,7 @@ scope.onmessage = async ({ data }) => {
       kernel,
       data.scad,
       data.defines,
-      undefined,
-      files,
+      { fonts: files },
     )
     scope.postMessage(
       { ok: true, result },

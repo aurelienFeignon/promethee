@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import {
   buildPlateMillimetres,
   defaultValues,
+  isTextParameter,
   openscadAssetPath,
   openscadDefines,
   templateIssues,
@@ -57,7 +58,7 @@ const extremes = (source: TemplateSource, pick: 'min' | 'max') =>
   Object.fromEntries(
     source.parameters.map((p) => [
       p.name,
-      p.type === 'string' ? texts[pick] : p[pick],
+      isTextParameter(p) ? texts[pick] : p[pick],
     ]),
   )
 
@@ -67,8 +68,7 @@ function settings(source: TemplateSource) {
   const cases: [string, TemplateValues][] = [['defaults', defaults]]
   for (const parameter of source.parameters)
     for (const bound of ['min', 'max'] as const) {
-      const value =
-        parameter.type === 'string' ? texts[bound] : parameter[bound]
+      const value = isTextParameter(parameter) ? texts[bound] : parameter[bound]
       cases.push([
         `${parameter.name}=${value}`,
         { ...defaults, [parameter.name]: value },
@@ -96,8 +96,7 @@ describe.each(
           kernel,
           scad,
           openscadDefines({ ...source, constraints: [] }, values),
-          undefined,
-          fontsOf(source),
+          { fonts: fontsOf(source) },
         )
         expect(refused.ok).toBe(false)
         return
@@ -107,8 +106,7 @@ describe.each(
         kernel,
         scad,
         openscadDefines(source, values),
-        undefined,
-        fontsOf(source),
+        { fonts: fontsOf(source) },
       )
       expect(result.ok).toBe(true)
       if (!result.ok) return
@@ -133,8 +131,7 @@ describe('the default parts', () => {
           kernel,
           scad,
           openscadDefines(source, defaultValues(source)),
-          undefined,
-          fontsOf(source),
+          { fonts: fontsOf(source) },
         ),
       ),
     )
@@ -166,8 +163,7 @@ describe('the default parts', () => {
       kernel,
       scad,
       ['-D', 'label="--"'],
-      undefined,
-      fonts,
+      { fonts },
     )
     expect(refused).toEqual({
       ok: false,

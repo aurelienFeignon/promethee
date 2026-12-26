@@ -140,6 +140,32 @@ it('checks the STL of a template again, manifold and inside the plate, before ke
     expect(keychain.json()).toEqual({
       error: { code: 'TEMPLATE_BROWSER_ONLY' },
     })
+    // Refused before its body is read: a body past the limit, or of a
+    // type the route does not parse, gets the same answer.
+    for (const [type, payload] of [
+      ['application/octet-stream', Buffer.alloc(maxArtifactBytes + 1)],
+      ['application/json', '{not json'],
+    ] as const) {
+      const early = await app.inject({
+        method: 'POST',
+        url: '/api/v1/artifacts/templates/text-keychain',
+        headers: { cookie: learner, origin, 'content-type': type },
+        payload,
+      })
+      expect(early.statusCode).toBe(400)
+      expect(early.json()).toEqual({ error: { code: 'TEMPLATE_BROWSER_ONLY' } })
+    }
+    // The authentication still comes first.
+    expect(
+      (
+        await app.inject({
+          method: 'POST',
+          url: '/api/v1/artifacts/templates/text-keychain',
+          headers: { origin, 'content-type': 'application/octet-stream' },
+          payload: cubeStl(20),
+        })
+      ).statusCode,
+    ).toBe(401)
     for (const name of ['portecles.stl', 'PorteCles.STL'])
       expect(
         (

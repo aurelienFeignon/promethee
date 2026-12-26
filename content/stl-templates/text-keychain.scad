@@ -3,7 +3,7 @@
 // OpenSCAD pur : aucun fichier externe. Police Liberation Sans Bold, fournie
 // par Prométhée au build web (qui n’embarque aucune police).
 // Cible : OpenSCAD 2026.11-RC1, build WebAssembly « web », noyau Manifold.
-// Paramètres passés par -D uniquement, après validation Zod (voir README).
+// Paramètres passés par -D uniquement, après validation Zod (ADR 0006).
 // Impression : telle quelle, plaque à plat sur le plateau, lettres vers le haut.
 // Toute valeur hors bornes arrête le rendu : rien n’est corrigé en silence.
 

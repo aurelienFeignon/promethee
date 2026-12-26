@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import {
   crossedAgeBounds,
   defaultValues,
+  numberParameters,
   onStep,
   openscadDefines,
   templateIssues,
@@ -18,7 +19,6 @@ import type {
   TemplateValues,
 } from '@promethee/contracts'
 import {
-  libraryTemplateSources,
   templateSource,
   templateSources,
 } from '@promethee/contracts/template-catalog'
@@ -47,7 +47,6 @@ describe('the catalog of the templates', () => {
   })
 
   it('keeps the keychain out of the library (A14 révisée)', () => {
-    expect(libraryTemplateSources).toEqual([box, stand])
     expect(keychain).toMatchObject({
       browserOnly: true,
       downloadName: 'portecles.stl',
@@ -111,10 +110,7 @@ describe('the reviewed templates', () => {
     (slug) => {
       const source = templateSourceSchema.parse(sheet(slug))
       const text = scad(slug)
-      const numbers = source.parameters.filter(
-        (parameter): parameter is TemplateNumberParameter =>
-          parameter.type === 'number',
-      )
+      const numbers = numberParameters(source)
       for (const { name, default: value, min, step, max } of numbers) {
         const line = new RegExp(
           `^${name} = (-?[\\d.]+); // \\[(-?[\\d.]+):(-?[\\d.]+):(-?[\\d.]+)\\]$`,

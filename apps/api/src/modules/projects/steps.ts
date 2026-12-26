@@ -120,9 +120,10 @@ const hazardPatterns: readonly [PlanHazard, RegExp][] = [
         // Opening a device with a capacitor, or on the mains.
         String.raw`\b(?:ouvrir|demonter|open|take apart|disassemble)\b[^.\n]{0,40}\b(?:micro-?ondes|microwave|tele|television|tv|ecran|monitor|appareil photo|camera|flash|alimentation|power supply|grille-pain|toaster|chargeur|charger)\b`,
         String.raw`\bporter la machine\b|\bcarry the printer\b`,
-        // A laser: cutter, engraver or pointer, open or said closed (A16).
-        // A paper printer or a sensor is no beam to aim: with the adult.
-        String.raw`(?<!\b(?:imprimantes?|capteurs?) )\blasers?\b(?! (?:printers?|sensors?)\b)`,
+        // A laser: cutter, engraver or pointer, open or said closed, its
+        // word glued or not (« lasercut », « lasergravure »), A16. A paper
+        // printer or a sensor is no beam to aim: with the adult.
+        String.raw`(?<!\b(?:imprimantes?|capteurs?) )\blaser\w*\b(?! (?:printers?|sensors?)\b)`,
       ].join('|'),
     ),
   ],

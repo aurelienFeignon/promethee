@@ -49,14 +49,9 @@ describe('renderTemplate', () => {
   it('writes the fonts to /fonts, and only font files', async () => {
     const fs = { writeFile: vi.fn(), mkdir: vi.fn() }
     const data = new Uint8Array([1, 2])
-    await renderTemplate(
-      factory([], 0, fs),
-      kernel,
-      'text("A");',
-      [],
-      () => 0,
-      [{ file: 'LiberationSans-Bold.ttf', data }],
-    )
+    await renderTemplate(factory([], 0, fs), kernel, 'text("A");', [], {
+      fonts: [{ file: 'LiberationSans-Bold.ttf', data }],
+    })
     expect(fs.mkdir).toHaveBeenCalledWith('/fonts')
     expect(fs.writeFile).toHaveBeenCalledWith(
       '/fonts/LiberationSans-Bold.ttf',
@@ -67,9 +62,9 @@ describe('renderTemplate', () => {
     await renderTemplate(factory([], 0, bare), kernel, 'cube(1);', [])
     expect(bare.mkdir).not.toHaveBeenCalled()
     await expect(
-      renderTemplate(factory([], 0), kernel, '', [], () => 0, [
-        { file: '../etc/fonts.conf', data },
-      ]),
+      renderTemplate(factory([], 0), kernel, '', [], {
+        fonts: [{ file: '../etc/fonts.conf', data }],
+      }),
     ).rejects.toThrow('Unexpected font file')
   })
 
@@ -103,7 +98,7 @@ describe('renderTemplate', () => {
       kernel,
       'cube(1);',
       ['-D', 'wall=2'],
-      () => times.shift()!,
+      { now: () => times.shift()! },
     )
     expect(result).toEqual({
       ok: true,

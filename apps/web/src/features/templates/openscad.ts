@@ -1,4 +1,8 @@
-import { checkStlMesh } from '@promethee/api-client'
+import {
+  checkStlMesh,
+  maxOpenscadTextLength,
+  openscadTextCharacters,
+} from '@promethee/api-client'
 import type { MeshCheck, MeshKernel } from '@promethee/api-client'
 
 /**
@@ -43,8 +47,9 @@ const output = '/template.stl'
  * `-D name=number` or `-D name="text"`, the only definitions a template
  * takes: a text of ASCII letters, digits and hyphens, nothing to escape.
  */
-const definition =
-  /^[a-z][a-z0-9_]{0,39}=(?:-?\d{1,4}(\.\d)?|"[A-Za-z0-9-]{1,16}")$/
+const definition = new RegExp(
+  String.raw`^[a-z][a-z0-9_]{0,39}=(?:-?\d{1,4}(\.\d)?|"[${openscadTextCharacters}]{1,${maxOpenscadTextLength}}")$`,
+)
 
 /** Throws unless `defines` holds `-D name=number` or text pairs only. */
 export function assertDefines(defines: readonly string[]) {
@@ -83,8 +88,10 @@ export async function renderTemplate(
   kernel: MeshKernel,
   scad: string,
   defines: readonly string[],
-  now: () => number = () => performance.now(),
-  fonts: readonly RenderFont[] = [],
+  {
+    fonts = [],
+    now = () => performance.now(),
+  }: { fonts?: readonly RenderFont[]; now?: () => number } = {},
 ): Promise<RenderResult> {
   assertDefines(defines)
   if (fonts.some(({ file }) => !fontFile.test(file)))

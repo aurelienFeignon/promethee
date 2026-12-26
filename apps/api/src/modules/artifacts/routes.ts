@@ -205,12 +205,16 @@ export const artifactsRoutes: FastifyPluginAsync<Options> = async (
         }),
         response: uploadResponses,
       },
+      // Before the body is read, after the authentication of the API.
+      onRequest: async (request, reply) => {
+        const { slug } = request.params as { slug?: string }
+        if (templateSource(slug)?.browserOnly)
+          return reply
+            .status(400)
+            .send({ error: { code: 'TEMPLATE_BROWSER_ONLY' } })
+      },
     },
     async (request, reply) => {
-      if (templateSource(request.params.slug)?.browserOnly)
-        return reply
-          .status(400)
-          .send({ error: { code: 'TEMPLATE_BROWSER_ONLY' } })
       const body = request.body
       const triangles = Buffer.isBuffer(body) ? triangleCount(body) : 0
       if (!triangles)

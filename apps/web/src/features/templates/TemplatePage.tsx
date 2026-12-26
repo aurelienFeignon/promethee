@@ -21,6 +21,8 @@ import {
 import {
   crossedAgeBounds,
   errorCode,
+  isTextParameter,
+  numberParameters,
   openscadDefines,
   templateIssues,
   templateSafetyPlaces,
@@ -32,7 +34,7 @@ import type {
   TemplateNumberParameter,
   TemplateParameter,
   TemplateSource,
-  TemplateTextParameter,
+  TemplateValues,
 } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { useApiClient } from '../../api'
@@ -116,7 +118,7 @@ function useIssueText(locale: Locale) {
 function useBoundsText() {
   const { t } = useTranslation('library')
   return (parameter: TemplateParameter) =>
-    parameter.type === 'string'
+    isTextParameter(parameter)
       ? t('templateTextBounds', {
           min: parameter.minLength,
           max: parameter.maxLength,
@@ -135,7 +137,7 @@ function useBoundsText() {
  * browser could keep it under, no autofill, no spelling check.
  */
 const inputOf = (parameter: TemplateParameter) =>
-  parameter.type === 'string'
+  isTextParameter(parameter)
     ? {
         inputMode: 'text' as const,
         autoComplete: 'off',
@@ -171,7 +173,7 @@ function ParameterField({
       <TextField
         id={id}
         label={
-          parameter.type === 'string'
+          isTextParameter(parameter)
             ? parameter.label[locale]
             : t('templateField', {
                 label: parameter.label[locale],
@@ -293,11 +295,6 @@ function AgeConfirmation({
   )
 }
 
-/** Whether a parameter is a text, which never comes from an address. */
-const isText = (
-  parameter: TemplateParameter,
-): parameter is TemplateTextParameter => parameter.type === 'string'
-
 /**
  * The values of the address, for the declared numbers only: unchecked. A
  * text always starts from the sheet's default (A14 révisée).
@@ -306,7 +303,7 @@ function initialTexts(source: TemplateSource, search: URLSearchParams) {
   return Object.fromEntries(
     source.parameters.map((parameter) => [
       parameter.name,
-      isText(parameter)
+      isTextParameter(parameter)
         ? parameter.default
         : (search.get(parameter.name) ?? String(parameter.default)),
     ]),
@@ -324,15 +321,19 @@ function TemplateForm({
   const locale = resolveLocale(i18n.resolvedLanguage)
   const client = useApiClient()
   const [search, setSearch] = useSearchParams()
-  const suggested = source.parameters.some(
-    (parameter) => !isText(parameter) && search.has(parameter.name),
-  )
-  const [texts, setTexts] = useState(() => initialTexts(source, search))
-  // A text put in the address is dropped from it, and from the history.
-  const textNames = useMemo(
-    () => source.parameters.filter(isText).map(({ name }) => name),
+  // The numbers the address may suggest; the texts it never carries.
+  const { numberNames, textNames } = useMemo(
+    () => ({
+      numberNames: numberParameters(source).map(({ name }) => name),
+      textNames: source.parameters
+        .filter(isTextParameter)
+        .map(({ name }) => name),
+    }),
     [source],
   )
+  const suggested = numberNames.some((name) => search.has(name))
+  const [texts, setTexts] = useState(() => initialTexts(source, search))
+  // A text put in the address is dropped from it, and from the history.
   const textInAddress = textNames.some((name) => search.has(name))
   useEffect(() => {
     if (!textInAddress) return
@@ -350,7 +351,10 @@ function TemplateForm({
       Object.fromEntries(
         source.parameters.map((parameter) => {
           const text = texts[parameter.name] ?? ''
-          return [parameter.name, isText(parameter) ? text : parsed(text)]
+          return [
+            parameter.name,
+            isTextParameter(parameter) ? text : parsed(text),
+          ]
         }),
       ),
     [source, texts],
@@ -369,7 +373,7 @@ function TemplateForm({
   const physical = issues.filter(({ code }) => code !== 'AGE_BOUND')
   const crossed = physical.length
     ? []
-    : crossedAgeBounds(source, values as Record<string, number | string>)
+    : crossedAgeBounds(source, values as TemplateValues)
   const asksAdult =
     (crossed.length > 0 && !confirmed) || (young && !youngConfirmed)
   // The render under way is given up when a value changes or the page

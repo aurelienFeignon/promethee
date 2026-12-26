@@ -973,7 +973,7 @@ test('keeps the text of the keychain in the browser, and downloads it', async ({
     .getByText(/^Taille .* dans le plateau de 256 × 256 × 256 mm\.$/)
     .textContent()
   const openscadMs = await page.getByText(/^Rendu en .* ms\.$/).textContent()
-  console.log(`Keychain « ${secret} » in Chromium: ${size} ${openscadMs}`)
+  console.log(`Keychain in Chromium: ${size} ${openscadMs}`)
   const download = page.waitForEvent('download')
   await page.getByRole('link', { name: 'Télécharger portecles.stl' }).click()
   expect((await download).suggestedFilename()).toBe('portecles.stl')

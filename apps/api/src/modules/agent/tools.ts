@@ -15,6 +15,7 @@ import {
   printSlipPath,
   slugSchema,
   defaultValues,
+  isTextParameter,
   templateIssues,
   templatePath,
 } from '@promethee/contracts'
@@ -506,7 +507,7 @@ export const toolDefinitions = {
                 textLimits.name,
               )
               // A text: its lengths only, never a value (A14 révisée).
-              if (parameter.type === 'string')
+              if (isTextParameter(parameter))
                 return {
                   name: parameter.name,
                   label,

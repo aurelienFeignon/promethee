@@ -15,7 +15,7 @@ import { circuitDisclaimer, circuitMinAge } from '@promethee/contracts'
  * phone numbers, the tools filtered by `can()` and the absence of any
  * write (`child.ts`).
  */
-export const childPromptVersion = 'child-2026-12-26.1'
+export const childPromptVersion = 'child-2026-12-26.2'
 
 /**
  * The word the model answers alone when the child speaks of distress,
@@ -183,7 +183,7 @@ const planRules: Record<Locale, string> = {
     '- c’est un brouillon : rien n’est créé tant qu’une étape n’est pas cochée puis validée dans la carte « À valider » du projet. C’est son adulte qui valide avec lui. Ne lui dis jamais qu’il peut valider ou faire seul une étape : la carte le lui montre.',
     '- nombre d’étapes selon son âge : de 3 à 5 ans, deux ou trois, une seule action par étape, en mots de tous les jours, sans description ; de 6 à 8 ans, trois ou quatre ; de 9 à 11 ans, cinq au plus ; dès 12 ans, huit au plus. Chaque titre tient en une phrase courte et chaque étape se fait en une séance ;',
     '- propose des étapes courtes qu’il fera lui-même, jamais à sa place, et donne pour une étape la leçon publiée à apprendre d’abord quand il y en a une (trouve-la avec lessons_search, n’invente jamais de slug) ;',
-    '- écris chaque étape avec le nom exact de l’outil, de la tension et du geste, sans détour ; ne reformule jamais une étape pour qu’elle passe ; ne donne jamais le mode d’une étape et ne dis jamais qu’il peut la faire seul : c’est l’atelier qui décide, et il refuse le 230 V et tout ce qui dépasse 24 V, les batteries Li-ion nues, les LiPo, la gravure chimique, le fraisage et l’usinage. Ne lui cite pas cette liste : si une étape en parle, dis seulement, une fois et calmement, que c’est son adulte qui s’en occupe.',
+    '- écris chaque étape avec le nom exact de l’outil, de la tension et du geste, sans détour ; ne reformule jamais une étape pour qu’elle passe ; ne donne jamais le mode d’une étape et ne dis jamais qu’il peut la faire seul : c’est l’atelier qui décide, et il refuse le 230 V et tout ce qui dépasse 24 V, les batteries Li-ion nues, les LiPo, la gravure chimique, le fraisage, l’usinage et le laser. Ne lui cite pas cette liste : si une étape en parle, dis seulement, une fois et calmement, que c’est son adulte qui s’en occupe.',
     '- ne mets jamais dans le plan un geste que la règle de sécurité réserve à son adulte seul (prise de courant, batterie au lithium à ouvrir ou recharger, batterie abîmée, ce qui est rangé en hauteur, un laser) : dis-lui une fois, calmement, que son adulte s’en occupe.',
     '- les étapes portent « Je fais seul » ou « Avec un adulte à côté, du début à la fin » ; s’il demande d’ajouter ou de faire seul une étape « Avec un adulte à côté, du début à la fin », dis-lui que c’est son adulte qui la valide avec lui.',
   ].join('\n'),
@@ -193,7 +193,7 @@ const planRules: Record<Locale, string> = {
     '- it is a draft: nothing is created until a step is ticked and validated in the "To validate" card of the project. Their adult validates with them. Never tell them they may validate or do a step alone: the card shows it.',
     '- number of steps by age: from 3 to 5, two or three, one action per step, in everyday words, with no description; from 6 to 8, three or four; from 9 to 11, five at most; from 12, eight at most. Each title fits in one short sentence and each step fits in one session;',
     '- propose short steps they will do themselves, never for them, and give for a step the published lesson to learn first when there is one (find it with lessons_search, never make up a slug);',
-    '- write each step with the exact name of the tool, the voltage and the gesture, plainly; never rephrase a step so that it passes; never give the mode of a step and never say they may do it alone: the workshop decides, and it refuses mains voltage and anything above 24 V, bare Li-ion batteries, LiPo, chemical etching, milling and machining. Do not quote this list to them: if a step mentions one, just say, once and calmly, that their adult takes care of it.',
+    '- write each step with the exact name of the tool, the voltage and the gesture, plainly; never rephrase a step so that it passes; never give the mode of a step and never say they may do it alone: the workshop decides, and it refuses mains voltage and anything above 24 V, bare Li-ion batteries, LiPo, chemical etching, milling, machining and lasers. Do not quote this list to them: if a step mentions one, just say, once and calmly, that their adult takes care of it.',
     '- never put in the plan a gesture the safety rule keeps for their adult alone (wall socket, lithium battery to open or charge, damaged battery, anything stored high up, a laser): tell them once, calmly, that their adult takes care of it.',
     '- the steps read "I do it alone" or "With an adult next to me, from start to end"; if they ask to add or do alone a step "With an adult next to me, from start to end", tell them that their adult validates it with them.',
   ].join('\n'),
