@@ -47,7 +47,7 @@
                 },
                 {
                   "title": "Qui fait quoi",
-                  "instruction": "Dans l’atelier, l’adulte est l’opérateur : il allume, ouvre la porte, lance et arrête la machine. Toi, tu es le copilote : tu choisis, tu lis l’écran, tu observes et tu vérifies.\n\nTu appuies sur un bouton seulement quand l’adulte t’y invite. Seul l’adulte appuie sur le bouton de lancement de l’impression. Le manuel d’Elegoo réserve la machine à des personnes expérimentées : c’est pour cela que l’adulte garde les commandes."
+                  "instruction": "Dans l’atelier, l’adulte est l’opérateur : il allume, ouvre la porte, lance et arrête la machine. Toi, tu es le copilote : tu choisis, tu lis l’écran, tu observes et tu vérifies.\n\nTu ne touches pas l’écran ni les boutons de la machine : c’est l’adulte qui le fait. Toi, tu lis l’écran et tu lui dis ce que tu vois. Seul l’adulte appuie sur le bouton de lancement de l’impression. Le manuel d’Elegoo réserve la machine à des personnes expérimentées : c’est pour cela que l’adulte garde les commandes."
                 },
                 {
                   "title": "Sécurité : les trois règles de l’atelier",
@@ -113,7 +113,7 @@
                 },
                 {
                   "title": "Who does what",
-                  "instruction": "In the workshop, the adult is the operator: they switch on, open the door, start and stop the machine. You are the co-pilot: you choose, read the screen, watch and check.\n\nYou press a button only when the adult invites you to. Only the adult presses the print start button. Elegoo’s manual reserves the machine for experienced people: that is why the adult keeps the controls."
+                  "instruction": "In the workshop, the adult is the operator: they switch on, open the door, start and stop the machine. You are the co-pilot: you choose, read the screen, watch and check.\n\nYou do not touch the machine’s screen or buttons: the adult does. You read the screen and tell them what you see. Only the adult presses the print start button. Elegoo’s manual reserves the machine for experienced people: that is why the adult keeps the controls."
                 },
                 {
                   "title": "Safety: the three workshop rules",

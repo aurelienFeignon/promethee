@@ -85,7 +85,7 @@
               "steps": [
                 {
                   "title": "Préparer le circuit virtuel",
-                  "instruction": "Prépare le dessin de la boucle fermée. Sans simulateur, dessine les deux versions côte à côte. Dans le symbole de la LED, le côté marqué par un trait est la cathode.\n\nDans le simulateur, place une source de 5 V, une résistance de 330 Ω et une LED rouge en série. Repère les deux bornes de la LED sur son symbole. Pour un vrai montage, l’atelier utilise des résistances 1/4 W."
+                  "instruction": "Prépare le dessin de la boucle fermée. Sans simulateur, dessine les deux versions côte à côte. Dans le symbole de la LED, le côté marqué par un trait est la cathode.\n\nDans le simulateur, place une source de 5 V, une résistance de 330 Ω et une LED rouge en série. Repère les deux bornes de la LED sur son symbole.\n\nPour l’adulte : pour un vrai montage, l’atelier utilise des résistances 1/4 W."
                 },
                 {
                   "title": "Tester les deux sens",
@@ -107,7 +107,7 @@
               "steps": [
                 {
                   "title": "Prepare a virtual circuit",
-                  "instruction": "Have the closed-loop drawing ready. Without a simulator, draw the two versions side by side. On the LED symbol, the side marked with a bar is the cathode.\n\nIn the simulator, place a 5 V source, a 330 Ω resistor and a red LED in series. Find the two terminals of the LED on its symbol. For a real circuit, the workshop uses 1/4 W resistors."
+                  "instruction": "Have the closed-loop drawing ready. Without a simulator, draw the two versions side by side. On the LED symbol, the side marked with a bar is the cathode.\n\nIn the simulator, place a 5 V source, a 330 Ω resistor and a red LED in series. Find the two terminals of the LED on its symbol.\n\nFor the adult: for a real circuit, the workshop uses 1/4 W resistors."
                 },
                 {
                   "title": "Try both directions",

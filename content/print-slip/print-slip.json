@@ -128,6 +128,15 @@
         "lesson": "hello-printer",
         "step": 3
       },
+      "fr": "Tu ne touches pas l’écran ni les boutons de la machine : c’est l’adulte qui le fait. Toi, tu lis l’écran et tu lui dis ce que tu vois.",
+      "en": "You do not touch the machine’s screen or buttons: the adult does. You read the screen and tell them what you see."
+    },
+    {
+      "source": {
+        "course": "my-first-print",
+        "lesson": "hello-printer",
+        "step": 3
+      },
       "fr": "Seul l’adulte appuie sur le bouton de lancement de l’impression.",
       "en": "Only the adult presses the print start button."
     },

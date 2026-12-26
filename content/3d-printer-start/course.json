@@ -63,7 +63,7 @@
                 },
                 {
                   "title": "Écrire les règles de l’atelier",
-                  "instruction": "Recopie ces six règles dans le carnet, en mots-clés si tu préfères :\n\n1. L’adulte branche, allume, lance et arrête la machine. Tu appuies sur un bouton seulement quand il t’y invite. Seul l’adulte appuie sur le bouton de lancement de l’impression.\n2. Porte fermée pendant l’impression, mains dehors : la machine brûle et bouge.\n3. Pas de main dans la machine si l’écran affiche une buse au-dessus de 45 °C ou un plateau au-dessus de 40 °C.\n4. On décolle la pièce hors de la machine, une fois tout refroidi.\n5. Pas d’impression la nuit ni sans adulte à la maison.\n6. Fumée, odeur de brûlé ou bruit anormal : tu sors de la pièce et tu préviens l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance. Tu te brûles ou quelque chose entre dans ton œil : tu le dis tout de suite, ce n’est jamais une faute.\n\nRecopie aussi : « Outils coupants : l’adulte », « Lunettes pour couper », « 20 min : pas le nez devant », « On aère », « Petites pièces rangées ».\n\nSignez les règles tous les deux."
+                  "instruction": "Recopie ces six règles dans le carnet, en mots-clés si tu préfères :\n\n1. L’adulte branche, allume, lance et arrête la machine. Tu ne touches pas l’écran ni les boutons de la machine : c’est l’adulte qui le fait. Toi, tu lis l’écran et tu lui dis ce que tu vois. Seul l’adulte appuie sur le bouton de lancement de l’impression.\n2. Porte fermée pendant l’impression, mains dehors : la machine brûle et bouge.\n3. Pas de main dans la machine si l’écran affiche une buse au-dessus de 45 °C ou un plateau au-dessus de 40 °C.\n4. On décolle la pièce hors de la machine, une fois tout refroidi.\n5. Pas d’impression la nuit ni sans adulte à la maison.\n6. Fumée, odeur de brûlé ou bruit anormal : tu sors de la pièce et tu préviens l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance. Tu te brûles ou quelque chose entre dans ton œil : tu le dis tout de suite, ce n’est jamais une faute.\n\nRecopie aussi : « Outils coupants : l’adulte », « Lunettes pour couper », « 20 min : pas le nez devant », « On aère », « Petites pièces rangées ».\n\nSignez les règles tous les deux."
                 },
                 {
                   "title": "Où est la fiche ?",
@@ -129,7 +129,7 @@
                 },
                 {
                   "title": "Write the workshop rules",
-                  "instruction": "Copy these six rules into the notebook, as keywords if you prefer:\n\n1. The adult plugs in, switches on, starts and stops the machine. You press a button only when they invite you to. Only the adult presses the print start button.\n2. Door closed during the print, hands out: the machine burns and moves.\n3. No hand inside the machine if the screen shows the nozzle above 45 °C or the bed above 40 °C.\n4. Remove the part outside the machine, once everything has cooled.\n5. No printing at night or without an adult at home.\n6. Smoke, a burning smell or an unusual noise: you leave the room and tell the adult. They unplug the machine at the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade. After that, nothing is restarted during the session. You burn yourself or something gets in your eye: you say so straight away, it is never your fault.\n\nAlso copy: “Sharp tools: the adult”, “Glasses for cutting”, “20 min: no nose in front”, “We air the room”, “Small parts put away”.\n\nBoth of you sign the rules."
+                  "instruction": "Copy these six rules into the notebook, as keywords if you prefer:\n\n1. The adult plugs in, switches on, starts and stops the machine. You do not touch the machine’s screen or buttons: the adult does. You read the screen and tell them what you see. Only the adult presses the print start button.\n2. Door closed during the print, hands out: the machine burns and moves.\n3. No hand inside the machine if the screen shows the nozzle above 45 °C or the bed above 40 °C.\n4. Remove the part outside the machine, once everything has cooled.\n5. No printing at night or without an adult at home.\n6. Smoke, a burning smell or an unusual noise: you leave the room and tell the adult. They unplug the machine at the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade. After that, nothing is restarted during the session. You burn yourself or something gets in your eye: you say so straight away, it is never your fault.\n\nAlso copy: “Sharp tools: the adult”, “Glasses for cutting”, “20 min: no nose in front”, “We air the room”, “Small parts put away”.\n\nBoth of you sign the rules."
                 },
                 {
                   "title": "Where is the sheet?",
@@ -357,7 +357,7 @@
           "translations": {
             "fr": {
               "title": "Premier démarrage, connexion et calibration",
-              "summary": "L’adulte met la machine sous tension. Ensemble, vous choisissez la langue, réglez la connexion de votre fiche et lancez la calibration automatique.",
+              "summary": "L’adulte met la machine sous tension et touche l’écran ; toi, tu le lis et tu lui dis ce que tu vois. Ensemble, vous choisissez la langue, réglez la connexion de votre fiche et lancez la calibration automatique.",
               "steps": [
                 {
                   "title": "Sécurité : la machine bouge et chauffe seule",
@@ -369,15 +369,15 @@
                 },
                 {
                   "title": "Choisir la langue",
-                  "instruction": "Le français fait partie des langues de l’écran. Choisis-le, avec l’accord de l’adulte.\n\nDans ce parcours, les noms de menus sont écrits en anglais, comme dans la documentation d’Elegoo, par exemple Settings (probablement Paramètres en français). Ton écran peut afficher d’autres mots en français. Recopie-les dans le carnet à côté du nom anglais.\n\nLa barre latérale a cinq icônes, de haut en bas : Accueil, Fichiers, Contrôle, Filament (ou CANVAS sur le Combo), Paramètres."
+                  "instruction": "Le français fait partie des langues de l’écran. Lis les langues proposées et dis à l’adulte où est le français : c’est lui qui le choisit à l’écran.\n\nDans ce parcours, les noms de menus sont écrits en anglais, comme dans la documentation d’Elegoo, par exemple Settings (probablement Paramètres en français). Ton écran peut afficher d’autres mots en français. Recopie-les dans le carnet à côté du nom anglais.\n\nLa barre latérale a cinq icônes, de haut en bas : Accueil, Fichiers, Contrôle, Filament (ou CANVAS sur le Combo), Paramètres."
                 },
                 {
                   "title": "Suivre l’assistant de démarrage",
-                  "instruction": "Au premier démarrage, l’écran pose des questions. Leur ordre exact n’est pas documenté : lis chaque écran à voix haute et note son titre dans le carnet. Si l’adulte a déjà allumé la machine seul pour une mise à jour, l’assistant est déjà passé : il te dit ce qu’il a choisi et tu le notes.\n\nSi l’écran propose de lier un compte, l’adulte lit attentivement. La procédure en réseau local d’Elegoo n’exige aucun compte. Cherche sur ton écran une option pour passer cette étape. S’il n’y en a pas, arrêtez-vous à cet écran et notez-le. L’adulte décide : lier son propre compte (passe alors à « Si tu utilises le cloud ») ou ne pas continuer avant d’avoir vérifié.\n\nOn ne crée jamais de compte à ton nom."
+                  "instruction": "Au premier démarrage, l’écran pose des questions. Seul l’adulte touche l’écran : toi, tu lis et tu lui dis ce que tu vois. Leur ordre exact n’est pas documenté : lis chaque écran à voix haute et note son titre dans le carnet. Si l’adulte a déjà allumé la machine seul pour une mise à jour, l’assistant est déjà passé : il te dit ce qu’il a choisi et tu le notes.\n\nSi l’écran propose de lier un compte, l’adulte lit attentivement. La procédure en réseau local d’Elegoo n’exige aucun compte. Cherchez ensemble une option pour passer cette étape : tu la montres du doigt, sans toucher, et c’est l’adulte qui la touche. S’il n’y en a pas, arrêtez-vous à cet écran et notez-le. L’adulte décide : lier son propre compte (passe alors à « Si tu utilises le cloud ») ou ne pas continuer avant d’avoir vérifié.\n\nOn ne crée jamais de compte à ton nom."
                 },
                 {
                   "title": "Si tu imprimes par clé USB",
-                  "instruction": "Ne configure pas le Wi-Fi. La machine reste hors réseau.\n\nSi l’assistant demande le Wi-Fi, cherche une option pour passer. Si tu ne la trouves pas, note l’écran dans le carnet et laisse l’adulte décider."
+                  "instruction": "On ne configure pas le Wi-Fi. La machine reste hors réseau.\n\nSi l’assistant demande le Wi-Fi, cherche des yeux une option pour passer et montre-la à l’adulte, sans toucher l’écran : c’est lui qui la touche. Si vous ne la trouvez pas, note l’écran dans le carnet et laisse l’adulte décider."
                 },
                 {
                   "title": "Si tu utilises le réseau local",
@@ -397,7 +397,7 @@
                 },
                 {
                   "title": "Lancer la calibration",
-                  "instruction": "Le manuel dit de suivre les instructions de l’écran pour faire la calibration initiale. La calibration règle la machine toute seule : elle mesure le plateau en 121 points et règle la hauteur de la buse.\n\nSi l’écran ne la propose pas, cherche dans Settings > Calibration. Le nom exact du test complet est à vérifier sur ton écran. Porte fermée, l’adulte lance la calibration."
+                  "instruction": "Le manuel dit de suivre les instructions de l’écran pour faire la calibration initiale. La calibration règle la machine toute seule : elle mesure le plateau en 121 points et règle la hauteur de la buse.\n\nSi l’écran ne la propose pas, l’adulte cherche dans Settings > Calibration, et tu lis l’écran avec lui. Le nom exact du test complet est à vérifier sur ton écran. Porte fermée, l’adulte lance la calibration."
                 },
                 {
                   "title": "Observer à travers la vitre",
@@ -411,7 +411,7 @@
             },
             "en": {
               "title": "First start-up, connection and calibration",
-              "summary": "The adult powers the machine on. Together, you choose the language, set up the connection from your card and start the automatic calibration.",
+              "summary": "The adult powers the machine on and touches the screen; you read it and tell them what you see. Together, you choose the language, set up the connection from your card and start the automatic calibration.",
               "steps": [
                 {
                   "title": "Safety: the machine moves and heats by itself",
@@ -423,15 +423,15 @@
                 },
                 {
                   "title": "Choose the language",
-                  "instruction": "French is one of the screen languages, along with English and others. Choose your language, with the adult’s agreement.\n\nIn this course, menu names are written in English, as in Elegoo’s documentation, for example Settings. If your screen is in another language, copy its words into the notebook next to the English names.\n\nThe sidebar has five icons, from top to bottom: Home, Files, Control, Filament (or CANVAS on the Combo), Settings."
+                  "instruction": "French is one of the screen languages, along with English and others. Read the languages offered and tell the adult where yours is: they choose it on the screen.\n\nIn this course, menu names are written in English, as in Elegoo’s documentation, for example Settings. If your screen is in another language, copy its words into the notebook next to the English names.\n\nThe sidebar has five icons, from top to bottom: Home, Files, Control, Filament (or CANVAS on the Combo), Settings."
                 },
                 {
                   "title": "Follow the start-up wizard",
-                  "instruction": "On first start-up, the screen asks questions. Their exact order is not documented: read each screen aloud and write its title in the notebook. If the adult has already switched the machine on alone for an update, the wizard is already done: they tell you what they chose and you write it down.\n\nIf the screen offers to link an account, the adult reads carefully. Elegoo’s local network procedure does not need an account. Look on your screen for an option to skip this step. If there is none, stop at this screen and write it down. The adult decides: link their own account (then go to “If you use the cloud”) or not go on until they have checked.\n\nAn account is never created in your name."
+                  "instruction": "On first start-up, the screen asks questions. Only the adult touches the screen: you read and tell them what you see. Their exact order is not documented: read each screen aloud and write its title in the notebook. If the adult has already switched the machine on alone for an update, the wizard is already done: they tell you what they chose and you write it down.\n\nIf the screen offers to link an account, the adult reads carefully. Elegoo’s local network procedure does not need an account. Look together for an option to skip this step: you point to it, without touching, and the adult touches it. If there is none, stop at this screen and write it down. The adult decides: link their own account (then go to “If you use the cloud”) or not go on until they have checked.\n\nAn account is never created in your name."
                 },
                 {
                   "title": "If you print from a USB stick",
-                  "instruction": "Do not set up Wi-Fi. The machine stays offline.\n\nIf the wizard asks for Wi-Fi, look for an option to skip. If you cannot find it, write down the screen in the notebook and let the adult decide."
+                  "instruction": "We do not set up Wi-Fi. The machine stays offline.\n\nIf the wizard asks for Wi-Fi, look for an option to skip and show it to the adult, without touching the screen: they touch it. If you cannot find it, write down the screen in the notebook and let the adult decide."
                 },
                 {
                   "title": "If you use the local network",
@@ -451,7 +451,7 @@
                 },
                 {
                   "title": "Start the calibration",
-                  "instruction": "The manual says to follow the on-screen instructions for the initial calibration. Calibration sets the machine up by itself: it measures the bed at 121 points and sets the nozzle height.\n\nIf the screen does not offer it, look in Settings > Calibration. The exact name of the full test needs checking on your screen. With the door closed, the adult starts the calibration."
+                  "instruction": "The manual says to follow the on-screen instructions for the initial calibration. Calibration sets the machine up by itself: it measures the bed at 121 points and sets the nozzle height.\n\nIf the screen does not offer it, the adult looks in Settings > Calibration, and you read the screen with them. The exact name of the full test needs checking on your screen. With the door closed, the adult starts the calibration."
                 },
                 {
                   "title": "Watch through the glass",

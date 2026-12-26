@@ -37,7 +37,7 @@ Elle a une étape « Sécurité : les règles de l’électricité » et sa dern
 - note adulte : débrancher en pinçant le connecteur ou interrupteur sur OFF, sans toucher la pile à mains nues ni tirer sur les fils ; surface dure loin des tissus, refroidissement, rien de réutilisé ; fumée qui continue ou flamme : on sort, le 18 ; pile qui a coulé : gants de ménage, sachet fermé pour la collecte, mains lavées ;
 - liquide d’une pile sur la peau ou dans l’œil : rincer à l’eau au moins 15 minutes ; pour l’œil, l’adulte appelle le centre antipoison ou le 15 ;
 - piles bouton rangées loin des petits enfants, même usées ; pile avalée ou doute : le 15 immédiatement, rien à boire ni à manger, ne pas faire vomir ;
-- note adulte sur le matériel : résistances 1/4 W, l’outil « Vérifier mon schéma » prévenant bien avant cette limite (rappel aussi dans `led-polarity` et, pour l’adulte, dans `estimate-led-current`) ; la broche 3V de la micro:bit fournit au plus 100 mA.
+- note adulte sur le matériel : résistances 1/4 W, l’outil « Vérifier mon schéma » prévenant bien avant cette limite (rappel aussi, en note « Pour l’adulte », dans `led-polarity` et `estimate-led-current`) ; la broche 3V de la micro:bit fournit au plus 100 mA.
 
 L’activité est courte et concrète : un tri de propositions écrites et des situations à classer, sans vraie pile bouton sur la table. Le corrigé justifie chaque choix. Pas de compte à rebours, de score ni de comparaison : une réponse différente renvoie à la règle, « ce n’est pas grave ».
 
