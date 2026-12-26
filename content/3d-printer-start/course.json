@@ -516,11 +516,11 @@
                 },
                 {
                   "title": "Si tu as le module CANVAS et une bobine RFID",
-                  "instruction": "Le CANVAS est en haut de la machine. Si tu ne l’atteins pas debout au sol, l’adulte approche l’étiquette et pousse le filament, et toi tu lis l’écran. Tu ne montes jamais sur une chaise ni sur un escabeau.\n\nApproche l’étiquette de la bobine de la zone marquée « RFID » sur le CANVAS jusqu’au bip.\n\nL’écran affiche « RFID identified this filament as: PLA » et te demande de choisir un emplacement. Touche le numéro choisi, puis Confirm. Vérifie que la matière affichée correspond à l’étiquette."
+                  "instruction": "Le CANVAS est en haut de la machine. Si tu ne l’atteins pas debout au sol, l’adulte approche l’étiquette et pousse le filament, et toi tu lis l’écran. Tu ne montes jamais sur une chaise ni sur un escabeau.\n\nApproche l’étiquette de la bobine de la zone marquée « RFID » sur le CANVAS jusqu’au bip.\n\nL’écran affiche « RFID identified this filament as: PLA » et demande de choisir un emplacement. Montre à l’adulte le numéro choisi, sans toucher l’écran : c’est lui qui le touche, puis Confirm. Vérifie que la matière affichée correspond à l’étiquette."
                 },
                 {
                   "title": "Si tu as le module CANVAS sans RFID",
-                  "instruction": "C’est le cas des autres marques, et souvent de l’échantillon : regarde ce que tu as noté au déballage. Ouvre l’écran CANVAS, touche un emplacement, puis Edit.\n\nRemplis les champs avec l’adulte : Brand (la marque), Type : PLA, Name (le nom) et Color (la couleur). Pour l’échantillon, Brand ELEGOO, Type PLA. L’adulte choisit les températures de buse (Nozzle temperature Min et Max). Vérifie sur ton écran si elles sont déjà remplies. Termine par Confirm."
+                  "instruction": "C’est le cas des autres marques, et souvent de l’échantillon : regarde ce que tu as noté au déballage. L’adulte ouvre l’écran CANVAS, touche l’emplacement que tu lui montres du doigt, sans toucher l’écran, puis Edit.\n\nDicte-lui les champs : Brand (la marque), Type : PLA, Name (le nom) et Color (la couleur) ; c’est lui qui les saisit. Pour l’échantillon, Brand ELEGOO, Type PLA. L’adulte choisit les températures de buse (Nozzle temperature Min et Max). Vérifie sur ton écran si elles sont déjà remplies. L’adulte termine par Confirm."
                 },
                 {
                   "title": "Si tu as le module CANVAS : poser et charger",
@@ -570,11 +570,11 @@
                 },
                 {
                   "title": "If you have the CANVAS module and an RFID spool",
-                  "instruction": "The CANVAS is at the top of the machine. If you cannot reach it standing on the floor, the adult holds the tag near it and pushes the filament, and you read the screen. You never climb on a chair or a step stool.\n\nHold the spool’s tag near the area marked “RFID” on the CANVAS until it beeps.\n\nThe screen shows “RFID identified this filament as: PLA” and asks you to choose a slot. Tap the number you choose, then Confirm. Check that the material shown matches the label."
+                  "instruction": "The CANVAS is at the top of the machine. If you cannot reach it standing on the floor, the adult holds the tag near it and pushes the filament, and you read the screen. You never climb on a chair or a step stool.\n\nHold the spool’s tag near the area marked “RFID” on the CANVAS until it beeps.\n\nThe screen shows “RFID identified this filament as: PLA” and asks to choose a slot. Show the adult the number you chose, without touching the screen: they tap it, then Confirm. Check that the material shown matches the label."
                 },
                 {
                   "title": "If you have the CANVAS module without RFID",
-                  "instruction": "This is the case for other brands, and often for the sample: look at what you wrote down when unboxing. Open the CANVAS screen, tap a slot, then Edit.\n\nFill in the fields with the adult: Brand, Type: PLA, Name and Color. For the sample, Brand ELEGOO, Type PLA. The adult chooses the nozzle temperatures (Nozzle temperature Min and Max). Check on your screen whether they are already filled in. Finish with Confirm."
+                  "instruction": "This is the case for other brands, and often for the sample: look at what you wrote down when unboxing. The adult opens the CANVAS screen, taps the slot you point to, without touching the screen, then Edit.\n\nRead the fields out to them: Brand, Type: PLA, Name and Color; they type them in. For the sample, Brand ELEGOO, Type PLA. The adult chooses the nozzle temperatures (Nozzle temperature Min and Max). Check on your screen whether they are already filled in. The adult finishes with Confirm."
                 },
                 {
                   "title": "If you have the CANVAS module: place and load",
@@ -614,7 +614,7 @@
                 },
                 {
                   "title": "Si tu n’as que l’échantillon",
-                  "instruction": "Choisis la loutre, la plus courte des deux, pour garder du filament pour la suite.\n\nRegarde combien il reste de filament sur l’échantillon. S’il se termine pendant l’impression, le capteur de fin de filament le détecte : préviens l’adulte."
+                  "instruction": "Choisis la loutre avec l’adulte, la plus courte des deux : montre-la du doigt, sans toucher l’écran. Elle garde du filament pour la suite.\n\nRegarde combien il reste de filament sur l’échantillon. S’il se termine pendant l’impression, le capteur de fin de filament le détecte : préviens l’adulte."
                 },
                 {
                   "title": "Si tu as le module CANVAS",
@@ -664,7 +664,7 @@
                 },
                 {
                   "title": "If you only have the sample",
-                  "instruction": "Choose the otter, the shorter of the two, to keep filament for later.\n\nLook at how much filament is left on the sample. If it runs out during the print, the filament runout sensor detects it: tell the adult."
+                  "instruction": "Choose the otter with the adult, the shorter of the two: point to it, without touching the screen. It keeps filament for later.\n\nLook at how much filament is left on the sample. If it runs out during the print, the filament runout sensor detects it: tell the adult."
                 },
                 {
                   "title": "If you have the CANVAS module",
@@ -732,7 +732,7 @@
                 },
                 {
                   "title": "Si tu as le module CANVAS",
-                  "instruction": "Avant d’éteindre, ouvre l’écran CANVAS et vérifie l’état du filament : il doit être revenu en position d’attente. Vérifie sur ton écran ce qu’il affiche et note-le.\n\nTourne doucement chaque bobine à la main, sans monter sur rien : elle doit tourner librement. Si tu ne les atteins pas debout, l’adulte le fait."
+                  "instruction": "Avant d’éteindre, l’adulte ouvre l’écran CANVAS. Lis avec lui l’état du filament, sans toucher l’écran : il doit être revenu en position d’attente. Vérifie sur ton écran ce qu’il affiche et note-le.\n\nTourne doucement chaque bobine à la main, sans monter sur rien : elle doit tourner librement. Si tu ne les atteins pas debout, l’adulte le fait."
                 },
                 {
                   "title": "Si tu as la CC2 simple",
@@ -778,7 +778,7 @@
                 },
                 {
                   "title": "If you have the CANVAS module",
-                  "instruction": "Before switching off, open the CANVAS screen and check the filament status: it should be back in the waiting position. Check what your screen shows and write it down.\n\nGently turn each spool by hand, without climbing on anything: it should turn freely. If you cannot reach them standing, the adult does it."
+                  "instruction": "Before switching off, the adult opens the CANVAS screen. Read the filament status with them, without touching the screen: it should be back in the waiting position. Check what your screen shows and write it down.\n\nGently turn each spool by hand, without climbing on anything: it should turn freely. If you cannot reach them standing, the adult does it."
                 },
                 {
                   "title": "If you have the standard CC2",
@@ -953,7 +953,7 @@
                 },
                 {
                   "title": "Lancer et observer",
-                  "instruction": "L’adulte vérifie que la tôle est en place, que la porte est fermée et que les mains sont dehors, et il reste devant la machine. Toi, tu recules et tu regardes à distance. Puis l’adulte lance lui-même le fichier depuis l’écran. Observe la première couche un court moment, comme à la leçon « Imprimer un modèle préchargé », puis éloigne-toi de la machine.\n\nNote l’heure de début et la durée prévue. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps.\n\nSi l’impression a démarré toute seule à l’envoi, l’adulte l’arrête depuis l’écran et suit l’étape « Si la pièce se décolle ou si une boule se forme » de la leçon « Imprimer un modèle préchargé ». Toi, tu recules et tu regardes à distance. Puis l’adulte relance lui-même depuis l’écran."
+                  "instruction": "Si l’impression a démarré toute seule à l’envoi, l’adulte l’arrête depuis l’écran et suit l’étape « Si la pièce se décolle ou si une boule se forme » de la leçon « Imprimer un modèle préchargé ». Si cette étape permet de relancer, tu recules et tu regardes à distance, puis l’adulte relance lui-même depuis l’écran.\n\nL’adulte vérifie que la tôle est en place, que la porte est fermée et que les mains sont dehors, et il reste devant la machine. Toi, tu recules et tu regardes à distance. Puis l’adulte lance lui-même le fichier depuis l’écran. Observe la première couche un court moment, comme à la leçon « Imprimer un modèle préchargé », puis éloigne-toi de la machine.\n\nNote l’heure de début et la durée prévue. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps."
                 },
                 {
                   "title": "Refroidir et décoller",
@@ -999,7 +999,7 @@
                 },
                 {
                   "title": "Start and watch",
-                  "instruction": "The adult checks that the sheet is in place, that the door is closed and that hands are out, and stays in front of the machine. You step back and watch from a distance. Then the adult starts the file from the screen themselves. Watch the first layer for a short moment, as in the “Print a preloaded model” lesson, then move away from the machine.\n\nWrite down the start time and the estimated time. An adult stays in the house until the end and checks on the machine from time to time.\n\nIf the print started by itself when the file was sent, the adult stops it from the screen and follows the “If the part comes loose or a blob forms” step of the “Print a preloaded model” lesson. You step back and watch from a distance. Then the adult restarts it from the screen themselves."
+                  "instruction": "If the print started by itself when the file was sent, the adult stops it from the screen and follows the “If the part comes loose or a blob forms” step of the “Print a preloaded model” lesson. If that step allows a restart, you step back and watch from a distance, then the adult restarts it from the screen themselves.\n\nThe adult checks that the sheet is in place, that the door is closed and that hands are out, and stays in front of the machine. You step back and watch from a distance. Then the adult starts the file from the screen themselves. Watch the first layer for a short moment, as in the “Print a preloaded model” lesson, then move away from the machine.\n\nWrite down the start time and the estimated time. An adult stays in the house until the end and checks on the machine from time to time."
                 },
                 {
                   "title": "Cool down and remove",
@@ -1063,7 +1063,7 @@
                 },
                 {
                   "title": "Envoyer et imprimer",
-                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. L’adulte ouvre la porte : la pièce précédente est retirée, la tôle est propre et à plat, puis il referme la porte. L’adulte envoie ensuite le fichier selon ta fiche : clé USB, ou bouton Print en réseau local ou en cloud.\n\nLe bouton Print peut lancer l’impression tout de suite. Avant le clic : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine. L’adulte envoie seulement le fichier, sans lancer : il décoche Upload and Print si la case existe. Puis il lance depuis l’écran de la machine, comme avec la clé. Vérifie sur ton écran ce que propose la fenêtre. Note-le.\n\nL’adulte vérifie le nom du fichier et le profil sur l’écran : lis le nom avec lui, sans toucher l’écran. Toi, tu recules et tu regardes à distance. Puis l’adulte lance lui-même l’impression depuis l’écran, porte fermée. Note l’heure de début et la durée prévue. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps.\n\nSi l’impression a démarré toute seule à l’envoi, l’adulte l’arrête depuis l’écran et suit l’étape « Si la pièce se décolle ou si une boule se forme » de la leçon « Imprimer un modèle préchargé ». Toi, tu recules et tu regardes à distance. Puis l’adulte relance lui-même depuis l’écran."
+                  "instruction": "Si l’impression a démarré toute seule à l’envoi, l’adulte l’arrête depuis l’écran et suit l’étape « Si la pièce se décolle ou si une boule se forme » de la leçon « Imprimer un modèle préchargé ». Si cette étape permet de relancer, tu recules et tu regardes à distance, puis l’adulte relance lui-même depuis l’écran.\n\nAvant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. L’adulte ouvre la porte : la pièce précédente est retirée, la tôle est propre et à plat, puis il referme la porte. L’adulte envoie ensuite le fichier selon ta fiche : clé USB, ou bouton Print en réseau local ou en cloud.\n\nLe bouton Print peut lancer l’impression tout de suite. Avant le clic : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine. L’adulte envoie seulement le fichier, sans lancer : il décoche Upload and Print si la case existe. Puis il lance depuis l’écran de la machine, comme avec la clé. Vérifie sur ton écran ce que propose la fenêtre. Note-le.\n\nL’adulte vérifie le nom du fichier et le profil sur l’écran : lis le nom avec lui, sans toucher l’écran. Toi, tu recules et tu regardes à distance. Puis l’adulte lance lui-même l’impression depuis l’écran, porte fermée. Note l’heure de début et la durée prévue. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps."
                 },
                 {
                   "title": "Contrôler la plaque",
@@ -1113,7 +1113,7 @@
                 },
                 {
                   "title": "Send and print",
-                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. The adult opens the door: the previous part is removed, the sheet is clean and flat, then they close the door. The adult then sends the file according to your card: USB stick, or the Print button on the local network or cloud.\n\nThe Print button can start the print straight away. Before the click: sheet checked, door closed, hands out, and an adult in front of the machine. The adult only sends the file, without starting it: they untick Upload and Print if the box exists. Then they start it from the machine’s screen, as with the USB stick. Check on your screen what the window offers. Write it down.\n\nThe adult checks the file name and the profile on the screen: read the name with them, without touching the screen. You step back and watch from a distance. Then the adult starts the print from the screen themselves, door closed. Write down the start time and the estimated time. An adult stays in the house until the end and checks on the machine from time to time.\n\nIf the print started by itself when the file was sent, the adult stops it from the screen and follows the “If the part comes loose or a blob forms” step of the “Print a preloaded model” lesson. You step back and watch from a distance. Then the adult restarts it from the screen themselves."
+                  "instruction": "If the print started by itself when the file was sent, the adult stops it from the screen and follows the “If the part comes loose or a blob forms” step of the “Print a preloaded model” lesson. If that step allows a restart, you step back and watch from a distance, then the adult restarts it from the screen themselves.\n\nBefore putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. The adult opens the door: the previous part is removed, the sheet is clean and flat, then they close the door. The adult then sends the file according to your card: USB stick, or the Print button on the local network or cloud.\n\nThe Print button can start the print straight away. Before the click: sheet checked, door closed, hands out, and an adult in front of the machine. The adult only sends the file, without starting it: they untick Upload and Print if the box exists. Then they start it from the machine’s screen, as with the USB stick. Check on your screen what the window offers. Write it down.\n\nThe adult checks the file name and the profile on the screen: read the name with them, without touching the screen. You step back and watch from a distance. Then the adult starts the print from the screen themselves, door closed. Write down the start time and the estimated time. An adult stays in the house until the end and checks on the machine from time to time."
                 },
                 {
                   "title": "Check the plate",

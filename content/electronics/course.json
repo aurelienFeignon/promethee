@@ -85,7 +85,7 @@
               "steps": [
                 {
                   "title": "Préparer le circuit virtuel",
-                  "instruction": "Prépare le dessin de la boucle fermée. Sans simulateur, dessine les deux versions côte à côte. Dans le symbole de la LED, le côté marqué par un trait est la cathode.\n\nDans le simulateur, place une source de 5 V, une résistance de 330 Ω et une LED rouge en série. Repère les deux bornes de la LED sur son symbole.\n\nPour l’adulte : pour un vrai montage, l’atelier utilise des résistances 1/4 W."
+                  "instruction": "Prépare le dessin de la boucle fermée. Sans simulateur, dessine les deux versions côte à côte. Dans le symbole de la LED, le côté marqué par un trait est la cathode.\n\nDans le simulateur, place une source de 5 V, une résistance de 330 Ω et une LED rouge en série. Repère les deux bornes de la LED sur son symbole.\n\nPour l’adulte : pas de vrai montage avant la leçon « Les règles de sécurité électrique » ; l’atelier utilise alors des résistances 1/4 W."
                 },
                 {
                   "title": "Tester les deux sens",
@@ -107,7 +107,7 @@
               "steps": [
                 {
                   "title": "Prepare a virtual circuit",
-                  "instruction": "Have the closed-loop drawing ready. Without a simulator, draw the two versions side by side. On the LED symbol, the side marked with a bar is the cathode.\n\nIn the simulator, place a 5 V source, a 330 Ω resistor and a red LED in series. Find the two terminals of the LED on its symbol.\n\nFor the adult: for a real circuit, the workshop uses 1/4 W resistors."
+                  "instruction": "Have the closed-loop drawing ready. Without a simulator, draw the two versions side by side. On the LED symbol, the side marked with a bar is the cathode.\n\nIn the simulator, place a 5 V source, a 330 Ω resistor and a red LED in series. Find the two terminals of the LED on its symbol.\n\nFor the adult: no real circuit before the “Electrical safety rules” lesson; the workshop then uses 1/4 W resistors."
                 },
                 {
                   "title": "Try both directions",
@@ -147,7 +147,7 @@
                 },
                 {
                   "title": "Changer la résistance",
-                  "instruction": "Prédis ce qui se passe avec 680 Ω. Fais la comparaison dans le simulateur et explique pourquoi le courant baisse lorsque la résistance augmente.\n\nRésultat attendu. Avec 680 Ω, le même calcul donne environ 4,4 mA. Compare les deux valeurs et montre sur le schéma quel composant a changé. Une mesure simulée un peu différente est compatible avec une tension de LED différente.\n\nPour l’adulte : pour un vrai montage, l’atelier utilise des résistances 1/4 W."
+                  "instruction": "Prédis ce qui se passe avec 680 Ω. Fais la comparaison dans le simulateur et explique pourquoi le courant baisse lorsque la résistance augmente.\n\nRésultat attendu. Avec 680 Ω, le même calcul donne environ 4,4 mA. Compare les deux valeurs et montre sur le schéma quel composant a changé. Une mesure simulée un peu différente est compatible avec une tension de LED différente.\n\nPour l’adulte : pas de vrai montage avant la leçon « Les règles de sécurité électrique » ; l’atelier utilise alors des résistances 1/4 W."
                 }
               ]
             },
@@ -169,7 +169,7 @@
                 },
                 {
                   "title": "Change the resistor",
-                  "instruction": "Predict what happens with a 680 Ω resistor. Compare in the simulator and explain why current falls as resistance increases.\n\nExpected result. With 680 Ω, the same calculation gives about 4.4 mA. Compare the two values and show which component changed. A slightly different simulated reading can come from a different voltage across the LED.\n\nFor the adult: for a real circuit, the workshop uses 1/4 W resistors."
+                  "instruction": "Predict what happens with a 680 Ω resistor. Compare in the simulator and explain why current falls as resistance increases.\n\nExpected result. With 680 Ω, the same calculation gives about 4.4 mA. Compare the two values and show which component changed. A slightly different simulated reading can come from a different voltage across the LED.\n\nFor the adult: no real circuit before the “Electrical safety rules” lesson; the workshop then uses 1/4 W resistors."
                 }
               ]
             }
