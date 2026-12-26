@@ -250,7 +250,8 @@ describe('registry', () => {
     // A tool that writes, uses the stock, records a progress, validates or
     // awards a badge must never enter this list (ADR 0006); the plan is a
     // draft that creates nothing (T6), the template a link to a form (T7),
-    // the slip a link to a page that starts nothing (T8).
+    // the slip a link to a page that starts nothing (T8), the check of a
+    // diagram a pure reading of the netlist the child described (T9).
     expect([...agentToolNames]).toEqual([
       'lessons_search',
       'lesson_read',
@@ -261,6 +262,7 @@ describe('registry', () => {
       'plan_propose',
       'stl_template_suggest',
       'slip_prepare',
+      'circuit_check',
     ])
     expect(Object.keys(toolDefinitions).sort()).toEqual(
       [...agentToolNames].sort(),
@@ -278,7 +280,9 @@ describe('registry', () => {
               ? /^ai\.stl$/
               : name === 'slip_prepare'
                 ? /^ai\.print\.prepare$/
-                : /^ai\..+\.read$/,
+                : name === 'circuit_check'
+                  ? /^ai\.electronics\.check$/
+                  : /^ai\..+\.read$/,
         )
   })
 

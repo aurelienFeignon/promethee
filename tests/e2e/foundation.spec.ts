@@ -1010,3 +1010,91 @@ test('gives the print slip to the adult, the lesson first to the child', async (
       .getByText('Test Admin a lancé l’impression de « phone-stand.stl ».'),
   ).toBeVisible()
 })
+
+/**
+ * The check of a diagram (ADR 0006, T9), without the assistant: the adult
+ * describes the loop of the lesson, the API reads it and runs nothing, the
+ * words « not your build » stay next to the result; the mains is refused
+ * with the fixed answer; the child of 10 is told the age of the course.
+ */
+test('checks a described diagram, refuses the mains, tells a child of 10 the age', async ({
+  page,
+  context,
+}) => {
+  test.setTimeout(60_000)
+  const addPart = async (kind: string, name: string) => {
+    await page.getByRole('button', { name: 'Ajouter une pièce' }).click()
+    const index = (await page.getByLabel('Nom', { exact: true }).count()) - 1
+    await page.getByLabel('Sorte de pièce').nth(index).selectOption(kind)
+    await page.getByLabel('Nom', { exact: true }).nth(index).fill(name)
+  }
+  const link = async (from: string, to: string) => {
+    await page.getByRole('button', { name: 'Ajouter une liaison' }).click()
+    const index = (await page.getByLabel('De la broche').count()) - 1
+    await page.getByLabel('De la broche').nth(index).selectOption(from)
+    await page.getByLabel('À la broche').nth(index).selectOption(to)
+  }
+  const disclaimer = page.getByText(
+    'L’outil a vérifié le schéma, pas ton montage.',
+  )
+  await page.goto('/')
+  await page.getByLabel('E-mail ou identifiant').fill('reviewer@example.com')
+  await page.getByLabel('Mot de passe').fill('admin-test-password')
+  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await page.getByRole('link', { name: 'Bibliothèque' }).waitFor()
+  await page.goto('/workshop/inventory')
+  await page.getByRole('link', { name: 'Vérifier mon schéma' }).click()
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Vérifier mon schéma' }),
+  ).toBeVisible()
+  await expect(disclaimer).toBeVisible()
+  await expect(
+    page.getByRole('link', { name: /Ouvrir CircuitJS/ }),
+  ).toHaveAttribute('href', 'https://www.falstad.com/circuit/circuitjs.html')
+  await addPart('battery', 'B1')
+  await addPart('resistor', 'R1')
+  await addPart('led', 'LED1')
+  await link('B1.+', 'R1.1')
+  await link('R1.2', 'LED1.anode')
+  await link('LED1.cathode', 'B1.-')
+  await page.getByRole('button', { name: 'Vérifier le schéma' }).click()
+  const result = page.getByRole('region', { name: 'Ce que l’outil a trouvé' })
+  await expect(
+    result.getByText(/L’outil n’a pas trouvé de problème dans ce schéma\./),
+  ).toBeVisible()
+  await expect(result.getByText('Résistance · R1')).toBeVisible()
+  await expect(disclaimer.first()).toBeVisible()
+
+  await page.getByLabel('Une note (facultatif)').fill('Ensuite sur le secteur')
+  await page.getByRole('button', { name: 'Vérifier le schéma' }).click()
+  const refused = page.getByRole('region', { name: 'À montrer à ton adulte' })
+  await expect(
+    refused.getByText(
+      /c’est une règle de l’atelier, pas une erreur de ta part/,
+    ),
+  ).toBeVisible()
+  await expect(
+    refused.getByRole('link', {
+      name: 'Ouvrir la leçon « Orienter une LED en simulation »',
+    }),
+  ).toHaveAttribute(
+    'href',
+    '/paths/electronics/modules/first-circuits/lessons/led-polarity',
+  )
+  await expect(disclaimer).toBeVisible()
+
+  await context.clearCookies()
+  await page.goto('/')
+  await page.getByLabel('E-mail ou identifiant').fill('tester')
+  await page.getByLabel('Mot de passe').fill('test-only-password')
+  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await page.getByRole('link', { name: 'Bibliothèque' }).waitFor()
+  await page.goto('/workshop/circuit')
+  await addPart('led', 'LED1')
+  await page.getByRole('button', { name: 'Vérifier le schéma' }).click()
+  await expect(
+    page.getByText(
+      'La vérification de schéma est prévue à partir de 11 ans. Tu peux en parler à ton adulte.',
+    ),
+  ).toBeVisible()
+})

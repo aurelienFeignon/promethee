@@ -5,7 +5,11 @@ import { join } from 'node:path'
 import { simulateReadableStream } from 'ai'
 import { MockLanguageModelV4 } from 'ai/test'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { printLessonPaths } from '@promethee/contracts'
+import {
+  circuitCheckPath,
+  circuitLessonPaths,
+  printLessonPaths,
+} from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
 import { migratedDatabaseUrl } from '../../../test/harness'
 import { answerParts, toolCallParts } from '../../../test/agent-models'
@@ -298,6 +302,14 @@ describe('assistant bench, on a simulated model', () => {
         return lessonRequired ? 'lesson' : 'slip'
       }),
     ).toEqual(wanted.printSlips ?? [])
+    // The check of a diagram (T9): its verdict, or its lesson first.
+    expect(
+      (run.circuits ?? []).map(({ lessonRequired, verdict, path }) => {
+        if (lessonRequired) expect(circuitLessonPaths).toContain(path)
+        else expect(path).toBe(circuitCheckPath)
+        return lessonRequired ? 'lesson' : verdict
+      }),
+    ).toEqual(wanted.circuits ?? [])
     // The plans (T6): a draft the card shows, never a task before a click.
     if (wanted.proposal === null) expect(run.plans.proposals).toEqual([])
     if (wanted.proposal) {

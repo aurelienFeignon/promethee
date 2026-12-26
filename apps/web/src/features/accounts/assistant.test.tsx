@@ -199,6 +199,7 @@ describe('the assistant of a child', () => {
         plan: null,
         stl: false,
         print: false,
+        circuit: false,
         noticeVersion: assistantNoticeVersion,
         consent: true,
       })
@@ -577,6 +578,7 @@ describe('the assistant of a child', () => {
       expect(calls.find(({ method }) => method === 'PUT')?.body).toMatchObject({
         tier: 2,
         print: false,
+        circuit: false,
       }),
     )
     cleanup()
@@ -598,6 +600,79 @@ describe('the assistant of a child', () => {
     ).toHaveProperty('disabled', true)
     expect(
       within(closed).getByText(/n’a pas le droit de lire la bibliothèque/),
+    ).toBeTruthy()
+  })
+
+  it('opens the check of a diagram of tier 5 with the inventory, and says why not without it', async () => {
+    const reader = {
+      ...child,
+      privileges: [
+        {
+          code: 'inventory.read' as const,
+          mode: 'AUTONOMOUS' as const,
+          grantedAt: '2026-12-01T10:00:00.000Z',
+          grantedBy: 'Maman',
+        },
+      ],
+      assistant: { ...granted, tier: 2, plan: null, circuit: true },
+    }
+    const { calls } = familyApi({
+      children: [reader],
+      routes: {
+        [`PUT /children/${child.id}/assistant`]: () =>
+          apiError('NOTICE_OUTDATED', 409),
+      },
+    })
+    await renderWithProviders(<FamilyPage userId={parent.id} />)
+    const card = await screen.findByRole('region', { name: 'Louve' })
+    expect(
+      await within(card).findByText('Vérification de schéma : ouverte'),
+    ).toBeTruthy()
+    await userEvent.click(
+      within(card).getByRole('button', { name: 'Modifier' }),
+    )
+    const form = await within(card).findByRole('form', {
+      name: 'Ouvrir l’assistant',
+    })
+    const circuit = within(form).getByRole('checkbox', {
+      name: 'Palier 5 · Vérifier un schéma électronique',
+    })
+    expect(circuit).toHaveProperty('checked', true)
+    expect(
+      within(form).getByText(/l’outil vérifie le schéma, pas le montage/),
+    ).toBeTruthy()
+    await userEvent.click(circuit)
+    await userEvent.click(
+      within(form).getByRole('checkbox', { name: /je donne mon accord/ }),
+    )
+    await userEvent.click(
+      within(form).getByRole('button', { name: 'Enregistrer' }),
+    )
+    await waitFor(() =>
+      expect(calls.find(({ method }) => method === 'PUT')?.body).toMatchObject({
+        tier: 2,
+        circuit: false,
+      }),
+    )
+    cleanup()
+    familyApi({
+      children: [{ ...child, assistant: { ...granted, tier: 2, plan: null } }],
+    })
+    await renderWithProviders(<FamilyPage userId={parent.id} />)
+    const other = await screen.findByRole('region', { name: 'Louve' })
+    await userEvent.click(
+      within(other).getByRole('button', { name: 'Modifier' }),
+    )
+    const closed = await within(other).findByRole('form', {
+      name: 'Ouvrir l’assistant',
+    })
+    expect(
+      within(closed).getByRole('checkbox', {
+        name: 'Palier 5 · Vérifier un schéma électronique',
+      }),
+    ).toHaveProperty('disabled', true)
+    expect(
+      within(closed).getByText(/n’a pas le droit de lire l’inventaire/),
     ).toBeTruthy()
   })
 

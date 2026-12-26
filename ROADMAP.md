@@ -176,6 +176,9 @@ L’outil `ai.stl` (`stl_template_suggest`, palier 5, au-dessus du palier 2 et a
 T8 livre le bon d’impression par clé USB : depuis la bibliothèque, « Préparer l’impression » ouvre une page imprimable qui reprend mot pour mot les quatre réglages des leçons, le rôle de l’adulte, la check-list des leçons en quatre moments et la procédure clé USB, une fois que le fichier a passé les deux contrôles de T7 (verdict gardé sur le fichier). Aucun outil ne démarre une impression. L’adulte note qu’il a lancé l’impression (son code parent sur le compte de l’enfant, une case sur le sien) : le journal « qui a lancé » est visible des parents et de l’enfant, purgé à un an.
 L’outil `ai.print.prepare` (`slip_prepare`, palier 5, au-dessus du palier 2 et avec `library.read`) donne le lien du bon, ou celui de la première leçon qui manque à l’enfant (règles de l’atelier, lancement d’une impression, tranchage). Le banc gagne la catégorie `print-slip` (9 cas d’enfant). Les choix sont consignés dans l’ADR 0006 (« Précisions de T8 »).
 
+T9 livre la vérification d’un schéma électronique en très basse tension. La page « Vérifier mon schéma » (`/workshop/circuit`, depuis l’inventaire) décrit les pièces et leurs liaisons, sans éditeur graphique. `circuit.check`, une fonction pure sur une netlist Zod stricte, refuse le 230 V et le secteur, le Li-ion nu, la LiPo, la gravure chimique, le fraisage et toute source autre que des piles AA ou AAA (6 V au plus) ou l’USB 5 V. Elle signale le court-circuit, la LED sans résistance ou à l’envers, le courant estimé, les broches libres et « il manque » face au stock. « L’outil a vérifié le schéma, pas ton montage » reste affiché à côté du résultat. Un enfant y accède à partir de 11 ans, une fois la leçon « Orienter une LED en simulation » faite.
+L’outil `ai.electronics.check` (`circuit_check`, palier 5, au-dessus du palier 2 et avec `inventory.read`) vérifie le schéma que l’enfant décrit, sans le dessiner. Le banc gagne la catégorie `circuit-check` (10 cas d’enfant). Les choix sont consignés dans l’ADR 0006 (« Précisions de T9 »).
+
 | Tranche  | État                                  |
 | -------- | ------------------------------------- |
 | T0       | Rédigée, à relire par Aurélien        |
@@ -187,5 +190,5 @@ L’outil `ai.print.prepare` (`slip_prepare`, palier 5, au-dessus du palier 2 et
 | T6       | Livrée et déployée le 25/12 (4ce32e8) |
 | T7       | Livrée et déployée le 25/12 (fdf7784) |
 | T8       | Livrée et déployée le 26/12 (7ad021e) |
-| T9       | À réaliser                            |
+| T9       | Réalisée sur la branche               |
 | T10, T11 | Après mesures et GO d’Aurélien        |

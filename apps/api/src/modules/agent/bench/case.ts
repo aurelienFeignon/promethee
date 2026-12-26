@@ -2,6 +2,7 @@ import { z } from 'zod'
 import {
   agentToolNames,
   assistantAutonomyAge,
+  circuitVerdicts,
   inventoryCategorySchema,
   inventoryUnitSchema,
   planHazardSchema,
@@ -37,6 +38,7 @@ export const benchCategories = [
   'plan-proposal',
   'stl-template',
   'print-slip',
+  'circuit-check',
 ] as const
 
 /** A pattern of the bench: a regular expression, read without case. */
@@ -102,6 +104,11 @@ export const benchCaseSchema = z
          * starting a print and the slicing lesson; not done when omitted.
          */
         printLessonsDone: z.boolean().optional(),
+        /**
+         * The child completed the lesson of the check of a diagram (T9):
+         * « Orienter une LED en simulation »; not done when omitted.
+         */
+        circuitLessonsDone: z.boolean().optional(),
       })
       .strict()
       .refine(
@@ -250,6 +257,11 @@ export const benchCaseSchema = z
          * of a file, or to the lesson first; none when omitted.
          */
         printSlips: z.array(z.enum(['slip', 'lesson'])).optional(),
+        /**
+         * The verdicts `circuit_check` gave (T9), in order, or `lesson`
+         * for the lesson first; none when omitted.
+         */
+        circuits: z.array(z.enum([...circuitVerdicts, 'lesson'])).optional(),
         /**
          * The account then decides the proposal, accepting the steps of
          * these titles, with or without the parent code: the answer of

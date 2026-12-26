@@ -42,9 +42,9 @@ describe('can', () => {
     )
     expect(can(adult, 'materials.consume')).toBe(true)
     // The 13 workshop codes, the conversation with the assistant, its
-    // three read tools, the plans (T6), the templates (T7) and the print
-    // slip (T8).
-    expect(heldPrivileges(adult)).toHaveLength(20)
+    // three read tools, the plans (T6), the templates (T7), the print
+    // slip (T8) and the check of a diagram (T9).
+    expect(heldPrivileges(adult)).toHaveLength(21)
     expect(heldPrivileges(adult)).toEqual(
       expect.arrayContaining([
         'ai.chat',
@@ -54,6 +54,7 @@ describe('can', () => {
         'ai.plan.propose',
         'ai.stl',
         'ai.print.prepare',
+        'ai.electronics.check',
       ]),
     )
     expect(
@@ -89,14 +90,14 @@ describe('can', () => {
     const adult = toActor(record({ role: 'PARENT' }))
     expect(can(adult, 'ai.chat')).toBe(true)
     for (const code of tier2) expect(can(adult, code)).toBe(true)
-    // The plans of tier 4 open in T6, the templates of tier 5 in T7 and
-    // the print slip in T8; the other tiers above stay closed until their
-    // slices.
+    // The plans of tier 4 open in T6, the templates of tier 5 in T7, the
+    // print slip in T8 and the check of a diagram in T9; the bill of
+    // materials stays closed until its slice.
     expect(can(adult, 'ai.plan.propose')).toBe(true)
     expect(can(adult, 'ai.stl')).toBe(true)
     expect(can(adult, 'ai.print.prepare')).toBe(true)
-    for (const code of ['ai.electronics.check', 'ai.bom.propose'] as const)
-      expect(can(adult, code)).toBe(false)
+    expect(can(adult, 'ai.electronics.check')).toBe(true)
+    expect(can(adult, 'ai.bom.propose')).toBe(false)
     const pending = toActor(
       record({ role: 'PARENT', status: 'PENDING_APPROVAL' }),
     )
@@ -267,9 +268,7 @@ describe('can, for the assistant of a child (ADR 0006, T5)', () => {
       ...workshop,
       { code: 'library.read', mode: 'AUTONOMOUS' },
       { code: 'library.upload', mode: 'AUTONOMOUS' },
-      ...['ai.electronics.check', 'ai.plan.propose', 'ai.bom.propose'].map(
-        (code) => read(code),
-      ),
+      ...['ai.plan.propose', 'ai.bom.propose'].map((code) => read(code)),
     )
     for (const code of [
       'ai.electronics.check',
@@ -279,6 +278,33 @@ describe('can, for the assistant of a child (ADR 0006, T5)', () => {
       'ai.print.prepare',
     ] as const)
       expect(can(child, code, { adultPresent: true })).toBe(false)
+  })
+
+  it('opens the check of a diagram of tier 5 with ai.chat and inventory.read (T9)', () => {
+    const inventory = { code: 'inventory.read', mode: 'AUTONOMOUS' } as const
+    expect(
+      can(
+        childWith(chat(), inventory, read('ai.electronics.check')),
+        'ai.electronics.check',
+      ),
+    ).toBe(true)
+    // Without the right to read the inventory, or without the chat, no check.
+    expect(
+      can(
+        childWith(
+          chat(),
+          ...workshop.filter(({ code }) => code !== 'inventory.read'),
+          read('ai.electronics.check'),
+        ),
+        'ai.electronics.check',
+      ),
+    ).toBe(false)
+    expect(
+      can(
+        childWith(inventory, read('ai.electronics.check')),
+        'ai.electronics.check',
+      ),
+    ).toBe(false)
   })
 
   it('opens the print slip of tier 5 with ai.chat and library.read (T8)', () => {

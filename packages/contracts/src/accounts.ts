@@ -120,7 +120,8 @@ export const assistantRequirements: Record<
   'ai.lessons.read': ['ai.chat', 'courses.read'],
   'ai.inventory.read': ['ai.chat', 'inventory.read'],
   'ai.projects.read': ['ai.chat', 'projects.read'],
-  'ai.electronics.check': ['ai.chat', 'projects.read'],
+  // The check of a diagram (T9) reads the inventory for « il manque ».
+  'ai.electronics.check': ['ai.chat', 'inventory.read'],
   // Tier 4 sits above tier 2 (ADR 0006, D2A): the plan reads the project.
   'ai.plan.propose': ['ai.chat', 'projects.read', 'ai.projects.read'],
   'ai.bom.propose': ['ai.chat', 'projects.read', 'inventory.read'],
@@ -131,8 +132,9 @@ export const assistantRequirements: Record<
 /**
  * Codes of the assistant open to an approved adult (ADR 0006): the
  * conversation (T3), the read tools (T4), the plans (T6), the templates
- * (T7) and the print slip (T8) of tier 5. The other tiers come with their
- * slices.
+ * (T7), the print slip (T8) and the check of a diagram (T9), the last
+ * three with the tools of tier 5. The bill of materials comes with its
+ * slice.
  */
 export const adultAssistantCodes = [
   'ai.chat',
@@ -142,14 +144,16 @@ export const adultAssistantCodes = [
   'ai.plan.propose',
   'ai.stl',
   'ai.print.prepare',
+  'ai.electronics.check',
 ] as const satisfies readonly AssistantPrivilegeCode[]
 
 /**
  * Codes of the assistant a parent may open to a child: the conversation
- * (tier 1) and the reads (tier 2) of T5, the plans of tier 4 (T6), the
- * templates (T7, `ai.stl`) and the print slip (T8, `ai.print.prepare`) of
- * tier 5. Tier 3 and the bill of materials of tier 4 stay closed to
- * everyone until their slices.
+ * (tier 1) and the reads (tier 2) of T5, the plans of tier 4 (T6), and the
+ * tools of tier 5 (`tierFiveTools`): the templates (T7, `ai.stl`), the
+ * print slip (T8, `ai.print.prepare`) and the check of a diagram (T9,
+ * `ai.electronics.check`). The bill of materials of tier 4 stays closed
+ * to everyone until its slice.
  */
 export const childAssistantCodes = [
   'ai.chat',
@@ -159,6 +163,7 @@ export const childAssistantCodes = [
   'ai.plan.propose',
   'ai.stl',
   'ai.print.prepare',
+  'ai.electronics.check',
 ] as const satisfies readonly AssistantPrivilegeCode[]
 
 /** The reads of tier 2, each opened only with its workshop code. */
@@ -171,7 +176,9 @@ export const childReadCodes = [
 /**
  * The tools of tier 5 a parent opens to a child, over tier 2 (ADR 0006):
  * each code, the workshop code the child must hold, and the refusal of a
- * grant without it. T9 adds one line here.
+ * grant without it. The check of a diagram (T9) sits here too, though the
+ * table of D2A names it tier 3: it opens like them, over tier 2, with a
+ * workshop code, the read of the inventory its « il manque » compares to.
  */
 export const tierFiveTools = {
   stl: { code: 'ai.stl', needs: 'library.upload', error: 'UPLOAD_REQUIRED' },
@@ -179,6 +186,11 @@ export const tierFiveTools = {
     code: 'ai.print.prepare',
     needs: 'library.read',
     error: 'LIBRARY_REQUIRED',
+  },
+  circuit: {
+    code: 'ai.electronics.check',
+    needs: 'inventory.read',
+    error: 'INVENTORY_REQUIRED',
   },
 } as const satisfies Record<
   string,

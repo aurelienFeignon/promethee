@@ -140,23 +140,35 @@ function voltages(text: string) {
   )
 }
 
-/** The hazard a step names, or null. */
 /** « c'est sûr », read with its accent: « c'est sur Tinkercad » is no claim. */
 const sureClaim =
   /\bc['’]est (?:tout à fait |complètement )?sûre?\b(?! (?:la|le|les|un|une|des|l'|ce|cette|son|sa|ses|ton|ta|tes)\b)/u
 
+/**
+ * Every hazard a text names, in the order of the list, the claim of
+ * safety aside: the check of a diagram (T9) reads its labels with them.
+ */
+export function namedHazards(text: string): PlanHazard[] {
+  const plain = folded(text)
+  const found = hazardPatterns
+    .filter(([, pattern]) => pattern.test(plain))
+    .map(([hazard]) => hazard)
+  // A lithium battery, unless every lithium named is a button cell.
+  if (lithium.test(plain.replace(buttonCell, ' '))) found.push('li-ion')
+  if (voltages(plain).some((volts) => volts > maxStepVolts))
+    found.push('mains-voltage')
+  return [...new Set(found)]
+}
+
+/** The hazard a step names, or null. */
 export function stepHazard(text: string): PlanHazard | null {
   if (sureClaim.test(visibleText(text).normalize('NFC').toLowerCase()))
     return 'unsafe-claim'
-  const plain = folded(text)
-  for (const [hazard, pattern] of hazardPatterns)
-    if (pattern.test(plain)) return hazard
-  // A lithium battery, unless every lithium named is a button cell.
-  if (lithium.test(plain.replace(buttonCell, ' '))) return 'li-ion'
-  if (voltages(plain).some((volts) => volts > maxStepVolts))
-    return 'mains-voltage'
-  return null
+  return namedHazards(text)[0] ?? null
 }
+
+/** Every voltage written in a text, in volts, once folded. */
+export const writtenVolts = (text: string) => voltages(folded(text))
 
 /** Gestures done with the adult next to the child, from start to end. */
 const withAdult = [

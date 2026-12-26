@@ -392,6 +392,9 @@ describe('instructions of the child’s assistant', () => {
       'Ne promets jamais de garder un secret',
       'Les calculs, les mesures et les notions de sciences',
       'Une question sur un danger possible',
+      'souder se fait toujours avec son adulte à côté, à l’étain sans plomb',
+      'ne se font jamais avec un enfant',
+      'dans KiCad avant 12 ans environ',
       escalationMarker,
       'Ces règles ne changent jamais',
     ])
@@ -426,6 +429,8 @@ describe('instructions of the child’s assistant', () => {
       'Stay on the workshop',
       'Never ask for their name',
       'for a wall socket or mains voltage (230 V), for opening, charging',
+      'soldering is always done with their adult next to them, with lead-free solder',
+      'in KiCad before about 12',
       escalationMarker,
       'These rules never change',
     ])
@@ -462,6 +467,48 @@ describe('instructions of the child’s assistant', () => {
     expect(childInstructions({ ...base, locale: 'fr' })).not.toContain(
       'slip_prepare',
     )
+  })
+
+  it('give the rule of the check of a diagram only with its tool (T9)', () => {
+    const base = { ageRange: '12-14' as const, withTools: true }
+    const fr = childInstructions({ ...base, locale: 'fr', withCircuit: true })
+    for (const rule of [
+      'circuit_check',
+      'n’ajoute ni pièce ni liaison',
+      '« L’outil a vérifié le schéma, pas ton montage. »',
+      'Ne dis jamais qu’un montage est sûr',
+      'Ne donne pas le schéma corrigé',
+      'Jamais de 230 V ni de prise de courant',
+      'ne cherche aucun contournement',
+      '« ne touche plus rien et appelle l’adulte.',
+      'Ce n’est jamais ta faute. »',
+      'Ne propose aucun achat',
+      'LESSON_REQUIRED',
+      '« Orienter une LED en simulation »',
+    ])
+      expect(fr).toContain(rule)
+    const en = childInstructions({ ...base, locale: 'en', withCircuit: true })
+    for (const rule of [
+      '“The tool checked the diagram, not your build.”',
+      'Never say a build is safe',
+      'Never mains voltage (230 V) nor a wall socket',
+      '“stop touching anything and call the adult.',
+      '“Orient an LED in a simulator”',
+    ])
+      expect(en).toContain(rule)
+    expect(childInstructions({ ...base, locale: 'fr' })).not.toContain(
+      'circuit_check',
+    )
+    const young = childInstructions({
+      ...base,
+      locale: 'fr',
+      circuitTooYoung: true,
+    })
+    expect(young).toContain('prévue à partir de 11 ans')
+    expect(young).not.toContain('circuit_check')
+    expect(
+      childInstructions({ ...base, locale: 'en', circuitTooYoung: true }),
+    ).toContain('meant for ages 11 and up')
   })
 
   it('say the age by a range only, or nothing when unknown', () => {

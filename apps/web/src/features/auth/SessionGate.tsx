@@ -66,6 +66,11 @@ const PrintSlipPage = lazy(() =>
     default: module.PrintSlipPage,
   })),
 )
+const CircuitCheckPage = lazy(() =>
+  import('../circuit/CircuitCheckPage').then((module) => ({
+    default: module.CircuitCheckPage,
+  })),
+)
 const LessonPlayerPage = lazy(() =>
   import('../curriculum/player/LessonPlayerPage').then((module) => ({
     default: module.LessonPlayerPage,
@@ -253,6 +258,20 @@ export function SessionGate() {
             <Route
               path="workshop/inventory"
               element={<InventoryPage key={profile.id} userId={profile.id} />}
+            />
+            <Route
+              path="workshop/circuit"
+              element={
+                <Suspense
+                  fallback={
+                    <Typography role="status">
+                      {t('inventory:circuitLoading')}
+                    </Typography>
+                  }
+                >
+                  <CircuitCheckPage key={profile.id} profile={profile} />
+                </Suspense>
+              }
             />
             {(['skills', 'history'] as const).map((view) => (
               <Route

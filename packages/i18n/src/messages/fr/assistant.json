@@ -137,5 +137,11 @@
   "printSlipOpen": "Ouvrir le bon d’impression",
   "tool_slip_prepare_running": "Prépare le bon d’impression…",
   "tool_slip_prepare_ok": "A donné le bon d’impression",
-  "toolTarget_slip_prepare": "le bon d’impression"
+  "toolTarget_slip_prepare": "le bon d’impression",
+  "tool_circuit_check_running": "Vérifie le schéma…",
+  "tool_circuit_check_ok": "A vérifié le schéma",
+  "toolTarget_circuit_check": "la vérification du schéma",
+  "circuitChecked": "L’assistant a vérifié le schéma : {problems, plural, =0 {rien à corriger} one {# chose à corriger} other {# choses à corriger}}, {warnings, plural, =0 {aucun point à regarder} one {# point à regarder} other {# points à regarder}}.",
+  "circuitNothingFound": "L’assistant n’a trouvé aucun problème dans le schéma. Ce n’est pas une garantie : montre ton montage à ton adulte.",
+  "circuitPageOpen": "Ouvrir « Vérifier mon schéma »"
 }

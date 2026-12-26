@@ -40,8 +40,13 @@ describe('assistant codes and tools', () => {
       'ai.chat',
       'library.upload',
     ])
+    // T9: the check of a diagram reads the stock for « il manque ».
+    expect(assistantRequirements['ai.electronics.check']).toEqual([
+      'ai.chat',
+      'inventory.read',
+    ])
     // T4 opens the conversation and the three reads, T6 the plans, T7 the
-    // templates, T8 the print slip.
+    // templates, T8 the print slip, T9 the check of a diagram.
     expect([...adultAssistantCodes]).toEqual([
       'ai.chat',
       'ai.lessons.read',
@@ -50,6 +55,7 @@ describe('assistant codes and tools', () => {
       'ai.plan.propose',
       'ai.stl',
       'ai.print.prepare',
+      'ai.electronics.check',
     ])
   })
 

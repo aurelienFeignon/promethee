@@ -170,6 +170,9 @@ export const routePrivileges: Readonly<Record<string, AccessRule>> = {
   // says it started the print: its parent code on the child's account.
   'GET /api/v1/artifacts/:id/print-slip': codes('library.read'),
   'POST /api/v1/artifacts/:id/print-launches': codes('library.read'),
+  // The check of a diagram (ADR 0006, T9): it reads the stock for « il
+  // manque »; a child also needs its age and the lesson of the LED.
+  'POST /api/v1/circuits/check': codes('inventory.read'),
 
   // Refused to a pending account; each notice is filtered by `can()`.
   'GET /api/v1/events': active,

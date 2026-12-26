@@ -64,6 +64,7 @@ import {
   printLaunchSchema,
   printLaunchesSchema,
   printSlipSchema,
+  circuitCheckSchema,
 } from '@promethee/contracts'
 import type {
   PlanDecision,
@@ -95,6 +96,7 @@ import type {
 } from '@promethee/contracts'
 
 import type {
+  CircuitNetlistInput,
   PracticalStage,
   PrintLaunchInput,
   ProjectInput,
@@ -103,6 +105,15 @@ import type {
 } from '@promethee/contracts'
 export type {
   AgentPrintNotice,
+  AgentCircuitNotice,
+  CircuitCheck,
+  CircuitIssue,
+  CircuitMaterial,
+  CircuitNetlist,
+  CircuitNetlistInput,
+  CircuitPart,
+  CircuitPartKind,
+  CircuitRefusal,
   AgentProposalNotice,
   AgentTemplateNotice,
   PrintLaunch,
@@ -256,6 +267,26 @@ export {
   printSlipLessons,
   printSlipPath,
   printSlipSheetSchema,
+  circuitBuilds,
+  circuitCells,
+  circuitCheckPath,
+  circuitDisclaimer,
+  circuitLessonPaths,
+  circuitMinAge,
+  circuitNetlistSchema,
+  circuitPartKinds,
+  circuitPins,
+  circuitRefusalText,
+  circuitSimulators,
+  ledColors,
+  ledCurrentLimitMa,
+  maxCircuitLabel,
+  maxCircuitNets,
+  maxCircuitNote,
+  maxCircuitParts,
+  maxHolderCells,
+  maxNetPins,
+  pinsOf,
 } from '@promethee/contracts'
 export type {
   Localized,
@@ -703,6 +734,15 @@ export function createApiClient(options: ClientOptions) {
      * The print slip of a file (T8): the API checks the file again. It
      * starts nothing: Prométhée sends nothing to the printer.
      */
+    /**
+     * The check of a diagram the child describes (T9): the API reads the
+     * JSON and runs nothing. It checked the diagram, not the build.
+     */
+    checkCircuit: (payload: CircuitNetlistInput) =>
+      parse(
+        request('/circuits/check', { method: 'POST', payload }),
+        circuitCheckSchema,
+      ),
     getPrintSlip: (id: string, signal?: AbortSignal) =>
       parse(
         request(`/artifacts/${encodeURIComponent(id)}/print-slip`, { signal }),

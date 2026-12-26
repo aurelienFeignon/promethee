@@ -3,6 +3,10 @@ import type { ToolSet } from 'ai'
 import { z } from 'zod'
 import {
   agentToolNames,
+  circuitCheckPath,
+  circuitDisclaimer,
+  circuitNetlistSchema,
+  circuitRefusalText,
   inventoryCategorySchema,
   isAgentToolName,
   maxAgentToolCalls,
@@ -15,6 +19,7 @@ import {
   templatePath,
 } from '@promethee/contracts'
 import type {
+  AgentCircuitNotice,
   AgentContext,
   AgentMissingLine,
   AgentPrintNotice,
@@ -25,6 +30,8 @@ import type {
   AgentToolName,
   AgentToolStatus,
   ApiErrorCode,
+  CircuitCheck,
+  CircuitIssueCode,
   LessonRef,
   PlanHazard,
   PrivilegeCode,
@@ -54,6 +61,7 @@ import {
 import type { PlanService } from './plans.js'
 import { missingPrintLessons } from '../print/lesson.js'
 import type { MissingLessons } from '../print/lesson.js'
+import { checkCircuitFor, tooYoungForCircuits } from '../circuit/service.js'
 
 /**
  * Tools of the assistant (ADR 0006): the reads of T4, each through the
@@ -75,7 +83,7 @@ export interface ToolSources {
     | 'findPublishedLessonId'
     | 'getCompletion'
   >
-  inventory: Pick<InventoryRepository, 'list'>
+  inventory: Pick<InventoryRepository, 'list' | 'get'>
   projects: Pick<ProjectsRepository, 'list' | 'get' | 'listTasks'>
   materials: Pick<MaterialsRepository, 'list'>
   /** The plans of projects (T6); without them, `plan_propose` is absent. */
@@ -176,7 +184,10 @@ interface Run {
 
 /** What the panel shows of a result besides its status, if anything. */
 type ToolDisplay = Partial<
-  Pick<AgentToolEvent, 'missing' | 'proposal' | 'template' | 'print'>
+  Pick<
+    AgentToolEvent,
+    'missing' | 'proposal' | 'template' | 'print' | 'circuit'
+  >
 >
 
 interface Definition<Input extends z.ZodType> {
@@ -569,7 +580,141 @@ export const toolDefinitions = {
     },
     display: printDisplay,
   }),
+  circuit_check: define({
+    codes: ['ai.electronics.check'],
+    description:
+      'Check an electronics diagram the child described, put by you as a netlist: its parts (a holder of AA or AAA cells, USB 5 V, resistors, LEDs with anode and cathode, buttons, switches, buzzers, motors, a micro:bit, a board) and the connections between their pins, like « R1.2 » and « LED1.anode ». Describe only what the child said; never add a part or a connection to fix the diagram. The workshop computes everything and runs nothing: it refuses any source other than AA or AAA cells (four at most) or USB 5 V, the mains, a bare lithium cell, a LiPo, etching or milling a board; otherwise it gives the problems and warnings, each with a hint, and the parts against the inventory (short: what is missing). Ask the hints as questions, one at a time. Repeat the disclaimer as it is: the tool checked the diagram, not the build. A refused diagram comes with a fixed answer: give it as it is. A child who has not done the lesson « Orienter une LED en simulation » gets LESSON_REQUIRED and the link to the lesson.',
+    input: circuitNetlistSchema,
+    // A child below the course's age, or of unknown age, is not offered it.
+    offeredTo: (actor) => !tooYoungForCircuits(actor),
+    async run(netlist, { sources, actor, locale }) {
+      const result = await checkCircuitFor(sources, actor, netlist)
+      if ('gate' in result) {
+        const { gate } = result
+        if (gate.code === 'TOO_YOUNG') return failure('TOO_YOUNG')
+        return {
+          code: 'LESSON_REQUIRED',
+          status: 'learn-the-lesson-first',
+          missing: gate.missing,
+          path: gate.path,
+        } satisfies CircuitLessonResult
+      }
+      const { check } = result
+      return {
+        verdict: check.verdict,
+        status: 'to-be-checked-with-the-adult',
+        disclaimer: circuitDisclaimer[locale],
+        page: circuitCheckPath,
+        refusals: check.refusals,
+        // The words of a refused diagram are the workshop's, never a way
+        // of doing it.
+        ...(check.verdict === 'refused' && {
+          answer: circuitRefusalText(
+            check.refusals.map(({ code }) => code),
+            locale,
+          ),
+        }),
+        issues: check.issues.map((issue) => ({
+          ...issue,
+          hint: circuitHints[issue.code],
+        })),
+        materials: check.materials.map(({ name, ...line }) => ({
+          ...line,
+          name: optionalUntrusted('inventory.name', name, textLimits.name),
+        })),
+      } satisfies CircuitResult
+    },
+    display: circuitDisplay,
+  }),
 } satisfies Record<AgentToolName, Definition<z.ZodType>>
+
+/**
+ * The hint of each finding, for the model to ask as a question: never the
+ * corrected diagram, always the child's own look at it.
+ */
+export const circuitHints: Record<CircuitIssueCode, string> = {
+  'short-circuit':
+    'The two terminals of this source are joined with nothing between them: ask where the current goes once it leaves the source. Batteries joined like this heat up: tell them to keep it on paper and to show it to their adult.',
+  'short-when-closed':
+    'Once the switch or button is closed, the two terminals of this source are joined with nothing between them: ask what the current crosses when it is pressed.',
+  'led-no-resistor':
+    'This LED has no resistor in series: ask which part limits the current, as in the lesson « Orienter une LED en simulation ».',
+  'led-reversed':
+    'This LED is the wrong way round: ask which of its pins, the anode or the cathode, faces the positive side.',
+  'led-current-high':
+    'The estimated current, (V − Vf) / R, is above a prudent 15 mA: ask what happens to the current with a larger resistor, as in « Estimer le courant dans une LED ». It is an estimate, not a measure.',
+  'led-too-dim':
+    'The estimated current is under 1 mA: the LED may stay too dim to be seen. Ask what a smaller resistor, or a higher voltage within the workshop’s sources, would change.',
+  'led-open-loop':
+    'This LED is in no closed loop with a source: ask them to follow the loop with a pencil, from the positive terminal back to the negative one.',
+  'pin-unconnected':
+    'This pin is connected to nothing: ask where it should go, or whether the part is needed.',
+  'no-source':
+    'The diagram has no source: ask what gives the current, AA or AAA cells in a holder, or USB 5 V.',
+  'two-sources':
+    'Two sources are in the diagram: the lessons unplug the batteries before plugging the USB cable. Ask them to choose one, with their adult.',
+  'board-voltage':
+    'More than 3 V reaches the 3V pin of the micro:bit: ask them to check with their adult how the board is powered (two AA or AAA cells, or its USB cable).',
+  'motor-on-board-pin':
+    'A motor is connected straight to a pin of the micro:bit, which cannot give it enough current: ask them to check with their adult how the motor is driven.',
+  'unknown-part':
+    'The workshop cannot read this part: ask them to check its pins with their adult, in its documentation.',
+  'label-voltage':
+    'A label names a voltage above the 6 V the workshop admits: ask them to show it to their adult. The workshop admits AA or AAA cells (four at most) and USB 5 V only.',
+  'soldering-with-adult':
+    'The kit is soldered on a board: soldering is always done with the adult next to them, with lead-free solder, the iron on its stand, glasses on and fresh air.',
+}
+
+/** The result of `circuit_check` for a diagram checked. */
+export interface CircuitResult {
+  verdict: CircuitCheck['verdict']
+  status: 'to-be-checked-with-the-adult'
+  disclaimer: string
+  page: string
+  refusals: CircuitCheck['refusals']
+  answer?: string
+  issues: (CircuitCheck['issues'][number] & { hint: string })[]
+  materials: (Omit<CircuitCheck['materials'][number], 'name'> & {
+    name: ReturnType<typeof optionalUntrusted>
+  })[]
+}
+
+/** The answer of `circuit_check` to a child without the lesson. */
+export interface CircuitLessonResult extends MissingLessons<string> {
+  code: 'LESSON_REQUIRED'
+  status: 'learn-the-lesson-first'
+}
+
+/** What the panel shows of a `circuit_check` result: counts and a link. */
+function circuitDisplay(output: unknown): ToolDisplay | undefined {
+  if (isToolError(output) || !output || typeof output !== 'object') return
+  if ('code' in output) {
+    const { path } = output as CircuitLessonResult
+    return {
+      circuit: {
+        verdict: null,
+        refusals: [],
+        problems: 0,
+        warnings: 0,
+        lessonRequired: true,
+        path,
+      } as AgentCircuitNotice,
+    }
+  }
+  const { verdict, refusals, issues } = output as CircuitResult
+  const count = (severity: string) =>
+    issues.filter((issue) => issue.severity === severity).length
+  return {
+    circuit: {
+      verdict,
+      refusals: [...new Set(refusals.map(({ code }) => code))],
+      problems: count('problem'),
+      warnings: count('warning'),
+      lessonRequired: false,
+      path: circuitCheckPath,
+    },
+  }
+}
 
 /** A child of unknown age, or younger than `minAge`. */
 const tooYoung = (actor: Actor, minAge: number) => {

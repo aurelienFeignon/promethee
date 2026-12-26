@@ -128,6 +128,12 @@ const tierFiveTexts = {
     missing: 'grantPrintNoLibrary',
     summary: 'grantSummaryPrint',
   },
+  circuit: {
+    label: 'grantCircuit',
+    help: 'grantCircuitHelp',
+    missing: 'grantCircuitNoInventory',
+    summary: 'grantSummaryCircuit',
+  },
 } as const satisfies Record<TierFiveTool, Record<string, string>>
 
 /** A tool of tier 5, closed without its workshop code (`held`). */
@@ -282,7 +288,7 @@ function GrantForm({
     !young && (assistant?.plan?.selfApply ?? false),
   )
   const planOpen = tier === 2 && plan
-  // The tools of tier 5 (T7, T8), over tier 2 only, each for a child who
+  // The tools of tier 5 (T7 to T9), over tier 2 only, each for a child who
   // holds its workshop code.
   const [tierFive, setTierFive] = useState(
     () =>

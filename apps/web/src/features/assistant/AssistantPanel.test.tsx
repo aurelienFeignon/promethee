@@ -1002,6 +1002,89 @@ describe('assistant tools', () => {
     )
     stream.close()
   })
+
+  it('shows the check of a diagram with its words, the lesson or the page', async () => {
+    const stream = turnStream()
+    const { calls } = api({ messages: () => stream.response })
+    await renderWithProviders(
+      <AssistantSubjectProvider>
+        <AssistantAction userId={parent.id} context="Inventaire" />
+      </AssistantSubjectProvider>,
+    )
+    const panel = await openPanel()
+    await userEvent.type(
+      within(panel).getByLabelText('Ta question'),
+      'Tu vérifies mon schéma ?{Enter}',
+    )
+    await waitFor(() =>
+      expect(calls.some(({ path }) => path.endsWith('/messages'))).toBe(true),
+    )
+    stream.send({
+      type: 'start',
+      userMessage: question,
+      assistantMessage: message(),
+    })
+    const lesson =
+      '/paths/electronics/modules/first-circuits/lessons/led-polarity'
+    const notice = (circuit: object, id: string) =>
+      stream.send({
+        type: 'tool',
+        id,
+        name: 'circuit_check',
+        status: 'ok',
+        circuit: {
+          verdict: null,
+          refusals: [],
+          problems: 0,
+          warnings: 0,
+          lessonRequired: false,
+          path: '/workshop/circuit',
+          ...circuit,
+        },
+      })
+    notice({ verdict: 'problems', problems: 2, warnings: 1 }, 'c1')
+    notice({ verdict: 'nothing-found' }, 'c2')
+    notice({ verdict: 'refused', refusals: ['lipo'] }, 'c3')
+    notice({ lessonRequired: true, path: lesson }, 'c4')
+    expect(
+      await within(panel).findByText(
+        'L’assistant a vérifié le schéma : 2 choses à corriger, 1 point à regarder.',
+      ),
+    ).toBeTruthy()
+    expect(
+      within(panel).getByText(
+        'L’assistant n’a trouvé aucun problème dans le schéma. Ce n’est pas une garantie : montre ton montage à ton adulte.',
+      ),
+    ).toBeTruthy()
+    expect(
+      within(panel).getByText(/^Ce schéma utilise une batterie LiPo\./),
+    ).toBeTruthy()
+    expect(
+      within(panel).getAllByText(
+        'L’outil a vérifié le schéma, pas ton montage.',
+      ),
+    ).toHaveLength(3)
+    expect(
+      within(panel)
+        .getAllByRole('link', { name: 'Ouvrir « Vérifier mon schéma »' })
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(['/workshop/circuit', '/workshop/circuit', '/workshop/circuit'])
+    expect(
+      within(panel)
+        .getAllByRole('link', {
+          name: 'Ouvrir la leçon « Orienter une LED en simulation »',
+        })
+        .map((link) => link.getAttribute('href')),
+    ).toEqual([lesson, lesson])
+    expect(
+      within(panel).getByText(/Fais d’abord avec ton adulte la leçon/),
+    ).toBeTruthy()
+    // The simulators, never for a refused diagram.
+    expect(
+      within(panel).getAllByRole('link', { name: /Ouvrir CircuitJS/ }),
+    ).toHaveLength(2)
+    stream.close()
+  })
 })
 
 describe('assistant subject', () => {

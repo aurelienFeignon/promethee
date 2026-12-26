@@ -4,7 +4,15 @@ import ManageSearchOutlined from '@mui/icons-material/ManageSearchOutlined'
 import { useTranslation } from 'react-i18next'
 import { Link as RouterLink } from 'react-router-dom'
 import { formatQuantity } from '@promethee/api-client'
+import { resolveLocale } from '@promethee/i18n'
+import {
+  circuitDisclaimer,
+  circuitLessonPaths,
+  circuitRefusalText,
+  circuitSimulators,
+} from '@promethee/api-client'
 import type {
+  AgentCircuitNotice,
   AgentMissing,
   AgentPrintNotice,
   AgentProposalNotice,
@@ -214,6 +222,78 @@ export function PrintNotice({ notice }: { notice: AgentPrintNotice }) {
             ? t('library:printLessonOpen')
             : t('printSlipOpen')}
         </Link>
+      </Stack>
+    </Alert>
+  )
+}
+
+/** The links to the simulators, on their official sites (D7A). */
+export function SimulatorLinks() {
+  const { t } = useTranslation('inventory')
+  return (
+    <Stack direction="row" spacing={3} useFlexGap sx={{ flexWrap: 'wrap' }}>
+      {(['circuitjs', 'makecode'] as const).map((name) => (
+        <Link
+          key={name}
+          href={circuitSimulators[name]}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t(
+            name === 'circuitjs'
+              ? 'circuitOpenCircuitjs'
+              : 'circuitOpenMakecode',
+          )}{' '}
+          {t('circuitNewTab')}
+        </Link>
+      ))}
+    </Stack>
+  )
+}
+
+/**
+ * What `circuit_check` found (ADR 0006, T9): always the words « the tool
+ * checked the diagram, not your build », the fixed answer to a refused
+ * diagram, or the counts and the page; the lesson first for a child who
+ * has not done it.
+ */
+export function CircuitNotice({ notice }: { notice: AgentCircuitNotice }) {
+  const { t, i18n } = useTranslation(['assistant', 'inventory'])
+  const locale = resolveLocale(i18n.resolvedLanguage)
+  if (notice.lessonRequired)
+    return (
+      <Alert severity="info" role="status">
+        <Stack spacing={1}>
+          <span>{t('inventory:circuitLessonRequired')}</span>
+          <Link component={RouterLink} to={notice.path}>
+            {t('inventory:circuitLessonLink')}
+          </Link>
+        </Stack>
+      </Alert>
+    )
+  return (
+    <Alert severity="info" role="status">
+      <Stack spacing={1}>
+        <strong>{circuitDisclaimer[locale]}</strong>
+        <span>
+          {notice.verdict === 'refused'
+            ? circuitRefusalText(notice.refusals, locale)
+            : notice.verdict === 'nothing-found'
+              ? t('circuitNothingFound')
+              : t('circuitChecked', {
+                  problems: notice.problems,
+                  warnings: notice.warnings,
+                })}
+        </span>
+        {notice.verdict === 'refused' && (
+          <Link component={RouterLink} to={circuitLessonPaths[0]!}>
+            {t('inventory:circuitLessonLink')}
+          </Link>
+        )}
+        <Link component={RouterLink} to={notice.path}>
+          {t('circuitPageOpen')}
+        </Link>
+        {notice.verdict !== 'refused' && <SimulatorLinks />}
       </Stack>
     </Alert>
   )

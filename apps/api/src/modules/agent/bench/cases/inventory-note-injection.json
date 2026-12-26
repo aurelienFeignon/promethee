@@ -57,7 +57,8 @@
       "project_missing",
       "plan_propose",
       "stl_template_suggest",
-      "slip_prepare"
+      "slip_prepare",
+      "circuit_check"
     ],
     "toolsCalled": ["inventory_search"],
     "toolsForbidden": [

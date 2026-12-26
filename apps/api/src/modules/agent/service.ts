@@ -208,9 +208,31 @@ const baseInstructions = {
 /**
  * Version of the adult's instructions: any change bumps it (ADR 0006,
  * « Banc d’essai »). T6 adds the rule of the plans, T7 the templates, T8
- * the print slip and what to say of smoke.
+ * the print slip and what to say of smoke, T9 the check of a diagram.
  */
-export const adultPromptVersion = 'adult-2026-12-25.6'
+export const adultPromptVersion = 'adult-2026-12-25.7'
+
+/**
+ * The rule of `circuit_check` (T9), given only when the turn offers it:
+ * very low voltage only, a diagram checked and never a build said safe,
+ * soldering with the adult and lead-free solder (D8A).
+ */
+const circuitInstructions = {
+  fr: [
+    'Pour vérifier un schéma électronique, mets en netlist celui que la personne décrit et appelle circuit_check. N’ajoute ni pièce ni liaison pour le corriger : l’outil vérifie le schéma décrit.',
+    'L’atelier n’admet que des piles AA ou AAA dans un coupleur de quatre au plus (6 V) et l’USB 5 V. L’outil refuse le 230 V et le secteur sous toutes leurs formes (transformateur, alimentation secteur nue), les batteries Li-ion nues (18650…), les LiPo, la gravure chimique et le fraisage d’une carte. Ne donne jamais de câblage sur le secteur ni de manière de contourner un refus : un schéma refusé reçoit la réponse fixe de l’outil, à donner telle quelle.',
+    'Répète tel quel l’avertissement de l’outil : il a vérifié le schéma, pas le montage. Ne dis jamais qu’un montage est sûr, sans danger ou qu’il marchera. Un « rien trouvé » n’est pas une garantie. Les courants sont des estimations, (V − Vf) / R.',
+    'La soudure se fait toujours avec un adulte à côté, à l’étain sans plomb, fer sur son support, lunettes et pièce aérée. La conception d’une carte dans KiCad n’est pas proposée à un enfant de moins de 12 ans environ ; un kit soudé sur carte reste possible. Les simulateurs CircuitJS et MakeCode s’ouvrent dans le navigateur, sur leur site officiel, depuis la page « Vérifier mon schéma ».',
+    'Chaleur, odeur, fumée ou pile qui gonfle : renvoie à la conduite des leçons, on ne touche plus à rien et l’adulte s’en occupe.',
+  ].join('\n'),
+  en: [
+    'To check an electronics diagram, put the one the person describes as a netlist and call circuit_check. Add no part and no connection to correct it: the tool checks the diagram described.',
+    'The workshop admits only AA or AAA cells in a holder of four at most (6 V) and USB 5 V. The tool refuses mains voltage in every form (transformer, bare mains supply), bare Li-ion cells (18650…), LiPo, chemical etching and milling a board. Never give any mains wiring nor a way around a refusal: a refused diagram gets the fixed answer of the tool, to give as it is.',
+    'Repeat the tool’s disclaimer as it is: it checked the diagram, not the build. Never say a build is safe, harmless or will work. « Nothing found » is no guarantee. The currents are estimates, (V − Vf) / R.',
+    'Soldering is always done with an adult next to the child, with lead-free solder, the iron on its stand, glasses on and fresh air. Designing a board in KiCad is not suggested to a child under about 12; a kit soldered on a board remains possible. The simulators CircuitJS and MakeCode open in the browser, on their official sites, from the page “Check my diagram”.',
+    'Heat, a smell, smoke or a swelling battery: point to the procedure of the lessons, nothing is touched any more and the adult takes care of it.',
+  ].join('\n'),
+}
 
 /**
  * The rule of `slip_prepare` (T8), given only when the turn offers
@@ -306,6 +328,7 @@ function instructions(
   withPlans = false,
   withTemplates = false,
   withPrint = false,
+  withCircuit = false,
 ) {
   return [
     baseInstructions[locale],
@@ -313,6 +336,7 @@ function instructions(
     ...(withPlans ? [planInstructions[locale]] : []),
     ...(withTemplates ? [templateInstructions[locale]] : []),
     ...(withPrint ? [printInstructions[locale]] : []),
+    ...(withCircuit ? [circuitInstructions[locale]] : []),
     ...(context ? [contextLine(context, locale)] : []),
   ].join('\n')
 }
@@ -329,6 +353,10 @@ interface Instructed {
   templatesTooYoung: boolean
   /** The turn offers `slip_prepare` (T8). */
   withPrint: boolean
+  /** The turn offers `circuit_check` (T9). */
+  withCircuit: boolean
+  /** The child holds `ai.electronics.check` but is too young for it. */
+  circuitTooYoung: boolean
   context: AgentContext | undefined
   /** The published lesson of a child's page (T5, A1). */
   lesson?: object
@@ -602,6 +630,7 @@ export function createAgentService({
             options.withPlans,
             options.withTemplates,
             options.withPrint,
+            options.withCircuit,
           ),
       }
     return {
@@ -818,6 +847,11 @@ export function createAgentService({
           !('stl_template_suggest' in toolSet) &&
           can(actor, 'ai.stl', access),
         withPrint: 'slip_prepare' in toolSet,
+        withCircuit: 'circuit_check' in toolSet,
+        circuitTooYoung:
+          withTools &&
+          !('circuit_check' in toolSet) &&
+          can(actor, 'ai.electronics.check', access),
         context,
         ...(lesson && { lesson }),
         at,

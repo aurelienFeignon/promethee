@@ -231,5 +231,9 @@
   "grantPrint": "Palier 5 · Préparer le bon d’impression",
   "grantPrintHelp": "L’assistant donne le lien du bon d’impression d’un fichier de la bibliothèque : les réglages et la check-list des leçons, et la procédure par clé USB. Il ne lance rien : toi seul lances l’impression, sur l’écran de la machine. Ton enfant fait d’abord avec toi les leçons des règles de l’atelier, du lancement d’une impression et « Choisir le profil et trancher le cube ». Il faut le palier 2 et le droit de lire la bibliothèque.",
   "grantSummaryPrint": "Bon d’impression : ouvert",
-  "grantPrintNoLibrary": "Indisponible : ton enfant n’a pas le droit de lire la bibliothèque. Accorde-le d’abord dans ses droits."
+  "grantPrintNoLibrary": "Indisponible : ton enfant n’a pas le droit de lire la bibliothèque. Accorde-le d’abord dans ses droits.",
+  "grantCircuit": "Palier 5 · Vérifier un schéma électronique",
+  "grantCircuitHelp": "L’assistant met en forme le schéma que ton enfant décrit et le vérifie, sans le dessiner à sa place. Seules les piles AA ou AAA (6 V au plus) et l’USB 5 V sont admises : le secteur, les batteries au lithium nues, les LiPo, la gravure et le fraisage d’une carte sont refusés. Il ne dit jamais qu’un montage est sûr : l’outil vérifie le schéma, pas le montage. À partir de 11 ans, une fois la leçon « Orienter une LED en simulation » faite. Il faut le palier 2 et le droit de lire l’inventaire.",
+  "grantSummaryCircuit": "Vérification de schéma : ouverte",
+  "grantCircuitNoInventory": "Indisponible : ton enfant n’a pas le droit de lire l’inventaire. Accorde-le d’abord dans ses droits."
 }

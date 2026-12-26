@@ -271,6 +271,15 @@ export function InventoryPage({ userId }: { userId: string }) {
           </Button>
         }
       />
+      <Button
+        component={Link}
+        to="/workshop/circuit"
+        variant="outlined"
+        startIcon={<WorkshopIcon icon="diagram" />}
+        sx={{ alignSelf: 'flex-start' }}
+      >
+        {t('circuitOpen')}
+      </Button>
       {notice && (
         <Alert severity="success" role="status" onClose={() => setNotice(null)}>
           {notice}

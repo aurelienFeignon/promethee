@@ -35,6 +35,7 @@ import { materialsRoutes } from '../materials/routes.js'
 import { curriculumRoutes } from '../curriculum/routes.js'
 import { createParentCodeChecker } from '../parent-code/checker.js'
 import { printRoutes } from '../print/routes.js'
+import { circuitRoutes } from '../circuit/routes.js'
 import { createEventBus, notifier } from '../events/bus.js'
 import type { EventBus } from '../events/bus.js'
 import { eventsRoutes } from '../events/routes.js'
@@ -425,6 +426,10 @@ export const authRoutes: FastifyPluginAsync<AuthOptions> = async (
       authOf,
       parentCodes,
     })
+  // The check of a diagram (T9), without the assistant: a pure function
+  // over the JSON, and the stock for « il manque ».
+  if (inventory && curriculum)
+    await app.register(circuitRoutes, { inventory, curriculum, authOf })
 
   /** Opens a browser session for `account` and answers with its profile. */
   async function openSession(

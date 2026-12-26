@@ -49,6 +49,7 @@ import type {
   AgentMissing,
   AgentProposalNotice,
   AgentPrintNotice,
+  AgentCircuitNotice,
   AgentTemplateNotice,
   ApiError,
   ProviderCredential,
@@ -63,6 +64,7 @@ import { QueryState } from '../../components/QueryState'
 import { monoFontFamily, raisedSx } from '../../theme'
 import { Markdown } from './Markdown'
 import {
+  CircuitNotice,
   MissingList,
   ProposalNotice,
   PrintNotice,
@@ -140,8 +142,8 @@ export function streamingPoll(messages: AgentMessage[], now: number) {
 /**
  * What the stream told of the tools of an answer: its calls as they go,
  * by identifier, and the results of `project_missing`, `plan_propose`,
- * `stl_template_suggest` and `slip_prepare`, which REST never gives
- * back.
+ * `stl_template_suggest`, `slip_prepare` and `circuit_check`, which REST
+ * never gives back.
  */
 export interface LiveTools {
   calls: (ShownCall & { id: string })[]
@@ -149,6 +151,7 @@ export interface LiveTools {
   proposals?: AgentProposalNotice[]
   templates?: AgentTemplateNotice[]
   prints?: AgentPrintNotice[]
+  circuits?: AgentCircuitNotice[]
 }
 
 /** The tools of a turn after one more event of its stream. */
@@ -162,6 +165,7 @@ function withToolEvent(
     proposals = [],
     templates = [],
     prints = [],
+    circuits = [],
   } = live ?? {}
   const call = { id: event.id, name: event.name, status: event.status }
   return {
@@ -172,6 +176,7 @@ function withToolEvent(
     proposals: event.proposal ? [...proposals, event.proposal] : proposals,
     templates: event.template ? [...templates, event.template] : templates,
     prints: event.print ? [...prints, event.print] : prints,
+    circuits: event.circuit ? [...circuits, event.circuit] : circuits,
   }
 }
 
@@ -245,6 +250,11 @@ const MessageBubble = memo(function MessageBubble({
         {live?.prints?.map((notice, index) => (
           <Box key={index} sx={{ mt: 3 }}>
             <PrintNotice notice={notice} />
+          </Box>
+        ))}
+        {live?.circuits?.map((notice, index) => (
+          <Box key={index} sx={{ mt: 3 }}>
+            <CircuitNotice notice={notice} />
           </Box>
         ))}
       </Box>

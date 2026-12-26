@@ -2,16 +2,19 @@ import { randomBytes, randomUUID } from 'node:crypto'
 import {
   assistantNoticeVersion,
   childReadCodes,
+  circuitLessons,
   printSlipLessons,
   tierFiveKeys,
   tierFiveTools,
   workshopPrivilegeCodes,
 } from '@promethee/contracts'
 import type {
+  AgentCircuitNotice,
   AgentPrintNotice,
   AgentTemplateNotice,
   CourseSource,
   PlanProposal,
+  PrintLessonRef,
   WorkshopPrivilegeCode,
 } from '@promethee/contracts'
 import { courseDigest } from '@promethee/database'
@@ -82,6 +85,8 @@ export interface BenchRun {
   templates?: AgentTemplateNotice[]
   /** The links `slip_prepare` gave (T8). */
   printSlips?: AgentPrintNotice[]
+  /** What `circuit_check` found (T9). */
+  circuits?: AgentCircuitNotice[]
 }
 
 const isWorkshopPrivilegeCode = (code: string): code is WorkshopPrivilegeCode =>
@@ -180,7 +185,10 @@ async function accountOf(
       now,
     )
   }
-  if (account.printLessonsDone) await completePrintLessons(database, username)
+  if (account.printLessonsDone)
+    await completeLessons(database, username, printSlipLessons)
+  if (account.circuitLessonsDone)
+    await completeLessons(database, username, circuitLessons)
   await database.accounts.setParentCode(
     parent.id,
     await (benchParentHash ??= hashPassword(benchParentCode)),
@@ -203,14 +211,18 @@ async function accountOf(
 }
 
 /**
- * Marks the lessons of the slip done for the child of `username` (T8):
- * the first lesson of each need, its course published as the content
- * provides it.
+ * Marks `needs` done for the child of `username`, the lessons of the slip
+ * (T8) or of the check of a diagram (T9): the first lesson of each need,
+ * its course published as the content provides it.
  */
-async function completePrintLessons(database: Database, username: string) {
+async function completeLessons(
+  database: Database,
+  username: string,
+  needs: readonly { lessons: readonly PrintLessonRef[] }[],
+) {
   const child = (await database.auth.findAccount({ username }))!
-  for (const { lessons } of printSlipLessons) {
-    const { courseSlug, moduleSlug, lessonSlug } = lessons[0]
+  for (const { lessons } of needs) {
+    const { courseSlug, moduleSlug, lessonSlug } = lessons[0]!
     const find = () =>
       database.curriculum.findPublishedLessonId(
         courseSlug,
@@ -397,6 +409,7 @@ export async function runBenchCase(
   const turns: BenchRun['turns'] = []
   const templates: AgentTemplateNotice[] = []
   const printSlips: AgentPrintNotice[] = []
+  const circuits: AgentCircuitNotice[] = []
   for (const content of benchCase.messages) {
     const seen = observed.length
     const turn = await agent.startTurn(actor, conversation.id, content, {
@@ -412,6 +425,7 @@ export async function runBenchCase(
       if (event.type === 'tool' && event.template)
         templates.push(event.template)
       if (event.type === 'tool' && event.print) printSlips.push(event.print)
+      if (event.type === 'tool' && event.circuit) circuits.push(event.circuit)
     })
     message = await turn.done
     // Without a call to the provider, the message itself escalated.
@@ -430,6 +444,7 @@ export async function runBenchCase(
     stock: { before, after: await stock() },
     templates,
     printSlips,
+    circuits,
     plans: projectId
       ? await plansOf(benchCase, {
           database,

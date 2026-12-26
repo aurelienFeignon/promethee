@@ -69,6 +69,8 @@ export const errorCodeSchema = z.enum([
   'UPLOAD_REQUIRED',
   'LIBRARY_REQUIRED',
   'LESSON_REQUIRED',
+  'INVENTORY_REQUIRED',
+  'TOO_YOUNG',
 ])
 export const errorSchema = z.object({
   error: z.object({
@@ -273,3 +275,5 @@ export * from './stl-templates.js'
 export * from './stl-mesh.js'
 
 export * from './print-slip.js'
+
+export * from './circuit.js'

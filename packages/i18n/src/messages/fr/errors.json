@@ -52,5 +52,7 @@
   "MESH_CHECK_BUSY": "Trop de pièces sont en cours de contrôle : réessaie dans un instant.",
   "UPLOAD_REQUIRED": "Le palier 5 demande que ton enfant ait le droit de déposer dans la bibliothèque : accorde-le d’abord.",
   "LESSON_REQUIRED": "Fais d’abord avec ton adulte les leçons qui manquent : les règles de l’atelier, le lancement d’une impression et « Choisir le profil et trancher le cube » (Premiers pas avec l’imprimante 3D).",
-  "LIBRARY_REQUIRED": "Le bon d’impression demande que ton enfant ait le droit de lire la bibliothèque : accorde-le d’abord."
+  "LIBRARY_REQUIRED": "Le bon d’impression demande que ton enfant ait le droit de lire la bibliothèque : accorde-le d’abord.",
+  "INVENTORY_REQUIRED": "La vérification de schéma demande que ton enfant ait le droit de lire l’inventaire : accorde-le d’abord.",
+  "TOO_YOUNG": "Cette activité est prévue pour un âge plus grand. Tu peux en parler à ton adulte."
 }

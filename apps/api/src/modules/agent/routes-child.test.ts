@@ -262,6 +262,7 @@ describe('grant of the assistant by a parent', () => {
       plan: null,
       stl: false,
       print: false,
+      circuit: false,
       grantedBy: people.parent.displayName,
       mine: true,
       credentialId: people.credentialId,
@@ -634,15 +635,18 @@ describe('turns of a child', () => {
       (tool) => tool.name,
     )
     // The six reads of tier 2, nothing of the tiers above: the plans of
-    // tier 4 (T6), the templates (T7) and the print slip (T8) of tier 5
-    // were not opened.
+    // tier 4 (T6), the templates (T7), the print slip (T8) and the check
+    // of a diagram (T9) of tier 5 were not opened.
     expect(names.sort()).toEqual(
       agentToolNames
         .filter(
           (name) =>
-            !['plan_propose', 'stl_template_suggest', 'slip_prepare'].includes(
-              name,
-            ),
+            ![
+              'plan_propose',
+              'stl_template_suggest',
+              'slip_prepare',
+              'circuit_check',
+            ].includes(name),
         )
         .sort(),
     )

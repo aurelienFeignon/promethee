@@ -5,6 +5,12 @@ import { parentCodeAttemptSchema } from './accounts.js'
 import { materialStatusSchema, maxProjectMaterials } from './materials.js'
 import { agentProposalNoticeSchema } from './plans.js'
 import { printLessonPaths } from './print-slip.js'
+import {
+  circuitCheckPath,
+  circuitLessonPaths,
+  circuitRefusals,
+  circuitVerdicts,
+} from './circuit.js'
 
 /**
  * Conversation of an adult with the assistant (ADR 0006): a stream of text
@@ -75,8 +81,9 @@ export type AgentFailure = z.infer<typeof agentFailureSchema>
  * Tools of the assistant (ADR 0006): the reads (T4), the proposal of a
  * plan (T6), a draft that creates nothing by itself, and the suggestion
  * of a reviewed 3D template (T7), a link to a form the child fills in,
- * and the print slip of a library file (T8), a link to a page that starts
- * nothing. Names follow the
+ * the print slip of a library file (T8), a link to a page that starts
+ * nothing, and the check of a diagram the child describes (T9), which
+ * reads data and runs nothing. Names follow the
  * providers' rule (letters, digits, `_` and `-`). A write, a use of the
  * stock, a progress, a validation or a badge never enters this list
  * (« Ce que l'agent ne fait jamais »).
@@ -91,6 +98,7 @@ export const agentToolNames = [
   'plan_propose',
   'stl_template_suggest',
   'slip_prepare',
+  'circuit_check',
 ] as const
 export type AgentToolName = (typeof agentToolNames)[number]
 export const isAgentToolName = (name: string): name is AgentToolName =>
@@ -256,6 +264,23 @@ export const agentPrintNoticeSchema = z.object({
 export type AgentPrintNotice = z.infer<typeof agentPrintNoticeSchema>
 
 /**
+ * What `circuit_check` found (T9), for the panel: the verdict and its
+ * counts, the refusals, and the page « Vérifier mon schéma » or the
+ * lesson a child must do first. The panel always says the tool checked
+ * the diagram, not the build.
+ */
+export const agentCircuitNoticeSchema = z.object({
+  /** Null when the check did not run: the lesson first. */
+  verdict: z.enum(circuitVerdicts).nullable(),
+  refusals: z.array(z.enum(circuitRefusals)).max(circuitRefusals.length),
+  problems: z.number().int().min(0),
+  warnings: z.number().int().min(0),
+  lessonRequired: z.boolean(),
+  path: z.union([z.literal(circuitCheckPath), z.enum(circuitLessonPaths)]),
+})
+export type AgentCircuitNotice = z.infer<typeof agentCircuitNoticeSchema>
+
+/**
  * A tool call as the stream tells it: `running` once the model asked for
  * it, then its end. `missing` carries the structured result of
  * `project_missing`, which the panel shows as chips; the stored message
@@ -273,6 +298,8 @@ export const agentToolEventSchema = z.object({
   template: agentTemplateNoticeSchema.optional(),
   /** The print slip `slip_prepare` links to, or its lesson (T8). */
   print: agentPrintNoticeSchema.optional(),
+  /** What `circuit_check` found in the diagram, never a verdict on the build (T9). */
+  circuit: agentCircuitNoticeSchema.optional(),
 })
 
 /**

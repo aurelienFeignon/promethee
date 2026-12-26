@@ -137,5 +137,11 @@
   "printSlipOpen": "Open the print slip",
   "tool_slip_prepare_running": "Preparing the print slip…",
   "tool_slip_prepare_ok": "Gave the print slip",
-  "toolTarget_slip_prepare": "the print slip"
+  "toolTarget_slip_prepare": "the print slip",
+  "tool_circuit_check_running": "Checking the diagram…",
+  "tool_circuit_check_ok": "Checked the diagram",
+  "toolTarget_circuit_check": "the check of the diagram",
+  "circuitChecked": "The assistant checked the diagram: {problems, plural, =0 {nothing to correct} one {# thing to correct} other {# things to correct}}, {warnings, plural, =0 {no point to look at} one {# point to look at} other {# points to look at}}.",
+  "circuitNothingFound": "The assistant found no problem in the diagram. It is no guarantee: show your build to your adult.",
+  "circuitPageOpen": "Open “Check my diagram”"
 }

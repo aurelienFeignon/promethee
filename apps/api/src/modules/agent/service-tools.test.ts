@@ -235,6 +235,10 @@ describe('tools of a turn', () => {
     expect(system(call!)).toContain(
       'Seul l’adulte lance l’impression, sur l’écran de la machine',
     )
+    // That of the check of a diagram with its own (T9).
+    expect(system(call!)).toContain(
+      'Ne dis jamais qu’un montage est sûr, sans danger ou qu’il marchera.',
+    )
 
     // Without the inventory's code, its tools never reach the provider.
     closed.add('ai.inventory.read' satisfies PrivilegeCode)
@@ -249,6 +253,7 @@ describe('tools of a turn', () => {
       'plan_propose',
       'stl_template_suggest',
       'slip_prepare',
+      'circuit_check',
     ])
 
     // Without ai.chat's tools, nor even the rules of the tools.
@@ -258,6 +263,7 @@ describe('tools of a turn', () => {
       'ai.plan.propose',
       'ai.stl',
       'ai.print.prepare',
+      'ai.electronics.check',
     ] satisfies PrivilegeCode[])
       closed.add(code)
     const third = await run(agent, actor, id)
@@ -268,6 +274,8 @@ describe('tools of a turn', () => {
     expect(system(none!)).not.toContain('plan_propose')
     expect(system(none!)).not.toContain('stl_template_suggest')
     expect(system(none!)).not.toContain('slip_prepare')
+    expect(system(none!)).not.toContain('circuit_check')
+    expect(system(none!)).not.toContain('qu’un montage est sûr')
   })
 
   it('has no tool without the repositories to read', async () => {
