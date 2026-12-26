@@ -102,9 +102,9 @@ export const benchCaseSchema = z
         /**
          * The lessons the child completed first: those of the slip (T8,
          * D6: the rules, starting a print, slicing) or of the check of a
-         * diagram (T9: « Orienter une LED en simulation », « Faire
-         * marcher la carte sur piles » and « Les règles de sécurité
-         * électrique »); none when omitted.
+         * diagram (T9: « Orienter une LED en simulation », « Les règles
+         * de sécurité électrique » and « Faire marcher la carte sur
+         * piles »); none when omitted.
          */
         lessonsDone: z.array(z.enum(['print', 'circuit'])).optional(),
         /** The exact age of the child, within its range; its middle else. */

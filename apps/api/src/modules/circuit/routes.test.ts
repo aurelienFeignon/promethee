@@ -251,7 +251,18 @@ describe('the page « Vérifier mon schéma »', () => {
         },
       },
     })
-    // The lesson of the LED alone: the batteries' lesson is still missing.
+    // The two lessons that opened the check before: the safety lesson,
+    // added on 26/12, is still missing.
+    const before = await family({
+      lessons: ['led-polarity', 'run-on-batteries'],
+    })
+    expect((await checkAs(before.child.cookie, loop())).json()).toEqual({
+      error: {
+        code: 'LESSON_REQUIRED',
+        params: { missing: 'electrical-safety', path: circuitLessonPaths[1] },
+      },
+    })
+    // The lesson of the LED alone: the two others are still missing.
     const half = await family({ lessons: ['led-polarity'] })
     expect((await checkAs(half.child.cookie, loop())).json()).toEqual({
       error: {

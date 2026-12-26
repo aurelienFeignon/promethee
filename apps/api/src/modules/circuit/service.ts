@@ -32,8 +32,8 @@ export type CircuitGate =
  * The check of a diagram for `actor` (ADR 0006, T9): the page « Vérifier
  * mon schéma » and the assistant's `circuit_check` both run it here. A
  * child gets it from the age of the electronics course, once the lessons
- * « Orienter une LED en simulation », « Faire marcher la carte sur
- * piles » and « Les règles de sécurité électrique » are done; the age is read first, as the lessons do not change
+ * « Orienter une LED en simulation », « Les règles de sécurité
+ * électrique » and « Faire marcher la carte sur piles » are done; the age is read first, as the lessons do not change
  * it. Then the pure check, against the items of the inventory the parts
  * name.
  */

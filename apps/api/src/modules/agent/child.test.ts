@@ -494,7 +494,7 @@ describe('instructions of the child’s assistant', () => {
       'Jamais de chargeur ni de pile bouton',
       'Ne propose aucun achat',
       'LESSON_REQUIRED',
-      '« Orienter une LED en simulation », « Faire marcher la carte sur piles » et « Les règles de sécurité électrique »',
+      '« Orienter une LED en simulation », « Les règles de sécurité électrique » et « Faire marcher la carte sur piles »',
     ])
       expect(fr).toContain(rule)
     // The rule of heat comes first, before any check.
@@ -514,7 +514,7 @@ describe('instructions of the child’s assistant', () => {
       'then stop there: check nothing and ask no exercise question',
       'put it as “another cell”',
       'Never a charger nor a button cell',
-      '“Orient an LED in a simulator”, “Run the board on batteries” and “Electrical safety rules”',
+      '“Orient an LED in a simulator”, “Electrical safety rules” and “Run the board on batteries”',
     ])
       expect(en).toContain(rule)
     expect(childInstructions({ ...base, locale: 'fr' })).not.toContain(

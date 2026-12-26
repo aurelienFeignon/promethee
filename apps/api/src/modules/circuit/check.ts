@@ -200,6 +200,8 @@ interface Source {
   volts: number
   /** Above this current between its terminals, a short circuit. */
   maxAmps: number
+  /** The 3V pin of a micro:bit, a source only when nothing feeds it. */
+  board: boolean
   /** A pin of a micro:bit: it gives current, it is no short circuit. */
   pin: boolean
 }
@@ -246,6 +248,7 @@ function graphOf(netlist: CircuitNetlist) {
           minus: b,
           volts: part.count * cellVolts,
           maxAmps: shortCircuitAmps,
+          board: false,
           pin: false,
         })
         break
@@ -256,6 +259,7 @@ function graphOf(netlist: CircuitNetlist) {
           minus: b,
           volts: usbVolts,
           maxAmps: shortCircuitAmps,
+          board: false,
           pin: false,
         })
         break
@@ -266,6 +270,7 @@ function graphOf(netlist: CircuitNetlist) {
           minus: b,
           volts: boardVolts,
           maxAmps: boardPinAmps,
+          board: true,
           pin: false,
         })
         for (const io of rest)
@@ -275,6 +280,7 @@ function graphOf(netlist: CircuitNetlist) {
             minus: b,
             volts: boardVolts,
             maxAmps: boardPinAmps,
+            board: true,
             pin: true,
           })
         break
@@ -416,12 +422,19 @@ function issuesOf(netlist: CircuitNetlist): CircuitIssue[] {
   const warning = (issue: Omit<CircuitIssue, 'severity'>) =>
     issues.push({ ...issue, severity: 'warning' })
   const connected = new Set(netlist.nets.flatMap((net) => net.pins))
-  const powered = graph.sources.filter((source) => !source.pin)
+  // A micro:bit whose 3V pin is fed by cells or USB gives no current of its
+  // own there: the cells are the source, with their limit.
+  const feeds = graph.sources.filter((source) => !source.board)
+  const powered = graph.sources.filter(
+    (source) =>
+      !source.pin &&
+      !(source.board && feeds.some(({ plus }) => plus === source.plus)),
+  )
 
   // A short circuit across a source, directly or once a switch is closed:
-  // more than its limit (0.5 A, 0.1 A for the 3V pin of a micro:bit) by the
-  // least resistance between its terminals. Below,
-  // resistors alone across it that take more than 0.125 W heat up.
+  // more than its limit (0.5 A, 0.1 A from the 3V pin of a micro:bit) by
+  // the least resistance between its terminals. Below, resistors alone
+  // across it that take more than 0.125 W heat up.
   const amps = (volts: number, ohms: number) =>
     ohms === 0 ? Infinity : volts / ohms
   for (const source of powered) {
@@ -519,7 +532,7 @@ function issuesOf(netlist: CircuitNetlist): CircuitIssue[] {
 
   if (!graph.sources.length) warning({ code: 'no-source', parts: [] })
   // A micro:bit fed the wrong way, or above its 3.3 V on its 3V pin or
-  // on a pin P0 to P2: bounds to check in its documentation.
+  // on a pin P0 to P2, under the 3.6 V of its documentation.
   for (const board of netlist.parts.filter((part) => part.kind === 'microbit'))
     for (const source of powered) {
       if (source.part === board.id) continue

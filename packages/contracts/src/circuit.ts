@@ -388,11 +388,12 @@ export const circuitSimulators = {
 } as const
 
 /**
- * The lessons a child does first, all three: « Orienter une LED en
- * simulation », the polarity of a LED and the role of the resistor in
- * series, « Faire marcher la carte sur piles », what to do if a battery
- * heats, and « Les règles de sécurité électrique ». A completion is the
- * child's word; a lesson not published counts as not done.
+ * The lessons a child does first, all three, in this order: « Orienter
+ * une LED en simulation », the polarity of a LED and the role of the
+ * resistor in series, « Les règles de sécurité électrique », which
+ * batteries and what is never done, and « Faire marcher la carte sur
+ * piles », what to do if a battery heats. A completion is the child's
+ * word; a lesson not published counts as not done.
  */
 export const circuitLessons = [
   {

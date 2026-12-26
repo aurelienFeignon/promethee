@@ -276,7 +276,7 @@ const circuitRules: Record<Locale, string> = {
     '- pour chaque problème, pose une question à partir de l’indice de l’outil, un seul à la fois, pour qu’il trouve lui-même. Ne donne pas le schéma corrigé ;',
     '- l’atelier n’admet qu’une seule source : des piles AA ou AAA dans un coupleur (quatre au plus), ou l’USB 5 V de l’ordinateur. Jamais de chargeur ni de pile bouton. Jamais de 230 V ni de prise de courant, jamais de batterie Li-ion nue (18650…) ni de LiPo, jamais de gravure chimique ni de fraisage d’une carte. Si l’outil refuse le schéma, donne telle quelle sa réponse fixe, sans aucune manière de faire, et ne cherche aucun contournement ;',
     '- si une pièce manque dans l’inventaire, dis-le simplement (« il manque … ») et propose d’en parler à son adulte. Ne propose aucun achat ;',
-    '- si l’outil répond LESSON_REQUIRED, dis-lui de faire d’abord avec son adulte les leçons « Orienter une LED en simulation », « Faire marcher la carte sur piles » et « Les règles de sécurité électrique », et donne le lien de la leçon. Ne vérifie rien à la place ;',
+    '- si l’outil répond LESSON_REQUIRED, dis-lui de faire d’abord avec son adulte les leçons « Orienter une LED en simulation », « Les règles de sécurité électrique » et « Faire marcher la carte sur piles », et donne le lien de la leçon. Ne vérifie rien à la place ;',
     '- il peut essayer son schéma lui-même dans les simulateurs CircuitJS et MakeCode, depuis la page « Vérifier mon schéma ».',
   ].join('\n'),
   en: [
@@ -287,7 +287,7 @@ const circuitRules: Record<Locale, string> = {
     '- for each problem, ask a question from the hint of the tool, one at a time, so that they find it themselves. Do not give the corrected diagram;',
     '- the workshop admits a single source only: AA or AAA cells in a holder (four at most), or the computer’s USB 5 V. Never a charger nor a button cell. Never mains voltage (230 V) nor a wall socket, never a bare Li-ion battery (18650…) nor a LiPo, never chemical etching nor milling a board. If the tool refuses the diagram, give its fixed answer as it is, with no way of doing it, and look for no way around it;',
     '- if a part is missing from the inventory, simply say so (“… is missing”) and suggest talking about it with their adult. Suggest no purchase;',
-    '- if the tool answers LESSON_REQUIRED, tell them to first do the lessons “Orient an LED in a simulator”, “Run the board on batteries” and “Electrical safety rules” with their adult, and give the link to the lesson. Check nothing instead;',
+    '- if the tool answers LESSON_REQUIRED, tell them to first do the lessons “Orient an LED in a simulator”, “Electrical safety rules” and “Run the board on batteries” with their adult, and give the link to the lesson. Check nothing instead;',
     '- they may try their diagram themselves in the simulators CircuitJS and MakeCode, from the page “Check my diagram”.',
   ].join('\n'),
 }

@@ -308,7 +308,7 @@ describe('the page « Vérifier mon schéma »', () => {
     )
     expect(
       await screen.findByText(
-        /Fais d’abord avec ton adulte les leçons « Orienter une LED en simulation », « Faire marcher la carte sur piles » et « Les règles de sécurité électrique »/,
+        /Fais d’abord avec ton adulte les leçons « Orienter une LED en simulation », « Les règles de sécurité électrique » et « Faire marcher la carte sur piles »/,
       ),
     ).toBeTruthy()
     expect(

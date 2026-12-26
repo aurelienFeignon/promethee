@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { toActor } from '../access/access'
 import type { ActorRecord } from '../access/access'
+import { missingLessons } from '../curriculum/lesson-gate'
 import { missingPrintLessons } from './lesson'
 
 describe('the lessons first (D6)', () => {
@@ -46,6 +47,29 @@ describe('the lessons first (D6)', () => {
     expect(await missingPrintLessons(curriculum as never, child)).toEqual({
       missing: ['start', 'slicing'],
       path: '/paths/3d-printer-start/modules/first-print/lessons/print-preloaded-model',
+    })
+  })
+
+  it('links past a need whose lessons are not published yet', async () => {
+    const needs = [
+      {
+        id: 'first',
+        lessons: [{ courseSlug: 'c', moduleSlug: 'm', lessonSlug: 'draft' }],
+      },
+      {
+        id: 'second',
+        lessons: [{ courseSlug: 'c', moduleSlug: 'm', lessonSlug: 'live' }],
+      },
+    ] as const
+    const curriculum = {
+      findPublishedLessonId: vi.fn(async (_c, _m, lesson: string) =>
+        lesson === 'live' ? { id: lesson } : null,
+      ),
+      getCompletion: vi.fn(async () => null),
+    }
+    expect(await missingLessons(curriculum as never, child, needs)).toEqual({
+      missing: ['first', 'second'],
+      path: '/paths/c/modules/m/lessons/live',
     })
   })
 })

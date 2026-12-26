@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import {
   circuitDisclaimer,
+  circuitLessons,
   circuitMinAge,
   circuitNetlistSchema,
   circuitRefusalText,
@@ -569,6 +570,47 @@ describe('the problems and warnings of a diagram', () => {
     expect(issueCodes(across(22))).toEqual(['problem:short-circuit'])
     // 70 mA: no short, but 0.23 W in the resistor.
     expect(issueCodes(across(47))).toEqual(['problem:resistor-hot'])
+    // 100 mA exactly is the limit, not above it.
+    expect(issueCodes(across(33))).toEqual(['problem:resistor-hot'])
+    const pressed = check({
+      parts: [
+        { id: 'MB1', kind: 'microbit' },
+        { id: 'S1', kind: 'button' },
+        { id: 'R1', kind: 'resistor', ohms: 22 },
+      ],
+      nets: [
+        { pins: ['MB1.3V', 'S1.1'] },
+        { pins: ['S1.2', 'R1.1'] },
+        { pins: ['R1.2', 'MB1.GND'] },
+      ],
+    })
+    expect(issueCodes(pressed)).toEqual(['problem:short-when-closed'])
+  })
+
+  it('keeps the 0.5 A of cells, even when they feed a micro:bit', () => {
+    const onCells = check({
+      parts: [
+        { id: 'B1', kind: 'battery', cell: 'AA', count: 2 },
+        { id: 'R1', kind: 'resistor', ohms: 22 },
+      ],
+      nets: [{ pins: ['B1.+', 'R1.1'] }, { pins: ['R1.2', 'B1.-'] }],
+    })
+    expect(issueCodes(onCells)).toEqual(['problem:resistor-hot'])
+    // The cells feed the 3V pin: they are the source, not the micro:bit.
+    const fed = check({
+      parts: [
+        { id: 'B1', kind: 'battery', cell: 'AA', count: 2 },
+        { id: 'MB1', kind: 'microbit' },
+        { id: 'R1', kind: 'resistor', ohms: 22 },
+      ],
+      nets: [
+        { pins: ['B1.+', 'MB1.3V', 'R1.1'] },
+        { pins: ['B1.-', 'MB1.GND', 'R1.2'] },
+      ],
+    })
+    expect(fed.issues).toEqual([
+      expect.objectContaining({ code: 'resistor-hot', parts: ['R1'] }),
+    ])
   })
 
   it('reads a micro:bit: a LED on a pin, its 3V pin, a motor on a pin', () => {
@@ -984,6 +1026,33 @@ describe('the schema of a netlist', () => {
         circuitNetlistSchema.safeParse(netlist).success,
         JSON.stringify(netlist),
       ).toBe(false)
+  })
+})
+
+describe('the lessons of the check', () => {
+  it('are lessons of the content, in the order a child does them', () => {
+    expect(circuitLessons.map(({ id }) => id)).toEqual([
+      'led-polarity',
+      'electrical-safety',
+      'run-on-batteries',
+    ])
+    for (const { lessons } of circuitLessons)
+      for (const { courseSlug, moduleSlug, lessonSlug } of lessons) {
+        const course = JSON.parse(
+          readFileSync(
+            new URL(
+              `../../../../../content/${courseSlug}/course.json`,
+              import.meta.url,
+            ),
+            'utf8',
+          ),
+        ) as { modules: { slug: string; lessons: { slug: string }[] }[] }
+        expect(
+          course.modules
+            .find(({ slug }) => slug === moduleSlug)
+            ?.lessons.map(({ slug }) => slug),
+        ).toContain(lessonSlug)
+      }
   })
 })
 

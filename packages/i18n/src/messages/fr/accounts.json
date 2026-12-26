@@ -233,7 +233,7 @@
   "grantSummaryPrint": "Bon d’impression : ouvert",
   "grantPrintNoLibrary": "Indisponible : ton enfant n’a pas le droit de lire la bibliothèque. Accorde-le d’abord dans ses droits.",
   "grantCircuit": "Palier 5 · Vérifier un schéma électronique",
-  "grantCircuitHelp": "L’assistant met en forme le schéma que ton enfant décrit et le vérifie, sans le dessiner à sa place. Seules les piles AA ou AAA (6 V au plus) et l’USB 5 V de l’ordinateur sont admises, une seule source à la fois : le secteur, les chargeurs, les batteries au lithium nues, les LiPo, la gravure et le fraisage d’une carte sont refusés. Il ne garantit jamais un montage : l’outil vérifie le schéma, pas le montage. À partir de 11 ans, une fois faites les leçons « Orienter une LED en simulation », « Faire marcher la carte sur piles » et « Les règles de sécurité électrique ». Il faut le palier 2 et le droit de lire l’inventaire.",
+  "grantCircuitHelp": "L’assistant met en forme le schéma que ton enfant décrit et le vérifie, sans le dessiner à sa place. Seules les piles AA ou AAA (6 V au plus) et l’USB 5 V de l’ordinateur sont admises, une seule source à la fois : le secteur, les chargeurs, les batteries au lithium nues, les LiPo, la gravure et le fraisage d’une carte sont refusés. Il ne garantit jamais un montage : l’outil vérifie le schéma, pas le montage. À partir de 11 ans, une fois faites les leçons « Orienter une LED en simulation », « Les règles de sécurité électrique » et « Faire marcher la carte sur piles ». Il faut le palier 2 et le droit de lire l’inventaire.",
   "grantSummaryCircuit": "Vérification de schéma : ouverte",
   "grantCircuitNoInventory": "Indisponible : ton enfant n’a pas le droit de lire l’inventaire. Accorde-le d’abord dans ses droits."
 }

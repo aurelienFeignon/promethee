@@ -56,9 +56,13 @@ export async function missingLessons<Need extends string>(
   const missing = states.filter(({ lessons }) => !lessons.some((l) => l.done))
   const [first] = missing
   if (!first) return null
-  // The first lesson of the first need a child can open, published.
+  // The first lesson a child can open, published, of the first need that
+  // has one: a need whose lessons are not published yet stays missing,
+  // and its link would lead nowhere.
   const lesson =
-    first.lessons.find(({ published }) => published) ?? first.lessons[0]!
+    missing
+      .flatMap(({ lessons }) => lessons)
+      .find(({ published }) => published) ?? first.lessons[0]!
   return {
     missing: missing.map(({ id }) => id),
     path: lessonPath(lesson.lesson),
