@@ -753,7 +753,7 @@
                 },
                 {
                   "title": "Objectif",
-                  "instruction": "Objectif : préparer avec l’adulte l’impression du boîtier et le regarder la lancer. Le boîtier protège la carte et adoucit sa lumière comme un abat-jour. La carte reste rangée, loin de l’imprimante.\n\nPour l’adulte : vous êtes l’opérateur et l’enfant est copilote, comme dans « Ma première impression ». Vous ouvrez la porte, lancez et arrêtez la machine. Le montage se fait à la séance suivante, machine froide. À la fin, notez dans le carnet que vous avez lancé l’impression avec l’enfant."
+                  "instruction": "Objectif : préparer avec l’adulte l’impression du boîtier, puis regarder l’adulte la lancer. Le boîtier protège la carte et adoucit sa lumière comme un abat-jour. La carte reste rangée, loin de l’imprimante.\n\nPour l’adulte : vous êtes l’opérateur et l’enfant est copilote, comme dans « Ma première impression ». Vous ouvrez la porte, lancez et arrêtez la machine. Le montage se fait à la séance suivante, machine froide. À la fin, notez dans le carnet que vous avez lancé l’impression avec l’enfant."
                 },
                 {
                   "title": "Sécurité : porte fermée, l’adulte aux commandes",
@@ -769,7 +769,7 @@
                 },
                 {
                   "title": "Envoyer et lancer",
-                  "instruction": "Avant de lancer, vérifiez ensemble : buse sous 45 °C, plateau sous 40 °C, tôle propre, face texturée vers le haut et bien à plat, porte fermée, mains dehors, et un adulte devant la machine. Alors seulement, tu recules et tu regardes à distance, et l’adulte appuie lui-même sur le bouton de lancement.\n\nPour l’adulte : envoyez le fichier comme dans « Lancer et regarder la première couche » de « Ma première impression ». Si l’impression démarre seule à l’envoi ou si la première couche se décolle, arrêtez-la depuis l’écran et suivez la conduite de cette leçon ; s’il y a du plastique collé autour de la buse, on ne relance rien aujourd’hui. Avant toute relance, refaites toute la liste : buse sous 45 °C, plateau sous 40 °C, tôle propre, face texturée vers le haut et bien à plat, porte fermée, mains dehors, et un adulte devant la machine."
+                  "instruction": "Avant de lancer, vérifiez ensemble : buse sous 45 °C, plateau sous 40 °C, tôle propre, face texturée vers le haut et bien à plat, porte fermée, mains dehors, et un adulte devant la machine. Choisis le fichier avec l’adulte : lis son nom à voix haute et montre-le du doigt, sans toucher l’écran. Seul l’adulte touche l’écran de la machine. Alors seulement, tu recules et tu regardes à distance, et l’adulte appuie lui-même sur le bouton de lancement.\n\nPour l’adulte : envoyez le fichier comme dans « Lancer et regarder la première couche » de « Ma première impression ». Si l’impression démarre seule à l’envoi ou si la première couche se décolle, arrêtez-la depuis l’écran et suivez la conduite de cette leçon ; s’il y a du plastique collé autour de la buse, on ne relance rien aujourd’hui. Avant toute relance, refaites toute la liste : buse sous 45 °C, plateau sous 40 °C, tôle propre, face texturée vers le haut et bien à plat, porte fermée, mains dehors, et un adulte devant la machine. L’enfant recule et regarde à distance, puis vous relancez vous-même depuis l’écran."
                 },
                 {
                   "title": "Pendant l’impression",
@@ -795,7 +795,7 @@
                 },
                 {
                   "title": "Goal",
-                  "instruction": "Goal: prepare the print of the case with the adult and watch them start it. The case protects the board and softens its light like a lampshade. The board stays put away, far from the printer.\n\nFor the adult: you are the operator and the child is the co-pilot, as in “My first print”. You open the door, start and stop the machine. Assembly happens in the next session, with the machine cold. At the end, write in the notebook that you started the print with the child."
+                  "instruction": "Goal: prepare the print of the case with the adult, then watch the adult start it. The case protects the board and softens its light like a lampshade. The board stays put away, far from the printer.\n\nFor the adult: you are the operator and the child is the co-pilot, as in “My first print”. You open the door, start and stop the machine. Assembly happens in the next session, with the machine cold. At the end, write in the notebook that you started the print with the child."
                 },
                 {
                   "title": "Safety: door closed, the adult at the controls",
@@ -811,7 +811,7 @@
                 },
                 {
                   "title": "Send and start",
-                  "instruction": "Before starting, check together: nozzle below 45 °C, bed below 40 °C, clean sheet, textured side up and lying flat, door closed, hands out, and an adult in front of the machine. Only then do you step back and watch from a distance, and the adult presses the start button themselves.\n\nFor the adult: send the file as in “Start and watch the first layer” of “My first print”. If the print starts by itself when sent or the first layer comes loose, stop it from the screen and follow that lesson’s procedure; if there is plastic stuck around the nozzle, nothing is restarted today. Before any restart, go through the whole list again: nozzle below 45 °C, bed below 40 °C, clean sheet, textured side up and lying flat, door closed, hands out, and an adult in front of the machine."
+                  "instruction": "Before starting, check together: nozzle below 45 °C, bed below 40 °C, clean sheet, textured side up and lying flat, door closed, hands out, and an adult in front of the machine. Choose the file with the adult: read its name aloud and point to it, without touching the screen. Only the adult touches the machine’s screen. Only then do you step back and watch from a distance, and the adult presses the start button themselves.\n\nFor the adult: send the file as in “Start and watch the first layer” of “My first print”. If the print starts by itself when sent or the first layer comes loose, stop it from the screen and follow that lesson’s procedure; if there is plastic stuck around the nozzle, nothing is restarted today. Before any restart, go through the whole list again: nozzle below 45 °C, bed below 40 °C, clean sheet, textured side up and lying flat, door closed, hands out, and an adult in front of the machine. The child steps back and watches from a distance, then you restart it from the screen yourself."
                 },
                 {
                   "title": "During the print",

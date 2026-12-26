@@ -235,7 +235,7 @@
                 },
                 {
                   "title": "If you have the CANVAS module",
-                  "instruction": "Stop the assembly here. The CANVAS, its tubes, its spool holders and the top cover are fitted in the next lesson, in another 20-minute session.\n\nKeep the CANVAS parts together in a safe place, with their screws."
+                  "instruction": "Stop the assembly here. The CANVAS, its tubes, its spool holders and the top cover are fitted in the next lesson, in another 20-minute session.\n\nKeep the CANVAS parts together somewhere protected, with their screws."
                 },
                 {
                   "title": "Check the result",
@@ -512,7 +512,7 @@
                 },
                 {
                   "title": "Si tu as la CC2 simple : charger à l’écran",
-                  "instruction": "Ouvre la 4ᵉ icône de la barre latérale, celle de la bobine. Cherche l’action de chargement : son nom exact est à vérifier sur ton écran. Note-le dans le carnet.\n\nL’adulte lance le chargement, porte fermée. Regarde la température monter, puis le plastique sortir de la buse.\n\nPour t’entraîner, déchargez une fois depuis le même écran. Attends que l’écran indique la fin du déchargement. Si l’écran te demande de retirer le filament, tire-le doucement hors du capteur, coince son bout dans un trou du bord de la bobine, puis rechargez."
+                  "instruction": "L’adulte ouvre la 4ᵉ icône de la barre latérale, celle de la bobine. Cherche avec lui l’action de chargement, sans toucher l’écran : son nom exact est à vérifier sur ton écran. Note-le dans le carnet.\n\nL’adulte lance le chargement, porte fermée. Regarde la température monter, puis le plastique sortir de la buse.\n\nPour t’entraîner, l’adulte décharge une fois depuis le même écran. Attends que l’écran indique la fin du déchargement. Si l’écran te demande de retirer le filament, tire-le doucement hors du capteur, coince son bout dans un trou du bord de la bobine, puis l’adulte recharge."
                 },
                 {
                   "title": "Si tu as le module CANVAS et une bobine RFID",
@@ -524,7 +524,7 @@
                 },
                 {
                   "title": "Si tu as le module CANVAS : poser et charger",
-                  "instruction": "Le CANVAS est en haut de la machine. Si tu ne l’atteins pas debout au sol, l’adulte approche l’étiquette et pousse le filament, et toi tu lis l’écran. Tu ne montes jamais sur une chaise ni sur un escabeau.\n\nPose la bobine sur le porte-bobine qui porte le même numéro que l’emplacement, bien en butée contre le rebord. Pousse le filament dans l’entrée du même numéro : le CANVAS le détecte et l’amène tout seul en position d’attente.\n\nSur l’écran CANVAS, choisis d’abord l’emplacement, puis Load. Observe la purge, porte fermée. Ensuite, entraîne-toi : même emplacement, puis Unload. La tête coupe le filament et le CANVAS le rembobine. Recharge-le avec Load."
+                  "instruction": "Le CANVAS est en haut de la machine. Si tu ne l’atteins pas debout au sol, l’adulte approche l’étiquette et pousse le filament, et toi tu lis l’écran. Tu ne montes jamais sur une chaise ni sur un escabeau.\n\nPose la bobine sur le porte-bobine qui porte le même numéro que l’emplacement, bien en butée contre le rebord. Pousse le filament dans l’entrée du même numéro : le CANVAS le détecte et l’amène tout seul en position d’attente.\n\nSur l’écran CANVAS, montre l’emplacement à l’adulte, sans toucher l’écran : il le choisit, puis touche Load. Observe la purge, porte fermée. Ensuite, entraînez-vous : l’adulte choisit le même emplacement, puis touche Unload. La tête coupe le filament et le CANVAS le rembobine. Puis l’adulte le recharge avec Load."
                 },
                 {
                   "title": "Dire le trajet du filament",
@@ -566,7 +566,7 @@
                 },
                 {
                   "title": "If you have the standard CC2: load from the screen",
-                  "instruction": "Open the 4th icon of the sidebar, the spool. Look for the load action: check its exact name on your screen and write it down.\n\nThe adult starts loading, with the door closed. Watch the temperature rise, then plastic come out of the nozzle.\n\nTo practise, unload once from the same screen. Wait until the screen shows that unloading is finished. If the screen asks you to remove the filament, gently pull it out of the sensor, tuck its end into a hole in the spool’s rim, then load again."
+                  "instruction": "The adult opens the 4th icon of the sidebar, the spool. Look for the load action with them, without touching the screen: check its exact name on your screen and write it down.\n\nThe adult starts loading, with the door closed. Watch the temperature rise, then plastic come out of the nozzle.\n\nTo practise, the adult unloads once from the same screen. Wait until the screen shows that unloading is finished. If the screen asks you to remove the filament, gently pull it out of the sensor, tuck its end into a hole in the spool’s rim, then the adult loads it again."
                 },
                 {
                   "title": "If you have the CANVAS module and an RFID spool",
@@ -578,7 +578,7 @@
                 },
                 {
                   "title": "If you have the CANVAS module: place and load",
-                  "instruction": "The CANVAS is at the top of the machine. If you cannot reach it standing on the floor, the adult holds the tag near it and pushes the filament, and you read the screen. You never climb on a chair or a step stool.\n\nPut the spool on the spool holder with the same number as the slot, pushed right against the rim. Push the filament into the inlet with the same number: the CANVAS detects it and feeds it to the waiting position by itself.\n\nOn the CANVAS screen, first choose the slot, then Load. Watch the purge, door closed. Then practise: same slot, then Unload. The head cuts the filament and the CANVAS rewinds it. Load it again with Load."
+                  "instruction": "The CANVAS is at the top of the machine. If you cannot reach it standing on the floor, the adult holds the tag near it and pushes the filament, and you read the screen. You never climb on a chair or a step stool.\n\nPut the spool on the spool holder with the same number as the slot, pushed right against the rim. Push the filament into the inlet with the same number: the CANVAS detects it and feeds it to the waiting position by itself.\n\nOn the CANVAS screen, show the adult the slot, without touching the screen: they choose it, then touch Load. Watch the purge, door closed. Then practise together: the adult chooses the same slot, then touches Unload. The head cuts the filament and the CANVAS rewinds it. Then the adult loads it again with Load."
                 },
                 {
                   "title": "Describe the filament path",
@@ -598,7 +598,7 @@
           "translations": {
             "fr": {
               "title": "Imprimer un modèle préchargé",
-              "summary": "Choisis avec l’adulte un modèle déjà préparé par Elegoo, regarde-le lancer l’impression et observe la première couche à travers la vitre.",
+              "summary": "Choisis avec l’adulte un modèle déjà préparé par Elegoo, regarde l’adulte lancer l’impression, puis observe la première couche à travers la vitre.",
               "steps": [
                 {
                   "title": "Sécurité : porte fermée jusqu’à la fin",
@@ -606,11 +606,11 @@
                 },
                 {
                   "title": "Préparer la tôle",
-                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nVérifie que la tôle est propre et posée bien à plat sur le plateau. Tiens-la par les bords : les traces de doigts gênent l’accroche.\n\nNote quelle face est en haut : la face texturée (PEI) ou la face lisse PLA. Un test publié signale que la face lisse accroche moins : si la pièce se décolle, essaie l’autre face la prochaine fois."
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nVérifie que la tôle est propre et posée bien à plat sur le plateau. Tiens-la par les bords : les traces de doigts gênent l’accroche.\n\nNote quelle face est en haut : la face texturée (PEI) ou la face lisse PLA. Un test publié signale que la face lisse accroche moins : si la pièce se décolle, essaie l’autre face la prochaine fois.\n\nPuis l’adulte referme la porte."
                 },
                 {
                   "title": "Choisir le fichier",
-                  "instruction": "Ouvre l’icône Fichiers, onglet Local. Elegoo a déjà préparé plusieurs modèles pour le PLA. Deux modèles courts sont :\n\n- ECC2_ELEGOO Nameplate : environ 24 minutes, 31 couches ;\n- ECC2_otter_PLA : une loutre, environ 22 minutes, 18 couches.\n\nChoisis l’un des deux avec l’adulte."
+                  "instruction": "L’adulte ouvre l’icône Fichiers, onglet Local. Elegoo a déjà préparé plusieurs modèles pour le PLA. Deux modèles courts sont :\n\n- ECC2_ELEGOO Nameplate : environ 24 minutes, 31 couches ;\n- ECC2_otter_PLA : une loutre, environ 22 minutes, 18 couches.\n\nChoisis l’un des deux avec l’adulte : lis son nom à voix haute et montre-le du doigt, sans toucher l’écran. Seul l’adulte touche l’écran de la machine."
                 },
                 {
                   "title": "Si tu n’as que l’échantillon",
@@ -618,7 +618,7 @@
                 },
                 {
                   "title": "Si tu as le module CANVAS",
-                  "instruction": "Vérifie quel emplacement du CANVAS sera utilisé. Si l’écran te demande d’associer une couleur à un emplacement, choisis celui que tu as chargé à la leçon précédente.\n\nCette fenêtre n’est pas décrite dans la documentation : vérifie sur ton écran et note ce qu’elle affiche."
+                  "instruction": "Vérifie quel emplacement du CANVAS sera utilisé. Si l’écran demande d’associer une couleur à un emplacement, montre à l’adulte celui que tu as chargé à la leçon précédente, sans toucher l’écran : c’est lui qui le choisit.\n\nCette fenêtre n’est pas décrite dans la documentation : vérifie sur ton écran et note ce qu’elle affiche."
                 },
                 {
                   "title": "Lire avant de lancer",
@@ -634,7 +634,7 @@
                 },
                 {
                   "title": "Si la pièce se décolle ou si une boule se forme",
-                  "instruction": "Si la pièce se décolle ou si une boule de plastique se forme, préviens l’adulte : il arrête l’impression depuis l’écran. Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte, sort la tôle et retire le plastique raté, hors de la machine. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui. Sinon, avant de relancer : tôle propre remise à plat, porte fermée, mains dehors, et un adulte devant la machine."
+                  "instruction": "Si la pièce se décolle ou si une boule de plastique se forme, préviens l’adulte : il arrête l’impression depuis l’écran. Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte, sort la tôle et retire le plastique raté, hors de la machine. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui. Sinon, avant de relancer : tôle propre remise à plat, porte fermée, mains dehors, et un adulte devant la machine. Toi, tu recules et tu regardes à distance. Puis l’adulte relance lui-même depuis l’écran."
                 },
                 {
                   "title": "Laisser finir",
@@ -648,7 +648,7 @@
             },
             "en": {
               "title": "Print a preloaded model",
-              "summary": "Choose a model already prepared by Elegoo with the adult, watch them start the print and watch the first layer through the glass.",
+              "summary": "Choose a model already prepared by Elegoo with the adult, watch the adult start the print, then watch the first layer through the glass.",
               "steps": [
                 {
                   "title": "Safety: door closed until the end",
@@ -656,11 +656,11 @@
                 },
                 {
                   "title": "Prepare the sheet",
-                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nCheck that the sheet is clean and lies flat on the bed. Hold it by the edges: fingerprints reduce grip.\n\nWrite down which side faces up: the textured side (PEI) or the smooth PLA side. A published test reports that the smooth side grips less: if the part comes loose, try the other side next time."
+                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nCheck that the sheet is clean and lies flat on the bed. Hold it by the edges: fingerprints reduce grip.\n\nWrite down which side faces up: the textured side (PEI) or the smooth PLA side. A published test reports that the smooth side grips less: if the part comes loose, try the other side next time.\n\nThen the adult closes the door."
                 },
                 {
                   "title": "Choose the file",
-                  "instruction": "Open the Files icon, Local tab. Elegoo has already prepared several models for PLA. Two short models are:\n\n- ECC2_ELEGOO Nameplate: about 24 minutes, 31 layers;\n- ECC2_otter_PLA: an otter, about 22 minutes, 18 layers.\n\nChoose one of them with the adult."
+                  "instruction": "The adult opens the Files icon, Local tab. Elegoo has already prepared several models for PLA. Two short models are:\n\n- ECC2_ELEGOO Nameplate: about 24 minutes, 31 layers;\n- ECC2_otter_PLA: an otter, about 22 minutes, 18 layers.\n\nChoose one of them with the adult: read its name aloud and point to it, without touching the screen. Only the adult touches the machine’s screen."
                 },
                 {
                   "title": "If you only have the sample",
@@ -668,7 +668,7 @@
                 },
                 {
                   "title": "If you have the CANVAS module",
-                  "instruction": "Check which CANVAS slot will be used. If the screen asks you to match a colour to a slot, choose the one you loaded in the previous lesson.\n\nThis window is not described in the documentation: check on your screen and write down what it shows."
+                  "instruction": "Check which CANVAS slot will be used. If the screen asks to match a colour to a slot, show the adult the one you loaded in the previous lesson, without touching the screen: they choose it.\n\nThis window is not described in the documentation: check on your screen and write down what it shows."
                 },
                 {
                   "title": "Read before starting",
@@ -684,7 +684,7 @@
                 },
                 {
                   "title": "If the part comes loose or a blob forms",
-                  "instruction": "If the part comes loose or a blob of plastic forms, tell the adult: they stop the print from the screen. Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door, take out the sheet and remove the failed plastic, outside the machine. If they see plastic stuck around the nozzle, nothing is restarted today. Otherwise, before restarting: clean sheet put back flat, door closed, hands out, and an adult in front of the machine."
+                  "instruction": "If the part comes loose or a blob of plastic forms, tell the adult: they stop the print from the screen. Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door, take out the sheet and remove the failed plastic, outside the machine. If they see plastic stuck around the nozzle, nothing is restarted today. Otherwise, before restarting: clean sheet put back flat, door closed, hands out, and an adult in front of the machine. You step back and watch from a distance. Then the adult restarts it from the screen themselves."
                 },
                 {
                   "title": "Let it finish",
@@ -851,7 +851,7 @@
                 },
                 {
                   "title": "Si tu imprimes par clé USB",
-                  "instruction": "La clé doit être formatée en FAT32 et faire 16 Go au plus. Si la machine ne la lit pas, essaie une autre clé plus petite. L’adulte vérifie ce point.\n\nTu peux exporter le G-code sur l’ordinateur, l’adulte à côté. C’est toujours l’adulte qui branche et retire la clé sur la machine.\n\nExporte le G-code : Exporter le fichier G-code (Export G-code file) dans OrcaSlicer, Export G-code dans ElegooSlicer. Enregistre le fichier à la racine de la clé, c’est-à-dire pas dans un dossier, avec un nom court sans accent ni caractère spécial, par exemple cube20.gcode."
+                  "instruction": "La clé doit être formatée en FAT32 et faire 16 Go au plus. Si la machine ne la lit pas, l’adulte essaie une autre clé, plus petite. L’adulte vérifie ce point.\n\nTu peux exporter le G-code sur l’ordinateur, l’adulte à côté. C’est toujours l’adulte qui branche et retire la clé sur la machine.\n\nExporte le G-code : Exporter le fichier G-code (Export G-code file) dans OrcaSlicer, Export G-code dans ElegooSlicer. Enregistre le fichier à la racine de la clé, c’est-à-dire pas dans un dossier, avec un nom court sans accent ni caractère spécial, par exemple cube20.gcode."
                 },
                 {
                   "title": "Si tu utilises le réseau local",
@@ -905,7 +905,7 @@
                 },
                 {
                   "title": "If you print from a USB stick",
-                  "instruction": "The stick must be formatted as FAT32 and be 16 GB or smaller. If the machine cannot read it, try another, smaller stick. The adult checks this.\n\nYou can export the G-code on the computer, with the adult next to you. The adult is always the one who plugs the stick into the machine and takes it out.\n\nExport the G-code: Export G-code file in OrcaSlicer, Export G-code in ElegooSlicer. Save the file at the root of the stick, meaning not inside a folder, with a short name without accents or special characters, for example cube20.gcode."
+                  "instruction": "The stick must be formatted as FAT32 and be 16 GB or smaller. If the machine cannot read it, the adult tries another, smaller stick. The adult checks this.\n\nYou can export the G-code on the computer, with the adult next to you. The adult is always the one who plugs the stick into the machine and takes it out.\n\nExport the G-code: Export G-code file in OrcaSlicer, Export G-code in ElegooSlicer. Save the file at the root of the stick, meaning not inside a folder, with a short name without accents or special characters, for example cube20.gcode."
                 },
                 {
                   "title": "If you use the local network",
@@ -933,31 +933,31 @@
               "steps": [
                 {
                   "title": "Sécurité : mêmes règles, adulte présent",
-                  "instruction": "Les règles des leçons précédentes s’appliquent : porte fermée, mains dehors, buse sous 45 °C et plateau sous 40 °C avant d’y toucher. Pendant les 20 premières minutes, pas le nez devant la machine, et on aère la pièce après l’impression. On lance une impression à distance seulement si un adulte est devant la machine.\n\nOn ne mesure qu’une pièce froide."
+                  "instruction": "Les règles des leçons précédentes s’appliquent : porte fermée, mains dehors, buse sous 45 °C et plateau sous 40 °C avant d’y toucher. Pendant les 20 premières minutes, pas le nez devant la machine, et on aère la pièce après l’impression. L’impression se lance toujours depuis l’écran de la machine, par l’adulte.\n\nOn ne mesure qu’une pièce froide.\n\nFumée, odeur de brûlé ou bruit anormal : tu sors de la pièce. L’adulte débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance.\n\nOn ne retire jamais une pièce ratée pendant que la machine tourne : si la pièce se décolle ou si une boule se forme, suis l’étape « Si la pièce se décolle ou si une boule se forme » de la leçon « Imprimer un modèle préchargé »."
                 },
                 {
                   "title": "Préparer la machine",
-                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nVérifie que la tôle est propre et à plat, et que le PLA est chargé.\n\nAvec l’adulte, compare les trois correspondances : la bobine réelle, ce qu’affiche l’écran et le profil du trancheur."
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nVérifie que la tôle est propre et à plat, et que le PLA est chargé.\n\nAvec l’adulte, compare les trois correspondances : la bobine réelle, ce qu’affiche l’écran et le profil du trancheur.\n\nPuis l’adulte referme la porte."
                 },
                 {
                   "title": "Si tu imprimes par clé USB",
-                  "instruction": "L’adulte branche la clé sur le port USB de la machine. Ouvre Fichiers, onglet USB, et choisis cube20.gcode.\n\nUn appui long sur le fichier le copie dans la mémoire de la machine : utile si tu veux le réimprimer sans la clé."
+                  "instruction": "L’adulte branche la clé sur le port USB de la machine. Puis il ouvre Fichiers, onglet USB. Choisis avec lui cube20.gcode : lis son nom à voix haute et montre-le du doigt, sans toucher l’écran. Seul l’adulte touche l’écran de la machine.\n\nPour le réimprimer sans la clé, l’adulte fait un appui long sur le fichier : il le copie dans la mémoire de la machine."
                 },
                 {
                   "title": "Si tu utilises le réseau local ou le cloud",
-                  "instruction": "L’adulte envoie le fichier depuis le trancheur, par exemple avec le bouton Print d’ElegooSlicer. Avec OrcaSlicer, Elegoo ne documente pas l’envoi par le cloud : utilise la clé USB.\n\nLe bouton Print peut lancer l’impression tout de suite. Avant de cliquer : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine. Si l’ordinateur n’est pas à côté de la machine, l’adulte envoie seulement le fichier, sans lancer (il décoche Upload and Print si la case existe), puis lance depuis l’écran de la machine, comme avec la clé. Vérifie sur ton écran ce que propose la fenêtre. Note-le.\n\nLis le nom du fichier sur l’écran de la machine : ce doit être ton cube. S’il y a une erreur d’envoi, utilise la clé USB."
+                  "instruction": "L’adulte envoie le fichier depuis le trancheur, par exemple avec le bouton Print d’ElegooSlicer. Avec OrcaSlicer, Elegoo ne documente pas l’envoi par le cloud : utilise la clé USB.\n\nLe bouton Print peut lancer l’impression tout de suite. Avant de cliquer : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine. L’adulte envoie seulement le fichier, sans lancer : il décoche Upload and Print si la case existe. Puis il lance depuis l’écran de la machine, comme avec la clé. Vérifie sur ton écran ce que propose la fenêtre. Note-le.\n\nLis le nom du fichier sur l’écran de la machine : ce doit être ton cube. S’il y a une erreur d’envoi, utilise la clé USB."
                 },
                 {
                   "title": "Si tu as le module CANVAS",
-                  "instruction": "Dans la fenêtre d’envoi ou sur l’écran de la machine, vérifie que la couleur du fichier correspond au bon emplacement du CANVAS. Vérifie sur ton écran comment cette association s’affiche et note-le. Fais comme à la leçon « Imprimer un modèle préchargé »."
+                  "instruction": "Dans la fenêtre d’envoi ou sur l’écran de la machine, vérifie avec l’adulte que la couleur du fichier correspond au bon emplacement du CANVAS. Montre-lui l’emplacement, sans toucher l’écran : c’est lui qui le choisit. Vérifie sur ton écran comment cette association s’affiche et note-le. Fais comme à la leçon « Imprimer un modèle préchargé »."
                 },
                 {
                   "title": "Lancer et observer",
-                  "instruction": "Si l’impression n’a pas déjà démarré avec le bouton Print, l’adulte vérifie que la tôle est en place, que la porte est fermée et que les mains sont dehors, et il reste devant la machine. Puis il lance le fichier depuis l’écran. Observe la première couche un court moment, comme à la leçon « Imprimer un modèle préchargé », puis éloigne-toi de la machine.\n\nNote l’heure de début et la durée prévue. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps."
+                  "instruction": "L’adulte vérifie que la tôle est en place, que la porte est fermée et que les mains sont dehors, et il reste devant la machine. Toi, tu recules et tu regardes à distance. Puis l’adulte lance lui-même le fichier depuis l’écran. Observe la première couche un court moment, comme à la leçon « Imprimer un modèle préchargé », puis éloigne-toi de la machine.\n\nNote l’heure de début et la durée prévue. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps.\n\nSi l’impression a démarré toute seule à l’envoi, l’adulte l’arrête depuis l’écran et suit l’étape « Si la pièce se décolle ou si une boule se forme » de la leçon « Imprimer un modèle préchargé ». Toi, tu recules et tu regardes à distance. Puis l’adulte relance lui-même depuis l’écran."
                 },
                 {
                   "title": "Refroidir et décoller",
-                  "instruction": "Après l’impression, attends que l’écran affiche une buse sous 45 °C et un plateau sous 40 °C. Sors la tôle et décolle le cube comme à la leçon « Retirer, nettoyer et ranger ».\n\nSi la séance se termine avant, fais la mesure à la séance suivante."
+                  "instruction": "Après l’impression, attends que l’écran affiche une buse sous 45 °C et un plateau sous 40 °C. L’adulte ouvre la porte. Sors la tôle et décolle le cube comme à la leçon « Retirer, nettoyer et ranger ».\n\nSi la séance se termine avant, fais la mesure à la séance suivante."
                 },
                 {
                   "title": "Mesurer X, Y et Z",
@@ -979,31 +979,31 @@
               "steps": [
                 {
                   "title": "Safety: same rules, adult present",
-                  "instruction": "The rules from the previous lessons apply: door closed, hands out, nozzle below 45 °C and bed below 40 °C before touching. No nose in front of the machine during the first 20 minutes, and we air the room after the print. A print is started remotely only if an adult is in front of the machine.\n\nOnly measure a cold part."
+                  "instruction": "The rules from the previous lessons apply: door closed, hands out, nozzle below 45 °C and bed below 40 °C before touching. No nose in front of the machine during the first 20 minutes, and we air the room after the print. The print is always started from the machine’s screen, by the adult.\n\nOnly measure a cold part.\n\nSmoke, a burning smell or an unusual noise: you leave the room. The adult unplugs the machine at the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade. After that, nothing is restarted during the session.\n\nNever remove a failed part while the machine is running: if the part comes loose or a blob forms, follow the “If the part comes loose or a blob forms” step of the “Print a preloaded model” lesson."
                 },
                 {
                   "title": "Prepare the machine",
-                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nCheck that the sheet is clean and flat, and that PLA is loaded.\n\nWith the adult, compare the three matches: the real spool, what the screen shows and the slicer profile."
+                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nCheck that the sheet is clean and flat, and that PLA is loaded.\n\nWith the adult, compare the three matches: the real spool, what the screen shows and the slicer profile.\n\nThen the adult closes the door."
                 },
                 {
                   "title": "If you print from a USB stick",
-                  "instruction": "The adult plugs the stick into the machine’s USB port. Open Files, USB tab, and choose cube20.gcode.\n\nA long press on the file copies it into the machine’s memory: useful if you want to print it again without the stick."
+                  "instruction": "The adult plugs the stick into the machine’s USB port. Then they open Files, USB tab. Choose cube20.gcode with them: read its name aloud and point to it, without touching the screen. Only the adult touches the machine’s screen.\n\nTo print it again without the stick, the adult presses and holds the file: this copies it into the machine’s memory."
                 },
                 {
                   "title": "If you use the local network or the cloud",
-                  "instruction": "The adult sends the file from the slicer, for example with ElegooSlicer’s Print button. With OrcaSlicer, Elegoo does not document sending through the cloud: use the USB stick.\n\nThe Print button can start the print straight away. Before clicking: sheet checked, door closed, hands out, and an adult in front of the machine. If the computer is not next to the machine, the adult only sends the file, without starting it (they untick Upload and Print if the box exists), then starts from the machine’s screen, as with the USB stick. Check on your screen what the window offers. Write it down.\n\nRead the file name on the machine’s screen: it must be your cube. If sending fails, use the USB stick."
+                  "instruction": "The adult sends the file from the slicer, for example with ElegooSlicer’s Print button. With OrcaSlicer, Elegoo does not document sending through the cloud: use the USB stick.\n\nThe Print button can start the print straight away. Before clicking: sheet checked, door closed, hands out, and an adult in front of the machine. The adult only sends the file, without starting it: they untick Upload and Print if the box exists. Then they start it from the machine’s screen, as with the USB stick. Check on your screen what the window offers. Write it down.\n\nRead the file name on the machine’s screen: it must be your cube. If sending fails, use the USB stick."
                 },
                 {
                   "title": "If you have the CANVAS module",
-                  "instruction": "In the send window or on the machine’s screen, check that the file’s colour matches the right CANVAS slot. Check on your screen how this match is shown and write it down. Do as in the “Print a preloaded model” lesson."
+                  "instruction": "In the send window or on the machine’s screen, check with the adult that the file’s colour matches the right CANVAS slot. Show them the slot, without touching the screen: they choose it. Check on your screen how this match is shown and write it down. Do as in the “Print a preloaded model” lesson."
                 },
                 {
                   "title": "Start and watch",
-                  "instruction": "If the print has not already started with the Print button, the adult checks that the sheet is in place, that the door is closed and that hands are out, and stays in front of the machine. Then they start the file from the screen. Watch the first layer for a short moment, as in the “Print a preloaded model” lesson, then move away from the machine.\n\nWrite down the start time and the estimated time. An adult stays in the house until the end and checks on the machine from time to time."
+                  "instruction": "The adult checks that the sheet is in place, that the door is closed and that hands are out, and stays in front of the machine. You step back and watch from a distance. Then the adult starts the file from the screen themselves. Watch the first layer for a short moment, as in the “Print a preloaded model” lesson, then move away from the machine.\n\nWrite down the start time and the estimated time. An adult stays in the house until the end and checks on the machine from time to time.\n\nIf the print started by itself when the file was sent, the adult stops it from the screen and follows the “If the part comes loose or a blob forms” step of the “Print a preloaded model” lesson. You step back and watch from a distance. Then the adult restarts it from the screen themselves."
                 },
                 {
                   "title": "Cool down and remove",
-                  "instruction": "After printing, wait until the screen shows the nozzle below 45 °C and the bed below 40 °C. Take the sheet out and remove the cube as in the “Remove, clean and tidy up” lesson.\n\nIf the session ends before that, measure in the next session."
+                  "instruction": "After printing, wait until the screen shows the nozzle below 45 °C and the bed below 40 °C. The adult opens the door. Take the sheet out and remove the cube as in the “Remove, clean and tidy up” lesson.\n\nIf the session ends before that, measure in the next session."
                 },
                 {
                   "title": "Measure X, Y and Z",
@@ -1031,7 +1031,7 @@
               "steps": [
                 {
                   "title": "Sécurité : bords coupants et purge chaude",
-                  "instruction": "Les bords d’une pièce imprimée et la bordure éventuelle peuvent couper. On les ébavure avec l’adulte, jamais au cutter par toi. Quand on coupe à la pince, l’adulte porte des lunettes de protection, et toi aussi si tu es à côté ; sinon, tu gardes ton visage à distance.\n\nAvec le CANVAS, chaque changement de couleur produit de la purge chaude : on ne la ramasse pas avant qu’elle ait refroidi, puis on la jette hors de portée des enfants de moins de 3 ans.\n\nPendant les 20 premières minutes, pas le nez devant la machine. On aère la pièce après l’impression."
+                  "instruction": "Les bords d’une pièce imprimée et la bordure éventuelle peuvent couper. On les ébavure avec l’adulte, jamais au cutter par toi. Quand on coupe à la pince, l’adulte porte des lunettes de protection, et toi aussi si tu es à côté ; sinon, tu gardes ton visage à distance.\n\nAvec le CANVAS, chaque changement de couleur produit de la purge chaude : on ne la ramasse pas avant qu’elle ait refroidi, puis on la jette hors de portée des enfants de moins de 3 ans.\n\nPendant les 20 premières minutes, pas le nez devant la machine. On aère la pièce après l’impression.\n\nFumée, odeur de brûlé ou bruit anormal : tu sors de la pièce. L’adulte débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance.\n\nOn ne retire jamais une pièce ratée pendant que la machine tourne : si la pièce se décolle ou si une boule se forme, suis l’étape « Si la pièce se décolle ou si une boule se forme » de la leçon « Imprimer un modèle préchargé »."
                 },
                 {
                   "title": "Choisir la plaque",
@@ -1063,11 +1063,11 @@
                 },
                 {
                   "title": "Envoyer et imprimer",
-                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. L’adulte ouvre la porte : la pièce précédente est retirée, la tôle est propre et à plat, puis il referme la porte. L’adulte envoie ensuite le fichier selon ta fiche : clé USB, ou bouton Print en réseau local ou en cloud.\n\nLe bouton Print peut lancer l’impression tout de suite. Avant le clic : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine. Si l’ordinateur n’est pas à côté de la machine, l’adulte envoie seulement le fichier, sans lancer (il décoche Upload and Print si la case existe), puis lance depuis l’écran de la machine, comme avec la clé. Vérifie sur ton écran ce que propose la fenêtre. Note-le.\n\nL’adulte vérifie le nom du fichier et le profil sur l’écran. Si l’impression n’a pas déjà démarré, il la lance, porte fermée. Note l’heure de début et la durée prévue. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps."
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. L’adulte ouvre la porte : la pièce précédente est retirée, la tôle est propre et à plat, puis il referme la porte. L’adulte envoie ensuite le fichier selon ta fiche : clé USB, ou bouton Print en réseau local ou en cloud.\n\nLe bouton Print peut lancer l’impression tout de suite. Avant le clic : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine. L’adulte envoie seulement le fichier, sans lancer : il décoche Upload and Print si la case existe. Puis il lance depuis l’écran de la machine, comme avec la clé. Vérifie sur ton écran ce que propose la fenêtre. Note-le.\n\nL’adulte vérifie le nom du fichier et le profil sur l’écran : lis le nom avec lui, sans toucher l’écran. Toi, tu recules et tu regardes à distance. Puis l’adulte lance lui-même l’impression depuis l’écran, porte fermée. Note l’heure de début et la durée prévue. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps.\n\nSi l’impression a démarré toute seule à l’envoi, l’adulte l’arrête depuis l’écran et suit l’étape « Si la pièce se décolle ou si une boule se forme » de la leçon « Imprimer un modèle préchargé ». Toi, tu recules et tu regardes à distance. Puis l’adulte relance lui-même depuis l’écran."
                 },
                 {
                   "title": "Contrôler la plaque",
-                  "instruction": "Après l’impression, attends buse sous 45 °C et plateau sous 40 °C, puis décolle la plaque comme à la leçon « Retirer, nettoyer et ranger ». Si la séance se termine avant, contrôle-la à la séance suivante.\n\nMesure sa longueur et sa largeur au pied à coulisse. Pour la plaque FreeCAD, vise 60 × 30 mm à 0,2 mm près. Pour la plaque d’exercice, qui n’a pas de trou, vise 40 × 25 mm à 0,2 mm près. Le porte-clés demande la plaque FreeCAD.\n\nPlaque FreeCAD : regarde à travers les trous, ils doivent être débouchants. Passe un anneau de porte-clés dans un trou."
+                  "instruction": "Après l’impression, attends buse sous 45 °C et plateau sous 40 °C, puis l’adulte ouvre la porte. Décolle la plaque comme à la leçon « Retirer, nettoyer et ranger ». Si la séance se termine avant, contrôle-la à la séance suivante.\n\nMesure sa longueur et sa largeur au pied à coulisse. Pour la plaque FreeCAD, vise 60 × 30 mm à 0,2 mm près. Pour la plaque d’exercice, qui n’a pas de trou, vise 40 × 25 mm à 0,2 mm près. Le porte-clés demande la plaque FreeCAD.\n\nPlaque FreeCAD : regarde à travers les trous, ils doivent être débouchants. Passe un anneau de porte-clés dans un trou."
                 },
                 {
                   "title": "Vérifier le résultat",
@@ -1081,7 +1081,7 @@
               "steps": [
                 {
                   "title": "Safety: sharp edges and hot purge",
-                  "instruction": "The edges of a printed part and any brim can be sharp. They are trimmed with the adult, never with a craft knife by you. When cutting with the cutters, the adult wears safety glasses, and so do you if you are next to them; otherwise, you keep your face away.\n\nWith the CANVAS, each colour change makes hot purge waste: do not pick it up before it has cooled, then throw it away out of reach of children under 3.\n\nNo nose in front of the machine during the first 20 minutes. Air the room after the print."
+                  "instruction": "The edges of a printed part and any brim can be sharp. They are trimmed with the adult, never with a craft knife by you. When cutting with the cutters, the adult wears safety glasses, and so do you if you are next to them; otherwise, you keep your face away.\n\nWith the CANVAS, each colour change makes hot purge waste: do not pick it up before it has cooled, then throw it away out of reach of children under 3.\n\nNo nose in front of the machine during the first 20 minutes. Air the room after the print.\n\nSmoke, a burning smell or an unusual noise: you leave the room. The adult unplugs the machine at the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade. After that, nothing is restarted during the session.\n\nNever remove a failed part while the machine is running: if the part comes loose or a blob forms, follow the “If the part comes loose or a blob forms” step of the “Print a preloaded model” lesson."
                 },
                 {
                   "title": "Choose the plate",
@@ -1113,11 +1113,11 @@
                 },
                 {
                   "title": "Send and print",
-                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. The adult opens the door: the previous part is removed, the sheet is clean and flat, then they close the door. The adult then sends the file according to your card: USB stick, or the Print button on the local network or cloud.\n\nThe Print button can start the print straight away. Before the click: sheet checked, door closed, hands out, and an adult in front of the machine. If the computer is not next to the machine, the adult only sends the file, without starting it (they untick Upload and Print if the box exists), then starts from the machine’s screen, as with the USB stick. Check on your screen what the window offers. Write it down.\n\nThe adult checks the file name and the profile on the screen. If the print has not already started, they start it, door closed. Write down the start time and the estimated time. An adult stays in the house until the end and checks on the machine from time to time."
+                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. The adult opens the door: the previous part is removed, the sheet is clean and flat, then they close the door. The adult then sends the file according to your card: USB stick, or the Print button on the local network or cloud.\n\nThe Print button can start the print straight away. Before the click: sheet checked, door closed, hands out, and an adult in front of the machine. The adult only sends the file, without starting it: they untick Upload and Print if the box exists. Then they start it from the machine’s screen, as with the USB stick. Check on your screen what the window offers. Write it down.\n\nThe adult checks the file name and the profile on the screen: read the name with them, without touching the screen. You step back and watch from a distance. Then the adult starts the print from the screen themselves, door closed. Write down the start time and the estimated time. An adult stays in the house until the end and checks on the machine from time to time.\n\nIf the print started by itself when the file was sent, the adult stops it from the screen and follows the “If the part comes loose or a blob forms” step of the “Print a preloaded model” lesson. You step back and watch from a distance. Then the adult restarts it from the screen themselves."
                 },
                 {
                   "title": "Check the plate",
-                  "instruction": "After printing, wait for the nozzle below 45 °C and the bed below 40 °C, then remove the plate as in the “Remove, clean and tidy up” lesson. If the session ends before that, check it in the next session.\n\nMeasure its length and width with the callipers. For the FreeCAD plate, aim for 60 × 30 mm within 0.2 mm. For the practice plate, which has no hole, aim for 40 × 25 mm within 0.2 mm. The key ring needs the FreeCAD plate.\n\nFreeCAD plate: look through the holes, they must go right through. Put a key ring through one hole."
+                  "instruction": "After printing, wait for the nozzle below 45 °C and the bed below 40 °C, then the adult opens the door. Remove the plate as in the “Remove, clean and tidy up” lesson. If the session ends before that, check it in the next session.\n\nMeasure its length and width with the callipers. For the FreeCAD plate, aim for 60 × 30 mm within 0.2 mm. For the practice plate, which has no hole, aim for 40 × 25 mm within 0.2 mm. The key ring needs the FreeCAD plate.\n\nFreeCAD plate: look through the holes, they must go right through. Put a key ring through one hole."
                 },
                 {
                   "title": "Check the result",

@@ -128,8 +128,17 @@
         "lesson": "hello-printer",
         "step": 3
       },
-      "fr": "Le manuel d’Elegoo réserve la machine à des personnes expérimentées : c’est pour cela que l’adulte garde les commandes.",
-      "en": "Elegoo’s manual reserves the machine for experienced people: that is why the adult keeps the controls."
+      "fr": "Seul l’adulte appuie sur le bouton de lancement de l’impression.",
+      "en": "Only the adult presses the print start button."
+    },
+    {
+      "source": {
+        "course": "3d-printer-start",
+        "lesson": "print-preloaded-model",
+        "step": 6
+      },
+      "fr": "Toi, tu recules et tu regardes à distance. Puis l’adulte appuie lui-même sur le bouton de lancement.",
+      "en": "You step back and watch from a distance. Then the adult presses the start button themselves."
     },
     {
       "source": {
@@ -137,8 +146,8 @@
         "lesson": "hello-printer",
         "step": 3
       },
-      "fr": "Seul l’adulte appuie sur le bouton de lancement de l’impression.",
-      "en": "Only the adult presses the print start button."
+      "fr": "Le manuel d’Elegoo réserve la machine à des personnes expérimentées : c’est pour cela que l’adulte garde les commandes.",
+      "en": "Elegoo’s manual reserves the machine for experienced people: that is why the adult keeps the controls."
     },
     {
       "source": {
@@ -314,8 +323,8 @@
             "lesson": "print-preloaded-model",
             "step": 8
           },
-          "fr": "Si la pièce se décolle ou si une boule de plastique se forme, préviens l’adulte : il arrête l’impression depuis l’écran. Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte, sort la tôle et retire le plastique raté, hors de la machine. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui. Sinon, avant de relancer : tôle propre remise à plat, porte fermée, mains dehors, et un adulte devant la machine.",
-          "en": "If the part comes loose or a blob of plastic forms, tell the adult: they stop the print from the screen. Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door, take out the sheet and remove the failed plastic, outside the machine. If they see plastic stuck around the nozzle, nothing is restarted today. Otherwise, before restarting: clean sheet put back flat, door closed, hands out, and an adult in front of the machine."
+          "fr": "Si la pièce se décolle ou si une boule de plastique se forme, préviens l’adulte : il arrête l’impression depuis l’écran. Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte, sort la tôle et retire le plastique raté, hors de la machine. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui. Sinon, avant de relancer : tôle propre remise à plat, porte fermée, mains dehors, et un adulte devant la machine. Toi, tu recules et tu regardes à distance. Puis l’adulte relance lui-même depuis l’écran.",
+          "en": "If the part comes loose or a blob of plastic forms, tell the adult: they stop the print from the screen. Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door, take out the sheet and remove the failed plastic, outside the machine. If they see plastic stuck around the nozzle, nothing is restarted today. Otherwise, before restarting: clean sheet put back flat, door closed, hands out, and an adult in front of the machine. You step back and watch from a distance. Then the adult restarts it from the screen themselves."
         },
         {
           "source": {
@@ -422,8 +431,8 @@
         "lesson": "slice-calibration-cube",
         "step": 8
       },
-      "fr": "La clé doit être formatée en FAT32 et faire 16 Go au plus. Si la machine ne la lit pas, essaie une autre clé plus petite. L’adulte vérifie ce point.",
-      "en": "The stick must be formatted as FAT32 and be 16 GB or smaller. If the machine cannot read it, try another, smaller stick. The adult checks this."
+      "fr": "La clé doit être formatée en FAT32 et faire 16 Go au plus. Si la machine ne la lit pas, l’adulte essaie une autre clé, plus petite. L’adulte vérifie ce point.",
+      "en": "The stick must be formatted as FAT32 and be 16 GB or smaller. If the machine cannot read it, the adult tries another, smaller stick. The adult checks this."
     },
     {
       "source": {

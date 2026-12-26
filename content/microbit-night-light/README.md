@@ -14,7 +14,7 @@ Treize leçons de 10 à 15 minutes. L’enfant programme une carte micro:bit V2 
 
 - **« Ma première impression »** pour `print-the-case` : trancheur réglé, envoi, cadre « adulte opérateur, enfant copilote », fiche d’urgence. Cité dans le résumé du parcours et dans l’étape adulte de la leçon.
 - **Un fichier de boîtier dessiné et essayé par l’adulte** (voir « Boîtier »). Sans lui, le module 3 ne se fait pas.
-- La leçon 1 d’« Électronique — Les fondamentaux », conseillée par la carte des contenus, n’est pas citée : ce parcours vise 11 ans et plus.
+- La leçon 1 d’« Électronique — Les fondamentaux » (`closed-circuit`), conseillée par la carte des contenus, n’est pas citée : ce parcours vise 11 ans et plus.
 
 ## Plan
 
@@ -45,7 +45,7 @@ Modules : `get-to-know-the-board` (5 leçons), `sense-the-light` (3), `my-night-
 - **Découpages** : `meet-the-board` (carte, 10 min, sans logo, broches ni bouton de remise à zéro) et `open-makecode` (10 min) ; `assemble-my-night-light` (monter, 15 min) et `tune-my-night-light` (régler, 10 min) ; `run-on-batteries` passe à 15 min.
 - **Coupe commune A** (prise en main) : version complète dans `meet-the-board`, version courte ailleurs (« Touche d’abord un objet en métal, comme à la première leçon… »).
 - **Coupe commune B** (posture) : version complète dans `open-makecode` et `draw-with-leds`, version courte ailleurs. La phrase « au moins une heure avant d’aller te coucher » est identique dans `open-makecode`, `draw-with-leds` et `make-it-mine`.
-- **Notes adulte** : collecte des piles (jamais à la poubelle), changement des deux piles ensemble, retrait si la veilleuse ne sert pas plusieurs jours, mention de l’adulte sur le lancement de l’impression (seul l’adulte appuie sur le bouton de lancement, l’enfant regarde à distance : décision du 26/12/2026), photo de la veilleuse. Pour `print-the-case`, l’arrêt et la relance passent dans le paragraphe adulte, avec la liste complète 45/40 °C conservée juste à côté.
+- **Notes adulte** : collecte des piles (jamais à la poubelle), changement des deux piles ensemble, retrait si la veilleuse ne sert pas plusieurs jours, mention de l’adulte sur le lancement de l’impression (l’enfant choisit le fichier avec l’adulte et en lit le nom ; seul l’adulte touche l’écran de la machine, de l’icône Fichiers jusqu’au lancement ; l’enfant regarde à distance : décision du 26/12/2026), photo de la veilleuse. Pour `print-the-case`, l’arrêt et la relance passent dans le paragraphe adulte, avec la liste complète 45/40 °C conservée juste à côté.
 - **Ordre des gestes** : « Pose la carte dans le boîtier, l’écran de LED tourné vers le dessus, puis branche les piles » ; « Débranche les piles, puis sors la carte du boîtier » ; « remets la carte dans le boîtier, puis rebranche les piles ».
 - **Note épilepsie** (bloquant) : elle cite toutes les leçons qui peuvent faire clignoter les LED (« Dessiner avec les LED », « Envoyer sur la carte », « Faire marcher la carte sur piles », « Lire la lumière », « S’il fait noir, j’allume », « Mesurer ma chambre et choisir mon seuil », « Monter ma veilleuse », « Régler ma veilleuse », « Personnaliser ma veilleuse », « Présenter ma veilleuse »), « moins de 2 fois par seconde ».
 - **Extinction au coucher** dans la note de la leçon 1 : « on l’éteint au coucher, piles débranchées ou interrupteur sur OFF ».
