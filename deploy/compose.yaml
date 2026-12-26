@@ -22,8 +22,10 @@ services:
       DATABASE_URL: file:/data/promethee.db
       ARTIFACTS_DIR: /data/artifacts
       AUTH_ORIGINS: ${AUTH_ORIGINS:?AUTH_ORIGINS requis}
+      AI_KEYRING_FILE: /run/secrets/promethee/ai-keyring
     volumes:
       - ./data:/data
+      - ./secrets/ai-keyring:/run/secrets/promethee/ai-keyring:ro
     healthcheck:
       test:
         [
