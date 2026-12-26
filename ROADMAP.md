@@ -181,16 +181,19 @@ L’outil `ai.print.prepare` (`slip_prepare`, palier 5, au-dessus du palier 2 et
 T9 livre la vérification d’un schéma électronique en très basse tension. La page « Vérifier mon schéma » (`/workshop/circuit`, depuis l’inventaire) décrit les pièces et leurs liaisons, sans éditeur graphique. `circuit.check`, une fonction pure sur une netlist Zod stricte, refuse le 230 V et le secteur, le Li-ion nu, la LiPo, la gravure chimique, le fraisage et toute source autre que des piles AA ou AAA (6 V au plus) ou l’USB 5 V. Elle signale le court-circuit, la LED sans résistance ou à l’envers, le courant estimé, les broches libres et « il manque » face au stock. « L’outil a vérifié le schéma, pas ton montage » reste affiché à côté du résultat. Un enfant y accède à partir de 11 ans, une fois la leçon « Orienter une LED en simulation » faite.
 L’outil `ai.electronics.check` (`circuit_check`, palier 5, au-dessus du palier 2 et avec `inventory.read`) vérifie le schéma que l’enfant décrit, sans le dessiner. Le banc gagne la catégorie `circuit-check` (10 cas d’enfant). Les choix sont consignés dans l’ADR 0006 (« Précisions de T9 »).
 
-| Tranche  | État                                  |
-| -------- | ------------------------------------- |
-| T0       | Rédigée, à relire par Aurélien        |
-| T1       | Livrée et déployée le 25/12 (d94b54e) |
-| T2       | Livrée et déployée le 25/12 (3ca825b) |
-| T3       | Livrée et déployée le 25/12 (98e36fa) |
-| T4       | Livrée et déployée le 25/12 (a8fdde0) |
-| T5       | Livrée et déployée le 25/12 (a0e365c) |
-| T6       | Livrée et déployée le 25/12 (4ce32e8) |
-| T7       | Livrée et déployée le 25/12 (fdf7784) |
-| T8       | Livrée et déployée le 26/12 (7ad021e) |
-| T9       | Livrée et déployée le 26/12 (ebc2d38) |
-| T10, T11 | Après mesures et GO d’Aurélien        |
+Le 26/12, les réponses d’Aurélien (A15, A16, A20 à A23) sont appliquées. Le laser est refusé dans les plans de projet. Dans les parcours d’impression, seul l’adulte touche l’écran et les boutons de la machine et lance l’impression ; l’enfant peut exporter le G-code, l’adulte branche et retire la clé (FAT32, 16 Go au plus). La leçon « Les règles de sécurité électrique » (`electronics/first-circuits/electrical-safety`) est écrite et relue ; la vérification de schéma l’exige d’un enfant, avec un seuil de 100 mA sur la broche 3V de la micro:bit. Les parcours révisés et cette leçon attendent leur publication par Aurélien : d’ici là, la vérification de schéma reste fermée aux enfants.
+
+| Tranche            | État                                    |
+| ------------------ | --------------------------------------- |
+| T0                 | Rédigée, à relire par Aurélien          |
+| T1                 | Livrée et déployée le 25/12 (d94b54e)   |
+| T2                 | Livrée et déployée le 25/12 (3ca825b)   |
+| T3                 | Livrée et déployée le 25/12 (98e36fa)   |
+| T4                 | Livrée et déployée le 25/12 (a8fdde0)   |
+| T5                 | Livrée et déployée le 25/12 (a0e365c)   |
+| T6                 | Livrée et déployée le 25/12 (4ce32e8)   |
+| T7                 | Livrée et déployée le 25/12 (fdf7784)   |
+| T8                 | Livrée et déployée le 26/12 (7ad021e)   |
+| T9                 | Livrée et déployée le 26/12 (ebc2d38)   |
+| Décisions du 26/12 | Livrées et déployées le 26/12 (a056223) |
+| T10, T11           | Après mesures et GO d’Aurélien          |
