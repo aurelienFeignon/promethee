@@ -43,11 +43,11 @@
                 },
                 {
                   "title": "Ce que l’adulte a déjà fait",
-                  "instruction": "Prends un carnet d’atelier en papier et un crayon. Tes notes, et plus tard le texte de ton porte-clés, s’écrivent sur ce papier : jamais dans Prométhée ni sur un site.\n\nCe parcours commence quand la machine est prête. L’adulte l’a préparée seul, avant, avec le parcours « Premiers pas avec l’imprimante 3D — Centauri Carbon 2 » : tout le module « Préparer l’atelier » (déballage, montage, CANVAS s’il y en a un, premier démarrage et calibration), puis la leçon « Charger et décharger le PLA ». Il a aussi installé le trancheur avec les deux étapes « Pour l’adulte » de cette leçon.\n\nCoche avec lui dans ton carnet :\n- la machine est montée et calibrée ;\n- du PLA est chargé ;\n- la tôle est propre, posée sur le plateau ;\n- l’adulte atteint la prise murale de la machine sans passer le bras au-dessus ;\n- le trancheur (OrcaSlicer ou ElegooSlicer) est installé sur l’ordinateur de l’atelier ;\n- si vous utilisez le réseau local : le trancheur est relié à la machine ;\n- la fiche d’urgence est écrite et affichée près de la machine (première étape de cette leçon) ;\n- deux paires de lunettes de protection sont prêtes ;\n- un détecteur de fumée dans le logement, testé chaque mois, et un autre près de l’atelier ;\n- rien qui brûle facilement sur la machine ni autour (papier, tissu, rideaux).\n\nSi une case manque, arrêtez-vous ici. L’adulte finit d’abord la préparation : ce parcours ne la répète pas."
+                  "instruction": "Prends un carnet d’atelier en papier et un crayon. Tes notes s’écrivent sur ce papier : jamais dans Prométhée ni sur un site. Plus tard, tu y écriras aussi le texte de ton porte-clés.\n\nCe parcours commence quand la machine est prête. L’adulte l’a préparée seul, avant, avec le parcours « Premiers pas avec l’imprimante 3D — Centauri Carbon 2 » : tout le module « Préparer l’atelier » (déballage, montage, CANVAS s’il y en a un, premier démarrage et calibration), puis la leçon « Charger et décharger le PLA ». Il a aussi installé le trancheur avec les deux étapes « Pour l’adulte » de cette leçon.\n\nCoche avec lui dans ton carnet :\n- la machine est montée et calibrée ;\n- du PLA est chargé ;\n- la tôle est propre, posée sur le plateau ;\n- l’adulte atteint la prise murale de la machine sans passer le bras au-dessus ;\n- le trancheur (OrcaSlicer ou ElegooSlicer) est installé sur l’ordinateur de l’atelier ;\n- si vous utilisez le réseau local : le trancheur est relié à la machine ;\n- la fiche d’urgence est écrite et affichée près de la machine (première étape de cette leçon) ;\n- deux paires de lunettes de protection sont prêtes ;\n- un détecteur de fumée dans le logement, testé chaque mois, et un autre près de l’atelier ;\n- rien qui brûle facilement sur la machine ni autour (papier, tissu, rideaux).\n\nSi une case manque, arrêtez-vous ici. L’adulte finit d’abord la préparation : ce parcours ne la répète pas."
                 },
                 {
                   "title": "Qui fait quoi",
-                  "instruction": "Dans l’atelier, l’adulte est l’opérateur : il allume, ouvre la porte, lance et arrête la machine. Toi, tu es le copilote : tu choisis, tu lis l’écran, tu observes et tu vérifies.\n\nTu appuies sur un bouton seulement quand l’adulte t’y invite. Le manuel d’Elegoo réserve la machine à des personnes expérimentées : c’est pour cela que l’adulte garde les commandes."
+                  "instruction": "Dans l’atelier, l’adulte est l’opérateur : il allume, ouvre la porte, lance et arrête la machine. Toi, tu es le copilote : tu choisis, tu lis l’écran, tu observes et tu vérifies.\n\nTu appuies sur un bouton seulement quand l’adulte t’y invite. Seul l’adulte appuie sur le bouton de lancement de l’impression. Le manuel d’Elegoo réserve la machine à des personnes expérimentées : c’est pour cela que l’adulte garde les commandes."
                 },
                 {
                   "title": "Sécurité : les trois règles de l’atelier",
@@ -109,11 +109,11 @@
                 },
                 {
                   "title": "What the adult has already done",
-                  "instruction": "Take a paper workshop notebook and a pencil. Your notes, and later the text of your keychain, are written on this paper: never in Prométhée or on a website.\n\nThis course starts when the machine is ready. The adult prepared it alone, beforehand, with the “First steps with the 3D printer — Centauri Carbon 2” course: the whole “Prepare the workshop” module (unboxing, assembly, CANVAS if there is one, first start-up and calibration), then the “Load and unload PLA” lesson. They also installed the slicer with the two “For the adult” steps of this lesson.\n\nTick these with them in your notebook:\n- the machine is assembled and calibrated;\n- PLA is loaded;\n- the sheet is clean and lies on the bed;\n- the adult can reach the machine’s wall socket without reaching over it;\n- the slicer (OrcaSlicer or ElegooSlicer) is installed on the workshop computer;\n- if you use the local network: the slicer is linked to the machine;\n- the emergency sheet is written and put up near the machine (first step of this lesson);\n- two pairs of safety glasses are ready;\n- a smoke alarm in the home, tested every month, and another one near the workshop;\n- nothing that burns easily on or around the machine (paper, fabric, curtains).\n\nIf a box is missing, stop here. The adult finishes the preparation first: this course does not repeat it."
+                  "instruction": "Take a paper workshop notebook and a pencil. Your notes are written on this paper: never in Prométhée or on a website. Later, you will also write the text of your keychain there.\n\nThis course starts when the machine is ready. The adult prepared it alone, beforehand, with the “First steps with the 3D printer — Centauri Carbon 2” course: the whole “Prepare the workshop” module (unboxing, assembly, CANVAS if there is one, first start-up and calibration), then the “Load and unload PLA” lesson. They also installed the slicer with the two “For the adult” steps of this lesson.\n\nTick these with them in your notebook:\n- the machine is assembled and calibrated;\n- PLA is loaded;\n- the sheet is clean and lies on the bed;\n- the adult can reach the machine’s wall socket without reaching over it;\n- the slicer (OrcaSlicer or ElegooSlicer) is installed on the workshop computer;\n- if you use the local network: the slicer is linked to the machine;\n- the emergency sheet is written and put up near the machine (first step of this lesson);\n- two pairs of safety glasses are ready;\n- a smoke alarm in the home, tested every month, and another one near the workshop;\n- nothing that burns easily on or around the machine (paper, fabric, curtains).\n\nIf a box is missing, stop here. The adult finishes the preparation first: this course does not repeat it."
                 },
                 {
                   "title": "Who does what",
-                  "instruction": "In the workshop, the adult is the operator: they switch on, open the door, start and stop the machine. You are the co-pilot: you choose, read the screen, watch and check.\n\nYou press a button only when the adult invites you to. Elegoo’s manual reserves the machine for experienced people: that is why the adult keeps the controls."
+                  "instruction": "In the workshop, the adult is the operator: they switch on, open the door, start and stop the machine. You are the co-pilot: you choose, read the screen, watch and check.\n\nYou press a button only when the adult invites you to. Only the adult presses the print start button. Elegoo’s manual reserves the machine for experienced people: that is why the adult keeps the controls."
                 },
                 {
                   "title": "Safety: the three workshop rules",
@@ -173,7 +173,7 @@
               "steps": [
                 {
                   "title": "Sécurité : pas de machine, pas de prénom, pas de cloud",
-                  "instruction": "Cette leçon se fait sur l’ordinateur, sans toucher l’imprimante.\n\nTon porte-clés portera des initiales ou un pseudo inventé, jamais ton prénom. Le texte s’écrit dans le carnet, puis dans le trancheur de l’atelier : on ne l’écrit pas dans Prométhée et on ne l’envoie sur aucun site. Dans ce parcours, le fichier passe par la clé USB ou par le réseau local (LAN Only), jamais par le cloud.\n\nLe bouton Print du trancheur, « Imprimer la plaque » dans OrcaSlicer en français, peut lancer l’impression tout de suite. Aujourd’hui, on n’imprime pas : on ne clique pas sur ce bouton."
+                  "instruction": "Cette leçon se fait sur l’ordinateur, sans toucher l’imprimante.\n\nTon porte-clés portera des initiales ou un pseudo inventé, jamais ton prénom. Le texte s’écrit dans le carnet, puis dans le trancheur de l’atelier, et on ne l’envoie sur aucun site. Dans ce parcours, le fichier passe par la clé USB ou par le réseau local (LAN Only), jamais par le cloud.\n\nLe bouton Print du trancheur, « Imprimer la plaque » dans OrcaSlicer en français, peut lancer l’impression tout de suite. Aujourd’hui, on n’imprime pas : on ne clique pas sur ce bouton."
                 },
                 {
                   "title": "Choisir mon texte",
@@ -207,7 +207,7 @@
               "steps": [
                 {
                   "title": "Safety: no machine, no first name, no cloud",
-                  "instruction": "This lesson happens on the computer, without touching the printer.\n\nYour keychain will show initials or a made-up nickname, never your first name. The text is written in the notebook, then in the workshop slicer: we do not write it in Prométhée and we do not send it to any website. In this course, the file goes by USB stick or by the local network (LAN Only), never through the cloud.\n\nThe slicer’s Print button, “Print plate” in OrcaSlicer, can start the print straight away. Today we do not print: we do not click that button."
+                  "instruction": "This lesson happens on the computer, without touching the printer.\n\nYour keychain will show initials or a made-up nickname, never your first name. The text is written in the notebook, then in the workshop slicer, and we do not send it to any website. In this course, the file goes by USB stick or by the local network (LAN Only), never through the cloud.\n\nThe slicer’s Print button, “Print plate” in OrcaSlicer, can start the print straight away. Today we do not print: we do not click that button."
                 },
                 {
                   "title": "Choose my text",
@@ -247,7 +247,7 @@
               "steps": [
                 {
                   "title": "Sécurité : ton texte reste à l’atelier, on n’imprime pas",
-                  "instruction": "Cette leçon se fait sur l’ordinateur, sans toucher l’imprimante.\n\nTu tapes ton texte seulement dans le trancheur de l’atelier : jamais dans Prométhée ni sur un site. Jamais ton prénom, ni dans le texte ni dans un nom de fichier.\n\nLe bouton Print du trancheur, « Imprimer la plaque » dans OrcaSlicer en français, peut lancer l’impression tout de suite. Aujourd’hui, on n’imprime pas : on ne clique pas sur ce bouton.\n\nDans cette leçon, lis seulement les étapes de ton trancheur et de ton mode d’envoi, clé USB ou réseau local."
+                  "instruction": "Cette leçon se fait sur l’ordinateur, sans toucher l’imprimante.\n\nDans ce parcours, tu tapes ton texte dans le trancheur de l’atelier, jamais sur un site. Jamais ton prénom, ton nom, ton adresse ou ton école, ni dans le texte ni dans un nom de fichier.\n\nLe bouton Print du trancheur, « Imprimer la plaque » dans OrcaSlicer en français, peut lancer l’impression tout de suite. Aujourd’hui, on n’imprime pas : on ne clique pas sur ce bouton.\n\nDans cette leçon, lis seulement les étapes de ton trancheur et de ton mode d’envoi, clé USB ou réseau local."
                 },
                 {
                   "title": "Si tu utilises OrcaSlicer",
@@ -275,7 +275,7 @@
                 },
                 {
                   "title": "Si tu imprimes par clé USB",
-                  "instruction": "Pour l’adulte : cliquez sur Exporter le fichier G-code (Export G-code file) dans OrcaSlicer, ou Export G-code dans ElegooSlicer. Enregistrez le fichier à la racine de la clé, c’est-à-dire pas dans un dossier, sous un nom neutre et court sans accent : portecles.gcode. Jamais ton prénom dans le nom du fichier. Enregistrez aussi le projet (Enregistrer le projet, en anglais Save Project).\n\nLa clé doit être formatée en FAT32, un format que la machine sait lire, et faire 16 Go au plus. L’adulte vérifie ce point."
+                  "instruction": "La clé doit être formatée en FAT32 et faire 16 Go au plus. Si la machine ne la lit pas, essaie une autre clé plus petite. L’adulte vérifie ce point.\n\nTu peux exporter le G-code sur l’ordinateur, l’adulte à côté. C’est toujours l’adulte qui branche et retire la clé sur la machine.\n\nToi, clique sur Exporter le fichier G-code (Export G-code file) dans OrcaSlicer, ou Export G-code dans ElegooSlicer. Enregistre le fichier à la racine de la clé, c’est-à-dire pas dans un dossier, sous un nom neutre et court sans accent : portecles.gcode. Jamais ton prénom dans le nom du fichier. Enregistre aussi le projet (Enregistrer le projet, en anglais Save Project)."
                 },
                 {
                   "title": "Si tu utilises le réseau local",
@@ -293,7 +293,7 @@
               "steps": [
                 {
                   "title": "Safety: your text stays in the workshop, we do not print",
-                  "instruction": "This lesson happens on the computer, without touching the printer.\n\nYou type your text only in the workshop slicer: never in Prométhée or on a website. Never your first name, neither in the text nor in a file name.\n\nThe slicer’s Print button, “Print plate” in OrcaSlicer, can start the print straight away. Today we do not print: we do not click that button.\n\nIn this lesson, read only the steps for your slicer and your way of sending, USB stick or local network."
+                  "instruction": "This lesson happens on the computer, without touching the printer.\n\nIn this course, you type your text in the workshop slicer, never on a website. Never your first name, your surname, your address or your school, neither in the text nor in a file name.\n\nThe slicer’s Print button, “Print plate” in OrcaSlicer, can start the print straight away. Today we do not print: we do not click that button.\n\nIn this lesson, read only the steps for your slicer and your way of sending, USB stick or local network."
                 },
                 {
                   "title": "If you use OrcaSlicer",
@@ -321,7 +321,7 @@
                 },
                 {
                   "title": "If you print by USB stick",
-                  "instruction": "For the adult: click Export G-code file in OrcaSlicer, or Export G-code in ElegooSlicer. Save the file at the root of the stick, meaning not inside a folder, with a short neutral name without accents: portecles.gcode. Never your first name in the file name. Also save the project (Save Project).\n\nThe stick must be formatted as FAT32, a format the machine can read, and be 16 GB or smaller. The adult checks this."
+                  "instruction": "The stick must be formatted as FAT32 and be 16 GB or smaller. If the machine cannot read it, try another, smaller stick. The adult checks this.\n\nYou can export the G-code on the computer, with the adult next to you. The adult is always the one who plugs the stick into the machine and takes it out.\n\nYou, click Export G-code file in OrcaSlicer, or Export G-code in ElegooSlicer. Save the file at the root of the stick, meaning not inside a folder, with a short neutral name without accents: portecles.gcode. Never your first name in the file name. Also save the project (Save Project)."
                 },
                 {
                   "title": "If you use the local network",
@@ -341,7 +341,7 @@
           "translations": {
             "fr": {
               "title": "Lancer et regarder la première couche",
-              "summary": "Avec l’adulte, vérifie la machine, lance l’impression de ton porte-clés et reconnais une bonne première couche. Si quelque chose ne va pas, la loutre préchargée prend le relais.",
+              "summary": "Avec l’adulte, vérifie la machine, regarde-le lancer l’impression de ton porte-clés et reconnais une bonne première couche. Si quelque chose ne va pas, la loutre préchargée prend le relais.",
               "steps": [
                 {
                   "title": "Sécurité : porte fermée jusqu’à la fin",
@@ -373,7 +373,7 @@
                 },
                 {
                   "title": "Lancer",
-                  "instruction": "L’adulte vérifie que la tôle est en place, que la porte est fermée, que les mains sont dehors, et il reste devant la machine. Puis il t’invite à appuyer sur le bouton de lancement. Son nom exact est à vérifier sur ton écran. Si l’impression a démarré toute seule, suis la conduite de l’étape « Lire avant de lancer ».\n\nLa machine chauffe et se prépare d’abord : cela peut prendre quelques minutes. Patiente en restant à distance."
+                  "instruction": "L’adulte vérifie que la tôle est en place, que la porte est fermée, que les mains sont dehors, et il reste devant la machine. Toi, tu recules et tu regardes à distance. Puis l’adulte appuie lui-même sur le bouton de lancement. Son nom exact est à vérifier sur ton écran. Si l’impression a démarré toute seule, suis la conduite de l’étape « Lire avant de lancer ».\n\nLa machine chauffe et se prépare d’abord : cela peut prendre quelques minutes. Patiente en restant à distance."
                 },
                 {
                   "title": "Observer la première couche",
@@ -381,7 +381,7 @@
                 },
                 {
                   "title": "Si la première couche se décolle ou si le fichier n’est pas prêt",
-                  "instruction": "Ça arrive, même aux personnes qui impriment depuis longtemps.\n\nSi la première couche se décolle, préviens l’adulte : il arrête l’impression depuis l’écran. Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte, sort la tôle et retire le plastique raté, hors de la machine. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui.\n\nPour lancer la loutre préchargée, l’adulte remet d’abord la tôle propre, face texturée vers le haut et bien à plat. Puis refais les vérifications de l’étape « Lancer » : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine. Puis, quand l’adulte t’y invite, ouvre l’icône Fichiers, onglet Local, et choisis ECC2_otter_PLA. Elle dure environ 22 minutes, en 18 couches, et Elegoo l’a déjà préparée. Si c’est le fichier du porte-clés qui n’était pas prêt, commence directement par ces vérifications.\n\nTon porte-clés attendra la prochaine séance. L’adulte en cherche d’abord la cause avec la leçon « Lire un défaut et entretenir sa machine » du parcours complet."
+                  "instruction": "Ça arrive, même aux personnes qui impriment depuis longtemps.\n\nSi la première couche se décolle, préviens l’adulte : il arrête l’impression depuis l’écran. Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte, sort la tôle et retire le plastique raté, hors de la machine. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui.\n\nPour lancer la loutre préchargée, l’adulte remet d’abord la tôle propre, face texturée vers le haut et bien à plat. Puis refais les vérifications de l’étape « Lancer » : tôle vérifiée, porte fermée, mains dehors, et un adulte devant la machine. Puis, quand l’adulte t’y invite, ouvre l’icône Fichiers, onglet Local, et choisis ECC2_otter_PLA. Elle dure environ 22 minutes, en 18 couches, et Elegoo l’a déjà préparée. Recule ensuite : l’adulte appuie lui-même sur le bouton de lancement, comme à l’étape « Lancer ». Si c’est le fichier du porte-clés qui n’était pas prêt, commence directement par ces vérifications.\n\nTon porte-clés attendra la prochaine séance. L’adulte en cherche d’abord la cause avec la leçon « Lire un défaut et entretenir sa machine » du parcours complet."
                 },
                 {
                   "title": "Laisser finir",
@@ -395,7 +395,7 @@
             },
             "en": {
               "title": "Start and watch the first layer",
-              "summary": "With the adult, check the machine, start printing your keychain and recognise a good first layer. If something goes wrong, the preloaded otter takes over.",
+              "summary": "With the adult, check the machine, watch them start printing your keychain and recognise a good first layer. If something goes wrong, the preloaded otter takes over.",
               "steps": [
                 {
                   "title": "Safety: door closed until the end",
@@ -427,7 +427,7 @@
                 },
                 {
                   "title": "Start",
-                  "instruction": "The adult checks that the sheet is in place, the door is closed and hands are out, and stays in front of the machine. Then they invite you to press the start button. Check its exact name on your screen. If the print started on its own, follow the steps in “Read before starting”.\n\nThe machine first heats up and gets ready: this can take a few minutes. Be patient and keep your distance."
+                  "instruction": "The adult checks that the sheet is in place, the door is closed and hands are out, and stays in front of the machine. You step back and watch from a distance. Then the adult presses the start button themselves. Check its exact name on your screen. If the print started on its own, follow the steps in “Read before starting”.\n\nThe machine first heats up and gets ready: this can take a few minutes. Be patient and keep your distance."
                 },
                 {
                   "title": "Watch the first layer",
@@ -435,7 +435,7 @@
                 },
                 {
                   "title": "If the first layer comes loose or the file is not ready",
-                  "instruction": "This happens, even to people who have been printing for a long time.\n\nIf the first layer comes loose, tell the adult: they stop the print from the screen. Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door, take out the sheet and remove the failed plastic, outside the machine. If they see plastic stuck around the nozzle, we do not start anything else today.\n\nTo start the preloaded otter, the adult first puts the clean sheet back, textured side up and flat. Then redo the checks of the “Start” step: sheet checked, door closed, hands out, and an adult in front of the machine. Then, when the adult invites you, open the Files icon, Local tab, and choose ECC2_otter_PLA. It takes about 22 minutes, in 18 layers, and Elegoo has already prepared it. If it was the keychain file that was not ready, start straight away with these checks.\n\nYour keychain will wait for the next session. The adult first looks for the cause with the “Read a defect and maintain the machine” lesson of the full course."
+                  "instruction": "This happens, even to people who have been printing for a long time.\n\nIf the first layer comes loose, tell the adult: they stop the print from the screen. Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door, take out the sheet and remove the failed plastic, outside the machine. If they see plastic stuck around the nozzle, we do not start anything else today.\n\nTo start the preloaded otter, the adult first puts the clean sheet back, textured side up and flat. Then redo the checks of the “Start” step: sheet checked, door closed, hands out, and an adult in front of the machine. Then, when the adult invites you, open the Files icon, Local tab, and choose ECC2_otter_PLA. It takes about 22 minutes, in 18 layers, and Elegoo has already prepared it. Then step back: the adult presses the start button themselves, as in the “Start” step. If it was the keychain file that was not ready, start straight away with these checks.\n\nYour keychain will wait for the next session. The adult first looks for the cause with the “Read a defect and maintain the machine” lesson of the full course."
                 },
                 {
                   "title": "Let it finish",
@@ -598,11 +598,11 @@
                 },
                 {
                   "title": "Ranger l’atelier",
-                  "instruction": "Vérifie avec l’adulte : la tôle est propre et à plat, la porte est fermée, la clé USB est rangée. Les chutes et la purge sont jetées, et les petites pièces sont rangées hors de portée des enfants de moins de 3 ans. Aérez la pièce.\n\nSi la prochaine séance est dans plusieurs jours, l’adulte décide s’il décharge le filament. Le déchargement chauffe la buse : il suit la leçon « Charger et décharger le PLA » du parcours complet."
+                  "instruction": "Vérifie avec l’adulte : la tôle est propre et à plat, la porte est fermée, l’adulte a retiré la clé USB de la machine et l’a rangée. Les chutes et la purge sont jetées, et les petites pièces sont rangées hors de portée des enfants de moins de 3 ans. Aérez la pièce.\n\nSi la prochaine séance est dans plusieurs jours, l’adulte décide s’il décharge le filament. Le déchargement chauffe la buse : il suit la leçon « Charger et décharger le PLA » du parcours complet."
                 },
                 {
                   "title": "Découvrir la suite",
-                  "instruction": "Voici ce que tu pourras apprendre ensuite, quand vous le déciderez ensemble :\n- le parcours « Premiers pas avec l’imprimante 3D — Centauri Carbon 2 » : charger le filament en copilote, trancher un cube, le mesurer, et imprimer une plaque en deux couleurs si tu as le CANVAS ;\n- le parcours FreeCAD : dessiner tes propres pièces, puis les imprimer.\n\nPrévois un deuxième anneau : le parcours complet fabrique un autre porte-clés."
+                  "instruction": "Voici ce que tu pourras apprendre ensuite, quand vous le déciderez ensemble :\n- le parcours « Premiers pas avec l’imprimante 3D — Centauri Carbon 2 » : charger le filament en copilote, trancher un cube, le mesurer, et imprimer une plaque en deux couleurs si tu as le CANVAS ;\n- le parcours FreeCAD : dessiner tes propres pièces, puis les imprimer ;\n- le gabarit « Porte-clés à texte » de Prométhée, un modèle tout prêt que tu règles. Tu tapes ton texte, ton navigateur fabrique le fichier portecles.stl et tu le télécharges. Prométhée n’enregistre pas ton texte et ne l’envoie nulle part, et le fichier ne va pas dans la bibliothèque. Mêmes règles : des initiales ou un pseudo inventé, jamais ton prénom, ton nom, ton adresse ou ton école.\n\nPrévois un deuxième anneau : le parcours complet fabrique un autre porte-clés."
                 },
                 {
                   "title": "Choisir le prochain pas",
@@ -632,11 +632,11 @@
                 },
                 {
                   "title": "Tidy the workshop",
-                  "instruction": "Check with the adult: the sheet is clean and flat, the door is closed, the USB stick is put away. Scraps and purge waste are thrown away, and small parts are stored out of reach of children under 3. Air the room.\n\nIf the next session is several days away, the adult decides whether to unload the filament. Unloading heats the nozzle: they follow the “Load and unload PLA” lesson of the full course."
+                  "instruction": "Check with the adult: the sheet is clean and flat, the door is closed, the adult has taken the USB stick out of the machine and put it away. Scraps and purge waste are thrown away, and small parts are stored out of reach of children under 3. Air the room.\n\nIf the next session is several days away, the adult decides whether to unload the filament. Unloading heats the nozzle: they follow the “Load and unload PLA” lesson of the full course."
                 },
                 {
                   "title": "Discover what comes next",
-                  "instruction": "Here is what you can learn next, when you decide together:\n- the “First steps with the 3D printer — Centauri Carbon 2” course: load the filament as co-pilot, slice a cube, measure it, and print a plate in two colours if you have the CANVAS;\n- the FreeCAD course: draw your own parts, then print them.\n\nKeep a second ring: the full course makes another keychain."
+                  "instruction": "Here is what you can learn next, when you decide together:\n- the “First steps with the 3D printer — Centauri Carbon 2” course: load the filament as co-pilot, slice a cube, measure it, and print a plate in two colours if you have the CANVAS;\n- the FreeCAD course: draw your own parts, then print them;\n- Prométhée’s “Text keychain” template, a ready-made model that you adjust. You type your text, your browser makes the portecles.stl file and you download it. Prométhée does not save your text or send it anywhere, and the file does not go into the library. Same rules: initials or a made-up nickname, never your first name, your surname, your address or your school.\n\nKeep a second ring: the full course makes another keychain."
                 },
                 {
                   "title": "Choose the next step",

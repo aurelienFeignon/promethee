@@ -51,6 +51,8 @@ Avant la séance de premier démarrage, l’adulte décide s’il met à jour le
 - Pied à coulisse électronique : sa pile bouton reste dans l’appareil fermé, rangé hors de portée des petits ; pile avalée, le 15 immédiatement.
 - L’enfant le dit tout de suite à l’adulte s’il se brûle, même un peu, ou si quelque chose entre dans son œil : ce n’est jamais une faute.
 - Petites pièces, vis, purge et chutes de plastique : rangées ou jetées hors de portée des enfants de moins de 3 ans de la maison.
+- **Lancement (décision du 26/12/2026)** : seul l’adulte appuie sur le bouton de lancement de l’impression, sur l’écran de la machine. L’enfant peut choisir le fichier à l’écran quand l’adulte l’y invite, puis il recule et regarde à distance.
+- **Clé USB (décision du 26/12/2026)** : clé formatée en FAT32, de 16 Go au plus, fichier à la racine avec un nom court sans caractère spécial ; si la machine ne la lit pas, on essaie une autre clé plus petite, et l’adulte vérifie ce point. Les 32 Go cités ailleurs concernent d’autres machines Elegoo. Règle commune à `3d-printer-start` et `my-first-print`, aucune source n’imposant qui exporte : l’enfant peut exporter le G-code sur l’ordinateur, l’adulte à côté ; c’est toujours l’adulte qui branche et retire la clé sur la machine.
 - Le bouton `Print` des trancheurs peut lancer l’impression dès l’envoi. Les leçons exigent avant le clic : tôle vérifiée, porte fermée, mains dehors, adulte devant la machine.
 - Le CANVAS est en haut de la machine (743 mm de haut pour le Combo). L’enfant ne monte jamais sur une chaise ni sur un escabeau : l’adulte fait les gestes en hauteur.
 - Règle 6 de l’atelier : fumée, odeur de brûlé ou bruit anormal, l’enfant sort de la pièce et l’adulte débranche la machine à la prise murale ou à la multiprise. La pièce est aérée après chaque impression.
@@ -88,7 +90,7 @@ Elegoo :
 - [Manuel Centauri Carbon 2 V2.0 (PDF)](https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/Centauri%20Carbon%202%20Combo/Centauri%20Carbon%202%20User%20Manual%20English-V2.0.pdf)
 - [Manuel Centauri Carbon 2 Combo V3.0 (PDF)](https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/Centauri%20Carbon%202%20Combo/Centauri%20Carbon%202%20Combo%20User%20Manual-English-V3.0.pdf)
 - [Fiche produit et contenu de la boîte](https://eu.elegoo.com/products/centauri-carbon-2)
-- [Wiki Centauri 2 Series](https://wiki.elegoo.com/en/centauri-carbon-2-combo) et [FAQ CC2 Combo](https://wiki.elegoo.com/en/faq/centauri-carbon-2-combo)
+- [Wiki Centauri 2 Series](https://wiki.elegoo.com/en/centauri-carbon-2-combo) et [FAQ CC2 Combo](https://wiki.elegoo.com/en/faq/centauri-carbon-2-combo) : clé USB FAT32 de 16 Go au plus, fichier à la racine, nom court sans caractère spécial
 - [Connexion LAN et WAN, ElegooSlicer et Matrix](https://wiki.elegoo.com/en/centauri-carbon-2-combo/how-to-connect-the-printer-using-elegoo-slicer-and-elegoo-matrix-app)
 - [Chargement bloqué et numéros des porte-bobines](https://wiki.elegoo.com/en/centauri-carbon-2-combo/troubleshooting/filament-load-is-stuck)
 - [Contrôle du diamètre du filament](https://wiki.elegoo.com/en/centauri-carbon-2-combo/filament-diameter-inspection-guide)

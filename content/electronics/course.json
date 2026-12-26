@@ -26,6 +26,64 @@
       },
       "lessons": [
         {
+          "slug": "electrical-safety",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Les règles de sécurité électrique",
+              "summary": "Avant tout montage, trie des piles et repère les bons gestes : quelles piles utiliser, ce qu’on ne fait jamais, et quoi faire si une pile chauffe ou coule.",
+              "steps": [
+                {
+                  "title": "Sécurité : les règles de l’atelier",
+                  "instruction": "Lis ces règles à voix haute avec l’adulte. Elles valent pour toutes les leçons d’électronique, sur papier comme pour un vrai montage.\n\n- Jamais de prise murale ni de secteur : le courant vient seulement de piles ou du câble USB de la carte.\n- Jamais d’objet en métal entre les deux bouts d’une pile, et pas de pile en vrac dans une poche. Le métal fait un court-circuit, un passage direct pour le courant : la pile chauffe fort.\n- On n’ouvre, n’écrase, ne perce et ne recharge jamais une pile. Jamais de pile près du feu.\n- On ne touche pas un circuit branché. On ne laisse jamais la carte branchée sans surveillance.\n\nPile chaude, odeur, fumée ou pile qui coule : ne touche plus rien et appelle l’adulte. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Trier les piles",
+                  "instruction": "Dans ton carnet, trace deux colonnes : « Oui à l’atelier » et « Non ». Range chaque proposition dans une colonne :\n1. deux piles AAA alcalines neuves, de la même marque ;\n2. une pile AA neuve avec une pile AA usée ;\n3. deux piles AA alcalines neuves, de deux marques différentes ;\n4. une pile rechargeable ;\n5. une pile au lithium ;\n6. le boîtier pour 2 piles AAA et le câble USB fournis avec la micro:bit ;\n7. une batterie externe ou un chargeur de téléphone.\n\nLa règle : seulement des piles AA ou AAA, alcalines ou zinc, toutes neuves et de la même marque. Jamais de pile au lithium ni de pile rechargeable : c’est la règle de l’atelier. Pour la micro:bit, seulement son boîtier à piles et son câble USB, jamais de chargeur ni de batterie externe."
+                },
+                {
+                  "title": "Repérer les bons gestes",
+                  "instruction": "Pour chaque situation, écris « bon geste » ou « stop », puis la règle qui va avec :\n1. Sam met des piles dans sa poche, avec ses clés.\n2. Avant de déplacer un fil, Sam débranche les piles.\n3. Une pile devient chaude : Sam la sort pour la regarder.\n4. La carte reste branchée pendant que tout le monde va goûter.\n5. Les piles neuves restent dans leur emballage, rangées.\n6. Pour aller plus vite, Sam branche son montage sur un chargeur de téléphone."
+                },
+                {
+                  "title": "Savoir quoi faire",
+                  "instruction": "Lis avec l’adulte ce qu’on fait si quelque chose arrive, puis recopie les mots-clés dans le carnet :\n- liquide d’une pile sur la peau ou dans l’œil : on rince à l’eau pendant au moins 15 minutes. Pour l’œil, l’adulte appelle le 15 ;\n- les piles bouton, petites, rondes et plates, sont rangées loin des petits enfants, même usées. Pile avalée, ou un doute : l’adulte appelle le 15 immédiatement.\n\nDeux limites du matériel. Le watt (W) mesure la puissance : l’atelier utilise des résistances 1/4 W, et l’outil « Vérifier mon schéma » compte avec cette valeur. Le milliampère (mA) mesure le courant : la broche 3V de la micro:bit fournit au plus 100 mA."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Dans la colonne « Oui à l’atelier », il y a seulement les propositions 1 et 6. La 3 va dans « Non » même si les piles sont neuves : on ne mélange pas deux marques. Les situations 2 et 5 sont de bons gestes ; 1, 3, 4 et 6 sont des « stop ».\n\nSans regarder le carnet, dis à l’adulte ce que tu fais si une pile chauffe : tu ne touches plus rien et tu appelles l’adulte. Si une réponse diffère, relis la règle qui va avec : ce n’est pas grave."
+                }
+              ]
+            },
+            "en": {
+              "title": "Electrical safety rules",
+              "summary": "Before any circuit, sort batteries and spot the right moves: which batteries to use, what we never do, and what to do if a battery gets hot or leaks.",
+              "steps": [
+                {
+                  "title": "Safety: the workshop rules",
+                  "instruction": "Read these rules aloud with the adult. They apply to every electronics lesson, on paper as well as for a real circuit.\n\n- Never a wall socket or mains power: the current comes only from batteries or from the board’s USB cable.\n- Never a metal object between the two ends of a battery, and no loose batteries in a pocket. Metal makes a short circuit, a direct path for the current: the battery gets very hot.\n- We never open, crush, pierce or recharge a battery. Never a battery near a fire.\n- We do not touch a connected circuit. We never leave the board plugged in without someone watching.\n\nA hot battery, a smell, smoke or a leaking battery: do not touch anything else and call the adult. It is never your fault."
+                },
+                {
+                  "title": "Sort the batteries",
+                  "instruction": "In your notebook, draw two columns: “Yes in the workshop” and “No”. Put each item in a column:\n1. two new AAA alkaline batteries of the same brand;\n2. a new AA battery with a used AA battery;\n3. two new AA alkaline batteries of two different brands;\n4. a rechargeable battery;\n5. a lithium battery;\n6. the 2 × AAA battery pack and the USB cable supplied with the micro:bit;\n7. a power bank or a phone charger.\n\nThe rule: only AA or AAA batteries, alkaline or zinc, all new and of the same brand. Never a lithium battery or a rechargeable battery: that is the workshop rule. For the micro:bit, only its battery pack and its USB cable, never a charger or a power bank."
+                },
+                {
+                  "title": "Spot the right moves",
+                  "instruction": "For each situation, write “right move” or “stop”, then the rule that goes with it:\n1. Sam puts batteries in a pocket, with keys.\n2. Before moving a wire, Sam disconnects the batteries.\n3. A battery gets hot: Sam takes it out to look at it.\n4. The board stays plugged in while everyone goes for a snack.\n5. The new batteries stay in their packaging, put away.\n6. To go faster, Sam plugs the circuit into a phone charger."
+                },
+                {
+                  "title": "Know what to do",
+                  "instruction": "Read with the adult what to do if something happens, then copy the keywords into the notebook:\n- liquid from a battery on the skin or in the eye: rinse with water for at least 15 minutes. For the eye, the adult calls 15;\n- button batteries, small, round and flat, are kept away from young children, even when used. A swallowed battery, or any doubt: the adult calls 15 immediately.\n\nTwo limits of the equipment. The watt (W) measures power: the workshop uses 1/4 W resistors, and the “Check my diagram” tool counts with this value. The milliampere (mA) measures current: the micro:bit’s 3V pin supplies at most 100 mA."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The “Yes in the workshop” column holds only items 1 and 6. Item 3 goes in “No” even though the batteries are new: we do not mix two brands. Situations 2 and 5 are right moves; 1, 3, 4 and 6 are “stop”.\n\nWithout looking at the notebook, tell the adult what you do if a battery gets hot: you do not touch anything else and you call the adult. If an answer is different, read the matching rule again: it does not matter."
+                }
+              ]
+            }
+          }
+        },
+        {
           "slug": "closed-circuit",
           "minutes": 15,
           "translations": {
@@ -85,7 +143,7 @@
               "steps": [
                 {
                   "title": "Préparer le circuit virtuel",
-                  "instruction": "Prépare le dessin de la boucle fermée. Sans simulateur, dessine les deux versions côte à côte. Dans le symbole de la LED, le côté marqué par un trait est la cathode.\n\nDans le simulateur, place une source de 5 V, une résistance de 330 Ω et une LED rouge en série. Repère les deux bornes de la LED sur son symbole."
+                  "instruction": "Prépare le dessin de la boucle fermée. Sans simulateur, dessine les deux versions côte à côte. Dans le symbole de la LED, le côté marqué par un trait est la cathode.\n\nDans le simulateur, place une source de 5 V, une résistance de 330 Ω et une LED rouge en série. Repère les deux bornes de la LED sur son symbole. Pour un vrai montage, l’atelier utilise des résistances 1/4 W."
                 },
                 {
                   "title": "Tester les deux sens",
@@ -107,7 +165,7 @@
               "steps": [
                 {
                   "title": "Prepare a virtual circuit",
-                  "instruction": "Have the closed-loop drawing ready. Without a simulator, draw the two versions side by side. On the LED symbol, the side marked with a bar is the cathode.\n\nIn the simulator, place a 5 V source, a 330 Ω resistor and a red LED in series. Find the two terminals of the LED on its symbol."
+                  "instruction": "Have the closed-loop drawing ready. Without a simulator, draw the two versions side by side. On the LED symbol, the side marked with a bar is the cathode.\n\nIn the simulator, place a 5 V source, a 330 Ω resistor and a red LED in series. Find the two terminals of the LED on its symbol. For a real circuit, the workshop uses 1/4 W resistors."
                 },
                 {
                   "title": "Try both directions",
@@ -135,7 +193,7 @@
               "steps": [
                 {
                   "title": "Noter les hypothèses",
-                  "instruction": "Prépare le schéma de la LED, sa résistance et une calculatrice. On utilise un modèle simplifié où la LED rouge prend environ 2 V. Pour calculer le courant, travaille avec les 3 V de la résistance.\n\nPour ce calcul, prends une source de 5 V et suppose une chute de 2 V dans la LED rouge. Il reste environ 3 V aux bornes de la résistance."
+                  "instruction": "Prépare le schéma de la LED, sa résistance et une calculatrice. Pour un vrai montage, l’atelier utilise des résistances 1/4 W. On utilise un modèle simplifié où la LED rouge prend environ 2 V. Pour calculer le courant, travaille avec les 3 V de la résistance.\n\nPour ce calcul, prends une source de 5 V et suppose une chute de 2 V dans la LED rouge. Il reste environ 3 V aux bornes de la résistance."
                 },
                 {
                   "title": "Calculer puis convertir",
@@ -157,7 +215,7 @@
               "steps": [
                 {
                   "title": "Write down the assumptions",
-                  "instruction": "Have the LED and resistor diagram and a calculator ready. We use a simplified model in which about 2 V is across the red LED. Use the remaining 3 V across the resistor to calculate the current.\n\nFor this estimate, use a 5 V source and assume a 2 V drop across the red LED. About 3 V remains across the resistor."
+                  "instruction": "Have the LED and resistor diagram and a calculator ready. For a real circuit, the workshop uses 1/4 W resistors. We use a simplified model in which about 2 V is across the red LED. Use the remaining 3 V across the resistor to calculate the current.\n\nFor this estimate, use a 5 V source and assume a 2 V drop across the red LED. About 3 V remains across the resistor."
                 },
                 {
                   "title": "Calculate and convert",

@@ -135,6 +135,15 @@
       "source": {
         "course": "my-first-print",
         "lesson": "hello-printer",
+        "step": 3
+      },
+      "fr": "Seul l’adulte appuie sur le bouton de lancement de l’impression.",
+      "en": "Only the adult presses the print start button."
+    },
+    {
+      "source": {
+        "course": "my-first-print",
+        "lesson": "hello-printer",
         "step": 4
       },
       "fr": "Pas d’impression la nuit ni sans adulte à la maison.",
@@ -413,8 +422,17 @@
         "lesson": "slice-calibration-cube",
         "step": 8
       },
-      "fr": "La clé doit être formatée en FAT32, un format que la machine sait lire, et faire 16 Go au plus. L’adulte vérifie ce point.",
-      "en": "The stick must be formatted as FAT32, a format the machine can read, and be 16 GB or smaller. The adult checks this."
+      "fr": "La clé doit être formatée en FAT32 et faire 16 Go au plus. Si la machine ne la lit pas, essaie une autre clé plus petite. L’adulte vérifie ce point.",
+      "en": "The stick must be formatted as FAT32 and be 16 GB or smaller. If the machine cannot read it, try another, smaller stick. The adult checks this."
+    },
+    {
+      "source": {
+        "course": "3d-printer-start",
+        "lesson": "slice-calibration-cube",
+        "step": 8
+      },
+      "fr": "Tu peux exporter le G-code sur l’ordinateur, l’adulte à côté. C’est toujours l’adulte qui branche et retire la clé sur la machine.",
+      "en": "You can export the G-code on the computer, with the adult next to you. The adult is always the one who plugs the stick into the machine and takes it out."
     },
     {
       "source": {

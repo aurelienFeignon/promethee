@@ -63,7 +63,7 @@
                 },
                 {
                   "title": "Écrire les règles de l’atelier",
-                  "instruction": "Recopie ces six règles dans le carnet, en mots-clés si tu préfères :\n\n1. L’adulte branche, allume, lance et arrête la machine. Tu appuies sur un bouton seulement quand il t’y invite.\n2. Porte fermée pendant l’impression, mains dehors : la machine brûle et bouge.\n3. Pas de main dans la machine si l’écran affiche une buse au-dessus de 45 °C ou un plateau au-dessus de 40 °C.\n4. On décolle la pièce hors de la machine, une fois tout refroidi.\n5. Pas d’impression la nuit ni sans adulte à la maison.\n6. Fumée, odeur de brûlé ou bruit anormal : tu sors de la pièce et tu préviens l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance. Tu te brûles ou quelque chose entre dans ton œil : tu le dis tout de suite, ce n’est jamais une faute.\n\nRecopie aussi : « Outils coupants : l’adulte », « Lunettes pour couper », « 20 min : pas le nez devant », « On aère », « Petites pièces rangées ».\n\nSignez les règles tous les deux."
+                  "instruction": "Recopie ces six règles dans le carnet, en mots-clés si tu préfères :\n\n1. L’adulte branche, allume, lance et arrête la machine. Tu appuies sur un bouton seulement quand il t’y invite. Seul l’adulte appuie sur le bouton de lancement de l’impression.\n2. Porte fermée pendant l’impression, mains dehors : la machine brûle et bouge.\n3. Pas de main dans la machine si l’écran affiche une buse au-dessus de 45 °C ou un plateau au-dessus de 40 °C.\n4. On décolle la pièce hors de la machine, une fois tout refroidi.\n5. Pas d’impression la nuit ni sans adulte à la maison.\n6. Fumée, odeur de brûlé ou bruit anormal : tu sors de la pièce et tu préviens l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance. Tu te brûles ou quelque chose entre dans ton œil : tu le dis tout de suite, ce n’est jamais une faute.\n\nRecopie aussi : « Outils coupants : l’adulte », « Lunettes pour couper », « 20 min : pas le nez devant », « On aère », « Petites pièces rangées ».\n\nSignez les règles tous les deux."
                 },
                 {
                   "title": "Où est la fiche ?",
@@ -129,7 +129,7 @@
                 },
                 {
                   "title": "Write the workshop rules",
-                  "instruction": "Copy these six rules into the notebook, as keywords if you prefer:\n\n1. The adult plugs in, switches on, starts and stops the machine. You press a button only when they invite you to.\n2. Door closed during the print, hands out: the machine burns and moves.\n3. No hand inside the machine if the screen shows the nozzle above 45 °C or the bed above 40 °C.\n4. Remove the part outside the machine, once everything has cooled.\n5. No printing at night or without an adult at home.\n6. Smoke, a burning smell or an unusual noise: you leave the room and tell the adult. They unplug the machine at the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade. After that, nothing is restarted during the session. You burn yourself or something gets in your eye: you say so straight away, it is never your fault.\n\nAlso copy: “Sharp tools: the adult”, “Glasses for cutting”, “20 min: no nose in front”, “We air the room”, “Small parts put away”.\n\nBoth of you sign the rules."
+                  "instruction": "Copy these six rules into the notebook, as keywords if you prefer:\n\n1. The adult plugs in, switches on, starts and stops the machine. You press a button only when they invite you to. Only the adult presses the print start button.\n2. Door closed during the print, hands out: the machine burns and moves.\n3. No hand inside the machine if the screen shows the nozzle above 45 °C or the bed above 40 °C.\n4. Remove the part outside the machine, once everything has cooled.\n5. No printing at night or without an adult at home.\n6. Smoke, a burning smell or an unusual noise: you leave the room and tell the adult. They unplug the machine at the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade. After that, nothing is restarted during the session. You burn yourself or something gets in your eye: you say so straight away, it is never your fault.\n\nAlso copy: “Sharp tools: the adult”, “Glasses for cutting”, “20 min: no nose in front”, “We air the room”, “Small parts put away”.\n\nBoth of you sign the rules."
                 },
                 {
                   "title": "Where is the sheet?",
@@ -598,7 +598,7 @@
           "translations": {
             "fr": {
               "title": "Imprimer un modèle préchargé",
-              "summary": "Lance avec l’adulte un modèle déjà préparé par Elegoo et observe la première couche à travers la vitre.",
+              "summary": "Choisis avec l’adulte un modèle déjà préparé par Elegoo, regarde-le lancer l’impression et observe la première couche à travers la vitre.",
               "steps": [
                 {
                   "title": "Sécurité : porte fermée jusqu’à la fin",
@@ -626,7 +626,7 @@
                 },
                 {
                   "title": "Lancer l’impression",
-                  "instruction": "L’adulte vérifie que la tôle est en place, que la porte est fermée et que les mains sont dehors, et il reste devant la machine. Puis il t’invite à appuyer sur le bouton de lancement. Son nom exact est à vérifier sur ton écran.\n\nLa machine peut d’abord chauffer et se préparer avant de déposer la première ligne. Patiente en restant à distance."
+                  "instruction": "L’adulte vérifie que la tôle est en place, que la porte est fermée et que les mains sont dehors, et il reste devant la machine. Toi, tu recules et tu regardes à distance. Puis l’adulte appuie lui-même sur le bouton de lancement. Son nom exact est à vérifier sur ton écran.\n\nLa machine peut d’abord chauffer et se préparer avant de déposer la première ligne. Patiente en restant à distance."
                 },
                 {
                   "title": "Observer la première couche",
@@ -648,7 +648,7 @@
             },
             "en": {
               "title": "Print a preloaded model",
-              "summary": "With the adult, start a model already prepared by Elegoo and watch the first layer through the glass.",
+              "summary": "Choose a model already prepared by Elegoo with the adult, watch them start the print and watch the first layer through the glass.",
               "steps": [
                 {
                   "title": "Safety: door closed until the end",
@@ -676,7 +676,7 @@
                 },
                 {
                   "title": "Start the print",
-                  "instruction": "The adult checks that the sheet is in place, that the door is closed and that hands are out, and stays in front of the machine. Then they invite you to press the start button. Check its exact name on your screen.\n\nThe machine may heat up and get ready before laying down the first line. Be patient and keep your distance."
+                  "instruction": "The adult checks that the sheet is in place, that the door is closed and that hands are out, and stays in front of the machine. You step back and watch from a distance. Then the adult presses the start button themselves. Check its exact name on your screen.\n\nThe machine may heat up and get ready before laying down the first line. Be patient and keep your distance."
                 },
                 {
                   "title": "Watch the first layer",
@@ -851,7 +851,7 @@
                 },
                 {
                   "title": "Si tu imprimes par clé USB",
-                  "instruction": "Exporte le G-code : Exporter le fichier G-code (Export G-code file) dans OrcaSlicer, Export G-code dans ElegooSlicer. Enregistre le fichier à la racine de la clé, c’est-à-dire pas dans un dossier, avec un nom court sans accent ni caractère spécial, par exemple cube20.gcode.\n\nLa clé doit être formatée en FAT32, un format que la machine sait lire, et faire 16 Go au plus. L’adulte vérifie ce point."
+                  "instruction": "La clé doit être formatée en FAT32 et faire 16 Go au plus. Si la machine ne la lit pas, essaie une autre clé plus petite. L’adulte vérifie ce point.\n\nTu peux exporter le G-code sur l’ordinateur, l’adulte à côté. C’est toujours l’adulte qui branche et retire la clé sur la machine.\n\nExporte le G-code : Exporter le fichier G-code (Export G-code file) dans OrcaSlicer, Export G-code dans ElegooSlicer. Enregistre le fichier à la racine de la clé, c’est-à-dire pas dans un dossier, avec un nom court sans accent ni caractère spécial, par exemple cube20.gcode."
                 },
                 {
                   "title": "Si tu utilises le réseau local",
@@ -905,7 +905,7 @@
                 },
                 {
                   "title": "If you print from a USB stick",
-                  "instruction": "Export the G-code: Export G-code file in OrcaSlicer, Export G-code in ElegooSlicer. Save the file at the root of the stick, meaning not inside a folder, with a short name without accents or special characters, for example cube20.gcode.\n\nThe stick must be formatted as FAT32, a format the machine can read, and be 16 GB or smaller. The adult checks this."
+                  "instruction": "The stick must be formatted as FAT32 and be 16 GB or smaller. If the machine cannot read it, try another, smaller stick. The adult checks this.\n\nYou can export the G-code on the computer, with the adult next to you. The adult is always the one who plugs the stick into the machine and takes it out.\n\nExport the G-code: Export G-code file in OrcaSlicer, Export G-code in ElegooSlicer. Save the file at the root of the stick, meaning not inside a folder, with a short name without accents or special characters, for example cube20.gcode."
                 },
                 {
                   "title": "If you use the local network",
@@ -941,7 +941,7 @@
                 },
                 {
                   "title": "Si tu imprimes par clé USB",
-                  "instruction": "Insère la clé dans la machine. Ouvre Fichiers, onglet USB, et choisis cube20.gcode.\n\nUn appui long sur le fichier le copie dans la mémoire de la machine : utile si tu veux le réimprimer sans la clé."
+                  "instruction": "L’adulte branche la clé sur le port USB de la machine. Ouvre Fichiers, onglet USB, et choisis cube20.gcode.\n\nUn appui long sur le fichier le copie dans la mémoire de la machine : utile si tu veux le réimprimer sans la clé."
                 },
                 {
                   "title": "Si tu utilises le réseau local ou le cloud",
@@ -987,7 +987,7 @@
                 },
                 {
                   "title": "If you print from a USB stick",
-                  "instruction": "Insert the stick into the machine. Open Files, USB tab, and choose cube20.gcode.\n\nA long press on the file copies it into the machine’s memory: useful if you want to print it again without the stick."
+                  "instruction": "The adult plugs the stick into the machine’s USB port. Open Files, USB tab, and choose cube20.gcode.\n\nA long press on the file copies it into the machine’s memory: useful if you want to print it again without the stick."
                 },
                 {
                   "title": "If you use the local network or the cloud",
