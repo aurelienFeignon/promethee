@@ -194,6 +194,16 @@ describe('the refusals of a diagram', () => {
         label: 'pile 9 V',
       }),
     ).toEqual([{ code: 'source-not-allowed', part: 'B1' }])
+    // « batterie12v », glued to its word, is still read at 12 V.
+    expect(
+      refusal({
+        id: 'B1',
+        kind: 'battery',
+        cell: 'AA',
+        count: 2,
+        label: 'batterie12v',
+      }),
+    ).toEqual([{ code: 'source-not-allowed', part: 'B1' }])
     // A written 12v on a holder: above 6 V.
     expect(
       refusal({

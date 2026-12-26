@@ -135,8 +135,8 @@ function voltages(text: string) {
   return [
     ...text.matchAll(
       // « 3,7 V », « 230VAC », and « 3V7 », the decimal in place of its V;
-      // not a name glued to a letter, like « esp32v2 » or « rp2040v1 ».
-      /(?<![a-z\d])(\d+)v(\d+)\b|(?<![a-z\d])(\d+(?:[.,]\d+)?)[ -]?(k?)v(?:olts?|ac|ca|dc|cc|rms)?\b/g,
+      // « 3V7 » not glued to a name, like « esp32v2 » or « rp2040v1 ».
+      /(?<![a-z\d])(\d+)v(\d+)\b|(\d+(?:[.,]\d+)?)[ -]?(k?)v(?:olts?|ac|ca|dc|cc|rms)?\b/g,
     ),
   ].map(([, whole, tenths, value, kilo]) =>
     whole !== undefined
