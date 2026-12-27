@@ -311,6 +311,30 @@ export const learning = {
     locale: 'fr',
     result: null,
   },
+  /** A quiz of a lesson that opens a tool, before any attempt. */
+  quiz: {
+    locale: 'fr',
+    questions: [
+      {
+        prompt: 'Qui lance l’impression ?',
+        choices: { a: 'L’adulte', b: 'L’enfant seul', c: 'Personne' },
+      },
+      {
+        prompt: 'Que fait-on si ça sent le brûlé ?',
+        choices: {
+          a: 'On attend la fin',
+          b: 'On sort et on prévient l’adulte',
+          c: 'On ouvre la machine',
+        },
+      },
+      {
+        prompt: 'Quelle hauteur de couche ?',
+        choices: { a: '0,05 mm', b: '1 mm', c: '0,20 mm' },
+      },
+    ],
+    passed: false,
+    attempt: null as object | null,
+  },
   artifacts: {
     entries: [
       {

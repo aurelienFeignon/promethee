@@ -80,6 +80,7 @@ function everyRead() {
     [`GET ${lessonPath}/bookmark`]: { body: { step: 2, furthestStep: 2 } },
     [`GET ${lessonPath}/completion`]: { body: { completedAt: null } },
     [`GET ${lessonPath}/exercise`]: { body: learning.exercise },
+    [`GET ${lessonPath}/quiz`]: { body: learning.quiz },
     [`GET ${lessonPath}/realization`]: { body: { realization: null } },
     'GET /artifacts': { body: learning.artifacts },
   })
@@ -110,7 +111,8 @@ it('names, gives a role and a 48 dp target to every control of each screen', asy
   report.course = await audit('Découverte')
   await home()
   await press('button', 'Reprendre la leçon')
-  report.lesson = await audit('Première esquisse')
+  // Once the quiz is read, which comes after the lesson.
+  report.lesson = await audit('Vérifier mes réponses', 'button')
   await home()
   await press('button', 'Projets')
   report.projects = await audit('Construire notre robot')

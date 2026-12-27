@@ -1,9 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { QueryClient, QueryKey } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import type { ExerciseChoice } from '@promethee/api-client'
+import type { ExerciseChoice, Quiz, QuizAnswers } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
-import { editCache, kept } from '../cache'
+import { editCache, kept, reads } from '../cache'
 import type { MobileClient } from '../api'
 import { useExclusive } from '../exclusive'
 import type { LessonSlugs } from '../navigation'
@@ -211,6 +211,43 @@ export function useExercise(lesson: LessonRef) {
     }),
   )
   return { exercise, answer }
+}
+
+/**
+ * The quiz of a lesson that opens a tool (ADR 0006, « Précisions des
+ * quiz »), with the last attempt, and its attempt mutation. Neither is
+ * kept on the phone: the attempt holds the child's answers, and the quiz
+ * needs the network.
+ */
+export function useQuiz(lesson: LessonRef) {
+  const language = useLanguage()
+  const queryClient = useQueryClient()
+  const prefix = learnerLessonKey('quiz', lesson)
+  const queryKey = [...prefix, language]
+  const quiz = useQuery({
+    queryKey,
+    ...reads('courses.read'),
+    queryFn: ({ signal }) => lesson.client.getQuiz(...slugs(lesson), signal),
+  })
+  const attempt = useExclusive(
+    useMutation({
+      mutationFn: (answers: QuizAnswers['answers']) =>
+        lesson.client.attemptQuiz(...slugs(lesson), answers),
+      async onSuccess(result) {
+        // Passed once, the quiz stays passed.
+        await editCache<Quiz | null>(queryClient, queryKey, (data) =>
+          data
+            ? { ...data, passed: data.passed || result.passed, attempt: result }
+            : data,
+        )
+        void queryClient.invalidateQueries({
+          queryKey: prefix,
+          predicate: ({ queryKey: key }) => key.at(-1) !== language,
+        })
+      },
+    }),
+  )
+  return { quiz, attempt }
 }
 
 export function useRealization(lesson: LessonRef) {

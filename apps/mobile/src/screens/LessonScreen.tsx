@@ -20,6 +20,7 @@ import {
   SketchDiagram,
 } from '../learning/FirstSketch'
 import { LessonExercise } from '../learning/LessonExercise'
+import { LessonQuiz } from '../learning/LessonQuiz'
 import { LessonCompletion, LessonRealization } from '../learning/LessonRecords'
 import { LessonSteps, ReadingBookmark } from '../learning/LessonSteps'
 import { FallbackNotice } from '../learning/parts'
@@ -46,8 +47,9 @@ import { labelText, space, touchSize, usePalette } from '../theme'
 
 /**
  * A lesson as on the site's lesson page: objective, steps to tick, diagram
- * and help when the lesson has them, reading bookmark, exercise,
- * realization, completion and the neighbouring lessons.
+ * and help when the lesson has them, reading bookmark, exercise, quiz of
+ * a lesson that opens a tool, realization, completion and the neighbouring
+ * lessons.
  */
 export function LessonScreen({
   learner,
@@ -133,6 +135,7 @@ export function LessonScreen({
             />
           )}
           <LessonExercise lesson={lessonRef} />
+          <LessonQuiz lesson={lessonRef} completed={completed} />
           <LessonRealization lesson={lessonRef} navigate={navigate} />
           <LessonCompletion
             lesson={lessonRef}

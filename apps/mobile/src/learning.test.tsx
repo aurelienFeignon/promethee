@@ -1,4 +1,4 @@
-import { BackHandler, ScrollView, View } from 'react-native'
+import { AccessibilityInfo, BackHandler, ScrollView, View } from 'react-native'
 import * as DocumentPicker from 'expo-document-picker'
 import {
   act,
@@ -6,6 +6,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from '@testing-library/react-native'
 import { App } from './App'
 import { CourseArt } from './learning/parts'
@@ -107,6 +108,8 @@ function lessonServer(overrides: Record<string, unknown> = {}) {
       }
       return { body: state.answer }
     },
+    // Most lessons open no tool: they have no quiz.
+    [`GET ${lessonPath}/quiz`]: { body: null },
     [`GET ${lessonPath}/realization`]: () => ({
       body: {
         realization: state.realization && {
@@ -727,4 +730,261 @@ it('turns an open lesson into « ask your parent » once its code is refused', a
   await waitFor(() =>
     expect(screen.queryByText('Crée une esquisse.')).toBeNull(),
   )
+})
+
+describe('quiz of a lesson that opens a tool', () => {
+  const quizPath = `${lessonPath}/quiz`
+  const failed = {
+    answers: ['a', 'a', 'c'],
+    passed: false,
+    questions: [
+      { correct: true },
+      { correct: false, explanation: 'On sort de la pièce et on prévient.' },
+      { correct: true },
+    ],
+  }
+  const passed = {
+    answers: ['a', 'b', 'c'],
+    passed: true,
+    questions: [{ correct: true }, { correct: true }, { correct: true }],
+  }
+  const submit = () =>
+    screen.getByRole('button', { name: 'Vérifier mes réponses' })
+  // A group of radios is no element of its own for the queries by role.
+  const question = (prompt: string) => screen.getByLabelText(prompt)
+  const choose = async (prompt: string, answer: string) =>
+    fireEvent.press(
+      within(question(prompt)).getByRole('radio', { name: answer }),
+    )
+  const answerAll = async (second: string) => {
+    await choose('Qui lance l’impression ?', 'L’adulte')
+    await choose('Que fait-on si ça sent le brûlé ?', second)
+    await choose('Quelle hauteur de couche ?', '0,20 mm')
+  }
+  const summaryOf = (text: string | RegExp) => screen.findByText(text)
+
+  /** A server correcting the attempts as the API does. */
+  function quizServer(overrides: Record<string, unknown> = {}) {
+    let last: typeof failed | typeof passed | null = null
+    return lessonServer({
+      [`GET ${quizPath}`]: () => ({
+        body: { ...learning.quiz, passed: last === passed, attempt: last },
+      }),
+      [`POST ${quizPath}/attempts`]: ({ body }: Sent) => {
+        const { answers } = body as { answers: string[] }
+        last = answers[1] === 'b' ? passed : failed
+        return { body: last }
+      },
+      ...overrides,
+    })
+  }
+
+  it('shows nothing when the lesson has no quiz', async () => {
+    const { calls } = lessonServer()
+    await openLessonFromResume()
+    await waitFor(() => expect(sentTo(calls, 'GET', quizPath)).toHaveLength(1))
+    await screen.findByRole('radio', { name: 'Une cote' })
+    expect(screen.queryByRole('header', { name: 'Quiz' })).toBeNull()
+    expect(screen.queryByText('Chargement du quiz…')).toBeNull()
+  })
+
+  it('waits for an answer to each question, and says so', async () => {
+    quizServer()
+    await openLessonFromResume()
+    expect(
+      await screen.findByRole('header', { name: 'Quiz' }),
+    ).toBeOnTheScreen()
+    await screen.findByLabelText('Quelle hauteur de couche ?')
+    expect(screen.getByText(/^Trois questions sur ce que/)).toBeOnTheScreen()
+    const help = 'Choisis une réponse à chacune des trois questions.'
+    expect(submit()).toBeDisabled()
+    expect(submit()).toHaveProp('accessibilityHint', help)
+    expect(screen.getByText(help)).toBeOnTheScreen()
+    await choose('Qui lance l’impression ?', 'L’adulte')
+    await choose('Quelle hauteur de couche ?', '0,20 mm')
+    expect(submit()).toBeDisabled()
+    expect(
+      within(question('Qui lance l’impression ?')).getByRole('radio', {
+        name: 'L’adulte',
+      }),
+    ).toBeChecked()
+    await choose('Que fait-on si ça sent le brûlé ?', 'On attend la fin')
+    expect(submit()).toBeEnabled()
+    expect(submit().props.accessibilityHint).toBeUndefined()
+    expect(screen.queryByText(help)).toBeNull()
+  })
+
+  it('corrects each question, announces the result, then passes on a retry', async () => {
+    const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility')
+    const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent')
+    const { calls } = quizServer()
+    await openLessonFromResume()
+    await screen.findByLabelText('Quelle hauteur de couche ?')
+    await answerAll('On attend la fin')
+    await fireEvent.press(submit())
+
+    const failure = /^Pas tout à fait/
+    expect(await summaryOf(failure)).toBeOnTheScreen()
+    expect(screen.getAllByText('Juste')).toHaveLength(2)
+    // The question to review and the label of the panel.
+    expect(screen.getAllByText('À revoir')).toHaveLength(2)
+    expect(
+      screen.getByText(/On sort de la pièce et on prévient\./),
+    ).toBeOnTheScreen()
+    // The answers are frozen; the summary is announced and focused.
+    expect(screen.getByRole('radio', { name: 'L’adulte' })).toBeDisabled()
+    expect(
+      screen.queryByRole('button', { name: 'Vérifier mes réponses' }),
+    ).toBeNull()
+    expect(announce).toHaveBeenCalledWith(expect.stringMatching(failure))
+    expect(focus).toHaveBeenCalledTimes(1)
+    expect(focus).toHaveBeenLastCalledWith(expect.anything(), 'focus')
+
+    // « Réessayer » clears the choices and focuses the first one.
+    await fireEvent.press(screen.getByRole('button', { name: 'Réessayer' }))
+    expect(screen.getByRole('radio', { name: 'L’adulte' })).not.toBeChecked()
+    expect(screen.queryByText('Juste')).toBeNull()
+    expect(submit()).toBeDisabled()
+    await waitFor(() => expect(focus).toHaveBeenCalledTimes(2))
+    expect(announce).toHaveBeenCalledTimes(1)
+
+    await answerAll('On sort et on prévient l’adulte')
+    await fireEvent.press(submit())
+    // Not completed yet: the summary asks to complete the lesson too.
+    expect(
+      await summaryOf(/^Quiz réussi ! Termine aussi la leçon/),
+    ).toBeOnTheScreen()
+    expect(screen.getAllByText('Juste')).toHaveLength(3)
+    expect(screen.getByText('Réussi')).toBeOnTheScreen()
+    expect(screen.queryByRole('button', { name: 'Réessayer' })).toBeNull()
+    expect(announce).toHaveBeenLastCalledWith(
+      expect.stringMatching(/^Quiz réussi/),
+    )
+    expect(
+      sentTo(calls, 'POST', `${quizPath}/attempts`).map(({ body }) => body),
+    ).toEqual([{ answers: ['a', 'a', 'c'] }, { answers: ['a', 'b', 'c'] }])
+  })
+
+  it('stays passed when the last attempt, corrected again, is wrong', async () => {
+    const { state } = lessonServer({
+      [`GET ${quizPath}`]: {
+        body: { ...learning.quiz, passed: true, attempt: failed },
+      },
+    })
+    state.completedAt = '2026-12-24T12:00:00.000Z'
+    await openLessonFromResume()
+    expect(
+      await summaryOf(
+        'Quiz réussi ! Cette leçon compte maintenant pour l’outil qui en dépend.',
+      ),
+    ).toBeOnTheScreen()
+    expect(screen.getByText('Réussi')).toBeOnTheScreen()
+    expect(screen.queryByText(/^Pas tout à fait/)).toBeNull()
+    // The question corrected again still shows its explanation.
+    expect(
+      screen.getByText(/On sort de la pièce et on prévient\./),
+    ).toBeOnTheScreen()
+  })
+
+  it('tells too many attempts, then sends the answers again', async () => {
+    let refused = true
+    const { calls } = quizServer({
+      [`POST ${quizPath}/attempts`]: () => {
+        if (!refused) return { body: failed }
+        refused = false
+        return apiError('TOO_MANY_ATTEMPTS', 429)
+      },
+    })
+    await openLessonFromResume()
+    await screen.findByLabelText('Quelle hauteur de couche ?')
+    await answerAll('On attend la fin')
+    await fireEvent.press(submit())
+    expect(
+      await screen.findByText(
+        'Trop de tentatives. Attends un moment avant de réessayer.',
+      ),
+    ).toBeOnTheScreen()
+    // The choices stay, and the same answers go again.
+    expect(screen.getByRole('radio', { name: 'L’adulte' })).toBeChecked()
+    await fireEvent.press(submit())
+    expect(await summaryOf(/^Pas tout à fait/)).toBeOnTheScreen()
+    expect(screen.queryByText(/^Trop de tentatives/)).toBeNull()
+    expect(
+      sentTo(calls, 'POST', `${quizPath}/attempts`).map(({ body }) => body),
+    ).toEqual([{ answers: ['a', 'a', 'c'] }, { answers: ['a', 'a', 'c'] }])
+  })
+
+  it('fails the attempt without network, and tells it', async () => {
+    const network = { online: true }
+    const offline = () => {
+      if (!network.online) throw new TypeError('Network request failed')
+    }
+    quizServer({
+      [`POST ${quizPath}/attempts`]: () => {
+        offline()
+        return { body: passed }
+      },
+    })
+    await openLessonFromResume()
+    await screen.findByLabelText('Quelle hauteur de couche ?')
+    await answerAll('On sort et on prévient l’adulte')
+    network.online = false
+    await fireEvent.press(submit())
+    expect(
+      await screen.findByText('Impossible de joindre l’API.'),
+    ).toBeOnTheScreen()
+    expect(await screen.findByText(/^Pas de réseau/)).toBeOnTheScreen()
+    expect(submit()).toBeEnabled()
+  })
+
+  it('shows nothing of a quiz it could not read without network', async () => {
+    const { calls } = lessonServer({
+      [`GET ${quizPath}`]: () => {
+        throw new TypeError('Network request failed')
+      },
+    })
+    await openLessonFromResume()
+    await waitFor(() => expect(sentTo(calls, 'GET', quizPath)).toHaveLength(1))
+    await waitFor(() =>
+      expect(screen.queryByText('Chargement du quiz…')).toBeNull(),
+    )
+    // Neither the panel nor the error: the network notice tells it.
+    expect(screen.queryByRole('header', { name: 'Quiz' })).toBeNull()
+    expect(screen.queryByText('Impossible de joindre l’API.')).toBeNull()
+  })
+
+  it('speaks English, and asks the quiz in that language', async () => {
+    const { calls } = quizServer()
+    await openLessonFromResume()
+    await screen.findByLabelText('Quelle hauteur de couche ?')
+    await fireEvent.press(screen.getByRole('radio', { name: 'Anglais' }))
+    expect(
+      await screen.findByRole('button', { name: 'Check my answers' }),
+    ).toBeDisabled()
+    expect(
+      screen.getByText('Choose an answer to each of the three questions.'),
+    ).toBeOnTheScreen()
+    expect(
+      sentTo(calls, 'GET', quizPath).at(-1)!.headers['accept-language'],
+    ).toBe('en')
+  })
+
+  it('offers to reload a quiz refused by the API', async () => {
+    let reads = 0
+    lessonServer({
+      [`GET ${quizPath}`]: () =>
+        ++reads === 1
+          ? apiError('INTERNAL_ERROR', 500)
+          : { body: learning.quiz },
+    })
+    await openLessonFromResume()
+    const panel = await screen.findByRole('header', { name: 'Quiz' })
+    expect(panel).toBeOnTheScreen()
+    await fireEvent.press(
+      await screen.findByRole('button', { name: 'Réessayer' }),
+    )
+    expect(
+      await screen.findByLabelText('Quelle hauteur de couche ?'),
+    ).toBeOnTheScreen()
+  })
 })

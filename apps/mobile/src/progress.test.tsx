@@ -76,6 +76,7 @@ const lessonReads = (lessonSlug: string) => {
     [`GET ${path}/bookmark`]: { body: { step: null, furthestStep: null } },
     [`GET ${path}/completion`]: { body: { completedAt: day } },
     [`GET ${path}/exercise`]: { body: learning.exercise },
+    [`GET ${path}/quiz`]: { body: null },
     [`GET ${path}/realization`]: { body: { realization: null } },
     'GET /artifacts': { body: learning.artifacts },
   }

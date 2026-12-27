@@ -30,6 +30,7 @@ import {
   useLearningProgress,
   useLearningResume,
   useLesson,
+  useQuiz,
   useRealization,
   useRewards,
 } from './learning/queries'
@@ -456,15 +457,18 @@ describe('offline cache', () => {
     ])
   })
 
-  it('never marks the photo, the devices, the library, the selector nor the reviews', async () => {
+  it('never marks the photo, the devices, the library, the selector, the reviews nor the quiz', async () => {
     const queries = newClient()
     const pending = () => () => new Promise(() => undefined)
     const learner = {
       client: new Proxy({}, { get: pending }) as MobileClient,
       userId: profile.id,
     }
+    const i18n = await createI18n('fr')
     const wrapper = ({ children }: { children: ReactNode }) => (
-      <QueryClientProvider client={queries}>{children}</QueryClientProvider>
+      <I18nextProvider i18n={i18n}>
+        <QueryClientProvider client={queries}>{children}</QueryClientProvider>
+      </I18nextProvider>
     )
     await renderHook(
       () => {
@@ -474,6 +478,13 @@ describe('offline cache', () => {
         useMyArtifacts(learner)
         useItemChoices(learner, '', true)
         usePracticalCandidates(learner)
+        // The quiz holds the child's last answers.
+        useQuiz({
+          ...learner,
+          courseSlug: 'freecad',
+          moduleSlug: 'discovery',
+          lessonSlug: 'first-sketch',
+        })
         useLearningProgress(learner)
         useProjects(learner, 1)
       },
@@ -491,6 +502,7 @@ describe('offline cache', () => {
       artifacts: false,
       'inventory-picker': false,
       'practical-candidates': false,
+      quiz: false,
       'learning-progress': true,
       projects: true,
     })

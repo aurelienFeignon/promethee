@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
-import type { ComponentRef, ReactNode, RefObject } from 'react'
+import type { ComponentRef, ReactNode, Ref, RefObject } from 'react'
 import {
   ActivityIndicator,
   Pressable,
@@ -261,12 +261,15 @@ export function Button({
   variant = 'contained',
   disabled = false,
   accessibilityLabel,
+  hint,
 }: {
   label: string
   onPress: () => void
   variant?: 'contained' | 'outlined' | 'text'
   disabled?: boolean
   accessibilityLabel?: string
+  /** Read after the label, such as why the button is disabled. */
+  hint?: string
 }) {
   const palette = usePalette()
   const filled = variant === 'contained'
@@ -274,6 +277,7 @@ export function Button({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityHint={hint}
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
@@ -426,21 +430,25 @@ export function ChipGroup({
 
 /**
  * Message in a bordered box: an error announced at once, or a status
- * announced politely. `busy` adds a spinner while something loads.
+ * announced politely. `busy` adds a spinner while something loads; `ref`
+ * lets the screen move the screen reader's focus to it.
  */
 export function Message({
   children,
   tone = 'info',
   busy = false,
+  ref,
 }: {
   children: ReactNode
   tone?: 'info' | 'success' | 'warning' | 'error'
   busy?: boolean
+  ref?: Ref<ViewRef>
 }) {
   const palette = usePalette()
   const error = tone === 'error'
   return (
     <View
+      ref={ref}
       accessible
       accessibilityRole={error ? 'alert' : 'text'}
       accessibilityLiveRegion={error ? 'assertive' : 'polite'}
@@ -692,7 +700,8 @@ export function Badge({
 
 /**
  * Pressable answer tile of at least 56 dp, as a radio button, with a
- * lettered or numbered badge replaced by a check once selected.
+ * lettered or numbered badge replaced by a check once selected. `ref`
+ * lets the screen move the screen reader's focus to it.
  */
 export function Choice({
   label,
@@ -702,6 +711,7 @@ export function Choice({
   disabled = false,
   role = 'radio',
   detail,
+  ref,
 }: {
   label: string
   badge: string
@@ -712,10 +722,12 @@ export function Choice({
   role?: 'radio' | 'checkbox'
   /** Second line, in the muted colour, read after the label. */
   detail?: string
+  ref?: Ref<ViewRef>
 }) {
   const palette = usePalette()
   return (
     <Pressable
+      ref={ref}
       accessibilityRole={role}
       accessibilityLabel={label}
       accessibilityHint={detail}
