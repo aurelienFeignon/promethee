@@ -8,6 +8,7 @@ import {
 import { QueryClient } from '@tanstack/react-query'
 import { ApiError } from '@promethee/api-client'
 import type { PrivilegeCode } from '@promethee/api-client'
+import { Linking } from 'react-native'
 import { App } from './App'
 import { joinNames } from './format'
 import { forgetPrivilege, missingPrivilege } from './privileges'
@@ -582,4 +583,33 @@ it('shows no course card on the home of a child without the courses', async () =
     '/me/rewards',
   ])
     expect(sentTo(calls, 'GET', path)).toEqual([])
+})
+
+it('leads a parent to the site to open the assistant and read its conversations', async () => {
+  jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined)
+  const calls = mockApi({
+    'GET /info': info,
+    'GET /me': { body: parentProfile },
+    ...homeReads,
+    ...accountReads,
+    'GET /me/resume': resume,
+    'GET /children': { body: [child] },
+    [`GET /children/${child.id}/journal`]: emptyJournal,
+    [`GET /children/${child.id}/devices`]: { body: [] },
+  })
+  await openAccount()
+  await fireEvent.press(
+    await screen.findByRole('link', { name: /^Famille et droits/ }),
+  )
+  expect(
+    await screen.findByText(/^L’assistant de ton enfant s’ouvre, se règle/),
+  ).toBeOnTheScreen()
+  await fireEvent.press(
+    screen.getByRole('button', {
+      name: 'Ouvrir « Famille et droits » sur le site',
+    }),
+  )
+  expect(Linking.openURL).toHaveBeenCalledWith(`${server}/account/family`)
+  // The conversations of the child are read on the site only.
+  expect(calls.filter(({ path }) => path.includes('/agent'))).toEqual([])
 })

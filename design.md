@@ -249,7 +249,17 @@ Aucun écran Stitch nouveau : l’écran reprend les composants de `components/u
 
 Viennent ensuite les outils consultés et leurs puces (T4). Les avis des outils T6 à T9 renvoient au site, l’app n’ayant ni la carte « À valider » ni la géométrie. La réponse arrive par paquets de 100 ms au plus, et « en train d’écrire… » s’affiche pendant le tour. À la fin du tour, le focus passe à la réponse, ce qui la fait lire en entier à TalkBack. Ni annonce ni région live ne lit les morceaux un à un. Le champ « Ta question », « Envoyer », « Arrêter » et le compte du jour ferment l’écran.
 
-Dans « Mon compte », un adulte voit « Assistant : clés de fournisseur » en lecture seule, avec le nom, le fournisseur et les dates comme sur le site, puis « Gérer mes clés sur le site ». Le même bouton suit une clé refusée par le fournisseur, une clé supprimée (`CREDENTIAL_MISSING`) et l’absence de clé. Aucun champ de clé n’existe dans l’app, et aucun fragment de clé n’y est affiché. Un enfant ne voit ni l’assistant ni les clés dans cette tranche.
+Dans « Mon compte », un adulte voit « Assistant : clés de fournisseur » en lecture seule, avec le nom, le fournisseur et les dates comme sur le site, puis « Gérer mes clés sur le site ». Le même bouton suit une clé refusée par le fournisseur, une clé supprimée (`CREDENTIAL_MISSING`) et l’absence de clé. Aucun champ de clé n’existe dans l’app, et aucun fragment de clé n’y est affiché. Un enfant ne voit jamais les clés.
+
+### Assistant de l’enfant sur Android (tranche mobile M3)
+
+Aucun écran Stitch nouveau : l’écran de M2 reçoit l’état de l’enfant, comme le panneau du site son prop `learner`, et les cartes de `assistant/ChildGate.tsx` reprennent celles du site avec les composants de `components/ui.tsx`. « Demander à l’assistant » apparaît sur l’accueil d’un enfant rattaché, à la même place que chez l’adulte. Le premier `Panel` porte toujours le bandeau de l’enfant (« Tu parles à un programme, pas à une personne… »). Dessous viennent deux boutons texte, « Urgences » dans la couleur d’erreur et « IA et données », puis la phrase du réseau ou, hors ligne, son `Message` d’avertissement. Selon l’état, une carte étagée (`raised`) tient lieu de conversation :
+
+- sans droit, « L’assistant n’est pas ouvert pour toi. Demande à ton adulte. », précédée, après un retrait en cours de réponse, d’un `Message` d’avertissement « L’assistant a été fermé pour toi : la réponse s’est arrêtée. » ;
+- avant l’accord, le titre « Avant de commencer », les paragraphes du texte d’information destinés à l’enfant et le bouton plein « J’ai compris, je suis d’accord » ;
+- en mode « Avec un adulte », « Demande à ton adulte de taper son code parent. », le champ « Code parent » masqué au pavé numérique, puis « Commencer la séance », désactivé tant que le champ est vide.
+
+La conversation garde le fil, les bulles et le champ de M2, sans le choix des conversations, de la clé ni du modèle, et sans « Effacer » : un seul bouton en contour, « Nouvelle séance », les remplace. Une séance close reste lisible : une carte dit « La séance s’arrête ici… » et propose « Nouvelle séance », sans champ. Les erreurs sont des `Message` d’erreur au-dessus du champ, ou dans la carte du code. « Urgences » et « IA et données » sont deux écrans de l’app, sans nouvelle destination. Le premier donne « Tout de suite », puis un bouton en contour par numéro (« 18 · Pompiers… »), nommé pour TalkBack « Appeler le 18 : … » ou « Écrire au 114 : … ». Le second reprend les six sections du site. Dans « Famille et droits », sous les paliers, une phrase et le bouton en contour « Ouvrir « Famille et droits » sur le site » mènent à la page du site, où l’assistant s’ouvre et où ses conversations se relisent.
 
 ### Assistant de l’enfant (T5)
 

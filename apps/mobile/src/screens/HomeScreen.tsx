@@ -23,7 +23,7 @@ import { useExclusive } from '../exclusive'
 import { lessonRoute } from '../navigation'
 import type { Navigate, Route } from '../navigation'
 import { useLearningHistory } from '../progress/queries'
-import { isActiveAdult } from '../privileges'
+import { isActiveAdult, isActiveChild } from '../privileges'
 import type { useProfile } from '../session/useSession'
 import { space, usePalette } from '../theme'
 
@@ -113,13 +113,15 @@ export function HomeScreen({
           withRewards={reads('skills.read')}
         />
       )}
-      {/* The assistant is an adult's in this version: a child has none. */}
-      {learner && isActiveAdult(profile.data) && (
-        <Button
-          label={t('assistant:open')}
-          onPress={() => navigate({ name: 'assistant' })}
-        />
-      )}
+      {/* Its screen tells a child whether a parent opened its assistant,
+          and anyone a server without one or a phone without network. */}
+      {learner &&
+        (isActiveAdult(profile.data) || isActiveChild(profile.data)) && (
+          <Button
+            label={t('assistant:open')}
+            onPress={() => navigate({ name: 'assistant' })}
+          />
+        )}
       {learner &&
         destinations.map(([label, route]) => (
           <Button

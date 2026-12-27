@@ -8,6 +8,7 @@ import type {
   Persister,
   PersistQueryClientOptions,
 } from '@tanstack/react-query-persist-client'
+import type { Profile } from '@promethee/api-client'
 import { getRandomBytes } from 'expo-crypto'
 import { File, Paths } from 'expo-file-system'
 import app from '../app.json'
@@ -26,8 +27,11 @@ import type { CacheKey } from './storage'
  * options spread `kept` (`cache.ts`).
  */
 
-/** Version of the format of the file: raise it when it changes. */
-export const cacheSchemaVersion = 2
+/**
+ * Version of the format of the file: raise it when it changes. 3: the
+ * profile is kept without the child's assistant.
+ */
+export const cacheSchemaVersion = 3
 
 /**
  * Discards the cache of another build: the CI sets EXPO_PUBLIC_BUILD_ID to
@@ -55,6 +59,21 @@ export function shouldPersistQuery(query: Query) {
 }
 
 /**
+ * The profile as written on the phone: without the child's assistant (its
+ * mode and its agreement) nor the codes `ai.*`, which tell that it was
+ * granted and agreed to (ADR 0006, T5). Nothing of the child's assistant
+ * is kept: the assistant reads the profile again before it opens.
+ */
+export function keptProfileData(profile: Profile): Profile {
+  const kept = {
+    ...profile,
+    privileges: profile.privileges.filter((code) => !code.startsWith('ai.')),
+  }
+  delete kept.assistant
+  return kept
+}
+
+/**
  * JSON of the client with every query stored as a success: a reload that
  * failed offline would otherwise come back as an error. Every character
  * past ASCII is escaped, so the text is one byte a character: Hermes has a
@@ -65,6 +84,10 @@ export function serializeClient(client: PersistedClient) {
     ...query,
     state: {
       ...query.state,
+      data:
+        query.queryKey[0] === profileKey[0]
+          ? keptProfileData(query.state.data as Profile)
+          : query.state.data,
       status: 'success' as const,
       error: null,
       fetchFailureCount: 0,

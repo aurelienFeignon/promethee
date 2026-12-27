@@ -35,5 +35,7 @@
   "keysOnSiteHint": "Opens the browser",
   "openOnSite": "{target}, on the site",
   "openLink": "Open the link: {target}",
-  "assistantKeyModel": "Key: {key} · {model}"
+  "assistantKeyModel": "Key: {key} · {model}",
+  "assistantFamilyOnSite": "Your child’s assistant is opened, set and closed on the site, in « Family and access », with your agreement to the notice. Its conversations are read and deleted there.",
+  "assistantFamilyOpen": "Open « Family and access » on the site"
 }

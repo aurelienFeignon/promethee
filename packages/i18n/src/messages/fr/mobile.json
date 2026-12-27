@@ -35,5 +35,7 @@
   "keysOnSiteHint": "Ouvre le navigateur",
   "openOnSite": "{target}, sur le site",
   "openLink": "Ouvrir le lien : {target}",
-  "assistantKeyModel": "Clé : {key} · {model}"
+  "assistantKeyModel": "Clé : {key} · {model}",
+  "assistantFamilyOnSite": "L’assistant de ton enfant s’ouvre, se règle et se ferme sur le site, dans « Famille et droits », avec ton accord au texte d’information. Ses conversations s’y relisent et s’y suppriment.",
+  "assistantFamilyOpen": "Ouvrir « Famille et droits » sur le site"
 }

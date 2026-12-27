@@ -28,14 +28,17 @@ export type Phase =
 
 export const profileKey = ['profile'] as const
 
-/** Profile of the signed-in account, kept 5 minutes like published content. */
+/** Options of the profile, kept 5 minutes like published content. */
+export const profileQuery = (client: MobileClient) => ({
+  queryKey: profileKey,
+  ...keptProfile,
+  queryFn: ({ signal }: { signal: AbortSignal }) => client.getProfile(signal),
+  staleTime: contentStaleTime,
+})
+
+/** Profile of the signed-in account. */
 export function useProfile(client: MobileClient) {
-  return useQuery({
-    queryKey: profileKey,
-    ...keptProfile,
-    queryFn: ({ signal }) => client.getProfile(signal),
-    staleTime: contentStaleTime,
-  })
+  return useQuery(profileQuery(client))
 }
 
 /**

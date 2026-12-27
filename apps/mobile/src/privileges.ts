@@ -3,11 +3,18 @@ import { ApiError, errorCode, isPrivilegeCode } from '@promethee/api-client'
 import type { PrivilegeCode, Profile } from '@promethee/api-client'
 
 /**
- * The assistant and the provider keys are an approved adult's (ADR 0006):
- * a child sees neither in this version of the app.
+ * The adult's assistant and the provider keys are an approved adult's
+ * (ADR 0006, T3 and T4).
  */
 export const isActiveAdult = (profile: Profile | undefined) =>
   profile?.role === 'PARENT' && profile.status === 'ACTIVE'
+
+/**
+ * A claimed child reaches its own assistant (T5), whose screen tells it
+ * whether a parent opened it; it never sees a provider key.
+ */
+export const isActiveChild = (profile: Profile | undefined) =>
+  profile?.role === 'CHILD' && profile.status === 'ACTIVE'
 
 /** The privilege a 403 names, if it is a missing privilege. */
 export function missingPrivilege(error: unknown) {

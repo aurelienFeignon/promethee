@@ -16,9 +16,13 @@ import {
   agentConversationsKey,
   agentModels,
   agentUsageKey,
+  assistantNoticeVersion,
+  childProblemOf,
   defaultAgentModel,
+  errorCode,
   isEnded,
   maxAgentMessageLength,
+  maxChildMessageLength,
   problemOf,
   upsertMessages,
   withToolEvent,
@@ -29,11 +33,19 @@ import type {
   AgentMessage,
   AgentModel,
   LiveTools,
+  OwnAssistant,
   Problem,
   ProviderCredential,
 } from '@promethee/api-client'
 import { useLaterFocus } from '../a11y'
 import { deadline, streamTimeoutMs } from '../api'
+import {
+  AssentCard,
+  ChildHelpLinks,
+  LockedCard,
+  ParentCodeGate,
+  SessionEndedCard,
+} from '../assistant/ChildGate'
 import { SiteKeysButton } from '../assistant/KeysPanel'
 import { Markdown, MessageLinks } from '../assistant/Markdown'
 import {
@@ -41,6 +53,7 @@ import {
   useConversation,
   useConversations,
   useCredentials,
+  useOwnAssistant,
   useUsage,
 } from '../assistant/queries'
 import { ToolCalls, ToolNotices } from '../assistant/ToolActivity'
@@ -59,7 +72,9 @@ import {
 import type { ViewRef } from '../components/ui'
 import { useExclusive } from '../exclusive'
 import type { Learner } from '../learning/queries'
+import type { Navigate } from '../navigation'
 import { useOffline } from '../network'
+import { profileKey } from '../session/useSession'
 import { labelText, radius, space, usePalette } from '../theme'
 
 /** The error whose cure is a key, typed on the site. */
@@ -82,6 +97,8 @@ const MessageBubble = memo(function MessageBubble({
   resumable,
   onResume,
   server,
+  navigate,
+  child = false,
   ref,
 }: {
   message: AgentMessage
@@ -90,6 +107,10 @@ const MessageBubble = memo(function MessageBubble({
   resumable: boolean
   onResume: () => void
   server: string
+  /** Opens in the app a lesson, and for a child the help pages. */
+  navigate?: Navigate
+  /** A child's key is its adult's: no way to the keys of the site. */
+  child?: boolean
   ref?: Ref<ViewRef>
 }) {
   const { t } = useTranslation(['assistant', 'mobile'])
@@ -144,9 +165,15 @@ const MessageBubble = memo(function MessageBubble({
           </>
         )}
       </View>
-      {!mine && <MessageLinks source={message.content} server={server} />}
-      {live && <ToolNotices live={live} server={server} />}
-      {!mine && message.failure === 'KEY_REFUSED' && (
+      {!mine && (
+        <MessageLinks
+          source={message.content}
+          server={server}
+          navigate={navigate}
+        />
+      )}
+      {live && <ToolNotices live={live} server={server} navigate={navigate} />}
+      {!mine && !child && message.failure === 'KEY_REFUSED' && (
         <SiteKeysButton server={server} />
       )}
       {resumable && (
@@ -168,9 +195,11 @@ const MessageBubble = memo(function MessageBubble({
 export function AssistantScreen({
   learner,
   server,
+  navigate,
 }: {
   learner: Learner
   server: string
+  navigate: Navigate
 }) {
   const { t } = useTranslation(['assistant', 'accounts', 'mobile'])
   const available = useAiAvailable(learner)
@@ -204,7 +233,82 @@ export function AssistantScreen({
         </Panel>
       )}
       {available.data && Boolean(keys.data?.length) && (
-        <Conversation learner={learner} keys={keys.data!} server={server} />
+        <Conversation
+          learner={learner}
+          keys={keys.data!}
+          server={server}
+          navigate={navigate}
+        />
+      )}
+    </>
+  )
+}
+
+/**
+ * The child's assistant (ADR 0006, T5), with the guards of the site's
+ * panel: the API decides, the screen shows. The profile, read again as the
+ * screen opens and back in the foreground, tells whether a parent opened
+ * it; then come the notice to agree to, the parent code of each session
+ * in WITH_ADULT mode, and the conversation, key and model coming from the
+ * grant. The banner and the help pages stay in sight whatever the state.
+ * Nothing of it is kept on the phone, the code least of all.
+ */
+export function ChildAssistantScreen({
+  learner,
+  server,
+  navigate,
+}: {
+  learner: Learner
+  server: string
+  navigate: Navigate
+}) {
+  const { t } = useTranslation(['assistant', 'accounts', 'mobile', 'common'])
+  const available = useAiAvailable(learner)
+  const own = useOwnAssistant(learner)
+  const offline = useOffline()
+  return (
+    <>
+      <Panel>
+        <Body>{t('childTransparency')}</Body>
+        <ChildHelpLinks navigate={navigate} />
+        {offline ? (
+          <Message tone="warning">{t('mobile:assistantOffline')}</Message>
+        ) : (
+          <Body muted>{t('mobile:assistantNetwork')}</Body>
+        )}
+      </Panel>
+      <QueryState query={available} loadingText={t('mobile:loading')} />
+      {available.data === false && (
+        <Panel>
+          <Message tone="warning" live={false}>
+            {t('accounts:grantUnavailable')}
+          </Message>
+        </Panel>
+      )}
+      {available.data && own.assistant === undefined && (
+        <Panel>
+          {own.failed ? (
+            <>
+              <RequestError error={own.profile.error} />
+              <Button
+                variant="outlined"
+                label={t('common:retry')}
+                onPress={() => void own.profile.refetch()}
+              />
+            </>
+          ) : (
+            <Message busy>{t('mobile:loading')}</Message>
+          )}
+        </Panel>
+      )}
+      {available.data && own.assistant !== undefined && (
+        <Conversation
+          learner={learner}
+          keys={[]}
+          server={server}
+          navigate={navigate}
+          child={own.assistant}
+        />
       )}
     </>
   )
@@ -214,10 +318,16 @@ function Conversation({
   learner,
   keys,
   server,
+  navigate,
+  child,
 }: {
   learner: Learner
+  /** The adult's provider keys, one at least; none for a child. */
   keys: readonly ProviderCredential[]
   server: string
+  navigate: Navigate
+  /** A child's assistant, null when closed; undefined for an adult. */
+  child?: OwnAssistant | null
 }) {
   const { t } = useTranslation(['assistant', 'mobile', 'common', 'errors'])
   const { client, userId } = learner
@@ -256,17 +366,42 @@ function Conversation({
     }
   }, [])
 
-  const conversations = useConversations(learner)
+  const isChild = child !== undefined
+  /** A request of the child's gate: its agreement or a session. */
+  const [gateBusy, setGateBusy] = useState(false)
+  // A child reads its conversations once its assistant is open and agreed:
+  // before, no request reaches the assistant.
+  const reachable = !isChild || Boolean(child?.assented)
+  const conversations = useConversations(learner, reachable)
   if (chosen === undefined && conversations.data)
     setChosen(conversations.data[0]?.id ?? null)
   const current = chosen ?? null
-  const detail = useConversation(learner, current, Boolean(streaming))
-  const usage = useUsage(learner)
+  const detail = useConversation(
+    learner,
+    current,
+    Boolean(streaming),
+    reachable,
+  )
+  const usage = useUsage(learner, reachable)
   const conversation = current ? detail.data : undefined
   const loading = Boolean(current) && detail.isPending
   const keyValue = conversation
     ? (conversation.credentialId ?? '')
     : ((credentialId || keys[0]?.id) ?? '')
+  // A child's conversation takes messages in the session that opened it.
+  const sessionOpen = conversation?.current !== false
+  const listed = chosen !== undefined
+  // A session the API closed, after an escalation or in another sign-in.
+  const ended =
+    isChild &&
+    (problem?.code === 'childSessionEnded' ||
+      (Boolean(current) && !loading && !sessionOpen))
+  const needsCode =
+    child?.mode === 'WITH_ADULT' &&
+    child.assented &&
+    listed &&
+    !loading &&
+    (!current || !sessionOpen)
 
   // The answer is read once, whole, when its turn ends: TalkBack takes it
   // with the focus. The pieces are never announced one by one.
@@ -320,13 +455,13 @@ function Conversation({
   // network notice, as every write of the app. It is never kept.
   const turn = useMutation({
     mutationFn: async (text: string) => {
-      let id = current
+      // A closed session of a child is not written to: a new one opens.
+      let id = isChild && !sessionOpen ? null : current
       if (!id)
         id = adopt(
-          await client.createAgentConversation({
-            credentialId: keyValue,
-            model,
-          }),
+          await client.createAgentConversation(
+            isChild ? {} : { credentialId: keyValue, model },
+          ),
         )
       turnConversation.current = id
       const conversationId = id
@@ -377,21 +512,35 @@ function Conversation({
     setStreaming({ id: null, text: '' })
     turnConversation.current = null
     turnAnswer.current = null
+    /** The parent closed the child's assistant during the turn. */
+    let closed = false
     try {
       const final = await turn.mutateAsync(text)
       // Cut before its end: REST reads what the server stored.
       if (!final) setProblem({ code: 'failure_DISCONNECTED' })
+      else closed = isChild && final.failure === 'ACCESS_LOST'
     } catch (error) {
       if (leave.current.signal.aborted) return
+      const code = errorCode(error)
+      closed = isChild && code === 'PRIVILEGE_REQUIRED'
+      // The session ended: WITH_ADULT asks the parent code again.
+      if (isChild && code === 'SESSION_CLOSED') setChosen(null)
       // Only an abort is no error of the API: the stream outlived its
       // deadline, the same as a cut.
       setProblem(
-        error instanceof ApiError
-          ? problemOf(error)
-          : { code: 'failure_DISCONNECTED' },
+        !(error instanceof ApiError)
+          ? { code: 'failure_DISCONNECTED' }
+          : isChild
+            ? childProblemOf(error)
+            : problemOf(error),
       )
     } finally {
       if (!leave.current.signal.aborted) {
+        if (closed) {
+          // The flow stopped: the profile tells the card of the site.
+          setProblem({ code: 'childClosed' })
+          void queryClient.invalidateQueries({ queryKey: profileKey })
+        }
         showPending()
         setStreaming(null)
         setFocusId(turnAnswer.current)
@@ -449,6 +598,55 @@ function Conversation({
     setClearing(false)
   }
 
+  // The child's agreement and the opening of a session are writes of the
+  // app: their errors reach the session (Access, key) and the network
+  // notice. The parent code is no variable of the mutation, so that it
+  // never enters the cache of the queries: it waits in a ref for the one
+  // request that sends it.
+  const parentCode = useRef<string | undefined>(undefined)
+  const agree = useMutation({
+    mutationFn: () => client.assentAssistant(assistantNoticeVersion),
+  })
+  const opening = useMutation({
+    mutationFn: () => {
+      const code = parentCode.current
+      parentCode.current = undefined
+      return client.createAgentConversation(
+        code === undefined ? {} : { parentCode: code },
+      )
+    },
+  })
+
+  async function assent() {
+    setGateBusy(true)
+    setProblem(null)
+    try {
+      await agree.mutateAsync()
+      await queryClient.invalidateQueries({ queryKey: profileKey })
+    } catch (error) {
+      setProblem(problemOf(error))
+    } finally {
+      setGateBusy(false)
+    }
+  }
+
+  async function startSession(code: string) {
+    setGateBusy(true)
+    setProblem(null)
+    parentCode.current = code
+    try {
+      adopt(await opening.mutateAsync())
+      void queryClient.invalidateQueries({
+        queryKey: agentConversationsKey(userId),
+      })
+    } catch (error) {
+      setProblem(childProblemOf(error))
+    } finally {
+      parentCode.current = undefined
+      setGateBusy(false)
+    }
+  }
+
   const busy = Boolean(streaming)
   const messages = (conversation?.messages ?? []).map((message) =>
     streaming && message.id === streaming.id
@@ -457,111 +655,166 @@ function Conversation({
   )
   const lastId = messages.at(-1)?.id
   // A conversation whose key is gone tells it once, the error of a turn
-  // included.
-  const keyGone = Boolean(conversation && !conversation.credentialId)
+  // included. A child's key is its adult's: the API tells it in its words.
+  const keyGone =
+    !isChild && Boolean(conversation && !conversation.credentialId)
   const shownProblem = keyGone && problem?.code === keyMissing ? null : problem
   const canSend =
     Boolean(draft.trim()) &&
     !busy &&
-    (current ? Boolean(conversation?.credentialId) : Boolean(keyValue))
+    (isChild ||
+      (current ? Boolean(conversation?.credentialId) : Boolean(keyValue)))
   const keyLabel = (id: string | null) =>
     keys.find((key) => key.id === id)?.label ?? t('keyGone')
   const modelLabel = (id: string) =>
     agentModels.includes(id as AgentModel) ? t(`model_${id}`) : id
   const dateLabel = (iso: string) =>
     t('mobile:assistantConversation', { date: new Date(iso) })
+  const problemMessage = problem && (
+    <Message tone="error">{t(problem.code, { ...problem.params })}</Message>
+  )
+  /** The card that stands in for the conversation, for a child. */
+  const gate = !isChild ? null : !child ? (
+    <LockedCard closed={problem?.code === 'childClosed'} />
+  ) : !child.assented ? (
+    <AssentCard
+      busy={gateBusy}
+      problem={problemMessage}
+      onAssent={() => void assent()}
+    />
+  ) : needsCode ? (
+    <ParentCodeGate
+      busy={gateBusy}
+      problem={
+        problemMessage ?? (ended && <Message>{t('childSessionEnded')}</Message>)
+      }
+      onStart={(code) => void startSession(code)}
+    />
+  ) : null
+  const restart = () => {
+    setChosen(null)
+    setProblem(null)
+    setNotice(null)
+  }
 
-  return (
-    <>
+  if (gate) return <Panel>{gate}</Panel>
+  // A child writes once its sessions are read: the API then tells whether
+  // the latest one still takes messages.
+  if (isChild && !listed)
+    return (
       <Panel>
-        <ChipGroup label={t('mobile:assistantConversations')}>
-          <Chip
-            label={t('newConversation')}
-            checked={current === null}
-            disabled={busy}
-            onPress={() => choose(null)}
-          />
-          {conversations.data?.map((summary) => (
-            <Chip
-              key={summary.id}
-              label={dateLabel(summary.updatedAt)}
-              checked={summary.id === current}
-              disabled={busy}
-              onPress={() => choose(summary.id)}
-            />
-          ))}
-        </ChipGroup>
         <QueryState
           query={conversations}
           loadingText={t('mobile:assistantConversationsLoading')}
         />
-        {current === null ? (
-          <>
-            <ChipGroup label={t('key')}>
-              {keys.map((key) => (
-                <Chip
-                  key={key.id}
-                  label={key.label}
-                  checked={key.id === keyValue}
-                  disabled={busy}
-                  onPress={() => setCredentialId(key.id)}
-                />
-              ))}
-            </ChipGroup>
-            <ChipGroup label={t('model')}>
-              {agentModels.map((id) => (
-                <Chip
-                  key={id}
-                  label={t(`model_${id}`)}
-                  checked={id === model}
-                  disabled={busy}
-                  onPress={() => setModel(id)}
-                />
-              ))}
-            </ChipGroup>
-          </>
-        ) : (
-          conversation && (
+      </Panel>
+    )
+  return (
+    <>
+      {isChild ? (
+        !ended && (
+          <Panel>
+            <Button
+              variant="outlined"
+              label={t('newSession')}
+              disabled={!current || busy}
+              onPress={restart}
+            />
+          </Panel>
+        )
+      ) : (
+        <Panel>
+          <ChipGroup label={t('mobile:assistantConversations')}>
+            <Chip
+              label={t('newConversation')}
+              checked={current === null}
+              disabled={busy}
+              onPress={() => choose(null)}
+            />
+            {conversations.data?.map((summary) => (
+              <Chip
+                key={summary.id}
+                label={dateLabel(summary.updatedAt)}
+                checked={summary.id === current}
+                disabled={busy}
+                onPress={() => choose(summary.id)}
+              />
+            ))}
+          </ChipGroup>
+          <QueryState
+            query={conversations}
+            loadingText={t('mobile:assistantConversationsLoading')}
+          />
+          {current === null ? (
             <>
-              <Text style={{ ...labelText, color: palette.muted }}>
-                {t('mobile:assistantKeyModel', {
-                  key: keyLabel(conversation.credentialId),
-                  model: modelLabel(conversation.model),
-                })}
-              </Text>
-              {clearing ? (
-                <View style={{ gap: space(2) }}>
-                  <Message tone="warning">
-                    {`${t('clearTitle')} ${t('clearHelp')}`}
-                  </Message>
-                  <Button
-                    label={t('clear')}
-                    accessibilityLabel={t('mobile:assistantClearConfirm')}
-                    disabled={remove.busy}
-                    onPress={clear}
+              <ChipGroup label={t('key')}>
+                {keys.map((key) => (
+                  <Chip
+                    key={key.id}
+                    label={key.label}
+                    checked={key.id === keyValue}
+                    disabled={busy}
+                    onPress={() => setCredentialId(key.id)}
                   />
+                ))}
+              </ChipGroup>
+              <ChipGroup label={t('model')}>
+                {agentModels.map((id) => (
+                  <Chip
+                    key={id}
+                    label={t(`model_${id}`)}
+                    checked={id === model}
+                    disabled={busy}
+                    onPress={() => setModel(id)}
+                  />
+                ))}
+              </ChipGroup>
+            </>
+          ) : (
+            conversation && (
+              <>
+                <Text style={{ ...labelText, color: palette.muted }}>
+                  {t('mobile:assistantKeyModel', {
+                    key: keyLabel(conversation.credentialId),
+                    model: modelLabel(conversation.model),
+                  })}
+                </Text>
+                {clearing ? (
+                  <View style={{ gap: space(2) }}>
+                    <Message tone="warning">
+                      {`${t('clearTitle')} ${t('clearHelp')}`}
+                    </Message>
+                    <Button
+                      label={t('clear')}
+                      accessibilityLabel={t('mobile:assistantClearConfirm')}
+                      disabled={remove.busy}
+                      onPress={clear}
+                    />
+                    <Button
+                      variant="outlined"
+                      label={t('common:cancel')}
+                      onPress={() => setClearing(false)}
+                    />
+                  </View>
+                ) : (
                   <Button
                     variant="outlined"
-                    label={t('common:cancel')}
-                    onPress={() => setClearing(false)}
+                    label={t('clear')}
+                    disabled={busy || remove.busy}
+                    onPress={() => setClearing(true)}
                   />
-                </View>
-              ) : (
-                <Button
-                  variant="outlined"
-                  label={t('clear')}
-                  disabled={busy || remove.busy}
-                  onPress={() => setClearing(true)}
-                />
-              )}
-            </>
-          )
-        )}
-      </Panel>
+                )}
+              </>
+            )
+          )}
+        </Panel>
+      )}
       <Panel>
         {current && <QueryState query={detail} loadingText={t('loading')} />}
         {notice && <Message tone="success">{notice}</Message>}
-        {!messages.length && !loading && <Body muted>{t('empty')}</Body>}
+        {!messages.length && !loading && (
+          <Body muted>{t(isChild ? 'childEmpty' : 'empty')}</Body>
+        )}
         <View accessibilityLabel={t('conversation')} style={{ gap: space(4) }}>
           {messages.map((message) => (
             <MessageBubble
@@ -574,62 +827,72 @@ function Conversation({
                 message.role === 'ASSISTANT' &&
                 isEnded(message) &&
                 !busy &&
+                sessionOpen &&
                 Boolean(conversation?.credentialId)
               }
               onResume={resume}
               server={server}
+              navigate={navigate}
+              child={isChild}
             />
           ))}
         </View>
         {streaming && <Message busy>{t('writing')}</Message>}
       </Panel>
-      <Panel>
-        {shownProblem && (
-          <>
-            <Message tone="error">
-              {t(shownProblem.code, { ...shownProblem.params })}
-            </Message>
-            {shownProblem.code === keyMissing && (
+      {/* A closed session stays readable, with no field to write in. */}
+      {ended ? (
+        <Panel>
+          <SessionEndedCard onRestart={restart} />
+        </Panel>
+      ) : (
+        <Panel>
+          {shownProblem && (
+            <>
+              <Message tone="error">
+                {t(shownProblem.code, { ...shownProblem.params })}
+              </Message>
+              {shownProblem.code === keyMissing && (
+                <SiteKeysButton server={server} />
+              )}
+            </>
+          )}
+          {keyGone && (
+            <>
+              <Message tone="warning" live={false}>
+                {t('errors:CREDENTIAL_MISSING')}
+              </Message>
               <SiteKeysButton server={server} />
-            )}
-          </>
-        )}
-        {keyGone && (
-          <>
-            <Message tone="warning" live={false}>
-              {t('errors:CREDENTIAL_MISSING')}
-            </Message>
-            <SiteKeysButton server={server} />
-          </>
-        )}
-        {stop.isError && <RequestError error={stop.error} />}
-        <Field
-          label={t('input')}
-          help={t('privacy')}
-          placeholder={t('placeholder')}
-          value={draft}
-          onChangeText={setDraft}
-          multiline
-          maxLength={maxAgentMessageLength}
-          textAlignVertical="top"
-        />
-        <Button
-          label={t('send')}
-          disabled={!canSend}
-          onPress={() => void send(draft)}
-        />
-        <Button
-          variant="outlined"
-          label={t('stop')}
-          disabled={!streaming?.id || stop.busy}
-          onPress={() => stop.run(undefined)}
-        />
-        {usage.data && (
-          <Text style={{ ...labelText, color: palette.muted }}>
-            {t('usage', usage.data)}
-          </Text>
-        )}
-      </Panel>
+            </>
+          )}
+          {stop.isError && <RequestError error={stop.error} />}
+          <Field
+            label={t('input')}
+            help={t('privacy')}
+            placeholder={t('placeholder')}
+            value={draft}
+            onChangeText={setDraft}
+            multiline
+            maxLength={isChild ? maxChildMessageLength : maxAgentMessageLength}
+            textAlignVertical="top"
+          />
+          <Button
+            label={t('send')}
+            disabled={!canSend}
+            onPress={() => void send(draft)}
+          />
+          <Button
+            variant="outlined"
+            label={t('stop')}
+            disabled={!streaming?.id || stop.busy}
+            onPress={() => stop.run(undefined)}
+          />
+          {usage.data && (
+            <Text style={{ ...labelText, color: palette.muted }}>
+              {t('usage', usage.data)}
+            </Text>
+          )}
+        </Panel>
+      )}
     </>
   )
 }

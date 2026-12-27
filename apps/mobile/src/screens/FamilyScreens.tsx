@@ -31,6 +31,7 @@ import {
   SectionTitle,
   Title,
 } from '../components/ui'
+import { openPage } from '../assistant/Markdown'
 import { useExclusive } from '../exclusive'
 import { joinNames } from '../format'
 import type { Learner } from '../learning/queries'
@@ -79,12 +80,21 @@ function JournalPanel({
   )
 }
 
+/** « Famille et droits » on the site, where a parent opens the assistant. */
+const familyPath = '/account/family'
+
 /**
  * A parent's family, as « Famille et droits » on the site: claim a child,
  * then its features, second parent, devices and journal. The birth month
  * is corrected on the site.
  */
-export function FamilyScreen({ learner }: { learner: Learner }) {
+export function FamilyScreen({
+  learner,
+  server,
+}: {
+  learner: Learner
+  server: string
+}) {
   const { t } = useTranslation('accounts')
   const { client, userId } = learner
   const queryClient = useQueryClient()
@@ -137,13 +147,26 @@ export function FamilyScreen({ learner }: { learner: Learner }) {
         </Panel>
       )}
       {children.data?.map((child) => (
-        <ChildPanel key={child.id} child={child} learner={learner} />
+        <ChildPanel
+          key={child.id}
+          child={child}
+          learner={learner}
+          server={server}
+        />
       ))}
     </>
   )
 }
 
-function ChildPanel({ child, learner }: { child: Child; learner: Learner }) {
+function ChildPanel({
+  child,
+  learner,
+  server,
+}: {
+  child: Child
+  learner: Learner
+  server: string
+}) {
   const { t, i18n } = useTranslation('accounts')
   const { client, userId } = learner
   return (
@@ -163,7 +186,7 @@ function ChildPanel({ child, learner }: { child: Child; learner: Learner }) {
           ),
         })}
       </Body>
-      <PrivilegesSection child={child} learner={learner} />
+      <PrivilegesSection child={child} learner={learner} server={server} />
       {child.guardians.length < 2 && (
         <SecondGuardian child={child} learner={learner} />
       )}
@@ -178,14 +201,16 @@ function ChildPanel({ child, learner }: { child: Child; learner: Learner }) {
 
 /**
  * One checkbox per feature and per extra. Opening asks the password,
- * valid 10 minutes; closing never does. The assistant stays closed.
+ * valid 10 minutes; closing never does. The assistant opens on the site.
  */
 function PrivilegesSection({
   child,
   learner,
+  server,
 }: {
   child: Child
   learner: Learner
+  server: string
 }) {
   const { t, i18n } = useTranslation('accounts')
   const palette = usePalette()
@@ -372,6 +397,15 @@ function PrivilegesSection({
           onPress={() => undefined}
         />
       ))}
+      {/* Opening the child's assistant asks the consent of the site, and
+          reading its conversations stays there (ADR 0006, T5). */}
+      <Body muted>{t('mobile:assistantFamilyOnSite')}</Body>
+      <Button
+        variant="outlined"
+        label={t('mobile:assistantFamilyOpen')}
+        hint={t('mobile:keysOnSiteHint')}
+        onPress={() => openPage(`${server}${familyPath}`)}
+      />
     </View>
   )
 }

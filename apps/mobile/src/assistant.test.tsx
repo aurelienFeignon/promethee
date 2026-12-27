@@ -1038,7 +1038,7 @@ it('keeps neither conversation, message nor key on the phone', async () => {
     expect(text).not.toContain(secret)
 })
 
-it('gives a child neither the assistant nor the keys', async () => {
+it('gives a child no key, and its own assistant only', async () => {
   const calls = mockApi({
     'GET /info': { body: { ...info.body, aiAvailable: true } },
     'GET /me': { body: profile },
@@ -1053,10 +1053,15 @@ it('gives a child neither the assistant nor the keys', async () => {
   expect(await screen.findByText('Profil enfant')).toBeOnTheScreen()
   expect(screen.queryByText('Assistant : clés de fournisseur')).toBeNull()
   await fireEvent.press(screen.getByRole('button', { name: 'Accueil' }))
-  await screen.findByRole('button', { name: 'Mon compte' })
+  // Its screen tells it no parent opened the assistant (childAssistant.test).
+  await fireEvent.press(
+    await screen.findByRole('button', { name: 'Demander à l’assistant' }),
+  )
   expect(
-    screen.queryByRole('button', { name: 'Demander à l’assistant' }),
-  ).toBeNull()
+    await screen.findByText(
+      'L’assistant n’est pas ouvert pour toi. Demande à ton adulte.',
+    ),
+  ).toBeOnTheScreen()
   const assistantCalls = calls.filter(({ path }) =>
     /^\/(agent|provider-credentials)/.test(path),
   )

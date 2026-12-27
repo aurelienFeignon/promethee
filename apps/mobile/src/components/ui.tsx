@@ -262,6 +262,7 @@ export function Button({
   disabled = false,
   accessibilityLabel,
   hint,
+  tone = 'primary',
 }: {
   label: string
   onPress: () => void
@@ -270,9 +271,12 @@ export function Button({
   accessibilityLabel?: string
   /** Read after the label, such as why the button is disabled. */
   hint?: string
+  /** Outlined or text, the error colour marks the emergency numbers. */
+  tone?: 'primary' | 'error'
 }) {
   const palette = usePalette()
   const filled = variant === 'contained'
+  const color = palette[tone]
   return (
     <Pressable
       accessibilityRole="button"
@@ -287,16 +291,16 @@ export function Button({
         paddingHorizontal: space(4),
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: filled ? palette.primary : 'transparent',
+        backgroundColor: filled ? color : 'transparent',
         borderWidth: variant === 'outlined' ? 1 : 0,
-        borderColor: palette.primary,
+        borderColor: color,
         opacity: disabled ? 0.5 : 1,
         transform: [{ scale: pressed ? 0.98 : 1 }],
       })}
     >
       <Text
         style={{
-          color: filled ? palette.onPrimary : palette.primary,
+          color: filled ? palette.onPrimary : color,
           fontSize: 16,
           fontWeight: '700',
           textAlign: 'center',

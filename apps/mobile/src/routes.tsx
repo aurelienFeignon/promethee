@@ -2,10 +2,13 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { QueryState } from './components/ui'
 import type { Learner } from './learning/queries'
-import { isActiveAdult } from './privileges'
+import { isActiveAdult, isActiveChild } from './privileges'
 import type { Navigate, Route } from './navigation'
 import { AccountScreen } from './screens/AccountScreen'
-import { AssistantScreen } from './screens/AssistantScreen'
+import {
+  AssistantScreen,
+  ChildAssistantScreen,
+} from './screens/AssistantScreen'
 import { CatalogScreen } from './screens/CatalogScreen'
 import { CourseScreen } from './screens/CourseScreen'
 import {
@@ -13,6 +16,7 @@ import {
   FamilyScreen,
   OversightScreen,
 } from './screens/FamilyScreens'
+import { AiDataScreen, EmergencyScreen } from './screens/HelpScreens'
 import { HomeScreen } from './screens/HomeScreen'
 import { InventoryItemScreen } from './screens/InventoryItemScreen'
 import { InventoryScreen } from './screens/InventoryScreen'
@@ -184,17 +188,37 @@ export const routes: RouteTable = {
   assistant: {
     title: 'assistant:title',
     key: () => 'assistant',
-    render: withLearner((_route, { learner, profile, server }) =>
+    render: withLearner((_route, { learner, profile, server, navigate }) =>
       isActiveAdult(profile.data) ? (
-        <AssistantScreen learner={learner} server={server} />
+        <AssistantScreen
+          learner={learner}
+          server={server}
+          navigate={navigate}
+        />
+      ) : isActiveChild(profile.data) ? (
+        <ChildAssistantScreen
+          learner={learner}
+          server={server}
+          navigate={navigate}
+        />
       ) : null,
     ),
+  },
+  emergency: {
+    title: 'assistant:emergencyTitle',
+    key: () => 'emergency',
+    render: () => <EmergencyScreen />,
+  },
+  aiData: {
+    title: 'assistant:aiDataTitle',
+    key: () => 'aiData',
+    render: () => <AiDataScreen />,
   },
   family: {
     title: 'accounts:familyTitle',
     key: () => 'family',
-    render: withLearner((_route, { learner }) => (
-      <FamilyScreen learner={learner} />
+    render: withLearner((_route, { learner, server }) => (
+      <FamilyScreen learner={learner} server={server} />
     )),
   },
   approvals: {

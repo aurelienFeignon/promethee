@@ -9,6 +9,8 @@ import {
 } from '@promethee/api-client'
 import type { MarkdownInline } from '@promethee/api-client'
 import { Button, Text } from '../components/ui'
+import { routeOfPath } from '../navigation'
+import type { Navigate } from '../navigation'
 import { monoText, radius, space, usePalette } from '../theme'
 
 /** A link of the text: where it goes and the words that name it. */
@@ -163,14 +165,18 @@ export const Markdown = memo(function Markdown({ source }: { source: string }) {
 
 /**
  * The buttons of the allowed links of an answer, after it: the site for a
- * path of the instance, the browser for a documentation page.
+ * path of the instance, the browser for a documentation page. Given
+ * `navigate`, a path the app has a screen for opens it (`routeOfPath`):
+ * the « Urgences » of a fixed answer to a child, for one.
  */
 export function MessageLinks({
   source,
   server,
+  navigate,
 }: {
   source: string
   server: string
+  navigate?: Navigate
 }) {
   const { t } = useTranslation('mobile')
   const links = useMemo(() => linksOf(source), [source])
@@ -183,7 +189,11 @@ export function MessageLinks({
           variant="text"
           label={label}
           accessibilityLabel={t('openLink', { target: label })}
-          onPress={() => openPage(linkTarget(server, href))}
+          onPress={() => {
+            const route = navigate && routeOfPath(href)
+            if (route) navigate(route)
+            else openPage(linkTarget(server, href))
+          }}
         />
       ))}
     </View>

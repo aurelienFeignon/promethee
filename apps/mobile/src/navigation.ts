@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { BackHandler } from 'react-native'
+import { helpPaths } from '@promethee/api-client'
 import { routeKey } from './routes'
 
 /** Slugs that name a published lesson. */
@@ -32,6 +33,8 @@ export type Route =
   | { name: 'approvals' }
   | { name: 'oversight' }
   | { name: 'assistant' }
+  | { name: 'emergency' }
+  | { name: 'aiData' }
 
 export type Navigate = (route: Route) => void
 
@@ -46,6 +49,28 @@ export const lessonRoute = ({
   moduleSlug,
   lessonSlug,
 })
+
+/** A lesson page of the site (`lessonPath` of the contracts). */
+const lessonPathPattern =
+  /^\/paths\/([a-z0-9-]+)\/modules\/([a-z0-9-]+)\/lessons\/([a-z0-9-]+)$/
+
+/**
+ * The screen of the app for a path of the site, or null: a lesson, and the
+ * two help pages beside a child's assistant, which open in the app. The
+ * others open on the site.
+ */
+export function routeOfPath(path: string): Route | null {
+  if (path === helpPaths.emergency) return { name: 'emergency' }
+  if (path === helpPaths.aiAndData) return { name: 'aiData' }
+  const lesson = lessonPathPattern.exec(path)
+  return lesson
+    ? lessonRoute({
+        courseSlug: lesson[1]!,
+        moduleSlug: lesson[2]!,
+        lessonSlug: lesson[3]!,
+      })
+    : null
+}
 
 /**
  * Pushes a route. Opening home goes back to the root, and opening a route
