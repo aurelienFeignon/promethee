@@ -10,6 +10,7 @@ import {
   ChildAssistantScreen,
 } from './screens/AssistantScreen'
 import { CatalogScreen } from './screens/CatalogScreen'
+import { CircuitScreen } from './screens/CircuitScreen'
 import { CourseScreen } from './screens/CourseScreen'
 import {
   ApprovalsScreen,
@@ -22,6 +23,7 @@ import { InventoryItemScreen } from './screens/InventoryItemScreen'
 import { InventoryScreen } from './screens/InventoryScreen'
 import { LessonScreen } from './screens/LessonScreen'
 import { LibraryScreen } from './screens/LibraryScreen'
+import { PrintSlipScreen } from './screens/PrintSlipScreen'
 import { ProgressScreen } from './screens/ProgressScreen'
 import { ProjectScreen } from './screens/ProjectScreen'
 import { ProjectsScreen } from './screens/ProjectsScreen'
@@ -166,8 +168,30 @@ export const routes: RouteTable = {
   library: {
     title: 'library:title',
     key: () => 'library',
-    render: withLearner((_route, { learner }) => (
-      <LibraryScreen learner={learner} />
+    render: withLearner((_route, { learner, server, navigate }) => (
+      <LibraryScreen learner={learner} server={server} navigate={navigate} />
+    )),
+  },
+  printSlip: {
+    title: 'library:printEyebrow',
+    key: ({ artifactId }) => `library/${artifactId}/print`,
+    render: withLearner(
+      ({ artifactId }, { learner, profile, server, navigate }) => (
+        <PrintSlipScreen
+          learner={learner}
+          profile={profile.data!}
+          artifactId={artifactId}
+          server={server}
+          navigate={navigate}
+        />
+      ),
+    ),
+  },
+  circuit: {
+    title: 'inventory:circuitTitle',
+    key: () => 'circuit',
+    render: withLearner((_route, { learner, navigate }) => (
+      <CircuitScreen learner={learner} navigate={navigate} />
     )),
   },
   account: {

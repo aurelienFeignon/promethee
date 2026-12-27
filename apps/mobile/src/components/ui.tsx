@@ -258,9 +258,12 @@ export function RaisedItem({ children }: { children: ReactNode }) {
 export function Body({
   children,
   muted = false,
+  strong = false,
 }: {
   children: ReactNode
   muted?: boolean
+  /** In bold, as a rule always in sight (« ne touche plus rien… »). */
+  strong?: boolean
 }) {
   const palette = usePalette()
   return (
@@ -269,6 +272,7 @@ export function Body({
         color: muted ? palette.muted : palette.text,
         fontSize: 16,
         lineHeight: 24,
+        fontWeight: strong ? '700' : undefined,
       }}
     >
       {children}

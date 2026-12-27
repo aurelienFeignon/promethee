@@ -75,6 +75,11 @@ export function InventoryScreen({
       <Body muted>{t('summary')}</Body>
       {/* The form stays on the page: the action leads to it. */}
       <Button label={t('newItem')} onPress={() => scrollTo(form.current)} />
+      <Button
+        variant="outlined"
+        label={t('circuitOpen')}
+        onPress={() => navigate({ name: 'circuit' })}
+      />
       <Panel>
         <Field
           label={t('search')}

@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
+import { Linking } from 'react-native'
 import * as DocumentPicker from 'expo-document-picker'
 import { maxArtifactBytes } from '@promethee/api-client'
 import { App } from './App'
@@ -111,6 +112,35 @@ it('lists the files of the workshop page by page', async () => {
   expect(sentTo(calls, 'GET', '/artifacts').at(-1)!.url).toContain(
     'page=2&size=20',
   )
+})
+
+it('sends the 3D templates to the site, without a slug nor a value', async () => {
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined)
+  libraryServer([])
+  await openLibrary()
+  expect(
+    await screen.findByRole('header', { name: 'Gabarits à régler' }),
+  ).toBeOnTheScreen()
+  expect(
+    screen.getByText(
+      'Les gabarits 3D se règlent et se téléchargent sur le site, de préférence sur l’ordinateur de l’atelier, où se trouve le trancheur.',
+    ),
+  ).toBeOnTheScreen()
+  const button = screen.getByRole('button', {
+    name: 'Ouvrir les gabarits sur le site',
+  })
+  expect(button.props.accessibilityHint).toBe('Ouvre le navigateur')
+  await fireEvent.press(button)
+  expect(open).toHaveBeenCalledWith(`${server}/library`)
+  await fireEvent.press(screen.getByRole('radio', { name: 'Anglais' }))
+  expect(
+    await screen.findByText(
+      '3D templates are set and downloaded on the site, preferably on the workshop computer, where the slicer is.',
+    ),
+  ).toBeOnTheScreen()
+  expect(
+    screen.getByRole('button', { name: 'Open the templates on the site' }),
+  ).toBeOnTheScreen()
 })
 
 it('tells an empty library and reads it again in the foreground', async () => {

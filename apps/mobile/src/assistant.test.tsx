@@ -14,6 +14,7 @@ import {
   apiError,
   homeReads,
   info,
+  learning,
   mockApi,
   parentProfile,
   profile,
@@ -33,7 +34,7 @@ import {
   streamedTurn as streamed,
 } from './test/assistant'
 import { appState } from './test/screen'
-import { id, planProposal, planStep, robot } from './test/workshop'
+import { id, multiScreen, planProposal, planStep, robot } from './test/workshop'
 
 /** Renders of the links under each answer, by its text: one per bubble. */
 const mockBubbleRenders = new Map<string, number>()
@@ -551,104 +552,168 @@ it('renders the restricted Markdown of an answer as native texts', async () => {
   expect(Linking.openURL).toHaveBeenCalledWith(`${server}/paths/freecad`)
 })
 
-it('tells the print slip and the diagram check, which open on the site', async () => {
-  const turn = streamedTurn()
-  adultServer({ [`POST ${conversationPath}/messages`]: turn.route })
-  await openAssistant()
-  await screen.findByText('Quelle buse ?')
-  await ask('Et le reste ?')
-  await turn.start()
-  const tool = (n: number, fields: object) =>
-    turn.stream.send({ type: 'tool', id: `call-${n}`, status: 'ok', ...fields })
-  await tool(1, {
-    name: 'slip_prepare',
-    print: { lessonRequired: false, path: `/library/${id(60)}/print` },
-  })
-  await tool(2, {
-    name: 'slip_prepare',
-    print: { lessonRequired: true, path: printLessonPaths[0] },
-  })
-  const circuit = {
-    refusals: [],
-    problems: 1,
-    warnings: 0,
-    lessonRequired: false,
-    path: '/workshop/circuit',
-  }
-  await tool(3, {
-    name: 'circuit_check',
-    circuit: { ...circuit, verdict: 'problems' },
-  })
-  await tool(4, {
-    name: 'circuit_check',
-    circuit: { ...circuit, verdict: 'nothing-found', problems: 0 },
-  })
-  await tool(5, {
-    name: 'circuit_check',
-    circuit: { ...circuit, verdict: 'refused', refusals: ['mains-voltage'] },
-  })
-  await tool(6, {
-    name: 'circuit_check',
-    circuit: {
-      ...circuit,
-      verdict: null,
-      lessonRequired: true,
-      path: circuitLessonPaths[0],
-    },
-  })
-  await tool(7, {
-    name: 'project_missing',
-    missing: { projectId: id(50), lines: [] },
-  })
-  await tool(8, {
-    name: 'project_missing',
-    missing: {
-      projectId: id(50),
-      lines: [
-        {
-          name: 'Vis M3',
-          unit: 'PIECE',
-          required: 4,
-          available: 5,
-          shortage: 0,
-          status: 'low',
+it(
+  'opens in the app the print slip and the diagram check of a notice',
+  async () => {
+    const turn = streamedTurn()
+    adultServer({
+      [`POST ${conversationPath}/messages`]: turn.route,
+      [`GET /artifacts/${id(60)}/print-slip`]: {
+        body: {
+          artifact: { ...learning.artifacts.entries[0]!, id: id(60) },
+          check: { ok: true, triangles: 12, size: [40, 25, 5] },
         },
-      ],
-    },
-  })
-  await tool(9, {
-    name: 'plan_propose',
-    proposal: { projectId: id(50), proposalId: null, pending: 0, refused: 1 },
-  })
-  expect(
-    await screen.findByText(/^L’assistant donne le bon d’impression/),
-  ).toBeOnTheScreen()
-  expect(screen.getByText(/^Avant le bon d’impression/)).toBeOnTheScreen()
-  expect(screen.getByText(/1 chose à corriger/)).toBeOnTheScreen()
-  expect(
-    screen.getByText(/L’assistant n’a trouvé aucun problème/),
-  ).toBeOnTheScreen()
-  expect(screen.getByText(/^Termine d’abord avec ton adulte/)).toBeOnTheScreen()
-  expect(
-    screen.getByText('Ce projet n’a pas encore de matériel prévu.'),
-  ).toBeOnTheScreen()
-  expect(screen.getByText(/stock bas après usage/)).toBeOnTheScreen()
-  expect(screen.getByText(/1 étape refusée/)).toBeOnTheScreen()
-  await fireEvent.press(
-    screen.getByRole('button', {
-      name: 'Ouvrir le bon d’impression, sur le site',
-    }),
-  )
-  expect(Linking.openURL).toHaveBeenLastCalledWith(
-    `${server}/library/${id(60)}/print`,
-  )
-  expect(
-    screen.getAllByRole('button', {
-      name: 'Ouvrir « Vérifier mon schéma », sur le site',
-    }),
-  ).toHaveLength(3)
-  await turn.finish({ content: 'Voilà.' })
-})
+      },
+      'GET /inventory': { body: { entries: [], hasMore: false } },
+      'GET /children': { body: [] },
+    })
+    await openAssistant()
+    await screen.findByText('Quelle buse ?')
+    await ask('Et le reste ?')
+    await turn.start()
+    const tool = (n: number, fields: object) =>
+      turn.stream.send({
+        type: 'tool',
+        id: `call-${n}`,
+        status: 'ok',
+        ...fields,
+      })
+    await tool(1, {
+      name: 'slip_prepare',
+      print: { lessonRequired: false, path: `/library/${id(60)}/print` },
+    })
+    await tool(2, {
+      name: 'slip_prepare',
+      print: { lessonRequired: true, path: printLessonPaths[0] },
+    })
+    const circuit = {
+      refusals: [],
+      problems: 1,
+      warnings: 0,
+      lessonRequired: false,
+      path: '/workshop/circuit',
+    }
+    await tool(3, {
+      name: 'circuit_check',
+      circuit: { ...circuit, verdict: 'problems' },
+    })
+    await tool(4, {
+      name: 'circuit_check',
+      circuit: { ...circuit, verdict: 'nothing-found', problems: 0 },
+    })
+    await tool(5, {
+      name: 'circuit_check',
+      circuit: { ...circuit, verdict: 'refused', refusals: ['mains-voltage'] },
+    })
+    await tool(6, {
+      name: 'circuit_check',
+      circuit: {
+        ...circuit,
+        verdict: null,
+        lessonRequired: true,
+        path: circuitLessonPaths[0],
+      },
+    })
+    await tool(7, {
+      name: 'project_missing',
+      missing: { projectId: id(50), lines: [] },
+    })
+    await tool(8, {
+      name: 'project_missing',
+      missing: {
+        projectId: id(50),
+        lines: [
+          {
+            name: 'Vis M3',
+            unit: 'PIECE',
+            required: 4,
+            available: 5,
+            shortage: 0,
+            status: 'low',
+          },
+        ],
+      },
+    })
+    await tool(9, {
+      name: 'plan_propose',
+      proposal: { projectId: id(50), proposalId: null, pending: 0, refused: 1 },
+    })
+    expect(
+      await screen.findByText(/^L’assistant donne le bon d’impression/),
+    ).toBeOnTheScreen()
+    expect(screen.getByText(/^Avant le bon d’impression/)).toBeOnTheScreen()
+    expect(screen.getByText(/1 chose à corriger/)).toBeOnTheScreen()
+    expect(
+      screen.getByText(/L’assistant n’a trouvé aucun problème/),
+    ).toBeOnTheScreen()
+    expect(
+      screen.getByText(/^Termine d’abord avec ton adulte/),
+    ).toBeOnTheScreen()
+    expect(
+      screen.getByText('Ce projet n’a pas encore de matériel prévu.'),
+    ).toBeOnTheScreen()
+    expect(screen.getByText(/stock bas après usage/)).toBeOnTheScreen()
+    expect(screen.getByText(/1 étape refusée/)).toBeOnTheScreen()
+    // The slip and the check have their screens: no « on the site ».
+    expect(screen.queryByRole('button', { name: /, sur le site$/ })).toBeNull()
+    expect(
+      screen.getAllByRole('button', { name: 'Ouvrir « Vérifier mon schéma »' }),
+    ).toHaveLength(3)
+    await turn.finish({ content: 'Voilà.' })
+    jest.mocked(Linking.openURL).mockClear()
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Ouvrir le bon d’impression' }),
+    )
+    expect(
+      await screen.findByRole('header', {
+        name: 'Les quatre réglages des leçons',
+      }),
+    ).toBeOnTheScreen()
+    expect(Linking.openURL).not.toHaveBeenCalled()
+  },
+  multiScreen,
+)
+
+it(
+  'opens « Vérifier mon schéma » of a notice in the app',
+  async () => {
+    const turn = streamedTurn()
+    adultServer({
+      [`POST ${conversationPath}/messages`]: turn.route,
+      'GET /inventory': { body: { entries: [], hasMore: false } },
+    })
+    await openAssistant()
+    await screen.findByText('Quelle buse ?')
+    await ask('Mon schéma ?')
+    await turn.start()
+    await turn.stream.send({
+      type: 'tool',
+      id: 'call-1',
+      name: 'circuit_check',
+      status: 'ok',
+      circuit: {
+        verdict: 'warnings',
+        refusals: [],
+        problems: 0,
+        warnings: 1,
+        lessonRequired: false,
+        path: '/workshop/circuit',
+      },
+    })
+    await turn.finish({ content: 'Regarde avec ton adulte.' })
+    jest.mocked(Linking.openURL).mockClear()
+    await fireEvent.press(
+      await screen.findByRole('button', {
+        name: 'Ouvrir « Vérifier mon schéma »',
+      }),
+    )
+    expect(
+      await screen.findByRole('header', { name: 'Les pièces' }),
+    ).toBeOnTheScreen()
+    expect(Linking.openURL).not.toHaveBeenCalled()
+  },
+  multiScreen,
+)
 
 it('opens in the app the card « À valider » of a plan', async () => {
   const turn = streamedTurn()

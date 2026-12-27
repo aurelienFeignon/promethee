@@ -104,10 +104,11 @@ export function MissingList({ missing }: { missing: AgentMissing }) {
 /**
  * The notices of the other tools, as the site gives them. The card « À
  * valider » of a plan opens in the app, on the project screen (tranche
- * M4). The 3D template, the print slip and the diagram check open on the
- * site, the app having no geometry (ADR 0004, amended 25/12/2026). The
- * lesson a child must do first (`LESSON_REQUIRED`) opens in the app, on
- * the lesson screen and its quiz.
+ * M4), the print slip and « Vérifier mon schéma » on their screens
+ * (tranche M5). The 3D template opens on the site, the app having no
+ * geometry (ADR 0004, amended 25/12/2026). The lesson a child must do
+ * first (`LESSON_REQUIRED`) opens in the app, on the lesson screen and its
+ * quiz.
  */
 export function ToolNotices({
   live,

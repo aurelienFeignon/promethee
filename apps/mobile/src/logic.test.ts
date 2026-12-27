@@ -247,7 +247,7 @@ describe('secure storage', () => {
 })
 
 describe('paths of the site opened in the app', () => {
-  it('opens a project, a lesson and the help pages, and nothing else', () => {
+  it('opens a project, a lesson, a slip, the check and the help pages, and nothing else', () => {
     const project = '7c1e0b6a-4d2f-4a1b-9c3e-000000000050'
     expect(routeOfPath(`/projects/${project}`)).toEqual({
       name: 'project',
@@ -265,6 +265,20 @@ describe('paths of the site opened in the app', () => {
     // The other pages of a project, and a path that is not an identifier.
     expect(routeOfPath(`/projects/${project}/materials`)).toBeNull()
     expect(routeOfPath('/projects/new')).toBeNull()
-    expect(routeOfPath('/workshop/circuit')).toBeNull()
+    // The slip of a file and « Vérifier mon schéma » have their screens.
+    expect(routeOfPath(`/library/${project}/print`)).toEqual({
+      name: 'printSlip',
+      artifactId: project,
+    })
+    expect(routeOfPath('/workshop/circuit')).toEqual({ name: 'circuit' })
+    // Anchored: nothing before, after, nor around them.
+    expect(routeOfPath(`/library/${project}/print/x`)).toBeNull()
+    expect(routeOfPath(`/x/library/${project}/print`)).toBeNull()
+    expect(routeOfPath('/library/plaque/print')).toBeNull()
+    expect(routeOfPath('/workshop/circuit?x=1')).toBeNull()
+    expect(routeOfPath('/workshop/circuit/')).toBeNull()
+    // A 3D template stays on the site (ADR 0004, M6).
+    expect(routeOfPath('/library/templates/box?width=40')).toBeNull()
+    expect(routeOfPath('/library')).toBeNull()
   })
 })

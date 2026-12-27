@@ -13,24 +13,59 @@ import {
   Title,
   Text,
 } from '../components/ui'
+import { openPage } from '../links'
 import { pickFile, useArtifacts, useUploadArtifact } from '../library/queries'
 import type { PickedFile } from '../library/queries'
 import type { Learner } from '../learning/queries'
+import type { Navigate } from '../navigation'
 import { space, usePalette } from '../theme'
 
 /**
- * « Bibliothèque », as on the site: the STL files of the workshop, page by
- * page, with their size, triangles and author, then the form that uploads
- * a file chosen on the phone. The 3D preview and the download stay on the
+ * The reviewed 3D templates, at the top of the library as on the site
+ * (T7): they are set, rendered and downloaded on the site only, Hermes
+ * having no WebAssembly for OpenSCAD (ADR 0004, M6). One link to the
+ * library of the site, without a slug nor a value.
+ */
+function TemplatesOnSite({ server }: { server: string }) {
+  const { t } = useTranslation(['library', 'mobile'])
+  return (
+    <Panel>
+      <SectionTitle>{t('templatesTitle')}</SectionTitle>
+      <Body>{t('mobile:templatesOnSite')}</Body>
+      <Button
+        variant="outlined"
+        label={t('mobile:templatesOnSiteOpen')}
+        hint={t('mobile:keysOnSiteHint')}
+        onPress={() => openPage(`${server}/library`)}
+      />
+      <Body muted>{t('mobile:templatesOnSiteHelp')}</Body>
+    </Panel>
+  )
+}
+
+/**
+ * « Bibliothèque », as on the site: the 3D templates, which open on the
+ * site, the STL files of the workshop, page by page, with their size,
+ * triangles, author and their print slip, then the form that uploads a
+ * file chosen on the phone. The 3D preview and the download stay on the
  * site.
  */
-export function LibraryScreen({ learner }: { learner: Learner }) {
+export function LibraryScreen({
+  learner,
+  server,
+  navigate,
+}: {
+  learner: Learner
+  server: string
+  navigate: Navigate
+}) {
   const { t } = useTranslation(['library', 'mobile'])
   const [page, setPage] = useState(1)
   const files = useArtifacts(learner, page)
   return (
     <>
       <Body muted>{t('eyebrow')}</Body>
+      <TemplatesOnSite server={server} />
       <Message>{t('mobile:libraryOnSite')}</Message>
       <QueryState query={files} loadingText={t('loading')} />
       {files.data?.entries.length === 0 && (
@@ -50,6 +85,13 @@ export function LibraryScreen({ learner }: { learner: Learner }) {
             </Body>
             <Body muted>{t('by', { name: artifact.uploadedBy })}</Body>
           </View>
+          <Button
+            variant="text"
+            label={t('printPrepare', { name: artifact.filename })}
+            onPress={() =>
+              navigate({ name: 'printSlip', artifactId: artifact.id })
+            }
+          />
         </Panel>
       ))}
       <PageControls

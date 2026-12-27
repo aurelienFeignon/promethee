@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { BackHandler } from 'react-native'
-import { helpPaths } from '@promethee/api-client'
+import { circuitCheckPath, helpPaths } from '@promethee/api-client'
 import { openPage } from './links'
 import { routeKey } from './routes'
 
@@ -29,6 +29,8 @@ export type Route =
   | { name: 'inventoryItem'; itemId: string }
   | { name: 'progress'; view: ProgressView }
   | { name: 'library' }
+  | { name: 'printSlip'; artifactId: string }
+  | { name: 'circuit' }
   | { name: 'account' }
   | { name: 'family' }
   | { name: 'approvals' }
@@ -59,14 +61,22 @@ const lessonPathPattern =
 const projectPathPattern =
   /^\/projects\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i
 
+/** The print slip of a library file on the site (`printSlipPath`). */
+const printSlipPathPattern =
+  /^\/library\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/print$/i
+
 /**
  * The screen of the app for a path of the site, or null: a lesson, a
- * project with its card « À valider », and the two help pages beside a
- * child's assistant, which open in the app. The others open on the site.
+ * project with its card « À valider », the print slip of a file, « Vérifier
+ * mon schéma », and the two help pages beside a child's assistant, which
+ * open in the app. The others, such as a 3D template, open on the site.
  */
 export function routeOfPath(path: string): Route | null {
   if (path === helpPaths.emergency) return { name: 'emergency' }
   if (path === helpPaths.aiAndData) return { name: 'aiData' }
+  if (path === circuitCheckPath) return { name: 'circuit' }
+  const slip = printSlipPathPattern.exec(path)
+  if (slip) return { name: 'printSlip', artifactId: slip[1]! }
   const project = projectPathPattern.exec(path)
   if (project) return { name: 'project', projectId: project[1]! }
   const lesson = lessonPathPattern.exec(path)
