@@ -39,24 +39,25 @@ import {
   assistantNoticeVersion,
   defaultAgentModel,
   errorCode,
+  isEnded,
   maxAgentMessageLength,
   maxChildMessageLength,
+  problemOf,
+  streamingPoll,
+  upsertMessages as upsert,
+  withToolEvent,
 } from '@promethee/api-client'
 import type {
   AgentContext,
   AgentConversation,
   AgentConversationDetail,
-  AgentMissing,
-  AgentProposalNotice,
-  AgentPrintNotice,
-  AgentCircuitNotice,
-  AgentTemplateNotice,
-  ApiError,
+  LiveTools,
+  Problem,
   ProviderCredential,
   AgentMessage,
   AgentModel,
-  AgentStreamEvent,
   OwnAssistant,
+  ShownCall,
 } from '@promethee/api-client'
 import { useApiClient } from '../../api'
 import { NativeSelectField } from '../../components/NativeSelectField'
@@ -80,7 +81,6 @@ import {
   ParentCodeGate,
   SessionEndedCard,
 } from './ChildGate'
-import type { ShownCall } from './ToolActivity'
 
 /** Width of the drawer on large screens. */
 const drawerWidth = 480
@@ -92,28 +92,6 @@ const monoNoteSx = {
 } as const
 
 /**
- * The messages with `changed` put in place, or added at the end: a read
- * of REST may already hold them.
- */
-function upsert(messages: AgentMessage[], ...changed: AgentMessage[]) {
-  const next = messages.map(
-    (message) => changed.find(({ id }) => id === message.id) ?? message,
-  )
-  for (const message of changed)
-    if (!messages.some(({ id }) => id === message.id)) next.push(message)
-  return next
-}
-
-/** A refusal or a failure of the panel, told by its code. */
-type Problem = { code: string; params?: Record<string, unknown> }
-
-/** The problem told by an error of the API client. */
-const problemOf = (error: unknown): Problem => ({
-  code: `errors:${errorCode(error)}`,
-  params: (error as Partial<ApiError>).params,
-})
-
-/**
  * The problem told to a child: a missing key is its adult's to fix, said
  * in its own words.
  */
@@ -123,61 +101,6 @@ const childProblemOf = (error: unknown): Problem => {
   // The API ended the session, after an escalation for one.
   if (code === 'SESSION_CLOSED') return { code: 'childSessionEnded' }
   return problemOf(error)
-}
-
-/** Longest wait for a turn of another tab: past it, the reads stop. */
-export const streamingPollMs = 90_000
-
-/**
- * Delay of the next read of a conversation whose turn streams in another
- * tab, or false: none streams, or it began too long ago to still run.
- */
-export function streamingPoll(messages: AgentMessage[], now: number) {
-  const streaming = messages.find(({ status }) => status === 'STREAMING')
-  return streaming && now - Date.parse(streaming.createdAt) < streamingPollMs
-    ? 2000
-    : false
-}
-
-/**
- * What the stream told of the tools of an answer: its calls as they go,
- * by identifier, and the results of `project_missing`, `plan_propose`,
- * `stl_template_suggest`, `slip_prepare` and `circuit_check`, which REST
- * never gives back.
- */
-export interface LiveTools {
-  calls: (ShownCall & { id: string })[]
-  missing: AgentMissing[]
-  proposals?: AgentProposalNotice[]
-  templates?: AgentTemplateNotice[]
-  prints?: AgentPrintNotice[]
-  circuits?: AgentCircuitNotice[]
-}
-
-/** The tools of a turn after one more event of its stream. */
-function withToolEvent(
-  live: LiveTools | undefined,
-  event: Extract<AgentStreamEvent, { type: 'tool' }>,
-): LiveTools {
-  const {
-    calls = [],
-    missing = [],
-    proposals = [],
-    templates = [],
-    prints = [],
-    circuits = [],
-  } = live ?? {}
-  const call = { id: event.id, name: event.name, status: event.status }
-  return {
-    calls: calls.some(({ id }) => id === event.id)
-      ? calls.map((known) => (known.id === event.id ? call : known))
-      : [...calls, call],
-    missing: event.missing ? [...missing, event.missing] : missing,
-    proposals: event.proposal ? [...proposals, event.proposal] : proposals,
-    templates: event.template ? [...templates, event.template] : templates,
-    prints: event.print ? [...prints, event.print] : prints,
-    circuits: event.circuit ? [...circuits, event.circuit] : circuits,
-  }
 }
 
 /** A message; only the one that streams renders again at each piece. */
@@ -195,7 +118,7 @@ const MessageBubble = memo(function MessageBubble({
 }) {
   const { t } = useTranslation('assistant')
   const mine = message.role === 'USER'
-  const ended = message.status === 'STOPPED' || message.status === 'FAILED'
+  const ended = isEnded(message)
   // Once stored, the message tells its calls; while it streams, the stream.
   const calls: readonly ShownCall[] = message.toolCalls.length
     ? message.toolCalls

@@ -68,6 +68,7 @@ import {
   printSlipSchema,
   circuitCheckSchema,
 } from '@promethee/contracts'
+import { utf8Decoder } from './utf8.js'
 import type {
   PlanDecision,
   ApiErrorBody,
@@ -318,6 +319,17 @@ export type {
   TemplateValues,
 } from '@promethee/contracts'
 
+export * from './agent-turn.js'
+
+/** The server's description (`GET /info`), shared by every account. */
+export const infoKey = ['info'] as const
+
+/**
+ * The page of the provider keys on the site: a key is typed there only,
+ * never in the app (ADR 0004 amended, ADR 0006 « Précisions de T2 »).
+ */
+export const credentialsPath = '/account/assistant'
+
 /** Query keys shared by the site and the app, per signed-in adult. */
 export const childrenKey = (userId: string) => ['children', userId] as const
 /** Provider keys of a signed-in adult (ADR 0006). */
@@ -352,6 +364,15 @@ export const printSlipKey = (userId: string, artifactId: string) =>
 /** Prints started for a child (T8); a child passes its id twice. */
 export const printLaunchesKey = (userId: string, childId: string) =>
   ['print-launches', userId, childId] as const
+
+/** A refusal or a failure of an assistant client, as a translation key. */
+export type Problem = { code: string; params?: Record<string, unknown> }
+
+/** The problem told by an error of the client, in the `errors` namespace. */
+export const problemOf = (error: unknown): Problem => ({
+  code: `errors:${errorCode(error)}`,
+  params: error instanceof ApiError ? error.params : undefined,
+})
 
 /** Error code of a failed request, INTERNAL_ERROR when it is unexpected. */
 export function errorCode(error: unknown): ApiErrorCode {
@@ -625,7 +646,7 @@ export function createApiClient(options: ClientOptions) {
       )
     if (!response.body) throw new ApiError('INVALID_RESPONSE', response.status)
     const reader = response.body.getReader()
-    const decoder = new TextDecoder()
+    const decode = utf8Decoder()
     let buffer = ''
     let final: AgentMessage | null = null
     const frame = (block: string) => {
@@ -649,7 +670,7 @@ export function createApiClient(options: ClientOptions) {
     try {
       for (;;) {
         const { done, value } = await reader.read()
-        buffer += decoder.decode(value, { stream: !done })
+        buffer += decode(value, !done)
         const blocks = buffer.split('\n\n')
         buffer = blocks.pop() ?? ''
         blocks.forEach(frame)

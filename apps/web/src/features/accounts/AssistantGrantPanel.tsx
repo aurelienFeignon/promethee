@@ -25,6 +25,7 @@ import {
   journalKey,
   gatedAssistantKeys,
   gatedAssistantTools,
+  credentialsPath,
 } from '@promethee/api-client'
 import type {
   AssistantGrantInput,
@@ -36,7 +37,6 @@ import { resolveLocale } from '@promethee/i18n'
 import { useApiClient, useInfo } from '../../api'
 import { NativeSelectField } from '../../components/NativeSelectField'
 import { raisedSx } from '../../theme'
-import { credentialsPath } from './AccountLinks'
 import { BlockNotice } from './BlockNotice'
 import { ChildConversations } from './ChildConversations'
 import { ReconfirmDialog } from './ReconfirmDialog'

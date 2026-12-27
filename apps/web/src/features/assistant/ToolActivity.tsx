@@ -3,7 +3,7 @@ import BlockOutlined from '@mui/icons-material/BlockOutlined'
 import ManageSearchOutlined from '@mui/icons-material/ManageSearchOutlined'
 import { useTranslation } from 'react-i18next'
 import { Link as RouterLink } from 'react-router-dom'
-import { formatQuantity } from '@promethee/api-client'
+import { formatQuantity, toolCallMessage } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { circuitDisclaimer } from '@promethee/api-client'
 import type {
@@ -12,7 +12,7 @@ import type {
   AgentPrintNotice,
   AgentProposalNotice,
   AgentTemplateNotice,
-  AgentToolEvent,
+  ShownCall,
 } from '@promethee/api-client'
 import { monoFontFamily, raisedSx } from '../../theme'
 import {
@@ -20,9 +20,6 @@ import {
   CircuitRefusal,
   SimulatorLinks,
 } from '../circuit/CircuitAlerts'
-
-/** A call as the panel shows it: under way, or ended. */
-export type ShownCall = Pick<AgentToolEvent, 'name' | 'status'>
 
 const monoSx = {
   fontFamily: monoFontFamily,
@@ -45,13 +42,8 @@ export function ToolCalls({ calls }: { calls: readonly ShownCall[] }) {
       sx={{ m: 0, p: 0, listStyle: 'none' }}
     >
       {calls.map((call, index) => {
-        const target = t(`toolTarget_${call.name}`)
-        const text =
-          call.status === 'running' || call.status === 'ok'
-            ? t(`tool_${call.name}_${call.status}`)
-            : t(call.status === 'refused' ? 'toolRefused' : 'toolFailed', {
-                target,
-              })
+        const { key, target } = toolCallMessage(call)
+        const text = t(key, target ? { target: t(target) } : {})
         const Icon =
           call.status === 'refused' ? BlockOutlined : ManageSearchOutlined
         return (

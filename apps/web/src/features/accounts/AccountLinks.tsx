@@ -1,7 +1,7 @@
 import { Button, Stack } from '@mui/material'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { accountPages } from '@promethee/api-client'
+import { accountPages, credentialsPath } from '@promethee/api-client'
 import type { AccountPage, Profile } from '@promethee/api-client'
 
 export const accountPaths: Record<AccountPage, string> = {
@@ -9,12 +9,6 @@ export const accountPaths: Record<AccountPage, string> = {
   approvals: '/account/approvals',
   transparency: '/account/transparency',
 }
-
-/**
- * The adult's provider keys: a page of the site only, the key being typed
- * on the site and never in the app (ADR 0006).
- */
-export const credentialsPath = '/account/assistant'
 
 /** Account settings pages, outside the five destinations of the nav. */
 export function AccountLinks({ profile }: { profile: Profile }) {

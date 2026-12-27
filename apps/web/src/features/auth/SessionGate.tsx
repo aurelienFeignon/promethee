@@ -32,11 +32,8 @@ import { ProfilePhotoControls, profilePhotoKey } from './ProfilePhotoControls'
 import { Preferences } from '../../components/Preferences'
 import { DevicesPanel } from './DevicesPanel'
 import { useRealtimeEvents } from '../realtime/useRealtimeEvents'
-import {
-  AccountLinks,
-  accountPaths,
-  credentialsPath,
-} from '../accounts/AccountLinks'
+import { credentialsPath } from '@promethee/api-client'
+import { AccountLinks, accountPaths } from '../accounts/AccountLinks'
 import { CredentialsPage } from '../accounts/CredentialsPage'
 import { AssistantAction } from '../assistant/AssistantAction'
 import { AssistantSubjectProvider } from '../assistant/AssistantSubject'

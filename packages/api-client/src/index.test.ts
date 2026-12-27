@@ -1471,6 +1471,33 @@ describe('sendAgentMessage', () => {
     expect(new Headers(init.headers).get('Accept')).toBe('text/event-stream')
   })
 
+  it('reads the stream where the runtime has no TextDecoder (Hermes)', async () => {
+    // Removed until the end of the test, as fetch (afterEach).
+    vi.stubGlobal('TextDecoder', undefined)
+    expect(globalThis.TextDecoder).toBeUndefined()
+    const bytes = new TextEncoder().encode(
+      frame({ type: 'delta', text: 'é🔥' }) +
+        frame({ type: 'end', message: agentMessage }),
+    )
+    fetchMock.mockResolvedValueOnce(
+      new Response(
+        new ReadableStream({
+          start(controller) {
+            for (const byte of bytes) controller.enqueue(Uint8Array.of(byte))
+            controller.close()
+          },
+        }),
+      ),
+    )
+    const events: unknown[] = []
+    await expect(
+      client().sendAgentMessage('c1', 'x', {
+        onEvent: (event) => void events.push(event),
+      }),
+    ).resolves.toEqual(agentMessage)
+    expect(events[0]).toEqual({ type: 'delta', text: 'é🔥' })
+  })
+
   it('sends the context of the panel and reads the tool calls', async () => {
     const projectId = '0b0e4a5e-7d2c-4d5c-9b9a-3f1a2b3c4d5e'
     const tool = {

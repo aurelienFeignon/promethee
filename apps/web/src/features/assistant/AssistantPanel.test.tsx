@@ -22,7 +22,7 @@ import { AssistantAction } from './AssistantAction'
 import { AssistantSubjectProvider, useDeclareSubject } from './AssistantSubject'
 import type { AssistantSubject } from './AssistantSubject'
 import { AgentLimitPanel } from './AgentLimitPanel'
-import { streamingPoll, streamingPollMs } from './AssistantPanel'
+import { streamingPoll, streamingPollMs } from '@promethee/api-client'
 import type { AgentMessage } from '@promethee/api-client'
 
 beforeEach(() => {

@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { createApiClient } from '@promethee/api-client'
+import { createApiClient, infoKey } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 
 /** API client of the page, in the interface language of each request. */
@@ -24,7 +24,7 @@ export function useInfo() {
   const { i18n } = useTranslation()
   const client = useApiClient()
   return useQuery({
-    queryKey: ['info', resolveLocale(i18n.resolvedLanguage)],
+    queryKey: [...infoKey, resolveLocale(i18n.resolvedLanguage)],
     queryFn: ({ signal }) => client.getInfo(signal),
     retry: false,
   })
