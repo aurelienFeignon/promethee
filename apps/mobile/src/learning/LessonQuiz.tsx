@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { AccessibilityInfo, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { choiceIds, errorCode, quizQuestionCount } from '@promethee/api-client'
+import { errorCode, quizQuestionCount } from '@promethee/api-client'
 import type { ExerciseChoice, QuizAnswers } from '@promethee/api-client'
 import {
   Body,
   Button,
-  Choice,
   MetaLabel,
   Message,
   Panel,
@@ -16,13 +15,20 @@ import {
   Text,
 } from '../components/ui'
 import type { ViewRef } from '../components/ui'
-import { space, usePalette } from '../theme'
+import { space } from '../theme'
+import { ChoiceQuestion } from './ChoiceQuestion'
 import { FallbackNotice } from './parts'
 import { useLanguage, useQuiz } from './queries'
 import type { LessonRef } from './queries'
 
 type Selection = ExerciseChoice | null
 const blank: Selection[] = Array<Selection>(quizQuestionCount).fill(null)
+
+/**
+ * Wait before moving the screen reader's focus: Android drops a focus sent
+ * to a view laid out in the same frame.
+ */
+export const focusDelayMs = 100
 
 /**
  * The quiz of a lesson that opens a tool, as on the site (ADR 0006,
@@ -40,7 +46,6 @@ export function LessonQuiz({
   completed: boolean
 }) {
   const { t } = useTranslation('curriculum')
-  const palette = usePalette()
   const language = useLanguage()
   const { quiz, attempt: submit } = useQuiz(lesson)
   // The last attempt is shown with its corrections, until « Réessayer ».
@@ -52,6 +57,8 @@ export function LessonQuiz({
   )
   const resultRef = useRef<ViewRef>(null)
   const firstChoiceRef = useRef<ViewRef>(null)
+  const focusTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => () => clearTimeout(focusTimer.current), [])
   const data = quiz.data
   const attempt = retrying ? null : (data?.attempt ?? null)
   // Passed once, the quiz stays passed, even when the last attempt was
@@ -64,13 +71,18 @@ export function LessonQuiz({
         : 'quizPassedComplete'
       : 'quizFailed',
   )
+  // The summary is told by one voice only, as on the site: TalkBack reads
+  // it once it takes the focus. Neither an announcement nor a live region
+  // doubles it.
   useEffect(() => {
     const target = (focusTarget === 'result' ? resultRef : firstChoiceRef)
       .current
     if (!focusTarget || !target) return
-    if (focusTarget === 'result')
-      AccessibilityInfo.announceForAccessibility(summary)
-    AccessibilityInfo.sendAccessibilityEvent(target, 'focus')
+    clearTimeout(focusTimer.current)
+    focusTimer.current = setTimeout(
+      () => AccessibilityInfo.sendAccessibilityEvent(target, 'focus'),
+      focusDelayMs,
+    )
     setFocusTarget(null)
   })
   if (data === null) return null
@@ -98,7 +110,6 @@ export function LessonQuiz({
       <SectionTitle
         tone="info"
         aside={
-          data &&
           (passed || attempt) && (
             <MetaLabel tone={passed ? 'success' : 'secondary'}>
               {t(passed ? 'quizPassed' : 'quizToReview')}
@@ -117,42 +128,27 @@ export function LessonQuiz({
             const result = attempt?.questions[index]
             return (
               <View key={index} style={{ gap: space(2) }}>
-                <Text
-                  style={{
-                    color: palette.text,
-                    fontSize: 18,
-                    fontWeight: '700',
-                    lineHeight: 26,
-                  }}
-                >
-                  {question.prompt}
-                </Text>
-                <View
-                  accessibilityRole="radiogroup"
-                  accessibilityLabel={question.prompt}
-                  style={{ gap: space(2) }}
-                >
-                  {choiceIds.map((choice, at) => (
-                    <Choice
-                      key={choice}
-                      ref={index === 0 && at === 0 ? firstChoiceRef : undefined}
-                      badge={choice.toUpperCase()}
-                      label={question.choices[choice]}
-                      checked={answers[index] === choice}
-                      disabled={Boolean(attempt) || busy}
-                      onPress={() =>
-                        setSelection(
-                          answers.map((value, position) =>
-                            position === index ? choice : value,
-                          ),
-                        )
-                      }
-                    />
-                  ))}
-                </View>
+                <ChoiceQuestion
+                  prompt={question.prompt}
+                  choices={question.choices}
+                  value={answers[index] ?? null}
+                  disabled={Boolean(attempt) || busy}
+                  firstChoiceRef={index === 0 ? firstChoiceRef : undefined}
+                  onChange={(choice) =>
+                    setSelection(
+                      answers.map((value, position) =>
+                        position === index ? choice : value,
+                      ),
+                    )
+                  }
+                />
                 {result && (
-                  // Amber rather than red: a wrong answer is a step.
-                  <Message tone={result.correct ? 'success' : 'warning'}>
+                  // Amber rather than red: a wrong answer is a step. A note
+                  // read in its place, as role="note" on the site.
+                  <Message
+                    live={false}
+                    tone={result.correct ? 'success' : 'warning'}
+                  >
                     <Text style={{ fontWeight: '700' }}>
                       {t(result.correct ? 'quizRight' : 'quizToReview')}
                     </Text>
@@ -165,7 +161,11 @@ export function LessonQuiz({
           {submit.isError && <RequestError error={submit.error} />}
           {attempt ? (
             <>
-              <Message ref={resultRef} tone={passed ? 'success' : 'warning'}>
+              <Message
+                ref={resultRef}
+                live={false}
+                tone={passed ? 'success' : 'warning'}
+              >
                 {summary}
               </Message>
               {!attempt.passed && (

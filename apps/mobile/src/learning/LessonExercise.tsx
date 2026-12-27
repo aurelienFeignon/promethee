@@ -1,11 +1,8 @@
 import { useState } from 'react'
-import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { choiceIds } from '@promethee/api-client'
 import type { ExerciseChoice } from '@promethee/api-client'
 import {
   Button,
-  Choice,
   MetaLabel,
   Message,
   Panel,
@@ -14,7 +11,7 @@ import {
   SectionTitle,
   Text,
 } from '../components/ui'
-import { space, usePalette } from '../theme'
+import { ChoiceQuestion } from './ChoiceQuestion'
 import { FallbackNotice } from './parts'
 import { useExercise, useLanguage } from './queries'
 import type { LessonRef } from './queries'
@@ -25,7 +22,6 @@ import type { LessonRef } from './queries'
  */
 export function LessonExercise({ lesson }: { lesson: LessonRef }) {
   const { t } = useTranslation('curriculum')
-  const palette = usePalette()
   const [selection, setSelection] = useState<ExerciseChoice | null>(null)
   const language = useLanguage()
   const { exercise, answer } = useExercise(lesson)
@@ -51,32 +47,13 @@ export function LessonExercise({ lesson }: { lesson: LessonRef }) {
       {data && (
         <>
           {data.locale !== language && <FallbackNotice />}
-          <Text
-            style={{
-              color: palette.text,
-              fontSize: 20,
-              fontWeight: '700',
-              lineHeight: 28,
-            }}
-          >
-            {data.prompt}
-          </Text>
-          <View
-            accessibilityRole="radiogroup"
-            accessibilityLabel={data.prompt}
-            style={{ gap: space(2) }}
-          >
-            {choiceIds.map((choice) => (
-              <Choice
-                key={choice}
-                badge={choice.toUpperCase()}
-                label={data.choices[choice]}
-                checked={selected === choice}
-                disabled={answer.busy}
-                onPress={() => setSelection(choice)}
-              />
-            ))}
-          </View>
+          <ChoiceQuestion
+            prompt={data.prompt}
+            choices={data.choices}
+            value={selected}
+            onChange={setSelection}
+            disabled={answer.busy}
+          />
           <Button
             label={t(answer.busy ? 'savingCompletion' : 'submitAnswer')}
             disabled={!selected || selected === result?.selected || answer.busy}

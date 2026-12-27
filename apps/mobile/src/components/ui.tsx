@@ -431,18 +431,21 @@ export function ChipGroup({
 /**
  * Message in a bordered box: an error announced at once, or a status
  * announced politely. `busy` adds a spinner while something loads; `ref`
- * lets the screen move the screen reader's focus to it.
+ * lets the screen move the screen reader's focus to it. `live={false}`
+ * makes a note read in its place only, never announced.
  */
 export function Message({
   children,
   tone = 'info',
   busy = false,
   ref,
+  live = true,
 }: {
   children: ReactNode
   tone?: 'info' | 'success' | 'warning' | 'error'
   busy?: boolean
   ref?: Ref<ViewRef>
+  live?: boolean
 }) {
   const palette = usePalette()
   const error = tone === 'error'
@@ -451,7 +454,7 @@ export function Message({
       ref={ref}
       accessible
       accessibilityRole={error ? 'alert' : 'text'}
-      accessibilityLiveRegion={error ? 'assertive' : 'polite'}
+      accessibilityLiveRegion={live ? (error ? 'assertive' : 'polite') : 'none'}
       style={[
         styles.message,
         { borderColor: palette[tone], backgroundColor: palette.raised },

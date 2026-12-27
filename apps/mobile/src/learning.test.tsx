@@ -139,8 +139,8 @@ function lessonServer(overrides: Record<string, unknown> = {}) {
   return { calls, state }
 }
 
-async function openLessonFromResume() {
-  await render(<App server={server} retry={false} />)
+async function openLessonFromResume(retry: number | false = false) {
+  await render(<App server={server} retry={retry} />)
   await fireEvent.press(
     await screen.findByRole('button', { name: 'Reprendre la leçon' }),
   )
@@ -814,7 +814,7 @@ describe('quiz of a lesson that opens a tool', () => {
     expect(screen.queryByText(help)).toBeNull()
   })
 
-  it('corrects each question, announces the result, then passes on a retry', async () => {
+  it('corrects each question, focuses the result, then passes on a retry', async () => {
     const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility')
     const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent')
     const { calls } = quizServer()
@@ -831,13 +831,20 @@ describe('quiz of a lesson that opens a tool', () => {
     expect(
       screen.getByText(/On sort de la pièce et on prévient\./),
     ).toBeOnTheScreen()
-    // The answers are frozen; the summary is announced and focused.
+    // The answers are frozen; the summary takes the focus, its one voice:
+    // neither it nor the notes of the questions are live regions.
     expect(screen.getByRole('radio', { name: 'L’adulte' })).toBeDisabled()
     expect(
       screen.queryByRole('button', { name: 'Vérifier mes réponses' }),
     ).toBeNull()
-    expect(announce).toHaveBeenCalledWith(expect.stringMatching(failure))
-    expect(focus).toHaveBeenCalledTimes(1)
+    // The boxes of the messages, not the texts inside them.
+    const notes = screen
+      .getAllByRole('text', { name: /^(Juste|À revoir|Pas)/ })
+      .filter(({ props }) => props.accessibilityRole === 'text')
+    expect(notes).toHaveLength(4)
+    for (const note of notes)
+      expect(note).toHaveProp('accessibilityLiveRegion', 'none')
+    await waitFor(() => expect(focus).toHaveBeenCalledTimes(1))
     expect(focus).toHaveBeenLastCalledWith(expect.anything(), 'focus')
 
     // « Réessayer » clears the choices and focuses the first one.
@@ -846,7 +853,6 @@ describe('quiz of a lesson that opens a tool', () => {
     expect(screen.queryByText('Juste')).toBeNull()
     expect(submit()).toBeDisabled()
     await waitFor(() => expect(focus).toHaveBeenCalledTimes(2))
-    expect(announce).toHaveBeenCalledTimes(1)
 
     await answerAll('On sort et on prévient l’adulte')
     await fireEvent.press(submit())
@@ -857,9 +863,8 @@ describe('quiz of a lesson that opens a tool', () => {
     expect(screen.getAllByText('Juste')).toHaveLength(3)
     expect(screen.getByText('Réussi')).toBeOnTheScreen()
     expect(screen.queryByRole('button', { name: 'Réessayer' })).toBeNull()
-    expect(announce).toHaveBeenLastCalledWith(
-      expect.stringMatching(/^Quiz réussi/),
-    )
+    await waitFor(() => expect(focus).toHaveBeenCalledTimes(3))
+    expect(announce).not.toHaveBeenCalled()
     expect(
       sentTo(calls, 'POST', `${quizPath}/attempts`).map(({ body }) => body),
     ).toEqual([{ answers: ['a', 'a', 'c'] }, { answers: ['a', 'b', 'c'] }])
@@ -943,11 +948,14 @@ describe('quiz of a lesson that opens a tool', () => {
         throw new TypeError('Network request failed')
       },
     })
-    await openLessonFromResume()
+    // The app retries a failed read, but not the quiz without network.
+    await openLessonFromResume(2)
     await waitFor(() => expect(sentTo(calls, 'GET', quizPath)).toHaveLength(1))
-    await waitFor(() =>
-      expect(screen.queryByText('Chargement du quiz…')).toBeNull(),
+    await waitFor(
+      () => expect(screen.queryByText('Chargement du quiz…')).toBeNull(),
+      { timeout: 500 },
     )
+    expect(sentTo(calls, 'GET', quizPath)).toHaveLength(1)
     // Neither the panel nor the error: the network notice tells it.
     expect(screen.queryByRole('header', { name: 'Quiz' })).toBeNull()
     expect(screen.queryByText('Impossible de joindre l’API.')).toBeNull()

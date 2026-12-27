@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { QueryClient, QueryKey } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
+import { errorCode } from '@promethee/api-client'
 import type { ExerciseChoice, Quiz, QuizAnswers } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { editCache, kept, reads } from '../cache'
@@ -42,6 +43,20 @@ export const learnerLessonKey = (name: string, lesson: LessonRef) => [
   lesson.userId,
   ...slugs(lesson),
 ]
+
+/**
+ * Marks as stale the other languages of a read about a lesson: they keep
+ * the previous answer until read again, the current one was just written.
+ */
+const invalidateOtherLanguages = (
+  queryClient: QueryClient,
+  prefix: QueryKey,
+  language: string,
+) =>
+  void queryClient.invalidateQueries({
+    queryKey: prefix,
+    predicate: ({ queryKey }) => queryKey.at(-1) !== language,
+  })
 
 /** Learner data that every activity in a lesson makes stale. */
 const activityKeys = ['learning-progress', 'learning-resume']
@@ -201,12 +216,7 @@ export function useExercise(lesson: LessonRef) {
           exercise.data && { ...exercise.data, result },
           ['skills', ...activityKeys],
         )
-        // The other languages keep the previous answer until reloaded; the
-        // current one was just written.
-        void queryClient.invalidateQueries({
-          queryKey: prefix,
-          predicate: ({ queryKey: key }) => key.at(-1) !== language,
-        })
+        invalidateOtherLanguages(queryClient, prefix, language)
       },
     }),
   )
@@ -223,11 +233,18 @@ export function useQuiz(lesson: LessonRef) {
   const language = useLanguage()
   const queryClient = useQueryClient()
   const prefix = learnerLessonKey('quiz', lesson)
+  const defaultRetry = queryClient.getDefaultOptions().queries?.retry
   const queryKey = [...prefix, language]
   const quiz = useQuery({
     queryKey,
     ...reads('courses.read'),
     queryFn: ({ signal }) => lesson.client.getQuiz(...slugs(lesson), signal),
+    // Without network, the quiz is not shown at once rather than loading
+    // through the retries; other errors are retried as any read.
+    retry: (count, error) =>
+      errorCode(error) !== 'NETWORK_ERROR' &&
+      typeof defaultRetry === 'number' &&
+      count < defaultRetry,
   })
   const attempt = useExclusive(
     useMutation({
@@ -240,10 +257,7 @@ export function useQuiz(lesson: LessonRef) {
             ? { ...data, passed: data.passed || result.passed, attempt: result }
             : data,
         )
-        void queryClient.invalidateQueries({
-          queryKey: prefix,
-          predicate: ({ queryKey: key }) => key.at(-1) !== language,
-        })
+        invalidateOtherLanguages(queryClient, prefix, language)
       },
     }),
   )
