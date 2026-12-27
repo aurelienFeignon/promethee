@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Alert, Button, Stack, Typography } from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -51,6 +51,10 @@ export function LessonQuiz({
   // The last attempt is shown with its corrections, until « Réessayer ».
   const [retrying, setRetrying] = useState(false)
   const [selection, setSelection] = useState<Selection[] | null>(null)
+  // Where the focus goes once the element it names is rendered.
+  const [focusTarget, setFocusTarget] = useState<'result' | 'first' | null>(
+    null,
+  )
   const resultRef = useRef<HTMLDivElement>(null)
   const firstChoiceRef = useRef<HTMLInputElement>(null)
   const submit = useMutation({
@@ -67,8 +71,15 @@ export function LessonQuiz({
       setSelection(null)
       void queryClient.invalidateQueries({ queryKey: key.slice(0, -1) })
       // The result is announced, and the focus moves to it.
-      requestAnimationFrame(() => resultRef.current?.focus())
+      setFocusTarget('result')
     },
+  })
+  useEffect(() => {
+    const target = (focusTarget === 'result' ? resultRef : firstChoiceRef)
+      .current
+    if (!focusTarget || !target) return
+    target.focus()
+    setFocusTarget(null)
   })
   if (quiz.isSuccess && !quiz.data) return null
   const data = quiz.data
@@ -86,7 +97,7 @@ export function LessonQuiz({
     setRetrying(true)
     setSelection(blank)
     submit.reset()
-    requestAnimationFrame(() => firstChoiceRef.current?.focus())
+    setFocusTarget('first')
   }
 
   return (
