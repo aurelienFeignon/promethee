@@ -183,11 +183,28 @@ La consigne la plus prudente l’emporte, sans assouplissement. Chaque leçon a 
 - **Qui dessine le boîtier à terme** : l’adulte (v2), ou une future leçon FreeCAD pour l’enfant (découpe lune ou étoile).
 - **Choix de la couleur avant `print-the-case`** : le changement de bobine est un geste d’adulte. Autre possibilité : déplacer ce choix en fin de `if-dark-then-light`.
 - **Noms de projet différents selon la langue**.
+- **Conduite « pile chaude » de `run-on-batteries`** : « ne touche plus rien et appelle l’adulte », alors que `electrical-safety` (et son README, qui la dit alignée) ajoute « éloigne-toi ». Le quiz cite la leçon publiée. Pour aligner les deux, réviser `run-on-batteries` avec `--revise-from`, puis le quiz.
 - **Suite** : « micro:bit : capteurs et jeux » n’existe pas encore. Il faudra la citer avec `--revise-from` une fois publiée.
 
 ## Publication
 
 Brouillon seulement. Pour le publier, il faudra le copier dans `content/microbit-night-light/`, faire passer `content-sources.test.ts` et le faire relire par `pedagogy-reviewer`. La décision appartient à Aurélien, et le module 3 n’est publiable qu’après l’essai réel du boîtier. C’est un nouveau parcours : ni `--extend` ni `--revise-from`. `print-the-case` dépend de la publication préalable de `my-first-print`.
+
+## Quiz
+
+Décision d’Aurélien : chaque leçon qui ouvre un outil de l’atelier reçoit un quiz de 3 questions à 3 choix. L’outil s’ouvre quand l’enfant a les 3 bonnes réponses dans la même tentative. Les réessais sont illimités, sans score ni compte à rebours, et l’explication s’affiche pour chaque réponse fausse.
+
+Les fichiers sont dans `quizzes/<leçon>.json` (`module`, `lesson`, `questions` : `correct`, puis `fr` et `en` avec `prompt`, `choices` a/b/c et `explanation`). Limites : 300 caractères pour l’énoncé et chaque choix, 1 200 pour l’explication. Ils ne modifient pas `course.json` : aucune extension ni révision du parcours n’est nécessaire pour eux. Ils ne sont pas publiés ; leur import attend le schéma et la commande prévus pour les quiz, puis la relecture de `pedagogy-reviewer` et la décision d’Aurélien.
+
+Règles suivies : les questions ne portent que sur le texte publié de la leçon, d’abord les règles de sécurité et les rôles (qui fait quoi, conduite d’arrêt), puis une notion technique. Une seule bonne réponse, des distracteurs plausibles mais contredits par la leçon, pas de piège de formulation. La bonne réponse change de position. L’explication cite la règle mot pour mot, dit pourquoi les autres choix ne conviennent pas, nomme l’étape à relire et finit par « Ce n’est pas grave ». Le texte anglais suit le texte anglais publié de la leçon.
+
+| Leçon              | Question                                                                       | Bonne réponse |
+| ------------------ | ------------------------------------------------------------------------------ | :-----------: |
+| `run-on-batteries` | Carte ou piles chaudes (« ne touche plus rien et appelle l’adulte »)           |       c       |
+|                    | Avant de brancher le câble USB (débrancher les piles en pinçant le connecteur) |       a       |
+|                    | Sens des piles (le –, bout plat, contre le ressort)                            |       b       |
+
+La conduite « pile chaude » de cette leçon ne dit pas « éloigne-toi », contrairement à `electrical-safety` : le quiz cite la leçon telle qu’elle est publiée (voir « Doutes à trancher »).
 
 ## Sources
 

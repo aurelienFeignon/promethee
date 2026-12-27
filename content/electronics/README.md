@@ -48,6 +48,25 @@ Le parcours est déjà au catalogue. `electrical-safety` est ajoutée en fin de 
 1. `--revise-from` avec un fichier qui contient les trois leçons publiées et leurs nouveaux textes, sans `electrical-safety` ;
 2. `--extend` avec ce `course.json`, qui ajoute `electrical-safety` à la fin de `first-circuits`.
 
+## Quiz
+
+Décision d’Aurélien : chaque leçon qui ouvre un outil de l’atelier reçoit un quiz de 3 questions à 3 choix. L’outil s’ouvre quand l’enfant a les 3 bonnes réponses dans la même tentative. Les réessais sont illimités, sans score ni compte à rebours, et l’explication s’affiche pour chaque réponse fausse.
+
+Les fichiers sont dans `quizzes/<leçon>.json` (`module`, `lesson`, `questions` : `correct`, puis `fr` et `en` avec `prompt`, `choices` a/b/c et `explanation`). Limites : 300 caractères pour l’énoncé et chaque choix, 1 200 pour l’explication. Ils ne modifient pas `course.json` : aucune extension ni révision du parcours n’est nécessaire pour eux. Ils ne sont pas publiés ; leur import attend le schéma et la commande prévus pour les quiz, puis la relecture de `pedagogy-reviewer` et la décision d’Aurélien.
+
+Règles suivies : les questions ne portent que sur le texte publié de la leçon, d’abord les règles de sécurité et les rôles (qui fait quoi, conduite d’arrêt), puis une notion technique. Une seule bonne réponse, des distracteurs plausibles mais contredits par la leçon, pas de piège de formulation. La bonne réponse change de position. L’explication cite la règle mot pour mot, dit pourquoi les autres choix ne conviennent pas, nomme l’étape à relire et finit par « Ce n’est pas grave ». Le texte anglais suit le texte anglais publié de la leçon.
+
+| Leçon               | Question                                                                    | Bonne réponse |
+| ------------------- | --------------------------------------------------------------------------- | :-----------: |
+| `led-polarity`      | Sens de la LED qui s’allume (anode vers le positif)                         |       b       |
+|                     | Rôle de la résistance de 330 Ω (limiter le courant)                         |       a       |
+|                     | Pas de vrai montage avant `electrical-safety`                               |       c       |
+| `electrical-safety` | Une pile chauffe (« ne touche plus rien, éloigne-toi et appelle l’adulte ») |       b       |
+|                     | Piles et clés dans la poche (court-circuit)                                 |       c       |
+|                     | Tri des piles « Oui à l’atelier »                                           |       a       |
+
+Les questions sont écrites pour un enfant de 10 ou 11 ans : la commande indique 11 ans pour ce parcours (`audience.minAge` = 11).
+
 ## Sources
 
 - [Fondation micro:bit, consignes électriques](https://microbit.org/get-started/user-guide/electrical-product-guidance) : piles zinc ou alcalines seulement, jamais rechargeables ; ne pas mélanger types ni piles neuves et usagées ; pas de chargeur portable ni de port de charge USB, seulement le boîtier à piles et le câble USB fournis ; 100 mA au plus par la broche 3V ; ne pas laisser la carte branchée sans surveillance.

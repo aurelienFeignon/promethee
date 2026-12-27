@@ -83,6 +83,26 @@ Les leçons demandent de « vérifier sur ton écran » les points que la docume
 17. essuie-buse à visser ou non selon la version du manuel Combo ;
 18. emplacement du filtre HEPA et charbon, date de sa mise en place, et intervalle de remplacement à demander à Elegoo.
 
+## Quiz
+
+Décision d’Aurélien : chaque leçon qui ouvre un outil de l’atelier reçoit un quiz de 3 questions à 3 choix. L’outil s’ouvre quand l’enfant a les 3 bonnes réponses dans la même tentative. Les réessais sont illimités, sans score ni compte à rebours, et l’explication s’affiche pour chaque réponse fausse.
+
+Les fichiers sont dans `quizzes/<leçon>.json` (`module`, `lesson`, `questions` : `correct`, puis `fr` et `en` avec `prompt`, `choices` a/b/c et `explanation`). Limites : 300 caractères pour l’énoncé et chaque choix, 1 200 pour l’explication. Ils ne modifient pas `course.json` : aucune extension ni révision du parcours n’est nécessaire pour eux. Ils ne sont pas publiés ; leur import attend le schéma et la commande prévus pour les quiz, puis la relecture de `pedagogy-reviewer` et la décision d’Aurélien.
+
+Règles suivies : les questions ne portent que sur le texte publié de la leçon, d’abord les règles de sécurité et les rôles (qui fait quoi, conduite d’arrêt), puis une notion technique. Une seule bonne réponse, des distracteurs plausibles mais contredits par la leçon, pas de piège de formulation. La bonne réponse change de position. L’explication cite la règle mot pour mot, dit pourquoi les autres choix ne conviennent pas, nomme l’étape à relire et finit par « Ce n’est pas grave ». Le texte anglais suit le texte anglais publié de la leçon.
+
+| Leçon                    | Question                                                         | Bonne réponse |
+| ------------------------ | ---------------------------------------------------------------- | :-----------: |
+| `workshop-rules`         | Qui branche, allume, lance et arrête la machine (rôles)          |       c       |
+|                          | Bruit anormal pendant l’impression (conduite d’arrêt)            |       a       |
+|                          | Buse à 60 °C, plateau à 35 °C : main dans la machine ? (règle 3) |       b       |
+| `print-preloaded-model`  | Une boule de plastique se forme (conduite d’arrêt)               |       b       |
+|                          | Choisir la loutre sans toucher l’écran (rôles)                   |       c       |
+|                          | Reconnaître une bonne première couche                            |       a       |
+| `slice-calibration-cube` | Pourquoi l’adulte vérifie le profil (buse bouchée)               |       b       |
+|                          | Qui branche la clé USB sur la machine (rôles)                    |       c       |
+|                          | Pourquoi 5 % de remplissage est plus rapide                      |       a       |
+
 ## Sources
 
 Elegoo :

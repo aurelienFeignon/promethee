@@ -1,0 +1,69 @@
+{
+  "module": "first-circuits",
+  "lesson": "led-polarity",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Dans ce montage, dans quel sens faut-il placer la LED pour qu’elle s’allume ?",
+        "choices": {
+          "a": "Avec la cathode tournée vers le positif.",
+          "b": "Avec l’anode tournée vers le positif, à travers la résistance.",
+          "c": "Dans n’importe quel sens : une LED s’allume toujours."
+        },
+        "explanation": "Le résultat attendu de la leçon : « L’anode tournée vers le positif permet à la LED de s’allumer dans ce montage. » C’est pour ça qu’on teste les deux sens : une LED ne s’allume pas dans n’importe quel sens. Sur le symbole, le côté marqué par un trait est la cathode, qui va vers le retour négatif. Ce n’est pas grave : relis les étapes « Tester les deux sens » et « Expliquer la différence »."
+      },
+      "en": {
+        "prompt": "In this circuit, which way must the LED go for it to light?",
+        "choices": {
+          "a": "With the cathode towards positive.",
+          "b": "With the anode towards positive, through the resistor.",
+          "c": "Either way: an LED always lights."
+        },
+        "explanation": "The lesson’s expected result: “Pointing the anode towards positive lets the LED light in this circuit.” That is why we try both directions: an LED does not light either way. On the symbol, the side marked with a bar is the cathode, which goes towards the negative return. That’s OK: read the “Try both directions” and “Explain the difference” steps again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Quel est le rôle de la résistance de 330 Ω dans ce circuit ?",
+        "choices": {
+          "a": "Elle limite le courant qui traverse la LED.",
+          "b": "Elle donne sa couleur rouge à la LED.",
+          "c": "Elle choisit le sens dans lequel la LED s’allume."
+        },
+        "explanation": "La leçon te demande d’identifier « le composant qui limite le courant » : c’est la résistance. C’est pour cela qu’on la garde en place et que la LED ne doit pas être directement reliée à la source. La couleur vient de la LED rouge elle-même, et le sens qui allume la LED dépend de l’orientation de la LED, pas de la résistance. Ce n’est pas grave : relis l’étape « Retrouver le rôle de la résistance »."
+      },
+      "en": {
+        "prompt": "What does the 330 Ω resistor do in this circuit?",
+        "choices": {
+          "a": "It limits the current flowing through the LED.",
+          "b": "It gives the LED its red colour.",
+          "c": "It chooses which way the LED lights."
+        },
+        "explanation": "The lesson asks you to identify “the component limiting the current”: it is the resistor. That is why we keep it in place and why the LED should not connect straight to the source. The colour comes from the red LED itself, and the direction that lights the LED depends on how the LED is turned, not on the resistor. That’s OK: read the “Explain the resistor” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Quand pourras-tu faire ce circuit avec de vraies pièces ?",
+        "choices": {
+          "a": "Tout de suite, en recopiant le circuit du simulateur.",
+          "b": "Dès que la LED s’est allumée une fois dans le simulateur.",
+          "c": "Pas avant la leçon « Les règles de sécurité électrique »."
+        },
+        "explanation": "La leçon le dit à l’adulte : « pas de vrai montage avant la leçon “Les règles de sécurité électrique” ». Cette leçon-ci se fait en simulation ou sur papier. Réussir dans le simulateur, même plusieurs fois, ne remplace pas les règles de sécurité : on les apprend d’abord, avec l’adulte. Ce n’est pas grave : relis l’étape « Préparer le circuit virtuel »."
+      },
+      "en": {
+        "prompt": "When will you be able to build this circuit with real parts?",
+        "choices": {
+          "a": "Straight away, by copying the circuit from the simulator.",
+          "b": "As soon as the LED has lit once in the simulator.",
+          "c": "Not before the “Electrical safety rules” lesson."
+        },
+        "explanation": "The lesson tells the adult: “no real circuit before the ‘Electrical safety rules’ lesson”. This lesson is done in a simulator or on paper. Succeeding in the simulator, even several times, does not replace the safety rules: we learn them first, with the adult. That’s OK: read the “Prepare a virtual circuit” step again."
+      }
+    }
+  ]
+}

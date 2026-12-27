@@ -1,0 +1,69 @@
+{
+  "module": "my-own-print",
+  "lesson": "slice-calibration-cube",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "À la fin de la leçon, pourquoi l’adulte vérifie-t-il le profil choisi ?",
+        "choices": {
+          "a": "Pour choisir la couleur du filament.",
+          "b": "Parce qu’un profil de mauvaise matière peut boucher la buse.",
+          "c": "Pour que le cube mesure bien 20 mm."
+        },
+        "explanation": "La leçon dit : « À la fin, l’adulte vérifie le profil choisi : un profil de mauvaise matière peut boucher la buse. » Avant chaque impression, il compare aussi la bobine réelle, ce qu’affiche l’écran et le profil du trancheur. Le profil ne choisit pas la couleur, et la taille du cube se règle avec l’outil Redimensionner, pas avec le profil. Ce n’est pas grave : relis l’étape « Sécurité : pas de machine aujourd’hui »."
+      },
+      "en": {
+        "prompt": "At the end of the lesson, why does the adult check the chosen profile?",
+        "choices": {
+          "a": "To choose the filament colour.",
+          "b": "Because a profile for the wrong material can clog the nozzle.",
+          "c": "So that the cube really measures 20 mm."
+        },
+        "explanation": "The lesson says: “At the end, the adult checks the chosen profile: a profile for the wrong material can clog the nozzle.” Before each print, they also compare the real spool, what the screen shows and the slicer profile. The profile does not choose the colour, and the cube’s size is set with the Scale tool, not with the profile. That’s OK: read the “Safety: no machine today” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu as exporté le G-code sur la clé USB. Qui branche la clé sur l’imprimante ?",
+        "choices": {
+          "a": "Toi, puisque c’est toi qui as exporté le fichier.",
+          "b": "Toi, si l’imprimante est éteinte.",
+          "c": "Toujours l’adulte."
+        },
+        "explanation": "La leçon dit : « C’est toujours l’adulte qui branche et retire la clé sur la machine. » Toi, tu peux exporter le G-code sur l’ordinateur, l’adulte à côté. Mais même si c’est toi qui as préparé le fichier, et même si la machine est éteinte, c’est l’adulte qui branche la clé. Ce n’est pas grave : relis l’étape « Si tu imprimes par clé USB »."
+      },
+      "en": {
+        "prompt": "You have exported the G-code to the USB stick. Who plugs the stick into the printer?",
+        "choices": {
+          "a": "You, since you exported the file.",
+          "b": "You, if the printer is switched off.",
+          "c": "Always the adult."
+        },
+        "explanation": "The lesson says: “The adult is always the one who plugs the stick into the machine and takes it out.” You can export the G-code on the computer, with the adult next to you. But even if you prepared the file, and even if the machine is switched off, the adult is the one who plugs in the stick. That’s OK: read the “If you print from a USB stick” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi le cube à 5 % de remplissage s’imprime-t-il plus vite qu’à 15 % ?",
+        "choices": {
+          "a": "Parce qu’il y a moins de matière à l’intérieur du cube.",
+          "b": "Parce que chaque couche est plus épaisse.",
+          "c": "Parce que les supports sont désactivés."
+        },
+        "explanation": "Le remplissage, c’est « la quantité de matière à l’intérieur de la pièce ». À 5 %, la machine dépose moins de plastique à l’intérieur : la durée et la masse baissent. Les couches mesurent 0,20 mm dans les deux versions, et les supports sont désactivés dans les deux aussi : ce n’est donc pas ce qui change. Ce n’est pas grave : relis les étapes « Trancher à 15 % de remplissage » et « Comparer avec 5 % »."
+      },
+      "en": {
+        "prompt": "Why does the cube at 5% infill print faster than at 15%?",
+        "choices": {
+          "a": "Because there is less material inside the cube.",
+          "b": "Because each layer is thicker.",
+          "c": "Because supports are turned off."
+        },
+        "explanation": "Infill is “the amount of material inside the part”. At 5%, the machine lays down less plastic inside: the time and the weight go down. The layers are 0.20 mm in both versions, and supports are turned off in both too: so that is not what changes. That’s OK: read the “Slice at 15% infill” and “Compare with 5%” steps again."
+      }
+    }
+  ]
+}

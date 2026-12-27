@@ -1,0 +1,69 @@
+{
+  "module": "get-to-know-the-board",
+  "lesson": "run-on-batteries",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "La carte ou les piles deviennent chaudes, ou sentent bizarre. Que fais-tu ?",
+        "choices": {
+          "a": "Je retire vite les piles du boîtier.",
+          "b": "Je débranche le connecteur moi-même, puis je continue.",
+          "c": "Je ne touche plus rien et j’appelle l’adulte."
+        },
+        "explanation": "La leçon dit : « ne touche plus rien et appelle l’adulte. » « On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. » Retirer les piles ou débrancher le connecteur, c’est encore toucher, et on ne continue pas la séance. Ce n’est pas grave : relis l’étape « Sécurité : les piles AAA »."
+      },
+      "en": {
+        "prompt": "The board or the batteries get hot, or smell strange. What do you do?",
+        "choices": {
+          "a": "I quickly take the batteries out of the holder.",
+          "b": "I unplug the connector myself, then I carry on.",
+          "c": "I stop touching anything and call the adult."
+        },
+        "explanation": "The lesson says: “stop touching anything and call the adult.” “We stop there for today. It is never your fault.” Taking the batteries out or unplugging the connector is still touching, and we do not carry on with the session. That’s OK: read the “Safety: AAA batteries” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu veux brancher la carte à l’ordinateur avec le câble USB. Que fais-tu d’abord ?",
+        "choices": {
+          "a": "Je débranche les piles, en pinçant le connecteur.",
+          "b": "Je laisse les piles branchées : la carte aura plus d’énergie.",
+          "c": "Je débranche les piles en tirant sur les fils."
+        },
+        "explanation": "La leçon dit : « avant de brancher le câble USB, on débranche toujours les piles. » Pour les débrancher : « Pince le connecteur entre tes doigts et tire doucement ». « Ne tire jamais sur les fils : tu pourrais les abîmer. » Ce n’est pas grave : relis l’étape « Débrancher les piles »."
+      },
+      "en": {
+        "prompt": "You want to connect the board to the computer with the USB cable. What do you do first?",
+        "choices": {
+          "a": "I unplug the batteries, by pinching the connector.",
+          "b": "I leave the batteries plugged in: the board will have more energy.",
+          "c": "I unplug the batteries by pulling on the wires."
+        },
+        "explanation": "The lesson says: “before plugging in the USB cable, always unplug the batteries.” To unplug them: “Pinch the connector between your fingers and pull gently”. “Never pull on the wires: you could damage them.” That’s OK: read the “Unplug the batteries” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Dans le boîtier, de quel côté va le bout plat de la pile, le – ?",
+        "choices": {
+          "a": "Contre le côté marqué +.",
+          "b": "Contre le ressort.",
+          "c": "Peu importe : la pile se pose dans les deux sens."
+        },
+        "explanation": "La leçon dit : « le bout plat, le –, va contre le ressort. » Tu poses chaque pile en suivant les signes + et – du boîtier, avec l’adulte à côté, puis l’adulte vérifie leur sens. Le sens compte : c’est pour ça qu’on suit les signes. Ce n’est pas grave : relis l’étape « Mettre les piles »."
+      },
+      "en": {
+        "prompt": "In the holder, where does the flat end of the battery, the –, go?",
+        "choices": {
+          "a": "Against the side marked +.",
+          "b": "Against the spring.",
+          "c": "It does not matter: the battery goes in either way."
+        },
+        "explanation": "The lesson says: “the flat end, the –, goes against the spring.” You put each battery in following the + and – signs of the holder, with the adult next to you, then the adult checks their direction. The direction matters: that is why we follow the signs. That’s OK: read the “Put in the batteries” step again."
+      }
+    }
+  ]
+}

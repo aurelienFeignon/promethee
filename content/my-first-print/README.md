@@ -99,6 +99,23 @@ Ces points sont marqués « vérifie sur ton écran » dans les leçons. Les rel
 8. emplacement des températures sur l’écran de la machine, nom du bouton de lancement, fenêtre d’association du CANVAS ;
 9. présence d’une ligne de purge au début de l’impression.
 
+## Quiz
+
+Décision d’Aurélien : chaque leçon qui ouvre un outil de l’atelier reçoit un quiz de 3 questions à 3 choix. L’outil s’ouvre quand l’enfant a les 3 bonnes réponses dans la même tentative. Les réessais sont illimités, sans score ni compte à rebours, et l’explication s’affiche pour chaque réponse fausse.
+
+Les fichiers sont dans `quizzes/<leçon>.json` (`module`, `lesson`, `questions` : `correct`, puis `fr` et `en` avec `prompt`, `choices` a/b/c et `explanation`). Limites : 300 caractères pour l’énoncé et chaque choix, 1 200 pour l’explication. Ils ne modifient pas `course.json` : aucune extension ni révision du parcours n’est nécessaire pour eux. Ils ne sont pas publiés ; leur import attend le schéma et la commande prévus pour les quiz, puis la relecture de `pedagogy-reviewer` et la décision d’Aurélien.
+
+Règles suivies : les questions ne portent que sur le texte publié de la leçon, d’abord les règles de sécurité et les rôles (qui fait quoi, conduite d’arrêt), puis une notion technique. Une seule bonne réponse, des distracteurs plausibles mais contredits par la leçon, pas de piège de formulation. La bonne réponse change de position. L’explication cite la règle mot pour mot, dit pourquoi les autres choix ne conviennent pas, nomme l’étape à relire et finit par « Ce n’est pas grave ». Le texte anglais suit le texte anglais publié de la leçon.
+
+| Leçon             | Question                                                                   | Bonne réponse |
+| ----------------- | -------------------------------------------------------------------------- | :-----------: |
+| `hello-printer`   | Qui appuie sur le bouton de lancement (rôles)                              |       b       |
+|                   | Odeur de brûlé pendant l’impression (conduite d’arrêt)                     |       c       |
+|                   | Nombre de couches de 0,2 mm pour 4 mm (20)                                 |       a       |
+| `start-and-watch` | La première couche se décolle (conduite d’arrêt, écran réservé à l’adulte) |       a       |
+|                   | Quand ouvrir la porte après l’arrêt (buse sous 45 °C, plateau sous 40 °C)  |       b       |
+|                   | La ligne de purge au bord du plateau                                       |       c       |
+
 ## Sources
 
 Parcours et études internes :
