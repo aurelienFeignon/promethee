@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
+import { callApi, signIn } from './helpers'
 
 /**
  * The adult's assistant (ADR 0006, T3 and T4). The API of the end-to-end
@@ -10,14 +11,7 @@ import type { Page } from '@playwright/test'
 const fakeKey = 'sk-ant-FAKE-e2e-assistant-0000000000000'
 const label = 'Assistant E2E'
 
-async function signIn(page: Page, identifier: string, password: string) {
-  await page.goto('/')
-  await page.getByLabel('E-mail ou identifiant').fill(identifier)
-  await page.getByLabel('Mot de passe').fill(password)
-  await page.getByRole('button', { name: 'Se connecter' }).click()
-}
-
-async function addKey(page: Page, password = 'admin-test-password') {
+async function addKey(page: Page, password: string) {
   await page.getByRole('link', { name: 'Assistant : ajouter une clé' }).click()
   await page.getByLabel('Nom de la clé').fill(label)
   await page.getByLabel('Clé d’API').fill(fakeKey)
@@ -36,26 +30,25 @@ async function addKey(page: Page, password = 'admin-test-password') {
  * page of the keys where `addKey` ends.
  */
 async function addKeyThroughApi(page: Page, password: string) {
-  await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()
-  const headers = { origin: new URL(page.url()).origin }
-  for (const [url, data] of [
-    ['/api/v1/auth/reconfirm', { password }],
-    [
-      '/api/v1/provider-credentials',
-      { provider: 'ANTHROPIC', label, apiKey: fakeKey },
-    ],
-  ] as const)
-    expect((await page.request.post(url, { headers, data })).ok(), url).toBe(
-      true,
-    )
+  await callApi(page, 'post', '/auth/reconfirm', { password })
+  await callApi(page, 'post', '/provider-credentials', {
+    provider: 'ANTHROPIC',
+    label,
+    apiKey: fakeKey,
+  })
   await page.goto('/account/assistant')
 }
 
+/**
+ * Each scenario of the conversation has an adult of its own
+ * (`start-api.mjs`): its key and its conversation never show up in the
+ * other one, nor in the specs that share the operator.
+ */
 test('a parent talks with the assistant: the answer streams, then ends', async ({
   page,
 }) => {
-  await signIn(page, 'reviewer@example.com', 'admin-test-password')
-  await addKey(page)
+  await signIn(page, 'talker@example.com', 'talker-test-password')
+  await addKey(page, 'talker-test-password')
 
   await page.getByRole('button', { name: 'Demander à l’assistant' }).click()
   const panel = page.getByRole('dialog', { name: 'Assistant' })
@@ -77,13 +70,11 @@ test('a parent talks with the assistant: the answer streams, then ends', async (
   await expect(log.getByRole('listitem')).toHaveCount(2)
 })
 
-/**
- * An adult of its own (`start-api.mjs`): the conversation of the scenario
- * above never shows up in this one.
- */
 test('a parent stops a turn, finds the conversation again, then clears it', async ({
   page,
 }) => {
+  // Near half the default limit on a loaded machine (16-20 s seen).
+  test.setTimeout(60_000)
   await signIn(page, 'stopper@example.com', 'stopper-test-password')
   await addKeyThroughApi(page, 'stopper-test-password')
 
@@ -95,8 +86,10 @@ test('a parent stops a turn, finds the conversation again, then clears it', asyn
   await field.fill('Comment extruder une esquisse ?')
   await panel.getByRole('button', { name: 'Envoyer' }).click()
   const log = panel.getByRole('log')
-  await expect(log.getByRole('listitem')).toHaveCount(2, { timeout: 15_000 })
-  await expect(panel.getByText('en train d’écrire…')).toHaveCount(0)
+  await expect(panel.getByText('en train d’écrire…')).toHaveCount(0, {
+    timeout: 15_000,
+  })
+  await expect(log.getByRole('listitem')).toHaveCount(2)
 
   // A second turn, stopped while it streams.
   await field.fill('Et pour une poche ?')

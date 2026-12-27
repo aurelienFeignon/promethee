@@ -76,8 +76,9 @@ const accounts = [
   parent('guardian@example.com', 'Test Guardian', 'guardian-test-password'),
   parent('reader@example.com', 'Test Reader', 'reader-test-password'),
   parent('closer@example.com', 'Test Closer', 'closer-test-password'),
-  // The adult's assistant stopped and cleared, away from the conversation
-  // of the operator.
+  // The adult's assistant: one adult per conversation, away from the
+  // operator that other specs share.
+  parent('talker@example.com', 'Test Talker', 'talker-test-password'),
   parent('stopper@example.com', 'Test Stopper', 'stopper-test-password'),
   // The practical reviews: a parent, not the operator, reviews its own
   // child only, whatever the other learners passed.

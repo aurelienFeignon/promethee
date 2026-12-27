@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
+import { callApi, signIn } from './helpers'
 
 /**
  * The learner journey of the foundation, one scenario per test. Each one
@@ -25,11 +26,6 @@ const fillSignIn = async (page: Page, login: string, password: string) => {
   await page.getByLabel('Mot de passe').fill(password)
   await page.getByRole('button', { name: 'Se connecter' }).click()
 }
-const signIn = async (page: Page, login: string, password: string) => {
-  await page.goto('/')
-  await fillSignIn(page, login, password)
-  await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()
-}
 /**
  * Completes the first lesson through the API, its exercise passed or not,
  * for the account signed in on `page`: the state a learner reaches at the
@@ -39,20 +35,13 @@ const completeFirstSketch = async (
   page: Page,
   { exercise }: { exercise: boolean },
 ) => {
-  const headers = { origin: new URL(page.url()).origin }
-  const lesson = `/api/v1${firstSketch}`
   if (exercise)
     expect(
-      (
-        await page.request.post(`${lesson}/exercise`, {
-          headers,
-          data: { selected: 'b' },
-        })
-      ).ok(),
-    ).toBe(true)
-  expect(
-    (await page.request.post(`${lesson}/completion`, { headers })).ok(),
-  ).toBe(true)
+      await callApi(page, 'post', `${firstSketch}/exercise`, {
+        selected: 'b',
+      }),
+    ).toMatchObject({ correct: true })
+  await callApi(page, 'post', `${firstSketch}/completion`)
 }
 const workshopLink = (page: Page, name: string) =>
   page
@@ -309,6 +298,8 @@ test('browses the paths by age, then reads a lesson on a small screen', async ({
 test('bookmarks a step, then plays the lesson to its end with the keyboard', async ({
   page,
 }) => {
+  // Near half the default limit on a loaded machine (16-19 s seen).
+  test.setTimeout(60_000)
   await page.setViewportSize({ width: 390, height: 844 })
   await signIn(page, 'sketcher', 'sketcher-test-password')
   await page.goto(firstSketch)
@@ -639,15 +630,16 @@ test('an adult validates the autonomy, then the mastery of its child', async ({
 test('files a part in the library, a project and a lesson', async ({
   page,
 }) => {
+  // Near half the default limit on a loaded machine (16-19 s seen).
+  test.setTimeout(60_000)
   await page.setViewportSize({ width: 390, height: 844 })
   await signIn(page, 'crafter', 'crafter-test-password')
   // A completed lesson, listed in the history, and a project to file into.
   await completeFirstSketch(page, { exercise: false })
-  const created = await page.request.post('/api/v1/projects', {
-    headers: { origin: new URL(page.url()).origin },
-    data: { title: 'Exposer nos pièces', description: '' },
+  await callApi(page, 'post', '/projects', {
+    title: 'Exposer nos pièces',
+    description: '',
   })
-  expect(created.ok()).toBe(true)
   await page.getByRole('link', { name: 'Bibliothèque' }).click()
   await expect(
     page.getByText('Aucun fichier STL dans l’atelier.'),
