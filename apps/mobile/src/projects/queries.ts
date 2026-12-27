@@ -1,7 +1,12 @@
+import { useRef } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { errorCode } from '@promethee/api-client'
-import type { ProjectTask } from '@promethee/api-client'
-import { editCache, kept } from '../cache'
+import {
+  errorCode,
+  proposalDecision,
+  proposalStaleCodes,
+} from '@promethee/api-client'
+import type { PlanProposal, ProjectTask } from '@promethee/api-client'
+import { editCache, kept, reads } from '../cache'
 import type { MobileClient } from '../api'
 import { useExclusive } from '../exclusive'
 import { foreground } from '../focus'
@@ -138,3 +143,99 @@ export function useProjectBoard(
 }
 
 export type ProjectBoardState = ReturnType<typeof useProjectBoard>
+
+/** Prefix of the keys of the proposals: the assistant refreshes them all. */
+export const planProposalsPrefix = ['plan-proposals']
+export const planProposalsKey = (userId: string, projectId: string) => [
+  ...planProposalsPrefix,
+  userId,
+  projectId,
+]
+
+/**
+ * The card « À valider » of a project (ADR 0006, T6): the proposals of the
+ * assistant waiting for the viewer. It needs the network: the proposals
+ * are never kept on the phone, and are read again on coming back to the
+ * app, as the board.
+ */
+export function usePlanProposals(
+  { client, userId }: Learner,
+  projectId: string,
+) {
+  return useQuery({
+    queryKey: planProposalsKey(userId, projectId),
+    ...reads('projects.read'),
+    queryFn: ({ signal }) => client.listPlanProposals(projectId, signal),
+    ...foreground,
+  })
+}
+
+export type PlanProposalsQuery = ReturnType<typeof usePlanProposals>
+
+/** The proposal decided and the steps ticked, accepted; the others refused. */
+export interface ProposalChoice {
+  proposal: PlanProposal
+  accepted: ReadonlySet<string>
+}
+
+/**
+ * The decision on a proposal, all at once. The API checks everything again
+ * (ADR 0006, T6): a refusal that tells the card changed reads it again. A
+ * decision taken reads the card and the board again before it resolves,
+ * with the number of tasks created.
+ *
+ * The parent code is no variable of the mutation, so that it never enters
+ * the cache of the queries: it waits in a ref for the one request that
+ * sends it, as the session of the child's assistant (tranche M3).
+ */
+export function useProposalDecision(
+  { client, userId }: Learner,
+  projectId: string,
+) {
+  const queryClient = useQueryClient()
+  const parentCode = useRef<string | undefined>(undefined)
+  const proposals = planProposalsKey(userId, projectId)
+  const decision = useExclusive(
+    useMutation({
+      mutationFn: async ({ proposal, accepted }: ProposalChoice) => {
+        const code = parentCode.current ?? ''
+        parentCode.current = undefined
+        const { created } = await client.decidePlanProposal(
+          projectId,
+          proposal.id,
+          proposalDecision(proposal, accepted, code),
+        )
+        await Promise.all([
+          queryClient.invalidateQueries({ queryKey: proposals }),
+          queryClient.invalidateQueries({
+            queryKey: boardKey(userId, projectId),
+          }),
+        ])
+        return created.length
+      },
+      async onError(error) {
+        if (proposalStaleCodes.has(errorCode(error)))
+          await queryClient.invalidateQueries({ queryKey: proposals })
+      },
+    }),
+  )
+  /**
+   * Sends the choice, with the parent code when one was typed. A tap that
+   * `run` ignores, a decision under way, sets the code once more: cleared
+   * again once settled, it never waits for a later request.
+   */
+  const decide = (
+    choice: ProposalChoice,
+    code: string,
+    onSuccess: (added: number) => void,
+  ) => {
+    parentCode.current = code || undefined
+    decision.run(choice, {
+      onSuccess,
+      onSettled: () => {
+        parentCode.current = undefined
+      },
+    })
+  }
+  return { ...decision, decide }
+}

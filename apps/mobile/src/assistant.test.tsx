@@ -33,7 +33,7 @@ import {
   streamedTurn as streamed,
 } from './test/assistant'
 import { appState } from './test/screen'
-import { id } from './test/workshop'
+import { id, planProposal, planStep, robot } from './test/workshop'
 
 /** Renders of the links under each answer, by its text: one per bubble. */
 const mockBubbleRenders = new Map<string, number>()
@@ -650,9 +650,25 @@ it('tells the print slip and the diagram check, which open on the site', async (
   await turn.finish({ content: 'Voilà.' })
 })
 
-it('opens on the site the project of a plan, whose card the app lacks', async () => {
+it('opens in the app the card « À valider » of a plan', async () => {
   const turn = streamedTurn()
-  adultServer({ [`POST ${conversationPath}/messages`]: turn.route })
+  const project = { ...robot, id: id(50) }
+  const proposal = planProposal(
+    51,
+    [planStep(52, { title: 'Peindre' })],
+    project.id,
+  )
+  adultServer({
+    [`POST ${conversationPath}/messages`]: turn.route,
+    [`GET /projects/${project.id}`]: { body: project },
+    [`GET /projects/${project.id}/tasks`]: {
+      body: { tasks: [], assignees: [] },
+    },
+    [`GET /projects/${project.id}/materials`]: { body: { entries: [] } },
+    [`GET /projects/${project.id}/proposals`]: {
+      body: { proposals: [proposal] },
+    },
+  })
   await openAssistant()
   await screen.findByText('Quelle buse ?')
   await ask('Un plan ?')
@@ -665,12 +681,17 @@ it('opens on the site the project of a plan, whose card the app lacks', async ()
     proposal: { projectId: id(50), proposalId: id(51), pending: 1, refused: 0 },
   })
   await turn.finish({ content: 'Voilà le plan.' })
+  jest.mocked(Linking.openURL).mockClear()
   await fireEvent.press(
-    await screen.findByRole('button', {
-      name: 'Ouvrir le projet, sur le site',
-    }),
+    await screen.findByRole('button', { name: 'Ouvrir le projet' }),
   )
-  expect(Linking.openURL).toHaveBeenCalledWith(`${server}/projects/${id(50)}`)
+  expect(
+    await screen.findByRole('header', { name: 'À valider' }),
+  ).toBeOnTheScreen()
+  expect(
+    screen.getByRole('checkbox', { name: 'Ajouter « Peindre »' }),
+  ).toBeOnTheScreen()
+  expect(Linking.openURL).not.toHaveBeenCalled()
 })
 
 it('tells the daily limit and keeps the question', async () => {

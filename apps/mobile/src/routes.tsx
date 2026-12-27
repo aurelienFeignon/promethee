@@ -125,10 +125,11 @@ export const routes: RouteTable = {
   project: {
     title: 'navigation:projects',
     key: ({ projectId }) => `project/${projectId}`,
-    render: withLearner(({ projectId }, { learner, navigate }) => (
+    render: withLearner(({ projectId }, { learner, server, navigate }) => (
       <ProjectScreen
         learner={learner}
         projectId={projectId}
+        server={server}
         navigate={navigate}
       />
     )),

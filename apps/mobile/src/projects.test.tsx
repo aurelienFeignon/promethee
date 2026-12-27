@@ -108,7 +108,9 @@ function projectServer(overrides: Record<string, unknown> = {}) {
     [`GET /projects/${id(3)}`]: () => ({ body: state.projects[0] }),
     [`GET /projects/${id(3)}/tasks`]: { body: { tasks: [], assignees } },
     [`GET /projects/${id(3)}/materials`]: { body: { entries: [] } },
+    [`GET /projects/${id(3)}/proposals`]: { body: { proposals: [] } },
     [`GET ${projectPath}/materials`]: { body: { entries: [] } },
+    [`GET ${projectPath}/proposals`]: { body: { proposals: [] } },
     [`GET ${tasksPath}`]: () => ({ body: { tasks: state.tasks, assignees } }),
     [`POST ${tasksPath}`]: ({ body }: Sent) => {
       const task = {
@@ -520,6 +522,7 @@ itAcrossScreens('reads the board along with the project', async () => {
     }),
   )
   await waitFor(() => expect(sentTo(calls, 'GET', tasksPath)).toHaveLength(1))
+  expect(sentTo(calls, 'GET', `${projectPath}/proposals`)).toHaveLength(1)
   expect(screen.queryByText('Un robot qui suit une ligne.')).toBeNull()
   await act(async () => showProject())
   expect(

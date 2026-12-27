@@ -16,7 +16,9 @@ import {
   SectionTitle,
   Title,
 } from '../components/ui'
-import { radius, space, usePalette } from '../theme'
+import { space } from '../theme'
+import { LessonLink, ModeLabel, RaisedItem, StopRule } from './PlanProposals'
+import type { OpenLesson } from './PlanProposals'
 import type { ProjectBoardState, TaskChange } from './queries'
 
 type Assignee = { id: string; displayName: string }
@@ -26,8 +28,15 @@ type Assignee = { id: string; displayName: string }
  * the phone, each card has a button towards each other column, and its
  * assignee is chosen in a list. One change at a time: the cards wait
  * while a change is saved. The screen reads the board with the project.
+ * A task of a plan (T6) shows its mode, phase, description, hazard, stop
+ * rule and lesson, as on the site.
  */
-export function ProjectBoard({ board, create, update }: ProjectBoardState) {
+export function ProjectBoard({
+  board,
+  create,
+  update,
+  openLesson,
+}: ProjectBoardState & { openLesson: OpenLesson }) {
   const { t } = useTranslation('projects')
   // Kept on the board: moving a card remounts it in another column.
   const [editing, setEditing] = useState<string | null>(null)
@@ -63,6 +72,7 @@ export function ProjectBoard({ board, create, update }: ProjectBoardState) {
                   onEdit={(open) => setEditing(open ? task.id : null)}
                   onChange={(changes) => update.run({ task, changes })}
                   error={failed === task.id ? update.error : null}
+                  openLesson={openLesson}
                 />
               ))}
             </Panel>
@@ -83,6 +93,7 @@ function TaskCard({
   onEdit,
   onChange,
   error,
+  openLesson,
 }: {
   task: ProjectTask
   assignees: Assignee[]
@@ -91,26 +102,29 @@ function TaskCard({
   onEdit: (open: boolean) => void
   onChange: (changes: TaskChange['changes']) => void
   error: unknown
+  openLesson: OpenLesson
 }) {
   const { t } = useTranslation(['projects', 'common', 'errors'])
-  const palette = usePalette()
   const toggle = t(editing ? 'common:close' : 'common:edit')
   const assignee = assignees.find(({ id }) => id === task.assigneeId)
   return (
-    <View
-      style={{
-        gap: space(3),
-        padding: space(3),
-        borderWidth: 1,
-        borderRadius: radius.inset,
-        borderColor: palette.outline,
-        backgroundColor: palette.raised,
-      }}
-    >
+    <RaisedItem>
       <Title size="small">{task.title}</Title>
       <Body muted>
         {t('assignee')} · {assignee?.displayName ?? t('unassigned')}
       </Body>
+      {task.mode && <ModeLabel mode={task.mode} />}
+      {task.phase && <Body muted>{t('taskPhase', { phase: task.phase })}</Body>}
+      {task.description && <Body muted>{task.description}</Body>}
+      {task.hazard && (
+        <Message tone="warning" live={false}>
+          {t(`taskHazard_${task.hazard}`)}
+        </Message>
+      )}
+      <StopRule step={task} />
+      {task.lesson && (
+        <LessonLink lesson={task.lesson} openLesson={openLesson} />
+      )}
       {taskStatuses
         .filter((status) => status !== task.status)
         .map((status) => {
@@ -145,7 +159,7 @@ function TaskCard({
       ) : (
         error != null && <RequestError error={error} />
       )}
-    </View>
+    </RaisedItem>
   )
 }
 

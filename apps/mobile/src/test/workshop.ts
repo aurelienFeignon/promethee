@@ -1,5 +1,10 @@
 import { fireEvent, screen, within } from '@testing-library/react-native'
-import type { InventoryItem, ProjectMaterial } from '@promethee/api-client'
+import type {
+  InventoryItem,
+  PlanProposal,
+  PlanStep,
+  ProjectMaterial,
+} from '@promethee/api-client'
 import { apiError, info, mockApi, profile, resume, homeReads } from './api'
 import type { Sent } from './api'
 
@@ -59,6 +64,37 @@ export const robot = {
 }
 export const projectPath = `/projects/${robot.id}`
 export const materialsPath = `${projectPath}/materials`
+export const proposalsPath = `${projectPath}/proposals`
+
+/** A step of a plan, as the API computes it: « Je fais seul » by default. */
+export const planStep = (
+  n: number,
+  fields: Partial<PlanStep> = {},
+): PlanStep => ({
+  id: id(n),
+  title: `Étape ${n}`,
+  description: null,
+  phase: null,
+  position: n,
+  mode: 'SOLO',
+  hazard: null,
+  lesson: null,
+  adultRequired: false,
+  ...fields,
+})
+
+/** A proposal of the assistant waiting in the card « À valider ». */
+export const planProposal = (
+  n: number,
+  steps: PlanStep[],
+  projectId = robot.id,
+): PlanProposal => ({
+  id: id(n),
+  projectId,
+  author: 'Louve',
+  createdAt: at,
+  steps,
+})
 
 /** The response of a 409 with the newer state. */
 export const conflict = (current: unknown) =>
@@ -82,6 +118,7 @@ export function workshopServer(
     'GET /projects': { body: { entries: [robot], hasMore: false } },
     [`GET ${projectPath}`]: { body: robot },
     [`GET ${projectPath}/tasks`]: { body: { tasks: [], assignees: [] } },
+    [`GET ${proposalsPath}`]: { body: { proposals: [] } },
     [`GET ${materialsPath}`]: () => ({ body: { entries: state.lines } }),
     'GET /inventory': ({ url }: Sent) => {
       const query = new URL(url).searchParams

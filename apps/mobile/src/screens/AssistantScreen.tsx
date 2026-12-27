@@ -77,6 +77,7 @@ import { useExclusive } from '../exclusive'
 import type { Learner } from '../learning/queries'
 import type { Navigate } from '../navigation'
 import { useOffline } from '../network'
+import { planProposalsPrefix } from '../projects/queries'
 import { profileKey } from '../session/useSession'
 import { labelText, radius, space, usePalette } from '../theme'
 
@@ -529,6 +530,11 @@ function Conversation({
               ...known,
               [answer]: withToolEvent(known[answer], event),
             }))
+            // The card « À valider » of the project shows the new draft.
+            if (event.proposal)
+              void queryClient.invalidateQueries({
+                queryKey: planProposalsPrefix,
+              })
           } else if (event.type === 'start') {
             turnAnswer.current = event.assistantMessage.id
             patch(conversationId, (messages) =>

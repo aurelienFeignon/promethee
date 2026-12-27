@@ -55,14 +55,20 @@ export const lessonRoute = ({
 const lessonPathPattern =
   /^\/paths\/([a-z0-9-]+)\/modules\/([a-z0-9-]+)\/lessons\/([a-z0-9-]+)$/
 
+/** A project page of the site (`projectPath` of the client). */
+const projectPathPattern =
+  /^\/projects\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i
+
 /**
- * The screen of the app for a path of the site, or null: a lesson, and the
- * two help pages beside a child's assistant, which open in the app. The
- * others open on the site.
+ * The screen of the app for a path of the site, or null: a lesson, a
+ * project with its card « À valider », and the two help pages beside a
+ * child's assistant, which open in the app. The others open on the site.
  */
 export function routeOfPath(path: string): Route | null {
   if (path === helpPaths.emergency) return { name: 'emergency' }
   if (path === helpPaths.aiAndData) return { name: 'aiData' }
+  const project = projectPathPattern.exec(path)
+  if (project) return { name: 'project', projectId: project[1]! }
   const lesson = lessonPathPattern.exec(path)
   return lesson
     ? lessonRoute({

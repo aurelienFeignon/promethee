@@ -4,6 +4,7 @@ import {
   circuitDisclaimer,
   circuitRefusalText,
   formatQuantity,
+  projectPath,
   toolCallMessage,
 } from '@promethee/api-client'
 import type { AgentMissing, LiveTools, ShownCall } from '@promethee/api-client'
@@ -101,12 +102,12 @@ export function MissingList({ missing }: { missing: AgentMissing }) {
 }
 
 /**
- * The notices of the other tools, as the site gives them. Their pages
- * open on the site: the card « À valider » of a plan, which the app does
- * not show, and the 3D template, the print slip and the diagram check,
- * the app having no geometry (ADR 0004, amended 25/12/2026). The lesson a
- * child must do first (`LESSON_REQUIRED`) opens in the app, on the lesson
- * screen and its quiz.
+ * The notices of the other tools, as the site gives them. The card « À
+ * valider » of a plan opens in the app, on the project screen (tranche
+ * M4). The 3D template, the print slip and the diagram check open on the
+ * site, the app having no geometry (ADR 0004, amended 25/12/2026). The
+ * lesson a child must do first (`LESSON_REQUIRED`) opens in the app, on
+ * the lesson screen and its quiz.
  */
 export function ToolNotices({
   live,
@@ -150,10 +151,7 @@ export function ToolNotices({
               .join(' ')}
           </Message>
           {notice.proposalId &&
-            onSite(
-              `/projects/${encodeURIComponent(notice.projectId)}`,
-              t('proposalOpen'),
-            )}
+            onSite(projectPath(notice.projectId), t('proposalOpen'))}
         </View>
       ))}
       {live.templates.map((notice, index) => (

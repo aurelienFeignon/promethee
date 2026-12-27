@@ -11,6 +11,7 @@ import {
   timeoutFetch,
   uploadTimeoutMs,
 } from './api'
+import { routeOfPath } from './navigation'
 import { normalizeServerUrl } from './config'
 import { loadState, saveAccess, saveDevice } from './storage'
 import {
@@ -242,5 +243,28 @@ describe('secure storage', () => {
     })
     secureStore.set('promethee.access', '42')
     expect((await loadState()).access).toBeNull()
+  })
+})
+
+describe('paths of the site opened in the app', () => {
+  it('opens a project, a lesson and the help pages, and nothing else', () => {
+    const project = '7c1e0b6a-4d2f-4a1b-9c3e-000000000050'
+    expect(routeOfPath(`/projects/${project}`)).toEqual({
+      name: 'project',
+      projectId: project,
+    })
+    expect(
+      routeOfPath('/paths/freecad/modules/discovery/lessons/first-sketch'),
+    ).toEqual({
+      name: 'lesson',
+      courseSlug: 'freecad',
+      moduleSlug: 'discovery',
+      lessonSlug: 'first-sketch',
+    })
+    expect(routeOfPath('/help/ai-and-data')).toEqual({ name: 'aiData' })
+    // The other pages of a project, and a path that is not an identifier.
+    expect(routeOfPath(`/projects/${project}/materials`)).toBeNull()
+    expect(routeOfPath('/projects/new')).toBeNull()
+    expect(routeOfPath('/workshop/circuit')).toBeNull()
   })
 })

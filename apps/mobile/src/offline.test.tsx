@@ -60,7 +60,12 @@ import {
   usePracticalCandidates,
   useSkills,
 } from './progress/queries'
-import { useProject, useProjectBoard, useProjects } from './projects/queries'
+import {
+  usePlanProposals,
+  useProject,
+  useProjectBoard,
+  useProjects,
+} from './projects/queries'
 import {
   accountReads,
   apiError,
@@ -464,7 +469,7 @@ describe('offline cache', () => {
     ])
   })
 
-  it('never marks the photo, the devices, the library, the selector, the reviews, the quiz nor the assistant', async () => {
+  it('never marks the photo, the devices, the library, the selector, the reviews, the quiz, the assistant nor the proposals of plans', async () => {
     const queries = newClient()
     const pending = () => () => new Promise(() => undefined)
     const learner = {
@@ -501,6 +506,8 @@ describe('offline cache', () => {
         useUsage(learner)
         useLearningProgress(learner)
         useProjects(learner, 1)
+        // The card « À valider » needs the network, as its decisions.
+        usePlanProposals(learner, 'project')
       },
       { wrapper },
     )
@@ -524,6 +531,7 @@ describe('offline cache', () => {
       'agent-usage': false,
       'learning-progress': true,
       projects: true,
+      'plan-proposals': false,
     })
   })
 
