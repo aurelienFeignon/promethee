@@ -1,10 +1,13 @@
 import { memo, useMemo } from 'react'
 import type { ReactNode } from 'react'
 import { Box, Link, Typography } from '@mui/material'
-import { allowedAssistantLink } from '@promethee/api-client'
+import {
+  allowedAssistantLink,
+  parseBlocks,
+  parseInline,
+} from '@promethee/api-client'
+import type { MarkdownInline as Inline } from '@promethee/api-client'
 import { monoFontFamily } from '../../theme'
-import { parseBlocks, parseInline } from './markdown'
-import type { Inline } from './markdown'
 
 /**
  * Restricted Markdown of the assistant (ADR 0006), made into React

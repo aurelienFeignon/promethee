@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
 import { Markdown } from './Markdown'
-import { parseBlocks, parseInline } from './markdown'
+import { parseBlocks, parseInline } from '@promethee/api-client'
 
 afterEach(cleanup)
 

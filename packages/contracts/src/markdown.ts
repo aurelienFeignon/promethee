@@ -3,10 +3,11 @@
  * blocks (paragraphs, headings shown as bold lines, lists, code blocks),
  * then the inline elements of their text (emphasis, code, links). No
  * pattern may backtrack over the text: the model writes it, a 16 KB
- * answer full of openers must not freeze the page.
+ * answer full of openers must not freeze the page. The site and the
+ * Android app render the same blocks.
  */
 
-export type Block =
+export type MarkdownBlock =
   | { kind: 'paragraph'; text: string }
   | { kind: 'heading'; text: string }
   | { kind: 'code'; text: string }
@@ -27,9 +28,9 @@ function headingText(rest: string) {
     : text
 }
 
-export function parseBlocks(source: string): Block[] {
+export function parseBlocks(source: string): MarkdownBlock[] {
   const lines = source.replace(/\r\n?/g, '\n').split('\n')
-  const blocks: Block[] = []
+  const blocks: MarkdownBlock[] = []
   let paragraph: string[] = []
   const flush = () => {
     if (paragraph.length)
@@ -93,11 +94,11 @@ export function parseBlocks(source: string): Block[] {
 }
 
 /** An inline element: text, code, emphasis, or a link (null: not allowed). */
-export type Inline =
+export type MarkdownInline =
   | string
   | { kind: 'code'; text: string }
-  | { kind: 'strong' | 'em'; children: Inline[] }
-  | { kind: 'link'; href: string; children: Inline[] }
+  | { kind: 'strong' | 'em'; children: MarkdownInline[] }
+  | { kind: 'link'; href: string; children: MarkdownInline[] }
 
 /** Nesting of emphasis and links read; deeper, the text stays plain. */
 const maxDepth = 4
@@ -187,9 +188,9 @@ export function parseInline(
   text: string,
   allowLink: (href: string) => string | null,
   depth = 0,
-): Inline[] {
+): MarkdownInline[] {
   if (depth >= maxDepth) return [text]
-  const nodes: Inline[] = []
+  const nodes: MarkdownInline[] = []
   const { lengthAt, closing } = backtickRuns(text)
   const finders = {
     bracket: nextOf(text, ']'),
@@ -199,7 +200,7 @@ export function parseInline(
     _: nextOf(text, '_'),
   }
   let plain = 0
-  const take = (from: number, node: Inline, to: number) => {
+  const take = (from: number, node: MarkdownInline, to: number) => {
     if (from > plain) nodes.push(text.slice(plain, from))
     nodes.push(node)
     plain = to

@@ -107,6 +107,8 @@ import type {
   TaskUpdate,
 } from '@promethee/contracts'
 export type {
+  MarkdownBlock,
+  MarkdownInline,
   AgentPrintNotice,
   AgentCircuitNotice,
   CircuitCheck,
@@ -208,6 +210,8 @@ export {
   parentCodeSchema,
   agentModels,
   allowedAssistantLink,
+  parseBlocks,
+  parseInline,
   defaultAgentModel,
   maxAgentDailyMessages,
   maxAgentMessageLength,
