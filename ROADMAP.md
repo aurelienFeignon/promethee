@@ -196,4 +196,5 @@ Le 26/12, les réponses d’Aurélien (A15, A16, A20 à A23) sont appliquées. L
 | T8                 | Livrée et déployée le 26/12 (7ad021e)   |
 | T9                 | Livrée et déployée le 26/12 (ebc2d38)   |
 | Décisions du 26/12 | Livrées et déployées le 26/12 (a056223) |
+| Quiz des leçons qui ouvrent un outil (27/12) | Code déployé le 27/12 (00da101). Les 8 quiz et la révision de la leçon micro:bit sont dans `content/`, non publiés : publication sur GO d’Aurélien. |
 | T10, T11           | Après mesures et GO d’Aurélien          |
