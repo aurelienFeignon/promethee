@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { childrenKey } from '@promethee/api-client'
 import type { Device } from '@promethee/api-client'
 import { editCache, reads } from '../cache'
 import { useExclusive } from '../exclusive'
@@ -17,6 +18,18 @@ export function useProfilePhoto({ client, userId }: Learner, enabled = true) {
     ...reads('profile.photo'),
     enabled,
     queryFn: ({ signal }) => client.getProfilePhoto(signal),
+  })
+}
+
+/**
+ * The children of an adult, as « Famille et droits » lists them; read by
+ * an adult only (`enabled`), never kept on the phone.
+ */
+export function useChildren({ client, userId }: Learner, enabled = true) {
+  return useQuery({
+    queryKey: childrenKey(userId),
+    queryFn: ({ signal }) => client.listChildren(signal),
+    enabled,
   })
 }
 

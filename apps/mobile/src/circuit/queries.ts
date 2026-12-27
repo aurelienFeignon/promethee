@@ -12,10 +12,14 @@ import type { Learner } from '../learning/queries'
  * (age, then its lessons and their quiz).
  */
 
-/** The electronics of the inventory, to link a part to an item. */
+/**
+ * The electronics of the inventory, to link a part to an item. Under the
+ * prefix of the selectors, refreshed with them by the writes of the
+ * inventory, but apart from the searches by name of the bill selector.
+ */
 export function useCircuitItems({ client, userId }: Learner) {
   return useQuery({
-    queryKey: [...inventoryPickerKey(userId), 'circuit'],
+    queryKey: [...inventoryPickerKey(userId), { category: 'ELECTRONICS' }],
     ...reads('inventory.read'),
     queryFn: ({ signal }) =>
       client.listInventory(1, { category: 'ELECTRONICS' }, signal),

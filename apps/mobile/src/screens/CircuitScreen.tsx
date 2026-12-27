@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import {
-  ApiError,
   circuitDisclaimer,
   circuitFormBuilds,
   circuitFormCells,
@@ -27,11 +26,13 @@ import {
   maxCircuitParts,
   netlistOf,
   newCircuitPart,
+  requiredLessonPath,
 } from '@promethee/api-client'
 import type {
   CircuitCheck,
   CircuitFormValues,
   CircuitLinkRow,
+  CircuitPartIdError,
   CircuitPartRow,
 } from '@promethee/api-client'
 import {
@@ -50,11 +51,11 @@ import {
   Text,
   Title,
 } from '../components/ui'
+import { PathButton } from '../components/PathButton'
 import { useCircuitCheck, useCircuitItems } from '../circuit/queries'
 import { openPage } from '../links'
 import { useLanguage } from '../learning/queries'
 import type { Learner } from '../learning/queries'
-import { routeOfPath } from '../navigation'
 import type { Navigate } from '../navigation'
 import { monoText, space, usePalette } from '../theme'
 
@@ -65,24 +66,6 @@ import { monoText, space, usePalette } from '../theme'
 export function CircuitStopRule() {
   const { t } = useTranslation('inventory')
   return <Body strong>{t('circuitStopRule')}</Body>
-}
-
-/** A lesson of the check, on the lesson screen of the app. */
-function LessonButton({
-  path,
-  label,
-  navigate,
-}: {
-  path: string
-  label: string
-  navigate: Navigate
-}) {
-  const route = routeOfPath(path)
-  return (
-    route && (
-      <Button variant="text" label={label} onPress={() => navigate(route)} />
-    )
-  )
 }
 
 /** One part of the diagram: its name, its kind, its value, its item. */
@@ -257,9 +240,11 @@ function LinkFields({
 /** What the check found: always with the words « not your build ». */
 function CircuitResult({
   check,
+  server,
   navigate,
 }: {
   check: CircuitCheck
+  server: string
   navigate: Navigate
 }) {
   const { t } = useTranslation('inventory')
@@ -277,9 +262,10 @@ function CircuitResult({
             sources.length > 0 &&
             `\n\n${t('circuitIssue_two-sources', { parts: sources.join(', ') })}`}
         </Message>
-        <LessonButton
+        <PathButton
           path={circuitLessonPaths[0]!}
           label={t('circuitLessonLink')}
+          server={server}
           navigate={navigate}
         />
       </Panel>
@@ -334,12 +320,62 @@ function CircuitResult({
   )
 }
 
+/**
+ * Why the API did not check the diagram: its lessons first, with a link
+ * to the missing one, the age of the check, or the error of the request.
+ */
+function CircuitGate({
+  error,
+  server,
+  navigate,
+}: {
+  error: unknown
+  server: string
+  navigate: Navigate
+}) {
+  const { t } = useTranslation('inventory')
+  switch (errorCode(error)) {
+    case 'LESSON_REQUIRED':
+      return (
+        <Panel>
+          <Message>{t('circuitLessonRequired')}</Message>
+          <PathButton
+            path={
+              requiredLessonPath(error, circuitLessonPaths) ??
+              circuitLessonPaths[0]!
+            }
+            label={t('circuitLessonOpen')}
+            server={server}
+            navigate={navigate}
+          />
+        </Panel>
+      )
+    case 'TOO_YOUNG':
+      return (
+        <Message>{t('circuitTooYoung', { minAge: circuitMinAge })}</Message>
+      )
+    default:
+      return <RequestError error={error} />
+  }
+}
+
 const emptyValues: CircuitFormValues = {
   parts: [],
   links: [],
   build: '',
   note: '',
 }
+
+/** The list with the row at `index` changed by `fields`. */
+const editList = <Row,>(
+  list: readonly Row[],
+  index: number,
+  fields: Partial<Row>,
+) => list.map((row, at) => (at === index ? { ...row, ...fields } : row))
+
+/** The list without the row at `index`. */
+const dropAt = <Row,>(list: readonly Row[], index: number) =>
+  list.filter((_row, at) => at !== index)
 
 /**
  * « Vérifier mon schéma » (ADR 0006, T9), as the page of the site: the
@@ -352,9 +388,11 @@ const emptyValues: CircuitFormValues = {
  */
 export function CircuitScreen({
   learner,
+  server,
   navigate,
 }: {
   learner: Learner
+  server: string
   navigate: Navigate
 }) {
   const { t } = useTranslation(['inventory', 'mobile'])
@@ -362,55 +400,32 @@ export function CircuitScreen({
   const items = useCircuitItems(learner)
   const check = useCircuitCheck(learner)
   const [values, setValues] = useState(emptyValues)
-  const [idErrors, setIdErrors] = useState<ReadonlyMap<number, string>>(
-    new Map(),
-  )
-  const [invalid, setInvalid] = useState(false)
+  // The issues of the last refused form, by row of a part, as keys: they
+  // are translated when shown, in the language of the moment. Null once
+  // the form is valid.
+  const [errors, setErrors] = useState<ReadonlyMap<
+    number,
+    CircuitPartIdError
+  > | null>(null)
   const busy = check.busy
   const pins = circuitPinChoices(values.parts).map(({ value, part, pin }) => ({
     value,
     label: t('circuitPinOption', { part, pin }),
   }))
-  const editPart = (index: number, fields: Partial<CircuitPartRow>) =>
-    setValues((current) => ({
-      ...current,
-      parts: current.parts.map((row, at) =>
-        at === index ? { ...row, ...fields } : row,
-      ),
-    }))
-  const editLink = (index: number, fields: Partial<CircuitLinkRow>) =>
-    setValues((current) => ({
-      ...current,
-      links: current.links.map((link, at) =>
-        at === index ? { ...link, ...fields } : link,
-      ),
-    }))
   const submit = () => {
     // One way to validate: the schema of the API, its issues on the names
     // of the parts shown next to them.
     const netlist = netlistOf(values)
     const parsed = circuitNetlistSchema.safeParse(netlist)
-    setInvalid(!parsed.success)
     if (parsed.success) {
-      setIdErrors(new Map())
+      setErrors(null)
       check.run(netlist)
-      return
-    }
-    setIdErrors(
-      new Map(
-        [...circuitPartIdErrors(values, parsed.error.issues)].map(
-          ([index, key]) => [index, t(key)],
-        ),
-      ),
-    )
+    } else setErrors(circuitPartIdErrors(values, parsed.error.issues))
   }
-  const gate = check.isError ? errorCode(check.error) : null
-  const params =
-    check.error instanceof ApiError ? check.error.params : undefined
-  const lessonPath =
-    circuitLessonPaths.find((known) => known === params?.path) ??
-    circuitLessonPaths[0]!
-  const checkLabel = t(busy ? 'circuitChecking' : 'circuitCheck')
+  const idError = (index: number) => {
+    const key = errors?.get(index)
+    return key && t(key)
+  }
   return (
     <>
       <Button
@@ -435,15 +450,21 @@ export function CircuitScreen({
             // Every field is controlled: a row is its place in the list.
             key={index}
             row={row}
-            error={idErrors.get(index)}
+            error={idError(index)}
             items={items.data?.entries ?? []}
             disabled={busy}
-            onChange={(fields) => editPart(index, fields)}
-            onRemove={() => {
-              setIdErrors(new Map())
+            onChange={(fields) =>
               setValues((current) => ({
                 ...current,
-                parts: current.parts.filter((_row, at) => at !== index),
+                parts: editList(current.parts, index, fields),
+              }))
+            }
+            onRemove={() => {
+              // The rows move: their names are checked again on the next try.
+              setErrors((current) => current && new Map())
+              setValues((current) => ({
+                ...current,
+                parts: dropAt(current.parts, index),
               }))
             }}
           />
@@ -476,11 +497,16 @@ export function CircuitScreen({
             number={index + 1}
             pins={pins}
             disabled={busy}
-            onChange={(fields) => editLink(index, fields)}
+            onChange={(fields) =>
+              setValues((current) => ({
+                ...current,
+                links: editList(current.links, index, fields),
+              }))
+            }
             onRemove={() =>
               setValues((current) => ({
                 ...current,
-                links: current.links.filter((_link, at) => at !== index),
+                links: dropAt(current.links, index),
               }))
             }
           />
@@ -519,31 +545,20 @@ export function CircuitScreen({
             setValues((current) => ({ ...current, note }))
           }
         />
-        {invalid && <Message tone="error">{t('circuitInvalid')}</Message>}
+        {errors && <Message tone="error">{t('circuitInvalid')}</Message>}
         <Button
-          label={checkLabel}
+          label={t(busy ? 'circuitChecking' : 'circuitCheck')}
           disabled={busy || values.parts.length === 0}
           onPress={submit}
         />
         <Body strong>{circuitDisclaimer[locale]}</Body>
       </Panel>
-      {gate === 'LESSON_REQUIRED' && (
-        <Panel>
-          <Message>{t('circuitLessonRequired')}</Message>
-          <LessonButton
-            path={lessonPath}
-            label={t('circuitLessonOpen')}
-            navigate={navigate}
-          />
-        </Panel>
+      {check.isError && (
+        <CircuitGate error={check.error} server={server} navigate={navigate} />
       )}
-      {gate === 'TOO_YOUNG' && (
-        <Message>{t('circuitTooYoung', { minAge: circuitMinAge })}</Message>
+      {check.data && (
+        <CircuitResult check={check.data} server={server} navigate={navigate} />
       )}
-      {gate && gate !== 'LESSON_REQUIRED' && gate !== 'TOO_YOUNG' && (
-        <RequestError error={check.error} />
-      )}
-      {check.data && <CircuitResult check={check.data} navigate={navigate} />}
       <Panel>
         <SectionTitle>{t('circuitSimulators')}</SectionTitle>
         <Body muted>{t('circuitSimulatorsHelp')}</Body>

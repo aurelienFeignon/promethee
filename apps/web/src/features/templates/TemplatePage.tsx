@@ -25,6 +25,7 @@ import {
   isTextParameter,
   numberParameters,
   openscadDefines,
+  sizeOf,
   templateIssues,
   templateSafetyPlaces,
 } from '@promethee/api-client'
@@ -46,7 +47,7 @@ import { CourseAudience } from '../curriculum/CourseAudience'
 import { parseBinaryStl } from '../library/stl'
 import { StlPreview } from '../library/StlPreview'
 import { findTemplate } from './catalog'
-import { Section, SheetList, SheetText, sizeOf } from './Sheet'
+import { Section, SheetList, SheetText } from './Sheet'
 import type { StlTemplate } from './catalog'
 import {
   RenderError,

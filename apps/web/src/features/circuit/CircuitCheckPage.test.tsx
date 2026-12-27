@@ -4,6 +4,7 @@ import { cleanup, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { Profile } from '@promethee/api-client'
 import { CircuitCheckPage } from './CircuitCheckPage'
+import { inventoryPickerKey } from '../inventory/useInventory'
 import {
   apiError,
   learner,
@@ -239,6 +240,26 @@ describe('the page « Vérifier mon schéma »', () => {
       within(result).getByText('L’outil a vérifié le schéma, pas ton montage.'),
     ).toBeTruthy()
     expect(document.body.textContent).not.toMatch(/c’est sûr|sans danger/i)
+  })
+
+  it('keeps the electronics apart from a search « circuit » of the bill', async () => {
+    mockApi({ 'GET /inventory': stock })
+    const { client } = await open()
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Ajouter une pièce' }),
+    )
+    await screen.findAllByRole('option', { name: 'LED rouge 5 mm' })
+    // The bill selector reads `[...picker, search]`: typing « circuit »
+    // there finds its own answer, never the electronics of the check.
+    expect(
+      client.getQueryData([...inventoryPickerKey(child.id), 'circuit']),
+    ).toBeUndefined()
+    expect(
+      client.getQueryData([
+        ...inventoryPickerKey(child.id),
+        { category: 'ELECTRONICS' },
+      ]),
+    ).toEqual({ entries: stock.body.entries, hasMore: false })
   })
 
   it('gives the fixed answer of a refusal, with the lesson, no blame', async () => {

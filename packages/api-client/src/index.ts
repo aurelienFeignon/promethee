@@ -433,6 +433,20 @@ export class ApiError extends Error {
 }
 
 /**
+ * The lesson page a `LESSON_REQUIRED` of a tool links to (print slip, check
+ * of a diagram), only when it is one of `knownPaths`: a path sent by the
+ * API is never opened unchecked. Undefined for any other error.
+ */
+export function requiredLessonPath<Path extends string>(
+  error: unknown,
+  knownPaths: readonly Path[],
+): Path | undefined {
+  if (!(error instanceof ApiError) || error.code !== 'LESSON_REQUIRED') return
+  const path = error.params?.path
+  return knownPaths.find((known) => known === path)
+}
+
+/**
  * 409 of a versioned write: the resource changed, `current` is its newer
  * state, already checked against the route's conflict schema.
  */

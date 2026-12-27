@@ -27,7 +27,7 @@ export const circuitFormKinds = circuitPartKinds.filter(
 )
 
 /** The first letters of a part's name, by kind, as diagrams name them. */
-export const circuitPartPrefixes: Record<CircuitFormKind, string> = {
+const circuitPartPrefixes: Record<CircuitFormKind, string> = {
   battery: 'B',
   usb: 'USB',
   resistor: 'R',
@@ -90,7 +90,7 @@ const declared = (text: string) =>
     .filter(Boolean)
 
 /** The pins of a row, as the connections name them. */
-export function pinsOfRow(row: CircuitPartRow): readonly string[] {
+function pinsOfRow(row: CircuitPartRow): readonly string[] {
   return row.kind === 'board' || row.kind === 'other'
     ? declared(row.pins)
     : circuitPins[row.kind]
@@ -193,6 +193,9 @@ export const circuitPinChoices = (rows: readonly CircuitPartRow[]) =>
       })),
   )
 
+/** The message key of a part name the schema refused. */
+export type CircuitPartIdError = 'circuitPartIdTaken' | 'circuitPartIdInvalid'
+
 /**
  * The message key of each part name the schema refused, by row: a name
  * already taken, or one that is not a name.
@@ -201,10 +204,7 @@ export function circuitPartIdErrors(
   values: CircuitFormValues,
   issues: readonly { path: readonly PropertyKey[] }[],
 ) {
-  const errors = new Map<
-    number,
-    'circuitPartIdTaken' | 'circuitPartIdInvalid'
-  >()
+  const errors = new Map<number, CircuitPartIdError>()
   for (const { path } of issues) {
     const [list, index, field] = path
     if (list === 'parts' && typeof index === 'number' && field === 'id')

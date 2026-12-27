@@ -14,12 +14,13 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Link as RouterLink, useParams } from 'react-router-dom'
 import {
-  ApiError,
   childrenKey,
   errorCode,
   printLaunchesKey,
   printLessonPaths,
   printSlipKey,
+  requiredLessonPath,
+  sizeOf,
 } from '@promethee/api-client'
 import type { PrintLaunch, PrintSlip, Profile } from '@promethee/api-client'
 import { printSlipSheet } from '@promethee/api-client/print-slip-sheet'
@@ -31,7 +32,7 @@ import { ParentCodeField } from '../../components/ParentCodeField'
 import { QueryState } from '../../components/QueryState'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { WorkshopIcon } from '../../components/WorkshopIcon'
-import { Section, SheetList, sizeOf } from '../templates/Sheet'
+import { Section, SheetList } from '../templates/Sheet'
 
 /**
  * On paper, the slip alone: the rest of the page is hidden, and what
@@ -223,9 +224,8 @@ function LaunchRecord({
 /** Where the lessons a child must do first lead (D6). */
 function LessonsRequired({ error }: { error: unknown }) {
   const { t } = useTranslation('library')
-  const params = error instanceof ApiError ? error.params : undefined
   // Only a page of the lessons the slip asks for.
-  const path = printLessonPaths.find((known) => known === params?.path)
+  const path = requiredLessonPath(error, printLessonPaths)
   return (
     <Alert severity="info">
       <Stack spacing={1}>

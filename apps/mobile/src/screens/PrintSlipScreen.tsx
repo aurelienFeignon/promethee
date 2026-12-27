@@ -2,14 +2,21 @@ import { useState } from 'react'
 import { Share, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import {
-  ApiError,
   errorCode,
   printLessonPaths,
   printSlipPath,
+  requiredLessonPath,
+  sizeOf,
 } from '@promethee/api-client'
-import type { PrintLaunch, PrintSlip, Profile } from '@promethee/api-client'
+import type {
+  PrintLaunch,
+  PrintSlip,
+  Profile,
+  Quote,
+} from '@promethee/api-client'
 import { printSlipSheet } from '@promethee/api-client/print-slip-sheet'
 import { ParentCodeField } from '../components/ParentCodeField'
+import { PathButton } from '../components/PathButton'
 import { SheetList } from '../components/Sheet'
 import {
   Body,
@@ -27,9 +34,9 @@ import {
 import { openPage } from '../links'
 import { useLanguage } from '../learning/queries'
 import type { Learner } from '../learning/queries'
-import { routeOfPath } from '../navigation'
 import type { Navigate } from '../navigation'
-import { useChildren, usePrintLaunch, usePrintSlip } from '../print/queries'
+import { useChildren } from '../account/queries'
+import { usePrintLaunch, usePrintSlip } from '../print/queries'
 import { printSlipText } from '../print/slip'
 import type { CheckedSlip } from '../print/slip'
 import { space } from '../theme'
@@ -46,18 +53,15 @@ function Checks({ check }: { check: PrintSlip['check'] }) {
             `templateCheck_${check.code}`,
             'printCheck_other',
           ],
-          'size' in check
-            ? { x: check.size[0], y: check.size[1], z: check.size[2] }
-            : {},
+          'size' in check ? sizeOf(check.size) : {},
         )}
       </Message>
     )
-  const [x, y, z] = check.size
   return (
     <Panel>
       <SectionTitle>{t('templateChecks')}</SectionTitle>
       <Body>{t('templateCheckManifold')}</Body>
-      <Body>{t('templateCheckBed', { x, y, z })}</Body>
+      <Body>{t('templateCheckBed', sizeOf(check.size))}</Body>
       <Body muted>{t('printChecksLimit')}</Body>
     </Panel>
   )
@@ -80,17 +84,15 @@ function ShareSlip({
   const locale = useLanguage()
   const [failed, setFailed] = useState(false)
   const url = `${server}${printSlipPath(slip.artifact.id)}`
-  const title = `${t('library:printEyebrow')} · ${slip.artifact.filename}`
   return (
     <Panel>
       <Button
         label={t('printShare')}
         onPress={() => {
           setFailed(false)
-          Share.share({
-            title,
-            message: printSlipText({ t, locale, slip, adult, url }),
-          }).catch(() => setFailed(true))
+          Share.share(printSlipText({ t, locale, slip, adult, url })).catch(
+            () => setFailed(true),
+          )
         }}
       />
       {failed && <Message tone="error">{t('printShareFailed')}</Message>}
@@ -129,7 +131,6 @@ function LaunchRecord({
   const [recorded, setRecorded] = useState<PrintLaunch | null>(null)
   const chosen = childId || children.data?.[0]?.id || ''
   const ready = adult ? ticked && chosen !== '' : code !== ''
-  const label = t('printLaunchRecord')
   return (
     <Panel>
       <SectionTitle>{t('printLaunchTitle')}</SectionTitle>
@@ -183,7 +184,7 @@ function LaunchRecord({
       )}
       <Button
         variant="outlined"
-        label={label}
+        label={t('printLaunchRecord')}
         disabled={!ready || launch.busy}
         onPress={() => {
           setRecorded(null)
@@ -203,29 +204,47 @@ function LaunchRecord({
 /** Where the lessons a child must do first lead: the lesson screen. */
 function LessonsRequired({
   error,
+  server,
   navigate,
 }: {
   error: unknown
+  server: string
   navigate: Navigate
 }) {
   const { t } = useTranslation('library')
-  const params = error instanceof ApiError ? error.params : undefined
   // Only a page of the lessons the slip asks for.
-  const path = printLessonPaths.find((known) => known === params?.path)
-  const route = path && routeOfPath(path)
+  const path = requiredLessonPath(error, printLessonPaths)
   return (
     <>
       <Title size="large">{t('printLessonTitle')}</Title>
       <Message>{t('printLessonRequired')}</Message>
-      {route && (
-        <Button
-          variant="text"
+      {path && (
+        <PathButton
+          path={path}
           label={t('printLessonOpen')}
-          onPress={() => navigate(route)}
+          server={server}
+          navigate={navigate}
         />
       )}
     </>
   )
+}
+
+/** Groups of quotes, each under its small title: settings or moments. */
+function QuoteGroups({
+  groups,
+  titleOf,
+}: {
+  groups: readonly { id: string; quotes: readonly Quote[] }[]
+  titleOf: (id: string) => string
+}) {
+  const locale = useLanguage()
+  return groups.map(({ id, quotes }) => (
+    <View key={id} style={{ gap: space(2) }}>
+      <Title size="small">{titleOf(id)}</Title>
+      <SheetList items={quotes} locale={locale} ordered={false} />
+    </View>
+  ))
 }
 
 /**
@@ -263,7 +282,11 @@ export function PrintSlipScreen({
   if (slip.isError && errorCode(slip.error) === 'LESSON_REQUIRED')
     return (
       <>
-        <LessonsRequired error={slip.error} navigate={navigate} />
+        <LessonsRequired
+          error={slip.error}
+          server={server}
+          navigate={navigate}
+        />
         {back}
       </>
     )
@@ -289,12 +312,10 @@ export function PrintSlipScreen({
           <Panel>
             <SectionTitle>{t('printSettings')}</SectionTitle>
             <Body muted>{t('printSettingsHelp')}</Body>
-            {printSlipSheet.settings.map(({ id, quotes }) => (
-              <View key={id} style={{ gap: space(2) }}>
-                <Title size="small">{t(`printSetting_${id}`)}</Title>
-                <SheetList items={quotes} locale={locale} ordered={false} />
-              </View>
-            ))}
+            <QuoteGroups
+              groups={printSlipSheet.settings}
+              titleOf={(id) => t(`printSetting_${id}`)}
+            />
           </Panel>
           <Panel>
             <SectionTitle>{t('printAdult')}</SectionTitle>
@@ -308,12 +329,10 @@ export function PrintSlipScreen({
             <SectionTitle tone="warning">
               {t(adult ? 'printChecklist_adult' : 'printChecklist')}
             </SectionTitle>
-            {printSlipSheet.checklist.map(({ id, quotes }) => (
-              <View key={id} style={{ gap: space(2) }}>
-                <Title size="small">{t(`printMoment_${id}`)}</Title>
-                <SheetList items={quotes} locale={locale} ordered={false} />
-              </View>
-            ))}
+            <QuoteGroups
+              groups={printSlipSheet.checklist}
+              titleOf={(id) => t(`printMoment_${id}`)}
+            />
           </Panel>
           <Panel>
             <SectionTitle>{t('printUsb')}</SectionTitle>

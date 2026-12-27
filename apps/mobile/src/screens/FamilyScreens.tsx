@@ -32,6 +32,7 @@ import {
   SectionTitle,
   Title,
 } from '../components/ui'
+import { useChildren } from '../account/queries'
 import { openPage } from '../links'
 import { useExclusive } from '../exclusive'
 import { joinNames } from '../format'
@@ -96,10 +97,7 @@ export function FamilyScreen({
   const { t } = useTranslation('accounts')
   const { client, userId } = learner
   const queryClient = useQueryClient()
-  const children = useQuery({
-    queryKey: childrenKey(userId),
-    queryFn: ({ signal }) => client.listChildren(signal),
-  })
+  const children = useChildren(learner)
   const [code, setCode] = useState('')
   const claim = useExclusive(
     useMutation({

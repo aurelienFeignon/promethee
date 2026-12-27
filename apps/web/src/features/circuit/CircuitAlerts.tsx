@@ -44,20 +44,17 @@ export function CircuitStopRule() {
   )
 }
 
-/** The lessons first: the missing one linked, the check not run. */
+/**
+ * The lessons first: the missing one linked (`requiredLessonPath`), or
+ * the first one, the check not run.
+ */
 export function CircuitLessonAlert({ path }: { path: string | undefined }) {
   const { t } = useTranslation('inventory')
   return (
     <Alert severity="info" role="status">
       <Stack spacing={1}>
         <span>{t('circuitLessonRequired')}</span>
-        <Link
-          component={RouterLink}
-          to={
-            circuitLessonPaths.find((known) => known === path) ??
-            circuitLessonPaths[0]!
-          }
-        >
+        <Link component={RouterLink} to={path ?? circuitLessonPaths[0]!}>
           {t('circuitLessonOpen')}
         </Link>
       </Stack>

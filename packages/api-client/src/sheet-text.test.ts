@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { sheetBlocks, sheetPlainText, sheetSpans } from './sheet-text'
+import { sheetBlocks, sheetPlainText, sheetSpans, sizeOf } from './sheet-text'
 
 describe('a reviewed text', () => {
   it('splits its code spans', () => {
@@ -24,5 +24,9 @@ describe('a reviewed text', () => {
     expect(sheetPlainText('Choisis `PLA` :\n\n- `0,20 mm` ;\n- 15 %.')).toBe(
       'Choisis PLA :\n\n- 0,20 mm ;\n- 15 %.',
     )
+  })
+
+  it('names the three axes of a size', () => {
+    expect(sizeOf([40, 25, 5])).toEqual({ x: 40, y: 25, z: 5 })
   })
 })

@@ -15,13 +15,13 @@ import type { Control, UseFormRegister } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Link as RouterLink } from 'react-router-dom'
 import {
-  ApiError,
   circuitDisclaimer,
   circuitFormBuilds,
   circuitFormCells,
   circuitFormKinds,
   circuitIssueGroups,
   circuitIssueValues,
+  circuitLessonPaths,
   circuitMaterialWarns,
   circuitMinAge,
   circuitNetlistSchema,
@@ -38,6 +38,7 @@ import {
   netlistOf,
   newCircuitPart,
   errorCode,
+  requiredLessonPath,
 } from '@promethee/api-client'
 import type {
   CircuitCheck,
@@ -307,7 +308,8 @@ export function CircuitCheckPage({ profile }: { profile: Profile }) {
   const links = useFieldArray({ control: form.control, name: 'links' })
   const rows = useWatch({ control: form.control, name: 'parts' })
   const items = useQuery({
-    queryKey: [...inventoryPickerKey(profile.id), 'circuit'],
+    // Apart from the searches of the bill selector, under the same prefix.
+    queryKey: [...inventoryPickerKey(profile.id), { category: 'ELECTRONICS' }],
     queryFn: ({ signal }) =>
       client.listInventory(1, { category: 'ELECTRONICS' }, signal),
     retry: false,
@@ -323,8 +325,6 @@ export function CircuitCheckPage({ profile }: { profile: Profile }) {
     label: t('circuitPinOption', { part, pin }),
   }))
   const gate = check.isError ? errorCode(check.error) : null
-  const params =
-    check.error instanceof ApiError ? check.error.params : undefined
   return (
     <Stack component="main" spacing={4} sx={{ py: 2 }}>
       <Button
@@ -519,7 +519,7 @@ export function CircuitCheckPage({ profile }: { profile: Profile }) {
       <Box aria-live="polite">
         {gate === 'LESSON_REQUIRED' && (
           <CircuitLessonAlert
-            path={typeof params?.path === 'string' ? params.path : undefined}
+            path={requiredLessonPath(check.error, circuitLessonPaths)}
           />
         )}
         {gate === 'TOO_YOUNG' && (

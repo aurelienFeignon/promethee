@@ -14,6 +14,7 @@ import {
 import { App } from './App'
 import {
   apiError,
+  holdReplies,
   learning,
   sentTo,
   server,
@@ -28,6 +29,7 @@ import {
   item,
   itAcrossScreens,
   openInventory,
+  openRobot,
   workshopServer,
 } from './test/workshop'
 
@@ -308,6 +310,16 @@ itAcrossScreens('refuses a name taken twice before sending', async () => {
     screen.getAllByText('Ce nom est déjà pris par une autre pièce.').length,
   ).toBeGreaterThan(0)
   expect(sentTo(calls, 'POST', checkPath)).toEqual([])
+  // The errors follow the language of the moment.
+  await fireEvent.press(screen.getByRole('radio', { name: 'Anglais' }))
+  expect(
+    (await screen.findAllByText('Another part already has this name.')).length,
+  ).toBeGreaterThan(0)
+  expect(
+    screen.queryByText('Ce nom est déjà pris par une autre pièce.'),
+  ).toBeNull()
+  await fireEvent.press(screen.getByRole('radio', { name: 'French' }))
+  await screen.findByRole('header', { name: 'Les pièces' })
   // Removing the second part clears the names and lets the check go.
   await fireEvent.press(
     screen.getAllByRole('button', { name: 'Retirer B1' })[1]!,
@@ -456,5 +468,50 @@ itAcrossScreens(
     expect(
       await screen.findByText(/^LED1 has no resistor in series|^• LED1/),
     ).toBeOnTheScreen()
+  },
+)
+
+itAcrossScreens(
+  'keeps the electronics apart from a search « circuit » of the bill',
+  async () => {
+    const board = item(6, { name: 'Plaque circuit imprimé', category: 'OTHER' })
+    const { calls } = workshopServer([led, board])
+    await render(<App server={server} retry={false} />)
+    await openRobot()
+    const field = screen.getByLabelText('Article de l’inventaire')
+    await fireEvent(field, 'focus')
+    await fireEvent.changeText(field, 'circuit')
+    await waitFor(() =>
+      expect(screen.queryByRole('radio', { name: /^LED rouge/ })).toBeNull(),
+    )
+    expect(
+      new URL(sentTo(calls, 'GET', '/inventory').at(-1)!.url).searchParams.get(
+        'search',
+      ),
+    ).toBe('circuit')
+    // Back to the projects, then the check, its electronics not yet read.
+    await fireEvent.press(screen.getByRole('button', { name: 'Retour' }))
+    await fireEvent.press(
+      await screen.findByRole('button', { name: 'Inventaire de l’atelier' }),
+    )
+    const circuitOpen = await screen.findByRole('button', {
+      name: 'Vérifier mon schéma',
+    })
+    const release = holdReplies('GET /inventory')
+    await fireEvent.press(circuitOpen)
+    await fireEvent.press(
+      await screen.findByRole('button', { name: 'Ajouter une pièce' }),
+    )
+    // The search of the bill is not taken for the electronics.
+    expect(
+      screen.queryByRole('radio', { name: /^Plaque circuit imprimé/ }),
+    ).toBeNull()
+    await release()
+    expect(
+      await screen.findByRole('radio', { name: led.name }),
+    ).toBeOnTheScreen()
+    expect(
+      screen.queryByRole('radio', { name: /^Plaque circuit imprimé/ }),
+    ).toBeNull()
   },
 )

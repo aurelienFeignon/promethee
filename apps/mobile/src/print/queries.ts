@@ -1,9 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import {
-  childrenKey,
-  printLaunchesKey,
-  printSlipKey,
-} from '@promethee/api-client'
+import { printLaunchesKey, printSlipKey } from '@promethee/api-client'
 import { reads } from '../cache'
 import { useExclusive, useSecretOnce } from '../exclusive'
 import type { Learner } from '../learning/queries'
@@ -26,15 +22,6 @@ export function usePrintSlip({ client, userId }: Learner, artifactId: string) {
     ...reads('library.read'),
     queryFn: ({ signal }) => client.getPrintSlip(artifactId, signal),
     retry: false,
-  })
-}
-
-/** The children of an adult, to say for which one it started the print. */
-export function useChildren({ client, userId }: Learner, enabled: boolean) {
-  return useQuery({
-    queryKey: childrenKey(userId),
-    queryFn: ({ signal }) => client.listChildren(signal),
-    enabled,
   })
 }
 

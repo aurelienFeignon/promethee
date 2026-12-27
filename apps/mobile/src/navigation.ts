@@ -57,13 +57,14 @@ export const lessonRoute = ({
 const lessonPathPattern =
   /^\/paths\/([a-z0-9-]+)\/modules\/([a-z0-9-]+)\/lessons\/([a-z0-9-]+)$/
 
+/** The id of a project or a file in a path: a UUID, nothing else. */
+const uuid = '([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})'
+
 /** A project page of the site (`projectPath` of the client). */
-const projectPathPattern =
-  /^\/projects\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i
+const projectPathPattern = new RegExp(`^/projects/${uuid}$`, 'i')
 
 /** The print slip of a library file on the site (`printSlipPath`). */
-const printSlipPathPattern =
-  /^\/library\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/print$/i
+const printSlipPathPattern = new RegExp(`^/library/${uuid}/print$`, 'i')
 
 /**
  * The screen of the app for a path of the site, or null: a lesson, a

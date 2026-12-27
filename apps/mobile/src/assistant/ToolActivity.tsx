@@ -8,9 +8,9 @@ import {
   toolCallMessage,
 } from '@promethee/api-client'
 import type { AgentMissing, LiveTools, ShownCall } from '@promethee/api-client'
-import { Body, Button, MetaLabel, Message, Text } from '../components/ui'
+import { PathButton } from '../components/PathButton'
+import { Body, MetaLabel, Message, Text } from '../components/ui'
 import { useLanguage } from '../learning/queries'
-import { openPath, routeOfPath } from '../navigation'
 import type { Navigate } from '../navigation'
 import { labelText, monoText, radius, space, usePalette } from '../theme'
 
@@ -119,20 +119,11 @@ export function ToolNotices({
   server: string
   navigate: Navigate
 }) {
-  const { t } = useTranslation(['assistant', 'library', 'inventory', 'mobile'])
+  const { t } = useTranslation(['assistant', 'library', 'inventory'])
   const locale = useLanguage()
   /** A page of the notice: in the app when it has the screen, else the site. */
   const openLink = (path: string, label: string) => (
-    <Button
-      variant="text"
-      label={label}
-      accessibilityLabel={
-        routeOfPath(path)
-          ? undefined
-          : t('mobile:openOnSite', { target: label })
-      }
-      onPress={() => openPath(path, { server, navigate })}
-    />
+    <PathButton path={path} label={label} server={server} navigate={navigate} />
   )
   return (
     <>

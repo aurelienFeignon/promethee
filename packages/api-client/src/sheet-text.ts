@@ -5,6 +5,19 @@
  * spans between backticks. No React: each client renders the parts.
  */
 
+/** A reviewed text, in French and in English, as a sheet quotes it. */
+export interface Quote {
+  fr: string
+  en: string
+}
+
+/** The size of a part, as the texts name its three axes. */
+export const sizeOf = ([x, y, z]: readonly [number, number, number]) => ({
+  x,
+  y,
+  z,
+})
+
 /** A piece of a reviewed text, written as code between backticks. */
 export interface SheetSpan {
   text: string

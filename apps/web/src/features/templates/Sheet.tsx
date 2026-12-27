@@ -2,6 +2,7 @@ import { Fragment, useId } from 'react'
 import type { ReactNode } from 'react'
 import { Box, Stack, Typography } from '@mui/material'
 import { sheetBlocks, sheetSpans } from '@promethee/api-client'
+import type { Quote } from '@promethee/api-client'
 import { SurfacePanel } from '../../components/SurfacePanel'
 
 /**
@@ -62,7 +63,7 @@ export function SheetList({
   locale,
   ordered = true,
 }: {
-  items: readonly { fr: string; en: string }[]
+  items: readonly Quote[]
   locale: 'fr' | 'en'
   ordered?: boolean
 }) {
@@ -107,10 +108,3 @@ export function Section({
     </SurfacePanel>
   )
 }
-
-/** The size of a part, as the texts name its three axes. */
-export const sizeOf = ([x, y, z]: readonly [number, number, number]) => ({
-  x,
-  y,
-  z,
-})

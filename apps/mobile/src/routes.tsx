@@ -190,8 +190,8 @@ export const routes: RouteTable = {
   circuit: {
     title: 'inventory:circuitTitle',
     key: () => 'circuit',
-    render: withLearner((_route, { learner, navigate }) => (
-      <CircuitScreen learner={learner} navigate={navigate} />
+    render: withLearner((_route, { learner, server, navigate }) => (
+      <CircuitScreen learner={learner} server={server} navigate={navigate} />
     )),
   },
   account: {
