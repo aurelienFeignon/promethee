@@ -2,8 +2,10 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { QueryState } from './components/ui'
 import type { Learner } from './learning/queries'
+import { isActiveAdult } from './privileges'
 import type { Navigate, Route } from './navigation'
 import { AccountScreen } from './screens/AccountScreen'
+import { AssistantScreen } from './screens/AssistantScreen'
 import { CatalogScreen } from './screens/CatalogScreen'
 import { CourseScreen } from './screens/CourseScreen'
 import {
@@ -167,14 +169,26 @@ export const routes: RouteTable = {
   account: {
     title: 'navigation:account',
     key: () => 'account',
-    render: withLearner((_route, { learner, profile, onSignOut, navigate }) => (
-      <AccountScreen
-        learner={learner}
-        profile={profile.data!}
-        onSignOut={onSignOut}
-        navigate={navigate}
-      />
-    )),
+    render: withLearner(
+      (_route, { learner, profile, onSignOut, navigate, server }) => (
+        <AccountScreen
+          learner={learner}
+          profile={profile.data!}
+          server={server}
+          onSignOut={onSignOut}
+          navigate={navigate}
+        />
+      ),
+    ),
+  },
+  assistant: {
+    title: 'assistant:title',
+    key: () => 'assistant',
+    render: withLearner((_route, { learner, profile, server }) =>
+      isActiveAdult(profile.data) ? (
+        <AssistantScreen learner={learner} server={server} />
+      ) : null,
+    ),
   },
   family: {
     title: 'accounts:familyTitle',

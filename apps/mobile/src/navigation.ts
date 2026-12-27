@@ -31,6 +31,7 @@ export type Route =
   | { name: 'family' }
   | { name: 'approvals' }
   | { name: 'oversight' }
+  | { name: 'assistant' }
 
 export type Navigate = (route: Route) => void
 

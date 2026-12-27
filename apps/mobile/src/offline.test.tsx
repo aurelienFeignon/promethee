@@ -19,6 +19,13 @@ import {
 import type { PersistedClient } from '@tanstack/react-query-persist-client'
 import { App } from './App'
 import { useDevices, useProfilePhoto } from './account/queries'
+import {
+  useAiAvailable,
+  useConversation,
+  useConversations,
+  useCredentials,
+  useUsage,
+} from './assistant/queries'
 import type { MobileClient } from './api'
 import { cacheMaxAge, kept, keptProfile } from './cache'
 import {
@@ -457,7 +464,7 @@ describe('offline cache', () => {
     ])
   })
 
-  it('never marks the photo, the devices, the library, the selector, the reviews nor the quiz', async () => {
+  it('never marks the photo, the devices, the library, the selector, the reviews, the quiz nor the assistant', async () => {
     const queries = newClient()
     const pending = () => () => new Promise(() => undefined)
     const learner = {
@@ -485,6 +492,13 @@ describe('offline cache', () => {
           moduleSlug: 'discovery',
           lessonSlug: 'first-sketch',
         })
+        // The assistant needs the network: neither its conversations nor
+        // the names of the keys stay on the phone.
+        useAiAvailable(learner)
+        useCredentials(learner)
+        useConversations(learner)
+        useConversation(learner, 'conversation', false)
+        useUsage(learner)
         useLearningProgress(learner)
         useProjects(learner, 1)
       },
@@ -503,6 +517,11 @@ describe('offline cache', () => {
       'inventory-picker': false,
       'practical-candidates': false,
       quiz: false,
+      info: false,
+      'provider-credentials': false,
+      'agent-conversations': false,
+      'agent-conversation': false,
+      'agent-usage': false,
       'learning-progress': true,
       projects: true,
     })

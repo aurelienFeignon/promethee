@@ -19,13 +19,21 @@ export const uploadTimeoutMs = 120_000
 const deadlines = new WeakSet<AbortSignal>()
 
 /**
- * Signal that gives up after `timeoutMs`, in place of the timeout of a
- * request: an upload passes it to wait longer.
+ * Longest wait for the stream of an assistant turn: twice the 60 s a turn
+ * may last on the server (ADR 0006, T3), which pings every 25 s.
  */
-export function deadline(timeoutMs: number) {
-  const signal = AbortSignal.timeout(timeoutMs)
-  deadlines.add(signal)
-  return signal
+export const streamTimeoutMs = 120_000
+
+/**
+ * Signal that gives up after `timeoutMs`, in place of the timeout of a
+ * request: an upload or a stream passes it to wait longer. `signal`, when
+ * given, still aborts it before.
+ */
+export function deadline(timeoutMs: number, signal?: AbortSignal) {
+  const timeout = AbortSignal.timeout(timeoutMs)
+  const bound = signal ? AbortSignal.any([signal, timeout]) : timeout
+  deadlines.add(bound)
+  return bound
 }
 
 /**

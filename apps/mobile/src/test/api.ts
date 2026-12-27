@@ -2,7 +2,13 @@ import { act } from '@testing-library/react-native'
 import { workshopPrivilegeCodes } from '@promethee/api-client'
 import * as SecureStore from 'expo-secure-store'
 
-export type Reply = { status?: number; body?: unknown; html?: boolean }
+export type Reply = {
+  status?: number
+  body?: unknown
+  html?: boolean
+  /** A `text/event-stream` body the test writes to (`eventStream`). */
+  stream?: EventStream
+}
 type Route = Reply | ((request: Sent) => Reply | Promise<Reply>)
 
 export interface Sent {
@@ -13,8 +19,73 @@ export interface Sent {
   body: unknown
 }
 
+/**
+ * A stream of Server-Sent Events that the test writes as the API would:
+ * each `send` is one `data:` frame, `cut` breaks the connection, `end`
+ * closes it. An abort of the request rejects the read under way.
+ */
+export function eventStream() {
+  const chunks: (Uint8Array | Error | null)[] = []
+  let waiting: (() => void) | null = null
+  const encoder = new TextEncoder()
+  const push = (chunk: Uint8Array | Error | null) =>
+    act(async () => {
+      chunks.push(chunk)
+      waiting?.()
+    })
+  const read = async (): Promise<ReadableStreamReadResult<Uint8Array>> => {
+    while (!chunks.length)
+      await new Promise<void>((resolve) => (waiting = resolve))
+    waiting = null
+    const chunk = chunks.shift()!
+    if (chunk instanceof Error) throw chunk
+    return chunk
+      ? { done: false, value: chunk }
+      : { done: true, value: undefined }
+  }
+  return {
+    body: { getReader: () => ({ read }) },
+    /** One event, possibly split in two pieces of bytes. */
+    send: (event: object, split = false) => {
+      const frame = encoder.encode(`data: ${JSON.stringify(event)}\n\n`)
+      if (!split) return push(frame)
+      const half = Math.floor(frame.length / 2)
+      chunks.push(frame.slice(0, half))
+      return push(frame.slice(half))
+    },
+    /** The comment the API sends every 25 s. */
+    ping: () => push(encoder.encode(': ping\n\n')),
+    end: () => push(null),
+    cut: () => push(new TypeError('Network request failed')),
+    /** Rejects the next read, as an abort of the request does. */
+    abort: (reason: unknown) => {
+      chunks.push(reason instanceof Error ? reason : new Error(String(reason)))
+      waiting?.()
+    },
+  }
+}
+
+export type EventStream = ReturnType<typeof eventStream>
+
 /** Stand-in of the Fetch reply, enough for the API client. */
-function reply({ status = 200, body, html = false }: Reply) {
+function reply(
+  { status = 200, body, html = false, stream }: Reply,
+  signal?: AbortSignal | null,
+) {
+  if (stream) {
+    signal?.addEventListener('abort', () => stream.abort(signal.reason))
+    return {
+      ok: true,
+      status,
+      redirected: false,
+      url: '',
+      headers: {
+        get: (name: string) =>
+          name.toLowerCase() === 'content-type' ? 'text/event-stream' : null,
+      },
+      body: stream.body,
+    }
+  }
   return {
     ok: status >= 200 && status < 300,
     status,
@@ -44,10 +115,11 @@ export const homeReads = {
   'GET /me/rewards': { body: { lessons: 0, points: 0, badges: [] } },
 } satisfies Record<string, Route>
 
-/** Reads of « Mon compte », without photo nor other device. */
+/** Reads of « Mon compte », without photo, other device nor key. */
 export const accountReads = {
   'GET /me/photo': { body: { image: null } },
   'GET /auth/devices': { body: [] },
+  'GET /provider-credentials': { body: [] },
 } satisfies Record<string, Route>
 
 /** Requests no route answered, failed by `jest.setup.ts` after each test. */
@@ -104,7 +176,10 @@ export function mockApi(routes: Record<string, Route>) {
       throw new Error(`Unexpected request: ${method} ${path}`)
     }
     await heldReplies.get(`${method} ${path}`)
-    return reply(typeof route === 'function' ? await route(sent) : route)
+    return reply(
+      typeof route === 'function' ? await route(sent) : route,
+      init?.signal,
+    )
   }) as unknown as typeof fetch
   return calls
 }

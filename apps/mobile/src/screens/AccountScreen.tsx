@@ -24,6 +24,7 @@ import {
   useProfilePhoto,
   useRevokeDevice,
 } from '../account/queries'
+import { KeysPanel } from '../assistant/KeysPanel'
 import { useExclusive } from '../exclusive'
 import type { Learner } from '../learning/queries'
 import type { Navigate, Route } from '../navigation'
@@ -39,17 +40,20 @@ const accountRoutes: Record<AccountPage, Route> = {
 
 /**
  * « Mon compte », as the account dialog of the site: the profile and its
- * photo, the theme, the connected devices and the sign-out. The photo is
- * changed on the site; the language, in the header of the page.
+ * photo, the theme, the connected devices, an adult's provider keys, read
+ * only, and the sign-out. The photo and the keys are changed on the site;
+ * the language, in the header of the page.
  */
 export function AccountScreen({
   learner,
   profile,
+  server,
   onSignOut,
   navigate,
 }: {
   learner: Learner
   profile: Profile
+  server: string
   onSignOut: () => Promise<void>
   navigate: Navigate
 }) {
@@ -73,8 +77,9 @@ export function AccountScreen({
           />
         ))}
       </Panel>
-      {/* A child's devices are managed by its parents. */}
+      {/* A child's devices are managed by its parents, and it has no key. */}
       {adult && <DevicesPanel learner={learner} />}
+      {adult && <KeysPanel learner={learner} server={server} />}
       <Panel>
         <Body muted>{t('mobile:signOutHelp')}</Body>
         {signOut.isError && <RequestError error={signOut.error} />}

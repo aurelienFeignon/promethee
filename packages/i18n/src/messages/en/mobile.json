@@ -22,5 +22,18 @@
   "offline": "No network: the workshop cannot be reached. What is already shown stays readable. Pull the page down to try again.",
   "guardianHelp": "This device belongs to a child: a parent linked to the account types their email and password here. They are not kept.",
   "guardianEmail": "Parent’s email address",
-  "guardianPassword": "Parent’s password"
+  "guardianPassword": "Parent’s password",
+  "assistantNetwork": "The assistant needs the network: neither its conversations nor its messages are kept on the phone.",
+  "assistantOffline": "No network: the assistant can neither read nor send a message. Its conversations are not kept on the phone. Pull the page down to try again.",
+  "assistantNoKey": "First add a provider key on the site, in “Assistant: provider keys”. A key is never typed in the app.",
+  "assistantConversations": "Conversations",
+  "assistantConversationsLoading": "Loading conversations…",
+  "assistantConversation": "{date, date, short} at {date, time, short}",
+  "assistantClearConfirm": "Clear this conversation",
+  "keysOnSite": "Keys are added, replaced and deleted on the site: they never go through the app, which only shows their name.",
+  "keysOnSiteOpen": "Manage my keys on the site",
+  "keysOnSiteHint": "Opens the browser",
+  "openOnSite": "{target}, on the site",
+  "openLink": "Open the link: {target}",
+  "assistantKeyModel": "Key: {key} · {model}"
 }

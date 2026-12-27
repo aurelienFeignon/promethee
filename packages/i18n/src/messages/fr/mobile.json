@@ -22,5 +22,18 @@
   "offline": "Pas de réseau : l’atelier est injoignable. Ce qui est déjà affiché reste lisible. Tire la page vers le bas pour réessayer.",
   "guardianHelp": "Cet appareil est celui d’un enfant : un parent lié à son compte saisit ici son adresse et son mot de passe. Ils ne sont pas gardés.",
   "guardianEmail": "Adresse e-mail du parent",
-  "guardianPassword": "Mot de passe du parent"
+  "guardianPassword": "Mot de passe du parent",
+  "assistantNetwork": "L’assistant a besoin du réseau : ni ses conversations ni ses messages ne sont gardés sur le téléphone.",
+  "assistantOffline": "Pas de réseau : l’assistant ne peut ni lire ni envoyer de message. Ses conversations ne sont pas gardées sur le téléphone. Tire la page vers le bas pour réessayer.",
+  "assistantNoKey": "Ajoute d’abord une clé de fournisseur sur le site, dans « Assistant : clés de fournisseur ». Une clé ne se saisit jamais dans l’application.",
+  "assistantConversations": "Conversations",
+  "assistantConversationsLoading": "Chargement des conversations…",
+  "assistantConversation": "{date, date, short} à {date, time, short}",
+  "assistantClearConfirm": "Effacer cette conversation",
+  "keysOnSite": "Les clés s’ajoutent, se remplacent et se suppriment sur le site : elles ne passent jamais par l’application, qui n’en montre que le nom.",
+  "keysOnSiteOpen": "Gérer mes clés sur le site",
+  "keysOnSiteHint": "Ouvre le navigateur",
+  "openOnSite": "{target}, sur le site",
+  "openLink": "Ouvrir le lien : {target}",
+  "assistantKeyModel": "Clé : {key} · {model}"
 }

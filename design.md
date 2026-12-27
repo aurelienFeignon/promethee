@@ -239,6 +239,18 @@ Sur une leçon ou un projet, le sous-titre devient « À propos de : Leçon · <
 
 Le plafond quotidien de l’exploitant est un `SurfacePanel` « Assistant : plafond quotidien » sous les comptes à valider, avec un champ numérique et « Enregistrer ».
 
+### Assistant de l’adulte sur Android (tranche mobile M2)
+
+Aucun écran Stitch nouveau : l’écran reprend les composants de `components/ui.tsx`. Sur l’accueil d’un adulte validé, « Demander à l’assistant » est un bouton plein placé avant les cinq destinations. Il ouvre un écran plein, qui tient lieu de panneau (ADR 0004 amendée). L’écran empile trois `Panel` :
+
+1. Le bandeau de transparence, puis la phrase qui dit que l’assistant a besoin du réseau. Sans réseau, cette phrase devient un `Message` d’avertissement qui ajoute que rien n’est gardé sur le téléphone.
+2. Les conversations, en `ChipGroup` de boutons radio : « Nouvelle conversation », puis les 20 dernières, nommées par leur date et leur heure. Une conversation neuve choisit sa clé et son modèle par deux autres groupes. Une conversation ouverte montre sa clé et son modèle sur une ligne, puis « Effacer », qui demande une confirmation sur place, sans dialogue.
+3. Le fil. Chaque bulle est un seul arrêt pour TalkBack : le rôle (« Toi », « Assistant ») en surtitre, puis le texte en Markdown restreint, avec le parseur du site, partagé par `@promethee/contracts`. Sous une bulle viennent ses boutons, qui ne sont pas dans l’arrêt. Un lien autorisé reste souligné dans le texte, car un mot dans une ligne n’est pas une cible de 48 dp ; son bouton « Ouvrir le lien : … » suit la bulle.
+
+Viennent ensuite les outils consultés et leurs puces (T4). Les avis des outils T6 à T9 renvoient au site, l’app n’ayant ni la carte « À valider » ni la géométrie. La réponse arrive par paquets de 100 ms au plus, et « en train d’écrire… » s’affiche pendant le tour. À la fin du tour, le focus passe à la réponse, ce qui la fait lire en entier à TalkBack. Ni annonce ni région live ne lit les morceaux un à un. Le champ « Ta question », « Envoyer », « Arrêter » et le compte du jour ferment l’écran.
+
+Dans « Mon compte », un adulte voit « Assistant : clés de fournisseur » en lecture seule, avec le nom, le fournisseur et les dates comme sur le site, puis « Gérer mes clés sur le site ». Le même bouton suit une clé refusée par le fournisseur, une clé supprimée (`CREDENTIAL_MISSING`) et l’absence de clé. Aucun champ de clé n’existe dans l’app, et aucun fragment de clé n’y est affiché. Un enfant ne voit ni l’assistant ni les clés dans cette tranche.
+
 ### Assistant de l’enfant (T5)
 
 Aucun nouvel écran Stitch. Le panneau de l’enfant est celui de T3, avec un prop `learner`. L’action « Demander à l’assistant » apparaît pour un enfant dès que le serveur a l’assistant, que le droit soit ouvert ou non. Selon l’état, une carte étagée (`raisedSx`) remplace le fil et le champ :

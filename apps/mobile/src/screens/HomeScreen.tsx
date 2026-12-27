@@ -23,6 +23,7 @@ import { useExclusive } from '../exclusive'
 import { lessonRoute } from '../navigation'
 import type { Navigate, Route } from '../navigation'
 import { useLearningHistory } from '../progress/queries'
+import { isActiveAdult } from '../privileges'
 import type { useProfile } from '../session/useSession'
 import { space, usePalette } from '../theme'
 
@@ -62,6 +63,7 @@ export function HomeScreen({
     'dashboard',
     'curriculum',
     'navigation',
+    'assistant',
   ])
   const signOut = useExclusive(useMutation({ mutationFn: onSignOut }))
   const reads = (code: PrivilegeCode) =>
@@ -109,6 +111,13 @@ export function HomeScreen({
           learner={learner}
           navigate={navigate}
           withRewards={reads('skills.read')}
+        />
+      )}
+      {/* The assistant is an adult's in this version: a child has none. */}
+      {learner && isActiveAdult(profile.data) && (
+        <Button
+          label={t('assistant:open')}
+          onPress={() => navigate({ name: 'assistant' })}
         />
       )}
       {learner &&
