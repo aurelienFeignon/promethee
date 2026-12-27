@@ -185,6 +185,14 @@ pnpm content:publish-exercise freecad discovery first-sketch content/freecad/fir
 
 L’exercice apparaît dans la leçon. Le serveur corrige la réponse, conserve la dernière tentative par compte et renvoie une explication dans la langue disponible. Les exercices utilisent la même politique de réimportation que les parcours.
 
+Les leçons qui ouvrent un outil (bon d’impression, vérification de schéma) reçoivent un quiz de trois questions, rangé dans `content/<parcours>/quizzes/<leçon>.json`. Le fichier nomme son module et sa leçon, et chaque question porte son français et son anglais. Publier un quiz après son parcours, depuis la racine :
+
+```sh
+pnpm content:publish-quiz 3d-printer-start content/3d-printer-start/quizzes/slice-calibration-cube.json
+```
+
+La leçon doit être publiée. Un import identique peut être rejoué. Un quiz différent est refusé sans rien changer, sauf avec `--revise`, qui le remplace et garde les résultats : un quiz déjà réussi le reste. Le serveur corrige les tentatives et ne donne jamais la bonne réponse d’une question. Tant qu’une leçon n’a pas de quiz publié, sa fin suffit pour ouvrir l’outil ; dès que son quiz est publié, il faut aussi le réussir (ADR 0006, « Précisions des quiz »).
+
 Chaque leçon s’ouvre aussi en mode pas à pas, à l’adresse `/paths/:course/modules/:module/lessons/:lesson/play`, depuis le bouton « Commencer la leçon » ou « Continuer la leçon ». Le lecteur reprend au repère de lecture et l’enregistre en avançant. `GET /api/v1/paths/…/bookmark` renvoie aussi `furthestStep`, l’étape la plus avancée atteinte, qui ne recule jamais. La page complète coche les étapes qui la précèdent, puis toutes les étapes une fois la leçon terminée. La migration `20261223180000_lesson_furthest_step` initialise cette valeur avec le repère existant.
 
 ## Veille des versions d’outils

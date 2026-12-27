@@ -3,7 +3,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
-import type { CourseSource, ExerciseSource } from '@promethee/contracts'
+import type {
+  CourseSource,
+  ExerciseSource,
+  QuizSource,
+} from '@promethee/contracts'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { PrismaClient } from '../generated/prisma/client.js'
 import { courseDigest, createDatabase } from './index'
@@ -430,5 +434,104 @@ describe('publishExercise', () => {
         correct: 'b',
       }),
     ).toEqual({ source: exercise })
+  })
+})
+
+describe('lesson quizzes', () => {
+  const text = (n: number) => ({
+    prompt: `Question ${n} ?`,
+    choices: { a: 'A', b: 'B', c: 'C' },
+    explanation: 'Parce que.',
+  })
+  const quiz = (correct: 'a' | 'b' = 'a'): QuizSource => ({
+    module: 'first',
+    lesson: 'one',
+    questions: [1, 2, 3].map((n) => ({ correct, fr: text(n), en: text(n) })),
+  })
+
+  async function quizLesson(slug: string) {
+    await publish(course(slug, { first: [lesson('one')] }))
+    const target = await curriculum().findPublishedLessonId(
+      slug,
+      'first',
+      'one',
+      new Date(),
+    )
+    const learner = await database.auth.createAccount({
+      email: `${slug}@example.com`,
+      displayName: 'Quiz',
+      role: 'PARENT',
+      passwordHash: 'unused',
+    })
+    return { lessonId: target!.id, userId: learner.id }
+  }
+
+  it('keeps the first quiz unless revised, and the results of a revision', async () => {
+    const { lessonId, userId } = await quizLesson('quiz-publish')
+    expect(await curriculum().getQuizPass(userId, lessonId)).toBeNull()
+    expect(await curriculum().publishQuiz(lessonId, quiz())).toEqual({
+      source: quiz(),
+    })
+    expect(await curriculum().publishQuiz(lessonId, quiz('b'))).toEqual({
+      source: quiz(),
+    })
+    await curriculum().saveQuizAttempt(
+      lessonId,
+      userId,
+      { answers: ['a', 'a', 'a'] },
+      true,
+    )
+    expect(await curriculum().publishQuiz(lessonId, quiz('b'), true)).toEqual({
+      source: quiz('b'),
+    })
+    expect(await curriculum().getQuiz(lessonId, userId)).toEqual({
+      source: quiz('b'),
+      results: [{ lastAnswers: ['a', 'a', 'a'], passedAt: expect.any(Date) }],
+    })
+  })
+
+  it('keeps the first pass through later failed attempts', async () => {
+    const { lessonId, userId } = await quizLesson('quiz-attempts')
+    await curriculum().publishQuiz(lessonId, quiz())
+    expect(await curriculum().getQuizPass(userId, lessonId)).toEqual({
+      results: [],
+    })
+    await curriculum().saveQuizAttempt(
+      lessonId,
+      userId,
+      { answers: ['a', 'b', 'a'] },
+      false,
+    )
+    expect(await curriculum().getQuiz(lessonId, userId)).toMatchObject({
+      results: [{ lastAnswers: ['a', 'b', 'a'], passedAt: null }],
+    })
+    await curriculum().saveQuizAttempt(
+      lessonId,
+      userId,
+      { answers: ['a', 'a', 'a'] },
+      true,
+    )
+    const passed = await curriculum().getQuizPass(userId, lessonId)
+    expect(passed?.results).toEqual([{ passedAt: expect.any(Date) }])
+    await curriculum().saveQuizAttempt(
+      lessonId,
+      userId,
+      { answers: ['a', 'a', 'a'] },
+      true,
+    )
+    await curriculum().saveQuizAttempt(
+      lessonId,
+      userId,
+      { answers: ['c', 'c', 'c'] },
+      false,
+    )
+    expect(await curriculum().getQuiz(lessonId, userId)).toMatchObject({
+      results: [
+        {
+          lastAnswers: ['c', 'c', 'c'],
+          passedAt: passed!.results[0]!.passedAt,
+        },
+      ],
+    })
   })
 })

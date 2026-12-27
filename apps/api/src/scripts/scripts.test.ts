@@ -4,7 +4,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { Readable } from 'node:stream'
-import type { CourseSource, ExerciseSource } from '@promethee/contracts'
+import type {
+  CourseSource,
+  ExerciseSource,
+  QuizSource,
+} from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { verifyPassword } from '../modules/auth/password.js'
@@ -12,6 +16,7 @@ import { migratedDatabaseUrl } from '../test/harness.js'
 import { createUser } from './create-user.js'
 import { publishCourse } from './publish-course.js'
 import { publishExercise } from './publish-exercise.js'
+import { publishQuiz } from './publish-quiz.js'
 import { setUserEmail } from './set-user-email.js'
 import { setUserBirth } from './set-user-birth.js'
 import { linkChild } from './link-child.js'
@@ -796,5 +801,75 @@ describe('content:publish-exercise', () => {
     await expect(
       publishExercise(['quiz', 'basics', 'missing', path], io()),
     ).rejects.toThrow('Published lesson not found.')
+  })
+})
+
+describe('content:publish-quiz', () => {
+  const text = {
+    prompt: 'Quelle forme ?',
+    choices: { a: 'Cercle', b: 'Carré', c: 'Triangle' },
+    explanation: 'Une esquisse fermée.',
+  }
+  const quiz = (correct: 'a' | 'b'): QuizSource => ({
+    module: 'basics',
+    lesson: 'first',
+    questions: [0, 1, 2].map(() => ({ correct, fr: text, en: text })),
+  })
+
+  it.each([
+    ['missing arguments', ['quizzes']],
+    ['an invalid slug', ['Quizzes', 'x.json']],
+  ])('rejects %s', async (_name, argv) => {
+    await expect(publishQuiz(argv, io())).rejects.toThrow()
+  })
+
+  it('publishes a quiz once, refuses another one, and revises it on demand', async () => {
+    await publishCourse(
+      [await json('quiz-course.json', course('quizzes'))],
+      io(),
+    )
+    const path = await json('quiz.json', quiz('a'))
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const streams = io()
+      await publishQuiz(['quizzes', path], streams)
+      expect(streams.stdout.text).toBe('Published quiz: quizzes/basics/first\n')
+    }
+    const lesson = await database.curriculum.findPublishedLessonId(
+      'quizzes',
+      'basics',
+      'first',
+      new Date(),
+    )
+    const learner = await database.auth.createAccount({
+      email: 'quiz-script@example.com',
+      displayName: 'Quiz',
+      role: 'PARENT',
+      passwordHash: 'unused',
+    })
+    await database.curriculum.saveQuizAttempt(
+      lesson!.id,
+      learner.id,
+      { answers: ['a', 'a', 'a'] },
+      true,
+    )
+    const changed = await json('quiz-changed.json', quiz('b'))
+    await expect(publishQuiz(['quizzes', changed], io())).rejects.toThrow(
+      'A quiz already exists with different content. No changes were made; use --revise to replace it.',
+    )
+    const streams = io()
+    await publishQuiz(['quizzes', changed, '--revise'], streams)
+    expect(streams.stdout.text).toBe('Published quiz: quizzes/basics/first\n')
+    // The revision keeps the results: the quiz passed stays passed.
+    expect(await database.curriculum.getQuiz(lesson!.id, learner.id)).toEqual({
+      source: quiz('b'),
+      results: [{ lastAnswers: ['a', 'a', 'a'], passedAt: expect.any(Date) }],
+    })
+    const elsewhere = await json('quiz-missing.json', {
+      ...quiz('a'),
+      lesson: 'missing',
+    })
+    await expect(publishQuiz(['quizzes', elsewhere], io())).rejects.toThrow(
+      'Published lesson not found.',
+    )
   })
 })

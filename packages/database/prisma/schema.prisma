@@ -61,6 +61,7 @@ model User {
   completions              LessonCompletion[]
   bookmarks                LessonBookmark[]
   exerciseResults          ExerciseResult[]
+  quizResults              QuizResult[]
   projects                 Project[]
   assignedTasks            ProjectTask[]
   practicalReviews         PracticalReview[]     @relation("ReviewedLearner")
@@ -400,6 +401,7 @@ model Lesson {
   completions      LessonCompletion[]
   bookmarks        LessonBookmark[]
   exercise         LessonExercise?
+  quiz             LessonQuiz?
   practicalReviews PracticalReview[]
   realizations     LessonRealization[]
 
@@ -462,6 +464,32 @@ model ExerciseResult {
   exercise       LessonExercise @relation(fields: [lessonId], references: [lessonId], onDelete: Cascade)
 
   @@id([userId, lessonId])
+  @@index([lessonId])
+}
+
+/// The quiz of a lesson that opens a tool of the workshop (ADR 0006,
+/// « Précisions des quiz »): three questions, checked by the API.
+model LessonQuiz {
+  lessonId String       @id
+  source   Json
+  lesson   Lesson       @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  results  QuizResult[]
+}
+
+/// The last attempt of an account at a quiz. `passedAt` is the first
+/// attempt with all three right: kept by later attempts and revisions.
+model QuizResult {
+  userId      String
+  lessonId    String
+  /// The three choices of the last attempt, as a JSON array.
+  lastAnswers Json
+  passedAt    DateTime?
+  answeredAt  DateTime
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quiz        LessonQuiz @relation(fields: [lessonId], references: [lessonId], onDelete: Cascade)
+
+  @@id([userId, lessonId])
+  /// The cascade from a quiz to its results.
   @@index([lessonId])
 }
 

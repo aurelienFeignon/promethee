@@ -5,6 +5,8 @@ import type {
   ExerciseChoice,
   ExerciseSource,
   PracticalStage,
+  QuizAnswers,
+  QuizSource,
 } from '@promethee/contracts'
 import type { PrismaClient } from '../generated/prisma/client.js'
 import { artifactMetadata } from './artifacts.js'
@@ -450,6 +452,79 @@ export function createCurriculumRepository(client: PrismaClient) {
         client.exerciseResult.updateMany({
           where: { userId, lessonId, firstCorrectAt: null },
           data: { firstCorrectAt: now, answeredAt: now },
+        }),
+      ])
+    },
+    /**
+     * Publishes the quiz of a lesson once; `revise` replaces it and keeps
+     * the results. Returns the quiz stored, to compare with `source`.
+     */
+    publishQuiz: (lessonId: string, source: QuizSource, revise = false) =>
+      client.lessonQuiz.upsert({
+        where: { lessonId },
+        create: { lessonId, source },
+        update: revise ? { source } : {},
+        select: { source: true },
+      }),
+    getQuiz: (lessonId: string, userId: string) =>
+      client.lessonQuiz.findUnique({
+        where: { lessonId },
+        select: {
+          source: true,
+          results: {
+            where: { userId },
+            take: 1,
+            select: { lastAnswers: true, passedAt: true },
+          },
+        },
+      }),
+    /**
+     * Whether the lesson has a quiz, and whether `userId` passed it: null
+     * without a quiz. The lessons first of a tool read it.
+     */
+    getQuizPass: (userId: string, lessonId: string) =>
+      client.lessonQuiz.findUnique({
+        where: { lessonId },
+        select: {
+          results: {
+            where: { userId, passedAt: { not: null } },
+            take: 1,
+            select: { passedAt: true },
+          },
+        },
+      }),
+    /**
+     * Keeps the last attempt; the first one with all three right sets
+     * `passedAt`, which later attempts never clear.
+     */
+    async saveQuizAttempt(
+      lessonId: string,
+      userId: string,
+      { answers }: QuizAnswers,
+      passed: boolean,
+    ) {
+      const now = new Date()
+      const save = client.quizResult.upsert({
+        where: { userId_lessonId: { userId, lessonId } },
+        create: {
+          userId,
+          lessonId,
+          lastAnswers: answers,
+          answeredAt: now,
+          passedAt: passed ? now : null,
+        },
+        update: { lastAnswers: answers, answeredAt: now },
+        select: { passedAt: true },
+      })
+      if (!passed) {
+        await save
+        return
+      }
+      await client.$transaction([
+        save,
+        client.quizResult.updateMany({
+          where: { userId, lessonId, passedAt: null },
+          data: { passedAt: now },
         }),
       ])
     },

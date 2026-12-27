@@ -26,6 +26,7 @@
     "user:set-operator": "pnpm --filter @promethee/api exec tsx src/scripts/set-operator.ts",
     "content:publish": "pnpm --filter @promethee/api exec tsx src/scripts/publish-course.ts",
     "content:publish-exercise": "pnpm --filter @promethee/api exec tsx src/scripts/publish-exercise.ts",
+    "content:publish-quiz": "pnpm --filter @promethee/api exec tsx src/scripts/publish-quiz.ts",
     "tools:check": "pnpm --filter @promethee/scripts check-tool-releases"
   },
   "devDependencies": {
