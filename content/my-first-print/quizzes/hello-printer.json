@@ -3,24 +3,24 @@
   "lesson": "hello-printer",
   "questions": [
     {
-      "correct": "b",
+      "correct": "a",
       "fr": {
         "prompt": "Dans l’atelier, qui appuie sur le bouton de lancement de l’impression ?",
         "choices": {
-          "a": "Toi, le copilote, quand l’écran affiche que tout est prêt.",
-          "b": "Seul l’adulte, l’opérateur.",
+          "a": "Seul l’adulte, l’opérateur.",
+          "b": "Toi, le copilote, quand l’écran affiche que tout est prêt.",
           "c": "Celui de vous deux qui est le plus près de l’écran."
         },
-        "explanation": "La leçon le dit : « Seul l’adulte appuie sur le bouton de lancement de l’impression. » L’adulte est l’opérateur : il allume, ouvre la porte, lance et arrête la machine. Toi, tu es le copilote : « Tu ne touches pas l’écran ni les boutons de la machine : c’est l’adulte qui le fait. » Tu lis l’écran et tu lui dis ce que tu vois. Même quand l’écran affiche que tout est prêt, ou quand tu es le plus près, ce n’est pas toi qui appuies. Ce n’est pas grave : relis l’étape « Qui fait quoi »."
+        "explanation": "La leçon le dit : « Seul l’adulte appuie sur le bouton de lancement de l’impression. » Toi, tu es le copilote : « Tu ne touches pas l’écran ni les boutons de la machine : c’est l’adulte qui le fait. » Même si l’écran dit que tout est prêt, ou si tu es le plus près, ce n’est pas toi qui appuies. Ce n’est pas grave : relis l’étape « Qui fait quoi »."
       },
       "en": {
         "prompt": "In the workshop, who presses the print start button?",
         "choices": {
-          "a": "You, the co-pilot, when the screen shows that everything is ready.",
-          "b": "Only the adult, the operator.",
+          "a": "Only the adult, the operator.",
+          "b": "You, the co-pilot, when the screen shows that everything is ready.",
           "c": "Whichever of you two is closest to the screen."
         },
-        "explanation": "The lesson says: “Only the adult presses the print start button.” The adult is the operator: they switch on, open the door, start and stop the machine. You are the co-pilot: “You do not touch the machine’s screen or buttons: the adult does.” You read the screen and tell them what you see. Even when the screen shows that everything is ready, or when you are the closest, you are not the one who presses. That’s OK: read the “Who does what” step again."
+        "explanation": "The lesson says: “Only the adult presses the print start button.” You are the co-pilot: “You do not touch the machine’s screen or buttons: the adult does.” Even if the screen says everything is ready, or if you are the closest, you are not the one who presses. That’s OK: read the “Who does what” step again."
       }
     },
     {
@@ -32,7 +32,7 @@
           "b": "J’attends la fin de l’impression, puis je le dis à l’adulte.",
           "c": "Je sors de la pièce et j’appelle l’adulte."
         },
-        "explanation": "La troisième règle de l’atelier dit : « Fumée, odeur de brûlé ou bruit bizarre : je sors de la pièce et j’appelle l’adulte. » Ensuite, l’adulte débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. On n’ouvre donc jamais la porte pour regarder, et on n’attend pas la fin de l’impression : on sort tout de suite. Ce n’est pas grave : relis l’étape « Sécurité : les trois règles de l’atelier »."
+        "explanation": "La troisième règle dit : « Fumée, odeur de brûlé ou bruit bizarre : je sors de la pièce et j’appelle l’adulte. » Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. « Ensuite, on ne relance rien pendant la séance. » On n’attend pas la fin : on sort tout de suite. Ce n’est pas grave : relis l’étape « Sécurité : les trois règles de l’atelier »."
       },
       "en": {
         "prompt": "The printer is printing and you smell something burning. What do you do?",
@@ -41,16 +41,16 @@
           "b": "I wait for the print to finish, then I tell the adult.",
           "c": "I leave the room and call the adult."
         },
-        "explanation": "The third workshop rule says: “Smoke, a burning smell or a strange noise: I leave the room and call the adult.” Then the adult unplugs the machine at the wall socket or power strip, without opening the machine’s door. So we never open the door to look, and we do not wait for the print to finish: we leave straight away. That’s OK: read the “Safety: the three workshop rules” step again."
+        "explanation": "The third rule says: “Smoke, a burning smell or a strange noise: I leave the room and call the adult.” They unplug the machine at the wall socket or power strip, without opening the machine’s door. “After that, nothing is restarted during the session.” We do not wait for the end: we leave straight away. That’s OK: read the “Safety: the three workshop rules” step again."
       }
     },
     {
-      "correct": "a",
+      "correct": "b",
       "fr": {
         "prompt": "Une couche mesure 0,2 mm. Ton porte-clés fait 4 mm de haut. Combien de couches faut-il ?",
         "choices": {
-          "a": "20 couches.",
-          "b": "8 couches.",
+          "a": "8 couches.",
+          "b": "20 couches.",
           "c": "2 couches."
         },
         "explanation": "Il faut 5 couches de 0,2 mm pour faire 1 mm. Pour 4 mm, il en faut 4 × 5 = 20 : c’est le calcul 4 mm ÷ 0,2 mm = 20 couches. Avec 8 couches, l’objet ne ferait que 1,6 mm de haut, et avec 2 couches, seulement 0,4 mm. Ce n’est pas grave : relis l’étape « Calculer les couches de ton porte-clés »."
@@ -58,8 +58,8 @@
       "en": {
         "prompt": "A layer is 0.2 mm thick. Your keychain is 4 mm high. How many layers does it need?",
         "choices": {
-          "a": "20 layers.",
-          "b": "8 layers.",
+          "a": "8 layers.",
+          "b": "20 layers.",
           "c": "2 layers."
         },
         "explanation": "It takes 5 layers of 0.2 mm to make 1 mm. For 4 mm, you need 4 × 5 = 20: that is the calculation 4 mm ÷ 0.2 mm = 20 layers. With 8 layers, the object would only be 1.6 mm high, and with 2 layers, only 0.4 mm. That’s OK: read the “Count the layers of your keychain” step again."

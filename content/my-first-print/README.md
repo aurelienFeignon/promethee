@@ -107,14 +107,14 @@ Les fichiers sont dans `quizzes/<leçon>.json` (`module`, `lesson`, `questions` 
 
 Règles suivies : les questions ne portent que sur le texte publié de la leçon, d’abord les règles de sécurité et les rôles (qui fait quoi, conduite d’arrêt), puis une notion technique. Une seule bonne réponse, des distracteurs plausibles mais contredits par la leçon, pas de piège de formulation. La bonne réponse change de position. L’explication cite la règle mot pour mot, dit pourquoi les autres choix ne conviennent pas, nomme l’étape à relire et finit par « Ce n’est pas grave ». Le texte anglais suit le texte anglais publié de la leçon.
 
-| Leçon             | Question                                                                   | Bonne réponse |
-| ----------------- | -------------------------------------------------------------------------- | :-----------: |
-| `hello-printer`   | Qui appuie sur le bouton de lancement (rôles)                              |       b       |
-|                   | Odeur de brûlé pendant l’impression (conduite d’arrêt)                     |       c       |
-|                   | Nombre de couches de 0,2 mm pour 4 mm (20)                                 |       a       |
-| `start-and-watch` | La première couche se décolle (conduite d’arrêt, écran réservé à l’adulte) |       a       |
-|                   | Quand ouvrir la porte après l’arrêt (buse sous 45 °C, plateau sous 40 °C)  |       b       |
-|                   | La ligne de purge au bord du plateau                                       |       c       |
+| Leçon             | Question                                                                    | Bonne réponse |
+| ----------------- | --------------------------------------------------------------------------- | :-----------: |
+| `hello-printer`   | Qui appuie sur le bouton de lancement (rôles)                               |       a       |
+|                   | Odeur de brûlé pendant l’impression (conduite d’arrêt, rien relancé)        |       c       |
+|                   | Nombre de couches de 0,2 mm pour 4 mm (20)                                  |       b       |
+| `start-and-watch` | La première couche se décolle (conduite d’arrêt, écran réservé à l’adulte)  |       b       |
+|                   | Quand ouvrir la porte après l’arrêt (buse sous 45 °C et plateau sous 40 °C) |       a       |
+|                   | La ligne de purge au bord du plateau                                        |       c       |
 
 ## Sources
 

@@ -9,60 +9,60 @@
         "choices": {
           "a": "Je la sors du boîtier pour la regarder.",
           "b": "Je ne touche plus rien, je m’éloigne et j’appelle l’adulte.",
-          "c": "Je tire sur les fils pour la débrancher vite."
+          "c": "Je tire sur les fils pour la débrancher."
         },
-        "explanation": "La règle dit : « ne touche plus rien, éloigne-toi et appelle l’adulte. » On s’arrête là pour aujourd’hui, et ce n’est jamais ta faute. Sortir la pile pour la regarder, c’est la situation 3 de Sam : un « stop », car on ne la touche plus. Et tu ne tires pas sur les fils : c’est l’adulte qui débranche, en pinçant le connecteur, sans toucher la pile à mains nues. Ce n’est pas grave : relis l’étape « Sécurité : les règles de l’électricité »."
+        "explanation": "La règle dit : « ne touche plus rien, éloigne-toi et appelle l’adulte. » Sortir la pile pour la regarder, c’est la situation 3 : un « stop ». Et tu ne tires pas sur les fils : c’est l’adulte qui débranche, en pinçant le connecteur, sans toucher la pile à mains nues. On s’arrête là pour aujourd’hui, et ce n’est jamais ta faute. Ce n’est pas grave : relis l’étape « Sécurité : les règles de l’électricité »."
       },
       "en": {
         "prompt": "A battery in your circuit gets hot. What do you do?",
         "choices": {
           "a": "I take it out of the holder to look at it.",
           "b": "I stop touching anything, move away and call the adult.",
-          "c": "I pull on the wires to disconnect it quickly."
+          "c": "I pull on the wires to disconnect it."
         },
-        "explanation": "The rule says: “stop touching anything, move away and call the adult.” We stop there for today, and it is never your fault. Taking the battery out to look at it is Sam’s situation 3: a “stop”, because we do not touch it any more. And you do not pull on the wires: the adult disconnects, by pinching the connector, without touching the battery with bare hands. That’s OK: read the “Safety: the electricity rules” step again."
-      }
-    },
-    {
-      "correct": "c",
-      "fr": {
-        "prompt": "Sam met des piles dans sa poche, avec ses clés. Pourquoi est-ce un « stop » ?",
-        "choices": {
-          "a": "Parce que les piles risquent de se perdre.",
-          "b": "Parce que les piles risquent de rayer les clés.",
-          "c": "Parce que le métal des clés peut faire un court-circuit : la pile chauffe fort."
-        },
-        "explanation": "La règle dit : « Jamais d’objet en métal entre les deux bouts d’une pile, et pas de pile en vrac dans une poche. Le métal fait un court-circuit, un passage direct pour le courant : la pile chauffe fort. » Le danger, c’est la chaleur, pas une pile perdue ni une clé rayée. Ce n’est pas grave : relis les étapes « Sécurité : les règles de l’électricité » et « Vérifier le résultat »."
-      },
-      "en": {
-        "prompt": "Sam puts batteries in his pocket, with his keys. Why is it a “stop”?",
-        "choices": {
-          "a": "Because the batteries might get lost.",
-          "b": "Because the batteries might scratch the keys.",
-          "c": "Because the metal keys can make a short circuit: the battery gets very hot."
-        },
-        "explanation": "The rule says: “Never a metal object across both ends of a battery, and no loose batteries in a pocket. Metal makes a short circuit, a direct path for the current: the battery gets very hot.” The danger is the heat, not a lost battery or a scratched key. That’s OK: read the “Safety: the electricity rules” and “Check the result” steps again."
+        "explanation": "The rule says: “stop touching anything, move away and call the adult.” Taking the battery out to look at it is situation 3: a “stop”. And you do not pull on the wires: the adult disconnects, by pinching the connector, without touching the battery with bare hands. We stop there for today, and it is never your fault. That’s OK: read the “Safety: the electricity rules” step again."
       }
     },
     {
       "correct": "a",
       "fr": {
+        "prompt": "Des piles sont dans une poche, avec des clés. Bon geste ou stop ?",
+        "choices": {
+          "a": "Stop : le métal des clés peut faire un court-circuit, et la pile chauffe fort.",
+          "b": "Bon geste : les piles sont rangées, elles ne traînent pas.",
+          "c": "Bon geste, si les piles sont neuves."
+        },
+        "explanation": "La règle dit : « Jamais d’objet en métal entre les deux bouts d’une pile, et pas de pile en vrac dans une poche. Le métal fait un court-circuit, un passage direct pour le courant : la pile chauffe fort. » Une poche avec des clés, ce n’est pas un rangement, et des piles neuves chauffent aussi. Ce n’est pas grave : relis les étapes « Sécurité : les règles de l’électricité » et « Vérifier le résultat »."
+      },
+      "en": {
+        "prompt": "Batteries are in a pocket, with keys. Right move or stop?",
+        "choices": {
+          "a": "Stop: the metal keys can make a short circuit, and the battery gets very hot.",
+          "b": "Right move: the batteries are put away, they are not lying around.",
+          "c": "Right move, if the batteries are new."
+        },
+        "explanation": "The rule says: “Never a metal object across both ends of a battery, and no loose batteries in a pocket. Metal makes a short circuit, a direct path for the current: the battery gets very hot.” A pocket with keys does not count as putting them away, and new batteries get hot too. That’s OK: read the “Safety: the electricity rules” and “Check the result” steps again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
         "prompt": "Laquelle de ces propositions va dans la colonne « Oui à l’atelier » ?",
         "choices": {
-          "a": "Deux piles AAA alcalines neuves, de la même marque.",
-          "b": "Une pile AA neuve avec une pile AA usée.",
-          "c": "Une pile rechargeable."
+          "a": "Une pile AA neuve avec une pile AA usée.",
+          "b": "Deux piles AA alcalines neuves, de deux marques différentes.",
+          "c": "Deux piles AAA alcalines neuves, de la même marque."
         },
-        "explanation": "La règle : « seulement des piles AA ou AAA alcalines, toutes neuves et de la même marque. » On ne mélange donc pas une pile neuve et une usée. Et pour nos montages, jamais de pile rechargeable : c’est la règle de l’atelier. Ce n’est pas grave : relis l’étape « Trier les piles »."
+        "explanation": "La règle : « seulement des piles AA ou AAA alcalines, toutes neuves et de la même marque. » Le corrigé le rappelle : « on ne mélange pas une pile neuve et une usée » et « on ne mélange pas deux marques, même neuves ». Ce n’est pas grave : relis les étapes « Trier les piles » et « Vérifier le résultat »."
       },
       "en": {
         "prompt": "Which of these goes in the “Yes in the workshop” column?",
         "choices": {
-          "a": "Two new AAA alkaline batteries of the same brand.",
-          "b": "A new AA battery with a used AA battery.",
-          "c": "A rechargeable battery."
+          "a": "A new AA battery with a used AA battery.",
+          "b": "Two new AA alkaline batteries of two different brands.",
+          "c": "Two new AAA alkaline batteries of the same brand."
         },
-        "explanation": "The rule: “only AA or AAA alkaline batteries, all new and of the same brand.” So we do not mix a new battery with a used one. And for our circuits, never a rechargeable battery: that is the workshop rule. That’s OK: read the “Sort the batteries” step again."
+        "explanation": "The rule: “only AA or AAA alkaline batteries, all new and of the same brand.” The answers remind you: “we do not mix a new battery with a used one” and “we do not mix two brands, even new ones”. That’s OK: read the “Sort the batteries” and “Check the result” steps again."
       }
     }
   ]

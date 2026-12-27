@@ -3,45 +3,45 @@
   "lesson": "run-on-batteries",
   "questions": [
     {
-      "correct": "c",
+      "correct": "a",
       "fr": {
         "prompt": "La carte ou les piles deviennent chaudes, ou sentent bizarre. Que fais-tu ?",
         "choices": {
-          "a": "Je retire vite les piles du boîtier.",
-          "b": "Je débranche le connecteur moi-même, puis je continue.",
-          "c": "Je ne touche plus rien et j’appelle l’adulte."
+          "a": "Je ne touche plus rien, je m’éloigne et j’appelle l’adulte.",
+          "b": "Je débranche le connecteur moi-même, en le pinçant.",
+          "c": "Je retire les piles du boîtier."
         },
-        "explanation": "La leçon dit : « ne touche plus rien et appelle l’adulte. » « On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. » Retirer les piles ou débrancher le connecteur, c’est encore toucher, et on ne continue pas la séance. Ce n’est pas grave : relis l’étape « Sécurité : les piles AAA »."
+        "explanation": "La leçon dit : « ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. » C’est l’adulte qui débranche, sans tirer sur les fils. Pincer le connecteur ou retirer les piles, c’est encore toucher. On s’arrête là pour aujourd’hui, et ce n’est jamais ta faute. Ce n’est pas grave : relis l’étape « Sécurité : les piles AAA »."
       },
       "en": {
         "prompt": "The board or the batteries get hot, or smell strange. What do you do?",
         "choices": {
-          "a": "I quickly take the batteries out of the holder.",
-          "b": "I unplug the connector myself, then I carry on.",
-          "c": "I stop touching anything and call the adult."
+          "a": "I stop touching anything, move away and call the adult.",
+          "b": "I unplug the connector myself, by pinching it.",
+          "c": "I take the batteries out of the holder."
         },
-        "explanation": "The lesson says: “stop touching anything and call the adult.” “We stop there for today. It is never your fault.” Taking the batteries out or unplugging the connector is still touching, and we do not carry on with the session. That’s OK: read the “Safety: AAA batteries” step again."
+        "explanation": "The lesson says: “stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes.” The adult unplugs, without pulling the wires. Pinching the connector or taking the batteries out is still touching. We stop there for today, and it is never your fault. That’s OK: read the “Safety: AAA batteries” step again."
       }
     },
     {
-      "correct": "a",
+      "correct": "c",
       "fr": {
         "prompt": "Tu veux brancher la carte à l’ordinateur avec le câble USB. Que fais-tu d’abord ?",
         "choices": {
-          "a": "Je débranche les piles, en pinçant le connecteur.",
-          "b": "Je laisse les piles branchées : la carte aura plus d’énergie.",
-          "c": "Je débranche les piles en tirant sur les fils."
+          "a": "Je laisse les piles branchées : la carte aura plus d’énergie.",
+          "b": "Je débranche les piles en tirant sur les fils.",
+          "c": "Je débranche les piles, en pinçant le connecteur."
         },
-        "explanation": "La leçon dit : « avant de brancher le câble USB, on débranche toujours les piles. » Pour les débrancher : « Pince le connecteur entre tes doigts et tire doucement ». « Ne tire jamais sur les fils : tu pourrais les abîmer. » Ce n’est pas grave : relis l’étape « Débrancher les piles »."
+        "explanation": "La leçon dit : « avant de brancher le câble USB, on débranche toujours les piles. » Les garder ne donne pas plus d’énergie à la carte : c’est le câble ou les piles, pas les deux. Pour débrancher : « Pince le connecteur entre tes doigts et tire doucement ». « Ne tire jamais sur les fils : tu pourrais les abîmer. » Ce n’est pas grave : relis l’étape « Débrancher les piles »."
       },
       "en": {
         "prompt": "You want to connect the board to the computer with the USB cable. What do you do first?",
         "choices": {
-          "a": "I unplug the batteries, by pinching the connector.",
-          "b": "I leave the batteries plugged in: the board will have more energy.",
-          "c": "I unplug the batteries by pulling on the wires."
+          "a": "I leave the batteries plugged in: the board will have more energy.",
+          "b": "I unplug the batteries by pulling on the wires.",
+          "c": "I unplug the batteries, by pinching the connector."
         },
-        "explanation": "The lesson says: “before plugging in the USB cable, always unplug the batteries.” To unplug them: “Pinch the connector between your fingers and pull gently”. “Never pull on the wires: you could damage them.” That’s OK: read the “Unplug the batteries” step again."
+        "explanation": "The lesson says: “before plugging in the USB cable, always unplug the batteries.” Keeping them does not give the board more energy: it is the cable or the batteries, not both. To unplug: “Pinch the connector between your fingers and pull gently”. “Never pull on the wires: you could damage them.” That’s OK: read the “Unplug the batteries” step again."
       }
     },
     {

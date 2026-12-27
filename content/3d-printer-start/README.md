@@ -91,17 +91,17 @@ Les fichiers sont dans `quizzes/<leçon>.json` (`module`, `lesson`, `questions` 
 
 Règles suivies : les questions ne portent que sur le texte publié de la leçon, d’abord les règles de sécurité et les rôles (qui fait quoi, conduite d’arrêt), puis une notion technique. Une seule bonne réponse, des distracteurs plausibles mais contredits par la leçon, pas de piège de formulation. La bonne réponse change de position. L’explication cite la règle mot pour mot, dit pourquoi les autres choix ne conviennent pas, nomme l’étape à relire et finit par « Ce n’est pas grave ». Le texte anglais suit le texte anglais publié de la leçon.
 
-| Leçon                    | Question                                                         | Bonne réponse |
-| ------------------------ | ---------------------------------------------------------------- | :-----------: |
-| `workshop-rules`         | Qui branche, allume, lance et arrête la machine (rôles)          |       c       |
-|                          | Bruit anormal pendant l’impression (conduite d’arrêt)            |       a       |
-|                          | Buse à 60 °C, plateau à 35 °C : main dans la machine ? (règle 3) |       b       |
-| `print-preloaded-model`  | Une boule de plastique se forme (conduite d’arrêt)               |       b       |
-|                          | Choisir la loutre sans toucher l’écran (rôles)                   |       c       |
-|                          | Reconnaître une bonne première couche                            |       a       |
-| `slice-calibration-cube` | Pourquoi l’adulte vérifie le profil (buse bouchée)               |       b       |
-|                          | Qui branche la clé USB sur la machine (rôles)                    |       c       |
-|                          | Pourquoi 5 % de remplissage est plus rapide                      |       a       |
+| Leçon                    | Question                                                            | Bonne réponse |
+| ------------------------ | ------------------------------------------------------------------- | :-----------: |
+| `workshop-rules`         | Qui branche, allume, lance et arrête la machine (rôles)             |       c       |
+|                          | Bruit anormal pendant l’impression (conduite d’arrêt, rien relancé) |       b       |
+|                          | Buse à 60 °C, plateau à 35 °C : main dans la machine ? (règle 3)    |       a       |
+| `print-preloaded-model`  | Une boule de plastique se forme (conduite d’arrêt, règle 2)         |       a       |
+|                          | Choisir la loutre sans toucher l’écran (rôles)                      |       b       |
+|                          | Reconnaître une bonne première couche                               |       c       |
+| `slice-calibration-cube` | Pourquoi l’adulte vérifie le profil (buse bouchée)                  |       c       |
+|                          | Qui branche la clé USB sur la machine (rôles)                       |       a       |
+|                          | Pourquoi 5 % de remplissage est plus rapide                         |       b       |
 
 ## Sources
 

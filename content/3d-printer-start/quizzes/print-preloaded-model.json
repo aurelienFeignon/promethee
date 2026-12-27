@@ -3,66 +3,66 @@
   "lesson": "print-preloaded-model",
   "questions": [
     {
-      "correct": "b",
+      "correct": "a",
       "fr": {
         "prompt": "Une boule de plastique se forme pendant l’impression. Que fais-tu ?",
         "choices": {
-          "a": "J’ouvre la porte pour retirer la boule avant qu’elle grossisse.",
-          "b": "Je préviens l’adulte : il arrête l’impression depuis l’écran.",
+          "a": "Je préviens l’adulte : il arrête l’impression depuis l’écran.",
+          "b": "J’ouvre la porte pour retirer la boule avant qu’elle grossisse.",
           "c": "Je laisse finir sans rien dire : on retirera la boule à la fin."
         },
-        "explanation": "La leçon dit : « Si la pièce se décolle ou si une boule de plastique se forme, préviens l’adulte : il arrête l’impression depuis l’écran. » On ne met pas les mains dans la machine qui tourne : « On ne retire jamais une pièce ratée pendant que la machine tourne ». Et on n’attend pas la fin sans rien dire : tu préviens l’adulte tout de suite. Ce n’est pas grave : relis l’étape « Si la pièce se décolle ou si une boule se forme »."
+        "explanation": "La leçon dit : « Si la pièce se décolle ou si une boule de plastique se forme, préviens l’adulte : il arrête l’impression depuis l’écran. » « La porte reste fermée pendant toute l’impression et les mains restent dehors » : c’est la règle 2 de l’atelier, car la machine brûle et bouge. Tu préviens tout de suite. Ce n’est pas grave : relis l’étape « Si la pièce se décolle ou si une boule se forme »."
       },
       "en": {
         "prompt": "A blob of plastic forms during the print. What do you do?",
         "choices": {
-          "a": "I open the door to remove the blob before it grows.",
-          "b": "I tell the adult: they stop the print from the screen.",
+          "a": "I tell the adult: they stop the print from the screen.",
+          "b": "I open the door to remove the blob before it grows.",
           "c": "I let it finish without saying anything: we will remove the blob at the end."
         },
-        "explanation": "The lesson says: “If the part comes loose or a blob of plastic forms, tell the adult: they stop the print from the screen.” We do not put our hands inside a running machine: “Never remove a failed part while the machine is running”. And we do not wait for the end without saying anything: you tell the adult straight away. That’s OK: read the “If the part comes loose or a blob forms” step again."
+        "explanation": "The lesson says: “If the part comes loose or a blob of plastic forms, tell the adult: they stop the print from the screen.” “The door stays closed for the whole print and hands stay out”: that is workshop rule 2, because the machine burns and moves. You tell them straight away. That’s OK: read the “If the part comes loose or a blob forms” step again."
       }
     },
     {
-      "correct": "c",
+      "correct": "b",
       "fr": {
-        "prompt": "Tu veux imprimer la loutre. Comment la choisis-tu sur l’écran de la machine ?",
+        "prompt": "Tu veux imprimer la loutre. Comment fais-tu ton choix, devant l’écran de la machine ?",
         "choices": {
           "a": "Je touche son nom sur l’écran, avec l’adulte à côté de moi.",
-          "b": "L’adulte me laisse l’écran le temps de choisir.",
-          "c": "Je lis son nom à voix haute et je le montre du doigt, sans toucher l’écran."
+          "b": "Je lis son nom à voix haute et je le montre du doigt, sans toucher l’écran.",
+          "c": "L’adulte me laisse l’écran le temps de choisir."
         },
         "explanation": "La leçon dit : « lis son nom à voix haute et montre-le du doigt, sans toucher l’écran. Seul l’adulte touche l’écran de la machine. » Même avec l’adulte à côté, ce n’est pas toi qui touches l’écran, et il ne te le laisse pas : c’est lui qui choisit le fichier que tu lui montres. Ce n’est pas grave : relis l’étape « Choisir le fichier »."
       },
       "en": {
-        "prompt": "You want to print the otter. How do you choose it on the machine’s screen?",
+        "prompt": "You want to print the otter. How do you make your choice, in front of the machine’s screen?",
         "choices": {
           "a": "I touch its name on the screen, with the adult next to me.",
-          "b": "The adult lets me use the screen while I choose.",
-          "c": "I read its name aloud and point to it, without touching the screen."
+          "b": "I read its name aloud and point to it, without touching the screen.",
+          "c": "The adult lets me use the screen while I choose."
         },
         "explanation": "The lesson says: “read its name aloud and point to it, without touching the screen. Only the adult touches the machine’s screen.” Even with the adult next to you, you are not the one who touches the screen, and they do not let you use it: they choose the file you point to. That’s OK: read the “Choose the file” step again."
       }
     },
     {
-      "correct": "a",
+      "correct": "c",
       "fr": {
         "prompt": "À quoi ressemble une bonne première couche ?",
         "choices": {
-          "a": "Elle est continue, bien collée, sans fil qui traîne.",
-          "b": "Elle a des trous entre les lignes : la couche suivante les bouchera.",
-          "c": "Elle a quelques fils qui traînent : c’est normal au début."
+          "a": "Elle a des trous entre les lignes : la couche suivante les bouchera.",
+          "b": "Elle a quelques fils qui traînent : c’est normal au début.",
+          "c": "Elle est continue, bien collée, sans fil qui traîne."
         },
-        "explanation": "La leçon dit : « Une bonne première couche est continue, bien collée, sans fil qui traîne. » Des trous entre les lignes ou des fils qui traînent montrent au contraire qu’elle n’est pas continue. Si la pièce se décolle, tu préviens l’adulte. Ce n’est pas grave : relis l’étape « Observer la première couche »."
+        "explanation": "La leçon dit : « Une bonne première couche est continue, bien collée, sans fil qui traîne. » Des trous entre les lignes montrent qu’elle n’est pas continue. Des fils qui traînent, c’est justement ce qu’une bonne première couche n’a pas. Si la pièce se décolle, tu préviens l’adulte. Ce n’est pas grave : relis l’étape « Observer la première couche »."
       },
       "en": {
         "prompt": "What does a good first layer look like?",
         "choices": {
-          "a": "It is continuous, well stuck, with no loose strands.",
-          "b": "It has gaps between the lines: the next layer will fill them.",
-          "c": "It has a few loose strands: that is normal at the start."
+          "a": "It has gaps between the lines: the next layer will fill them.",
+          "b": "It has a few loose strands: that is normal at the start.",
+          "c": "It is continuous, well stuck, with no loose strands."
         },
-        "explanation": "The lesson says: “A good first layer is continuous, well stuck, with no loose strands.” Gaps between the lines or loose strands show the opposite: the layer is not continuous. If the part comes loose, you tell the adult. That’s OK: read the “Watch the first layer” step again."
+        "explanation": "The lesson says: “A good first layer is continuous, well stuck, with no loose strands.” Gaps between the lines show that it is not continuous. Loose strands are exactly what a good first layer does not have. If the part comes loose, you tell the adult. That’s OK: read the “Watch the first layer” step again."
       }
     }
   ]

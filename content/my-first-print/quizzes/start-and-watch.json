@@ -3,60 +3,60 @@
   "lesson": "start-and-watch",
   "questions": [
     {
-      "correct": "a",
+      "correct": "b",
       "fr": {
         "prompt": "Pendant l’impression, la première couche se décolle. Que fais-tu ?",
         "choices": {
-          "a": "Je préviens l’adulte : il arrête l’impression depuis l’écran.",
-          "b": "J’ouvre la porte et je recolle la couche avec le doigt.",
-          "c": "J’appuie moi-même sur l’écran pour arrêter l’impression."
+          "a": "J’appuie moi-même sur l’écran pour arrêter l’impression.",
+          "b": "Je préviens l’adulte : il arrête l’impression depuis l’écran.",
+          "c": "J’ouvre la porte pour regarder la couche de plus près."
         },
-        "explanation": "La leçon dit : « Si la première couche se décolle, préviens l’adulte : il arrête l’impression depuis l’écran. » Pendant toute l’impression, « la porte reste fermée et les mains restent dehors » : on ne met jamais le doigt dans la machine qui tourne. Et « Seul l’adulte touche l’écran de la machine » : ce n’est pas à toi d’appuyer. Ça arrive, même aux personnes qui impriment depuis longtemps. Ce n’est pas grave : relis l’étape « Si la première couche se décolle ou si le fichier n’est pas prêt »."
+        "explanation": "La leçon dit : « Si la première couche se décolle, préviens l’adulte : il arrête l’impression depuis l’écran. » On n’ouvre pas la porte pendant que la machine tourne : elle brûle et elle bouge. Et « Seul l’adulte touche l’écran de la machine ». Ça arrive, même aux personnes qui impriment depuis longtemps. Ce n’est pas grave : relis l’étape « Si la première couche se décolle ou si le fichier n’est pas prêt »."
       },
       "en": {
         "prompt": "During the print, the first layer comes loose. What do you do?",
         "choices": {
-          "a": "I tell the adult: they stop the print from the screen.",
-          "b": "I open the door and press the layer back down with my finger.",
-          "c": "I press the screen myself to stop the print."
+          "a": "I press the screen myself to stop the print.",
+          "b": "I tell the adult: they stop the print from the screen.",
+          "c": "I open the door to look at the layer more closely."
         },
-        "explanation": "The lesson says: “If the first layer comes loose, tell the adult: they stop the print from the screen.” During the whole print, “the door stays closed and hands stay out”: we never put a finger inside a running machine. And “Only the adult touches the machine’s screen”: it is not your job to press it. This happens, even to people who have been printing for a long time. That’s OK: read the “If the first layer comes loose or the file is not ready” step again."
+        "explanation": "The lesson says: “If the first layer comes loose, tell the adult: they stop the print from the screen.” We do not open the door while the machine is running: it burns and it moves. And “Only the adult touches the machine’s screen”. This happens, even to people who have been printing for a long time. That’s OK: read the “If the first layer comes loose or the file is not ready” step again."
       }
     },
     {
-      "correct": "b",
+      "correct": "a",
       "fr": {
         "prompt": "L’adulte a arrêté l’impression. Quand peut-il ouvrir la porte pour retirer le plastique raté ?",
         "choices": {
-          "a": "Tout de suite, puisque la machine est arrêtée.",
-          "b": "Quand la buse est sous 45 °C et le plateau sous 40 °C.",
-          "c": "Quand la buse est sous 100 °C, même si le plateau est encore chaud."
+          "a": "Quand la buse est sous 45 °C et le plateau sous 40 °C.",
+          "b": "Tout de suite, puisque la machine est arrêtée.",
+          "c": "Quand la buse est sous 45 °C, même si le plateau est encore au-dessus de 40 °C."
         },
-        "explanation": "La leçon dit : « Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte ». Même quand l’impression est arrêtée, on lit d’abord l’écran : « buse sous 45 °C et plateau sous 40 °C. Sinon, attends. » 100 °C, c’est beaucoup trop chaud, et le plateau doit lui aussi être sous 40 °C. Ce n’est pas grave : relis les étapes « Sécurité : porte fermée jusqu’à la fin » et « Si la première couche se décolle ou si le fichier n’est pas prêt »."
+        "explanation": "La leçon dit : « Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte ». Les deux comptent : une buse sous 45 °C ne suffit pas si le plateau est encore au-dessus de 40 °C. Même machine arrêtée, on lit d’abord l’écran. Ce n’est pas grave : relis l’étape « Si la première couche se décolle ou si le fichier n’est pas prêt »."
       },
       "en": {
         "prompt": "The adult has stopped the print. When can they open the door to remove the failed plastic?",
         "choices": {
-          "a": "Straight away, since the machine has stopped.",
-          "b": "When the nozzle is below 45 °C and the bed below 40 °C.",
-          "c": "When the nozzle is below 100 °C, even if the bed is still hot."
+          "a": "When the nozzle is below 45 °C and the bed below 40 °C.",
+          "b": "Straight away, since the machine has stopped.",
+          "c": "When the nozzle is below 45 °C, even if the bed is still above 40 °C."
         },
-        "explanation": "The lesson says: “Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door”. Even when the print has stopped, we read the screen first: “nozzle below 45 °C and bed below 40 °C. Otherwise, wait.” 100 °C is far too hot, and the bed must also be below 40 °C. That’s OK: read the “Safety: door closed until the end” and “If the first layer comes loose or the file is not ready” steps again."
+        "explanation": "The lesson says: “Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door”. Both count: a nozzle below 45 °C is not enough if the bed is still above 40 °C. Even when the machine has stopped, we read the screen first. That’s OK: read the “If the first layer comes loose or the file is not ready” step again."
       }
     },
     {
       "correct": "c",
       "fr": {
-        "prompt": "Au début, la buse trace une ligne de plastique au bord du plateau. Qu’est-ce que c’est ?",
+        "prompt": "Si, au début, la buse trace une ligne de plastique au bord du plateau, de quoi s’agit-il ?",
         "choices": {
-          "a": "Le contour de ton porte-clés.",
-          "b": "Un défaut : il faut arrêter l’impression.",
-          "c": "Une ligne de purge, qui prépare la buse."
+          "a": "Du contour de ton porte-clés.",
+          "b": "D’un défaut : il faut arrêter l’impression.",
+          "c": "D’une ligne de purge, qui prépare la buse."
         },
         "explanation": "La leçon dit : « c’est une ligne de purge, qui prépare la buse. Ce n’est pas encore ton objet. » Ensuite seulement, la buse trace le contour de ton porte-clés, puis remplit l’intérieur. Ce n’est pas un défaut : on n’arrête pas l’impression pour ça. Ce n’est pas grave : relis l’étape « Observer la première couche »."
       },
       "en": {
-        "prompt": "At the start, the nozzle draws a line of plastic at the edge of the bed. What is it?",
+        "prompt": "If, at the start, the nozzle draws a line of plastic at the edge of the bed, what is it?",
         "choices": {
           "a": "The outline of your keychain.",
           "b": "A defect: the print must be stopped.",

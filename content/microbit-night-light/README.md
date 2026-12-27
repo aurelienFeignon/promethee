@@ -117,7 +117,7 @@ Il l’imprime une première fois, vérifie que tout entre sans forcer, puis le 
 La consigne la plus prudente l’emporte, sans assouplissement. Chaque leçon a une étape « Sécurité : … ». Les mots « sûr », « sans danger », « safe », « vite » et « 50 °C » sont absents.
 
 - **Carte** : version complète dans `meet-the-board`, coupe A ailleurs. Toucher un objet en métal avant chaque manipulation ; la tenir par les bords ; carte allumée touchée le moins possible ; jamais les mains mouillées ni près d’un verre d’eau ; aucun objet métallique dessus (« brûlure ou feu », Fondation) ; rangée dans son sachet antistatique ; pas branchée sans surveillance ; hors de portée des moins de 8 ans.
-- **Conduite d’arrêt pour l’enfant**, dans chaque étape Sécurité où l’on manipule la carte : « Si la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. »
+- **Conduite d’arrêt pour l’enfant**, dans chaque étape Sécurité où l’on manipule la carte : « Si la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. »
 - **Conduite de l’adulte** (`meet-the-board` avant la séance, résumée dans `run-on-batteries`) :
   - chauffe : débrancher en pinçant ou mettre l’interrupteur sur OFF, sans tirer les fils ni se brûler ; poser sur une surface dure loin du lit et des tissus ; fumée qui continue ou flamme : ligne « Flammes » de la fiche ; ne réutiliser ni la carte ni les piles ;
   - fuite : gants de ménage, sachet fermé, mains lavées ; peau rincée à l’eau tiède au moins 15 minutes, puis savon, et consulter si la peau reste rouge ou douloureuse ; œil rincé au moins 15 minutes, paupières ouvertes (ligne « Produit dans l’œil »), puis avis médical immédiat, centre antipoison ou 15 ;
@@ -183,7 +183,6 @@ La consigne la plus prudente l’emporte, sans assouplissement. Chaque leçon a 
 - **Qui dessine le boîtier à terme** : l’adulte (v2), ou une future leçon FreeCAD pour l’enfant (découpe lune ou étoile).
 - **Choix de la couleur avant `print-the-case`** : le changement de bobine est un geste d’adulte. Autre possibilité : déplacer ce choix en fin de `if-dark-then-light`.
 - **Noms de projet différents selon la langue**.
-- **Conduite « pile chaude » de `run-on-batteries`** : « ne touche plus rien et appelle l’adulte », alors que `electrical-safety` (et son README, qui la dit alignée) ajoute « éloigne-toi ». Le quiz cite la leçon publiée. Pour aligner les deux, réviser `run-on-batteries` avec `--revise-from`, puis le quiz.
 - **Suite** : « micro:bit : capteurs et jeux » n’existe pas encore. Il faudra la citer avec `--revise-from` une fois publiée.
 
 ## Publication
@@ -198,13 +197,13 @@ Les fichiers sont dans `quizzes/<leçon>.json` (`module`, `lesson`, `questions` 
 
 Règles suivies : les questions ne portent que sur le texte publié de la leçon, d’abord les règles de sécurité et les rôles (qui fait quoi, conduite d’arrêt), puis une notion technique. Une seule bonne réponse, des distracteurs plausibles mais contredits par la leçon, pas de piège de formulation. La bonne réponse change de position. L’explication cite la règle mot pour mot, dit pourquoi les autres choix ne conviennent pas, nomme l’étape à relire et finit par « Ce n’est pas grave ». Le texte anglais suit le texte anglais publié de la leçon.
 
-| Leçon              | Question                                                                       | Bonne réponse |
-| ------------------ | ------------------------------------------------------------------------------ | :-----------: |
-| `run-on-batteries` | Carte ou piles chaudes (« ne touche plus rien et appelle l’adulte »)           |       c       |
-|                    | Avant de brancher le câble USB (débrancher les piles en pinçant le connecteur) |       a       |
-|                    | Sens des piles (le –, bout plat, contre le ressort)                            |       b       |
+| Leçon              | Question                                                                          | Bonne réponse |
+| ------------------ | --------------------------------------------------------------------------------- | :-----------: |
+| `run-on-batteries` | Carte ou piles chaudes (« ne touche plus rien, éloigne-toi et appelle l’adulte ») |       a       |
+|                    | Avant de brancher le câble USB (débrancher les piles en pinçant le connecteur)    |       c       |
+|                    | Sens des piles (le –, bout plat, contre le ressort)                               |       b       |
 
-La conduite « pile chaude » de cette leçon ne dit pas « éloigne-toi », contrairement à `electrical-safety` : le quiz cite la leçon telle qu’elle est publiée (voir « Doutes à trancher »).
+La conduite « pile chaude » des dix étapes Sécurité du parcours est alignée sur `electrical-safety` : « ne touche plus rien, éloigne-toi et appelle l’adulte » (« stop touching anything, move away and call the adult »). Titres et ordre des étapes inchangés : si le parcours est déjà publié, ce changement passe par `--revise-from`.
 
 ## Sources
 

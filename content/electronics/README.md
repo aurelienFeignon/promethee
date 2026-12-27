@@ -33,7 +33,7 @@ Elle a une étape « Sécurité : les règles de l’électricité » et sa dern
 - jamais de métal entre les deux bouts d’une pile, pas de pile en vrac dans une poche : un court-circuit la fait chauffer fort ;
 - on n’ouvre, n’écrase, ne perce et ne recharge jamais une pile ; jamais près du feu ;
 - avant de toucher un fil ou une pièce du montage, on débranche les piles ou le câble ; la carte micro:bit n’est jamais laissée branchée sans surveillance ; jamais de prise murale ni de secteur ;
-- pile ou fil qui chauffe, sent bizarre ou fume, ou pile qui a coulé : « ne touche plus rien, éloigne-toi et appelle l’adulte », « On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. », conduite alignée sur `run-on-batteries` ;
+- pile ou fil qui chauffe, sent bizarre ou fume, ou pile qui a coulé : « ne touche plus rien, éloigne-toi et appelle l’adulte », « On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. », conduite identique dans les étapes Sécurité de `microbit-night-light`, dont `run-on-batteries` ;
 - note adulte : débrancher en pinçant le connecteur ou interrupteur sur OFF, sans toucher la pile à mains nues ni tirer sur les fils ; surface dure loin des tissus, refroidissement, rien de réutilisé ; fumée qui continue ou flamme : on sort, le 18 ; pile qui a coulé : gants de ménage, sachet fermé pour la collecte, mains lavées ;
 - liquide d’une pile sur la peau ou dans l’œil : rincer à l’eau au moins 15 minutes ; pour l’œil, l’adulte appelle le centre antipoison ou le 15 ;
 - piles bouton rangées loin des petits enfants, même usées ; pile avalée ou doute : le 15 immédiatement, rien à boire ni à manger, ne pas faire vomir ;
@@ -58,12 +58,12 @@ Règles suivies : les questions ne portent que sur le texte publié de la leçon
 
 | Leçon               | Question                                                                    | Bonne réponse |
 | ------------------- | --------------------------------------------------------------------------- | :-----------: |
-| `led-polarity`      | Sens de la LED qui s’allume (anode vers le positif)                         |       b       |
-|                     | Rôle de la résistance de 330 Ω (limiter le courant)                         |       a       |
-|                     | Pas de vrai montage avant `electrical-safety`                               |       c       |
+| `led-polarity`      | Sens de la LED qui s’allume (anode vers le positif)                         |       c       |
+|                     | Rôle de la résistance de 330 Ω (limiter le courant)                         |       b       |
+|                     | Vrai montage seulement après `electrical-safety`, avec l’adulte             |       a       |
 | `electrical-safety` | Une pile chauffe (« ne touche plus rien, éloigne-toi et appelle l’adulte ») |       b       |
-|                     | Piles et clés dans la poche (court-circuit)                                 |       c       |
-|                     | Tri des piles « Oui à l’atelier »                                           |       a       |
+|                     | Piles et clés dans une poche : bon geste ou stop ? (court-circuit)          |       a       |
+|                     | Tri des piles « Oui à l’atelier » (ni neuve avec usée, ni deux marques)     |       c       |
 
 Les questions sont écrites pour un enfant de 10 ou 11 ans : la commande indique 11 ans pour ce parcours (`audience.minAge` = 11).
 
