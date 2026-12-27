@@ -2,8 +2,9 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { assistantNotice, maxParentCodeInput } from '@promethee/api-client'
-import { Body, Button, Field, Message, SectionTitle } from '../components/ui'
+import { assistantNotice } from '@promethee/api-client'
+import { ParentCodeField } from '../components/ParentCodeField'
+import { Body, Button, Message, SectionTitle } from '../components/ui'
 import { useLanguage } from '../learning/queries'
 import type { Navigate } from '../navigation'
 import { radius, space, usePalette } from '../theme'
@@ -136,17 +137,10 @@ export function ParentCodeGate({
     <GateCard>
       <Body>{t('childCodeHelp')}</Body>
       {problem}
-      <Field
+      <ParentCodeField
         label={t('childCodeLabel')}
         value={code}
         onChangeText={setCode}
-        secureTextEntry
-        keyboardType="number-pad"
-        autoComplete="off"
-        importantForAutofill="no"
-        autoCorrect={false}
-        autoCapitalize="none"
-        maxLength={maxParentCodeInput}
       />
       <Button
         label={t('childStart')}

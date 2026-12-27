@@ -147,6 +147,42 @@ it('ticks nothing at first, refuses a hazard and asks the parent code for a step
   expect(screen.queryByRole('checkbox')).toBeNull()
 })
 
+it('sends the parent code only with a ticked step that needs the adult', async () => {
+  const api = mockApi({
+    [`GET ${proposalsPath}`]: { body: { proposals: [proposal(steps)] } },
+    [`POST ${decisionPath}`]: { body: { created: [] } },
+  })
+  await renderCard()
+  const region = within(
+    await screen.findByRole('region', { name: 'À valider' }),
+  )
+  const adult = region.getByRole('checkbox', {
+    name: 'Ajouter « Souder les fils »',
+  })
+  await userEvent.click(adult)
+  await userEvent.type(region.getByLabelText(/Code parent/), '123456')
+  // Unticked, the step takes the code away with its field.
+  await userEvent.click(adult)
+  expect(region.queryByLabelText(/Code parent/)).toBeNull()
+  await userEvent.click(adult)
+  expect(region.getByLabelText(/Code parent/)).toHaveProperty('value', '')
+  await userEvent.type(region.getByLabelText(/Code parent/), '123456')
+  // Dismissing needs no code: none is sent.
+  await userEvent.click(
+    region.getByRole('button', { name: 'Écarter la proposition' }),
+  )
+  await vi.waitFor(() =>
+    expect(api.calls.filter(({ method }) => method === 'POST')).toHaveLength(1),
+  )
+  expect(api.calls.find(({ method }) => method === 'POST')?.body).toEqual({
+    steps: [
+      { id: uuid(310), accept: false },
+      { id: uuid(311), accept: false },
+      { id: uuid(312), accept: false },
+    ],
+  })
+})
+
 it('tells a board that moved (409), then lets the proposal be dismissed', async () => {
   let attempt = 0
   const api = mockApi({

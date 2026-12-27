@@ -233,6 +233,28 @@ export function Panel({ children }: { children: ReactNode }) {
   )
 }
 
+/**
+ * Raised item inside a card, one step up from the panel: a task of the
+ * board, a step of a proposal.
+ */
+export function RaisedItem({ children }: { children: ReactNode }) {
+  const palette = usePalette()
+  return (
+    <View
+      style={{
+        gap: space(3),
+        padding: space(3),
+        borderWidth: 1,
+        borderRadius: radius.inset,
+        borderColor: palette.outline,
+        backgroundColor: palette.raised,
+      }}
+    >
+      {children}
+    </View>
+  )
+}
+
 export function Body({
   children,
   muted = false,

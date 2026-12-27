@@ -73,7 +73,7 @@ import {
   Text,
 } from '../components/ui'
 import type { ViewRef } from '../components/ui'
-import { useExclusive } from '../exclusive'
+import { useExclusive, useSecretOnce } from '../exclusive'
 import type { Learner } from '../learning/queries'
 import type { Navigate } from '../navigation'
 import { useOffline } from '../network'
@@ -671,18 +671,13 @@ function Conversation({
       },
     }),
   )
-  // The parent code is no variable of the mutation, so that it never
-  // enters the cache of the queries: it waits in a ref for the one request
-  // that sends it.
-  const parentCode = useRef<string | undefined>(undefined)
+  // The parent code is no variable of the mutation (`useSecretOnce`).
+  const parentCode = useSecretOnce()
   const opening = useExclusive(
     useMutation({
       mutationFn: () => {
-        const code = parentCode.current
-        parentCode.current = undefined
-        return client.createAgentConversation(
-          code === undefined ? {} : { parentCode: code },
-        )
+        const code = parentCode.take()
+        return client.createAgentConversation(code ? { parentCode: code } : {})
       },
     }),
   )
@@ -697,22 +692,18 @@ function Conversation({
 
   const startSession = (code: string) => {
     setProblem(null)
-    parentCode.current = code
-    opening.run(undefined, {
-      onSuccess: (created) => {
-        adopt(created)
-        void queryClient.invalidateQueries({
-          queryKey: agentConversationsKey(userId),
-        })
-      },
-      onError: (error) => setProblem(childProblemOf(error)),
-      // Cleared again once settled: the request read and cleared it, but a
-      // tap that `run` ignored, a session opening, set it once more, and it
-      // must not wait for a later request.
-      onSettled: () => {
-        parentCode.current = undefined
-      },
-    })
+    opening.run(
+      undefined,
+      parentCode.put(code, {
+        onSuccess: (created) => {
+          adopt(created)
+          void queryClient.invalidateQueries({
+            queryKey: agentConversationsKey(userId),
+          })
+        },
+        onError: (error) => setProblem(childProblemOf(error)),
+      }),
+    )
   }
 
   const busy = Boolean(streaming)

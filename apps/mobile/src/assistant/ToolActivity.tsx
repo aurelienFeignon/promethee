@@ -121,7 +121,7 @@ export function ToolNotices({
   const { t } = useTranslation(['assistant', 'library', 'inventory', 'mobile'])
   const locale = useLanguage()
   /** A page of the notice: in the app when it has the screen, else the site. */
-  const onSite = (path: string, label: string) => (
+  const openLink = (path: string, label: string) => (
     <Button
       variant="text"
       label={label}
@@ -151,13 +151,13 @@ export function ToolNotices({
               .join(' ')}
           </Message>
           {notice.proposalId &&
-            onSite(projectPath(notice.projectId), t('proposalOpen'))}
+            openLink(projectPath(notice.projectId), t('proposalOpen'))}
         </View>
       ))}
       {live.templates.map((notice, index) => (
         <View key={`t${index}`} style={{ gap: space(1) }}>
           <Message live={false}>{t('templateSuggested')}</Message>
-          {onSite(notice.path, t('templateOpen'))}
+          {openLink(notice.path, t('templateOpen'))}
         </View>
       ))}
       {live.prints.map((notice, index) => (
@@ -167,7 +167,7 @@ export function ToolNotices({
               ? t('library:printLessonRequired')
               : t('printSlipReady')}
           </Message>
-          {onSite(
+          {openLink(
             notice.path,
             notice.lessonRequired
               ? t('library:printLessonOpen')
@@ -196,7 +196,7 @@ export function ToolNotices({
               .filter(Boolean)
               .join('\n\n')}
           </Message>
-          {onSite(
+          {openLink(
             notice.path,
             notice.lessonRequired
               ? t('inventory:circuitLessonOpen')

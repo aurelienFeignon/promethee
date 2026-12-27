@@ -273,6 +273,8 @@ itAcrossScreens('dismisses a whole proposal without a code', async () => {
   const { calls } = planServer([mixed()], { me: profile })
   await openRobot()
   await screen.findByRole('header', { name: title })
+  await fireEvent.press(box('Souder les fils'))
+  await fireEvent.changeText(codeField(), parentCode)
   await fireEvent.press(dismissButton())
   expect(
     await screen.findByText('Proposition écartée : aucune tâche ajoutée.'),
@@ -465,9 +467,14 @@ itAcrossScreens(
     await fireEvent.press(box('Peindre le boîtier'))
     expect(screen.queryByLabelText('Code parent')).toBeNull()
     await fireEvent.press(box('Ranger la table'))
-    expect(codeField()).toBeOnTheScreen()
+    await fireEvent.changeText(codeField(), parentCode)
+    // Unticked, the step takes the code away with its field: the code goes
+    // only with a step that needs the adult.
     await fireEvent.press(box('Ranger la table'))
     expect(screen.queryByLabelText('Code parent')).toBeNull()
+    await fireEvent.press(box('Ranger la table'))
+    expect(codeField()).toHaveProp('value', '')
+    await fireEvent.press(box('Ranger la table'))
     await fireEvent.press(decideButton())
     expect(
       await screen.findByText('1 tâche ajoutée au projet.'),

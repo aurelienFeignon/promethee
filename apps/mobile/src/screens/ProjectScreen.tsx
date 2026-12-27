@@ -3,7 +3,6 @@ import { Body, Button, Panel, QueryState, Title } from '../components/ui'
 import type { Learner } from '../learning/queries'
 import { ProjectMaterials } from '../materials/ProjectMaterials'
 import { useProjectMaterials } from '../materials/queries'
-import { openPath } from '../navigation'
 import type { Navigate } from '../navigation'
 import { PlanProposals } from '../projects/PlanProposals'
 import { ProjectBoard } from '../projects/ProjectBoard'
@@ -22,12 +21,10 @@ import {
 export function ProjectScreen({
   learner,
   projectId,
-  server,
   navigate,
 }: {
   learner: Learner
   projectId: string
-  server: string
   navigate: Navigate
 }) {
   const { t } = useTranslation('projects')
@@ -35,7 +32,6 @@ export function ProjectScreen({
   const board = useProjectBoard(learner, projectId)
   const proposals = usePlanProposals(learner, projectId)
   const materials = useProjectMaterials(learner, projectId)
-  const openLesson = (path: string) => openPath(path, { server, navigate })
   return (
     <>
       <Button
@@ -57,9 +53,9 @@ export function ProjectScreen({
             learner={learner}
             projectId={projectId}
             proposals={proposals}
-            openLesson={openLesson}
+            navigate={navigate}
           />
-          <ProjectBoard {...board} openLesson={openLesson} />
+          <ProjectBoard {...board} navigate={navigate} />
           <ProjectMaterials
             learner={learner}
             state={materials}

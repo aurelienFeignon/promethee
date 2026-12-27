@@ -1,107 +1,29 @@
 import { useState } from 'react'
-import type { ReactNode } from 'react'
-import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import {
   errorCode,
-  lessonPath,
-  maxParentCodeInput,
   proposalNeedsAdult,
-  stopRuleOf,
   toggledSteps,
 } from '@promethee/api-client'
-import type {
-  PlanProposal,
-  PlanStep,
-  ProjectTask,
-  TaskLesson,
-} from '@promethee/api-client'
+import type { PlanProposal, PlanStep } from '@promethee/api-client'
+import { ParentCodeField } from '../components/ParentCodeField'
 import {
   Body,
   Button,
   Choice,
-  Field,
   Message,
-  MetaLabel,
   Panel,
   QueryState,
+  RaisedItem,
   RequestError,
   SectionTitle,
   Title,
 } from '../components/ui'
 import type { Learner } from '../learning/queries'
-import { radius, space, usePalette } from '../theme'
+import type { Navigate } from '../navigation'
 import { useProposalDecision } from './queries'
 import type { PlanProposalsQuery } from './queries'
-
-/** Opens a lesson linked to a step or a task, on the lesson screen. */
-export type OpenLesson = (path: string) => void
-
-/** A raised item of a card: a step of a proposal, a task of the board. */
-export function RaisedItem({ children }: { children: ReactNode }) {
-  const palette = usePalette()
-  return (
-    <View
-      style={{
-        gap: space(3),
-        padding: space(3),
-        borderWidth: 1,
-        borderRadius: radius.inset,
-        borderColor: palette.outline,
-        backgroundColor: palette.raised,
-      }}
-    >
-      {children}
-    </View>
-  )
-}
-
-/**
- * The mode of a step or a task, always written (T6): « Je fais seul »
- * neutral, since it is no validation, « Avec un adulte… » in warning.
- */
-export function ModeLabel({ mode }: { mode: NonNullable<PlanStep['mode']> }) {
-  const { t } = useTranslation('projects')
-  return (
-    <MetaLabel tone={mode === 'SOLO' ? undefined : 'warning'}>
-      {t(`mode_${mode}`)}
-    </MetaLabel>
-  )
-}
-
-/** The stop rule of a step or a task, by its mode (`stopRuleOf`). */
-export function StopRule({
-  step,
-}: {
-  step: Pick<ProjectTask, 'mode' | 'lesson'>
-}) {
-  const { t } = useTranslation('projects')
-  const rule = stopRuleOf(step)
-  return rule && <Message live={false}>{t(rule)}</Message>
-}
-
-/**
- * The lesson linked to a step: « Apprendre d’abord » until it is done,
- * opened on the lesson screen of the app.
- */
-export function LessonLink({
-  lesson,
-  openLesson,
-}: {
-  lesson: TaskLesson
-  openLesson: OpenLesson
-}) {
-  const { t } = useTranslation('projects')
-  return (
-    <Button
-      variant="text"
-      label={t(lesson.completed ? 'lessonDone' : 'learnFirst', {
-        title: lesson.title,
-      })}
-      onPress={() => openLesson(lessonPath(lesson))}
-    />
-  )
-}
+import { LessonLink, ModeLabel, StopRule } from './TaskParts'
 
 function ProposalStep({
   step,
@@ -109,7 +31,7 @@ function ProposalStep({
   checked,
   onChange,
   disabled,
-  openLesson,
+  navigate,
 }: {
   step: PlanStep
   /** Its place in the proposal, from 1. */
@@ -117,7 +39,7 @@ function ProposalStep({
   checked: boolean
   onChange: (checked: boolean) => void
   disabled: boolean
-  openLesson: OpenLesson
+  navigate: Navigate
 }) {
   const { t } = useTranslation('projects')
   const refused = step.hazard !== null
@@ -144,9 +66,7 @@ function ProposalStep({
         </Message>
       )}
       {!refused && <StopRule step={step} />}
-      {step.lesson && (
-        <LessonLink lesson={step.lesson} openLesson={openLesson} />
-      )}
+      {step.lesson && <LessonLink lesson={step.lesson} navigate={navigate} />}
     </RaisedItem>
   )
 }
@@ -162,13 +82,13 @@ function ProposalCard({
   projectId,
   proposal,
   onDecided,
-  openLesson,
+  navigate,
 }: {
   learner: Learner
   projectId: string
   proposal: PlanProposal
   onDecided: (added: number | null) => void
-  openLesson: OpenLesson
+  navigate: Navigate
 }) {
   const { t } = useTranslation(['projects', 'errors'])
   const decision = useProposalDecision(learner, projectId)
@@ -182,10 +102,18 @@ function ProposalCard({
     at: new Date(proposal.createdAt),
   })
   const send = (choice: ReadonlySet<string>) => {
-    const typed = choice.size > 0 ? code : ''
+    // The code goes only with a step ticked that needs the adult: never to
+    // dismiss, nor for steps « Je fais seul ».
+    const typed = proposalNeedsAdult(proposal, choice) ? code : ''
     setCode('')
     onDecided(null)
     decision.decide({ proposal, accepted: choice }, typed, onDecided)
+  }
+  const toggle = (stepId: string, checked: boolean) => {
+    const next = toggledSteps(accepted, stepId, checked)
+    setAccepted(next)
+    // A code typed for a step unticked since is not kept.
+    if (!proposalNeedsAdult(proposal, next)) setCode('')
   }
   const decideLabel = t(busy ? 'proposalDeciding' : 'proposalDecide')
   const dismissLabel = t('proposalDismiss')
@@ -199,26 +127,17 @@ function ProposalCard({
           number={index + 1}
           checked={accepted.has(step.id)}
           disabled={busy}
-          openLesson={openLesson}
-          onChange={(checked) =>
-            setAccepted((current) => toggledSteps(current, step.id, checked))
-          }
+          navigate={navigate}
+          onChange={(checked) => toggle(step.id, checked)}
         />
       ))}
       {needsAdult && (
-        <Field
+        <ParentCodeField
           label={t('proposalParentCode')}
           help={t('proposalParentCodeHelp')}
           value={code}
           onChangeText={setCode}
           editable={!busy}
-          secureTextEntry
-          keyboardType="number-pad"
-          autoComplete="off"
-          importantForAutofill="no"
-          autoCorrect={false}
-          autoCapitalize="none"
-          maxLength={maxParentCodeInput}
         />
       )}
       {conflict ? (
@@ -255,13 +174,13 @@ export function PlanProposals({
   learner,
   projectId,
   proposals,
-  openLesson,
+  navigate,
 }: {
   learner: Learner
   projectId: string
   /** Read by the screen along with the project. */
   proposals: PlanProposalsQuery
-  openLesson: OpenLesson
+  navigate: Navigate
 }) {
   const { t } = useTranslation('projects')
   const [added, setAdded] = useState<number | null>(null)
@@ -287,7 +206,7 @@ export function PlanProposals({
           projectId={projectId}
           proposal={proposal}
           onDecided={setAdded}
-          openLesson={openLesson}
+          navigate={navigate}
         />
       ))}
     </>

@@ -12,13 +12,14 @@ import {
   MetaLabel,
   Panel,
   QueryState,
+  RaisedItem,
   RequestError,
   SectionTitle,
   Title,
 } from '../components/ui'
 import { space } from '../theme'
-import { LessonLink, ModeLabel, RaisedItem, StopRule } from './PlanProposals'
-import type { OpenLesson } from './PlanProposals'
+import type { Navigate } from '../navigation'
+import { LessonLink, ModeLabel, StopRule } from './TaskParts'
 import type { ProjectBoardState, TaskChange } from './queries'
 
 type Assignee = { id: string; displayName: string }
@@ -35,8 +36,8 @@ export function ProjectBoard({
   board,
   create,
   update,
-  openLesson,
-}: ProjectBoardState & { openLesson: OpenLesson }) {
+  navigate,
+}: ProjectBoardState & { navigate: Navigate }) {
   const { t } = useTranslation('projects')
   // Kept on the board: moving a card remounts it in another column.
   const [editing, setEditing] = useState<string | null>(null)
@@ -72,7 +73,7 @@ export function ProjectBoard({
                   onEdit={(open) => setEditing(open ? task.id : null)}
                   onChange={(changes) => update.run({ task, changes })}
                   error={failed === task.id ? update.error : null}
-                  openLesson={openLesson}
+                  navigate={navigate}
                 />
               ))}
             </Panel>
@@ -93,7 +94,7 @@ function TaskCard({
   onEdit,
   onChange,
   error,
-  openLesson,
+  navigate,
 }: {
   task: ProjectTask
   assignees: Assignee[]
@@ -102,7 +103,7 @@ function TaskCard({
   onEdit: (open: boolean) => void
   onChange: (changes: TaskChange['changes']) => void
   error: unknown
-  openLesson: OpenLesson
+  navigate: Navigate
 }) {
   const { t } = useTranslation(['projects', 'common', 'errors'])
   const toggle = t(editing ? 'common:close' : 'common:edit')
@@ -122,9 +123,7 @@ function TaskCard({
         </Message>
       )}
       <StopRule step={task} />
-      {task.lesson && (
-        <LessonLink lesson={task.lesson} openLesson={openLesson} />
-      )}
+      {task.lesson && <LessonLink lesson={task.lesson} navigate={navigate} />}
       {taskStatuses
         .filter((status) => status !== task.status)
         .map((status) => {

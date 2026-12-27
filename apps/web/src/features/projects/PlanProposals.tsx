@@ -10,8 +10,8 @@ import {
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import {
-  ApiError,
   createApiClient,
+  errorCode,
   proposalDecision,
   proposalNeedsAdult,
   proposalStaleCodes,
@@ -40,9 +40,6 @@ export const planProposalsKey = (userId: string, projectId: string) => [
   userId,
   projectId,
 ]
-
-const codeOf = (error: unknown) =>
-  error instanceof ApiError ? error.code : null
 
 function ProposalStep({
   step,
@@ -124,18 +121,28 @@ function ProposalCard({
   const [accepted, setAccepted] = useState<ReadonlySet<string>>(new Set())
   const [code, setCode] = useState('')
   const deciding = useMutation({
-    mutationFn: (choice: ReadonlySet<string>) => decide(proposal, choice, code),
+    // The code goes only with a step ticked that needs the adult: never to
+    // dismiss, nor for steps « Je fais seul ».
+    mutationFn: (choice: ReadonlySet<string>) =>
+      decide(
+        proposal,
+        choice,
+        proposalNeedsAdult(proposal, choice) ? code : '',
+      ),
     onSettled: () => setCode(''),
     onError: (error) => {
-      const code = codeOf(error)
-      if (code && proposalStaleCodes.has(code)) refresh()
+      if (proposalStaleCodes.has(errorCode(error))) refresh()
     },
   })
   const busy = deciding.isPending
-  const conflict = codeOf(deciding.error) === 'CONFLICT'
+  const conflict = errorCode(deciding.error) === 'CONFLICT'
   const needsAdult = proposalNeedsAdult(proposal, accepted)
-  const toggle = (stepId: string, checked: boolean) =>
-    setAccepted((current) => toggledSteps(current, stepId, checked))
+  const toggle = (stepId: string, checked: boolean) => {
+    const next = toggledSteps(accepted, stepId, checked)
+    setAccepted(next)
+    // A code typed for a step unticked since is not kept.
+    if (!proposalNeedsAdult(proposal, next)) setCode('')
+  }
   return (
     <SurfacePanel labelId={id}>
       <Stack

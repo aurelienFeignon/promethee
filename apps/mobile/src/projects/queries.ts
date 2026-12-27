@@ -1,4 +1,3 @@
-import { useRef } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   errorCode,
@@ -8,7 +7,7 @@ import {
 import type { PlanProposal, ProjectTask } from '@promethee/api-client'
 import { editCache, kept, reads } from '../cache'
 import type { MobileClient } from '../api'
-import { useExclusive } from '../exclusive'
+import { useExclusive, useSecretOnce } from '../exclusive'
 import { foreground } from '../focus'
 import type { Learner } from '../learning/queries'
 
@@ -184,26 +183,23 @@ export interface ProposalChoice {
  * decision taken reads the card and the board again before it resolves,
  * with the number of tasks created.
  *
- * The parent code is no variable of the mutation, so that it never enters
- * the cache of the queries: it waits in a ref for the one request that
- * sends it, as the session of the child's assistant (tranche M3).
+ * The parent code is no variable of the mutation (`useSecretOnce`), as
+ * for the session of the child's assistant (tranche M3).
  */
 export function useProposalDecision(
   { client, userId }: Learner,
   projectId: string,
 ) {
   const queryClient = useQueryClient()
-  const parentCode = useRef<string | undefined>(undefined)
+  const parentCode = useSecretOnce()
   const proposals = planProposalsKey(userId, projectId)
   const decision = useExclusive(
     useMutation({
       mutationFn: async ({ proposal, accepted }: ProposalChoice) => {
-        const code = parentCode.current ?? ''
-        parentCode.current = undefined
         const { created } = await client.decidePlanProposal(
           projectId,
           proposal.id,
-          proposalDecision(proposal, accepted, code),
+          proposalDecision(proposal, accepted, parentCode.take()),
         )
         await Promise.all([
           queryClient.invalidateQueries({ queryKey: proposals }),
@@ -219,23 +215,11 @@ export function useProposalDecision(
       },
     }),
   )
-  /**
-   * Sends the choice, with the parent code when one was typed. A tap that
-   * `run` ignores, a decision under way, sets the code once more: cleared
-   * again once settled, it never waits for a later request.
-   */
+  /** Sends the choice, with the parent code when one is needed. */
   const decide = (
     choice: ProposalChoice,
     code: string,
     onSuccess: (added: number) => void,
-  ) => {
-    parentCode.current = code || undefined
-    decision.run(choice, {
-      onSuccess,
-      onSettled: () => {
-        parentCode.current = undefined
-      },
-    })
-  }
+  ) => decision.run(choice, parentCode.put(code, { onSuccess }))
   return { ...decision, decide }
 }
