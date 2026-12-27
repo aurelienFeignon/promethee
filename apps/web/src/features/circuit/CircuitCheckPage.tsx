@@ -16,15 +16,18 @@ import { useTranslation } from 'react-i18next'
 import { Link as RouterLink } from 'react-router-dom'
 import {
   ApiError,
-  circuitBuilds,
-  circuitCells,
   circuitDisclaimer,
+  circuitFormBuilds,
+  circuitFormCells,
+  circuitFormKinds,
+  circuitIssueGroups,
+  circuitIssueValues,
+  circuitMaterialWarns,
   circuitMinAge,
   circuitNetlistSchema,
-  circuitPartIdPattern,
-  circuitPartKinds,
-  circuitPinPattern,
-  circuitPins,
+  circuitPartIdErrors,
+  circuitPinChoices,
+  circuitRefusedSources,
   ledColors,
   ledCurrentLimitMa,
   maxCircuitLabel,
@@ -32,12 +35,14 @@ import {
   maxCircuitNote,
   maxCircuitParts,
   maxHolderCells,
+  netlistOf,
+  newCircuitPart,
   errorCode,
 } from '@promethee/api-client'
 import type {
   CircuitCheck,
+  CircuitFormValues,
   CircuitNetlistInput,
-  CircuitPartKind,
   Profile,
 } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
@@ -55,154 +60,7 @@ import {
 } from './CircuitAlerts'
 import { Section } from '../templates/Sheet'
 
-type Kind = Exclude<CircuitPartKind, 'supply'>
-/** The kinds a child picks: a mains supply is never one of them. */
-const kinds = circuitPartKinds.filter((kind): kind is Kind => kind !== 'supply')
-
-/** The first letters of a part's name, by kind, as diagrams name them. */
-const prefixes: Record<Kind, string> = {
-  battery: 'B',
-  usb: 'USB',
-  resistor: 'R',
-  led: 'LED',
-  button: 'BP',
-  switch: 'S',
-  buzzer: 'BZ',
-  motor: 'M',
-  microbit: 'MB',
-  board: 'C',
-  other: 'X',
-}
-
-type Cell = 'AA' | 'AAA' | 'other'
-/** Cells the form offers: AA, AAA, or another one, which is refused. */
-const cells = circuitCells.filter(
-  (cell): cell is Cell => cell === 'AA' || cell === 'AAA' || cell === 'other',
-)
-type Build = Exclude<
-  (typeof circuitBuilds)[number],
-  'etched-pcb' | 'milled-pcb'
->
-/** How the form offers to build it: etching and milling are never offered. */
-const builds = circuitBuilds.filter(
-  (build): build is Build => build !== 'etched-pcb' && build !== 'milled-pcb',
-)
-
-interface PartRow {
-  id: string
-  kind: Kind
-  cell: Cell
-  count: string
-  ohms: string
-  color: (typeof ledColors)[number]
-  pins: string
-  label: string
-  itemId: string
-}
-interface LinkRow {
-  from: string
-  to: string
-}
-interface Values {
-  parts: PartRow[]
-  links: LinkRow[]
-  build: '' | Build
-  note: string
-}
-
-/** The declared pins of a board, from the text the child wrote. */
-const declared = (text: string) =>
-  text
-    .split(',')
-    .map((pin) => pin.trim())
-    .filter(Boolean)
-
-/** The pins of a row, as the connections name them. */
-function pinsOfRow(row: PartRow): readonly string[] {
-  return row.kind === 'board' || row.kind === 'other'
-    ? declared(row.pins)
-    : circuitPins[row.kind]
-}
-
-/** A number written with a dot or a comma; NaN when it is none. */
-const numberOf = (text: string) =>
-  text.trim() === '' ? NaN : Number(text.trim().replace(',', '.'))
-
-/**
- * The diagram the API reads: each row as a part, and the connections
- * joined into nets, two connections sharing a pin making one point.
- */
-export function netlistOf(values: Values): CircuitNetlistInput {
-  const parts = values.parts.map((row) => {
-    const common = {
-      id: row.id.trim(),
-      ...(row.label.trim() && { label: row.label.trim() }),
-      ...(row.itemId && { itemId: row.itemId }),
-    }
-    switch (row.kind) {
-      case 'battery':
-        return {
-          ...common,
-          kind: row.kind,
-          cell: row.cell,
-          count: numberOf(row.count),
-        }
-      case 'resistor':
-        return { ...common, kind: row.kind, ohms: numberOf(row.ohms) }
-      case 'led':
-        return { ...common, kind: row.kind, color: row.color }
-      case 'board':
-      case 'other':
-        return { ...common, kind: row.kind, pins: declared(row.pins) }
-      default:
-        return { ...common, kind: row.kind }
-    }
-  })
-  // The connections joined: each pin belongs to one point.
-  const root = new Map<string, string>()
-  const find = (pin: string): string => {
-    const parent = root.get(pin) ?? pin
-    if (parent === pin) return pin
-    const top = find(parent)
-    root.set(pin, top)
-    return top
-  }
-  const known = new Set(
-    values.parts.flatMap((row) =>
-      pinsOfRow(row).map((pin) => `${row.id.trim()}.${pin}`),
-    ),
-  )
-  for (const { from, to } of values.links)
-    if (known.has(from) && known.has(to) && from !== to)
-      root.set(find(from), find(to))
-  const nets = new Map<string, string[]>()
-  for (const pin of known)
-    nets.set(find(pin), [...(nets.get(find(pin)) ?? []), pin])
-  return {
-    parts,
-    nets: [...nets.values()]
-      .filter((pins) => pins.length > 1)
-      .map((pins) => ({ pins })),
-    ...(values.build && { build: values.build }),
-    ...(values.note.trim() && { note: values.note.trim() }),
-  }
-}
-
-const newPart = (kind: Kind, taken: readonly PartRow[]): PartRow => {
-  let number = 1
-  while (taken.some(({ id }) => id === `${prefixes[kind]}${number}`)) number++
-  return {
-    id: `${prefixes[kind]}${number}`,
-    kind,
-    cell: 'AA',
-    count: '2',
-    ohms: '330',
-    color: 'red',
-    pins: '',
-    label: '',
-    itemId: '',
-  }
-}
+type Values = CircuitFormValues
 
 /** One part of the diagram: its name, its kind, its value, its item. */
 function PartFields({
@@ -250,7 +108,7 @@ function PartFields({
           label={t('circuitPartKind')}
           {...register(`parts.${index}.kind`)}
         >
-          {kinds.map((kind) => (
+          {circuitFormKinds.map((kind) => (
             <option key={kind} value={kind}>
               {t(`circuitKind_${kind}`)}
             </option>
@@ -262,7 +120,7 @@ function PartFields({
               label={t('circuitCell')}
               {...register(`parts.${index}.cell`)}
             >
-              {cells.map((cell) => (
+              {circuitFormCells.map((cell) => (
                 <option key={cell} value={cell}>
                   {t(`circuitCell_${cell}`)}
                 </option>
@@ -342,24 +200,17 @@ function CircuitResult({ check }: { check: CircuitCheck }) {
         <Alert severity="info">
           <CircuitRefusal
             codes={check.refusals.map(({ code }) => code)}
-            sources={check.refusals.flatMap(({ code, part }) =>
-              code === 'several-sources' && part ? [part] : [],
-            )}
+            sources={circuitRefusedSources(check)}
           />
         </Alert>
       </Section>
     )
-  const problems = check.issues.filter(({ severity }) => severity === 'problem')
-  const warnings = check.issues.filter(({ severity }) => severity === 'warning')
+  const { problems, warnings } = circuitIssueGroups(check)
   const text = (issue: CircuitCheck['issues'][number]) =>
-    t(`circuitIssue_${issue.code}`, {
-      parts: issue.parts.join(', '),
-      count: issue.parts.length,
-      pin: issue.pin ?? '',
-      milliamps: issue.milliamps ?? 0,
-      volts: issue.volts ?? 0,
-      limit: ledCurrentLimitMa,
-    })
+    t(
+      `circuitIssue_${issue.code}`,
+      circuitIssueValues(issue, ledCurrentLimitMa),
+    )
   return (
     <Section title={t('circuitResult')}>
       <Typography>{t(`circuitVerdict_${check.verdict}`)}</Typography>
@@ -418,11 +269,7 @@ function CircuitResult({ check }: { check: CircuitCheck }) {
               <Chip
                 size="small"
                 variant="outlined"
-                color={
-                  line.status === 'short' || line.status === 'not-found'
-                    ? 'warning'
-                    : 'info'
-                }
+                color={circuitMaterialWarns(line.status) ? 'warning' : 'info'}
                 label={t(`circuitMaterial_${line.status}`, {
                   shortage: line.shortage,
                 })}
@@ -471,14 +318,10 @@ export function CircuitCheckPage({ profile }: { profile: Profile }) {
   useEffect(() => {
     document.title = t('circuitTitle')
   }, [t])
-  const pins = rows.flatMap((row) =>
-    pinsOfRow(row)
-      .filter((pin) => circuitPinPattern.test(pin))
-      .map((pin) => ({
-        value: `${row.id.trim()}.${pin}`,
-        label: t('circuitPinOption', { part: row.id.trim(), pin }),
-      })),
-  )
+  const pins = circuitPinChoices(rows).map(({ value, part, pin }) => ({
+    value,
+    label: t('circuitPinOption', { part, pin }),
+  }))
   const gate = check.isError ? errorCode(check.error) : null
   const params =
     check.error instanceof ApiError ? check.error.params : undefined
@@ -514,17 +357,11 @@ export function CircuitCheckPage({ profile }: { profile: Profile }) {
             if (!check.isPending) check.mutate(netlist)
             return
           }
-          for (const issue of parsed.error.issues) {
-            const [list, index, field] = issue.path
-            if (list === 'parts' && typeof index === 'number' && field === 'id')
-              form.setError(`parts.${index}.id`, {
-                message: circuitPartIdPattern.test(
-                  values.parts[index]!.id.trim(),
-                )
-                  ? t('circuitPartIdTaken')
-                  : t('circuitPartIdInvalid'),
-              })
-          }
+          for (const [index, key] of circuitPartIdErrors(
+            values,
+            parsed.error.issues,
+          ))
+            form.setError(`parts.${index}.id`, { message: t(key) })
         })}
       >
         <Section title={t('circuitParts')}>
@@ -559,7 +396,7 @@ export function CircuitCheckPage({ profile }: { profile: Profile }) {
             startIcon={<WorkshopIcon icon="add" />}
             disabled={parts.fields.length >= maxCircuitParts}
             onClick={() =>
-              parts.append(newPart('battery', form.getValues('parts')))
+              parts.append(newCircuitPart('battery', form.getValues('parts')))
             }
             sx={{ alignSelf: 'flex-start' }}
           >
@@ -641,7 +478,7 @@ export function CircuitCheckPage({ profile }: { profile: Profile }) {
             {...form.register('build')}
           >
             <option value="">{t('circuitBuild_none')}</option>
-            {builds.map((build) => (
+            {circuitFormBuilds.map((build) => (
               <option key={build} value={build}>
                 {t(`circuitBuild_${build}`)}
               </option>

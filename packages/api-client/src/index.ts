@@ -304,6 +304,7 @@ export {
   circuitPins,
   circuitRefusalText,
   circuitSimulators,
+  circuitStopConduct,
   ledColors,
   ledCurrentLimitMa,
   maxCircuitLabel,
@@ -328,6 +329,8 @@ export type {
 
 export * from './agent-turn.js'
 export * from './plan-proposals.js'
+export * from './circuit-form.js'
+export * from './sheet-text.js'
 
 /** The server's description (`GET /info`), shared by every account. */
 export const infoKey = ['info'] as const

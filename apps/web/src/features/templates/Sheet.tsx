@@ -1,6 +1,7 @@
 import { Fragment, useId } from 'react'
 import type { ReactNode } from 'react'
 import { Box, Stack, Typography } from '@mui/material'
+import { sheetBlocks, sheetSpans } from '@promethee/api-client'
 import { SurfacePanel } from '../../components/SurfacePanel'
 
 /**
@@ -12,8 +13,8 @@ import { SurfacePanel } from '../../components/SurfacePanel'
 export function SheetText({ text }: { text: string }) {
   return (
     <>
-      {text.split('`').map((part, index) =>
-        index % 2 ? (
+      {sheetSpans(text).map(({ text: part, code }, index) =>
+        code ? (
           <Box component="code" key={index} sx={{ fontFamily: 'monospace' }}>
             {part}
           </Box>
@@ -27,33 +28,30 @@ export function SheetText({ text }: { text: string }) {
 
 /** A reviewed text, its paragraphs and its lists `- ` kept. */
 function SheetBlocks({ text }: { text: string }) {
-  const blocks = text.split('\n\n')
-  if (blocks.length === 1 && !text.startsWith('- '))
+  const blocks = sheetBlocks(text)
+  if (blocks.length === 1 && blocks[0]!.kind === 'paragraph')
     return <SheetText text={text} />
   return (
     <Stack spacing={1} component="span">
-      {blocks.map((block) => {
-        const lines = block.split('\n')
-        if (lines.every((line) => line.startsWith('- ')))
-          return (
-            <Box
-              component="ul"
-              key={block}
-              sx={{ m: 0, pl: 5, display: 'grid', gap: 1 }}
-            >
-              {lines.map((line) => (
-                <li key={line}>
-                  <SheetText text={line.slice(2)} />
-                </li>
-              ))}
-            </Box>
-          )
-        return (
-          <span key={block}>
-            <SheetText text={block} />
+      {blocks.map((block, index) =>
+        block.kind === 'list' ? (
+          <Box
+            component="ul"
+            key={index}
+            sx={{ m: 0, pl: 5, display: 'grid', gap: 1 }}
+          >
+            {block.items.map((item) => (
+              <li key={item}>
+                <SheetText text={item} />
+              </li>
+            ))}
+          </Box>
+        ) : (
+          <span key={index}>
+            <SheetText text={block.text} />
           </span>
-        )
-      })}
+        ),
+      )}
     </Stack>
   )
 }

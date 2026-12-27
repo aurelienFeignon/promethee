@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { Profile } from '@promethee/api-client'
-import { CircuitCheckPage, netlistOf } from './CircuitCheckPage'
+import { CircuitCheckPage } from './CircuitCheckPage'
 import {
   apiError,
   learner,
@@ -387,56 +387,5 @@ describe('the page « Vérifier mon schéma »', () => {
       }),
     )
     expect(await screen.findByText(/Trop de tentatives/)).toBeTruthy()
-  })
-})
-
-describe('the netlist of the form', () => {
-  const row = (id: string, kind: string, more = {}) => ({
-    id,
-    kind,
-    cell: 'AA',
-    count: '3',
-    ohms: '220',
-    color: 'red',
-    pins: '',
-    label: '',
-    itemId: '',
-    ...more,
-  })
-
-  it('joins the connections sharing a pin into one point', () => {
-    expect(
-      netlistOf({
-        parts: [
-          row('MB1', 'microbit'),
-          row('C1', 'board', { pins: 'VIN, GND, ,D2', label: ' carte ' }),
-          row('BZ1', 'buzzer'),
-          row('S1', 'switch'),
-        ] as never,
-        links: [
-          { from: 'MB1.GND', to: 'BZ1.-' },
-          { from: 'BZ1.-', to: 'C1.GND' },
-          { from: 'MB1.P0', to: 'BZ1.+' },
-          // A connection to itself, unknown or half made, is dropped.
-          { from: 'S1.1', to: 'S1.1' },
-          { from: 'S1.1', to: 'X9.1' },
-          { from: '', to: 'S1.2' },
-        ],
-        build: '',
-        note: '  une note  ',
-      }),
-    ).toEqual({
-      parts: [
-        { id: 'MB1', kind: 'microbit' },
-        { id: 'C1', kind: 'board', pins: ['VIN', 'GND', 'D2'], label: 'carte' },
-        { id: 'BZ1', kind: 'buzzer' },
-        { id: 'S1', kind: 'switch' },
-      ],
-      nets: [
-        { pins: ['MB1.GND', 'C1.GND', 'BZ1.-'] },
-        { pins: ['MB1.P0', 'BZ1.+'] },
-      ],
-      note: 'une note',
-    })
   })
 })
