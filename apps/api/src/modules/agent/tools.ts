@@ -638,9 +638,9 @@ export const toolDefinitions = {
  * corrected diagram, always the child's own look at it.
  */
 export const circuitHints: Record<CircuitIssueCode, string> = {
-  'short-circuit': `The two terminals of this source are joined with nothing or too small a resistor between them, above the limit of this source (0.5 A, 0.1 A from the 3V pin of a micro:bit): a short circuit, which heats the source and the wires. If it is already built, tell them first to stop touching anything and call their adult. Otherwise ask where the current goes once it leaves the source, and tell them to keep it on paper.`,
-  'short-when-closed': `Once the switch or button is closed, the two terminals of this source are joined with nothing or too small a resistor between them, above the limit of this source (0.5 A, 0.1 A from the 3V pin of a micro:bit). If it is already built, tell them first to stop touching anything and call their adult. Otherwise ask what the current crosses when it is pressed.`,
-  'resistor-hot': `Resistors alone join the two terminals of this source and take more than an estimated 0.125 W: they heat up. If it is already built, tell them first to stop touching anything and call their adult. Otherwise ask which part should also be on this path.`,
+  'short-circuit': `The two terminals of this source are joined with nothing or too small a resistor between them, above the limit of this source (0.5 A, 0.1 A from the 3V pin of a micro:bit): a short circuit, which heats the source and the wires. If it is already built, tell them first to stop touching anything, move away and call their adult. Otherwise ask where the current goes once it leaves the source, and tell them to keep it on paper.`,
+  'short-when-closed': `Once the switch or button is closed, the two terminals of this source are joined with nothing or too small a resistor between them, above the limit of this source (0.5 A, 0.1 A from the 3V pin of a micro:bit). If it is already built, tell them first to stop touching anything, move away and call their adult. Otherwise ask what the current crosses when it is pressed.`,
+  'resistor-hot': `Resistors alone join the two terminals of this source and take more than an estimated 0.125 W: they heat up. If it is already built, tell them first to stop touching anything, move away and call their adult. Otherwise ask which part should also be on this path.`,
   'led-no-resistor':
     'This LED has no resistor in series: ask which part limits the current, as in the lesson « Orienter une LED en simulation ».',
   'led-reversed':
@@ -655,8 +655,8 @@ export const circuitHints: Record<CircuitIssueCode, string> = {
     'This pin is connected to nothing: ask where it should go, or whether the part is needed.',
   'no-source':
     'The diagram has no source: ask what gives the current, AA or AAA cells in a holder, or the computer’s USB 5 V.',
-  'board-voltage': `More than 3.3 V reaches a pin of the micro:bit: too much for the board. If it is already built, tell them first to stop touching anything and call their adult. Otherwise ask them to check with their adult how the board is powered (two AA or AAA cells, or its USB cable).`,
-  'board-reversed': `The + of the source reaches the GND pin of the micro:bit: the board is powered the wrong way round. If it is already built, tell them first to stop touching anything and call their adult. Otherwise ask where the + should go.`,
+  'board-voltage': `More than 3.3 V reaches a pin of the micro:bit: too much for the board. If it is already built, tell them first to stop touching anything, move away and call their adult. Otherwise ask them to check with their adult how the board is powered (two AA or AAA cells, or its USB cable).`,
+  'board-reversed': `The + of the source reaches the GND pin of the micro:bit: the board is powered the wrong way round. If it is already built, tell them first to stop touching anything, move away and call their adult. Otherwise ask where the + should go.`,
   'motor-on-board-pin':
     'A motor is connected straight to a pin of the micro:bit, which cannot give it enough current: ask them to check with their adult how the motor is driven.',
   'unknown-part':

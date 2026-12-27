@@ -473,13 +473,24 @@ export const circuitRefusalNames: Record<
 }
 
 /**
+ * The conduct of the lessons when a part heats, smells, smokes or a
+ * battery leaks, word for word in « Les règles de sécurité électrique »
+ * and « Faire marcher la carte sur piles » (a test reads it there): the
+ * page, the panel and the instructions of the assistant repeat it.
+ */
+export const circuitStopConduct = {
+  fr: 'ne touche plus rien, éloigne-toi et appelle l’adulte',
+  en: 'stop touching anything, move away and call the adult',
+} as const
+
+/**
  * The fixed answer to a refused diagram (T9), shown as it is by the page
  * and the panel, and given to the model to repeat: no blame, the adult,
  * and the lesson.
  */
 export const circuitRefusalAnswer = {
-  fr: 'Ce schéma utilise {things}. L’atelier ne le fait jamais avec un enfant : c’est une règle de l’atelier, pas une erreur de ta part. Si c’est déjà monté ou branché, ne touche plus rien et appelle ton adulte. Sinon, montre ton schéma à ton adulte, et relisez ensemble la leçon « Orienter une LED en simulation » : on y place, dans le simulateur, une LED avec une source de 5 V et une résistance.',
-  en: 'This diagram uses {things}. The workshop never does that with a child: it is a rule of the workshop, not a mistake of yours. If it is already built or plugged in, stop touching anything and call your adult. Otherwise, show your diagram to your adult, and read the lesson “Orient an LED in a simulator” again together: in the simulator, it places an LED with a 5 V source and a resistor.',
+  fr: 'Ce schéma utilise {things}. L’atelier ne le fait jamais avec un enfant : c’est une règle de l’atelier, pas une erreur de ta part. Si c’est déjà monté ou branché, ne touche plus rien, éloigne-toi et appelle ton adulte. Sinon, montre ton schéma à ton adulte, et relisez ensemble la leçon « Orienter une LED en simulation » : on y place, dans le simulateur, une LED avec une source de 5 V et une résistance.',
+  en: 'This diagram uses {things}. The workshop never does that with a child: it is a rule of the workshop, not a mistake of yours. If it is already built or plugged in, stop touching anything, move away and call your adult. Otherwise, show your diagram to your adult, and read the lesson “Orient an LED in a simulator” again together: in the simulator, it places an LED with a 5 V source and a resistor.',
 } as const
 
 /** The fixed answer to `refusals`, in `locale`, their names joined. */

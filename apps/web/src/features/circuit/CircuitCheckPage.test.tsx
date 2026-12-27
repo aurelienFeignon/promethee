@@ -154,7 +154,7 @@ describe('the page « Vérifier mon schéma »', () => {
     // So does the rule of the lessons if something heats.
     expect(
       screen.getByText(
-        'Si une pièce, les piles ou leurs fils deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.',
+        'Si une pièce, les piles ou leurs fils deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.',
       ),
     ).toBeTruthy()
     expect(
@@ -272,7 +272,7 @@ describe('the page « Vérifier mon schéma »', () => {
     })
     expect(
       within(refused).getByText(
-        /Ce schéma utilise une batterie au lithium nue \(Li-ion, 18650\), le courant de la prise ou du secteur \(230 V\) et plusieurs sources à la fois\. .*pas une erreur de ta part\. Si c’est déjà monté ou branché, ne touche plus rien et appelle ton adulte\./,
+        /Ce schéma utilise une batterie au lithium nue \(Li-ion, 18650\), le courant de la prise ou du secteur \(230 V\) et plusieurs sources à la fois\. .*pas une erreur de ta part\. Si c’est déjà monté ou branché, ne touche plus rien, éloigne-toi et appelle ton adulte\./,
       ),
     ).toBeTruthy()
     // Which sources, when there are several.

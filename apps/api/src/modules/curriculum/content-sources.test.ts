@@ -4,12 +4,15 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   circuitLessons,
+  circuitStopConduct,
   courseSourceSchema,
   lessonPath,
   printSlipLessons,
   quizSourceSchema,
   toolsManifestSchema,
 } from '@promethee/contracts'
+import type { LessonNeeds, LessonRef } from '@promethee/contracts'
+import { z } from 'zod'
 import { describe, expect, it } from 'vitest'
 import { readRepoJson } from '../../scripts/cli.js'
 
@@ -157,4 +160,36 @@ describe('provided quizzes', () => {
       ).toBe(true)
     }
   })
+})
+
+describe('conduct when a part heats (T9)', () => {
+  it.each(['electrical-safety', 'run-on-batteries'])(
+    'is quoted word for word by the lesson %s, the page and the panel',
+    async (slug) => {
+      const refs: readonly LessonRef[] = (
+        circuitLessons as LessonNeeds
+      ).flatMap(({ lessons }) => lessons)
+      const ref = refs.find(({ lessonSlug }) => lessonSlug === slug)!
+      const course = await readRepoJson(
+        `content/${ref.courseSlug}/course.json`,
+        courseSourceSchema,
+      )
+      const lesson = course.modules
+        .find(({ slug: module }) => module === ref.moduleSlug)!
+        .lessons.find(({ slug: lesson }) => lesson === slug)!
+      for (const locale of ['fr', 'en'] as const) {
+        const text = lesson.translations[locale]!.steps.map(
+          ({ instruction }) => instruction,
+        ).join('\n')
+        expect(text, locale).toContain(circuitStopConduct[locale])
+        const messages = await readRepoJson(
+          `packages/i18n/src/messages/${locale}/inventory.json`,
+          z.record(z.string(), z.string()),
+        )
+        expect(messages.circuitStopRule, locale).toContain(
+          circuitStopConduct[locale],
+        )
+      }
+    },
+  )
 })

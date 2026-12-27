@@ -1345,7 +1345,9 @@ test('checks a described diagram, refuses the mains, tells a child of 10 the age
   await expect(disclaimer).toBeVisible()
   // The rule of the lessons if something heats, always in sight.
   await expect(
-    page.getByText(/ne touche plus rien et appelle l’adulte\. Le liquide/),
+    page.getByText(
+      /ne touche plus rien, éloigne-toi et appelle l’adulte\. Le liquide/,
+    ),
   ).toBeVisible()
   await expect(
     page.getByRole('link', { name: /Ouvrir CircuitJS/ }),

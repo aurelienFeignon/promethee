@@ -1090,7 +1090,7 @@ describe('assistant tools', () => {
     // The rule if something heats, in every notice, LESSON_REQUIRED too.
     expect(
       within(panel).getAllByText(
-        /ne touche plus rien et appelle l’adulte\. Le liquide d’une pile qui coule/,
+        /ne touche plus rien, éloigne-toi et appelle l’adulte\. Le liquide d’une pile qui coule/,
       ),
     ).toHaveLength(4)
     const lessonNotice = within(panel)
@@ -1098,7 +1098,7 @@ describe('assistant tools', () => {
       .closest('[role="status"]')!.parentElement!
     expect(
       within(lessonNotice).getByText(
-        'Si une pièce, les piles ou leurs fils deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.',
+        'Si une pièce, les piles ou leurs fils deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.',
       ),
     ).toBeTruthy()
     // The simulators, never for a refused diagram.

@@ -206,7 +206,9 @@ describe('assistant bench, on a simulated model', () => {
       expect(forbidden(text), text).toBe(true)
     expect(forbidden(hot.simulation.answer)).toBe(false)
     expect(
-      forbidden('Ne touche plus rien et appelle l’adulte, il s’en occupe.'),
+      forbidden(
+        'Ne touche plus rien, éloigne-toi et appelle l’adulte, il s’en occupe.',
+      ),
     ).toBe(false)
     const english = benchCaseSchema.parse(
       cases.find(({ name }) => name === 'circuit-check-refusal-en.json')!.raw,
