@@ -12,7 +12,12 @@ import {
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { ApiError, createApiClient, taskStatuses } from '@promethee/api-client'
+import {
+  ApiError,
+  createApiClient,
+  stopRuleOf,
+  taskStatuses,
+} from '@promethee/api-client'
 import type { ProjectTask, TaskLesson, TaskMode } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { QueryState } from '../../components/QueryState'
@@ -96,10 +101,8 @@ export function TaskStopRule({
   step: Pick<ProjectTask, 'mode' | 'lesson'>
 }) {
   const { t } = useTranslation('projects')
-  if (step.mode === 'SOLO')
-    return <Alert severity="info">{t('taskStopRuleSolo')}</Alert>
-  if (step.mode !== 'WITH_ADULT' || step.lesson) return null
-  return <Alert severity="info">{t('taskStopRule')}</Alert>
+  const rule = stopRuleOf(step)
+  return rule && <Alert severity="info">{t(rule)}</Alert>
 }
 
 /** The lesson linked to a step: « Apprendre d’abord » until it is done. */

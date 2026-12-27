@@ -9,7 +9,14 @@ import {
 } from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { ApiError, createApiClient } from '@promethee/api-client'
+import {
+  ApiError,
+  createApiClient,
+  proposalDecision,
+  proposalNeedsAdult,
+  proposalStaleCodes,
+  toggledSteps,
+} from '@promethee/api-client'
 import type { PlanProposal, PlanStep } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { ParentCodeField } from '../../components/ParentCodeField'
@@ -33,9 +40,6 @@ export const planProposalsKey = (userId: string, projectId: string) => [
   userId,
   projectId,
 ]
-
-/** The refusals after which the card is read again: it changed meanwhile. */
-const staleCodes = new Set(['PROPOSAL_CLOSED', 'HAZARD_REFUSED', 'CONFLICT'])
 
 const codeOf = (error: unknown) =>
   error instanceof ApiError ? error.code : null
@@ -124,21 +128,14 @@ function ProposalCard({
     onSettled: () => setCode(''),
     onError: (error) => {
       const code = codeOf(error)
-      if (code && staleCodes.has(code)) refresh()
+      if (code && proposalStaleCodes.has(code)) refresh()
     },
   })
   const busy = deciding.isPending
   const conflict = codeOf(deciding.error) === 'CONFLICT'
-  const needsAdult = proposal.steps.some(
-    (step) => accepted.has(step.id) && step.adultRequired,
-  )
+  const needsAdult = proposalNeedsAdult(proposal, accepted)
   const toggle = (stepId: string, checked: boolean) =>
-    setAccepted((current) => {
-      const next = new Set(current)
-      if (checked) next.add(stepId)
-      else next.delete(stepId)
-      return next
-    })
+    setAccepted((current) => toggledSteps(current, stepId, checked))
   return (
     <SurfacePanel labelId={id}>
       <Stack
@@ -247,10 +244,11 @@ export function PlanProposals({
     parentCode: string,
   ) {
     setAdded(null)
-    const result = await client.decidePlanProposal(projectId, proposal.id, {
-      steps: proposal.steps.map(({ id }) => ({ id, accept: accepted.has(id) })),
-      ...(parentCode && { parentCode }),
-    })
+    const result = await client.decidePlanProposal(
+      projectId,
+      proposal.id,
+      proposalDecision(proposal, accepted, parentCode),
+    )
     setAdded(result.created.length)
     await Promise.all([
       queryClient.invalidateQueries({ queryKey: key }),

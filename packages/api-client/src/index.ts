@@ -327,6 +327,7 @@ export type {
 } from '@promethee/contracts'
 
 export * from './agent-turn.js'
+export * from './plan-proposals.js'
 
 /** The server's description (`GET /info`), shared by every account. */
 export const infoKey = ['info'] as const

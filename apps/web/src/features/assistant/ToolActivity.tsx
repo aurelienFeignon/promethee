@@ -3,7 +3,11 @@ import BlockOutlined from '@mui/icons-material/BlockOutlined'
 import ManageSearchOutlined from '@mui/icons-material/ManageSearchOutlined'
 import { useTranslation } from 'react-i18next'
 import { Link as RouterLink } from 'react-router-dom'
-import { formatQuantity, toolCallMessage } from '@promethee/api-client'
+import {
+  formatQuantity,
+  projectPath,
+  toolCallMessage,
+} from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { circuitDisclaimer } from '@promethee/api-client'
 import type {
@@ -164,10 +168,7 @@ export function ProposalNotice({ notice }: { notice: AgentProposalNotice }) {
           <span>{t('proposalRefused', { count: notice.refused })}</span>
         )}
         {notice.proposalId && (
-          <Link
-            component={RouterLink}
-            to={`/projects/${encodeURIComponent(notice.projectId)}`}
-          >
+          <Link component={RouterLink} to={projectPath(notice.projectId)}>
             {t('proposalOpen')}
           </Link>
         )}
