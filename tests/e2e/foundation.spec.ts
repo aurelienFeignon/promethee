@@ -1,42 +1,91 @@
 import { expect, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
 
-test('validates the real API, local preferences and network recovery', async ({
+/**
+ * The learner journey of the foundation, one scenario per test. Each one
+ * signs in on its own page, and the learners whose progress matters have
+ * an account of their own (`start-api.mjs`): `tester` keeps an empty
+ * progress, `sketcher` plays the first lesson, `rereader` reviews it once
+ * completed, `progresser` reads its progress, `apprentice` is reviewed by
+ * its `mentor`, `crafter` files its parts.
+ */
+const firstSketch = '/paths/freecad/modules/discovery/lessons/first-sketch'
+
+const account = (page: Page) =>
+  page.getByRole('button', { name: /^(Mon compte|My account)$/ }).click()
+const closeAccount = (page: Page) =>
+  page.getByRole('button', { name: /^(Fermer|Close)$/ }).click()
+const signOut = async (page: Page) => {
+  await account(page)
+  await page.getByRole('button', { name: 'Se déconnecter' }).click()
+}
+/** Fills the sign-in form already on the page. */
+const fillSignIn = async (page: Page, login: string, password: string) => {
+  await page.getByLabel('E-mail ou identifiant').fill(login)
+  await page.getByLabel('Mot de passe').fill(password)
+  await page.getByRole('button', { name: 'Se connecter' }).click()
+}
+const signIn = async (page: Page, login: string, password: string) => {
+  await page.goto('/')
+  await fillSignIn(page, login, password)
+  await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()
+}
+/**
+ * Completes the first lesson through the API, its exercise passed or not,
+ * for the account signed in on `page`: the state a learner reaches at the
+ * end of the player.
+ */
+const completeFirstSketch = async (
+  page: Page,
+  { exercise }: { exercise: boolean },
+) => {
+  const headers = { origin: new URL(page.url()).origin }
+  const lesson = `/api/v1${firstSketch}`
+  if (exercise)
+    expect(
+      (
+        await page.request.post(`${lesson}/exercise`, {
+          headers,
+          data: { selected: 'b' },
+        })
+      ).ok(),
+    ).toBe(true)
+  expect(
+    (await page.request.post(`${lesson}/completion`, { headers })).ok(),
+  ).toBe(true)
+}
+const workshopLink = (page: Page, name: string) =>
+  page
+    .getByRole('navigation', { name: 'Navigation de l’atelier' })
+    .getByRole('link', { name, exact: true })
+// Each label of the bottom bar stays on one line and inside its tab.
+const expectBottomBar = async (page: Page, labels: string[]) => {
+  const bar = page.getByRole('navigation', {
+    name: /^(Navigation de l’atelier|Workshop navigation)$/,
+  })
+  await expect(bar.getByRole('link')).toHaveText(labels)
+  expect(
+    await bar.getByRole('link').evaluateAll((links) =>
+      links.map((link) => {
+        const range = document.createRange()
+        range.selectNodeContents(link.lastChild!)
+        const lines = new Set(
+          Array.from(range.getClientRects(), (rect) => Math.round(rect.top)),
+        ).size
+        return {
+          lines,
+          fits: link.scrollWidth <= link.clientWidth,
+          tall: link.getBoundingClientRect().height >= 48,
+        }
+      }),
+    ),
+  ).toEqual(labels.map(() => ({ lines: 1, fits: true, tall: true })))
+}
+
+test('signs in on the real API and keeps a profile photo', async ({
   page,
   request,
 }) => {
-  // The whole learner journey runs in one session and outgrows the default.
-  test.setTimeout(60_000)
-  const account = () =>
-    page.getByRole('button', { name: /^(Mon compte|My account)$/ }).click()
-  const closeAccount = () =>
-    page.getByRole('button', { name: /^(Fermer|Close)$/ }).click()
-  const signOut = async () => {
-    await account()
-    await page.getByRole('button', { name: 'Se déconnecter' }).click()
-  }
-  // Each label of the bottom bar stays on one line and inside its tab.
-  const expectBottomBar = async (labels: string[]) => {
-    const bar = page.getByRole('navigation', {
-      name: /^(Navigation de l’atelier|Workshop navigation)$/,
-    })
-    await expect(bar.getByRole('link')).toHaveText(labels)
-    expect(
-      await bar.getByRole('link').evaluateAll((links) =>
-        links.map((link) => {
-          const range = document.createRange()
-          range.selectNodeContents(link.lastChild!)
-          const lines = new Set(
-            Array.from(range.getClientRects(), (rect) => Math.round(rect.top)),
-          ).size
-          return {
-            lines,
-            fits: link.scrollWidth <= link.clientWidth,
-            tall: link.getBoundingClientRect().height >= 48,
-          }
-        }),
-      ),
-    ).toEqual(labels.map(() => ({ lines: 1, fits: true, tall: true })))
-  }
   const ready = await request.get('/health/ready')
   expect(await ready.json()).toEqual({ status: 'ready' })
   await page.emulateMedia({ colorScheme: 'dark' })
@@ -45,9 +94,7 @@ test('validates the real API, local preferences and network recovery', async ({
     page.getByRole('heading', { name: 'Connexion à l’atelier' }),
   ).toBeVisible()
   await expect(page.getByText('État de l’API')).toHaveCount(0)
-  await page.getByLabel('E-mail ou identifiant').fill('tester')
-  await page.getByLabel('Mot de passe').fill('test-only-password')
-  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await fillSignIn(page, 'tester', 'test-only-password')
   await expect(page.getByText('Bonjour Test Learner !')).toBeVisible()
   await expect(page.getByText('Connecté à Prométhée · API v1')).toBeVisible()
   await expect(page.getByText(/Rien à reprendre pour l’instant/)).toBeVisible()
@@ -71,7 +118,7 @@ test('validates the real API, local preferences and network recovery', async ({
     context.fillRect(0, 0, 24, 16)
     return canvas.toDataURL('image/png').split(',')[1]!
   })
-  await account()
+  await account(page)
   await expect(
     page.getByRole('button', { name: 'Ajouter une photo de profil' }),
   ).toBeEnabled()
@@ -81,42 +128,48 @@ test('validates the real API, local preferences and network recovery', async ({
     buffer: Buffer.from(png, 'base64'),
   })
   await expect(page.getByText('Photo de profil enregistrée.')).toBeVisible()
-  await closeAccount()
+  await closeAccount(page)
   const avatar = page.getByRole('button', { name: 'Mon compte' }).locator('img')
   await expect(avatar).toHaveAttribute('src', /^data:image\/jpeg;base64,/)
   await page.reload()
   await expect(avatar).toHaveAttribute('src', /^data:image\/jpeg;base64,/)
-  await account()
+  await account(page)
   await page.getByRole('button', { name: 'Retirer la photo' }).click()
   await expect(page.getByText('Photo de profil retirée.')).toBeVisible()
-  await closeAccount()
+  await closeAccount(page)
   await expect(avatar).toHaveCount(0)
+})
 
+test('keeps the local preferences and recovers from a network error', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await signIn(page, 'tester', 'test-only-password')
   const apiResponse = page.waitForResponse(
     (response) =>
       response.url().endsWith('/api/v1/info') &&
       response.request().headers()['accept-language'] === 'en',
   )
-  await account()
+  await account(page)
   await page.getByLabel('Langue').selectOption('en')
-  await closeAccount()
+  await closeAccount(page)
   expect((await apiResponse).headers()['content-language']).toBe('en')
   await expect(page.getByText('Connected to Prométhée · API v1')).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr')
 
-  await account()
+  await account(page)
   await page.getByLabel('Theme').selectOption('light')
   await expect(page.locator('html')).toHaveClass(/light/)
   await page.reload()
-  await account()
+  await account(page)
   await expect(page.getByLabel('Language')).toHaveValue('en')
   await expect(page.getByLabel('Theme')).toHaveValue('light')
   await expect(page.locator('html')).toHaveClass(/light/)
   await page.getByLabel('Theme').selectOption('dark')
   await expect(page.locator('html')).toHaveClass(/dark/)
   await page.getByLabel('Theme').selectOption('system')
-  await closeAccount()
+  await closeAccount(page)
   await page.emulateMedia({ colorScheme: 'light' })
   await expect(page.locator('html')).toHaveClass(/light/)
 
@@ -126,6 +179,15 @@ test('validates the real API, local preferences and network recovery', async ({
   await page.unroute('**/api/v1/info')
   await page.getByRole('button', { name: 'Try again' }).click()
   await expect(page.getByText('Connected to Prométhée · API v1')).toBeVisible()
+})
+
+test('browses the paths by age, then reads a lesson on a small screen', async ({
+  page,
+}) => {
+  await signIn(page, 'tester', 'test-only-password')
+  await account(page)
+  await page.getByLabel('Langue').selectOption('en')
+  await closeAccount(page)
   await page.getByRole('link', { name: 'Paths', exact: true }).click()
   await expect(
     page.getByRole('heading', { name: '3D Design — FreeCAD' }),
@@ -210,11 +272,17 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     workshopNavigation.getByRole('link', { name: 'Home', exact: true }),
   ).toHaveCSS('color', 'rgb(224, 192, 177)')
-  await expectBottomBar(['Home', 'Paths', 'Projects', 'Library', 'Progress'])
-  await account()
+  await expectBottomBar(page, [
+    'Home',
+    'Paths',
+    'Projects',
+    'Library',
+    'Progress',
+  ])
+  await account(page)
   await page.getByLabel('Language').selectOption('fr')
-  await closeAccount()
-  await expectBottomBar([
+  await closeAccount(page)
+  await expectBottomBar(page, [
     'Accueil',
     'Parcours',
     'Projets',
@@ -236,7 +304,14 @@ test('validates the real API, local preferences and network recovery', async ({
   expect(
     await page.locator('body').evaluate((body) => body.scrollWidth),
   ).toBeLessThanOrEqual(390)
-  await page.reload()
+})
+
+test('bookmarks a step, then plays the lesson to its end with the keyboard', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await signIn(page, 'sketcher', 'sketcher-test-password')
+  await page.goto(firstSketch)
   await expect(
     page.getByRole('heading', { name: 'Créer sa première esquisse' }),
   ).toBeVisible()
@@ -246,12 +321,7 @@ test('validates the real API, local preferences and network recovery', async ({
     page.getByRole('link', { name: 'Reprendre à l’étape 2' }),
   ).toBeVisible()
   // The dashboard card resumes the bookmarked step in the player.
-  const lessonUrl = new URL(page.url()).pathname
-  const workshopLink = (name: string) =>
-    page
-      .getByRole('navigation', { name: 'Navigation de l’atelier' })
-      .getByRole('link', { name, exact: true })
-  await workshopLink('Accueil').click()
+  await workshopLink(page, 'Accueil').click()
   const resumeCard = page.getByRole('region', {
     name: 'Reprendre mon apprentissage',
   })
@@ -266,8 +336,7 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('heading', { level: 2, name: 'Dessiner le rectangle' }),
   ).toBeFocused()
-  await page.goto(lessonUrl)
-  await page.reload()
+  await page.goto(firstSketch)
   const lessonSteps = page.getByRole('region', { name: 'Étapes de la leçon' })
   await expect(lessonSteps.getByText('Repère 2 / 4')).toBeVisible()
   await expect(
@@ -340,6 +409,17 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(page.getByText('Bonne réponse', { exact: true })).toBeVisible()
   await expect(page.getByText('Leçon terminée', { exact: true })).toBeVisible()
   await expect(lessonSteps.getByText('4 / 4 faites')).toBeVisible()
+})
+
+test('reviews a completed lesson from its first step, then resumes the review', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await signIn(page, 'rereader', 'rereader-test-password')
+  await completeFirstSketch(page, { exercise: true })
+  await page.goto(firstSketch)
+  const stepHeading = (name: string) =>
+    page.getByRole('heading', { level: 2, name })
   // A completed lesson is reviewed from its first step.
   await page.getByRole('link', { name: 'Revoir la leçon' }).click()
   await expect(stepHeading('Choisir le plan')).toBeFocused()
@@ -381,8 +461,14 @@ test('validates the real API, local preferences and network recovery', async ({
     }),
   ).toBeVisible()
   await expect(page.getByText('Leçon 2 sur 2', { exact: true })).toBeVisible()
+})
+
+test('shows the progress after the first lesson', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await signIn(page, 'progresser', 'progresser-test-password')
+  await completeFirstSketch(page, { exercise: true })
   // Progress after the first lesson: catalog card, module path and resume.
-  await workshopLink('Parcours').click()
+  await workshopLink(page, 'Parcours').click()
   const pathCard = page
     .getByRole('article')
     .filter({ hasText: 'Conception 3D — FreeCAD' })
@@ -402,7 +488,10 @@ test('validates the real API, local preferences and network recovery', async ({
       .getByRole('region', { name: 'De l’esquisse à la pièce' })
       .getByText('Module 2 · À découvrir'),
   ).toBeVisible()
-  await workshopLink('Accueil').click()
+  await workshopLink(page, 'Accueil').click()
+  const resumeCard = page.getByRole('region', {
+    name: 'Reprendre mon apprentissage',
+  })
   await expect(
     resumeCard.getByRole('heading', {
       name: 'Vérifier les contraintes d’une esquisse',
@@ -447,6 +536,13 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('heading', { name: 'Créer sa première esquisse' }),
   ).toBeVisible()
+})
+
+test('creates a shared project, moves its task, then signs out', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await signIn(page, 'tester', 'test-only-password')
   await page.getByRole('link', { name: 'Projets', exact: true }).click()
   // The projects belong to the whole workshop and the other specs run in
   // parallel: the list may already hold theirs. Vitest covers the empty one.
@@ -483,7 +579,7 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('link', { name: 'Construire notre robot' }),
   ).toBeVisible()
-  await signOut()
+  await signOut(page)
   await expect(
     page.getByRole('heading', { name: 'Connexion à l’atelier' }),
   ).toBeVisible()
@@ -491,9 +587,17 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     page.getByRole('heading', { name: 'Connexion à l’atelier' }),
   ).toBeVisible()
-  await page.getByLabel('E-mail ou identifiant').fill('reviewer@example.com')
-  await page.getByLabel('Mot de passe').fill('admin-test-password')
-  await page.getByRole('button', { name: 'Se connecter' }).click()
+})
+
+test('an adult validates the autonomy, then the mastery of its child', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  // The child passed the exercise and completed the lesson.
+  await signIn(page, 'apprentice', 'apprentice-test-password')
+  await completeFirstSketch(page, { exercise: true })
+  await signOut(page)
+  await fillSignIn(page, 'mentor@example.com', 'mentor-test-password')
   await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()
   // The former address still leads to the skills.
   await page.goto('/skills')
@@ -507,18 +611,14 @@ test('validates the real API, local preferences and network recovery', async ({
   await page.getByRole('checkbox', { name: /J’ai vu cette personne/ }).check()
   await page.getByRole('button', { name: 'Valider l’autonomie' }).click()
   await expect(page.getByText(/Validée le/)).toBeVisible()
-  await signOut()
-  await page.getByLabel('E-mail ou identifiant').fill('tester')
-  await page.getByLabel('Mot de passe').fill('test-only-password')
-  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await signOut(page)
+  await fillSignIn(page, 'apprentice', 'apprentice-test-password')
   await expect(page.getByText('Autonomie', { exact: true })).toBeVisible()
   await expect(
     page.getByRole('heading', { name: 'Défi de maîtrise' }),
   ).toBeVisible()
-  await signOut()
-  await page.getByLabel('E-mail ou identifiant').fill('reviewer@example.com')
-  await page.getByLabel('Mot de passe').fill('admin-test-password')
-  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await signOut(page)
+  await fillSignIn(page, 'mentor@example.com', 'mentor-test-password')
   await expect(
     page.getByRole('button', { name: 'Valider la maîtrise' }),
   ).toBeDisabled()
@@ -527,11 +627,27 @@ test('validates the real API, local preferences and network recovery', async ({
     .check()
   await page.getByRole('button', { name: 'Valider la maîtrise' }).click()
   await expect(page.getByText(/Maîtrise validée le/)).toBeVisible()
-  await signOut()
-  await page.getByLabel('E-mail ou identifiant').fill('tester')
-  await page.getByLabel('Mot de passe').fill('test-only-password')
-  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await signOut(page)
+  await fillSignIn(page, 'apprentice', 'apprentice-test-password')
   await expect(page.getByText('Maîtrise', { exact: true })).toBeVisible()
+})
+
+/**
+ * Before the template spec below, which uploads to the library: this one
+ * expects an empty library.
+ */
+test('files a part in the library, a project and a lesson', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await signIn(page, 'crafter', 'crafter-test-password')
+  // A completed lesson, listed in the history, and a project to file into.
+  await completeFirstSketch(page, { exercise: false })
+  const created = await page.request.post('/api/v1/projects', {
+    headers: { origin: new URL(page.url()).origin },
+    data: { title: 'Exposer nos pièces', description: '' },
+  })
+  expect(created.ok()).toBe(true)
   await page.getByRole('link', { name: 'Bibliothèque' }).click()
   await expect(
     page.getByText('Aucun fichier STL dans l’atelier.'),
@@ -574,14 +690,14 @@ test('validates the real API, local preferences and network recovery', async ({
   await page.getByRole('link', { name: 'Télécharger test.stl' }).click()
   expect((await download).suggestedFilename()).toBe('test.stl')
   await page.getByRole('link', { name: 'Projets', exact: true }).click()
-  await page.getByRole('link', { name: 'Construire notre robot' }).click()
+  await page.getByRole('link', { name: 'Exposer nos pièces' }).click()
   const projectFiles = page.getByRole('region', { name: 'Fichiers du projet' })
   await expect(
     projectFiles.getByText('Aucun fichier rattaché à ce projet.'),
   ).toBeVisible()
   await projectFiles
     .getByLabel('Fichier de la bibliothèque')
-    .selectOption({ label: 'test.stl · déposé par Test Learner' })
+    .selectOption({ label: 'test.stl · déposé par Test Crafter' })
   await projectFiles
     .getByRole('button', { name: 'Rattacher le fichier' })
     .click()
@@ -592,7 +708,7 @@ test('validates the real API, local preferences and network recovery', async ({
     projectFiles.getByRole('heading', { name: 'test.stl' }),
   ).toBeVisible()
   await expect(
-    projectFiles.getByText('Rattaché par Test Learner'),
+    projectFiles.getByText('Rattaché par Test Crafter'),
   ).toBeVisible()
   await page.reload()
   const projectPreview = projectFiles.getByRole('button', {
@@ -655,12 +771,10 @@ test('validates the real API, local preferences and network recovery', async ({
   await expect(
     realization.getByRole('heading', { name: 'Ma réalisation' }),
   ).toBeFocused()
-  await signOut()
-  await page.getByLabel('E-mail ou identifiant').fill('reviewer@example.com')
-  await page.getByLabel('Mot de passe').fill('admin-test-password')
-  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await signOut(page)
+  await fillSignIn(page, 'reviewer@example.com', 'admin-test-password')
   await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()
-  await page.goto('/paths/freecad/modules/discovery/lessons/first-sketch')
+  await page.goto(firstSketch)
   await expect(
     page
       .getByRole('region', { name: 'Ma réalisation' })
@@ -833,7 +947,7 @@ test('keeps the welcome headline large and long chip labels inside their pill', 
 })
 
 /**
- * A reviewed 3D template (ADR 0006, T7), after the journey above that
+ * A reviewed 3D template (ADR 0006, T7), after the filing test above that
  * expects an empty library: the pinned OpenSCAD build renders it in a Web
  * Worker, manifold-3d checks it, the API checks it again on upload.
  */
