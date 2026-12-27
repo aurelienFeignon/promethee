@@ -108,6 +108,9 @@ const accounts = [
     'mentor@example.com',
   ),
   child('crafter', 'Test Crafter', 'crafter-test-password'),
+  // A learner of its own for the quiz of a lesson (ADR 0006, « Précisions
+  // des quiz »): its lessons and its attempts never show up elsewhere.
+  child('quizzer', 'Test Quizzer', 'quizzer-test-password'),
 ]
 const seed = spawnSync(
   'pnpm',
@@ -125,11 +128,6 @@ const seed = spawnSync(
   },
 )
 if (seed.status !== 0) process.exit(seed.status ?? 1)
-
-// A learner of its own for the quiz of a lesson (ADR 0006, « Précisions
-// des quiz »): its lessons and its attempts never show up elsewhere.
-const seedQuizzer = child('quizzer', 'Test Quizzer', 'quizzer-test-password')
-if (seedQuizzer.status !== 0) process.exit(seedQuizzer.status ?? 1)
 
 const publish = spawnSync(
   'pnpm',

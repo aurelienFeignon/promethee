@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
+import { cubeStl } from '../../apps/api/src/test/stl'
 import { callApi, signIn } from './helpers'
 
 /**
@@ -1198,56 +1199,46 @@ test('gives the print slip to the adult, the lesson first to the child', async (
 
 /**
  * The quiz of a lesson that opens a tool (ADR 0006, « Précisions des
- * quiz »), on the file the adult checked above: a child who completed the
- * three lessons of the slip still learns first until the quiz of the
- * slicing lesson is passed. It misses it, reads why, tries again, passes
- * it, and the slip opens.
+ * quiz »): a child who completed the three lessons of the print slip still
+ * learns first until the quiz of the slicing lesson is passed. It misses
+ * it, reads why, tries again, passes it, and the slip opens. The lessons
+ * and the file are set up by the API: the test is about the quiz.
  */
 test('opens the print slip once the quiz of its lesson is passed', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
-  const prepare = async () => {
-    await page.getByRole('link', { name: 'Bibliothèque' }).first().click()
-    await page
-      .getByRole('link', { name: 'Préparer l’impression de phone-stand.stl' })
-      .first()
-      .click()
-  }
+  test.setTimeout(60_000)
+  const course = '/paths/3d-printer-start/modules'
+  const slicing = `${course}/my-own-print/lessons/slice-calibration-cube`
+  await signIn(page, 'quizzer', 'quizzer-test-password')
+  for (const lesson of [
+    'prepare-workshop/lessons/workshop-rules',
+    'first-print/lessons/print-preloaded-model',
+    'my-own-print/lessons/slice-calibration-cube',
+  ])
+    await callApi(page, 'post', `${course}/${lesson}/completion`)
+  const upload = await page.request.post('/api/v1/artifacts', {
+    headers: {
+      origin: new URL(page.url()).origin,
+      'content-type': 'application/octet-stream',
+      'x-artifact-name': 'quiz-cube.stl',
+    },
+    data: cubeStl(20),
+  })
+  expect(upload.status()).toBe(201)
+  const { id } = (await upload.json()) as { id: string }
+  const slip = `/library/${id}/print`
   const lessonsFirst = page.getByRole('heading', {
     level: 1,
     name: 'Apprendre d’abord',
   })
-  const slicing =
-    '/paths/3d-printer-start/modules/my-own-print/lessons/slice-calibration-cube'
-  await page.goto('/')
-  await page.getByLabel('E-mail ou identifiant').fill('quizzer')
-  await page.getByLabel('Mot de passe').fill('quizzer-test-password')
-  await page.getByRole('button', { name: 'Se connecter' }).click()
-  await page.getByRole('link', { name: 'Bibliothèque' }).first().waitFor()
-  // The rules and starting a print, done: the quiz is only on the slicing.
-  const origin = new URL(page.url()).origin
-  for (const lesson of [
-    'prepare-workshop/lessons/workshop-rules',
-    'first-print/lessons/print-preloaded-model',
-  ]) {
-    const done = await page.request.post(
-      `/api/v1/paths/3d-printer-start/modules/${lesson}/completion`,
-      { headers: { origin } },
-    )
-    expect(done.status()).toBe(200)
-  }
-  await prepare()
+
+  // Completed, the quiz not passed: the slip leads to the lesson.
+  await page.goto(slip)
   await expect(lessonsFirst).toBeVisible()
   const open = page.getByRole('link', { name: 'Ouvrir la leçon' })
   await expect(open).toHaveAttribute('href', slicing)
   await open.click()
-  await page
-    .getByRole('button', { name: 'Marquer la leçon comme terminée' })
-    .click()
-  await expect(
-    page.getByRole('status').filter({ hasText: /^Leçon terminée$/ }),
-  ).toBeVisible()
 
   const quiz = page.getByRole('region', { name: 'Quiz' })
   const answer = (question: string, choice: string) =>
@@ -1278,8 +1269,8 @@ test('opens the print slip once the quiz of its lesson is passed', async ({
     'Juste',
   ])
 
-  // Completed, the quiz missed: the slip still waits for it.
-  await prepare()
+  // The quiz missed: the slip still waits for it.
+  await page.goto(slip)
   await expect(lessonsFirst).toBeVisible()
   await page.getByRole('link', { name: 'Ouvrir la leçon' }).click()
   await quiz.getByRole('button', { name: 'Réessayer' }).click()
@@ -1297,9 +1288,9 @@ test('opens the print slip once the quiz of its lesson is passed', async ({
   ).toBeVisible()
   await expect(quiz.getByText('Réussi', { exact: true })).toBeVisible()
 
-  await prepare()
+  await page.goto(slip)
   await expect(
-    page.getByRole('heading', { level: 1, name: 'phone-stand.stl' }),
+    page.getByRole('heading', { level: 1, name: 'quiz-cube.stl' }),
   ).toBeVisible()
   await expect(
     page.getByText('Maillage fermé : contrôlé par manifold-3d.'),
