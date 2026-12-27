@@ -21,6 +21,7 @@ import {
 import {
   crossedAgeBounds,
   errorCode,
+  helpPaths,
   isTextParameter,
   numberParameters,
   openscadDefines,
@@ -42,7 +43,6 @@ import { PageHeading } from '../../components/PageHeading'
 import { ParentCodeField } from '../../components/ParentCodeField'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { CourseAudience } from '../curriculum/CourseAudience'
-import { helpPaths } from '../help/HelpPages'
 import { parseBinaryStl } from '../library/stl'
 import { StlPreview } from '../library/StlPreview'
 import { findTemplate } from './catalog'

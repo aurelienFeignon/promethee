@@ -11,7 +11,12 @@ import {
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { errorCode, signInIdentifier } from '@promethee/api-client'
+import {
+  accountPaths,
+  errorCode,
+  helpPaths,
+  signInIdentifier,
+} from '@promethee/api-client'
 import type { Profile } from '@promethee/api-client'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useApiClient } from '../../api'
@@ -33,7 +38,7 @@ import { Preferences } from '../../components/Preferences'
 import { DevicesPanel } from './DevicesPanel'
 import { useRealtimeEvents } from '../realtime/useRealtimeEvents'
 import { credentialsPath } from '@promethee/api-client'
-import { AccountLinks, accountPaths } from '../accounts/AccountLinks'
+import { AccountLinks } from '../accounts/AccountLinks'
 import { CredentialsPage } from '../accounts/CredentialsPage'
 import { AssistantAction } from '../assistant/AssistantAction'
 import { AssistantSubjectProvider } from '../assistant/AssistantSubject'
@@ -42,12 +47,7 @@ import { FamilyPage } from '../accounts/FamilyPage'
 import { SignUpForm } from '../accounts/SignUpForm'
 import { TransparencyPage } from '../accounts/TransparencyPage'
 import { WaitingPage } from '../accounts/WaitingPage'
-import {
-  AboutPage,
-  AiDataPage,
-  EmergencyPage,
-  helpPaths,
-} from '../help/HelpPages'
+import { AboutPage, AiDataPage, EmergencyPage } from '../help/HelpPages'
 import { sessionKey } from './sessionKey'
 
 // The player and its animations load only when a lesson is played.

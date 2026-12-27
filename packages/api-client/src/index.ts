@@ -71,6 +71,7 @@ import {
 import { utf8Decoder } from './utf8.js'
 import type {
   PlanDecision,
+  AccountPage,
   ApiErrorBody,
   ApiErrorCode,
   ConsumptionInput,
@@ -140,6 +141,7 @@ export type {
   AssistantGrantInput,
   ChildAssistant,
   OwnAssistant,
+  EmergencyNumber,
   ParentCodeState,
   PrivilegeMode,
   AgentContext,
@@ -334,6 +336,17 @@ export const infoKey = ['info'] as const
  * never in the app (ADR 0004 amended, ADR 0006 « Précisions de T2 »).
  */
 export const credentialsPath = '/account/assistant'
+
+/**
+ * The account pages of the site. The app sends a parent to « Famille et
+ * droits » there: the child's assistant opens and its conversations are
+ * read on the site only (ADR 0006, T5).
+ */
+export const accountPaths: Record<AccountPage, string> = {
+  family: '/account/family',
+  approvals: '/account/approvals',
+  transparency: '/account/transparency',
+}
 
 /** Query keys shared by the site and the app, per signed-in adult. */
 export const childrenKey = (userId: string) => ['children', userId] as const

@@ -6,6 +6,7 @@ import type {
   AgentProposalNotice,
   AgentTemplateNotice,
   AgentToolEvent,
+  OwnAssistant,
 } from '@promethee/contracts'
 
 /**
@@ -113,5 +114,87 @@ export function withToolEvent(
     templates: add(known.templates, event.template),
     prints: add(known.prints, event.print),
     circuits: add(known.circuits, event.circuit),
+  }
+}
+
+/**
+ * A child reads its conversations once its assistant is open and agreed
+ * (ADR 0006, T5): before, no request reaches the assistant. An adult
+ * (`undefined`) always does.
+ */
+export const childReachable = (learner: OwnAssistant | null | undefined) =>
+  learner === undefined || Boolean(learner?.assented)
+
+/** The card that stands in for a child's conversation (ADR 0006, T5). */
+export type ChildGateCard = 'locked' | 'assent' | 'code'
+
+/**
+ * Where the panel of a child stands, the same on the site and the app. A
+ * session the API closed, after an escalation or in another sign-in, is
+ * `ended`: it stays readable, never written to. In WITH_ADULT mode, a
+ * session opens with the parent code, once the list says which one is
+ * shown. An adult has no gate.
+ */
+export function childGate({
+  learner,
+  problem,
+  current,
+  loading,
+  sessionOpen,
+  listed,
+}: {
+  /** The child's assistant, null when closed; undefined for an adult. */
+  learner: OwnAssistant | null | undefined
+  /** The code of the problem shown, if any. */
+  problem: string | undefined
+  /** The conversation shown, null for a new one. */
+  current: string | null
+  /** The conversation shown is still being read. */
+  loading: boolean
+  /** The conversation shown takes messages (its `current` flag). */
+  sessionOpen: boolean
+  /** The conversation shown is chosen, or the list read. */
+  listed: boolean
+}): { ended: boolean; card: ChildGateCard | null } {
+  if (learner === undefined) return { ended: false, card: null }
+  const ended =
+    problem === 'childSessionEnded' ||
+    (Boolean(current) && !loading && !sessionOpen)
+  const needsCode =
+    learner?.mode === 'WITH_ADULT' &&
+    learner.assented &&
+    listed &&
+    !loading &&
+    (!current || !sessionOpen)
+  return {
+    ended,
+    card: !learner
+      ? 'locked'
+      : !learner.assented
+        ? 'assent'
+        : needsCode
+          ? 'code'
+          : null,
+  }
+}
+
+/**
+ * What the end of a child's turn tells its panel: `closed` when the parent
+ * closed the assistant meanwhile (the stream stopped, or the API refused
+ * the turn), and the profile is read again; `sessionClosed` when the API
+ * ended the session, so that a new one opens (with the parent code in
+ * WITH_ADULT mode). Nothing for an adult.
+ */
+export function childTurnOutcome(
+  child: boolean,
+  {
+    failure,
+    code,
+  }: { failure?: AgentMessage['failure'] | undefined; code?: string },
+) {
+  return {
+    closed:
+      child && (failure === 'ACCESS_LOST' || code === 'PRIVILEGE_REQUIRED'),
+    sessionClosed: child && code === 'SESSION_CLOSED',
   }
 }

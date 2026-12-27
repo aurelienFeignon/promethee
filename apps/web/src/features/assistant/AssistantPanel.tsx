@@ -37,7 +37,10 @@ import {
   agentModels,
   agentUsageKey,
   assistantNoticeVersion,
+  childGate,
   childProblemOf,
+  childReachable,
+  childTurnOutcome,
   defaultAgentModel,
   errorCode,
   isEnded,
@@ -262,7 +265,7 @@ export function AssistantPanel({
   const [gateBusy, setGateBusy] = useState(false)
   const child = learner !== undefined
   // A child reads its conversations once its assistant is open and agreed.
-  const reachable = !child || Boolean(learner?.assented)
+  const reachable = childReachable(learner)
 
   const conversations = useQuery({
     queryKey: agentConversationsKey(userId),
@@ -291,18 +294,14 @@ export function AssistantPanel({
     : ((credentialId || keys[0]?.id) ?? '')
   // A child's conversation takes messages in the session that opened it.
   const sessionOpen = conversation?.current !== false
-  const listed = chosen !== undefined || conversations.isSuccess
-  // A session the API closed, after an escalation or in another sign-in.
-  const ended =
-    child &&
-    (problem?.code === 'childSessionEnded' ||
-      (Boolean(current) && !loading && !sessionOpen))
-  const needsCode =
-    learner?.mode === 'WITH_ADULT' &&
-    learner.assented &&
-    listed &&
-    !loading &&
-    (!current || !sessionOpen)
+  const { ended, card } = childGate({
+    learner,
+    problem: problem?.code,
+    current,
+    loading,
+    sessionOpen,
+    listed: chosen !== undefined || conversations.isSuccess,
+  })
 
   // The question field takes the focus once the panel opens; MUI gives it
   // back to the button that opened it on close.
@@ -399,12 +398,12 @@ export function AssistantPanel({
       })
       // Cut before its end: the text received so far is stored.
       if (!final) setProblem({ code: 'failure_DISCONNECTED' })
-      else closed = child && final.failure === 'ACCESS_LOST'
+      else ({ closed } = childTurnOutcome(child, final))
     } catch (error) {
-      const code = errorCode(error)
-      closed = child && code === 'PRIVILEGE_REQUIRED'
+      const outcome = childTurnOutcome(child, { code: errorCode(error) })
+      closed = outcome.closed
       // The session ended: WITH_ADULT asks the parent code again.
-      if (child && code === 'SESSION_CLOSED') setChosen(null)
+      if (outcome.sessionClosed) setChosen(null)
       setProblem(child ? childProblemOf(error) : problemOf(error))
     } finally {
       if (closed) {
@@ -523,21 +522,22 @@ export function AssistantPanel({
     </Alert>
   )
   /** The card that stands in for the conversation, for a child. */
-  const gate = !child ? null : !learner ? (
-    <LockedCard closed={problem?.code === 'childClosed'} />
-  ) : !learner.assented ? (
-    <AssentCard
-      busy={gateBusy}
-      problem={problemAlert}
-      onAssent={() => void assent()}
-    />
-  ) : needsCode ? (
-    <ParentCodeGate
-      busy={gateBusy}
-      problem={problemAlert ?? (ended && endedAlert)}
-      onStart={startSession}
-    />
-  ) : null
+  const gate =
+    card === 'locked' ? (
+      <LockedCard closed={problem?.code === 'childClosed'} />
+    ) : card === 'assent' ? (
+      <AssentCard
+        busy={gateBusy}
+        problem={problemAlert}
+        onAssent={() => void assent()}
+      />
+    ) : card === 'code' ? (
+      <ParentCodeGate
+        busy={gateBusy}
+        problem={problemAlert ?? (ended && endedAlert)}
+        onStart={startSession}
+      />
+    ) : null
 
   return (
     <Drawer

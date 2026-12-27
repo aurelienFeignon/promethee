@@ -1,14 +1,12 @@
 import { Button, Stack } from '@mui/material'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { accountPages, credentialsPath } from '@promethee/api-client'
-import type { AccountPage, Profile } from '@promethee/api-client'
-
-export const accountPaths: Record<AccountPage, string> = {
-  family: '/account/family',
-  approvals: '/account/approvals',
-  transparency: '/account/transparency',
-}
+import {
+  accountPages,
+  accountPaths,
+  credentialsPath,
+} from '@promethee/api-client'
+import type { Profile } from '@promethee/api-client'
 
 /** Account settings pages, outside the five destinations of the nav. */
 export function AccountLinks({ profile }: { profile: Profile }) {

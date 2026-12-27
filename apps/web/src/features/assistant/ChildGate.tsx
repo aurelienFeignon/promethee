@@ -4,11 +4,10 @@ import { Alert, Box, Button, Stack, Typography } from '@mui/material'
 import LockOutlined from '@mui/icons-material/LockOutlined'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { assistantNotice } from '@promethee/api-client'
+import { assistantNotice, helpPaths } from '@promethee/api-client'
 import { ParentCodeField } from '../../components/ParentCodeField'
 import { resolveLocale } from '@promethee/i18n'
 import { raisedSx } from '../../theme'
-import { helpPaths } from '../help/HelpPages'
 
 /**
  * The two help pages a child may need beside its assistant: whom to call

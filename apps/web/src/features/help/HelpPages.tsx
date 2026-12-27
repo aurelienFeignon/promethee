@@ -5,15 +5,11 @@ import {
   emergencyByText as byText,
   emergencyConduct as conduct,
   emergencyNumbers,
-  helpPaths,
   openscadVersion,
 } from '@promethee/api-client'
 import { PageHeading } from '../../components/PageHeading'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { raisedSx } from '../../theme'
-
-/** Static help pages of the signed-in site, outside the navigation (T5). */
-export { helpPaths }
 
 /** Whom to call now: the child's adult first, then the free numbers. */
 export function EmergencyPage() {
