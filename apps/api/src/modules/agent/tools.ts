@@ -83,6 +83,7 @@ export interface ToolSources {
     | 'getPublishedLesson'
     | 'findPublishedLessonId'
     | 'getCompletion'
+    | 'getQuizPass'
   >
   inventory: Pick<InventoryRepository, 'list' | 'get'>
   projects: Pick<ProjectsRepository, 'list' | 'get' | 'listTasks'>

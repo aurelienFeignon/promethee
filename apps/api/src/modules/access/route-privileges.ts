@@ -116,6 +116,9 @@ export const routePrivileges: Readonly<Record<string, AccessRule>> = {
   [`POST ${lesson}/bookmark`]: codes('courses.read', 'progress.write'),
   [`GET ${lesson}/exercise`]: codes('courses.read'),
   [`POST ${lesson}/exercise`]: codes('courses.read', 'progress.write'),
+  // The quiz of a lesson that opens a tool (ADR 0006, « Précisions des quiz »).
+  [`GET ${lesson}/quiz`]: codes('courses.read'),
+  [`POST ${lesson}/quiz/attempts`]: codes('courses.read', 'progress.write'),
   [`GET ${lesson}/realization`]: codes('progress.write', 'library.read'),
   [`PUT ${lesson}/realization`]: codes('progress.write', 'library.read'),
   [`DELETE ${lesson}/realization`]: codes('progress.write', 'library.read'),

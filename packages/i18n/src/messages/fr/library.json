@@ -108,7 +108,7 @@
   "printSummary": "Ce bon reprend les leçons mot pour mot. Prométhée n’envoie rien à l’imprimante : seul l’adulte lance l’impression, sur l’écran de la machine.",
   "printLoading": "Contrôle du fichier…",
   "printLessonTitle": "Apprendre d’abord",
-  "printLessonRequired": "Avant le bon d’impression, fais d’abord avec ton adulte les leçons qui manquent : les règles de l’atelier, le lancement d’une impression et « Choisir le profil et trancher le cube » (Premiers pas avec l’imprimante 3D).",
+  "printLessonRequired": "Avant le bon d’impression, termine d’abord avec ton adulte les leçons qui manquent, et réussis leur quiz quand elles en ont un : les règles de l’atelier, le lancement d’une impression et « Choisir le profil et trancher le cube » (Premiers pas avec l’imprimante 3D).",
   "printLessonOpen": "Ouvrir la leçon",
   "printCheck_NOT_MANIFOLD": "Le maillage n’est pas fermé : la pièce ne peut pas être imprimée telle quelle. Ce n’est pas ta faute : montre-le à ton adulte.",
   "printCheck_OUT_OF_BED": "La pièce mesure {x, number} × {y, number} × {z, number} mm : elle dépasse le plateau. Ce n’est pas ta faute : montre-la à ton adulte.",

@@ -16,6 +16,8 @@ import {
   projectsSchema,
   exerciseSchema,
   exerciseResultSchema,
+  quizSchema,
+  quizAttemptSchema,
   historySchema,
   completionSchema,
   rewardsSchema,
@@ -73,6 +75,7 @@ import type {
   ConsumptionInput,
   DeviceSignIn,
   ExerciseChoice,
+  QuizAnswers,
   MaterialShortage,
   ProjectMaterialInput,
   ProjectMaterialUpdate,
@@ -173,6 +176,9 @@ export type {
   CourseProgress,
   ProgressStatus,
   ExerciseChoice,
+  Quiz,
+  QuizAnswers,
+  QuizAttempt,
   ProjectTask,
   ProjectArtifact,
   PracticalStage,
@@ -896,6 +902,31 @@ export function createApiClient(options: ClientOptions) {
           payload: { selected },
         }),
         exerciseResultSchema,
+      ),
+    /** The quiz of a lesson that opens a tool; null without one. */
+    getQuiz: (
+      course: string,
+      module: string,
+      lesson: string,
+      signal?: AbortSignal,
+    ) =>
+      parse(
+        request(lessonPath(course, module, lesson) + '/quiz', { signal }),
+        quizSchema.nullable(),
+      ),
+    /** Sends an attempt; the API corrects it. */
+    attemptQuiz: (
+      course: string,
+      module: string,
+      lesson: string,
+      answers: QuizAnswers['answers'],
+    ) =>
+      parse(
+        request(lessonPath(course, module, lesson) + '/quiz/attempts', {
+          method: 'POST',
+          payload: { answers },
+        }),
+        quizAttemptSchema,
       ),
     listProjects: (page: number, signal?: AbortSignal) =>
       parse(request(`/projects?page=${page}`, { signal }), projectsSchema),

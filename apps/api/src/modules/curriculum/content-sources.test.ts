@@ -2,7 +2,14 @@ import { existsSync } from 'node:fs'
 import { readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { courseSourceSchema, toolsManifestSchema } from '@promethee/contracts'
+import {
+  circuitLessons,
+  courseSourceSchema,
+  lessonPath,
+  printSlipLessons,
+  quizSourceSchema,
+  toolsManifestSchema,
+} from '@promethee/contracts'
 import { describe, expect, it } from 'vitest'
 import { readRepoJson } from '../../scripts/cli.js'
 
@@ -97,5 +104,57 @@ describe('taught tools manifest', () => {
     )
 
     expect(unknown).toEqual([])
+  })
+})
+
+// The quizzes of the lessons that open a tool (ADR 0006, « Précisions des
+// quiz »): `content/<course>/quizzes/<lesson>.json`, published one by one.
+const quizFiles = (
+  await Promise.all(
+    folders.map(async (folder) => {
+      const directory = join(content, folder, 'quizzes')
+      if (!existsSync(directory)) return []
+      return (await readdir(directory))
+        .filter((name) => name.endsWith('.json'))
+        .map((name) => ({ folder, name }))
+    }),
+  )
+).flat()
+
+describe('provided quizzes', () => {
+  const toolLessons = new Set(
+    [...printSlipLessons, ...circuitLessons].flatMap(({ lessons }) =>
+      lessons.map(lessonPath),
+    ),
+  )
+
+  it('opens tools through eight lessons', () => {
+    expect(toolLessons.size).toBe(8)
+  })
+
+  it('validates every quiz against its schema and its course', async () => {
+    for (const { folder, name } of quizFiles) {
+      const file = `content/${folder}/quizzes/${name}`
+      const quiz = await readRepoJson(file, quizSourceSchema)
+      const course = await readRepoJson(
+        `content/${folder}/course.json`,
+        courseSourceSchema,
+      )
+      const lessons = course.modules
+        .find(({ slug }) => slug === quiz.module)
+        ?.lessons.map(({ slug }) => slug)
+      expect(name, file).toBe(`${quiz.lesson}.json`)
+      expect(lessons, file).toContain(quiz.lesson)
+      expect(
+        toolLessons.has(
+          lessonPath({
+            courseSlug: folder,
+            moduleSlug: quiz.module,
+            lessonSlug: quiz.lesson,
+          }),
+        ),
+        file,
+      ).toBe(true)
+    }
   })
 })

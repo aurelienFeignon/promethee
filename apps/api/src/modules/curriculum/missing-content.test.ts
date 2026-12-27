@@ -83,6 +83,8 @@ describe('unknown lessons', () => {
     ['POST', '/bookmark', { step: 1 }],
     ['GET', '/exercise', undefined],
     ['POST', '/exercise', { selected: 'a' }],
+    ['GET', '/quiz', undefined],
+    ['POST', '/quiz/attempts', { answers: ['a', 'a', 'a'] }],
   ] as const
 
   it.each(

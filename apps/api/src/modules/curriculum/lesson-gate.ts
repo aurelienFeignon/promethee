@@ -8,7 +8,7 @@ import { sendError } from '../replies.js'
 /** What the check of the lessons reads of the courses. */
 export type LessonSource = Pick<
   CurriculumRepository,
-  'findPublishedLessonId' | 'getCompletion'
+  'findPublishedLessonId' | 'getCompletion' | 'getQuizPass'
 >
 
 /** The lessons a child still has to do, and the page of the first one. */
@@ -19,11 +19,13 @@ export interface MissingLessons<Need extends string = string> {
 
 /**
  * The lessons `actor` must do first among `needs`, each met by one of its
- * lessons completed; null for an approved adult, or once all are done. A
- * completion is the child's word, no review of its adult. Without a sure
- * way to know, the answer is the prudent one: a lesson not published
- * counts as not done. The print slip (T8) and the check of a diagram
- * (T9) read it.
+ * lessons done; null for an approved adult, or once all are done. A lesson
+ * is done once completed and, when a quiz is published for it, its quiz
+ * passed (ADR 0006, « Précisions des quiz »). Without a published quiz,
+ * the completion is enough: the child's word, no review of its adult.
+ * Without a sure way to know, the answer is the prudent one: a lesson not
+ * published counts as not done. The print slip (T8) and the check of a
+ * diagram (T9) read it.
  */
 export async function missingLessons<Need extends string>(
   curriculum: LessonSource,
@@ -39,12 +41,15 @@ export async function missingLessons<Need extends string>(
       lesson.lessonSlug,
       now,
     )
+    if (!found) return { lesson, published: false, done: false }
+    const [completion, quiz] = await Promise.all([
+      curriculum.getCompletion(actor.id, found.id),
+      curriculum.getQuizPass(actor.id, found.id),
+    ])
     return {
       lesson,
-      published: Boolean(found),
-      done: Boolean(
-        found && (await curriculum.getCompletion(actor.id, found.id)),
-      ),
+      published: true,
+      done: Boolean(completion) && (!quiz || quiz.results.length > 0),
     }
   }
   const states = await Promise.all(

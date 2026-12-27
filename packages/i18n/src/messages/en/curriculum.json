@@ -94,5 +94,18 @@
   "lessonsProgressLabel": "{completed, plural, =0 {No lesson completed} one {# lesson completed} other {# lessons completed}} out of {total, number}",
   "learningPath": "Learning path",
   "moduleNumber": "Module {position, number}",
-  "moduleStatus": "Module {position, number} · {status, select, NOT_STARTED {To discover} IN_PROGRESS {In progress} other {Completed}}"
+  "moduleStatus": "Module {position, number} · {status, select, NOT_STARTED {To discover} IN_PROGRESS {In progress} other {Completed}}",
+  "quiz": "Quiz",
+  "loadingQuiz": "Loading the quiz…",
+  "quizIntro": "Three questions on what you just learned. Get all three right in one go for the lesson to open its tool. Take your time: you can try again as many times as you like.",
+  "quizSubmit": "Check my answers",
+  "quizChecking": "Checking…",
+  "quizAnswerAll": "Choose an answer to each of the three questions.",
+  "quizRight": "Right",
+  "quizToReview": "To review",
+  "quizPassed": "Passed",
+  "quizFailed": "Not quite. Read the explanation of the questions to review, then try again.",
+  "quizPassedDone": "Quiz passed! This lesson now counts for the tool that depends on it.",
+  "quizPassedComplete": "Quiz passed! Also finish the lesson for it to count for the tool that depends on it.",
+  "quizRetry": "Try again"
 }

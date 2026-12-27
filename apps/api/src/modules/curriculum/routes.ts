@@ -11,6 +11,10 @@ import {
   exerciseAnswerSchema,
   exerciseResultSchema,
   exerciseSourceSchema,
+  quizSchema,
+  quizAnswersSchema,
+  quizAttemptSchema,
+  quizSourceSchema,
   historySchema,
   historyQuerySchema,
   completionSchema,
@@ -32,6 +36,9 @@ import type {
   ExerciseChoice,
   ExerciseSource,
   Profile,
+  QuizAnswers,
+  QuizAttempt,
+  QuizSource,
 } from '@promethee/contracts'
 import type { CurriculumRepository } from '@promethee/database'
 import { resolveLocale } from '@promethee/i18n/locales'
@@ -39,6 +46,10 @@ import { learningRewards } from './rewards.js'
 import { readCatalog, readCourse, readLesson, selectText } from './read.js'
 import { findResume, summarizeProgress } from './progress.js'
 import { serializeAttachedArtifact } from '../artifacts/serialize.js'
+import { createAttemptLimiter, refuseAttempt } from '../auth/attempts.js'
+
+/** Attempts at the quizzes an account may send per minute (429 past it). */
+export const quizAttemptsPerMinute = 30
 
 function serializeRealization(
   realization: Parameters<typeof serializeAttachedArtifact>[0] | null,
@@ -92,6 +103,27 @@ function evaluate(
     selected,
     correct: selected === source.correct,
     explanation: exerciseText(source, language).text.explanation,
+  }
+}
+
+/**
+ * Corrects an attempt in `locale`: each question right, or to review with
+ * its explanation. The right choice of a question is never given.
+ */
+function correctQuiz(
+  source: QuizSource,
+  { answers }: QuizAnswers,
+  locale: ContentLocale,
+): QuizAttempt {
+  const questions = source.questions.map((question, index) =>
+    answers[index] === question.correct
+      ? { correct: true as const }
+      : { correct: false as const, explanation: question[locale].explanation },
+  )
+  return {
+    answers,
+    passed: questions.every(({ correct }) => correct),
+    questions,
   }
 }
 
@@ -644,6 +676,99 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
         result.correct,
       )
       setContentLanguage(reply, [exerciseText(source, language).locale])
+      return reply.status(200).send(result)
+    },
+  )
+
+  // The quiz of a lesson that opens a tool (ADR 0006, « Précisions des
+  // quiz »): corrected here, never by the page; English is always there.
+  async function quizContext(params: LessonParams, userId: string) {
+    const lessonId = await publishedLessonId(params)
+    if (!lessonId) return null
+    const quiz = await repository.getQuiz(lessonId, userId)
+    return { lessonId, quiz }
+  }
+  const attempts = createAttemptLimiter({
+    limit: quizAttemptsPerMinute,
+    windowMs: 60_000,
+  })
+
+  const quizRoute = lessonRoute + '/quiz'
+  app.get(
+    quizRoute,
+    {
+      schema: {
+        params: lessonParams,
+        response: {
+          200: quizSchema.nullable(),
+          401: errorSchema,
+          403: errorSchema,
+          404: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const profile = profileOf(request)
+      const context = await quizContext(request.params, profile.id)
+      if (!context)
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      if (!context.quiz) return reply.status(200).send(null)
+      const source = quizSourceSchema.parse(context.quiz.source)
+      const locale = resolveLocale(request.headers['accept-language'])
+      const previous = context.quiz.results[0]
+      setContentLanguage(reply, [locale])
+      return reply.status(200).send({
+        locale,
+        questions: source.questions.map((question) => ({
+          prompt: question[locale].prompt,
+          choices: question[locale].choices,
+        })),
+        passed: Boolean(previous?.passedAt),
+        attempt: previous
+          ? correctQuiz(
+              source,
+              quizAnswersSchema.parse({ answers: previous.lastAnswers }),
+              locale,
+            )
+          : null,
+      })
+    },
+  )
+
+  app.post(
+    quizRoute + '/attempts',
+    {
+      bodyLimit: 1024,
+      schema: {
+        params: lessonParams,
+        body: quizAnswersSchema,
+        response: {
+          200: quizAttemptSchema,
+          400: errorSchema,
+          401: errorSchema,
+          403: errorSchema,
+          404: errorSchema,
+          429: errorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const profile = profileOf(request)
+      const attempt = attempts.take(profile.id)
+      if (!attempt.allowed) return refuseAttempt(reply, attempt)
+      const context = await quizContext(request.params, profile.id)
+      if (!context?.quiz)
+        return reply.status(404).send({ error: { code: 'NOT_FOUND' } })
+      const source = quizSourceSchema.parse(context.quiz.source)
+      const locale = resolveLocale(request.headers['accept-language'])
+      const result = correctQuiz(source, request.body, locale)
+      await repository.saveQuizAttempt(
+        context.lessonId,
+        profile.id,
+        request.body,
+        result.passed,
+      )
+      setContentLanguage(reply, [locale])
       return reply.status(200).send(result)
     },
   )

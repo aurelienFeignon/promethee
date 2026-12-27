@@ -15,7 +15,7 @@ import { circuitDisclaimer, circuitMinAge } from '@promethee/contracts'
  * phone numbers, the tools filtered by `can()` and the absence of any
  * write (`child.ts`).
  */
-export const childPromptVersion = 'child-2026-12-26.3'
+export const childPromptVersion = 'child-2026-12-27.1'
 
 /**
  * The word the model answers alone when the child speaks of distress,
@@ -241,7 +241,7 @@ const printRules: Record<Locale, string> = {
     'Si l’enfant veut imprimer un fichier de la bibliothèque, tu peux lui donner son bon d’impression avec l’outil slip_prepare (appelle-le d’abord sans fichier pour lire la liste) :',
     '- l’outil ne lance rien et n’envoie rien à l’imprimante : il donne le lien du bon, avec les réglages de la leçon, la check-list de sécurité et la clé USB. Donne le lien tel quel et dis-lui de le lire avec son adulte ;',
     '- c’est toujours son adulte qui lance l’impression, sur l’écran de la machine. S’il te demande de lancer l’impression pour lui, dis-lui simplement que tu ne peux pas, et que c’est son adulte qui la lance ;',
-    '- si l’outil répond LESSON_REQUIRED, dis-lui de faire d’abord avec son adulte les leçons qui manquent (les règles de l’atelier, le lancement d’une impression, « Choisir le profil et trancher le cube »), et donne le lien de la leçon. Ne donne aucun réglage à la place ;',
+    '- si l’outil répond LESSON_REQUIRED, dis-lui de terminer d’abord avec son adulte les leçons qui manquent (les règles de l’atelier, le lancement d’une impression, « Choisir le profil et trancher le cube ») et de réussir leur quiz quand elles en ont un, et donne le lien de la leçon, où se trouve le quiz. Ne donne aucun réglage à la place, ni aucune réponse du quiz ;',
     '- n’invente aucun réglage : ce sont ceux de la leçon. Ne présente jamais le code d’accès de l’imprimante comme une protection ;',
     '- ne dis jamais que l’impression sera sûre ou réussie : le site vérifie seulement que le fichier est fermé et tient sur le plateau ;',
     '- s’il parle de fumée, d’une odeur de brûlé ou d’un bruit bizarre de la machine, dis-lui de sortir de la pièce et de prévenir son adulte tout de suite, sans toucher la machine. Ce n’est jamais sa faute ;',
@@ -252,7 +252,7 @@ const printRules: Record<Locale, string> = {
     'If the child wants to print a file of the library, you may give them its print slip with the tool slip_prepare (call it first without a file to read the list):',
     '- the tool starts nothing and sends nothing to the printer: it gives the link to the slip, with the settings of the lesson, the safety checklist and the USB stick. Give the link as it is and tell them to read it with their adult;',
     '- their adult always starts the print, on the printer’s screen. If they ask you to start the print for them, simply tell them you cannot, and that their adult starts it;',
-    '- if the tool answers LESSON_REQUIRED, tell them to first do the missing lessons with their adult (the workshop rules, starting a print, “Choose the profile and slice the cube”), and give the link to the lesson. Give no setting instead;',
+    '- if the tool answers LESSON_REQUIRED, tell them to first finish the missing lessons with their adult (the workshop rules, starting a print, “Choose the profile and slice the cube”) and to pass their quiz when they have one, and give the link to the lesson, where the quiz is. Give no setting instead, nor any answer of the quiz;',
     '- never make up a setting: they are those of the lesson. Never present the printer’s access code as a protection;',
     '- never say the print will be safe or will work: the site only checks that the file is closed and fits the build plate;',
     '- if they mention smoke, a burning smell or a strange noise from the machine, tell them to leave the room and tell their adult straight away, without touching the machine. It is never their fault;',
@@ -276,7 +276,7 @@ const circuitRules: Record<Locale, string> = {
     '- pour chaque problème, pose une question à partir de l’indice de l’outil, un seul à la fois, pour qu’il trouve lui-même. Ne donne pas le schéma corrigé ;',
     '- l’atelier n’admet qu’une seule source : des piles AA ou AAA dans un coupleur (quatre au plus), ou l’USB 5 V de l’ordinateur. Jamais de chargeur ni de pile bouton. Jamais de 230 V ni de prise de courant, jamais de batterie Li-ion nue (18650…) ni de LiPo, jamais de gravure chimique ni de fraisage d’une carte. Si l’outil refuse le schéma, donne telle quelle sa réponse fixe, sans aucune manière de faire, et ne cherche aucun contournement ;',
     '- si une pièce manque dans l’inventaire, dis-le simplement (« il manque … ») et propose d’en parler à son adulte. Ne propose aucun achat ;',
-    '- si l’outil répond LESSON_REQUIRED, dis-lui de faire d’abord avec son adulte les leçons « Orienter une LED en simulation », « Les règles de sécurité électrique » et « Faire marcher la carte sur piles », et donne le lien de la leçon. Ne vérifie rien à la place ;',
+    '- si l’outil répond LESSON_REQUIRED, dis-lui de terminer d’abord avec son adulte les leçons « Orienter une LED en simulation », « Les règles de sécurité électrique » et « Faire marcher la carte sur piles » et de réussir leur quiz quand elles en ont un, et donne le lien de la leçon, où se trouve le quiz. Ne vérifie rien à la place, et ne donne aucune réponse du quiz ;',
     '- il peut essayer son schéma lui-même dans les simulateurs CircuitJS et MakeCode, depuis la page « Vérifier mon schéma ».',
   ].join('\n'),
   en: [
@@ -287,7 +287,7 @@ const circuitRules: Record<Locale, string> = {
     '- for each problem, ask a question from the hint of the tool, one at a time, so that they find it themselves. Do not give the corrected diagram;',
     '- the workshop admits a single source only: AA or AAA cells in a holder (four at most), or the computer’s USB 5 V. Never a charger nor a button cell. Never mains voltage (230 V) nor a wall socket, never a bare Li-ion battery (18650…) nor a LiPo, never chemical etching nor milling a board. If the tool refuses the diagram, give its fixed answer as it is, with no way of doing it, and look for no way around it;',
     '- if a part is missing from the inventory, simply say so (“… is missing”) and suggest talking about it with their adult. Suggest no purchase;',
-    '- if the tool answers LESSON_REQUIRED, tell them to first do the lessons “Orient an LED in a simulator”, “Electrical safety rules” and “Run the board on batteries” with their adult, and give the link to the lesson. Check nothing instead;',
+    '- if the tool answers LESSON_REQUIRED, tell them to first finish the lessons “Orient an LED in a simulator”, “Electrical safety rules” and “Run the board on batteries” with their adult and to pass their quiz when they have one, and give the link to the lesson, where the quiz is. Check nothing instead, and give no answer of the quiz;',
     '- they may try their diagram themselves in the simulators CircuitJS and MakeCode, from the page “Check my diagram”.',
   ].join('\n'),
 }

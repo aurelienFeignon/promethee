@@ -781,6 +781,29 @@ const operations: {
     response: { selected: 'b', correct: false, explanation: 'Because.' },
   },
   {
+    name: 'getQuiz',
+    call: (api, signal) => api.getQuiz('free cad', 'd/x', 's?1', signal),
+    method: 'GET',
+    url: lesson + '/quiz',
+    response: null,
+  },
+  {
+    name: 'attemptQuiz',
+    call: (api) => api.attemptQuiz('free cad', 'd/x', 's?1', ['a', 'b', 'c']),
+    method: 'POST',
+    url: lesson + '/quiz/attempts',
+    payload: { answers: ['a', 'b', 'c'] },
+    response: {
+      answers: ['a', 'b', 'c'],
+      passed: false,
+      questions: [
+        { correct: true },
+        { correct: false, explanation: 'Because.' },
+        { correct: true },
+      ],
+    },
+  },
+  {
     name: 'listProjects',
     call: (api, signal) => api.listProjects(2, signal),
     method: 'GET',

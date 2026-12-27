@@ -94,5 +94,18 @@
   "lessonsProgressLabel": "{completed, plural, =0 {Aucune leçon terminée} one {# leçon terminée} other {# leçons terminées}} sur {total, number}",
   "learningPath": "Chemin pédagogique",
   "moduleNumber": "Module {position, number}",
-  "moduleStatus": "Module {position, number} · {status, select, NOT_STARTED {À découvrir} IN_PROGRESS {En cours} other {Terminé}}"
+  "moduleStatus": "Module {position, number} · {status, select, NOT_STARTED {À découvrir} IN_PROGRESS {En cours} other {Terminé}}",
+  "quiz": "Quiz",
+  "loadingQuiz": "Chargement du quiz…",
+  "quizIntro": "Trois questions sur ce que tu viens d’apprendre. Réponds juste aux trois en une fois pour que la leçon ouvre son outil. Prends ton temps : tu peux réessayer autant de fois que tu veux.",
+  "quizSubmit": "Vérifier mes réponses",
+  "quizChecking": "Vérification…",
+  "quizAnswerAll": "Choisis une réponse à chacune des trois questions.",
+  "quizRight": "Juste",
+  "quizToReview": "À revoir",
+  "quizPassed": "Réussi",
+  "quizFailed": "Pas tout à fait. Lis l’explication des questions à revoir, puis réessaie.",
+  "quizPassedDone": "Quiz réussi ! Cette leçon compte maintenant pour l’outil qui en dépend.",
+  "quizPassedComplete": "Quiz réussi ! Termine aussi la leçon pour qu’elle compte pour l’outil qui en dépend.",
+  "quizRetry": "Réessayer"
 }

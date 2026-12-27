@@ -1079,7 +1079,7 @@ describe('assistant tools', () => {
     // The lessons first: the missing one linked.
     expect(
       within(panel).getByText(
-        /Fais d’abord avec ton adulte les leçons « Orienter une LED en simulation », « Les règles de sécurité électrique » et « Faire marcher la carte sur piles »/,
+        /Termine d’abord avec ton adulte les leçons « Orienter une LED en simulation », « Les règles de sécurité électrique » et « Faire marcher la carte sur piles », et réussis leur quiz/,
       ),
     ).toBeTruthy()
     expect(
