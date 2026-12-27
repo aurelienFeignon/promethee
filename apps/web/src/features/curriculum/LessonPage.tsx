@@ -12,6 +12,7 @@ import { useCourseQuery, useLessonQuery } from './curriculumQueries'
 import { FallbackNotice } from './FallbackNotice'
 import { SketchDiagram } from './SketchDiagram'
 import { LessonExercise } from './LessonExercise'
+import { LessonQuiz } from './LessonQuiz'
 import { bookmarkedStep, ReadingBookmark, useBookmark } from './ReadingBookmark'
 import { LessonCompletion, useCompletionStatus } from './LessonCompletion'
 import { LessonRealization } from './LessonRealization'
@@ -127,6 +128,7 @@ export function LessonPage({ userId }: { userId: string }) {
                 moduleSlug={moduleSlug}
                 lessonSlug={lessonSlug}
               />
+              <LessonQuiz key={`quiz/${key}`} {...ref} completed={completed} />
             </Stack>
             <Stack spacing={4} sx={{ minWidth: 0 }}>
               <ReadingBookmark

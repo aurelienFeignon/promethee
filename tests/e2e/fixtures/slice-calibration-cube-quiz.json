@@ -1,0 +1,53 @@
+{
+  "module": "my-own-print",
+  "lesson": "slice-calibration-cube",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Quelle hauteur de couche la leçon choisit-elle ?",
+        "choices": {
+          "a": "0.08mm Extra Fine",
+          "b": "0.28mm Extra Draft",
+          "c": "0.20mm Standard"
+        },
+        "explanation": "Question d’essai du parcours e2e : la leçon garde 0.20mm Standard."
+      },
+      "en": {
+        "prompt": "Which layer height does the lesson choose?",
+        "choices": {
+          "a": "0.08mm Extra Fine",
+          "b": "0.28mm Extra Draft",
+          "c": "0.20mm Standard"
+        },
+        "explanation": "Test question of the e2e journey: the lesson keeps 0.20mm Standard."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Quel remplissage pour le cube ?",
+        "choices": { "a": "15 %", "b": "100 %", "c": "0 %" },
+        "explanation": "Question d’essai du parcours e2e : la leçon remplit le cube à 15 %."
+      },
+      "en": {
+        "prompt": "Which infill for the cube?",
+        "choices": { "a": "15 %", "b": "100 %", "c": "0 %" },
+        "explanation": "Test question of the e2e journey: the lesson fills the cube at 15 %."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Qui lance l’impression ?",
+        "choices": { "a": "L’enfant seul", "b": "L’adulte", "c": "Personne" },
+        "explanation": "Question d’essai du parcours e2e : c’est toujours l’adulte qui lance."
+      },
+      "en": {
+        "prompt": "Who starts the print?",
+        "choices": { "a": "The child alone", "b": "The adult", "c": "Nobody" },
+        "explanation": "Test question of the e2e journey: the adult always starts it."
+      }
+    }
+  ]
+}

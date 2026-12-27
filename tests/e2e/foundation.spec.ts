@@ -1128,12 +1128,12 @@ test('gives the print slip to the adult, the lesson first to the child', async (
   await expect(
     page.getByRole('heading', { level: 1, name: 'Apprendre d’abord' }),
   ).toBeVisible()
-  // The first lesson missing: the rules of the workshop.
+  // The first lesson missing that is published: the rules of the workshop.
   await expect(
     page.getByRole('link', { name: 'Ouvrir la leçon' }),
   ).toHaveAttribute(
     'href',
-    '/paths/my-first-print/modules/meet-the-machine/lessons/hello-printer',
+    '/paths/3d-printer-start/modules/prepare-workshop/lessons/workshop-rules',
   )
   await expect(page.getByText('Par clé USB')).toHaveCount(0)
 
@@ -1194,6 +1194,116 @@ test('gives the print slip to the adult, the lesson first to the child', async (
       .getByRole('region', { name: 'Test Maker' })
       .getByText('Test Admin a lancé l’impression de « phone-stand.stl ».'),
   ).toBeVisible()
+})
+
+/**
+ * The quiz of a lesson that opens a tool (ADR 0006, « Précisions des
+ * quiz »), on the file the adult checked above: a child who completed the
+ * three lessons of the slip still learns first until the quiz of the
+ * slicing lesson is passed. It misses it, reads why, tries again, passes
+ * it, and the slip opens.
+ */
+test('opens the print slip once the quiz of its lesson is passed', async ({
+  page,
+}) => {
+  test.setTimeout(90_000)
+  const prepare = async () => {
+    await page.getByRole('link', { name: 'Bibliothèque' }).first().click()
+    await page
+      .getByRole('link', { name: 'Préparer l’impression de phone-stand.stl' })
+      .first()
+      .click()
+  }
+  const lessonsFirst = page.getByRole('heading', {
+    level: 1,
+    name: 'Apprendre d’abord',
+  })
+  const slicing =
+    '/paths/3d-printer-start/modules/my-own-print/lessons/slice-calibration-cube'
+  await page.goto('/')
+  await page.getByLabel('E-mail ou identifiant').fill('quizzer')
+  await page.getByLabel('Mot de passe').fill('quizzer-test-password')
+  await page.getByRole('button', { name: 'Se connecter' }).click()
+  await page.getByRole('link', { name: 'Bibliothèque' }).first().waitFor()
+  // The rules and starting a print, done: the quiz is only on the slicing.
+  const origin = new URL(page.url()).origin
+  for (const lesson of [
+    'prepare-workshop/lessons/workshop-rules',
+    'first-print/lessons/print-preloaded-model',
+  ]) {
+    const done = await page.request.post(
+      `/api/v1/paths/3d-printer-start/modules/${lesson}/completion`,
+      { headers: { origin } },
+    )
+    expect(done.status()).toBe(200)
+  }
+  await prepare()
+  await expect(lessonsFirst).toBeVisible()
+  const open = page.getByRole('link', { name: 'Ouvrir la leçon' })
+  await expect(open).toHaveAttribute('href', slicing)
+  await open.click()
+  await page
+    .getByRole('button', { name: 'Marquer la leçon comme terminée' })
+    .click()
+  await expect(
+    page.getByRole('status').filter({ hasText: /^Leçon terminée$/ }),
+  ).toBeVisible()
+
+  const quiz = page.getByRole('region', { name: 'Quiz' })
+  const answer = (question: string, choice: string) =>
+    quiz
+      .getByRole('radiogroup', { name: question })
+      .getByRole('radio', { name: choice })
+      .check()
+  await answer(
+    'Quelle hauteur de couche la leçon choisit-elle ?',
+    '0.20mm Standard',
+  )
+  await answer('Quel remplissage pour le cube ?', '100 %')
+  await answer('Qui lance l’impression ?', 'L’adulte')
+  await quiz.getByRole('button', { name: 'Vérifier mes réponses' }).click()
+  await expect(
+    quiz.getByText(
+      'Pas tout à fait. Lis l’explication des questions à revoir, puis réessaie.',
+    ),
+  ).toBeVisible()
+  await expect(
+    quiz.getByText(
+      'Question d’essai du parcours e2e : la leçon remplit le cube à 15 %.',
+    ),
+  ).toBeVisible()
+  await expect(quiz.getByRole('note')).toHaveText([
+    'Juste',
+    /^À revoir/,
+    'Juste',
+  ])
+
+  // Completed, the quiz missed: the slip still waits for it.
+  await prepare()
+  await expect(lessonsFirst).toBeVisible()
+  await page.getByRole('link', { name: 'Ouvrir la leçon' }).click()
+  await quiz.getByRole('button', { name: 'Réessayer' }).click()
+  await answer(
+    'Quelle hauteur de couche la leçon choisit-elle ?',
+    '0.20mm Standard',
+  )
+  await answer('Quel remplissage pour le cube ?', '15 %')
+  await answer('Qui lance l’impression ?', 'L’adulte')
+  await quiz.getByRole('button', { name: 'Vérifier mes réponses' }).click()
+  await expect(
+    quiz.getByText(
+      'Quiz réussi ! Cette leçon compte maintenant pour l’outil qui en dépend.',
+    ),
+  ).toBeVisible()
+  await expect(quiz.getByText('Réussi', { exact: true })).toBeVisible()
+
+  await prepare()
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'phone-stand.stl' }),
+  ).toBeVisible()
+  await expect(
+    page.getByText('Maillage fermé : contrôlé par manifold-3d.'),
+  ).toBeVisible({ timeout: 30_000 })
 })
 
 /**

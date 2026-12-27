@@ -126,6 +126,11 @@ const seed = spawnSync(
 )
 if (seed.status !== 0) process.exit(seed.status ?? 1)
 
+// A learner of its own for the quiz of a lesson (ADR 0006, « Précisions
+// des quiz »): its lessons and its attempts never show up elsewhere.
+const seedQuizzer = child('quizzer', 'Test Quizzer', 'quizzer-test-password')
+if (seedQuizzer.status !== 0) process.exit(seedQuizzer.status ?? 1)
+
 const publish = spawnSync(
   'pnpm',
   ['content:publish', 'content/freecad/course.json'],
@@ -133,7 +138,7 @@ const publish = spawnSync(
 )
 if (publish.status !== 0) process.exit(publish.status ?? 1)
 
-for (const course of ['3d-printing', 'electronics']) {
+for (const course of ['3d-printing', 'electronics', '3d-printer-start']) {
   const result = spawnSync(
     'pnpm',
     ['content:publish', `content/${course}/course.json`],
@@ -154,6 +159,18 @@ const exercise = spawnSync(
   { env, stdio: 'inherit' },
 )
 if (exercise.status !== 0) process.exit(exercise.status ?? 1)
+
+// A quiz of the e2e journey only, on the slicing lesson of the print slip.
+const quiz = spawnSync(
+  'pnpm',
+  [
+    'content:publish-quiz',
+    '3d-printer-start',
+    'tests/e2e/fixtures/slice-calibration-cube-quiz.json',
+  ],
+  { env, stdio: 'inherit' },
+)
+if (quiz.status !== 0) process.exit(quiz.status ?? 1)
 
 const server = spawn(process.execPath, ['--import', 'tsx', 'src/server.ts'], {
   cwd: 'apps/api',

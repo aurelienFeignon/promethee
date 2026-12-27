@@ -120,6 +120,7 @@ export function lessonPageRoutes(api = lessonApi, body: unknown = lesson) {
     [`GET ${api.split('/modules/')[0]}`]: { body: course },
     [`GET ${api}`]: { body },
     [`GET ${api}/exercise`]: { body: null },
+    [`GET ${api}/quiz`]: { body: null },
     [`GET ${api}/bookmark`]: { body: { step: null, furthestStep: null } },
     [`GET ${api}/completion`]: { body: { completedAt: null } },
     [`GET ${api}/realization`]: { body: { realization: null } },
@@ -175,4 +176,29 @@ export function resumeBody(step: number | null = 2) {
       },
     },
   }
+}
+
+/** The quiz of a lesson that opens a tool, as `GET …/quiz` reads it. */
+export const quiz = {
+  locale: 'fr' as const,
+  questions: [
+    {
+      prompt: 'Qui lance l’impression ?',
+      choices: { a: 'L’adulte', b: 'L’enfant seul', c: 'Personne' },
+    },
+    {
+      prompt: 'Que fait-on si ça sent le brûlé ?',
+      choices: {
+        a: 'On attend la fin',
+        b: 'On sort et on prévient l’adulte',
+        c: 'On ouvre la machine',
+      },
+    },
+    {
+      prompt: 'Quelle hauteur de couche ?',
+      choices: { a: '0,05 mm', b: '1 mm', c: '0,20 mm' },
+    },
+  ],
+  passed: false,
+  attempt: null,
 }
