@@ -8,7 +8,7 @@ import {
 import { deadline, uploadTimeoutMs } from '../api'
 import { paged, reads } from '../cache'
 import { useExclusive } from '../exclusive'
-import { shared } from '../focus'
+import { foreground } from '../focus'
 import type { Learner } from '../learning/queries'
 
 /**
@@ -63,7 +63,7 @@ export function useArtifacts({ client, userId }: Learner, page: number) {
     queryFn: ({ signal }) =>
       client.listArtifacts(page, signal, { size: libraryPageSize }),
     ...paged,
-    ...shared,
+    ...foreground,
   })
 }
 

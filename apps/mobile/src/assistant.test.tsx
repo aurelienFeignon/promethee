@@ -32,7 +32,26 @@ import { inaccessibleControls } from './test/a11y'
 import { appState } from './test/screen'
 import { id } from './test/workshop'
 
+/** Renders of the links under each answer, by its text: one per bubble. */
+const mockBubbleRenders = new Map<string, number>()
+jest.mock('./assistant/Markdown', () => {
+  const actual = jest.requireActual<typeof import('./assistant/Markdown')>(
+    './assistant/Markdown',
+  )
+  return {
+    ...actual,
+    MessageLinks: (props: Parameters<typeof actual.MessageLinks>[0]) => {
+      mockBubbleRenders.set(
+        props.source,
+        (mockBubbleRenders.get(props.source) ?? 0) + 1,
+      )
+      return actual.MessageLinks(props)
+    },
+  }
+})
+
 beforeEach(() => {
+  mockBubbleRenders.clear()
   secureStore.clear()
   storeSession()
   jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined)
@@ -163,10 +182,10 @@ async function ask(text: string) {
 }
 
 /** A turn that streams: the stream the test writes, and the start event. */
-function streamedTurn(text = 'Et la température ?') {
+function streamedTurn(text = 'Et la température ?', first = 3) {
   const stream = eventStream()
-  const user = message(3, { role: 'USER', content: text })
-  const reply = message(4, { status: 'STREAMING' })
+  const user = message(first, { role: 'USER', content: text })
+  const reply = message(first + 1, { status: 'STREAMING' })
   return {
     stream,
     user,
@@ -285,7 +304,10 @@ it('sends to the conversation shown, with a time limit of its own', async () => 
 
 it('stops a turn, then resumes it', async () => {
   const turn = streamedTurn()
-  const second = streamedTurn()
+  const second = streamedTurn(
+    'Reprends ta réponse là où elle s’est arrêtée.',
+    5,
+  )
   let turns = 0
   const calls = adultServer({
     [`POST ${conversationPath}/messages`]: () =>
@@ -308,6 +330,59 @@ it('stops a turn, then resumes it', async () => {
   await second.start()
   await second.finish({ content: '210 °C.' })
   expect(await screen.findByText('210 °C.')).toBeOnTheScreen()
+})
+
+it('keeps the conversation shown when another one tops the list', async () => {
+  const foreground = appState()
+  const turn = streamedTurn()
+  const newer = id(33)
+  let lists = 0
+  const calls = adultServer({
+    'GET /agent/conversations': () => ({
+      body: [
+        ...((lists += 1) > 1 ? [{ id: newer, updatedAt: at }] : []),
+        { id: conversationId, updatedAt: at },
+      ],
+    }),
+    [`POST ${conversationPath}/messages`]: turn.route,
+    [`POST ${conversationPath}/stop`]: { status: 204 },
+  })
+  await openAssistant()
+  await screen.findByText('Quelle buse ?')
+  await ask('Et la température ?')
+  await turn.start()
+  // Another device opens a conversation while the turn streams.
+  await foreground()
+  await waitFor(() => expect(conversationChips()).toHaveLength(3))
+  expect(conversationChips()[2]).toBeChecked()
+  await fireEvent.press(stopButton())
+  expect(sentTo(calls, 'POST', `${conversationPath}/stop`)).toHaveLength(1)
+  await turn.finish({ status: 'STOPPED', content: 'Commence à' })
+  expect(await screen.findByText('Commence à')).toBeOnTheScreen()
+  // The list read after the turn leaves the conversation where it was.
+  await waitFor(() => expect(lists).toBeGreaterThan(2))
+  expect(conversationChips()[2]).toBeChecked()
+  expect(screen.getByText('Quelle buse ?')).toBeOnTheScreen()
+  expect(sentTo(calls, 'GET', `/agent/conversations/${newer}`)).toEqual([])
+})
+
+it('renders only the answer that streams, at each piece', async () => {
+  const turn = streamedTurn()
+  adultServer({ [`POST ${conversationPath}/messages`]: turn.route })
+  await openAssistant()
+  await screen.findByText('Quelle buse ?')
+  await ask('Et la température ?')
+  await turn.start()
+  await pieces()
+  const before = mockBubbleRenders.get(answer.content)
+  for (const text of ['Environ ', '200 ', '°C'] as const) {
+    await turn.stream.send({ type: 'delta', text })
+    await pieces()
+  }
+  expect(screen.getByText('Environ 200 °C')).toBeOnTheScreen()
+  // The answer already stored never renders again.
+  expect(mockBubbleRenders.get(answer.content)).toBe(before)
+  await turn.finish({ content: '200 °C.' })
 })
 
 it('reads the conversation again by REST after a cut', async () => {
@@ -895,6 +970,16 @@ describe('« Mon compte » of an adult', () => {
     expect(Linking.openURL).toHaveBeenCalledWith(`${server}/account/assistant`)
     const [, ...problems] = inaccessibleControls()
     expect(problems).toEqual([])
+  })
+
+  it('hides the keys of an adult not yet active', async () => {
+    const calls = adultServer({
+      'GET /me': { body: { ...parentProfile, status: 'PENDING_APPROVAL' } },
+    })
+    await openAccount()
+    expect(await screen.findByText('Papa')).toBeOnTheScreen()
+    expect(screen.queryByText('Assistant : clés de fournisseur')).toBeNull()
+    expect(sentTo(calls, 'GET', '/provider-credentials')).toEqual([])
   })
 
   it('tells an empty vault and a server without keyring', async () => {

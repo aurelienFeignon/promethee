@@ -1,13 +1,13 @@
 import {
   memo,
-  useContext,
+  useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
-  useSyncExternalStore,
 } from 'react'
 import type { Ref } from 'react'
-import { AccessibilityInfo, View } from 'react-native'
+import { View } from 'react-native'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import {
@@ -17,16 +17,22 @@ import {
   agentModels,
   agentUsageKey,
   defaultAgentModel,
-  errorCode,
+  isEnded,
   maxAgentMessageLength,
+  problemOf,
+  upsertMessages,
+  withToolEvent,
 } from '@promethee/api-client'
 import type {
   AgentConversation,
   AgentConversationDetail,
   AgentMessage,
   AgentModel,
+  LiveTools,
+  Problem,
   ProviderCredential,
 } from '@promethee/api-client'
+import { useLaterFocus } from '../a11y'
 import { deadline, streamTimeoutMs } from '../api'
 import { SiteKeysButton } from '../assistant/KeysPanel'
 import { Markdown, MessageLinks } from '../assistant/Markdown'
@@ -37,12 +43,7 @@ import {
   useCredentials,
   useUsage,
 } from '../assistant/queries'
-import {
-  ToolCalls,
-  ToolNotices,
-  withToolEvent,
-} from '../assistant/ToolActivity'
-import type { LiveTools } from '../assistant/ToolActivity'
+import { ToolCalls, ToolNotices } from '../assistant/ToolActivity'
 import {
   Body,
   Button,
@@ -52,44 +53,23 @@ import {
   Message,
   Panel,
   QueryState,
+  RequestError,
   Text,
 } from '../components/ui'
 import type { ViewRef } from '../components/ui'
 import { useExclusive } from '../exclusive'
-import { focusDelayMs } from '../learning/LessonQuiz'
 import type { Learner } from '../learning/queries'
-import { Network } from '../network'
+import { useOffline } from '../network'
 import { labelText, radius, space, usePalette } from '../theme'
 
-/** A refusal or a failure of the screen, told by its translation key. */
-type Problem = { code: string; params?: Record<string, unknown> }
-
-const problemOf = (error: unknown): Problem => ({
-  code: `errors:${errorCode(error)}`,
-  params: error instanceof ApiError ? error.params : undefined,
-})
-
-/** Errors whose cure is a key, typed on the site. */
-const keyProblems = new Set(['errors:CREDENTIAL_MISSING'])
+/** The error whose cure is a key, typed on the site. */
+const keyMissing = 'errors:CREDENTIAL_MISSING'
 
 /**
  * Longest wait before the pieces of text reach the screen: a render per
  * piece would slow a phone, a render every 100 ms still reads as a flow.
  */
 export const pieceDelayMs = 100
-
-/**
- * The messages with `changed` put in place, or added at the end: a read
- * of REST may already hold them.
- */
-function upsert(messages: AgentMessage[], ...changed: AgentMessage[]) {
-  const next = messages.map(
-    (message) => changed.find(({ id }) => id === message.id) ?? message,
-  )
-  for (const message of changed)
-    if (!messages.some(({ id }) => id === message.id)) next.push(message)
-  return next
-}
 
 /**
  * A message. The words of a bubble are one stop for TalkBack, the role
@@ -115,7 +95,7 @@ const MessageBubble = memo(function MessageBubble({
   const { t } = useTranslation(['assistant', 'mobile'])
   const palette = usePalette()
   const mine = message.role === 'USER'
-  const ended = message.status === 'STOPPED' || message.status === 'FAILED'
+  const ended = isEnded(message)
   // Once stored, the message tells its calls; while it streams, the stream.
   const calls = message.toolCalls.length
     ? message.toolCalls
@@ -195,8 +175,7 @@ export function AssistantScreen({
   const { t } = useTranslation(['assistant', 'accounts', 'mobile'])
   const available = useAiAvailable(learner)
   const keys = useCredentials(learner, available.data === true)
-  const network = useContext(Network)!
-  const offline = useSyncExternalStore(network.subscribe, network.isOffline)
+  const offline = useOffline()
   return (
     <>
       <Panel>
@@ -244,7 +223,11 @@ function Conversation({
   const { client, userId } = learner
   const queryClient = useQueryClient()
   const palette = usePalette()
-  /** The conversation shown: undefined picks the latest, null a new one. */
+  /**
+   * The conversation shown, null for a new one. Undefined until the list
+   * is read: the latest is then chosen once, and stays, even when another
+   * device puts one on top of the list.
+   */
   const [chosen, setChosen] = useState<string | null | undefined>(undefined)
   const [draft, setDraft] = useState('')
   const [credentialId, setCredentialId] = useState('')
@@ -262,21 +245,21 @@ function Conversation({
   /** The answer TalkBack reads once its turn ends. */
   const [focusId, setFocusId] = useState<string | null>(null)
   const answerRef = useRef<ViewRef>(null)
-  const focusTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const focusLater = useLaterFocus()
   /** Leaving the screen cuts the stream: the server stops the turn. */
   const leave = useRef(new AbortController())
   useEffect(() => {
     const controller = leave.current
     return () => {
       controller.abort()
-      clearTimeout(focusTimer.current)
       clearTimeout(pieceTimer.current)
     }
   }, [])
 
   const conversations = useConversations(learner)
-  const current =
-    chosen === undefined ? (conversations.data?.[0]?.id ?? null) : chosen
+  if (chosen === undefined && conversations.data)
+    setChosen(conversations.data[0]?.id ?? null)
+  const current = chosen ?? null
   const detail = useConversation(learner, current, Boolean(streaming))
   const usage = useUsage(learner)
   const conversation = current ? detail.data : undefined
@@ -289,24 +272,22 @@ function Conversation({
   // with the focus. The pieces are never announced one by one.
   useEffect(() => {
     if (!focusId || !answerRef.current) return
-    const target = answerRef.current
-    clearTimeout(focusTimer.current)
-    focusTimer.current = setTimeout(
-      () => AccessibilityInfo.sendAccessibilityEvent(target, 'focus'),
-      focusDelayMs,
-    )
+    focusLater(answerRef.current)
     setFocusId(null)
   })
 
   // The pieces of text go to the screen together, every 100 ms at most.
   const pendingText = useRef('')
   const pieceTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const pieceQueued = useRef(false)
-  const showPending = () => {
+  /** The pieces waiting are dropped, with their timer. */
+  const dropPending = () => {
     clearTimeout(pieceTimer.current)
-    pieceQueued.current = false
-    const piece = pendingText.current
+    pieceTimer.current = undefined
     pendingText.current = ''
+  }
+  const showPending = () => {
+    const piece = pendingText.current
+    dropPending()
     if (piece)
       setStreaming((state) => state && { ...state, text: state.text + piece })
   }
@@ -361,24 +342,25 @@ function Conversation({
           } else if (event.type === 'start') {
             turnAnswer.current = event.assistantMessage.id
             patch(conversationId, (messages) =>
-              upsert(messages, event.userMessage, event.assistantMessage),
+              upsertMessages(
+                messages,
+                event.userMessage,
+                event.assistantMessage,
+              ),
             )
             setStreaming({ id: event.assistantMessage.id, text: '' })
             // Accepted: the field is emptied, unless it holds a new text.
             setDraft((value) => (value.trim() === text ? '' : value))
           } else if (event.type === 'delta') {
             pendingText.current += event.text
-            if (!pieceQueued.current) {
-              pieceQueued.current = true
-              pieceTimer.current = setTimeout(showPending, pieceDelayMs)
-            }
+            pieceTimer.current ??= setTimeout(showPending, pieceDelayMs)
           } else {
             // The stored answer wins: a fixed answer replaces the text so far.
-            clearTimeout(pieceTimer.current)
-            pieceQueued.current = false
-            pendingText.current = ''
+            dropPending()
             setStreaming((state) => state && { id: null, text: '' })
-            patch(conversationId, (messages) => upsert(messages, event.message))
+            patch(conversationId, (messages) =>
+              upsertMessages(messages, event.message),
+            )
           }
         },
       })
@@ -388,6 +370,8 @@ function Conversation({
   async function send(content: string) {
     const text = content.trim()
     if (!text || streaming) return
+    // The conversation shown is chosen for good, the list being read or not.
+    setChosen(current)
     setProblem(null)
     setNotice(null)
     setStreaming({ id: null, text: '' })
@@ -421,23 +405,33 @@ function Conversation({
     }
   }
 
-  // Both run on a conversation shown: their buttons wait for one.
+  // « Reprendre » keeps one identity: the bubbles do not render again.
+  const sendLatest = useRef(send)
+  useLayoutEffect(() => {
+    sendLatest.current = send
+  })
+  const resume = useCallback(
+    () => void sendLatest.current(t('resumePrompt')),
+    [t],
+  )
+
+  // « Arrêter » stops the turn under way, whose stream named its answer;
+  // « Effacer » waits for a conversation shown.
   const stop = useExclusive(
-    useMutation({ mutationFn: () => client.stopAgentTurn(current!) }),
+    useMutation({
+      mutationFn: () => client.stopAgentTurn(turnConversation.current!),
+    }),
   )
   const remove = useExclusive(
     useMutation({
-      mutationFn: async (id: string) => {
-        await client.deleteAgentConversation(id)
-        return id
-      },
+      mutationFn: (id: string) => client.deleteAgentConversation(id),
     }),
   )
   const clear = () => {
     setClearing(false)
     setProblem(null)
     remove.run(current!, {
-      onSuccess: (id) => {
+      onSuccess: (_, id) => {
         queryClient.removeQueries({ queryKey: detailKey(id) })
         setChosen(null)
         setNotice(t('cleared'))
@@ -462,6 +456,10 @@ function Conversation({
       : message,
   )
   const lastId = messages.at(-1)?.id
+  // A conversation whose key is gone tells it once, the error of a turn
+  // included.
+  const keyGone = Boolean(conversation && !conversation.credentialId)
+  const shownProblem = keyGone && problem?.code === keyMissing ? null : problem
   const canSend =
     Boolean(draft.trim()) &&
     !busy &&
@@ -574,11 +572,11 @@ function Conversation({
               resumable={
                 message.id === lastId &&
                 message.role === 'ASSISTANT' &&
-                (message.status === 'STOPPED' || message.status === 'FAILED') &&
+                isEnded(message) &&
                 !busy &&
                 Boolean(conversation?.credentialId)
               }
-              onResume={() => void send(t('resumePrompt'))}
+              onResume={resume}
               server={server}
             />
           ))}
@@ -586,17 +584,17 @@ function Conversation({
         {streaming && <Message busy>{t('writing')}</Message>}
       </Panel>
       <Panel>
-        {problem && (
+        {shownProblem && (
           <>
             <Message tone="error">
-              {t(problem.code, { ...problem.params })}
+              {t(shownProblem.code, { ...shownProblem.params })}
             </Message>
-            {keyProblems.has(problem.code) && (
+            {shownProblem.code === keyMissing && (
               <SiteKeysButton server={server} />
             )}
           </>
         )}
-        {conversation && !conversation.credentialId && (
+        {keyGone && (
           <>
             <Message tone="warning" live={false}>
               {t('errors:CREDENTIAL_MISSING')}
@@ -604,11 +602,7 @@ function Conversation({
             <SiteKeysButton server={server} />
           </>
         )}
-        {stop.isError && (
-          <Message tone="error">
-            {t(problemOf(stop.error).code, { ...problemOf(stop.error).params })}
-          </Message>
-        )}
+        {stop.isError && <RequestError error={stop.error} />}
         <Field
           label={t('input')}
           help={t('privacy')}

@@ -96,6 +96,13 @@ export type NetworkStatus = ReturnType<typeof createNetworkStatus>
 /** The network status of the app, set by its root. */
 export const Network = createContext<NetworkStatus | null>(null)
 
+/** Whether the workshop is out of reach, as the last requests told. */
+export function useOffline() {
+  const network = useContext(Network)
+  if (!network) throw new Error('useOffline needs a Network provider')
+  return useSyncExternalStore(network.subscribe, network.isOffline)
+}
+
 /**
  * Non-blocking notice of a lost network, announced politely. Back in the
  * foreground, the app sends `probe`, outside the cache, and asks again
@@ -103,9 +110,8 @@ export const Network = createContext<NetworkStatus | null>(null)
  */
 export function OfflineNotice({ probe }: { probe: () => Promise<unknown> }) {
   const { t } = useTranslation('mobile')
-  const network = useContext(Network)
-  if (!network) throw new Error('OfflineNotice needs a Network provider')
-  const offline = useSyncExternalStore(network.subscribe, network.isOffline)
+  const network = useContext(Network)!
+  const offline = useOffline()
   const queries = useQueryClient()
   useEffect(() => {
     if (!offline) return

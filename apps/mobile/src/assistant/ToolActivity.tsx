@@ -4,65 +4,13 @@ import {
   circuitDisclaimer,
   circuitRefusalText,
   formatQuantity,
+  toolCallMessage,
 } from '@promethee/api-client'
-import type {
-  AgentCircuitNotice,
-  AgentMissing,
-  AgentPrintNotice,
-  AgentProposalNotice,
-  AgentTemplateNotice,
-  AgentToolEvent,
-} from '@promethee/api-client'
+import type { AgentMissing, LiveTools, ShownCall } from '@promethee/api-client'
 import { Body, Button, MetaLabel, Message, Text } from '../components/ui'
 import { useLanguage } from '../learning/queries'
 import { labelText, monoText, radius, space, usePalette } from '../theme'
 import { openPage } from './Markdown'
-
-/** A call as the screen shows it: under way, or ended. */
-export type ShownCall = Pick<AgentToolEvent, 'name' | 'status'>
-
-/**
- * What the stream told of the tools of an answer, as on the site: its
- * calls as they go, by identifier, and the results REST never gives back.
- */
-export interface LiveTools {
-  calls: (ShownCall & { id: string })[]
-  missing: AgentMissing[]
-  proposals: AgentProposalNotice[]
-  templates: AgentTemplateNotice[]
-  prints: AgentPrintNotice[]
-  circuits: AgentCircuitNotice[]
-}
-
-const noTools: LiveTools = {
-  calls: [],
-  missing: [],
-  proposals: [],
-  templates: [],
-  prints: [],
-  circuits: [],
-}
-
-/** The tools of a turn after one more event of its stream. */
-export function withToolEvent(
-  live: LiveTools | undefined,
-  event: AgentToolEvent,
-): LiveTools {
-  const known = live ?? noTools
-  const call = { id: event.id, name: event.name, status: event.status }
-  const add = <T,>(list: T[], value: T | undefined) =>
-    value ? [...list, value] : list
-  return {
-    calls: known.calls.some(({ id }) => id === event.id)
-      ? known.calls.map((shown) => (shown.id === event.id ? call : shown))
-      : [...known.calls, call],
-    missing: add(known.missing, event.missing),
-    proposals: add(known.proposals, event.proposal),
-    templates: add(known.templates, event.template),
-    prints: add(known.prints, event.print),
-    circuits: add(known.circuits, event.circuit),
-  }
-}
 
 /**
  * The tools an answer used, told discreetly (« A consulté l’inventaire »):
@@ -72,13 +20,10 @@ export function ToolCalls({ calls }: { calls: readonly ShownCall[] }) {
   const { t } = useTranslation('assistant')
   const palette = usePalette()
   if (!calls.length) return null
-  const lines = calls.map((call) =>
-    call.status === 'running' || call.status === 'ok'
-      ? t(`tool_${call.name}_${call.status}`)
-      : t(call.status === 'refused' ? 'toolRefused' : 'toolFailed', {
-          target: t(`toolTarget_${call.name}`),
-        }),
-  )
+  const lines = calls.map((call) => {
+    const { key, target } = toolCallMessage(call)
+    return t(key, target ? { target: t(target) } : {})
+  })
   // One stop for TalkBack, named as the list of the site.
   return (
     <View

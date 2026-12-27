@@ -27,6 +27,7 @@ import {
 import { KeysPanel } from '../assistant/KeysPanel'
 import { useExclusive } from '../exclusive'
 import type { Learner } from '../learning/queries'
+import { isActiveAdult } from '../privileges'
 import type { Navigate, Route } from '../navigation'
 import { themeModes } from '../storage'
 import { radius, space, useThemeChoice, usePalette } from '../theme'
@@ -79,7 +80,9 @@ export function AccountScreen({
       </Panel>
       {/* A child's devices are managed by its parents, and it has no key. */}
       {adult && <DevicesPanel learner={learner} />}
-      {adult && <KeysPanel learner={learner} server={server} />}
+      {isActiveAdult(profile) && (
+        <KeysPanel learner={learner} server={server} />
+      )}
       <Panel>
         <Body muted>{t('mobile:signOutHelp')}</Body>
         {signOut.isError && <RequestError error={signOut.error} />}

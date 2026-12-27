@@ -1,5 +1,6 @@
 import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
+import { credentialsPath } from '@promethee/api-client'
 import {
   Body,
   Button,
@@ -15,13 +16,9 @@ import { openPage } from './Markdown'
 import { useAiAvailable, useCredentials } from './queries'
 
 /**
- * Page of the provider keys on the site (`credentialsPath` of the web):
- * a key is typed, replaced and deleted there only, never in the app
- * (ADR 0004 amended, ADR 0006 « Précisions de T2 »).
+ * The way to the keys page of the site, for the account and the screens:
+ * a key is typed, replaced and deleted there only, never in the app.
  */
-export const siteKeysPath = '/account/assistant'
-
-/** The way to the keys page of the site, for the account and the screens. */
 export function SiteKeysButton({ server }: { server: string }) {
   const { t } = useTranslation('mobile')
   return (
@@ -29,7 +26,7 @@ export function SiteKeysButton({ server }: { server: string }) {
       variant="outlined"
       label={t('keysOnSiteOpen')}
       hint={t('keysOnSiteHint')}
-      onPress={() => openPage(`${server}${siteKeysPath}`)}
+      onPress={() => openPage(`${server}${credentialsPath}`)}
     />
   )
 }

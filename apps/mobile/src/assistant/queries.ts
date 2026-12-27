@@ -4,9 +4,11 @@ import {
   agentConversationsKey,
   agentUsageKey,
   credentialsKey,
+  infoKey,
+  streamingPoll,
 } from '@promethee/api-client'
-import type { AgentMessage } from '@promethee/api-client'
 import { reads } from '../cache'
+import { foreground } from '../focus'
 import type { Learner } from '../learning/queries'
 
 /**
@@ -19,7 +21,7 @@ import type { Learner } from '../learning/queries'
 /** Whether the server holds a keyring key, as `GET /info` tells. */
 export function useAiAvailable({ client }: Learner) {
   return useQuery({
-    queryKey: ['info'],
+    queryKey: infoKey,
     queryFn: ({ signal }) => client.getInfo(signal),
     select: (info) => info.aiAvailable,
     retry: false,
@@ -47,23 +49,8 @@ export function useConversations({ client, userId }: Learner) {
     queryKey: agentConversationsKey(userId),
     ...reads('ai.chat'),
     queryFn: ({ signal }) => client.listAgentConversations(signal),
-    refetchOnWindowFocus: true,
+    ...foreground,
   })
-}
-
-/** Longest wait for a turn that streams elsewhere: past it, reads stop. */
-export const streamingPollMs = 90_000
-
-/**
- * Delay of the next read of a conversation whose turn streams elsewhere
- * (another device, or a stream this phone lost), or false: none streams,
- * or it began too long ago to still run. As on the site.
- */
-export function streamingPoll(messages: AgentMessage[], now: number) {
-  const streaming = messages.find(({ status }) => status === 'STREAMING')
-  return streaming && now - Date.parse(streaming.createdAt) < streamingPollMs
-    ? 2000
-    : false
 }
 
 /**
@@ -81,7 +68,7 @@ export function useConversation(
     ...reads('ai.chat'),
     queryFn: ({ signal }) => client.getAgentConversation(id!, signal),
     enabled: Boolean(id),
-    refetchOnWindowFocus: true,
+    ...foreground,
     refetchInterval: (query) =>
       !streaming && streamingPoll(query.state.data?.messages ?? [], Date.now()),
   })
@@ -93,6 +80,6 @@ export function useUsage({ client, userId }: Learner) {
     queryKey: agentUsageKey(userId),
     ...reads('ai.chat'),
     queryFn: ({ signal }) => client.getAgentUsage(signal),
-    refetchOnWindowFocus: true,
+    ...foreground,
   })
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AccessibilityInfo, View } from 'react-native'
+import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { errorCode, quizQuestionCount } from '@promethee/api-client'
 import type { ExerciseChoice, QuizAnswers } from '@promethee/api-client'
@@ -15,6 +15,7 @@ import {
   Text,
 } from '../components/ui'
 import type { ViewRef } from '../components/ui'
+import { useLaterFocus } from '../a11y'
 import { space } from '../theme'
 import { ChoiceQuestion } from './ChoiceQuestion'
 import { FallbackNotice } from './parts'
@@ -23,12 +24,6 @@ import type { LessonRef } from './queries'
 
 type Selection = ExerciseChoice | null
 const blank: Selection[] = Array<Selection>(quizQuestionCount).fill(null)
-
-/**
- * Wait before moving the screen reader's focus: Android drops a focus sent
- * to a view laid out in the same frame.
- */
-export const focusDelayMs = 100
 
 /**
  * The quiz of a lesson that opens a tool, as on the site (ADR 0006,
@@ -57,8 +52,7 @@ export function LessonQuiz({
   )
   const resultRef = useRef<ViewRef>(null)
   const firstChoiceRef = useRef<ViewRef>(null)
-  const focusTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
-  useEffect(() => () => clearTimeout(focusTimer.current), [])
+  const focusLater = useLaterFocus()
   const data = quiz.data
   const attempt = retrying ? null : (data?.attempt ?? null)
   // Passed once, the quiz stays passed, even when the last attempt was
@@ -78,11 +72,7 @@ export function LessonQuiz({
     const target = (focusTarget === 'result' ? resultRef : firstChoiceRef)
       .current
     if (!focusTarget || !target) return
-    clearTimeout(focusTimer.current)
-    focusTimer.current = setTimeout(
-      () => AccessibilityInfo.sendAccessibilityEvent(target, 'focus'),
-      focusDelayMs,
-    )
+    focusLater(target)
     setFocusTarget(null)
   })
   if (data === null) return null

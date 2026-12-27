@@ -24,8 +24,9 @@ export function useAppFocus(onBackground: () => void) {
 }
 
 /**
- * Options of the queries of data shared by the whole workshop (projects,
- * inventory, materials): they change often, from other accounts, and are
- * read again when the app comes back to the foreground.
+ * Options of the queries read again when the app comes back to the
+ * foreground: data shared by the whole workshop (projects, inventory,
+ * materials), which other accounts change often, and the conversations of
+ * the assistant, which another device may continue.
  */
-export const shared = { refetchOnWindowFocus: true } as const
+export const foreground = { refetchOnWindowFocus: true } as const

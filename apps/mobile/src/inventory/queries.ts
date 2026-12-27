@@ -10,7 +10,7 @@ import { conflictCurrent } from '../api'
 import { kept, paged } from '../cache'
 import type { MobileClient } from '../api'
 import { useExclusive } from '../exclusive'
-import { shared } from '../focus'
+import { foreground } from '../focus'
 import type { Learner } from '../learning/queries'
 import type { Navigate } from '../navigation'
 
@@ -88,7 +88,7 @@ export function useInventoryList(
     ...kept('inventory.read'),
     queryFn: ({ signal }) => client.listInventory(page, filters, signal),
     ...paged,
-    ...shared,
+    ...foreground,
   })
 }
 
@@ -98,7 +98,7 @@ export function useInventoryItem({ client, userId }: Learner, itemId: string) {
     queryKey: itemKey(userId, itemId),
     ...kept('inventory.read'),
     queryFn: ({ signal }) => client.getInventoryItem(itemId, signal),
-    ...shared,
+    ...foreground,
   })
 }
 
@@ -113,7 +113,7 @@ export function useItemHistory(
     ...kept('inventory.read'),
     queryFn: ({ signal }) =>
       client.listInventoryAdjustments(itemId, page, signal),
-    ...shared,
+    ...foreground,
   })
 }
 

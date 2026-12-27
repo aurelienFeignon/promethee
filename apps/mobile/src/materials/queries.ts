@@ -5,7 +5,7 @@ import { conflictCurrent } from '../api'
 import { editCache, kept, paged, reads } from '../cache'
 import type { MobileClient } from '../api'
 import { useExclusive } from '../exclusive'
-import { shared } from '../focus'
+import { foreground } from '../focus'
 import { inventoryPickerKey, staleInventory } from '../inventory/queries'
 import type { Learner } from '../learning/queries'
 
@@ -37,7 +37,7 @@ export function useProjectMaterials(
     queryKey,
     ...kept('projects.read', 'inventory.read'),
     queryFn: ({ signal }) => client.listProjectMaterials(projectId, signal),
-    ...shared,
+    ...foreground,
   })
   const change = async (
     edit: (entries: ProjectMaterial[]) => ProjectMaterial[],
@@ -138,6 +138,6 @@ export function useItemChoices(
     ...reads('inventory.read'),
     enabled,
     ...paged,
-    ...shared,
+    ...foreground,
   })
 }

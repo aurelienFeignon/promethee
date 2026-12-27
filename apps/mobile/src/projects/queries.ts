@@ -4,7 +4,7 @@ import type { ProjectTask } from '@promethee/api-client'
 import { editCache, kept } from '../cache'
 import type { MobileClient } from '../api'
 import { useExclusive } from '../exclusive'
-import { shared } from '../focus'
+import { foreground } from '../focus'
 import type { Learner } from '../learning/queries'
 
 type ProjectInput = Parameters<MobileClient['createProject']>[0]
@@ -33,7 +33,7 @@ export function useProjects({ client, userId }: Learner, page: number) {
     queryKey: [...projectsKey(userId), page],
     ...kept('projects.read'),
     queryFn: ({ signal }) => client.listProjects(page, signal),
-    ...shared,
+    ...foreground,
   })
 }
 
@@ -44,7 +44,7 @@ export function useProject({ client, userId }: Learner, projectId: string) {
     queryFn: ({ signal }) => client.getProject(projectId, signal),
     // A project just created is not read again as soon as it opens.
     staleTime: 5_000,
-    ...shared,
+    ...foreground,
   })
 }
 
@@ -99,7 +99,7 @@ export function useProjectBoard(
     queryKey,
     ...kept('projects.read'),
     queryFn: ({ signal }) => client.getProjectBoard(projectId, signal),
-    ...shared,
+    ...foreground,
   })
   const create = useExclusive(
     useMutation({
