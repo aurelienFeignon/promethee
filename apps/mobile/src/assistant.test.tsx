@@ -1,8 +1,5 @@
-import { gcm } from '@noble/ciphers/aes.js'
-import { hexToBytes, managedNonce } from '@noble/ciphers/utils.js'
 import { AccessibilityInfo, Linking } from 'react-native'
 import {
-  act,
   fireEvent,
   render,
   screen,
@@ -15,7 +12,6 @@ import { streamTimeoutMs } from './api'
 import {
   accountReads,
   apiError,
-  eventStream,
   homeReads,
   info,
   mockApi,
@@ -29,6 +25,13 @@ import {
 } from './test/api'
 import type { Reply, Sent } from './test/api'
 import { inaccessibleControls } from './test/a11y'
+import {
+  at,
+  cacheText,
+  message,
+  pieces,
+  streamedTurn as streamed,
+} from './test/assistant'
 import { appState } from './test/screen'
 import { id } from './test/workshop'
 
@@ -69,29 +72,6 @@ const key = {
 const spare = { ...key, id: id(21), label: 'Clé de secours' }
 const conversationId = id(30)
 const older = id(31)
-const at = '2026-12-27T09:00:00.000Z'
-
-const message = (
-  n: number,
-  fields: Partial<{
-    role: 'USER' | 'ASSISTANT'
-    content: string
-    status: 'STREAMING' | 'COMPLETE' | 'STOPPED' | 'FAILED'
-    failure: string | null
-    toolCalls: object[]
-  }> = {},
-) => ({
-  id: id(40 + n),
-  role: 'ASSISTANT',
-  content: '',
-  status: 'COMPLETE',
-  failure: null,
-  toolCalls: [],
-  inputTokens: null,
-  outputTokens: null,
-  createdAt: at,
-  ...fields,
-})
 
 const question = message(1, { role: 'USER', content: 'Quelle buse ?' })
 const answer = message(2, {
@@ -118,6 +98,10 @@ const conversationPath = `/agent/conversations/${conversationId}`
 const stored: object[] = []
 /** The phone reaches the workshop. */
 const network = { online: true }
+
+/** A turn that streams, stored as it ends with the first two messages. */
+const streamedTurn = (text?: string, first?: number) =>
+  streamed((...messages) => stored.push(...messages), text, first)
 
 beforeEach(() => {
   stored.length = 0
@@ -180,38 +164,6 @@ async function ask(text: string) {
   await fireEvent.changeText(input(), text)
   await fireEvent.press(sendButton())
 }
-
-/** A turn that streams: the stream the test writes, and the start event. */
-function streamedTurn(text = 'Et la température ?', first = 3) {
-  const stream = eventStream()
-  const user = message(first, { role: 'USER', content: text })
-  const reply = message(first + 1, { status: 'STREAMING' })
-  return {
-    stream,
-    user,
-    reply,
-    start: () =>
-      stream.send({
-        type: 'start',
-        userMessage: user,
-        assistantMessage: reply,
-      }),
-    /** The turn ends: stored, then told by the last event of the stream. */
-    finish: async (fields: object) => {
-      const final = { ...reply, status: 'COMPLETE', ...fields }
-      stored.push(user, final)
-      await stream.send({ type: 'end', message: final })
-      await stream.end()
-    },
-    route: { stream } as Reply,
-  }
-}
-
-/** Waits out the delay that groups the pieces of text. */
-const pieces = () =>
-  act(async () => {
-    await new Promise((resolve) => setTimeout(resolve, 150))
-  })
 
 it('opens the latest conversation of an adult, with its tools and the usage', async () => {
   adultServer({})
@@ -994,25 +946,6 @@ describe('« Mon compte » of an adult', () => {
     ).toBeOnTheScreen()
   })
 })
-
-/** The cache written on the phone, opened with the key of the store. */
-function cacheText() {
-  const files = (
-    jest.requireMock('expo-file-system') as {
-      __files: Map<string, Uint8Array>
-    }
-  ).__files
-  const sealed = files.get('file:///data/documents/promethee-cache.bin')
-  const record = JSON.parse(secureStore.get('promethee.cache')!) as {
-    key: string
-    owner: string
-  }
-  const owner = Uint8Array.from(record.owner, (char) => char.charCodeAt(0))
-  const plain = managedNonce(gcm)(hexToBytes(record.key), owner).decrypt(
-    sealed!,
-  )
-  return String.fromCharCode(...plain)
-}
 
 it('keeps neither conversation, message nor key on the phone', async () => {
   const background = appState()

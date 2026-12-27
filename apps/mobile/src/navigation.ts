@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { BackHandler } from 'react-native'
 import { helpPaths } from '@promethee/api-client'
+import { openPage } from './links'
 import { routeKey } from './routes'
 
 /** Slugs that name a published lesson. */
@@ -70,6 +71,20 @@ export function routeOfPath(path: string): Route | null {
         lessonSlug: lesson[3]!,
       })
     : null
+}
+
+/**
+ * Opens a path of the site or a link of an answer: on its screen when the
+ * app has one (`routeOfPath`), else on the site, or in the browser for a
+ * page outside the instance.
+ */
+export function openPath(
+  href: string,
+  { server, navigate }: { server: string; navigate: Navigate },
+) {
+  const route = routeOfPath(href)
+  if (route) navigate(route)
+  else openPage(href.startsWith('/') ? `${server}${href}` : href)
 }
 
 /**

@@ -1,6 +1,6 @@
 import { memo, useMemo } from 'react'
 import type { ReactNode } from 'react'
-import { Linking, View } from 'react-native'
+import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import {
   allowedAssistantLink,
@@ -9,7 +9,7 @@ import {
 } from '@promethee/api-client'
 import type { MarkdownInline } from '@promethee/api-client'
 import { Button, Text } from '../components/ui'
-import { routeOfPath } from '../navigation'
+import { openPath } from '../navigation'
 import type { Navigate } from '../navigation'
 import { monoText, radius, space, usePalette } from '../theme'
 
@@ -51,14 +51,6 @@ function linksOf(source: string): TextLink[] {
   }
   return [...found].map(([href, label]) => ({ href, label }))
 }
-
-/** Where a link opens: a path of the instance goes to the site. */
-export const linkTarget = (server: string, href: string) =>
-  href.startsWith('/') ? `${server}${href}` : href
-
-/** Opens a page in the browser; a phone without one does nothing. */
-export const openPage = (url: string) =>
-  void Linking.openURL(url).catch(() => undefined)
 
 /**
  * Inline elements as nested texts. A link is underlined only: a word in a
@@ -164,10 +156,10 @@ export const Markdown = memo(function Markdown({ source }: { source: string }) {
 })
 
 /**
- * The buttons of the allowed links of an answer, after it: the site for a
- * path of the instance, the browser for a documentation page. Given
- * `navigate`, a path the app has a screen for opens it (`routeOfPath`):
- * the « Urgences » of a fixed answer to a child, for one.
+ * The buttons of the allowed links of an answer, after it (`openPath`):
+ * the screen of the app for a lesson or the « Urgences » of a fixed
+ * answer to a child, else the site, or the browser for a documentation
+ * page.
  */
 export function MessageLinks({
   source,
@@ -176,7 +168,7 @@ export function MessageLinks({
 }: {
   source: string
   server: string
-  navigate?: Navigate
+  navigate: Navigate
 }) {
   const { t } = useTranslation('mobile')
   const links = useMemo(() => linksOf(source), [source])
@@ -189,11 +181,7 @@ export function MessageLinks({
           variant="text"
           label={label}
           accessibilityLabel={t('openLink', { target: label })}
-          onPress={() => {
-            const route = navigate && routeOfPath(href)
-            if (route) navigate(route)
-            else openPage(linkTarget(server, href))
-          }}
+          onPress={() => openPath(href, { server, navigate })}
         />
       ))}
     </View>

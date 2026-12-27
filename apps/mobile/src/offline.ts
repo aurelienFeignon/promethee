@@ -65,12 +65,11 @@ export function shouldPersistQuery(query: Query) {
  * is kept: the assistant reads the profile again before it opens.
  */
 export function keptProfileData(profile: Profile): Profile {
-  const kept = {
-    ...profile,
-    privileges: profile.privileges.filter((code) => !code.startsWith('ai.')),
+  const { assistant, ...kept } = profile
+  return {
+    ...kept,
+    privileges: kept.privileges.filter((code) => !code.startsWith('ai.')),
   }
-  delete kept.assistant
-  return kept
 }
 
 /**

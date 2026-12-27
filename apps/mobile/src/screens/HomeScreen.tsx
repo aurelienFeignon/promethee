@@ -23,7 +23,7 @@ import { useExclusive } from '../exclusive'
 import { lessonRoute } from '../navigation'
 import type { Navigate, Route } from '../navigation'
 import { useLearningHistory } from '../progress/queries'
-import { isActiveAdult, isActiveChild } from '../privileges'
+import { canOpenAssistant } from '../privileges'
 import type { useProfile } from '../session/useSession'
 import { space, usePalette } from '../theme'
 
@@ -115,13 +115,21 @@ export function HomeScreen({
       )}
       {/* Its screen tells a child whether a parent opened its assistant,
           and anyone a server without one or a phone without network. */}
-      {learner &&
-        (isActiveAdult(profile.data) || isActiveChild(profile.data)) && (
-          <Button
-            label={t('assistant:open')}
-            onPress={() => navigate({ name: 'assistant' })}
-          />
-        )}
+      {learner && canOpenAssistant(profile.data) && (
+        <Button
+          label={t('assistant:open')}
+          onPress={() => navigate({ name: 'assistant' })}
+        />
+      )}
+      {/* The emergency page needs neither the network nor a right. */}
+      {profile.data?.role === 'CHILD' && (
+        <Button
+          variant="text"
+          tone="error"
+          label={t('assistant:emergencyLink')}
+          onPress={() => navigate({ name: 'emergency' })}
+        />
+      )}
       {learner &&
         destinations.map(([label, route]) => (
           <Button

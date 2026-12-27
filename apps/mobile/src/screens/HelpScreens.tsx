@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import {
@@ -6,8 +7,9 @@ import {
   emergencyConduct,
   emergencyNumbers,
 } from '@promethee/api-client'
-import { Body, Button, Panel, SectionTitle } from '../components/ui'
-import { openPage } from '../assistant/Markdown'
+import type { EmergencyNumber } from '@promethee/api-client'
+import { Body, Button, Message, Panel, SectionTitle } from '../components/ui'
+import { tryOpen } from '../links'
 import { space } from '../theme'
 
 /**
@@ -15,9 +17,18 @@ import { space } from '../theme'
  * then the free numbers, in the order of A7. It lives in the app, read
  * without the network nor Cloudflare Access, which the browser of the
  * phone may not have passed; each number opens the phone or the texts.
+ * A device that cannot call nor text (a tablet) says so, with the number
+ * to dial on another phone.
  */
 export function EmergencyScreen() {
-  const { t } = useTranslation('assistant')
+  const { t } = useTranslation(['assistant', 'mobile'])
+  /** The number this device could not call or text. */
+  const [failed, setFailed] = useState<EmergencyNumber | null>(null)
+  const reach = async (number: EmergencyNumber) => {
+    setFailed(null)
+    const scheme = emergencyByText(number) ? 'sms' : 'tel'
+    if (!(await tryOpen(`${scheme}:${number}`))) setFailed(number)
+  }
   return (
     <Panel>
       <Body>{t('emergencyLead')}</Body>
@@ -39,10 +50,20 @@ export function EmergencyScreen() {
               number,
               name,
             })}
-            onPress={() => openPage(`${byText ? 'sms' : 'tel'}:${number}`)}
+            onPress={() => void reach(number)}
           />
         )
       })}
+      {failed && (
+        <Message tone="error">
+          {t(
+            emergencyByText(failed)
+              ? 'mobile:emergencyTextFailed'
+              : 'mobile:emergencyCallFailed',
+            { number: failed },
+          )}
+        </Message>
+      )}
       <Body muted>{t('emergencyChecked')}</Body>
     </Panel>
   )

@@ -602,8 +602,13 @@ it('leads a parent to the site to open the assistant and read its conversations'
     await screen.findByRole('link', { name: /^Famille et droits/ }),
   )
   expect(
-    await screen.findByText(/^L’assistant de ton enfant s’ouvre, se règle/),
+    await screen.findByText(/^Ici, tu vois seulement l’état de son assistant/),
   ).toBeOnTheScreen()
+  // Closed: every tier unchecked, none to tick here.
+  for (const tier of screen.getAllByRole('checkbox', { name: /^Palier / })) {
+    expect(tier).not.toBeChecked()
+    expect(tier).toBeDisabled()
+  }
   await fireEvent.press(
     screen.getByRole('button', {
       name: 'Ouvrir « Famille et droits » sur le site',
@@ -612,4 +617,56 @@ it('leads a parent to the site to open the assistant and read its conversations'
   expect(Linking.openURL).toHaveBeenCalledWith(`${server}/account/family`)
   // The conversations of the child are read on the site only.
   expect(calls.filter(({ path }) => path.includes('/agent'))).toEqual([])
+})
+
+it('shows the assistant opened to a child as the site sums it up, read only', async () => {
+  const opened = {
+    ...child,
+    assistant: {
+      mode: 'WITH_ADULT',
+      tier: 2,
+      reads: [],
+      plan: null,
+      grantedBy: 'Papa',
+      mine: true,
+      credentialId: device.id,
+      noticeVersion: '2026-12-25',
+      noticeCurrent: false,
+      consentAt: at,
+      childAssentAt: null,
+    },
+  }
+  mockApi({
+    'GET /info': info,
+    'GET /me': { body: parentProfile },
+    ...homeReads,
+    ...accountReads,
+    'GET /me/resume': resume,
+    'GET /children': { body: [opened] },
+    [`GET /children/${child.id}/journal`]: emptyJournal,
+    [`GET /children/${child.id}/devices`]: { body: [] },
+  })
+  await openAccount()
+  await fireEvent.press(
+    await screen.findByRole('link', { name: /^Famille et droits/ }),
+  )
+  expect(
+    await screen.findByText('L’assistant est ouvert pour Louve.'),
+  ).toBeOnTheScreen()
+  expect(screen.getByText('Mode : Avec un adulte')).toBeOnTheScreen()
+  expect(
+    screen.getByText(
+      'Accord de Louve : en attente. Il le donne en ouvrant l’assistant.',
+    ),
+  ).toBeOnTheScreen()
+  expect(screen.getByText(/^Accord du parent : le /)).toBeOnTheScreen()
+  expect(screen.getByText(/^Le texte d’information a changé/)).toBeOnTheScreen()
+  const tiers = screen.getAllByRole('checkbox', { name: /^Palier / })
+  expect(tiers.map((tier) => tier.props.accessibilityState)).toEqual([
+    expect.objectContaining({ checked: true, disabled: true }),
+    expect.objectContaining({ checked: true, disabled: true }),
+    expect.objectContaining({ checked: false, disabled: true }),
+    expect.objectContaining({ checked: false, disabled: true }),
+    expect.objectContaining({ checked: false, disabled: true }),
+  ])
 })

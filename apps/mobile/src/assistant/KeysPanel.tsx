@@ -12,7 +12,7 @@ import {
 } from '../components/ui'
 import type { Learner } from '../learning/queries'
 import { radius, space, usePalette } from '../theme'
-import { openPage } from './Markdown'
+import { openPage } from '../links'
 import { useAiAvailable, useCredentials } from './queries'
 
 /**

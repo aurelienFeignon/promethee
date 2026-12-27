@@ -30,6 +30,7 @@ import { createOfflineCache } from './offline'
 import type { OfflineCache } from './offline'
 import { routeEntry } from './routes'
 import { AccessScreen } from './screens/AccessScreen'
+import { EmergencyScreen } from './screens/HelpScreens'
 import { SignInScreen } from './screens/SignInScreen'
 import { profileKey, useProfile, useSession } from './session/useSession'
 import { space, ThemeChoice, useThemeState } from './theme'
@@ -68,6 +69,8 @@ function Workshop({
 }) {
   const { t, i18n } = useTranslation(['mobile', 'errors', 'common'])
   const network = useContext(Network)!
+  /** « Urgences » opened before the workshop is reached. */
+  const [emergency, setEmergency] = useState(false)
   const session = useSession(
     server,
     () => resolveLocale(i18n.resolvedLanguage),
@@ -79,6 +82,28 @@ function Workshop({
   })
 
   const { phase } = session
+  // The emergency page needs neither the network, nor Access, nor an
+  // account: it is in reach while the workshop is not.
+  const outside = phase.name === 'access' || phase.name === 'unreachable'
+  if (outside && emergency)
+    return (
+      <Page title={t('assistant:emergencyTitle')}>
+        <Button
+          variant="outlined"
+          label={t('back')}
+          onPress={() => setEmergency(false)}
+        />
+        <EmergencyScreen />
+      </Page>
+    )
+  const emergencyLink = (
+    <Button
+      variant="text"
+      tone="error"
+      label={t('assistant:emergencyLink')}
+      onPress={() => setEmergency(true)}
+    />
+  )
   switch (phase.name) {
     case 'loading':
       return (
@@ -89,6 +114,7 @@ function Workshop({
     case 'access':
       return (
         <Page title={t('accessTitle')}>
+          {emergencyLink}
           <AccessScreen
             server={server}
             expired={phase.expired}
@@ -103,6 +129,7 @@ function Workshop({
             <RequestError error={phase.error} />
             <Body muted>{server}</Body>
             <Button label={t('common:retry')} onPress={session.retry} />
+            {emergencyLink}
           </Panel>
         </Page>
       )
@@ -160,12 +187,14 @@ function SignedIn({
       key={entry.key(route)}
       title={t(entry.title)}
       // Pulling down reloads what the screen shows, published content too,
-      // but not the profile of the session.
+      // but not the profile of the session, save on the assistant: there it
+      // tells a child whether its assistant is open.
       onRefresh={() =>
         queries.refetchQueries(
           {
             type: 'active',
-            predicate: ({ queryKey }) => queryKey[0] !== profileKey[0],
+            predicate: ({ queryKey }) =>
+              queryKey[0] !== profileKey[0] || route.name === 'assistant',
           },
           { throwOnError: false },
         )

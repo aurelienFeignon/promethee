@@ -4,6 +4,7 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react-native'
+import { Linking } from 'react-native'
 import { App } from './App'
 import {
   accessToken,
@@ -348,4 +349,44 @@ it('refuses to start without a configured server address', async () => {
     /compilée avec une adresse valide dans EXPO_PUBLIC_API_URL/,
   )
   expect(calls).toHaveLength(0)
+})
+
+it('gives the emergency page before Access and without the server', async () => {
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined)
+  signedIn()
+  const calls = mockApi({
+    'GET /info': () => {
+      throw new TypeError('offline')
+    },
+  })
+  await render(<App server={server} retry={false} />)
+  expect(
+    await screen.findByText('Impossible de joindre l’API.'),
+  ).toBeOnTheScreen()
+  await fireEvent.press(screen.getByRole('button', { name: 'Urgences' }))
+  expect(
+    await screen.findByRole('header', { name: 'Urgences' }),
+  ).toBeOnTheScreen()
+  await fireEvent.press(screen.getByRole('button', { name: /^Appeler le 15/ }))
+  expect(open).toHaveBeenCalledWith('tel:15')
+  const asked = calls.length
+  await fireEvent.press(screen.getByRole('button', { name: 'Retour' }))
+  expect(
+    await screen.findByText('Impossible de joindre l’API.'),
+  ).toBeOnTheScreen()
+  // The page asked nothing of the server.
+  expect(calls).toHaveLength(asked)
+  open.mockRestore()
+})
+
+it('gives the emergency page from the Access check', async () => {
+  mockApi({ 'GET /info': info })
+  await render(<App server={server} retry={false} />)
+  expect(
+    await screen.findByRole('header', { name: 'Contrôle d’accès' }),
+  ).toBeOnTheScreen()
+  await fireEvent.press(screen.getByRole('button', { name: 'Urgences' }))
+  expect(await screen.findByText('Tout de suite')).toBeOnTheScreen()
+  await fireEvent.press(screen.getByRole('button', { name: 'Retour' }))
+  expect(await screen.findByTestId('access-webview')).toBeOnTheScreen()
 })

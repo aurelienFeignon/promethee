@@ -36,6 +36,9 @@
   "openOnSite": "{target}, on the site",
   "openLink": "Open the link: {target}",
   "assistantKeyModel": "Key: {key} · {model}",
-  "assistantFamilyOnSite": "Your child’s assistant is opened, set and closed on the site, in « Family and access », with your agreement to the notice. Its conversations are read and deleted there.",
-  "assistantFamilyOpen": "Open « Family and access » on the site"
+  "assistantFamilyOnSite": "Here you only see the state of their assistant. It is opened, set and closed on the site, in “Family and access”, with your agreement to the notice. Its conversations are read and deleted there.",
+  "assistantFamilyOpen": "Open “Family and access” on the site",
+  "childAssistantUnavailable": "The assistant is not available right now. Ask your adult.",
+  "emergencyCallFailed": "This device cannot make calls. Go to an adult, or take a phone and dial {number}.",
+  "emergencyTextFailed": "This device cannot send texts. Go to an adult, or take a phone and text {number}."
 }

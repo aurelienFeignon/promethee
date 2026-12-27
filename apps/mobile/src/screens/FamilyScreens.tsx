@@ -3,6 +3,7 @@ import { View } from 'react-native'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import {
+  accountPaths,
   assistantTiers,
   childrenKey,
   errorCode,
@@ -31,7 +32,7 @@ import {
   SectionTitle,
   Title,
 } from '../components/ui'
-import { openPage } from '../assistant/Markdown'
+import { openPage } from '../links'
 import { useExclusive } from '../exclusive'
 import { joinNames } from '../format'
 import type { Learner } from '../learning/queries'
@@ -79,9 +80,6 @@ function JournalPanel({
     </View>
   )
 }
-
-/** « Famille et droits » on the site, where a parent opens the assistant. */
-const familyPath = '/account/family'
 
 /**
  * A parent's family, as « Famille et droits » on the site: claim a child,
@@ -385,28 +383,79 @@ function PrivilegesSection({
           </View>
         )
       })}
+      <ChildAssistantState child={child} server={server} />
+    </View>
+  )
+}
+
+/**
+ * The assistant of a child as the site sums it up, read only: the tiers
+ * open up to the one granted, the mode and the agreements. It is opened,
+ * set and closed on the site, which asks the parent's agreement to the
+ * notice, and its conversations are read there (ADR 0006, T5).
+ */
+function ChildAssistantState({
+  child,
+  server,
+}: {
+  child: Child
+  server: string
+}) {
+  const { t } = useTranslation(['accounts', 'mobile'])
+  const { assistant, displayName: name } = child
+  return (
+    <>
       <SectionTitle>{t('assistantTitle')}</SectionTitle>
-      <Body muted>{t('assistantHelp')}</Body>
+      {assistant ? (
+        <>
+          <Body>{t('grantSummary', { name })}</Body>
+          <Body muted>
+            {t('grantSummaryMode', { mode: t(`mode_${assistant.mode}`) })}
+          </Body>
+        </>
+      ) : (
+        <Body muted>{t('assistantHelp')}</Body>
+      )}
       {assistantTiers.map(({ tier }) => (
         <Chip
           key={tier}
           role="checkbox"
           label={`${t('assistantTier', { tier })} · ${t(`tier_${tier}`)}`}
-          checked={false}
+          checked={Boolean(assistant && tier <= assistant.tier)}
           disabled
           onPress={() => undefined}
         />
       ))}
-      {/* Opening the child's assistant asks the consent of the site, and
-          reading its conversations stays there (ADR 0006, T5). */}
+      {assistant && (
+        <>
+          {assistant.consentAt && (
+            <Body muted>
+              {t('grantConsentAt', { at: new Date(assistant.consentAt) })}
+            </Body>
+          )}
+          <Body muted>
+            {assistant.childAssentAt
+              ? t('grantChildAt', {
+                  name,
+                  at: new Date(assistant.childAssentAt),
+                })
+              : t('grantChildPending', { name })}
+          </Body>
+          {!assistant.noticeCurrent && (
+            <Message tone="warning" live={false}>
+              {t('grantOutdated')}
+            </Message>
+          )}
+        </>
+      )}
       <Body muted>{t('mobile:assistantFamilyOnSite')}</Body>
       <Button
         variant="outlined"
         label={t('mobile:assistantFamilyOpen')}
         hint={t('mobile:keysOnSiteHint')}
-        onPress={() => openPage(`${server}${familyPath}`)}
+        onPress={() => openPage(`${server}${accountPaths.family}`)}
       />
-    </View>
+    </>
   )
 }
 

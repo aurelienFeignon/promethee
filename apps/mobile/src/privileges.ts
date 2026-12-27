@@ -16,6 +16,13 @@ export const isActiveAdult = (profile: Profile | undefined) =>
 export const isActiveChild = (profile: Profile | undefined) =>
   profile?.role === 'CHILD' && profile.status === 'ACTIVE'
 
+/**
+ * The entry « Demander à l’assistant »: an approved adult, or a claimed
+ * child, whose screen then tells whether a parent opened its assistant.
+ */
+export const canOpenAssistant = (profile: Profile | undefined) =>
+  isActiveAdult(profile) || isActiveChild(profile)
+
 /** The privilege a 403 names, if it is a missing privilege. */
 export function missingPrivilege(error: unknown) {
   if (errorCode(error) !== 'PRIVILEGE_REQUIRED') return null

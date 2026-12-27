@@ -9,10 +9,9 @@ import {
 import type { AgentMissing, LiveTools, ShownCall } from '@promethee/api-client'
 import { Body, Button, MetaLabel, Message, Text } from '../components/ui'
 import { useLanguage } from '../learning/queries'
-import { routeOfPath } from '../navigation'
+import { openPath, routeOfPath } from '../navigation'
 import type { Navigate } from '../navigation'
 import { labelText, monoText, radius, space, usePalette } from '../theme'
-import { openPage } from './Markdown'
 
 /**
  * The tools an answer used, told discreetly (« A consulté l’inventaire »):
@@ -116,27 +115,23 @@ export function ToolNotices({
 }: {
   live: LiveTools
   server: string
-  navigate?: Navigate
+  navigate: Navigate
 }) {
   const { t } = useTranslation(['assistant', 'library', 'inventory', 'mobile'])
   const locale = useLanguage()
+  /** A page of the notice: in the app when it has the screen, else the site. */
   const onSite = (path: string, label: string) => (
     <Button
       variant="text"
       label={label}
-      accessibilityLabel={t('mobile:openOnSite', { target: label })}
-      onPress={() => openPage(`${server}${path}`)}
+      accessibilityLabel={
+        routeOfPath(path)
+          ? undefined
+          : t('mobile:openOnSite', { target: label })
+      }
+      onPress={() => openPath(path, { server, navigate })}
     />
   )
-  /** The lesson first: in the app when it has the screen. */
-  const lessonFirst = (path: string, label: string) => {
-    const route = navigate && routeOfPath(path)
-    return route ? (
-      <Button variant="text" label={label} onPress={() => navigate(route)} />
-    ) : (
-      onSite(path, label)
-    )
-  }
   return (
     <>
       {live.missing.map((missing, index) => (
@@ -174,9 +169,12 @@ export function ToolNotices({
               ? t('library:printLessonRequired')
               : t('printSlipReady')}
           </Message>
-          {notice.lessonRequired
-            ? lessonFirst(notice.path, t('library:printLessonOpen'))
-            : onSite(notice.path, t('printSlipOpen'))}
+          {onSite(
+            notice.path,
+            notice.lessonRequired
+              ? t('library:printLessonOpen')
+              : t('printSlipOpen'),
+          )}
         </View>
       ))}
       {live.circuits.map((notice, index) => (
@@ -200,9 +198,12 @@ export function ToolNotices({
               .filter(Boolean)
               .join('\n\n')}
           </Message>
-          {notice.lessonRequired
-            ? lessonFirst(notice.path, t('inventory:circuitLessonOpen'))
-            : onSite(notice.path, t('circuitPageOpen'))}
+          {onSite(
+            notice.path,
+            notice.lessonRequired
+              ? t('inventory:circuitLessonOpen')
+              : t('circuitPageOpen'),
+          )}
         </View>
       ))}
     </>

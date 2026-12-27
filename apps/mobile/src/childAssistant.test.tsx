@@ -1,8 +1,5 @@
-import { gcm } from '@noble/ciphers/aes.js'
-import { hexToBytes, managedNonce } from '@noble/ciphers/utils.js'
 import { AccessibilityInfo, Linking } from 'react-native'
 import {
-  act,
   fireEvent,
   render,
   screen,
@@ -19,7 +16,6 @@ import {
 import { App } from './App'
 import {
   apiError,
-  eventStream,
   homeReads,
   info,
   learning,
@@ -33,7 +29,14 @@ import {
 } from './test/api'
 import type { Reply, Sent } from './test/api'
 import { inaccessibleControls } from './test/a11y'
-import { appState } from './test/screen'
+import {
+  at,
+  cacheText,
+  message,
+  pieces,
+  streamedTurn as streamed,
+} from './test/assistant'
+import { appState, pullToRefresh } from './test/screen'
 import { id } from './test/workshop'
 
 /**
@@ -43,22 +46,9 @@ import { id } from './test/workshop'
 
 const conversationId = id(30)
 const conversationPath = `/agent/conversations/${conversationId}`
-const at = '2026-12-27T09:00:00.000Z'
 /** The parent code the adult types on the child's phone. */
 const parentCode = '24681357'
 
-const message = (n: number, fields: object = {}) => ({
-  id: id(40 + n),
-  role: 'ASSISTANT',
-  content: '',
-  status: 'COMPLETE',
-  failure: null,
-  toolCalls: [],
-  inputTokens: null,
-  outputTokens: null,
-  createdAt: at,
-  ...fields,
-})
 const question = message(1, {
   role: 'USER',
   content: 'Pourquoi mon extrusion est grisée ?',
@@ -142,6 +132,12 @@ function childServer(routes: Record<string, Reply | ((sent: Sent) => Reply)>) {
   )
 }
 
+/** A turn that streams, the server storing it as it ends. */
+const streamedTurn = (text: string) =>
+  streamed((...messages) => {
+    state.messages = [...state.messages, ...messages]
+  }, text)
+
 /** A session the API opens: listed, current, and stored by its turns. */
 const opened = (): Reply => {
   state.conversations = [{ id: conversationId, updatedAt: at }]
@@ -176,54 +172,6 @@ async function typeCode(code: string) {
   await fireEvent.press(startButton())
 }
 
-/** A turn that streams, the server storing it as it ends. */
-function streamedTurn(text: string) {
-  const stream = eventStream()
-  const user = message(3, { role: 'USER', content: text })
-  const reply = message(4, { status: 'STREAMING' })
-  return {
-    stream,
-    route: { stream } as Reply,
-    start: () =>
-      stream.send({
-        type: 'start',
-        userMessage: user,
-        assistantMessage: reply,
-      }),
-    finish: async (fields: object) => {
-      const final = { ...reply, status: 'COMPLETE', ...fields }
-      state.messages = [...state.messages, user, final]
-      await stream.send({ type: 'end', message: final })
-      await stream.end()
-    },
-  }
-}
-
-/** Waits out the delay that groups the pieces of text. */
-const pieces = () =>
-  act(async () => {
-    await new Promise((resolve) => setTimeout(resolve, 150))
-  })
-
-/** The cache written on the phone, opened with the key of the store. */
-function cacheText() {
-  const files = (
-    jest.requireMock('expo-file-system') as {
-      __files: Map<string, Uint8Array>
-    }
-  ).__files
-  const sealed = files.get('file:///data/documents/promethee-cache.bin')
-  const record = JSON.parse(secureStore.get('promethee.cache')!) as {
-    key: string
-    owner: string
-  }
-  const owner = Uint8Array.from(record.owner, (char) => char.charCodeAt(0))
-  const plain = managedNonce(gcm)(hexToBytes(record.key), owner).decrypt(
-    sealed!,
-  )
-  return String.fromCharCode(...plain)
-}
-
 it('shows a card, with no field and no request to the assistant, while no parent opened it', async () => {
   const calls = childServer({})
   await openAssistant()
@@ -240,12 +188,15 @@ it('shows a card, with no field and no request to the assistant, while no parent
   expect(sentTo(calls, 'GET', '/me').length).toBeGreaterThan(1)
 })
 
-it('tells a server without assistant', async () => {
+it('tells a server without assistant in the words of a child', async () => {
   const calls = childServer({ 'GET /info': info })
   await openAssistant()
   expect(
-    await screen.findByText(/^L’assistant est indisponible sur ce serveur/),
+    await screen.findByText(
+      'L’assistant n’est pas disponible pour l’instant. Demande à ton adulte.',
+    ),
   ).toBeOnTheScreen()
+  expect(screen.queryByText(/sur ce serveur/)).toBeNull()
   expect(calls.filter(({ path }) => path.startsWith('/agent'))).toEqual([])
 })
 
@@ -671,12 +622,31 @@ it('is unavailable offline, with a message', async () => {
   // request.
   state.online = true
   await fireEvent.press(screen.getByRole('button', { name: 'Réessayer' }))
+  expect(await screen.findByLabelText('Ta question')).toBeOnTheScreen()
+})
+
+it('shows nothing of the assistant while the profile cannot be read again', async () => {
+  state.assistant = granted('AUTONOMOUS')
+  let profileOnline = true
+  childServer({
+    'GET /me': () => {
+      if (!profileOnline) throw new TypeError('Network request failed')
+      return { body: childProfile() }
+    },
+  })
+  await render(<App server={server} retry={false} />)
+  const entry = await screen.findByRole('button', {
+    name: 'Demander à l’assistant',
+  })
+  profileOnline = false
+  await fireEvent.press(entry)
   expect(
     await screen.findByText('Impossible de joindre l’API.'),
   ).toBeOnTheScreen()
-  await fireEvent.press(
-    await screen.findByRole('button', { name: 'Réessayer' }),
-  )
+  expect(screen.queryByLabelText('Ta question')).toBeNull()
+  expect(screen.queryByText(locked)).toBeNull()
+  profileOnline = true
+  await fireEvent.press(screen.getByRole('button', { name: 'Réessayer' }))
   expect(await screen.findByLabelText('Ta question')).toBeOnTheScreen()
 })
 
@@ -712,6 +682,64 @@ it('keeps nothing of the child’s assistant on the phone', async () => {
   ])
     expect(text).not.toContain(secret)
 })
+
+it('reads the state again when the page is pulled down', async () => {
+  const calls = childServer({})
+  await openAssistant()
+  expect(await screen.findByText(locked)).toBeOnTheScreen()
+  const reads = sentTo(calls, 'GET', '/me').length
+  state.assistant = granted('AUTONOMOUS')
+  await pullToRefresh()
+  expect(await screen.findByLabelText('Ta question')).toBeOnTheScreen()
+  expect(sentTo(calls, 'GET', '/me').length).toBe(reads + 1)
+  expect(screen.queryByText(locked)).toBeNull()
+})
+
+it('gives the emergency page from the home of a child', async () => {
+  const calls = childServer({})
+  await render(<App server={server} retry={false} />)
+  await fireEvent.press(await screen.findByRole('button', { name: 'Urgences' }))
+  expect(await screen.findByText('Tout de suite')).toBeOnTheScreen()
+  expect(calls.filter(({ path }) => path.startsWith('/agent'))).toEqual([])
+})
+
+it.each([
+  [
+    'fr',
+    /^Appeler le 119/,
+    'Cet appareil ne peut pas appeler. Va voir un adulte, ou prends un téléphone et compose le 119.',
+    /^Écrire au 114/,
+    'Cet appareil ne peut pas envoyer de SMS. Va voir un adulte, ou prends un téléphone et envoie un SMS au 114.',
+  ],
+  [
+    'en',
+    /^Call 119/,
+    'This device cannot make calls. Go to an adult, or take a phone and dial 119.',
+    /^Text 114/,
+    'This device cannot send texts. Go to an adult, or take a phone and text 114.',
+  ],
+])(
+  'tells a device that cannot call or text the number to dial (%s)',
+  async (language, call, callFailed, text, textFailed) => {
+    jest.mocked(Linking.openURL).mockRejectedValue(new Error('no telephony'))
+    childServer({})
+    await openAssistant()
+    await screen.findByText(locked)
+    if (language === 'en')
+      await fireEvent.press(screen.getByRole('radio', { name: 'Anglais' }))
+    await fireEvent.press(
+      await screen.findByRole('button', {
+        name: language === 'en' ? 'Emergencies' : 'Urgences',
+      }),
+    )
+    await fireEvent.press(await screen.findByRole('button', { name: call }))
+    expect(await screen.findByText(callFailed)).toBeOnTheScreen()
+    await fireEvent.press(screen.getByRole('button', { name: text }))
+    expect(await screen.findByText(textFailed)).toBeOnTheScreen()
+    expect(screen.queryByText(callFailed)).toBeNull()
+    expect(Linking.openURL).toHaveBeenCalledWith('sms:114')
+  },
+)
 
 it('gives the help pages in the app, and the numbers to the phone', async () => {
   childServer({})

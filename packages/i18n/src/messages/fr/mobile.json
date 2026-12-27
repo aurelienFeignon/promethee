@@ -36,6 +36,9 @@
   "openOnSite": "{target}, sur le site",
   "openLink": "Ouvrir le lien : {target}",
   "assistantKeyModel": "Clé : {key} · {model}",
-  "assistantFamilyOnSite": "L’assistant de ton enfant s’ouvre, se règle et se ferme sur le site, dans « Famille et droits », avec ton accord au texte d’information. Ses conversations s’y relisent et s’y suppriment.",
-  "assistantFamilyOpen": "Ouvrir « Famille et droits » sur le site"
+  "assistantFamilyOnSite": "Ici, tu vois seulement l’état de son assistant. Il s’ouvre, se règle et se ferme sur le site, dans « Famille et droits », avec ton accord au texte d’information. Ses conversations s’y relisent et s’y suppriment.",
+  "assistantFamilyOpen": "Ouvrir « Famille et droits » sur le site",
+  "childAssistantUnavailable": "L’assistant n’est pas disponible pour l’instant. Demande à ton adulte.",
+  "emergencyCallFailed": "Cet appareil ne peut pas appeler. Va voir un adulte, ou prends un téléphone et compose le {number}.",
+  "emergencyTextFailed": "Cet appareil ne peut pas envoyer de SMS. Va voir un adulte, ou prends un téléphone et envoie un SMS au {number}."
 }
