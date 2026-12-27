@@ -201,6 +201,11 @@ export type {
 
 export {
   assistantNotice,
+  aiDataSections,
+  emergencyByText,
+  emergencyConduct,
+  emergencyNumbers,
+  helpPaths,
   assistantAutonomyAge,
   assistantNoticeVersion,
   maxParentCodeInput,
@@ -373,6 +378,19 @@ export const problemOf = (error: unknown): Problem => ({
   code: `errors:${errorCode(error)}`,
   params: error instanceof ApiError ? error.params : undefined,
 })
+
+/**
+ * The problem told to a child by its assistant (ADR 0006, T5), in the
+ * `assistant` namespace when its own words exist: a missing key is its
+ * adult's to fix, and a session the API ended (after an escalation for
+ * one) tells it is not its fault.
+ */
+export function childProblemOf(error: unknown): Problem {
+  const code = errorCode(error)
+  if (code === 'CREDENTIAL_MISSING') return { code: 'childCredentialMissing' }
+  if (code === 'SESSION_CLOSED') return { code: 'childSessionEnded' }
+  return problemOf(error)
+}
 
 /** Error code of a failed request, INTERNAL_ERROR when it is unexpected. */
 export function errorCode(error: unknown): ApiErrorCode {

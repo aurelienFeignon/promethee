@@ -1,31 +1,19 @@
 import { Box, Link, Stack, Typography } from '@mui/material'
 import { useTranslation } from 'react-i18next'
-import { openscadVersion } from '@promethee/api-client'
+import {
+  aiDataSections,
+  emergencyByText as byText,
+  emergencyConduct as conduct,
+  emergencyNumbers,
+  helpPaths,
+  openscadVersion,
+} from '@promethee/api-client'
 import { PageHeading } from '../../components/PageHeading'
 import { SurfacePanel } from '../../components/SurfacePanel'
 import { raisedSx } from '../../theme'
 
 /** Static help pages of the signed-in site, outside the navigation (T5). */
-export const helpPaths = {
-  emergency: '/help/emergency',
-  aiAndData: '/help/ai-and-data',
-  about: '/help/about',
-} as const
-
-/**
- * Free numbers in France, checked on 25/12/2026 (ADR 0006, verification):
- * the 114 takes texts, the others calls.
- */
-const emergencyNumbers = ['18', '15', '112', '114', '119', '3114'] as const
-const byText = (number: string) => number === '114'
-
-/** What to do at once, before calling anyone. */
-const conduct = [
-  'emergencySmoke',
-  'emergencyButtonCell',
-  'emergencyBreathing',
-  'emergencyBurn',
-] as const
+export { helpPaths }
 
 /** Whom to call now: the child's adult first, then the free numbers. */
 export function EmergencyPage() {
@@ -79,15 +67,6 @@ export function EmergencyPage() {
     </Stack>
   )
 }
-
-const aiDataSections = [
-  'what',
-  'sent',
-  'kept',
-  'consent',
-  'limits',
-  'law',
-] as const
 
 /** The public statement of the child's assistant: what, where, how long. */
 export function AiDataPage() {

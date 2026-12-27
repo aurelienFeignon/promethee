@@ -37,6 +37,7 @@ import {
   agentModels,
   agentUsageKey,
   assistantNoticeVersion,
+  childProblemOf,
   defaultAgentModel,
   errorCode,
   isEnded,
@@ -90,18 +91,6 @@ const monoNoteSx = {
   fontSize: '0.75rem',
   letterSpacing: '0.02em',
 } as const
-
-/**
- * The problem told to a child: a missing key is its adult's to fix, said
- * in its own words.
- */
-const childProblemOf = (error: unknown): Problem => {
-  const code = errorCode(error)
-  if (code === 'CREDENTIAL_MISSING') return { code: 'childCredentialMissing' }
-  // The API ended the session, after an escalation for one.
-  if (code === 'SESSION_CLOSED') return { code: 'childSessionEnded' }
-  return problemOf(error)
-}
 
 /** A message; only the one that streams renders again at each piece. */
 const MessageBubble = memo(function MessageBubble({

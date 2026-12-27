@@ -271,6 +271,8 @@ export * from './plans.js'
 
 export * from './assistant-notice.js'
 
+export * from './help.js'
+
 export * from './stl-templates.js'
 
 export * from './stl-mesh.js'
