@@ -1,16 +1,19 @@
 import { expect, test } from '@playwright/test'
-import type { Page } from '@playwright/test'
+import type { Browser, Page } from '@playwright/test'
+import { assistantNoticeVersion } from '../../packages/contracts/src/assistant-notice'
 
 /**
  * The child's assistant (ADR 0006, T5): a parent opens it to its child
  * with its own key, the child agrees, its adult types the parent code,
  * and the echo model answers (`PROMETHEE_TEST_AGENT_MODEL=echo`): no call
- * leaves the machine. Revoked, the assistant is closed to the child. The
- * guardian and the child are seeded for this spec only.
+ * leaves the machine. Revoked, the assistant is closed to the child. Each
+ * scenario has a parent and a child of its own (`start-api.mjs`): the
+ * opening through the screens for `guardian` and `pupil`, then, from a
+ * grant made through the API, the session read by `reader` and the
+ * assistant closed by `closer`.
  */
 const fakeKey = 'sk-ant-FAKE-e2e-child-assistant-000000'
 const label = 'Clé de la famille'
-const password = 'guardian-test-password'
 const parentCode = '24681357'
 
 async function signIn(page: Page, identifier: string, secret: string) {
@@ -20,44 +23,83 @@ async function signIn(page: Page, identifier: string, secret: string) {
   await page.getByRole('button', { name: 'Se connecter' }).click()
 }
 
+/** A page of its own for each account, closed with the test. */
+async function pageFor(browser: Browser) {
+  const context = await browser.newContext()
+  return { context, page: await context.newPage() }
+}
+
 /** Confirms the password when the dialog asks for it. */
-async function reconfirm(page: Page) {
+async function reconfirm(page: Page, password: string) {
   const dialog = page.getByRole('dialog', { name: 'Confirme ton mot de passe' })
   await dialog.getByLabel('Mot de passe').fill(password)
   await dialog.getByRole('button', { name: 'Confirmer' }).click()
   await expect(dialog).toHaveCount(0)
 }
 
-test('a parent opens the assistant to its child, then closes it', async ({
-  browser,
-}) => {
-  const parentContext = await browser.newContext()
-  const childContext = await browser.newContext()
-  const parent = await parentContext.newPage()
-  const child = await childContext.newPage()
+/**
+ * Through the API, for the parent signed in on `page`: its key, its parent
+ * code, and the assistant opened to `childName` in the default mode
+ * « Avec un adulte », as the screens of the first scenario do. Returns the
+ * card of the child in « Famille et droits ».
+ */
+async function openAssistant(page: Page, password: string, childName: string) {
+  await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()
+  const headers = { origin: new URL(page.url()).origin }
+  const call = async (method: 'post' | 'put', url: string, data: object) => {
+    const response = await page.request[method](`/api/v1${url}`, {
+      headers,
+      data,
+    })
+    expect(response.ok(), `${method} ${url}`).toBe(true)
+    return response.json()
+  }
+  await call('post', '/auth/reconfirm', { password })
+  const credential = await call('post', '/provider-credentials', {
+    provider: 'ANTHROPIC',
+    label,
+    apiKey: fakeKey,
+  })
+  await call('put', '/me/parent-code', { code: parentCode })
+  const children = await (await page.request.get('/api/v1/children')).json()
+  const child = children.find(
+    (child: { displayName: string }) => child.displayName === childName,
+  )
+  await call('put', `/children/${child.id}/assistant`, {
+    credentialId: credential.id,
+    mode: 'WITH_ADULT',
+    tier: 1,
+    plan: null,
+    noticeVersion: assistantNoticeVersion,
+    consent: true,
+  })
+  await page.getByRole('button', { name: 'Mon compte' }).click()
+  await page.getByRole('link', { name: 'Famille et droits' }).click()
+  return page.getByRole('region', { name: childName })
+}
 
+test('a parent opens the assistant to its child', async ({ page }) => {
+  const password = 'guardian-test-password'
   // The parent adds its key, chooses its parent code and opens the
   // assistant to its child, in the default mode « Avec un adulte ».
-  await signIn(parent, 'guardian@example.com', password)
-  await parent
-    .getByRole('link', { name: 'Assistant : ajouter une clé' })
-    .click()
-  await parent.getByLabel('Nom de la clé').fill(label)
-  await parent.getByLabel('Clé d’API').fill(fakeKey)
-  await parent.getByRole('button', { name: 'Vérifier et enregistrer' }).click()
-  await reconfirm(parent)
+  await signIn(page, 'guardian@example.com', password)
+  await page.getByRole('link', { name: 'Assistant : ajouter une clé' }).click()
+  await page.getByLabel('Nom de la clé').fill(label)
+  await page.getByLabel('Clé d’API').fill(fakeKey)
+  await page.getByRole('button', { name: 'Vérifier et enregistrer' }).click()
+  await reconfirm(page, password)
   await expect(
-    parent.getByText(`Clé « ${label} » vérifiée et enregistrée.`),
+    page.getByText(`Clé « ${label} » vérifiée et enregistrée.`),
   ).toBeVisible()
 
-  await parent.getByRole('button', { name: 'Mon compte' }).click()
-  await parent.getByRole('link', { name: 'Famille et droits' }).click()
-  await parent.getByLabel('Nouveau code parent').fill(parentCode)
-  await parent.getByLabel('Confirme le code').fill(parentCode)
-  await parent.getByRole('button', { name: 'Enregistrer le code' }).click()
-  await expect(parent.getByText('Code parent enregistré.')).toBeVisible()
+  await page.getByRole('button', { name: 'Mon compte' }).click()
+  await page.getByRole('link', { name: 'Famille et droits' }).click()
+  await page.getByLabel('Nouveau code parent').fill(parentCode)
+  await page.getByLabel('Confirme le code').fill(parentCode)
+  await page.getByRole('button', { name: 'Enregistrer le code' }).click()
+  await expect(page.getByText('Code parent enregistré.')).toBeVisible()
 
-  const card = parent.getByRole('region', { name: 'Test Pupil' })
+  const card = page.getByRole('region', { name: 'Test Pupil' })
   await card.getByLabel('Clé', { exact: true }).selectOption({ label })
   await expect(
     card.getByRole('radio', { name: 'Avec un adulte' }),
@@ -74,59 +116,101 @@ test('a parent opens the assistant to its child, then closes it', async ({
   await expect(
     card.getByText(/Accord de Test Pupil : en attente/),
   ).toBeVisible()
+})
 
-  // The child agrees, its adult types the code, and the echo model answers
-  // under the banner.
-  await signIn(child, 'pupil', 'pupil-test-password')
-  await child.getByRole('button', { name: 'Demander à l’assistant' }).click()
-  const panel = child.getByRole('dialog', { name: 'Assistant' })
-  await panel
-    .getByRole('button', { name: 'J’ai compris, je suis d’accord' })
-    .click()
-  await panel.getByLabel('Code parent').fill(parentCode)
-  await panel.getByRole('button', { name: 'Commencer la séance' }).click()
-  await expect(
-    panel.getByText(
-      'Tu parles à un programme, pas à une personne. Il peut se tromper. Ton adulte peut relire cette conversation.',
-    ),
-  ).toBeVisible()
-  // Neither key nor model for a child.
-  await expect(panel.getByLabel('Modèle')).toHaveCount(0)
-  await panel.getByLabel('Ta question').fill('Comment marche une LED ?')
-  await panel.getByRole('button', { name: 'Envoyer' }).click()
-  const log = panel.getByRole('log')
-  await expect(log.getByText('Comment marche une LED ?')).toBeVisible()
-  await expect(log.getByText('simulée')).toBeVisible({ timeout: 15_000 })
+test('a child talks with the assistant, its parent reads the session', async ({
+  browser,
+}) => {
+  const parent = await pageFor(browser)
+  const child = await pageFor(browser)
+  try {
+    await signIn(parent.page, 'reader@example.com', 'reader-test-password')
+    const card = await openAssistant(
+      parent.page,
+      'reader-test-password',
+      'Test Chatter',
+    )
+    await expect(
+      card.getByText(/Accord de Test Chatter : en attente/),
+    ).toBeVisible()
 
-  // The parent reads the conversation, then closes the assistant.
-  await parent.reload()
-  await expect(card.getByText(/Accord de Test Pupil : le/)).toBeVisible()
-  await card
-    .getByRole('button', { name: /^Lire la séance/ })
-    .first()
-    .click()
-  const reader = parent.getByRole('dialog', { name: /^Séance du/ })
-  await expect(reader.getByText('Comment marche une LED ?')).toBeVisible()
-  await reader.getByRole('button', { name: 'Fermer' }).click()
-  await card.getByRole('button', { name: 'Fermer l’assistant' }).click()
-  await expect(
-    card.getByRole('button', { name: 'Ouvrir l’assistant' }),
-  ).toBeVisible()
-
-  // The child sees the assistant closed to it.
-  await child.reload()
-  await child.getByRole('button', { name: 'Demander à l’assistant' }).click()
-  await expect(
-    child
-      .getByRole('dialog', { name: 'Assistant' })
-      .getByText(
-        'L’assistant n’est pas ouvert pour toi. Demande à ton adulte.',
+    // The child agrees, its adult types the code, and the echo model
+    // answers under the banner.
+    await signIn(child.page, 'chatter', 'chatter-test-password')
+    await child.page
+      .getByRole('button', { name: 'Demander à l’assistant' })
+      .click()
+    const panel = child.page.getByRole('dialog', { name: 'Assistant' })
+    await panel
+      .getByRole('button', { name: 'J’ai compris, je suis d’accord' })
+      .click()
+    await panel.getByLabel('Code parent').fill(parentCode)
+    await panel.getByRole('button', { name: 'Commencer la séance' }).click()
+    await expect(
+      panel.getByText(
+        'Tu parles à un programme, pas à une personne. Il peut se tromper. Ton adulte peut relire cette conversation.',
       ),
-  ).toBeVisible()
-  await expect(
-    child.getByRole('dialog', { name: 'Assistant' }).getByLabel('Ta question'),
-  ).toHaveCount(0)
+    ).toBeVisible()
+    // Neither key nor model for a child.
+    await expect(panel.getByLabel('Modèle')).toHaveCount(0)
+    await panel.getByLabel('Ta question').fill('Comment marche une LED ?')
+    await panel.getByRole('button', { name: 'Envoyer' }).click()
+    const log = panel.getByRole('log')
+    await expect(log.getByText('Comment marche une LED ?')).toBeVisible()
+    await expect(log.getByText('simulée')).toBeVisible({ timeout: 15_000 })
 
-  await parentContext.close()
-  await childContext.close()
+    // The parent reads the conversation.
+    await parent.page.reload()
+    await expect(card.getByText(/Accord de Test Chatter : le/)).toBeVisible()
+    await card
+      .getByRole('button', { name: /^Lire la séance/ })
+      .first()
+      .click()
+    const reader = parent.page.getByRole('dialog', { name: /^Séance du/ })
+    await expect(reader.getByText('Comment marche une LED ?')).toBeVisible()
+    await reader.getByRole('button', { name: 'Fermer' }).click()
+  } finally {
+    await parent.context.close()
+    await child.context.close()
+  }
+})
+
+test('a parent closes the assistant: the child sees it closed', async ({
+  browser,
+}) => {
+  const parent = await pageFor(browser)
+  const child = await pageFor(browser)
+  try {
+    await signIn(parent.page, 'closer@example.com', 'closer-test-password')
+    const card = await openAssistant(
+      parent.page,
+      'closer-test-password',
+      'Test Asker',
+    )
+    await card.getByRole('button', { name: 'Fermer l’assistant' }).click()
+    await expect(
+      card.getByRole('button', { name: 'Ouvrir l’assistant' }),
+    ).toBeVisible()
+
+    // The child sees the assistant closed to it.
+    await signIn(child.page, 'asker', 'asker-test-password')
+    await child.page
+      .getByRole('button', { name: 'Demander à l’assistant' })
+      .click()
+    await expect(
+      child.page
+        .getByRole('dialog', { name: 'Assistant' })
+        .getByText(
+          'L’assistant n’est pas ouvert pour toi. Demande à ton adulte.',
+        ),
+    ).toBeVisible()
+    await expect(
+      child.page
+        .getByRole('dialog', { name: 'Assistant' })
+        .getByLabel('Ta question'),
+    ).toHaveCount(0)
+  } finally {
+    await parent.context.close()
+    await child.context.close()
+  }
 })

@@ -30,7 +30,28 @@ async function addKey(page: Page, password = 'admin-test-password') {
   ).toBeVisible()
 }
 
-test('a parent talks with the assistant, stops a turn and finds it again', async ({
+/**
+ * Through the API, for the adult signed in on `page`: its password
+ * confirmed again, then the key `addKey` adds through the screens, and the
+ * page of the keys where `addKey` ends.
+ */
+async function addKeyThroughApi(page: Page, password: string) {
+  await expect(page.getByRole('button', { name: 'Mon compte' })).toBeVisible()
+  const headers = { origin: new URL(page.url()).origin }
+  for (const [url, data] of [
+    ['/api/v1/auth/reconfirm', { password }],
+    [
+      '/api/v1/provider-credentials',
+      { provider: 'ANTHROPIC', label, apiKey: fakeKey },
+    ],
+  ] as const)
+    expect((await page.request.post(url, { headers, data })).ok(), url).toBe(
+      true,
+    )
+  await page.goto('/account/assistant')
+}
+
+test('a parent talks with the assistant: the answer streams, then ends', async ({
   page,
 }) => {
   await signIn(page, 'reviewer@example.com', 'admin-test-password')
@@ -54,6 +75,28 @@ test('a parent talks with the assistant, stops a turn and finds it again', async
     timeout: 15_000,
   })
   await expect(log.getByRole('listitem')).toHaveCount(2)
+})
+
+/**
+ * An adult of its own (`start-api.mjs`): the conversation of the scenario
+ * above never shows up in this one.
+ */
+test('a parent stops a turn, finds the conversation again, then clears it', async ({
+  page,
+}) => {
+  await signIn(page, 'stopper@example.com', 'stopper-test-password')
+  await addKeyThroughApi(page, 'stopper-test-password')
+
+  // A first turn, answered to its end.
+  await page.getByRole('button', { name: 'Demander à l’assistant' }).click()
+  const panel = page.getByRole('dialog', { name: 'Assistant' })
+  await panel.getByLabel('Clé').selectOption({ label })
+  const field = panel.getByLabel('Ta question')
+  await field.fill('Comment extruder une esquisse ?')
+  await panel.getByRole('button', { name: 'Envoyer' }).click()
+  const log = panel.getByRole('log')
+  await expect(log.getByRole('listitem')).toHaveCount(2, { timeout: 15_000 })
+  await expect(panel.getByText('en train d’écrire…')).toHaveCount(0)
 
   // A second turn, stopped while it streams.
   await field.fill('Et pour une poche ?')
