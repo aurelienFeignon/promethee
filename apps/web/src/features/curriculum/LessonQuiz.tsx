@@ -2,13 +2,8 @@ import { useId, useRef, useState } from 'react'
 import { Alert, Button, Stack, Typography } from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { createApiClient } from '@promethee/api-client'
-import type {
-  ExerciseChoice,
-  Quiz,
-  QuizAnswers,
-  QuizAttempt,
-} from '@promethee/api-client'
+import { createApiClient, quizQuestionCount } from '@promethee/api-client'
+import type { ExerciseChoice, Quiz, QuizAnswers } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
 import { QueryState } from '../../components/QueryState'
@@ -26,7 +21,7 @@ interface Props {
 }
 
 type Selection = ExerciseChoice | ''
-const blank: Selection[] = ['', '', '']
+const blank: Selection[] = Array<Selection>(quizQuestionCount).fill('')
 
 /**
  * The quiz of a lesson that opens a tool (ADR 0006, « Précisions des
@@ -53,8 +48,8 @@ export function LessonQuiz({
       client.getQuiz(courseSlug, moduleSlug, lessonSlug, signal),
     retry: false,
   })
-  // The attempt whose corrections are shown; the last one at first.
-  const [shown, setShown] = useState<QuizAttempt | null | undefined>()
+  // The last attempt is shown with its corrections, until « Réessayer ».
+  const [retrying, setRetrying] = useState(false)
   const [selection, setSelection] = useState<Selection[] | null>(null)
   const resultRef = useRef<HTMLDivElement>(null)
   const firstChoiceRef = useRef<HTMLInputElement>(null)
@@ -68,7 +63,7 @@ export function LessonQuiz({
           ? { ...data, passed: data.passed || attempt.passed, attempt }
           : data,
       )
-      setShown(attempt)
+      setRetrying(false)
       setSelection(null)
       void queryClient.invalidateQueries({ queryKey: key.slice(0, -1) })
       // The result is announced, and the focus moves to it.
@@ -77,7 +72,10 @@ export function LessonQuiz({
   })
   if (quiz.isSuccess && !quiz.data) return null
   const data = quiz.data
-  const attempt = shown === undefined ? (data?.attempt ?? null) : shown
+  const attempt = retrying ? null : (data?.attempt ?? null)
+  // Passed once, the quiz stays passed, even when the last attempt was
+  // corrected again against a revised quiz.
+  const passed = Boolean(data?.passed)
   const answers = selection ?? attempt?.answers ?? blank
   const answered = answers.every(Boolean)
   const send = () => {
@@ -85,7 +83,7 @@ export function LessonQuiz({
       submit.mutate(answers as QuizAnswers['answers'])
   }
   const retry = () => {
-    setShown(null)
+    setRetrying(true)
     setSelection(blank)
     submit.reset()
     requestAnimationFrame(() => firstChoiceRef.current?.focus())
@@ -180,10 +178,10 @@ export function LessonQuiz({
                   ref={resultRef}
                   tabIndex={-1}
                   role="status"
-                  severity={attempt.passed ? 'success' : 'warning'}
+                  severity={passed ? 'success' : 'warning'}
                 >
                   {t(
-                    attempt.passed
+                    passed
                       ? completed
                         ? 'quizPassedDone'
                         : 'quizPassedComplete'

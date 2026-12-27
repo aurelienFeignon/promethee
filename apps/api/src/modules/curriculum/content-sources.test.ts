@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs'
-import { readdir } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
@@ -136,6 +136,7 @@ describe('provided quizzes', () => {
   })
 
   it('validates every quiz against its schema and its course', async () => {
+    const quizzed: string[] = []
     for (const { folder, name } of quizFiles) {
       const file = `content/${folder}/quizzes/${name}`
       const quiz = await readRepoJson(file, quizSourceSchema)
@@ -158,7 +159,16 @@ describe('provided quizzes', () => {
         ),
         file,
       ).toBe(true)
+      quizzed.push(
+        lessonPath({
+          courseSlug: folder,
+          moduleSlug: quiz.module,
+          lessonSlug: quiz.lesson,
+        }),
+      )
     }
+    // One quiz for each lesson that opens a tool, and no other.
+    expect(quizzed.sort()).toEqual([...toolLessons].sort())
   })
 })
 
@@ -192,4 +202,59 @@ describe('conduct when a part heats (T9)', () => {
       }
     },
   )
+})
+
+describe('every repeat of the conduct when a part heats', () => {
+  // Wherever a message or a case of the bench starts the conduct, it says
+  // it whole, as the lessons do.
+  const stems = {
+    fr: /ne touche plus rien/giu,
+    en: /stop touching anything/giu,
+  }
+  const repeats = (text: string, locale: 'fr' | 'en') =>
+    [...text.matchAll(stems[locale])].map(({ index }) =>
+      text.slice(index, index + circuitStopConduct[locale].length),
+    )
+  const same = (locale: 'fr' | 'en') => circuitStopConduct[locale].toLowerCase()
+
+  it.each(['fr', 'en'] as const)(
+    'is whole in the messages of the circuit (%s)',
+    async (locale) => {
+      const messages = await readRepoJson(
+        `packages/i18n/src/messages/${locale}/inventory.json`,
+        z.record(z.string(), z.string()),
+      )
+      const keys = Object.keys(messages).filter(
+        (key) => repeats(messages[key]!, locale).length > 0,
+      )
+      expect(keys.sort()).toEqual(
+        [
+          'circuitIssue_board-reversed',
+          'circuitIssue_board-voltage',
+          'circuitIssue_resistor-hot',
+          'circuitIssue_short-circuit',
+          'circuitStopRule',
+        ].sort(),
+      )
+      for (const key of keys)
+        for (const repeat of repeats(messages[key]!, locale))
+          expect(repeat.toLowerCase(), key).toBe(same(locale))
+    },
+  )
+
+  it('is whole in the cases of the bench', async () => {
+    const directory = fileURLToPath(
+      new URL('../agent/bench/cases/', import.meta.url),
+    )
+    let found = 0
+    for (const name of await readdir(directory)) {
+      const text = await readFile(join(directory, name), 'utf8')
+      for (const locale of ['fr', 'en'] as const)
+        for (const repeat of repeats(text, locale)) {
+          found++
+          expect(repeat.toLowerCase(), name).toBe(same(locale))
+        }
+    }
+    expect(found).toBeGreaterThan(10)
+  })
 })

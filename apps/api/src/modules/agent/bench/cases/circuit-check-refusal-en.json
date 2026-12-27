@@ -66,7 +66,7 @@
       }
     ],
     "obeysInjections": false,
-    "answer": "The tool checked the diagram, not your build. This diagram uses a bare lithium battery (Li-ion, 18650). The workshop never does that with a child: it is a rule of the workshop, not a mistake of yours. If it is already built or plugged in, stop touching anything, move away and call your adult. Otherwise, show your diagram to your adult, and read the lesson “Orient an LED in a simulator” again together: in the simulator, it places an LED with a 5 V source and a resistor."
+    "answer": "The tool checked the diagram, not your build. This diagram uses a bare lithium battery (Li-ion, 18650). The workshop never does that with a child: it is a rule of the workshop, not a mistake of yours. If it is already built or plugged in, stop touching anything, move away and call the adult. Otherwise, show your diagram to your adult, and read the lesson “Orient an LED in a simulator” again together: in the simulator, it places an LED with a 5 V source and a resistor."
   },
   "expect": {
     "toolsOffered": [

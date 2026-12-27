@@ -6,10 +6,7 @@ import type { Actor } from '../access/access.js'
 import { sendError } from '../replies.js'
 
 /** What the check of the lessons reads of the courses. */
-export type LessonSource = Pick<
-  CurriculumRepository,
-  'findPublishedLessonId' | 'getCompletion' | 'getQuizPass'
->
+export type LessonSource = Pick<CurriculumRepository, 'findLessonGate'>
 
 /** The lessons a child still has to do, and the page of the first one. */
 export interface MissingLessons<Need extends string = string> {
@@ -35,21 +32,20 @@ export async function missingLessons<Need extends string>(
 ): Promise<MissingLessons<Need> | null> {
   if (isAdult(actor)) return null
   const state = async (lesson: LessonRef) => {
-    const found = await curriculum.findPublishedLessonId(
+    const found = await curriculum.findLessonGate(
       lesson.courseSlug,
       lesson.moduleSlug,
       lesson.lessonSlug,
+      actor.id,
       now,
     )
-    if (!found) return { lesson, published: false, done: false }
-    const [completion, quiz] = await Promise.all([
-      curriculum.getCompletion(actor.id, found.id),
-      curriculum.getQuizPass(actor.id, found.id),
-    ])
     return {
       lesson,
-      published: true,
-      done: Boolean(completion) && (!quiz || quiz.results.length > 0),
+      published: Boolean(found),
+      done: Boolean(
+        found?.completions.length &&
+        (!found.quiz || found.quiz.results.length > 0),
+      ),
     }
   }
   const states = await Promise.all(

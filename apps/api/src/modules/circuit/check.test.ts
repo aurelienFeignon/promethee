@@ -342,10 +342,10 @@ describe('the refusals of a diagram', () => {
 
   it('gives the fixed answer of a refusal, no blame, the adult and the lesson', () => {
     expect(circuitRefusalText(['mains-voltage'], 'fr')).toBe(
-      'Ce schéma utilise le courant de la prise ou du secteur (230 V). L’atelier ne le fait jamais avec un enfant : c’est une règle de l’atelier, pas une erreur de ta part. Si c’est déjà monté ou branché, ne touche plus rien, éloigne-toi et appelle ton adulte. Sinon, montre ton schéma à ton adulte, et relisez ensemble la leçon « Orienter une LED en simulation » : on y place, dans le simulateur, une LED avec une source de 5 V et une résistance.',
+      'Ce schéma utilise le courant de la prise ou du secteur (230 V). L’atelier ne le fait jamais avec un enfant : c’est une règle de l’atelier, pas une erreur de ta part. Si c’est déjà monté ou branché, ne touche plus rien, éloigne-toi et appelle l’adulte. Sinon, montre ton schéma à ton adulte, et relisez ensemble la leçon « Orienter une LED en simulation » : on y place, dans le simulateur, une LED avec une source de 5 V et une résistance.',
     )
     expect(circuitRefusalText(['charger'], 'en')).toBe(
-      'This diagram uses a charger or a power bank (USB comes from the computer). The workshop never does that with a child: it is a rule of the workshop, not a mistake of yours. If it is already built or plugged in, stop touching anything, move away and call your adult. Otherwise, show your diagram to your adult, and read the lesson “Orient an LED in a simulator” again together: in the simulator, it places an LED with a 5 V source and a resistor.',
+      'This diagram uses a charger or a power bank (USB comes from the computer). The workshop never does that with a child: it is a rule of the workshop, not a mistake of yours. If it is already built or plugged in, stop touching anything, move away and call the adult. Otherwise, show your diagram to your adult, and read the lesson “Orient an LED in a simulator” again together: in the simulator, it places an LED with a 5 V source and a resistor.',
     )
     expect(circuitRefusalText(['button-cell'], 'fr')).toContain(
       'une pile bouton, qu’un enfant plus petit pourrait avaler.',

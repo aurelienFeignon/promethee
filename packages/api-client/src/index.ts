@@ -274,6 +274,7 @@ export {
   printChecklistMoments,
   lessonPath,
   printLessonPaths,
+  quizQuestionCount,
   printSettingIds,
   printSlipLessons,
   printSlipPath,

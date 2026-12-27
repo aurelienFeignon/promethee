@@ -1203,6 +1203,10 @@ test('gives the print slip to the adult, the lesson first to the child', async (
  * learns first until the quiz of the slicing lesson is passed. It misses
  * it, reads why, tries again, passes it, and the slip opens. The lessons
  * and the file are set up by the API: the test is about the quiz.
+ *
+ * Its file `quiz-cube.stl` goes into the library, shared by every account:
+ * the scenario of `crafter`, which expects an empty library, runs before it
+ * in this file, whose tests run in order.
  */
 test('opens the print slip once the quiz of its lesson is passed', async ({
   page,

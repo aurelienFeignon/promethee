@@ -10,6 +10,7 @@ import type {
 } from '@promethee/contracts'
 import type { PrismaClient } from '../generated/prisma/client.js'
 import { artifactMetadata } from './artifacts.js'
+import { retryOnUniqueViolation } from './unique.js'
 
 const realizationFields = {
   attachedAt: true,
@@ -225,6 +226,38 @@ export function createCurriculumRepository(client: PrismaClient) {
           },
         },
         select: { id: true },
+      }),
+    /**
+     * What the lessons first of a tool read of a lesson, in one query: null
+     * when it is not published, else the completion of `userId` and, when
+     * the lesson has a quiz, whether `userId` passed it.
+     */
+    findLessonGate: (
+      courseSlug: string,
+      moduleSlug: string,
+      slug: string,
+      userId: string,
+      now: Date,
+    ) =>
+      client.lesson.findFirst({
+        where: {
+          slug,
+          module: {
+            slug: moduleSlug,
+            course: { slug: courseSlug, publishedAt: { lte: now } },
+          },
+        },
+        select: {
+          completions: { where: { userId }, select: { completedAt: true } },
+          quiz: {
+            select: {
+              results: {
+                where: { userId, passedAt: { not: null } },
+                select: { passedAt: true },
+              },
+            },
+          },
+        },
       }),
     /**
      * The published lessons of `refs`, by their slugs, in one read: the
@@ -479,21 +512,6 @@ export function createCurriculumRepository(client: PrismaClient) {
         },
       }),
     /**
-     * Whether the lesson has a quiz, and whether `userId` passed it: null
-     * without a quiz. The lessons first of a tool read it.
-     */
-    getQuizPass: (userId: string, lessonId: string) =>
-      client.lessonQuiz.findUnique({
-        where: { lessonId },
-        select: {
-          results: {
-            where: { userId, passedAt: { not: null } },
-            take: 1,
-            select: { passedAt: true },
-          },
-        },
-      }),
-    /**
      * Keeps the last attempt; the first one with all three right sets
      * `passedAt`, which later attempts never clear.
      */
@@ -504,29 +522,31 @@ export function createCurriculumRepository(client: PrismaClient) {
       passed: boolean,
     ) {
       const now = new Date()
-      const save = client.quizResult.upsert({
-        where: { userId_lessonId: { userId, lessonId } },
-        create: {
-          userId,
-          lessonId,
-          lastAnswers: answers,
-          answeredAt: now,
-          passedAt: passed ? now : null,
-        },
-        update: { lastAnswers: answers, answeredAt: now },
-        select: { passedAt: true },
+      const save = () =>
+        client.quizResult.upsert({
+          where: { userId_lessonId: { userId, lessonId } },
+          create: {
+            userId,
+            lessonId,
+            lastAnswers: answers,
+            answeredAt: now,
+            passedAt: passed ? now : null,
+          },
+          update: { lastAnswers: answers, answeredAt: now },
+          select: { passedAt: true },
+        })
+      // Two first attempts at once both create the row: the second one
+      // runs again as an update.
+      await retryOnUniqueViolation(async () => {
+        if (!passed) return void (await save())
+        await client.$transaction([
+          save(),
+          client.quizResult.updateMany({
+            where: { userId, lessonId, passedAt: null },
+            data: { passedAt: now },
+          }),
+        ])
       })
-      if (!passed) {
-        await save
-        return
-      }
-      await client.$transaction([
-        save,
-        client.quizResult.updateMany({
-          where: { userId, lessonId, passedAt: null },
-          data: { passedAt: now },
-        }),
-      ])
     },
     publish: (source: CourseSource, sourceDigest: string) =>
       client.course.upsert({

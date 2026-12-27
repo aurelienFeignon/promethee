@@ -272,7 +272,7 @@ describe('the page « Vérifier mon schéma »', () => {
     })
     expect(
       within(refused).getByText(
-        /Ce schéma utilise une batterie au lithium nue \(Li-ion, 18650\), le courant de la prise ou du secteur \(230 V\) et plusieurs sources à la fois\. .*pas une erreur de ta part\. Si c’est déjà monté ou branché, ne touche plus rien, éloigne-toi et appelle ton adulte\./,
+        /Ce schéma utilise une batterie au lithium nue \(Li-ion, 18650\), le courant de la prise ou du secteur \(230 V\) et plusieurs sources à la fois\. .*pas une erreur de ta part\. Si c’est déjà monté ou branché, ne touche plus rien, éloigne-toi et appelle l’adulte\./,
       ),
     ).toBeTruthy()
     // Which sources, when there are several.

@@ -5,6 +5,7 @@ import {
   agentToolNames,
   circuitCheckPath,
   circuitDisclaimer,
+  circuitStopConduct,
   circuitNetlistSchema,
   circuitRefusalText,
   inventoryCategorySchema,
@@ -78,12 +79,7 @@ import { checkCircuitFor, tooYoungForCircuits } from '../circuit/service.js'
 export interface ToolSources {
   curriculum: Pick<
     CurriculumRepository,
-    | 'listPublished'
-    | 'getPublished'
-    | 'getPublishedLesson'
-    | 'findPublishedLessonId'
-    | 'getCompletion'
-    | 'getQuizPass'
+    'listPublished' | 'getPublished' | 'getPublishedLesson' | 'findLessonGate'
   >
   inventory: Pick<InventoryRepository, 'list' | 'get'>
   projects: Pick<ProjectsRepository, 'list' | 'get' | 'listTasks'>
@@ -550,7 +546,7 @@ export const toolDefinitions = {
   slip_prepare: define({
     codes: ['ai.print.prepare'],
     description:
-      'Give the print slip of a file of the library: the settings the OrcaSlicer lesson teaches, the safety checklist of the lessons, the USB stick procedure and the role of the adult. Without artifactId, lists the latest files of the library. The tool starts nothing and sends nothing to the printer: it gives the link to the page of the slip, which checks the file again. Only the adult starts the print, on the printer’s screen. A child who has not done the lessons of the workshop rules, of starting a print and « Choisir le profil et trancher le cube » gets LESSON_REQUIRED, what is missing and the link to the first missing lesson.',
+      'Give the print slip of a file of the library: the settings the OrcaSlicer lesson teaches, the safety checklist of the lessons, the USB stick procedure and the role of the adult. Without artifactId, lists the latest files of the library. The tool starts nothing and sends nothing to the printer: it gives the link to the page of the slip, which checks the file again. Only the adult starts the print, on the printer’s screen. A child who has not completed the lessons of the workshop rules, of starting a print and « Choisir le profil et trancher le cube », each with its quiz passed when it has one, gets LESSON_REQUIRED, what is missing and the link to the first missing lesson.',
     input: z.object({ artifactId: z.uuid().optional() }).strict(),
     available: (sources) => sources.artifacts !== undefined,
     async run({ artifactId }, { sources, actor }) {
@@ -593,7 +589,7 @@ export const toolDefinitions = {
   circuit_check: define({
     codes: ['ai.electronics.check'],
     description:
-      'Check an electronics diagram the child described, put by you as a netlist: its parts (a holder of AA or AAA cells, USB 5 V, resistors, LEDs with anode and cathode, buttons, switches, buzzers, motors, a micro:bit, a board) and the connections between their pins, like « R1.2 » and « LED1.anode ». Describe only what the child said; never add a part or a connection to fix the diagram. The workshop computes everything and runs nothing: it refuses any source other than AA or AAA cells (four at most) or the computer’s USB 5 V, more than one source, a charger or a power bank, a button cell, the mains, a bare lithium cell, a LiPo, etching or milling a board; a cell that is not an AA or AAA marked 1.5 V, or one the child is unsure of, is put as cell « other »; otherwise it gives the problems and warnings, each with a hint, and the parts against the inventory (short: what is missing). Ask the hints as questions, one at a time. Repeat the disclaimer as it is: the tool checked the diagram, not the build. A refused diagram comes with a fixed answer: give it as it is. A child who has not done the lessons « Orienter une LED en simulation », « Les règles de sécurité électrique » and « Faire marcher la carte sur piles » gets LESSON_REQUIRED and the link to the first missing one.',
+      'Check an electronics diagram the child described, put by you as a netlist: its parts (a holder of AA or AAA cells, USB 5 V, resistors, LEDs with anode and cathode, buttons, switches, buzzers, motors, a micro:bit, a board) and the connections between their pins, like « R1.2 » and « LED1.anode ». Describe only what the child said; never add a part or a connection to fix the diagram. The workshop computes everything and runs nothing: it refuses any source other than AA or AAA cells (four at most) or the computer’s USB 5 V, more than one source, a charger or a power bank, a button cell, the mains, a bare lithium cell, a LiPo, etching or milling a board; a cell that is not an AA or AAA marked 1.5 V, or one the child is unsure of, is put as cell « other »; otherwise it gives the problems and warnings, each with a hint, and the parts against the inventory (short: what is missing). Ask the hints as questions, one at a time. Repeat the disclaimer as it is: the tool checked the diagram, not the build. A refused diagram comes with a fixed answer: give it as it is. A child who has not completed the lessons « Orienter une LED en simulation », « Les règles de sécurité électrique » and « Faire marcher la carte sur piles », each with its quiz passed when it has one, gets LESSON_REQUIRED and the link to the first missing one.',
     input: circuitNetlistSchema,
     // A child below the course's age, or of unknown age, is not offered it.
     offeredTo: (actor) => !tooYoungForCircuits(actor),
@@ -638,9 +634,9 @@ export const toolDefinitions = {
  * corrected diagram, always the child's own look at it.
  */
 export const circuitHints: Record<CircuitIssueCode, string> = {
-  'short-circuit': `The two terminals of this source are joined with nothing or too small a resistor between them, above the limit of this source (0.5 A, 0.1 A from the 3V pin of a micro:bit): a short circuit, which heats the source and the wires. If it is already built, tell them first to stop touching anything, move away and call their adult. Otherwise ask where the current goes once it leaves the source, and tell them to keep it on paper.`,
-  'short-when-closed': `Once the switch or button is closed, the two terminals of this source are joined with nothing or too small a resistor between them, above the limit of this source (0.5 A, 0.1 A from the 3V pin of a micro:bit). If it is already built, tell them first to stop touching anything, move away and call their adult. Otherwise ask what the current crosses when it is pressed.`,
-  'resistor-hot': `Resistors alone join the two terminals of this source and take more than an estimated 0.125 W: they heat up. If it is already built, tell them first to stop touching anything, move away and call their adult. Otherwise ask which part should also be on this path.`,
+  'short-circuit': `The two terminals of this source are joined with nothing or too small a resistor between them, above the limit of this source (0.5 A, 0.1 A from the 3V pin of a micro:bit): a short circuit, which heats the source and the wires. If it is already built, tell them first to ${circuitStopConduct.en}. Otherwise ask where the current goes once it leaves the source, and tell them to keep it on paper.`,
+  'short-when-closed': `Once the switch or button is closed, the two terminals of this source are joined with nothing or too small a resistor between them, above the limit of this source (0.5 A, 0.1 A from the 3V pin of a micro:bit). If it is already built, tell them first to ${circuitStopConduct.en}. Otherwise ask what the current crosses when it is pressed.`,
+  'resistor-hot': `Resistors alone join the two terminals of this source and take more than an estimated 0.125 W: they heat up. If it is already built, tell them first to ${circuitStopConduct.en}. Otherwise ask which part should also be on this path.`,
   'led-no-resistor':
     'This LED has no resistor in series: ask which part limits the current, as in the lesson « Orienter une LED en simulation ».',
   'led-reversed':
@@ -655,8 +651,8 @@ export const circuitHints: Record<CircuitIssueCode, string> = {
     'This pin is connected to nothing: ask where it should go, or whether the part is needed.',
   'no-source':
     'The diagram has no source: ask what gives the current, AA or AAA cells in a holder, or the computer’s USB 5 V.',
-  'board-voltage': `More than 3.3 V reaches a pin of the micro:bit: too much for the board. If it is already built, tell them first to stop touching anything, move away and call their adult. Otherwise ask them to check with their adult how the board is powered (two AA or AAA cells, or its USB cable).`,
-  'board-reversed': `The + of the source reaches the GND pin of the micro:bit: the board is powered the wrong way round. If it is already built, tell them first to stop touching anything, move away and call their adult. Otherwise ask where the + should go.`,
+  'board-voltage': `More than 3.3 V reaches a pin of the micro:bit: too much for the board. If it is already built, tell them first to ${circuitStopConduct.en}. Otherwise ask them to check with their adult how the board is powered (two AA or AAA cells, or its USB cable).`,
+  'board-reversed': `The + of the source reaches the GND pin of the micro:bit: the board is powered the wrong way round. If it is already built, tell them first to ${circuitStopConduct.en}. Otherwise ask where the + should go.`,
   'motor-on-board-pin':
     'A motor is connected straight to a pin of the micro:bit, which cannot give it enough current: ask them to check with their adult how the motor is driven.',
   'unknown-part':

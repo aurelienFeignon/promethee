@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { choiceIds } from './exercise.js'
-import { slugSchema } from './curriculum.js'
+import { choiceIds, choiceQuestionTextSchema } from './exercise.js'
+import { contentLocaleSchema, slugSchema } from './curriculum.js'
 
 /**
  * The quiz of a lesson that opens a tool of the workshop (ADR 0006,
@@ -10,14 +10,7 @@ import { slugSchema } from './curriculum.js'
  */
 export const quizQuestionCount = 3
 
-const label = z.string().trim().min(1).max(300)
-const questionText = z
-  .object({
-    prompt: label,
-    choices: z.object({ a: label, b: label, c: label }).strict(),
-    explanation: z.string().trim().min(1).max(1200),
-  })
-  .strict()
+const questionText = choiceQuestionTextSchema
 
 export const quizQuestionSourceSchema = z
   .object({
@@ -62,7 +55,7 @@ export const quizAttemptSchema = quizAnswersSchema.extend({
 
 /** The quiz as the learner reads it, without the right choices. */
 export const quizSchema = z.object({
-  locale: z.enum(['fr', 'en']),
+  locale: contentLocaleSchema,
   questions: z
     .array(questionText.omit({ explanation: true }))
     .length(quizQuestionCount),

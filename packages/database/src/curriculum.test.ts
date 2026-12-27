@@ -449,6 +449,9 @@ describe('lesson quizzes', () => {
     questions: [1, 2, 3].map((n) => ({ correct, fr: text(n), en: text(n) })),
   })
 
+  const gate = (slug: string, userId: string) =>
+    curriculum().findLessonGate(slug, 'first', 'one', userId, new Date())
+
   async function quizLesson(slug: string) {
     await publish(course(slug, { first: [lesson('one')] }))
     const target = await curriculum().findPublishedLessonId(
@@ -468,7 +471,10 @@ describe('lesson quizzes', () => {
 
   it('keeps the first quiz unless revised, and the results of a revision', async () => {
     const { lessonId, userId } = await quizLesson('quiz-publish')
-    expect(await curriculum().getQuizPass(userId, lessonId)).toBeNull()
+    expect(await gate('quiz-publish', userId)).toEqual({
+      completions: [],
+      quiz: null,
+    })
     expect(await curriculum().publishQuiz(lessonId, quiz())).toEqual({
       source: quiz(),
     })
@@ -493,8 +499,9 @@ describe('lesson quizzes', () => {
   it('keeps the first pass through later failed attempts', async () => {
     const { lessonId, userId } = await quizLesson('quiz-attempts')
     await curriculum().publishQuiz(lessonId, quiz())
-    expect(await curriculum().getQuizPass(userId, lessonId)).toEqual({
-      results: [],
+    expect(await gate('quiz-attempts', userId)).toEqual({
+      completions: [],
+      quiz: { results: [] },
     })
     await curriculum().saveQuizAttempt(
       lessonId,
@@ -511,8 +518,13 @@ describe('lesson quizzes', () => {
       { answers: ['a', 'a', 'a'] },
       true,
     )
-    const passed = await curriculum().getQuizPass(userId, lessonId)
-    expect(passed?.results).toEqual([{ passedAt: expect.any(Date) }])
+    await curriculum().completeLesson(userId, lessonId)
+    const passed = (await gate('quiz-attempts', userId))!.quiz
+    expect(await gate('quiz-attempts', userId)).toEqual({
+      completions: [{ completedAt: expect.any(Date) }],
+      quiz: { results: [{ passedAt: expect.any(Date) }] },
+    })
+    expect(await gate('missing-course', userId)).toBeNull()
     await curriculum().saveQuizAttempt(
       lessonId,
       userId,
@@ -532,6 +544,28 @@ describe('lesson quizzes', () => {
           passedAt: passed!.results[0]!.passedAt,
         },
       ],
+    })
+  })
+
+  it('keeps both of two first attempts sent at once', async () => {
+    const { lessonId, userId } = await quizLesson('quiz-concurrent')
+    await curriculum().publishQuiz(lessonId, quiz())
+    await Promise.all([
+      curriculum().saveQuizAttempt(
+        lessonId,
+        userId,
+        { answers: ['a', 'b', 'a'] },
+        false,
+      ),
+      curriculum().saveQuizAttempt(
+        lessonId,
+        userId,
+        { answers: ['a', 'a', 'a'] },
+        true,
+      ),
+    ])
+    expect(await curriculum().getQuiz(lessonId, userId)).toMatchObject({
+      results: [{ passedAt: expect.any(Date) }],
     })
   })
 })

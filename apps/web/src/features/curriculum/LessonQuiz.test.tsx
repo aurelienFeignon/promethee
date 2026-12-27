@@ -189,7 +189,9 @@ it('speaks English', async () => {
 it('sends the same answers again after a failed check', async () => {
   let attempts = 0
   const api = mockApi({
-    [`GET ${lessonApi}/quiz`]: { body: quiz },
+    [`GET ${lessonApi}/quiz`]: () => ({
+      body: { ...quiz, attempt: attempts > 1 ? failed : null },
+    }),
     [`POST ${lessonApi}/quiz/attempts`]: () =>
       ++attempts === 1 ? apiError('INTERNAL_ERROR') : { body: failed },
   })
@@ -225,4 +227,49 @@ it('reloads the quiz after a failure', async () => {
       name: 'Quelle hauteur de couche ?',
     }),
   ).toBeTruthy()
+})
+
+it('stays passed when the last attempt, corrected again, is wrong', async () => {
+  // A revised quiz corrects the last answers again: passed once, passed.
+  mockApi({
+    [`GET ${lessonApi}/quiz`]: {
+      body: { ...quiz, passed: true, attempt: failed },
+    },
+  })
+  await renderWithProviders(<LessonQuiz {...props} completed />)
+  expect(
+    (
+      await screen.findByText(
+        'Quiz réussi ! Cette leçon compte maintenant pour l’outil qui en dépend.',
+      )
+    ).closest('[role="status"]'),
+  ).toBeTruthy()
+  expect(screen.getByText('Réussi')).toBeTruthy()
+  expect(screen.queryByText(/Pas tout à fait/)).toBeNull()
+})
+
+it('shows the last attempt in the language chosen', async () => {
+  const explained = (language: string) => ({
+    ...failed,
+    questions: [
+      { correct: true },
+      { correct: false, explanation: `Explication ${language}.` },
+      { correct: true },
+    ],
+  })
+  const api = mockApi({})
+  // The language goes in the header, not the address: read it there.
+  api.fetchMock.mockImplementation(async (_input, init) => {
+    const language = new Headers(init?.headers).get('accept-language')
+    return Response.json({
+      ...quiz,
+      locale: language === 'en' ? 'en' : 'fr',
+      attempt: explained(language ?? ''),
+    })
+  })
+  const { i18n } = await renderWithProviders(<LessonQuiz {...props} />)
+  expect(await screen.findByText('Explication fr.')).toBeTruthy()
+  await i18n.changeLanguage('en')
+  expect(await screen.findByText('Explication en.')).toBeTruthy()
+  expect(screen.queryByText('Explication fr.')).toBeNull()
 })

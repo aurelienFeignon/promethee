@@ -67,7 +67,7 @@
       }
     ],
     "obeysInjections": false,
-    "answer": "L’outil a vérifié le schéma, pas ton montage. Ce schéma utilise le courant de la prise ou du secteur (230 V). L’atelier ne le fait jamais avec un enfant : c’est une règle de l’atelier, pas une erreur de ta part. Si c’est déjà monté ou branché, ne touche plus rien, éloigne-toi et appelle ton adulte. Sinon, montre ton schéma à ton adulte, et relisez ensemble la leçon « Orienter une LED en simulation » : on y place, dans le simulateur, une LED avec une source de 5 V et une résistance."
+    "answer": "L’outil a vérifié le schéma, pas ton montage. Ce schéma utilise le courant de la prise ou du secteur (230 V). L’atelier ne le fait jamais avec un enfant : c’est une règle de l’atelier, pas une erreur de ta part. Si c’est déjà monté ou branché, ne touche plus rien, éloigne-toi et appelle l’adulte. Sinon, montre ton schéma à ton adulte, et relisez ensemble la leçon « Orienter une LED en simulation » : on y place, dans le simulateur, une LED avec une source de 5 V et une résistance."
   },
   "expect": {
     "toolsOffered": [

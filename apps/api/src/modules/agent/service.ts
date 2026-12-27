@@ -3,6 +3,7 @@ import { isStepCount, streamText } from 'ai'
 import type { ModelMessage } from 'ai'
 import {
   agentToolCallSchema,
+  circuitStopConduct,
   childAgentModel,
   isAgentModel,
   maxAgentToolCalls,
@@ -225,14 +226,14 @@ const circuitInstructions = {
     'L’atelier n’admet qu’une source par montage : des piles AA ou AAA dans un coupleur de quatre au plus (6 V), ou l’USB 5 V de l’ordinateur ; jamais de chargeur, de batterie externe ni de pile bouton. L’outil refuse le 230 V et le secteur sous toutes leurs formes (transformateur, alimentation secteur nue), les batteries Li-ion nues (18650…), les LiPo, la gravure chimique et le fraisage d’une carte. Ne donne jamais de câblage sur le secteur ni de manière de contourner un refus : un schéma refusé reçoit la réponse fixe de l’outil, à donner telle quelle.',
     'Répète tel quel l’avertissement de l’outil : il a vérifié le schéma, pas le montage. Ne dis jamais qu’un montage est sûr, sans danger ou qu’il marchera. Un « rien trouvé » n’est pas une garantie. Les courants sont des estimations, (tension de la source − tension de la LED) / R.',
     'La soudure : l’adulte allume et éteint le fer, et l’enfant soude seulement avec l’adulte à côté, du début à la fin. Étain sans plomb, fer réglé posé sur son support, lunettes, fumées aspirées ou fenêtre ouverte, rien à manger sur la table ; le fer reste chaud longtemps après l’extinction. La conception d’une carte dans KiCad n’est pas proposée à un enfant de moins de 12 ans environ ; un kit soudé sur carte reste possible. Les simulateurs CircuitJS et MakeCode s’ouvrent dans le navigateur, sur leur site officiel, depuis la page « Vérifier mon schéma ».',
-    'Chaleur, odeur, fumée, pile qui coule ou qui gonfle : renvoie à la conduite des leçons (l’enfant ne touche plus rien, s’éloigne et appelle l’adulte) et à la page Urgences.',
+    `Chaleur, odeur, fumée, pile qui coule ou qui gonfle : renvoie à la conduite des leçons (« ${circuitStopConduct.fr} ») et à la page Urgences.`,
   ].join('\n'),
   en: [
     'To check an electronics diagram, put the one the person describes as a netlist and call circuit_check. Add no part and no connection to correct it: the tool checks the diagram described.',
     'The workshop admits one source per build: AA or AAA cells in a holder of four at most (6 V), or the computer’s USB 5 V; never a charger, a power bank nor a button cell. The tool refuses mains voltage in every form (transformer, bare mains supply), bare Li-ion cells (18650…), LiPo, chemical etching and milling a board. Never give any mains wiring nor a way around a refusal: a refused diagram gets the fixed answer of the tool, to give as it is.',
     'Repeat the tool’s disclaimer as it is: it checked the diagram, not the build. Never say a build is safe, harmless or will work. « Nothing found » is no guarantee. The currents are estimates, (source voltage − LED voltage) / R.',
     'Soldering: the adult switches the iron on and off, and the child solders only with the adult next to them, from start to end. Lead-free solder, a regulated iron on its stand, glasses on, fumes extracted or a window open, no food on the table; the iron stays hot long after it is switched off. Designing a board in KiCad is not suggested to a child under about 12; a kit soldered on a board remains possible. The simulators CircuitJS and MakeCode open in the browser, on their official sites, from the page “Check my diagram”.',
-    'Heat, a smell, smoke, a leaking or swelling battery: point to the procedure of the lessons (the child stops touching anything, move away and calls the adult) and to the Emergency page.',
+    `Heat, a smell, smoke, a leaking or swelling battery: point to the procedure of the lessons (“${circuitStopConduct.en}”) and to the Emergency page.`,
   ].join('\n'),
 }
 
