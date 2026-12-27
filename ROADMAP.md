@@ -183,18 +183,18 @@ L’outil `ai.electronics.check` (`circuit_check`, palier 5, au-dessus du palier
 
 Le 26/12, les réponses d’Aurélien (A15, A16, A20 à A23) sont appliquées. Le laser est refusé dans les plans de projet. Dans les parcours d’impression, seul l’adulte touche l’écran et les boutons de la machine et lance l’impression ; l’enfant peut exporter le G-code, l’adulte branche et retire la clé (FAT32, 16 Go au plus). La leçon « Les règles de sécurité électrique » (`electronics/first-circuits/electrical-safety`) est écrite et relue ; la vérification de schéma l’exige d’un enfant, avec un seuil de 100 mA sur la broche 3V de la micro:bit. Les parcours révisés et cette leçon attendent leur publication par Aurélien : d’ici là, la vérification de schéma reste fermée aux enfants.
 
-| Tranche            | État                                    |
-| ------------------ | --------------------------------------- |
-| T0                 | Rédigée, à relire par Aurélien          |
-| T1                 | Livrée et déployée le 25/12 (d94b54e)   |
-| T2                 | Livrée et déployée le 25/12 (3ca825b)   |
-| T3                 | Livrée et déployée le 25/12 (98e36fa)   |
-| T4                 | Livrée et déployée le 25/12 (a8fdde0)   |
-| T5                 | Livrée et déployée le 25/12 (a0e365c)   |
-| T6                 | Livrée et déployée le 25/12 (4ce32e8)   |
-| T7                 | Livrée et déployée le 25/12 (fdf7784)   |
-| T8                 | Livrée et déployée le 26/12 (7ad021e)   |
-| T9                 | Livrée et déployée le 26/12 (ebc2d38)   |
-| Décisions du 26/12 | Livrées et déployées le 26/12 (a056223) |
+| Tranche                                      | État                                                                                                                                                |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| T0                                           | Rédigée, à relire par Aurélien                                                                                                                      |
+| T1                                           | Livrée et déployée le 25/12 (d94b54e)                                                                                                               |
+| T2                                           | Livrée et déployée le 25/12 (3ca825b)                                                                                                               |
+| T3                                           | Livrée et déployée le 25/12 (98e36fa)                                                                                                               |
+| T4                                           | Livrée et déployée le 25/12 (a8fdde0)                                                                                                               |
+| T5                                           | Livrée et déployée le 25/12 (a0e365c)                                                                                                               |
+| T6                                           | Livrée et déployée le 25/12 (4ce32e8)                                                                                                               |
+| T7                                           | Livrée et déployée le 25/12 (fdf7784)                                                                                                               |
+| T8                                           | Livrée et déployée le 26/12 (7ad021e)                                                                                                               |
+| T9                                           | Livrée et déployée le 26/12 (ebc2d38)                                                                                                               |
+| Décisions du 26/12                           | Livrées et déployées le 26/12 (a056223)                                                                                                             |
 | Quiz des leçons qui ouvrent un outil (27/12) | Code déployé le 27/12 (00da101). Les 8 quiz et la révision de la leçon micro:bit sont dans `content/`, non publiés : publication sur GO d’Aurélien. |
-| T10, T11           | Après mesures et GO d’Aurélien          |
+| T10, T11                                     | Après mesures et GO d’Aurélien                                                                                                                      |
