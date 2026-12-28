@@ -234,7 +234,12 @@ export function checkSvgFigure(source: string): SvgFigureCheck {
       uses.push((values.href ?? values['xlink:href'] ?? '').slice(1))
       for (const parent of stack) parent.holdsUse = true
     }
-    if (values.id !== undefined && !ids.has(values.id)) ids.set(values.id, open)
+    if (values.id !== undefined) {
+      // react-native-svg keeps the last element of an id, saxes the first:
+      // a repeated id could hide a <use> that copies itself.
+      if (ids.has(values.id)) refuse(`The id "${values.id}" is repeated`)
+      else ids.set(values.id, open)
+    }
     stack.push(open)
   })
   parser.on('closetag', ({ name }) => {

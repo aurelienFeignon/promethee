@@ -16,7 +16,7 @@ Tu dessines les schémas d'un parcours Prométhée, un atelier familial où un e
 
 - Un fichier par schéma dans `content/<parcours>/figures/`, nommé en slug anglais : `figures/<lecon>-<sujet>.svg`. 64 Kio au plus ; vise moins de 8 Kio.
 - Racine `<svg xmlns="http://www.w3.org/2000/svg" viewBox="…">`, sans `width` ni `height` fixes. Pas de DOCTYPE, d'entité, de commentaire, de CDATA, de `<style>`, de script, d'image, de lien, de `foreignObject` ni de référence externe : `href` et `url()` ne visent que `#id` du même fichier, et aucune valeur ne contient `://`, `data:`, `image(` ni `image-set(`.
-- Le texte n'apparaît que dans `text`, `tspan`, `title` et `desc`. Au plus 32 `<use>`, et un `<use>` ne copie jamais un élément qui contient lui-même un `<use>`.
+- Le texte n'apparaît que dans `text`, `tspan`, `title` et `desc`. Au plus 32 `<use>`, et un `<use>` ne copie jamais un élément qui contient lui-même un `<use>`. Chaque `id` est unique dans le dessin.
 - La publication réécrit le SVG depuis son arbre (sans déclaration XML ni blancs hors du texte) : c'est cette forme que reçoivent le site et l'app.
 - Traits nets d'au moins 1,5 unité pour 240 de large, angles et proportions justes. Le schéma est posé sur un fond blanc arrondi, dans les deux thèmes : dessine en encre sombre.
 - Palette limitée, tirée des tokens clairs de `packages/design-tokens/src/index.ts` : encre `#0f172a`, surfaces `#e8edf4` et `#ffffff`, cotes et repères en cyan `#005b80`, mise en garde en ambre `#805400`, point d'attention en flamme `#f97316`, validation en vert `#087451`. Le rouge `#a02221` est réservé au geste interdit. La couleur ne porte jamais seule le sens : ajoute une forme, un pictogramme ou un mot.

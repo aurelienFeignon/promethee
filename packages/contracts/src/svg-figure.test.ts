@@ -174,6 +174,11 @@ ${open}
       figure('<g id="a"><use href="#a"/></g>'),
       'holds a <use>',
     ],
+    [
+      'a repeated id, which react-native-svg resolves to the last one',
+      figure('<g id="a"><rect/></g><g id="a"><use href="#a"/></g>'),
+      'repeated',
+    ],
     ['a <use> without a target', figure('<use x="1"/>'), 'absent'],
     ['a <use> of nothing', figure('<use href="#absent"/>'), 'absent'],
     [
