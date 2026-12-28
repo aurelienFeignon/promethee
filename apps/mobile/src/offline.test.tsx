@@ -73,6 +73,7 @@ import {
   deviceToken,
   homeReads,
   info,
+  learning,
   mockApi,
   offlineServer,
   parentProfile,
@@ -467,6 +468,19 @@ describe('offline cache', () => {
     expect(queries.getQueryData(['catalog', 'fr'])).toEqual([
       { slug: 'freecad' },
     ])
+  })
+
+  it('keeps the figures of a lesson, sealed with its text', async () => {
+    const queries = client()
+    queries.setQueryDefaults(['lesson'], kept('courses.read'))
+    const key = ['lesson', 'freecad', 'discovery', 'first-sketch', 'fr']
+    queries.setQueryData(key, learning.lesson)
+    await save(newCache(), queries)
+    const { queries: restored } = await restore()
+    expect(restored.getQueryData(key)).toEqual(learning.lesson)
+    expect(
+      (restored.getQueryData(key) as typeof learning.lesson).steps[1]!.figure,
+    ).toEqual(learning.lesson.steps[1]!.figure)
   })
 
   it('never marks the photo, the devices, the library, the selector, the reviews, the quiz, the assistant nor the proposals of plans', async () => {

@@ -27,6 +27,8 @@
   "incorrectAnswer": "Try again",
   "diagram": "Dimensioned sketch",
   "diagramCaption": "A 40 × 25 mm rectangle with its bottom-left corner at the origin of the XY plane.",
+  "zoomFigure": "Enlarge the figure",
+  "zoomFigureOf": "Enlarge the figure · {title}",
   "millimetres": "{value, number} mm",
   "beginnerTitle": "First time in FreeCAD?",
   "beginnerIntro": "Do the lesson in two passes: draw a rough rectangle first, then set its dimensions. You can pause between them. Return to Prométhée for the quiz afterwards.",

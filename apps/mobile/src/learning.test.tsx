@@ -279,6 +279,14 @@ it('opens the lesson of the resume card with its objective, diagram and help', a
   expect(screen.getByRole('header', { name: 'Schéma coté' })).toBeOnTheScreen()
   expect(screen.getByText(/Rectangle de 40 × 25 mm/)).toBeOnTheScreen()
   expect(screen.getByText('Peu importe la taille.')).toBeOnTheScreen()
+  // The figure of step 2 is one image, named by its alternative text.
+  const figure = screen.getByRole('image', {
+    name: 'Rectangle de 40 sur 25 mm posé sur l’origine.',
+  })
+  expect(figure).toBeOnTheScreen()
+  expect(
+    screen.getAllByRole('image', { name: /Rectangle de 40 sur 25/ }),
+  ).toHaveLength(1)
 
   // Step 1 is done, step 2 holds the bookmark.
   expect(await screen.findByText('1 / 3 faites')).toBeOnTheScreen()

@@ -16,16 +16,17 @@ export interface ScriptIo {
   databaseUrl: string
 }
 
+/** A path given relative to the repository root, made absolute. */
+export function repoPath(path: string) {
+  return resolve(import.meta.dirname, '../../../..', path)
+}
+
 /** Reads and validates a JSON file given relative to the repository root. */
 export async function readRepoJson<Schema extends z.ZodType>(
   path: string,
   schema: Schema,
 ): Promise<z.output<Schema>> {
-  return schema.parse(
-    JSON.parse(
-      await readFile(resolve(import.meta.dirname, '../../../..', path), 'utf8'),
-    ),
-  )
+  return schema.parse(JSON.parse(await readFile(repoPath(path), 'utf8')))
 }
 
 /**

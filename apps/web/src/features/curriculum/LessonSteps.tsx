@@ -7,11 +7,12 @@ import { SectionTitle, MetaLabel } from '../../components/SectionTitle'
 import type { Lesson } from './lessonNavigation'
 import { monoFontFamily, raisedSx } from '../../theme'
 import { WorkshopIcon } from '../../components/WorkshopIcon'
+import { StepFigure } from './StepFigure'
 
 type Step = Lesson['steps'][number]
 
 /**
- * Numbered title and paragraphs of one step. Kept apart from the list so
+ * Numbered title, paragraphs and figure of one step. Kept apart from the list so
  * that a step-by-step player can render a single step with the same look.
  */
 export function LessonStepContent({
@@ -76,6 +77,7 @@ export function LessonStepContent({
           {paragraph}
         </Typography>
       ))}
+      {step.figure && <StepFigure figure={step.figure} title={step.title} />}
     </Stack>
   )
 }

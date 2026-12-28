@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
   audienceIncludes,
+  courseFigureFiles,
   courseSourceSchema,
+  englishFigureFile,
+  lessonSchema,
   courseSummarySchema,
   profileSchema,
   accountPages,
@@ -213,5 +216,137 @@ describe('privilege features', () => {
     expect(normalizeInvitationCode('ABCD EFG')).toBeNull()
     expect(normalizeInvitationCode('ABCD-EFG0')).toBeNull()
     expect(formatInvitationCode('ABCDEFGH')).toBe('ABCD-EFGH')
+  })
+})
+
+describe('step figures', () => {
+  const alt = {
+    fr: 'Plan de la pièce, vu de dessus.',
+    en: 'Plan of the part, seen from above.',
+  }
+  /** The source, its step showing `fr` in French and `en` in English. */
+  function illustrated(fr?: object, en?: object | null) {
+    const lesson = source.modules[0]!.lessons[0]!
+    const step = lesson.translations.fr.steps[0]!
+    const text = { ...lesson.translations.fr, title: 'Lesson' }
+    return {
+      ...source,
+      modules: [
+        {
+          ...source.modules[0]!,
+          lessons: [
+            {
+              ...lesson,
+              translations: {
+                fr: {
+                  ...lesson.translations.fr,
+                  steps: [{ ...step, figure: fr }],
+                },
+                ...(en !== null && {
+                  en: { ...text, steps: [{ ...step, figure: en }] },
+                }),
+              },
+            },
+          ],
+        },
+      ],
+    }
+  }
+  const figure = (file: string, text = alt.fr) => ({ file, alt: text })
+
+  it.each([
+    ['no figure', undefined, undefined],
+    [
+      'the same file',
+      figure('figures/plan.svg'),
+      figure('figures/plan.svg', alt.en),
+    ],
+    [
+      'the English variant',
+      figure('figures/plan-2.svg'),
+      figure('figures/plan-2-en.svg', alt.en),
+    ],
+    ['a French lesson only', figure('figures/plan.svg'), null],
+  ])('accepts %s', (_name, fr, en) => {
+    const parsed = courseSourceSchema.parse(illustrated(fr, en))
+    const files = [fr, en].flatMap((entry) => (entry ? [entry.file] : []))
+    expect(courseFigureFiles(parsed)).toEqual([...new Set(files)])
+  })
+
+  it.each([
+    ['an English figure missing', figure('figures/plan.svg'), undefined],
+    ['an English figure only', undefined, figure('figures/plan.svg', alt.en)],
+    [
+      'another English file',
+      figure('figures/plan.svg'),
+      figure('figures/wiring.svg', alt.en),
+    ],
+  ])('refuses %s', (_name, fr, en) => {
+    expect(courseSourceSchema.safeParse(illustrated(fr, en)).success).toBe(
+      false,
+    )
+  })
+
+  it.each([
+    ['a file outside figures/', 'plan.svg'],
+    ['a parent folder', 'figures/../course.json'],
+    ['a leading slash', '/figures/plan.svg'],
+    ['a sub-folder', 'figures/a/plan.svg'],
+    ['another extension', 'figures/plan.png'],
+    ['capitals', 'figures/Plan.svg'],
+  ])('refuses %s', (_name, file) => {
+    expect(
+      courseSourceSchema.safeParse(illustrated(figure(file))).success,
+    ).toBe(false)
+  })
+
+  it.each([
+    ['a short alternative', 'Un plan.'],
+    ['a long alternative', 'x'.repeat(301)],
+  ])('refuses %s', (_name, text) => {
+    expect(
+      courseSourceSchema.safeParse(
+        illustrated(figure('figures/plan.svg', text)),
+      ).success,
+    ).toBe(false)
+  })
+
+  it('names each file once, in reading order', () => {
+    expect(englishFigureFile('figures/plan.svg')).toBe('figures/plan-en.svg')
+    const parsed = courseSourceSchema.parse(
+      illustrated(
+        figure('figures/plan.svg'),
+        figure('figures/plan-en.svg', alt.en),
+      ),
+    )
+    expect(courseFigureFiles(parsed)).toEqual([
+      'figures/plan.svg',
+      'figures/plan-en.svg',
+    ])
+  })
+
+  it('serves a figure or null in each step of a lesson', () => {
+    const lesson = {
+      slug: 'first',
+      title: 'Leçon',
+      locale: 'fr',
+      minutes: 10,
+      courseSlug: 'freecad',
+      moduleSlug: 'basics',
+      summary: 'Résumé',
+      steps: [
+        { title: 'A', instruction: 'Faire.', figure: null },
+        {
+          title: 'B',
+          instruction: 'Faire.',
+          figure: { svg: '<svg/>', alt: alt.fr },
+        },
+      ],
+    }
+    expect(lessonSchema.parse(lesson)).toEqual(lesson)
+    const { figure: _figure, ...missing } = lesson.steps[0]!
+    expect(
+      lessonSchema.safeParse({ ...lesson, steps: [missing] }).success,
+    ).toBe(false)
   })
 })

@@ -1,0 +1,66 @@
+{
+  "slug": "figure-test",
+  "translations": {
+    "fr": {
+      "title": "Parcours de test : schémas",
+      "summary": "Fixture des tests de bout en bout : une leçon dont une étape porte un schéma."
+    },
+    "en": {
+      "title": "Test path: figures",
+      "summary": "End-to-end test fixture: a lesson with a figure on one step."
+    }
+  },
+  "modules": [
+    {
+      "slug": "figures",
+      "translations": {
+        "fr": { "title": "Schémas" },
+        "en": { "title": "Figures" }
+      },
+      "lessons": [
+        {
+          "slug": "read-a-plate",
+          "minutes": 5,
+          "translations": {
+            "fr": {
+              "title": "Lire une plaque cotée",
+              "summary": "Repérer la longueur et la largeur d’une plaque sur son schéma.",
+              "steps": [
+                {
+                  "title": "Observer le schéma",
+                  "instruction": "Regarde la plaque : la cote du haut donne sa longueur, celle de gauche sa largeur.",
+                  "figure": {
+                    "file": "figures/plate.svg",
+                    "alt": "Plaque rectangulaire de 40 mm de long et 25 mm de large, cotes en bleu."
+                  }
+                },
+                {
+                  "title": "Noter les cotes",
+                  "instruction": "Écris la longueur puis la largeur, en millimètres."
+                }
+              ]
+            },
+            "en": {
+              "title": "Read a dimensioned plate",
+              "summary": "Find the length and the width of a plate on its drawing.",
+              "steps": [
+                {
+                  "title": "Look at the figure",
+                  "instruction": "Look at the plate: the top dimension gives its length, the left one its width.",
+                  "figure": {
+                    "file": "figures/plate-en.svg",
+                    "alt": "Rectangular plate 40 mm long and 25 mm wide, dimensions in blue."
+                  }
+                },
+                {
+                  "title": "Write the dimensions down",
+                  "instruction": "Write the length, then the width, in millimetres."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

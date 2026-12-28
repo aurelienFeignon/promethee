@@ -29,9 +29,10 @@ import type { CacheKey } from './storage'
 
 /**
  * Version of the format of the file: raise it when it changes. 3: the
- * profile is kept without the child's assistant.
+ * profile is kept without the child's assistant. 4: each step of a lesson
+ * carries its figure, or null.
  */
-export const cacheSchemaVersion = 3
+export const cacheSchemaVersion = 4
 
 /**
  * Discards the cache of another build: the CI sets EXPO_PUBLIC_BUILD_ID to

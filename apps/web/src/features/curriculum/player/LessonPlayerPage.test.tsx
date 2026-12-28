@@ -98,7 +98,16 @@ it('resumes at the bookmark and moves between steps with the keyboard', async ()
       .getAttribute('href'),
   ).toBe(lessonApi)
 
-  // From the focused heading: Retour, then Continuer.
+  // The figure of the step follows its text.
+  expect(
+    screen.getByRole('img', {
+      name: 'Rectangle de 40 sur 25 mm posé sur l’origine.',
+    }),
+  ).toBeTruthy()
+
+  // From the focused heading: the figure's button, Retour, then Continuer.
+  await userEvent.tab()
+  expect(document.activeElement?.textContent).toBe('Agrandir le schéma')
   await userEvent.tab()
   expect(document.activeElement?.textContent).toBe('Retour')
   await userEvent.tab()
@@ -107,6 +116,7 @@ it('resumes at the bookmark and moves between steps with the keyboard', async ()
   await expectFocusOn('Coter')
   expect(progress().getAttribute('aria-valuenow')).toBe('100')
   expect(screen.getByText('Étape 3 sur 3')).toBeTruthy()
+  expect(screen.queryByRole('img')).toBeNull()
 
   await userEvent.click(screen.getByRole('button', { name: 'Retour' }))
   await userEvent.click(screen.getByRole('button', { name: 'Retour' }))

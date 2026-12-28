@@ -111,6 +111,8 @@ const accounts = [
   // A learner of its own for the quiz of a lesson (ADR 0006, « Précisions
   // des quiz »): its lessons and its attempts never show up elsewhere.
   child('quizzer', 'Test Quizzer', 'quizzer-test-password'),
+  // A learner of its own for the figures of a lesson, read only.
+  child('viewer', 'Test Viewer', 'viewer-test-password'),
 ]
 const seed = spawnSync(
   'pnpm',
@@ -136,12 +138,17 @@ const publish = spawnSync(
 )
 if (publish.status !== 0) process.exit(publish.status ?? 1)
 
-for (const course of ['3d-printing', 'electronics', '3d-printer-start']) {
-  const result = spawnSync(
-    'pnpm',
-    ['content:publish', `content/${course}/course.json`],
-    { env, stdio: 'inherit' },
-  )
+for (const file of [
+  ...['3d-printing', 'electronics', '3d-printer-start'].map(
+    (course) => `content/${course}/course.json`,
+  ),
+  // A test course whose lesson shows a figure, never a real course.
+  'tests/e2e/fixtures/figure-course/course.json',
+]) {
+  const result = spawnSync('pnpm', ['content:publish', file], {
+    env,
+    stdio: 'inherit',
+  })
   if (result.status !== 0) process.exit(result.status ?? 1)
 }
 

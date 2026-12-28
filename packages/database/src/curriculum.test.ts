@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { copyFile, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -346,6 +347,193 @@ describe('reviseLessons', () => {
         data: { courseId, slug: 'ghost', position: 1 },
       })
     }))
+})
+
+describe('figures', () => {
+  const svg = (label: string) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><text>${label}</text></svg>`
+  const figures = { 'figures/plan.svg': svg('plan') }
+
+  /** The lesson `one`, its first step showing `figures/plan.svg`. */
+  function illustrated(slug: string, alt = 'Plan de la pièce, vu de dessus.') {
+    const source = course(slug, { first: [lesson('one')] })
+    const { translations } = source.modules[0]!.lessons[0]!
+    translations.fr.steps[0]!.figure = { file: 'figures/plan.svg', alt }
+    translations.en!.steps[0]!.figure = {
+      file: 'figures/plan.svg',
+      alt: 'Plan of the part, seen from above.',
+    }
+    return source
+  }
+
+  async function stored(slug: string) {
+    return raw.lessonFigure.findMany({
+      where: { translation: { lesson: { module: { course: { slug } } } } },
+      orderBy: { locale: 'asc' },
+      select: { locale: true, step: true, file: true, alt: true, svg: true },
+    })
+  }
+
+  const read = (slug: string) =>
+    curriculum().getLessonReading(slug, 'first', 'one', new Date())
+
+  it('keeps the digest of a course without figures', () => {
+    const source = course('plain', { first: [lesson('one')] })
+    expect(courseDigest(source, figures)).toBe(
+      createHash('sha256').update(JSON.stringify(source)).digest('hex'),
+    )
+  })
+
+  it('covers the SVG of the figures in the digest', () => {
+    const source = illustrated('digest')
+    expect(courseDigest(source, figures)).not.toBe(
+      courseDigest(source, { 'figures/plan.svg': svg('autre') }),
+    )
+    expect(courseDigest(source, figures)).not.toBe(courseDigest(source))
+  })
+
+  it('stores each figure with its step, apart from the step texts', async () => {
+    const source = illustrated('figures-publish')
+    const digest = courseDigest(source, figures)
+    expect(await curriculum().publish(source, digest, figures)).toEqual({
+      sourceDigest: digest,
+    })
+    // Published again as it is: nothing changes.
+    expect(await curriculum().publish(source, digest, figures)).toEqual({
+      sourceDigest: digest,
+    })
+    expect(await stored('figures-publish')).toEqual([
+      {
+        locale: 'en',
+        step: 1,
+        file: 'figures/plan.svg',
+        alt: 'Plan of the part, seen from above.',
+        svg: svg('plan'),
+      },
+      {
+        locale: 'fr',
+        step: 1,
+        file: 'figures/plan.svg',
+        alt: 'Plan de la pièce, vu de dessus.',
+        svg: svg('plan'),
+      },
+    ])
+    const saved = await outline('figures-publish')
+    expect(saved.modules[0]!.lessons[0]!.translations[1]!.steps).toEqual([
+      { title: 'Ouvrir', instruction: 'Ouvrir now.' },
+    ])
+    const lesson = await read('figures-publish')
+    expect(
+      lesson!.translations.find(({ locale }) => locale === 'fr')!.figures,
+    ).toEqual([
+      { step: 1, alt: 'Plan de la pièce, vu de dessus.', svg: svg('plan') },
+    ])
+  })
+
+  it('refuses to publish a figure that was not read', async () => {
+    const source = illustrated('figures-unread')
+    await expect(
+      curriculum().publish(source, courseDigest(source)),
+    ).rejects.toThrow('Figure "figures/plan.svg" was not read')
+    expect(
+      await raw.course.findUnique({ where: { slug: 'figures-unread' } }),
+    ).toBeNull()
+  })
+
+  it('adds, changes and removes a figure by revision', async () => {
+    const plain = course('figures-revise', { first: [lesson('one')] })
+    await publish(plain)
+    const before = await outline('figures-revise')
+
+    // Illustrating a published course: its last JSON is the base.
+    const added = illustrated('figures-revise')
+    expect(await curriculum().reviseLessons(added, plain, figures)).toBe(
+      'revised',
+    )
+    expect((await outline('figures-revise')).sourceDigest).toBe(
+      courseDigest(added, figures),
+    )
+    expect(await stored('figures-revise')).toHaveLength(2)
+    expect(await curriculum().reviseLessons(added, plain, figures)).toBe(
+      'unchanged',
+    )
+
+    // A new drawing in the same file: the base needs no SVG file, the
+    // database gives the published one.
+    const redrawn = { 'figures/plan.svg': svg('redrawn') }
+    expect(await curriculum().reviseLessons(added, added, redrawn)).toBe(
+      'revised',
+    )
+    expect(
+      (await stored('figures-revise')).map((figure) => figure.svg),
+    ).toEqual([svg('redrawn'), svg('redrawn')])
+    expect(await curriculum().reviseLessons(added, added, redrawn)).toBe(
+      'unchanged',
+    )
+
+    expect(await curriculum().reviseLessons(plain, added)).toBe('revised')
+    expect(await stored('figures-revise')).toEqual([])
+    const after = await outline('figures-revise')
+    expect(after).toEqual(before)
+  })
+
+  it('refuses a base whose figure was never published', async () => {
+    const plain = course('figures-base', { first: [lesson('one')] })
+    await publish(plain)
+    const base = illustrated('figures-base')
+    const next = structuredClone(plain)
+    next.modules[0]!.lessons[0]!.translations.fr.summary = 'Nouveau résumé'
+    expect(await curriculum().reviseLessons(next, base)).toBe('conflict')
+    expect((await outline('figures-base')).sourceDigest).toBe(
+      courseDigest(plain),
+    )
+  })
+
+  it('refuses a stored figure that drifted from the published source', async () => {
+    const source = illustrated('figures-drift')
+    await curriculum().publish(source, courseDigest(source, figures), figures)
+    await raw.lessonFigure.updateMany({
+      where: {
+        translation: {
+          lesson: { module: { course: { slug: 'figures-drift' } } },
+        },
+        locale: 'en',
+      },
+      data: { alt: 'Edited by hand, not published.' },
+    })
+    const next = structuredClone(source)
+    next.modules[0]!.lessons[0]!.translations.fr.summary = 'Nouveau résumé'
+    expect(await curriculum().reviseLessons(next, source, figures)).toBe(
+      'conflict',
+    )
+  })
+
+  it('extends with an illustrated lesson, never redrawing a published one', async () => {
+    const source = illustrated('figures-extend')
+    await curriculum().publish(source, courseDigest(source, figures), figures)
+    const longer = structuredClone(source)
+    const extra = lesson('two')
+    extra.translations.fr.steps[0]!.figure = {
+      file: 'figures/wiring.svg',
+      alt: 'Câblage de la LED et de sa résistance.',
+    }
+    longer.modules[0]!.lessons.push(extra)
+    const both = { ...figures, 'figures/wiring.svg': svg('wiring') }
+
+    expect(
+      await curriculum().extend(longer, {
+        ...both,
+        'figures/plan.svg': svg('redrawn'),
+      }),
+    ).toBe('conflict')
+    expect(await curriculum().extend(longer, both)).toBe('extended')
+    const wiring = await raw.lessonFigure.findMany({
+      where: { file: 'figures/wiring.svg' },
+      select: { locale: true, svg: true },
+    })
+    expect(wiring).toEqual([{ locale: 'fr', svg: svg('wiring') }])
+    expect(await curriculum().extend(longer, both)).toBe('unchanged')
+  })
 })
 
 describe('audience', () => {

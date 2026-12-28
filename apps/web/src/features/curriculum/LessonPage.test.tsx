@@ -96,6 +96,13 @@ describe('LessonPage', () => {
         .getByRole('link', { name: 'Commencer la leçon' })
         .getAttribute('href'),
     ).toBe(`${lessonApi}/play`)
+    // Only the step with a figure shows it, under its text.
+    expect(within(items[0]!).queryByRole('img')).toBeNull()
+    expect(
+      within(items[1]!).getByRole('img', {
+        name: 'Rectangle de 40 sur 25 mm posé sur l’origine.',
+      }),
+    ).toBeTruthy()
     // Blank lines split an instruction into paragraphs.
     expect(within(items[0]!).getByText('Lance FreeCAD.')).toBeTruthy()
     expect(

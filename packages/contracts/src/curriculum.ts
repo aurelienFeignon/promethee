@@ -7,13 +7,54 @@ export const slugSchema = z
 export const contentLocaleSchema = z.enum(['fr', 'en'])
 export const titleSchema = z.string().trim().min(1).max(160)
 export const summarySchema = z.string().trim().min(1).max(1000)
-export const lessonStepSchema = z
+/** Text of a step, as the database keeps it. */
+export const stepTextSchema = z
   .object({
     title: titleSchema,
     instruction: z.string().trim().min(1).max(4000),
   })
   .strict()
+export const stepTextsSchema = z.array(stepTextSchema).min(1).max(30)
+
+/**
+ * Size limit of a figure, in bytes of its SVG file: a schema, not a photo.
+ * The SVG travels in the lesson and in the offline cache of the app.
+ */
+export const figureMaxBytes = 64 * 1024
+/**
+ * File of a figure, relative to the folder of its course: `figures/`, then
+ * a slug and `.svg`. No other folder, no `..`, no leading `/`.
+ */
+export const figureFileSchema = z
+  .string()
+  .max(96)
+  .regex(/^figures\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/)
+/** Text alternative of a figure, in the language of its step. */
+export const figureAltSchema = z.string().trim().min(10).max(300)
+export const stepFigureSourceSchema = z
+  .object({ file: figureFileSchema, alt: figureAltSchema })
+  .strict()
+/** A step of a course file: its text and, optionally, its figure. */
+export const lessonStepSourceSchema = stepTextSchema
+  .extend({ figure: stepFigureSourceSchema.optional() })
+  .strict()
+/** A figure as the API serves it: the checked SVG and its alternative. */
+export const stepFigureSchema = z.object({
+  svg: z.string().min(1).max(figureMaxBytes),
+  alt: figureAltSchema,
+})
+export const lessonStepSchema = stepTextSchema.extend({
+  figure: stepFigureSchema.nullable(),
+})
 export const stepsSchema = z.array(lessonStepSchema).min(1).max(30)
+
+/**
+ * The English figure of a step shows the French one: the same file, or
+ * its variant `-en.svg` when the drawing holds words.
+ */
+export function englishFigureFile(file: string) {
+  return file.replace(/\.svg$/, '-en.svg')
+}
 
 /**
  * Ages of a course audience. It reaches 18 so that a course may target the
@@ -72,7 +113,9 @@ const courseText = z
   .object({ title: titleSchema, summary: summarySchema })
   .strict()
 const moduleText = z.object({ title: titleSchema }).strict()
-const lessonText = courseText.extend({ steps: stepsSchema })
+const lessonText = courseText.extend({
+  steps: z.array(lessonStepSourceSchema).min(1).max(30),
+})
 const lessonSource = z
   .object({
     slug: slugSchema,
@@ -90,6 +133,23 @@ const lessonSource = z
       path: ['translations', 'en', 'steps'],
     },
   )
+  .superRefine(({ translations: { fr, en } }, context) => {
+    en?.steps.forEach((step, index) => {
+      const french = fr.steps[index]?.figure?.file
+      const english = step.figure?.file
+      if (
+        french === english ||
+        (french && english === englishFigureFile(french))
+      )
+        return
+      context.addIssue({
+        code: 'custom',
+        message:
+          'The English step must show the figure of the French step: the same file or its "-en.svg" variant',
+        path: ['translations', 'en', 'steps', index, 'figure'],
+      })
+    })
+  })
 
 function uniqueSlugs<T extends { slug: string }>(schema: z.ZodType<T>) {
   return z
@@ -128,6 +188,17 @@ export type CourseSummary = z.infer<typeof courseSummarySchema>
 export type Course = z.infer<typeof courseSchema>
 export type Lesson = z.infer<typeof lessonSchema>
 export type Audience = z.infer<typeof audienceSchema>
+
+/** The figure files a course names, each once, in reading order. */
+export function courseFigureFiles(source: CourseSource) {
+  const files = new Set<string>()
+  for (const courseModule of source.modules)
+    for (const lesson of courseModule.lessons)
+      for (const text of [lesson.translations.fr, lesson.translations.en])
+        for (const step of text?.steps ?? [])
+          if (step.figure) files.add(step.figure.file)
+  return [...files]
+}
 
 /** Whether an age falls within a course audience; false when either is unknown. */
 export function audienceIncludes(

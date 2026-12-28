@@ -27,6 +27,8 @@
   "incorrectAnswer": "Essaie encore",
   "diagram": "Schéma coté",
   "diagramCaption": "Rectangle de 40 × 25 mm avec son coin inférieur gauche à l’origine du plan XY.",
+  "zoomFigure": "Agrandir le schéma",
+  "zoomFigureOf": "Agrandir le schéma · {title}",
   "millimetres": "{value, number} mm",
   "beginnerTitle": "Première fois dans FreeCAD ?",
   "beginnerIntro": "Fais la leçon en deux temps : crée d’abord un rectangle approximatif, puis donne-lui ses dimensions. Tu peux faire une pause entre les deux. Le QCM se fait ensuite dans Prométhée.",

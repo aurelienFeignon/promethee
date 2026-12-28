@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
+import { courseFigureFiles } from '@promethee/contracts'
 import type {
   CourseSource,
   ExerciseChoice,
@@ -21,31 +22,128 @@ function translations<T extends object>({ fr, en }: { fr: T; en?: T }) {
   return [{ locale: 'fr', ...fr }, ...(en ? [{ locale: 'en', ...en }] : [])]
 }
 
-export function courseDigest(source: CourseSource) {
-  return createHash('sha256').update(JSON.stringify(source)).digest('hex')
+/** The SVG of each figure file of a course, by its name in the source. */
+export type CourseFigures = Readonly<Record<string, string>>
+
+type LessonSource = CourseSource['modules'][number]['lessons'][number]
+type LessonText = LessonSource['translations']['fr']
+
+/**
+ * Digest of what a publication stores. A course without figures keeps the
+ * digest of its JSON alone, so the courses published before the figures
+ * are unchanged; otherwise the SVG of each figure joins it.
+ */
+export function courseDigest(
+  source: CourseSource,
+  figures: CourseFigures = {},
+) {
+  const files = courseFigureFiles(source).sort()
+  const input = files.length
+    ? [source, files.map((file) => [file, figures[file] ?? null])]
+    : source
+  return createHash('sha256').update(JSON.stringify(input)).digest('hex')
+}
+
+function figureSvg(figures: CourseFigures, file: string) {
+  const svg = figures[file]
+  if (svg === undefined) throw new Error(`Figure "${file}" was not read`)
+  return svg
+}
+
+/** Texts of the steps as stored: their figures are rows of their own. */
+const stepTexts = (text: LessonText) =>
+  text.steps.map(({ title, instruction }) => ({ title, instruction }))
+
+function figureRows(text: LessonText, figures: CourseFigures) {
+  return text.steps.flatMap(({ figure }, index) =>
+    figure
+      ? [{ step: index + 1, ...figure, svg: figureSvg(figures, figure.file) }]
+      : [],
+  )
+}
+
+function lessonTranslations(lesson: LessonSource, figures: CourseFigures) {
+  return translations(lesson.translations).map((text) => ({
+    locale: text.locale,
+    title: text.title,
+    summary: text.summary,
+    steps: stepTexts(text),
+    figures: { create: figureRows(text, figures) },
+  }))
 }
 
 function lessonCreate(
-  lesson: CourseSource['modules'][number]['lessons'][number],
+  lesson: LessonSource,
   position: number,
+  figures: CourseFigures,
 ) {
   return {
     slug: lesson.slug,
     minutes: lesson.minutes,
     position,
-    translations: { create: translations(lesson.translations) },
+    translations: { create: lessonTranslations(lesson, figures) },
   }
 }
 
 function moduleCreate(
   module: CourseSource['modules'][number],
   position: number,
+  figures: CourseFigures,
 ) {
   return {
     slug: module.slug,
     position,
     translations: { create: translations(module.translations) },
-    lessons: { create: module.lessons.map(lessonCreate) },
+    lessons: {
+      create: module.lessons.map((lesson, index) =>
+        lessonCreate(lesson, index, figures),
+      ),
+    },
+  }
+}
+
+interface StoredFigure {
+  step: number
+  file: string
+  alt: string
+  svg: string
+}
+
+/**
+ * A lesson text with the SVG of its figures, to compare a source with what
+ * the database keeps.
+ */
+function resolvedText(text: LessonText, figures: CourseFigures) {
+  return {
+    title: text.title,
+    summary: text.summary,
+    steps: text.steps.map(({ figure, ...step }) => ({
+      ...step,
+      ...(figure && {
+        figure: { ...figure, svg: figures[figure.file] ?? null },
+      }),
+    })),
+  }
+}
+
+function storedText(saved: {
+  title: string
+  summary: string
+  steps: unknown
+  figures: StoredFigure[]
+}) {
+  return {
+    title: saved.title,
+    summary: saved.summary,
+    steps: (saved.steps as object[]).map((step, index) => {
+      const figure = saved.figures.find((entry) => entry.step === index + 1)
+      return {
+        ...step,
+        ...(figure && {
+          figure: { file: figure.file, alt: figure.alt, svg: figure.svg },
+        }),
+      }
+    }),
   }
 }
 
@@ -184,6 +282,32 @@ export function createCurriculumRepository(client: PrismaClient) {
           },
         },
         include: { translations: true },
+      }),
+    /** A published lesson with the figures of its steps, to be read. */
+    getLessonReading: (
+      courseSlug: string,
+      moduleSlug: string,
+      slug: string,
+      now: Date,
+    ) =>
+      client.lesson.findFirst({
+        where: {
+          slug,
+          module: {
+            slug: moduleSlug,
+            course: { slug: courseSlug, publishedAt: { lte: now } },
+          },
+        },
+        include: {
+          translations: {
+            include: {
+              figures: {
+                orderBy: { step: 'asc' },
+                select: { step: true, alt: true, svg: true },
+              },
+            },
+          },
+        },
       }),
     listCompletions: (userId: string, now: Date, skip: number, take: number) =>
       client.lessonCompletion.findMany({
@@ -548,7 +672,12 @@ export function createCurriculumRepository(client: PrismaClient) {
         ])
       })
     },
-    publish: (source: CourseSource, sourceDigest: string) =>
+    /** Throws, writing nothing, when a figure of `source` was not read. */
+    publish: async (
+      source: CourseSource,
+      sourceDigest: string,
+      figures: CourseFigures = {},
+    ) =>
       client.course.upsert({
         where: { slug: source.slug },
         update: {},
@@ -558,15 +687,27 @@ export function createCurriculumRepository(client: PrismaClient) {
           publishedAt: new Date(),
           ...audienceColumns(source),
           translations: { create: translations(source.translations) },
-          modules: { create: source.modules.map(moduleCreate) },
+          modules: {
+            create: source.modules.map((module, index) =>
+              moduleCreate(module, index, figures),
+            ),
+          },
         },
         select: { sourceDigest: true },
       }),
-    async reviseLessons(source: CourseSource, previous: CourseSource) {
+    /**
+     * Revises the texts and figures of a published course from `previous`,
+     * the source of its last publication. The figures of `previous` are
+     * those the database keeps: its JSON is enough, without its SVG files.
+     */
+    async reviseLessons(
+      source: CourseSource,
+      previous: CourseSource,
+      figures: CourseFigures = {},
+    ) {
       if (!isDeepStrictEqual(courseOutline(source), courseOutline(previous)))
         return 'conflict' as const
-      const beforeDigest = courseDigest(previous)
-      const sourceDigest = courseDigest(source)
+      const sourceDigest = courseDigest(source, figures)
 
       return client.$transaction(async (transaction) => {
         const current = await transaction.course.findUnique({
@@ -589,6 +730,14 @@ export function createCurriculumRepository(client: PrismaClient) {
                         title: true,
                         summary: true,
                         steps: true,
+                        figures: {
+                          select: {
+                            step: true,
+                            file: true,
+                            alt: true,
+                            svg: true,
+                          },
+                        },
                       },
                     },
                   },
@@ -599,8 +748,13 @@ export function createCurriculumRepository(client: PrismaClient) {
         })
         if (!current) return 'missing' as const
         if (current.sourceDigest === sourceDigest) return 'unchanged' as const
+        const published: Record<string, string> = {}
+        for (const { lessons } of current.modules)
+          for (const { translations } of lessons)
+            for (const { figures: stored } of translations)
+              for (const { file, svg } of stored) published[file] = svg
         if (
-          current.sourceDigest !== beforeDigest ||
+          current.sourceDigest !== courseDigest(previous, published) ||
           current.modules.length !== source.modules.length
         )
           return 'conflict' as const
@@ -632,18 +786,29 @@ export function createCurriculumRepository(client: PrismaClient) {
                 !prior ||
                 !next ||
                 !saved ||
-                !isDeepStrictEqual(prior, {
-                  title: saved.title,
-                  summary: saved.summary,
-                  steps: saved.steps,
-                })
+                !isDeepStrictEqual(
+                  resolvedText(prior, published),
+                  storedText(saved),
+                )
               ) {
                 return 'conflict' as const
               }
-              if (!isDeepStrictEqual(prior, next)) {
+              if (
+                !isDeepStrictEqual(
+                  resolvedText(prior, published),
+                  resolvedText(next, figures),
+                )
+              ) {
                 changes.push({
                   where: { lessonId_locale: { lessonId: lesson.id, locale } },
-                  data: { summary: next.summary, steps: next.steps },
+                  data: {
+                    summary: next.summary,
+                    steps: stepTexts(next),
+                    figures: {
+                      deleteMany: {},
+                      create: figureRows(next, figures),
+                    },
+                  },
                 })
               }
             }
@@ -652,14 +817,14 @@ export function createCurriculumRepository(client: PrismaClient) {
         for (const change of changes)
           await transaction.lessonTranslation.update(change)
         await transaction.course.update({
-          where: { id: current.id, sourceDigest: beforeDigest },
+          where: { id: current.id, sourceDigest: current.sourceDigest },
           data: { sourceDigest, ...audienceColumns(source) },
         })
         return 'revised' as const
       })
     },
-    async extend(source: CourseSource) {
-      const sourceDigest = courseDigest(source)
+    async extend(source: CourseSource, figures: CourseFigures = {}) {
+      const sourceDigest = courseDigest(source, figures)
       return client.$transaction(async (transaction) => {
         const current = await transaction.course.findUnique({
           where: { slug: source.slug },
@@ -702,7 +867,7 @@ export function createCurriculumRepository(client: PrismaClient) {
               data: {
                 lessons: {
                   create: additions.map((lesson, index) =>
-                    lessonCreate(lesson, lessonCount + index),
+                    lessonCreate(lesson, lessonCount + index, figures),
                   ),
                 },
               },
@@ -710,14 +875,15 @@ export function createCurriculumRepository(client: PrismaClient) {
           }
         }
         if (
-          courseDigest({ ...source, modules: prefix }) !== current.sourceDigest
+          courseDigest({ ...source, modules: prefix }, figures) !==
+          current.sourceDigest
         )
           return 'conflict' as const
 
         const create = source.modules
           .slice(current.modules.length)
           .map((module, index) =>
-            moduleCreate(module, current.modules.length + index),
+            moduleCreate(module, current.modules.length + index, figures),
           )
         await transaction.course.update({
           where: { id: current.id, sourceDigest: current.sourceDigest },

@@ -16,6 +16,7 @@ import type { LessonNeeds, LessonRef } from '@promethee/contracts'
 import { z } from 'zod'
 import { describe, expect, it } from 'vitest'
 import { readRepoJson } from '../../scripts/cli.js'
+import { readCourseFigures } from '../../scripts/course-figures.js'
 
 const content = fileURLToPath(
   new URL('../../../../../content/', import.meta.url),
@@ -41,6 +42,8 @@ describe('provided course sources', () => {
     expect(source.slug).toBe(folder)
     // The schema checks matching step counts; provided courses must also ship English.
     expect(lessons.filter(({ translations }) => !translations.en)).toEqual([])
+    // Each figure named exists and passes the checks of the publication.
+    await readCourseFigures(`content/${folder}/course.json`, source)
   })
 })
 

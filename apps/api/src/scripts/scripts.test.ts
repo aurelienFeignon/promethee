@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -13,6 +13,7 @@ import { createDatabase } from '@promethee/database'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { verifyPassword } from '../modules/auth/password.js'
 import { migratedDatabaseUrl } from '../test/harness.js'
+import { checkFigures } from './check-figures.js'
 import { createUser } from './create-user.js'
 import { publishCourse } from './publish-course.js'
 import { publishExercise } from './publish-exercise.js'
@@ -758,6 +759,137 @@ describe('content:publish', () => {
     await expect(
       publishCourse([absent, '--revise-from', absent], io()),
     ).rejects.toThrow('Course "script-gone" does not exist. Publish it first.')
+  })
+})
+
+describe('content:publish with figures', () => {
+  const svg = (label: string) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 25"><text x="2" y="12">${label}</text></svg>`
+  const alt = 'Plaque de 40 sur 25 mm, vue de dessus.'
+
+  /** A course folder: its JSON and its `figures/` SVG files. */
+  async function courseFolder(
+    name: string,
+    source: CourseSource,
+    figures: Record<string, string | Uint8Array> = {},
+  ) {
+    const own = join(folder, name)
+    await mkdir(join(own, 'figures'), { recursive: true })
+    for (const [file, content] of Object.entries(figures))
+      await writeFile(join(own, file), content)
+    const path = join(own, 'course.json')
+    await writeFile(path, JSON.stringify(source))
+    return path
+  }
+
+  function illustrated(slug: string, file = 'figures/plate.svg') {
+    const source = course(slug)
+    source.modules[0]!.lessons[0]!.translations.fr.steps[0]!.figure = {
+      file,
+      alt,
+    }
+    return source
+  }
+
+  const figuresOf = async (slug: string) =>
+    (
+      await database.curriculum.getLessonReading(
+        slug,
+        'basics',
+        'first',
+        new Date(),
+      )
+    )?.translations[0]?.figures
+
+  it('publishes the checked SVG with its step, then replays without change', async () => {
+    const path = await courseFolder('figured', illustrated('script-figure'), {
+      'figures/plate.svg': svg('40 mm'),
+    })
+    for (let attempt = 0; attempt < 2; attempt++)
+      await publishCourse([path], io())
+    expect(await figuresOf('script-figure')).toEqual([
+      { step: 1, alt, svg: svg('40 mm') },
+    ])
+
+    // A redrawn figure is different content: the digest covers the SVG.
+    await writeFile(join(folder, 'figured', 'figures/plate.svg'), svg('41 mm'))
+    await expect(publishCourse([path], io())).rejects.toThrow(
+      'Course "script-figure" already exists with different content. No changes were made.',
+    )
+    expect(await figuresOf('script-figure')).toEqual([
+      { step: 1, alt, svg: svg('40 mm') },
+    ])
+  })
+
+  it('illustrates a published course, then redraws its figure, by revision', async () => {
+    const plain = await courseFolder('plain', course('script-illustrate'))
+    await publishCourse([plain], io())
+    const path = await courseFolder(
+      'illustrate',
+      illustrated('script-illustrate'),
+      { 'figures/plate.svg': svg('avant') },
+    )
+    await publishCourse([path, '--revise-from', plain], io())
+    expect(await figuresOf('script-illustrate')).toEqual([
+      { step: 1, alt, svg: svg('avant') },
+    ])
+
+    // The base is the JSON of the last publication: its SVG comes from
+    // the database, so the file may change in place.
+    const base = await json(
+      'illustrate-base.json',
+      illustrated('script-illustrate'),
+    )
+    await writeFile(
+      join(folder, 'illustrate', 'figures/plate.svg'),
+      svg('après'),
+    )
+    await publishCourse([path, '--revise-from', base], io())
+    await publishCourse([path, '--revise-from', base], io())
+    expect(await figuresOf('script-illustrate')).toEqual([
+      { step: 1, alt, svg: svg('après') },
+    ])
+
+    await publishCourse([plain, '--revise-from', base], io())
+    expect(await figuresOf('script-illustrate')).toEqual([])
+  })
+
+  it('checks the figures of a course without publishing it', async () => {
+    const path = await courseFolder('checked', illustrated('script-checked'), {
+      'figures/plate.svg': svg('40 mm'),
+    })
+    const streams = io()
+    await checkFigures([path], streams)
+    expect(streams.stdout.text).toBe(
+      'Checked: figures/plate.svg\nFigures ready: script-checked\n',
+    )
+    expect(await figuresOf('script-checked')).toBeUndefined()
+    await expect(checkFigures([], io())).rejects.toThrow(
+      'Usage: pnpm content:check-figures path/to/course.json',
+    )
+    await expect(checkFigures([path, 'more'], io())).rejects.toThrow('Usage')
+  })
+
+  it.each([
+    ['a missing file', {}, 'ENOENT'],
+    [
+      'a refused SVG',
+      {
+        'figures/plate.svg':
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><script/></svg>',
+      },
+      'Figure "figures/plate.svg" is refused: The element <script> is refused.',
+    ],
+    [
+      'a file that is not UTF-8',
+      { 'figures/plate.svg': Uint8Array.of(0x3c, 0xff, 0x3e) },
+      'Figure "figures/plate.svg" is not UTF-8 text.',
+    ],
+  ])('refuses %s before writing anything', async (name, figures, message) => {
+    const slug = `script-refused-${name.length}`
+    const path = await courseFolder(slug, illustrated(slug), figures)
+    await expect(publishCourse([path], io())).rejects.toThrow(message)
+    expect(await figuresOf(slug)).toBeUndefined()
   })
 })
 

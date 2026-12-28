@@ -1,4 +1,4 @@
-import { contentLocaleSchema, stepsSchema } from '@promethee/contracts'
+import { contentLocaleSchema, stepTextsSchema } from '@promethee/contracts'
 import type {
   ContentLocale,
   Course,
@@ -100,20 +100,21 @@ export interface LessonRef {
   lessonSlug: string
 }
 
+/** The lesson in `language`, each step with its figure or null. */
 export async function readLesson(
-  repository: Pick<CurriculumRepository, 'getPublishedLesson'>,
+  repository: Pick<CurriculumRepository, 'getLessonReading'>,
   { courseSlug, moduleSlug, lessonSlug }: LessonRef,
   language: ContentLocale,
   now = new Date(),
 ): Promise<Served<Lesson> | null> {
-  const lesson = await repository.getPublishedLesson(
+  const lesson = await repository.getLessonReading(
     courseSlug,
     moduleSlug,
     lessonSlug,
     now,
   )
   if (!lesson) return null
-  const { title, summary, locale, steps } = selectText(
+  const { title, summary, locale, steps, figures } = selectText(
     lesson.translations,
     language,
   )
@@ -126,7 +127,13 @@ export async function readLesson(
       title,
       summary,
       locale,
-      steps: stepsSchema.parse(steps),
+      steps: stepTextsSchema.parse(steps).map((step, index) => {
+        const figure = figures.find((entry) => entry.step === index + 1)
+        return {
+          ...step,
+          figure: figure ? { svg: figure.svg, alt: figure.alt } : null,
+        }
+      }),
     },
     locales: [locale],
   }

@@ -1,7 +1,7 @@
 import { courseSourceSchema } from '@promethee/contracts'
 import { createDatabase } from '@promethee/database'
 import { readRepoJson, runCli, type ScriptIo } from './cli.js'
-import { publishRepoCourse } from './repo-course.js'
+import { publishRepoCourse, readRepoCourse } from './repo-course.js'
 
 /** Publishes, extends or revises a course; throws when nothing may change. */
 export async function publishCourse(
@@ -24,11 +24,11 @@ export async function publishCourse(
   try {
     let slug: string
     if (previous || extend) {
-      const source = await readRepoJson(filename, courseSourceSchema)
+      const { source, figures } = await readRepoCourse(filename)
       slug = source.slug
       const result = previous
-        ? await database.curriculum.reviseLessons(source, previous)
-        : await database.curriculum.extend(source)
+        ? await database.curriculum.reviseLessons(source, previous, figures)
+        : await database.curriculum.extend(source, figures)
       if (result === 'missing')
         throw new Error(
           `Course "${source.slug}" does not exist. Publish it first.`,

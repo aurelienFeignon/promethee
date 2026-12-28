@@ -5,12 +5,14 @@
   "exports": {
     ".": "./src/index.ts",
     "./template-catalog": "./src/template-catalog.ts",
-    "./print-slip-sheet": "./src/print-slip-sheet.ts"
+    "./print-slip-sheet": "./src/print-slip-sheet.ts",
+    "./svg-figure": "./src/svg-figure.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "saxes": "^6.0.0",
     "zod": "^4.6.7"
   }
 }

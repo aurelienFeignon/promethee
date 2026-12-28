@@ -372,12 +372,20 @@ export const learning = {
     moduleSlug: 'discovery',
     summary: 'Tracer un rectangle de 40 × 25 mm.',
     steps: [
-      { title: 'Ouvrir Sketcher', instruction: 'Crée une esquisse.' },
+      {
+        title: 'Ouvrir Sketcher',
+        instruction: 'Crée une esquisse.',
+        figure: null,
+      },
       {
         title: 'Tracer',
         instruction: 'Trace un rectangle.\n\nPeu importe la taille.',
+        figure: {
+          svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 25"><rect width="40" height="25" fill="none" stroke="#0f172a"/></svg>',
+          alt: 'Rectangle de 40 sur 25 mm posé sur l’origine.',
+        },
       },
-      { title: 'Coter', instruction: 'Donne 40 et 25 mm.' },
+      { title: 'Coter', instruction: 'Donne 40 et 25 mm.', figure: null },
     ],
   },
   exercise: {

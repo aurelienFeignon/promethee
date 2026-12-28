@@ -27,7 +27,7 @@ import {
   courseSchema,
   lessonSchema,
   slugSchema,
-  stepsSchema,
+  stepTextsSchema,
   errorSchema,
   realizationInputSchema,
   realizationSchema,
@@ -90,7 +90,7 @@ const lessonRoute = '/paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug'
 
 /** Bookmarks are checked against the French steps, the reference text. */
 function frenchStepCount(translations: { locale: string; steps: unknown }[]) {
-  return stepsSchema.parse(selectText(translations, 'fr').steps).length
+  return stepTextsSchema.parse(selectText(translations, 'fr').steps).length
 }
 
 function exerciseText(source: ExerciseSource, language: ContentLocale) {

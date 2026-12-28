@@ -25,6 +25,7 @@
     "user:link-child": "pnpm --filter @promethee/api exec tsx src/scripts/link-child.ts",
     "user:set-operator": "pnpm --filter @promethee/api exec tsx src/scripts/set-operator.ts",
     "content:publish": "pnpm --filter @promethee/api exec tsx src/scripts/publish-course.ts",
+    "content:check-figures": "pnpm --filter @promethee/api exec tsx src/scripts/check-figures.ts",
     "content:publish-exercise": "pnpm --filter @promethee/api exec tsx src/scripts/publish-exercise.ts",
     "content:publish-quiz": "pnpm --filter @promethee/api exec tsx src/scripts/publish-quiz.ts",
     "tools:check": "pnpm --filter @promethee/scripts check-tool-releases"

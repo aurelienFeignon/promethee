@@ -5,6 +5,10 @@
 
 import type { ProgressStatus } from '@promethee/api-client'
 
+/** A checked figure, as the API serves it in a step. */
+export const figureSvg =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 25"><rect width="40" height="25" fill="none" stroke="#0f172a"/></svg>'
+
 export const lessonApi = '/paths/freecad/modules/discovery/lessons/first-sketch'
 export const lessonPattern =
   '/paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug'
@@ -68,9 +72,17 @@ export const lesson = {
     {
       title: 'Ouvrir Sketcher',
       instruction: 'Lance FreeCAD.\n\nCrée un nouveau document.',
+      figure: null,
     },
-    { title: 'Tracer le rectangle', instruction: 'Dessine un rectangle.' },
-    { title: 'Coter', instruction: 'Ajoute les cotes 40 et 25.' },
+    {
+      title: 'Tracer le rectangle',
+      instruction: 'Dessine un rectangle.',
+      figure: {
+        svg: figureSvg,
+        alt: 'Rectangle de 40 sur 25 mm posé sur l’origine.',
+      },
+    },
+    { title: 'Coter', instruction: 'Ajoute les cotes 40 et 25.', figure: null },
   ],
 }
 

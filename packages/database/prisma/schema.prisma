@@ -415,9 +415,26 @@ model LessonTranslation {
   title    String
   summary  String
   steps    Json
-  lesson   Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  lesson   Lesson         @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  figures  LessonFigure[]
 
   @@id([lessonId, locale])
+}
+
+/// The figure of a step (1-based) in one language: an SVG of the course
+/// folder, checked at publication and kept here so that the lesson, and
+/// the offline cache of the app, carry it without static files. `file`
+/// keeps the name in the course source, for its digest.
+model LessonFigure {
+  lessonId    String
+  locale      String
+  step        Int
+  file        String
+  alt         String
+  svg         String
+  translation LessonTranslation @relation(fields: [lessonId, locale], references: [lessonId, locale], onDelete: Cascade)
+
+  @@id([lessonId, locale, step])
 }
 
 model LessonCompletion {

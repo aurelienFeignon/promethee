@@ -79,7 +79,7 @@ import { checkCircuitFor, tooYoungForCircuits } from '../circuit/service.js'
 export interface ToolSources {
   curriculum: Pick<
     CurriculumRepository,
-    'listPublished' | 'getPublished' | 'getPublishedLesson' | 'findLessonGate'
+    'listPublished' | 'getPublished' | 'getLessonReading' | 'findLessonGate'
   >
   inventory: Pick<InventoryRepository, 'list' | 'get'>
   projects: Pick<ProjectsRepository, 'list' | 'get' | 'listTasks'>

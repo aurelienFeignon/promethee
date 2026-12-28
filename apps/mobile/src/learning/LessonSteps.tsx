@@ -19,6 +19,7 @@ import {
 } from '../components/ui'
 import { radius, space, touchSize, usePalette } from '../theme'
 import type { useSaveBookmark } from './queries'
+import { StepFigure } from './StepFigure'
 
 type Lesson = Awaited<
   ReturnType<ReturnType<typeof createApiClient>['getLesson']>
@@ -124,6 +125,7 @@ export function LessonSteps({
                 {paragraph}
               </Body>
             ))}
+            {step.figure && <StepFigure figure={step.figure} />}
             <Pressable
               accessibilityRole="checkbox"
               accessibilityLabel={`${t('stepDone')} · ${step.title}`}
