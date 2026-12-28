@@ -27,6 +27,26 @@ compose() {
   docker compose --env-file .env --env-file "$selected" -f compose.yaml "$@"
 }
 
+# Keeps the healthy release and the previous one (rollback), then removes
+# the older images of the same repositories. Never fails the deployment:
+# Docker refuses to remove an image a container still uses.
+prune_images() {
+  local keep repository image
+  keep=$(compose .release config --images) || return 0
+  if [[ -f .release.previous ]]; then
+    keep+=$'\n'$(compose .release.previous config --images) || return 0
+  fi
+  for repository in $(sed 's/@.*//' <<< "$keep" | sort -u); do
+    while read -r image; do
+      if [[ "$image" != *@sha256:* ]] || grep -qxF -- "$image" <<< "$keep"; then
+        continue
+      fi
+      docker image rm -- "$image" > /dev/null && printf 'Image retirée : %s\n' "$image"
+    done < <(docker images --digests --format '{{.Repository}}@{{.Digest}}' -- "$repository")
+  done
+  return 0
+}
+
 compose "$release" config --quiet
 compose "$release" pull
 if [[ -f .release ]] && cmp -s .release "$release" &&
@@ -55,5 +75,9 @@ if ! compose "$release" run --rm --no-deps --pull never -T promethee-api pnpm db
   echo "Échec du déploiement. Examiner la migration et la sauvegarde avant toute restauration." >&2
   exit 1
 fi
+if [[ -f .release ]] && ! cmp -s .release "$release"; then
+  cp -f -- .release .release.previous
+fi
 mv -f -- "$release" .release
 printf 'Version saine : %s\n' "$revision"
+prune_images || true
