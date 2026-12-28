@@ -374,8 +374,8 @@ describe('figures', () => {
     })
   }
 
-  const read = (slug: string) =>
-    curriculum().getLessonReading(slug, 'first', 'one', new Date())
+  const read = (slug: string, language = 'fr') =>
+    curriculum().getLessonReading(slug, 'first', 'one', language, new Date())
 
   it('keeps the digest of a course without figures', () => {
     const source = course('plain', { first: [lesson('one')] })
@@ -422,12 +422,21 @@ describe('figures', () => {
     expect(saved.modules[0]!.lessons[0]!.translations[1]!.steps).toEqual([
       { title: 'Ouvrir', instruction: 'Ouvrir now.' },
     ])
-    const lesson = await read('figures-publish')
-    expect(
-      lesson!.translations.find(({ locale }) => locale === 'fr')!.figures,
-    ).toEqual([
-      { step: 1, alt: 'Plan de la pièce, vu de dessus.', svg: svg('plan') },
+    // Read in French, only the French text comes, with its figures.
+    expect((await read('figures-publish'))!.translations).toMatchObject([
+      {
+        locale: 'fr',
+        figures: [
+          { step: 1, alt: 'Plan de la pièce, vu de dessus.', svg: svg('plan') },
+        ],
+      },
     ])
+    // In English, the French text comes too, as its fallback.
+    expect(
+      (await read('figures-publish', 'en'))!.translations.map(
+        ({ locale }) => locale,
+      ),
+    ).toEqual(expect.arrayContaining(['en', 'fr']))
   })
 
   it('refuses to publish a figure that was not read', async () => {

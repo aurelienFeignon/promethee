@@ -43,8 +43,16 @@ export const stepFigureSchema = z.object({
   svg: z.string().min(1).max(figureMaxBytes),
   alt: figureAltSchema,
 })
-export const lessonStepSchema = stepTextSchema.extend({
-  figure: stepFigureSchema.nullable(),
+/**
+ * A step as the API serves it. `figure` is absent from a step without one,
+ * and null is tolerated. The object is not strict, unlike the steps before
+ * the figures: a field added later is dropped by the installed APKs
+ * instead of failing the whole lesson.
+ */
+export const lessonStepSchema = z.object({
+  title: titleSchema,
+  instruction: stepTextSchema.shape.instruction,
+  figure: stepFigureSchema.nullish(),
 })
 export const stepsSchema = z.array(lessonStepSchema).min(1).max(30)
 

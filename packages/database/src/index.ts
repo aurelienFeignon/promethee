@@ -33,7 +33,7 @@ export type { InventoryRepository } from './inventory.js'
 import { createMaterialsRepository } from './materials.js'
 export type { MaterialsRepository } from './materials.js'
 export type { ProjectsRepository } from './projects.js'
-export { courseDigest } from './curriculum.js'
+export { courseDigest, figuresByStep } from './curriculum.js'
 export type { CourseFigures, CurriculumRepository } from './curriculum.js'
 export type { AuthRepository, BirthMonth } from './auth.js'
 

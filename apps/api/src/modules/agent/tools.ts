@@ -49,7 +49,7 @@ import type {
 } from '@promethee/database'
 import { can } from '../access/access.js'
 import type { AccessContext, Actor } from '../access/access.js'
-import { readCatalog, readCourse, readLesson } from '../curriculum/read.js'
+import { readCatalog, readCourse, readLessonText } from '../curriculum/read.js'
 import { listItems } from '../inventory/read.js'
 import { readBill } from '../materials/bill.js'
 import { listProjects, readProject } from '../projects/read.js'
@@ -79,7 +79,11 @@ import { checkCircuitFor, tooYoungForCircuits } from '../circuit/service.js'
 export interface ToolSources {
   curriculum: Pick<
     CurriculumRepository,
-    'listPublished' | 'getPublished' | 'getLessonReading' | 'findLessonGate'
+    | 'listPublished'
+    | 'getPublished'
+    | 'getPublishedLesson'
+    | 'findPublishedLessonId'
+    | 'findLessonGate'
   >
   inventory: Pick<InventoryRepository, 'list' | 'get'>
   projects: Pick<ProjectsRepository, 'list' | 'get' | 'listTasks'>
@@ -286,7 +290,7 @@ export const toolDefinitions = {
       })
       .strict(),
     async run({ step = 1, ...ref }, { sources, locale }) {
-      const lesson = await readLesson(sources.curriculum, ref, locale)
+      const lesson = await readLessonText(sources.curriculum, ref, locale)
       const chosen = lesson?.value.steps[step - 1]
       if (!lesson || !chosen) return failure('NOT_FOUND')
       const { title, summary, minutes, steps } = lesson.value
@@ -862,14 +866,14 @@ export function toolDisplay(
 
 /**
  * The element the panel was opened on, checked as the tool that reads it
- * would: with its codes, then a read in the turn's language. A refusal,
- * or null when the actor may read it.
+ * would: with its codes, then whether it exists (a lesson is looked up by
+ * its slugs, without its texts nor figures). A refusal, or null when the
+ * actor may read it.
  */
 export async function contextRefusal(
   sources: ToolSources,
   actor: Actor,
   context: AgentContext,
-  locale: 'fr' | 'en',
   access: AccessContext = {},
 ): Promise<{ status: 403 | 404; code: ApiErrorCode } | null> {
   const reader =
@@ -881,7 +885,12 @@ export async function contextRefusal(
   const found =
     context.kind === 'project'
       ? await readProject(sources.projects, context.projectId)
-      : await readLesson(sources.curriculum, context, locale)
+      : await sources.curriculum.findPublishedLessonId(
+          context.courseSlug,
+          context.moduleSlug,
+          context.lessonSlug,
+          new Date(),
+        )
   return found ? null : { status: 404, code: 'NOT_FOUND' }
 }
 

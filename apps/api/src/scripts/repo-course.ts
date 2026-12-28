@@ -4,11 +4,10 @@ import type { CurriculumRepository } from '@promethee/database'
 import { readRepoJson } from './cli.js'
 import { readCourseFigures } from './course-figures.js'
 
-/** A course file of the repository with its checked figures and digest. */
+/** A course file of the repository with its checked figures. */
 export async function readRepoCourse(filename: string) {
   const source = await readRepoJson(filename, courseSourceSchema)
-  const figures = await readCourseFigures(filename, source)
-  return { source, figures, sourceDigest: courseDigest(source, figures) }
+  return { source, figures: await readCourseFigures(filename, source) }
 }
 
 /**
@@ -20,7 +19,8 @@ export async function publishRepoCourse(
   curriculum: Pick<CurriculumRepository, 'publish'>,
   filename: string,
 ) {
-  const { source, figures, sourceDigest } = await readRepoCourse(filename)
+  const { source, figures } = await readRepoCourse(filename)
+  const sourceDigest = courseDigest(source, figures)
   const published = await curriculum.publish(source, sourceDigest, figures)
   return { source, sourceDigest, published }
 }

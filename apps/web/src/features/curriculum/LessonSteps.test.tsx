@@ -16,7 +16,6 @@ describe('LessonStepContent', () => {
           title: 'Envoyer',
           instruction:
             'Avant tout clic : porte fermée.\n- OrcaSlicer : décoche.\n- ElegooSlicer : décoche.\n\nSi l’envoi échoue, utilise la clé.',
-          figure: null,
         }}
       />,
     )

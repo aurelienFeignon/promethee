@@ -9,7 +9,7 @@ import type {
   QuizAnswers,
   QuizSource,
 } from '@promethee/contracts'
-import type { PrismaClient } from '../generated/prisma/client.js'
+import type { LessonFigure, PrismaClient } from '../generated/prisma/client.js'
 import { artifactMetadata } from './artifacts.js'
 import { retryOnUniqueViolation } from './unique.js'
 
@@ -102,11 +102,26 @@ function moduleCreate(
   }
 }
 
-interface StoredFigure {
-  step: number
-  file: string
-  alt: string
-  svg: string
+type StoredFigure = Pick<LessonFigure, 'step' | 'file' | 'alt' | 'svg'>
+
+/** The figures of a lesson text by the 1-based step they illustrate. */
+export function figuresByStep<T extends { step: number }>(figures: T[]) {
+  return new Map(figures.map((figure) => [figure.step, figure]))
+}
+
+function publishedLessonWhere(
+  courseSlug: string,
+  moduleSlug: string,
+  slug: string,
+  now: Date,
+) {
+  return {
+    slug,
+    module: {
+      slug: moduleSlug,
+      course: { slug: courseSlug, publishedAt: { lte: now } },
+    },
+  }
 }
 
 /**
@@ -120,7 +135,7 @@ function resolvedText(text: LessonText, figures: CourseFigures) {
     steps: text.steps.map(({ figure, ...step }) => ({
       ...step,
       ...(figure && {
-        figure: { ...figure, svg: figures[figure.file] ?? null },
+        figure: { ...figure, svg: figures[figure.file] },
       }),
     })),
   }
@@ -132,11 +147,12 @@ function storedText(saved: {
   steps: unknown
   figures: StoredFigure[]
 }) {
+  const byStep = figuresByStep(saved.figures)
   return {
     title: saved.title,
     summary: saved.summary,
     steps: (saved.steps as object[]).map((step, index) => {
-      const figure = saved.figures.find((entry) => entry.step === index + 1)
+      const figure = byStep.get(index + 1)
       return {
         ...step,
         ...(figure && {
@@ -274,37 +290,27 @@ export function createCurriculumRepository(client: PrismaClient) {
       now: Date,
     ) =>
       client.lesson.findFirst({
-        where: {
-          slug,
-          module: {
-            slug: moduleSlug,
-            course: { slug: courseSlug, publishedAt: { lte: now } },
-          },
-        },
+        where: publishedLessonWhere(courseSlug, moduleSlug, slug, now),
         include: { translations: true },
       }),
-    /** A published lesson with the figures of its steps, to be read. */
+    /**
+     * A published lesson to be read in `language`: its text there and in
+     * French, its fallback, each with the figures of its steps.
+     */
     getLessonReading: (
       courseSlug: string,
       moduleSlug: string,
       slug: string,
+      language: string,
       now: Date,
     ) =>
       client.lesson.findFirst({
-        where: {
-          slug,
-          module: {
-            slug: moduleSlug,
-            course: { slug: courseSlug, publishedAt: { lte: now } },
-          },
-        },
+        where: publishedLessonWhere(courseSlug, moduleSlug, slug, now),
         include: {
           translations: {
+            where: { locale: { in: [language, 'fr'] } },
             include: {
-              figures: {
-                orderBy: { step: 'asc' },
-                select: { step: true, alt: true, svg: true },
-              },
+              figures: { select: { step: true, alt: true, svg: true } },
             },
           },
         },
@@ -782,23 +788,11 @@ export function createCurriculumRepository(client: PrismaClient) {
                 (entry) => entry.locale === locale,
               )
               if (!prior && !next && !saved) continue
-              if (
-                !prior ||
-                !next ||
-                !saved ||
-                !isDeepStrictEqual(
-                  resolvedText(prior, published),
-                  storedText(saved),
-                )
-              ) {
+              if (!prior || !next || !saved) return 'conflict' as const
+              const before = resolvedText(prior, published)
+              if (!isDeepStrictEqual(before, storedText(saved)))
                 return 'conflict' as const
-              }
-              if (
-                !isDeepStrictEqual(
-                  resolvedText(prior, published),
-                  resolvedText(next, figures),
-                )
-              ) {
+              if (!isDeepStrictEqual(before, resolvedText(next, figures))) {
                 changes.push({
                   where: { lessonId_locale: { lessonId: lesson.id, locale } },
                   data: {

@@ -5,6 +5,7 @@ import type {
   CourseSummary,
   Lesson,
 } from '@promethee/contracts'
+import { figuresByStep } from '@promethee/database'
 import type { CurriculumRepository } from '@promethee/database'
 
 /** The text in `language`, French otherwise: the reference of the content. */
@@ -100,24 +101,35 @@ export interface LessonRef {
   lessonSlug: string
 }
 
-/** The lesson in `language`, each step with its figure or null. */
-export async function readLesson(
-  repository: Pick<CurriculumRepository, 'getLessonReading'>,
-  { courseSlug, moduleSlug, lessonSlug }: LessonRef,
+interface StoredLesson {
+  slug: string
+  minutes: number
+  translations: {
+    locale: string
+    title: string
+    summary: string
+    steps: unknown
+    figures?: { step: number; alt: string; svg: string }[]
+  }[]
+}
+
+/**
+ * The lesson in `language`. A step carries `figure` only when it has one:
+ * an APK built before the figures reads its steps strictly.
+ */
+function serveLesson(
+  lesson: StoredLesson,
+  { courseSlug, moduleSlug }: LessonRef,
   language: ContentLocale,
-  now = new Date(),
-): Promise<Served<Lesson> | null> {
-  const lesson = await repository.getLessonReading(
-    courseSlug,
-    moduleSlug,
-    lessonSlug,
-    now,
-  )
-  if (!lesson) return null
-  const { title, summary, locale, steps, figures } = selectText(
-    lesson.translations,
-    language,
-  )
+): Served<Lesson> {
+  const {
+    title,
+    summary,
+    locale,
+    steps,
+    figures = [],
+  } = selectText(lesson.translations, language)
+  const byStep = figuresByStep(figures)
   return {
     value: {
       courseSlug,
@@ -128,13 +140,47 @@ export async function readLesson(
       summary,
       locale,
       steps: stepTextsSchema.parse(steps).map((step, index) => {
-        const figure = figures.find((entry) => entry.step === index + 1)
-        return {
-          ...step,
-          figure: figure ? { svg: figure.svg, alt: figure.alt } : null,
-        }
+        const figure = byStep.get(index + 1)
+        return figure
+          ? { ...step, figure: { svg: figure.svg, alt: figure.alt } }
+          : step
       }),
     },
     locales: [locale],
   }
+}
+
+/** The lesson as its page shows it, figures included. */
+export async function readLesson(
+  repository: Pick<CurriculumRepository, 'getLessonReading'>,
+  ref: LessonRef,
+  language: ContentLocale,
+  now = new Date(),
+): Promise<Served<Lesson> | null> {
+  const { courseSlug, moduleSlug, lessonSlug } = ref
+  const lesson = await repository.getLessonReading(
+    courseSlug,
+    moduleSlug,
+    lessonSlug,
+    language,
+    now,
+  )
+  return lesson && serveLesson(lesson, ref, language)
+}
+
+/** The texts of the lesson only, for the assistant: never an SVG. */
+export async function readLessonText(
+  repository: Pick<CurriculumRepository, 'getPublishedLesson'>,
+  ref: LessonRef,
+  language: ContentLocale,
+  now = new Date(),
+): Promise<Served<Lesson> | null> {
+  const { courseSlug, moduleSlug, lessonSlug } = ref
+  const lesson = await repository.getPublishedLesson(
+    courseSlug,
+    moduleSlug,
+    lessonSlug,
+    now,
+  )
+  return lesson && serveLesson(lesson, ref, language)
 }

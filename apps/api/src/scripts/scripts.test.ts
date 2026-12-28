@@ -797,13 +797,15 @@ describe('content:publish with figures', () => {
         slug,
         'basics',
         'first',
+        'fr',
         new Date(),
       )
     )?.translations[0]?.figures
 
-  it('publishes the checked SVG with its step, then replays without change', async () => {
+  it('publishes the SVG written again with its step, then replays without change', async () => {
+    // The declaration and the blanks around the root are not stored.
     const path = await courseFolder('figured', illustrated('script-figure'), {
-      'figures/plate.svg': svg('40 mm'),
+      'figures/plate.svg': `<?xml version="1.0" encoding="UTF-8"?>\n${svg('40 mm')}\n`,
     })
     for (let attempt = 0; attempt < 2; attempt++)
       await publishCourse([path], io())

@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import {
   Box,
   Button,
@@ -32,6 +32,17 @@ const sheetSx = {
   p: { xs: 2, sm: 3 },
 } as const
 
+function FigureImage({ source, alt }: { source: string; alt: string }) {
+  return (
+    <Box
+      component="img"
+      src={source}
+      alt={alt}
+      sx={{ display: 'block', width: '100%', height: 'auto' }}
+    />
+  )
+}
+
 /**
  * The figure of a step, under its text. A button opens it larger in a
  * dialog, to read its dimensions on a small screen.
@@ -50,19 +61,14 @@ export function StepFigure({
   const fullScreen = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm'),
   )
-  const source = figureSource(figure.svg)
+  const source = useMemo(() => figureSource(figure.svg), [figure.svg])
   return (
     <Box
       component="figure"
       sx={{ m: 0, display: 'grid', justifyItems: 'start', gap: 1 }}
     >
       <Box sx={{ ...sheetSx, width: '100%', maxWidth: 560 }}>
-        <Box
-          component="img"
-          src={source}
-          alt={figure.alt}
-          sx={{ display: 'block', width: '100%', height: 'auto' }}
-        />
+        <FigureImage source={source} alt={figure.alt} />
       </Box>
       <Button
         size="small"
@@ -83,12 +89,7 @@ export function StepFigure({
         <DialogTitle id={titleId}>{title}</DialogTitle>
         <DialogContent>
           <Box sx={sheetSx}>
-            <Box
-              component="img"
-              src={source}
-              alt={figure.alt}
-              sx={{ display: 'block', width: '100%', height: 'auto' }}
-            />
+            <FigureImage source={source} alt={figure.alt} />
           </Box>
         </DialogContent>
         <DialogActions>

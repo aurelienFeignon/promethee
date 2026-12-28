@@ -5,6 +5,7 @@ import {
   courseSourceSchema,
   englishFigureFile,
   lessonSchema,
+  stepsSchema,
   courseSummarySchema,
   profileSchema,
   accountPages,
@@ -325,7 +326,7 @@ describe('step figures', () => {
     ])
   })
 
-  it('serves a figure or null in each step of a lesson', () => {
+  it('reads a step with a figure, without one, or with null', () => {
     const lesson = {
       slug: 'first',
       title: 'Leçon',
@@ -335,18 +336,23 @@ describe('step figures', () => {
       moduleSlug: 'basics',
       summary: 'Résumé',
       steps: [
-        { title: 'A', instruction: 'Faire.', figure: null },
+        // As the API sent it before the figures: no key at all.
+        { title: 'A', instruction: 'Faire.' },
         {
           title: 'B',
           instruction: 'Faire.',
           figure: { svg: '<svg/>', alt: alt.fr },
         },
+        { title: 'C', instruction: 'Faire.', figure: null },
       ],
     }
-    expect(lessonSchema.parse(lesson)).toEqual(lesson)
-    const { figure: _figure, ...missing } = lesson.steps[0]!
-    expect(
-      lessonSchema.safeParse({ ...lesson, steps: [missing] }).success,
-    ).toBe(false)
+    expect(lessonSchema.parse(lesson)).toStrictEqual(lesson)
+  })
+
+  it('drops a step field it does not know, for the fields to come', () => {
+    const step = { title: 'A', instruction: 'Faire.' }
+    expect(stepsSchema.parse([{ ...step, video: 'later.mp4' }])).toStrictEqual([
+      step,
+    ])
   })
 })

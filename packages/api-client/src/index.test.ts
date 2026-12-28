@@ -717,7 +717,7 @@ const operations: {
       courseSlug: 'freecad',
       moduleSlug: 'discovery',
       summary: 'S',
-      steps: [{ title: 'T', instruction: 'I', figure: null }],
+      steps: [{ title: 'T', instruction: 'I' }],
     },
   },
   {

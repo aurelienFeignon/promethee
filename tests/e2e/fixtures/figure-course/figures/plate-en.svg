@@ -1,13 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
   <title>Dimensioned plate</title>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow-start" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M10 0L0 5L10 10z" fill="#005b80"/>
+    </marker>
+    <marker id="arrow-end" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="#005b80"/>
     </marker>
   </defs>
   <rect x="60" y="50" width="160" height="100" fill="#e8edf4" stroke="#0f172a" stroke-width="2"/>
-  <line x1="60" y1="30" x2="220" y2="30" stroke="#005b80" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <line x1="60" y1="30" x2="220" y2="30" stroke="#005b80" stroke-width="1.5" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
   <text x="140" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">Length 40 mm</text>
-  <line x1="40" y1="50" x2="40" y2="150" stroke="#005b80" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <line x1="40" y1="50" x2="40" y2="150" stroke="#005b80" stroke-width="1.5" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
   <text x="32" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a" transform="rotate(-90 32 100)">Width 25 mm</text>
 </svg>

@@ -9,16 +9,19 @@ Tu dessines les schémas d'un parcours Prométhée, un atelier familial où un e
 ## Avant de dessiner
 
 - Lis `AGENTS.md`, la section « Publier un parcours » du `README.md` racine (format `figures/` et règles du validateur), la section « Figures des étapes » de `design.md`, le `README.md` du parcours et son `course.json`.
-- Les règles font foi dans le code : `stepFigureSourceSchema` et `englishFigureFile` dans `packages/contracts/src/curriculum.ts`, `svgFigureProblem` dans `packages/contracts/src/svg-figure.ts`. N'emploie que les éléments et attributs de leurs listes blanches.
+- Les règles font foi dans le code : `stepFigureSourceSchema` et `englishFigureFile` dans `packages/contracts/src/curriculum.ts`, `checkSvgFigure` dans `packages/contracts/src/svg-figure.ts`. N'emploie que les éléments et attributs de leurs listes blanches.
 - Choisis les étapes où un schéma lève une ambiguïté réelle : cote, sens de branchement, orientation d'une pièce, repère dans l'interface d'un outil, position des mains. Au plus un schéma par étape, et pas un par étape par principe.
 
 ## Règles de dessin
 
 - Un fichier par schéma dans `content/<parcours>/figures/`, nommé en slug anglais : `figures/<lecon>-<sujet>.svg`. 64 Kio au plus ; vise moins de 8 Kio.
-- Racine `<svg xmlns="http://www.w3.org/2000/svg" viewBox="…">`, sans `width` ni `height` fixes. Pas de DOCTYPE, d'entité, de `<style>`, de script, d'image, de lien, de `foreignObject` ni de référence externe : `href` et `url()` ne visent que `#id` du même fichier.
+- Racine `<svg xmlns="http://www.w3.org/2000/svg" viewBox="…">`, sans `width` ni `height` fixes. Pas de DOCTYPE, d'entité, de commentaire, de CDATA, de `<style>`, de script, d'image, de lien, de `foreignObject` ni de référence externe : `href` et `url()` ne visent que `#id` du même fichier, et aucune valeur ne contient `://`, `data:`, `image(` ni `image-set(`.
+- Le texte n'apparaît que dans `text`, `tspan`, `title` et `desc`. Au plus 32 `<use>`, et un `<use>` ne copie jamais un élément qui contient lui-même un `<use>`.
+- La publication réécrit le SVG depuis son arbre (sans déclaration XML ni blancs hors du texte) : c'est cette forme que reçoivent le site et l'app.
 - Traits nets d'au moins 1,5 unité pour 240 de large, angles et proportions justes. Le schéma est posé sur un fond blanc arrondi, dans les deux thèmes : dessine en encre sombre.
 - Palette limitée, tirée des tokens clairs de `packages/design-tokens/src/index.ts` : encre `#0f172a`, surfaces `#e8edf4` et `#ffffff`, cotes et repères en cyan `#005b80`, mise en garde en ambre `#805400`, point d'attention en flamme `#f97316`, validation en vert `#087451`. Le rouge `#a02221` est réservé au geste interdit. La couleur ne porte jamais seule le sens : ajoute une forme, un pictogramme ou un mot.
 - Cotes lisibles : flèches par `marker`, valeur et unité (« 40 mm »), au moins 11 unités de police pour 240 de large. Texte minimal, `font-family="system-ui, sans-serif"`.
+- Flèches : deux marqueurs explicites, `arrow-start` (pointe vers l'arrière) pour `marker-start` et `arrow-end` pour `marker-end`, tous deux avec `orient="auto"`. N'emploie pas `orient="auto-start-reverse"`, dont le rendu par react-native-svg n'est pas vérifié.
 - Aucune personne réaliste : des mains ou silhouettes schématiques seulement, sans visage ni trait identifiant. Pas de marque ni de logo.
 - Les gestes de sécurité sont exacts et dans l'ordre du texte : hors tension avant de câbler, buse et plateau chauds signalés, lame tournée vers l'extérieur, adulte présent quand l'étape le demande. Un schéma ne montre jamais un geste que l'étape réserve à l'adulte comme fait par l'enfant. En cas de doute, ne dessine pas et signale-le pour `safety-reviewer`.
 - Les valeurs du schéma (cotes, broches, températures) sont celles de l'étape, au chiffre près.

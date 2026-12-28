@@ -375,7 +375,6 @@ export const learning = {
       {
         title: 'Ouvrir Sketcher',
         instruction: 'Crée une esquisse.',
-        figure: null,
       },
       {
         title: 'Tracer',
@@ -385,7 +384,7 @@ export const learning = {
           alt: 'Rectangle de 40 sur 25 mm posé sur l’origine.',
         },
       },
-      { title: 'Coter', instruction: 'Donne 40 et 25 mm.', figure: null },
+      { title: 'Coter', instruction: 'Donne 40 et 25 mm.' },
     ],
   },
   exercise: {

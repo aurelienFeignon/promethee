@@ -610,11 +610,10 @@ export function createAgentService({
   async function checkContext(
     actor: Actor,
     context: AgentContext,
-    locale: 'fr' | 'en',
     access: AccessContext,
   ): Promise<Refusal | null> {
     if (!tools) return refuse(400, 'INVALID_REQUEST')
-    const refused = await contextRefusal(tools, actor, context, locale, access)
+    const refused = await contextRefusal(tools, actor, context, access)
     return refused && refuse(refused.status, refused.code)
   }
 
@@ -743,8 +742,7 @@ export function createAgentService({
           limit: maxChildMessageLength,
         })
     }
-    const refused =
-      context && (await checkContext(actor, context, locale, access))
+    const refused = context && (await checkContext(actor, context, access))
     if (child && context && tools && refused?.code !== 'NOT_FOUND') {
       lesson = await lessonForChild(tools, actor, context, locale, access)
       // A child without the read of its page talks without it: nothing of

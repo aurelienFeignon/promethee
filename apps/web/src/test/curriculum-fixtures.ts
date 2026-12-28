@@ -72,7 +72,6 @@ export const lesson = {
     {
       title: 'Ouvrir Sketcher',
       instruction: 'Lance FreeCAD.\n\nCrée un nouveau document.',
-      figure: null,
     },
     {
       title: 'Tracer le rectangle',
@@ -82,7 +81,7 @@ export const lesson = {
         alt: 'Rectangle de 40 sur 25 mm posé sur l’origine.',
       },
     },
-    { title: 'Coter', instruction: 'Ajoute les cotes 40 et 25.', figure: null },
+    { title: 'Coter', instruction: 'Ajoute les cotes 40 et 25.' },
   ],
 }
 
