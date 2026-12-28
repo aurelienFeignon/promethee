@@ -24,7 +24,7 @@ Les leçons `draw-my-body`, `print-the-body` et `fit-the-body` sont **sorties de
 
 ## Public
 
-- **Âge du profil apprenant : 10 ans** (`decisions-aurelien.md`, décision 5). À confirmer avant publication avec la valeur `age` de `GET /api/v1/me`.
+- **Âge du profil apprenant : 10 ans** (`decisions-aurelien.md`, décision 5). À vérifier avec la valeur `age` de `GET /api/v1/me`.
 - **`audience` : `{ "minAge": 11 }`**, sans `maxAge`. C’est l’âge donné par Kitronik (« Age 11+ », page produit, confirmé par `verification.md`), selon la décision de l’orchestrateur.
   - **Écart à signaler** : le profil de 10 ans est en dehors de cette audience. Le catalogue ne proposera donc pas le parcours à cet enfant avant ses 11 ans.
   - Note adulte de `meet-the-robot` : « Kitronik indique 11 ans et plus pour ce robot : ce parcours suit cet âge. Restez à côté de l’enfant à chaque séance où le robot roule. »
@@ -209,7 +209,9 @@ Treize fichiers `quizzes/<leçon>.json`, un par leçon, de trois questions à tr
 
 ## Publication
 
-Brouillon seulement : rien n’est publié ni commité. Pour le publier, il faudra le copier dans `content/microbit-robot/` et adapter `content-sources.test.ts` (`minAge` par parcours). Il faudra ensuite une nouvelle relecture par `pedagogy-reviewer`, `safety-reviewer` et `fact-checker`. C’est un nouveau parcours : `pnpm content:publish content/microbit-robot/course.json`, puis `pnpm content:publish-quiz microbit-robot content/microbit-robot/quizzes/<leçon>.json`. La décision appartient à Aurélien.
+Publié le 28 décembre 2026 sur GO d’Aurélien, avec un quiz par leçon : `pnpm content:publish content/microbit-robot/course.json`, puis `pnpm content:publish-quiz microbit-robot content/microbit-robot/quizzes/<leçon>.json`. Toute correction passe désormais par `--revise-from` (ou `--extend` pour ajouter des leçons), après `/relire-contenu` et le GO d’Aurélien.
+
+Les essais sur le vrai robot restent à faire avant la première séance. Les leçons de carrosserie s’ajouteront avec `--extend` après l’essai réel.
 
 ## Sources
 

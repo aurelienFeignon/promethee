@@ -6,7 +6,7 @@ Onze leçons de 15 à 20 minutes, 205 minutes en tout. L’enfant fait de sa car
 
 ## Public
 
-- Âge du profil apprenant visé : **10 ans**, donné par le cadre (§2.3 « Âge : 10 ans », commande « 10 ans et plus, avec un adulte »). **À confirmer avec la valeur `age` de `GET /api/v1/me`** avant publication. Aucune date de naissance n’est demandée ni écrite.
+- Âge du profil apprenant visé : **10 ans**, donné par le cadre (§2.3 « Âge : 10 ans », commande « 10 ans et plus, avec un adulte »). À vérifier avec la valeur `age` de `GET /api/v1/me`. Aucune date de naissance n’est demandée ni écrite.
 - `audience` : `{ "minAge": 10 }`, sans `maxAge`, comme la veilleuse.
 - Lecture : tutoiement pour l’enfant, vouvoiement dans les notes « Pour l’adulte ». Termes définis à leur première apparition : haut-parleur, note, aigu et grave, volume, événement, mélodie, temps, broche, pince crocodile, circuit, court-circuit, thérémine, fréquence et hertz, tempo et bpm, improviser, gamme pentatonique, bourdon, duo, trac.
 
@@ -197,13 +197,9 @@ Les notes et les durées (1 1 1 1 2 2 1 1 1 1 4) sont **confirmées** par une pa
 
 ## Publication
 
-Brouillon seulement. Pour le publier, il faudra :
+Publié le 28 décembre 2026 sur GO d’Aurélien, avec un quiz par leçon : `pnpm content:publish content/microbit-instrument/course.json`, puis `pnpm content:publish-quiz microbit-instrument content/microbit-instrument/quizzes/<leçon>.json`. Toute correction passe désormais par `--revise-from` (ou `--extend` pour ajouter des leçons), après `/relire-contenu` et le GO d’Aurélien.
 
-- le copier dans `content/microbit-instrument/` ;
-- faire passer `content-sources.test.ts` ;
-- obtenir la relecture de `pedagogy-reviewer`.
-
-La décision appartient à Aurélien. C’est un **nouveau parcours** : ni `--extend` ni `--revise-from`. Il dépend de `microbit-night-light`, déjà publié. Si le test du cadre de sécurité s’étend aux parcours micro:bit, on peut y ajouter `{ folder: 'microbit-instrument', firstLesson: 'make-a-sound', maxMinutes: 20 }`.
+Il dépend de `microbit-night-light`. Les vérifications à l’écran et le chronométrage restent à faire à la première séance.
 
 ## Quiz
 

@@ -4,16 +4,16 @@ Parcours **publié le 28 décembre 2026** sur GO d’Aurélien, dans `content/dr
 
 Dix leçons de 15 à 20 minutes. L’enfant fabrique des hélicoptères en papier pour comprendre la portance et le sens de rotation des hélices, puis joue les quatre commandes avec son corps. Il pilote ensuite un drone dans la démo gratuite de FPV Freerider, avec une manette Xbox filaire ou une radio USB : il décolle, se pose, apprend le réflexe d’arrêt et vole un parcours qu’il a dessiné. Il apprend enfin les règles de l’air de la famille et pourquoi on ne vole pas encore pour de vrai. **Ce parcours ne touche aucune batterie, n’utilise aucun appareil à batterie lithium et ne fait voler aucun drone réel.** Pas de LiPo, pas de caméra (décisions d’Aurélien). La partie 2, avec un vrai drone, n’existe pas : elle attend la décision sur la LiPo et le statut du kit.
 
-## Bloquant avant publication : deux essais réels
+## À faire avant les modules 1 et 2 : deux essais réels
 
 1. **La démo FPV Freerider**, avec la manette Xbox filaire sans piles ou la radio : téléchargement sans compte, présence dans la démo du mode stabilisé (Self-Leveling) et de la vue à vue (LOS), menu Calibrate Controller, comportement du drone quand le manche des gaz revient au milieu (environ la moitié des gaz), absence d’armement à faire en mode stabilisé, nom de l’option « Throttle Zero at Center », ordinateur assez puissant (configuration minimale non publiée : le développeur conseille d’essayer la démo).
 2. **Le gabarit de 18 × 5 cm** : l’hélicoptère tourne et touche le sol après la boule de papier, et les deux changements proposés (deuxième trombone, pales de 5 cm) donnent un résultat visible.
 
-Sans ces deux essais, les modules 1 et 2 ne sont pas publiables.
+Le parcours est publié, mais l’enfant ne commence pas les modules 1 et 2 avant ces deux essais.
 
 ## Public
 
-- Âge du profil apprenant visé : **10 ans**, d’après `decisions-aurelien.md` (décision 5) et la commande. À confirmer avec la valeur `age` de `GET /api/v1/me` avant publication.
+- Âge du profil apprenant visé : **10 ans**, d’après `decisions-aurelien.md` (décision 5) et la commande. À vérifier avec la valeur `age` de `GET /api/v1/me`.
 - `audience` : `{ "minAge": 10 }`, sans `maxAge`. Aucune leçon ne demande de geste de plus de 10 ans. `design.md` affiche alors « Dès 10 ans » (vérification, §7).
 - Lecture : tutoiement pour l’enfant, vouvoiement dans les notes « Pour l’adulte ». Termes définis à leur première apparition : portance, gabarit, pale, gaz, tangage, roulis, lacet, simulateur, manche, calibrage, mode stabilisé, vue à vue, réflexe, vie privée, liste de vérifications avant vol.
 
@@ -106,7 +106,7 @@ Hélices de même sens en diagonale, tangage par accélération des hélices d�
 
 ## Hélicoptère en papier
 
-Les cotes du parcours sont **un choix de l’atelier, inspiré du JPL, à tester avant publication** : bande de 18 × 5 cm, pales de 8 × 2,5 cm, traits et entailles de 1,5 cm à 10 cm du haut, corps de 2 cm, bas replié sur 1,5 cm et trombone. Le gabarit JPL ne donne aucune cote. Mesuré sur son PDF, il fait environ 7 × 23 cm, avec des pales d’environ 8,5 cm, un corps d’environ 2,5 cm et un panneau replié pour lester, sans trombone. Imprimé, il peut servir de plan B. Le choix « papier plus épais » a été retiré : la leçon ne demande que des feuilles ordinaires.
+Les cotes du parcours sont **un choix de l’atelier, inspiré du JPL, à tester avant la séance** : bande de 18 × 5 cm, pales de 8 × 2,5 cm, traits et entailles de 1,5 cm à 10 cm du haut, corps de 2 cm, bas replié sur 1,5 cm et trombone. Le gabarit JPL ne donne aucune cote. Mesuré sur son PDF, il fait environ 7 × 23 cm, avec des pales d’environ 8,5 cm, un corps d’environ 2,5 cm et un panneau replié pour lester, sans trombone. Imprimé, il peut servir de plan B. Le choix « papier plus épais » a été retiré : la leçon ne demande que des feuilles ordinaires.
 
 ## Contrôles faits
 
@@ -152,7 +152,9 @@ Confirmés depuis la version 1 et retirés de cette liste :
 
 ## Publication
 
-Brouillon seulement. Rien n’est publié ni copié dans le dépôt. C’est un nouveau parcours : ni `--extend` ni `--revise-from`. Il faut d’abord les deux essais réels, puis une dernière relecture des corrections par `pedagogy-reviewer` et `safety-reviewer`. La décision de publier revient à Aurélien.
+Publié le 28 décembre 2026 sur GO d’Aurélien, avec un quiz par leçon : `pnpm content:publish content/drone-understand-and-simulate/course.json`, puis `pnpm content:publish-quiz drone-understand-and-simulate content/drone-understand-and-simulate/quizzes/<leçon>.json`. Toute correction passe désormais par `--revise-from` (ou `--extend` pour ajouter des leçons), après `/relire-contenu` et le GO d’Aurélien.
+
+Les deux essais réels ci-dessous restent à faire avant que l’enfant suive les modules 1 et 2.
 
 ## Quiz
 

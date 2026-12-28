@@ -18,7 +18,7 @@ La Fondation micro:bit écrit : « Do not leave your BBC micro:bit plugged into 
 
 ## Public
 
-- Âge du profil apprenant visé : **10 ans**. Il vient de `decisions-aurelien.md` (décision 5) et de la commande. À confirmer avec la valeur `age` de `GET /api/v1/me` avant publication.
+- Âge du profil apprenant visé : **10 ans**. Il vient de `decisions-aurelien.md` (décision 5) et de la commande. À vérifier avec la valeur `age` de `GET /api/v1/me`.
 - `audience` : `{ "minAge": 10 }`, sans `maxAge`, comme la veilleuse. La Fondation demande de garder la carte hors de portée des moins de 8 ans.
 - Lecture : tutoiement pour l’enfant, vouvoiement dans les notes « Pour l’adulte ». Termes définis à leur première apparition : station météo, degré Celsius, puce, écart, enregistreur de données, extension, horodatage, humidité, buée, graphique, axe horizontal et axe vertical, preuve.
 
@@ -124,7 +124,7 @@ La consigne la plus prudente l’emporte. Chaque leçon a une étape « Sécurit
 - **Thermomètre en verre** (leçon 2) : on le lit sans le prendre. S’il se casse, on ne touche ni les morceaux ni le liquide, on s’éloigne et on appelle l’adulte, qui ramasse avec des gants épais, dans un papier journal, enfant hors de la pièce.
 - **Écran** : « Dos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde au loin. », avec le rappel « Se connecter » / « Partager » dans les leçons 1 et 3 à 7. Leçon 8 : la phrase du soir de la veilleuse (« arrête l’écran au moins une heure avant d’aller te coucher »).
 - **Épilepsie** : le texte de la veilleuse, en entier, dans l’étape adulte de la leçon 1.
-- **Relectures** : `pedagogy-reviewer`, `safety-reviewer` et `fact-checker` ont relu la v1. La v2 est à faire contre-relire avant publication.
+- **Relectures** : `pedagogy-reviewer`, `safety-reviewer` et `fact-checker` ont relu la v1. La v2 a été contre-relue le 28/12.
 
 ## Vie privée et absence de notation
 
@@ -161,7 +161,7 @@ La consigne la plus prudente l’emporte. Chaque leçon a une étape « Sécurit
 
 ## Doutes à trancher
 
-- **Durée dehors** : 3 heures au plus (cadre ci-dessus), à confirmer ou à changer par Aurélien.
+- **Durée dehors** : 3 heures au plus (cadre ci-dessus), publié tel quel sur GO d’Aurélien le 28/12 ; à changer par une révision s’il le souhaite.
 - **Abri imprimé** : en ajouter un (PETG blanc, dessiné et essayé par l’adulte, autour de la boîte fermée), ou garder la boîte seule.
 - **Modules écartés** : pluviomètre et girouette (impressions et eau), comparaison avec Météo-France (possible en défi, lecture seule sans compte), correction de l’écart dans le programme (soustraire l’écart, comme le suggère la Fondation).
 - **Version minimale** en 5 leçons proposée par `verification.md` §4 : non appliquée, faute de décision.
@@ -169,14 +169,7 @@ La consigne la plus prudente l’emporte. Chaque leçon a une étape « Sécurit
 
 ## Publication
 
-Brouillon seulement. Pour le publier, il faudra :
-
-1. le copier dans `content/microbit-weather-station/` ;
-2. ajouter le parcours au test de la première leçon (`firstLesson: 'read-the-temperature'`, `maxMinutes: 20`) et faire passer `content-sources.test.ts` ;
-3. faire contre-relire la v2 ;
-4. obtenir la décision d’Aurélien.
-
-C’est un nouveau parcours : ni `--extend` ni `--revise-from`.
+Publié le 28 décembre 2026 sur GO d’Aurélien, avec un quiz par leçon : `pnpm content:publish content/microbit-weather-station/course.json`, puis `pnpm content:publish-quiz microbit-weather-station content/microbit-weather-station/quizzes/<leçon>.json`. Toute correction passe désormais par `--revise-from` (ou `--extend` pour ajouter des leçons), après `/relire-contenu` et le GO d’Aurélien.
 
 ## Quiz
 
