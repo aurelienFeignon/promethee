@@ -29,16 +29,21 @@ const repository = 'ghcr.io/family/promethee'
 const digest = (n: number) => `sha256:${String(n).repeat(64)}`
 const release = (api: number, web: number) =>
   `RELEASE_SHA=${'a'.repeat(40)}\nAPI_DIGEST=${digest(api)}\nWEB_DIGEST=${digest(web)}\n`
+const api = (n: number) => `${repository}-api@${digest(n)}`
+const web = (n: number) => `${repository}-web@${digest(n)}`
+const pair = (n: number) => [api(n), web(n)]
 
 const fakeDocker = `#!/usr/bin/env bash
 set -eu
 if [[ "$1" == compose ]]; then
+  # compose() passes: compose --env-file .env --env-file <release> …
   file=$5
   [[ -f "$file" ]] || exit 1
   . "$file"
   printf '%s-api@%s\\n%s-web@%s\\n' "${repository}" "$API_DIGEST" "${repository}" "$WEB_DIGEST"
 elif [[ "$1" == images ]]; then
-  grep -F -- "\${6}@" images.txt || true
+  # Same exact-repository filter as the real \`docker images <repository>\`.
+  awk -F@ -v r="$6" '$1 == r' images.txt
 elif [[ "$1" == image && "$2" == rm ]]; then
   if grep -qxF -- "$4" in-use.txt; then
     echo "conflict: image is being used by a running container" >&2
@@ -68,7 +73,7 @@ function prune(files: Record<string, string>) {
     'bash',
     [
       '-c',
-      `set -euo pipefail\n${bashFunction('compose')}${bashFunction('prune_images')}prune_images`,
+      `set -euo pipefail\n${bashFunction('compose')}${bashFunction('prune_images')}prune_images || true`,
     ],
     { cwd: dir, env: { PATH: `${dir}:/usr/bin:/bin` }, encoding: 'utf8' },
   )
@@ -78,12 +83,13 @@ function prune(files: Record<string, string>) {
   return { output, removed }
 }
 
+const otherStacks = [
+  `ghcr.io/other/promethee-api@${digest(1)}`,
+  `${repository}-api-old@${digest(1)}`,
+]
 const images = [1, 2, 3, 4]
-  .flatMap((n) => [
-    `${repository}-api@${digest(n)}`,
-    `${repository}-web@${digest(n)}`,
-  ])
-  .concat(`${repository}-api@<none>`)
+  .flatMap(pair)
+  .concat(`${repository}-api@<none>`, otherStacks)
   .join('\n')
 
 describe('prune_images in deploy.sh', () => {
@@ -94,15 +100,8 @@ describe('prune_images in deploy.sh', () => {
       'images.txt': images,
     })
 
-    expect(removed.sort()).toEqual(
-      [1, 2]
-        .flatMap((n) => [
-          `${repository}-api@${digest(n)}`,
-          `${repository}-web@${digest(n)}`,
-        ])
-        .sort(),
-    )
-    expect(output).toContain(`Image retirée : ${repository}-api@${digest(1)}`)
+    expect(removed.sort()).toEqual([1, 2].flatMap(pair).sort())
+    expect(output).toContain(`Image retirée : ${api(1)}`)
   })
 
   it('keeps an image a container still uses and goes on', () => {
@@ -110,11 +109,11 @@ describe('prune_images in deploy.sh', () => {
       '.release': release(4, 4),
       '.release.previous': release(3, 3),
       'images.txt': images,
-      'in-use.txt': `${repository}-api@${digest(1)}\n`,
+      'in-use.txt': `${api(1)}\n`,
     })
 
-    expect(removed).not.toContain(`${repository}-api@${digest(1)}`)
-    expect(removed).toContain(`${repository}-web@${digest(1)}`)
+    expect(removed).not.toContain(api(1))
+    expect(removed).toContain(web(1))
   })
 
   it('keeps only the healthy release when there is no previous one', () => {
@@ -124,7 +123,7 @@ describe('prune_images in deploy.sh', () => {
     })
 
     expect(removed).toHaveLength(6)
-    expect(removed).not.toContain(`${repository}-api@${digest(4)}`)
+    expect(removed).not.toContain(api(4))
   })
 
   it('removes nothing when the release cannot be read', () => {
@@ -138,6 +137,7 @@ describe('prune_images in deploy.sh', () => {
     ).toEqual([])
   })
 
+  // Minimal guard on the order of the deployment steps around the cleanup.
   it('records the previous release before switching, and prunes after the health check', () => {
     const copy = script.indexOf('cp -f -- .release .release.previous')
     const move = script.indexOf('mv -f -- "$release" .release')

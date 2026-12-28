@@ -28,8 +28,8 @@ compose() {
 }
 
 # Keeps the healthy release and the previous one (rollback), then removes
-# the older images of the same repositories. Never fails the deployment:
-# Docker refuses to remove an image a container still uses.
+# the older images of the same repositories. The caller ignores its
+# failures, and Docker refuses to remove an image a container still uses.
 prune_images() {
   local keep repository image
   keep=$(compose .release config --images) || return 0
@@ -37,14 +37,12 @@ prune_images() {
     keep+=$'\n'$(compose .release.previous config --images) || return 0
   fi
   for repository in $(sed 's/@.*//' <<< "$keep" | sort -u); do
-    while read -r image; do
-      if [[ "$image" != *@sha256:* ]] || grep -qxF -- "$image" <<< "$keep"; then
-        continue
-      fi
-      docker image rm -- "$image" > /dev/null && printf 'Image retirée : %s\n' "$image"
-    done < <(docker images --digests --format '{{.Repository}}@{{.Digest}}' -- "$repository")
+    docker images --digests --format '{{.Repository}}@{{.Digest}}' -- "$repository" |
+      grep '@sha256:' | grep -vxF -- "$keep" |
+      while read -r image; do
+        docker image rm -- "$image" > /dev/null && printf 'Image retirée : %s\n' "$image"
+      done
   done
-  return 0
 }
 
 compose "$release" config --quiet
