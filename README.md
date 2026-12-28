@@ -173,18 +173,22 @@ Pour réviser un texte publié, conserver le fichier JSON qui a servi à la dern
 
 Parcours publiés en production :
 
-| Parcours                           | Dossier                           | Publié le  |
-| ---------------------------------- | --------------------------------- | ---------- |
-| FreeCAD                            | `content/freecad/`                | 30/11/2026 |
-| Impression 3D                      | `content/3d-printing/`            | 30/11/2026 |
-| Électronique                       | `content/electronics/`            | 30/11/2026 |
-| Premiers pas avec l’imprimante     | `content/3d-printer-start/`       | 26/12/2026 |
-| Ma première impression             | `content/my-first-print/`         | 26/12/2026 |
-| Objet personnalisé                 | `content/custom-object/`          | 26/12/2026 |
-| Veilleuse micro:bit                | `content/microbit-night-light/`   | 26/12/2026 |
-| Premiers pas en 3D avec SolidCraft | `content/solidcraft-first-steps/` | 28/12/2026 |
+| Parcours                                | Dossier                                  | Publié le  |
+| --------------------------------------- | ---------------------------------------- | ---------- |
+| FreeCAD                                 | `content/freecad/`                       | 30/11/2026 |
+| Impression 3D                           | `content/3d-printing/`                   | 30/11/2026 |
+| Électronique                            | `content/electronics/`                   | 30/11/2026 |
+| Premiers pas avec l’imprimante          | `content/3d-printer-start/`              | 26/12/2026 |
+| Ma première impression                  | `content/my-first-print/`                | 26/12/2026 |
+| Objet personnalisé                      | `content/custom-object/`                 | 26/12/2026 |
+| Veilleuse micro:bit                     | `content/microbit-night-light/`          | 26/12/2026 |
+| Premiers pas en 3D avec SolidCraft      | `content/solidcraft-first-steps/`        | 28/12/2026 |
+| Drone, partie 1 : comprendre et simuler | `content/drone-understand-and-simulate/` | 28/12/2026 |
+| micro:bit : ma station météo            | `content/microbit-weather-station/`      | 28/12/2026 |
+| Robot roulant micro:bit                 | `content/microbit-robot/`                | 28/12/2026 |
+| Mon instrument micro:bit                | `content/microbit-instrument/`           | 28/12/2026 |
 
-Publier chaque fichier avec `pnpm content:publish chemin/vers/course.json`. Sont rédigés, relus mais pas publiés : `content/music-first-steps/`, `content/ukulele-first-chords/`, et depuis le 28/12 `content/microbit-robot/` (11 ans et plus), `content/microbit-instrument/`, `content/microbit-weather-station/` et `content/drone-understand-and-simulate/` (sans batterie ni vol réel). Leurs `README.md` listent les essais réels qui restent à faire ; la publication reste une décision d’Aurélien. La relecture des fiches d’urgence par un professionnel de santé reste à faire (voir les `README.md` des parcours).
+Publier chaque fichier avec `pnpm content:publish chemin/vers/course.json`. `content/music-first-steps/` et `content/ukulele-first-chords/` sont rédigés mais pas publiés : la publication reste une décision d’Aurélien. Les `README.md` du robot, de l’instrument, de la station météo et du drone listent les essais réels à faire avec l’enfant. La relecture des fiches d’urgence par un professionnel de santé reste à faire (voir les `README.md` des parcours).
 
 Le champ facultatif `audience` indique l’âge visé, par exemple `{ "minAge": 9, "maxAge": 12 }`. Les âges vont de 3 à 18 ans. Sans `maxAge`, le parcours s’adresse aux apprenants de `minAge` ans et plus. Le catalogue affiche cette tranche et signale « Adapté à ton âge » lorsque l’âge du profil connecté s’y trouve, sans masquer les autres parcours. L’extension refuse un changement d’`audience`. La révision peut l’ajouter, le modifier ou le retirer en même temps que les textes. Pour un parcours publié avant l’ajout de son `audience`, réviser depuis la version précédente du fichier, par exemple `git show <commit>:content/freecad/course.json > data/freecad-avant.json` puis `pnpm content:publish content/freecad/course.json --revise-from data/freecad-avant.json`.
 

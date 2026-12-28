@@ -1,6 +1,6 @@
 # Parcours Robot roulant micro:bit
 
-Parcours **non publié**, dans `content/microbit-robot/`. Version 2 du 28 décembre 2026, versée dans le dépôt le même jour. Les notes de travail (relectures, `verification.md`) et les leçons reportées de la carrosserie restent hors dépôt dans `~/.cache/promethee-autonome/drafts/microbit-robot/`. La publication attend les essais sur le vrai robot et le GO d’Aurélien. Slug `microbit-robot`.
+Parcours **publié le 28 décembre 2026** sur GO d’Aurélien, dans `content/microbit-robot/`. Version 2 du 28 décembre 2026, versée dans le dépôt le même jour. Les notes de travail (relectures, `verification.md`) et les leçons reportées de la carrosserie restent hors dépôt dans `~/.cache/promethee-autonome/drafts/microbit-robot/`. Les essais réels listés plus bas restent à faire avec l’enfant. Slug `microbit-robot`.
 
 **Version 2 du 28 décembre 2026.** Elle applique les trois relectures de la v1 : `relecture-securite.md`, `relecture-pedagogie.md` et `verification.md`, rangées dans ce dossier. Elle applique aussi les décisions de l’orchestrateur du 28/12. Quand deux relectures divergeaient, la consigne la plus prudente l’a emporté. La v1 suivait `propositions-parcours.md` §2.1, corrigé par `propositions-parcours-verification.md`.
 
