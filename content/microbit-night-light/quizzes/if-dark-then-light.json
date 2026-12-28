@@ -1,0 +1,69 @@
+{
+  "module": "sense-the-light",
+  "lesson": "if-dark-then-light",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "La séance est finie et la carte est encore branchée au câble USB. Que fais-tu ?",
+        "choices": {
+          "a": "Je la laisse branchée pour la retrouver prête demain.",
+          "b": "Je la laisse branchée si l’écran de l’ordinateur est éteint.",
+          "c": "Je débranche le câble : elle ne reste pas branchée sans surveillance."
+        },
+        "explanation": "La leçon dit : « À la fin, débranche le câble : la carte ne reste pas branchée sans surveillance. » La laisser branchée jusqu’à demain, c’est la laisser sans surveillance. Éteindre l’écran de l’ordinateur ne débranche pas la carte. Ton programme ne se perd pas : il reste dans la carte. Ce n’est pas grave : relis l’étape « Sécurité : l’écran et la carte »."
+      },
+      "en": {
+        "prompt": "The session is over and the board is still plugged into the USB cable. What do you do?",
+        "choices": {
+          "a": "I leave it plugged in so it is ready tomorrow.",
+          "b": "I leave it plugged in if the computer screen is off.",
+          "c": "I unplug the cable: it does not stay plugged in unsupervised."
+        },
+        "explanation": "The lesson says: “At the end, unplug the cable: the board does not stay plugged in unsupervised.” Leaving it plugged in until tomorrow means leaving it unsupervised. Switching off the computer screen does not unplug the board. Your program is not lost: it stays in the board. That’s OK: read the “Safety: the screen and the board” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Dans ton programme, que veut dire le signe < ?",
+        "choices": {
+          "a": "« Plus petit que » : 3 < 10 est vrai.",
+          "b": "« Plus grand que » : 50 < 10 est vrai.",
+          "c": "« Égal à » : 10 < 10 est vrai."
+        },
+        "explanation": "La leçon dit : « Le signe < veut dire « plus petit que » : 3 < 10 est vrai, 50 < 10 est faux. » 50 < 10 est donc faux, pas vrai. Et la leçon ne donne qu’un sens au signe < : « plus petit que ». Donc 10 < 10 est faux : 10 n’est pas plus petit que 10. Ce n’est pas grave : relis l’étape « Dire le programme »."
+      },
+      "en": {
+        "prompt": "In your program, what does the < sign mean?",
+        "choices": {
+          "a": "“Smaller than”: 3 < 10 is true.",
+          "b": "“Bigger than”: 50 < 10 is true.",
+          "c": "“Equal to”: 10 < 10 is true."
+        },
+        "explanation": "The lesson says: “The sign < means ‘smaller than’: 3 < 10 is true, 50 < 10 is false.” So 50 < 10 is false, not true. And the lesson gives the < sign only one meaning: “smaller than”. So 10 < 10 is false: 10 is not smaller than 10. That’s OK: read the “Say the program” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi ajoutes-tu « pause (ms) » avec 1000 sous le bloc « si … sinon » ?",
+        "choices": {
+          "a": "Pour que les LED éclairent plus fort dans le noir.",
+          "b": "Pour vérifier la lumière une fois par seconde, sans clignoter.",
+          "c": "Pour que la carte s’éteigne toute seule au bout d’un moment."
+        },
+        "explanation": "La leçon dit : « la carte vérifie la lumière une fois par seconde, et la veilleuse ne clignote pas autour du seuil. » La pause ne change pas la force de la lumière : elle fait attendre la carte. Et la carte ne s’éteint pas : « toujours » recommence après chaque seconde d’attente. Ce n’est pas grave : relis l’étape « Allumer, éteindre, attendre »."
+      },
+      "en": {
+        "prompt": "Why do you add “pause (ms)” set to 1000 under the “if … else” block?",
+        "choices": {
+          "a": "So that the LEDs shine more strongly in the dark.",
+          "b": "To check the light once per second, without blinking.",
+          "c": "So that the board switches itself off after a while."
+        },
+        "explanation": "The lesson says: “the board checks the light once per second, and the night light does not blink around the threshold.” The pause does not change how strong the light is: it makes the board wait. And the board does not switch off: “forever” starts again after each second of waiting. That’s OK: read the “Switch on, switch off, wait” step again."
+      }
+    }
+  ]
+}

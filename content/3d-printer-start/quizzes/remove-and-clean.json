@@ -1,0 +1,69 @@
+{
+  "module": "first-print",
+  "lesson": "remove-and-clean",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "L’impression est finie. L’écran affiche : buse à 38 °C, plateau à 46 °C. Que fais-tu ?",
+        "choices": {
+          "a": "L’adulte ouvre la porte, puisque la buse est sous 45 °C.",
+          "b": "Je sors vite la tôle, en la tenant bien par les bords.",
+          "c": "J’attends et je relis les températures dans quelques minutes."
+        },
+        "explanation": "La leçon dit : « Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte. » Ici, le plateau est à 46 °C, au-dessus de 40 °C : il faut attendre, même si la buse est assez froide. Tenir la tôle par les bords ne protège pas d’un plateau encore chaud. Ce n’est pas grave : relis l’étape « Sécurité : attendre que tout refroidisse »."
+      },
+      "en": {
+        "prompt": "The print is finished. The screen shows: nozzle at 38 °C, bed at 46 °C. What do you do?",
+        "choices": {
+          "a": "The adult opens the door, since the nozzle is below 45 °C.",
+          "b": "I quickly take the sheet out, holding it firmly by the edges.",
+          "c": "I wait and read the temperatures again in a few minutes."
+        },
+        "explanation": "The lesson says: “Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.” Here, the bed is at 46 °C, above 40 °C: you must wait, even if the nozzle is cool enough. Holding the sheet by the edges does not protect you from a bed that is still hot. That’s OK: read the “Safety: wait until everything has cooled” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu courbes la tôle, mais la pièce reste collée. Que fais-tu ?",
+        "choices": {
+          "a": "Je la décolle avec un grattoir métallique, doucement.",
+          "b": "Je courbe la tôle dans l’autre sens, sans forcer.",
+          "c": "Je plie la tôle plus fort pour faire sauter la pièce."
+        },
+        "explanation": "La leçon dit : « Courbe légèrement la tôle, comme une page qu’on plie à peine : la pièce se décolle d’elle-même. Si elle résiste, courbe dans l’autre sens plutôt que de forcer. » Elle dit aussi : « Ne plie pas la tôle trop fort. Pas de grattoir ni de brosse métallique sur la face PEI. » Plier fort ou gratter abîmerait la tôle. Et le grattoir n’est pas pour toi : sa lame reste dans les mains de l’adulte, comme le dit la leçon « Déballer et monter l’imprimante ». Ce n’est pas grave : relis l’étape « Décoller la pièce »."
+      },
+      "en": {
+        "prompt": "You bend the sheet, but the part stays stuck. What do you do?",
+        "choices": {
+          "a": "I take it off gently with a metal scraper.",
+          "b": "I bend the sheet the other way, without forcing.",
+          "c": "I bend the sheet harder to make the part pop off."
+        },
+        "explanation": "The lesson says: “Bend the sheet slightly, like a page you barely fold: the part pops off by itself. If it resists, bend the other way rather than forcing it.” It also says: “Do not bend the sheet too much. No metal scraper or brush on the PEI side.” Bending hard or scraping would damage the sheet. And the scraper is not for you: its blade stays in the adult’s hands, as the “Unbox and assemble the printer” lesson says. That’s OK: read the “Remove the part” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Le filament vient d’être déchargé et tu veux vider la purge. Que faites-vous d’abord ?",
+        "choices": {
+          "a": "L’adulte éteint la machine, puis vous videz la purge tout de suite.",
+          "b": "Vous videz la purge : la machine ne chauffe plus depuis l’impression.",
+          "c": "Tu lis l’écran : la buse a chauffé, vous attendez qu’elle soit sous 45 °C."
+        },
+        "explanation": "La leçon dit : « Avant de mettre les mains dans la machine, lis l’écran : buse sous 45 °C et plateau sous 40 °C. Si tu viens de décharger le filament, la buse a chauffé : attends qu’elle refroidisse. Ensuite seulement, l’adulte éteint la machine. » Le déchargement a chauffé la buse, même après la fin de l’impression. Et l’adulte éteint la machine après l’attente, pas avant. Ce n’est pas grave : relis l’étape « Vider la purge »."
+      },
+      "en": {
+        "prompt": "The filament has just been unloaded and you want to empty the purge waste. What do you do first?",
+        "choices": {
+          "a": "The adult switches the machine off, then you empty the purge straight away.",
+          "b": "You empty the purge: the machine has not heated since the print.",
+          "c": "You read the screen: the nozzle has heated, you wait until it is below 45 °C."
+        },
+        "explanation": "The lesson says: “Before putting your hands in the machine, read the screen: nozzle below 45 °C and bed below 40 °C. If you have just unloaded the filament, the nozzle has heated up: wait for it to cool down. Only then does the adult switch the machine off.” Unloading heated the nozzle, even after the print was over. And the adult switches the machine off after the wait, not before. That’s OK: read the “Empty the purge waste” step again."
+      }
+    }
+  ]
+}

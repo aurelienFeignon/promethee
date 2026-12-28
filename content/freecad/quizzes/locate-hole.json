@@ -1,0 +1,69 @@
+{
+  "module": "precision",
+  "lesson": "locate-hole",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Le trou se place à 12 mm du bord gauche et à 12 mm du bord inférieur. Où doivent se croiser les axes ?",
+        "choices": {
+          "a": "Au centre de la plaque, loin des bords.",
+          "b": "Au coin inférieur gauche de la plaque.",
+          "c": "Au coin supérieur droit de la plaque."
+        },
+        "explanation": "La leçon le dit : « Vérifie que les axes se croisent au coin inférieur gauche avant de continuer. » Les distances de 12 mm se mesurent depuis l’origine : pour qu’elles partent du bord gauche et du bord inférieur, l’origine doit être au coin inférieur gauche. Si les axes se croisaient au centre ou en haut à droite, le trou ne serait pas à la bonne place. Ce n’est pas grave : relis l’étape « Préparer la référence »."
+      },
+      "en": {
+        "prompt": "The hole goes 12 mm from the left edge and 12 mm from the bottom edge. Where must the axes cross?",
+        "choices": {
+          "a": "At the centre of the plate, away from the edges.",
+          "b": "At the lower-left corner of the plate.",
+          "c": "At the upper-right corner of the plate."
+        },
+        "explanation": "The lesson says: “Confirm that the axes cross at the lower-left corner before continuing.” The 12 mm distances are measured from the origin: for them to start at the left and bottom edges, the origin must be at the lower-left corner. If the axes crossed at the centre or at the upper right, the hole would not be in the right place. That’s OK: read the “Set up the reference” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Sur quoi cliques-tu pour appliquer les distances de 12 mm ?",
+        "choices": {
+          "a": "Sur le bord rond du cercle.",
+          "b": "Sur un des côtés de la plaque.",
+          "c": "Sur le point central du cercle."
+        },
+        "explanation": "La leçon le dit : « Clique sur le point central du cercle. Applique la distance horizontale et saisis 12 mm. » Ce sont les distances du centre qui placent le trou. Le bord du cercle reçoit une autre cote : « Sélectionne le bord du cercle et ajoute un diamètre de 6 mm. » Les côtés de la plaque ne bougent pas : ce n’est pas eux qu’on cote ici. Ce n’est pas grave : relis l’étape « Fixer le centre »."
+      },
+      "en": {
+        "prompt": "What do you select to apply the 12 mm distances?",
+        "choices": {
+          "a": "The round rim of the circle.",
+          "b": "One of the edges of the plate.",
+          "c": "The centre point of the circle."
+        },
+        "explanation": "The lesson says: “Select the centre point. Apply a horizontal distance of 12 mm.” The distances of the centre are what place the hole. The rim gets another dimension: “Select the rim and add a 6 mm diameter.” The edges of the plate do not move: they are not what you dimension here. That’s OK: read the “Constrain the centre” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "FreeCAD refuse une des cotes de 12 mm. Que regardes-tu ?",
+        "choices": {
+          "a": "Si le centre est déjà attaché à un axe par une contrainte automatique.",
+          "b": "Si le diamètre du cercle fait bien 6 mm, et pas une autre valeur.",
+          "c": "Si la plaque fait bien 5 mm d’épaisseur, et pas une autre valeur."
+        },
+        "explanation": "La leçon le dit : « Si l’une des cotes est refusée, regarde si le centre est déjà attaché à un axe par une contrainte automatique. » C’est pour cela qu’on dessine le cercle « à l’écart des axes ». Le diamètre règle la taille du trou et l’épaisseur celle de la plaque : ni l’un ni l’autre ne bloque la position du centre. Ce n’est pas grave : relis l’étape « Fixer le centre »."
+      },
+      "en": {
+        "prompt": "FreeCAD rejects one of the 12 mm dimensions. What do you check?",
+        "choices": {
+          "a": "Whether an automatic constraint already tied the centre to an axis.",
+          "b": "Whether the circle diameter is really 6 mm, and not another value.",
+          "c": "Whether the plate is really 5 mm thick, and not another value."
+        },
+        "explanation": "The lesson says: “If a dimension is rejected, check whether an automatic constraint already tied the centre to an axis.” That is why you draw the circle “away from the axes”. The diameter sets the size of the hole and the thickness that of the plate: neither one blocks the position of the centre. That’s OK: read the “Constrain the centre” step again."
+      }
+    }
+  ]
+}

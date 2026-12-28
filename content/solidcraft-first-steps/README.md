@@ -1,6 +1,6 @@
 # Parcours Premiers pas en 3D avec SolidCraft
 
-Parcours **non publié**, dans `content/solidcraft-first-steps/`. Version 2 du 24 décembre 2026, après relectures pédagogie et sécurité, contre-relecture et revue de code ; les notes de travail (`verification-2026-12-24.md`, `corrections-v2.md`) restent hors dépôt dans `~/.cache/promethee-autonome/drafts/solidcraft-first-steps/`. Slug `solidcraft-first-steps`. Il se place **avant** le cursus `freecad`.
+Parcours **publié le 28 décembre 2026** (GO d’Aurélien), dans `content/solidcraft-first-steps/`. Version 2 du 24 décembre 2026, après relectures pédagogie et sécurité, contre-relecture et revue de code ; les notes de travail (`verification-2026-12-24.md`, `corrections-v2.md`) restent hors dépôt dans `~/.cache/promethee-autonome/drafts/solidcraft-first-steps/`. Slug `solidcraft-first-steps`. Il se place **avant** le cursus `freecad`.
 
 Neuf leçons en quatre modules, 2 h 30 en tout : six leçons de 15 minutes et trois de 20 minutes. L’enfant tourne autour d’un objet et dessine une esquisse cotée. Il lui donne de l’épaisseur et la mesure, la modifie depuis l’Historique, place un trou, arrondit les coins puis perce une face. Il construit enfin seul un porte-clés et en vérifie le STL dans Prométhée.
 

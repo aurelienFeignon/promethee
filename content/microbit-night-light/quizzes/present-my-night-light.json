@@ -1,0 +1,69 @@
+{
+  "module": "my-night-light",
+  "lesson": "present-my-night-light",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Le soir, où poses-tu ta veilleuse ?",
+        "choices": {
+          "a": "Dans ton lit, près de l’oreiller ou sous la couette, pour la voir de près quand tu lis.",
+          "b": "Avec l’adulte, sur une table de nuit ou une étagère : surface dure, loin des rideaux, du radiateur, de la fenêtre au soleil et de ton verre d’eau.",
+          "c": "Sur le radiateur ou sur le rebord de la fenêtre au soleil, pour qu’elle se voie de partout."
+        },
+        "explanation": "La leçon dit : « Pose-la sur une table de nuit ou une étagère, sur une surface dure, loin des rideaux, du radiateur, de la fenêtre au soleil et de ton verre d’eau, jamais dans le lit ni sous la couette. » Le lit, c’est « jamais ». Et le radiateur et la fenêtre au soleil sont dans la liste des endroits dont elle reste loin. Ce n’est pas grave : relis l’étape « Sécurité : la veilleuse et ses piles »."
+      },
+      "en": {
+        "prompt": "In the evening, where do you put your night light?",
+        "choices": {
+          "a": "In your bed, next to the pillow or under the duvet, to see it up close when you read.",
+          "b": "With the adult, on a bedside table or a shelf: hard surface, away from curtains, the radiator, the sunny window and your glass of water.",
+          "c": "On the radiator or on the sill of the sunny window, so that it can be seen from everywhere."
+        },
+        "explanation": "The lesson says: “Put it on a bedside table or a shelf, on a hard surface, away from curtains, the radiator, the sunny window and your glass of water, never in the bed or under the duvet.” The bed is “never”. And the radiator and the sunny window are in the list of places it stays away from. That’s OK: read the “Safety: the night light and its batteries” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Dans ta présentation, quelle est l’entrée de ta veilleuse ?",
+        "choices": {
+          "a": "La lumière, que la carte mesure avec ses LED.",
+          "b": "L’écran de LED, qui s’allume ou s’éteint.",
+          "c": "La question : « la lumière est-elle plus petite que mon seuil ? »"
+        },
+        "explanation": "La leçon dit : « l’entrée, ce que la carte mesure : la lumière, avec ses LED ». L’écran qui s’allume ou s’éteint, c’est la sortie : « ce qu’elle fait ». Et la question sur le seuil, c’est la condition : « la question qu’elle se pose ». Ce n’est pas grave : relis l’étape « Préparer ta présentation »."
+      },
+      "en": {
+        "prompt": "In your presentation, what is your night light’s input?",
+        "choices": {
+          "a": "The light, which the board measures with its LEDs.",
+          "b": "The LED display, which switches on or off.",
+          "c": "The question: “is the light smaller than my threshold?”"
+        },
+        "explanation": "The lesson says: “the input, what the board measures: the light, with its LEDs”. The display switching on or off is the output: “what it does”. And the question about the threshold is the condition: “the question it asks itself”. That’s OK: read the “Prepare your presentation” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Ta présentation est finie et la veilleuse ne sert pas ce soir. Que fais-tu ?",
+        "choices": {
+          "a": "Je la laisse sur sa table, piles branchées, pour demain.",
+          "b": "Je retire les piles moi-même et je les jette à la poubelle.",
+          "c": "Je demande à l’adulte de retirer les piles."
+        },
+        "explanation": "La leçon dit : « Si la veilleuse sert ce soir, pose-la à sa place avec l’adulte. Sinon, demande à l’adulte de retirer les piles. » Elle ne reste donc pas avec ses piles jusqu’à demain. C’est l’adulte qui les retire, et les piles ne vont « jamais à la poubelle » : une fois usées, l’adulte les rapporte à un point de collecte. Ce n’est pas grave : relis l’étape « Ranger »."
+      },
+      "en": {
+        "prompt": "Your presentation is over and the night light is not used this evening. What do you do?",
+        "choices": {
+          "a": "I leave it on its table, batteries plugged in, for tomorrow.",
+          "b": "I take out the batteries myself and throw them in the bin.",
+          "c": "I ask the adult to take out the batteries."
+        },
+        "explanation": "The lesson says: “If the night light is used this evening, put it in its place with the adult. Otherwise, ask the adult to take out the batteries.” So it does not keep its batteries until tomorrow. The adult takes them out, and used batteries go to a collection point, “never to the bin”. That’s OK: read the “Put it away” step again."
+      }
+    }
+  ]
+}

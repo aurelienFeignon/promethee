@@ -1,0 +1,69 @@
+{
+  "module": "sense-the-light",
+  "lesson": "choose-my-threshold",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Le soir, dans ta chambre éteinte, comment fais-tu ta mesure ?",
+        "choices": {
+          "a": "Avec l’ordinateur à côté, pour lire le nombre en grand.",
+          "b": "Avec l’adulte, carte sur piles, sans ordinateur, assis ou debout sans bouger.",
+          "c": "Seul, en marchant dans le noir jusqu’à la table de nuit."
+        },
+        "explanation": "La leçon dit : « Pas d’ordinateur dans ta chambre le soir : la carte marche sur piles. Dans le noir, reste assis ou debout sans te déplacer ; l’adulte garde une lampe à portée de main. » Marcher dans le noir, c’est se déplacer. Et tu ne mesures pas seul : la mesure du soir se fait « avec l’adulte ». Ce n’est pas grave : relis l’étape « Sécurité : la mesure du soir, sans écran »."
+      },
+      "en": {
+        "prompt": "In the evening, in your dark bedroom, how do you take your measurement?",
+        "choices": {
+          "a": "With the computer next to me, to read the number on its big screen.",
+          "b": "With the adult, board on batteries, no computer, sitting or standing still.",
+          "c": "Alone, walking in the dark to the bedside table."
+        },
+        "explanation": "The lesson says: “No computer in your bedroom in the evening: the board runs on batteries. In the dark, stay sitting or standing without moving around; the adult keeps a lamp within reach.” Walking in the dark is moving around. And you do not measure alone: the evening measurement is done “with the adult”. That’s OK: read the “Safety: the evening measurement, no screen” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pour ta veilleuse, qu’est-ce qu’un seuil ?",
+        "choices": {
+          "a": "Le plus grand nombre que la carte peut afficher : 255.",
+          "b": "Le temps que met la veilleuse pour s’allumer le soir.",
+          "c": "Une limite : en dessous, il fait « noir » ; au-dessus, « clair »."
+        },
+        "explanation": "La leçon dit : « Un seuil est une limite : en dessous, il fait « noir » pour ta veilleuse ; au-dessus, il fait « clair ». » Ce n’est pas le plus grand nombre de la carte : tu le choisis toi-même, entre tes deux mesures. Et ce n’est pas un temps : c’est un niveau de lumière. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "For your night light, what is a threshold?",
+        "choices": {
+          "a": "The biggest number the board can show: 255.",
+          "b": "The time the night light takes to switch on in the evening.",
+          "c": "A limit: below it, it is “dark”; above it, “light”."
+        },
+        "explanation": "The lesson says: “A threshold is a limit: below it, it is ‘dark’ for your night light; above it, it is ‘light’.” It is not the board’s biggest number: you choose it yourself, between your two measurements. And it is not a time: it is a light level. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu as ta mesure de jour et ta mesure de nuit. Où choisis-tu ton seuil ?",
+        "choices": {
+          "a": "Plus grand que ta mesure de nuit, plus petit que celle de jour.",
+          "b": "Plus petit que tes deux mesures, celle de nuit et celle de jour.",
+          "c": "Plus grand que tes deux mesures, celle de nuit et celle de jour."
+        },
+        "explanation": "La leçon dit : « Choisis ton seuil : plus grand que ta mesure de nuit, plus petit que ta mesure de jour. » Sous tes deux mesures, il ferait toujours « clair » pour ta veilleuse, même le soir : elle ne s’allumerait pas. Au-dessus des deux, il ferait « noir » même le jour. Entre les deux, c’est toi qui décides. Ce n’est pas grave : relis l’étape « À toi de choisir »."
+      },
+      "en": {
+        "prompt": "You have your day measurement and your night measurement. Where do you choose your threshold?",
+        "choices": {
+          "a": "Bigger than your night measurement, smaller than your day one.",
+          "b": "Smaller than both measurements, the night one and the day one.",
+          "c": "Bigger than both measurements, the night one and the day one."
+        },
+        "explanation": "The lesson says: “Choose your threshold: bigger than your night measurement, smaller than your day measurement.” Below both measurements, it would always be “light” for your night light, even in the evening: it would not switch on. Above both, it would be “dark” even during the day. Between them, you decide. That’s OK: read the “Your choice” step again."
+      }
+    }
+  ]
+}

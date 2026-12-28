@@ -1,0 +1,69 @@
+{
+  "module": "meet-the-machine",
+  "lesson": "design-my-keychain",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu donnes un nom à ton fichier ou à ton projet. Lequel choisis-tu ?",
+        "choices": {
+          "a": "Ton prénom, pour retrouver ton fichier plus vite.",
+          "b": "Ton prénom sans accent, pour que la machine le lise.",
+          "c": "Un nom neutre et court, sans accent, comme portecles."
+        },
+        "explanation": "La leçon dit : « Jamais ton prénom, ton nom, ton adresse ou ton école, ni dans le texte ni dans un nom de fichier. » Enlever les accents ne change rien : c’est toujours ton prénom. Le projet s’appelle portecles, et le fichier de la clé USB portecles.gcode : ce sont des noms neutres. Ce n’est pas grave : relis l’étape « Sécurité : ton texte reste à l’atelier, on n’imprime pas »."
+      },
+      "en": {
+        "prompt": "You give a name to your file or your project. Which one do you choose?",
+        "choices": {
+          "a": "Your first name, to find your file faster.",
+          "b": "Your first name without accents, so the machine can read it.",
+          "c": "A short, neutral name without accents, like portecles."
+        },
+        "explanation": "The lesson says: “Never your first name, your surname, your address or your school, neither in the text nor in a file name.” Removing the accents changes nothing: it is still your first name. The project is called portecles, and the USB stick file portecles.gcode: these are neutral names. That’s OK: read the “Safety: your text stays in the workshop, we do not print” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu descends le curseur des couches tout en bas, puis tu le remontes doucement. Quand apparaissent les lettres ?",
+        "choices": {
+          "a": "Dans les dernières couches, sur le dessus de la plaque.",
+          "b": "Dès la première couche, collées contre le plateau.",
+          "c": "Dans toutes les couches, du bas jusqu’en haut, comme le trou."
+        },
+        "explanation": "La leçon dit : « Descends-le tout en bas : il ne reste que la première couche. Remonte-le doucement : l’objet se construit. Les lettres apparaissent dans les dernières couches. » Les lettres sont en relief sur le dessus de la plaque : elles viennent à la fin. C’est le trou qui « est ouvert dans toutes les couches », pas les lettres. Ce n’est pas grave : relis l’étape « Faire glisser le curseur des couches »."
+      },
+      "en": {
+        "prompt": "You move the layer slider all the way down, then slowly move it up. When do the letters appear?",
+        "choices": {
+          "a": "In the last layers, on top of the plate.",
+          "b": "From the first layer, stuck against the bed.",
+          "c": "In every layer, from bottom to top, like the hole."
+        },
+        "explanation": "The lesson says: “Move it all the way down: only the first layer is left. Move it up slowly: the object builds up. The letters appear in the last layers.” The letters are raised on top of the plate: they come at the end. It is the hole that “is open in every layer”, not the letters. That’s OK: read the “Slide the layer slider” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Une lettre de ta police a des traits très fins. Que fais-tu ?",
+        "choices": {
+          "a": "Je la garde : le trancheur épaissit les traits tout seul.",
+          "b": "Je choisis une police plus épaisse, aux traits plus larges.",
+          "c": "Je monte le relief des lettres à 3 mm pour les renforcer."
+        },
+        "explanation": "La leçon dit : « Si une lettre a des traits très fins, choisis une police plus épaisse : un trait de moins de 1,2 mm s’imprime mal. » Le trancheur ne change pas la police : un trait trop fin reste fin. Et le relief des lettres est réglé à 1 mm : le monter ne rend pas les traits plus larges. Ce n’est pas grave : relis l’étape « Placer les lettres »."
+      },
+      "en": {
+        "prompt": "A letter in your font has very thin strokes. What do you do?",
+        "choices": {
+          "a": "I keep it: the slicer makes the strokes thicker by itself.",
+          "b": "I choose a thicker font, with wider strokes.",
+          "c": "I raise the letters’ depth to 3 mm to make them stronger."
+        },
+        "explanation": "The lesson says: “If a letter has very thin strokes, choose a thicker font: a stroke thinner than 1.2 mm prints badly.” The slicer does not change the font: a stroke that is too thin stays thin. And the letters’ depth is set to 1 mm: raising it does not make the strokes wider. That’s OK: read the “Place the letters” step again."
+      }
+    }
+  ]
+}

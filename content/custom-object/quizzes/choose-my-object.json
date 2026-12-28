@@ -1,0 +1,69 @@
+{
+  "module": "measure-the-world",
+  "lesson": "choose-my-object",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Laquelle de ces phrases est un besoin, comme dans la leçon ?",
+        "choices": {
+          "a": "« Je veux que ma figurine ne tombe plus. »",
+          "b": "« Je veux que mon support soit un bloc carré de 5 cm. »",
+          "c": "« Je veux que mon support soit bleu, avec des coins ronds. »"
+        },
+        "explanation": "La leçon le dit : « Un besoin dit ce que l’objet doit faire, pas encore sa forme. » « Je veux que ma figurine ne tombe plus. » est l’un de ses exemples : il dit ce que le support doit faire. Un bloc carré de 5 cm, ou un support bleu aux coins ronds, décrit déjà sa forme ou sa couleur : tu choisiras cela plus tard. Ce n’est pas grave : relis l’étape « Écrire mon besoin »."
+      },
+      "en": {
+        "prompt": "Which of these sentences is a need, as in the lesson?",
+        "choices": {
+          "a": "“I want my figurine to stop falling over.”",
+          "b": "“I want my holder to be a 5 cm square block.”",
+          "c": "“I want my holder to be blue, with round corners.”"
+        },
+        "explanation": "The lesson says: “A need says what the object must do, not yet its shape.” “I want my figurine to stop falling over.” is one of its examples: it says what the holder must do. A 5 cm square block, or a blue holder with round corners, already describes its shape or its colour: you will choose that later. That’s OK: read the “Write my need” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Lequel de ces objets peux-tu choisir pour ton support ?",
+        "choices": {
+          "a": "Un aimant du réfrigérateur.",
+          "b": "Ton téléphone, pendant qu’il charge.",
+          "c": "Un coquillage ou un caillou."
+        },
+        "explanation": "La règle de sécurité : « On ne choisit ni un objet branché, ni un téléphone en charge, ni une pile, ni un aimant, ni un objet coupant ou chaud, ni un médicament, ni un produit ménager. » Elle explique pourquoi : « les piles comme les aimants sont dangereux s’ils sont avalés. » L’aimant et le téléphone en charge sont tous les deux dans cette liste : on ne les choisit pas. Le socle pour un coquillage ou un caillou fait partie des idées de la leçon. Ce n’est pas grave : relis l’étape « Sécurité : chercher sans grimper »."
+      },
+      "en": {
+        "prompt": "Which of these objects can you choose for your holder?",
+        "choices": {
+          "a": "A fridge magnet.",
+          "b": "Your phone, while it is charging.",
+          "c": "A shell or a pebble."
+        },
+        "explanation": "The safety rule: “Do not choose a plugged-in object, a phone on charge, a battery, a magnet, a sharp or hot object, a medicine or a cleaning product.” It explains why: “batteries and magnets are dangerous if swallowed.” The magnet and the phone on charge are both on this list: you do not choose them. A stand for a shell or a pebble is one of the lesson’s ideas. That’s OK: read the “Safety: search without climbing” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu mesures trois fois la longueur de ton objet. Quelle valeur notes-tu ?",
+        "choices": {
+          "a": "La plus petite, pour avoir un support plus petit.",
+          "b": "La plus grande, car c’est elle qui doit entrer.",
+          "c": "La première, sans regarder les deux autres."
+        },
+        "explanation": "La leçon le dit : « Mesure chaque cote trois fois, comme pour le crayon, et garde la plus grande : c’est elle qui doit entrer. » Avec la plus petite, l’objet risque de ne pas entrer dans son logement. Et la première mesure n’a rien de spécial : on mesure trois fois justement pour comparer. Ce n’est pas grave : relis l’étape « Mesurer l’objet »."
+      },
+      "en": {
+        "prompt": "You measure the length of your object three times. Which value do you write down?",
+        "choices": {
+          "a": "The smallest, to get a smaller holder.",
+          "b": "The largest, because that is the one that has to fit.",
+          "c": "The first one, without looking at the other two."
+        },
+        "explanation": "The lesson says: “Measure each dimension three times, as for the pencil, and keep the largest: that is the one that has to fit.” With the smallest, the object may not fit in its recess. And the first measurement is nothing special: we measure three times precisely to compare. That’s OK: read the “Measure the object” step again."
+      }
+    }
+  ]
+}

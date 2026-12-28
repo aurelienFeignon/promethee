@@ -1,0 +1,69 @@
+{
+  "module": "measure-the-world",
+  "lesson": "measure-three-times",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu as fini de mesurer et tu veux poser le pied à coulisse sur la table. Que fais-tu d’abord ?",
+        "choices": {
+          "a": "Je le laisse ouvert sur la table, prêt pour la mesure suivante.",
+          "b": "Je le prends par les becs pour le poser bien doucement à plat.",
+          "c": "Je referme les becs : la tige rentre et les pointes se cachent."
+        },
+        "explanation": "La règle de la leçon : « Avant de le poser, tu refermes les becs : la tige rentre et les pointes se cachent, parce qu’elles piquent et rayent. » Ouvert, il laisse dépasser ses pointes et sa tige. Et on ne le prend jamais par les becs : « Tu tiens l’outil par la règle, jamais par les becs. » Ce n’est pas grave : relis l’étape « Sécurité : becs fermés avant de poser »."
+      },
+      "en": {
+        "prompt": "You have finished measuring and want to put the calliper down on the table. What do you do first?",
+        "choices": {
+          "a": "I leave it open on the table, ready for the next measurement.",
+          "b": "I hold it by the jaws to put it down very gently and flat.",
+          "c": "I close the jaws: the rod slides back in and the points are hidden."
+        },
+        "explanation": "The lesson’s rule: “Before putting it down, close the jaws: the rod slides back in and the points are hidden, because they prick and scratch.” Left open, its points and its rod stick out. And you never hold it by the jaws: “Hold the tool by the ruler, never by the jaws.” That’s OK: read the “Safety: jaws closed before putting it down” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tes trois mesures du même crayon sont un peu différentes, de quelques dixièmes. Qu’est-ce que cela veut dire ?",
+        "choices": {
+          "a": "C’est normal : on serre plus ou moins, ou le crayon n’est pas pareil partout.",
+          "b": "Le pied à coulisse est cassé : il faut en prendre un autre pour recommencer.",
+          "c": "Tu t’es trompé : tu effaces tout et tu recommences jusqu’à lire trois fois la même valeur."
+        },
+        "explanation": "La leçon le dit : « Ils sont peut-être un peu différents, de quelques dixièmes. C’est normal. » Elle donne les causes : « tu serres plus ou moins fort, les becs sont un peu de travers, ou le crayon n’est pas pareil partout (peinture, bosse, usure). » L’outil n’est donc pas cassé. Et tu n’effaces rien pour recommencer : tu notes les trois valeurs « sans les corriger ». Ce n’est pas grave : relis l’étape « Comparer »."
+      },
+      "en": {
+        "prompt": "Your three measurements of the same pencil are a little different, by a few tenths. What does that mean?",
+        "choices": {
+          "a": "It is normal: you squeeze more or less, or the pencil is not the same everywhere.",
+          "b": "The calliper is broken: you need to take another one and start again.",
+          "c": "You made a mistake: you erase everything and start again until you read the same value three times."
+        },
+        "explanation": "The lesson says: “They may be a little different, by a few tenths. That is normal.” It gives the causes: “you squeeze more or less hard, the jaws are a little crooked, or the pencil is not the same everywhere (paint, bump, wear).” So the tool is not broken. And you erase nothing to start again: you write the three values “without correcting them”. That’s OK: read the “Compare” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Dans cette leçon, qu’est-ce que la tolérance ?",
+        "choices": {
+          "a": "La plus grande de tes trois mesures moins la plus petite.",
+          "b": "L’écart qu’on accepte entre la cote voulue et la cote réelle.",
+          "c": "La cote exacte qu’une bonne machine fabrique à chaque fois."
+        },
+        "explanation": "La leçon la définit ainsi : « La tolérance, c’est l’écart qu’on accepte entre la cote voulue et la cote réelle. » La plus grande valeur moins la plus petite, c’est l’écart entre tes trois mesures, que tu as écrit dans le carnet : ce n’est pas la tolérance. Et aucune machine ne fabrique la cote exacte : « Une machine ne fabrique jamais exactement la cote demandée. » Ce n’est pas grave : relis l’étape « La tolérance »."
+      },
+      "en": {
+        "prompt": "In this lesson, what is tolerance?",
+        "choices": {
+          "a": "The largest of your three measurements minus the smallest.",
+          "b": "The difference you accept between the intended and the real dimension.",
+          "c": "The exact dimension that a good machine makes every single time."
+        },
+        "explanation": "The lesson defines it like this: “Tolerance is the difference you accept between the intended dimension and the real one.” The largest value minus the smallest is the spread between your three measurements, which you wrote in the notebook: it is not tolerance. And no machine makes the exact dimension: “A machine never makes exactly the dimension you ask for.” That’s OK: read the “Tolerance” step again."
+      }
+    }
+  ]
+}

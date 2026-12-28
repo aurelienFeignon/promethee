@@ -1,0 +1,69 @@
+{
+  "module": "i-made-it",
+  "lesson": "whats-next",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "L’adulte est d’accord pour que tu photographies ton objet. Où va la photo ?",
+        "choices": {
+          "a": "Dans l’encart « Ma réalisation » de Prométhée.",
+          "b": "Elle reste sur l’appareil de l’adulte, nulle part ailleurs.",
+          "c": "En ligne, si ton visage n’est pas sur la photo."
+        },
+        "explanation": "La leçon dit : « La photo montre l’objet seul : ni ton visage, ni ton prénom. La photo reste sur l’appareil de l’adulte : on ne la met ni dans Prométhée ni en ligne, car elle montre tes initiales. » Même sans ton visage, la photo montre tes initiales : elle ne va ni dans Prométhée ni sur Internet. Ce n’est pas grave : relis l’étape « Sécurité : les règles et une photo sans visage »."
+      },
+      "en": {
+        "prompt": "The adult agrees that you can take a photo of your object. Where does the photo go?",
+        "choices": {
+          "a": "Into the “My creation” box in Prométhée.",
+          "b": "It stays on the adult’s device, nowhere else.",
+          "c": "Online, if your face is not in the photo."
+        },
+        "explanation": "The lesson says: “The photo shows the object alone: neither your face nor your first name. The photo stays on the adult’s device: it goes neither into Prométhée nor online, because it shows your initials.” Even without your face, the photo shows your initials: it goes neither into Prométhée nor on the Internet. That’s OK: read the “Safety: the rules and a photo without a face” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu racontes le trajet de ton objet. Que fait le trancheur ?",
+        "choices": {
+          "a": "Il pose les couches de plastique sur le plateau.",
+          "b": "Il choisit le texte de ton porte-clés à ta place.",
+          "c": "Il découpe l’objet en couches avant l’impression."
+        },
+        "explanation": "La leçon donne les quatre étapes : « l’idée : ton texte », « le trancheur : l’objet découpé en couches », « l’impression : la buse qui pose les couches sur le plateau » et « l’objet : celui que tu tiens ». Poser les couches, c’est le travail de la buse, à l’impression. Et le texte, c’est ton idée : c’est toi qui l’as choisi. Ce n’est pas grave : relis l’étape « Raconter le trajet »."
+      },
+      "en": {
+        "prompt": "You tell the journey of your object. What does the slicer do?",
+        "choices": {
+          "a": "It lays the plastic layers on the bed.",
+          "b": "It chooses your keychain’s text for you.",
+          "c": "It cuts the object into layers before printing."
+        },
+        "explanation": "The lesson gives the four stages: “the idea: your text”, “the slicer: the object cut into layers”, “the print: the nozzle laying layers on the bed” and “the object: the one you are holding”. Laying the layers is the nozzle’s job, during the print. And the text is your idea: you chose it. That’s OK: read the “Tell the journey” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "La prochaine séance est dans plusieurs jours. Qui décide de décharger le filament ?",
+        "choices": {
+          "a": "L’adulte : le déchargement chauffe la buse.",
+          "b": "Toi : tu lances le déchargement depuis l’écran.",
+          "c": "Personne : on ne décharge jamais le filament."
+        },
+        "explanation": "La leçon dit : « Si la prochaine séance est dans plusieurs jours, l’adulte décide s’il décharge le filament. Le déchargement chauffe la buse » : ce n’est pas toi qui touches l’écran. Ce n’est pas grave : relis l’étape « Ranger l’atelier »."
+      },
+      "en": {
+        "prompt": "The next session is several days away. Who decides whether to unload the filament?",
+        "choices": {
+          "a": "The adult: unloading heats the nozzle.",
+          "b": "You: you start unloading from the screen.",
+          "c": "Nobody: the filament is never unloaded."
+        },
+        "explanation": "The lesson says: “If the next session is several days away, the adult decides whether to unload the filament. Unloading heats the nozzle”: you are not the one who touches the screen. That’s OK: read the “Tidy the workshop” step again."
+      }
+    }
+  ]
+}

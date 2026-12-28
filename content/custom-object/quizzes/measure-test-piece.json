@@ -1,0 +1,69 @@
+{
+  "module": "model-and-print",
+  "lesson": "measure-test-piece",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "L’impression est terminée. L’écran affiche la buse à 60 °C et le plateau à 38 °C. Peut-on ouvrir la porte ?",
+        "choices": {
+          "a": "Oui : le plateau est déjà sous 40 °C, c’est assez.",
+          "b": "Non : on attend que la buse soit sous 45 °C.",
+          "c": "Oui : l’impression est terminée, la machine est arrêtée."
+        },
+        "explanation": "La règle : « On n’ouvre la porte qu’après avoir lu l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, on attend : le métal brûle la peau en une minute dès 51 °C, et l’écran lit une sonde, pas la surface. » Il faut les trois conditions à la fois : la fin de l’impression et le plateau sous 40 °C ne suffisent pas, tant que la buse est à 60 °C. Et « C’est l’adulte qui ouvre la porte. » Ce n’est pas grave : relis l’étape « Sécurité : attendre le froid »."
+      },
+      "en": {
+        "prompt": "The print is finished. The screen shows the nozzle at 60 °C and the bed at 38 °C. Can the door be opened?",
+        "choices": {
+          "a": "Yes: the bed is already below 40 °C, that is enough.",
+          "b": "No: wait until the nozzle is below 45 °C.",
+          "c": "Yes: the print is finished, the machine has stopped."
+        },
+        "explanation": "The rule: “The door is opened only after reading the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait: metal burns the skin in one minute from 51 °C, and the screen reads a probe, not the surface.” All three conditions are needed at once: the end of the print and the bed below 40 °C are not enough while the nozzle is at 60 °C. And “The adult opens the door.” That’s OK: read the “Safety: wait for it to cool” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Ton objet ne bloque que sur la face du cadre qui touchait la tôle. Que décides-tu ?",
+        "choices": {
+          "a": "J’augmente le jeu de 0,2 mm de chaque côté, pour qu’il entre.",
+          "b": "Je diminue le jeu de 0,2 mm de chaque côté, pour qu’il tienne.",
+          "c": "Je garde mon jeu : c’est la première couche, un peu écrasée."
+        },
+        "explanation": "La leçon le dit : « S’il ne bloque que sur la face qui touchait la tôle, c’est la première couche, un peu écrasée : garde ton jeu. » C’est pour cela qu’on essaie l’objet « par le dessus du cadre ». Augmenter le jeu, c’est pour un objet qui force ou n’entre pas par le dessus ; le diminuer, pour un objet qui flotte beaucoup. Ce n’est pas grave : relis l’étape « Essayer l’objet »."
+      },
+      "en": {
+        "prompt": "Your object only sticks on the face of the frame that touched the sheet. What do you decide?",
+        "choices": {
+          "a": "I increase the clearance by 0.2 mm on each side, so it goes in.",
+          "b": "I reduce the clearance by 0.2 mm on each side, so it holds better.",
+          "c": "I keep my clearance: it is the first layer, slightly squashed."
+        },
+        "explanation": "The lesson says: “If it only sticks on the face that touched the sheet, it is the first layer, slightly squashed: keep your clearance.” That is why you try the object “from the top of the frame”. Increasing the clearance is for an object that is tight or does not go in from the top; reducing it is for an object that wobbles a lot. That’s OK: read the “Try the object” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu mesures l’intérieur du cadre : 40,8 mm, alors que tu avais prévu 41,0 mm. Qu’est-ce que cela veut dire ?",
+        "choices": {
+          "a": "C’est l’écart : un creux imprimé sort souvent un peu différent de la cote.",
+          "b": "Tu as mal mesuré : tu recommences jusqu’à lire exactement 41,0 mm.",
+          "c": "L’imprimante est en panne : il faut la faire réparer avant de continuer."
+        },
+        "explanation": "La leçon le dit : « Un creux imprimé sort souvent un peu différent de la cote : c’est l’écart. C’est pour lui qu’on a prévu du jeu. » Tu l’as vu dans « Mesurer trois fois » : « Une imprimante 3D se trompe souvent de quelques dixièmes de millimètre. » Ici, 0,2 mm. Ce n’est ni une panne ni une erreur de ta part : tu écris la différence, puis tu essaies l’objet. Ce n’est pas grave : relis l’étape « Mesurer »."
+      },
+      "en": {
+        "prompt": "You measure the inside of the frame: 40.8 mm, when you planned 41.0 mm. What does that mean?",
+        "choices": {
+          "a": "It is the deviation: a printed hollow often comes out a little different from the dimension.",
+          "b": "You measured wrong: you start again until you read exactly 41.0 mm.",
+          "c": "The printer is broken: it has to be repaired before going on."
+        },
+        "explanation": "The lesson says: “A printed hollow often comes out a little different from the dimension: that is the deviation. It is because of it that we planned clearance.” You saw it in “Measure three times”: “A 3D printer is often off by a few tenths of a millimetre.” Here, 0.2 mm. It is neither a breakdown nor a mistake on your part: you write down the difference, then you try the object. That’s OK: read the “Measure” step again."
+      }
+    }
+  ]
+}

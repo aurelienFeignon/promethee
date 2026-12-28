@@ -1,0 +1,69 @@
+{
+  "module": "model-and-print",
+  "lesson": "finish-and-export",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Dans cette leçon, qu’est-ce qu’un congé ?",
+        "choices": {
+          "a": "Un trou qui traverse le fond.",
+          "b": "Un arrondi sur une arête.",
+          "c": "Une paroi plus épaisse d’un côté."
+        },
+        "explanation": "La leçon le définit : « Un congé est un arrondi sur une arête. » Tu peux en mettre un de 1 mm sur une arête extérieure du haut, ou laisser ton support sobre. Un congé n’est pas un trou : le fond ne doit justement avoir « aucun trou ». Ce n’est pas grave : relis l’étape « À toi de choisir »."
+      },
+      "en": {
+        "prompt": "In this lesson, what is a fillet?",
+        "choices": {
+          "a": "A hole going through the floor.",
+          "b": "A rounded edge.",
+          "c": "A thicker wall on one side."
+        },
+        "explanation": "The lesson defines it: “A fillet is a rounded edge.” You can put a 1 mm one on an outer top edge, or leave your holder plain. A fillet is not a hole: the floor must have “no hole”, precisely. That’s OK: read the “Your choice” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Une cote de ton support doit changer. Quel fichier modifies-tu ?",
+        "choices": {
+          "a": "support.FCStd, le fichier FreeCAD.",
+          "b": "support.stl, le fichier du trancheur.",
+          "c": "Aucun : je redessine tout dans un nouveau fichier."
+        },
+        "explanation": "La leçon le dit : « C’est le fichier FCStd que tu modifies si une cote change. » Le STL « décrit seulement la forme en 3D : c’est lui qui va au trancheur ». Après une modification, on l’exporte de nouveau depuis le FCStd. Et tu n’as pas besoin de tout redessiner. Ce n’est pas grave : relis l’étape « Exporter le STL »."
+      },
+      "en": {
+        "prompt": "A dimension of your holder has to change. Which file do you edit?",
+        "choices": {
+          "a": "holder.FCStd, the FreeCAD file.",
+          "b": "holder.stl, the slicer’s file.",
+          "c": "Neither: I redraw everything in a new file."
+        },
+        "explanation": "The lesson says: “The FCStd file is the one you edit if a dimension changes.” The STL “only describes the 3D shape: it is the one that goes to the slicer”. After a change, you export it again from the FCStd. And you do not need to redraw everything. That’s OK: read the “Export the STL” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Quel fichier peut aller dans la bibliothèque de l’atelier, partagée par la maison ?",
+        "choices": {
+          "a": "Le fichier FCStd seulement.",
+          "b": "Le FCStd et le STL ensemble.",
+          "c": "Le fichier STL seulement."
+        },
+        "explanation": "La règle de la leçon : « Le fichier FCStd reste sur l’ordinateur. Seul le STL peut aller dans la bibliothèque de l’atelier, partagée entre les comptes de la maison. » Le FCStd ne va donc jamais dans la bibliothèque, ni seul, ni avec le STL. Ce n’est pas grave : relis l’étape « Sécurité : l’écran et les fichiers »."
+      },
+      "en": {
+        "prompt": "Which file may go into the workshop library, shared by the household?",
+        "choices": {
+          "a": "Only the FCStd file.",
+          "b": "The FCStd and the STL together.",
+          "c": "Only the STL file."
+        },
+        "explanation": "The lesson’s rule: “The FCStd file stays on the computer. Only the STL may go into the workshop library, shared between the household’s accounts.” So the FCStd never goes into the library, neither alone nor with the STL. That’s OK: read the “Safety: the screen and the files” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "first-slices",
+  "lesson": "compare-orientation",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Sur la première couche, quelle différence vois-tu entre la plaque à plat et la plaque sur la tranche ?",
+        "choices": {
+          "a": "Une bande étroite à plat, et un rectangle large sur la tranche.",
+          "b": "Aucune : la première couche ne dépend pas de l’orientation.",
+          "c": "Un rectangle large à plat, et une bande étroite sur la tranche."
+        },
+        "explanation": "La leçon dit : « Observe le rectangle large pour la plaque à plat et une bande plus étroite pour la plaque sur la tranche. » L’orientation change donc la première couche : posée sur la tranche, la plaque touche le plateau sur une petite surface. Si tes deux aperçus sont identiques, la pièce a sans doute été remise à plat avant le tranchage. Ce n’est pas grave : relis les étapes « Comparer les aperçus » et « Justifier le choix »."
+      },
+      "en": {
+        "prompt": "On the first layer, what difference do you see between the plate laid flat and the plate on its edge?",
+        "choices": {
+          "a": "A narrow strip when flat, and a wide rectangle on its edge.",
+          "b": "None: the first layer does not depend on orientation.",
+          "c": "A wide rectangle when flat, and a narrow strip on its edge."
+        },
+        "explanation": "The lesson says: “Look for a wide rectangle when flat and a narrower strip on its edge.” So orientation changes the first layer: on its edge, the plate touches the bed over a small area. If your two previews are identical, the part was probably laid flat again before slicing. That’s OK: read the “Compare the previews” and “Explain your choice” steps again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Dans l’aperçu, qu’est-ce qu’un support ?",
+        "choices": {
+          "a": "Une structure temporaire, qui n’est pas toujours nécessaire.",
+          "b": "Une partie de la pièce, qu’on garde après l’impression.",
+          "c": "Une structure que le logiciel ajoute à chaque pièce."
+        },
+        "explanation": "La leçon dit : « Un support est une structure temporaire. Selon la géométrie et le profil, aucun support ne sera nécessaire. » Temporaire veut dire qu’il ne fait pas partie de la pièce que tu veux garder. Et il n’apparaît pas à chaque fois : cela dépend de la forme de la pièce et du profil. Ce n’est pas grave : relis l’étape « Comparer les aperçus »."
+      },
+      "en": {
+        "prompt": "In the preview, what is a support?",
+        "choices": {
+          "a": "A temporary structure, which is not always needed.",
+          "b": "A part of the object, which you keep after printing.",
+          "c": "A structure the software adds to every part."
+        },
+        "explanation": "The lesson says: “A support is a temporary structure. Depending on the shape and profile, no support may be needed.” Temporary means it is not part of the object you want to keep. And it does not appear every time: it depends on the part’s shape and on the profile. That’s OK: read the “Compare the previews” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pour justifier ton choix d’orientation, que fais-tu ?",
+        "choices": {
+          "a": "Je lance l’imprimante avec chaque orientation pour comparer.",
+          "b": "Je donne un avantage et un inconvénient, sans lancer l’imprimante.",
+          "c": "Je choisis toujours celle qui a le moins de couches : c’est la meilleure."
+        },
+        "explanation": "La leçon dit : « Donne un avantage et un inconvénient, sans lancer l’imprimante. » Le résultat attendu précise : « Décris le compromis entre surface de contact et nombre de couches. » Tout se compare dans l’aperçu, sans vraie impression, et un seul critère ne suffit pas : on pèse les deux. Ce n’est pas grave : relis l’étape « Justifier le choix »."
+      },
+      "en": {
+        "prompt": "To explain your choice of orientation, what do you do?",
+        "choices": {
+          "a": "I start the printer with each orientation to compare.",
+          "b": "I give one advantage and one drawback, without starting the printer.",
+          "c": "I always pick the one with the fewest layers: it is the best."
+        },
+        "explanation": "The lesson says: “Give one advantage and one drawback, without starting the printer.” The expected result adds: “Describe the trade-off between contact area and layer count.” Everything is compared in the preview, with no real print, and one criterion is not enough: you weigh both. That’s OK: read the “Explain your choice” step again."
+      }
+    }
+  ]
+}

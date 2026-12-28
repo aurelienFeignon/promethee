@@ -1,0 +1,69 @@
+{
+  "module": "model-and-print",
+  "lesson": "dig-the-recess",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Sur la face du dessus, les axes ne se croisent pas au coin en bas à gauche du bloc. Que fais-tu ?",
+        "choices": {
+          "a": "Je dessine quand même le logement à cet endroit.",
+          "b": "Je ferme l’esquisse, je la supprime et j’appelle l’adulte.",
+          "c": "Je déplace le bloc avec la souris jusqu’aux axes."
+        },
+        "explanation": "La leçon le dit : « Si les axes ne se croisent pas à cet endroit, ferme l’esquisse, supprime-la et appelle l’adulte. » Les axes croisés au bon coin servent à placer le logement avec ses distances : dessiner quand même le placerait mal. Et tu ne déplaces pas le bloc : tu appelles l’adulte. Ce n’est pas grave : relis l’étape « Dessiner sur la face du dessus »."
+      },
+      "en": {
+        "prompt": "On the top face, the axes do not cross at the bottom-left corner of the block. What do you do?",
+        "choices": {
+          "a": "I draw the recess there anyway.",
+          "b": "I close the sketch, delete it and call the adult.",
+          "c": "I move the block with the mouse up to the axes."
+        },
+        "explanation": "The lesson says: “If the axes do not cross at that spot, close the sketch, delete it and call the adult.” The axes crossing at the right corner are used to place the recess with its distances: drawing anyway would put it in the wrong place. And you do not move the block: you call the adult. That’s OK: read the “Draw on the top face” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi la profondeur saisie dans Cavité doit-elle être plus petite que la hauteur du bloc ?",
+        "choices": {
+          "a": "Pour que la cavité se calcule plus vite.",
+          "b": "Pour que le logement traverse tout le bloc.",
+          "c": "Pour garder un fond sous le logement."
+        },
+        "explanation": "La leçon le dit : « Elle doit être plus petite que la hauteur du bloc : c’est ce qui garde un fond. » Elle doit même laisser « au moins 2 mm de fond sous le logement ». Un logement qui traverse le bloc laisserait un trou : « En vue de dessous, le bloc ne doit montrer aucun trou. » La vitesse n’a rien à voir. Ce n’est pas grave : relis l’étape « Creuser »."
+      },
+      "en": {
+        "prompt": "Why must the depth you enter in Pocket be smaller than the block height?",
+        "choices": {
+          "a": "So that the Pocket is worked out faster.",
+          "b": "So that the recess goes right through the block.",
+          "c": "To keep a floor under the recess."
+        },
+        "explanation": "The lesson says: “It must be smaller than the block height: that is what keeps a floor.” It must even leave “at least 2 mm of floor under the recess”. A recess going through the block would leave a hole: “In the bottom view, the block should show no hole.” Speed has nothing to do with it. That’s OK: read the “Hollow out” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu enregistres ton travail. Comment nommes-tu ton fichier ?",
+        "choices": {
+          "a": "Sans ton prénom, par exemple support.FCStd.",
+          "b": "Avec ton prénom, pour le retrouver plus vite.",
+          "c": "Avec ton prénom et le nom de ton objet."
+        },
+        "explanation": "La règle de la leçon : « Nomme tes fichiers sans ton prénom, par exemple support.FCStd. » Un nom avec ton prénom, même suivi du nom de l’objet, ne respecte pas cette règle. Un nom comme support.FCStd suffit pour le retrouver. Ce n’est pas grave : relis l’étape « Sécurité : l’écran et les fichiers »."
+      },
+      "en": {
+        "prompt": "You are saving your work. How do you name your file?",
+        "choices": {
+          "a": "Without your first name, for example holder.FCStd.",
+          "b": "With your first name, to find it faster.",
+          "c": "With your first name and the name of your object."
+        },
+        "explanation": "The lesson’s rule: “Name your files without your first name, for example holder.FCStd.” A name with your first name, even followed by the name of the object, does not follow this rule. A name like holder.FCStd is enough to find it again. That’s OK: read the “Safety: the screen and the files” step again."
+      }
+    }
+  ]
+}

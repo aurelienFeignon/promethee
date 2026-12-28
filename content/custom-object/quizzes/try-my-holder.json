@@ -1,0 +1,69 @@
+{
+  "module": "model-and-print",
+  "lesson": "try-my-holder",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Avec quelle partie du pied à coulisse mesures-tu la profondeur du logement ?",
+        "choices": {
+          "a": "La jauge de profondeur, la tige qui descend jusqu’au fond.",
+          "b": "Les grands becs du bas, serrés autour du support.",
+          "c": "Les petits becs du haut, ouverts dans le logement."
+        },
+        "explanation": "La leçon le dit : « Avec la jauge de profondeur, mesure sa profondeur : pose le bout de la règle sur le bord du support et fais descendre la tige jusqu’au fond. » Les petits becs du haut servent à autre chose : « Avec les petits becs du haut, mesure l’intérieur du logement. » Et tu l’as vu dans « Lire un pied à coulisse » : les grands becs du bas servent « pour mesurer l’extérieur d’un objet ». Ce n’est pas grave : relis l’étape « Essayer et mesurer »."
+      },
+      "en": {
+        "prompt": "Which part of the calliper do you use to measure the depth of the recess?",
+        "choices": {
+          "a": "The depth gauge, the rod that goes down to the bottom.",
+          "b": "The large lower jaws, squeezed around the holder.",
+          "c": "The small upper jaws, opened in the recess."
+        },
+        "explanation": "The lesson says: “With the depth gauge, measure its depth: rest the end of the ruler on the edge of the holder and lower the rod to the bottom.” The small upper jaws are for something else: “With the small upper jaws, measure the inside of the recess.” And you saw it in “Read a calliper”: the large lower jaws are there “to measure the outside of an object”. That’s OK: read the “Try and measure” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ton objet flotte dans le logement. Que dit la leçon ?",
+        "choices": {
+          "a": "C’est un échec : il faut tout recommencer depuis le croquis.",
+          "b": "C’est une information : tu notes la cote que tu changerais.",
+          "c": "Il faut réimprimer tout de suite, sans rien noter."
+        },
+        "explanation": "La leçon le dit : « Ce n’est pas un échec : c’est une information. Écris ce qui ne va pas et la cote que tu changerais. » Tu n’as pas besoin de tout recommencer : tu pourras modifier support.FCStd. Et on ne réimprime pas tout de suite : ce sera « une autre fois, quand vous le déciderez ensemble ». Ce n’est pas grave : relis l’étape « Si ça ne va pas »."
+      },
+      "en": {
+        "prompt": "Your object wobbles in the recess. What does the lesson say?",
+        "choices": {
+          "a": "It is a failure: you must start again from the sketch.",
+          "b": "It is information: you write down the dimension you would change.",
+          "c": "You must print again straight away, without writing anything."
+        },
+        "explanation": "The lesson says: “It is not a failure: it is information. Write down what is wrong and the dimension you would change.” You do not need to start everything again: you can edit holder.FCStd. And you do not print again straight away: it will be “another time, when you decide together”. That’s OK: read the “If it does not work” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Un bord de ton support a une bavure qui coupe un peu. Que fais-tu ?",
+        "choices": {
+          "a": "Je la coupe moi-même avec la pince coupante.",
+          "b": "Je la gratte doucement avec mon ongle.",
+          "c": "Je la montre à l’adulte : c’est lui qui la retire."
+        },
+        "explanation": "La règle : « Montre les bavures à l’adulte : c’est lui qui les retire. » Et : « Le grattoir et la pince coupante restent dans ses mains. » Gratter avec ton ongle, c’est toucher un bord qui peut couper. Pendant qu’il les retire, l’adulte porte des lunettes de protection, et toi aussi si tu es à côté ; sinon, tu gardes ton visage à distance, car un petit bout de plastique peut sauter. Ce n’est pas grave : relis l’étape « Sécurité : attendre le froid »."
+      },
+      "en": {
+        "prompt": "An edge of your holder has a burr that is a little sharp. What do you do?",
+        "choices": {
+          "a": "I cut it off myself with the cutting pliers.",
+          "b": "I scrape it gently with my fingernail.",
+          "c": "I show it to the adult: they remove it."
+        },
+        "explanation": "The rule: “Show the burrs to the adult: they remove them.” And: “The scraper and the cutting pliers stay in their hands.” Scraping with your fingernail means touching an edge that can be sharp. While they remove them, the adult wears safety glasses, and so do you if you are next to them; otherwise, you keep your face away, because a small bit of plastic can fly off. That’s OK: read the “Safety: wait for it to cool” step again."
+      }
+    }
+  ]
+}

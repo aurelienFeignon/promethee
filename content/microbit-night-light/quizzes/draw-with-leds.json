@@ -1,0 +1,69 @@
+{
+  "module": "get-to-know-the-board",
+  "lesson": "draw-with-leds",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu programmes le soir. Quand arrêtes-tu l’écran ?",
+        "choices": {
+          "a": "Juste avant d’éteindre la lumière pour dormir.",
+          "b": "Au moins une heure avant d’aller te coucher.",
+          "c": "Quand tes yeux commencent à piquer."
+        },
+        "explanation": "La leçon dit : « Si tu programmes le soir, arrête l’écran au moins une heure avant d’aller te coucher : la lumière d’un écran juste avant de dormir peut retarder le sommeil. » Juste avant de dormir, c’est trop tard. Ce n’est pas grave : relis l’étape « Sécurité : l’écran par petites séances »."
+      },
+      "en": {
+        "prompt": "You are programming in the evening. When do you stop using the screen?",
+        "choices": {
+          "a": "Just before switching off the light to sleep.",
+          "b": "At least one hour before going to bed.",
+          "c": "When your eyes start to sting."
+        },
+        "explanation": "The lesson says: “If you program in the evening, stop using the screen at least one hour before going to bed: the light of a screen just before sleep can delay falling asleep.” Just before sleep is too late. That’s OK: read the “Safety: the screen in short sessions” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Dans le bloc « pause (ms) », combien de millisecondes font 1 seconde ?",
+        "choices": {
+          "a": "1 000 ms.",
+          "b": "100 ms.",
+          "c": "500 ms."
+        },
+        "explanation": "La leçon dit : « 1 000 ms (millisecondes) font 1 seconde. » 100 ms, c’est bien moins qu’une seconde. 500 ms, c’est la pause de l’exemple de la leçon : une demi-seconde, comme dans la phrase « attendre une demi-seconde ». Ce n’est pas grave : relis l’étape « Faire clignoter »."
+      },
+      "en": {
+        "prompt": "In the “pause (ms)” block, how many milliseconds make 1 second?",
+        "choices": {
+          "a": "1,000 ms.",
+          "b": "100 ms.",
+          "c": "500 ms."
+        },
+        "explanation": "The lesson says: “1,000 ms (milliseconds) make 1 second.” 100 ms is much less than a second. 500 ms is the pause in the lesson’s example: half a second, as in the sentence “wait half a second”. That’s OK: read the “Make it blink” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Dans « toujours », tu as mis « montrer LEDs », « effacer l’écran » et « pause (ms) » avec 500. Que fait ton dessin ?",
+        "choices": {
+          "a": "Il s’affiche une seule fois, puis l’écran reste vide.",
+          "b": "Il reste allumé sans jamais s’effacer.",
+          "c": "Il s’allume et s’éteint sans arrêt."
+        },
+        "explanation": "La leçon dit : « Ton dessin s’allume et s’éteint sans arrêt. » Le bloc « toujours » recommence encore et encore : le dessin ne s’affiche donc pas une seule fois. Et il ne reste pas allumé, puisque « effacer l’écran » l’éteint à chaque tour. Ce n’est pas grave : relis l’étape « Faire clignoter »."
+      },
+      "en": {
+        "prompt": "In “forever”, you put “show leds”, “clear screen” and “pause (ms)” set to 500. What does your drawing do?",
+        "choices": {
+          "a": "It shows only once, then the display stays empty.",
+          "b": "It stays on without ever clearing.",
+          "c": "It switches on and off non-stop."
+        },
+        "explanation": "The lesson says: “Your drawing switches on and off non-stop.” The “forever” block starts again and again: so the drawing does not show only once. And it does not stay on, because “clear screen” switches it off on every round. That’s OK: read the “Make it blink” step again."
+      }
+    }
+  ]
+}

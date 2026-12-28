@@ -1,0 +1,69 @@
+{
+  "module": "precision",
+  "lesson": "circle-diameter",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Comment attaches-tu le centre du cercle à l’origine en le dessinant ?",
+        "choices": {
+          "a": "Je clique n’importe où, puis je déplace le cercle à la souris.",
+          "b": "Je clique juste à côté de l’origine, sans rien attendre.",
+          "c": "Je survole l’origine et j’attends l’indicateur de coïncidence."
+        },
+        "explanation": "La leçon le dit : « Survole l’origine et attends l’indicateur de coïncidence avant de cliquer. » C’est cet indicateur qui montre que le centre sera attaché à l’origine. Cliquer juste à côté de l’origine, ou déplacer le cercle ensuite à la souris, laisse le centre libre de bouger. Ce n’est pas grave : relis l’étape « Placer le centre »."
+      },
+      "en": {
+        "prompt": "How do you attach the centre of the circle to the origin as you draw it?",
+        "choices": {
+          "a": "I click anywhere, then I move the circle with the mouse.",
+          "b": "I click roughly near the origin, without waiting for anything.",
+          "c": "I hover over the origin and wait for the coincidence indicator."
+        },
+        "explanation": "The lesson says: “Hover over the origin until the coincidence indicator appears, then click.” This indicator shows that the centre will be attached to the origin. Clicking roughly near the origin, or moving the circle afterwards with the mouse, leaves the centre free to move. That’s OK: read the “Place the centre” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ton cercle a déjà une cote de rayon. Quelle valeur lui donnes-tu pour un disque de 20 mm de diamètre ?",
+        "choices": {
+          "a": "20 mm, comme le diamètre.",
+          "b": "10 mm, la moitié du diamètre.",
+          "c": "40 mm, le double du diamètre."
+        },
+        "explanation": "La leçon le dit : « Entre 20 mm. Si une cote de rayon existe déjà, règle-la à 10 mm à la place. » Le rayon va du centre jusqu’au bord : c’est la moitié du diamètre, 20 ÷ 2 = 10 mm. Avec un rayon de 20 mm, le disque ferait 40 mm de diamètre, deux fois trop grand. Et 40 mm de rayon le rendrait encore plus grand. Ce n’est pas grave : relis l’étape « Appliquer le diamètre »."
+      },
+      "en": {
+        "prompt": "Your circle already has a radius dimension. What value do you give it for a disc 20 mm in diameter?",
+        "choices": {
+          "a": "20 mm, like the diameter.",
+          "b": "10 mm, half of the diameter.",
+          "c": "40 mm, double the diameter."
+        },
+        "explanation": "The lesson says: “Enter 20 mm. If a radius dimension already exists, set it to 10 mm instead.” The radius goes from the centre to the edge: it is half of the diameter, 20 ÷ 2 = 10 mm. With a 20 mm radius, the disc would be 40 mm across, twice too big. And a 40 mm radius would make it even bigger. That’s OK: read the “Set the diameter” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Le centre du cercle bouge encore quand tu le tires. Que fais-tu ?",
+        "choices": {
+          "a": "Je sélectionne le centre et l’origine avec Ctrl, puis j’applique la coïncidence.",
+          "b": "J’ajoute une deuxième cote de diamètre de 20 mm sur le même cercle.",
+          "c": "Je fais tout de suite la protrusion de 5 mm, puis j’enregistre le disque."
+        },
+        "explanation": "La leçon le dit : « Le solveur doit indiquer zéro degré de liberté. Si le centre bouge, sélectionne son point et l’origine avec Ctrl, puis applique la coïncidence. » Le diamètre fixe la taille du cercle, pas sa place : une deuxième cote de diamètre ne retient pas le centre. Et la protrusion vient après cette vérification, pas avant. Ce n’est pas grave : relis l’étape « Vérifier et enregistrer »."
+      },
+      "en": {
+        "prompt": "The centre of the circle still moves when you drag it. What do you do?",
+        "choices": {
+          "a": "I Ctrl-select the centre point and the origin, then apply coincidence.",
+          "b": "I add a second 20 mm diameter dimension to the same circle.",
+          "c": "I pad it by 5 mm straight away, then save the disc."
+        },
+        "explanation": "The lesson says: “The solver should show zero degrees of freedom. If the centre can move, Ctrl-select the centre point and the origin, then apply coincidence.” The diameter sets the size of the circle, not its place: a second diameter dimension does not hold the centre. And the pad comes after this check, not before. That’s OK: read the “Check and save” step again."
+      }
+    }
+  ]
+}

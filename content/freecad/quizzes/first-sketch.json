@@ -1,0 +1,69 @@
+{
+  "module": "discovery",
+  "lesson": "first-sketch",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Qu’est-ce qu’une esquisse ?",
+        "choices": {
+          "a": "Une pièce en volume, qui a déjà une épaisseur.",
+          "b": "Un dessin en deux dimensions, sur une feuille virtuelle.",
+          "c": "Un fichier prêt à être imprimé tel quel."
+        },
+        "explanation": "La leçon le dit : « Une esquisse est un dessin en deux dimensions. Le plan XY est la feuille virtuelle sur laquelle tu dessines. » Elle est plate, sans épaisseur : ce n’est donc pas encore une pièce en volume. Ce n’est pas non plus un fichier à imprimer : c’est un rectangle « qui pourra servir de base à une pièce ». Ce n’est pas grave : relis l’étape « Choisir le plan »."
+      },
+      "en": {
+        "prompt": "What is a sketch?",
+        "choices": {
+          "a": "A solid part that already has a thickness.",
+          "b": "A two-dimensional drawing on a virtual sheet.",
+          "c": "A file ready to be printed as it is."
+        },
+        "explanation": "The lesson says: “A sketch is a two-dimensional drawing. The XY plane is the virtual sheet you draw on.” It is flat, with no thickness: so it is not a solid part yet. It is not a file to print either: it is a rectangle “that can form the base of a part”. That’s OK: read the “Choose the plane” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Ton rectangle est tracé à peu près. Comment lui donner exactement 40 mm de large ?",
+        "choices": {
+          "a": "Je tire un coin avec la souris jusqu’à lire à peu près 40 mm.",
+          "b": "J’efface le rectangle et je le redessine plus soigneusement à la main.",
+          "c": "J’ajoute une distance horizontale de 40 mm sur un côté horizontal."
+        },
+        "explanation": "La leçon le dit : « Clique sur le milieu d’un côté horizontal, sans sélectionner de coin. Dans Esquisse → Contraintes de l’esquisse, choisis Contrainte de distance horizontale (raccourci L), saisis 40 mm et valide. » Le premier tracé est approximatif : c’est la cote qui donne la valeur exacte. Tirer un coin à la souris ou redessiner plus soigneusement donne encore une taille à peu près. Ce n’est pas grave : relis l’étape « Donner les dimensions »."
+      },
+      "en": {
+        "prompt": "Your rectangle is roughly drawn. How do you make it exactly 40 mm wide?",
+        "choices": {
+          "a": "I drag a corner with the mouse until I read roughly 40 mm.",
+          "b": "I delete the rectangle and draw it again more carefully by hand.",
+          "c": "I add a 40 mm horizontal distance constraint on a horizontal edge."
+        },
+        "explanation": "The lesson says: “Click the middle of one horizontal edge, away from its endpoints. In Sketch → Sketcher constraints, choose Constrain horizontal distance (shortcut L), enter 40 mm and confirm.” The first drawing is only an estimate: the dimension gives the exact value. Dragging a corner with the mouse or drawing again more carefully still gives a rough size. That’s OK: read the “Set the dimensions” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Juste avant la dernière cote, le panneau indique encore un degré de liberté. Qu’est-ce que cela veut dire ?",
+        "choices": {
+          "a": "La forme peut encore changer, par exemple de hauteur.",
+          "b": "Le rectangle est terminé et ne peut plus bouger.",
+          "c": "Le fichier n’a pas encore été enregistré."
+        },
+        "explanation": "La leçon le dit : « Si le panneau indiquait un degré de liberté juste avant la dernière cote, la forme pouvait encore changer de hauteur. » Le rectangle n’est donc pas terminé : il manque la cote de distance verticale pour fixer sa hauteur. Le degré de liberté ne parle pas de l’enregistrement, qui se fait à part avec Fichier → Enregistrer sous. Ce n’est pas grave : relis l’étape « Vérifier et enregistrer »."
+      },
+      "en": {
+        "prompt": "Just before the last dimension, the panel still shows one degree of freedom. What does it mean?",
+        "choices": {
+          "a": "The shape can still change, for example its height.",
+          "b": "The rectangle is finished and can no longer move.",
+          "c": "The file has not been saved yet."
+        },
+        "explanation": "The lesson says: “If the panel showed one degree of freedom before the last dimension, the height could still vary.” So the rectangle is not finished: it still needs the vertical distance dimension to set its height. The degree of freedom says nothing about saving, which you do separately with File → Save As. That’s OK: read the “Check and save” step again."
+      }
+    }
+  ]
+}

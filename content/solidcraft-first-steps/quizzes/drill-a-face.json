@@ -1,0 +1,69 @@
+{
+  "module": "round-and-drill",
+  "lesson": "drill-a-face",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Où dessines-tu le petit cercle du trou d’accroche ?",
+        "choices": {
+          "a": "Dans une nouvelle conception vide, à côté de la plaque.",
+          "b": "Directement sur la face du dessus de la plaque.",
+          "c": "Sous la plaque, pour que le trou ne se voie pas."
+        },
+        "explanation": "L’objectif dit : « percer un trou d’accroche de Ø4 mm en dessinant directement sur le dessus de ta plaque aux coins arrondis. » Tu dessines sur la pièce elle-même : « Les bords de la face apparaissent dans l’esquisse : SolidCraft les recopie pour toi. » Dans une conception vide, le cercle ne toucherait pas ta plaque. Ce n’est pas grave : relis les étapes « Objectif » et « Dessiner sur la face »."
+      },
+      "en": {
+        "prompt": "Where do you draw the small circle for the hanging hole?",
+        "choices": {
+          "a": "In a new empty design, next to the plate.",
+          "b": "Directly on the top face of the plate.",
+          "c": "Under the plate, so the hole cannot be seen."
+        },
+        "explanation": "The goal says: “make a Ø4 mm hanging hole by drawing directly on top of your plate with rounded corners.” You draw on the part itself: “The edges of the face appear in the sketch: SolidCraft copies them for you.” In an empty design, the circle would not touch your plate. That’s OK: read the “Goal” and “Draw on the face” steps again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu extrudes le petit cercle et l’aperçu montre une petite tige qui monte. Que fais-tu de l’extrusion ?",
+        "choices": {
+          "a": "Je la tire vers le bas, dans la plaque.",
+          "b": "Je garde la tige : c’est elle qui deviendra le trou.",
+          "c": "Je la tire plus haut, pour agrandir le trou."
+        },
+        "explanation": "La leçon dit : « Si l’aperçu montre une tige qui monte, tire la flèche vers le bas, dans la plaque. » Une tige ajoute de la matière, alors que cette fois « tu enlèves de la matière à une pièce déjà en volume ». Vers le bas, dans la plaque, l’extrusion peut enlever de la matière : tu vérifies ensuite qu’elle coupe bien et qu’elle traverse toute la plaque. La tirer plus haut ne ferait qu’allonger la tige. Ce n’est pas grave : relis les étapes « Objectif » et « Couper à travers tout »."
+      },
+      "en": {
+        "prompt": "You extrude the small circle and the preview shows a small rod going up. What do you do with the extrusion?",
+        "choices": {
+          "a": "I drag it down, into the plate.",
+          "b": "I keep the rod: it is what will become the hole.",
+          "c": "I drag it higher, to make the hole bigger."
+        },
+        "explanation": "The lesson says: “If the preview shows a rod going up, drag the arrow down, into the plate.” A rod adds material, whereas this time “you remove material from a part that already has volume”. Downwards, into the plate, the extrusion can remove material: you then check that it cuts and goes right through the plate. Dragging it higher would only make the rod longer. That’s OK: read the “Goal” and “Cut through all” steps again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu as mal aux yeux, et il reste encore deux étapes. Que fais-tu ?",
+        "choices": {
+          "a": "Je termine les deux étapes, puis je m’arrête.",
+          "b": "J’attends la pause des yeux pour me reposer.",
+          "c": "Je m’arrête pour aujourd’hui et je le dis à l’adulte."
+        },
+        "explanation": "La règle dit : « Mal aux yeux, à la tête ou au dos ? On s’arrête pour aujourd’hui et on le dit à l’adulte. » On ne termine pas les étapes qui restent, et la pause des yeux ne remplace pas l’arrêt : quand tu as mal, la séance s’arrête là. L’adulte t’aide à garder ton travail pour la prochaine fois. Ce n’est pas grave : relis l’étape « Sécurité : l’écran »."
+      },
+      "en": {
+        "prompt": "Your eyes are sore, and two steps are still left. What do you do?",
+        "choices": {
+          "a": "I finish the two steps, then I stop.",
+          "b": "I wait for the eye break to rest.",
+          "c": "I stop for today and tell the adult."
+        },
+        "explanation": "The rule says: “Sore eyes, head or back? We stop for today and tell the adult.” We do not finish the remaining steps, and the eye break does not replace stopping: when something hurts, the session ends there. The adult helps you keep your work for next time. That’s OK: read the “Safety: the screen” step again."
+      }
+    }
+  ]
+}

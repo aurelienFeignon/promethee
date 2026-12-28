@@ -1,0 +1,69 @@
+{
+  "module": "first-circuits",
+  "lesson": "estimate-led-current",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Source de 5 V, LED rouge qui prend environ 2 V. Pour calculer le courant, quelle tension utilises-tu ?",
+        "choices": {
+          "a": "Les 5 V de la source entière.",
+          "b": "Les 3 V aux bornes de la résistance.",
+          "c": "Les 2 V de la LED rouge."
+        },
+        "explanation": "La leçon dit : « Pour calculer le courant, travaille avec les 3 V de la résistance. » Il reste 5 V − 2 V = 3 V aux bornes de la résistance. Avec les 5 V, tu trouverais trop : « Si tu trouves 15 mA, vérifie que tu as utilisé 3 V et non la tension totale de 5 V. » Les 2 V sont ceux de la LED, pas ceux de la résistance. Ce n’est pas grave : relis les étapes « Noter les hypothèses » et « Calculer puis convertir »."
+      },
+      "en": {
+        "prompt": "A 5 V source, a red LED taking about 2 V. To calculate the current, which voltage do you use?",
+        "choices": {
+          "a": "The full 5 V of the source.",
+          "b": "The 3 V across the resistor.",
+          "c": "The 2 V across the red LED."
+        },
+        "explanation": "The lesson says: “Use the remaining 3 V across the resistor to calculate the current.” 5 V − 2 V = 3 V remains across the resistor. With 5 V, you would find too much: “If you find 15 mA, check that you used 3 V instead of the full 5 V supply.” The 2 V are across the LED, not across the resistor. That’s OK: read the “Write down the assumptions” and “Calculate and convert” steps again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Le calcul 3 ÷ 330 donne environ 0,009 A. Combien de milliampères est-ce ?",
+        "choices": {
+          "a": "Environ 0,9 mA.",
+          "b": "Environ 90 mA.",
+          "c": "Environ 9 mA."
+        },
+        "explanation": "La leçon dit : « Le calcul donne 3 ÷ 330 ≈ 0,009 A. Multiplie par 1 000 pour lire environ 9 mA. » Un ampère vaut 1 000 milliampères : 0,009 × 1 000 = 9. Avec 0,9 mA, tu aurais multiplié par 100, et avec 90 mA, par 10 000. Ce n’est pas grave : relis l’étape « Calculer puis convertir »."
+      },
+      "en": {
+        "prompt": "The calculation 3 ÷ 330 gives about 0.009 A. How many milliamperes is that?",
+        "choices": {
+          "a": "About 0.9 mA.",
+          "b": "About 90 mA.",
+          "c": "About 9 mA."
+        },
+        "explanation": "The lesson says: “The calculation gives 3 ÷ 330 ≈ 0.009 A. Multiply by 1,000 to get about 9 mA.” One ampere is 1,000 milliamperes: 0.009 × 1,000 = 9. With 0.9 mA, you would have multiplied by 100, and with 90 mA, by 10,000. That’s OK: read the “Calculate and convert” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu remplaces la résistance de 330 Ω par une de 680 Ω. Que devient le courant ?",
+        "choices": {
+          "a": "Il baisse : environ 4,4 mA.",
+          "b": "Il monte : environ 18 mA.",
+          "c": "Il reste à environ 9 mA."
+        },
+        "explanation": "Le résultat attendu dit : « Avec 680 Ω, le même calcul donne environ 4,4 mA. » Tu fais 3 ÷ 680, avec les mêmes 3 V : la résistance est plus grande, donc le courant est plus petit. La leçon te demande d’expliquer « pourquoi le courant baisse lorsque la résistance augmente ». Il ne monte pas et ne reste pas le même. Ce n’est pas grave : relis l’étape « Changer la résistance »."
+      },
+      "en": {
+        "prompt": "You replace the 330 Ω resistor with a 680 Ω one. What happens to the current?",
+        "choices": {
+          "a": "It falls: about 4.4 mA.",
+          "b": "It rises: about 18 mA.",
+          "c": "It stays at about 9 mA."
+        },
+        "explanation": "The expected result says: “With 680 Ω, the same calculation gives about 4.4 mA.” You calculate 3 ÷ 680, with the same 3 V: the resistance is bigger, so the current is smaller. The lesson asks you to “explain why current falls as resistance increases”. It does not rise and does not stay the same. That’s OK: read the “Change the resistor” step again."
+      }
+    }
+  ]
+}

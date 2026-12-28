@@ -1,0 +1,69 @@
+{
+  "module": "parametric-design",
+  "lesson": "finish-edges",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que fait un congé (Fillet) de 1 mm sur une arête ?",
+        "choices": {
+          "a": "Il arrondit l’arête choisie.",
+          "b": "Il perce un trou de 1 mm.",
+          "c": "Il ajoute 1 mm d’épaisseur."
+        },
+        "explanation": "La leçon le dit : « Regarde l’aperçu pour vérifier quelle arête est arrondie, puis valide. » Le congé adoucit une arête : il l’arrondit. Il ne perce rien : le trou vient de la cavité, que tu retrouves sous le congé dans l’arbre. Et l’épaisseur vient de la protrusion, pas du congé. Ce n’est pas grave : relis l’étape « Créer le congé »."
+      },
+      "en": {
+        "prompt": "What does a 1 mm Fillet do to an edge?",
+        "choices": {
+          "a": "It rounds the chosen edge.",
+          "b": "It cuts a 1 mm hole.",
+          "c": "It adds 1 mm of thickness."
+        },
+        "explanation": "The lesson says: “Check the preview to identify the rounded edge, then confirm.” A fillet softens an edge: it rounds it. It cuts nothing: the hole comes from the Pocket, which you find under the fillet in the tree. And the thickness comes from the Pad, not from the fillet. That’s OK: read the “Create the fillet” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu survoles une arête du haut de la plaque. Quand cliques-tu ?",
+        "choices": {
+          "a": "Quand toute la face du dessus est en surbrillance.",
+          "b": "Quand plusieurs arêtes sont en surbrillance.",
+          "c": "Quand seule la ligne est en surbrillance."
+        },
+        "explanation": "La leçon le dit : « Survole le milieu d’une arête située en haut et à l’extérieur de la plaque. Clique quand seule la ligne est en surbrillance. » Si toute la face s’allume, c’est la face qui sera choisie, pas l’arête. Et si plusieurs arêtes s’arrondissent dans l’aperçu, annule : il faut une seule arête choisie. Ce n’est pas grave : relis l’étape « Choisir une arête »."
+      },
+      "en": {
+        "prompt": "You hover over an upper edge of the plate. When do you click?",
+        "choices": {
+          "a": "When the whole top face is highlighted.",
+          "b": "When several edges are highlighted.",
+          "c": "When just the line is highlighted."
+        },
+        "explanation": "The lesson says: “Hover over the middle of an upper outside edge. Click when just the line is highlighted.” If the whole face lights up, the face will be chosen, not the edge. And if several edges round over in the preview, cancel: you need a single selected edge. That’s OK: read the “Choose an edge” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "L’opération de congé échoue. Que peux-tu essayer ?",
+        "choices": {
+          "a": "Augmenter le rayon à 2 mm sur la même arête.",
+          "b": "Prendre une autre arête extérieure et réduire le rayon à 0,5 mm.",
+          "c": "Supprimer la cavité pour que le congé passe mieux."
+        },
+        "explanation": "La leçon le dit : « Si l’opération échoue, essaie une autre arête extérieure et réduis le rayon à 0,5 mm pour comparer. » On réduit le rayon, on ne l’augmente pas. Et la cavité doit rester : à la fin, « Vérifie que le trou est toujours visible ». Ce n’est pas grave : relis l’étape « Dépanner un congé »."
+      },
+      "en": {
+        "prompt": "The fillet operation fails. What can you try?",
+        "choices": {
+          "a": "Increase the radius to 2 mm on the same edge.",
+          "b": "Pick another outside edge and reduce the radius to 0.5 mm.",
+          "c": "Delete the Pocket so that the fillet works better."
+        },
+        "explanation": "The lesson says: “If the operation fails, try another outside edge and reduce the radius to 0.5 mm for comparison.” You reduce the radius, you do not increase it. And the Pocket must stay: at the end, “Check that the hole is still visible”. That’s OK: read the “Troubleshoot the fillet” step again."
+      }
+    }
+  ]
+}

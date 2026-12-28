@@ -1,0 +1,69 @@
+{
+  "module": "get-to-know-the-board",
+  "lesson": "send-to-the-board",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pendant l’envoi, la carte devient chaude et sent bizarre. Que fais-tu ?",
+        "choices": {
+          "a": "Je débranche moi-même le câble USB, tout de suite.",
+          "b": "Je la pose sur la table et je finis l’envoi.",
+          "c": "Je ne touche plus rien, je m’éloigne et j’appelle l’adulte."
+        },
+        "explanation": "La leçon dit : si la carte devient chaude ou sent bizarre, « ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. » Débrancher le câble toi-même, c’est encore toucher. Et on ne finit pas l’envoi : on s’arrête là pour aujourd’hui. Ce n’est pas grave : relis l’étape « Sécurité : la carte branchée »."
+      },
+      "en": {
+        "prompt": "During the transfer, the board gets hot and smells strange. What do you do?",
+        "choices": {
+          "a": "I unplug the USB cable myself, straight away.",
+          "b": "I put it on the table and finish the transfer.",
+          "c": "I stop touching anything, move away and call the adult."
+        },
+        "explanation": "The lesson says: if the board gets hot or smells strange, “stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.” Unplugging the cable yourself is still touching. And you do not finish the transfer: we stop there for today. That’s OK: read the “Safety: the board plugged in” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "MakeCode affiche « Échec de connexion ». Que fais-tu ?",
+        "choices": {
+          "a": "Je débranche et rebranche la carte jusqu’à ce que ça marche.",
+          "b": "Je télécharge le fichier .hex et je le glisse sur le lecteur MICROBIT.",
+          "c": "Je recommence l’association tout seul, sans l’adulte."
+        },
+        "explanation": "La leçon dit : « Si la liste est vide ou si MakeCode affiche « Échec de connexion », clique sur le petit menu à droite de Télécharger, puis sur « Télécharger en tant que fichier ». Fais glisser le fichier .hex reçu sur le lecteur MICROBIT. » Débrancher et rebrancher sans fin n’est pas le recours de la leçon. Et l’association se fait « Avec l’adulte ». Ce n’est pas grave : relis l’étape « Si ça ne marche pas : le fichier .hex »."
+      },
+      "en": {
+        "prompt": "MakeCode shows “Connection failed”. What do you do?",
+        "choices": {
+          "a": "I unplug and plug the board back in until it works.",
+          "b": "I download the .hex file and drag it onto the MICROBIT drive.",
+          "c": "I start the pairing again on my own, without the adult."
+        },
+        "explanation": "The lesson says: “If the list is empty or MakeCode shows ‘Connection failed’, click the small menu to the right of Download, then ‘Download as File’. Drag the .hex file you get onto the MICROBIT drive.” Unplugging and plugging back in again and again is not the lesson’s way out. And the pairing is done “With the adult”. That’s OK: read the “If it does not work: the .hex file” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu débranches le câble USB. Que devient ton programme ?",
+        "choices": {
+          "a": "Il reste dans la carte, même sans courant.",
+          "b": "Il s’efface : il faudra le renvoyer sur la carte.",
+          "c": "Il reste seulement dans l’ordinateur, pas dans la carte."
+        },
+        "explanation": "La leçon dit : « Ton programme reste dans la carte, même sans courant. » Il ne s’efface donc pas quand tu débranches le câble. Il est bien dans la carte, et pas seulement dans l’ordinateur : c’est pour ça que la carte peut l’afficher « jusqu’à la prochaine leçon ». Ce n’est pas grave : relis l’étape « Débrancher le câble »."
+      },
+      "en": {
+        "prompt": "You unplug the USB cable. What happens to your program?",
+        "choices": {
+          "a": "It stays in the board, even without power.",
+          "b": "It is wiped: you will have to send it to the board again.",
+          "c": "It stays only in the computer, not in the board."
+        },
+        "explanation": "The lesson says: “Your program stays in the board, even without power.” So it is not wiped when you unplug the cable. It really is in the board, not only in the computer: that is why the board can show it “until the next lesson”. That’s OK: read the “Unplug the cable” step again."
+      }
+    }
+  ]
+}

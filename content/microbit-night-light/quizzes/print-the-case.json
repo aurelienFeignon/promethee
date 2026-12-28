@@ -1,0 +1,69 @@
+{
+  "module": "my-night-light",
+  "lesson": "print-the-case",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Qui appuie sur le bouton de lancement de l’impression ?",
+        "choices": {
+          "a": "Seulement l’adulte ; toi, tu lis l’écran et tu lui dis ce que tu vois.",
+          "b": "Toi, pour apprendre à te servir de la machine.",
+          "c": "Toi ou l’adulte : celui des deux qui a choisi le fichier."
+        },
+        "explanation": "La leçon dit : « Tu ne touches pas l’écran ni les boutons de la machine : c’est l’adulte qui le fait. Toi, tu lis l’écran et tu lui dis ce que tu vois. Seul l’adulte appuie sur le bouton de lancement de l’impression. » Même pour apprendre, ce n’est pas toi qui lances : tu recules et tu regardes à distance. Et choisir le fichier avec l’adulte ne change rien : tu le montres du doigt, « sans toucher l’écran ». Ce n’est pas grave : relis l’étape « Sécurité : porte fermée, l’adulte aux commandes »."
+      },
+      "en": {
+        "prompt": "Who presses the print start button?",
+        "choices": {
+          "a": "Only the adult; you read the screen and tell them what you see.",
+          "b": "You, to learn how to use the machine.",
+          "c": "You or the adult: whichever of you chose the file."
+        },
+        "explanation": "The lesson says: “You do not touch the machine’s screen or buttons: the adult does. You read the screen and tell them what you see. Only the adult presses the print start button.” Even to learn, you do not start it: you step back and watch from a distance. And choosing the file with the adult changes nothing: you point to it, “without touching the screen”. That’s OK: read the “Safety: door closed, the adult at the controls” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pendant l’impression, tu vois de la fumée ou tu sens une odeur de brûlé. Que fais-tu ?",
+        "choices": {
+          "a": "J’ouvre la porte de la machine pour voir ce qui se passe.",
+          "b": "J’arrête moi-même l’impression sur l’écran de la machine.",
+          "c": "Je sors de la pièce et j’appelle l’adulte."
+        },
+        "explanation": "La règle 3 de la leçon dit : « Fumée, odeur de brûlé ou bruit bizarre : je sors de la pièce et j’appelle l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance. » La porte reste fermée : c’est l’adulte qui l’ouvre, et pas dans ce cas. Et tu ne touches ni l’écran ni les boutons de la machine : c’est l’adulte qui le fait. Ce n’est pas grave : relis l’étape « Sécurité : porte fermée, l’adulte aux commandes »."
+      },
+      "en": {
+        "prompt": "During the print, you see smoke or smell burning. What do you do?",
+        "choices": {
+          "a": "I open the machine’s door to see what is happening.",
+          "b": "I stop the print myself on the machine’s screen.",
+          "c": "I leave the room and call the adult."
+        },
+        "explanation": "Rule 3 of the lesson says: “Smoke, a burning smell or a strange noise: I leave the room and call the adult. They unplug the machine at the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade. After that, nothing is restarted during the session.” The door stays closed: the adult is the one who opens it, and not in this case. And you do not touch the machine’s screen or buttons: the adult does. That’s OK: read the “Safety: door closed, the adult at the controls” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu regardes la première couche un court moment à travers la vitre, sans coller ton visage. À quoi ressemble une bonne première couche ?",
+        "choices": {
+          "a": "Elle est faite de fils séparés, avec des espaces entre eux.",
+          "b": "Elle est continue et bien collée.",
+          "c": "Elle se soulève un peu sur les bords."
+        },
+        "explanation": "La leçon dit : « Une bonne première couche est continue et bien collée. » Des fils séparés avec des espaces, ce n’est pas continu. Et une couche qui se soulève n’est pas bien collée : la leçon demande à l’adulte d’arrêter l’impression « si la première couche se décolle ». Ce n’est pas grave : relis l’étape « Pendant l’impression »."
+      },
+      "en": {
+        "prompt": "You watch the first layer for a short moment through the glass, without pressing your face against it. What does a good first layer look like?",
+        "choices": {
+          "a": "It is made of separate threads, with gaps between them.",
+          "b": "It is continuous and well stuck down.",
+          "c": "It lifts a little at the edges."
+        },
+        "explanation": "The lesson says: “A good first layer is continuous and well stuck down.” Separate threads with gaps are not continuous. And a layer that lifts is not well stuck down: the lesson asks the adult to stop the print if “the first layer comes loose”. That’s OK: read the “During the print” step again."
+      }
+    }
+  ]
+}

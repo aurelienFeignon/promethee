@@ -1,0 +1,69 @@
+{
+  "module": "keyring-project",
+  "lesson": "prepare-to-print",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Qu’est-ce qu’un fichier STL ?",
+        "choices": {
+          "a": "Un fichier qui décrit la surface de l’objet avec de petits triangles.",
+          "b": "Le fichier de travail de SolidCraft, avec toutes ses étapes.",
+          "c": "Une photo de l’objet, prise depuis la vue 3D."
+        },
+        "explanation": "La leçon dit : « Le STL décrit la surface de l’objet avec des milliers de petits triangles. C’est le fichier que lit le trancheur, le logiciel qui découpe l’objet en couches pour l’imprimante 3D. » Ton fichier de travail, celui que tu peux encore modifier, c’est porte-cles.sc. Et un STL n’est pas une photo : il décrit la forme en 3D. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What is an STL file?",
+        "choices": {
+          "a": "A file that describes the object’s surface with small triangles.",
+          "b": "SolidCraft’s work file, with all its steps.",
+          "c": "A photo of the object, taken from the 3D view."
+        },
+        "explanation": "The lesson says: “An STL describes the object’s surface with thousands of small triangles. It is the file the slicer reads; the slicer is the software that cuts the object into layers for the 3D printer.” Your work file, the one you can still change, is keyring.sc. And an STL is not a photo: it describes the 3D shape. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ton STL est exporté, mais tu veux changer ton porte-clés. Que fais-tu ?",
+        "choices": {
+          "a": "Je modifie directement le fichier porte-cles.stl.",
+          "b": "Je retouche porte-cles.sc, puis j’exporte à nouveau.",
+          "c": "Je supprime porte-cles.sc, car le STL suffit maintenant."
+        },
+        "explanation": "La leçon dit : « Un STL ne se modifie plus : pour changer le porte-clés, retouche porte-cles.sc puis exporte à nouveau. » C’est pour cela que tu gardes les deux : « porte-cles.sc, que tu peux encore modifier, et porte-cles.stl, prêt pour le trancheur. » Si tu supprimais porte-cles.sc, tu ne pourrais plus rien changer. Ce n’est pas grave : relis les étapes « Garder la preuve » et « Vérifier le résultat »."
+      },
+      "en": {
+        "prompt": "Your STL is exported, but you want to change your keyring. What do you do?",
+        "choices": {
+          "a": "I edit the keyring.stl file directly.",
+          "b": "I edit keyring.sc, then export again.",
+          "c": "I delete keyring.sc, because the STL is enough now."
+        },
+        "explanation": "The lesson says: “An STL can no longer be edited: to change the keyring, edit keyring.sc and export again.” That is why you keep both: “keyring.sc, which you can still change, and keyring.stl, ready for the slicer.” If you deleted keyring.sc, you could no longer change anything. That’s OK: read the “Keep the proof” and “Check the result” steps again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "La séance se termine. Que fais-tu avant de passer à autre chose ?",
+        "choices": {
+          "a": "Je reste devant l’écran et je le regarde de près.",
+          "b": "Je commence tout de suite une nouvelle conception.",
+          "c": "Je me lève et je regarde loin."
+        },
+        "explanation": "La règle dit : « À la fin, lève-toi et regarde loin. Mal aux yeux, à la tête ou au dos ? On s’arrête pour aujourd’hui et on le dit à l’adulte. » Regarder loin repose tes yeux après l’écran. Rester devant l’écran ou enchaîner une nouvelle conception ne les repose pas. Ce n’est pas grave : relis l’étape « Sécurité : l’écran »."
+      },
+      "en": {
+        "prompt": "The session is ending. What do you do before moving on to something else?",
+        "choices": {
+          "a": "I stay in front of the screen and look at it up close.",
+          "b": "I start a new design straight away.",
+          "c": "I stand up and look far away."
+        },
+        "explanation": "The rule says: “At the end, stand up and look far away. Sore eyes, head or back? We stop for today and tell the adult.” Looking far away rests your eyes after the screen. Staying in front of the screen or starting a new design does not rest them. That’s OK: read the “Safety: the screen” step again."
+      }
+    }
+  ]
+}

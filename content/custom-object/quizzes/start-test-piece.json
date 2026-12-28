@@ -1,0 +1,69 @@
+{
+  "module": "model-and-print",
+  "lesson": "start-test-piece",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi imprimer une éprouvette avant le support entier ?",
+        "choices": {
+          "a": "Pour tester le jeu rapidement, avec peu de plastique : elle a le contour du logement.",
+          "b": "Pour avoir une décoration à poser à côté du support une fois fini.",
+          "c": "Parce que le support entier ne peut pas s’imprimer sans elle."
+        },
+        "explanation": "La leçon le dit : « Ici, c’est un cadre de 3 mm d’épaisseur qui a le contour exact du logement. Elle s’imprime en peu de temps et utilise peu de plastique. » Elle teste donc ton jeu sans imprimer tout le support. Ce n’est pas une décoration, c’est « une petite pièce d’essai ». Et le support n’en a pas besoin pour s’imprimer : elle sert à vérifier le jeu avant. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "Why print a test piece before the whole holder?",
+        "choices": {
+          "a": "To test the clearance quickly, with little plastic: it has the recess outline.",
+          "b": "To have a decoration to put next to the holder once it is finished.",
+          "c": "Because the whole holder cannot be printed without it."
+        },
+        "explanation": "The lesson says: “Here, it is a 3 mm thick frame with the exact outline of the recess. It prints in a short time and uses little plastic.” So it tests your clearance without printing the whole holder. It is not a decoration, it is “a small trial part”. And the holder does not need it to print: it is used to check the clearance first. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "L’adulte ouvre l’icône Fichiers sur l’écran de la machine. Que fais-tu ?",
+        "choices": {
+          "a": "Je touche le nom du fichier sur l’écran pour le choisir moi-même avec l’adulte.",
+          "b": "Je lis son nom à voix haute, puis j’appuie moi-même sur le bouton de lancement.",
+          "c": "Je lis son nom à voix haute et je le montre du doigt, sans toucher l’écran, puis je recule."
+        },
+        "explanation": "La leçon le dit : « lis son nom à voix haute et montre-le du doigt, sans toucher l’écran. Seul l’adulte touche l’écran de la machine. Puis tu recules et tu regardes à distance : l’adulte appuie lui-même sur le bouton de lancement. » Tu ne touches donc ni le nom du fichier ni le bouton de lancement. Ce n’est pas grave : relis l’étape « Envoyer et lancer »."
+      },
+      "en": {
+        "prompt": "The adult opens the Files icon on the machine’s screen. What do you do?",
+        "choices": {
+          "a": "I touch the file name on the screen to choose it myself with the adult.",
+          "b": "I read its name aloud, then I press the start button myself.",
+          "c": "I read its name aloud and point to it, without touching the screen, then step back."
+        },
+        "explanation": "The lesson says: “read its name aloud and point to it, without touching the screen. Only the adult touches the machine’s screen. Then you step back and watch from a distance: the adult presses the start button themselves.” So you touch neither the file name nor the start button. That’s OK: read the “Send and start” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pendant l’impression de l’éprouvette, tu entends un bruit bizarre. Que fais-tu ?",
+        "choices": {
+          "a": "Je m’approche de la vitre pour voir d’où vient le bruit, sans ouvrir la porte.",
+          "b": "Je sors de la pièce ; l’adulte débranche la prise, sans ouvrir la porte de la machine.",
+          "c": "J’appuie sur l’écran de la machine pour l’arrêter tout de suite, puis je sors."
+        },
+        "explanation": "La troisième règle dit : « Fumée, odeur de brûlé ou bruit bizarre : tu sors de la pièce. L’adulte débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. » Tu ne t’approches pas pour regarder, et tu ne touches pas l’écran : dans ce cas, l’adulte débranche la prise. « Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. » « Ensuite, on ne relance rien pendant la séance. » Ce n’est pas grave : relis l’étape « Sécurité : porte fermée, l’adulte aux commandes »."
+      },
+      "en": {
+        "prompt": "While the test piece is printing, you hear a strange noise. What do you do?",
+        "choices": {
+          "a": "I go up to the glass to see where the noise comes from, without opening the door.",
+          "b": "I leave the room; the adult unplugs the machine, without opening its door.",
+          "c": "I press the machine’s screen to stop it straight away, then I leave."
+        },
+        "explanation": "The third rule says: “Smoke, a burning smell or a strange noise: you leave the room. The adult unplugs the machine at the wall socket or power strip, without opening the machine’s door.” You do not go closer to look, and you do not touch the screen: in this case, the adult unplugs the machine. “If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade.” “After that, nothing is restarted during the session.” That’s OK: read the “Safety: door closed, the adult at the controls” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "discover-the-workshop",
+  "lesson": "look-around",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "SolidCraft est un logiciel de CAO. Qu’est-ce que cela veut dire ?",
+        "choices": {
+          "a": "Il découpe un objet en couches pour l’imprimante 3D.",
+          "b": "On y dessine des objets en 3D, avec des mesures exactes en millimètres.",
+          "c": "On y retouche des photos d’objets prises avec un téléphone."
+        },
+        "explanation": "La leçon dit : « SolidCraft est un logiciel de CAO, de la conception assistée par ordinateur : on y dessine des objets en 3D, avec des mesures exactes en millimètres (mm). » Découper un objet en couches, c’est le travail d’un autre logiciel, que tu verras plus tard. Et on ne retouche pas de photos : on dessine des objets. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "SolidCraft is CAD software. What does that mean?",
+        "choices": {
+          "a": "It cuts an object into layers for the 3D printer.",
+          "b": "You draw 3D objects in it, with exact measurements in millimetres.",
+          "c": "You edit photos of objects taken with a phone in it."
+        },
+        "explanation": "The lesson says: “SolidCraft is CAD software, which means computer-aided design: you draw 3D objects in it, with exact measurements in millimetres (mm).” Cutting an object into layers is the job of another piece of software, which you will meet later. And you do not edit photos: you draw objects. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu enregistres ta boîte. Quel nom donnes-tu au fichier ?",
+        "choices": {
+          "a": "Un nom au hasard, comme truc.sc.",
+          "b": "La date du jour, comme 28-decembre.sc.",
+          "c": "Un nom comme lecon1-pave.sc, sans ton prénom."
+        },
+        "explanation": "La leçon dit : « nomme le fichier lecon1-pave.sc, sans ton prénom. » Un nom comme celui-là suffit pour retrouver ton travail dans le dossier Prométhée-3D : un nom au hasard ou une date ne dit pas quelle leçon le fichier contient. Et ton prénom n’apparaît dans aucun nom de fichier. Ce n’est pas grave : relis l’étape « Garder la preuve »."
+      },
+      "en": {
+        "prompt": "You save your box. What do you name the file?",
+        "choices": {
+          "a": "A random name, like thing.sc.",
+          "b": "Today’s date, like 28-december.sc.",
+          "c": "A name like lesson1-box.sc, without your first name."
+        },
+        "explanation": "The lesson says: “name the file lesson1-box.sc, without your first name.” A name like that is enough to find your work in the Prométhée-3D folder: a random name or a date does not say which lesson the file contains. And your first name does not go in any file name. That’s OK: read the “Keep the proof” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pendant la séance, tes yeux piquent. Que fais-tu ?",
+        "choices": {
+          "a": "Je m’arrête pour aujourd’hui et je le dis à l’adulte.",
+          "b": "Je finis la leçon d’abord, puis je me repose.",
+          "c": "Je me rapproche de l’écran pour mieux voir."
+        },
+        "explanation": "La règle dit : « Si tes yeux piquent, si tu as mal à la tête, au dos ou au poignet, arrête-toi pour aujourd’hui et dis-le à l’adulte. Ce n’est pas un échec : ton travail enregistré t’attend. » On n’attend pas la fin de la leçon. Et on ne se rapproche pas : l’écran reste « à environ une longueur de bras ». Ce n’est pas grave : relis l’étape « Sécurité : l’écran et Internet »."
+      },
+      "en": {
+        "prompt": "During the session, your eyes sting. What do you do?",
+        "choices": {
+          "a": "I stop for today and tell the adult.",
+          "b": "I finish the lesson first, then I rest.",
+          "c": "I move closer to the screen to see better."
+        },
+        "explanation": "The rule says: “If your eyes sting, or if your head, back or wrist hurts, stop for today and tell the adult. It is not a failure: your saved work waits for you.” We do not wait for the end of the lesson. And we do not move closer: the screen stays “about an arm’s length away”. That’s OK: read the “Safety: the screen and the Internet” step again."
+      }
+    }
+  ]
+}

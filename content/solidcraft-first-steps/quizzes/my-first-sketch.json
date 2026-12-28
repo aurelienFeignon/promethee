@@ -1,0 +1,69 @@
+{
+  "module": "discover-the-workshop",
+  "lesson": "my-first-sketch",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Qu’est-ce qu’une esquisse ?",
+        "choices": {
+          "a": "Un dessin en deux dimensions, posé sur une surface plate appelée plan.",
+          "b": "Un objet en volume, qu’on peut regarder de tous les côtés.",
+          "c": "Un brouillon au crayon, qu’on jette à la fin de la leçon."
+        },
+        "explanation": "La leçon dit : « Une esquisse est un dessin en deux dimensions, posé sur une surface plate appelée plan. Presque toutes les pièces commencent par une esquisse. » Elle est plate : ce n’est pas encore un objet en volume. Et on ne la jette pas : c’est la base de tes futures pièces. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What is a sketch?",
+        "choices": {
+          "a": "A two-dimensional drawing, laid on a flat surface called a plane.",
+          "b": "An object with volume, which you can look at from every side.",
+          "c": "A pencil draft, which you throw away at the end of the lesson."
+        },
+        "explanation": "The lesson says: “A sketch is a two-dimensional drawing, laid on a flat surface called a plane. Almost every part starts with a sketch.” It is flat: it is not an object with volume yet. And you do not throw it away: it is the base of your future parts. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ton esquisse est entièrement contrainte. Qu’est-ce que cela veut dire ?",
+        "choices": {
+          "a": "Elle est finie : tu ne pourras plus jamais changer ses cotes.",
+          "b": "Tout est bloqué : le rectangle ne peut plus bouger ni changer de taille.",
+          "c": "Le rectangle est encore libre : tu peux l’étirer à la souris."
+        },
+        "explanation": "La leçon dit : « Une contrainte est une règle qui bloque le dessin : une cote, ou un coin attaché à l’origine. » Puis : « Le rectangle ne peut plus bouger ni changer de taille. » Il n’est donc plus libre. Mais tu peux encore changer la valeur d’une cote : quand tu la changes, « le rectangle change de hauteur ». Ce n’est pas grave : relis les étapes « Une esquisse bloquée » et « À toi de choisir »."
+      },
+      "en": {
+        "prompt": "Your sketch is fully constrained. What does that mean?",
+        "choices": {
+          "a": "It is finished: you can never change its dimensions again.",
+          "b": "Everything is locked: the rectangle can no longer move or change size.",
+          "c": "The rectangle is still free: you can stretch it with the mouse."
+        },
+        "explanation": "The lesson says: “A constraint is a rule that locks the drawing: a dimension, or a corner attached to the origin.” Then: “The rectangle can no longer move or change size.” So it is no longer free. But you can still change the value of a dimension: when you change it, “the rectangle changes height”. That’s OK: read the “A locked sketch” and “Your choice” steps again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pendant que tu dessines, une fenêtre s’ouvre et te pose une question. Que fais-tu ?",
+        "choices": {
+          "a": "Je la laisse ouverte et j’en parle à l’adulte à la fin de la leçon.",
+          "b": "Je ferme SolidCraft sans rien dire à personne.",
+          "c": "J’appelle l’adulte, sans cliquer dans la fenêtre."
+        },
+        "explanation": "La règle dit : « Une fenêtre te pose une question ? Appelle l’adulte. » Tu l’appelles tout de suite, sans cliquer dans la fenêtre : tu n’attends pas la fin de la leçon. Et tu n’as pas à te débrouiller seul en fermant le logiciel : l’adulte est là pour ça. Ce n’est pas grave : relis l’étape « Sécurité : l’écran »."
+      },
+      "en": {
+        "prompt": "While you are drawing, a window opens and asks you a question. What do you do?",
+        "choices": {
+          "a": "I leave it open and tell the adult at the end of the lesson.",
+          "b": "I close SolidCraft without telling anyone.",
+          "c": "I call the adult, without clicking in the window."
+        },
+        "explanation": "The rule says: “A window asks you a question? Call the adult.” You call them straight away, without clicking in the window: you do not wait for the end of the lesson. And you do not have to sort it out alone by closing the software: the adult is there for that. That’s OK: read the “Safety: the screen” step again."
+      }
+    }
+  ]
+}

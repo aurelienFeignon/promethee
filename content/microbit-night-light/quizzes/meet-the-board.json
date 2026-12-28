@@ -1,0 +1,69 @@
+{
+  "module": "get-to-know-the-board",
+  "lesson": "meet-the-board",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Avant de prendre la carte dans tes mains, que fais-tu ?",
+        "choices": {
+          "a": "Je me lave les mains et je la prends sans les sécher.",
+          "b": "Je touche un objet en métal, comme un pied de table.",
+          "c": "Je la prends par les petites pièces noires, au milieu."
+        },
+        "explanation": "La leçon dit : « Avant de prendre la carte, touche un objet en métal, comme un pied de table : tu enlèves l’électricité statique de tes mains, une petite étincelle qui peut abîmer la carte. » Les mains mouillées, c’est « Jamais » : la leçon le dit aussi. Et on la tient « par les bords, sans toucher les petites pièces noires ». Ce n’est pas grave : relis l’étape « Sécurité : la carte par les bords »."
+      },
+      "en": {
+        "prompt": "Before you pick up the board, what do you do?",
+        "choices": {
+          "a": "I wash my hands and pick it up without drying them.",
+          "b": "I touch a metal object, such as a table leg.",
+          "c": "I pick it up by the small black parts, in the middle."
+        },
+        "explanation": "The lesson says: “Before you pick up the board, touch a metal object, such as a table leg: this removes the static electricity from your hands, a tiny spark that can damage the board.” Wet hands are “Never”: the lesson says so too. And you hold it “by the edges, without touching the small black parts”. That’s OK: read the “Safety: the board by its edges” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Les LED de la carte ont un deuxième métier. Lequel ?",
+        "choices": {
+          "a": "Elles mesurent la chaleur de la pièce.",
+          "b": "Elles comptent les appuis sur les boutons A et B.",
+          "c": "Elles sentent la lumière : c’est le capteur de lumière."
+        },
+        "explanation": "La leçon dit : « Les LED ont un deuxième métier : elles sentent la lumière. La carte s’en sert comme capteur de lumière. » Un capteur mesure quelque chose autour de lui : ici, c’est la lumière, pas la chaleur. Les boutons A et B sont d’autres parties de la carte, à gauche et à droite de l’écran : les LED ne les comptent pas. Ce n’est pas grave : relis l’étape « L’écran sert aussi d’œil »."
+      },
+      "en": {
+        "prompt": "The board’s LEDs have a second job. Which one?",
+        "choices": {
+          "a": "They measure how warm the room is.",
+          "b": "They count the presses on buttons A and B.",
+          "c": "They sense light: they are the light sensor."
+        },
+        "explanation": "The lesson says: “The LEDs have a second job: they sense light. The board uses them as a light sensor.” A sensor measures something around it: here, it is light, not warmth. Buttons A and B are other parts of the board, on the left and on the right of the display: the LEDs do not count them. That’s OK: read the “The display is also an eye” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu as une clé dans la main. Peux-tu la poser sur la carte un instant ?",
+        "choices": {
+          "a": "Non : un objet en métal sur la carte peut brûler ou mettre le feu.",
+          "b": "Oui, juste un instant : ce n’est pas long.",
+          "c": "Oui, si c’est un petit objet en métal, comme un trombone."
+        },
+        "explanation": "La leçon dit : « Ne pose jamais d’objet en métal sur la carte (clé, trombone, pièce) : la Fondation micro:bit dit que ça peut brûler ou mettre le feu. » « Jamais » veut dire : pas même un instant, et même pour un petit objet. Le trombone est d’ailleurs dans la liste de la leçon. Ce n’est pas grave : relis l’étape « Sécurité : la carte par les bords »."
+      },
+      "en": {
+        "prompt": "You have a key in your hand. Can you put it on the board for a moment?",
+        "choices": {
+          "a": "No: a metal object on the board can cause a burn or a fire.",
+          "b": "Yes, just for a moment: it is not long.",
+          "c": "Yes, if it is a small metal object, such as a paper clip."
+        },
+        "explanation": "The lesson says: “Never put a metal object on the board (key, paper clip, coin): the Micro:bit Foundation says it can cause a burn or a fire.” “Never” means: not even for a moment, and even for a small object. The paper clip is in the lesson’s list, too. That’s OK: read the “Safety: the board by its edges” step again."
+      }
+    }
+  ]
+}

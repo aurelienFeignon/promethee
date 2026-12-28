@@ -1,0 +1,69 @@
+{
+  "module": "sketch-before-modelling",
+  "lesson": "paper-test",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu dois passer les ciseaux à l’adulte. Comment fais-tu ?",
+        "choices": {
+          "a": "Je les ferme, je tiens les lames dans ma main et je présente les anneaux.",
+          "b": "Je les tends ouverts, pour qu’il puisse couper tout de suite.",
+          "c": "Je les tends pointes en avant, pour qu’il voie bien la lame."
+        },
+        "explanation": "La règle de sécurité : « Pour passer les ciseaux à quelqu’un, ferme-les, tiens les lames fermées dans ta main et présente les anneaux à l’autre personne. » Tendus ouverts ou pointes en avant, les ciseaux ont les lames tournées vers l’autre personne et peuvent la blesser. Ce n’est pas grave : relis l’étape « Sécurité : les ciseaux »."
+      },
+      "en": {
+        "prompt": "You have to hand the scissors to the adult. How do you do it?",
+        "choices": {
+          "a": "I close them, hold the blades in my hand and offer the handles.",
+          "b": "I hold them out open, so they can cut straight away.",
+          "c": "I hold them out tips first, so they can see the blade."
+        },
+        "explanation": "The safety rule: “To hand the scissors to someone, close them, hold the closed blades in your hand and offer the handles to the other person.” Held out open or tips first, the scissors have their blades facing the other person and can hurt them. That’s OK: read the “Safety: scissors” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Ton objet ne passe pas dans la fenêtre et déchire le papier. Qu’est-ce que cela veut dire ?",
+        "choices": {
+          "a": "Le logement est trop grand.",
+          "b": "Le jeu a l’air bon.",
+          "c": "Le logement est trop petit."
+        },
+        "explanation": "La leçon le dit : « il ne passe pas ou déchire le papier : le logement est trop petit ». Le jeu a l’air bon quand l’objet « passe et bouge à peine ». Et le logement est trop grand quand l’objet « flotte beaucoup ». Ce n’est pas grave : relis l’étape « Essayer l’objet »."
+      },
+      "en": {
+        "prompt": "Your object does not go through the window and tears the paper. What does that mean?",
+        "choices": {
+          "a": "The recess is too big.",
+          "b": "The clearance looks right.",
+          "c": "The recess is too small."
+        },
+        "explanation": "The lesson says: “it does not go through or tears the paper: the recess is too small”. The clearance looks right when the object “goes through and barely moves”. And the recess is too big when the object “wobbles a lot”. That’s OK: read the “Try the object” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ton objet passe bien dans la fenêtre en papier. Que t’apprend ce test ?",
+        "choices": {
+          "a": "Que le support imprimé ira forcément : plus rien à vérifier.",
+          "b": "Il donne une idée du jeu ; l’éprouvette imprimée dira le reste.",
+          "c": "Rien : le papier est souple, ce test ne sert à rien."
+        },
+        "explanation": "La leçon le dit : « Le papier est souple : ce test donne une idée, pas la réponse définitive. L’éprouvette imprimée dira le reste. » Ce n’est donc pas une réponse définitive. Mais le test est utile, car une erreur y coûte peu : « l’erreur coûte une feuille, pas une impression ». Ce n’est pas grave : relis l’étape « Essayer l’objet »."
+      },
+      "en": {
+        "prompt": "Your object goes through the paper window well. What does this test teach you?",
+        "choices": {
+          "a": "That the printed holder will definitely fit: nothing more to check.",
+          "b": "It gives an idea of the clearance; the printed test piece will tell the rest.",
+          "c": "Nothing: paper is soft, this test is useless."
+        },
+        "explanation": "The lesson says: “Paper is soft: this test gives you an idea, not the final answer. The printed test piece will tell you the rest.” So it is not a final answer. But the test is useful, because a mistake there costs little: “the mistake costs a sheet of paper, not a print”. That’s OK: read the “Try the object” step again."
+      }
+    }
+  ]
+}

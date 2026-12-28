@@ -1,0 +1,69 @@
+{
+  "module": "my-own-print",
+  "lesson": "print-and-measure-cube",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu es sorti de la pièce et l’adulte a débranché la prise, mais la fumée continue. Que se passe-t-il ?",
+        "choices": {
+          "a": "L’adulte ouvre la porte de la machine pour faire sortir la fumée.",
+          "b": "On sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18.",
+          "c": "On attend que la fumée s’arrête, puis on relance l’impression."
+        },
+        "explanation": "La leçon dit : « Fumée, odeur de brûlé ou bruit anormal : tu sors de la pièce. L’adulte débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance. » On n’ouvre pas la porte de la machine, et on ne relance pas l’impression. Ce n’est pas grave : relis l’étape « Sécurité : mêmes règles, adulte présent »."
+      },
+      "en": {
+        "prompt": "You have left the room and the adult has unplugged the machine, but the smoke goes on. What happens?",
+        "choices": {
+          "a": "The adult opens the machine’s door to let the smoke out.",
+          "b": "Everyone leaves, the adult closes the room door without locking it and calls 18.",
+          "c": "We wait for the smoke to stop, then we restart the print."
+        },
+        "explanation": "The lesson says: “Smoke, a burning smell or an unusual noise: you leave the room. The adult unplugs the machine at the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade. After that, nothing is restarted during the session.” We do not open the machine’s door, and we do not restart the print. That’s OK: read the “Safety: same rules, adult present” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Ton cube mesure 20,3 mm en X. Atteint-il l’écart visé par l’atelier ?",
+        "choices": {
+          "a": "Non : l’écart est de +0,3 mm, et l’atelier vise moins de 0,2 mm.",
+          "b": "Oui : l’écart est de −0,3 mm, et l’atelier vise moins de 0,2 mm.",
+          "c": "Oui : l’écart est de +0,03 mm, et l’atelier vise moins de 0,2 mm."
+        },
+        "explanation": "La leçon dit : « Calcule l’écart avec 20 mm pour chaque côté. Exemple : 20,1 mm donne un écart de +0,1 mm. » Ici, 20,3 − 20 = +0,3 mm : le signe est « + », car le côté est plus grand que 20 mm, et c’est 3 dixièmes, pas 3 centièmes. Or « Notre atelier vise un écart de moins de 0,2 mm » : 0,3 mm, c’est plus. Ce n’est pas grave : relis les étapes « Mesurer X, Y et Z » et « Vérifier le résultat »."
+      },
+      "en": {
+        "prompt": "Your cube measures 20.3 mm in X. Does it reach the difference the workshop aims for?",
+        "choices": {
+          "a": "No: the difference is +0.3 mm, and the workshop aims for below 0.2 mm.",
+          "b": "Yes: the difference is −0.3 mm, and the workshop aims for below 0.2 mm.",
+          "c": "Yes: the difference is +0.03 mm, and the workshop aims for below 0.2 mm."
+        },
+        "explanation": "The lesson says: “Work out the difference from 20 mm for each side. Example: 20.1 mm gives a difference of +0.1 mm.” Here, 20.3 − 20 = +0.3 mm: the sign is “+”, because the side is bigger than 20 mm, and it is 3 tenths, not 3 hundredths. And “Our workshop aims for a difference below 0.2 mm”: 0.3 mm is more. That’s OK: read the “Measure X, Y and Z” and “Check the result” steps again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi la face du dessous du cube peut-elle être un peu plus large que celle du dessus ?",
+        "choices": {
+          "a": "Parce que le cube a été mis trop grand dans le trancheur.",
+          "b": "Parce que c’est la dernière couche que la machine a imprimée.",
+          "c": "Parce que la première couche est écrasée contre le plateau."
+        },
+        "explanation": "La leçon donne l’explication : « la première couche est écrasée contre le plateau pour bien coller. » La face du dessous, c’est celle qui touchait le plateau : c’est donc la première couche, pas la dernière. Et si le cube avait été mis trop grand, toutes ses faces seraient plus larges, pas seulement celle du dessous. Ce n’est pas grave : relis l’étape « Observer la face du dessous »."
+      },
+      "en": {
+        "prompt": "Why can the bottom face of the cube be slightly wider than the top face?",
+        "choices": {
+          "a": "Because the cube was set too big in the slicer.",
+          "b": "Because it is the last layer the machine printed.",
+          "c": "Because the first layer is pressed against the bed."
+        },
+        "explanation": "The lesson gives the explanation: “the first layer is pressed against the bed so it sticks well.” The bottom face is the one that touched the bed: so it is the first layer, not the last. And if the cube had been set too big, all its faces would be wider, not just the bottom one. That’s OK: read the “Look at the bottom face” step again."
+      }
+    }
+  ]
+}

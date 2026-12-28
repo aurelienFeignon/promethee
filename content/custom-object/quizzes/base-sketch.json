@@ -1,0 +1,69 @@
+{
+  "module": "model-and-print",
+  "lesson": "base-sketch",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Ton esquisse a zéro degré de liberté. Qu’est-ce que cela veut dire ?",
+        "choices": {
+          "a": "La forme ne peut plus bouger.",
+          "b": "La forme peut encore bouger librement.",
+          "c": "L’esquisse n’a encore aucune cote."
+        },
+        "explanation": "La leçon le dit : « Le panneau doit indiquer zéro degré de liberté : la forme ne peut plus bouger. » C’est le contraire d’une forme qui bouge encore : dans ce cas, « vérifie que son coin ou son centre est bien attaché à l’origine ». Et une esquisse sans aucune cote peut encore changer de taille. Ce n’est pas grave : relis l’étape « Vérifier l’esquisse »."
+      },
+      "en": {
+        "prompt": "Your sketch has zero degrees of freedom. What does that mean?",
+        "choices": {
+          "a": "The shape can no longer move.",
+          "b": "The shape can still move freely.",
+          "c": "The sketch has no dimensions yet."
+        },
+        "explanation": "The lesson says: “The panel should show zero degrees of freedom: the shape can no longer move.” It is the opposite of a shape that can still move: in that case, “check that its corner or centre is attached to the origin”. And a sketch with no dimensions at all can still change size. That’s OK: read the “Check the sketch” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ton logement est profond de 22 mm et ton fond fait 3 mm. Quelle hauteur saisis-tu dans Protrusion ?",
+        "choices": {
+          "a": "22 mm.",
+          "b": "25 mm.",
+          "c": "19 mm."
+        },
+        "explanation": "La leçon le dit : « La hauteur du support vaut la profondeur du logement plus le fond, par exemple 22 + 3 = 25 mm. » Avec 22 mm, le fond est oublié : il ne resterait rien sous le logement. Avec 19 mm, le fond est enlevé au lieu d’être ajouté. Ce n’est pas grave : relis l’étape « À toi de choisir »."
+      },
+      "en": {
+        "prompt": "Your recess is 22 mm deep and your floor is 3 mm. What height do you enter in Pad?",
+        "choices": {
+          "a": "22 mm.",
+          "b": "25 mm.",
+          "c": "19 mm."
+        },
+        "explanation": "The lesson says: “The holder height equals the recess depth plus the floor, for example 22 + 3 = 25 mm.” With 22 mm, the floor is forgotten: nothing would be left under the recess. With 19 mm, the floor is taken away instead of added. That’s OK: read the “Your choice” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu travailles dans FreeCAD depuis 15 minutes. Que fais-tu ?",
+        "choices": {
+          "a": "Je continue sans m’arrêter, pour ne pas perdre le fil.",
+          "b": "Je me rapproche de l’écran pour mieux voir les cotes.",
+          "c": "Je fais une pause : je me lève et je regarde au loin."
+        },
+        "explanation": "La règle de la leçon : « Après 15 minutes d’écran, fais une pause : lève-toi et regarde au loin. Les yeux et le dos fatiguent sans prévenir. » Continuer sans pause fatigue les yeux et le dos, même si tu ne le sens pas. Et l’écran reste « à environ une longueur de bras » : on ne s’en rapproche pas. Ce n’est pas grave : relis l’étape « Sécurité : l’écran et les noms de fichiers »."
+      },
+      "en": {
+        "prompt": "You have been working in FreeCAD for 15 minutes. What do you do?",
+        "choices": {
+          "a": "I keep going without stopping, so I do not lose track.",
+          "b": "I move closer to the screen to see the dimensions better.",
+          "c": "I take a break: I stand up and look into the distance."
+        },
+        "explanation": "The lesson’s rule: “After 15 minutes of screen time, take a break: stand up and look into the distance. Eyes and back get tired without warning.” Going on without a break tires your eyes and back, even if you do not feel it. And the screen stays “about an arm’s length away”: you do not move closer to it. That’s OK: read the “Safety: the screen and file names” step again."
+      }
+    }
+  ]
+}

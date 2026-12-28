@@ -1,0 +1,69 @@
+{
+  "module": "discovery",
+  "lesson": "check-constraints",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi travailles-tu sur une copie nommée essai-contraintes.FCStd ?",
+        "choices": {
+          "a": "Parce que FreeCAD ne peut pas modifier un fichier déjà enregistré.",
+          "b": "Pour que la copie s’ouvre plus vite que l’original.",
+          "c": "Pour garder l’original et pouvoir comparer les deux versions."
+        },
+        "explanation": "La leçon le dit : « Garde l’original pour pouvoir comparer les deux versions. » À la fin, la copie affiche 50 × 25 mm et l’original 40 × 25 mm. FreeCAD peut modifier un fichier enregistré, et la copie ne s’ouvre pas plus vite : on la fait seulement pour comparer. Ce n’est pas grave : relis l’étape « Reprendre une copie »."
+      },
+      "en": {
+        "prompt": "Why do you work on a copy named constraint-test.FCStd?",
+        "choices": {
+          "a": "Because FreeCAD cannot edit a file that is already saved.",
+          "b": "So that the copy opens faster than the original.",
+          "c": "To keep the original and be able to compare both versions."
+        },
+        "explanation": "The lesson says: “Keep the original so you can compare both versions.” At the end, your copy shows 50 × 25 mm and the original shows 40 × 25 mm. FreeCAD can edit a saved file, and the copy does not open faster: we make it only to compare. That’s OK: read the “Work on a copy” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Dans le panneau Tâches, que désigne un degré de liberté ?",
+        "choices": {
+          "a": "Un mouvement encore possible du dessin.",
+          "b": "Une cote déjà fixée sur le rectangle.",
+          "c": "Un angle d’un degré entre deux côtés."
+        },
+        "explanation": "La leçon le définit : « Un degré de liberté désigne un mouvement encore possible. » Elle ajoute : « Si le rectangle est déjà entièrement contraint, le sommet ne doit pas bouger. » Une cote fixe une dimension : c’est l’inverse d’un mouvement possible. Et ici, le mot « degré » ne parle pas d’un angle. Ce n’est pas grave : relis l’étape « Observer les déplacements »."
+      },
+      "en": {
+        "prompt": "In the Tasks panel, what is a degree of freedom?",
+        "choices": {
+          "a": "A way the drawing can still move.",
+          "b": "A dimension already set on the rectangle.",
+          "c": "An angle of one degree between two edges."
+        },
+        "explanation": "The lesson defines it: “A degree of freedom is a way the drawing can still move.” It adds: “If the rectangle is already fully constrained, the corner should stay still.” A dimension sets a size: that is the opposite of a possible movement. And here, the word “degree” does not mean an angle. That’s OK: read the “Observe what moves” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu passes la largeur de 40 à 50 mm. Que doit-il arriver à la hauteur ?",
+        "choices": {
+          "a": "Elle grandit aussi, pour garder la même forme.",
+          "b": "Elle reste à 25 mm, sans bouger.",
+          "c": "Elle passe à 50 mm, comme la largeur."
+        },
+        "explanation": "La leçon le dit : « Passe la largeur de 40 à 50 mm sans toucher à la hauteur. Vérifie que la hauteur reste à 25 mm et que le premier coin reste attaché à l’origine. » Chaque cote tient sa propre dimension : changer la largeur ne change pas la hauteur. Le résultat attendu est donc 50 × 25 mm, pas une forme agrandie partout. Ce n’est pas grave : relis l’étape « Modifier une cote »."
+      },
+      "en": {
+        "prompt": "You change the width from 40 to 50 mm. What should happen to the height?",
+        "choices": {
+          "a": "It grows too, to keep the same shape.",
+          "b": "It stays at 25 mm, without moving.",
+          "c": "It becomes 50 mm, like the width."
+        },
+        "explanation": "The lesson says: “Change the width from 40 to 50 mm and leave the height alone. Check that the height stays at 25 mm and the first corner stays attached to the origin.” Each dimension holds its own size: changing the width does not change the height. So the expected result is 50 × 25 mm, not a shape that grows everywhere. That’s OK: read the “Change one dimension” step again."
+      }
+    }
+  ]
+}

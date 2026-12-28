@@ -1,0 +1,69 @@
+{
+  "module": "keyring-project",
+  "lesson": "build-the-keyring",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Dans quel ordre construis-tu ton porte-clés ?",
+        "choices": {
+          "a": "La plaque, puis le trou, puis les coins arrondis.",
+          "b": "Le trou d’abord, puis la plaque autour du trou.",
+          "c": "La plaque, puis les coins arrondis, puis le trou."
+        },
+        "explanation": "La leçon dit : « Tu enchaînes tout ce que tu sais déjà, dans l’ordre : arrondir d’abord, percer ensuite. » Il faut d’abord la plaque, puisque le congé et le trou se posent sur elle. Ensuite viennent les coins, et le trou en dernier. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "In what order do you build your keyring?",
+        "choices": {
+          "a": "The plate, then the hole, then the rounded corners.",
+          "b": "The hole first, then the plate around the hole.",
+          "c": "The plate, then the rounded corners, then the hole."
+        },
+        "explanation": "The lesson says: “You chain together everything you already know, in this order: round first, drill second.” The plate comes first, since the fillet and the hole are placed on it. Then come the corners, and the hole last. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Le porte-clés mesure 50 mm de long, avec des coins de rayon 4 mm. Combien mesure un grand côté resté droit ?",
+        "choices": {
+          "a": "50 mm.",
+          "b": "42 mm.",
+          "c": "46 mm."
+        },
+        "explanation": "La leçon dit : « vérifie le trou de Ø5 mm et un grand côté droit : 42 mm, car chaque coin a pris 4 mm. » Un grand côté a deux coins, un à chaque bout : 50 − 4 − 4 = 42 mm. Avec 46 mm, tu n’aurais compté qu’un seul coin, et 50 mm, c’est la longueur totale, coins compris. Ce n’est pas grave : relis l’étape « Mesurer »."
+      },
+      "en": {
+        "prompt": "The keyring is 50 mm long, with corners of radius 4 mm. How long is a long side that stayed straight?",
+        "choices": {
+          "a": "50 mm.",
+          "b": "42 mm.",
+          "c": "46 mm."
+        },
+        "explanation": "The lesson says: “check the Ø5 mm hole and a straight long side: 42 mm, because each corner took 4 mm.” A long side has two corners, one at each end: 50 − 4 − 4 = 42 mm. With 46 mm, you would have counted only one corner, and 50 mm is the total length, corners included. That’s OK: read the “Measure” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Une fenêtre s’ouvre et te propose de créer un compte. Que fais-tu ?",
+        "choices": {
+          "a": "J’appelle l’adulte, sans créer de compte.",
+          "b": "Je la laisse ouverte et je continue mon porte-clés.",
+          "c": "J’attends la fin de la séance pour en parler à l’adulte."
+        },
+        "explanation": "La règle dit : « Pas de compte, ni d’assistant IA, ni de bouton qui envoie ton modèle sur Internet. Une fenêtre te pose une question ? Appelle l’adulte. » Tu n’as besoin d’aucun compte pour ce parcours. Tu appelles l’adulte tout de suite, sans cliquer dans la fenêtre : tu ne la laisses pas de côté et tu n’attends pas la fin de la séance. Ce n’est pas grave : relis l’étape « Sécurité : l’écran »."
+      },
+      "en": {
+        "prompt": "A window opens and offers to create an account. What do you do?",
+        "choices": {
+          "a": "I call the adult, without creating an account.",
+          "b": "I leave it open and carry on with my keyring.",
+          "c": "I wait for the end of the session to tell the adult."
+        },
+        "explanation": "The rule says: “No account, no AI assistant, no button that sends your model to the Internet. A window asks you a question? Call the adult.” You need no account for this course. You call the adult straight away, without clicking in the window: you do not leave it aside and you do not wait for the end of the session. That’s OK: read the “Safety: the screen” step again."
+      }
+    }
+  ]
+}

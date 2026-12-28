@@ -1,0 +1,69 @@
+{
+  "module": "i-made-it",
+  "lesson": "unbox-my-object",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Ton porte-clés a des petits fils à couper à la pince. Qui coupe, et avec quelle protection ?",
+        "choices": {
+          "a": "L’adulte, avec des lunettes ; toi aussi si tu es à côté, sinon tu gardes ton visage à distance.",
+          "b": "Toi, à la pince, avec tes lunettes de protection et l’adulte à côté de toi.",
+          "c": "L’adulte, sans lunettes, puisque les fils à couper sont tout petits et fins."
+        },
+        "explanation": "La leçon dit : « Le grattoir et la pince coupante restent dans les mains de l’adulte. Quand on coupe à la pince, l’adulte porte des lunettes de protection, et toi aussi si tu es à côté ; sinon, tu gardes ton visage à distance : un petit bout de plastique peut sauter. » La pince n’est pas pour toi, même avec des lunettes. Et un fil tout petit peut sauter : l’adulte met ses lunettes. Ce n’est pas grave : relis l’étape « Sécurité : attendre le froid »."
+      },
+      "en": {
+        "prompt": "Your keychain has small strands to cut with the pliers. Who cuts, and with what protection?",
+        "choices": {
+          "a": "The adult, with glasses; you too if you are next to them, otherwise you keep your face away.",
+          "b": "You, with the pliers, wearing your safety glasses, with the adult next to you.",
+          "c": "The adult, without glasses, since the strands to cut are tiny and thin."
+        },
+        "explanation": "The lesson says: “The scraper and the cutting pliers stay in the adult’s hands. When cutting with the pliers, the adult wears safety glasses, and so do you if you are next to them; otherwise, you keep your face away: a small bit of plastic can fly off.” The pliers are not for you, even with glasses. And a tiny strand can fly off: the adult puts on their glasses. That’s OK: read the “Safety: wait for it to cool” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu mesures l’épaisseur de ton porte-clés à l’endroit des lettres. Quelle valeur attends-tu ?",
+        "choices": {
+          "a": "Environ 3 mm : c’est l’épaisseur de la plaque.",
+          "b": "Environ 4 mm : la plaque et le relief des lettres.",
+          "c": "Environ 1 mm : c’est le relief des lettres."
+        },
+        "explanation": "La leçon dit : « Mesure l’épaisseur à l’endroit des lettres : environ 4 mm. » À cet endroit, tu mesures la plaque de 3 mm et les lettres de 1 mm de relief, ajoutées dans les leçons « Construire ma plaque » et « Dessiner mon porte-clés ». 3 mm, c’est la plaque seule, et 1 mm, les lettres seules. Ce n’est pas grave : relis l’étape « Mesurer »."
+      },
+      "en": {
+        "prompt": "You measure the thickness of your keychain where the letters are. What value do you expect?",
+        "choices": {
+          "a": "About 3 mm: that is the thickness of the plate.",
+          "b": "About 4 mm: the plate and the raised letters.",
+          "c": "About 1 mm: that is the depth of the letters."
+        },
+        "explanation": "The lesson says: “Measure the thickness where the letters are: about 4 mm.” At that spot, you measure the 3 mm plate and the 1 mm raised letters, added in the “Build my plate” and “Design my keychain” lessons. 3 mm is the plate alone, and 1 mm is the letters alone. That’s OK: read the “Measure” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "La durée réelle de l’impression n’est pas celle prévue par le trancheur. Qu’est-ce que ça veut dire ?",
+        "choices": {
+          "a": "Que tu as fait une erreur en tranchant ton porte-clés.",
+          "b": "Que l’impression est ratée et qu’il faudra la refaire.",
+          "c": "Rien d’anormal : l’estimation n’est jamais tout à fait exacte."
+        },
+        "explanation": "La leçon dit : « C’est juste pour comprendre : l’estimation du trancheur n’est jamais tout à fait exacte. » Un écart de durée ne veut pas dire que l’objet est raté, ni que tu t’es trompé : on le calcule pour comprendre. Ce n’est pas grave : relis l’étape « Comparer les durées »."
+      },
+      "en": {
+        "prompt": "The real print time is not the one the slicer estimated. What does that mean?",
+        "choices": {
+          "a": "That you made a mistake when slicing your keychain.",
+          "b": "That the print has failed and will have to be done again.",
+          "c": "Nothing unusual: the estimate is never quite exact."
+        },
+        "explanation": "The lesson says: “This is just to understand: the slicer’s estimate is never quite exact.” A difference in time does not mean the object has failed, or that you made a mistake: we work it out to understand. That’s OK: read the “Compare the times” step again."
+      }
+    }
+  ]
+}

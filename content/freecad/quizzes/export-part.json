@@ -1,0 +1,69 @@
+{
+  "module": "solids",
+  "lesson": "export-part",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu veux changer la cote de 40 mm de ta plaque. Quel fichier rouvres-tu ?",
+        "choices": {
+          "a": "plaque.stl, en l’ouvrant dans OrcaSlicer.",
+          "b": "plaque.FCStd, en l’ouvrant dans FreeCAD.",
+          "c": "N’importe lequel : les deux se modifient pareil."
+        },
+        "explanation": "La leçon le dit : « Enregistre d’abord le document FreeCAD avec son esquisse et sa protrusion. C’est le fichier à rouvrir pour modifier les cotes. » Le STL est un fichier maillé : il suffit pour l’aperçu du tranchage, mais il ne garde ni l’esquisse ni la protrusion. Les deux fichiers n’ont donc pas le même usage : garde-les tous les deux. Ce n’est pas grave : relis l’étape « Conserver le modèle source »."
+      },
+      "en": {
+        "prompt": "You want to change the 40 mm dimension of your plate. Which file do you reopen?",
+        "choices": {
+          "a": "plate.stl, by opening it in OrcaSlicer.",
+          "b": "plate.FCStd, by opening it in FreeCAD.",
+          "c": "Either one: both can be edited the same way."
+        },
+        "explanation": "The lesson says: “First save the FreeCAD document with its sketch and pad. Reopen this file when you need to edit dimensions.” The STL is a mesh file: it is enough to preview slicing, but it keeps neither the sketch nor the pad. So the two files do not have the same use: keep both. That’s OK: read the “Keep the source model” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Le STL est vide, ou FreeCAD refuse l’export. Que vérifies-tu ?",
+        "choices": {
+          "a": "Que j’ai sélectionné le solide, et pas le dessin plat.",
+          "b": "Que le STL porte le même nom que le fichier FreeCAD.",
+          "c": "Que la plaque est posée bien à plat sur le plateau."
+        },
+        "explanation": "La leçon le dit : « Si le STL est vide ou si FreeCAD refuse l’export, assure-toi d’avoir sélectionné le solide plutôt que le dessin plat. » Le nom doit justement être différent : « Enregistre-le avec un nom différent du document FreeCAD. » Et la plaque posée à plat se contrôle plus tard, dans OrcaSlicer, pas au moment de l’export. Ce n’est pas grave : relis l’étape « Exporter la pièce »."
+      },
+      "en": {
+        "prompt": "The STL is empty, or FreeCAD refuses to export. What do you check?",
+        "choices": {
+          "a": "That I selected the solid body, not the flat sketch.",
+          "b": "That the STL has the same name as the FreeCAD file.",
+          "c": "That the plate sits nice and flat on the build plate."
+        },
+        "explanation": "The lesson says: “If it is empty or FreeCAD refuses to export, check that you selected the solid body rather than the flat sketch.” The name must in fact be different: “Give it a different filename from the FreeCAD document.” And the plate sitting flat is checked later, in OrcaSlicer, not while exporting. That’s OK: read the “Export the part” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Dans OrcaSlicer, une des trois dimensions lues est inattendue. Que fais-tu ?",
+        "choices": {
+          "a": "Je corrige la taille directement avec l’outil Échelle.",
+          "b": "Je dépose quand même le STL dans la Bibliothèque.",
+          "c": "Je reviens à FreeCAD et je vérifie le corps exporté."
+        },
+        "explanation": "La leçon le dit : « Si l’une est inattendue, reviens à FreeCAD et vérifie le corps exporté. » Ici, l’outil Échelle sert à lire les dimensions : « ouvre l’outil Échelle pour lire les trois dimensions ». Corriger dans OrcaSlicer ne change pas ton modèle FreeCAD, et déposer un STL aux mauvaises dimensions ne règle rien. Ce n’est pas grave : relis l’étape « Contrôler les dimensions »."
+      },
+      "en": {
+        "prompt": "In OrcaSlicer, one of the three dimensions you read looks wrong. What do you do?",
+        "choices": {
+          "a": "I fix the size straight away with the Scale tool.",
+          "b": "I upload the STL to the Library anyway.",
+          "c": "I return to FreeCAD and check the exported body."
+        },
+        "explanation": "The lesson says: “If one looks wrong, return to FreeCAD and check the exported body.” Here, Scale is used to read the dimensions: “open Scale to read all three dimensions”. Fixing it in OrcaSlicer does not change your FreeCAD model, and uploading an STL with the wrong dimensions solves nothing. That’s OK: read the “Check the dimensions” step again."
+      }
+    }
+  ]
+}

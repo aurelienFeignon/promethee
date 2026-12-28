@@ -1,0 +1,69 @@
+{
+  "module": "first-circuits",
+  "lesson": "closed-circuit",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu as fait deux dessins : interrupteur fermé et interrupteur ouvert. Dans lequel l’ampoule peut-elle s’allumer ?",
+        "choices": {
+          "a": "Dans le dessin où l’interrupteur est ouvert.",
+          "b": "Dans les deux, car la source est la même.",
+          "c": "Seulement dans le dessin où la boucle est fermée."
+        },
+        "explanation": "Le résultat attendu dit : « Seule la boucle fermée permet à l’ampoule de s’allumer. » Avec l’interrupteur ouvert, le trajet est coupé : « Repère le trajet interrompu au niveau de l’interrupteur. » Avoir la même source ne suffit pas : le courant doit pouvoir faire tout le tour de la boucle. Ce n’est pas grave : relis les étapes « Prédire le résultat » et « Vérifier en simulation »."
+      },
+      "en": {
+        "prompt": "You made two drawings: switch closed and switch open. In which one can the bulb light?",
+        "choices": {
+          "a": "In the drawing where the switch is open.",
+          "b": "In both, because the source is the same.",
+          "c": "Only in the drawing where the loop is closed."
+        },
+        "explanation": "The expected result says: “Only the closed loop lets the bulb light.” With the switch open, the path is broken: “Find the break at the switch.” Having the same source is not enough: the current must be able to go all the way round the loop. That’s OK: read the “Predict the result” and “Check in a simulator” steps again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Sur ton dessin, comment montres-tu que l’interrupteur est ouvert ?",
+        "choices": {
+          "a": "Je dessine un petit espace entre ses deux contacts.",
+          "b": "Je relie ses deux contacts par un trait.",
+          "c": "J’enlève l’ampoule et je garde le reste du dessin."
+        },
+        "explanation": "La leçon dit : « Pour représenter l’interrupteur ouvert, dessine un petit espace entre ses deux contacts. Pour le fermer, relie les deux contacts par un trait. » Le trait, c’est donc l’interrupteur fermé. Et on ne touche pas à l’ampoule : « Recopie le reste sans changement entre les deux dessins. » Ce n’est pas grave : relis l’étape « Changer un seul élément »."
+      },
+      "en": {
+        "prompt": "On your drawing, how do you show that the switch is open?",
+        "choices": {
+          "a": "I draw a small gap between its two contacts.",
+          "b": "I draw a line joining its two contacts.",
+          "c": "I remove the bulb and keep the rest of the drawing."
+        },
+        "explanation": "The lesson says: “To show the switch open, draw a small gap between its two contacts. To close it, draw a line joining those contacts.” So the line is the closed switch. And the bulb stays: “Keep the rest identical in both drawings.” That’s OK: read the “Change one thing” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ton dessin de la boucle fermée ne fonctionne pas sur le papier. Que vérifies-tu ?",
+        "choices": {
+          "a": "Que l’interrupteur est bien dessiné avec un petit espace.",
+          "b": "Que le trajet revient bien de l’ampoule jusqu’à la deuxième borne de la source.",
+          "c": "Que la boucle s’arrête bien à l’ampoule, sans revenir."
+        },
+        "explanation": "La leçon dit : « Si ton dessin de la boucle fermée ne fonctionne pas sur le papier, vérifie le retour depuis l’ampoule jusqu’à la deuxième borne de la source. » Une boucle revient toujours à la source : « borne positive → interrupteur → ampoule → borne négative ». Un petit espace dans l’interrupteur, c’est justement ce qui ouvre la boucle. Ce n’est pas grave : relis les étapes « Dessiner la boucle » et « Prédire le résultat »."
+      },
+      "en": {
+        "prompt": "Your closed-loop drawing does not make sense on paper. What do you check?",
+        "choices": {
+          "a": "That the switch is drawn with a small gap.",
+          "b": "That the route returns from the bulb to the source’s second terminal.",
+          "c": "That the loop stops at the bulb, without coming back."
+        },
+        "explanation": "The lesson says: “If your closed loop does not make sense on paper, check that the route returns from the bulb to the source’s second terminal.” A loop always comes back to the source: “positive terminal → switch → bulb → negative terminal”. A small gap in the switch is exactly what opens the loop. That’s OK: read the “Draw the loop” and “Predict the result” steps again."
+      }
+    }
+  ]
+}

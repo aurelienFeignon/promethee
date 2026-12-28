@@ -1,0 +1,69 @@
+{
+  "module": "solids",
+  "lesson": "first-pad",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "À quoi sert une protrusion ?",
+        "choices": {
+          "a": "Elle ajoute de l’épaisseur au dessin plat.",
+          "b": "Elle creuse un trou au milieu du dessin.",
+          "c": "Elle agrandit le rectangle sur la feuille."
+        },
+        "explanation": "La leçon le dit : « Une protrusion ajoute de l’épaisseur au dessin plat. » Avec 5 mm, le rectangle de 40 × 25 mm devient une plaque. Elle ajoute de la matière, elle n’en enlève pas : elle ne creuse rien. Et elle ne change pas la taille du rectangle, qui reste fixée par les cotes de l’esquisse. Ce n’est pas grave : relis l’étape « Choisir le contour »."
+      },
+      "en": {
+        "prompt": "What does a pad do?",
+        "choices": {
+          "a": "It adds thickness to the flat drawing.",
+          "b": "It cuts a hole in the middle of the drawing.",
+          "c": "It makes the rectangle bigger on the sheet."
+        },
+        "explanation": "The lesson says: “A pad adds thickness to the flat drawing.” With 5 mm, the 40 × 25 mm rectangle becomes a plate. It adds material, it does not remove any: it cuts nothing. And it does not change the size of the rectangle, which stays set by the sketch dimensions. That’s OK: read the “Choose the outline” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "La commande Protrusion est grisée. Que fais-tu ?",
+        "choices": {
+          "a": "Je redessine le rectangle dans une toute nouvelle esquisse, à côté.",
+          "b": "Je ferme FreeCAD, je le rouvre et je recommence toute la leçon.",
+          "c": "Je ferme l’édition, puis je clique sur le nom de l’esquisse dans l’arbre."
+        },
+        "explanation": "La leçon le dit : « Si la commande est grisée, sélectionne le nom de l’esquisse dans l’arbre, après avoir fermé son édition. » Ton rectangle n’a pas besoin d’être redessiné, et il ne sert à rien de tout recommencer : la commande attend seulement que l’esquisse soit sélectionnée. Ce n’est pas grave : relis l’étape « Créer la protrusion »."
+      },
+      "en": {
+        "prompt": "The Pad command is unavailable. What do you do?",
+        "choices": {
+          "a": "I draw the rectangle again in a brand new sketch, next to it.",
+          "b": "I close FreeCAD, open it again and start the whole lesson over.",
+          "c": "I close sketch editing, then click the sketch name in the tree."
+        },
+        "explanation": "The lesson says: “If the command is unavailable, close sketch editing, then click the sketch name in the tree.” Your rectangle does not need to be drawn again, and there is no point starting over: the command only waits for the sketch to be selected. That’s OK: read the “Create a pad” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu passes la longueur de la protrusion de 5 à 8 mm. Qu’est-ce qui change ?",
+        "choices": {
+          "a": "Seule la base change : elle devient plus grande.",
+          "b": "Seule l’épaisseur change : la base reste de 40 × 25 mm.",
+          "c": "La base et l’épaisseur grandissent toutes les deux."
+        },
+        "explanation": "La leçon le dit : « Résultat attendu. À 8 mm, la plaque paraît plus épaisse et sa base reste de 40 × 25 mm. » La longueur de protrusion règle l’épaisseur. La base, elle, est pilotée par les cotes de l’esquisse : elle ne change pas quand tu modifies la protrusion. Ce n’est pas grave : relis l’étape « Tester une épaisseur »."
+      },
+      "en": {
+        "prompt": "You change the pad length from 5 to 8 mm. What changes?",
+        "choices": {
+          "a": "Only the base changes: it gets bigger.",
+          "b": "Only the thickness changes: the base stays 40 × 25 mm.",
+          "c": "The base and the thickness both get bigger."
+        },
+        "explanation": "The lesson says: “Expected result. At 8 mm the plate is thicker and its base stays 40 × 25 mm.” The pad length sets the thickness. The base is driven by the sketch dimensions: it does not change when you edit the pad. That’s OK: read the “Test another thickness” step again."
+      }
+    }
+  ]
+}

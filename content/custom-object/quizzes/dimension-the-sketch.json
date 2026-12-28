@@ -1,0 +1,69 @@
+{
+  "module": "sketch-before-modelling",
+  "lesson": "dimension-the-sketch",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi l’adulte relit-il tes cotes avec toi avant chaque impression ?",
+        "choices": {
+          "a": "Pour faire les calculs à ta place, plus vite que toi.",
+          "b": "Pour trouver les erreurs sur papier, où elles ne coûtent rien.",
+          "c": "Pour choisir lui-même la forme de ton support à ta place."
+        },
+        "explanation": "La leçon l’explique : « Une erreur de calcul sur papier ne coûte rien. Une erreur découverte après l’impression coûte du plastique et du temps de machine, et oblige à rouvrir l’imprimante une fois de plus. C’est pour cela que l’adulte relit les cotes avec toi avant chaque impression. » Il relit, mais il ne calcule pas à ta place : si un calcul est faux, il te demande de le refaire. Et la forme du support, c’est toi qui l’as choisie. Ce n’est pas grave : relis l’étape « Sécurité : relire avant de fabriquer »."
+      },
+      "en": {
+        "prompt": "Why does the adult check your dimensions with you before every print?",
+        "choices": {
+          "a": "To do the calculations for you, faster than you.",
+          "b": "To find mistakes on paper, where they cost nothing.",
+          "c": "To choose the shape of your holder themselves, for you."
+        },
+        "explanation": "The lesson explains: “A calculation mistake on paper costs nothing. A mistake found after printing costs plastic and machine time, and means opening the printer one more time. That is why the adult checks the dimensions with you before every print.” They check, but they do not calculate for you: if a calculation is wrong, they ask you to redo it. And you chose the shape of the holder yourself. That’s OK: read the “Safety: check before making” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Ton objet mesure 40,0 mm de long au pied à coulisse. Quelle longueur donnes-tu au logement ?",
+        "choices": {
+          "a": "41,0 mm.",
+          "b": "40,0 mm.",
+          "c": "40,5 mm."
+        },
+        "explanation": "La leçon le dit : « Dans ce parcours, on commence avec 0,5 mm de jeu de chaque côté. Il y a deux côtés : le logement fait donc 1 mm de plus que l’objet. » 40,0 + 1 = 41,0 mm. Avec 40,0 mm, il n’y a pas de jeu : « l’objet risque de ne pas entrer ». Avec 40,5 mm, le jeu n’est compté que d’un seul côté. Ce n’est pas grave : relis l’étape « Le jeu »."
+      },
+      "en": {
+        "prompt": "Your object is 40.0 mm long with the calliper. What length do you give the recess?",
+        "choices": {
+          "a": "41.0 mm.",
+          "b": "40.0 mm.",
+          "c": "40.5 mm."
+        },
+        "explanation": "The lesson says: “In this course, start with 0.5 mm of clearance on each side. There are two sides: so the recess is 1 mm bigger than the object.” 40.0 + 1 = 41.0 mm. With 40.0 mm, there is no clearance: “the object may not fit”. With 40.5 mm, the clearance is only counted on one side. That’s OK: read the “Clearance” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Ton logement fait 41,0 mm de long et ta paroi 3 mm. Quelle est la longueur du support ?",
+        "choices": {
+          "a": "44,0 mm.",
+          "b": "35,0 mm.",
+          "c": "47,0 mm."
+        },
+        "explanation": "La leçon donne le calcul : « longueur du support = longueur du logement + 2 × paroi ». Il y a une paroi de chaque côté : 41,0 + 2 × 3 = 47,0 mm, comme dans l’exemple de la leçon. Avec 44,0 mm, une seule paroi est comptée. Avec 35,0 mm, les parois sont enlevées au lieu d’être ajoutées. Ce n’est pas grave : relis l’étape « Calculer le support »."
+      },
+      "en": {
+        "prompt": "Your recess is 41.0 mm long and your wall is 3 mm. What is the length of the holder?",
+        "choices": {
+          "a": "44.0 mm.",
+          "b": "35.0 mm.",
+          "c": "47.0 mm."
+        },
+        "explanation": "The lesson gives the calculation: “holder length = recess length + 2 × wall”. There is a wall on each side: 41.0 + 2 × 3 = 47.0 mm, as in the lesson’s example. With 44.0 mm, only one wall is counted. With 35.0 mm, the walls are taken away instead of added. That’s OK: read the “Work out the holder” step again."
+      }
+    }
+  ]
+}

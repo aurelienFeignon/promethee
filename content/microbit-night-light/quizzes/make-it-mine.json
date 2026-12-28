@@ -1,0 +1,69 @@
+{
+  "module": "my-night-light",
+  "lesson": "make-it-mine",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "C’est l’heure de te coucher. Que devient ta veilleuse ?",
+        "choices": {
+          "a": "On l’éteint avec l’adulte : piles débranchées ou interrupteur sur OFF.",
+          "b": "Elle reste allumée toute la nuit, posée sur la table de nuit.",
+          "c": "Elle reste allumée, branchée sur une prise de courant."
+        },
+        "explanation": "La leçon dit : « Ta veilleuse sert le soir, avec l’adulte. Au coucher, on l’éteint : l’adulte et toi débranchez les piles, ou mettez l’interrupteur sur OFF. » Elle ne reste donc pas allumée toute la nuit, même bien posée. Et la leçon dit aussi : « Elle reste sur piles, jamais sur une prise de courant. » Ce n’est pas grave : relis l’étape « Où vit ta veilleuse »."
+      },
+      "en": {
+        "prompt": "It is time for bed. What happens to your night light?",
+        "choices": {
+          "a": "We switch it off with the adult: batteries unplugged or switch set to OFF.",
+          "b": "It stays on all night, sitting on the bedside table.",
+          "c": "It stays on, plugged into a mains socket."
+        },
+        "explanation": "The lesson says: “Your night light is for the evening, with the adult. At bedtime, it is switched off: you and the adult unplug the batteries, or set the switch to OFF.” So it does not stay on all night, even well placed. And the lesson also says: “It stays on batteries, never on a mains socket.” That’s OK: read the “Where your night light lives” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu changes le motif de ta veilleuse. Que gardes-tu à la fin de « toujours » ?",
+        "choices": {
+          "a": "Rien : sans pause, la veilleuse réagit plus souvent.",
+          "b": "« pause (ms) » à 200, comme pour faire clignoter un dessin.",
+          "c": "« pause (ms) » à 1000, une vérification par seconde."
+        },
+        "explanation": "La leçon dit : « Garde la « pause (ms) » à 1000 à la fin de « toujours ». » Tu l’as vu à la leçon « S’il fait noir, j’allume » : cette pause fait vérifier la lumière une fois par seconde, pour que la veilleuse ne clignote pas autour du seuil. Sans elle, ou avec 200, la veilleuse pourrait clignoter. Ce n’est pas grave : relis l’étape « Programmer ton idée »."
+      },
+      "en": {
+        "prompt": "You change your night light’s pattern. What do you keep at the end of “forever”?",
+        "choices": {
+          "a": "Nothing: without a pause, the night light reacts more often.",
+          "b": "“pause (ms)” at 200, as for making a drawing blink.",
+          "c": "“pause (ms)” at 1000, one check per second."
+        },
+        "explanation": "The lesson says: “Keep the ‘pause (ms)’ at 1000 at the end of ‘forever’.” You saw it in the “If it is dark, light up” lesson: this pause makes the board check the light once per second, so that the night light does not blink around the threshold. Without it, or with 200, the night light could blink. That’s OK: read the “Program your idea” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Sur la carte, ton idée ne marche pas comme prévu. Que fais-tu ?",
+        "choices": {
+          "a": "J’efface tout et je recommence mon programme depuis le début.",
+          "b": "Je lis mon programme à voix haute, bloc par bloc.",
+          "c": "Je demande à l’adulte de trouver une autre idée à ma place."
+        },
+        "explanation": "La leçon dit : « Si ça ne marche pas, lis ton programme à voix haute, bloc par bloc. » Pas besoin de tout effacer : en lisant, tu trouves le bloc qui ne va pas. Et l’idée reste la tienne : la leçon demande à l’adulte de ne pas proposer d’idée tant que tu n’en as pas cherché une. Tu peux demander de l’aide à l’adulte, mais l’idée reste la tienne. Ce n’est pas grave : relis l’étape « Envoyer et essayer »."
+      },
+      "en": {
+        "prompt": "On the board, your idea does not work as planned. What do you do?",
+        "choices": {
+          "a": "I delete everything and start my program again from the beginning.",
+          "b": "I read my program out loud, block by block.",
+          "c": "I ask the adult to find another idea for me."
+        },
+        "explanation": "The lesson says: “If it does not work, read your program out loud, block by block.” No need to delete everything: by reading, you find the block that is wrong. And the idea stays yours: the lesson asks the adult not to suggest an idea until you have looked for one. You can ask the adult for help, but the idea stays yours. That’s OK: read the “Send and try” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "prepare-workshop",
+  "lesson": "assemble-canvas",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Le CANVAS se monte en haut de la machine. Où te places-tu pendant ce montage ?",
+        "choices": {
+          "a": "Je reste au sol ; l’adulte monte sur un escabeau stable s’il en a besoin.",
+          "b": "Je monte sur une chaise pour mieux voir les numéros des porte-bobines.",
+          "c": "Je monte sur l’escabeau pendant que l’adulte le tient bien des deux mains."
+        },
+        "explanation": "La leçon dit : « Le CANVAS et le chapeau se montent en haut de la machine : l’adulte travaille sur un escabeau stable si c’est trop haut pour lui. Toi, tu restes au sol. » Tu ne montes ni sur une chaise ni sur l’escabeau, même tenu par l’adulte. Ton rôle se fait au sol : lire le manuel à voix haute, passer les pièces et contrôler les numéros. Ce n’est pas grave : relis l’étape « Sécurité : l’adulte en hauteur, toi au sol »."
+      },
+      "en": {
+        "prompt": "The CANVAS goes on top of the machine. Where do you stand during this assembly?",
+        "choices": {
+          "a": "I stay on the floor; the adult uses a stable step stool if they need one.",
+          "b": "I climb on a chair to see the spool holder numbers better.",
+          "c": "I climb on the step stool while the adult holds it firmly with both hands."
+        },
+        "explanation": "The lesson says: “The CANVAS and the top cover go on top of the machine: the adult works on a stable step stool if it is too high for them. You stay on the floor.” You climb neither on a chair nor on the step stool, even if the adult holds it. Your job is done from the floor: read the manual aloud, hand over the parts and check the numbers. That’s OK: read the “Safety: the adult up high, you on the floor” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi lis-tu à voix haute le numéro de chaque porte-bobine et celui de sa place ?",
+        "choices": {
+          "a": "Pour savoir dans quel ordre l’adulte doit serrer les 8 vis du support.",
+          "b": "Parce que si les numéros sont inversés, le filament se bloque.",
+          "c": "Pour choisir quelle couleur de filament ira à chaque place."
+        },
+        "explanation": "La leçon dit : « Avant chaque fixation, lis à voix haute le numéro du porte-bobine et celui de sa place : ils doivent être identiques. » Elle explique pourquoi : « si les numéros sont inversés, le rembobinage du filament échoue et le filament se bloque. » Ces numéros ne donnent ni l’ordre des vis ni la couleur du filament : ils servent à mettre chaque porte-bobine à sa place. Ce n’est pas grave : relis l’étape « Poser les porte-bobines à leur numéro »."
+      },
+      "en": {
+        "prompt": "Why do you read aloud the number of each spool holder and the number of its place?",
+        "choices": {
+          "a": "To know in which order the adult must tighten the 8 bracket screws.",
+          "b": "Because if the numbers are swapped, the filament jams.",
+          "c": "To choose which filament colour will go in each place."
+        },
+        "explanation": "The lesson says: “Before each one is fixed, read aloud the spool holder’s number and its place’s number: they must match.” It explains why: “if the numbers are swapped, filament rewinding fails and the filament jams.” These numbers give neither the order of the screws nor the filament colour: they are there to put each spool holder in its place. That’s OK: read the “Fit the spool holders by number” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Dans le manuel, tu lis la référence « PM3×8 ». Que veut-elle dire ?",
+        "choices": {
+          "a": "Une vis de 3 mm de diamètre et de 8 mm de long.",
+          "b": "Une vis de 8 mm de diamètre et de 3 mm de long.",
+          "c": "Un lot de 8 vis à ranger dans le bol numéro 3."
+        },
+        "explanation": "La leçon explique la référence PM3×8 : elle « désigne une vis de 3 mm de diamètre et de 8 mm de long ». Le premier nombre est le diamètre, le second la longueur : les inverser donne une autre vis. Et la référence décrit une vis, pas un nombre de vis ni un bol. Ce n’est pas grave : relis l’étape « Trier les vis »."
+      },
+      "en": {
+        "prompt": "In the manual, you read the code “PM3×8”. What does it mean?",
+        "choices": {
+          "a": "A screw 3 mm in diameter and 8 mm long.",
+          "b": "A screw 8 mm in diameter and 3 mm long.",
+          "c": "A set of 8 screws to put in bowl number 3."
+        },
+        "explanation": "The lesson explains the code PM3×8: it “means a screw 3 mm in diameter and 8 mm long”. The first number is the diameter, the second the length: swapping them gives another screw. And the code describes a screw, not a number of screws or a bowl. That’s OK: read the “Sort the screws” step again."
+      }
+    }
+  ]
+}

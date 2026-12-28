@@ -1,0 +1,69 @@
+{
+  "module": "prepare-workshop",
+  "lesson": "unbox-and-assemble",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "La machine sort du carton. Qui la porte jusqu’à la table ?",
+        "choices": {
+          "a": "Toi et l’adulte, chacun d’un côté de la machine.",
+          "b": "Deux adultes : toi, tu ne la portes pas.",
+          "c": "Un seul adulte, puisque la machine est débranchée."
+        },
+        "explanation": "La leçon dit : « La machine reste débranchée pendant tout le montage. Elle pèse 17,5 kg, et environ 19,4 kg en version Combo : deux adultes la sortent du carton et la posent sur la table. Toi, tu ne la portes pas. » Débranchée ou non, elle est trop lourde pour une seule personne. Et même avec l’adulte de l’autre côté, ce n’est pas toi qui la portes. Ce n’est pas grave : relis l’étape « Sécurité : machine débranchée, deux adultes pour porter »."
+      },
+      "en": {
+        "prompt": "The machine comes out of its box. Who carries it to the table?",
+        "choices": {
+          "a": "You and the adult, one on each side of the machine.",
+          "b": "Two adults: you do not carry it.",
+          "c": "A single adult, since the machine is unplugged."
+        },
+        "explanation": "The lesson says: “The machine stays unplugged for the whole assembly. It weighs 17.5 kg, and about 19.4 kg for the Combo: two adults take it out of the box and put it on the table. You do not carry it.” Unplugged or not, it is too heavy for one person. And even with the adult on the other side, you are not the one who carries it. That’s OK: read the “Safety: machine unplugged, two adults to lift” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi ranges-tu les vis de transport dans un sachet, au lieu de les jeter ?",
+        "choices": {
+          "a": "Parce qu’il faut les remettre avant la première impression.",
+          "b": "Parce qu’elles servent ensuite à fixer l’écran en façade.",
+          "c": "Parce qu’elles serviront si la machine doit voyager."
+        },
+        "explanation": "La leçon dit : « Trois vis marquées en bleu bloquent le plateau pendant le transport » et « Elles serviront si la machine doit voyager. » Elles bloquent le plateau : on ne les remet pas pour imprimer. L’écran, lui, ne se fixe pas avec ces vis : l’adulte le glisse dans sa fente et appuie pour le verrouiller. Ce n’est pas grave : relis l’étape « Retirer les vis de transport »."
+      },
+      "en": {
+        "prompt": "Why do you keep the shipping screws in a bag instead of throwing them away?",
+        "choices": {
+          "a": "Because they must go back in before the first print.",
+          "b": "Because they are used next to fix the screen at the front.",
+          "c": "Because they will be needed if the machine travels."
+        },
+        "explanation": "The lesson says: “Three screws marked in blue lock the bed during shipping” and “They will be needed if the machine travels.” They lock the bed: they do not go back in for printing. The screen is not fixed with these screws: the adult slides it into its slot and presses to lock it. That’s OK: read the “Remove the shipping screws” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "L’adulte sort les mousses de la machine. Quel est ton rôle ?",
+        "choices": {
+          "a": "Je regarde à l’intérieur avec une lampe et je signale chaque mousse qui reste.",
+          "b": "Je passe la main dans la machine pour sortir moi-même les mousses du fond.",
+          "c": "J’allume la machine pour voir si une mousse gêne le plateau quand il bouge."
+        },
+        "explanation": "La leçon dit : « L’adulte ouvre la porte et sort de la machine les mousses, l’écran et la boîte à outils. » Puis : « Tu regardes à l’intérieur avec une lampe et tu signales chaque mousse qui reste. » C’est l’adulte qui sort les mousses, pas toi. Et la machine reste débranchée pendant tout le montage : on ne l’allume pas. Et allumer la machine, c’est toujours le rôle de l’adulte. Ce n’est pas grave : relis l’étape « Retirer les mousses »."
+      },
+      "en": {
+        "prompt": "The adult takes the foam out of the machine. What is your job?",
+        "choices": {
+          "a": "I look inside with a torch and point out any foam that is left.",
+          "b": "I reach into the machine to take the foam out of the back myself.",
+          "c": "I switch the machine on to see if some foam gets in the way of the bed."
+        },
+        "explanation": "The lesson says: “The adult opens the door and takes the foam, the screen and the tool box out of the machine.” Then: “You look inside with a torch and point out any foam left.” The adult takes the foam out, not you. And the machine stays unplugged for the whole assembly: we do not switch it on. And switching the machine on is always the adult’s job. That’s OK: read the “Remove the foam” step again."
+      }
+    }
+  ]
+}

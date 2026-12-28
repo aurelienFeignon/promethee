@@ -1,0 +1,69 @@
+{
+  "module": "care-and-fix",
+  "lesson": "diagnose-and-maintain",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "L’adulte va éteindre et débrancher la machine pour le nettoyage. Que fais-tu juste avant ?",
+        "choices": {
+          "a": "Je lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C ; sinon, on attend.",
+          "b": "Rien : une fois débranchée, la machine est forcément froide, on peut y aller.",
+          "c": "J’ouvre la porte pour que la machine refroidisse plus vite avant le nettoyage."
+        },
+        "explanation": "La leçon dit : « Une machine éteinte et débranchée n’est pas forcément froide : lis l’écran avant que l’adulte l’éteigne. » Une fois éteinte, l’écran ne te dit plus rien : c’est avant qu’il faut le lire. Et « C’est l’adulte qui ouvre la porte », pas toi. Ce n’est pas grave : relis l’étape « Sécurité : machine éteinte et débranchée »."
+      },
+      "en": {
+        "prompt": "The adult is about to switch off and unplug the machine for cleaning. What do you do just before?",
+        "choices": {
+          "a": "I read the screen: no print running, nozzle below 45 °C and bed below 40 °C; otherwise, we wait.",
+          "b": "Nothing: once unplugged, the machine is bound to be cold, so we can go ahead.",
+          "c": "I open the door so the machine cools down faster before the cleaning."
+        },
+        "explanation": "The lesson says: “A machine that is off and unplugged is not necessarily cold: read the screen before the adult switches it off.” Once it is off, the screen tells you nothing more: you have to read it before. And “The adult opens the door”, not you. That’s OK: read the “Safety: machine off and unplugged” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Des fils fins relient les parties de ta pièce, comme une toile d’araignée. Quelle correction essaies-tu ?",
+        "choices": {
+          "a": "Ralentir l’impression et réchauffer un peu la buse pour mieux faire fondre.",
+          "b": "Relancer le nivellement du plateau et ajouter une bordure autour de la pièce.",
+          "c": "Baisser un peu la température, dans la plage de l’étiquette, et sécher le filament."
+        },
+        "explanation": "La leçon dit, pour ce défaut : « Corrections : baisser un peu la température dans la plage de l’étiquette, sécher le filament et le ranger au sec. » Réchauffer la buse ou ralentir, c’est ce que fait l’adulte pour des couches incomplètes. Relancer le nivellement, que tu demandes à l’adulte, et ajouter une bordure, c’est pour une pièce qui se décolle. Ce n’est pas grave : relis l’étape « Défaut 2 : des fils entre les parties »."
+      },
+      "en": {
+        "prompt": "Thin strings link the parts of your print, like a spider’s web. Which fix do you try?",
+        "choices": {
+          "a": "Slow the print down and heat the nozzle slightly more to melt better.",
+          "b": "Run bed levelling again and add a brim around the part.",
+          "c": "Lower the temperature a little within the label’s range, and dry the filament."
+        },
+        "explanation": "The lesson says, for this defect: “Fixes: lower the temperature a little within the label’s range, dry the filament and store it dry.” Heating the nozzle or slowing down is what the adult does for incomplete layers. Running levelling again, which you ask the adult to do, and adding a brim are for a part that comes loose. That’s OK: read the “Defect 2: strings between parts” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pendant l’entretien, l’adulte voit que le filtre de la machine est abîmé. Que fait-on ?",
+        "choices": {
+          "a": "On imprime quand même, en aérant bien la pièce après.",
+          "b": "On n’imprime pas avant de l’avoir remplacé.",
+          "c": "On attend la date de changement donnée par Elegoo."
+        },
+        "explanation": "La leçon dit : « Si le filtre manque ou est abîmé, on n’imprime pas avant de l’avoir remplacé. » Aérer après l’impression ne remplace pas un filtre en bon état. Et il n’y a pas de date à attendre : « Elegoo ne donne pas de durée officielle avant de le changer ». Ce n’est pas grave : relis l’étape « Faire l’entretien de la semaine »."
+      },
+      "en": {
+        "prompt": "During maintenance, the adult sees that the machine’s filter is damaged. What do we do?",
+        "choices": {
+          "a": "We print anyway, and air the room well afterwards.",
+          "b": "Nothing is printed until it has been replaced.",
+          "c": "We wait for the replacement date given by Elegoo."
+        },
+        "explanation": "The lesson says: “If the filter is missing or damaged, nothing is printed until it has been replaced.” Airing the room after the print does not replace a filter in good condition. And there is no date to wait for: “Elegoo gives no official time before replacing it”. That’s OK: read the “Do the weekly maintenance” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "capstone",
+  "lesson": "validate-plate",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Sur ta copie à 7 mm, un des deux trous est bouché. Que fais-tu ?",
+        "choices": {
+          "a": "J’ouvre la cavité et je contrôle son mode.",
+          "b": "Je redessine ce trou dans une nouvelle esquisse.",
+          "c": "Je remets 5 mm et je garde cette copie."
+        },
+        "explanation": "La leçon le dit : « Vérifie que les deux trous débouchent toujours. Si l’un est bouché, ouvre la cavité et contrôle son mode. » Le trou n’est pas à redessiner : c’est le réglage de la cavité qui décide s’il traverse. Revenir à 5 mm cacherait le problème au lieu de prouver que la pièce se modifie. Ce n’est pas grave : relis l’étape « Prouver que la pièce se modifie »."
+      },
+      "en": {
+        "prompt": "On your 7 mm copy, one of the two holes is closed. What do you do?",
+        "choices": {
+          "a": "I open the Pocket and check its mode.",
+          "b": "I draw this hole again in a new sketch.",
+          "c": "I go back to 5 mm and keep this copy."
+        },
+        "explanation": "The lesson says: “Check that both holes still go through. If one is closed, open the Pocket and check its mode.” The hole does not need to be drawn again: the Pocket setting decides whether it goes through. Going back to 5 mm would hide the problem instead of proving the model can be edited. That’s OK: read the “Prove the model can be edited” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Un autre élève veut changer les dimensions de ta plaque. Quel fichier doit-il ouvrir ?",
+        "choices": {
+          "a": "plaque-deux-trous.stl, le fichier maillé.",
+          "b": "Le croquis sur papier, pour tout redessiner.",
+          "c": "plaque-deux-trous.FCStd, le fichier modifiable."
+        },
+        "explanation": "La leçon demande de livrer « le fichier modifiable avec le STL » et d’expliquer « quel fichier un autre élève doit ouvrir pour changer les dimensions ». C’est le FCStd : il garde les esquisses et les opérations, et c’est dans une copie FCStd que tu as passé l’épaisseur à 7 mm sans rien redessiner. Le STL sert à contrôler les dimensions et les ouvertures, et le croquis sert à comparer, pas à modifier. Ce n’est pas grave : relis l’étape « Expliquer le modèle »."
+      },
+      "en": {
+        "prompt": "Another learner wants to change the dimensions of your plate. Which file should they open?",
+        "choices": {
+          "a": "two-hole-plate.stl, the mesh file.",
+          "b": "The paper drawing, to draw it all again.",
+          "c": "two-hole-plate.FCStd, the editable file."
+        },
+        "explanation": "The lesson asks you to deliver “the editable file with the STL” and to explain “which file another learner opens to change dimensions”. It is the FCStd: it keeps the sketches and features, and it is in an FCStd copy that you changed the thickness to 7 mm without drawing anything again. The STL is used to check the dimensions and the openings, and the drawing is used to compare, not to edit. That’s OK: read the “Explain your model” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Quand ton projet final est-il réussi ?",
+        "choices": {
+          "a": "Quand la plaque est imprimée, sans aucun défaut.",
+          "b": "Quand les fichiers s’ouvrent et respectent le plan.",
+          "c": "Quand le STL est plus léger que le FCStd."
+        },
+        "explanation": "La leçon le dit : « Le projet est réussi si les fichiers s’ouvrent et respectent le plan. » La leçon ne demande pas d’imprimer la plaque : elle demande de montrer le croquis, le FCStd, le STL et la variante à 7 mm. Le poids des fichiers n’entre pas en compte : ce qui compte, c’est qu’ils s’ouvrent et suivent le plan. Ce n’est pas grave : relis l’étape « Expliquer le modèle »."
+      },
+      "en": {
+        "prompt": "When does your final project pass?",
+        "choices": {
+          "a": "When the plate is printed, without any defect.",
+          "b": "When the files open and match the drawing.",
+          "c": "When the STL is lighter than the FCStd."
+        },
+        "explanation": "The lesson says: “The project passes when the files open and match the drawing.” The lesson does not ask you to print the plate: it asks you to show the drawing, FCStd, STL and 7 mm variant. The size of the files does not count: what matters is that they open and follow the drawing. That’s OK: read the “Explain your model” step again."
+      }
+    }
+  ]
+}

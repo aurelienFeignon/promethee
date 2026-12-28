@@ -1,0 +1,69 @@
+{
+  "module": "sketch-to-solid",
+  "lesson": "change-your-mind",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "À quoi sert l’Historique ?",
+        "choices": {
+          "a": "Il garde chaque étape de ta pièce, dans l’ordre : tu peux en rouvrir une.",
+          "b": "Il garde la liste des fichiers que tu as ouverts cette semaine.",
+          "c": "Il montre les leçons du parcours que tu as déjà terminées."
+        },
+        "explanation": "La leçon dit : « L’Historique garde chaque étape de ta pièce, dans l’ordre. Tu peux rouvrir une étape, changer un nombre, et SolidCraft reconstruit tout ce qui suit. » Il parle de ta pièce : ses étapes, comme l’esquisse et l’extrusion. Ce n’est ni une liste de fichiers ni une liste de leçons. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What is the History for?",
+        "choices": {
+          "a": "It keeps every step of your part, in order: you can reopen one.",
+          "b": "It keeps the list of files you opened this week.",
+          "c": "It shows the lessons of the course you have already finished."
+        },
+        "explanation": "The lesson says: “The History keeps every step of your part, in order. You can reopen a step, change a number, and SolidCraft rebuilds everything after it.” It is about your part: its steps, like the sketch and the extrusion. It is neither a list of files nor a list of lessons. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu changes l’épaisseur de la plaque depuis l’Historique. Que deviennent ses deux grands côtés ?",
+        "choices": {
+          "a": "Ils grandissent en même temps que l’épaisseur.",
+          "b": "Ils disparaissent : il faut redessiner le rectangle.",
+          "c": "Ils mesurent toujours 40 et 30 mm."
+        },
+        "explanation": "La leçon dit : « La plaque change, sans rien redessiner. » Puis, quand tu mesures : « Mesure aussi les deux grands côtés : toujours 40 et 30 mm. » Seule l’épaisseur change : les cotes de l’esquisse restent les mêmes, et tu n’as rien à redessiner. Ce n’est pas grave : relis les étapes « À toi de choisir » et « Mesurer la variante »."
+      },
+      "en": {
+        "prompt": "You change the plate’s thickness from the History. What happens to its two long sides?",
+        "choices": {
+          "a": "They grow along with the thickness.",
+          "b": "They disappear: you have to redraw the rectangle.",
+          "c": "They still measure 40 and 30 mm."
+        },
+        "explanation": "The lesson says: “The plate changes, without redrawing anything.” Then, when you measure: “Also measure the two long sides: still 40 and 30 mm.” Only the thickness changes: the sketch dimensions stay the same, and you have nothing to redraw. That’s OK: read the “Your choice” and “Measure the variant” steps again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Une fenêtre de SolidCraft te propose l’aide d’un assistant IA pour finir ta plaque. Que fais-tu ?",
+        "choices": {
+          "a": "Je l’utilise : il ira plus vite que moi.",
+          "b": "Je n’y clique pas, et j’appelle l’adulte.",
+          "c": "Je lui demande seulement de vérifier mon épaisseur."
+        },
+        "explanation": "La règle dit : « Pas de compte, ni d’assistant IA, ni de bouton qui envoie ton modèle sur Internet. Une fenêtre te pose une question ? Appelle l’adulte. » Dans ce parcours, on n’utilise pas l’assistant IA, même pour une petite vérification : c’est toi qui changes l’épaisseur depuis l’Historique, et tu la mesures toi-même. Ce n’est pas grave : relis l’étape « Sécurité : l’écran »."
+      },
+      "en": {
+        "prompt": "A SolidCraft window offers help from an AI assistant to finish your plate. What do you do?",
+        "choices": {
+          "a": "I use it: it will be faster than me.",
+          "b": "I do not click it, and I call the adult.",
+          "c": "I only ask it to check my thickness."
+        },
+        "explanation": "The rule says: “No account, no AI assistant, no button that sends your model to the Internet. A window asks you a question? Call the adult.” In this course, we do not use the AI assistant, even for a small check: you are the one who changes the thickness from the History, and you measure it yourself. That’s OK: read the “Safety: the screen” step again."
+      }
+    }
+  ]
+}

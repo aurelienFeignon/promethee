@@ -1,0 +1,69 @@
+{
+  "module": "model-and-print",
+  "lesson": "tell-my-object",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "À quoi sert ta fiche d’une page ?",
+        "choices": {
+          "a": "À remplacer ton carnet d’atelier, que tu peux jeter.",
+          "b": "À recopier chaque étape de FreeCAD, une par une.",
+          "c": "À ce que quelqu’un d’autre puisse refaire ton objet."
+        },
+        "explanation": "La leçon le dit : « Objectif : raconter ton objet sur une fiche d’une page, pour que quelqu’un d’autre puisse le refaire. » Le résultat attendu le confirme : « Quelqu’un qui la lit sait quelle cote mesurer et quel jeu ajouter. » Elle ne remplace pas le carnet : tu la ranges dedans. Et elle raconte le besoin, les cotes et le résultat, pas chaque clic dans FreeCAD. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What is your one-page sheet for?",
+        "choices": {
+          "a": "To replace your workshop notebook, which you can throw away.",
+          "b": "To copy out every FreeCAD step, one by one.",
+          "c": "So that someone else could make your object again."
+        },
+        "explanation": "The lesson says: “Goal: tell the story of your object on a one-page sheet, so that someone else could make it again.” The expected result confirms it: “Someone reading it knows which dimension to measure and how much clearance to add.” It does not replace the notebook: you put it inside. And it tells the need, the dimensions and the result, not every click in FreeCAD. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu n’as rien changé après l’éprouvette. Qu’écris-tu dans la partie « La cote corrigée » ?",
+        "choices": {
+          "a": "J’écris pourquoi je n’ai rien changé.",
+          "b": "Rien : je laisse cette partie vide.",
+          "c": "Seulement la cote de mon objet."
+        },
+        "explanation": "La leçon le dit : « Écris ce que l’éprouvette t’a appris : la cote prévue, la cote mesurée, et la cote finalement utilisée. Si tu n’as rien changé, écris pourquoi. » Une partie vide ne dit pas à un autre ce que l’éprouvette t’a appris. Et la cote de l’objet seule ne suffit pas : il faut aussi la cote prévue, la cote mesurée et la cote utilisée. Ce n’est pas grave : relis l’étape « La cote corrigée »."
+      },
+      "en": {
+        "prompt": "You changed nothing after the test piece. What do you write in “The corrected dimension” part?",
+        "choices": {
+          "a": "I write why I changed nothing.",
+          "b": "Nothing: I leave this part empty.",
+          "c": "Only the dimension of my object."
+        },
+        "explanation": "The lesson says: “Write what the test piece taught you: the planned dimension, the measured dimension, and the dimension you finally used. If you changed nothing, write why.” An empty part does not tell someone else what the test piece taught you. And the object dimension alone is not enough: you also need the planned, the measured and the used dimension. That’s OK: read the “The corrected dimension” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu ranges l’atelier. Où vont l’éprouvette, la pièce de 1 € et le dé ?",
+        "choices": {
+          "a": "Sur une table basse, bien en vue de tous.",
+          "b": "Hors de portée des enfants de moins de 3 ans.",
+          "c": "Dans le bac à jouets, avec les autres petites pièces."
+        },
+        "explanation": "La règle : « L’éprouvette, la pièce de 1 € et le dé restent hors de portée des enfants de moins de 3 ans, qui pourraient les avaler. » Une table basse ou un bac à jouets, c’est justement à la portée d’un petit enfant. Ce n’est pas grave : relis l’étape « Sécurité : ranger l’atelier »."
+      },
+      "en": {
+        "prompt": "You are tidying the workshop. Where do the test piece, the 1 € coin and the die go?",
+        "choices": {
+          "a": "On a coffee table, in full view of everyone.",
+          "b": "Out of reach of children under 3.",
+          "c": "In the toy box, with the other small pieces."
+        },
+        "explanation": "The rule: “The test piece, the 1 € coin and the die stay out of reach of children under 3, who could swallow them.” A coffee table or a toy box is exactly within reach of a small child. That’s OK: read the “Safety: tidy the workshop” step again."
+      }
+    }
+  ]
+}

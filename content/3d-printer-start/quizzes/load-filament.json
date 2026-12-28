@@ -1,0 +1,69 @@
+{
+  "module": "first-print",
+  "lesson": "load-filament",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu tiens la bobine pendant que l’adulte coupe le bout du filament. Qui porte des lunettes de protection ?",
+        "choices": {
+          "a": "Seulement l’adulte, puisque c’est lui qui coupe.",
+          "b": "L’adulte et toi, puisque tu es à côté.",
+          "c": "Personne, si l’adulte coupe loin de ton visage."
+        },
+        "explanation": "La leçon dit : « Tu tiens la bobine, donc tu es à côté : l’adulte et toi mettez vos lunettes de protection. Puis l’adulte coupe proprement le bout du filament avec la pince coupante, pour qu’il entre sans accrocher. » Le petit bout coupé peut sauter : celui qui coupe et celui qui est à côté se protègent les yeux. Garder son visage à distance, c’est pour celui qui n’est pas à côté : toi, tu tiens la bobine. Ce n’est pas grave : relis l’étape « Couper le bout du filament »."
+      },
+      "en": {
+        "prompt": "You hold the spool while the adult cuts the end of the filament. Who wears safety glasses?",
+        "choices": {
+          "a": "Only the adult, since they are the one cutting.",
+          "b": "The adult and you, since you are next to them.",
+          "c": "Nobody, if the adult cuts away from your face."
+        },
+        "explanation": "The lesson says: “You hold the spool, so you are next to them: the adult and you put on your safety glasses. Then the adult cuts the end of the filament cleanly with the cutters, so it goes in without catching.” The small cut-off end can fly off: the person cutting and the person next to them protect their eyes. Keeping your face away is for someone who is not next to them: you are holding the spool. That’s OK: read the “Cut the filament end” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Sur l’étiquette de la bobine, la matière n’est pas du PLA. Que fais-tu ?",
+        "choices": {
+          "a": "Je la charge quand même, si le diamètre est bien de 1,75 mm.",
+          "b": "Je la charge, et l’adulte choisit une autre température de buse.",
+          "c": "Je m’arrête : cette bobine n’est pas pour le parcours."
+        },
+        "explanation": "La leçon dit : « Si la matière n’est pas du PLA, arrête-toi : cette bobine n’est pas pour le parcours. » Un bon diamètre ne suffit pas : la matière compte d’abord. Et changer la température ne change pas la règle : dans ce parcours, on n’imprime que du PLA. Ce n’est pas grave : relis l’étape « Lire l’étiquette de la bobine »."
+      },
+      "en": {
+        "prompt": "On the spool label, the material is not PLA. What do you do?",
+        "choices": {
+          "a": "I load it anyway, if the diameter really is 1.75 mm.",
+          "b": "I load it, and the adult chooses another nozzle temperature.",
+          "c": "I stop: this spool is not for the course."
+        },
+        "explanation": "The lesson says: “If the material is not PLA, stop: this spool is not for the course.” A good diameter is not enough: the material comes first. And changing the temperature does not change the rule: in this course, we print only PLA. That’s OK: read the “Read the spool label” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pendant le chargement, la buse pousse du plastique fondu : c’est la purge. Que fais-tu ?",
+        "choices": {
+          "a": "J’ouvre la porte pour ramasser la purge pendant qu’elle est molle.",
+          "b": "Je laisse la porte fermée et je ne touche pas la purge chaude.",
+          "c": "Je touche la purge du bout du doigt pour voir si elle a refroidi."
+        },
+        "explanation": "La leçon dit : « Elle pousse ensuite un peu de plastique fondu pour vider l’ancien : c’est la purge. » Puis : « Porte fermée pendant la purge. Ne touche pas le plastique purgé tant qu’il est chaud. » On n’ouvre pas la porte pour la ramasser, et on ne la touche pas pour vérifier : la buse et la purge sont chaudes. Et c’est l’adulte qui ouvre la porte. Ce n’est pas grave : relis l’étape « Sécurité : buse chaude et purge »."
+      },
+      "en": {
+        "prompt": "During loading, the nozzle pushes out melted plastic: this is the purge. What do you do?",
+        "choices": {
+          "a": "I open the door to pick up the purge while it is still soft.",
+          "b": "I keep the door closed and do not touch the hot purge.",
+          "c": "I touch the purge with a fingertip to see if it has cooled."
+        },
+        "explanation": "The lesson says: “It then pushes out some melted plastic to clear the old one: this is the purge.” Then: “Door closed during the purge. Do not touch the purged plastic while it is hot.” We do not open the door to pick it up, and we do not touch it to check: the nozzle and the purge are hot. And the adult is the one who opens the door. That’s OK: read the “Safety: hot nozzle and purge” step again."
+      }
+    }
+  ]
+}

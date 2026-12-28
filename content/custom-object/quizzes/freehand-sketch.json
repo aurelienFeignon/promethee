@@ -1,0 +1,69 @@
+{
+  "module": "sketch-before-modelling",
+  "lesson": "freehand-sketch",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Sur la vue de face, comment dessines-tu le fond et les parois, cachés à l’intérieur du support ?",
+        "choices": {
+          "a": "En traits épais, au crayon de couleur.",
+          "b": "On ne les dessine pas, puisqu’on ne les voit pas.",
+          "c": "En pointillés, comme tout ce qui est caché."
+        },
+        "explanation": "La leçon le dit : « Ce qui est caché à l’intérieur se dessine en pointillés : le fond en bas du logement, les parois sur les côtés, et la partie de l’objet enfoncée dans le logement. » Ce qui est caché se dessine donc quand même, mais en pointillés. Des traits épais ne montrent pas que ces parties sont cachées. Ce n’est pas grave : relis l’étape « Vue de face »."
+      },
+      "en": {
+        "prompt": "In the front view, how do you draw the floor and the walls, hidden inside the holder?",
+        "choices": {
+          "a": "With thick lines, in coloured pencil.",
+          "b": "You do not draw them, since you cannot see them.",
+          "c": "With dotted lines, like everything hidden."
+        },
+        "explanation": "The lesson says: “What is hidden inside is drawn with dotted lines: the floor at the bottom of the recess, the walls on the sides, and the part of the object sitting in the recess.” So what is hidden is still drawn, but with dotted lines. Thick lines do not show that these parts are hidden. That’s OK: read the “Front view” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ton crayon n’a plus de pointe pendant le croquis. Comment le tailles-tu ?",
+        "choices": {
+          "a": "Avec un cutter, en coupant doucement.",
+          "b": "Avec un taille-crayon.",
+          "c": "Avec un cutter, si l’adulte regarde."
+        },
+        "explanation": "La règle de sécurité : « Pour tailler ton crayon, utilise un taille-crayon, jamais un cutter. » Le mot « jamais » veut dire : ni doucement, ni quand l’adulte regarde. Cette leçon « se fait sans outil coupant ». Ce n’est pas grave : relis l’étape « Sécurité : une table dégagée »."
+      },
+      "en": {
+        "prompt": "Your pencil is blunt during the sketch. How do you sharpen it?",
+        "choices": {
+          "a": "With a craft knife, cutting gently.",
+          "b": "With a pencil sharpener.",
+          "c": "With a craft knife, if the adult watches."
+        },
+        "explanation": "The safety rule: “To sharpen your pencil, use a sharpener, never a craft knife.” The word “never” means: not gently, and not when the adult is watching either. This lesson “needs no cutting tool”. That’s OK: read the “Safety: a clear table” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Sur la vue de dessus, comment s’appelle la bande entre le contour de l’objet et le bord du support ?",
+        "choices": {
+          "a": "La paroi, autour du logement.",
+          "b": "Le fond, sous le logement.",
+          "c": "Le logement, où se pose l’objet."
+        },
+        "explanation": "La leçon le dit : « Entre les deux, il reste une bande : la paroi, le mur de plastique qui entoure le logement. » Le fond est en bas du logement : vu de dessus, il est sous l’objet, pas autour. Et le logement, c’est le creux où se pose l’objet, à l’intérieur du premier contour. Ce n’est pas grave : relis l’étape « Vue de dessus »."
+      },
+      "en": {
+        "prompt": "In the top view, what is the band between the object’s outline and the edge of the holder called?",
+        "choices": {
+          "a": "The wall, around the recess.",
+          "b": "The floor, under the recess.",
+          "c": "The recess, where the object sits."
+        },
+        "explanation": "The lesson says: “Between the two, there is a band: the wall, the plastic wall around the recess.” The floor is at the bottom of the recess: seen from above, it is under the object, not around it. And the recess is the hollow where the object sits, inside the first outline. That’s OK: read the “Top view” step again."
+      }
+    }
+  ]
+}

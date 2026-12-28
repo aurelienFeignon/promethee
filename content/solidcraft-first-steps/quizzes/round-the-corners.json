@@ -1,0 +1,69 @@
+{
+  "module": "round-and-drill",
+  "lesson": "round-the-corners",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu passes d’un congé de rayon 2 mm à un congé de rayon 4 mm. Que devient le coin ?",
+        "choices": {
+          "a": "Il devient plus pointu, car le rayon est plus grand.",
+          "b": "Il ne change pas : le rayon donne l’épaisseur de la plaque.",
+          "c": "Il devient plus rond, car le rayon est plus grand."
+        },
+        "explanation": "La leçon dit : « Un congé est un arrondi posé sur une arête : il adoucit un coin pointu. Son rayon donne la taille de l’arrondi : plus il est grand, plus le coin est rond. » Avec 4 mm, le coin est donc plus rond qu’avec 2 mm. L’épaisseur de la plaque, elle, reste de 4 mm. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "You go from a 2 mm radius fillet to a 4 mm radius fillet. What happens to the corner?",
+        "choices": {
+          "a": "It gets sharper, because the radius is bigger.",
+          "b": "It does not change: the radius sets the plate’s thickness.",
+          "c": "It gets rounder, because the radius is bigger."
+        },
+        "explanation": "The lesson says: “A fillet is a rounding placed on an edge: it softens a sharp corner. Its radius gives the size of the rounding: the bigger it is, the rounder the corner.” So with 4 mm, the corner is rounder than with 2 mm. The plate’s thickness stays 4 mm. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Après le congé, un grand côté resté droit mesure moins de 40 mm. Pourquoi ?",
+        "choices": {
+          "a": "Parce que chaque coin arrondi a pris un rayon sur ce côté.",
+          "b": "Parce que le congé a rétréci toute la plaque.",
+          "c": "Parce que la mesure se trompe près des arrondis."
+        },
+        "explanation": "La leçon dit : « Il est plus court que 40 mm, car chaque coin a pris un rayon. » Avec un rayon de 2 mm, il reste 40 − 2 − 2 = 36 mm de côté droit. La plaque, elle, n’a pas rétréci : elle mesure toujours « 40 × 30 mm au total ». Et la mesure est juste : c’est la partie droite qui est plus courte. Ce n’est pas grave : relis les étapes « Mesurer » et « Vérifier le résultat »."
+      },
+      "en": {
+        "prompt": "After the fillet, a long side that stayed straight measures less than 40 mm. Why?",
+        "choices": {
+          "a": "Because each rounded corner took one radius from that side.",
+          "b": "Because the fillet shrank the whole plate.",
+          "c": "Because the measurement is wrong near roundings."
+        },
+        "explanation": "The lesson says: “It is shorter than 40 mm, because each corner took one radius.” With a 2 mm radius, 40 − 2 − 2 = 36 mm of straight side remains. The plate itself has not shrunk: it is still “40 × 30 mm in total”. And the measurement is right: it is the straight part that is shorter. That’s OK: read the “Measure” and “Check the result” steps again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Dans SolidCraft, à quoi ne touches-tu pas ?",
+        "choices": {
+          "a": "À l’Historique, quand tu changes une épaisseur.",
+          "b": "Au compte, à l’assistant IA et à tout bouton qui envoie ton modèle sur Internet.",
+          "c": "Au congé, quand tu arrondis les coins."
+        },
+        "explanation": "La règle dit : « Pas de compte, ni d’assistant IA, ni de bouton qui envoie ton modèle sur Internet. » L’Historique et le congé font partie du parcours : tu t’en sers. Si une fenêtre te pose une question : « Appelle l’adulte. » Ce n’est pas grave : relis l’étape « Sécurité : l’écran »."
+      },
+      "en": {
+        "prompt": "In SolidCraft, what do you leave alone?",
+        "choices": {
+          "a": "The History, when you change a thickness.",
+          "b": "An account, the AI assistant and any button that sends your model to the Internet.",
+          "c": "The fillet, when you round the corners."
+        },
+        "explanation": "The rule says: “No account, no AI assistant, no button that sends your model to the Internet.” The History and the fillet are part of the course: you use them. If a window asks you a question: “Call the adult.” That’s OK: read the “Safety: the screen” step again."
+      }
+    }
+  ]
+}

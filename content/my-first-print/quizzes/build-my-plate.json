@@ -1,0 +1,69 @@
+{
+  "module": "meet-the-machine",
+  "lesson": "build-my-plate",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Quel texte peux-tu mettre sur ton porte-clés ?",
+        "choices": {
+          "a": "Ton prénom, puisqu’il reste dans le trancheur de l’atelier.",
+          "b": "Des initiales ou un pseudo inventé, jamais ton prénom.",
+          "c": "Ton prénom, si tu l’écris seulement dans le carnet."
+        },
+        "explanation": "La leçon dit : « Ton porte-clés portera des initiales ou un pseudo inventé, jamais ton prénom. » La règle vaut partout : même si le texte reste dans le carnet ou dans le trancheur de l’atelier, ton prénom ne va jamais sur le porte-clés. Un pseudo inventé comme « P3D » convient. Ce n’est pas grave : relis l’étape « Sécurité : pas de machine, pas de prénom, pas de cloud »."
+      },
+      "en": {
+        "prompt": "What text can you put on your keychain?",
+        "choices": {
+          "a": "Your first name, since it stays in the workshop slicer.",
+          "b": "Initials or a made-up nickname, never your first name.",
+          "c": "Your first name, if you only write it in the notebook."
+        },
+        "explanation": "The lesson says: “Your keychain will show initials or a made-up nickname, never your first name.” The rule applies everywhere: even if the text stays in the notebook or in the workshop slicer, your first name never goes on the keychain. A made-up nickname like “P3D” is fine. That’s OK: read the “Safety: no machine, no first name, no cloud” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Dans le trancheur, tu vois le bouton Print (« Imprimer la plaque » dans OrcaSlicer). Que fais-tu aujourd’hui ?",
+        "choices": {
+          "a": "Je clique dessus pour vérifier que la plaque est bien prête.",
+          "b": "Je clique dessus seulement si l’adulte est à côté de moi.",
+          "c": "Je ne clique pas : il peut lancer l’impression tout de suite."
+        },
+        "explanation": "La leçon dit que ce bouton « peut lancer l’impression tout de suite. Aujourd’hui, on n’imprime pas : on ne clique pas sur ce bouton. » Ce n’est pas un bouton pour vérifier, et même avec l’adulte à côté, on n’y touche pas aujourd’hui. Ce n’est pas grave : relis l’étape « Sécurité : pas de machine, pas de prénom, pas de cloud »."
+      },
+      "en": {
+        "prompt": "In the slicer, you see the Print button (“Print plate” in OrcaSlicer). What do you do today?",
+        "choices": {
+          "a": "I click it to check that the plate is really ready.",
+          "b": "I click it only if the adult is next to me.",
+          "c": "I do not click: it can start the print straight away."
+        },
+        "explanation": "The lesson says that this button “can start the print straight away. Today we do not print: we do not click that button.” It is not a button for checking, and even with the adult next to you, we do not touch it today. That’s OK: read the “Safety: no machine, no first name, no cloud” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "À quoi sert le cylindre que l’adulte ajoute comme partie négative ?",
+        "choices": {
+          "a": "À ajouter un petit plot de 5 mm sur le dessus de la plaque.",
+          "b": "À enlever de la matière : il fait le trou de l’anneau.",
+          "c": "À tenir la plaque bien collée au plateau pendant l’impression."
+        },
+        "explanation": "La leçon dit : « Le trou sert à passer l’anneau. Une partie négative est une forme qui enlève de la matière. » Le cylindre est « plus haut que la plaque pour la traverser » : il n’ajoute rien, il creuse le trou de part en part. Il ne sert pas non plus à faire tenir la plaque sur le plateau. Ce n’est pas grave : relis l’étape « Percer le trou »."
+      },
+      "en": {
+        "prompt": "What is the cylinder that the adult adds as a negative part for?",
+        "choices": {
+          "a": "To add a small 5 mm stud on top of the plate.",
+          "b": "To remove material: it makes the hole for the ring.",
+          "c": "To keep the plate well stuck to the bed during the print."
+        },
+        "explanation": "The lesson says: “The hole is for the ring. A negative part is a shape that removes material.” The cylinder is “taller than the plate so it goes right through”: it adds nothing, it cuts the hole all the way through. It does not help the plate stay on the bed either. That’s OK: read the “Make the hole” step again."
+      }
+    }
+  ]
+}

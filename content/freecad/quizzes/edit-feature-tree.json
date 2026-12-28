@@ -1,0 +1,69 @@
+{
+  "module": "parametric-design",
+  "lesson": "edit-feature-tree",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu veux passer la plaque de 5 à 8 mm d’épaisseur. Que fais-tu ?",
+        "choices": {
+          "a": "Je redessine toute la plaque dans un nouveau fichier.",
+          "b": "Je double-clique sur l’esquisse du trou et je change le diamètre.",
+          "c": "Je double-clique sur la protrusion et je remplace 5 mm par 8 mm."
+        },
+        "explanation": "La leçon le dit : « Double-clique sur la protrusion, remplace 5 mm par 8 mm et valide. » C’est la protrusion qui règle l’épaisseur : on modifie la pièce sans la redessiner. L’esquisse du trou pilote le trou, pas la plaque : changer son diamètre ne change pas l’épaisseur. Ce n’est pas grave : relis l’étape « Prédire puis modifier »."
+      },
+      "en": {
+        "prompt": "You want to make the plate 8 mm thick instead of 5 mm. What do you do?",
+        "choices": {
+          "a": "I draw the whole plate again in a new file.",
+          "b": "I double-click the hole’s sketch and change the diameter.",
+          "c": "I double-click Pad and change 5 mm to 8 mm."
+        },
+        "explanation": "The lesson says: “Double-click Pad, change 5 mm to 8 mm, and confirm.” The pad sets the thickness: you edit the part without redrawing it. The hole’s sketch drives the hole, not the plate: changing its diameter does not change the thickness. That’s OK: read the “Predict, then edit” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Quel mode de cavité convient à un trou qui doit rester traversant quand l’épaisseur change ?",
+        "choices": {
+          "a": "Le mode À travers tout.",
+          "b": "Le mode Dimension, avec 3 mm.",
+          "c": "Le mode Dimension, avec 5 mm."
+        },
+        "explanation": "La leçon le dit : « Rétablis À travers tout et valide. Explique pourquoi ce mode convient à un trou qui doit rester traversant quand l’épaisseur change. » En mode Dimension, la profondeur reste la même quand la plaque s’épaissit : 3 mm ou 5 mm ne traversent pas une plaque de 8 mm. À travers tout suit l’épaisseur, quelle qu’elle soit. Ce n’est pas grave : relis l’étape « Comparer deux profondeurs »."
+      },
+      "en": {
+        "prompt": "Which Pocket mode suits a hole that must stay open when the thickness changes?",
+        "choices": {
+          "a": "The Through all mode.",
+          "b": "The Dimension mode, with 3 mm.",
+          "c": "The Dimension mode, with 5 mm."
+        },
+        "explanation": "The lesson says: “Restore Through all and confirm. Explain why that mode suits a hole that must stay open when thickness changes.” In Dimension mode, the depth stays the same when the plate gets thicker: 3 mm or 5 mm do not go through an 8 mm plate. Through all follows the thickness, whatever it is. That’s OK: read the “Compare two depths” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Après ta modification, l’arbre affiche une erreur. Que fais-tu d’abord ?",
+        "choices": {
+          "a": "Je supprime toutes les opérations de l’arbre.",
+          "b": "Je lis le premier message et j’ouvre l’opération concernée.",
+          "c": "J’enregistre tout de suite la variante telle qu’elle est."
+        },
+        "explanation": "La leçon le dit : « Si l’arbre affiche une erreur, lis le premier message et ouvre l’opération concernée. Annule la dernière modification si nécessaire et vérifie l’aperçu avant de refaire le changement. » Tout supprimer ferait perdre la pièce. Enregistrer tout de suite garderait l’erreur dans la variante. Ce n’est pas grave : relis l’étape « Retrouver une erreur »."
+      },
+      "en": {
+        "prompt": "After your change, the tree shows an error. What do you do first?",
+        "choices": {
+          "a": "I delete all the features in the tree.",
+          "b": "I read the first message and open the affected feature.",
+          "c": "I save the variant straight away as it is."
+        },
+        "explanation": "The lesson says: “If the tree shows an error, read the first message and open the affected feature. Undo the last change if needed and examine the preview before trying again.” Deleting everything would lose the part. Saving straight away would keep the error in the variant. That’s OK: read the “Find an error” step again."
+      }
+    }
+  ]
+}

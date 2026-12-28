@@ -1,0 +1,69 @@
+{
+  "module": "precision",
+  "lesson": "through-hole",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Quelle opération enlève de la matière pour percer la plaque ?",
+        "choices": {
+          "a": "Une protrusion du petit rectangle de 12 × 8 mm.",
+          "b": "Une cavité (Pocket), dans les fonctions soustractives.",
+          "c": "Une esquisse du petit rectangle, sans autre opération."
+        },
+        "explanation": "La leçon le dit : « Lance Cavité (Pocket) dans les fonctions soustractives. » Une fonction soustractive enlève de la matière. Une protrusion fait l’inverse : elle en ajoute. L’esquisse du petit rectangle dessine seulement le contour du trou : elle est plate et n’enlève rien toute seule. Ce n’est pas grave : relis l’étape « Enlever la matière »."
+      },
+      "en": {
+        "prompt": "Which feature removes material to cut through the plate?",
+        "choices": {
+          "a": "A pad of the small 12 × 8 mm rectangle.",
+          "b": "A Pocket, from the subtractive features.",
+          "c": "A sketch of the small rectangle, with nothing else."
+        },
+        "explanation": "The lesson says: “Launch Pocket from the subtractive features.” A subtractive feature removes material. A pad does the opposite: it adds some. The sketch of the small rectangle only draws the outline of the opening: it is flat and removes nothing on its own. That’s OK: read the “Remove material” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Ta plaque fait 5 mm d’épaisseur. Quel réglage de la cavité perce le trou de part en part ?",
+        "choices": {
+          "a": "Le mode À travers tout.",
+          "b": "Une profondeur de 2 mm.",
+          "c": "Une profondeur de 4 mm."
+        },
+        "explanation": "La leçon le dit : « Pour comparer, saisis d’abord une profondeur de 2 mm et regarde l’aperçu. Choisis ensuite À travers tout et valide. » Une profondeur plus petite que les 5 mm de la plaque ne traverse pas : avec 2 mm ou 4 mm, il reste de la matière au fond du trou. À travers tout coupe jusqu’à la dernière face de la plaque. Ce n’est pas grave : relis l’étape « Enlever la matière »."
+      },
+      "en": {
+        "prompt": "Your plate is 5 mm thick. Which Pocket setting cuts the hole all the way through?",
+        "choices": {
+          "a": "The Through all mode.",
+          "b": "A depth of 2 mm.",
+          "c": "A depth of 4 mm."
+        },
+        "explanation": "The lesson says: “For comparison, first preview a depth of 2 mm. Then choose Through all and confirm.” A depth smaller than the 5 mm of the plate does not go through: with 2 mm or 4 mm, material is left at the bottom of the hole. Through all cuts up to the last face of the plate. That’s OK: read the “Remove material” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Comment vérifies-tu que le trou traverse bien la plaque ?",
+        "choices": {
+          "a": "Je regarde la plaque en vue de dessus, sans la tourner.",
+          "b": "Je vérifie que la cavité apparaît bien dans l’arbre.",
+          "c": "Je passe en vue de dessous : le trou doit s’y voir."
+        },
+        "explanation": "La leçon le dit : « En vue isométrique, incline la pièce ou passe en vue de dessous. Le même trou doit être visible des deux côtés. » Vu de dessus, un trou peu profond ressemble à un trou traversant. Et voir la cavité dans l’arbre ne dit pas jusqu’où elle coupe : il faut regarder l’autre côté. Ce n’est pas grave : relis l’étape « Contrôler le trou »."
+      },
+      "en": {
+        "prompt": "How do you check that the hole goes right through the plate?",
+        "choices": {
+          "a": "I look at the plate in top view, without turning it.",
+          "b": "I check that the Pocket shows up in the tree.",
+          "c": "I switch to bottom view: the opening must show there."
+        },
+        "explanation": "The lesson says: “In isometric view, rotate the part or switch to bottom view. The same opening should be visible on both sides.” Seen from the top, a shallow hole looks like a through-hole. And seeing the Pocket in the tree does not tell you how deep it cuts: you need to look at the other side. That’s OK: read the “Check the opening” step again."
+      }
+    }
+  ]
+}

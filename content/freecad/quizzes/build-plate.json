@@ -1,0 +1,69 @@
+{
+  "module": "capstone",
+  "lesson": "build-plate",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Combien de cavités faut-il pour percer les deux trous de la plaque ?",
+        "choices": {
+          "a": "Deux cavités, une pour chaque trou.",
+          "b": "Aucune : les deux cercles suffisent à percer.",
+          "c": "Une seule cavité, sur l’esquisse des deux cercles."
+        },
+        "explanation": "La leçon le dit : « Dessine les deux cercles dans une même esquisse sur la face du dessus. » Puis : « Ferme et applique une seule cavité À travers tout. » Comme les deux cercles sont dans la même esquisse, une seule cavité perce les deux trous. Les cercles seuls ne percent rien : ils dessinent les contours, et c’est la cavité qui enlève la matière. Ce n’est pas grave : relis l’étape « Percer et nommer »."
+      },
+      "en": {
+        "prompt": "How many pockets do you need to cut the two holes in the plate?",
+        "choices": {
+          "a": "Two pockets, one for each hole.",
+          "b": "None: the two circles are enough to cut through.",
+          "c": "Only one pocket, on the two-circle sketch."
+        },
+        "explanation": "The lesson says: “Draw both circles in one sketch on the top face.” Then: “Close it and apply one Through all pocket.” As both circles are in the same sketch, one pocket cuts both holes. The circles alone cut nothing: they draw the outlines, and the pocket removes the material. That’s OK: read the “Cut and label” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Avant de fermer l’esquisse des deux cercles, que vérifies-tu ?",
+        "choices": {
+          "a": "Que les cercles ne se recouvrent pas et que l’esquisse est entièrement contrainte.",
+          "b": "Que les deux cercles se touchent bien, pour ne percer qu’un seul grand trou.",
+          "c": "Que les opérations de l’arbre portent déjà leur nouveau nom, donné avec F2."
+        },
+        "explanation": "La leçon le dit : « Vérifie que les cercles ne se recouvrent pas et que l’esquisse est entièrement contrainte. » Entièrement contrainte veut dire que plus rien ne peut bouger : les deux trous restent exactement à leur place. Les cercles doivent rester séparés, sinon tu n’obtiens pas deux trous. Et renommer est facultatif : « Tu peux renommer les opérations dans l’arbre ». Ce n’est pas grave : relis l’étape « Percer et nommer »."
+      },
+      "en": {
+        "prompt": "Before you close the two-circle sketch, what do you check?",
+        "choices": {
+          "a": "That the circles do not overlap and that the sketch is fully constrained.",
+          "b": "That the two circles touch, so that you cut one single big hole.",
+          "c": "That the features in the tree already have their new names, given with F2."
+        },
+        "explanation": "The lesson says: “Check that the circles do not overlap and that the sketch is fully constrained.” Fully constrained means nothing can move any more: both holes stay exactly in place. The circles must stay apart, otherwise you do not get two holes. And renaming is optional: “You can rename the features in the tree with F2”. That’s OK: read the “Cut and label” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ton binôme relit ta pièce. Que fait-il ?",
+        "choices": {
+          "a": "Il refait toute la pièce de son côté pour comparer.",
+          "b": "Il suit le croquis et vérifie les dimensions des esquisses.",
+          "c": "Il tourne la plaque en 3D pour voir si elle a l’air juste."
+        },
+        "explanation": "La leçon le dit : « Demande à ton binôme de suivre le croquis et de vérifier les dimensions dans les esquisses. » Ensuite, vous montrez les deux ouvertures en vue de dessous. Il n’a pas besoin de refaire la pièce, et un coup d’œil en 3D ne suffit pas : ce sont les cotes qu’on compare au croquis. Ce n’est pas grave : relis l’étape « Faire relire la pièce »."
+      },
+      "en": {
+        "prompt": "Your partner inspects your part. What do they do?",
+        "choices": {
+          "a": "They build the whole part again on their side to compare.",
+          "b": "They check the sketch dimensions against the drawing.",
+          "c": "They turn the plate in 3D to see if it looks right."
+        },
+        "explanation": "The lesson says: “Ask your partner to check the sketch dimensions against the drawing.” Then you show both openings in bottom view. They do not need to build the part again, and a glance in 3D is not enough: it is the dimensions that you compare with the drawing. That’s OK: read the “Ask someone to inspect the part” step again."
+      }
+    }
+  ]
+}

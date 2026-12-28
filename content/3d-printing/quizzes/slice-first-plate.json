@@ -1,0 +1,69 @@
+{
+  "module": "first-slices",
+  "lesson": "slice-first-plate",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Avant de trancher, comment places-tu la plaque sur le plateau virtuel ?",
+        "choices": {
+          "a": "Debout sur sa plus petite face, pour prendre moins de place.",
+          "b": "Sa plus grande face à plat, entièrement dans le cadre du plateau.",
+          "c": "N’importe où : le cadre du plateau ne compte pas pour l’aperçu."
+        },
+        "explanation": "La leçon dit : « Mets sa plus grande face à plat. Vérifie que la pièce reste à l’intérieur du plateau et que sa taille correspond à ce que tu attends. » Elle ajoute : « Elle doit être entièrement dans le cadre du plateau. » Debout sur sa plus petite face, la plaque n’est pas à plat, et une pièce qui dépasse du cadre n’est pas bien placée. Ce n’est pas grave : relis l’étape « Placer la pièce »."
+      },
+      "en": {
+        "prompt": "Before slicing, how do you place the plate on the virtual bed?",
+        "choices": {
+          "a": "Standing on its smallest face, to take up less room.",
+          "b": "Its largest face flat, entirely within the build plate outline.",
+          "c": "Anywhere: the build plate outline does not matter for the preview."
+        },
+        "explanation": "The lesson says: “Lay its largest face flat. Check that the part is within the build plate and its size matches your expectations.” It adds: “It should be entirely within the build plate outline.” Standing on its smallest face, the plate is not flat, and a part that sticks out of the outline is not placed properly. That’s OK: read the “Place the part” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Dans l’aperçu, tous les trajets de la tête déposent-ils de la matière ?",
+        "choices": {
+          "a": "Oui : chaque trajet dessiné dans l’aperçu dépose de la matière.",
+          "b": "Non : seule la première couche dépose de la matière.",
+          "c": "Non : certains trajets servent seulement à déplacer la tête."
+        },
+        "explanation": "La leçon te demande : « Indique où la matière se dépose et où le trajet sert seulement à déplacer la tête. » Il y a donc deux sortes de trajets, et la légende t’aide à les reconnaître : « Utilise la légende de l’aperçu pour identifier l’extrusion et le déplacement. » La matière ne se dépose pas que sur la première couche : la leçon te fait avancer « sur deux ou trois couches » pour la suivre. Ce n’est pas grave : relis l’étape « Suivre une couche »."
+      },
+      "en": {
+        "prompt": "In the preview, do all the print head’s paths deposit material?",
+        "choices": {
+          "a": "Yes: every path drawn in the preview deposits material.",
+          "b": "No: only the first layer deposits material.",
+          "c": "No: some paths only move the print head."
+        },
+        "explanation": "The lesson asks you: “Point out where material is deposited and where the path only moves the print head.” So there are two kinds of paths, and the legend helps you tell them apart: “Use the preview legend to identify extrusion and travel.” Material is not only deposited on the first layer: the lesson has you “Move up two or three layers” to follow it. That’s OK: read the “Follow a layer” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu viens de changer la pièce, et l’aperçu ne montre aucun trajet. Que fais-tu ?",
+        "choices": {
+          "a": "Je tranche à nouveau le plateau, après mon dernier changement.",
+          "b": "Je lance une vraie impression pour voir les trajets.",
+          "c": "Je ferme l’aperçu : cette pièce n’a pas de trajet à montrer."
+        },
+        "explanation": "La leçon dit : « Si tu ne vois aucun trajet, retranche le plateau après le dernier changement. » On ne lance pas l’imprimante pour voir les trajets : « Garde l’exercice dans le logiciel. » Et fermer l’aperçu ne t’apprend rien : chaque pièce tranchée a des trajets à suivre. Ce n’est pas grave : relis les étapes « Trancher pour observer » et « Suivre une couche »."
+      },
+      "en": {
+        "prompt": "You have just changed the part, and the preview shows no paths. What do you do?",
+        "choices": {
+          "a": "I slice the plate again, after my last change.",
+          "b": "I start a real print to see the paths.",
+          "c": "I close the preview: this part has no paths to show."
+        },
+        "explanation": "The lesson says: “If no paths appear, slice again after the last change.” We do not start the printer to see the paths: “Keep the activity in the software.” And closing the preview teaches you nothing: every sliced part has paths to follow. That’s OK: read the “Slice to observe” and “Follow a layer” steps again."
+      }
+    }
+  ]
+}

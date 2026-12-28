@@ -1,0 +1,69 @@
+{
+  "module": "sketch-to-solid",
+  "lesson": "add-thickness",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que fait l’extrusion à ton esquisse ?",
+        "choices": {
+          "a": "Elle arrondit les coins pointus du rectangle.",
+          "b": "Elle découpe le rectangle en couches pour l’imprimante.",
+          "c": "Elle lui donne de l’épaisseur : elle devient un solide."
+        },
+        "explanation": "La leçon dit : « L’extrusion pousse une esquisse pour lui donner de l’épaisseur : le dessin plat devient un solide, un objet en volume. » Arrondir les coins, c’est un autre outil, que tu verras plus tard. Et découper en couches pour l’imprimante, c’est le travail d’un autre logiciel. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What does Extrude do to your sketch?",
+        "choices": {
+          "a": "It rounds the rectangle’s sharp corners.",
+          "b": "It cuts the rectangle into layers for the printer.",
+          "c": "It gives it thickness: it becomes a solid."
+        },
+        "explanation": "The lesson says: “Extrude pushes a sketch to give it thickness: the flat drawing becomes a solid, an object with volume.” Rounding the corners is another tool, which you will see later. And cutting into layers for the printer is the job of another piece of software. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Au début de la leçon, pourquoi enregistres-tu tout de suite une copie sous un nouveau nom ?",
+        "choices": {
+          "a": "Pour que le fichier de la leçon 2 reste comme il était.",
+          "b": "Pour effacer l’ancien fichier et gagner de la place.",
+          "c": "Parce que l’extrusion ne marche que dans un nouveau fichier."
+        },
+        "explanation": "La leçon dit : « nomme la copie lecon3-plaque.sc, dans le dossier Prométhée-3D. Le fichier lecon2-esquisse.sc reste comme il était. » La copie protège ton travail d’avant : rien n’est effacé. Et l’extrusion n’a pas besoin d’un nouveau fichier : la copie sert seulement à garder l’esquisse de la leçon 2 intacte. Ce n’est pas grave : relis l’étape « Faire une copie »."
+      },
+      "en": {
+        "prompt": "At the start of the lesson, why do you save a copy under a new name straight away?",
+        "choices": {
+          "a": "So that the lesson 2 file stays as it was.",
+          "b": "To delete the old file and free up space.",
+          "c": "Because Extrude only works in a new file."
+        },
+        "explanation": "The lesson says: “name the copy lesson3-plate.sc, in the Prométhée-3D folder. The file lesson2-sketch.sc stays as it was.” The copy protects your earlier work: nothing is deleted. And Extrude does not need a new file: the copy is only there to keep the lesson 2 sketch untouched. That’s OK: read the “Make a copy” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Comment t’installes-tu devant l’écran ?",
+        "choices": {
+          "a": "Penché en avant, le nez près de l’écran pour bien voir.",
+          "b": "Le dos contre le dossier, l’écran à une longueur de bras.",
+          "c": "Allongé sur le lit, l’ordinateur posé sur les genoux."
+        },
+        "explanation": "La règle dit : « Dos contre le dossier, l’écran à une longueur de bras. » Penché tout près de l’écran ou allongé, tu n’es ni dos contre le dossier ni à une longueur de bras. Et si tu as mal : « Mal aux yeux, à la tête ou au dos ? On s’arrête pour aujourd’hui et on le dit à l’adulte. » Ce n’est pas grave : relis l’étape « Sécurité : l’écran »."
+      },
+      "en": {
+        "prompt": "How do you sit in front of the screen?",
+        "choices": {
+          "a": "Leaning forward, nose close to the screen to see well.",
+          "b": "Back against the chair, the screen an arm’s length away.",
+          "c": "Lying on the bed, the computer on your knees."
+        },
+        "explanation": "The rule says: “Back against the chair, the screen an arm’s length away.” Leaning close to the screen or lying down, your back is not against the chair and the screen is not an arm’s length away. And if something hurts: “Sore eyes, head or back? We stop for today and tell the adult.” That’s OK: read the “Safety: the screen” step again."
+      }
+    }
+  ]
+}

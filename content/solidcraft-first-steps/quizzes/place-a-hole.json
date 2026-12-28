@@ -1,0 +1,69 @@
+{
+  "module": "sketch-to-solid",
+  "lesson": "place-a-hole",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Que veut dire Ø10 ?",
+        "choices": {
+          "a": "Un cercle de 10 mm entre son centre et son bord.",
+          "b": "Un cercle de 10 mm de large, mesuré en passant par son centre.",
+          "c": "Un cercle placé à 10 mm du bord de la plaque."
+        },
+        "explanation": "La leçon dit : « Le diamètre est la largeur d’un cercle, mesurée en passant par son centre. » Ø10 se lit donc diamètre 10 : le cercle fait 10 mm de large, d’un bord à l’autre. La distance du centre au bord n’en est que la moitié. Et la place du cercle se règle avec d’autres cotes. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What does Ø10 mean?",
+        "choices": {
+          "a": "A circle 10 mm from its centre to its edge.",
+          "b": "A circle 10 mm wide, measured through its centre.",
+          "c": "A circle placed 10 mm from the edge of the plate."
+        },
+        "explanation": "The lesson says: “The diameter is the width of a circle, measured through its centre.” So Ø10 reads diameter 10: the circle is 10 mm wide, from one edge to the other. The distance from the centre to the edge is only half of that. And the circle’s position is set with other dimensions. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi places-tu le centre du cercle à 20 mm du côté gauche et à 15 mm du bas ?",
+        "choices": {
+          "a": "Pour que le cercle soit au milieu de la plaque.",
+          "b": "Parce que le trou doit toucher le côté gauche de la plaque.",
+          "c": "Parce que SolidCraft n’accepte que ces deux valeurs."
+        },
+        "explanation": "La leçon dit : « 20, c’est la moitié de 40, et 15 la moitié de 30 : le cercle est au milieu. » Ces deux cotes placent le trou à une place exacte, au milieu de la plaque, loin des bords. Et ce ne sont pas les seules valeurs possibles : quand tu en essaies une autre, tu regardes « le cercle glisser ». Ce n’est pas grave : relis les étapes « Placer le centre » et « À toi de choisir »."
+      },
+      "en": {
+        "prompt": "Why do you place the circle’s centre 20 mm from the left side and 15 mm from the bottom?",
+        "choices": {
+          "a": "So that the circle is in the middle of the plate.",
+          "b": "Because the hole must touch the left side of the plate.",
+          "c": "Because SolidCraft only accepts these two values."
+        },
+        "explanation": "The lesson says: “20 is half of 40, and 15 is half of 30: the circle is in the middle.” These two dimensions put the hole in an exact place, in the middle of the plate, away from the edges. And they are not the only possible values: when you try another one, you “watch the circle slide”. That’s OK: read the “Place the centre” and “Your choice” steps again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Au milieu de la leçon arrive la pause des yeux. Que fais-tu ?",
+        "choices": {
+          "a": "Je ferme les yeux devant l’écran et je continue.",
+          "b": "Je regarde un autre écran, de près, pendant la pause.",
+          "c": "Je me lève, je regarde loin et je compte jusqu’à 20."
+        },
+        "explanation": "La leçon dit : « Lève-toi, regarde loin par la fenêtre ou au bout de la pièce et compte jusqu’à 20. Ton travail reste ouvert et t’attend. » On ne reste pas devant l’écran, même les yeux fermés : on se lève. Et on regarde loin, pas un autre écran de près. Si tes yeux te font mal : « Mal aux yeux, à la tête ou au dos ? On s’arrête pour aujourd’hui et on le dit à l’adulte. » Ce n’est pas grave : relis les étapes « Sécurité : l’écran » et « Pause des yeux »."
+      },
+      "en": {
+        "prompt": "Halfway through the lesson comes the eye break. What do you do?",
+        "choices": {
+          "a": "I close my eyes in front of the screen and carry on.",
+          "b": "I look at another screen, up close, during the break.",
+          "c": "I stand up, look far away and count to 20."
+        },
+        "explanation": "The lesson says: “Stand up, look far away through the window or across the room and count to 20. Your work stays open and waits for you.” You do not stay in front of the screen, even with your eyes closed: you stand up. And you look far away, not at another screen up close. If your eyes hurt: “Sore eyes, head or back? We stop for today and tell the adult.” That’s OK: read the “Safety: the screen” and “Eye break” steps again."
+      }
+    }
+  ]
+}

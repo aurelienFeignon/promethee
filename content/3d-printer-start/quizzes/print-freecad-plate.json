@@ -1,0 +1,69 @@
+{
+  "module": "my-own-print",
+  "lesson": "print-freecad-plate",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pendant l’impression, une odeur de brûlé est apparue, puis s’est arrêtée. Peut-on relancer la plaque aujourd’hui ?",
+        "choices": {
+          "a": "Non : ensuite, on ne relance rien pendant la séance.",
+          "b": "Oui, dès que la buse est redescendue sous 45 °C.",
+          "c": "Oui, si l’adulte rebranche la prise et lit l’écran."
+        },
+        "explanation": "La leçon dit : « Fumée, odeur de brûlé ou bruit anormal : tu sors de la pièce. L’adulte débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. » Elle ajoute : « Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. » Elle finit par : « Ensuite, on ne relance rien pendant la séance. » Même si l’odeur s’arrête, même machine froide ou rebranchée, la plaque attend une autre séance. Ce n’est pas grave : relis l’étape « Sécurité : bords coupants et purge chaude »."
+      },
+      "en": {
+        "prompt": "During the print, a burning smell appeared, then stopped. Can we restart the plate today?",
+        "choices": {
+          "a": "No: after that, nothing is restarted during the session.",
+          "b": "Yes, as soon as the nozzle is back below 45 °C.",
+          "c": "Yes, if the adult plugs it back in and reads the screen."
+        },
+        "explanation": "The lesson says: “Smoke, a burning smell or an unusual noise: you leave the room. The adult unplugs the machine at the wall socket or power strip, without opening the machine’s door.” It adds: “If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade.” It ends with: “After that, nothing is restarted during the session.” Even if the smell stops, even with the machine cold or plugged back in, the plate waits for another session. That’s OK: read the “Safety: sharp edges and hot purge” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Quand ajoutes-tu une bordure à ta plaque, dans le trancheur ?",
+        "choices": {
+          "a": "Toujours : elle rend les bords de la plaque plus solides.",
+          "b": "Seulement quand tu imprimes en deux couleurs avec le CANVAS.",
+          "c": "Si le cube s’est décollé : elle aide la pièce à tenir."
+        },
+        "explanation": "La leçon dit : « Si le cube s’est décollé, ajoute une bordure (Type de bordure, en anglais Brim type) : quelques lignes autour de la pièce qui l’aident à tenir. Sinon, n’en mets pas. » La bordure ne se met donc pas toujours, et elle ne dépend pas du nombre de couleurs : elle sert à faire tenir la pièce sur le plateau. Ce n’est pas grave : relis l’étape « Placer et trancher »."
+      },
+      "en": {
+        "prompt": "When do you add a brim to your plate, in the slicer?",
+        "choices": {
+          "a": "Always: it makes the edges of the plate stronger.",
+          "b": "Only when you print in two colours with the CANVAS.",
+          "c": "If the cube came loose: it helps the part stay down."
+        },
+        "explanation": "The lesson says: “If the cube came loose, add a brim (Brim type): a few lines around the part that help it stay down. Otherwise, do not add one.” So the brim is not always added, and it does not depend on the number of colours: it helps the part stay on the bed. That’s OK: read the “Place and slice” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu as imprimé la plaque d’exercice de 40 × 25 × 5 mm. Peut-elle devenir un porte-clés ?",
+        "choices": {
+          "a": "Non : elle n’a pas de trou ; le porte-clés demande la plaque FreeCAD.",
+          "b": "Oui : il suffit de passer l’anneau autour d’un de ses coins.",
+          "c": "Oui, si elle mesure bien 40 × 25 mm à 0,2 mm près."
+        },
+        "explanation": "La leçon dit, pour la plaque d’exercice : « Elle n’a pas de trou : elle ne deviendra pas un porte-clés. » Et : « Le porte-clés demande la plaque FreeCAD. » L’anneau passe dans un trou, pas autour d’un coin. Une plaque bien mesurée reste une plaque sans trou. Ce n’est pas grave : relis les étapes « Choisir la plaque » et « Contrôler la plaque »."
+      },
+      "en": {
+        "prompt": "You printed the 40 × 25 × 5 mm practice plate. Can it become a key ring?",
+        "choices": {
+          "a": "No: it has no hole; the key ring needs the FreeCAD plate.",
+          "b": "Yes: you just put the ring around one of its corners.",
+          "c": "Yes, if it really measures 40 × 25 mm within 0.2 mm."
+        },
+        "explanation": "The lesson says, about the practice plate: “It has no hole: it will not become a key ring.” And: “The key ring needs the FreeCAD plate.” The ring goes through a hole, not around a corner. A well-measured plate is still a plate without a hole. That’s OK: read the “Choose the plate” and “Check the plate” steps again."
+      }
+    }
+  ]
+}

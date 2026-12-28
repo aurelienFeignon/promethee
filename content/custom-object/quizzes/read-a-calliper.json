@@ -1,0 +1,69 @@
+{
+  "module": "measure-the-world",
+  "lesson": "read-a-calliper",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Quelqu’un a peut-être avalé la pile bouton d’un pied à coulisse numérique. Que faut-il faire ?",
+        "choices": {
+          "a": "Attendre de voir si ça fait mal au ventre, puis appeler.",
+          "b": "Appeler le 15 immédiatement, même si la pile est usée.",
+          "c": "Rien de spécial, si la pile est usée et ne marche plus."
+        },
+        "explanation": "La règle de sécurité le dit : « Une pile bouton avalée, ou peut-être avalée, est une urgence : on appelle le 15 immédiatement, même si la pile est usée. » On n’attend pas de voir si ça fait mal : on appelle tout de suite. Et une pile usée compte aussi : c’est écrit en toutes lettres. C’est pour cela que, sur un pied numérique, « son couvercle reste fermé ». Ce n’est pas grave : relis l’étape « Sécurité : les becs pointus et la pile »."
+      },
+      "en": {
+        "prompt": "Someone may have swallowed the button battery of a digital calliper. What must be done?",
+        "choices": {
+          "a": "Wait to see if their tummy hurts, then call.",
+          "b": "Call 15 immediately, even if the battery is used.",
+          "c": "Nothing special, if the battery is used and no longer works."
+        },
+        "explanation": "The safety rule says: “A button battery swallowed, or maybe swallowed, is an emergency: call 15 immediately, even if the battery is used.” We do not wait to see if it hurts: we call straight away. And a used battery counts too: it is written in full. That is why, on a digital calliper, “its cover stays closed”. That’s OK: read the “Safety: the pointed jaws and the battery” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Sur un pied à vernier, tu lis 23 mm sur la grande règle, et le trait 2 du vernier est aligné. Quelle est la mesure ?",
+        "choices": {
+          "a": "23,2 mm.",
+          "b": "25 mm.",
+          "c": "2,3 mm."
+        },
+        "explanation": "La leçon donne cet exemple : « 23 mm sur la règle et le trait 2 aligné, cela fait 23,2 mm. » La grande règle donne les millimètres entiers, 23, et le trait aligné donne les dixièmes : « Son numéro donne les dixièmes. » On n’additionne pas 23 et 2, ce qui ferait 25 mm. Et 2,3 mm oublie les 23 millimètres entiers lus sur la règle. Ce n’est pas grave : relis l’étape « Lire une mesure »."
+      },
+      "en": {
+        "prompt": "On a vernier calliper, you read 23 mm on the large ruler, and line 2 of the vernier is lined up. What is the measurement?",
+        "choices": {
+          "a": "23.2 mm.",
+          "b": "25 mm.",
+          "c": "2.3 mm."
+        },
+        "explanation": "The lesson gives this example: “23 mm on the ruler and line 2 lined up makes 23.2 mm.” The large ruler gives the whole millimetres, 23, and the lined-up line gives the tenths: “Its number gives the tenths.” We do not add 23 and 2, which would make 25 mm. And 2.3 mm forgets the 23 whole millimetres read on the ruler. That’s OK: read the “Read a measurement” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu mesures la pièce de 1 € et tu lis 25,8 mm, loin de la plage attendue. Que fais-tu ?",
+        "choices": {
+          "a": "Je note 25,8 mm : l’outil a forcément raison, même la première fois.",
+          "b": "Je serre les becs plus fort sur la pièce, puis je relis.",
+          "c": "Je vérifie le zéro et la position des becs, puis je recommence."
+        },
+        "explanation": "La leçon le dit : « Si ta mesure de la pièce sort de cette plage, recommence en vérifiant le zéro et la position des becs : ça arrive souvent la première fois. » La plage attendue va de 23,1 à 23,4 mm : une mesure de 25,8 mm ne se note pas telle quelle. Serrer plus fort n’aide pas : les becs doivent toucher la pièce « sans serrer fort », droits et pas de travers. Ce n’est pas grave : relis l’étape « Vérifier le résultat »."
+      },
+      "en": {
+        "prompt": "You measure the 1 € coin and read 25.8 mm, far from the expected range. What do you do?",
+        "choices": {
+          "a": "I write down 25.8 mm: the tool is always right, even the first time.",
+          "b": "I squeeze the jaws harder on the coin, then read again.",
+          "c": "I check the zero and the position of the jaws, then try again."
+        },
+        "explanation": "The lesson says: “If your coin measurement is outside this range, try again, checking the zero and the position of the jaws: it often happens the first time.” The expected range goes from 23.1 to 23.4 mm: a reading of 25.8 mm is not written down as it is. Squeezing harder does not help: the jaws should touch the coin “without squeezing hard”, straight and not crooked. That’s OK: read the “Check the result” step again."
+      }
+    }
+  ]
+}

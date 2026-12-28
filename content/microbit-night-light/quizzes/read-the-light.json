@@ -1,0 +1,69 @@
+{
+  "module": "sense-the-light",
+  "lesson": "read-the-light",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu veux éclairer la carte avec une lampe allumée. Comment fais-tu ?",
+        "choices": {
+          "a": "J’approche la carte de la lampe, sans toucher l’ampoule ni l’abat-jour.",
+          "b": "Je pose la carte contre l’ampoule pour avoir plus de lumière.",
+          "c": "Je regarde l’ampoule de près pour voir si elle éclaire bien."
+        },
+        "explanation": "La leçon dit : « Près d’une lampe, sans toucher l’ampoule ni l’abat-jour : une ampoule allumée peut être très chaude. Ne regarde jamais le soleil ni une lampe de près. » Poser la carte contre l’ampoule, c’est toucher une ampoule qui peut être très chaude. Et regarder une lampe de près, c’est « jamais ». Ce n’est pas grave : relis l’étape « Sécurité : la carte, les piles et la lumière »."
+      },
+      "en": {
+        "prompt": "You want to light up the board with a lamp that is on. How do you do it?",
+        "choices": {
+          "a": "I bring the board near the lamp, without touching the bulb or the lampshade.",
+          "b": "I hold the board against the bulb to get more light.",
+          "c": "I look at the bulb up close to see if it shines well."
+        },
+        "explanation": "The lesson says: “Near a lamp, without touching the bulb or the lampshade: a lit bulb can be very hot. Never look at the sun or at a lamp up close.” Holding the board against the bulb means touching a bulb that can be very hot. And looking at a lamp up close is “Never”. That’s OK: read the “Safety: the board, the batteries and the light” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "La carte mesure un niveau de lumière de 0 à 255. Que veulent dire 0 et 255 ?",
+        "choices": {
+          "a": "0 : lumière très forte ; 255 : noir complet.",
+          "b": "0 : carte éteinte ; 255 : carte allumée.",
+          "c": "0 : noir complet ; 255 : lumière très forte."
+        },
+        "explanation": "La leçon dit : « afficher le niveau d’intensité lumineuse mesuré par la carte, de 0 (noir complet) à 255 (lumière très forte) ». C’est donc l’inverse du premier choix. Et ce nombre ne dit pas si la carte est allumée : une carte éteinte n’affiche rien du tout. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "The board measures a light level from 0 to 255. What do 0 and 255 mean?",
+        "choices": {
+          "a": "0: very strong light; 255: total darkness.",
+          "b": "0: board switched off; 255: board switched on.",
+          "c": "0: total darkness; 255: very strong light."
+        },
+        "explanation": "The lesson says: “show the light level measured by the board, from 0 (total darkness) to 255 (very strong light)”. So it is the opposite of the first choice. And this number does not tell you whether the board is on: a board that is off shows nothing at all. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "La carte sur piles affiche le niveau de lumière. Tu mets ta main au-dessus de l’écran, sans le toucher. Que fait le nombre ?",
+        "choices": {
+          "a": "Il monte.",
+          "b": "Il baisse.",
+          "c": "Il ne change pas."
+        },
+        "explanation": "La leçon dit : « La carte sur piles affiche un nombre qui baisse sous ta main et monte près de la fenêtre. » Ta main fait de l’ombre sur les LED, qui sentent la lumière : le nombre baisse. Il monte près de la fenêtre, pas sous ta main. Et il change, puisque la lumière change. Ce n’est pas grave : relis l’étape « Vérifier le résultat »."
+      },
+      "en": {
+        "prompt": "The board on batteries shows the light level. You hold your hand over the display, without touching it. What does the number do?",
+        "choices": {
+          "a": "It goes up.",
+          "b": "It goes down.",
+          "c": "It does not change."
+        },
+        "explanation": "The lesson says: “The board on batteries shows a number that goes down under your hand and up near the window.” Your hand shades the LEDs, which sense light: the number goes down. It goes up near the window, not under your hand. And it changes, because the light changes. That’s OK: read the “Check the result” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "my-night-light",
+  "lesson": "tune-my-night-light",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Ta veilleuse s’allume aussi à la lumière. Que fais-tu de ton seuil ?",
+        "choices": {
+          "a": "Je monte mon seuil.",
+          "b": "Je garde mon seuil.",
+          "c": "Je baisse mon seuil."
+        },
+        "explanation": "La leçon dit : « elle s’allume aussi à la lumière : baisse ton seuil ». Monter le seuil, c’est pour l’autre cas : « elle reste éteinte dans le noir : monte-le ». Et on le garde seulement quand « elle marche bien ». Ce n’est pas grave : relis l’étape « À toi de choisir »."
+      },
+      "en": {
+        "prompt": "Your night light also switches on in the light. What do you do with your threshold?",
+        "choices": {
+          "a": "I raise my threshold.",
+          "b": "I keep my threshold.",
+          "c": "I lower my threshold."
+        },
+        "explanation": "The lesson says: “it also switches on in the light: lower your threshold”. Raising it is for the other case: “it stays off in the dark: raise it”. And you keep it only when “it works well”. That’s OK: read the “Your choice” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu veux changer le programme de ta veilleuse. Que fais-tu avant de brancher le câble USB ?",
+        "choices": {
+          "a": "Je laisse la carte et ses piles dans le boîtier, et je branche le câble.",
+          "b": "Je débranche les piles, puis je sors la carte du boîtier.",
+          "c": "Je sors la carte du boîtier en laissant ses piles branchées."
+        },
+        "explanation": "La leçon dit : « Piles débranchées avant de brancher le câble USB. » Puis : « Débranche les piles, puis sors la carte du boîtier. » Brancher le câble avec les piles, c’est l’inverse de la règle. Et sortir la carte d’abord, piles branchées, c’est manipuler une carte allumée, qu’on touche le moins possible. Ce n’est pas grave : relis l’étape « Reprogrammer »."
+      },
+      "en": {
+        "prompt": "You want to change your night light’s program. What do you do before plugging in the USB cable?",
+        "choices": {
+          "a": "I leave the board and its batteries in the case and plug in the cable.",
+          "b": "I unplug the batteries, then I take the board out of the case.",
+          "c": "I take the board out of the case with its batteries still plugged in."
+        },
+        "explanation": "The lesson says: “Batteries unplugged before you plug in the USB cable.” Then: “Unplug the batteries, then take the board out of the case.” Plugging in the cable with the batteries is the opposite of the rule. And taking the board out first, batteries plugged in, means handling a board that is on, which you touch as little as possible. That’s OK: read the “Reprogram” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Dans le noir, ta veilleuse s’allume et s’éteint toute seule. Que se passe-t-il peut-être ?",
+        "choices": {
+          "a": "La lumière des LED rebondit dans le boîtier.",
+          "b": "Les piles sont posées à l’envers dans leur boîtier.",
+          "c": "Le programme s’est effacé de la carte."
+        },
+        "explanation": "La leçon dit : « Si la veilleuse s’allume et s’éteint toute seule dans le noir, la lumière des LED rebondit peut-être dans le boîtier : baisse la luminosité ». La lumière des LED, renvoyée par le boîtier, fait monter la mesure : la carte croit qu’il fait clair et efface l’écran, puis il refait noir et elle rallume. Une veilleuse qui s’allume dans le noir a des piles qui marchent : ce n’est pas leur sens qui la fait clignoter. Et un programme effacé ne l’allumerait plus du tout. Si elle clignote encore, demande de l’aide à l’adulte. Ce n’est pas grave : relis l’étape « Réessayer dans le noir »."
+      },
+      "en": {
+        "prompt": "In the dark, your night light switches on and off by itself. What may be happening?",
+        "choices": {
+          "a": "The light of the LEDs is bouncing inside the case.",
+          "b": "The batteries are in the wrong way round in their holder.",
+          "c": "The program has been wiped from the board."
+        },
+        "explanation": "The lesson says: “If the night light switches on and off by itself in the dark, the light of the LEDs may be bouncing inside the case: lower the brightness”. The light of the LEDs, sent back by the case, makes the measurement go up: the board thinks it is light and clears the display, then it is dark again and it switches back on. A night light that lights up in the dark has batteries that work: their direction is not what makes it blink. And a wiped program would not light it up at all. If it still flickers, ask the adult for help. That’s OK: read the “Try again in the dark” step again."
+      }
+    }
+  ]
+}

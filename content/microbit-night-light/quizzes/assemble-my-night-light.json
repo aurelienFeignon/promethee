@@ -1,0 +1,69 @@
+{
+  "module": "my-night-light",
+  "lesson": "assemble-my-night-light",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "L’impression du boîtier est finie. Quand l’adulte peut-il ouvrir la porte de l’imprimante ?",
+        "choices": {
+          "a": "Tout de suite : l’impression est terminée, plus rien ne bouge.",
+          "b": "Après avoir lu l’écran : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C.",
+          "c": "Dès que la machine est éteinte : elle est alors froide."
+        },
+        "explanation": "La leçon dit : « On n’ouvre la porte qu’après avoir lu l’écran : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C. » Une impression finie ne veut pas dire une machine froide : c’est l’écran qui donne les températures. Éteinte non plus : la règle 2 d’« Imprimer le boîtier » dit : « Une machine éteinte peut encore être chaude. » S’il fait encore trop chaud, « attends et relis ». Ce n’est pas grave : relis l’étape « Sécurité : attendre le froid, puis la carte et les piles »."
+      },
+      "en": {
+        "prompt": "The case has finished printing. When can the adult open the printer door?",
+        "choices": {
+          "a": "Straight away: the print is over, nothing moves any more.",
+          "b": "After reading the screen: no print running, nozzle below 45 °C, bed below 40 °C.",
+          "c": "As soon as the machine is switched off: it is cold then."
+        },
+        "explanation": "The lesson says: “The door is opened only after reading the screen: no print running, nozzle below 45 °C, bed below 40 °C.” A finished print does not mean a cold machine: the screen gives the temperatures. Switched off does not either: rule 2 of “Print the case” says: “A machine that is switched off can still be hot.” If it is still too hot, “wait and read again”. That’s OK: read the “Safety: wait for the cold, then the board and the batteries” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Dans quel ordre montes-tu ta veilleuse ?",
+        "choices": {
+          "a": "Je pose la carte dans le boîtier, puis je branche les piles.",
+          "b": "Je branche les piles, puis je pose la carte dans le boîtier.",
+          "c": "Je branche le câble USB, puis je pose la carte dans le boîtier."
+        },
+        "explanation": "La leçon dit : « Pose la carte dans le boîtier, l’écran de LED tourné vers le dessus, puis branche les piles. » Les piles viennent donc après la carte, pas avant : la carte allumée, on la touche le moins possible. Et pas de câble USB ici : « La carte contient ton programme veilleuse. » Ce n’est pas grave : relis l’étape « Monter la veilleuse »."
+      },
+      "en": {
+        "prompt": "In which order do you assemble your night light?",
+        "choices": {
+          "a": "I put the board in the case, then I plug in the batteries.",
+          "b": "I plug in the batteries, then I put the board in the case.",
+          "c": "I plug in the USB cable, then I put the board in the case."
+        },
+        "explanation": "The lesson says: “Put the board in the case, LED display facing the top, then plug in the batteries.” So the batteries come after the board, not before: when the board is on, you touch it as little as possible. And no USB cable here: “The board holds your nightlight program.” That’s OK: read the “Assemble the night light” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Dans le boîtier, le fil des piles devient chaud. Que fais-tu ?",
+        "choices": {
+          "a": "Je décoince le fil en tirant doucement dessus, pour qu’il refroidisse.",
+          "b": "Je sors tout de suite la carte du boîtier pour voir d’où vient la chaleur.",
+          "c": "Je ne touche plus rien, je m’éloigne et j’appelle l’adulte."
+        },
+        "explanation": "La leçon dit : « un fil pincé peut s’abîmer et chauffer. » Et si la carte, les piles ou leur fil deviennent chauds : « ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. » Tirer sur le fil ou sortir la carte, c’est encore toucher. C’est l’adulte qui débranche, sans tirer sur les fils. Ce n’est pas grave : relis l’étape « Sécurité : attendre le froid, puis la carte et les piles »."
+      },
+      "en": {
+        "prompt": "Inside the case, the battery wire gets hot. What do you do?",
+        "choices": {
+          "a": "I free the wire by pulling gently on it, so it cools down.",
+          "b": "I take the board out of the case straight away to see where the heat comes from.",
+          "c": "I stop touching anything, move away and call the adult."
+        },
+        "explanation": "The lesson says: “a pinched wire can get damaged and heat up.” And if the board, the batteries or their wire get hot: “stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.” Pulling on the wire or taking the board out is still touching. The adult unplugs, without pulling the wires. That’s OK: read the “Safety: wait for the cold, then the board and the batteries” step again."
+      }
+    }
+  ]
+}

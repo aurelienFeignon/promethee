@@ -1,0 +1,69 @@
+{
+  "module": "model-and-print",
+  "lesson": "start-full-print",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "L’éprouvette t’a fait augmenter le jeu de 0,2 mm de chaque côté. Ton logement faisait 41,0 mm. Quelle cote écris-tu ?",
+        "choices": {
+          "a": "41,2 mm.",
+          "b": "40,6 mm.",
+          "c": "41,4 mm."
+        },
+        "explanation": "La leçon donne cet exemple : « Si tu as changé le jeu, double-clique sur l’esquisse du logement et remplace les cotes, par exemple 41,0 par 41,4 mm. » 0,2 mm de chaque côté, sur deux côtés, font 0,4 mm de plus : 41,0 + 0,4 = 41,4 mm. Avec 41,2 mm, un seul côté est compté. Avec 40,6 mm, le jeu est enlevé au lieu d’être ajouté. Ce n’est pas grave : relis l’étape « Corriger la cote »."
+      },
+      "en": {
+        "prompt": "The test piece made you increase the clearance by 0.2 mm on each side. Your recess was 41.0 mm. Which dimension do you write?",
+        "choices": {
+          "a": "41.2 mm.",
+          "b": "40.6 mm.",
+          "c": "41.4 mm."
+        },
+        "explanation": "The lesson gives this example: “If you changed the clearance, double-click the recess sketch and replace the dimensions, for example 41.0 with 41.4 mm.” 0.2 mm on each side, over two sides, makes 0.4 mm more: 41.0 + 0.4 = 41.4 mm. With 41.2 mm, only one side is counted. With 40.6 mm, the clearance is taken away instead of added. That’s OK: read the “Correct the dimension” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi ton support n’a-t-il besoin d’aucun support d’impression ?",
+        "choices": {
+          "a": "Parce que le trancheur n’en ajoute jamais, quelle que soit la forme.",
+          "b": "Le fond est sur le plateau et le logement s’ouvre vers le haut.",
+          "c": "Parce que l’éprouvette a déjà été imprimée juste avant lui."
+        },
+        "explanation": "La leçon l’explique : « Le fond est posé sur le plateau et le logement est ouvert vers le haut : ainsi, il n’y a besoin d’aucun support d’impression, ces petites colonnes provisoires que le trancheur ajoute sous les parties en l’air. » Ton support n’a pas de partie en l’air : c’est sa position qui compte. Le trancheur en ajoute bien, mais seulement « sous les parties en l’air ». L’éprouvette, elle, sert à régler le jeu, pas à éviter les supports d’impression. Ce n’est pas grave : relis l’étape « Trancher et lire la durée »."
+      },
+      "en": {
+        "prompt": "Why does your holder need no print supports?",
+        "choices": {
+          "a": "Because the slicer never adds any, whatever the shape.",
+          "b": "The floor is on the bed and the recess opens upwards.",
+          "c": "Because the test piece was already printed just before it."
+        },
+        "explanation": "The lesson explains: “The floor lies on the bed and the recess opens upwards: this way, no print supports are needed, those small temporary columns the slicer adds under parts hanging in the air.” Your holder has no part hanging in the air: its position is what counts. The slicer does add supports, but only “under parts hanging in the air”. The test piece is used to set the clearance, not to avoid print supports. That’s OK: read the “Slice and read the time” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "L’impression de ton support va durer plusieurs heures. Quand l’adulte peut-il la lancer ?",
+        "choices": {
+          "a": "Quand un adulte reste à la maison jusqu’à la fin, et pas la nuit.",
+          "b": "Le soir, pour que le support soit prêt au réveil le lendemain.",
+          "c": "Juste avant de sortir, pour gagner du temps sur la journée."
+        },
+        "explanation": "La règle : « Pas d’impression la nuit ni sans adulte à la maison. » Pendant l’impression, « Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps. » Lancer le soir, c’est imprimer la nuit ; lancer avant de sortir, c’est imprimer sans adulte. Ce n’est pas grave : relis l’étape « Sécurité : porte fermée, l’adulte aux commandes »."
+      },
+      "en": {
+        "prompt": "Your holder will take several hours to print. When can the adult start it?",
+        "choices": {
+          "a": "When an adult stays at home until the end, and not at night.",
+          "b": "In the evening, so the holder is ready when you wake up the next day.",
+          "c": "Just before going out, to save time in the day."
+        },
+        "explanation": "The rule: “No printing at night or without an adult at home.” During the print, “An adult stays in the house until the end and checks on the machine from time to time.” Starting in the evening means printing at night; starting before going out means printing without an adult. That’s OK: read the “Safety: door closed, the adult at the controls” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "get-to-know-the-board",
+  "lesson": "open-makecode",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Dans MakeCode, tu vois le bouton « Partager ». Que fais-tu ?",
+        "choices": {
+          "a": "Je clique dessus pour garder mon projet.",
+          "b": "Je clique dessus pour montrer mon projet à l’adulte.",
+          "c": "Je n’y clique pas : il met mon projet sur Internet."
+        },
+        "explanation": "La leçon dit, à propos de « Partager » : « ce bouton met ton projet sur Internet. » Pour garder ton projet, tu n’as rien à faire : « MakeCode enregistre le projet tout seul. » Et l’adulte est à côté de toi : tu lui montres ton écran, sans passer par Internet. Ce n’est pas grave : relis l’étape « Sécurité : l’écran et Internet »."
+      },
+      "en": {
+        "prompt": "In MakeCode, you see the “Share” button. What do you do?",
+        "choices": {
+          "a": "I click it to keep my project.",
+          "b": "I click it to show my project to the adult.",
+          "c": "I do not click it: it puts my project on the Internet."
+        },
+        "explanation": "The lesson says, about “Share”: “this button puts your project on the Internet.” To keep your project, you have nothing to do: “MakeCode saves the project by itself.” And the adult is next to you: you show them your screen, without going through the Internet. That’s OK: read the “Safety: the screen and the Internet” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que fait le bloc « toujours » ?",
+        "choices": {
+          "a": "Il répète sans arrêt ce qu’il contient : c’est une boucle.",
+          "b": "Il fait une seule fois ce qu’il contient, au démarrage.",
+          "c": "Il garde ton projet enregistré pour toujours."
+        },
+        "explanation": "La leçon dit que « toujours », c’est « ce qu’elle répète sans arrêt. Une répétition sans fin s’appelle une boucle. » Ce que la carte fait une seule fois en s’allumant, c’est le bloc « au démarrage ». Et ce n’est pas un bloc qui enregistre ton projet : « MakeCode enregistre le projet tout seul. » Ce n’est pas grave : relis l’étape « Découvrir l’éditeur »."
+      },
+      "en": {
+        "prompt": "What does the “forever” block do?",
+        "choices": {
+          "a": "It repeats what is inside it non-stop: it is a loop.",
+          "b": "It does what is inside it only once, at start.",
+          "c": "It keeps your project saved forever."
+        },
+        "explanation": "The lesson says that “forever” is “what it repeats non-stop. An endless repetition is called a loop.” What the board does only once when it switches on is the “on start” block. And it is not a block that saves your project: “MakeCode saves the project by itself.” That’s OK: read the “Discover the editor” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "À quoi sert le simulateur de MakeCode ?",
+        "choices": {
+          "a": "À envoyer ton programme sur la vraie carte.",
+          "b": "À faire tourner ton programme sans la vraie carte.",
+          "c": "À choisir la langue de la page."
+        },
+        "explanation": "La leçon dit : « le simulateur : une carte dessinée qui fait tourner ton programme sans la vraie carte. » Aujourd’hui, « La vraie carte reste rangée » : rien ne part sur elle. Pour la langue, c’est autre chose : la roue dentée en haut à droite, puis Language. Ce n’est pas grave : relis l’étape « Découvrir l’éditeur »."
+      },
+      "en": {
+        "prompt": "What is the MakeCode simulator for?",
+        "choices": {
+          "a": "To send your program to the real board.",
+          "b": "To run your program without the real board.",
+          "c": "To choose the language of the page."
+        },
+        "explanation": "The lesson says: “the simulator: a drawn board that runs your program without the real board.” Today, “The real board stays put away”: nothing is sent to it. The language is something else: the gear wheel at the top right, then Language. That’s OK: read the “Discover the editor” step again."
+      }
+    }
+  ]
+}

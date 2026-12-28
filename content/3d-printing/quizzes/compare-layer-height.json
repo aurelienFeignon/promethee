@@ -1,0 +1,69 @@
+{
+  "module": "first-slices",
+  "lesson": "compare-layer-height",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Qu’appelle-t-on la hauteur de couche ?",
+        "choices": {
+          "a": "La hauteur totale de la pièce, en millimètres.",
+          "b": "Le nombre de couches que compte la pièce.",
+          "c": "L’épaisseur prévue pour chaque passage complet du matériau."
+        },
+        "explanation": "La leçon la définit ainsi : « La hauteur de couche, en millimètres, est l’épaisseur prévue pour chaque passage complet du matériau. » Ce n’est pas la hauteur de toute la pièce, qui est faite de nombreuses couches. Et ce n’est pas le nombre de couches : celui-là, tu le lis à part dans l’aperçu. Ce n’est pas grave : relis l’étape « Choisir les états à comparer »."
+      },
+      "en": {
+        "prompt": "What is layer height?",
+        "choices": {
+          "a": "The total height of the part, in millimetres.",
+          "b": "The number of layers in the part.",
+          "c": "The planned thickness of each full pass of material."
+        },
+        "explanation": "The lesson defines it like this: “Layer height, measured in millimetres, is the planned thickness of each full pass of material.” It is not the height of the whole part, which is made of many layers. And it is not the number of layers: you read that one separately in Preview. That’s OK: read the “Choose the two settings” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu compares deux hauteurs de couche. Que gardes-tu identique entre les deux versions ?",
+        "choices": {
+          "a": "La même plaque, la même orientation et le même profil.",
+          "b": "Rien : on change plusieurs réglages pour voir plus d’effets.",
+          "c": "La même plaque seulement : l’orientation peut changer."
+        },
+        "explanation": "La leçon dit : « Garde la même plaque, la même orientation et le même profil. » Tu changes un seul réglage, la hauteur de couche : ainsi, la différence que tu vois vient de lui. Si tu changeais aussi l’orientation ou d’autres réglages, tu ne saurais plus lequel a causé l’effet. Ce n’est pas grave : relis l’étape « Choisir les états à comparer »."
+      },
+      "en": {
+        "prompt": "You are comparing two layer heights. What do you keep the same in both versions?",
+        "choices": {
+          "a": "The same plate, orientation and profile.",
+          "b": "Nothing: we change several settings to see more effects.",
+          "c": "Only the same plate: the orientation can change."
+        },
+        "explanation": "The lesson says: “Keep the same plate, orientation and profile.” You change only one setting, the layer height: that way, the difference you see comes from it. If you also changed the orientation or other settings, you could no longer tell which one caused the effect. That’s OK: read the “Choose the two settings” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Avec des couches plus fines, que montre généralement l’aperçu ?",
+        "choices": {
+          "a": "Moins de couches, car chaque couche est plus fine.",
+          "b": "Davantage de couches que la version aux couches épaisses.",
+          "c": "Le même nombre de couches : seule leur épaisseur change."
+        },
+        "explanation": "Le résultat attendu dit : « La version avec des couches plus fines en demande généralement davantage. » Pour monter à la même hauteur avec des couches plus fines, il en faut plus. Le nombre ne reste pas le même. N’attends pas un calcul exact : « Compare la tendance plutôt que d’attendre un doublement exact, car la première couche et les arrondis influencent le total. » Ce n’est pas grave : relis l’étape « Faire une prédiction »."
+      },
+      "en": {
+        "prompt": "With finer layers, what does the preview generally show?",
+        "choices": {
+          "a": "Fewer layers, because each layer is thinner.",
+          "b": "More layers than the version with thicker layers.",
+          "c": "The same number of layers: only their thickness changes."
+        },
+        "explanation": "The expected result says: “The version with finer layers generally needs more layers.” To reach the same height with finer layers, you need more of them. The count does not stay the same. Do not expect an exact calculation: “Compare the trend without expecting an exact doubling, because first-layer settings and rounding affect the total.” That’s OK: read the “Make a prediction” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "prepare-workshop",
+  "lesson": "first-boot-calibration",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pendant la calibration, de la fumée sort de la machine. Que fais-tu ?",
+        "choices": {
+          "a": "J’ouvre la porte de la machine pour faire sortir la fumée.",
+          "b": "J’attends la fin de la calibration, puis je préviens l’adulte.",
+          "c": "Je sors de la pièce et je préviens l’adulte."
+        },
+        "explanation": "La leçon dit : « Bruit anormal, odeur de brûlé ou fumée : tu sors de la pièce et tu préviens l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. » Personne n’ouvre la porte de la machine, et on n’attend pas la fin : tu sors tout de suite. « Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance. » Ce n’est pas grave : relis l’étape « Sécurité : la machine bouge et chauffe seule »."
+      },
+      "en": {
+        "prompt": "During calibration, smoke comes out of the machine. What do you do?",
+        "choices": {
+          "a": "I open the machine’s door to let the smoke out.",
+          "b": "I wait until calibration ends, then tell the adult.",
+          "c": "I leave the room and tell the adult."
+        },
+        "explanation": "The lesson says: “An unusual noise, a burning smell or smoke: you leave the room and tell the adult. They unplug the machine at the wall socket or power strip, without opening the machine’s door.” Nobody opens the machine’s door, and we do not wait for the end: you leave straight away. “If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade. After that, nothing is restarted during the session.” That’s OK: read the “Safety: the machine moves and heats by itself” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Au premier démarrage, l’écran propose de lier un compte. Que faites-vous ?",
+        "choices": {
+          "a": "Vous cherchez une option pour passer : tu la montres, l’adulte la touche.",
+          "b": "Tu crées un compte à ton nom pour pouvoir continuer l’assistant.",
+          "c": "Tu touches l’écran pour accepter, puisque l’adulte est à côté de toi."
+        },
+        "explanation": "La leçon dit : « La procédure en réseau local d’Elegoo n’exige aucun compte. Cherchez ensemble une option pour passer cette étape : tu la montres du doigt, sans toucher, et c’est l’adulte qui la touche. » Elle dit aussi : « On ne crée jamais de compte à ton nom. » Même avec l’adulte à côté, tu ne touches pas l’écran : « Seul l’adulte touche l’écran ». Ce n’est pas grave : relis l’étape « Suivre l’assistant de démarrage »."
+      },
+      "en": {
+        "prompt": "On first start-up, the screen offers to link an account. What do you do?",
+        "choices": {
+          "a": "You look for an option to skip: you point to it, the adult touches it.",
+          "b": "You create an account in your name so you can go on with the wizard.",
+          "c": "You touch the screen to accept, since the adult is next to you."
+        },
+        "explanation": "The lesson says: “Elegoo’s local network procedure does not need an account. Look together for an option to skip this step: you point to it, without touching, and the adult touches it.” It also says: “An account is never created in your name.” Even with the adult next to you, you do not touch the screen: “Only the adult touches the screen”. That’s OK: read the “Follow the start-up wizard” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que fait la calibration automatique de la machine ?",
+        "choices": {
+          "a": "Elle met à jour le micrologiciel, le programme de la machine.",
+          "b": "Elle choisit toute seule la langue de l’écran.",
+          "c": "Elle mesure le plateau et règle la hauteur de la buse."
+        },
+        "explanation": "La leçon dit : « La calibration règle la machine toute seule : elle mesure le plateau en 121 points et règle la hauteur de la buse. » La mise à jour du micrologiciel, c’est autre chose : l’adulte la fait seul, avant la séance. Et la langue, c’est l’adulte qui la choisit à l’écran, au début de la leçon. Ce n’est pas grave : relis l’étape « Lancer la calibration »."
+      },
+      "en": {
+        "prompt": "What does the machine’s automatic calibration do?",
+        "choices": {
+          "a": "It updates the firmware, the program of the machine.",
+          "b": "It chooses the screen language by itself.",
+          "c": "It measures the bed and sets the nozzle height."
+        },
+        "explanation": "The lesson says: “Calibration sets the machine up by itself: it measures the bed at 121 points and sets the nozzle height.” Updating the firmware is something else: the adult does it alone, before the session. And the language is chosen on the screen by the adult, at the start of the lesson. That’s OK: read the “Start the calibration” step again."
+      }
+    }
+  ]
+}
