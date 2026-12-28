@@ -126,13 +126,17 @@ describe('POST …/quiz/attempts', () => {
   it('gives neither points nor badges for the quiz of a lesson of no tool', async () => {
     const { cookie } = await harness.signIn('CHILD')
     const rewards = () => harness.send('GET', '/me/rewards', { cookie })
-    const before = (await rewards()).json()
+    const first = await rewards()
+    expect(first.statusCode).toBe(200)
+    const before = first.json()
     expect((await attempt(cookie, ['a', 'b', 'c'])).json().passed).toBe(true)
     expect((await read(cookie)).json()).toMatchObject({
       opensTool: false,
       passed: true,
     })
-    expect((await rewards()).json()).toEqual(before)
+    const after = await rewards()
+    expect(after.statusCode).toBe(200)
+    expect(after.json()).toEqual(before)
   })
 
   it('corrects an attempt, explains only the wrong answers, keeps the last one', async () => {

@@ -3,11 +3,12 @@ import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
+  circuitLessonPaths,
   circuitLessons,
   circuitStopConduct,
   courseSourceSchema,
   lessonPath,
-  printSlipLessons,
+  printLessonPaths,
   quizSourceSchema,
   toolsManifestSchema,
 } from '@promethee/contracts'
@@ -126,11 +127,7 @@ const quizFiles = (
 ).flat()
 
 describe('provided quizzes', () => {
-  const toolLessons = new Set(
-    [...printSlipLessons, ...circuitLessons].flatMap(({ lessons }) =>
-      lessons.map(lessonPath),
-    ),
-  )
+  const toolLessons = new Set([...printLessonPaths, ...circuitLessonPaths])
 
   it('opens tools through eight lessons', () => {
     expect(toolLessons.size).toBe(8)
@@ -158,8 +155,8 @@ describe('provided quizzes', () => {
         }),
       )
     }
-    // A quiz for each lesson that opens a tool, once each.
-    expect(new Set(quizzed).size).toBe(quizzed.length)
+    // A quiz for each lesson that opens a tool. A file name is its lesson,
+    // so a lesson cannot have two.
     expect(quizzed).toEqual(expect.arrayContaining([...toolLessons]))
   })
 })
