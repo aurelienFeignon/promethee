@@ -11,7 +11,7 @@
           "b": "La manette est cassée.",
           "c": "Le décor penche."
         },
-        "explanation": "La leçon dit : « Quand l’avant du drone est tourné vers toi, la gauche et la droite s’inversent : c’est normal, tout le monde s’y trompe au début. » La manette n’est pas cassée et le décor ne penche pas : tourne le drone avec le lacet pour qu’il te montre son dos. Ce n’est pas grave : relis l’étape « Voler le parcours »."
+        "explanation": "La leçon dit : « Quand l’avant du drone est tourné vers toi, la gauche et la droite s’inversent, et pousser en avant le rapproche de toi : c’est normal, tout le monde s’y trompe au début. » La manette n’est pas cassée et le décor ne penche pas : tourne le drone avec le lacet pour qu’il te montre son dos. Ce n’est pas grave : relis l’étape « Voler le parcours »."
       },
       "en": {
         "prompt": "The front of the drone faces you and it goes the wrong way. Why?",
@@ -20,7 +20,7 @@
           "b": "The gamepad is broken.",
           "c": "The scenery is tilted."
         },
-        "explanation": "The lesson says: “When the front of the drone faces you, left and right are swapped: that is normal, everyone gets it wrong at first.” The gamepad is not broken and the scenery is not tilted: turn the drone with yaw so that it shows you its back. That’s OK: read the “Fly the course” step again."
+        "explanation": "The lesson says: “When the front of the drone faces you, left and right are swapped, and pushing forward brings it towards you: that is normal, everyone gets it wrong at first.” The gamepad is not broken and the scenery is not tilted: turn the drone with yaw so that it shows you its back. That’s OK: read the “Fly the course” step again."
       }
     },
     {

@@ -42,7 +42,7 @@
                   "instruction": "Les ciseaux coupent le papier, et aussi la peau. Coupe assis à la table, la feuille posée, les doigts de l’autre main loin de la lame. Pose les ciseaux fermés quand tu as fini. Le bord d’une feuille peut couper : ne fais pas glisser ton doigt dessus. Si tu te coupes ou si tu as mal, pose les ciseaux fermés et montre ta main à l’adulte. Ce n’est jamais ta faute.\n\nPour lâcher l’hélicoptère, reste debout par terre, le bras levé. Ne monte ni sur une chaise, ni sur une table, ni dans l’escalier, et ne te penche ni à une fenêtre, ni à un balcon, ni par-dessus une rampe : une chute fait bien plus mal qu’une coupure. Si l’hélicoptère atterrit en haut d’un meuble ou tombe en bas de l’escalier, c’est l’adulte qui le récupère : tu ne montes sur rien et tu ne te penches pas.\n\nRange les trombones dans leur boîte après la séance : un enfant plus petit pourrait les mettre à la bouche.",
                   "figure": {
                     "file": "figures/paper-helicopter-drop-height.svg",
-                    "alt": "Oui : debout par terre, le bras levé, l’hélicoptère dans la main. Non, barré en rouge : monter sur une chaise, une table ou l’escalier pour le lâcher."
+                    "alt": "Oui : debout par terre, le bras levé, l’hélicoptère dans la main. Non, barré en rouge : un enfant debout sur une chaise pour le lâcher. Ni chaise, ni table, ni escalier ; ne te penche pas, l’adulte récupère l’hélicoptère s’il est en hauteur."
                   }
                 },
                 {
@@ -63,10 +63,10 @@
                 },
                 {
                   "title": "Plier",
-                  "instruction": "Plie la pale de gauche vers toi, le long du trait de 8 cm. Plie la pale de droite vers l’arrière. Sous les entailles, replie les deux côtés vers le milieu : le corps fait 2 cm de large. Replie le bas sur 1,5 cm et pince-le avec un trombone. Vu de face, ton hélicoptère a la forme d’un T.",
+                  "instruction": "Plie la pale de gauche vers toi, le long du trait de 8 cm. Plie la pale de droite vers l’arrière. Sous les entailles, replie les deux côtés vers le milieu : le corps fait 2 cm de large. Replie le bas sur 1,5 cm et pince-le avec un trombone. Vu de côté, ton hélicoptère a la forme d’un T.",
                   "figure": {
                     "file": "figures/paper-helicopter-folds.svg",
-                    "alt": "Pliages en pointillés : 1, pale de gauche vers toi le long du trait de 8 cm ; 2, pale de droite vers l’arrière ; 3, sous les entailles, les côtés vers le milieu, corps de 2 cm ; 4, le bas replié sur 1,5 cm et pincé d’un trombone."
+                    "alt": "Pliages en pointillés : 1, pale de gauche vers toi le long du trait de 8 cm ; 2, pale de droite vers l’arrière ; 3, sous les entailles, les côtés vers le milieu, corps de 2 cm ; 4, le bas replié sur 1,5 cm et pincé d’un trombone. Vu de côté, l’hélicoptère a la forme d’un T."
                   }
                 },
                 {
@@ -100,7 +100,7 @@
                   "instruction": "Scissors cut paper, and skin too. Cut sitting at the table, the sheet lying flat, the fingers of your other hand away from the blade. Put the scissors down closed when you have finished. The edge of a sheet can cut: do not slide your finger along it. If you cut yourself or it hurts, put the scissors down closed and show your hand to the adult. It is never your fault.\n\nTo drop the helicopter, stay standing on the floor, your arm raised. Do not climb on a chair, a table or the stairs, and do not lean out of a window, over a balcony or over a banister: a fall hurts much more than a cut. If the helicopter lands on top of a piece of furniture or falls down the stairs, the adult gets it back: you do not climb on anything and you do not lean over.\n\nPut the paper clips back in their box after the session: a younger child could put them in their mouth.",
                   "figure": {
                     "file": "figures/paper-helicopter-drop-height-en.svg",
-                    "alt": "Yes: standing on the floor, arm raised, the helicopter in your hand. No, crossed out in red: climbing on a chair, a table or the stairs to drop it."
+                    "alt": "Yes: standing on the floor, arm raised, the helicopter in your hand. No, crossed out in red: a child standing on a chair to drop it. No chair, no table, no stairs; do not lean over, the adult gets the helicopter back if it lands up high."
                   }
                 },
                 {
@@ -121,10 +121,10 @@
                 },
                 {
                   "title": "Fold",
-                  "instruction": "Fold the left blade towards you, along the 8 cm line. Fold the right blade backwards. Below the notches, fold both sides in towards the middle: the body is 2 cm wide. Fold the bottom up by 1.5 cm and clip it with a paper clip. Seen from the front, your helicopter is shaped like a T.",
+                  "instruction": "Fold the left blade towards you, along the 8 cm line. Fold the right blade backwards. Below the notches, fold both sides in towards the middle: the body is 2 cm wide. Fold the bottom up by 1.5 cm and clip it with a paper clip. Seen from the side, your helicopter is shaped like a T.",
                   "figure": {
                     "file": "figures/paper-helicopter-folds-en.svg",
-                    "alt": "Folds as dashed lines: 1, left blade towards you along the 8 cm line; 2, right blade backwards; 3, below the notches, sides in to the middle, body 2 cm wide; 4, bottom folded up by 1.5 cm and clipped with a paper clip."
+                    "alt": "Folds as dashed lines: 1, left blade towards you along the 8 cm line; 2, right blade backwards; 3, below the notches, sides in to the middle, body 2 cm wide; 4, bottom folded up by 1.5 cm and clipped with a paper clip. Seen from the side, the helicopter is shaped like a T."
                   }
                 },
                 {
@@ -172,7 +172,7 @@
                   "instruction": "Fabrique un deuxième hélicoptère avec le même gabarit : bande de 18 cm sur 5 cm, pales de 8 cm. Cette fois, plie la pale de gauche vers l’arrière et celle de droite vers toi : c’est le seul changement. Colorie aussi le dessus de sa pale de gauche.",
                   "figure": {
                     "file": "figures/two-directions-mirror-folds.svg",
-                    "alt": "Deux bandes de 18 cm sur 5 cm, pales de 8 cm. 1er hélicoptère : pale de gauche vers toi, droite vers l’arrière. 2e hélicoptère : gauche vers l’arrière, droite vers toi. Le dessus de chaque pale de gauche est colorié."
+                    "alt": "Deux hélicoptères du même gabarit. 1er : pale de gauche vers toi, droite vers l’arrière. 2e : gauche vers l’arrière, droite vers toi. Flèche pleine : vers toi ; flèche en tirets : vers l’arrière. Le dessus de chaque pale de gauche est colorié."
                   }
                 },
                 {
@@ -218,7 +218,7 @@
                   "instruction": "Make a second helicopter with the same template: an 18 cm by 5 cm strip, 8 cm blades. This time, fold the left blade backwards and the right one towards you: that is the only change. Colour the top of its left blade too.",
                   "figure": {
                     "file": "figures/two-directions-mirror-folds-en.svg",
-                    "alt": "Two 18 cm by 5 cm strips, 8 cm blades. 1st helicopter: left blade towards you, right backwards. 2nd helicopter: left backwards, right towards you. The top of each left blade is coloured."
+                    "alt": "Two helicopters from the same template. 1st: left blade towards you, right backwards. 2nd: left backwards, right towards you. Solid arrow: towards you; dashed arrow: backwards. The top of each left blade is coloured."
                   }
                 },
                 {
@@ -374,10 +374,10 @@
                 },
                 {
                   "title": "Trouver les gaz",
-                  "instruction": "En mode 2, le manche de gauche commande les gaz et le lacet, celui de droite le tangage et le roulis. Vérifie sur ton écran le mode choisi. Avec une manette, le manche de gauche revient seul au milieu quand tu le lâches, et le drone peut alors monter tout seul. Pour garder le drone posé, tiens ce manche tout en bas. Ensuite, pousse-le doucement vers le haut : les hélices accélèrent. Ramène-le tout en bas : elles ralentissent.",
+                  "instruction": "En mode 2, le manche de gauche commande les gaz et le lacet, celui de droite le tangage et le roulis. Manche de droite : vers l’avant, le drone avance (tangage) ; sur le côté, il glisse (roulis). Vérifie sur ton écran le mode choisi. Avec une manette, le manche de gauche revient seul au milieu quand tu le lâches, et le drone peut alors monter tout seul. Pour garder le drone posé, tiens ce manche tout en bas. Ensuite, pousse-le doucement vers le haut : les hélices accélèrent. Ramène-le tout en bas : elles ralentissent.",
                   "figure": {
                     "file": "figures/take-off-and-land-mode-2-sticks.svg",
-                    "alt": "Mode 2 : le manche de gauche commande les gaz, vers le haut pour accélérer, et le lacet ; tenu tout en bas, le drone reste posé. Le manche de droite commande le tangage et le roulis."
+                    "alt": "Mode 2 : le manche de gauche commande les gaz, vers le haut pour accélérer, et le lacet, sur le côté ; tenu tout en bas, le drone reste posé. Le manche de droite commande le tangage, vers l’avant ou l’arrière, et le roulis, sur le côté."
                   }
                 },
                 {
@@ -416,10 +416,10 @@
                 },
                 {
                   "title": "Find the throttle",
-                  "instruction": "In mode 2, the left stick controls throttle and yaw, the right one pitch and roll. Check the chosen mode on your screen. On a gamepad, the left stick goes back to the middle by itself when you let go, and the drone may then climb on its own. To keep the drone on the ground, hold this stick all the way down. Then gently push it up: the propellers speed up. Bring it all the way down: they slow down.",
+                  "instruction": "In mode 2, the left stick controls throttle and yaw, the right one pitch and roll. Right stick: forward, the drone moves forward (pitch); to the side, it slides (roll). Check the chosen mode on your screen. On a gamepad, the left stick goes back to the middle by itself when you let go, and the drone may then climb on its own. To keep the drone on the ground, hold this stick all the way down. Then gently push it up: the propellers speed up. Bring it all the way down: they slow down.",
                   "figure": {
                     "file": "figures/take-off-and-land-mode-2-sticks-en.svg",
-                    "alt": "Mode 2: the left stick controls throttle, pushed up to speed up, and yaw; held all the way down, the drone stays on the ground. The right stick controls pitch and roll."
+                    "alt": "Mode 2: the left stick controls throttle, pushed up to speed up, and yaw, to the side; held all the way down, the drone stays landed. The right stick controls pitch, forward or back, and roll, to the side."
                   }
                 },
                 {
@@ -448,7 +448,7 @@
               "steps": [
                 {
                   "title": "Objectif",
-                  "instruction": "Objectif : apprendre le réflexe d’arrêt. Un réflexe est un geste que l’on fait sans réfléchir, parce qu’on l’a répété souvent. Ici, au signal « Stop ! », tu baisses les gaz tout en bas, sans attendre, tu les gardes en bas et tu lâches le manche de droite. Mieux vaut un drone par terre qu’un drone qui continue vers quelqu’un.\n\nPour l’adulte : donnez le signal « Stop ! » à voix haute, à des moments que l’enfant ne connaît pas à l’avance. Sur un vrai drone, la notice indique comment couper les moteurs : ce sera un autre geste, appris plus tard avec vous."
+                  "instruction": "Objectif : apprendre le réflexe d’arrêt. Un réflexe est un geste que l’on fait sans réfléchir, parce qu’on l’a répété souvent. Ici, au signal « Stop ! », tu baisses les gaz tout en bas, sans attendre, tu les gardes en bas et tu lâches le manche de droite. Dans le simulateur, mieux vaut un drone par terre qu’un drone qui continue vers quelqu’un.\n\nPour l’adulte : donnez le signal « Stop ! » à voix haute, à des moments que l’enfant ne connaît pas à l’avance. Sur un vrai drone, la notice indique comment couper les moteurs : ce sera un autre geste, appris plus tard avec vous. Sur un vrai drone, couper ou baisser les gaz en vol peut le faire tomber : jamais au-dessus de quelqu’un."
                 },
                 {
                   "title": "Sécurité : l’écran et le signal",
@@ -459,7 +459,7 @@
                   "instruction": "Le drone posé, entraîne-toi sans voler : pousse le manche des gaz tout en bas et garde-le en bas, puis lâche le manche de droite. Avec une manette, le manche revient seul au milieu quand tu le lâches : c’est pour cela que tu le gardes en bas. Fais le geste cinq fois. Vérifie sur ton écran ce que fait le drone quand le manche est au milieu, et montre-le à l’adulte. Avec une radio, le manche des gaz reste où tu le laisses : vérifie-le aussi.",
                   "figure": {
                     "file": "figures/the-stop-reflex-stick-move.svg",
-                    "alt": "Le geste d’arrêt, drone posé : 1, le manche des gaz, à gauche, poussé tout en bas et gardé en bas ; 2, le manche de droite lâché."
+                    "alt": "Le geste d’arrêt, drone posé : 1, le manche des gaz, à gauche en mode 2, poussé tout en bas et gardé en bas ; 2, le manche de droite lâché."
                   }
                 },
                 {
@@ -486,7 +486,7 @@
               "steps": [
                 {
                   "title": "Goal",
-                  "instruction": "Goal: learn the stop reflex. A reflex is a move you make without thinking, because you have repeated it often. Here, at the “Stop!” signal, you bring the throttle all the way down, without waiting, keep it down and let go of the right stick. Better a drone on the ground than a drone that keeps going towards someone.\n\nFor the adult: give the “Stop!” signal out loud, at moments the child does not know in advance. On a real drone, the manual tells how to cut the motors: that will be another move, learnt later with you."
+                  "instruction": "Goal: learn the stop reflex. A reflex is a move you make without thinking, because you have repeated it often. Here, at the “Stop!” signal, you bring the throttle all the way down, without waiting, keep it down and let go of the right stick. In the simulator, better a drone on the ground than a drone that keeps going towards someone.\n\nFor the adult: give the “Stop!” signal out loud, at moments the child does not know in advance. On a real drone, the manual tells how to cut the motors: that will be another move, learnt later with you. On a real drone, cutting or lowering the throttle in flight can make it fall: never above anyone."
                 },
                 {
                   "title": "Safety: the screen and the signal",
@@ -497,7 +497,7 @@
                   "instruction": "With the drone on the ground, practise without flying: push the throttle stick all the way down and keep it down, then let go of the right stick. On a gamepad, the stick goes back to the middle by itself when you let go: that is why you keep it down. Make the move five times. Check on your screen what the drone does when the stick is in the middle, and show the adult. On a radio, the throttle stick stays where you leave it: check that too.",
                   "figure": {
                     "file": "figures/the-stop-reflex-stick-move-en.svg",
-                    "alt": "The stop move, drone on the ground: 1, the throttle stick, on the left, pushed all the way down and kept down; 2, the right stick let go."
+                    "alt": "The stop move, drone on the ground: 1, the throttle stick, on the left in mode 2, pushed all the way down and kept down; 2, the right stick let go."
                   }
                 },
                 {
@@ -546,7 +546,7 @@
                 },
                 {
                   "title": "Voler le parcours",
-                  "instruction": "Vole ton parcours lentement. En vue à vue, tu restes à ta place, comme un vrai pilote, et le drone reste devant toi. Quand l’avant du drone est tourné vers toi, la gauche et la droite s’inversent : c’est normal, tout le monde s’y trompe au début. Si le drone part trop loin, pose-le et recommence. Si l’adulte dit « Stop ! », fais le réflexe d’arrêt.",
+                  "instruction": "Vole ton parcours lentement. En vue à vue, tu restes à ta place, comme un vrai pilote, et le drone reste devant toi. Quand l’avant du drone est tourné vers toi, la gauche et la droite s’inversent, et pousser en avant le rapproche de toi : c’est normal, tout le monde s’y trompe au début. Si le drone part trop loin, pose-le et recommence. Si l’adulte dit « Stop ! », fais le réflexe d’arrêt.",
                   "figure": {
                     "file": "figures/my-course-line-of-sight.svg",
                     "alt": "Vue à vue, tu restes à ta place. Drone qui te montre son dos : sa droite est à ta droite. Drone dont l’avant est tourné vers toi : sa droite est à ta gauche, la gauche et la droite s’inversent."
@@ -584,7 +584,7 @@
                 },
                 {
                   "title": "Fly the course",
-                  "instruction": "Fly your course slowly. In line-of-sight view, you stay in your place, like a real pilot, and the drone stays in front of you. When the front of the drone faces you, left and right are swapped: that is normal, everyone gets it wrong at first. If the drone goes too far, land it and start again. If the adult says “Stop!”, do the stop reflex.",
+                  "instruction": "Fly your course slowly. In line-of-sight view, you stay in your place, like a real pilot, and the drone stays in front of you. When the front of the drone faces you, left and right are swapped, and pushing forward brings it towards you: that is normal, everyone gets it wrong at first. If the drone goes too far, land it and start again. If the adult says “Stop!”, do the stop reflex.",
                   "figure": {
                     "file": "figures/my-course-line-of-sight-en.svg",
                     "alt": "Line-of-sight view, you stay in your place. Drone showing you its back: its right is to your right. Drone with its front facing you: its right is to your left, left and right are swapped."
