@@ -2,7 +2,7 @@
 
 **Apprendre. Concevoir. Fabriquer.**
 
-Atelier pédagogique familial privé. L’atelier dispose d’un écran de connexion bilingue et de profils privés, avec une API Fastify adossée à SQLite. Le catalogue privé propose un premier parcours FreeCAD en français et en anglais. La progression individuelle est prévue en phase 3.
+Atelier pédagogique familial privé, sur le web et sur Android. Comptes adulte et enfant, API Fastify adossée à SQLite. Le catalogue bilingue (français et anglais) couvre la CAO, l’impression 3D et l’électronique. Chaque leçon a son quiz. L’atelier suit la progression et les badges, et propose une bibliothèque STL, des projets, l’inventaire du matériel et un assistant IA encadré. La phase en cours et ses limites sont dans `ROADMAP.md`.
 
 ## Démarrage local
 
@@ -171,7 +171,20 @@ Pour étoffer une publication existante, ajouter des leçons à la fin de leur m
 
 Pour réviser un texte publié, conserver le fichier JSON qui a servi à la dernière publication. Exécuter `pnpm content:publish chemin/vers/course.json --revise-from chemin/vers/ancienne-version.json`. La révision exige la version publiée comme base et conserve les parcours, modules, leçons, titres et l’ordre des étapes. Les repères continuent de pointer vers les mêmes étapes.
 
-Les autres parcours fournis sont `content/3d-printing/course.json` et `content/electronics/course.json`. Publier chaque fichier avec `pnpm content:publish chemin/vers/course.json`. Les parcours `content/3d-printer-start/course.json` et `content/my-first-print/course.json` sont publiés depuis le 26/12/2026 ; la relecture de leur fiche d’urgence par un professionnel de santé reste à faire (voir leurs `README.md`).
+Parcours publiés en production :
+
+| Parcours                           | Dossier                           | Publié le  |
+| ---------------------------------- | --------------------------------- | ---------- |
+| FreeCAD                            | `content/freecad/`                | 30/11/2026 |
+| Impression 3D                      | `content/3d-printing/`            | 30/11/2026 |
+| Électronique                       | `content/electronics/`            | 30/11/2026 |
+| Premiers pas avec l’imprimante     | `content/3d-printer-start/`       | 26/12/2026 |
+| Ma première impression             | `content/my-first-print/`         | 26/12/2026 |
+| Objet personnalisé                 | `content/custom-object/`          | 26/12/2026 |
+| Veilleuse micro:bit                | `content/microbit-night-light/`   | 26/12/2026 |
+| Premiers pas en 3D avec SolidCraft | `content/solidcraft-first-steps/` | 28/12/2026 |
+
+Publier chaque fichier avec `pnpm content:publish chemin/vers/course.json`. `content/music-first-steps/` et `content/ukulele-first-chords/` sont rédigés mais pas publiés : la publication reste une décision d’Aurélien. La relecture des fiches d’urgence par un professionnel de santé reste à faire (voir les `README.md` des parcours).
 
 Le champ facultatif `audience` indique l’âge visé, par exemple `{ "minAge": 9, "maxAge": 12 }`. Les âges vont de 3 à 18 ans. Sans `maxAge`, le parcours s’adresse aux apprenants de `minAge` ans et plus. Le catalogue affiche cette tranche et signale « Adapté à ton âge » lorsque l’âge du profil connecté s’y trouve, sans masquer les autres parcours. L’extension refuse un changement d’`audience`. La révision peut l’ajouter, le modifier ou le retirer en même temps que les textes. Pour un parcours publié avant l’ajout de son `audience`, réviser depuis la version précédente du fichier, par exemple `git show <commit>:content/freecad/course.json > data/freecad-avant.json` puis `pnpm content:publish content/freecad/course.json --revise-from data/freecad-avant.json`.
 
@@ -189,6 +202,12 @@ Chaque leçon peut recevoir un quiz de trois questions, rangé dans `content/<pa
 
 ```sh
 pnpm content:publish-quiz 3d-printer-start content/3d-printer-start/quizzes/slice-calibration-cube.json
+```
+
+Pour publier tous les quiz d’un parcours déjà publié :
+
+```sh
+for f in content/freecad/quizzes/*.json; do pnpm content:publish-quiz freecad "$f"; done
 ```
 
 La leçon doit être publiée. Un import identique peut être rejoué. Un quiz différent est refusé sans rien changer, sauf avec `--revise`, qui le remplace et garde les résultats : un quiz déjà réussi le reste. Le serveur corrige les tentatives et ne donne jamais la bonne réponse d’une question. Seul le quiz d’une leçon qui ouvre un outil le conditionne : tant que cette leçon n’a pas de quiz publié, sa fin suffit pour ouvrir l’outil ; dès que son quiz est publié, il faut aussi le réussir. Sur une autre leçon, le quiz vérifie la compréhension sans rien bloquer ni donner de points ou de badges (ADR 0006, « Précisions des quiz » et amendement du 28/12).
@@ -226,7 +245,7 @@ Une fois connecté, le navigateur ouvre `GET /api/v1/events`, un flux Server-Sen
 
 ## Application mobile
 
-`apps/mobile` est le client Android en React Native avec Expo SDK 58 (ADR 0004). Il utilise la même API, les contrats, le client et les traductions partagés. Elle passe Cloudflare Access, connecte l’appareil, puis reprend les écrans du site : parcours et leçons, projets, inventaire et matériel, progrès et badges, bibliothèque avec le dépôt d’un fichier, et « Mon compte ». Ses lectures sont gardées 7 jours au plus sur le téléphone, chiffrées (ADR 0005). `apps/mobile/README.md` détaille chaque écran, les données gardées sur l’appareil et ce qui reste sur le site.
+`apps/mobile` est le client Android en React Native avec Expo SDK 58 (ADR 0004). Il utilise la même API, les contrats, le client et les traductions partagés. Elle passe Cloudflare Access, connecte l’appareil, puis reprend les écrans du site : parcours et leçons avec leurs quiz, projets avec la carte « À valider », inventaire et matériel, progrès et badges, bibliothèque avec le dépôt d’un fichier, bon d’impression, vérification de schéma, assistant de l’adulte et de l’enfant, et « Mon compte ». Les gabarits 3D restent sur le site (ADR 0004). Ses lectures sont gardées 7 jours au plus sur le téléphone, chiffrées (ADR 0005). `apps/mobile/README.md` détaille chaque écran, les données gardées sur l’appareil et ce qui reste sur le site.
 
 L’adresse du serveur est fixée à la compilation par `EXPO_PUBLIC_API_URL` : l’origine du site qui sert `/api/v1`, en HTTPS, sans chemin ni barre finale (HTTP n’est accepté que pour `localhost`, `127.0.0.1` et l’hôte de l’émulateur `10.0.2.2`). L’app n’a pas d’écran pour la changer ni de valeur par défaut : sans adresse valide, elle affiche une erreur. Expo lit la variable dans le shell ou dans `apps/mobile/.env`, comme le décrit `.env.example`. Les variables `EXPO_PUBLIC_` sont incluses en clair dans l’application : n’y mettre aucun secret.
 
