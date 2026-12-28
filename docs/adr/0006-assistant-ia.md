@@ -411,6 +411,16 @@ Décision d’Aurélien du 27/12 : la fin d’une leçon reste déclarée par l�
 - **Mobile** : l’app Android affiche le même quiz sur l’écran de leçon (tranche mobile M1), avec les mêmes routes, clés de requête et messages. Le quiz exige le réseau : sa lecture n’est pas gardée sur le téléphone, car la dernière tentative porte les réponses de l’enfant, et rien n’est affiché quand il n’a pas pu être lu faute de réseau, le bandeau le disant. L’API de l’exercice et son écran ne changent pas, pour les anciens APK. Depuis la tranche M3, un `LESSON_REQUIRED` de l’assistant de l’enfant ouvre cet écran de leçon dans l’app (« Précisions de T5 », point « Mobile »).
 - **Limites** : le quiz vérifie une compréhension, pas un geste. La condition reste sans validation de l’adulte. Les huit quiz sont à rédiger, à relire (`pedagogy-reviewer`, `safety-reviewer`) puis à publier par Aurélien.
 
+#### Amendement des quiz (28/12/2026)
+
+Décision d’Aurélien du 28/12 : un quiz sur chaque leçon, et plus seulement sur les huit leçons qui ouvrent un outil.
+
+- **Contenus** : `content/<parcours>/quizzes/<leçon>.json` accepte toute leçon du `course.json`, avec le même schéma `quizSourceSchema`. Le test des contenus exige encore un quiz pour chacune des huit leçons d’outil, et valide tout autre fichier contre son schéma et son parcours. `publish-quiz` et les routes acceptaient déjà toute leçon publiée et ne changent pas.
+- **Porte inchangée** : `missingLessons` ne lit que les leçons de `printSlipLessons` et de `circuitLessons`. Seul le quiz d’une de ces leçons conditionne son outil. Sur une autre leçon, le quiz vérifie la compréhension : il ne bloque rien, ne donne ni points ni badges, et la fin de la leçon reste déclarée par l’enfant.
+- **Contrat** : la réponse de `GET …/quiz` ajoute `opensTool`, calculé par l’API à partir de ces deux listes. Rien n’est retiré : les anciens APK ignorent le champ et gardent les textes d’outil.
+- **Textes** : le site et l’app nomment l’outil seulement si `opensTool`. Sinon, l’introduction devient « Trois questions sur ce que tu viens d’apprendre. Réponds juste aux trois en une fois. Prends ton temps : tu peux réessayer autant de fois que tu veux. » et la réussite « Quiz réussi ! », que la leçon soit terminée ou non (FR et EN, `quizIntroKey` et `quizSummaryKey` de `@promethee/api-client`).
+- **Limite** : la borne de 30 tentatives par minute reste commune à tous les quiz, une seule route les corrigeant.
+
 ## Intégration dans l’interface
 
 - **Pas de sixième destination** (`design.md`). Une action « Demander à l’assistant » ouvre un **panneau contextuel** dans la leçon, le projet et la bibliothèque : un tiroir à droite au large, plein écran sous 1024 px et sur l’app.

@@ -1302,6 +1302,40 @@ test('opens the print slip once the quiz of its lesson is passed', async ({
 })
 
 /**
+ * The quiz of a lesson that opens no tool (ADR 0006, amendment of 28/12):
+ * it checks understanding, names no tool and waits for nothing more once
+ * passed, the lesson completed or not.
+ */
+test('checks understanding on a lesson that opens no tool', async ({
+  page,
+}) => {
+  await signIn(page, 'quizzer', 'quizzer-test-password')
+  await page.goto(
+    '/paths/3d-printer-start/modules/first-print/lessons/remove-and-clean',
+  )
+  const quiz = page.getByRole('region', { name: 'Quiz' })
+  await expect(
+    quiz.getByText(
+      'Trois questions sur ce que tu viens d’apprendre. Réponds juste aux trois en une fois. Prends ton temps : tu peux réessayer autant de fois que tu veux.',
+    ),
+  ).toBeVisible()
+  for (const [n, choice] of [
+    [1, 'A'],
+    [2, 'B'],
+    [3, 'C'],
+  ] as const)
+    await quiz
+      .getByRole('radiogroup', {
+        name: `Question d’essai ${n} du parcours e2e ?`,
+      })
+      .getByRole('radio', { name: `Réponse ${choice}${n}` })
+      .check()
+  await quiz.getByRole('button', { name: 'Vérifier mes réponses' }).click()
+  await expect(quiz.getByText('Quiz réussi !', { exact: true })).toBeVisible()
+  await expect(quiz.getByText(/outil/)).toHaveCount(0)
+})
+
+/**
  * The check of a diagram (ADR 0006, T9), without the assistant: the adult
  * describes the loop of the lesson, the API reads it and runs nothing, the
  * words « not your build » stay next to the result; the mains is refused

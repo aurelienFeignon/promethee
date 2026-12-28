@@ -154,6 +154,46 @@ it('restores the last attempt, passed, of a completed lesson', async () => {
   expect(screen.getByText('Réussi')).toBeTruthy()
 })
 
+it.each([
+  [
+    'fr',
+    'Trois questions sur ce que tu viens d’apprendre. Réponds juste aux trois en une fois. Prends ton temps : tu peux réessayer autant de fois que tu veux.',
+    'Quiz réussi !',
+  ],
+  [
+    'en',
+    'Three questions on what you just learned. Get all three right in one go. Take your time: you can try again as many times as you like.',
+    'Quiz passed!',
+  ],
+] as const)(
+  'names no tool for a lesson that opens none (%s)',
+  async (language, intro, done) => {
+    mockApi({
+      [`GET ${lessonApi}/quiz`]: {
+        body: {
+          ...quiz,
+          locale: language,
+          opensTool: false,
+          passed: true,
+          attempt: passed,
+        },
+      },
+    })
+    // Completed or not, the lesson waits for nothing more.
+    for (const completed of [false, true]) {
+      await renderWithProviders(
+        <LessonQuiz {...props} completed={completed} />,
+        { language },
+      )
+      expect(await screen.findByText(intro)).toBeTruthy()
+      const summary = screen.getByRole('status')
+      expect(summary.textContent).toBe(done)
+      expect(document.body.textContent).not.toMatch(/outil|tool/i)
+      cleanup()
+    }
+  },
+)
+
 it('speaks English', async () => {
   mockApi({
     [`GET ${lessonApi}/quiz`]: {

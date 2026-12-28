@@ -199,6 +199,7 @@ export const quiz = {
       choices: { a: '0,05 mm', b: '1 mm', c: '0,20 mm' },
     },
   ],
+  opensTool: true,
   passed: false,
   attempt: null,
 }

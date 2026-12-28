@@ -2,6 +2,9 @@ import { z } from 'zod'
 import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import {
+  circuitLessonPaths,
+  lessonPath,
+  printLessonPaths,
   catalogSchema,
   skillsSchema,
   practicalReviewInputSchema,
@@ -81,6 +84,8 @@ const firstSketch = {
   lessonSlug: 'first-sketch',
 } as const
 type LessonParams = z.infer<typeof lessonParams>
+/** The lessons whose quiz gates a tool: the print slip and the check. */
+const toolLessonPaths = new Set([...printLessonPaths, ...circuitLessonPaths])
 const lessonRoute = '/paths/:courseSlug/modules/:moduleSlug/lessons/:lessonSlug'
 
 /** Bookmarks are checked against the French steps, the reference text. */
@@ -680,8 +685,9 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
     },
   )
 
-  // The quiz of a lesson that opens a tool (ADR 0006, « Précisions des
-  // quiz »): corrected here, never by the page; English is always there.
+  // The quiz of a lesson (ADR 0006, « Précisions des quiz », amended on
+  // 28/12): corrected here, never by the page; English is always there.
+  // Only the quiz of a lesson that opens a tool gates it (`opensTool`).
   async function quizContext(params: LessonParams, userId: string) {
     const lessonId = await publishedLessonId(params)
     if (!lessonId) return null
@@ -723,6 +729,7 @@ export const curriculumRoutes: FastifyPluginAsync<Options> = async (
           prompt: question[locale].prompt,
           choices: question[locale].choices,
         })),
+        opensTool: toolLessonPaths.has(lessonPath(request.params)),
         passed: Boolean(previous?.passedAt),
         attempt: previous
           ? correctQuiz(

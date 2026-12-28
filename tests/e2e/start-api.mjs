@@ -158,17 +158,20 @@ const exercise = spawnSync(
 )
 if (exercise.status !== 0) process.exit(exercise.status ?? 1)
 
-// A quiz of the e2e journey only, on the slicing lesson of the print slip.
-const quiz = spawnSync(
-  'pnpm',
-  [
-    'content:publish-quiz',
-    '3d-printer-start',
-    'tests/e2e/fixtures/slice-calibration-cube-quiz.json',
-  ],
-  { env, stdio: 'inherit' },
-)
-if (quiz.status !== 0) process.exit(quiz.status ?? 1)
+// Quizzes of the e2e journey only: on the slicing lesson of the print
+// slip, and on a lesson that opens no tool (amendment of 28/12).
+for (const file of ['slice-calibration-cube-quiz', 'remove-and-clean-quiz']) {
+  const quiz = spawnSync(
+    'pnpm',
+    [
+      'content:publish-quiz',
+      '3d-printer-start',
+      `tests/e2e/fixtures/${file}.json`,
+    ],
+    { env, stdio: 'inherit' },
+  )
+  if (quiz.status !== 0) process.exit(quiz.status ?? 1)
+}
 
 const server = spawn(process.execPath, ['--import', 'tsx', 'src/server.ts'], {
   cwd: 'apps/api',

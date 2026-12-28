@@ -129,10 +129,15 @@ describe('quiz answers and results', () => {
         prompt: text.prompt,
         choices: text.choices,
       })),
+      opensTool: false,
       passed: false,
       attempt: null,
     }
     expect(quizSchema.parse(read)).toEqual(read)
+    expect(quizSchema.parse({ ...read, opensTool: true }).opensTool).toBe(true)
+    // The API always says whether the lesson opens a tool.
+    const { opensTool: _opensTool, ...withoutTool } = read
+    expect(quizSchema.safeParse(withoutTool).success).toBe(false)
     // A question that would carry its right choice is refused.
     expect(
       quizSchema.safeParse({

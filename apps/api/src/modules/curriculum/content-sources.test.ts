@@ -110,8 +110,9 @@ describe('taught tools manifest', () => {
   })
 })
 
-// The quizzes of the lessons that open a tool (ADR 0006, « Précisions des
-// quiz »): `content/<course>/quizzes/<lesson>.json`, published one by one.
+// The quizzes of the lessons (ADR 0006, « Précisions des quiz », amended on
+// 28/12): `content/<course>/quizzes/<lesson>.json`, published one by one.
+// Every lesson that opens a tool has one; any other lesson may.
 const quizFiles = (
   await Promise.all(
     folders.map(async (folder) => {
@@ -149,16 +150,6 @@ describe('provided quizzes', () => {
         ?.lessons.map(({ slug }) => slug)
       expect(name, file).toBe(`${quiz.lesson}.json`)
       expect(lessons, file).toContain(quiz.lesson)
-      expect(
-        toolLessons.has(
-          lessonPath({
-            courseSlug: folder,
-            moduleSlug: quiz.module,
-            lessonSlug: quiz.lesson,
-          }),
-        ),
-        file,
-      ).toBe(true)
       quizzed.push(
         lessonPath({
           courseSlug: folder,
@@ -167,8 +158,9 @@ describe('provided quizzes', () => {
         }),
       )
     }
-    // One quiz for each lesson that opens a tool, and no other.
-    expect(quizzed.sort()).toEqual([...toolLessons].sort())
+    // A quiz for each lesson that opens a tool, once each.
+    expect(new Set(quizzed).size).toBe(quizzed.length)
+    expect(quizzed).toEqual(expect.arrayContaining([...toolLessons]))
   })
 })
 

@@ -732,7 +732,7 @@ it('turns an open lesson into « ask your parent » once its code is refused', a
   )
 })
 
-describe('quiz of a lesson that opens a tool', () => {
+describe('quiz of a lesson', () => {
   const quizPath = `${lessonPath}/quiz`
   const failed = {
     answers: ['a', 'a', 'c'],
@@ -959,6 +959,28 @@ describe('quiz of a lesson that opens a tool', () => {
     // Neither the panel nor the error: the network notice tells it.
     expect(screen.queryByRole('header', { name: 'Quiz' })).toBeNull()
     expect(screen.queryByText('Impossible de joindre l’API.')).toBeNull()
+  })
+
+  it('names no tool for a lesson that opens none', async () => {
+    const { state } = quizServer({
+      [`GET ${quizPath}`]: {
+        body: {
+          ...learning.quiz,
+          opensTool: false,
+          passed: true,
+          attempt: passed,
+        },
+      },
+    })
+    state.completedAt = '2026-12-24T12:00:00.000Z'
+    await openLessonFromResume()
+    expect(await summaryOf('Quiz réussi !')).toBeOnTheScreen()
+    expect(
+      screen.getByText(
+        'Trois questions sur ce que tu viens d’apprendre. Réponds juste aux trois en une fois. Prends ton temps : tu peux réessayer autant de fois que tu veux.',
+      ),
+    ).toBeOnTheScreen()
+    expect(screen.queryByText(/outil/)).toBeNull()
   })
 
   it('speaks English, and asks the quiz in that language', async () => {

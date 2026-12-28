@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { errorCode, quizQuestionCount } from '@promethee/api-client'
+import {
+  errorCode,
+  quizIntroKey,
+  quizQuestionCount,
+  quizSummaryKey,
+} from '@promethee/api-client'
 import type { ExerciseChoice, QuizAnswers } from '@promethee/api-client'
 import {
   Body,
@@ -26,10 +31,11 @@ type Selection = ExerciseChoice | null
 const blank: Selection[] = Array<Selection>(quizQuestionCount).fill(null)
 
 /**
- * The quiz of a lesson that opens a tool, as on the site (ADR 0006,
- * « Précisions des quiz »): three questions, corrected by the API. Each
- * question is shown right or to review with its explanation; no score, no
- * timer, retries without limit. The quiz needs the network: without it and
+ * The quiz of a lesson, as on the site (ADR 0006, « Précisions des quiz »,
+ * amended on 28/12): three questions, corrected by the API. Each question
+ * is shown right or to review with its explanation; no score, no timer,
+ * retries without limit. Its texts speak of a tool only when the lesson
+ * opens one (`opensTool`). The quiz needs the network: without it and
  * without a quiz read, nothing is shown, the network notice telling why.
  */
 export function LessonQuiz({
@@ -37,7 +43,10 @@ export function LessonQuiz({
   completed,
 }: {
   lesson: LessonRef
-  /** The lesson is completed: with the quiz passed, it counts for its tool. */
+  /**
+   * The lesson is completed: with the quiz passed, a lesson that opens a
+   * tool counts for it.
+   */
   completed: boolean
 }) {
   const { t } = useTranslation('curriculum')
@@ -58,13 +67,7 @@ export function LessonQuiz({
   // Passed once, the quiz stays passed, even when the last attempt was
   // corrected again against a revised quiz.
   const passed = Boolean(data?.passed)
-  const summary = t(
-    passed
-      ? completed
-        ? 'quizPassedDone'
-        : 'quizPassedComplete'
-      : 'quizFailed',
-  )
+  const summary = t(quizSummaryKey(passed, Boolean(data?.opensTool), completed))
   // The summary is told by one voice only, as on the site: TalkBack reads
   // it once it takes the focus. Neither an announcement nor a live region
   // doubles it.
@@ -113,7 +116,7 @@ export function LessonQuiz({
       {data && (
         <>
           {data.locale !== language && <FallbackNotice />}
-          <Body muted>{t('quizIntro')}</Body>
+          <Body muted>{t(quizIntroKey(data.opensTool))}</Body>
           {data.questions.map((question, index) => {
             const result = attempt?.questions[index]
             return (

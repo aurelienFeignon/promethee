@@ -3,10 +3,13 @@ import { choiceIds, choiceQuestionTextSchema } from './exercise.js'
 import { contentLocaleSchema, slugSchema } from './curriculum.js'
 
 /**
- * The quiz of a lesson that opens a tool of the workshop (ADR 0006,
- * « Précisions des quiz »): three questions of three choices. The lesson
- * counts for the tool once completed and its quiz passed, all three right
- * in one attempt. Retries are unlimited; no score is shown.
+ * The quiz of a lesson (ADR 0006, « Précisions des quiz » and amendment of
+ * 28/12): three questions of three choices, on any lesson. Passed with all
+ * three right in one attempt; retries are unlimited, no score is shown.
+ * Only the quiz of a lesson that opens a tool (`printSlipLessons`,
+ * `circuitLessons`) gates that tool, once the lesson is completed and its
+ * quiz passed. Elsewhere it checks understanding: it blocks nothing and
+ * gives neither points nor badges.
  */
 export const quizQuestionCount = 3
 
@@ -59,7 +62,13 @@ export const quizSchema = z.object({
   questions: z
     .array(questionText.omit({ explanation: true }))
     .length(quizQuestionCount),
-  /** Passed once: the lesson counts for its tool from then on. */
+  /**
+   * The lesson opens a tool of the workshop: its quiz, passed, counts for
+   * that tool. False on any other lesson, where the quiz gates nothing.
+   * Added on 28/12: older apps ignore it.
+   */
+  opensTool: z.boolean(),
+  /** Passed once: from then on, a lesson that opens a tool counts for it. */
   passed: z.boolean(),
   /** The last attempt of the account, corrected again; null before any. */
   attempt: quizAttemptSchema.nullable(),

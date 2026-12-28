@@ -1,0 +1,69 @@
+{
+  "module": "first-print",
+  "lesson": "remove-and-clean",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Question d’essai 1 du parcours e2e ?",
+        "choices": {
+          "a": "Réponse A1",
+          "b": "Réponse B1",
+          "c": "Réponse C1"
+        },
+        "explanation": "Question d’essai 1 du parcours e2e : sans rapport avec la leçon."
+      },
+      "en": {
+        "prompt": "Test question 1 of the e2e journey?",
+        "choices": {
+          "a": "Answer A1",
+          "b": "Answer B1",
+          "c": "Answer C1"
+        },
+        "explanation": "Test question 1 of the e2e journey: unrelated to the lesson."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Question d’essai 2 du parcours e2e ?",
+        "choices": {
+          "a": "Réponse A2",
+          "b": "Réponse B2",
+          "c": "Réponse C2"
+        },
+        "explanation": "Question d’essai 2 du parcours e2e : sans rapport avec la leçon."
+      },
+      "en": {
+        "prompt": "Test question 2 of the e2e journey?",
+        "choices": {
+          "a": "Answer A2",
+          "b": "Answer B2",
+          "c": "Answer C2"
+        },
+        "explanation": "Test question 2 of the e2e journey: unrelated to the lesson."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Question d’essai 3 du parcours e2e ?",
+        "choices": {
+          "a": "Réponse A3",
+          "b": "Réponse B3",
+          "c": "Réponse C3"
+        },
+        "explanation": "Question d’essai 3 du parcours e2e : sans rapport avec la leçon."
+      },
+      "en": {
+        "prompt": "Test question 3 of the e2e journey?",
+        "choices": {
+          "a": "Answer A3",
+          "b": "Answer B3",
+          "c": "Answer C3"
+        },
+        "explanation": "Test question 3 of the e2e journey: unrelated to the lesson."
+      }
+    }
+  ]
+}

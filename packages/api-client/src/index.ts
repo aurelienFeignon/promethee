@@ -331,6 +331,7 @@ export * from './agent-turn.js'
 export * from './plan-proposals.js'
 export * from './circuit-form.js'
 export * from './sheet-text.js'
+export * from './quiz-texts.js'
 
 /** The server's description (`GET /info`), shared by every account. */
 export const infoKey = ['info'] as const
@@ -978,7 +979,7 @@ export function createApiClient(options: ClientOptions) {
         }),
         exerciseResultSchema,
       ),
-    /** The quiz of a lesson that opens a tool; null without one. */
+    /** The quiz of a lesson, and whether it opens a tool; null without one. */
     getQuiz: (
       course: string,
       module: string,

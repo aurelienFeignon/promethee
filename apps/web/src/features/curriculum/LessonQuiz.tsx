@@ -2,7 +2,12 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Alert, Button, Stack, Typography } from '@mui/material'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { createApiClient, quizQuestionCount } from '@promethee/api-client'
+import {
+  createApiClient,
+  quizIntroKey,
+  quizQuestionCount,
+  quizSummaryKey,
+} from '@promethee/api-client'
 import type { ExerciseChoice, Quiz, QuizAnswers } from '@promethee/api-client'
 import { resolveLocale } from '@promethee/i18n'
 import { designTokens } from '@promethee/design-tokens'
@@ -16,7 +21,10 @@ interface Props {
   courseSlug: string
   moduleSlug: string
   lessonSlug: string
-  /** The lesson is completed: with the quiz passed, it counts for its tool. */
+  /**
+   * The lesson is completed: with the quiz passed, a lesson that opens a
+   * tool counts for it.
+   */
   completed: boolean
 }
 
@@ -24,10 +32,12 @@ type Selection = ExerciseChoice | ''
 const blank: Selection[] = Array<Selection>(quizQuestionCount).fill('')
 
 /**
- * The quiz of a lesson that opens a tool (ADR 0006, « Précisions des
- * quiz »): three questions, corrected by the API. Each question is shown
+ * The quiz of a lesson (ADR 0006, « Précisions des quiz », amended on
+ * 28/12): three questions, corrected by the API. Each question is shown
  * right or to review with its explanation; no score, no timer, retries
- * without limit.
+ * without limit. Its texts speak of a tool only when the lesson opens one
+ * (`opensTool`): elsewhere, the quiz checks understanding and gates
+ * nothing.
  */
 export function LessonQuiz({
   userId,
@@ -137,7 +147,9 @@ export function LessonQuiz({
               send()
             }}
           >
-            <Typography color="text.secondary">{t('quizIntro')}</Typography>
+            <Typography color="text.secondary">
+              {t(quizIntroKey(data.opensTool))}
+            </Typography>
             {data.questions.map((question, index) => {
               const result = attempt?.questions[index]
               return (
@@ -191,13 +203,7 @@ export function LessonQuiz({
                   role="status"
                   severity={passed ? 'success' : 'warning'}
                 >
-                  {t(
-                    passed
-                      ? completed
-                        ? 'quizPassedDone'
-                        : 'quizPassedComplete'
-                      : 'quizFailed',
-                  )}
+                  {t(quizSummaryKey(passed, data.opensTool, completed))}
                 </Alert>
                 {!attempt.passed && (
                   <Button

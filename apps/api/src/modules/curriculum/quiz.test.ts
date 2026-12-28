@@ -8,9 +8,10 @@ import { publishRepoCourse } from '../../scripts/repo-course'
 import { quizAttemptsPerMinute } from './routes'
 
 /**
- * The quiz of a lesson that opens a tool (ADR 0006, « Précisions des
- * quiz »): read without its right choices, corrected by the API, passed
- * once with all three right in one attempt.
+ * The quiz of a lesson (ADR 0006, « Précisions des quiz », amended on
+ * 28/12): read without its right choices, corrected by the API, passed
+ * once with all three right in one attempt. Only the quiz of a lesson that
+ * opens a tool gates it.
  */
 let harness: Awaited<ReturnType<typeof createHarness>>
 
@@ -93,6 +94,8 @@ describe('GET …/quiz', () => {
         prompt: `Question ${n}?`,
         choices: { a: `A${n} en`, b: `B${n} en`, c: `C${n} en` },
       })),
+      // A lesson of no tool: its quiz only checks understanding.
+      opensTool: false,
       passed: false,
       attempt: null,
     })
@@ -120,6 +123,18 @@ describe('GET …/quiz', () => {
 })
 
 describe('POST …/quiz/attempts', () => {
+  it('gives neither points nor badges for the quiz of a lesson of no tool', async () => {
+    const { cookie } = await harness.signIn('CHILD')
+    const rewards = () => harness.send('GET', '/me/rewards', { cookie })
+    const before = (await rewards()).json()
+    expect((await attempt(cookie, ['a', 'b', 'c'])).json().passed).toBe(true)
+    expect((await read(cookie)).json()).toMatchObject({
+      opensTool: false,
+      passed: true,
+    })
+    expect((await rewards()).json()).toEqual(before)
+  })
+
   it('corrects an attempt, explains only the wrong answers, keeps the last one', async () => {
     const { cookie } = await harness.signIn('CHILD')
     const failed = await attempt(cookie, ['a', 'c', 'a'])
@@ -261,6 +276,10 @@ describe('the lessons first of a tool', () => {
       path: '/paths/3d-printer-start/modules/my-own-print/lessons/slice-calibration-cube',
     }
     expect(await missingPrintLessons(curriculum, actor)).toEqual(required)
+    const read = await harness.send('GET', required.path + '/quiz', {
+      cookie: child.cookie,
+    })
+    expect(read.json()).toMatchObject({ opensTool: true, passed: false })
     const quizUrl = required.path + '/quiz/attempts'
     const send = (answers: string[]) =>
       harness.send('POST', quizUrl, {

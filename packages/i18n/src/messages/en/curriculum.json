@@ -98,6 +98,7 @@
   "quiz": "Quiz",
   "loadingQuiz": "Loading the quiz…",
   "quizIntro": "Three questions on what you just learned. Get all three right in one go for the lesson to open its tool. Take your time: you can try again as many times as you like.",
+  "quizIntroCheck": "Three questions on what you just learned. Get all three right in one go. Take your time: you can try again as many times as you like.",
   "quizSubmit": "Check my answers",
   "quizChecking": "Checking…",
   "quizAnswerAll": "Choose an answer to each of the three questions.",
@@ -107,5 +108,6 @@
   "quizFailed": "Not quite. Read the explanation of the questions to review, then try again.",
   "quizPassedDone": "Quiz passed! This lesson now counts for the tool that depends on it.",
   "quizPassedComplete": "Quiz passed! Also finish the lesson for it to count for the tool that depends on it.",
+  "quizPassedCheck": "Quiz passed!",
   "quizRetry": "Try again"
 }

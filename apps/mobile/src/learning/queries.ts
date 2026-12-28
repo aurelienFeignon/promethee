@@ -224,8 +224,8 @@ export function useExercise(lesson: LessonRef) {
 }
 
 /**
- * The quiz of a lesson that opens a tool (ADR 0006, « Précisions des
- * quiz »), with the last attempt, and its attempt mutation. Neither is
+ * The quiz of a lesson (ADR 0006, « Précisions des quiz », amended on
+ * 28/12), with the last attempt, and its attempt mutation. Neither is
  * kept on the phone: the attempt holds the child's answers, and the quiz
  * needs the network.
  */
