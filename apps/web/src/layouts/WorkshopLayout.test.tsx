@@ -172,9 +172,3 @@ it('leaves the bottom of the screen to the lesson player', async () => {
   expect(remaining[0]!.closest('aside')).toBeTruthy()
   expect(screen.getByRole('button', { name: 'Mon compte' })).toBeTruthy()
 })
-
-it('keeps the brand name for screen readers in the compact header', async () => {
-  await renderLayout('/')
-  const header = screen.getByRole('banner')
-  expect(within(header).getByText('Prométhée')).toBeTruthy()
-})

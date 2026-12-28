@@ -75,6 +75,19 @@ export const surfaceEdgeSx = {
   '@media (forced-colors: active)': { borderColor: 'CanvasText' },
 } as const
 
+/**
+ * Out of sight, still read by screen readers. Sizes are strings: `sx` turns
+ * a number up to 1 into a percentage.
+ */
+export const visuallyHiddenSx = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  overflow: 'hidden',
+  clipPath: 'inset(50%)',
+  whiteSpace: 'nowrap',
+} as const
+
 /** Panel or card standing on the canvas: tinted step and soft shadow. */
 function panelSurface(theme: Theme) {
   return {

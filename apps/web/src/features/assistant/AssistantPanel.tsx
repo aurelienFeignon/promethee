@@ -66,7 +66,7 @@ import type {
 import { useApiClient } from '../../api'
 import { NativeSelectField } from '../../components/NativeSelectField'
 import { QueryState } from '../../components/QueryState'
-import { monoFontFamily, raisedSx } from '../../theme'
+import { monoFontFamily, raisedSx, visuallyHiddenSx } from '../../theme'
 import { Markdown } from './Markdown'
 import {
   CircuitNotice,
@@ -126,7 +126,7 @@ const MessageBubble = memo(function MessageBubble({
         gap: 1,
       }}
     >
-      <Typography component="span" sx={visuallyHidden}>
+      <Typography component="span" sx={visuallyHiddenSx}>
         {t(mine ? 'you' : 'assistant')}
       </Typography>
       {!mine && (
@@ -196,15 +196,6 @@ const MessageBubble = memo(function MessageBubble({
     </Box>
   )
 })
-
-const visuallyHidden = {
-  position: 'absolute',
-  width: 1,
-  height: 1,
-  overflow: 'hidden',
-  clip: 'rect(0 0 0 0)',
-  whiteSpace: 'nowrap',
-} as const
 
 /**
  * The assistant's panel (ADR 0006, T3), aligned on the Stitch screens

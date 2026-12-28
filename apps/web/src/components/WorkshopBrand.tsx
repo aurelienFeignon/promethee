@@ -1,5 +1,6 @@
 import { Box, Stack, type Theme, Typography } from '@mui/material'
 import { useTranslation } from 'react-i18next'
+import { visuallyHiddenSx } from '../theme'
 import { WorkshopIcon } from './WorkshopIcon'
 
 /**
@@ -7,14 +8,7 @@ import { WorkshopIcon } from './WorkshopIcon'
  * screen readers rather than cut off by the account pill.
  */
 const nameHiddenOnPhones = (theme: Theme) => ({
-  [theme.breakpoints.down('sm')]: {
-    position: 'absolute',
-    width: 1,
-    height: 1,
-    overflow: 'hidden',
-    clip: 'rect(0 0 0 0)',
-    whiteSpace: 'nowrap',
-  },
+  [theme.breakpoints.down('sm')]: visuallyHiddenSx,
 })
 
 export function WorkshopBrand({
