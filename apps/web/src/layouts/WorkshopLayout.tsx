@@ -195,7 +195,7 @@ export function WorkshopLayout({
               minWidth: 0,
             }}
           >
-            <WorkshopBrand showTagline={false} />
+            <WorkshopBrand showTagline={false} compact />
           </Box>
           <Typography
             variant="overline"

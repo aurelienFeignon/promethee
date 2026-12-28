@@ -254,6 +254,12 @@ test('browses the paths by age, then reads a lesson on a small screen', async ({
   await expect(page.getByRole('complementary')).toHaveCount(0)
   await expect(workshopNavigation).toBeVisible()
   await expect(workshopNavigation).toHaveCSS('position', 'fixed')
+  // On a phone the header keeps the flame, not a cut-off brand name.
+  const brandName = page
+    .getByRole('banner')
+    .getByText('Prométhée', { exact: true })
+  await expect(brandName).toHaveCSS('position', 'absolute')
+  await expect(brandName).toHaveCSS('width', '1px')
   await page.emulateMedia({ colorScheme: 'dark' })
   await expect(page.locator('html')).toHaveClass(/dark/)
   await expect(
