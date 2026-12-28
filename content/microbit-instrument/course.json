@@ -1,0 +1,1087 @@
+{
+  "slug": "microbit-instrument",
+  "translations": {
+    "fr": {
+      "title": "Mon instrument micro:bit",
+      "summary": "Fais de ta carte micro:bit un instrument de musique. Tu règles un volume bas dans le code, puis tu fais jouer des notes avec les boutons et le logo, une mélodie traditionnelle, des touches en aluminium puis en fruits, un thérémine de lumière et une boîte à rythmes. Tu improvises avec l’adulte sur cinq notes, tu inventes ton propre instrument en carton et tu le joues en duo. Il faut avoir fait « micro:bit : ma veilleuse ». « Premiers pas en musique » est conseillé. L’éditeur MakeCode s’utilise sans compte, et on ne branche aucun casque sur la carte."
+    },
+    "en": {
+      "title": "My micro:bit instrument",
+      "summary": "Turn your micro:bit board into a musical instrument. You set a low volume in the code, then make notes play with the buttons and the logo, a traditional melody, foil keys then fruit keys, a light theremin and a beat box. You improvise with the adult on five notes, you invent your own cardboard instrument and play it as a duet. You need to have done “micro:bit: my night light”. “First steps in music” is recommended. The MakeCode editor works without an account, and no headphones are connected to the board."
+    }
+  },
+  "audience": {
+    "minAge": 10
+  },
+  "modules": [
+    {
+      "slug": "make-it-sound",
+      "translations": {
+        "fr": {
+          "title": "Faire sonner la carte"
+        },
+        "en": {
+          "title": "Making the board sound"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "make-a-sound",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Faire sonner la carte",
+              "summary": "Règle un volume bas dans le code, puis fais jouer une note par le haut-parleur de la carte. Tu choisis ta note, grave ou aiguë.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : le matériel, le son et la fiche d’urgence",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nCe parcours suit « micro:bit : ma veilleuse » : l’enfant sait ouvrir MakeCode, envoyer un programme sur la carte et la faire marcher sur piles. « Premiers pas en musique » est conseillé, sans être obligatoire.\n\nMatériel : la carte micro:bit V2 de la veilleuse (la V1 n’a pas de haut-parleur), son câble USB, son boîtier pour 2 piles AAA alcalines, 3 pinces crocodiles isolées, avec gaine plastique, du papier aluminium, du carton, une colle en bâton, des ciseaux à bouts ronds, deux fruits entiers et le carnet d’atelier. Aucune pile bouton, aucune batterie rechargeable.\n\nLe son. Chaque programme commence par « régler le volume à » 60, sur une échelle de 0 à 255. Sans ce bloc, le volume de départ n’est pas connu avec certitude : 127 selon la Fondation micro:bit, peut-être le maximum selon le code de la carte. Le bloc est donc dans chaque programme. La valeur 60 est un réglage de l’atelier : essayez-la à l’oreille et baissez-la si elle vous gêne. La carte permet de brancher un casque sur ses broches, et rien dans la carte n’en limite le volume : dans ce parcours, c’est une règle de la maison, pas de casque ni d’écouteurs sur les broches. Le simulateur de MakeCode joue le son par l’ordinateur : baissez le son de l’ordinateur avant chaque séance. Choisissez une pièce où personne ne dort.\n\nLe micro. La carte a un micro, avec une petite LED qui s’allume quand il mesure le son. Ce parcours ne s’en sert pas.\n\nMakeCode s’utilise sans compte. Les noms de projet ne contiennent pas de prénom. Les libellés des blocs peuvent changer un peu selon la version de l’éditeur : si un bloc affiché diffère, prenez dans le même menu celui qui s’en rapproche le plus.\n\nLes LED. Les programmes du parcours ne font pas clignoter l’écran. Si l’enfant ajoute une animation dans « Programmer mon instrument », gardez-la sous 2 changements par seconde, avec une « pause (ms) » d’au moins 500 entre deux images. Si votre enfant ou une personne présente a une épilepsie, en particulier sensible à la lumière, demandez l’avis de son médecin avant cette leçon.\n\nIncident avec la carte, les piles ou les pinces : la conduite de la leçon « Découvrir la carte » du parcours veilleuse s’applique. En résumé : pile avalée, quelle qu’elle soit, appelez le 15 immédiatement, rien à boire ni à manger, ne faites pas vomir, gardez l’emballage ; pile qui coule, gants de ménage et sachet fermé ; carte, pile, fil ou pince qui chauffe, débranchez sans tirer sur les fils, posez sur une surface dure loin des tissus et ne réutilisez rien. Laissez refroidir. Peau touchée par le liquide d’une pile : rincez à l’eau tiède au moins 15 minutes. Œil touché : rincez au moins 15 minutes, paupières ouvertes, puis demandez tout de suite un avis médical (centre antipoison ou 15). Si la fumée continue ou si une flamme apparaît, suivez la ligne « Flammes » de la fiche d’urgence. Après un incident, la séance s’arrête ; on reprend à une autre séance, avec une carte, des piles et des pinces en bon état.\n\nVérifiez que la fiche d’urgence de l’atelier est affichée et à jour ; sinon, préparez-la comme le demande la leçon « Découvrir la carte » du parcours veilleuse.\n\nLes mélodies du parcours sont des airs traditionnels, comme « Au clair de la lune »."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : faire jouer une note par le haut-parleur de ta carte, avec un volume bas réglé dans le code.\n\nUn haut-parleur est une petite pièce qui transforme l’électricité en son.\n\nPour l’adulte : baissez le son de l’ordinateur maintenant, avant d’ouvrir le simulateur. Laissez l’enfant poser les blocs lui-même."
+                },
+                {
+                  "title": "Sécurité : les oreilles et la carte",
+                  "instruction": "Tes oreilles se fatiguent sans prévenir : c’est pour cela qu’on règle le son avant d’écouter. Le volume se règle dans le code : le bloc « régler le volume à » 60, en haut de « au démarrage », avant le premier son. Le haut-parleur reste à volume bas : vous devez pouvoir vous parler sans crier. Pendant qu’elle joue, la carte ne va jamais contre ton oreille.\n\nPas de casque ni d’écouteurs sur les broches de la carte : c’est une règle de la maison. La carte le permettrait, mais rien dans la carte ne limite le son dans un casque.\n\nSi un son te fait mal ou si tes oreilles sifflent, fais une pause et dis-le. Si tes oreilles sifflent encore après la pause, plus de son fort aujourd’hui, ni celui de la carte.\n\nPour l’adulte : baissez le son de l’ordinateur avant d’utiliser le simulateur. Si le sifflement continue ou si l’enfant entend moins bien, demandez rapidement l’avis d’un médecin. Si l’enfant a un suivi pour ses oreilles, suivez d’abord ce suivi.\n\nTouche d’abord un objet en métal, comme dans le parcours veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre.\n\nTu n’as pas besoin de compte : ne clique ni sur « Se connecter » ni sur « Partager », qui met ton projet sur Internet."
+                },
+                {
+                  "title": "Repérer le haut-parleur",
+                  "instruction": "Retourne la carte, en la tenant par les bords. Avec l’adulte, trouve le haut-parleur, sans le toucher : une petite pièce noire au dos de la carte.\n\nLa carte a aussi un micro. Ce parcours ne s’en sert pas : si sa petite LED en forme de micro s’allume, sur le devant, dis-le à l’adulte."
+                },
+                {
+                  "title": "Régler le volume d’abord",
+                  "instruction": "Dans MakeCode, crée un Nouveau projet nommé premier-son, sans ton prénom.\n\nDans Musique, prends « régler le volume à » et place-le dans « au démarrage ». Écris 60. Le volume va de 0, aucun son, à 255, le plus fort."
+                },
+                {
+                  "title": "Jouer une note",
+                  "instruction": "Dans Musique, prends « jouer tonalité … pour 1 temps jusqu’à la fin » et place-le sous « régler le volume à ». Les mots peuvent changer un peu : vérifie sur ton écran. Une note est un son d’une hauteur précise.\n\nLe simulateur joue la note par l’ordinateur. Tu n’entends rien ? Clique une fois sur le simulateur. Sinon, tu entendras la note sur la carte."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Clique sur la note du bloc : un petit clavier s’ouvre. Vers la droite, les notes sont plus aiguës, plus hautes. Vers la gauche, elles sont plus graves, plus basses.\n\nLe petit clavier affiche les notes en anglais : do = C, ré = D, mi = E, sol = G, la = A. Le do du milieu s’appelle Middle C, le do grave Low C et le do aigu High C (vérifie sur ton écran).\n\nEssaie trois notes dans le simulateur, puis garde celle que tu préfères."
+                },
+                {
+                  "title": "Envoyer et écouter",
+                  "instruction": "Envoie le programme sur la carte en USB, comme pour la veilleuse, puis débranche le câble. Branche les piles : la carte démarre et joue ta note.\n\nPour l’entendre encore, débranche les piles en pinçant le connecteur, puis rebranche-les."
+                },
+                {
+                  "title": "Pause pour les oreilles",
+                  "instruction": "Débranche les piles. Ferme les yeux une minute, en silence, et écoute les bruits de la pièce. En entends-tu trois ?"
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note dans le carnet : « volume 60 », et le nom de ta note. Range la carte dans son sachet antistatique, puis dans sa boîte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Sur piles, la carte joue la note que tu as choisie, au volume 60 réglé en haut de « au démarrage ». Le carnet garde le volume et ta note.\n\nRaconte à l’adulte, si tu veux : pourquoi règle-t-on le volume avant le premier son ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Make the board sound",
+              "summary": "Set a low volume in the code, then make the board’s speaker play a note. You choose your note, low or high.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the materials, the sound and the emergency sheet",
+                  "instruction": "For the adult. Read this step alone, before the session: it does not count in the length of the lesson.\n\nThis course follows “micro:bit: my night light”: the child knows how to open MakeCode, send a program to the board and run it on batteries. “First steps in music” is recommended, but not required.\n\nMaterials: the micro:bit V2 board from the night light (the V1 has no speaker), its USB cable, its holder for 2 alkaline AAA batteries, 3 insulated crocodile clips, with a plastic sleeve, kitchen foil, cardboard, a glue stick, round-ended scissors, two whole fruits and the workshop notebook. No button battery, no rechargeable battery.\n\nThe sound. Every program starts with “set volume” at 60, on a scale from 0 to 255. Without this block, the starting volume is not known for certain: 127 according to the Micro:bit Foundation, maybe the maximum according to the board’s code. So the block is in every program. The value 60 is a workshop setting: try it by ear and turn it down if it bothers you. The board allows headphones to be connected to its pins, and nothing in the board limits their volume: in this course, it is a house rule, no headphones or earphones on the pins. The MakeCode simulator plays the sound through the computer: turn the computer’s sound down before each session. Choose a room where nobody is sleeping.\n\nThe microphone. The board has a microphone, with a small LED that lights up when it measures sound. This course does not use it.\n\nMakeCode works without an account. Project names contain no first name. Block labels can change a little depending on the editor version: if a block on screen differs, take the closest one in the same menu.\n\nThe LEDs. The programs of the course do not make the display blink. If the child adds an animation in “Program my instrument”, keep it under 2 changes per second, with a “pause (ms)” of at least 500 between two images. If your child or someone present has epilepsy, especially light-sensitive epilepsy, ask their doctor’s advice before that lesson.\n\nIncident with the board, the batteries or the clips: the procedure of the lesson “Discover the board” in the night light course applies. In short: swallowed battery, of any kind, call 15 straight away, nothing to drink or eat, do not make the child vomit, keep the packaging; leaking battery, household gloves and a closed bag; board, battery, wire or clip getting hot, unplug without pulling the wires, put it on a hard surface away from fabric and do not use anything again. Let it cool down. Skin touched by battery liquid: rinse with lukewarm water for at least 15 minutes. Eye touched: rinse for at least 15 minutes with the eyelids open, then get medical advice straight away (poison centre or 15). If the smoke goes on or a flame appears, follow the “Flames” line of the emergency sheet. After an incident, the session stops; you start again at another session, with a board, batteries and clips in good condition.\n\nCheck that the workshop emergency sheet is on display and up to date; otherwise, prepare it as the lesson “Discover the board” of the night light course asks.\n\nThe tunes of the course are traditional songs, like “Au clair de la lune”."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: make your board’s speaker play a note, with a low volume set in the code.\n\nA speaker is a small part that turns electricity into sound.\n\nFor the adult: turn the computer’s sound down now, before opening the simulator. Let the child place the blocks themselves."
+                },
+                {
+                  "title": "Safety: ears and the board",
+                  "instruction": "Your ears get tired without warning: that is why we set the sound before listening. The volume is set in the code: the “set volume” block at 60, at the top of “on start”, before the first sound. The speaker stays at a low volume: you must be able to talk to each other without shouting. While it plays, the board never goes against your ear.\n\nNo headphones or earphones on the board’s pins: it is a house rule. The board would allow it, but nothing in the board limits the sound in headphones.\n\nIf a sound hurts or your ears ring, take a break and say so. If your ears still ring after the break, no more loud sound today, not even from the board.\n\nFor the adult: turn the computer’s sound down before using the simulator. If the ringing goes on or the child hears less well, quickly ask a doctor’s advice. If the child has follow-up care for their ears, follow that first.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before plugging in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window.\n\nYou do not need an account: click neither “Sign in” nor “Share”, which puts your project on the Internet."
+                },
+                {
+                  "title": "Find the speaker",
+                  "instruction": "Turn the board over, holding it by the edges. With the adult, find the speaker, without touching it: a small black part on the back of the board.\n\nThe board also has a microphone. This course does not use it: if its small microphone-shaped LED lights up, on the front, tell the adult."
+                },
+                {
+                  "title": "Set the volume first",
+                  "instruction": "In MakeCode, create a New Project called first-sound, without your first name.\n\nIn Music, take “set volume” and put it in “on start”. Type 60. The volume goes from 0, no sound, to 255, the loudest."
+                },
+                {
+                  "title": "Play a note",
+                  "instruction": "In Music, take “play tone … for 1 beat until done” and put it under “set volume”. The words can change a little: check on your screen. A note is a sound with a precise pitch.\n\nThe simulator plays the note through the computer. You hear nothing? Click the simulator once. Otherwise, you will hear the note on the board."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Click the note in the block: a small keyboard opens. To the right, the notes are higher. To the left, they are lower.\n\nThe small keyboard shows the notes in English letters: do = C, re = D, mi = E, sol = G, la = A. Middle C is the middle do, Low C the low do and High C the high do (check on your screen).\n\nTry three notes in the simulator, then keep the one you like best."
+                },
+                {
+                  "title": "Send and listen",
+                  "instruction": "Send the program to the board with USB, as for the night light, then unplug the cable. Plug in the batteries: the board starts and plays your note.\n\nTo hear it again, unplug the batteries by pinching the connector, then plug them back in."
+                },
+                {
+                  "title": "Ear break",
+                  "instruction": "Unplug the batteries. Close your eyes for one minute, in silence, and listen to the sounds of the room. Can you hear three?"
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write in the notebook: “volume 60”, and the name of your note. Put the board in its anti-static bag, then in its box."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. On batteries, the board plays the note you chose, at volume 60 set at the top of “on start”. The notebook keeps the volume and your note.\n\nTell the adult, if you like: why do we set the volume before the first sound?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "one-note-per-button",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Une note par bouton",
+              "summary": "Fais jouer une note différente aux boutons A et B et au logo doré. Tu choisis les trois notes de ton premier petit clavier.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : la carte joue une note quand tu appuies sur A, une autre sur B, et une troisième quand tu touches le logo doré.\n\nPour l’adulte : baissez le son de l’ordinateur avant d’ouvrir le simulateur. Si l’enfant cherche un bloc, demandez : « Dans quelle couleur de menu serait-il ? »"
+                },
+                {
+                  "title": "Sécurité : les oreilles et la carte",
+                  "instruction": "Tes oreilles se fatiguent sans prévenir : le volume 60 se règle en haut de « au démarrage », avant le premier son. Pas de casque ni d’écouteurs sur les broches : c’est une règle de la maison. Si un son te fait mal ou si tes oreilles sifflent, fais une pause et dis-le. Si tes oreilles sifflent encore après la pause, plus de son fort aujourd’hui, ni celui de la carte.\n\nTouche d’abord un objet en métal, comme dans le parcours veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre."
+                },
+                {
+                  "title": "Préparer le programme",
+                  "instruction": "Crée un Nouveau projet nommé notes. Dans « au démarrage », place « régler le volume à » 60."
+                },
+                {
+                  "title": "Le bouton A",
+                  "instruction": "Dans Entrée, prends « lorsque le bouton A est pressé ». C’est un événement : le programme attend que quelque chose arrive, puis il agit.\n\nMets dedans « jouer tonalité … pour 1/2 temps jusqu’à la fin ». 1/2 temps, c’est une note courte. Clique sur A dans le simulateur : la note sonne."
+                },
+                {
+                  "title": "Le bouton B et le logo",
+                  "instruction": "Fais un deuxième bloc « lorsque le bouton … est pressé » et choisis B.\n\nDans Entrée, prends aussi « sur le logo appuyé » (vérifie sur ton écran). Sur la vraie carte, il suffit de toucher le logo doré du bout du doigt : il sent ton doigt.\n\nMets une note dans chacun."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis tes trois notes : toutes différentes, de la plus grave sur A à la plus aiguë sur le logo, ou dans l’ordre que tu veux. Essaie-les dans le simulateur."
+                },
+                {
+                  "title": "Envoyer et jouer",
+                  "instruction": "Envoie le programme en USB, débranche le câble, puis branche les piles. Joue avec A, B et le logo. La note sonne quand tu lâches le bouton ou le logo. Appuie brièvement : si tu restes plus d’une seconde, rien ne sonne. Invente une petite suite de notes et joue-la deux fois."
+                },
+                {
+                  "title": "Pause pour les oreilles",
+                  "instruction": "Débranche les piles en pinçant le connecteur. Une minute de silence : chante ta suite de notes dans ta tête, sans bruit."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note dans le carnet : A, B, logo, et la note de chacun. Range la carte dans son sachet antistatique, puis dans sa boîte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Sur piles, A, B et le logo jouent chacun une note différente, choisie par toi, au volume 60. Le carnet garde tes trois notes.\n\nRaconte à l’adulte, si tu veux : quelle différence entre « au démarrage » et « lorsque le bouton A est pressé » ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "One note per button",
+              "summary": "Make buttons A and B and the gold logo each play a different note. You choose the three notes of your first small keyboard.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: the board plays a note when you press A, another one on B, and a third when you touch the gold logo.\n\nFor the adult: turn the computer’s sound down before opening the simulator. If the child looks for a block, ask: “In which menu colour would it be?”"
+                },
+                {
+                  "title": "Safety: ears and the board",
+                  "instruction": "Your ears get tired without warning: volume 60 is set at the top of “on start”, before the first sound. No headphones or earphones on the pins: it is a house rule. If a sound hurts or your ears ring, take a break and say so. If your ears still ring after the break, no more loud sound today, not even from the board.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before plugging in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window."
+                },
+                {
+                  "title": "Prepare the program",
+                  "instruction": "Create a New Project called notes. In “on start”, put “set volume” at 60."
+                },
+                {
+                  "title": "Button A",
+                  "instruction": "In Input, take “on button A pressed”. It is an event: the program waits for something to happen, then it acts.\n\nPut “play tone … for 1/2 beat until done” inside. 1/2 beat is a short note. Click A in the simulator: the note sounds."
+                },
+                {
+                  "title": "Button B and the logo",
+                  "instruction": "Make a second “on button … pressed” block and choose B.\n\nIn Input, also take “on logo pressed” (check on your screen). On the real board, you only need to touch the gold logo with your fingertip: it senses your finger.\n\nPut a note in each one."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose your three notes: all different, from the lowest on A to the highest on the logo, or in any order you like. Try them in the simulator."
+                },
+                {
+                  "title": "Send and play",
+                  "instruction": "Send the program with USB, unplug the cable, then plug in the batteries. Play with A, B and the logo. The note sounds when you let go of the button or the logo. Press briefly: if you stay more than a second, nothing sounds. Invent a short series of notes and play it twice."
+                },
+                {
+                  "title": "Ear break",
+                  "instruction": "Unplug the batteries by pinching the connector. One minute of silence: sing your series of notes in your head, without a sound."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write in the notebook: A, B, logo, and the note of each one. Put the board in its anti-static bag, then in its box."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. On batteries, A, B and the logo each play a different note, chosen by you, at volume 60. The notebook keeps your three notes.\n\nTell the adult, if you like: what is the difference between “on start” and “on button A pressed”?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "my-first-melody",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Ma première mélodie",
+              "summary": "Programme la première phrase de « Au clair de la lune », note après note, avec des durées en temps. Ensuite, tu inventes ta propre phrase sur le bouton B.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : le bouton A joue la première phrase de « Au clair de la lune », une chanson traditionnelle française.\n\nUne mélodie est une suite de notes, chacune avec sa hauteur et sa durée.\n\nPour l’adulte : baissez le son de l’ordinateur. Chantez la phrase avec l’enfant avant de la programmer, doucement."
+                },
+                {
+                  "title": "Sécurité : les oreilles et la carte",
+                  "instruction": "Tes oreilles se fatiguent sans prévenir : le volume 60 se règle en haut de « au démarrage », avant le premier son. Pas de casque ni d’écouteurs sur les broches : c’est une règle de la maison. Si un son te fait mal ou si tes oreilles sifflent, fais une pause et dis-le. Si tes oreilles sifflent encore après la pause, plus de son fort aujourd’hui, ni celui de la carte.\n\nTouche d’abord un objet en métal, comme dans le parcours veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre.\n\nSi tu programmes le soir, arrête l’écran au moins une heure avant d’aller te coucher : la lumière d’un écran juste avant de dormir peut retarder le sommeil."
+                },
+                {
+                  "title": "Comprendre le temps",
+                  "instruction": "Un temps est un battement régulier de la musique, comme un pas quand tu marches. Une note de 2 temps dure deux pas, une note de 1/2 temps dure un demi-pas.\n\nFrappe doucement la phrase dans tes mains en la chantant : « Au clair de la lu-ne, mon a-mi Pier-rot »."
+                },
+                {
+                  "title": "Préparer le programme",
+                  "instruction": "Crée un Nouveau projet nommé melodie. Dans « au démarrage », place « régler le volume à » 60. Ajoute « lorsque le bouton A est pressé »."
+                },
+                {
+                  "title": "Poser les notes",
+                  "instruction": "Dans « lorsque le bouton A est pressé », pose 11 blocs « jouer tonalité », l’un sous l’autre. Pour t’aider, clique droit sur un bloc, puis sur Dupliquer. Garde « jusqu’à la fin » dans chaque bloc : sinon les notes se chevauchent.\n\nVoici les notes et leurs temps, en partant du do du milieu (Middle C ; ré = D, mi = E) :\n\n- Au clair de la : do 1, do 1, do 1, ré 1 ;\n- lu-ne : mi 2, ré 2 ;\n- mon a-mi Pier- : do 1, mi 1, ré 1, ré 1 ;\n- rot : do 4."
+                },
+                {
+                  "title": "Écouter et corriger",
+                  "instruction": "Clique sur A dans le simulateur. Chante doucement avec la carte. Si une note sonne étrange, compare-la à la liste et corrige un seul bloc à la fois."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Invente ta propre phrase sur le bouton B : 4 à 8 notes, avec do, ré et mi, ou d’autres notes. Termine sur do : ta phrase se repose.\n\nÉcris-la dans le carnet avant de la programmer."
+                },
+                {
+                  "title": "Envoyer et jouer",
+                  "instruction": "Envoie le programme en USB, débranche le câble, puis branche les piles. Joue A, puis B, devant l’adulte."
+                },
+                {
+                  "title": "Pause pour les oreilles",
+                  "instruction": "Débranche les piles en pinçant le connecteur. Une minute de silence : regarde loin par la fenêtre et repose tes yeux et tes oreilles."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Ta phrase inventée est dans le carnet. Range la carte dans son sachet antistatique, puis dans sa boîte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Sur piles, A joue les 11 notes de la première phrase de « Au clair de la lune », et B joue ta phrase qui finit sur do. Le carnet garde ta phrase.\n\nRaconte à l’adulte, si tu veux : qu’est-ce qui change si une note dure 4 temps au lieu de 1 ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "My first melody",
+              "summary": "Program the first phrase of “Au clair de la lune”, note after note, with lengths in beats. Then you invent your own phrase on button B.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: button A plays the first phrase of “Au clair de la lune”, a traditional French song.\n\nA melody is a series of notes, each with its pitch and its length.\n\nFor the adult: turn the computer’s sound down. Sing the phrase with the child before programming it, softly."
+                },
+                {
+                  "title": "Safety: ears and the board",
+                  "instruction": "Your ears get tired without warning: volume 60 is set at the top of “on start”, before the first sound. No headphones or earphones on the pins: it is a house rule. If a sound hurts or your ears ring, take a break and say so. If your ears still ring after the break, no more loud sound today, not even from the board.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before plugging in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window.\n\nIf you program in the evening, stop using the screen at least one hour before going to bed: the light of a screen just before sleep can delay falling asleep."
+                },
+                {
+                  "title": "Understand the beat",
+                  "instruction": "A beat is a regular pulse of the music, like a step when you walk. A 2-beat note lasts two steps, a 1/2-beat note lasts half a step.\n\nClap the phrase softly while you sing it: “Au clair de la lu-ne, mon a-mi Pier-rot”."
+                },
+                {
+                  "title": "Prepare the program",
+                  "instruction": "Create a New Project called melody. In “on start”, put “set volume” at 60. Add “on button A pressed”."
+                },
+                {
+                  "title": "Place the notes",
+                  "instruction": "In “on button A pressed”, place 11 “play tone” blocks, one under the other. To help you, right-click a block, then Duplicate. Keep “until done” in every block: otherwise the notes overlap.\n\nHere are the notes and their beats, starting from middle do (Middle C; re = D, mi = E):\n\n- Au clair de la: C 1, C 1, C 1, D 1;\n- lu-ne: E 2, D 2;\n- mon a-mi Pier-: C 1, E 1, D 1, D 1;\n- rot: C 4."
+                },
+                {
+                  "title": "Listen and correct",
+                  "instruction": "Click A in the simulator. Sing softly with the board. If a note sounds strange, compare it to the list and correct one block at a time."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Invent your own phrase on button B: 4 to 8 notes, with C, D and E, or other notes. End on C: your phrase comes to rest.\n\nWrite it in the notebook before programming it."
+                },
+                {
+                  "title": "Send and play",
+                  "instruction": "Send the program with USB, unplug the cable, then plug in the batteries. Play A, then B, for the adult."
+                },
+                {
+                  "title": "Ear break",
+                  "instruction": "Unplug the batteries by pinching the connector. One minute of silence: look far away through the window and rest your eyes and your ears."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Your invented phrase is in the notebook. Put the board in its anti-static bag, then in its box."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. On batteries, A plays the 11 notes of the first phrase of “Au clair de la lune”, and B plays your phrase that ends on C. The notebook keeps your phrase.\n\nTell the adult, if you like: what changes if a note lasts 4 beats instead of 1?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "new-ways-to-play",
+      "translations": {
+        "fr": {
+          "title": "D’autres façons de jouer"
+        },
+        "en": {
+          "title": "Other ways to play"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "touch-keys",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Des touches en aluminium",
+              "summary": "Relie deux carrés d’aluminium aux broches 1 et 2 avec des pinces crocodiles. Tiens le carré relié à GND, touche un carré : il joue une note. Tu choisis les notes de tes touches.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : deux carrés d’aluminium deviennent les touches d’un clavier.\n\nLes broches sont les languettes dorées du bas de la carte. Les grands anneaux 0, 1, 2, 3V et GND sont faits pour les pinces crocodiles, des pinces au bout d’un fil.\n\nPour l’adulte : restez à côté pendant le branchement des pinces. Préparez trois carrés d’aluminium d’environ 5 cm, pliés en deux sur un carton."
+                },
+                {
+                  "title": "Sécurité : les pinces et la carte",
+                  "instruction": "Les pinces se fixent seulement sur les grands anneaux 1, 2 et GND. L’anneau 0 sert au son, et l’anneau 3V n’est pas utilisé dans ce parcours. Chaque pince mord un seul anneau, sans toucher les fines languettes d’à côté ni une autre pince : sinon la carte se trompe. La pince GND ne touche jamais l’anneau 3V, juste à côté : ces deux anneaux reliés, c’est un court-circuit, et les piles ou les fils peuvent chauffer. Tu fixes ou tu déplaces une pince seulement carte débranchée, sans piles ni câble.\n\nLe papier aluminium est du métal : il reste au bout du fil, loin de la carte, jamais dessus.\n\nUne pince peut pincer le doigt : ouvre-la en serrant son arrière entre deux doigts, loin de ses dents.\n\nTes oreilles se fatiguent sans prévenir : le volume 60 se règle en haut de « au démarrage », avant le premier son. Pas de casque ni d’écouteurs sur les broches. Un son te fait mal ou tes oreilles sifflent : fais une pause et dis-le. Si elles sifflent encore après la pause, plus de son fort aujourd’hui, ni celui de la carte.\n\nTouche d’abord un objet en métal, comme dans le parcours veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles, une pince ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre."
+                },
+                {
+                  "title": "Le circuit par ton corps",
+                  "instruction": "Un circuit est un chemin fermé pour l’électricité. Tu tiens l’aluminium relié à GND dans une main et tu touches une touche de l’autre : le chemin passe par ton corps, et la carte le sent.\n\nCe courant est minuscule : il vient des deux piles AAA de la carte. Ce jeu se fait seulement avec la carte sur piles, câble USB débranché, jamais avec une prise de courant ni un autre appareil."
+                },
+                {
+                  "title": "Programmer les touches",
+                  "instruction": "Crée un Nouveau projet nommé clavier-fruits. Dans « au démarrage », place « régler le volume à » 60.\n\nDans Entrée, prends « lorsque la broche P1 est activée » (vérifie sur ton écran) et mets dedans « jouer tonalité … pour 1/2 temps jusqu’à la fin ». Fais un deuxième bloc pour P2."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis la note de chaque touche. Essaie-les dans le simulateur, en cliquant sur les anneaux 1 et 2."
+                },
+                {
+                  "title": "Brancher les pinces",
+                  "instruction": "Envoie le programme en USB, puis débranche le câble. Les piles restent débranchées. Carte sans courant, posée à plat sur la table, avec l’adulte à côté :\n\n- une pince sur l’anneau 1, l’autre bout sur le premier carré ;\n- une pince sur l’anneau 2, l’autre bout sur le deuxième ;\n- une pince sur l’anneau GND, l’autre bout sur le carré que tu tiendras.\n\nAvant de brancher les piles, vérifiez ensemble, l’adulte et toi : chaque pince mord un seul anneau, la pince GND ne touche pas l’anneau 3V, aucune pince ne touche une autre pince, et l’aluminium est loin de la carte. Si une pince glisse, débranche les piles, remets-la, puis refaites la vérification."
+                },
+                {
+                  "title": "Jouer",
+                  "instruction": "Branche les piles. Tiens le carré relié à GND dans une main. De l’autre, touche un carré puis lâche-le : la note sonne quand tu lâches. Si tu restes appuyé plus d’une seconde, rien ne sonne : c’est normal, recommence plus court."
+                },
+                {
+                  "title": "Pause pour les oreilles",
+                  "instruction": "Débranche les piles en pinçant le connecteur. Une minute de silence : secoue doucement tes mains et respire lentement."
+                },
+                {
+                  "title": "Ranger",
+                  "instruction": "Piles débranchées, enlève les pinces en serrant leur arrière. Range la carte dans son sachet antistatique, et les pinces et les carrés dans la boîte. Note tes deux notes dans le carnet. Lave-toi les mains."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. En tenant le carré relié à GND, chacune de tes deux touches joue sa note quand tu la lâches. Les pinces et la carte sont rangées.\n\nRaconte à l’adulte, si tu veux : pourquoi faut-il tenir le carré relié à GND ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Foil keys",
+              "summary": "Connect two squares of kitchen foil to pins 1 and 2 with crocodile clips. Hold the square connected to GND, touch a square: it plays a note. You choose the notes of your keys.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: two squares of kitchen foil become the keys of a keyboard.\n\nThe pins are the gold strips at the bottom of the board. The large rings 0, 1, 2, 3V and GND are made for crocodile clips, clips at the end of a wire.\n\nFor the adult: stay next to the child while the clips are connected. Prepare three squares of foil of about 5 cm, folded in half on a piece of cardboard."
+                },
+                {
+                  "title": "Safety: clips and the board",
+                  "instruction": "The clips go only on the large rings 1, 2 and GND. Ring 0 is for the sound, and ring 3V is not used in this course. Each clip bites one ring only, without touching the thin strips next to it or another clip: otherwise the board gets it wrong. The GND clip never touches the 3V ring right next to it: those two rings joined make a short circuit, and the batteries or the wires can get hot. You attach or move a clip only when the board is unplugged, with no batteries and no cable.\n\nKitchen foil is metal: it stays at the end of the wire, away from the board, never on it.\n\nA clip can pinch your finger: open it by squeezing its back end between two fingers, away from its teeth.\n\nYour ears get tired without warning: volume 60 is set at the top of “on start”, before the first sound. No headphones or earphones on the pins. A sound hurts or your ears ring: take a break and say so. If they still ring after the break, no more loud sound today, not even from the board.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before plugging in the USB cable.\n\nIf the board, the batteries, a clip or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window."
+                },
+                {
+                  "title": "The circuit through your body",
+                  "instruction": "A circuit is a closed path for electricity. You hold the foil connected to GND in one hand and touch a key with the other: the path goes through your body, and the board senses it.\n\nThis current is tiny: it comes from the board’s two AAA batteries. This game is played only with the board on batteries, USB cable unplugged, never with a mains socket or another device."
+                },
+                {
+                  "title": "Program the keys",
+                  "instruction": "Create a New Project called fruit-keyboard. In “on start”, put “set volume” at 60.\n\nIn Input, take “on pin P1 pressed” (check on your screen) and put “play tone … for 1/2 beat until done” inside. Make a second block for P2."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose the note of each key. Try them in the simulator by clicking rings 1 and 2."
+                },
+                {
+                  "title": "Attach the clips",
+                  "instruction": "Send the program with USB, then unplug the cable. The batteries stay unplugged. With the board unpowered, flat on the table, and the adult next to you:\n\n- one clip on ring 1, the other end on the first square;\n- one clip on ring 2, the other end on the second one;\n- one clip on ring GND, the other end on the square you will hold.\n\nBefore plugging in the batteries, check together, the adult and you: each clip bites one ring only, the GND clip does not touch the 3V ring, no clip touches another clip, and the foil is away from the board. If a clip slips, unplug the batteries, put it back, then do the check again."
+                },
+                {
+                  "title": "Play",
+                  "instruction": "Plug in the batteries. Hold the square connected to GND in one hand. With the other, touch a square, then let go: the note sounds when you let go. If you press for more than a second, nothing sounds: that is normal, try again more briefly."
+                },
+                {
+                  "title": "Ear break",
+                  "instruction": "Unplug the batteries by pinching the connector. One minute of silence: gently shake your hands and breathe slowly."
+                },
+                {
+                  "title": "Tidy up",
+                  "instruction": "With the batteries unplugged, take off the clips by squeezing their back end. Put the board in its anti-static bag, and the clips and the squares in the box. Write your two notes in the notebook. Wash your hands."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. While you hold the square connected to GND, each of your two keys plays its note when you let go. The clips and the board are put away.\n\nTell the adult, if you like: why do you have to hold the square connected to GND?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "fruit-keyboard",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Un clavier de fruits",
+              "summary": "Remplace tes touches en aluminium par deux fruits entiers. Tu tiens toujours le carré relié à GND, tu touches un fruit : il joue sa note. Tu choisis tes fruits et leurs notes.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : remplacer tes touches en aluminium par des fruits. Un fruit laisse passer un tout petit courant, comme l’aluminium : il peut devenir une touche.\n\nPour l’adulte : préparez deux fruits entiers, lavés puis bien essuyés : mains et fruits secs près de la carte. Choisissez des fruits que l’enfant peut toucher sans réaction, même au toucher ; en cas d’allergie ou de doute, aluminium seulement. Si l’enfant réagit au nickel (bijoux), il tient le carré d’aluminium, jamais la pince."
+                },
+                {
+                  "title": "Sécurité : les pinces, les fruits et la carte",
+                  "instruction": "Les pinces, comme aux touches en aluminium : seulement sur les anneaux 1, 2 et GND, fixées ou déplacées carte débranchée, puis vérifiées à deux avant les piles. La pince GND ne touche jamais l’anneau 3V.\n\nLes fruits restent entiers, sans couteau, sur leur assiette : pas de jus sur la carte. Mains et fruits secs. Ce jeu se fait seulement avec la carte sur piles, câble USB débranché.\n\nTes oreilles se fatiguent sans prévenir : le volume 60 se règle en haut de « au démarrage », avant le premier son. Pas de casque ni d’écouteurs sur les broches. Un son te fait mal ou tes oreilles sifflent : fais une pause et dis-le. Si elles sifflent encore après la pause, plus de son fort aujourd’hui, ni celui de la carte.\n\nTouche d’abord un objet en métal, comme dans le parcours veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles, une pince ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre."
+                },
+                {
+                  "title": "Retrouver le programme",
+                  "instruction": "Ton programme clavier-fruits est encore dans la carte. Si ce n’est pas le cas, rouvre-le dans « Mes projets », envoie-le en USB, puis débranche le câble."
+                },
+                {
+                  "title": "Remplacer les touches",
+                  "instruction": "Piles et câble débranchés, avec l’adulte à côté : pose les fruits sur l’assiette. Fixe les pinces comme aux touches en aluminium : 1 sur le premier fruit, 2 sur le deuxième, GND sur le carré que tu tiens.\n\nSi une pince ne tient pas sur un fruit, prends un carré d’aluminium à la place.\n\nAvant de brancher les piles, vérifiez ensemble, l’adulte et toi : chaque pince mord un seul anneau, la pince GND ne touche pas l’anneau 3V, aucune pince ne touche une autre pince, et l’aluminium est loin de la carte. Si une pince glisse, débranche les piles, remets-la, puis refaites la vérification."
+                },
+                {
+                  "title": "Jouer",
+                  "instruction": "Branche les piles. Tiens le carré relié à GND dans une main. De l’autre, touche un fruit puis lâche-le : la note sonne quand tu lâches. Si tu restes appuyé plus d’une seconde, rien ne sonne : c’est normal, recommence plus court."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis tes touches : deux fruits, ou un fruit et un carré. Pour changer une touche, débranche d’abord les piles.\n\nPour changer une note : débranche les piles, renvoie le programme en USB sans toucher les touches, débranche le câble, refais la vérification des pinces avec l’adulte, puis rebranche les piles."
+                },
+                {
+                  "title": "Pause pour les oreilles",
+                  "instruction": "Débranche les piles en pinçant le connecteur. Une minute de silence : secoue doucement tes mains et respire lentement."
+                },
+                {
+                  "title": "Ranger",
+                  "instruction": "Piles débranchées, enlève les pinces en serrant leur arrière. Lave les fruits avant de les manger. Range la carte dans son sachet antistatique, et les pinces dans la boîte. Lave-toi les mains."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. En tenant le carré relié à GND, chacun de tes fruits joue sa note quand tu le lâches. Les pinces sont rangées, les fruits lavés.\n\nRaconte à l’adulte, si tu veux : quelle touche préfères-tu, le fruit ou l’aluminium ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "A fruit keyboard",
+              "summary": "Replace your foil keys with two whole fruits. You still hold the square connected to GND, you touch a fruit: it plays its note. You choose your fruits and their notes.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: replace your foil keys with fruits. A fruit lets a tiny current through, like foil: it can become a key.\n\nFor the adult: prepare two whole fruits, washed then dried well: dry hands and dry fruits near the board. Choose fruits the child can touch without any reaction, even on the skin; if there is an allergy or a doubt, foil only. If the child reacts to nickel (jewellery), they hold the foil square, never the clip."
+                },
+                {
+                  "title": "Safety: clips, fruits and the board",
+                  "instruction": "The clips, as for the foil keys: only on rings 1, 2 and GND, attached or moved with the board unplugged, then checked together before the batteries. The GND clip never touches the 3V ring.\n\nThe fruits stay whole, with no knife, on their plate: no juice on the board. Dry hands and dry fruits. This game is played only with the board on batteries, USB cable unplugged.\n\nYour ears get tired without warning: volume 60 is set at the top of “on start”, before the first sound. No headphones or earphones on the pins. A sound hurts or your ears ring: take a break and say so. If they still ring after the break, no more loud sound today, not even from the board.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before plugging in the USB cable.\n\nIf the board, the batteries, a clip or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window."
+                },
+                {
+                  "title": "Find the program again",
+                  "instruction": "Your fruit-keyboard program is still in the board. If it is not, reopen it in “My Projects”, send it with USB, then unplug the cable."
+                },
+                {
+                  "title": "Replace the keys",
+                  "instruction": "Batteries and cable unplugged, with the adult next to you: put the fruits on the plate. Attach the clips as for the foil keys: 1 on the first fruit, 2 on the second, GND on the square you hold.\n\nIf a clip does not hold on a fruit, use a square of foil instead.\n\nBefore plugging in the batteries, check together, the adult and you: each clip bites one ring only, the GND clip does not touch the 3V ring, no clip touches another clip, and the foil is away from the board. If a clip slips, unplug the batteries, put it back, then do the check again."
+                },
+                {
+                  "title": "Play",
+                  "instruction": "Plug in the batteries. Hold the square connected to GND in one hand. With the other, touch a fruit, then let go: the note sounds when you let go. If you press for more than a second, nothing sounds: that is normal, try again more briefly."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose your keys: two fruits, or one fruit and one square. To change a key, unplug the batteries first.\n\nTo change a note: unplug the batteries, send the program again with USB without touching the keys, unplug the cable, do the clip check again with the adult, then plug the batteries back in."
+                },
+                {
+                  "title": "Ear break",
+                  "instruction": "Unplug the batteries by pinching the connector. One minute of silence: gently shake your hands and breathe slowly."
+                },
+                {
+                  "title": "Tidy up",
+                  "instruction": "With the batteries unplugged, take off the clips by squeezing their back end. Wash the fruits before eating them. Put the board in its anti-static bag, and the clips in the box. Wash your hands."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. While you hold the square connected to GND, each of your fruits plays its note when you let go. The clips are put away, the fruits washed.\n\nTell the adult, if you like: which key do you prefer, the fruit or the foil?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "light-theremin",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Le thérémine de lumière",
+              "summary": "Fais chanter la carte avec la lumière : plus il y a de lumière, plus la note est aiguë. Tu joues sans toucher, en bougeant ta main au-dessus des LED, et tu choisis si ton thérémine est grave ou aigu.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : la hauteur de la note suit la lumière que mesure la carte.\n\nUn thérémine est un instrument électronique qu’on joue sans le toucher, en bougeant les mains près de lui. Le tien écoute la lumière : les LED de l’écran la mesurent, de 0 à 255, comme pour la veilleuse.\n\nPour l’adulte : baissez le son de l’ordinateur. Ce programme joue sans arrêt : si le son gêne quelqu’un, débranchez les piles. Les deux minutes de jeu d’affilée sont un choix de l’atelier."
+                },
+                {
+                  "title": "Sécurité : les oreilles, la lumière et la carte",
+                  "instruction": "Tes oreilles se fatiguent sans prévenir : le volume 60 se règle en haut de « au démarrage », avant le premier son. Pas de casque ni d’écouteurs sur les broches. Un son te fait mal ou tes oreilles sifflent : fais une pause et dis-le. Si elles sifflent encore après la pause, plus de son fort aujourd’hui, ni celui de la carte.\n\nPendant qu’elle joue, la carte ne va jamais contre ton oreille.\n\nÉclaire la carte avec la lumière de la pièce ou d’une fenêtre fermée. Près d’une lampe, sans toucher l’ampoule ni l’abat-jour : une ampoule allumée peut être très chaude. La carte ne se pose jamais sur une lampe ni contre l’ampoule. Ne regarde jamais le soleil ni une lampe de près. Avec la carte en main, marche, ne cours pas, ne monte sur rien.\n\nTouche d’abord un objet en métal, comme dans le parcours veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre."
+                },
+                {
+                  "title": "Préparer le programme",
+                  "instruction": "Crée un Nouveau projet nommé theremine. Dans « au démarrage », place « régler le volume à » 60. Dans « toujours », place « jouer tonalité … pour 1/4 temps jusqu’à la fin »."
+                },
+                {
+                  "title": "Calculer la note",
+                  "instruction": "La note se calcule avec la lumière : 200 + niveau d’intensité lumineuse × 4. Le résultat est une fréquence, en hertz (Hz) : plus le nombre est grand, plus la note est aiguë.\n\nDans Maths, prends « 0 + 0 » et dépose-le à la place de la note. Écris 200 à gauche. À droite, dépose « 0 × 0 ». Dans ce bloc, mets « niveau d’intensité lumineuse » (dans Entrée) à gauche et 4 à droite.\n\nDans le noir, la note fait 200 Hz. En pleine lumière, 200 + 255 × 4 = 1 220 Hz."
+                },
+                {
+                  "title": "Essayer dans le simulateur",
+                  "instruction": "Fais glisser le réglage de lumière du simulateur : la note monte et descend. Puis arrête le simulateur : il joue lui aussi sans arrêt (vérifie sur ton écran où est le bouton)."
+                },
+                {
+                  "title": "Envoyer et jouer",
+                  "instruction": "Envoie le programme en USB, débranche le câble, puis branche les piles. Le tout premier son est grave : la première mesure de lumière vaut 0.\n\nPasse ta main au-dessus de l’écran, sans le toucher : la note descend. Ouvre la main : elle monte. Bouge lentement, puis rapidement, comme une sirène.\n\nJoue au plus deux minutes d’affilée, puis débranche les piles en pinçant le connecteur."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis ton thérémine : grave avec × 2, jusqu’à 710 Hz ; moyen avec × 3, jusqu’à 965 Hz ; ou aigu avec × 4, jusqu’à 1 220 Hz. Change le nombre, renvoie le programme et compare.\n\nPour renvoyer : débranche d’abord les piles, puis branche le câble USB. Après l’envoi, débranche le câble et rebranche les piles."
+                },
+                {
+                  "title": "Pause pour les oreilles",
+                  "instruction": "Débranche les piles en pinçant le connecteur : le son s’arrête. Une minute de silence : regarde loin par la fenêtre."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note dans le carnet ton choix, × 2, × 3 ou × 4, et la note la plus aiguë qu’il peut jouer. Range la carte dans son sachet antistatique, puis dans sa boîte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Sur piles, la note descend quand ta main cache l’écran et monte dans la lumière, avec le nombre que tu as choisi. Le carnet garde ton choix.\n\nRaconte à l’adulte, si tu veux : pourquoi la note descend-elle sous ta main ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "The light theremin",
+              "summary": "Make the board sing with light: the more light, the higher the note. You play without touching, by moving your hand above the LEDs, and you choose whether your theremin is low or high.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: the pitch of the note follows the light the board measures.\n\nA theremin is an electronic instrument you play without touching it, by moving your hands near it. Yours listens to light: the LEDs of the display measure it, from 0 to 255, as for the night light.\n\nFor the adult: turn the computer’s sound down. This program plays non-stop: if the sound bothers someone, unplug the batteries. The two minutes of play in a row are a workshop choice."
+                },
+                {
+                  "title": "Safety: ears, light and the board",
+                  "instruction": "Your ears get tired without warning: volume 60 is set at the top of “on start”, before the first sound. No headphones or earphones on the pins. A sound hurts or your ears ring: take a break and say so. If they still ring after the break, no more loud sound today, not even from the board.\n\nWhile it plays, the board never goes against your ear.\n\nLight the board with the light of the room or of a closed window. Near a lamp, without touching the bulb or the lampshade: a lit bulb can be very hot. The board is never put on a lamp or against the bulb. Never look at the sun or at a lamp up close. With the board in your hand, walk, do not run, do not climb on anything.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before plugging in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window."
+                },
+                {
+                  "title": "Prepare the program",
+                  "instruction": "Create a New Project called theremin. In “on start”, put “set volume” at 60. In “forever”, put “play tone … for 1/4 beat until done”."
+                },
+                {
+                  "title": "Work out the note",
+                  "instruction": "The note is worked out from the light: 200 + light level × 4. The result is a frequency, in hertz (Hz): the bigger the number, the higher the note.\n\nIn Math, take “0 + 0” and drop it in place of the note. Type 200 on the left. On the right, drop “0 × 0”. In that block, put “light level” (in Input) on the left and 4 on the right.\n\nIn the dark, the note is 200 Hz. In full light, 200 + 255 × 4 = 1,220 Hz."
+                },
+                {
+                  "title": "Try it in the simulator",
+                  "instruction": "Drag the light control of the simulator: the note goes up and down. Then stop the simulator: it also plays non-stop (check on your screen where the button is)."
+                },
+                {
+                  "title": "Send and play",
+                  "instruction": "Send the program with USB, unplug the cable, then plug in the batteries. The very first sound is low: the first light reading is 0.\n\nMove your hand above the display, without touching it: the note goes down. Open your hand: it goes up. Move slowly, then quickly, like a siren.\n\nPlay for two minutes at most in a row, then unplug the batteries by pinching the connector."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose your theremin: low with × 2, up to 710 Hz; medium with × 3, up to 965 Hz; or high with × 4, up to 1,220 Hz. Change the number, send the program again and compare.\n\nTo send again: unplug the batteries first, then plug in the USB cable. After sending, unplug the cable and plug the batteries back in."
+                },
+                {
+                  "title": "Ear break",
+                  "instruction": "Unplug the batteries by pinching the connector: the sound stops. One minute of silence: look far away through the window."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write in the notebook your choice, × 2, × 3 or × 4, and the highest note it can play. Put the board in its anti-static bag, then in its box."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. On batteries, the note goes down when your hand covers the display and up in the light, with the number you chose. The notebook keeps your choice.\n\nTell the adult, if you like: why does the note go down under your hand?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "beat-box",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "La boîte à rythmes",
+              "summary": "Règle un tempo, puis fais jouer à la carte un rythme de 4 temps avec un son grave, deux sons aigus et un repos. Tu choisis ton tempo et ton rythme.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : le bouton A joue un rythme de 4 temps, à la vitesse que tu as réglée.\n\nLe tempo est la vitesse de la musique : le nombre de temps par minute, en bpm, battements par minute. À 60 bpm, il y a un temps par seconde.\n\nPour l’adulte : baissez le son de l’ordinateur. Si l’enfant a suivi « Premiers pas en musique », rappelez-lui « ta », « ti-ti » et « chut »."
+                },
+                {
+                  "title": "Sécurité : les oreilles et la carte",
+                  "instruction": "Tes oreilles se fatiguent sans prévenir : le volume 60 se règle en haut de « au démarrage », avant le premier son. Pas de casque ni d’écouteurs sur les broches. Un son te fait mal ou tes oreilles sifflent : fais une pause et dis-le. Si elles sifflent encore après la pause, plus de son fort aujourd’hui, ni celui de la carte.\n\nTouche d’abord un objet en métal, comme dans le parcours veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre."
+                },
+                {
+                  "title": "Régler le tempo",
+                  "instruction": "Crée un Nouveau projet nommé rythmes. Dans « au démarrage », place « régler le volume à » 60, puis, dans Musique, « régler le tempo à (bpm) ». Écris 80."
+                },
+                {
+                  "title": "Poser le rythme",
+                  "instruction": "Dans « lorsque le bouton A est pressé », pose dans cet ordre :\n\n- ta : « jouer tonalité » sur un do grave (Low C), 1 temps ;\n- ti-ti : deux « jouer tonalité » sur un do aigu (High C), 1/2 temps chacun ;\n- chut : « repos pendant 1 temps », dans Musique (vérifie sur ton écran) ;\n- ta : un do grave, 1 temps.\n\nÇa fait 4 temps. Si le do grave s’entend mal, prends le do du milieu pour « ta ». Clique sur A dans le simulateur et frappe la pulsation sur tes genoux."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis ton tempo, entre 60 et 120 bpm. Puis invente ton rythme de 4 temps : change l’ordre de ta, ti-ti et chut, ou les notes.\n\nÉcris ton rythme dans le carnet, par exemple « ta chut ti-ti ta »."
+                },
+                {
+                  "title": "Envoyer et jouer",
+                  "instruction": "Envoie le programme en USB, débranche le câble, puis branche les piles. Appuie sur A à chaque fin de rythme pour le relancer. L’adulte frappe la pulsation avec toi."
+                },
+                {
+                  "title": "Pause pour les oreilles",
+                  "instruction": "Débranche les piles en pinçant le connecteur. Une minute de silence : frappe ton rythme sans bruit, du bout des doigts sur ta paume."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Ton tempo et ton rythme sont dans le carnet. Range la carte dans son sachet antistatique, puis dans sa boîte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Sur piles, A joue ton rythme de 4 temps au tempo choisi, entre 60 et 120 bpm. Le carnet garde ton tempo et ton rythme.\n\nRaconte à l’adulte, si tu veux : que se passe-t-il si tu passes de 60 à 120 bpm ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "The beat box",
+              "summary": "Set a tempo, then make the board play a 4-beat rhythm with a low sound, two high sounds and a rest. You choose your tempo and your rhythm.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: button A plays a 4-beat rhythm, at the speed you set.\n\nThe tempo is the speed of the music: the number of beats per minute, in bpm. At 60 bpm, there is one beat per second.\n\nFor the adult: turn the computer’s sound down. If the child did “First steps in music”, remind them of “ta”, “ti-ti” and “shh”."
+                },
+                {
+                  "title": "Safety: ears and the board",
+                  "instruction": "Your ears get tired without warning: volume 60 is set at the top of “on start”, before the first sound. No headphones or earphones on the pins. A sound hurts or your ears ring: take a break and say so. If they still ring after the break, no more loud sound today, not even from the board.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before plugging in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window."
+                },
+                {
+                  "title": "Set the tempo",
+                  "instruction": "Create a New Project called rhythms. In “on start”, put “set volume” at 60, then, from Music, “set tempo to (bpm)”. Type 80."
+                },
+                {
+                  "title": "Place the rhythm",
+                  "instruction": "In “on button A pressed”, place in this order:\n\n- ta: “play tone” on a low do (Low C), 1 beat;\n- ti-ti: two “play tone” on a high do (High C), 1/2 beat each;\n- shh: “rest for 1 beat”, in Music (check on your screen);\n- ta: a low do, 1 beat.\n\nThat makes 4 beats. If the low do is hard to hear, use Middle C for “ta”. Click A in the simulator and tap the pulse on your knees."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose your tempo, between 60 and 120 bpm. Then invent your 4-beat rhythm: change the order of ta, ti-ti and shh, or the notes.\n\nWrite your rhythm in the notebook, for example “ta shh ti-ti ta”."
+                },
+                {
+                  "title": "Send and play",
+                  "instruction": "Send the program with USB, unplug the cable, then plug in the batteries. Press A at the end of each rhythm to start it again. The adult taps the pulse with you."
+                },
+                {
+                  "title": "Ear break",
+                  "instruction": "Unplug the batteries by pinching the connector. One minute of silence: tap your rhythm without a sound, with your fingertips on your palm."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Your tempo and your rhythm are in the notebook. Put the board in its anti-static bag, then in its box."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. On batteries, A plays your 4-beat rhythm at the chosen tempo, between 60 and 120 bpm. The notebook keeps your tempo and your rhythm.\n\nTell the adult, if you like: what happens if you go from 60 to 120 bpm?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "my-instrument",
+      "translations": {
+        "fr": {
+          "title": "Mon instrument"
+        },
+        "en": {
+          "title": "My instrument"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "pentatonic-jam",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Improviser en famille",
+              "summary": "Place les cinq notes do, ré, mi, sol et la sur A, B, le logo et deux touches. Sur le bourdon de do, aucune de ces notes ne sonne faux : tu improvises avec l’adulte, qui tient une note ou la pulsation.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : improviser avec l’adulte sur cinq notes. Improviser, c’est inventer la musique en la jouant.\n\nUne gamme pentatonique a cinq notes. Ici : do, ré, mi, sol et la. Sur le bourdon de do, aucune de ces notes ne sonne faux.\n\nPour l’adulte : vous jouez avec l’enfant, vous ne corrigez pas. Préparez un bourdon, une note tenue ou répétée sous la mélodie : le do du ukulélé ou du clavier, un « ou » doux chanté, ou la pulsation frappée sur les genoux."
+                },
+                {
+                  "title": "Sécurité : les oreilles, les pinces et la carte",
+                  "instruction": "Tes oreilles se fatiguent sans prévenir : le volume 60 se règle en haut de « au démarrage », avant le premier son. Pas de casque ni d’écouteurs sur les broches. Un son te fait mal ou tes oreilles sifflent : fais une pause et dis-le. Si elles sifflent encore après la pause, plus de son fort aujourd’hui, ni celui de la carte.\n\nPour l’adulte : baissez le son de l’ordinateur avant d’utiliser le simulateur. Si le sifflement continue ou si l’enfant entend moins bien, demandez rapidement l’avis d’un médecin. Si l’enfant a un suivi pour ses oreilles, suivez d’abord ce suivi.\n\nPour l’adulte : si vous chantez, c’est d’une voix légère, sans crier. Votre instrument reste doux : vous devez pouvoir vous parler sans crier.\n\nLes pinces, comme aux touches en aluminium : seulement sur les anneaux 1, 2 et GND, fixées ou déplacées carte débranchée, puis vérifiées à deux avant les piles. La pince GND ne touche jamais l’anneau 3V.\n\nTouche d’abord un objet en métal, comme dans le parcours veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles, une pince ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre."
+                },
+                {
+                  "title": "Programmer les cinq notes",
+                  "instruction": "Crée un Nouveau projet nommé pentatonique. Dans « au démarrage », place « régler le volume à » 60.\n\nAjoute cinq événements, chacun avec « jouer tonalité … pour 1/2 temps jusqu’à la fin » :\n\n- lorsque le bouton A est pressé : do du milieu (Middle C) ;\n- lorsque le bouton B est pressé : ré (D) ;\n- sur le logo appuyé : mi (E) ;\n- lorsque la broche P1 est activée : sol (G) ;\n- lorsque la broche P2 est activée : la (A).\n\nLes mots peuvent changer un peu : vérifie sur ton écran."
+                },
+                {
+                  "title": "Envoyer et brancher",
+                  "instruction": "Envoie le programme en USB, puis débranche le câble. Carte sans courant, branche les pinces comme aux touches en aluminium : 1 et 2 sur tes deux touches, GND sur le carré que tu tiens.\n\nAvant de brancher les piles, vérifiez ensemble, l’adulte et toi : chaque pince mord un seul anneau, la pince GND ne touche pas l’anneau 3V, aucune pince ne touche une autre pince, et l’aluminium est loin de la carte. Si une pince glisse, débranche les piles, remets-la, puis refaites la vérification.\n\nPuis branche les piles. Tiens le carré relié à GND dans une main ; pour les touches 1 et 2 : touche, puis lâche."
+                },
+                {
+                  "title": "Question et réponse",
+                  "instruction": "L’adulte chante ou joue trois notes : c’est la question. Tu réponds avec trois notes de la carte, celles que tu veux. Faites-le quatre fois, puis échangez les rôles."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "L’adulte tient le bourdon. Toi, tu improvises environ une minute, lentement ou rapidement, avec des silences si tu veux. Termine sur do : la musique se repose.\n\nSi tu veux recommencer, choisis qui tient le bourdon : l’adulte, une autre personne de la famille, ou personne."
+                },
+                {
+                  "title": "Pause pour les oreilles",
+                  "instruction": "Débranche les piles en pinçant le connecteur. Une minute de silence : chantez tous les deux le do dans votre tête."
+                },
+                {
+                  "title": "Ranger",
+                  "instruction": "Piles débranchées, enlève les pinces en serrant leur arrière. Range la carte dans son sachet antistatique, et les pinces dans la boîte. Note dans le carnet ta réponse préférée. Lave-toi les mains."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Les cinq touches jouent do, ré, mi, sol et la. Tu as répondu quatre fois aux questions de l’adulte, puis improvisé environ une minute en finissant sur do.\n\nRaconte à l’adulte, si tu veux : qu’est-ce que ça fait de jouer avec quelqu’un ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Improvise as a family",
+              "summary": "Put the five notes C, D, E, G and A on A, B, the logo and two keys. Over the C drone, none of these notes sounds wrong: you improvise with the adult, who holds a note or the pulse.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: improvise with the adult on five notes. To improvise is to invent the music while playing it.\n\nA pentatonic scale has five notes. Here: C, D, E, G and A. Over the C drone, none of these notes sounds wrong.\n\nFor the adult: you play with the child, you do not correct. Prepare a drone, a note held or repeated under the melody: the C of the ukulele or keyboard, a soft sung “oo”, or the pulse tapped on your knees."
+                },
+                {
+                  "title": "Safety: ears, clips and the board",
+                  "instruction": "Your ears get tired without warning: volume 60 is set at the top of “on start”, before the first sound. No headphones or earphones on the pins. A sound hurts or your ears ring: take a break and say so. If they still ring after the break, no more loud sound today, not even from the board.\n\nFor the adult: turn the computer’s sound down before using the simulator. If the ringing goes on or the child hears less well, quickly ask a doctor’s advice. If the child has follow-up care for their ears, follow that first.\n\nFor the adult: if you sing, use a light voice, without shouting. Your instrument stays soft: you must be able to talk to each other without shouting.\n\nThe clips, as for the foil keys: only on rings 1, 2 and GND, attached or moved with the board unplugged, then checked together before the batteries. The GND clip never touches the 3V ring.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before plugging in the USB cable.\n\nIf the board, the batteries, a clip or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window."
+                },
+                {
+                  "title": "Program the five notes",
+                  "instruction": "Create a New Project called pentatonic. In “on start”, put “set volume” at 60.\n\nAdd five events, each with “play tone … for 1/2 beat until done”:\n\n- on button A pressed: Middle C;\n- on button B pressed: D;\n- on logo pressed: E;\n- on pin P1 pressed: G;\n- on pin P2 pressed: A.\n\nThe words can change a little: check on your screen."
+                },
+                {
+                  "title": "Send and connect",
+                  "instruction": "Send the program with USB, then unplug the cable. With the board unpowered, attach the clips as for the foil keys: 1 and 2 on your two keys, GND on the square you hold.\n\nBefore plugging in the batteries, check together, the adult and you: each clip bites one ring only, the GND clip does not touch the 3V ring, no clip touches another clip, and the foil is away from the board. If a clip slips, unplug the batteries, put it back, then do the check again.\n\nThen plug in the batteries. Hold the square connected to GND in one hand; for keys 1 and 2: touch, then let go."
+                },
+                {
+                  "title": "Question and answer",
+                  "instruction": "The adult sings or plays three notes: that is the question. You answer with three notes on the board, any you like. Do it four times, then swap roles."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "The adult holds the drone. You improvise for about one minute, slowly or quickly, with silences if you like. End on C: the music comes to rest.\n\nIf you want to play again, choose who holds the drone: the adult, another family member, or nobody."
+                },
+                {
+                  "title": "Ear break",
+                  "instruction": "Unplug the batteries by pinching the connector. One minute of silence: both sing the C in your heads."
+                },
+                {
+                  "title": "Tidy up",
+                  "instruction": "With the batteries unplugged, take off the clips by squeezing their back end. Put the board in its anti-static bag, and the clips in the box. Write your favourite answer in the notebook. Wash your hands."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The five keys play C, D, E, G and A. You answered the adult’s questions four times, then improvised for about one minute, ending on C.\n\nTell the adult, if you like: what does it feel like to play with someone?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "design-my-instrument",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Dessiner et fabriquer mon instrument",
+              "summary": "Dessine le plan de ton instrument, choisis ce que fait chaque touche, puis fabrique-le en carton et en aluminium. Tu lui donnes un nom, sans ton prénom. Aujourd’hui, pas de carte.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : dessiner ton instrument, puis fabriquer son corps en carton, avec trois carrés d’aluminium. Aujourd’hui, la carte reste dans sa boîte.\n\nPour l’adulte : cette leçon est libre. Attendez que l’enfant ait cherché son idée avant d’en proposer une. Vous coupez le carton épais."
+                },
+                {
+                  "title": "Sécurité : les outils",
+                  "instruction": "Ciseaux à bouts ronds seulement, et tu coupes loin de tes doigts. Pas de cutter : le carton épais, c’est l’adulte qui le coupe. Colle en bâton seulement, pas de pistolet à colle. Range les ciseaux fermés."
+                },
+                {
+                  "title": "Dessiner le plan",
+                  "instruction": "Dans le carnet, dessine ton instrument : une guitare, un piano, un tambour, une forme inventée.\n\nÉcris à côté ce que fait chaque touche : A, B, le logo, la touche 1, la touche 2, et la lumière si tu veux. Une note, une mélodie, un rythme ou le thérémine."
+                },
+                {
+                  "title": "Fabriquer le corps",
+                  "instruction": "Sur le carton, colle deux carrés d’aluminium pour les touches 1 et 2, et un troisième pour la main sur GND. Laisse au moins une main de distance entre les carrés. Colle chaque carré près d’un bord, avec une petite languette d’aluminium qui dépasse du carton : c’est elle que la pince mord. Décore le reste avec des feutres."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis le nom de ton instrument, sans ton prénom, et écris-le dessus. Choisis aussi ses couleurs et ses dessins."
+                },
+                {
+                  "title": "Ranger",
+                  "instruction": "Range les ciseaux fermés et la colle. Garde l’instrument à plat jusqu’à la prochaine leçon."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton instrument a un nom sans prénom, un plan dans le carnet et trois carrés d’aluminium collés près d’un bord, chacun avec sa languette, à une main de distance.\n\nRaconte à l’adulte, si tu veux : quelle idée t’a donné ce dessin ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Draw and build my instrument",
+              "summary": "Draw the plan of your instrument, choose what each key does, then build it from cardboard and foil. You give it a name, without your first name. No board today.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: draw your instrument, then build its body from cardboard, with three squares of foil. Today, the board stays in its box.\n\nFor the adult: this lesson is free. Wait until the child has looked for their own idea before suggesting one. You cut the thick cardboard."
+                },
+                {
+                  "title": "Safety: the tools",
+                  "instruction": "Round-ended scissors only, and you cut away from your fingers. No craft knife: the adult cuts the thick cardboard. Glue stick only, no glue gun. Put the scissors away closed."
+                },
+                {
+                  "title": "Draw the plan",
+                  "instruction": "In the notebook, draw your instrument: a guitar, a piano, a drum, an invented shape.\n\nWrite next to it what each key does: A, B, the logo, key 1, key 2, and the light if you like. A note, a melody, a rhythm or the theremin."
+                },
+                {
+                  "title": "Build the body",
+                  "instruction": "On the cardboard, glue two squares of foil for keys 1 and 2, and a third for the hand on GND. Leave at least a hand’s width between the squares. Glue each square near an edge, with a small foil tab sticking out of the cardboard: that is what the clip bites. Decorate the rest with felt pens."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose the name of your instrument, without your first name, and write it on it. Also choose its colours and drawings."
+                },
+                {
+                  "title": "Tidy up",
+                  "instruction": "Put away the scissors, closed, and the glue. Keep the instrument flat until the next lesson."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your instrument has a name without a first name, a plan in the notebook and three squares of foil glued near an edge, each with its tab, a hand’s width apart.\n\nTell the adult, if you like: what gave you the idea for this drawing?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "program-my-instrument",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Programmer mon instrument",
+              "summary": "Programme ton instrument d’après ton plan, une touche à la fois, puis branche les pinces et joue. Tu changes ce qui ne te plaît pas.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : chaque touche de ton instrument fait ce que dit ton plan.\n\nPour l’adulte : laissez l’enfant chercher dans son carnet avant de l’aider. Si l’enfant ajoute une animation de LED, gardez-la sous 2 changements par seconde, avec une « pause (ms) » d’au moins 500 entre deux images."
+                },
+                {
+                  "title": "Sécurité : les pinces, les oreilles et la carte",
+                  "instruction": "La carte n’est jamais scotchée ni collée : elle reste posée à côté de l’instrument. Si ton instrument utilise la lumière, la carte ne se pose jamais sur une lampe ni contre l’ampoule, et le thérémine joue au plus deux minutes d’affilée.\n\nLes pinces, comme aux touches en aluminium : seulement sur les anneaux 1, 2 et GND, fixées ou déplacées carte débranchée, puis vérifiées à deux avant les piles. La pince GND ne touche jamais l’anneau 3V.\n\nTes oreilles se fatiguent sans prévenir : le volume 60 se règle en haut de « au démarrage », avant le premier son. Pas de casque ni d’écouteurs sur les broches. Un son te fait mal ou tes oreilles sifflent : fais une pause et dis-le. Si elles sifflent encore après la pause, plus de son fort aujourd’hui, ni celui de la carte.\n\nTouche d’abord un objet en métal, comme dans le parcours veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles, une pince ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre.\n\nSi tu programmes le soir, arrête l’écran au moins une heure avant d’aller te coucher : la lumière d’un écran juste avant de dormir peut retarder le sommeil.\n\nTu n’as pas besoin de compte : ne clique ni sur « Se connecter » ni sur « Partager », qui met ton projet sur Internet."
+                },
+                {
+                  "title": "Programmer ton plan",
+                  "instruction": "Crée un Nouveau projet avec le nom de ton instrument, sans ton prénom. Commence par « régler le volume à » 60 dans « au démarrage ». Refais les blocs des leçons d’avant en t’aidant de ton carnet, une touche à la fois, et teste chacune dans le simulateur. Le thérémine joue sans arrêt : si tu le mets, il peut couvrir les autres touches. Écoute sur la carte."
+                },
+                {
+                  "title": "Envoyer et brancher",
+                  "instruction": "Envoie le programme en USB, puis débranche le câble. Carte sans courant, pose-la à côté de l’instrument et branche les pinces sur les languettes : 1 et 2 sur les touches, GND sur le carré de la main.\n\nAvant de brancher les piles, vérifiez ensemble, l’adulte et toi : chaque pince mord un seul anneau, la pince GND ne touche pas l’anneau 3V, aucune pince ne touche une autre pince, et l’aluminium est loin de la carte. Si une pince glisse, débranche les piles, remets-la, puis refaites la vérification.\n\nPuis branche les piles."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Joue ton instrument. Une touche ne te plaît pas ? Change-la. Pour changer une note : débranche les piles, renvoie le programme en USB sans toucher les touches, débranche le câble, refais la vérification des pinces avec l’adulte, puis rebranche les piles.\n\nÉcris sur le plan ce que tu as changé."
+                },
+                {
+                  "title": "Pause pour les oreilles",
+                  "instruction": "Débranche les piles en pinçant le connecteur. Une minute de silence : regarde ton instrument et choisis ce que tu joueras au concert."
+                },
+                {
+                  "title": "Ranger",
+                  "instruction": "Piles débranchées, enlève les pinces. Range la carte dans son sachet antistatique, les pinces dans la boîte, et garde l’instrument à plat pour le concert. Lave-toi les mains."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Chaque touche du plan fait ce que tu as choisi, au volume 60. Le plan dit ce que tu as changé.\n\nRaconte à l’adulte, si tu veux : quelle touche as-tu le plus changée, et pourquoi ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Program my instrument",
+              "summary": "Program your instrument from your plan, one key at a time, then attach the clips and play. You change what you do not like.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: each key of your instrument does what your plan says.\n\nFor the adult: let the child look in their notebook before helping. If the child adds an LED animation, keep it under 2 changes per second, with a “pause (ms)” of at least 500 between two images."
+                },
+                {
+                  "title": "Safety: clips, ears and the board",
+                  "instruction": "The board is never taped or glued: it stays next to the instrument. If your instrument uses light, the board is never put on a lamp or against the bulb, and the theremin plays for two minutes at most in a row.\n\nThe clips, as for the foil keys: only on rings 1, 2 and GND, attached or moved with the board unplugged, then checked together before the batteries. The GND clip never touches the 3V ring.\n\nYour ears get tired without warning: volume 60 is set at the top of “on start”, before the first sound. No headphones or earphones on the pins. A sound hurts or your ears ring: take a break and say so. If they still ring after the break, no more loud sound today, not even from the board.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before plugging in the USB cable.\n\nIf the board, the batteries, a clip or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window.\n\nIf you program in the evening, stop using the screen at least one hour before going to bed: the light of a screen just before sleep can delay falling asleep.\n\nYou do not need an account: click neither “Sign in” nor “Share”, which puts your project on the Internet."
+                },
+                {
+                  "title": "Program your plan",
+                  "instruction": "Create a New Project with the name of your instrument, without your first name. Start with “set volume” at 60 in “on start”. Rebuild the blocks from the earlier lessons with the help of your notebook, one key at a time, and test each one in the simulator. The theremin plays non-stop: if you add it, it can cover the other keys. Listen on the board."
+                },
+                {
+                  "title": "Send and connect",
+                  "instruction": "Send the program with USB, then unplug the cable. With the board unpowered, put it next to the instrument and attach the clips to the tabs: 1 and 2 on the keys, GND on the hand square.\n\nBefore plugging in the batteries, check together, the adult and you: each clip bites one ring only, the GND clip does not touch the 3V ring, no clip touches another clip, and the foil is away from the board. If a clip slips, unplug the batteries, put it back, then do the check again.\n\nThen plug in the batteries."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Play your instrument. You do not like a key? Change it. To change a note: unplug the batteries, send the program again with USB without touching the keys, unplug the cable, do the clip check again with the adult, then plug the batteries back in.\n\nWrite on the plan what you changed."
+                },
+                {
+                  "title": "Ear break",
+                  "instruction": "Unplug the batteries by pinching the connector. One minute of silence: look at your instrument and choose what you will play at the concert."
+                },
+                {
+                  "title": "Tidy up",
+                  "instruction": "With the batteries unplugged, take off the clips. Put the board in its anti-static bag, the clips in the box, and keep the instrument flat for the concert. Wash your hands."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Each key of the plan does what you chose, at volume 60. The plan says what you changed.\n\nTell the adult, if you like: which key did you change the most, and why?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "duet-concert",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Mon concert en duo",
+              "summary": "Joue un petit morceau en duo avec l’adulte, ton instrument micro:bit d’un côté, sa voix, son ukulélé ou son clavier de l’autre. Tu choisis le morceau, l’ordre et le public.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : jouer un morceau à deux, sur la même pulsation. Un duo, c’est de la musique à deux.\n\nPour l’adulte : vous jouez à côté de l’enfant, vous ne notez pas. Avant le concert, demandez au public de ranger les téléphones. À la fin, dites avec des mots ce que vous avez observé."
+                },
+                {
+                  "title": "Sécurité : les oreilles, la voix, les images et la carte",
+                  "instruction": "Tes oreilles se fatiguent sans prévenir : le volume 60 se règle en haut de « au démarrage », avant le premier son. Pas de casque ni d’écouteurs sur les broches. Un son te fait mal ou tes oreilles sifflent : fais une pause et dis-le. Si elles sifflent encore après la pause, plus de son fort aujourd’hui, ni celui de la carte.\n\nPour l’adulte : si vous chantez, c’est d’une voix légère, sans crier. Votre instrument reste doux : vous devez pouvoir vous parler sans crier.\n\nLes pinces, comme aux touches en aluminium : seulement sur les anneaux 1, 2 et GND, fixées ou déplacées carte débranchée, puis vérifiées à deux avant les piles. La pince GND ne touche jamais l’anneau 3V.\n\nLe public ne filme pas. Un souvenir sonore se garde seulement si tu es d’accord, et il reste dans la famille. Le trac, c’est le cœur qui bat fort avant de jouer : il est normal. Si ta gorge ou tes oreilles font mal, arrête : le concert peut attendre.\n\nSi ton instrument utilise la lumière, la carte ne se pose jamais sur une lampe ni contre l’ampoule.\n\nTouche d’abord un objet en métal, comme dans le parcours veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles, une pince ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre."
+                },
+                {
+                  "title": "Choisir le morceau",
+                  "instruction": "Choisis un ou deux morceaux, 2 minutes en tout :\n\n- « Au clair de la lune » sur ta carte, l’adulte chante ou joue avec toi ;\n- ton improvisation sur cinq notes, sur le bourdon de l’adulte ;\n- ton rythme de 4 temps sous une chanson traditionnelle que vous connaissez.\n\nLa carte garde un seul programme : choisis des morceaux qui marchent avec le même, celui de ton instrument ou un projet d’avant, rouvert dans « Mes projets »."
+                },
+                {
+                  "title": "Trouver la pulsation ensemble",
+                  "instruction": "Avant de jouer, frappez ensemble 4 temps sur vos genoux, à la même vitesse. Puis l’adulte compte « 1, 2, 3, 4 » à voix haute, et vous commencez ensemble."
+                },
+                {
+                  "title": "Répéter une fois",
+                  "instruction": "Envoie le programme choisi en USB, puis débranche le câble. Si tes morceaux utilisent les touches 1 et 2, branche les pinces carte sans courant.\n\nAvant de brancher les piles, vérifiez ensemble, l’adulte et toi : chaque pince mord un seul anneau, la pince GND ne touche pas l’anneau 3V, aucune pince ne touche une autre pince, et l’aluminium est loin de la carte. Si une pince glisse, débranche les piles, remets-la, puis refaites la vérification.\n\nPuis branche les piles. Jouez tout le concert une fois, sans public. Si vous vous perdez, arrêtez-vous et reprenez au début : ça arrive aussi aux musiciens."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis ton public : la famille, une peluche, ou seulement l’adulte. Choisis l’ordre des morceaux. Le concert est facultatif : tu peux aussi le garder pour un autre jour.\n\nSi tu veux, l’adulte t’enregistre avec son téléphone, le son seulement. Ne dis ni ton prénom, ni ton école, ni où tu habites. Prométhée ne reçoit pas l’enregistrement.\n\nPour l’adulte : vérifiez avant que l’application ne le sauvegarde pas en ligne (synchronisation cloud) et ne l’envoyez à personne."
+                },
+                {
+                  "title": "Jouer le concert",
+                  "instruction": "Présente ton instrument par son nom, puis annonce chaque morceau. Jouez. Chaque personne du public te dit une chose qu’elle a aimée. Il n’y a ni note ni classement."
+                },
+                {
+                  "title": "Pause pour les oreilles",
+                  "instruction": "Débranche les piles en pinçant le connecteur. Une minute de silence pour tout le monde, puis applaudissez doucement."
+                },
+                {
+                  "title": "Ranger",
+                  "instruction": "Piles débranchées, enlève les pinces. Range la carte dans son sachet antistatique, les pinces dans la boîte. Écris dans le carnet ce que tu veux jouer ensuite. Lave-toi les mains."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu as joué au moins un morceau en duo avec l’adulte, sur la même pulsation, devant le public de ton choix, ou tu as choisi de le garder pour un autre jour. Personne n’a filmé.\n\nRaconte à l’adulte, si tu veux : de quoi es-tu fier ou fière ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "My duet concert",
+              "summary": "Play a short piece as a duet with the adult, your micro:bit instrument on one side, their voice, ukulele or keyboard on the other. You choose the piece, the order and the audience.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: play a piece together, on the same pulse. A duet is music for two.\n\nFor the adult: you play next to the child, you do not give marks. Before the concert, ask the audience to put their phones away. At the end, say in words what you observed."
+                },
+                {
+                  "title": "Safety: ears, voice, images and the board",
+                  "instruction": "Your ears get tired without warning: volume 60 is set at the top of “on start”, before the first sound. No headphones or earphones on the pins. A sound hurts or your ears ring: take a break and say so. If they still ring after the break, no more loud sound today, not even from the board.\n\nFor the adult: if you sing, use a light voice, without shouting. Your instrument stays soft: you must be able to talk to each other without shouting.\n\nThe clips, as for the foil keys: only on rings 1, 2 and GND, attached or moved with the board unplugged, then checked together before the batteries. The GND clip never touches the 3V ring.\n\nThe audience does not film. A sound memory is kept only if you agree, and it stays in the family. Stage fright is the heart beating hard before playing: it is normal. If your throat or your ears hurt, stop: the concert can wait.\n\nIf your instrument uses light, the board is never put on a lamp or against the bulb.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before plugging in the USB cable.\n\nIf the board, the batteries, a clip or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window."
+                },
+                {
+                  "title": "Choose the piece",
+                  "instruction": "Choose one or two pieces, 2 minutes in all:\n\n- “Au clair de la lune” on your board, the adult sings or plays with you;\n- your improvisation on five notes, over the adult’s drone;\n- your 4-beat rhythm under a traditional song you both know.\n\nThe board keeps only one program: choose pieces that work with the same one, your instrument’s or an earlier project, reopened in “My Projects”."
+                },
+                {
+                  "title": "Find the pulse together",
+                  "instruction": "Before playing, tap 4 beats together on your knees, at the same speed. Then the adult counts “1, 2, 3, 4” out loud, and you start together."
+                },
+                {
+                  "title": "Rehearse once",
+                  "instruction": "Send the chosen program with USB, then unplug the cable. If your pieces use keys 1 and 2, attach the clips with the board unpowered.\n\nBefore plugging in the batteries, check together, the adult and you: each clip bites one ring only, the GND clip does not touch the 3V ring, no clip touches another clip, and the foil is away from the board. If a clip slips, unplug the batteries, put it back, then do the check again.\n\nThen plug in the batteries. Play the whole concert once, without an audience. If you get lost, stop and start again from the beginning: it happens to musicians too."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose your audience: the family, a soft toy, or only the adult. Choose the order of the pieces. The concert is optional: you can also keep it for another day.\n\nIf you like, the adult records you with their phone, sound only. Say neither your first name, nor your school, nor where you live. Prométhée does not receive the recording.\n\nFor the adult: check beforehand that the app does not save it online (cloud sync) and do not send it to anyone."
+                },
+                {
+                  "title": "Play the concert",
+                  "instruction": "Introduce your instrument by its name, then announce each piece. Play. Each person in the audience tells you one thing they liked. There are no marks and no ranking."
+                },
+                {
+                  "title": "Ear break",
+                  "instruction": "Unplug the batteries by pinching the connector. One minute of silence for everyone, then clap softly."
+                },
+                {
+                  "title": "Tidy up",
+                  "instruction": "With the batteries unplugged, take off the clips. Put the board in its anti-static bag, the clips in the box. Write in the notebook what you want to play next. Wash your hands."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You played at least one piece as a duet with the adult, on the same pulse, for the audience of your choice, or you chose to keep it for another day. Nobody filmed.\n\nTell the adult, if you like: what are you proud of?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

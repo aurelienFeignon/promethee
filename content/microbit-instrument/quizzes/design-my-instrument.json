@@ -1,0 +1,69 @@
+{
+  "module": "my-instrument",
+  "lesson": "design-my-instrument",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Qui coupe le carton épais ?",
+        "choices": {
+          "a": "Toi, avec les ciseaux à bouts ronds.",
+          "b": "Toi, une fois l’instrument décoré.",
+          "c": "L’adulte."
+        },
+        "explanation": "La leçon dit : « Pas de cutter : le carton épais, c’est l’adulte qui le coupe. » Tes ciseaux à bouts ronds, tu t’en sers en coupant loin de tes doigts, mais le carton épais est pour l’adulte, avant comme après la décoration. Ce n’est pas grave : relis l’étape « Sécurité : les outils »."
+      },
+      "en": {
+        "prompt": "Who cuts the thick cardboard?",
+        "choices": {
+          "a": "You, with the round-ended scissors.",
+          "b": "You, once the instrument is decorated.",
+          "c": "The adult."
+        },
+        "explanation": "The lesson says: “No craft knife: the adult cuts the thick cardboard.” You use your round-ended scissors cutting away from your fingers, but the thick cardboard is for the adult, before and after decorating. That’s OK: read the “Safety: the tools” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Quelle distance laisses-tu entre les carrés d’aluminium ?",
+        "choices": {
+          "a": "Aucune : ils se touchent pour faire une grande touche.",
+          "b": "Au moins une main de distance.",
+          "c": "Un doigt de distance."
+        },
+        "explanation": "La leçon dit : « Laisse au moins une main de distance entre les carrés. » Des carrés qui se touchent, ou trop proches, mélangent les touches : la carte se tromperait de note. Ce n’est pas grave : relis l’étape « Fabriquer le corps »."
+      },
+      "en": {
+        "prompt": "How much space do you leave between the squares of foil?",
+        "choices": {
+          "a": "None: they touch to make one big key.",
+          "b": "At least a hand’s width.",
+          "c": "One finger’s width."
+        },
+        "explanation": "The lesson says: “Leave at least a hand’s width between the squares.” Squares that touch, or are too close, mix up the keys: the board would play the wrong note. That’s OK: read the “Build the body” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Où la pince mordra-t-elle chaque carré ?",
+        "choices": {
+          "a": "Sur une petite languette d’aluminium qui dépasse du carton.",
+          "b": "Au milieu du carré.",
+          "c": "Sur le carton, à côté du carré."
+        },
+        "explanation": "La leçon dit : « Colle chaque carré près d’un bord, avec une petite languette d’aluminium qui dépasse du carton : c’est elle que la pince mord. » Au milieu du carré, la pince gênerait ton doigt. Sur le carton seul, elle ne toucherait pas l’aluminium : le circuit resterait ouvert. Ce n’est pas grave : relis l’étape « Fabriquer le corps »."
+      },
+      "en": {
+        "prompt": "Where will the clip bite each square?",
+        "choices": {
+          "a": "On a small foil tab sticking out of the cardboard.",
+          "b": "In the middle of the square.",
+          "c": "On the cardboard, next to the square."
+        },
+        "explanation": "The lesson says: “Glue each square near an edge, with a small foil tab sticking out of the cardboard: that is what the clip bites.” In the middle of the square, the clip would get in your finger’s way. On the cardboard alone, it would not touch the foil: the circuit would stay open. That’s OK: read the “Build the body” step again."
+      }
+    }
+  ]
+}

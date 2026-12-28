@@ -1,0 +1,69 @@
+{
+  "module": "new-ways-to-play",
+  "lesson": "fruit-keyboard",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Comment sont les fruits de ton clavier ?",
+        "choices": {
+          "a": "Entiers, sans couteau, sur leur assiette, et secs.",
+          "b": "Épluchés, pour que la pince tienne mieux.",
+          "c": "Sortis du réfrigérateur juste avant."
+        },
+        "explanation": "La leçon dit : « Les fruits restent entiers, sans couteau, sur leur assiette : pas de jus sur la carte. Mains et fruits secs. » Un fruit épluché laisse couler son jus. Et la leçon ne demande pas de fruit froid : elle demande des fruits secs, comme tes mains. Ce n’est pas grave : relis l’étape « Sécurité : les pinces, les fruits et la carte »."
+      },
+      "en": {
+        "prompt": "What are the fruits of your keyboard like?",
+        "choices": {
+          "a": "Whole, with no knife, on their plate, and dry.",
+          "b": "Peeled, so that the clip holds better.",
+          "c": "Taken out of the fridge just before."
+        },
+        "explanation": "The lesson says: “The fruits stay whole, with no knife, on their plate: no juice on the board. Dry hands and dry fruits.” A peeled fruit lets its juice run. And the lesson does not ask for a cold fruit: it asks for dry fruits, like your hands. That’s OK: read the “Safety: clips, fruits and the board” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu veux changer une touche de ton clavier. Que fais-tu d’abord ?",
+        "choices": {
+          "a": "Je change la note dans le programme.",
+          "b": "Je débranche les piles.",
+          "c": "Je lave le fruit."
+        },
+        "explanation": "La leçon dit : « Pour changer une touche, débranche d’abord les piles. » La leçon dit aussi : « Pour changer une note : débranche les piles, renvoie le programme en USB sans toucher les touches, débranche le câble, refais la vérification des pinces avec l’adulte, puis rebranche les piles. » Changer la note ou laver le fruit vient après. Ce n’est pas grave : relis l’étape « À toi de choisir »."
+      },
+      "en": {
+        "prompt": "You want to change a key of your keyboard. What do you do first?",
+        "choices": {
+          "a": "I change the note in the program.",
+          "b": "I unplug the batteries.",
+          "c": "I wash the fruit."
+        },
+        "explanation": "The lesson says: “To change a key, unplug the batteries first.” The lesson also says: “To change a note: unplug the batteries, send the program again with USB without touching the keys, unplug the cable, do the clip check again with the adult, then plug the batteries back in.” Changing the note or washing the fruit comes after. That’s OK: read the “Your choice” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu restes appuyé trois secondes sur un fruit, et rien ne sonne. Pourquoi ?",
+        "choices": {
+          "a": "Le fruit est trop gros.",
+          "b": "Le volume est trop bas.",
+          "c": "La note sonne quand tu lâches, et seulement si tu restes moins d’une seconde."
+        },
+        "explanation": "La leçon dit : « De l’autre, touche un fruit puis lâche-le : la note sonne quand tu lâches. Si tu restes appuyé plus d’une seconde, rien ne sonne : c’est normal, recommence plus court. » Ce n’est ni la taille du fruit ni le volume : ton circuit marche. Touche, puis lâche plus tôt. Ce n’est pas grave : relis l’étape « Jouer »."
+      },
+      "en": {
+        "prompt": "You press a fruit for three seconds, and nothing sounds. Why?",
+        "choices": {
+          "a": "The fruit is too big.",
+          "b": "The volume is too low.",
+          "c": "The note sounds when you let go, and only if you press for less than a second."
+        },
+        "explanation": "The lesson says: “With the other, touch a fruit, then let go: the note sounds when you let go. If you press for more than a second, nothing sounds: that is normal, try again more briefly.” It is neither the size of the fruit nor the volume: your circuit works. Touch, then let go sooner. That’s OK: read the “Play” step again."
+      }
+    }
+  ]
+}

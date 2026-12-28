@@ -1,0 +1,69 @@
+{
+  "module": "my-instrument",
+  "lesson": "duet-concert",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que dit la leçon sur les images et les sons du concert ?",
+        "choices": {
+          "a": "Le public ne filme pas, et un souvenir sonore se garde seulement si tu es d’accord.",
+          "b": "Prométhée garde l’enregistrement du concert.",
+          "c": "On en parle seulement après le concert."
+        },
+        "explanation": "La leçon dit : « Le public ne filme pas. Un souvenir sonore se garde seulement si tu es d’accord, et il reste dans la famille. » Prométhée ne reçoit pas l’enregistrement, et l’adulte n’enregistre que le son. On en parle avant, pas seulement après. Ce n’est pas grave : relis l’étape « Sécurité : les oreilles, la voix, les images et la carte »."
+      },
+      "en": {
+        "prompt": "What does the lesson say about images and sounds of the concert?",
+        "choices": {
+          "a": "The audience does not film, and a sound memory is kept only if you agree.",
+          "b": "Prométhée keeps the recording of the concert.",
+          "c": "We only talk about it after the concert."
+        },
+        "explanation": "The lesson says: “The audience does not film. A sound memory is kept only if you agree, and it stays in the family.” Prométhée does not receive the recording, and the adult records sound only. We talk about it before, not only after. That’s OK: read the “Safety: ears, voice, images and the board” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Comment commencez-vous à jouer ensemble ?",
+        "choices": {
+          "a": "Tu commences seul, et l’adulte te rattrape.",
+          "b": "Chacun commence quand il est prêt.",
+          "c": "Vous frappez 4 temps ensemble, puis l’adulte compte « 1, 2, 3, 4 »."
+        },
+        "explanation": "La leçon dit : « Avant de jouer, frappez ensemble 4 temps sur vos genoux, à la même vitesse. » La leçon ajoute : « l’adulte compte « 1, 2, 3, 4 » à voix haute, et vous commencez ensemble. » Si chacun part seul, vous n’êtes pas sur la même pulsation. Ce n’est pas grave : relis l’étape « Trouver la pulsation ensemble »."
+      },
+      "en": {
+        "prompt": "How do you start playing together?",
+        "choices": {
+          "a": "You start alone, and the adult catches up.",
+          "b": "Each one starts when ready.",
+          "c": "You tap 4 beats together, then the adult counts “1, 2, 3, 4”."
+        },
+        "explanation": "The lesson says: “Before playing, tap 4 beats together on your knees, at the same speed.” The lesson adds: “the adult counts “1, 2, 3, 4” out loud, and you start together.” If each one starts alone, you are not on the same pulse. That’s OK: read the “Find the pulse together” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Le trac, qu’est-ce que c’est ?",
+        "choices": {
+          "a": "Le signe qu’il faut annuler le concert.",
+          "b": "Le cœur qui bat fort avant de jouer : c’est normal.",
+          "c": "Une note qui sonne faux."
+        },
+        "explanation": "La leçon dit : « Le trac, c’est le cœur qui bat fort avant de jouer : il est normal. » Le trac n’oblige pas à annuler. Le concert peut attendre si ta gorge ou tes oreilles font mal, ou si tu choisis de le garder pour un autre jour. Et ce n’est pas une note. Ce n’est pas grave : relis l’étape « Sécurité : les oreilles, la voix, les images et la carte »."
+      },
+      "en": {
+        "prompt": "What is stage fright?",
+        "choices": {
+          "a": "The sign that the concert must be cancelled.",
+          "b": "The heart beating hard before playing: it is normal.",
+          "c": "A note that sounds wrong."
+        },
+        "explanation": "The lesson says: “Stage fright is the heart beating hard before playing: it is normal.” Stage fright does not mean cancelling. The concert can wait if your throat or your ears hurt, or if you choose to keep it for another day. And it is not a note. That’s OK: read the “Safety: ears, voice, images and the board” step again."
+      }
+    }
+  ]
+}

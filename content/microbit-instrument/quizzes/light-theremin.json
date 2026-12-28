@@ -1,0 +1,69 @@
+{
+  "module": "new-ways-to-play",
+  "lesson": "light-theremin",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Près d’une lampe, pourquoi ne touche-t-on ni l’ampoule ni l’abat-jour ?",
+        "choices": {
+          "a": "Ça éteindrait la lampe.",
+          "b": "Ça changerait la note.",
+          "c": "Une ampoule allumée peut être très chaude."
+        },
+        "explanation": "La leçon dit : « Près d’une lampe, sans toucher l’ampoule ni l’abat-jour : une ampoule allumée peut être très chaude. » La raison est la brûlure, pas la lampe ni la note. La leçon ajoute : « La carte ne se pose jamais sur une lampe ni contre l’ampoule. » Ce n’est pas grave : relis l’étape « Sécurité : les oreilles, la lumière et la carte »."
+      },
+      "en": {
+        "prompt": "Near a lamp, why do we touch neither the bulb nor the lampshade?",
+        "choices": {
+          "a": "It would switch the lamp off.",
+          "b": "It would change the note.",
+          "c": "A lit bulb can be very hot."
+        },
+        "explanation": "The lesson says: “Near a lamp, without touching the bulb or the lampshade: a lit bulb can be very hot.” The reason is the burn, not the lamp or the note. The lesson adds: “The board is never put on a lamp or against the bulb.” That’s OK: read the “Safety: ears, light and the board” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Avec « 200 + niveau d’intensité lumineuse × 4 », quelle note joue ton thérémine dans le noir ?",
+        "choices": {
+          "a": "200 Hz.",
+          "b": "0 Hz.",
+          "c": "1 220 Hz."
+        },
+        "explanation": "La leçon dit : « Dans le noir, la note fait 200 Hz. En pleine lumière, 200 + 255 × 4 = 1 220 Hz. » Dans le noir, la lumière vaut 0 et 0 × 4 = 0 : il reste les 200 du début, pas 0 Hz. 1 220 Hz, c’est en pleine lumière. Ce n’est pas grave : relis l’étape « Calculer la note »."
+      },
+      "en": {
+        "prompt": "With “200 + light level × 4”, which note does your theremin play in the dark?",
+        "choices": {
+          "a": "200 Hz.",
+          "b": "0 Hz.",
+          "c": "1,220 Hz."
+        },
+        "explanation": "The lesson says: “In the dark, the note is 200 Hz. In full light, 200 + 255 × 4 = 1,220 Hz.” In the dark, the light is 0 and 0 × 4 = 0: the 200 at the start remains, not 0 Hz. 1,220 Hz is in full light. That’s OK: read the “Work out the note” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Le thérémine joue sans arrêt. Comment arrêtes-tu le son pour la pause des oreilles ?",
+        "choices": {
+          "a": "Je cache l’écran avec ma main.",
+          "b": "Je débranche les piles en pinçant le connecteur.",
+          "c": "J’appuie sur le bouton A."
+        },
+        "explanation": "La leçon dit : « Débranche les piles en pinçant le connecteur : le son s’arrête. » Ta main sur l’écran fait descendre la note, sans l’arrêter. Le bouton A n’a pas de rôle dans ce programme. Ce n’est pas grave : relis l’étape « Pause pour les oreilles »."
+      },
+      "en": {
+        "prompt": "The theremin plays non-stop. How do you stop the sound for the ear break?",
+        "choices": {
+          "a": "I cover the display with my hand.",
+          "b": "I unplug the batteries by pinching the connector.",
+          "c": "I press button A."
+        },
+        "explanation": "The lesson says: “Unplug the batteries by pinching the connector: the sound stops.” Your hand on the display makes the note go down, without stopping it. Button A has no role in this program. That’s OK: read the “Ear break” step again."
+      }
+    }
+  ]
+}

@@ -71,6 +71,12 @@ describe('adult-operated printer courses safety frame', () => {
       minAge: 10,
     },
     {
+      folder: 'microbit-instrument',
+      firstLesson: 'make-a-sound',
+      maxMinutes: 20,
+      minAge: 10,
+    },
+    {
       folder: 'microbit-robot',
       firstLesson: 'meet-the-robot',
       maxMinutes: 20,

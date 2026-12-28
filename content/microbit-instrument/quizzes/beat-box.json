@@ -1,0 +1,69 @@
+{
+  "module": "new-ways-to-play",
+  "lesson": "beat-box",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Où places-tu « régler le volume à » 60 ?",
+        "choices": {
+          "a": "En haut de « au démarrage », avant le premier son.",
+          "b": "À la fin de « lorsque le bouton A est pressé ».",
+          "c": "Seulement dans le carnet."
+        },
+        "explanation": "La leçon dit : « Tes oreilles se fatiguent sans prévenir : le volume 60 se règle en haut de « au démarrage », avant le premier son. » À la fin de « lorsque le bouton A est pressé », le rythme aurait déjà joué avant. Et l’écrire dans le carnet ne règle rien : le bloc va dans le programme. Ce n’est pas grave : relis l’étape « Sécurité : les oreilles et la carte »."
+      },
+      "en": {
+        "prompt": "Where do you place “set volume” at 60?",
+        "choices": {
+          "a": "At the top of “on start”, before the first sound.",
+          "b": "At the end of “on button A pressed”.",
+          "c": "Only in the notebook."
+        },
+        "explanation": "The lesson says: “Your ears get tired without warning: volume 60 is set at the top of “on start”, before the first sound.” At the end of “on button A pressed”, the rhythm would already have played before it. And writing it in the notebook sets nothing: the block goes in the program. That’s OK: read the “Safety: ears and the board” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Que veut dire 60 bpm ?",
+        "choices": {
+          "a": "60 notes en tout.",
+          "b": "Un temps par seconde.",
+          "c": "Le volume à 60."
+        },
+        "explanation": "La leçon dit : « À 60 bpm, il y a un temps par seconde. » Le tempo est « le nombre de temps par minute » : ce n’est ni un nombre de notes en tout, ni le volume. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What does 60 bpm mean?",
+        "choices": {
+          "a": "60 notes in all.",
+          "b": "One beat per second.",
+          "c": "The volume at 60."
+        },
+        "explanation": "The lesson says: “At 60 bpm, there is one beat per second.” The tempo is “the number of beats per minute”: it is neither a number of notes in all, nor the volume. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Dans ton rythme, que fait « chut » ?",
+        "choices": {
+          "a": "Il joue un do aigu.",
+          "b": "Il baisse le volume.",
+          "c": "Il fait un repos de 1 temps, sans son."
+        },
+        "explanation": "La leçon dit : « chut : « repos pendant 1 temps », dans Musique ». Le do aigu, ce sont les ti-ti. Le volume reste à 60 : « chut » ne le change pas, il compte un temps sans son. Ce n’est pas grave : relis l’étape « Poser le rythme »."
+      },
+      "en": {
+        "prompt": "In your rhythm, what does “shh” do?",
+        "choices": {
+          "a": "It plays a high C.",
+          "b": "It turns the volume down.",
+          "c": "It makes a rest of 1 beat, without sound."
+        },
+        "explanation": "The lesson says: “shh: “rest for 1 beat”, in Music”. The high C is the ti-ti. The volume stays at 60: “shh” does not change it, it counts one beat without sound. That’s OK: read the “Place the rhythm” step again."
+      }
+    }
+  ]
+}

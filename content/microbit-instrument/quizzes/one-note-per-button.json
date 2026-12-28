@@ -1,0 +1,69 @@
+{
+  "module": "make-it-sound",
+  "lesson": "one-note-per-button",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que dit la leçon si tes oreilles sifflent encore après la pause ?",
+        "choices": {
+          "a": "On recommence la leçon depuis le début.",
+          "b": "On change de note, une plus grave.",
+          "c": "Plus de son fort aujourd’hui, ni celui de la carte."
+        },
+        "explanation": "La leçon dit : « Si un son te fait mal ou si tes oreilles sifflent, fais une pause et dis-le. Si tes oreilles sifflent encore après la pause, plus de son fort aujourd’hui, ni celui de la carte. » Recommencer la leçon ou changer de note, c’est encore écouter des sons : le son fort s’arrête pour aujourd’hui. Ce n’est pas grave : relis l’étape « Sécurité : les oreilles et la carte »."
+      },
+      "en": {
+        "prompt": "What does the lesson say if your ears still ring after the break?",
+        "choices": {
+          "a": "Start the lesson again from the beginning.",
+          "b": "Change the note, to a lower one.",
+          "c": "No more loud sound today, not even from the board."
+        },
+        "explanation": "The lesson says: “If a sound hurts or your ears ring, take a break and say so. If your ears still ring after the break, no more loud sound today, not even from the board.” Starting the lesson again or changing the note still means listening to sounds: loud sound stops for today. That’s OK: read the “Safety: ears and the board” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Qu’est-ce qu’un événement, comme « lorsque le bouton A est pressé » ?",
+        "choices": {
+          "a": "Le programme attend que quelque chose arrive, puis il agit.",
+          "b": "Un bloc qui joue une seule fois, au démarrage.",
+          "c": "Un bloc qui recommence sans arrêt."
+        },
+        "explanation": "La leçon dit : « C’est un événement : le programme attend que quelque chose arrive, puis il agit. » Un bloc qui joue une seule fois au démarrage, c’est « au démarrage ». Un bloc qui recommence sans arrêt, c’est « toujours ». Ce n’est pas grave : relis l’étape « Le bouton A »."
+      },
+      "en": {
+        "prompt": "What is an event, like “on button A pressed”?",
+        "choices": {
+          "a": "The program waits for something to happen, then it acts.",
+          "b": "A block that plays only once, at start.",
+          "c": "A block that starts again non-stop."
+        },
+        "explanation": "The lesson says: “It is an event: the program waits for something to happen, then it acts.” A block that plays only once at start is “on start”. A block that starts again non-stop is “forever”. That’s OK: read the “Button A” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Sur la vraie carte, comment joues-tu la note du logo ?",
+        "choices": {
+          "a": "J’appuie sur A et B en même temps.",
+          "b": "Je touche le logo doré du bout du doigt.",
+          "c": "Je secoue la carte."
+        },
+        "explanation": "La leçon dit : « Sur la vraie carte, il suffit de toucher le logo doré du bout du doigt : il sent ton doigt. » A et B ensemble ne jouent pas la note du logo. Et ce programme ne réagit pas quand on secoue la carte. Ce n’est pas grave : relis l’étape « Le bouton B et le logo »."
+      },
+      "en": {
+        "prompt": "On the real board, how do you play the logo’s note?",
+        "choices": {
+          "a": "I press A and B at the same time.",
+          "b": "I touch the gold logo with my fingertip.",
+          "c": "I shake the board."
+        },
+        "explanation": "The lesson says: “On the real board, you only need to touch the gold logo with your fingertip: it senses your finger.” A and B together do not play the logo’s note. And this program does not react when you shake the board. That’s OK: read the “Button B and the logo” step again."
+      }
+    }
+  ]
+}

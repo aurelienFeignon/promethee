@@ -1,0 +1,69 @@
+{
+  "module": "make-it-sound",
+  "lesson": "make-a-sound",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Où et quand règles-tu le volume de la carte ?",
+        "choices": {
+          "a": "Dans le code, en haut de « au démarrage », avant le premier son.",
+          "b": "Sur la carte, avec les boutons A et B.",
+          "c": "Dans « toujours », à la fin du programme."
+        },
+        "explanation": "La leçon dit : « Le volume se règle dans le code : le bloc « régler le volume à » 60, en haut de « au démarrage », avant le premier son. » Les boutons A et B ne règlent pas le volume. À la fin de « toujours », le premier son aurait déjà joué : on règle le son avant d’écouter, parce que les oreilles se fatiguent sans prévenir. Ce n’est pas grave : relis l’étape « Sécurité : les oreilles et la carte »."
+      },
+      "en": {
+        "prompt": "Where and when do you set the board’s volume?",
+        "choices": {
+          "a": "In the code, at the top of “on start”, before the first sound.",
+          "b": "On the board, with buttons A and B.",
+          "c": "In “forever”, at the end of the program."
+        },
+        "explanation": "The lesson says: “The volume is set in the code: the “set volume” block at 60, at the top of “on start”, before the first sound.” Buttons A and B do not set the volume. At the end of “forever”, the first sound would already have played: we set the sound before listening, because ears get tired without warning. That’s OK: read the “Safety: ears and the board” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi ne branche-t-on pas de casque sur les broches, dans ce parcours ?",
+        "choices": {
+          "a": "La carte ne peut pas faire de son dans un casque.",
+          "b": "C’est une règle de la maison : rien dans la carte ne limite le son dans un casque.",
+          "c": "Le casque abîmerait la carte."
+        },
+        "explanation": "La leçon dit : « Pas de casque ni d’écouteurs sur les broches de la carte : c’est une règle de la maison. La carte le permettrait, mais rien dans la carte ne limite le son dans un casque. » La carte peut donc envoyer du son dans un casque : ce n’est pas la raison. Et la leçon ne parle pas d’abîmer la carte : la règle protège tes oreilles. Ce n’est pas grave : relis l’étape « Sécurité : les oreilles et la carte »."
+      },
+      "en": {
+        "prompt": "Why do we not connect headphones to the pins in this course?",
+        "choices": {
+          "a": "The board cannot make sound in headphones.",
+          "b": "It is a house rule: nothing in the board limits the sound in headphones.",
+          "c": "The headphones would damage the board."
+        },
+        "explanation": "The lesson says: “No headphones or earphones on the board’s pins: it is a house rule. The board would allow it, but nothing in the board limits the sound in headphones.” So the board can send sound to headphones: that is not the reason. And the lesson does not talk about damaging the board: the rule protects your ears. That’s OK: read the “Safety: ears and the board” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Sur le petit clavier du bloc, où sont les notes les plus aiguës ?",
+        "choices": {
+          "a": "Vers la gauche.",
+          "b": "Au milieu.",
+          "c": "Vers la droite."
+        },
+        "explanation": "La leçon dit : « Vers la droite, les notes sont plus aiguës, plus hautes. Vers la gauche, elles sont plus graves, plus basses. » Vers la gauche, les notes sont donc plus graves. Le milieu n’est ni le plus aigu ni le plus grave. Ce n’est pas grave : relis l’étape « À toi de choisir »."
+      },
+      "en": {
+        "prompt": "On the block’s small keyboard, where are the highest notes?",
+        "choices": {
+          "a": "To the left.",
+          "b": "In the middle.",
+          "c": "To the right."
+        },
+        "explanation": "The lesson says: “To the right, the notes are higher. To the left, they are lower.” So to the left, the notes are lower. The middle is neither the highest nor the lowest. That’s OK: read the “Your choice” step again."
+      }
+    }
+  ]
+}

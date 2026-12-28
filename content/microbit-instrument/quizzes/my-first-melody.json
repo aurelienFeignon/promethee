@@ -1,0 +1,69 @@
+{
+  "module": "make-it-sound",
+  "lesson": "my-first-melody",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "La carte est sur piles. Tu veux renvoyer ta mélodie avec le câble USB. Que fais-tu d’abord ?",
+        "choices": {
+          "a": "Je débranche les piles.",
+          "b": "Je mets la carte dans son sachet.",
+          "c": "Je règle le volume à 0."
+        },
+        "explanation": "La leçon dit : « Piles débranchées avant de brancher le câble USB. » Le sachet sert à ranger la carte, pas à la brancher. Le volume ne change rien à l’ordre des branchements : c’est le câble ou les piles, pas les deux. Ce n’est pas grave : relis l’étape « Sécurité : les oreilles et la carte »."
+      },
+      "en": {
+        "prompt": "The board is on batteries. You want to send your melody again with the USB cable. What do you do first?",
+        "choices": {
+          "a": "I unplug the batteries.",
+          "b": "I put the board in its bag.",
+          "c": "I set the volume to 0."
+        },
+        "explanation": "The lesson says: “Batteries unplugged before plugging in the USB cable.” The bag is for putting the board away, not for plugging it in. The volume does not change the order of plugging: it is the cable or the batteries, not both. That’s OK: read the “Safety: ears and the board” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Une note de 2 temps dure combien de pas ?",
+        "choices": {
+          "a": "Un demi-pas.",
+          "b": "Un pas.",
+          "c": "Deux pas."
+        },
+        "explanation": "La leçon dit : « Une note de 2 temps dure deux pas, une note de 1/2 temps dure un demi-pas. » Un demi-pas, c’est une note de 1/2 temps. Un pas, c’est une note de 1 temps. Ce n’est pas grave : relis l’étape « Comprendre le temps »."
+      },
+      "en": {
+        "prompt": "How many steps does a 2-beat note last?",
+        "choices": {
+          "a": "Half a step.",
+          "b": "One step.",
+          "c": "Two steps."
+        },
+        "explanation": "The lesson says: “A 2-beat note lasts two steps, a 1/2-beat note lasts half a step.” Half a step is a 1/2-beat note. One step is a 1-beat note. That’s OK: read the “Understand the beat” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Sur quelle note termines-tu ta phrase inventée ?",
+        "choices": {
+          "a": "Sur la note la plus aiguë.",
+          "b": "Sur do.",
+          "c": "Sur un silence."
+        },
+        "explanation": "La leçon dit : « Termine sur do : ta phrase se repose. » La note la plus aiguë ou un silence laissent la phrase en suspens. Sur do, comme « Au clair de la lune », elle se repose. Ce n’est pas grave : relis l’étape « À toi de choisir »."
+      },
+      "en": {
+        "prompt": "On which note do you end your invented phrase?",
+        "choices": {
+          "a": "On the highest note.",
+          "b": "On C.",
+          "c": "On a silence."
+        },
+        "explanation": "The lesson says: “End on C: your phrase comes to rest.” The highest note or a silence leave the phrase hanging. On C, like “Au clair de la lune”, it comes to rest. That’s OK: read the “Your choice” step again."
+      }
+    }
+  ]
+}

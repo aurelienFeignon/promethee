@@ -1,0 +1,69 @@
+{
+  "module": "my-instrument",
+  "lesson": "pentatonic-jam",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pendant l’improvisation, que fait l’adulte ?",
+        "choices": {
+          "a": "Il corrige les fausses notes.",
+          "b": "Il joue avec toi, sans corriger.",
+          "c": "Il compte tes bonnes réponses."
+        },
+        "explanation": "La leçon dit : « vous jouez avec l’enfant, vous ne corrigez pas. » Il ne corrige donc pas, et personne ne compte : il tient le bourdon ou pose les questions, et tu réponds. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "During the improvisation, what does the adult do?",
+        "choices": {
+          "a": "They correct the wrong notes.",
+          "b": "They play with you, without correcting.",
+          "c": "They count your right answers."
+        },
+        "explanation": "The lesson says: “you play with the child, you do not correct.” So they do not correct, and nobody counts: they hold the drone or ask the questions, and you answer. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi aucune note ne sonne faux, dans cette leçon ?",
+        "choices": {
+          "a": "Le volume est bas.",
+          "b": "La carte corrige les notes.",
+          "c": "Tu joues do, ré, mi, sol et la, une gamme pentatonique, sur le bourdon de do."
+        },
+        "explanation": "La leçon dit : « Une gamme pentatonique a cinq notes. Ici : do, ré, mi, sol et la. Sur le bourdon de do, aucune de ces notes ne sonne faux. » Le volume bas protège tes oreilles, il ne change pas les notes. Et la carte ne corrige rien : elle joue ce que tu touches. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "Why does no note sound wrong in this lesson?",
+        "choices": {
+          "a": "The volume is low.",
+          "b": "The board corrects the notes.",
+          "c": "You play C, D, E, G and A, a pentatonic scale, over the C drone."
+        },
+        "explanation": "The lesson says: “A pentatonic scale has five notes. Here: C, D, E, G and A. Over the C drone, none of these notes sounds wrong.” The low volume protects your ears, it does not change the notes. And the board corrects nothing: it plays what you touch. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que veut dire improviser ?",
+        "choices": {
+          "a": "Inventer la musique en la jouant.",
+          "b": "Rejouer une mélodie apprise par cœur.",
+          "c": "Jouer le plus de notes possible."
+        },
+        "explanation": "La leçon dit : « Improviser, c’est inventer la musique en la jouant. » Rejouer une mélodie apprise, c’est jouer de mémoire. Et le nombre de notes ne compte pas : les silences font aussi partie de ton improvisation. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What does improvise mean?",
+        "choices": {
+          "a": "Invent the music while playing it.",
+          "b": "Play again a melody learnt by heart.",
+          "c": "Play as many notes as possible."
+        },
+        "explanation": "The lesson says: “To improvise is to invent the music while playing it.” Playing again a learnt melody is playing from memory. And the number of notes does not count: silences are part of your improvisation too. That’s OK: read the “Goal” step again."
+      }
+    }
+  ]
+}

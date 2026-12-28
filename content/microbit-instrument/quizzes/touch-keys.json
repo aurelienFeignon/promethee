@@ -1,0 +1,69 @@
+{
+  "module": "new-ways-to-play",
+  "lesson": "touch-keys",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Sur quels anneaux fixes-tu les pinces, dans ce parcours ?",
+        "choices": {
+          "a": "1, 2 et GND.",
+          "b": "0, 1 et 2.",
+          "c": "A, B et le logo."
+        },
+        "explanation": "La leçon dit : « Les pinces se fixent seulement sur les grands anneaux 1, 2 et GND. L’anneau 0 sert au son, et l’anneau 3V n’est pas utilisé dans ce parcours. » L’anneau 0 n’en fait donc pas partie. A, B et le logo sont des boutons et un capteur, pas des anneaux. Ce n’est pas grave : relis l’étape « Sécurité : les pinces et la carte »."
+      },
+      "en": {
+        "prompt": "Which rings do you attach the clips to, in this course?",
+        "choices": {
+          "a": "1, 2 and GND.",
+          "b": "0, 1 and 2.",
+          "c": "A, B and the logo."
+        },
+        "explanation": "The lesson says: “The clips go only on the large rings 1, 2 and GND. Ring 0 is for the sound, and ring 3V is not used in this course.” So ring 0 is not one of them. A, B and the logo are buttons and a sensor, not rings. That’s OK: read the “Safety: clips and the board” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Les pinces sont posées. Avant de brancher les piles, que vérifiez-vous ensemble, l’adulte et toi ?",
+        "choices": {
+          "a": "Que la note est écrite dans le carnet.",
+          "b": "Que chaque pince mord un seul anneau et que la pince GND ne touche pas l’anneau 3V.",
+          "c": "Que les pinces sont toutes de la même couleur."
+        },
+        "explanation": "La leçon dit : « Avant de brancher les piles, vérifiez ensemble, l’adulte et toi : chaque pince mord un seul anneau, la pince GND ne touche pas l’anneau 3V, aucune pince ne touche une autre pince, et l’aluminium est loin de la carte. » GND et 3V sont voisins : reliés, c’est un court-circuit. Le carnet et la couleur des pinces ne changent rien au circuit. Ce n’est pas grave : relis l’étape « Brancher les pinces »."
+      },
+      "en": {
+        "prompt": "The clips are attached. Before plugging in the batteries, what do you check together, the adult and you?",
+        "choices": {
+          "a": "That the note is written in the notebook.",
+          "b": "That each clip bites one ring only and the GND clip does not touch the 3V ring.",
+          "c": "That the clips are all the same colour."
+        },
+        "explanation": "The lesson says: “Before plugging in the batteries, check together, the adult and you: each clip bites one ring only, the GND clip does not touch the 3V ring, no clip touches another clip, and the foil is away from the board.” GND and 3V are neighbours: joined, they make a short circuit. The notebook and the colour of the clips change nothing in the circuit. That’s OK: read the “Attach the clips” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi tiens-tu le carré d’aluminium relié à GND ?",
+        "choices": {
+          "a": "Pour que la pince ne tombe pas.",
+          "b": "Pour baisser le volume.",
+          "c": "Pour que le chemin de l’électricité passe par ton corps."
+        },
+        "explanation": "La leçon dit : « Tu tiens l’aluminium relié à GND dans une main et tu touches une touche de l’autre : le chemin passe par ton corps, et la carte le sent. » Un circuit est un chemin fermé pour l’électricité : sans ta main sur GND, il reste ouvert. Le carré ne tient pas la pince et ne règle pas le volume. Ce n’est pas grave : relis l’étape « Le circuit par ton corps »."
+      },
+      "en": {
+        "prompt": "Why do you hold the square of foil connected to GND?",
+        "choices": {
+          "a": "So that the clip does not fall off.",
+          "b": "To turn the volume down.",
+          "c": "So that the path of electricity goes through your body."
+        },
+        "explanation": "The lesson says: “You hold the foil connected to GND in one hand and touch a key with the other: the path goes through your body, and the board senses it.” A circuit is a closed path for electricity: without your hand on GND, it stays open. The square does not hold the clip and does not set the volume. That’s OK: read the “The circuit through your body” step again."
+      }
+    }
+  ]
+}

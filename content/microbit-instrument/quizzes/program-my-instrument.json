@@ -1,0 +1,69 @@
+{
+  "module": "my-instrument",
+  "lesson": "program-my-instrument",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Comment la carte tient-elle avec ton instrument ?",
+        "choices": {
+          "a": "Elle n’est ni scotchée ni collée : elle reste posée à côté.",
+          "b": "Elle reste dans sa boîte pendant le jeu.",
+          "c": "L’adulte la tient pendant tout le jeu."
+        },
+        "explanation": "La leçon dit : « La carte n’est jamais scotchée ni collée : elle reste posée à côté de l’instrument. » Dans sa boîte, la carte ne peut pas être branchée aux pinces. Et l’adulte n’a pas à la tenir : posée à côté, elle suffit. Ce n’est pas grave : relis l’étape « Sécurité : les pinces, les oreilles et la carte »."
+      },
+      "en": {
+        "prompt": "How does the board go with your instrument?",
+        "choices": {
+          "a": "It is neither taped nor glued: it stays next to it.",
+          "b": "It stays in its box while you play.",
+          "c": "The adult holds it while you play."
+        },
+        "explanation": "The lesson says: “The board is never taped or glued: it stays next to the instrument.” In its box, the board cannot be connected to the clips. And the adult does not need to hold it: lying next to it is enough. That’s OK: read the “Safety: clips, ears and the board” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu veux changer la note d’une touche. Dans quel ordre fais-tu ?",
+        "choices": {
+          "a": "Je change la note dans le carnet, et la carte la joue toute seule.",
+          "b": "J’attends la prochaine leçon pour la changer.",
+          "c": "Piles débranchées, programme renvoyé en USB sans toucher les touches, câble débranché, pinces vérifiées avec l’adulte, puis piles rebranchées."
+        },
+        "explanation": "La leçon dit : « Pour changer une note : débranche les piles, renvoie le programme en USB sans toucher les touches, débranche le câble, refais la vérification des pinces avec l’adulte, puis rebranche les piles. » La carte ne lit pas le carnet : la note change dans le programme, renvoyé sur la carte. Et tu peux la changer tout de suite, dans cet ordre. Ce n’est pas grave : relis l’étape « À toi de choisir »."
+      },
+      "en": {
+        "prompt": "You want to change the note of a key. In which order do you do it?",
+        "choices": {
+          "a": "I change the note in the notebook, and the board plays it by itself.",
+          "b": "I wait for the next lesson to change it.",
+          "c": "Batteries unplugged, program sent again with USB without touching the keys, cable unplugged, clips checked with the adult, then batteries plugged back in."
+        },
+        "explanation": "The lesson says: “To change a note: unplug the batteries, send the program again with USB without touching the keys, unplug the cable, do the clip check again with the adult, then plug the batteries back in.” The board does not read the notebook: the note changes in the program, sent to the board. And you can change it straight away, in that order. That’s OK: read the “Your choice” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu mets le thérémine dans ton instrument. Que se passe-t-il ?",
+        "choices": {
+          "a": "Il remplace toutes les autres touches.",
+          "b": "Il joue sans arrêt, et il peut couvrir les autres touches.",
+          "c": "Il ne joue que quand tu appuies sur A."
+        },
+        "explanation": "La leçon dit : « Le thérémine joue sans arrêt : si tu le mets, il peut couvrir les autres touches. » Les autres touches marchent toujours, même si le thérémine peut les couvrir : il ne les remplace pas. Et il est dans « toujours », pas dans un événement du bouton A. Ce n’est pas grave : relis l’étape « Programmer ton plan »."
+      },
+      "en": {
+        "prompt": "You add the theremin to your instrument. What happens?",
+        "choices": {
+          "a": "It replaces all the other keys.",
+          "b": "It plays non-stop, and it can cover the other keys.",
+          "c": "It plays only when you press A."
+        },
+        "explanation": "The lesson says: “The theremin plays non-stop: if you add it, it can cover the other keys.” The other keys still work, even if the theremin can cover them: it does not replace them. And it is in “forever”, not in a button A event. That’s OK: read the “Program your plan” step again."
+      }
+    }
+  ]
+}
