@@ -1,0 +1,69 @@
+{
+  "module": "my-weather-hours",
+  "lesson": "draw-my-graph",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Sur ton graphique, que donnent les deux axes ?",
+        "choices": {
+          "a": "L’axe horizontal donne la température, l’axe vertical l’heure.",
+          "b": "L’axe horizontal donne l’heure, l’axe vertical la température.",
+          "c": "Les deux axes donnent l’heure."
+        },
+        "explanation": "La leçon dit : « L’axe horizontal, en bas, donne l’heure ; l’axe vertical, sur le côté, donne la température. » Le premier choix inverse les deux axes. Et il faut deux informations différentes pour placer un point : une heure et une température. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "On your graph, what do the two axes give?",
+        "choices": {
+          "a": "The horizontal axis gives the temperature, the vertical axis the time.",
+          "b": "The horizontal axis gives the time, the vertical axis the temperature.",
+          "c": "Both axes give the time."
+        },
+        "explanation": "The lesson says: “The horizontal axis, at the bottom, gives the time; the vertical axis, up the side, gives the temperature.” The first choice swaps the two axes. And you need two different pieces of information to place a point: a time and a temperature. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Comment places-tu le point d’une ligne de ton tableau ?",
+        "choices": {
+          "a": "Au-dessus de son heure, à la hauteur de sa température.",
+          "b": "Au-dessus de sa température, à la hauteur de son heure.",
+          "c": "N’importe où, puis je relie les points."
+        },
+        "explanation": "La leçon dit : « place un point au-dessus de son heure, à la hauteur de sa température ». Le deuxième choix mélange les axes : l’heure est en bas, la température sur le côté. Et un point placé au hasard ne dit plus rien de ta journée. Ce n’est pas grave : relis l’étape « Placer les points »."
+      },
+      "en": {
+        "prompt": "How do you place the point of a line of your table?",
+        "choices": {
+          "a": "Above its time, at the height of its temperature.",
+          "b": "Above its temperature, at the height of its time.",
+          "c": "Anywhere, then I join the points."
+        },
+        "explanation": "The lesson says: “place a point above its time, at the height of its temperature”. The second choice mixes up the axes: the time is at the bottom, the temperature up the side. And a point placed at random no longer tells anything about your day. That’s OK: read the “Place the points” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Où traces-tu ton graphique ?",
+        "choices": {
+          "a": "Dans le navigateur, avec l’aperçu en graphique.",
+          "b": "Sur un site de graphiques en ligne.",
+          "c": "Sur papier, loin de l’écran."
+        },
+        "explanation": "La leçon dit : « L’ordinateur sert seulement à lire le fichier : tu traces sur papier, loin de l’écran. » L’aperçu a besoin d’Internet et le parcours ne s’en sert pas. Un site en ligne ferait sortir tes mesures de la maison. Ce n’est pas grave : relis l’étape « Sécurité : l’écran par petites séances »."
+      },
+      "en": {
+        "prompt": "Where do you draw your graph?",
+        "choices": {
+          "a": "In the browser, with the chart preview.",
+          "b": "On an online graph website.",
+          "c": "On paper, away from the screen."
+        },
+        "explanation": "The lesson says: “The computer is only for reading the file: you draw on paper, away from the screen.” The preview needs the Internet and the course does not use it. An online site would take your measurements out of the house. That’s OK: read the “Safety: the screen in short sessions” step again."
+      }
+    }
+  ]
+}

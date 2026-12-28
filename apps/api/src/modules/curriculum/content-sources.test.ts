@@ -50,24 +50,42 @@ describe('adult-operated printer courses safety frame', () => {
       folder: '3d-printer-start',
       firstLesson: 'workshop-rules',
       maxMinutes: 20,
+      minAge: 10,
     },
-    { folder: 'my-first-print', firstLesson: 'hello-printer', maxMinutes: 15 },
-    { folder: 'custom-object', firstLesson: 'read-a-calliper', maxMinutes: 15 },
+    {
+      folder: 'my-first-print',
+      firstLesson: 'hello-printer',
+      maxMinutes: 15,
+      minAge: 10,
+    },
+    {
+      folder: 'custom-object',
+      firstLesson: 'read-a-calliper',
+      maxMinutes: 15,
+      minAge: 10,
+    },
     {
       folder: 'microbit-night-light',
       firstLesson: 'meet-the-board',
       maxMinutes: 15,
+      minAge: 10,
+    },
+    {
+      folder: 'microbit-weather-station',
+      firstLesson: 'read-the-temperature',
+      maxMinutes: 20,
+      minAge: 10,
     },
   ])(
     'keeps a safety step and a checkable result in every short lesson of $folder',
-    async ({ folder, firstLesson, maxMinutes }) => {
+    async ({ folder, firstLesson, maxMinutes, minAge }) => {
       const source = await readRepoJson(
         `content/${folder}/course.json`,
         courseSourceSchema,
       )
       const lessons = source.modules.flatMap(({ lessons }) => lessons)
 
-      expect(source.audience).toEqual({ minAge: 10 })
+      expect(source.audience).toEqual({ minAge })
       expect(lessons[0]?.slug).toBe(firstLesson)
       // The nozzle limit is 45 °C: the screen reads a probe, not the surface.
       expect(JSON.stringify(source)).not.toMatch(/(?<!\d)50 °C/)

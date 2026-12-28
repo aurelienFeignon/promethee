@@ -1,0 +1,69 @@
+{
+  "module": "measure-at-home",
+  "lesson": "read-the-temperature",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu veux mesurer la température d’une pièce. Où poses-tu la carte ?",
+        "choices": {
+          "a": "Peu importe : l’endroit ne change pas la mesure.",
+          "b": "Sur une surface dure, loin du radiateur, du four et des lampes.",
+          "c": "Sur le premier meuble venu, sans regarder ce qu’il y a autour."
+        },
+        "explanation": "La leçon dit : « pose la carte sur une surface dure » et « Ne pose jamais la carte sur un radiateur, près du four, d’une plaque de cuisson ou d’une lampe ». L’endroit compte : un radiateur, un four ou une lampe à côté réchaufferaient la carte, qui pourrait s’abîmer. Le premier meuble venu peut être près d’une de ces sources de chaleur : on regarde autour avant de poser la carte. Ce n’est pas grave : relis l’étape « À toi de choisir »."
+      },
+      "en": {
+        "prompt": "You want to measure the temperature of a room. Where do you put the board?",
+        "choices": {
+          "a": "It does not matter: the place does not change the measurement.",
+          "b": "On a hard surface, away from the radiator, the oven and lamps.",
+          "c": "On the first piece of furniture I find, without looking at what is around it."
+        },
+        "explanation": "The lesson says: “put the board on a hard surface” and “Never put the board on a radiator, near the oven, a hob or a lamp”. The place counts: a radiator, an oven or a lamp nearby would warm the board up, and it could get damaged. The first piece of furniture you find may be near one of these heat sources: look around before putting the board down. That’s OK: read the “Your choice” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "En quelle unité la carte affiche-t-elle la température ?",
+        "choices": {
+          "a": "En degrés Celsius (°C).",
+          "b": "En niveau de 0 à 255.",
+          "c": "En millisecondes."
+        },
+        "explanation": "La leçon dit : « afficher sur la carte la température, en degrés Celsius (°C), l’unité des bulletins météo ». Le niveau de 0 à 255, c’est la lumière, dans le parcours de la veilleuse. Les millisecondes comptent le temps, pas la chaleur. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "In which unit does the board show the temperature?",
+        "choices": {
+          "a": "In degrees Celsius (°C).",
+          "b": "As a level from 0 to 255.",
+          "c": "In milliseconds."
+        },
+        "explanation": "The lesson says: “show the temperature on the board, in degrees Celsius (°C), the unit of weather forecasts”. The level from 0 to 255 is the light, in the night light course. Milliseconds count time, not heat. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu as posé la carte dans un nouvel endroit. Quand notes-tu la température ?",
+        "choices": {
+          "a": "Tout de suite, avec le premier nombre affiché.",
+          "b": "Quand le nombre est le plus grand possible.",
+          "c": "Après environ 2 minutes."
+        },
+        "explanation": "La leçon dit : « attends environ 2 minutes, puis note le nombre ». La carte a besoin d’un peu de temps pour prendre la température du nouvel endroit : le premier nombre parle encore de l’endroit d’avant. Et on ne cherche pas le plus grand nombre : on note ce que la carte mesure. Ce n’est pas grave : relis l’étape « À toi de choisir »."
+      },
+      "en": {
+        "prompt": "You have put the board in a new place. When do you write down the temperature?",
+        "choices": {
+          "a": "Straight away, with the first number shown.",
+          "b": "When the number is as big as possible.",
+          "c": "After about 2 minutes."
+        },
+        "explanation": "The lesson says: “wait about 2 minutes, then write down the number”. The board needs a little time to take the temperature of the new place: the first number still tells about the place before. And we are not looking for the biggest number: we write down what the board measures. That’s OK: read the “Your choice” step again."
+      }
+    }
+  ]
+}

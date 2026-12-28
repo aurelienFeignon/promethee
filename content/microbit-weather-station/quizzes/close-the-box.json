@@ -1,0 +1,69 @@
+{
+  "module": "outdoors",
+  "lesson": "close-the-box",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu vois de l’eau à l’intérieur de la boîte. Que fais-tu ?",
+        "choices": {
+          "a": "Je ne touche plus rien, je m’éloigne et j’appelle l’adulte.",
+          "b": "Je l’écris dans le carnet et je regarde ce qui se passe.",
+          "c": "Je préviens l’adulte à la fin de la journée."
+        },
+        "explanation": "La leçon dit : « ne touche plus rien, éloigne-toi et appelle l’adulte » et « C’est l’adulte qui ouvre la boîte et débranche les piles. » Attendre ou regarder laisse l’eau sur la carte et les piles : l’eau peut relier des pièces qui ne doivent pas se toucher. On appelle l’adulte tout de suite. Ce n’est pas grave : relis l’étape « Sécurité : l’eau et l’électricité »."
+      },
+      "en": {
+        "prompt": "You see water inside the box. What do you do?",
+        "choices": {
+          "a": "I stop touching anything, move away and call the adult.",
+          "b": "I write it in the notebook and watch what happens.",
+          "c": "I tell the adult at the end of the day."
+        },
+        "explanation": "The lesson says: “stop touching anything, move away and call the adult” and “The adult opens the box and unplugs the batteries.” Waiting or watching leaves the water on the board and the batteries: water can join parts that must not touch. We call the adult straight away. That’s OK: read the “Safety: water and electricity” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi ne perce-t-on pas la boîte ?",
+        "choices": {
+          "a": "Pour qu’elle reste jolie.",
+          "b": "Pour que la lumière arrive jusqu’aux LED.",
+          "c": "Parce qu’un trou laisserait entrer l’eau."
+        },
+        "explanation": "La leçon dit : « On ne la perce pas : un trou laisserait entrer l’eau. » La lumière passe déjà : la boîte est transparente. Et ce n’est pas une question de beauté : la boîte sert à garder l’eau dehors. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "Why do we not drill the box?",
+        "choices": {
+          "a": "To keep it pretty.",
+          "b": "So that the light reaches the LEDs.",
+          "c": "Because a hole would let the water in."
+        },
+        "explanation": "The lesson says: “We do not drill it: a hole would let the water in.” The light already gets through: the box is clear. And it is not about looks: the box is there to keep the water out. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu veux sortir la carte de la boîte. Dans quel ordre fais-tu ?",
+        "choices": {
+          "a": "Je sors la carte et je débrancherai plus tard.",
+          "b": "Je débranche les piles en pinçant le connecteur, puis je sors la carte.",
+          "c": "Je referme la boîte et j’oublie les piles jusqu’à la prochaine fois."
+        },
+        "explanation": "La leçon dit : « Débranche les piles en pinçant le connecteur, puis sors la carte. Toujours dans cet ordre : d’abord les piles. » Débrancher plus tard ou oublier les piles laisse la carte allumée, sans surveillance. On débranche d’abord, puis on sort la carte. Ce n’est pas grave : relis l’étape « Ouvrir la boîte »."
+      },
+      "en": {
+        "prompt": "You want to take the board out of the box. In which order do you do it?",
+        "choices": {
+          "a": "I take the board out and I will unplug later.",
+          "b": "I unplug the batteries by pinching the connector, then I take the board out.",
+          "c": "I close the box again and forget the batteries until next time."
+        },
+        "explanation": "The lesson says: “Unplug the batteries by pinching the connector, then take the board out. Always in this order: the batteries first.” Unplugging later or forgetting the batteries leaves the board on, unsupervised. We unplug first, then take the board out. That’s OK: read the “Open the box” step again."
+      }
+    }
+  ]
+}

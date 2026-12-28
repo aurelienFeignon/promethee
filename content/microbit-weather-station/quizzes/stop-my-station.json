@@ -1,0 +1,69 @@
+{
+  "module": "my-weather-hours",
+  "lesson": "stop-my-station",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "À travers le couvercle, tu vois de la buée sur la carte. Que fais-tu ?",
+        "choices": {
+          "a": "J’attends de voir si la buée grandit.",
+          "b": "Je n’ouvre pas : je ne touche plus rien, je m’éloigne et j’appelle l’adulte.",
+          "c": "Je l’écris dans le carnet et je préviens l’adulte demain."
+        },
+        "explanation": "La leçon dit : « de l’eau, des gouttes ou de la buée sur la carte ou les piles ? La boîte est chaude ou sent bizarre ? Alors tu n’ouvres pas » et « ne touche plus rien, éloigne-toi et appelle l’adulte ». Attendre ou prévenir plus tard laisse la carte mouillée et branchée, sans que l’adulte le sache. C’est l’adulte qui ouvre la boîte et débranche les piles. Ce n’est pas grave : relis l’étape « Sécurité : l’eau, la buée et la boîte »."
+      },
+      "en": {
+        "prompt": "Through the lid, you see condensation on the board. What do you do?",
+        "choices": {
+          "a": "I wait to see if the condensation grows.",
+          "b": "I do not open it: I stop touching anything, move away and call the adult.",
+          "c": "I write it in the notebook and tell the adult tomorrow."
+        },
+        "explanation": "The lesson says: “water, drops or condensation on the board or the batteries? Is the box hot or does it smell strange? Then you do not open it” and “stop touching anything, move away and call the adult”. Waiting or telling later leaves the board wet and plugged in, without the adult knowing. The adult opens the box and unplugs the batteries. That’s OK: read the “Safety: water, condensation and the box” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi attend-on au moins 30 minutes avant d’ouvrir la boîte rentrée ?",
+        "choices": {
+          "a": "Pour que les piles se rechargent.",
+          "b": "Pour que les mesures finissent de s’enregistrer.",
+          "c": "Parce qu’une carte froide ouverte dans l’air chaud peut se couvrir de buée."
+        },
+        "explanation": "La leçon dit : « une carte froide qu’on ouvre dans l’air chaud de la maison peut se couvrir de buée, de toutes petites gouttes d’eau ». Des piles ne se rechargent jamais toutes seules. Et les mesures déjà prises sont gardées dans la mémoire de la carte : l’attente sert seulement à éviter la buée. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "Why do we wait at least 30 minutes before opening the box once it is inside?",
+        "choices": {
+          "a": "So that the batteries recharge.",
+          "b": "So that the measurements finish being logged.",
+          "c": "Because a cold board opened in warm air can get covered in condensation."
+        },
+        "explanation": "The lesson says: “a cold board opened in the warm air of the house can get covered in condensation, tiny drops of water”. Batteries never recharge by themselves. And the measurements already taken are kept in the board’s memory: the wait is only there to avoid condensation. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Départ à 9 h 00. À quelle heure tombe la ligne 120 minutes ?",
+        "choices": {
+          "a": "11 h 00.",
+          "b": "10 h 20.",
+          "c": "12 h 00."
+        },
+        "explanation": "La leçon dit : « Prends une ligne du tableau et ajoute ses minutes à ton heure de départ. » 120 minutes font 2 heures : 9 h 00 plus 2 heures, c’est 11 h 00. 10 h 20 viendrait de 1 h 20, mais 120 minutes ne font pas 1 h 20. Et 12 h 00, c’est 3 heures après le départ, pas 2. Ce n’est pas grave : relis l’étape « Retrouver l’heure »."
+      },
+      "en": {
+        "prompt": "Start at 9:00. At what time does the 120-minute line fall?",
+        "choices": {
+          "a": "11:00.",
+          "b": "10:20.",
+          "c": "12:00."
+        },
+        "explanation": "The lesson says: “Take a line of the table and add its minutes to your start time.” 120 minutes make 2 hours: 9:00 plus 2 hours is 11:00. 10:20 would come from 1 hour 20, but 120 minutes are not 1 hour 20. And 12:00 is 3 hours after the start, not 2. That’s OK: read the “Work out the time” step again."
+      }
+    }
+  ]
+}

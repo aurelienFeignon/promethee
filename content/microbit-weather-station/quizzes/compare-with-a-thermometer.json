@@ -1,0 +1,69 @@
+{
+  "module": "measure-at-home",
+  "lesson": "compare-with-a-thermometer",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi la carte et le thermomètre ne donnent-ils pas toujours le même nombre ?",
+        "choices": {
+          "a": "Parce que la carte est cassée.",
+          "b": "Parce que le thermomètre se trompe toujours.",
+          "c": "Parce que la carte mesure la température de sa puce."
+        },
+        "explanation": "La leçon dit : « elle mesure la température de sa puce, la petite pièce noire qui fait ses calculs. Une puce qui travaille chauffe un peu. » Une carte qui affiche un écart n’est pas cassée : c’est sa façon de mesurer. Et le thermomètre sert justement de repère pour l’air. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "Why do the board and the thermometer not always give the same number?",
+        "choices": {
+          "a": "Because the board is broken.",
+          "b": "Because the thermometer is always wrong.",
+          "c": "Because the board measures the temperature of its chip."
+        },
+        "explanation": "The lesson says: “it measures the temperature of its chip, the small black part that does its calculations. A chip that works warms up a little.” A board that shows a gap is not broken: it is how it measures. And the thermometer is there as a reference for the air. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Le thermomètre en verre tombe et se casse. Que fais-tu ?",
+        "choices": {
+          "a": "Je ne touche ni les morceaux ni le liquide, je m’éloigne et j’appelle l’adulte.",
+          "b": "Je finis d’abord d’écrire mon tableau.",
+          "c": "Je vais chercher un autre thermomètre dans la maison."
+        },
+        "explanation": "La leçon dit : « ne touche ni les morceaux ni le liquide, éloigne-toi et appelle l’adulte : les morceaux de verre coupent. » Finir ton tableau ou partir chercher un autre thermomètre laisse les morceaux par terre, sans que l’adulte le sache. On appelle l’adulte tout de suite. Ce n’est pas grave : relis l’étape « Sécurité : le thermomètre et la carte »."
+      },
+      "en": {
+        "prompt": "The glass thermometer falls and breaks. What do you do?",
+        "choices": {
+          "a": "I touch neither the pieces nor the liquid, I move away and I call the adult.",
+          "b": "I finish writing my table first.",
+          "c": "I go and look for another thermometer in the house."
+        },
+        "explanation": "The lesson says: “touch neither the pieces nor the liquid, move away and call the adult: pieces of glass cut.” Finishing your table or going to look for another thermometer leaves the pieces on the floor without the adult knowing. We call the adult straight away. That’s OK: read the “Safety: the thermometer and the board” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "La carte affiche 24 °C et le thermomètre 22 °C. Quel est l’écart ?",
+        "choices": {
+          "a": "46 °C.",
+          "b": "2 °C.",
+          "c": "22 °C."
+        },
+        "explanation": "La leçon dit : « la température de la carte moins celle du thermomètre ». 24 − 22 = 2 : l’écart est de 2 °C. 46, c’est l’addition des deux nombres, et 22, c’est seulement la mesure du thermomètre. Ce n’est pas grave : relis l’étape « Lire et calculer »."
+      },
+      "en": {
+        "prompt": "The board shows 24 °C and the thermometer 22 °C. What is the gap?",
+        "choices": {
+          "a": "46 °C.",
+          "b": "2 °C.",
+          "c": "22 °C."
+        },
+        "explanation": "The lesson says: “the temperature of the board minus that of the thermometer”. 24 − 22 = 2: the gap is 2 °C. 46 is the two numbers added together, and 22 is only the thermometer’s measurement. That’s OK: read the “Read and calculate” step again."
+      }
+    }
+  ]
+}

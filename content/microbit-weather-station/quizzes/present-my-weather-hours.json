@@ -1,0 +1,69 @@
+{
+  "module": "my-weather-hours",
+  "lesson": "present-my-weather-hours",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Quelqu’un te demande de lui envoyer ton graphique. Que dit la leçon ?",
+        "choices": {
+          "a": "Je le montre, je ne l’envoie pas.",
+          "b": "Je l’envoie si j’enlève la date.",
+          "c": "Je le mets en ligne : c’est plus simple."
+        },
+        "explanation": "La leçon dit : « Tes mesures et ton graphique restent dans la famille : tu les montres, tu ne les envoies pas, et tu ne les mets sur aucun site. » Enlever la date ne change rien : un graphique envoyé peut être copié, et on ne peut plus le reprendre. Et la leçon dit « sur aucun site ». Ce n’est pas grave : relis l’étape « Sécurité : la station et tes données »."
+      },
+      "en": {
+        "prompt": "Someone asks you to send them your graph. What does the lesson say?",
+        "choices": {
+          "a": "I show it, I do not send it.",
+          "b": "I send it if I remove the date.",
+          "c": "I put it online: it is simpler."
+        },
+        "explanation": "The lesson says: “Your measurements and your graph stay in the family: you show them, you do not send them, and you do not put them on any site.” Removing the date changes nothing: a graph that is sent can be copied, and you cannot take it back. And the lesson says “on any site”. That’s OK: read the “Safety: the station and your data” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que prépares-tu pour ta présentation ?",
+        "choices": {
+          "a": "Toutes les lignes du tableau, à lire une par une.",
+          "b": "Une note à demander à l’adulte à la fin.",
+          "c": "Trois phrases, chacune avec un nombre."
+        },
+        "explanation": "La leçon dit : « Prépare trois phrases, chacune avec un nombre ». Lire toutes les lignes serait très long et ne dirait pas ce que tu as compris. Et personne ne note ta présentation : l’adulte écoute, puis pose une question. Ce n’est pas grave : relis l’étape « Préparer »."
+      },
+      "en": {
+        "prompt": "What do you prepare for your presentation?",
+        "choices": {
+          "a": "All the lines of the table, to read one by one.",
+          "b": "A mark to ask the adult for at the end.",
+          "c": "Three sentences, each with a number."
+        },
+        "explanation": "The lesson says: “Prepare three sentences, each with a number”. Reading all the lines would take very long and would not say what you understood. And nobody marks your presentation: the adult listens, then asks a question. That’s OK: read the “Prepare” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Après la présentation, que fais-tu des piles ?",
+        "choices": {
+          "a": "Je les laisse dans le boîtier pour la prochaine fois.",
+          "b": "Avec l’adulte, je les retire du boîtier.",
+          "c": "Je les laisse branchées pour garder les mesures."
+        },
+        "explanation": "La leçon dit : « Avec l’adulte, retire les piles du boîtier : la station ne sert pas pendant plusieurs jours. » Les laisser dans le boîtier ou branchées ne sert à rien : la mémoire de la carte garde les mesures sans piles. On les retire avec l’adulte. Ce n’est pas grave : relis l’étape « Ranger »."
+      },
+      "en": {
+        "prompt": "After the presentation, what do you do with the batteries?",
+        "choices": {
+          "a": "I leave them in the holder for next time.",
+          "b": "With the adult, I take them out of the holder.",
+          "c": "I leave them plugged in to keep the measurements."
+        },
+        "explanation": "The lesson says: “With the adult, take the batteries out of the holder: the station will not be used for several days.” Leaving them in the holder or plugged in is no use: the board’s memory keeps the measurements without batteries. We take them out with the adult. That’s OK: read the “Tidy up” step again."
+      }
+    }
+  ]
+}

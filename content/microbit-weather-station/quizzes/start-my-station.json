@@ -1,0 +1,69 @@
+{
+  "module": "outdoors",
+  "lesson": "start-my-station",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Quel jour convient pour ta sortie de mesures ?",
+        "choices": {
+          "a": "Le premier jour où je suis prêt, sans regarder la météo.",
+          "b": "N’importe quel jour : la boîte est fermée.",
+          "c": "Un jour sec, sans pluie, orage, gel ni forte chaleur annoncés."
+        },
+        "explanation": "La leçon dit : « choisissez un jour sec, sans pluie, orage, gel ni forte chaleur annoncés » et « S’il pleut ou s’il y a de l’orage, on reste dedans : la station attend. » La boîte arrête une partie de l’humidité, pas une sortie sous la pluie ou l’orage : on regarde donc la météo annoncée avant de choisir le jour, avec l’adulte. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "Which day suits your measuring outing?",
+        "choices": {
+          "a": "The first day I am ready, without checking the forecast.",
+          "b": "Any day: the box is closed.",
+          "c": "A dry day, with no rain, thunderstorm, frost or strong heat forecast."
+        },
+        "explanation": "The lesson says: “choose a dry day, with no rain, thunderstorm, frost or strong heat forecast” and “If it rains or there is a thunderstorm, we stay inside: the station waits.” The box stops part of the damp, not an outing in rain or a thunderstorm: so we check the forecast before choosing the day, with the adult. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi notes-tu l’heure quand tu branches les piles ?",
+        "choices": {
+          "a": "Parce que c’est le zéro de mon horodatage.",
+          "b": "Pour savoir quand changer les piles.",
+          "c": "Pour rien : la carte connaît l’heure."
+        },
+        "explanation": "La leçon dit : « Note l’heure : « départ : … h … ». C’est le zéro de ton horodatage. » Le tableau compte les minutes depuis ce départ : avec ton heure notée, tu retrouveras l’heure de chaque mesure. La carte ne connaît pas l’heure de la journée, et cette note ne dit rien des piles. Ce n’est pas grave : relis l’étape « Démarrer »."
+      },
+      "en": {
+        "prompt": "Why do you write down the time when you plug in the batteries?",
+        "choices": {
+          "a": "Because it is the zero of my timestamp.",
+          "b": "To know when to change the batteries.",
+          "c": "For nothing: the board knows the time."
+        },
+        "explanation": "The lesson says: “Write down the time: “start: …:…”. It is the zero of your timestamp.” The table counts the minutes from that start: with your time written down, you will work out the time of each measurement. The board does not know the time of day, and this note says nothing about the batteries. That’s OK: read the “Start” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ta station est dehors. Qui la rentre, et quand ?",
+        "choices": {
+          "a": "Moi, dès que je veux voir les mesures.",
+          "b": "L’adulte, au plus tard après 3 heures, ou dès qu’il pleut.",
+          "c": "Personne : elle reste dehors toute la journée."
+        },
+        "explanation": "La leçon dit : « Ne la touche plus jusqu’à la fin de la mesure : c’est l’adulte qui la rentre. » et « S’il se met à pleuvoir, rentrez-la. » Si tu la déplaces pendant la mesure, tes mesures ne parlent plus de ton emplacement. Et la station reste dehors au plus 3 heures. C’est l’adulte qui la rentre : il regarde d’abord s’il y a de l’eau dedans. Ce n’est pas grave : relis l’étape « Poser la station »."
+      },
+      "en": {
+        "prompt": "Your station is outside. Who brings it in, and when?",
+        "choices": {
+          "a": "Me, as soon as I want to see the measurements.",
+          "b": "The adult, after 3 hours at the latest, or as soon as it rains.",
+          "c": "Nobody: it stays outside all day."
+        },
+        "explanation": "The lesson says: “Do not touch it again until the end of the measurement: the adult brings it in.” and “If it starts to rain, bring it in.” If you move it during the measurement, your measurements no longer tell about your spot. And the station stays outside for 3 hours at most. The adult brings it in: they first look for water inside it. That’s OK: read the “Put the station in place” step again."
+      }
+    }
+  ]
+}

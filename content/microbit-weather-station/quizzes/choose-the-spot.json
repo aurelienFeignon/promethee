@@ -1,0 +1,69 @@
+{
+  "module": "outdoors",
+  "lesson": "choose-the-spot",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Quel coin choisis-tu pour ta station ?",
+        "choices": {
+          "a": "Au soleil, pour qu’elle mesure bien la chaleur.",
+          "b": "À l’ombre pendant toute la mesure, à l’abri de la pluie, à portée de main en restant debout par terre.",
+          "c": "Contre un mur chauffé par le soleil, à l’abri du vent."
+        },
+        "explanation": "La leçon dit : « Le bon coin est à l’ombre pendant toute la mesure, et à l’abri de la pluie. » et « Il est sur une surface stable et sèche, à portée de main en restant debout par terre, hors du passage et hors de portée des animaux. » Au soleil, la boîte chauffe : la carte mesurerait la boîte, pas l’air. Un mur chauffé par le soleil réchauffe aussi la station : les règles disent « loin d’un mur chauffé par le soleil ». Ce n’est pas grave : relis l’étape « Lire les règles d’un bon coin »."
+      },
+      "en": {
+        "prompt": "Which spot do you choose for your station?",
+        "choices": {
+          "a": "In the sun, so that it measures the heat well.",
+          "b": "In the shade for the whole measurement, sheltered from rain, within reach while standing on the ground.",
+          "c": "Against a wall heated by the sun, out of the wind."
+        },
+        "explanation": "The lesson says: “The good spot is in the shade for the whole measurement, and sheltered from rain.” and “It is on a stable, dry surface, within reach while standing on the ground, out of the way and out of reach of animals.” In the sun, the box heats up: the board would measure the box, not the air. A wall heated by the sun also warms the station: the rules say “away from a wall heated by the sun”. That’s OK: read the “Read the rules of a good spot” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Le coin le plus à l’ombre est trop haut pour toi. Que fais-tu ?",
+        "choices": {
+          "a": "Je demande à l’adulte de poser la station là-haut.",
+          "b": "Je garde ce coin et je regarderai la station de loin.",
+          "c": "Je choisis un autre coin, à portée de main en restant debout par terre."
+        },
+        "explanation": "La leçon dit : « Dehors, tu restes par terre, sur tes deux pieds : tu ne montes ni sur une chaise, ni sur un escabeau, ni sur un muret ». La règle dit aussi « à portée de main en restant debout par terre » : un coin trop haut ne la suit pas, même si l’adulte y pose la station. Un autre coin, un peu moins sombre, convient très bien. Ce n’est pas grave : relis l’étape « Sécurité : dehors, je reste par terre »."
+      },
+      "en": {
+        "prompt": "The most shaded spot is too high for you. What do you do?",
+        "choices": {
+          "a": "I ask the adult to put the station up there.",
+          "b": "I keep that spot and I will look at the station from a distance.",
+          "c": "I choose another spot, within reach while standing on the ground."
+        },
+        "explanation": "The lesson says: “Outside, you stay on the ground, on your two feet: you do not climb on a chair, a stepladder or a low wall”. The rule also says “within reach while standing on the ground”: a spot that is too high does not follow it, even if the adult puts the station there. Another spot, a little less dark, is just fine. That’s OK: read the “Safety: outside, I stay on the ground” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Trois endroits donnent 40, 120 et 200. Lequel est le plus sombre ?",
+        "choices": {
+          "a": "Celui à 40.",
+          "b": "Celui à 120.",
+          "c": "Celui à 200."
+        },
+        "explanation": "La leçon dit : « Le plus petit nombre montre le coin le plus sombre, souvent le plus à l’ombre. » Le niveau de lumière va de 0, le noir, à 255, une lumière très forte : 200 est le coin le plus clair, et 120 est entre les deux. Ce n’est pas grave : relis l’étape « À toi de choisir »."
+      },
+      "en": {
+        "prompt": "Three places give 40, 120 and 200. Which one is the darkest?",
+        "choices": {
+          "a": "The one at 40.",
+          "b": "The one at 120.",
+          "c": "The one at 200."
+        },
+        "explanation": "The lesson says: “The smallest number shows the darkest spot, often the most shaded.” The light level goes from 0, dark, to 255, very strong light: 200 is the brightest spot, and 120 is in between. That’s OK: read the “Your choice” step again."
+      }
+    }
+  ]
+}

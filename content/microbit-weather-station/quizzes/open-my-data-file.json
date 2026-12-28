@@ -1,0 +1,69 @@
+{
+  "module": "my-data-logger",
+  "lesson": "open-my-data-file",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Où la carte range-t-elle ses mesures ?",
+        "choices": {
+          "a": "Sur un site Internet.",
+          "b": "Dans un fichier, MY_DATA, sur la carte elle-même.",
+          "c": "Dans le simulateur de MakeCode."
+        },
+        "explanation": "La leçon dit : « Elles sont rangées dans un fichier, MY_DATA, sur la carte elle-même. » Les mesures ne partent pas sur Internet, et le simulateur ne garde rien de la vraie carte. On ouvre MY_DATA en branchant la carte à l’ordinateur. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "Where does the board store its measurements?",
+        "choices": {
+          "a": "On a website.",
+          "b": "In a file, MY_DATA, on the board itself.",
+          "c": "In the MakeCode simulator."
+        },
+        "explanation": "The lesson says: “They are stored in a file, MY_DATA, on the board itself.” The measurements do not go onto the Internet, and the simulator keeps nothing from the real board. You open MY_DATA by connecting the board to the computer. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu gardes une copie de ton fichier sur l’ordinateur. Comment le nommes-tu ?",
+        "choices": {
+          "a": "Avec un nom que je choisis, sans mon prénom.",
+          "b": "Avec mon prénom, pour le retrouver plus vite.",
+          "c": "Peu importe : le nom d’un fichier ne compte pas."
+        },
+        "explanation": "La leçon dit : « Pas de prénom dans le nom du fichier, pas d’envoi à qui que ce soit, aucun site en ligne. » Le nom compte : un fichier peut être copié et passer de main en main, et ton prénom partirait avec lui. Tu choisis un nom, sans ton prénom. Ce n’est pas grave : relis l’étape « Sécurité : la carte branchée et tes données »."
+      },
+      "en": {
+        "prompt": "You keep a copy of your file on the computer. What do you name it?",
+        "choices": {
+          "a": "With a name I choose, without my first name.",
+          "b": "With my first name, to find it faster.",
+          "c": "It does not matter: the name of a file does not count."
+        },
+        "explanation": "The lesson says: “No first name in the file name, no sending to anyone, no online site.” The name counts: a file can be copied and passed from hand to hand, and your first name would go with it. You choose a name, without your first name. That’s OK: read the “Safety: the plugged-in board and your data” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Dans le tableau de MY_DATA, que donne la première colonne ?",
+        "choices": {
+          "a": "La température.",
+          "b": "Le numéro de la carte.",
+          "c": "Le temps en minutes depuis l’allumage."
+        },
+        "explanation": "La leçon dit : « La première colonne donne le temps en minutes depuis l’allumage ; les autres, tes mesures. » La température est dans une autre colonne, celle que tu as nommée. Le tableau ne donne pas de numéro de carte. Ce n’est pas grave : relis l’étape « Ouvrir MY_DATA »."
+      },
+      "en": {
+        "prompt": "In the MY_DATA table, what does the first column give?",
+        "choices": {
+          "a": "The temperature.",
+          "b": "The number of the board.",
+          "c": "The time in minutes since switching on."
+        },
+        "explanation": "The lesson says: “The first column gives the time in minutes since switching on; the others, your measurements.” The temperature is in another column, the one you named. The table gives no board number. That’s OK: read the “Open MY_DATA” step again."
+      }
+    }
+  ]
+}

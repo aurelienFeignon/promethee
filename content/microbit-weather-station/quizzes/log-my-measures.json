@@ -1,0 +1,69 @@
+{
+  "module": "my-data-logger",
+  "lesson": "log-my-measures",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que fait un enregistreur de données ?",
+        "choices": {
+          "a": "Il écrit des mesures dans la mémoire de la carte, à intervalles réguliers.",
+          "b": "Il envoie les mesures sur Internet.",
+          "c": "Il affiche toutes les mesures en continu sur les LED."
+        },
+        "explanation": "La leçon dit : « Un enregistreur de données est un programme qui écrit des mesures dans la mémoire de la carte, à intervalles réguliers. » Rien ne part sur Internet : les mesures restent dans la carte. Et l’écran s’éteint après la coche : la carte mesure sans rien afficher. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What does a data logger do?",
+        "choices": {
+          "a": "It writes measurements into the board’s memory, at regular intervals.",
+          "b": "It sends the measurements onto the Internet.",
+          "c": "It shows all the measurements on the LEDs all the time."
+        },
+        "explanation": "The lesson says: “A data logger is a program that writes measurements into the board’s memory, at regular intervals.” Nothing goes onto the Internet: the measurements stay in the board. And the display goes off after the tick: the board measures without showing anything. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Dans « chaque 60000 ms », combien de temps font 60000 millisecondes ?",
+        "choices": {
+          "a": "6 secondes.",
+          "b": "1 heure.",
+          "c": "1 minute."
+        },
+        "explanation": "La leçon dit : « 60000 millisecondes font 1 minute ». 1000 millisecondes font 1 seconde, donc 60000 millisecondes font 60 secondes, soit 1 minute. 6 secondes, c’est 6000 ms, et 1 heure, c’est 60 fois plus que 1 minute. Ce n’est pas grave : relis l’étape « Mesurer chaque minute »."
+      },
+      "en": {
+        "prompt": "In “every 60000 ms”, how long are 60000 milliseconds?",
+        "choices": {
+          "a": "6 seconds.",
+          "b": "1 hour.",
+          "c": "1 minute."
+        },
+        "explanation": "The lesson says: “60000 milliseconds make 1 minute”. 1000 milliseconds make 1 second, so 60000 milliseconds make 60 seconds, which is 1 minute. 6 seconds is 6000 ms, and 1 hour is 60 times more than 1 minute. That’s OK: read the “Measure every minute” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Dans MakeCode, sur quels boutons ne cliques-tu pas ?",
+        "choices": {
+          "a": "Nouveau projet et Extensions.",
+          "b": "Se connecter et Partager.",
+          "c": "Base et Boucles."
+        },
+        "explanation": "La leçon dit : « ne clique ni sur « Se connecter » ni sur « Partager » : ton projet et tes mesures restent à la maison. » Nouveau projet, Extensions, Base et Boucles servent à écrire ton programme dans cette leçon. Se connecter et Partager feraient sortir ton projet de la maison. Ce n’est pas grave : relis l’étape « Sécurité : l’écran, la carte et tes mesures »."
+      },
+      "en": {
+        "prompt": "In MakeCode, which buttons do you not click?",
+        "choices": {
+          "a": "New Project and Extensions.",
+          "b": "Sign in and Share.",
+          "c": "Basic and Loops."
+        },
+        "explanation": "The lesson says: “click neither “Sign in” nor “Share”: your project and your measurements stay at home.” New Project, Extensions, Basic and Loops are for writing your program in this lesson. Sign in and Share would take your project out of the house. That’s OK: read the “Safety: the screen, the board and your measurements” step again."
+      }
+    }
+  ]
+}

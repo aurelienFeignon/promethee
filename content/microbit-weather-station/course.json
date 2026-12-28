@@ -1,0 +1,930 @@
+{
+  "slug": "microbit-weather-station",
+  "translations": {
+    "fr": {
+      "title": "micro:bit : ma station météo",
+      "summary": "Transforme ta carte micro:bit en station météo. Elle mesure la température et la lumière avec ses propres capteurs. Tu compares sa température à celle d’un vrai thermomètre et tu découvres pourquoi elles diffèrent. Tu lui apprends à enregistrer ses mesures, tu la fermes dans une boîte, puis tu choisis avec l’adulte un coin d’ombre au jardin ou au balcon, en restant par terre. Après 3 heures dehors au plus, un adulte à la maison, tu lis ton fichier de mesures, tu traces ton graphique et tu présentes tes mesures à ta famille. Les mesures restent à la maison : ni compte en ligne, ni partage. Il faut avoir fait le parcours « micro:bit : ma veilleuse »."
+    },
+    "en": {
+      "title": "micro:bit: my weather station",
+      "summary": "Turn your micro:bit board into a weather station. It measures temperature and light with its own sensors. You compare its temperature with that of a real thermometer and find out why they differ. You teach it to log its measurements, close it in a box, then choose a shady spot in the garden or on the balcony with the adult, staying on the ground. After 3 hours outside at most, with an adult at home, you read your data file, draw your graph and present your measurements to your family. The measurements stay at home: no online account, no sharing. You need to have done the course “micro:bit: my night light”."
+    }
+  },
+  "audience": {
+    "minAge": 10
+  },
+  "modules": [
+    {
+      "slug": "measure-at-home",
+      "translations": {
+        "fr": {
+          "title": "Mesurer à la maison"
+        },
+        "en": {
+          "title": "Measuring at home"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "read-the-temperature",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Lire la température",
+              "summary": "Programme la carte pour qu’elle affiche la température en degrés, essaie dans le simulateur, puis mesure trois endroits de la maison avec la carte sur piles.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : le matériel, la sortie dehors et la fiche d’urgence",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nCe parcours suit « micro:bit : ma veilleuse ». Il reprend la carte micro:bit V2, son boîtier pour 2 piles AAA, le câble USB, MakeCode sans compte et le carnet d’atelier. Il faut en plus deux piles AAA alcalines neuves, un thermomètre (leçon « Comparer avec un thermomètre ») et une boîte alimentaire en plastique transparente avec couvercle (leçon « Fermer la station dans sa boîte »). Pour le thermomètre, prenez un thermomètre d’intérieur ou d’extérieur, pas un thermomètre médical, sans mercure et sans pile bouton (beaucoup de modèles bon marché en ont une : vérifiez l’emballage). Un modèle numérique sur piles AAA ou AA, ou un thermomètre à liquide coloré, convient. C’est vous qui mettez ou changez les piles du thermomètre.\n\nLa Fondation micro:bit demande de ne pas utiliser la carte dans l’eau ni avec les mains mouillées, de ne pas la ranger ni l’utiliser dans un endroit très chaud ou très froid, de ne pas la laisser branchée sans surveillance et de la garder hors de portée des enfants de moins de 8 ans. Dans ce parcours, la station reste dehors au plus 3 heures, un jour sec, sans pluie ni orage annoncés. Un adulte reste à la maison. La station est visible depuis une fenêtre, et l’adulte y jette un coup d’œil environ toutes les 30 minutes, sans ouvrir la boîte. Elle rentre à la moindre pluie. Les jours de gel ou de forte chaleur annoncés, choisissez un autre jour. Si un enfant de moins de 8 ans vient dehors ce jour-là, gardez la station à l’œil ou choisissez un autre jour. Si votre enfant a moins de 8 ans, restez près de la station tant qu’il est dehors.\n\nRègles de l’extérieur, sans exception : l’enfant reste au sol ; il ne monte ni sur une chaise, ni sur un escabeau, ni sur un muret ; rien ne passe par une fenêtre ; la station ne va ni sur un rebord de fenêtre, ni sur un toit, ni sur une rambarde de balcon. Elle reste loin de l’eau (bassin, piscine, arrosage automatique) et des sources de chaleur (barbecue, chauffage d’extérieur).\n\nLes mesures restent dans la famille : pas de compte en ligne, pas de partage, des noms de fichiers sans prénom. Dans MakeCode, l’enfant ne clique ni sur « Se connecter » ni sur « Partager ».\n\nLes LED affichent des nombres qui défilent et des icônes. Si votre enfant ou une personne présente a une épilepsie, en particulier sensible à la lumière, demandez l’avis de son médecin avant ces leçons. Arrêtez la séance en cas de malaise, de vision trouble ou de mouvements inhabituels.\n\nLa fiche d’urgence des parcours imprimante sert ici. Si elle existe, vérifiez qu’elle est à jour et affichée. Sinon, préparez-la avec le texte de l’étape « Pour l’adulte, avant la séance : la fiche d’urgence » de la leçon « Faire connaissance avec l’imprimante ». On ne la recopie pas ici."
+                },
+                {
+                  "title": "Pour l’adulte, avant la séance : en cas d’incident",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nSi un incident arrive avec la carte, les piles ou la boîte :\n- Carte, pile, fil ou boîte qui chauffe, sent bizarre ou fume : débranchez en pinçant le connecteur, sans tirer sur les fils et sans vous brûler. Posez l’ensemble sur une surface dure, loin des tissus, et laissez refroidir. Si la fumée continue ou si une flamme apparaît, suivez la ligne « Flammes » de la fiche d’urgence. Ne réutilisez ni la carte ni les piles.\n- Pile qui a coulé : mettez des gants de ménage, glissez la pile et le boîtier abîmé dans un sachet fermé pour la collecte, puis lavez-vous les mains. Peau touchée : rincer à l’eau tiède au moins 15 minutes, puis savon ; consultez si la peau reste rouge ou douloureuse. Œil touché : rincer au moins 15 minutes, paupières ouvertes, comme le dit la ligne « Produit dans l’œil » de la fiche d’urgence, puis demandez tout de suite un avis médical (centre antipoison ou 15), même sans douleur.\n- Pile avalée, quelle qu’elle soit : appelez le 15 immédiatement, rien à boire ni à manger, ne faites pas vomir, gardez l’emballage.\n- Eau, gouttes ou buée dans la boîte : les mains sèches, regardez d’abord, sans toucher, si quelque chose chauffe, fume ou a coulé ; si oui, suivez la ligne correspondante. Sinon, rentrez la boîte fermée, ouvrez-la sur une table, débranchez les piles en pinçant le connecteur et rapportez-les à un point de collecte. Ne rebranchez la carte que bien sèche ; au moindre doute, ne la réutilisez pas.\n- Verre cassé : ramassez les morceaux avec des gants épais, dans un papier journal, enfant hors de la pièce.\nAprès un incident, la séance s’arrête ; on reprend à une autre séance, avec une carte sèche et en bon état, deux piles neuves et une boîte vérifiée."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : afficher sur la carte la température, en degrés Celsius (°C), l’unité des bulletins météo. C’est le premier capteur de ta future station météo, un appareil qui mesure le temps qu’il fait.\n\nPour l’adulte : avant chaque mesure, demandez à l’enfant de prédire : « Plus chaud ou plus froid qu’ici ? »"
+                },
+                {
+                  "title": "Sécurité : la carte, les piles et la chaleur",
+                  "instruction": "Touche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nTu mesures dans la maison, sans sortir et sans monter sur rien. Ne pose jamais la carte sur un radiateur, près du four, d’une plaque de cuisson ou d’une lampe : la carte s’abîmerait, et tu pourrais te brûler.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde au loin. Dans MakeCode, ne clique ni sur « Se connecter » ni sur « Partager »."
+                },
+                {
+                  "title": "Créer le programme",
+                  "instruction": "Dans MakeCode, crée un Nouveau projet nommé thermometre, sans accent ni prénom. Dans Base, mets « montrer nombre » dans « toujours ». Dans Entrée, prends « température (°C) » et dépose-le à la place du 0."
+                },
+                {
+                  "title": "Essayer dans le simulateur",
+                  "instruction": "Un thermomètre apparaît à côté de la carte du simulateur (vérifie sur ton écran). Fais glisser son réglage : le nombre change. Un nombre à deux chiffres défile : attends la fin pour le lire."
+                },
+                {
+                  "title": "Envoyer sur la carte",
+                  "instruction": "Envoie le programme en USB, comme pour la veilleuse. Débranche le câble, puis branche les piles. La carte affiche un nombre : c’est la température, en °C."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis trois endroits de la maison, sans sortir et sans monter sur rien. Pour chacun, prédis, pose la carte sur une surface dure, attends environ 2 minutes, puis note le nombre."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Fais un tableau : endroit, prédiction, température mesurée. Débranche les piles en pinçant le connecteur. Range la carte dans son sachet antistatique, puis dans sa boîte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton tableau donne trois endroits et trois températures en °C, mesurées par la carte sur piles. Le programme thermometre reste dans la carte pour la prochaine leçon.\n\nRaconte à l’adulte, si tu veux : quel endroit était le plus chaud, et pourquoi à ton avis ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Read the temperature",
+              "summary": "Program the board so that it shows the temperature in degrees, try it in the simulator, then measure three places in the house with the board on batteries.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the equipment, the outing and the emergency sheet",
+                  "instruction": "For the adult. Read this step on your own, before the session: it does not count in the lesson time.\n\nThis course follows “micro:bit: my night light”. It uses the same micro:bit V2 board, its holder for 2 AAA batteries, the USB cable, MakeCode without an account and the workshop notebook. You also need two new alkaline AAA batteries, a thermometer (lesson “Compare with a thermometer”) and a clear plastic food box with a lid (lesson “Close the station in its box”). For the thermometer, take an indoor or outdoor thermometer, not a medical thermometer, without mercury and without a button battery (many cheap models have one: check the packaging). A digital model on AAA or AA batteries, or a coloured liquid thermometer, will do. You are the one who puts in or changes the thermometer’s batteries.\n\nThe Micro:bit Foundation asks you not to use the board in water or with wet hands, not to store or use it somewhere very hot or very cold, not to leave it plugged in unsupervised and to keep it out of reach of children under 8. In this course, the station stays outside for 3 hours at most, on a dry day with no rain or thunderstorm forecast. An adult stays at home. The station can be seen from a window, and the adult glances at it about every 30 minutes, without opening the box. It comes in at the first drop of rain. On days with frost or strong heat forecast, choose another day. If a child under 8 comes outside that day, keep an eye on the station or choose another day. If your child is under 8, stay near the station while they are outside.\n\nRules for outside, without exception: the child stays on the ground; they do not climb on a chair, a stepladder or a low wall; nothing goes through a window; the station goes neither on a window sill, nor on a roof, nor on a balcony railing. It stays away from water (pond, swimming pool, automatic sprinklers) and from heat sources (barbecue, patio heater).\n\nThe measurements stay in the family: no online account, no sharing, file names without a first name. In MakeCode, the child clicks neither “Sign in” nor “Share”.\n\nThe LEDs show scrolling numbers and icons. If your child or someone present has epilepsy, especially light-sensitive epilepsy, ask their doctor before these lessons. Stop the session if they feel unwell, have blurred vision or make unusual movements.\n\nThe emergency sheet from the printer courses is used here. If it exists, check that it is up to date and posted. Otherwise, prepare it with the text of the step “For the adult, before the session: the emergency sheet” in the lesson “Say hello to the printer”. It is not copied here."
+                },
+                {
+                  "title": "For the adult, before the session: if an incident happens",
+                  "instruction": "For the adult. Read this step on your own, before the session: it does not count in the lesson time.\n\nIf an incident happens with the board, the batteries or the box:\n- Board, battery, wire or box getting hot, smelling strange or smoking: unplug by pinching the connector, without pulling the wires and without burning yourself. Put everything on a hard surface, away from fabric, and let it cool. If the smoke goes on or a flame appears, follow the “Flames” line of the emergency sheet. Do not use the board or the batteries again.\n- Leaking battery: put on household gloves, slip the battery and the damaged holder into a closed bag for collection, then wash your hands. Skin contact: rinse with lukewarm water for at least 15 minutes, then soap; see a doctor if the skin stays red or painful. Eye contact: rinse for at least 15 minutes with the eyelids open, as the “Chemical in the eye” line of the emergency sheet says, then get medical advice straight away (poison centre or 15), even without pain.\n- Swallowed battery, of any kind: call 15 straight away, nothing to drink or eat, do not make the child vomit, keep the packaging.\n- Water, drops or condensation in the box: with dry hands, first look, without touching, whether anything is getting hot, smoking or has leaked; if so, follow the matching line. Otherwise, bring the closed box in, open it on a table, unplug the batteries by pinching the connector and take them to a collection point. Plug the board in again only once it is fully dry; if in any doubt, do not use it again.\n- Broken glass: pick up the pieces with thick gloves, into a sheet of newspaper, with the child out of the room.\nAfter an incident, the session stops; you start again at another session, with a dry board in good condition, two new batteries and a checked box."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: show the temperature on the board, in degrees Celsius (°C), the unit of weather forecasts. It is the first sensor of your future weather station, a device that measures the weather.\n\nFor the adult: before each measurement, ask the child to predict: “Warmer or colder than here?”"
+                },
+                {
+                  "title": "Safety: the board, the batteries and heat",
+                  "instruction": "Touch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nYou measure inside the house, without going out and without climbing on anything. Never put the board on a radiator, near the oven, a hob or a lamp: the board would get damaged, and you could burn yourself.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away. In MakeCode, click neither “Sign in” nor “Share”."
+                },
+                {
+                  "title": "Create the program",
+                  "instruction": "In MakeCode, create a New Project named thermometer, without a first name. In Basic, put “show number” in “forever”. In Input, take “temperature (°C)” and drop it in place of the 0."
+                },
+                {
+                  "title": "Try it in the simulator",
+                  "instruction": "A thermometer appears next to the simulator board (check on your screen). Drag its control: the number changes. A two-digit number scrolls: wait until the end to read it."
+                },
+                {
+                  "title": "Send it to the board",
+                  "instruction": "Send the program with USB, as for the night light. Unplug the cable, then plug in the batteries. The board shows a number: it is the temperature, in °C."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose three places in the house, without going out and without climbing on anything. For each one, predict, put the board on a hard surface, wait about 2 minutes, then write down the number."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Make a table: place, prediction, temperature measured. Unplug the batteries by pinching the connector. Put the board in its anti-static bag, then in its box."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your table gives three places and three temperatures in °C, measured by the board on batteries. The thermometer program stays in the board for the next lesson.\n\nTell the adult, if you like: which place was the warmest, and why do you think so?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "compare-with-a-thermometer",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Comparer avec un thermomètre",
+              "summary": "Pose la carte à côté d’un vrai thermomètre, compare les deux nombres et calcule l’écart. Tu découvres que la carte mesure la température de sa puce, pas celle de l’air.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : savoir de combien de degrés ta carte s’écarte d’un vrai thermomètre. La carte n’a pas de thermomètre à part : elle mesure la température de sa puce, la petite pièce noire qui fait ses calculs. Une puce qui travaille chauffe un peu. Un écart est la différence entre deux nombres.\n\nPour l’adulte : laissez l’enfant faire le calcul. Un écart de 0 est aussi un résultat. Le fabricant de la puce annonce une précision d’environ 5 °C en plus ou en moins, et MakeCode arrondit au degré : un écart de quelques degrés est normal, et il peut changer d’une pièce à l’autre."
+                },
+                {
+                  "title": "Sécurité : le thermomètre et la carte",
+                  "instruction": "Le thermomètre reste posé : tu le lis sans le prendre. S’il est en verre et qu’il tombe ou se casse, ne touche ni les morceaux ni le liquide, éloigne-toi et appelle l’adulte : les morceaux de verre coupent. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Poser côte à côte",
+                  "instruction": "Branche les piles : la carte affiche la température avec le programme thermometre. Pose la carte et le thermomètre côte à côte sur une table, loin du soleil et du radiateur, à environ 5 cm l’un de l’autre. Ne les touche plus pendant 5 minutes : tes mains les réchaufferaient. Pendant ce temps, prépare ton tableau dans le carnet."
+                },
+                {
+                  "title": "Lire et calculer",
+                  "instruction": "Lis la carte, puis le thermomètre. Si le thermomètre affiche une virgule, comme 21,4, arrondis au degré le plus proche : la carte ne donne que des nombres entiers. Note : « carte : … °C, thermomètre : … °C ». Calcule l’écart : la température de la carte moins celle du thermomètre. Par exemple, 23 − 21 = 2 : l’écart est de 2 °C."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis une deuxième pièce de la maison, plus chaude ou plus fraîche, et refais la comparaison : 5 minutes sans toucher, puis lis et calcule. L’écart est-il le même ?"
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Écris : « Ma carte mesure environ … °C de plus (ou de moins) que le thermomètre, parce qu’elle mesure sa puce. » Débranche les piles en pinçant le connecteur. Range la carte dans son sachet antistatique, puis dans sa boîte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton carnet donne deux comparaisons entre la carte et le thermomètre, chacune avec son écart en °C, et ta phrase sur l’écart. Tu sais dire pourquoi il existe : la carte mesure la température de sa puce.\n\nRaconte à l’adulte, si tu veux : à ton avis, que se passerait-il si la carte travaillait plus fort ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Compare with a thermometer",
+              "summary": "Put the board next to a real thermometer, compare the two numbers and work out the gap. You discover that the board measures the temperature of its chip, not that of the air.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: find out by how many degrees your board differs from a real thermometer. The board has no separate thermometer: it measures the temperature of its chip, the small black part that does its calculations. A chip that works warms up a little. A gap is the difference between two numbers.\n\nFor the adult: let the child do the calculation. A gap of 0 is a result too. The chip maker states an accuracy of about 5 °C either way, and MakeCode rounds to the degree: a gap of a few degrees is normal, and it can change from one room to another."
+                },
+                {
+                  "title": "Safety: the thermometer and the board",
+                  "instruction": "The thermometer stays where it is: you read it without picking it up. If it is made of glass and it falls or breaks, touch neither the pieces nor the liquid, move away and call the adult: pieces of glass cut. We stop there for today. It is never your fault.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault."
+                },
+                {
+                  "title": "Put them side by side",
+                  "instruction": "Plug in the batteries: the board shows the temperature with the thermometer program. Put the board and the thermometer side by side on a table, away from the sun and the radiator, about 5 cm apart. Do not touch them for 5 minutes: your hands would warm them up. Meanwhile, prepare your table in the notebook."
+                },
+                {
+                  "title": "Read and calculate",
+                  "instruction": "Read the board, then the thermometer. If the thermometer shows a decimal point, like 21.4, round to the nearest degree: the board only gives whole numbers. Write: “board: … °C, thermometer: … °C”. Work out the gap: the temperature of the board minus that of the thermometer. For example, 23 − 21 = 2: the gap is 2 °C."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose a second room in the house, warmer or cooler, and do the comparison again: 5 minutes without touching, then read and calculate. Is the gap the same?"
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write: “My board measures about … °C more (or less) than the thermometer, because it measures its chip.” Unplug the batteries by pinching the connector. Put the board in its anti-static bag, then in its box."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your notebook gives two comparisons between the board and the thermometer, each with its gap in °C, and your sentence about the gap. You can say why it exists: the board measures the temperature of its chip.\n\nTell the adult, if you like: what do you think would happen if the board worked harder?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "my-data-logger",
+      "translations": {
+        "fr": {
+          "title": "Mon enregistreur"
+        },
+        "en": {
+          "title": "My data logger"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "log-my-measures",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Enregistrer mes mesures",
+              "summary": "Ajoute l’enregistreur de données à un nouveau programme : la carte note toute seule ses mesures dans sa mémoire, une fois par minute, sans ordinateur. Tu choisis si elle mesure aussi la lumière.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : faire noter les mesures par la carte elle-même. Un enregistreur de données est un programme qui écrit des mesures dans la mémoire de la carte, à intervalles réguliers. Ici, une fois par minute.\n\nPour l’adulte : l’enregistreur demande une carte micro:bit V2. Sur une V1, la carte affiche l’erreur 927."
+                },
+                {
+                  "title": "Sécurité : l’écran, la carte et tes mesures",
+                  "instruction": "Dans MakeCode, ne clique ni sur « Se connecter » ni sur « Partager » : ton projet et tes mesures restent à la maison.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde au loin."
+                },
+                {
+                  "title": "Ajouter l’extension",
+                  "instruction": "Crée un Nouveau projet nommé station-meteo. Clique sur Extensions, cherche datalogger, puis choisis-le. Une extension est un paquet de blocs en plus. Une nouvelle catégorie apparaît : Data Logger (vérifie son nom sur ton écran). Ses blocs sont écrits en anglais."
+                },
+                {
+                  "title": "Mesurer chaque minute",
+                  "instruction": "Dans Boucles, prends « chaque 500 ms » et pose-le dans l’espace de travail. Remplace 500 par 60000 : 60000 millisecondes font 1 minute. Dans Data Logger, prends le bloc « log data » (noter les mesures ; vérifie sur ton écran) et mets-le dedans."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Ta station mesure toujours la température : écris temperature après « column » (colonne) et dépose « température (°C) » à la place du 0. À toi de choisir si elle mesure aussi la lumière : clique sur + pour ajouter une ligne, écris lumiere et dépose « niveau d’intensité lumineuse »."
+                },
+                {
+                  "title": "Compter en minutes",
+                  "instruction": "Dans Data Logger, prends « set timestamp » (l’horodatage, le moment de chaque mesure ; vérifie sur ton écran) et mets-le dans « au démarrage ». Choisis minutes. Dans Base, ajoute dessous « montrer l’icône » avec la coche, puis « effacer l’écran » : la coche te dira que la station a démarré."
+                },
+                {
+                  "title": "Essayer sur la carte",
+                  "instruction": "Envoie le programme en USB. Débranche le câble, puis branche les piles : la coche s’affiche, puis l’écran s’éteint. Laisse la carte posée 5 minutes sans la toucher. Puis débranche les piles en pinçant le connecteur."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note : « station-meteo : essai de 5 minutes, colonnes : … ». Range la carte dans son sachet antistatique : les mesures restent dans sa mémoire pour la prochaine leçon."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton programme a l’horodatage en minutes et la coche au démarrage, et « log data » dans « chaque 60000 ms ». Sur piles, la coche s’est affichée.\n\nRaconte à l’adulte, si tu veux : pourquoi as-tu choisi ces mesures ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Log my measurements",
+              "summary": "Add the data logger to a new program: the board writes down its measurements in its memory by itself, once a minute, without a computer. You choose whether it also measures the light.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: make the board write down the measurements itself. A data logger is a program that writes measurements into the board’s memory, at regular intervals. Here, once a minute.\n\nFor the adult: the logger needs a micro:bit V2 board. On a V1, the board shows error 927."
+                },
+                {
+                  "title": "Safety: the screen, the board and your measurements",
+                  "instruction": "In MakeCode, click neither “Sign in” nor “Share”: your project and your measurements stay at home.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away."
+                },
+                {
+                  "title": "Add the extension",
+                  "instruction": "Create a New Project named weather-station. Click Extensions, search for datalogger, then choose it. An extension is an extra pack of blocks. A new category appears: Data Logger (check its name on your screen). Its blocks are written in English."
+                },
+                {
+                  "title": "Measure every minute",
+                  "instruction": "In Loops, take “every 500 ms” and put it in the workspace. Replace 500 with 60000: 60000 milliseconds make 1 minute. In Data Logger, take the “log data” block (check on your screen) and put it inside."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Your station always measures the temperature: type temperature after “column” and drop “temperature (°C)” in place of the 0. You choose whether it also measures the light: click + to add a line, type light and drop “light level”."
+                },
+                {
+                  "title": "Count in minutes",
+                  "instruction": "In Data Logger, take “set timestamp” (the timestamp, the moment of each measurement; check on your screen) and put it in “on start”. Choose minutes. In Basic, add “show icon” with the tick below it, then “clear screen”: the tick will tell you that the station has started."
+                },
+                {
+                  "title": "Try it on the board",
+                  "instruction": "Send the program with USB. Unplug the cable, then plug in the batteries: the tick appears, then the display goes off. Leave the board lying there for 5 minutes without touching it. Then unplug the batteries by pinching the connector."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write: “weather-station: 5-minute test, columns: …”. Put the board in its anti-static bag: the measurements stay in its memory for the next lesson."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your program has the timestamp in minutes and the tick on start, and “log data” in “every 60000 ms”. On batteries, the tick appeared.\n\nTell the adult, if you like: why did you choose these measurements?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "open-my-data-file",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Ouvrir mon fichier de mesures",
+              "summary": "Branche la carte à l’ordinateur, ouvre le fichier MY_DATA et lis le tableau de tes mesures. Tu en gardes une copie sous un nom sans prénom, sur l’ordinateur de la maison.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : lire les mesures que la carte a enregistrées. Elles sont rangées dans un fichier, MY_DATA, sur la carte elle-même. Son nom complet est MY_DATA.HTM, et sa page est en anglais.\n\nPour l’adulte : le fichier s’ouvre dans le navigateur. Son aperçu en graphique (Visual preview, vérifiez sur votre écran) a besoin d’Internet et n’existe pas hors ligne ; ce parcours ne s’en sert pas, le graphique se trace à la main. Le bouton « Clear log… » n’efface rien tout de suite : le journal se vide au prochain envoi d’un programme. Selon la Fondation micro:bit, les données ne partent pas sur Internet, sauf si on choisit de les y mettre : ici, on ne le fait pas."
+                },
+                {
+                  "title": "Sécurité : la carte branchée et tes données",
+                  "instruction": "Tes mesures parlent de ta maison et de tes journées : elles restent dans la famille. Pas de prénom dans le nom du fichier, pas d’envoi à qui que ce soit, aucun site en ligne.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde au loin. Dans MakeCode, ne clique ni sur « Se connecter » ni sur « Partager »."
+                },
+                {
+                  "title": "Brancher la carte",
+                  "instruction": "Les piles sont débranchées. Branche le câble USB à la carte, puis à l’ordinateur. Avec l’adulte, ouvre le dossier des fichiers : la carte apparaît comme une clé USB nommée MICROBIT."
+                },
+                {
+                  "title": "Ouvrir MY_DATA",
+                  "instruction": "Dans MICROBIT, double-clique sur MY_DATA. Il s’ouvre dans le navigateur et montre un tableau, une ligne par mesure. La première colonne donne le temps en minutes depuis l’allumage ; les autres, tes mesures. L’horodatage repart de 0 à chaque allumage : le tableau commence alors une nouvelle partie."
+                },
+                {
+                  "title": "Lire le tableau",
+                  "instruction": "Trouve la partie de ton essai : environ 5 lignes. Le temps a deux chiffres après le point, comme 2.01 : lis le nombre avant le point. Lis la première et la dernière température de cette partie. Le tout premier nombre de lumière peut être 0, comme pour la veilleuse."
+                },
+                {
+                  "title": "Si ça ne marche pas",
+                  "instruction": "Pas de MY_DATA ? Vérifie que ta carte est une V2 (logo doré tactile) et que c’est le bon programme."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Avec l’adulte, clique sur Download (vérifie sur ton écran) pour garder une copie. Elle arrive dans Téléchargements sous le nom microbit.csv. Choisis un nouveau nom, sans ton prénom, et renomme-la avec l’adulte. Choisis aussi une ligne du tableau à lire à voix haute."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note : « fichier : …, lignes : …, première température : …, dernière : … ». Débranche le câble USB. Range la carte dans son sachet antistatique, puis dans sa boîte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu as ouvert MY_DATA, trouvé la partie de ton essai et compté ses lignes. Ta copie est rangée sur l’ordinateur de la maison, sous un nom sans prénom. Personne d’autre ne l’a reçue.\n\nRaconte à l’adulte, si tu veux : qu’est-ce qui a changé entre la première et la dernière ligne ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Open my data file",
+              "summary": "Connect the board to the computer, open the MY_DATA file and read the table of your measurements. You keep a copy under a name without a first name, on the family computer.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: read the measurements that the board has logged. They are stored in a file, MY_DATA, on the board itself. Its full name is MY_DATA.HTM, and its page is in English.\n\nFor the adult: the file opens in the browser. Its chart preview (Visual preview, check on your screen) needs the Internet and does not exist offline; this course does not use it, the graph is drawn by hand. The “Clear log…” button erases nothing straight away: the log is emptied the next time a program is sent. According to the Micro:bit Foundation, the data does not go onto the Internet unless you choose to put it there: here, we do not."
+                },
+                {
+                  "title": "Safety: the plugged-in board and your data",
+                  "instruction": "Your measurements are about your home and your days: they stay in the family. No first name in the file name, no sending to anyone, no online site.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away. In MakeCode, click neither “Sign in” nor “Share”."
+                },
+                {
+                  "title": "Connect the board",
+                  "instruction": "The batteries are unplugged. Plug the USB cable into the board, then into the computer. With the adult, open the files folder: the board appears as a USB drive named MICROBIT."
+                },
+                {
+                  "title": "Open MY_DATA",
+                  "instruction": "In MICROBIT, double-click MY_DATA. It opens in the browser and shows a table, one line per measurement. The first column gives the time in minutes since switching on; the others, your measurements. The timestamp starts again from 0 each time the board is switched on: the table then starts a new part."
+                },
+                {
+                  "title": "Read the table",
+                  "instruction": "Find the part of your test: about 5 lines. The time has two digits after the point, like 2.01: read the number before the point. Read the first and the last temperature of this part. The very first light number may be 0, as for the night light."
+                },
+                {
+                  "title": "If it does not work",
+                  "instruction": "No MY_DATA? Check that your board is a V2 (gold touch logo) and that it is the right program."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "With the adult, click Download (check on your screen) to keep a copy. It arrives in Downloads under the name microbit.csv. Choose a new name, without your first name, and rename it with the adult. Also choose one line of the table to read aloud."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write: “file: …, lines: …, first temperature: …, last: …”. Unplug the USB cable. Put the board in its anti-static bag, then in its box."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You opened MY_DATA, found the part of your test and counted its lines. Your copy is saved on the family computer, under a name without a first name. Nobody else has received it.\n\nTell the adult, if you like: what changed between the first and the last line?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "outdoors",
+      "translations": {
+        "fr": {
+          "title": "Dehors"
+        },
+        "en": {
+          "title": "Outdoors"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "close-the-box",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Fermer la station dans sa boîte",
+              "summary": "Installe la carte et ses piles dans une boîte alimentaire transparente fermée, et vérifie que tu lis encore l’écran à travers le couvercle.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : protéger la carte et ses piles de l’humidité, l’eau qu’il y a dehors : la rosée du matin, les gouttes, l’air mouillé. Une boîte bien fermée en arrête la plus grande partie : c’est pour ça qu’on regarde quand même l’intérieur quand elle rentre. Elle est transparente pour que la lumière arrive jusqu’aux LED.\n\nPour l’adulte : donnez une boîte alimentaire en plastique propre et sèche, avec un couvercle qui ferme bien. On ne la perce pas : un trou laisserait entrer l’eau. Après le parcours, cette boîte ne sert plus pour la nourriture."
+                },
+                {
+                  "title": "Sécurité : l’eau et l’électricité",
+                  "instruction": "Tout se fait dans la maison, sur une table sèche.\n\nSi la carte, les piles ou l’intérieur de la boîte sont mouillés : ne touche plus rien, éloigne-toi et appelle l’adulte. L’eau et l’électricité ne vont pas ensemble : l’eau peut relier des pièces qui ne doivent pas se toucher, et la carte peut chauffer ou s’abîmer. C’est l’adulte qui ouvre la boîte et débranche les piles. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde au loin. Dans MakeCode, ne clique ni sur « Se connecter » ni sur « Partager »."
+                },
+                {
+                  "title": "Mesurer la boîte",
+                  "instruction": "Pose la carte et le boîtier à piles côte à côte. Mesure-les ensemble à la règle, en mm : la carte seule mesure environ 52 × 42 mm. Mesure l’intérieur de la boîte. Note les deux mesures : la boîte doit être plus grande dans les deux sens, pour que rien ne soit écrasé."
+                },
+                {
+                  "title": "Installer",
+                  "instruction": "Piles débranchées, ouvre le programme thermometre et envoie-le sur la carte, puis débranche le câble. Pose la carte au fond de la boîte, l’écran de LED vers le couvercle, et le boîtier à piles à côté. Puis branche les piles. Le fil reste dans la boîte, sans passer sous le couvercle."
+                },
+                {
+                  "title": "Fermer et vérifier",
+                  "instruction": "Ferme le couvercle sans forcer. Regarde à travers : tu dois lire la température qui défile. Penche doucement la boîte : si la carte et les piles glissent l’une sur l’autre, cale-les avec un papier plié."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis une étiquette pour l’extérieur de la boîte, sans prénom : le nom de ta station et « Merci de ne pas ouvrir ». Colle-la sur un côté, pas sur le couvercle, pour garder l’écran visible."
+                },
+                {
+                  "title": "Ouvrir la boîte",
+                  "instruction": "Ouvre le couvercle. Débranche les piles en pinçant le connecteur, puis sors la carte. Toujours dans cet ordre : d’abord les piles."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note : « carte et piles : … × … mm, intérieur de la boîte : … × … mm, écran lisible : oui ». Range la carte dans son sachet antistatique, et la boîte avec."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. La carte et ses piles tiennent dans la boîte fermée sans forcer, sans fil sous le couvercle, et tu lis l’écran à travers. La boîte n’a pas été percée.\n\nRaconte à l’adulte, si tu veux : par où l’eau pourrait-elle encore entrer ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Close the station in its box",
+              "summary": "Put the board and its batteries in a closed clear food box, and check that you can still read the display through the lid.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: protect the board and its batteries from damp, the water found outside: morning dew, drops, wet air. A well-closed box stops most of it: that is why we still look inside when it comes in. It is clear so that the light reaches the LEDs.\n\nFor the adult: give a clean, dry plastic food box with a lid that closes well. We do not drill it: a hole would let the water in. After the course, this box is no longer used for food."
+                },
+                {
+                  "title": "Safety: water and electricity",
+                  "instruction": "Everything happens inside the house, on a dry table.\n\nIf the board, the batteries or the inside of the box are wet: stop touching anything, move away and call the adult. Water and electricity do not go together: water can join parts that must not touch, and the board can heat up or get damaged. The adult opens the box and unplugs the batteries. We stop there for today. It is never your fault.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away. In MakeCode, click neither “Sign in” nor “Share”."
+                },
+                {
+                  "title": "Measure the box",
+                  "instruction": "Put the board and the battery holder side by side. Measure them together with the ruler, in mm: the board alone measures about 52 × 42 mm. Measure the inside of the box. Write down both measurements: the box must be bigger both ways, so that nothing is squashed."
+                },
+                {
+                  "title": "Put it in",
+                  "instruction": "With the batteries unplugged, open the thermometer program and send it to the board, then unplug the cable. Put the board at the bottom of the box, LED display towards the lid, and the battery holder next to it. Then plug in the batteries. The wire stays in the box, without going under the lid."
+                },
+                {
+                  "title": "Close and check",
+                  "instruction": "Close the lid without forcing it. Look through it: you must be able to read the scrolling temperature. Tilt the box gently: if the board and the batteries slide onto each other, wedge them with a folded piece of paper."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose a label for the outside of the box, without a first name: the name of your station and “Please do not open”. Stick it on one side, not on the lid, to keep the display visible."
+                },
+                {
+                  "title": "Open the box",
+                  "instruction": "Open the lid. Unplug the batteries by pinching the connector, then take the board out. Always in this order: the batteries first."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write: “board and batteries: … × … mm, inside of the box: … × … mm, display readable: yes”. Put the board in its anti-static bag, and the box with it."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The board and its batteries fit in the closed box without forcing, with no wire under the lid, and you can read the display through it. The box has not been drilled.\n\nTell the adult, if you like: where could the water still get in?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "choose-the-spot",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Choisir l’emplacement",
+              "summary": "Avec l’adulte, cherche dehors, au jardin ou au balcon, un coin à l’ombre, à l’abri de la pluie et à portée de main en restant par terre. Tu compares la lumière de trois endroits et tu choisis.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : trouver où ta station mesurera le mieux l’air. Au soleil, la boîte chauffe comme une voiture garée au soleil : la carte mesurerait la boîte, pas l’air. Les vraies stations météo gardent leurs thermomètres à l’ombre, dans un abri blanc qui laisse passer l’air.\n\nPour l’adulte : restez dehors pendant toute la leçon. Faites lire les règles avant de choisir. Le coin doit être visible depuis une fenêtre de la maison. Par temps de soleil, chapeau et ombre pour l’enfant pendant la leçon. Si votre enfant a une allergie (piqûre de guêpe ou d’abeille, pollen), gardez son traitement habituel à portée pendant les leçons dehors."
+                },
+                {
+                  "title": "Sécurité : dehors, je reste par terre",
+                  "instruction": "Dehors, tu restes par terre, sur tes deux pieds : tu ne montes ni sur une chaise, ni sur un escabeau, ni sur un muret, et rien ne passe par une fenêtre. La station ne va ni sur un rebord de fenêtre, ni sur un toit, ni sur une rambarde de balcon : elle pourrait tomber, et toi aussi en voulant l’attraper. Tu marches, tu ne cours pas. Loin de l’eau : bassin, piscine, arrosage. S’il pleut ou s’il y a de l’orage, on reste dedans : la station attend.\n\nSur un balcon, tu restes loin de la rambarde et tu ne te penches jamais par-dessus. La station est posée par terre, près du mur de la maison, loin du bord, seulement si ce mur reste à l’ombre pendant toute la mesure.\n\nLa carte ne touche ni l’herbe mouillée ni une flaque. Ne regarde jamais le soleil.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde au loin. Dans MakeCode, ne clique ni sur « Se connecter » ni sur « Partager »."
+                },
+                {
+                  "title": "Préparer la mesure de lumière",
+                  "instruction": "Dans la maison, ouvre le programme mesure-lumiere de la veilleuse dans Mes projets. S’il n’y est plus, refais-le : « montrer nombre » dans « toujours », avec « niveau d’intensité lumineuse ». Envoie-le sur la carte. Débranche le câble, puis branche les piles : la carte affiche le niveau de lumière, de 0 à 255."
+                },
+                {
+                  "title": "Lire les règles d’un bon coin",
+                  "instruction": "Avec l’adulte, lis les règles. Le bon coin est à l’ombre pendant toute la mesure, et à l’abri de la pluie. Il est sur une surface stable et sèche, à portée de main en restant debout par terre, hors du passage et hors de portée des animaux. Il est loin d’un mur chauffé par le soleil, d’un barbecue, d’une sortie d’air de la maison et du bord d’un balcon."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis trois endroits qui suivent toutes les règles. Pour chacun, tiens la carte à plat, écran vers le ciel, et note le troisième nombre. Le plus petit nombre montre le coin le plus sombre, souvent le plus à l’ombre. Choisis ton emplacement, et dis pourquoi."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Dessine un petit plan : la maison, les trois endroits et leur nombre, et une croix sur ton choix. Rentre, débranche les piles en pinçant le connecteur et range la carte dans son sachet antistatique."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton plan montre trois endroits et leur lumière, et une croix sur ton choix. Ton choix suit toutes les règles et la sécurité de cette leçon.\n\nRaconte à l’adulte, si tu veux : à ton avis, ton coin restera-t-il à l’ombre pendant 3 heures ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Choose the spot",
+              "summary": "With the adult, look outside, in the garden or on the balcony, for a spot in the shade, sheltered from rain and within reach while staying on the ground. You compare the light of three places and you choose.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: find where your station will best measure the air. In the sun, the box heats up like a car parked in the sun: the board would measure the box, not the air. Real weather stations keep their thermometers in the shade, in a white shelter that lets the air through.\n\nFor the adult: stay outside for the whole lesson. Have the child read the rules before choosing. The spot must be visible from a window of the house. In sunny weather, a hat and shade for the child during the lesson. If your child has an allergy (wasp or bee sting, pollen), keep their usual treatment within reach during the lessons outside."
+                },
+                {
+                  "title": "Safety: outside, I stay on the ground",
+                  "instruction": "Outside, you stay on the ground, on your two feet: you do not climb on a chair, a stepladder or a low wall, and nothing goes through a window. The station goes neither on a window sill, nor on a roof, nor on a balcony railing: it could fall, and so could you while trying to catch it. You walk, you do not run. Away from water: pond, swimming pool, sprinklers. If it rains or there is a thunderstorm, we stay inside: the station waits.\n\nOn a balcony, you stay away from the railing and you never lean over it. The station is put on the floor, near the wall of the house, away from the edge, only if that wall stays in the shade for the whole measurement.\n\nThe board touches neither wet grass nor a puddle. Never look at the sun.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away. In MakeCode, click neither “Sign in” nor “Share”."
+                },
+                {
+                  "title": "Get the light measurement ready",
+                  "instruction": "In the house, open the light-meter program from the night light in My Projects. If it is no longer there, make it again: “show number” in “forever”, with “light level”. Send it to the board. Unplug the cable, then plug in the batteries: the board shows the light level, from 0 to 255."
+                },
+                {
+                  "title": "Read the rules of a good spot",
+                  "instruction": "With the adult, read the rules. The good spot is in the shade for the whole measurement, and sheltered from rain. It is on a stable, dry surface, within reach while standing on the ground, out of the way and out of reach of animals. It is away from a wall heated by the sun, a barbecue, an air outlet of the house and the edge of a balcony."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose three places that follow all the rules. For each one, hold the board flat, display towards the sky, and write down the third number. The smallest number shows the darkest spot, often the most shaded. Choose your spot, and say why."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Draw a small map: the house, the three places and their number, and a cross on your choice. Go back in, unplug the batteries by pinching the connector and put the board in its anti-static bag."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your map shows three places and their light, and a cross on your choice. Your choice follows all the rules and the safety of this lesson.\n\nTell the adult, if you like: do you think your spot will stay in the shade for 3 hours?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "start-my-station",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Démarrer ma station",
+              "summary": "Un jour sec, règle une mesure toutes les 5 minutes, envoie le programme station-meteo, ferme la boîte, note l’heure de départ et pose ta station à son emplacement, pour 3 heures au plus.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : la sortie dehors",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nPosez la station sur une surface dure qui ne brûle pas (dalle, pierre, carrelage), loin des feuilles sèches, du bois et des coussins de jardin, et visible depuis une fenêtre. Environ toutes les 30 minutes, regardez sans ouvrir : de l’eau, de la buée, une boîte au soleil ou chaude au toucher ? Rentrez-la tout de suite et suivez la ligne « Eau, gouttes ou buée dans la boîte » ou « Carte, pile, fil ou boîte qui chauffe » de la leçon « Lire la température ». S’il se met à pleuvoir, rentrez-la. En cas d’orage, personne ne sort : la station attend la fin de l’orage, puis vous la rentrez et vérifiez l’intérieur. La sortie s’arrête là, sans faute de personne : on recommencera un autre jour sec.\n\nSi le soleil arrive sur la boîte, rentrez-la sans l’ouvrir et notez l’heure de rentrée pour l’enfant. Un matin frais, l’air de la maison enfermé dans la boîte peut faire de la buée en refroidissant : si vous en voyez, rentrez-la sans l’ouvrir. Par temps de soleil, chapeau et ombre pour l’enfant pendant la leçon. Si votre enfant a une allergie (piqûre de guêpe ou d’abeille, pollen), gardez son traitement habituel à portée pendant les leçons dehors.\n\nAu moment de la rentrer : avant de prendre la boîte, regardez s’il y a de l’eau dedans ; s’il y en a, suivez la ligne « Eau, gouttes ou buée dans la boîte » de la leçon « Lire la température ». Sinon, posez-la fermée sur une table, loin des tissus, et attendez au moins 30 minutes, jusqu’à 1 heure s’il faisait froid, en restant dans la maison, avant la leçon « Arrêter ma station ». Notez l’heure de rentrée pour l’enfant.\n\nAvant la leçon, mettez vous-même les deux piles neuves ensemble dans le boîtier, jamais une neuve avec une usée, et rapportez les usées à un point de collecte."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : lancer une vraie sortie de mesures : 3 heures au plus, une mesure toutes les 5 minutes, soit environ 36 lignes.\n\nPour l’adulte : choisissez un jour sec, sans pluie, orage, gel ni forte chaleur annoncés, où vous restez à la maison. La station reste dehors au plus 3 heures : c’est la règle de ce parcours, parce que la Fondation micro:bit demande de ne pas laisser la carte branchée sans surveillance."
+                },
+                {
+                  "title": "Sécurité : dehors et la boîte fermée",
+                  "instruction": "Dehors, tu restes par terre, sur tes deux pieds : tu ne montes ni sur une chaise, ni sur un escabeau, ni sur un muret, et rien ne passe par une fenêtre. La station ne va ni sur un rebord de fenêtre, ni sur un toit, ni sur une rambarde de balcon : elle pourrait tomber, et toi aussi en voulant l’attraper. Tu marches, tu ne cours pas. Loin de l’eau : bassin, piscine, arrosage. S’il pleut ou s’il y a de l’orage, on reste dedans : la station attend.\n\nSur un balcon, tu restes loin de la rambarde et tu ne te penches jamais par-dessus. La station est posée par terre, près du mur de la maison, loin du bord, seulement si ce mur reste à l’ombre pendant toute la mesure.\n\nNe regarde jamais le soleil.\n\nSi la carte, les piles ou l’intérieur de la boîte sont mouillés : ne touche plus rien, éloigne-toi et appelle l’adulte. L’eau et l’électricité ne vont pas ensemble : l’eau peut relier des pièces qui ne doivent pas se toucher, et la carte peut chauffer ou s’abîmer. C’est l’adulte qui ouvre la boîte et débranche les piles. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde au loin. Dans MakeCode, ne clique ni sur « Se connecter » ni sur « Partager »."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Avec l’adulte, choisis le moment de ta sortie : le matin ou l’après-midi. Prédis la température de ta dernière mesure et note-la."
+                },
+                {
+                  "title": "Mesurer toutes les 5 minutes",
+                  "instruction": "Ouvre station-meteo. Dans « chaque … ms », remplace 60000 par 300000 : 300000 millisecondes font 5 minutes."
+                },
+                {
+                  "title": "Envoyer le programme",
+                  "instruction": "Piles débranchées, envoie station-meteo en USB, puis débranche tout de suite le câble. L’envoi d’un programme vide le fichier MY_DATA : c’est normal. La carte a déjà mesuré une fois pendant qu’elle était branchée : ce sera une toute petite partie au début du tableau."
+                },
+                {
+                  "title": "Démarrer",
+                  "instruction": "Dans la maison, pose la carte et ses piles dans la boîte, comme à la leçon « Fermer la station dans sa boîte », puis branche les piles : la coche s’affiche. Note l’heure : « départ : … h … ». C’est le zéro de ton horodatage. Ferme le couvercle."
+                },
+                {
+                  "title": "Poser la station",
+                  "instruction": "Avec l’adulte, porte la boîte à deux mains jusqu’à ton emplacement, en marchant. S’il y a des marches, c’est l’adulte qui porte la boîte. Pose-la à plat, couvercle en haut. Ne la touche plus jusqu’à la fin de la mesure : c’est l’adulte qui la rentre."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note : « date : …, départ : … h …, une mesure toutes les 5 minutes, emplacement : …, ma prédiction : … °C »."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. La station est posée à son emplacement, boîte fermée, après avoir affiché la coche. Ton carnet donne la date, l’heure de départ et ta prédiction.\n\nRaconte à l’adulte, si tu veux : à ton avis, la température va-t-elle monter ou baisser pendant ta sortie ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Start my station",
+              "summary": "On a dry day, set one measurement every 5 minutes, send the weather-station program, close the box, write down the start time and put your station in its spot, for 3 hours at most.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the outing",
+                  "instruction": "For the adult. Read this step on your own, before the session: it does not count in the lesson time.\n\nPut the station on a hard surface that does not burn (paving slab, stone, tiles), away from dry leaves, wood and garden cushions, and visible from a window. About every 30 minutes, look without opening: water, condensation, the box in the sun or hot to the touch? Bring it in straight away and follow the line “Water, drops or condensation in the box” or “Board, battery, wire or box getting hot” in the lesson “Read the temperature”. If it starts to rain, bring it in. In a thunderstorm, nobody goes out: the station waits for the end of the storm, then you bring it in and check the inside. The outing stops there, through nobody’s fault: we will start again another dry day.\n\nIf the sun reaches the box, bring it in without opening it and write down the time you bring it in for the child. On a cool morning, the house air shut in the box can form condensation as it cools: if you see some, bring it in without opening it. In sunny weather, a hat and shade for the child during the lesson. If your child has an allergy (wasp or bee sting, pollen), keep their usual treatment within reach during the lessons outside.\n\nWhen you bring it in: before picking up the box, look for water inside it; if there is some, follow the line “Water, drops or condensation in the box” in the lesson “Read the temperature”. Otherwise, put it down closed on a table, away from fabric, and wait at least 30 minutes, up to 1 hour if it was cold, staying in the house, before the lesson “Stop my station”. Write down the time you bring it in for the child.\n\nBefore the lesson, put the two new batteries in the holder yourself, together, never a new one with a used one, and take the used ones to a collection point."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: start a real measuring outing: 3 hours at most, one measurement every 5 minutes, which makes about 36 lines.\n\nFor the adult: choose a dry day, with no rain, thunderstorm, frost or strong heat forecast, when you stay at home. The station stays outside for 3 hours at most: it is the rule of this course, because the Micro:bit Foundation asks you not to leave the board plugged in unsupervised."
+                },
+                {
+                  "title": "Safety: outside and the closed box",
+                  "instruction": "Outside, you stay on the ground, on your two feet: you do not climb on a chair, a stepladder or a low wall, and nothing goes through a window. The station goes neither on a window sill, nor on a roof, nor on a balcony railing: it could fall, and so could you while trying to catch it. You walk, you do not run. Away from water: pond, swimming pool, sprinklers. If it rains or there is a thunderstorm, we stay inside: the station waits.\n\nOn a balcony, you stay away from the railing and you never lean over it. The station is put on the floor, near the wall of the house, away from the edge, only if that wall stays in the shade for the whole measurement.\n\nNever look at the sun.\n\nIf the board, the batteries or the inside of the box are wet: stop touching anything, move away and call the adult. Water and electricity do not go together: water can join parts that must not touch, and the board can heat up or get damaged. The adult opens the box and unplugs the batteries. We stop there for today. It is never your fault.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away. In MakeCode, click neither “Sign in” nor “Share”."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "With the adult, choose the time of your outing: the morning or the afternoon. Predict the temperature of your last measurement and write it down."
+                },
+                {
+                  "title": "Measure every 5 minutes",
+                  "instruction": "Open weather-station. In “every … ms”, replace 60000 with 300000: 300000 milliseconds make 5 minutes."
+                },
+                {
+                  "title": "Send the program",
+                  "instruction": "With the batteries unplugged, send weather-station with USB, then unplug the cable straight away. Sending a program empties the MY_DATA file: that is normal. The board has already measured once while it was plugged in: it will be a very small part at the start of the table."
+                },
+                {
+                  "title": "Start",
+                  "instruction": "In the house, put the board and its batteries in the box, as in the lesson “Close the station in its box”, then plug in the batteries: the tick appears. Write down the time: “start: …:…”. It is the zero of your timestamp. Close the lid."
+                },
+                {
+                  "title": "Put the station in place",
+                  "instruction": "With the adult, carry the box with both hands to your spot, walking. If there are steps, the adult carries the box. Put it down flat, lid on top. Do not touch it again until the end of the measurement: the adult brings it in."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write: “date: …, start: …:…, one measurement every 5 minutes, spot: …, my prediction: … °C”."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The station is in its spot, box closed, after showing the tick. Your notebook gives the date, the start time and your prediction.\n\nTell the adult, if you like: do you think the temperature will go up or down during your outing?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "my-weather-hours",
+      "translations": {
+        "fr": {
+          "title": "Mes 3 heures de météo"
+        },
+        "en": {
+          "title": "My 3 hours of weather"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "stop-my-station",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Arrêter ma station",
+              "summary": "La station est rentrée et s’est réchauffée, boîte fermée. Arrête les mesures, garde une copie de ton fichier sous un nom sans prénom et retrouve l’heure de tes mesures.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : arrêter ta station et retrouver l’heure de tes mesures. Le tableau compte en minutes depuis le départ : tu ajoutes ces minutes à ton heure de départ.\n\nPour l’adulte : avant de prendre la boîte dehors, regardez s’il y a de l’eau dedans ; s’il y en a, suivez la ligne « Eau, gouttes ou buée dans la boîte » de la leçon « Lire la température ». Sinon, posez-la fermée sur une table, loin des tissus, et attendez au moins 30 minutes, jusqu’à 1 heure s’il faisait froid, en restant dans la maison : une carte froide qu’on ouvre dans l’air chaud de la maison peut se couvrir de buée, de toutes petites gouttes d’eau. Donnez à l’enfant l’heure de rentrée."
+                },
+                {
+                  "title": "Sécurité : l’eau, la buée et la boîte",
+                  "instruction": "Avant d’ouvrir, regarde à travers le couvercle : de l’eau, des gouttes ou de la buée sur la carte ou les piles ? La boîte est chaude ou sent bizarre ? Alors tu n’ouvres pas : ne touche plus rien, éloigne-toi et appelle l’adulte.\n\nSi la carte, les piles ou l’intérieur de la boîte sont mouillés : ne touche plus rien, éloigne-toi et appelle l’adulte. L’eau et l’électricité ne vont pas ensemble : l’eau peut relier des pièces qui ne doivent pas se toucher, et la carte peut chauffer ou s’abîmer. C’est l’adulte qui ouvre la boîte et débranche les piles. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde au loin.\n\nSi tu programmes le soir, arrête l’écran au moins une heure avant d’aller te coucher : la lumière d’un écran juste avant de dormir peut retarder le sommeil."
+                },
+                {
+                  "title": "Arrêter les mesures",
+                  "instruction": "Ouvre le couvercle. Débranche les piles en pinçant le connecteur, puis sors la carte. Note l’heure : « arrêt : … h … ». Les mesures restent dans la mémoire de la carte."
+                },
+                {
+                  "title": "Ouvrir le fichier",
+                  "instruction": "Branche le câble USB à la carte, puis à l’ordinateur. Ouvre MICROBIT, puis MY_DATA. Tes mesures dehors sont la partie la plus longue du tableau. Les toutes petites parties qui commencent à 0 viennent des branchements au câble. Lis le temps de la dernière ligne de cette partie : par exemple 210 minutes : 3 heures dehors, puis 30 minutes d’attente dans la maison."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Avec l’adulte, clique sur Download (vérifie sur ton écran) : la copie arrive dans Téléchargements sous le nom microbit.csv. Choisis un nouveau nom, sans ton prénom, avec un mot sur le temps qu’il a fait, et renomme-la avec l’adulte."
+                },
+                {
+                  "title": "Retrouver l’heure",
+                  "instruction": "Prends une ligne du tableau et ajoute ses minutes à ton heure de départ. Par exemple, avec un départ à 9 h 00, la ligne 90 minutes tombe à 10 h 30, car 90 minutes font 1 h 30. Fais-le pour la première ligne, une ligne du milieu que tu choisis et la dernière. Les lignes après l’heure de rentrée ont été mesurées dans la maison."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note : « fichier : …, dernière ligne : … minutes, première mesure : … h …, dernière : … h … ». Débranche le câble USB. Range la carte dans son sachet antistatique, puis dans sa boîte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Les piles sont débranchées, la copie de tes mesures est rangée sur l’ordinateur de la maison sous un nom sans prénom, et tu as retrouvé l’heure de trois lignes de tes mesures. La dernière tombe près de ton heure d’arrêt.\n\nRaconte à l’adulte, si tu veux : qu’as-tu remarqué en ouvrant la boîte ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Stop my station",
+              "summary": "The station is back inside and has warmed up, box closed. Stop the measurements, keep a copy of your file under a name without a first name and work out the time of your measurements.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: stop your station and work out the time of your measurements. The table counts in minutes from the start: you add these minutes to your start time.\n\nFor the adult: before picking up the box outside, look for water inside it; if there is some, follow the line “Water, drops or condensation in the box” in the lesson “Read the temperature”. Otherwise, put it down closed on a table, away from fabric, and wait at least 30 minutes, up to 1 hour if it was cold, staying in the house: a cold board opened in the warm air of the house can get covered in condensation, tiny drops of water. Give the child the time you brought it in."
+                },
+                {
+                  "title": "Safety: water, condensation and the box",
+                  "instruction": "Before opening, look through the lid: water, drops or condensation on the board or the batteries? Is the box hot or does it smell strange? Then you do not open it: stop touching anything, move away and call the adult.\n\nIf the board, the batteries or the inside of the box are wet: stop touching anything, move away and call the adult. Water and electricity do not go together: water can join parts that must not touch, and the board can heat up or get damaged. The adult opens the box and unplugs the batteries. We stop there for today. It is never your fault.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away.\n\nIf you program in the evening, stop using the screen at least one hour before going to bed: the light of a screen just before sleep can delay falling asleep."
+                },
+                {
+                  "title": "Stop the measurements",
+                  "instruction": "Open the lid. Unplug the batteries by pinching the connector, then take the board out. Write down the time: “stop: …:…”. The measurements stay in the board’s memory."
+                },
+                {
+                  "title": "Open the file",
+                  "instruction": "Plug the USB cable into the board, then into the computer. Open MICROBIT, then MY_DATA. Your measurements outside are the longest part of the table. The very small parts that start at 0 come from plugging in the cable. Read the time of the last line of this part: for example 210 minutes: 3 hours outside, then 30 minutes of waiting in the house."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "With the adult, click Download (check on your screen): the copy arrives in Downloads under the name microbit.csv. Choose a new name, without your first name, with a word about the weather that day, and rename it with the adult."
+                },
+                {
+                  "title": "Work out the time",
+                  "instruction": "Take a line of the table and add its minutes to your start time. For example, with a start at 9:00, the 90-minute line falls at 10:30, because 90 minutes make 1 hour 30. Do it for the first line, a line in the middle that you choose and the last one. The lines after the time it came in were measured inside the house."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write: “file: …, last line: … minutes, first measurement: …:…, last one: …:…”. Unplug the USB cable. Put the board in its anti-static bag, then in its box."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The batteries are unplugged, the copy of your measurements is saved on the family computer under a name without a first name, and you have worked out the time of three lines of your measurements. The last one falls close to your stop time.\n\nTell the adult, if you like: what did you notice when you opened the box?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "draw-my-graph",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Tracer mon graphique",
+              "summary": "Sur une feuille quadrillée, trace la courbe de la température de ta sortie : une mesure toutes les 30 minutes, l’heure en bas, les degrés sur le côté. Tu cherches le moment le plus chaud.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : voir tes 3 heures de mesures d’un coup d’œil. Un graphique est un dessin qui montre comment un nombre change. L’axe horizontal, en bas, donne l’heure ; l’axe vertical, sur le côté, donne la température.\n\nPour l’adulte : ne faites pas le tracé à la place de l’enfant. S’il se trompe d’échelle, demandez : « Où irait le point de la dernière mesure ? »"
+                },
+                {
+                  "title": "Sécurité : l’écran par petites séances",
+                  "instruction": "L’ordinateur sert seulement à lire le fichier : tu traces sur papier, loin de l’écran. Si tu branches la carte pour relire MY_DATA, les piles restent débranchées.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde au loin."
+                },
+                {
+                  "title": "Choisir une mesure toutes les 30 minutes",
+                  "instruction": "Ouvre MY_DATA sur la carte branchée, ou ta copie avec l’adulte. Dans la partie de tes mesures dehors, prends la première ligne, puis celle qui tombe environ 30 minutes plus tard, et ainsi de suite jusqu’à l’heure de rentrée de la station. Note pour chacune l’heure et la température dans un petit tableau. Puis ferme l’écran."
+                },
+                {
+                  "title": "Tracer les axes",
+                  "instruction": "Sur une feuille quadrillée, trace l’axe horizontal avec 30 minutes tous les 2 carreaux. Trace l’axe vertical avec 1 °C par carreau, en partant d’un nombre un peu plus petit que ta température la plus basse. Écris « heure » et « °C » au bout des axes."
+                },
+                {
+                  "title": "Placer les points",
+                  "instruction": "Pour chaque ligne de ton tableau, place un point au-dessus de son heure, à la hauteur de sa température. Relie les points à la règle : c’est la courbe de ta sortie."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis ce que tu ajoutes. Par exemple : une flèche sur le moment le plus chaud, les points mesurés dans la maison dans une autre couleur, la courbe de la lumière sur une autre feuille, ou un dessin du temps qu’il a fait."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Écris sous le graphique : « Le moment le plus chaud : … h …, … °C. » N’écris pas ton prénom. Range la feuille dans le carnet. Si tu as branché la carte, débranche le câble et range-la dans son sachet antistatique."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton graphique a deux axes avec leur nom, au moins 5 points reliés à la règle jusqu’à l’heure de rentrée, et une phrase sur le moment le plus chaud. Le câble est débranché.\n\nRaconte à l’adulte, si tu veux : qu’est-ce que la courbe raconte de ta sortie ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Draw my graph",
+              "summary": "On squared paper, draw the temperature curve of your outing: one measurement every 30 minutes, the time along the bottom, the degrees up the side. You look for the warmest moment.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: see your 3 hours of measurements at a glance. A graph is a drawing that shows how a number changes. The horizontal axis, at the bottom, gives the time; the vertical axis, up the side, gives the temperature.\n\nFor the adult: do not draw it for the child. If they get the scale wrong, ask: “Where would the point of the last measurement go?”"
+                },
+                {
+                  "title": "Safety: the screen in short sessions",
+                  "instruction": "The computer is only for reading the file: you draw on paper, away from the screen. If you plug in the board to read MY_DATA again, the batteries stay unplugged.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away."
+                },
+                {
+                  "title": "Pick one measurement every 30 minutes",
+                  "instruction": "Open MY_DATA on the plugged-in board, or your copy with the adult. In the part of your measurements outside, take the first line, then the one about 30 minutes later, and so on until the time the station came in. For each one, write the time and the temperature in a small table. Then close the screen."
+                },
+                {
+                  "title": "Draw the axes",
+                  "instruction": "On squared paper, draw the horizontal axis with 30 minutes every 2 squares. Draw the vertical axis with 1 °C per square, starting from a number a little smaller than your lowest temperature. Write “time” and “°C” at the end of the axes."
+                },
+                {
+                  "title": "Place the points",
+                  "instruction": "For each line of your table, place a point above its time, at the height of its temperature. Join the points with the ruler: it is the curve of your outing."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose what you add. For example: an arrow on the warmest moment, the points measured inside the house in another colour, the light curve on another sheet, or a drawing of the weather that day."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write under the graph: “The warmest moment: …:…, … °C.” Do not write your first name. Put the sheet in the notebook. If you plugged in the board, unplug the cable and put it in its anti-static bag."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your graph has two axes with their names, at least 5 points joined with the ruler up to the time the station came in, and a sentence about the warmest moment. The cable is unplugged.\n\nTell the adult, if you like: what does the curve tell you about your outing?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "present-my-weather-hours",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Présenter mes 3 heures de météo",
+              "summary": "Présente ta station et tes mesures à ta famille : ce que tu as mesuré, le moment le plus chaud et l’écart de ta carte avec un vrai thermomètre. Tes mesures restent à la maison.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : expliquer tes 3 heures de météo avec des preuves. Une preuve, ici, c’est un nombre de ton tableau ou un point de ton graphique.\n\nPour l’adulte : écoutez sans corriger pendant la présentation. Posez ensuite une seule question : « Comment le sais-tu ? »"
+                },
+                {
+                  "title": "Sécurité : la station et tes données",
+                  "instruction": "Pour montrer la station, la carte est dans sa boîte, piles débranchées. Tes mesures et ton graphique restent dans la famille : tu les montres, tu ne les envoies pas, et tu ne les mets sur aucun site. Pas de prénom sur ton affiche.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Préparer",
+                  "instruction": "Prépare trois phrases, chacune avec un nombre : ce que ta station a mesuré, le moment le plus chaud, et l’écart entre ta carte et le thermomètre. Si ta carte mesure plus que le thermomètre, ta courbe est sans doute un peu trop haute."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis comment présenter : à l’oral avec ton graphique, avec une affiche, ou comme un bulletin météo à la radio. Choisis aussi à qui : une personne de la famille ou toute la maison."
+                },
+                {
+                  "title": "Présenter",
+                  "instruction": "Présente. Montre la station, puis ton graphique, et dis tes trois phrases. Termine par une question à ton public : « À votre avis, demain sera-t-il plus chaud ou plus froid ? »"
+                },
+                {
+                  "title": "Ranger",
+                  "instruction": "Avec l’adulte, retire les piles du boîtier : la station ne sert pas pendant plusieurs jours. Range la carte dans son sachet antistatique, la boîte vide et le carnet."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note : « présenté à : …, ma question : … ». Le graphique reste dans le carnet."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu as dit tes trois phrases, chacune avec un nombre, et montré ton graphique. Tes mesures sont restées dans la famille. La carte est rangée et les piles sont retirées.\n\nRaconte à l’adulte, si tu veux : quel autre moment aimerais-tu mesurer : un jour de soleil, un jour gris ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Present my 3 hours of weather",
+              "summary": "Present your station and your measurements to your family: what you measured, the warmest moment and the gap between your board and a real thermometer. Your measurements stay at home.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: explain your 3 hours of weather with evidence. Evidence, here, is a number from your table or a point on your graph.\n\nFor the adult: listen without correcting during the presentation. Then ask a single question: “How do you know?”"
+                },
+                {
+                  "title": "Safety: the station and your data",
+                  "instruction": "To show the station, the board is in its box, batteries unplugged. Your measurements and your graph stay in the family: you show them, you do not send them, and you do not put them on any site. No first name on your poster.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault."
+                },
+                {
+                  "title": "Prepare",
+                  "instruction": "Prepare three sentences, each with a number: what your station measured, the warmest moment, and the gap between your board and the thermometer. If your board measures more than the thermometer, your curve is probably a little too high."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose how to present: out loud with your graph, with a poster, or like a weather forecast on the radio. Also choose who you present to: one person in the family or the whole household."
+                },
+                {
+                  "title": "Present",
+                  "instruction": "Present. Show the station, then your graph, and say your three sentences. End with a question for your audience: “Do you think tomorrow will be warmer or colder?”"
+                },
+                {
+                  "title": "Tidy up",
+                  "instruction": "With the adult, take the batteries out of the holder: the station will not be used for several days. Put away the board in its anti-static bag, the empty box and the notebook."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write: “presented to: …, my question: …”. The graph stays in the notebook."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You said your three sentences, each with a number, and showed your graph. Your measurements stayed in the family. The board is put away and the batteries are out.\n\nTell the adult, if you like: which other time would you like to measure: a sunny day, a grey day?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
