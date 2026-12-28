@@ -44,7 +44,7 @@ describe('provided course sources', () => {
   })
 })
 
-describe('adult-operated printer courses safety frame', () => {
+describe('workshop courses safety frame', () => {
   it.each([
     {
       folder: '3d-printer-start',
