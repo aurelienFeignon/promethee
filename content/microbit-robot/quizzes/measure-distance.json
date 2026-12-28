@@ -1,0 +1,69 @@
+{
+  "module": "see-obstacles",
+  "lesson": "measure-distance",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Dans cette leçon, pourquoi les roues ne tournent-elles pas ?",
+        "choices": {
+          "a": "Parce que le programme ne contient aucun bloc moteur.",
+          "b": "Parce que le robot est sur OFF.",
+          "c": "Parce que le capteur bloque les roues."
+        },
+        "explanation": "La leçon dit : « Ce programme ne contient aucun bloc moteur : les roues ne tournent pas. » Le robot est bien sur ON, sinon la carte ne montrerait rien. Et le capteur mesure, il ne bloque rien. Ce n’est pas grave : relis l’étape « Sécurité : la carte, les piles et l’écran »."
+      },
+      "en": {
+        "prompt": "In this lesson, why do the wheels not turn?",
+        "choices": {
+          "a": "Because the program has no motor block.",
+          "b": "Because the robot switch is set to OFF.",
+          "c": "Because the sensor blocks the wheels."
+        },
+        "explanation": "The lesson says: “This program has no motor block: the wheels do not turn.” The robot switch is set to ON, otherwise the board would show nothing. And the sensor measures, it blocks nothing. That’s OK: read the “Safety: the board, the batteries and the screen” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "La carte montre 0. Qu’est-ce que ça veut dire ?",
+        "choices": {
+          "a": "Le capteur entend le bruit de la pièce.",
+          "b": "Les piles sont vides.",
+          "c": "Le capteur n’a pas entendu d’écho."
+        },
+        "explanation": "La leçon dit : « 0 veut dire : je n’ai pas entendu d’écho. » Ça arrive quand rien n’est devant, quand l’objet est très loin, mou ou de biais. Le capteur écoute l’écho de son propre son, trop aigu pour tes oreilles, pas le bruit de la pièce. Et des piles vides éteindraient la carte, qui ne montrerait plus rien. Ce n’est pas grave : relis l’étape « Si la carte montre 0 »."
+      },
+      "en": {
+        "prompt": "The board shows 0. What does it mean?",
+        "choices": {
+          "a": "The sensor hears the noise of the room.",
+          "b": "The batteries are flat.",
+          "c": "The sensor did not hear an echo."
+        },
+        "explanation": "The lesson says: “0 means: I did not hear an echo.” It happens when nothing is in front, when the object is very far, soft or at an angle. The sensor listens for the echo of its own sound, too high for your ears, not for the noise of the room. And flat batteries would switch the board off, and it would show nothing. That’s OK: read the “If the board shows 0” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Comment le capteur à ultrasons mesure-t-il une distance ?",
+        "choices": {
+          "a": "Il prend une photo de l’objet.",
+          "b": "Il compte le temps que met l’écho de son son à revenir.",
+          "c": "Il mesure la lumière que renvoie l’objet."
+        },
+        "explanation": "La leçon dit : « Le capteur envoie un son trop aigu pour tes oreilles et compte le temps que met son écho à revenir. » Le robot n’a pas de caméra. La lumière renvoyée, c’est le travail des capteurs de ligne, sous le robot. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "How does the ultrasonic sensor measure a distance?",
+        "choices": {
+          "a": "It takes a photo of the object.",
+          "b": "It counts how long the echo of its sound takes to come back.",
+          "c": "It measures the light sent back by the object."
+        },
+        "explanation": "The lesson says: “The sensor sends a sound too high for your ears and counts how long its echo takes to come back.” The robot has no camera. The light sent back is the job of the line sensors, under the robot. That’s OK: read the “Goal” step again."
+      }
+    }
+  ]
+}

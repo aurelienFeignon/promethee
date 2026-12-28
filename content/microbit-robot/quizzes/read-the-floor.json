@@ -1,0 +1,69 @@
+{
+  "module": "follow-a-line",
+  "lesson": "read-the-floor",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi marches-tu autour de la piste, et pas dessus ?",
+        "choices": {
+          "a": "Parce que la piste au sol peut faire glisser.",
+          "b": "Parce que le ruban s’efface sous les pieds.",
+          "c": "Parce que les capteurs de ligne te verraient."
+        },
+        "explanation": "La leçon dit : « La piste au sol peut faire glisser : marche autour, pas dessus, et range-la à la fin. » La raison est la glissade. Les capteurs de ligne regardent le sol sous le robot, pas tes pieds. Ce n’est pas grave : relis l’étape « Sécurité : les ciseaux, la piste et la carte »."
+      },
+      "en": {
+        "prompt": "Why do you walk around the track, and not on it?",
+        "choices": {
+          "a": "Because the track on the floor can make you slip.",
+          "b": "Because the tape wears off under your feet.",
+          "c": "Because the line sensors would see you."
+        },
+        "explanation": "The lesson says: “The track on the floor can make you slip: walk around it, not on it, and put it away at the end.” The reason is slipping. The line sensors look at the floor under the robot, not at your feet. That’s OK: read the “Safety: the scissors, the track and the board” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Sur quoi colles-tu le ruban noir de la piste ?",
+        "choices": {
+          "a": "Directement sur le sol de la pièce.",
+          "b": "Sur de grandes feuilles blanches ou un carton clair.",
+          "c": "Sur le dessous du robot."
+        },
+        "explanation": "La leçon dit : « Assemble par terre de grandes feuilles blanches ou un carton clair. » Et la note pour l’adulte précise : « la piste se fait sur du papier ou du carton, pas directement sur le sol, pour que le ruban ne l’abîme pas. » Sous le robot, le ruban cacherait les capteurs. Ce n’est pas grave : relis l’étape « Fabriquer la piste »."
+      },
+      "en": {
+        "prompt": "What do you stick the black tape of the track on?",
+        "choices": {
+          "a": "Straight on the floor of the room.",
+          "b": "On large white sheets or a light-coloured piece of cardboard.",
+          "c": "On the underside of the robot."
+        },
+        "explanation": "The lesson says: “Put large white sheets or a light-coloured piece of cardboard together on the floor.” And the note for the adult adds: “the track is made on paper or cardboard, not straight on the floor, so that the tape does not damage it.” Under the robot, the tape would hide the sensors. That’s OK: read the “Make the track” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Sur le ruban noir, la valeur du capteur de ligne est…",
+        "choices": {
+          "a": "plus grande que sur le blanc.",
+          "b": "toujours 0.",
+          "c": "plus petite que sur le blanc."
+        },
+        "explanation": "La leçon dit : « Sa valeur va de 0 à 1023 : petite sur le noir, grande sur le blanc. » Le noir renvoie peu de lumière, donc la valeur baisse, sans tomber forcément à 0. C’est pour ça que ton seuil est entre les deux. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "On the black tape, the line sensor value is…",
+        "choices": {
+          "a": "larger than on the white.",
+          "b": "always 0.",
+          "c": "smaller than on the white."
+        },
+        "explanation": "The lesson says: “Its value goes from 0 to 1023: small on black, large on white.” Black sends back little light, so the value goes down, without necessarily dropping to 0. That is why your threshold is between the two. That’s OK: read the “Goal” step again."
+      }
+    }
+  ]
+}

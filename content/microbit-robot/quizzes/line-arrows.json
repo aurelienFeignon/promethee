@@ -1,0 +1,69 @@
+{
+  "module": "follow-a-line",
+  "lesson": "line-arrows",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Dans cette leçon, comment déplaces-tu le robot au-dessus de la piste ?",
+        "choices": {
+          "a": "Il roule tout seul, après A.",
+          "b": "Doucement, à deux mains, loin des roues.",
+          "c": "Avec les boutons A et B."
+        },
+        "explanation": "La leçon dit : « Ce programme ne contient aucun bloc moteur : les roues ne tournent pas. Déplace le robot doucement, à deux mains, loin des roues. » Les boutons A et B ne font rien dans ce programme. Ce n’est pas grave : relis l’étape « Sécurité : le robot à la main »."
+      },
+      "en": {
+        "prompt": "In this lesson, how do you move the robot over the track?",
+        "choices": {
+          "a": "It drives on its own, after A.",
+          "b": "Gently, with both hands, away from the wheels.",
+          "c": "With buttons A and B."
+        },
+        "explanation": "The lesson says: “This program has no motor block: the wheels do not turn. Move the robot gently, with both hands, away from the wheels.” Buttons A and B do nothing in this program. That’s OK: read the “Safety: the robot by hand” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "La ligne passe sous le capteur gauche. Quelle flèche montre la carte ?",
+        "choices": {
+          "a": "La flèche gauche.",
+          "b": "La flèche droite.",
+          "c": "La flèche tout droit."
+        },
+        "explanation": "La leçon dit : « la ligne passe sous le capteur gauche, flèche gauche. » Le robot doit tourner à gauche pour retrouver la ligne. La flèche tout droit, c’est quand la ligne est entre les deux capteurs. Ce n’est pas grave : relis l’étape « Tester à la main »."
+      },
+      "en": {
+        "prompt": "The line passes under the left sensor. Which arrow does the board show?",
+        "choices": {
+          "a": "The left arrow.",
+          "b": "The right arrow.",
+          "c": "The straight arrow."
+        },
+        "explanation": "The lesson says: “the line passes under the left sensor, left arrow.” The robot must turn left to find the line again. The straight arrow is for when the line is between the two sensors. That’s OK: read the “Test by hand” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "À quoi sert « sinon si » ?",
+        "choices": {
+          "a": "À répéter un bloc pour toujours.",
+          "b": "À arrêter les moteurs.",
+          "c": "À poser une deuxième question quand la première répond non."
+        },
+        "explanation": "La leçon dit que « sinon si » est « un si qui pose une deuxième question quand la première répond non. » Répéter pour toujours, c’est le travail de « toujours ». Et ce programme ne commande pas les moteurs. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What is “else if” for?",
+        "choices": {
+          "a": "To repeat a block forever.",
+          "b": "To stop the motors.",
+          "c": "To ask a second question when the first one answers no."
+        },
+        "explanation": "The lesson says that “else if” is “an if that asks a second question when the first one answers no.” Repeating forever is the job of “forever”. And this program does not control the motors. That’s OK: read the “Goal” step again."
+      }
+    }
+  ]
+}

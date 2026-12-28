@@ -1,0 +1,1285 @@
+{
+  "slug": "microbit-robot",
+  "translations": {
+    "fr": {
+      "title": "Robot roulant micro:bit",
+      "summary": "Glisse ta carte micro:bit dans un robot à deux roues et programme-le dans MakeCode. Il avance, tourne et s’arrête quand tu appuies sur ton bouton d’arrêt. Avec son capteur à ultrasons, il mesure la distance d’un mur, s’arrête devant, puis apprend à l’éviter. Avec ses capteurs de ligne, il suit une piste de ruban noir. Tu termines par un défi que tu choisis. Le robot roule par terre, dans une zone d’essai, avec un adulte à côté. Il marche sur quatre piles AA, sans pile bouton ni batterie à recharger. MakeCode s’utilise sans compte. Il est conseillé d’avoir suivi « micro:bit : ma veilleuse »."
+    },
+    "en": {
+      "title": "micro:bit rolling robot",
+      "summary": "Slide your micro:bit board into a two-wheeled robot and program it in MakeCode. It drives forward, turns and stops when you press your stop button. With its ultrasonic sensor, it measures the distance to a wall, stops in front of it, then learns to avoid it. With its line sensors, it follows a track of black tape. You finish with a challenge you choose. The robot drives on the floor, in a test area, with an adult next to you. It runs on four AA batteries, with no button battery and no battery to recharge. MakeCode works without an account. It is a good idea to have done “micro:bit: my night light”."
+    }
+  },
+  "audience": {
+    "minAge": 11
+  },
+  "modules": [
+    {
+      "slug": "get-to-know-the-robot",
+      "translations": {
+        "fr": {
+          "title": "Faire connaissance avec le robot"
+        },
+        "en": {
+          "title": "Get to know the robot"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "meet-the-robot",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Découvrir le robot",
+              "summary": "Repère les moteurs, l’interrupteur, le porte-piles, le capteur à ultrasons et les capteurs de ligne du robot :MOVE Motor, puis emboîte ses deux roues avec l’adulte.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : le matériel, la zone d’essai et la fiche d’urgence",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nMatériel : le robot Kitronik :MOVE Motor (d’après Kitronik, un châssis, deux roues et un livret ; vérifiez le contenu de la boîte), la carte micro:bit V2 du parcours « micro:bit : ma veilleuse » et son câble USB, 4 piles AA alcalines neuves de la même sorte, un ordinateur avec Chrome ou Edge, un mètre ruban ou une règle de 30 cm, des cartons ou des livres, le carnet d’atelier et un crayon. Pour le module « Suivre une ligne » : du ruban adhésif isolant noir, des ciseaux à bouts ronds et de grandes feuilles de papier blanc ou un carton clair. Le robot n’a pas de caméra, et le parcours n’utilise ni le micro ni la radio de la carte.\n\nKitronik indique 11 ans et plus pour ce robot : ce parcours suit cet âge. Restez à côté de l’enfant à chaque séance où le robot roule. La carte n’est pas un jouet : la Fondation micro:bit demande de la garder hors de portée des enfants de moins de 8 ans et de ne pas la laisser branchée sans surveillance. Quand personne ne s’en sert, le robot est éteint, interrupteur sur OFF.\n\nMakeCode s’utilise sans compte, comme pour la veilleuse : l’enfant ne clique ni sur « Se connecter » ni sur « Partager ». Les blocs du robot sont une extension écrite par Kitronik, que MakeCode télécharge sur Internet quand on l’ajoute à un projet.\n\nLa zone d’essai : par terre, dans une pièce dont la porte se ferme, loin de l’escalier, environ 1 m sur 2 m dégagés et entourés de cartons ou de livres. Ni animal ni petit enfant dedans pendant les essais. Rangez-la après chaque séance : un robot, une feuille ou un ruban laissés au sol peuvent faire trébucher ou glisser.\n\nSi un incident arrive :\n- Robot, carte, pile ou fil qui chauffe, sent bizarre ou fume : mettez l’interrupteur sur OFF, sans vous brûler. Posez le robot sur une surface dure, loin du lit et des tissus, et laissez refroidir. Si la fumée continue ou si une flamme apparaît, suivez la ligne « Flammes » de la fiche d’urgence. Ne réutilisez ni le robot, ni la carte, ni les piles.\n- Pile qui a coulé : mettez des gants de ménage (sans latex en cas d’allergie), glissez la pile dans un sachet fermé pour la collecte, puis lavez-vous les mains. Peau touchée : rincer à l’eau tiède au moins 15 minutes, puis savon ; consultez si la peau reste rouge ou douloureuse. Œil touché : rincer au moins 15 minutes, paupières ouvertes, comme le dit la ligne « Produit dans l’œil » de la fiche d’urgence, puis demandez tout de suite un avis médical (centre antipoison ou 15), même sans douleur.\n- Pile avalée, quelle qu’elle soit : appelez le 15 immédiatement, rien à boire ni à manger, ne faites pas vomir, gardez l’emballage.\n- Cheveux ou doigt pris dans une roue : interrupteur sur OFF d’abord, puis dégagez doucement. Si les cheveux restent pris, retirez la roue de son axe plutôt que de tirer.\nAprès un incident, la séance s’arrête ; on reprend à une autre séance, avec du matériel en bon état. Avant de reprendre, vérifiez ensemble : robot froid au toucher, piles sans fuite ni gonflement, roues emboîtées qui tournent sans frotter, interrupteur sur OFF, câble débranché, cheveux attachés, zone d’essai prête, et vous à côté.\n\nLa fiche d’urgence des parcours imprimante sert aussi ici, pour ses lignes « Flammes » et « Produit dans l’œil ». Si elle existe grâce à « Ma première impression », vérifiez qu’elle est à jour et affichée. Sinon, préparez-la avec le texte de l’étape « Pour l’adulte, avant la séance : la fiche d’urgence » de la leçon « Faire connaissance avec l’imprimante ». On ne la recopie pas ici. Pendant les séances qui roulent, gardez-la à portée de vue de la zone d’essai, ou sachez où elle est.\n\nLe parcours ne fait pas clignoter les LED, sauf si l’enfant le choisit dans « Mon défi », qui demande alors au moins 1 000 ms entre deux changements. Si votre enfant ou une personne présente a une épilepsie, en particulier sensible à la lumière, demandez l’avis de son médecin avant cette leçon."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : reconnaître les parties du robot :MOVE Motor et emboîter ses roues. Un robot est une machine qui sent ce qui l’entoure, décide avec un programme et agit, ici en roulant. À la fin du parcours, ton robot évitera les murs, suivra une ligne et relèvera le défi que tu auras choisi.\n\nPour l’adulte : laissez l’enfant chercher avec le livret. Posez une question : « À ton avis, avec quoi le robot voit-il un mur ? »"
+                },
+                {
+                  "title": "Sécurité : le robot sans piles",
+                  "instruction": "Aujourd’hui, pas de piles : le robot ne peut pas rouler, et la carte reste dans son sachet antistatique.\n\nUne roue qui tourne peut attraper des cheveux, un lacet ou un cordon, et pincer un doigt. Attache tes cheveux s’ils sont longs, et ne laisse rien pendre près du robot : ni manches larges, ni écharpe, ni cordon de sweat. Jamais de doigt près d’une roue qui tourne. Tu prends le robot seulement quand il est arrêté, à deux mains, loin des roues.\n\nSi tes cheveux, un lacet ou un doigt se prennent dans une roue, ou si tu t’es pincé : ne tire pas. Mets l’interrupteur sur OFF si tu l’atteins, et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nSi le robot, la carte, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Repérer les parties",
+                  "instruction": "Pose le robot à plat sur la table, loin du bord. Avec le livret, repère : les deux moteurs, qui font tourner les roues ; l’interrupteur ON/OFF, ton arrêt : note où il est ; le porte-piles ; la fente où entre la carte micro:bit ; les 4 petites lampes de couleur, appelées LED ZIP ; le buzzer, qui fait les sons. Note-les dans ton carnet."
+                },
+                {
+                  "title": "Les yeux et le dessous",
+                  "instruction": "Devant, repère le capteur à ultrasons, avec ses deux ronds. Il envoie un son trop aigu pour tes oreilles et écoute son écho, comme une chauve-souris : il mesure ainsi la distance d’un mur. Retourne doucement le robot : les deux capteurs de ligne regardent le sol. Note : « ultrasons = distance, capteurs de ligne = sol »."
+                },
+                {
+                  "title": "Emboîter les roues",
+                  "instruction": "Avec l’adulte à côté, emboîte chaque roue sur l’axe de son moteur en poussant bien droit, comme le montre le livret. Fais tourner chaque roue doucement à la main : elle tourne sans frotter."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Invente un nom pour ton robot, sans ton prénom, et écris-le en haut de la page du carnet."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Ton carnet contient les parties du robot et son nom. Range le robot dans sa boîte, et la carte dans son sachet antistatique."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton carnet nomme les moteurs, l’interrupteur, le porte-piles, la fente de la carte, les 4 LED ZIP, le buzzer, le capteur à ultrasons et les capteurs de ligne. Les deux roues sont emboîtées et tournent sans frotter.\n\nRaconte à l’adulte, si tu veux : à quel animal ressemble ton robot ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Meet the robot",
+              "summary": "Find the motors, the switch, the battery holder, the ultrasonic sensor and the line sensors of the :MOVE Motor robot, then push its two wheels on with the adult.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the equipment, the test area and the emergency sheet",
+                  "instruction": "For the adult. Read this step on your own, before the session: it does not count in the lesson time.\n\nEquipment: the Kitronik :MOVE Motor robot (according to Kitronik, a chassis, two wheels and a booklet; check what is in the box), the micro:bit V2 board from the course “micro:bit: my night light” and its USB cable, 4 new alkaline AA batteries of the same kind, a computer with Chrome or Edge, a tape measure or a 30 cm ruler, boxes or books, the workshop notebook and a pencil. For the module “Follow a line”: black insulating tape, round-tipped scissors and large sheets of white paper or a light-coloured piece of cardboard. The robot has no camera, and the course uses neither the board’s microphone nor its radio.\n\nKitronik gives 11 and over for this robot: this course follows that age. Stay next to the child at every session where the robot drives. The board is not a toy: the Micro:bit Foundation asks you to keep it out of reach of children under 8 and not to leave it plugged in unsupervised. When nobody is using it, the robot is switched off, switch set to OFF.\n\nMakeCode works without an account, as for the night light: the child clicks neither “Sign in” nor “Share”. The robot’s blocks are an extension written by Kitronik, which MakeCode downloads from the Internet when it is added to a project.\n\nThe test area: on the floor, in a room whose door closes, away from the stairs, about 1 m by 2 m of clear space surrounded by boxes or books. No pet or small child inside during the tests. Put it away after each session: a robot, a sheet or a strip of tape left on the floor can make someone trip or slip.\n\nIf an incident happens:\n- Robot, board, battery or wire getting hot, smelling strange or smoking: set the switch to OFF, without burning yourself. Put the robot on a hard surface, away from the bed and from fabric, and let it cool. If the smoke goes on or a flame appears, follow the “Flames” line of the emergency sheet. Do not use the robot, the board or the batteries again.\n- Leaking battery: put on household gloves (latex-free in case of allergy), slip the battery into a closed bag for collection, then wash your hands. Skin contact: rinse with lukewarm water for at least 15 minutes, then soap; see a doctor if the skin stays red or painful. Eye contact: rinse for at least 15 minutes with the eyelids open, as the “Chemical in the eye” line of the emergency sheet says, then get medical advice straight away (poison centre or 15), even without pain.\n- Swallowed battery, of any kind: call 15 straight away, nothing to drink or eat, do not make the child vomit, keep the packaging.\n- Hair or a finger caught in a wheel: switch to OFF first, then free it gently. If the hair stays caught, pull the wheel off its shaft rather than pulling the hair.\nAfter an incident, the session stops; you start again at another session, with equipment in good condition. Before starting again, check together: robot cold to the touch, batteries with no leak or swelling, wheels pushed on and turning without rubbing, switch to OFF, cable unplugged, hair tied back, test area ready, and you next to the child.\n\nThe emergency sheet from the printer courses is also used here, for its “Flames” and “Chemical in the eye” lines. If it exists thanks to “My first print”, check that it is up to date and posted. Otherwise, prepare it with the text of the step “For the adult, before the session: the emergency sheet” in the lesson “Say hello to the printer”. It is not copied here. During the sessions in which the robot drives, keep it in sight of the test area, or know where it is.\n\nThe course does not make the LEDs blink, unless the child chooses to in “My challenge”, which then asks for at least 1,000 ms between two changes. If your child or someone present has epilepsy, especially light-sensitive epilepsy, ask their doctor before that lesson."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: recognise the parts of the :MOVE Motor robot and push its wheels on. A robot is a machine that senses what is around it, decides with a program and acts, here by driving. By the end of the course, your robot will avoid walls, follow a line and take on the challenge you have chosen.\n\nFor the adult: let the child search with the booklet. Ask a question: “What do you think the robot sees a wall with?”"
+                },
+                {
+                  "title": "Safety: the robot without batteries",
+                  "instruction": "No batteries today: the robot cannot drive, and the board stays in its anti-static bag.\n\nA turning wheel can catch hair, a shoelace or a cord, and pinch a finger. Tie your hair back if it is long, and let nothing hang near the robot: no wide sleeves, no scarf, no hoodie cord. Never put a finger near a turning wheel. You pick up the robot only when it has stopped, with both hands, away from the wheels.\n\nIf your hair, a lace or a finger gets caught in a wheel, or if you got pinched: do not pull. Set the switch to OFF if you can reach it, and call the adult. We stop there for today. It is never your fault.\n\nIf the robot, the board, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault."
+                },
+                {
+                  "title": "Find the parts",
+                  "instruction": "Lay the robot flat on the table, away from the edge. With the booklet, find: the two motors, which turn the wheels; the ON/OFF switch, your stop: write down where it is; the battery holder; the slot where the micro:bit board goes; the 4 small coloured lights, called ZIP LEDs; the buzzer, which makes the sounds. Write them in your notebook."
+                },
+                {
+                  "title": "The eyes and the underside",
+                  "instruction": "At the front, find the ultrasonic sensor, with its two round parts. It sends a sound too high for your ears and listens for its echo, like a bat: this is how it measures the distance to a wall. Gently turn the robot over: the two line sensors look at the floor. Write: “ultrasound = distance, line sensors = floor”."
+                },
+                {
+                  "title": "Push the wheels on",
+                  "instruction": "With the adult next to you, push each wheel onto its motor shaft, pressing straight, as the booklet shows. Turn each wheel gently by hand: it turns without rubbing."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Make up a name for your robot, without your first name, and write it at the top of the notebook page."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Your notebook has the parts of the robot and its name. Put the robot away in its box, and the board in its anti-static bag."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your notebook names the motors, the switch, the battery holder, the board slot, the 4 ZIP LEDs, the buzzer, the ultrasonic sensor and the line sensors. Both wheels are pushed on and turn without rubbing.\n\nTell the adult, if you like: what animal does your robot look like?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "power-the-robot",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Allumer le robot",
+              "summary": "Avec l’adulte à côté, glisse la carte micro:bit dans le robot, pose quatre piles AA dans le bon sens et allume le robot avec son interrupteur : c’est lui qui alimente la carte.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : allumer le robot avec ses 4 piles AA. C’est le robot qui alimente la carte : le boîtier à piles de la veilleuse ne sert pas ici.\n\nPour l’adulte : restez à côté pendant que l’enfant pose les piles la première fois, puis vérifiez leur sens et celui de la carte. Relisez avant la séance la conduite en cas d’incident de la leçon « Découvrir le robot ». En résumé : pile avalée, quelle qu’elle soit, appelez le 15 immédiatement, rien à boire ni à manger, ne faites pas vomir, gardez l’emballage ; pile qui coule, gants de ménage et sachet fermé ; robot ou pile qui chauffe, interrupteur sur OFF, surface dure loin des tissus, et on ne réutilise rien."
+                },
+                {
+                  "title": "Sécurité : les piles AA",
+                  "instruction": "Ce robot utilise seulement quatre piles AA, plus grosses que les AAA de la veilleuse, et aucune pile bouton. Une pile bouton est petite et brillante, et un enfant plus jeune pourrait l’avaler : c’est pour ça qu’il n’y en a aucune ici.\n\n- Jamais une pile à la bouche, même une seconde : une pile avalée peut brûler à l’intérieur du corps.\n- Jamais une pile au feu : la chaleur peut la faire éclater ou couler.\n- Ici, quatre piles alcalines. On ne recharge jamais une pile normale.\n- Jamais une pile neuve avec une usée : elles peuvent couler.\n- Pas d’objet en métal sur les deux bouts d’une pile : elle peut chauffer.\n\nPas de prise de courant : le robot marche avec ses piles, et la carte reçoit ses programmes par le câble USB de l’ordinateur, jamais sur le secteur ni sur un chargeur. L’électricité du secteur est dangereuse.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires. Jamais d’objet en métal sur la carte ni sur le circuit du robot : ça peut brûler ou mettre le feu. L’interrupteur reste sur OFF pendant que tu poses la carte ou les piles.\n\nSi le robot, la carte, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour l’adulte : vous changez les quatre piles ensemble, avec des piles de la même sorte, et vous rapportez les usées à un point de collecte, jamais à la poubelle. Si le robot ne sert pas pendant plusieurs jours, retirez les piles."
+                },
+                {
+                  "title": "Sortir la carte de la veilleuse",
+                  "instruction": "Si ta carte est dans ta veilleuse : débranche les piles, puis sors la carte du boîtier. Range le boîtier à piles de la veilleuse : il reste débranché tant que la carte vit dans le robot."
+                },
+                {
+                  "title": "Glisser la carte",
+                  "instruction": "Interrupteur sur OFF. Touche un objet en métal, puis glisse la carte dans la fente du robot, dans le sens montré par le livret, sans forcer : en principe, écran et boutons tournés vers l’avant, du côté du capteur à ultrasons. L’adulte vérifie le sens."
+                },
+                {
+                  "title": "Mettre les piles",
+                  "instruction": "Avec l’adulte à côté, regarde les signes + et – du porte-piles. Pose chaque pile en suivant ces signes. S’il y a un ressort, c’est le bout plat, le –, qui va contre lui : vérifie sur ton porte-piles."
+                },
+                {
+                  "title": "Allumer, puis éteindre",
+                  "instruction": "Pose le robot par terre. Mets l’interrupteur sur ON : la carte s’allume et montre le dernier programme reçu, peut-être ta veilleuse. Ce programme ne parle pas aux moteurs : les roues ne devraient pas tourner. Si elles tournent, mets l’interrupteur sur OFF, les doigts loin des roues, et appelle l’adulte. Sinon, remets l’interrupteur sur OFF."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis le garage de ton robot : l’endroit où il dort, éteint, entre deux séances, dans sa boîte ou sur une étagère que tu atteins debout, sans monter sur rien. Montre-le à l’adulte : il vérifie que les petits ne l’atteignent pas. Écris-le dans ton carnet."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note : « robot allumé sur piles : oui ». Interrupteur sur OFF, range le robot dans son garage."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Interrupteur sur ON, la carte s’allume grâce aux 4 piles AA posées selon les signes + et –. Sur OFF, tout s’éteint. Le boîtier à piles de la veilleuse est rangé, débranché.\n\nRaconte à l’adulte, si tu veux : pourquoi ton robot dort-il éteint ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Switch on the robot",
+              "summary": "With the adult next to you, slide the micro:bit board into the robot, put in four AA batteries the right way round and switch the robot on with its switch: the robot powers the board.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: switch on the robot with its 4 AA batteries. The robot powers the board: the night light’s battery holder is not used here.\n\nFor the adult: stay next to the child while they put the batteries in the first time, then check which way round they are, and the board too. Before the session, read again the incident procedure in the lesson “Meet the robot”. In short: swallowed battery, of any kind, call 15 straight away, nothing to drink or eat, do not make the child vomit, keep the packaging; leaking battery, household gloves and a closed bag; robot or battery getting hot, switch to OFF, a hard surface away from fabric, and nothing is used again."
+                },
+                {
+                  "title": "Safety: AA batteries",
+                  "instruction": "This robot uses only four AA batteries, bigger than the night light’s AAA ones, and no button battery. A button battery is small and shiny, and a younger child could swallow it: that is why there are none here.\n\n- Never put a battery in your mouth, not even for a second: a swallowed battery can burn the inside of the body.\n- Never put a battery in a fire: the heat can make it burst or leak.\n- Here, four alkaline batteries. Never recharge a normal battery.\n- Never a new battery with a used one: they can leak.\n- No metal object across both ends of a battery: it can heat up.\n\nNo mains socket: the robot runs on its batteries, and the board gets its programs through the USB cable from the computer, never on the mains or on a charger. Mains electricity is dangerous.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts. Never a metal object on the board or on the robot’s circuit: it can cause a burn or a fire. The switch stays set to OFF while you put in the board or the batteries.\n\nIf the robot, the board, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nFor the adult: you change all four batteries together, with batteries of the same kind, and take the used ones to a collection point, never to the bin. If the robot will not be used for several days, take the batteries out."
+                },
+                {
+                  "title": "Take the board out of the night light",
+                  "instruction": "If your board is in your night light: unplug the batteries, then take the board out of the case. Put the night light’s battery holder away: it stays unplugged as long as the board lives in the robot."
+                },
+                {
+                  "title": "Slide in the board",
+                  "instruction": "Switch set to OFF. Touch a metal object, then slide the board into the robot’s slot, the way the booklet shows, without forcing: normally, screen and buttons facing forward, on the same side as the ultrasonic sensor. The adult checks which way round it is."
+                },
+                {
+                  "title": "Put in the batteries",
+                  "instruction": "With the adult next to you, look at the + and – signs of the battery holder. Put in each battery following these signs. If there is a spring, the flat end, the –, goes against it: check on your battery holder."
+                },
+                {
+                  "title": "Switch on, then off",
+                  "instruction": "Put the robot on the floor. Set the switch to ON: the board lights up and shows the last program it received, maybe your night light. This program does not talk to the motors: the wheels should not turn. If they turn, set the switch to OFF, with your fingers away from the wheels, and call the adult. Otherwise, set the switch back to OFF."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose your robot’s garage: the place where it sleeps, switched off, between two sessions, in its box or on a shelf you can reach standing up, without climbing on anything. Show it to the adult: they check that small children cannot reach it. Write it in your notebook."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Write: “robot switched on with batteries: yes”. Switch set to OFF, put the robot away in its garage."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Switch set to ON, the board lights up thanks to the 4 AA batteries put in following the + and – signs. On OFF, everything goes dark. The night light’s battery holder is put away, unplugged.\n\nTell the adult, if you like: why does your robot sleep switched off?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "robot-extension",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Ajouter les blocs du robot",
+              "summary": "Crée le projet robot dans MakeCode, ajoute l’extension de Kitronik qui donne les blocs du robot, puis fais sonner son klaxon quand tu appuies sur A.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : donner à MakeCode les blocs du robot. Une extension est un paquet de blocs en plus, écrit ici par Kitronik, le fabricant du robot. Ton premier programme fera sonner le klaxon quand tu appuies sur A.\n\nPour l’adulte : ajouter l’extension demande Internet, mais aucun compte. Avant la séance, vérifiez une fois que, robot sur OFF et câble USB branché, aucune roue ne tourne quand on appuie sur A : tenez le robot roues en l’air, loin du bord de la table. Si une roue tourne, débranchez le câble avant tout essai, puis n’utilisez plus le câble pendant que les piles sont en place, et prévenez l’autre adulte de la famille."
+                },
+                {
+                  "title": "Sécurité : l’écran, Internet et le câble",
+                  "instruction": "Assieds-toi le dos contre le dossier, l’écran à environ une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre : tes yeux se reposent.\n\nSi tu programmes le soir, arrête l’écran au moins une heure avant d’aller te coucher : la lumière d’un écran juste avant de dormir peut retarder le sommeil.\n\nTu n’as pas besoin de compte : ne clique pas sur « Se connecter ». Ne clique pas non plus sur « Partager » : ce bouton met ton projet sur Internet.\n\nAvant de brancher le câble USB, mets l’interrupteur du robot sur OFF : le robot ne doit pas pouvoir rouler quand il est attaché à l’ordinateur. Débranche le câble avant de remettre l’interrupteur sur ON.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires. Jamais d’objet en métal sur la carte ni sur le circuit du robot : ça peut brûler ou mettre le feu.\n\nLe klaxon sonne fort de près : garde le robot par terre, loin de tes oreilles. Pour l’adulte : si l’enfant est sensible au bruit, mettez le son au plus bas ou laissez le klaxon de côté.\n\nSi le robot, la carte, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Créer le projet",
+                  "instruction": "Dans Chrome ou Edge, va sur makecode.microbit.org. Clique sur Nouveau projet, nomme-le robot, sans ton prénom, puis clique sur Créer."
+                },
+                {
+                  "title": "Ajouter l’extension",
+                  "instruction": "En bas de la liste des catégories de blocs, clique sur Extensions. Dans la recherche, tape kitronik, puis clique sur l’extension kitronik-move-motor (vérifie son nom sur ton écran). Une nouvelle catégorie apparaît dans la liste : MOVE Motor, ou Kitronik_Move_Motor (vérifie le nom sur ton écran). Dans ce parcours, on l’appelle MOVE Motor."
+                },
+                {
+                  "title": "Le klaxon",
+                  "instruction": "Dans Entrée, prends « lorsque le bouton A est pressé ». Dans MOVE Motor, puis Sons, glisse « klaxon de voiture sonore » dedans. Dans Base, mets « montrer l’icône » dans « au démarrage »."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis l’icône que ton robot montre quand il s’allume. Note-la dans ton carnet."
+                },
+                {
+                  "title": "Envoyer et essayer",
+                  "instruction": "Robot sur OFF, branche le câble USB sur la carte, sans la sortir du robot, et envoie le programme comme pour la veilleuse. Pendant que le câble est branché, le robot reste posé à plat, loin du bord de la table, et tu n’appuies ni sur A ni sur B. Débranche le câble. Pose le robot par terre, mets l’interrupteur sur ON, puis appuie une seule fois sur A et relâche : le klaxon sonne. Remets sur OFF."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note : « extension MOVE Motor : oui ; klaxon : oui ». Robot sur OFF, dans son garage."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le projet robot contient la catégorie MOVE Motor. Allumé sans câble, le robot montre ton icône, et le klaxon sonne quand tu appuies sur A.\n\nRaconte à l’adulte, si tu veux : qui a écrit les blocs MOVE Motor ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Add the robot’s blocks",
+              "summary": "Create the robot project in MakeCode, add Kitronik’s extension that gives the robot’s blocks, then make its horn sound when you press A.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: give MakeCode the robot’s blocks. An extension is an extra pack of blocks, written here by Kitronik, the robot’s maker. Your first program will sound the horn when you press A.\n\nFor the adult: adding the extension needs the Internet, but no account. Before the session, check once that, with the robot switch set to OFF and the USB cable plugged in, no wheel turns when A is pressed: hold the robot with its wheels in the air, away from the edge of the table. If a wheel turns, unplug the cable before any test, then do not use the cable while the batteries are in, and tell the other adult in the family."
+                },
+                {
+                  "title": "Safety: the screen, the Internet and the cable",
+                  "instruction": "Sit with your back against the chair, the screen about an arm’s length away. At the end of the session, stand up and look far away through the window: your eyes get a rest.\n\nIf you program in the evening, stop using the screen at least one hour before going to bed: the light of a screen just before sleep can delay falling asleep.\n\nYou do not need an account: do not click “Sign in”. Do not click “Share” either: this button puts your project on the Internet.\n\nBefore plugging in the USB cable, set the robot’s switch to OFF: the robot must not be able to drive while it is tied to the computer. Unplug the cable before setting the switch back to ON.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts. Never a metal object on the board or on the robot’s circuit: it can cause a burn or a fire.\n\nThe horn is loud up close: keep the robot on the floor, away from your ears. For the adult: if the child is sensitive to noise, set the sound as low as possible or leave the horn out.\n\nIf the robot, the board, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault."
+                },
+                {
+                  "title": "Create the project",
+                  "instruction": "In Chrome or Edge, go to makecode.microbit.org. Click New Project, name it robot, without your first name, then click Create."
+                },
+                {
+                  "title": "Add the extension",
+                  "instruction": "At the bottom of the list of block categories, click Extensions. In the search box, type kitronik, then click the kitronik-move-motor extension (check its name on your screen). A new category appears in the list: MOVE Motor, or Kitronik_Move_Motor (check the name on your screen). In this course, it is called MOVE Motor."
+                },
+                {
+                  "title": "The horn",
+                  "instruction": "In Input, take “on button A pressed”. In MOVE Motor, then Sounds, drag “beep the horn” into it. In Basic, put “show icon” into “on start”."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose the icon your robot shows when it switches on. Write it in your notebook."
+                },
+                {
+                  "title": "Send and try",
+                  "instruction": "Robot switch set to OFF, plug the USB cable into the board, without taking it out of the robot, and send the program as for the night light. While the cable is plugged in, the robot stays flat, away from the edge of the table, and you press neither A nor B. Unplug the cable. Put the robot on the floor, set the switch to ON, then press A once and let go: the horn sounds. Set it back to OFF."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Write: “MOVE Motor extension: yes; horn: yes”. Robot switch set to OFF, in its garage."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The robot project has the MOVE Motor category. Switched on without the cable, the robot shows your icon, and the horn sounds when you press A.\n\nTell the adult, if you like: who wrote the MOVE Motor blocks?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "drive",
+      "translations": {
+        "fr": {
+          "title": "Rouler"
+        },
+        "en": {
+          "title": "Drive"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "first-move",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Avancer, puis s’arrêter",
+              "summary": "Programme une séquence : quand tu appuies sur A, le robot klaxonne, avance, puis s’arrête tout seul. Mesure ensuite la distance parcourue dans la zone d’essai.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : faire rouler le robot tout droit, puis l’arrêter tout seul. Un moteur transforme l’électricité des piles en mouvement. Une séquence est une suite d’ordres que le programme suit dans l’ordre, de haut en bas.\n\nPour l’adulte : restez à côté de l’enfant pendant toute la séance où le robot roule. La zone d’essai est décrite dans la leçon « Découvrir le robot »."
+                },
+                {
+                  "title": "Sécurité : la zone d’essai et les roues",
+                  "instruction": "Le robot roule seulement par terre, dans la zone d’essai, jamais sur une table : il pourrait tomber. La zone est loin de l’escalier, porte de la pièce fermée, sans animal ni petit enfant dedans. Ses bords en cartons ou en livres gardent le robot dedans.\n\nUne roue qui tourne peut attraper des cheveux, un lacet ou un cordon, et pincer un doigt. Attache tes cheveux s’ils sont longs, et ne laisse rien pendre près du robot : ni manches larges, ni écharpe, ni cordon de sweat. Jamais de doigt près d’une roue qui tourne. Tu prends le robot seulement quand il est arrêté, à deux mains, loin des roues.\n\nSi tes cheveux, un lacet ou un doigt se prennent dans une roue, ou si tu t’es pincé : ne tire pas. Mets l’interrupteur sur OFF si tu l’atteins, et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour l’arrêter avant la fin de son programme, mets son interrupteur sur OFF, les doigts loin des roues. S’il ne s’arrête pas, recule et appelle l’adulte.\n\nCâble USB : interrupteur du robot sur OFF d’abord, et câble débranché avant de remettre sur ON, comme à la leçon « Ajouter les blocs du robot ».\n\nSi le robot, la carte, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Préparer la zone",
+                  "instruction": "Avec l’adulte, dégage par terre une zone d’environ 1 m sur 2 m et entoure-la de cartons ou de livres. Ferme la porte de la pièce. Marque une ligne de départ avec un bout de papier."
+                },
+                {
+                  "title": "Écrire la séquence",
+                  "instruction": "Ouvre le projet robot. Sous le klaxon de « lorsque le bouton A est pressé », ajoute « déplace Avant à vitesse 40 » (MOVE Motor, Moteurs), puis « pause (ms) 2000 », puis « arrêtez ». Lis ta séquence à voix haute : je klaxonne pour prévenir, j’avance, j’attends 2 secondes, je m’arrête."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis la vitesse, entre 30 et 60, et la pause, entre 1000 et 3000 ms. Écris tes deux nombres et ta prédiction : combien de centimètres le robot va-t-il parcourir ?"
+                },
+                {
+                  "title": "Envoyer et essayer",
+                  "instruction": "Robot sur OFF, envoie le programme, puis débranche le câble. Pose le robot sur la ligne de départ, nez vers l’autre bout de la zone. Mets-le sur ON, appuie une seule fois sur A et relâche, puis recule. Il klaxonne, roule et s’arrête seul. À l’arrêt, des LED peuvent s’allumer : sur les robots récents, « arrêtez » allume des feux de freinage. C’est normal."
+                },
+                {
+                  "title": "Mesurer",
+                  "instruction": "Robot sur OFF. Mesure au mètre ruban la distance parcourue, de la ligne de départ à l’avant du robot, en centimètres. Compare à ta prédiction."
+                },
+                {
+                  "title": "Si ça ne marche pas",
+                  "instruction": "Il ne bouge pas : vérifie l’interrupteur et le sens des piles. Il tourne un peu au lieu d’aller droit : c’est normal, ses deux moteurs ne sont jamais tout à fait pareils. Il va trop loin : raccourcis la pause."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note la vitesse, la pause, ta prédiction et la distance mesurée. Robot sur OFF, dans son garage."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Après A, le robot klaxonne, roule tout droit ou presque, puis s’arrête seul. Ton carnet donne la distance mesurée en centimètres, à côté de ta prédiction.\n\nRaconte à l’adulte, si tu veux : que change une pause deux fois plus longue ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Drive, then stop",
+              "summary": "Program a sequence: when you press A, the robot beeps, drives forward, then stops by itself. Then measure the distance it covers in the test area.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: make the robot drive straight, then stop by itself. A motor turns the electricity from the batteries into movement. A sequence is a list of orders that the program follows in order, from top to bottom.\n\nFor the adult: stay next to the child for the whole session in which the robot drives. The test area is described in the lesson “Meet the robot”."
+                },
+                {
+                  "title": "Safety: the test area and the wheels",
+                  "instruction": "The robot drives only on the floor, in the test area, never on a table: it could fall. The area is away from the stairs, with the room door closed, and no pet or small child inside. Its edges of boxes or books keep the robot in.\n\nA turning wheel can catch hair, a shoelace or a cord, and pinch a finger. Tie your hair back if it is long, and let nothing hang near the robot: no wide sleeves, no scarf, no hoodie cord. Never put a finger near a turning wheel. You pick up the robot only when it has stopped, with both hands, away from the wheels.\n\nIf your hair, a lace or a finger gets caught in a wheel, or if you got pinched: do not pull. Set the switch to OFF if you can reach it, and call the adult. We stop there for today. It is never your fault.\n\nTo stop it before the end of its program, set its switch to OFF, with your fingers away from the wheels. If it does not stop, step back and call the adult.\n\nUSB cable: robot switch to OFF first, and cable unplugged before switching back to ON, as in the lesson “Add the robot’s blocks”.\n\nIf the robot, the board, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault."
+                },
+                {
+                  "title": "Set up the area",
+                  "instruction": "With the adult, clear an area of about 1 m by 2 m on the floor and surround it with boxes or books. Close the room door. Mark a starting line with a scrap of paper."
+                },
+                {
+                  "title": "Write the sequence",
+                  "instruction": "Open the robot project. Under the horn in “on button A pressed”, add “move Forward at speed 40” (MOVE Motor, Motors), then “pause (ms) 2000”, then “stop”. Read your sequence aloud: I beep to warn, I drive forward, I wait 2 seconds, I stop."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose the speed, between 30 and 60, and the pause, between 1000 and 3000 ms. Write your two numbers and your prediction: how many centimetres will the robot cover?"
+                },
+                {
+                  "title": "Send and try",
+                  "instruction": "Robot switch set to OFF, send the program, then unplug the cable. Put the robot on the starting line, nose towards the other end of the area. Set it to ON, press A once and let go, then step back. It beeps, drives and stops by itself. When it stops, some LEDs may light up: on recent robots, “stop” turns on brake lights. That is normal."
+                },
+                {
+                  "title": "Measure",
+                  "instruction": "Robot switch set to OFF. Measure the distance covered with the tape measure, from the starting line to the front of the robot, in centimetres. Compare with your prediction."
+                },
+                {
+                  "title": "If it does not work",
+                  "instruction": "It does not move: check the switch and which way round the batteries are. It turns a little instead of going straight: that is normal, its two motors are never quite the same. It goes too far: shorten the pause."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Write down the speed, the pause, your prediction and the measured distance. Robot switch set to OFF, in its garage."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. After A, the robot beeps, drives straight or nearly, then stops by itself. Your notebook gives the measured distance in centimetres, next to your prediction.\n\nTell the adult, if you like: what does a pause twice as long change?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "turn-on-the-spot",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Tourner sur place",
+              "summary": "Fais tourner le robot sur lui-même avec le bloc « spin », trouve la pause qui donne un quart de tour, puis dessine au sol la forme de ton choix avec une séquence.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : faire tourner le robot sur place d’un quart de tour, comme l’aiguille d’une horloge qui passe de 12 h à 3 h. Pour tourner sur place, une roue avance pendant que l’autre recule.\n\nPour l’adulte : la zone d’essai est la même ; restez à côté de l’enfant pendant toute la séance où le robot roule."
+                },
+                {
+                  "title": "Sécurité : la zone d’essai et les roues",
+                  "instruction": "Le robot roule seulement par terre, dans la zone d’essai entourée de ses bords, loin de l’escalier, porte fermée, sans animal ni petit enfant : sur une table, il pourrait tomber.\n\nCheveux attachés et rien qui pend : une roue qui tourne peut les attraper. Remonte les manches larges, enlève écharpe et cordon de sweat. Jamais de doigt près d’une roue qui tourne ; tu prends le robot arrêté, à deux mains, loin des roues.\n\nSi tes cheveux, un lacet ou un doigt se prennent dans une roue, ou si tu t’es pincé : ne tire pas. Mets l’interrupteur sur OFF si tu l’atteins, et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour l’arrêter avant la fin de son programme, mets son interrupteur sur OFF, les doigts loin des roues. S’il ne s’arrête pas, recule et appelle l’adulte.\n\nCâble USB : interrupteur du robot sur OFF d’abord, et câble débranché avant de remettre sur ON, comme à la leçon « Ajouter les blocs du robot ».\n\nSi le robot, la carte, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Le bloc qui tourne",
+                  "instruction": "Dans le projet robot, dans « lorsque le bouton A est pressé », remplace « déplace Avant » par « spin Droite at vitesse 45 » et mets la pause à 500 ms : c’est le point de départ de Kitronik, à essayer puis ajuster. Ce bloc est à moitié en anglais : spin veut dire « tourner sur soi-même »."
+                },
+                {
+                  "title": "Trouver le quart de tour",
+                  "instruction": "Envoie le programme, robot sur OFF, puis débranche le câble. Pose le robot le nez sur ta ligne de départ, mets-le sur ON, appuie une seule fois sur A et relâche, recule et observe : a-t-il tourné plus ou moins qu’un quart de tour ? Change la pause de 100 ms et recommence, jusqu’au quart de tour."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis une forme à dessiner au sol : un carré, un L ou un zigzag. Empile les blocs : « déplace Avant », une pause, « spin », la pause de ton quart de tour, et ainsi de suite. Clic droit sur un bloc, puis Dupliquer, pour le copier. Finis par « arrêtez »."
+                },
+                {
+                  "title": "Essayer ta forme",
+                  "instruction": "Robot sur OFF, envoie, débranche. Pose le robot dans la zone, mets-le sur ON, appuie une seule fois sur A et relâche, puis recule. Regarde la forme qu’il dessine."
+                },
+                {
+                  "title": "Si ça ne marche pas",
+                  "instruction": "Le quart de tour change d’un essai à l’autre : le sol glisse, ou les piles s’usent. Garde la pause qui marche le plus souvent."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Dessine ta forme dans ton carnet et note la pause de ton quart de tour. Robot sur OFF, dans son garage."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton carnet donne la pause du quart de tour en millisecondes. Après A, le robot dessine ta forme au sol, puis s’arrête seul.\n\nRaconte à l’adulte, si tu veux : ta forme ressemble-t-elle à ton dessin ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Turn on the spot",
+              "summary": "Make the robot turn on the spot with the “spin” block, find the pause that gives a quarter turn, then draw the shape of your choice on the floor with a sequence.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: make the robot turn on the spot by a quarter turn, like a clock hand going from 12 to 3. To turn on the spot, one wheel goes forward while the other goes backward.\n\nFor the adult: the test area is the same; stay next to the child for the whole session in which the robot drives."
+                },
+                {
+                  "title": "Safety: the test area and the wheels",
+                  "instruction": "The robot drives only on the floor, in the test area within its edges, away from the stairs, door closed, with no pet or small child: on a table, it could fall.\n\nHair tied back and nothing hanging: a turning wheel can catch them. Roll up wide sleeves, take off scarves and hoodie cords. Never a finger near a turning wheel; you pick up the robot when it has stopped, with both hands, away from the wheels.\n\nIf your hair, a lace or a finger gets caught in a wheel, or if you got pinched: do not pull. Set the switch to OFF if you can reach it, and call the adult. We stop there for today. It is never your fault.\n\nTo stop it before the end of its program, set its switch to OFF, with your fingers away from the wheels. If it does not stop, step back and call the adult.\n\nUSB cable: robot switch to OFF first, and cable unplugged before switching back to ON, as in the lesson “Add the robot’s blocks”.\n\nIf the robot, the board, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault."
+                },
+                {
+                  "title": "The block that turns",
+                  "instruction": "In the robot project, in “on button A pressed”, replace “move Forward” with “spin Right at speed 45” and set the pause to 500 ms: this is Kitronik’s starting point, to try and then adjust. To spin means to turn round on the spot."
+                },
+                {
+                  "title": "Find the quarter turn",
+                  "instruction": "Send the program, robot switch set to OFF, then unplug the cable. Put the robot with its nose on your starting line, set it to ON, press A once and let go, step back and watch: did it turn more or less than a quarter turn? Change the pause by 100 ms and start again, until you get the quarter turn."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose a shape to draw on the floor: a square, an L or a zigzag. Stack the blocks: “move Forward”, a pause, “spin”, the pause of your quarter turn, and so on. Right-click a block, then Duplicate, to copy it. End with “stop”."
+                },
+                {
+                  "title": "Try your shape",
+                  "instruction": "Robot switch set to OFF, send, unplug. Put the robot in the area, set it to ON, press A once and let go, then step back. Watch the shape it draws."
+                },
+                {
+                  "title": "If it does not work",
+                  "instruction": "The quarter turn changes from one test to the next: the floor is slippery, or the batteries are wearing out. Keep the pause that works most often."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Draw your shape in your notebook and write down the pause of your quarter turn. Robot switch set to OFF, in its garage."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your notebook gives the pause of the quarter turn in milliseconds. After A, the robot draws your shape on the floor, then stops by itself.\n\nTell the adult, if you like: does your shape look like your drawing?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "stop-button",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Mon bouton d’arrêt",
+              "summary": "Crée une variable rouler pour que le robot roule après A et s’arrête quand tu appuies sur B. À l’allumage, il attend : ton programme commence toujours arrêté.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : un robot qui roule tant que tu ne l’arrêtes pas, et un bouton B qui l’arrête. Pour ça, le programme doit se souvenir s’il doit rouler. Une variable est une boîte avec un nom, où le programme range une valeur pour s’en souvenir. La tienne s’appelle rouler et vaut vrai ou faux.\n\nPour l’adulte : restez à côté de l’enfant pendant toute la séance où le robot roule."
+                },
+                {
+                  "title": "Sécurité : le bouton B et les roues",
+                  "instruction": "Le robot roule seulement par terre, dans la zone d’essai entourée de ses bords, loin de l’escalier, porte fermée, sans animal ni petit enfant : sur une table, il pourrait tomber.\n\nCheveux attachés et rien qui pend : une roue qui tourne peut les attraper. Remonte les manches larges, enlève écharpe et cordon de sweat. Jamais de doigt près d’une roue qui tourne ; tu prends le robot arrêté, à deux mains, loin des roues.\n\nSi tes cheveux, un lacet ou un doigt se prennent dans une roue, ou si tu t’es pincé : ne tire pas. Mets l’interrupteur sur OFF si tu l’atteins, et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour l’arrêter, appuie sur B, sur le devant de la carte (vérifie sur ton robot), et relâche, les doigts loin des roues. S’il ne s’arrête pas, mets l’interrupteur sur OFF, ou recule et appelle l’adulte. Avant de soulever le robot, appuie toujours sur B, attends qu’il soit immobile, puis mets l’interrupteur sur OFF : sinon, ses roues peuvent se remettre à tourner dans tes mains.\n\nCâble USB : interrupteur du robot sur OFF d’abord, et câble débranché avant de remettre sur ON, comme à la leçon « Ajouter les blocs du robot ».\n\nSi le robot, la carte, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Créer la variable",
+                  "instruction": "Dans le projet robot, ouvre Variables et clique sur Créer une variable. Nomme-la rouler. Dans « au démarrage », mets « définir rouler à » avec faux, pris dans Logique : à l’allumage, le robot ne roule pas."
+                },
+                {
+                  "title": "Les deux boutons",
+                  "instruction": "Dans « lorsque le bouton A est pressé », garde le klaxon et remplace le reste par « définir rouler à vrai ». Ajoute « lorsque le bouton B est pressé », avec « définir rouler à faux », puis « arrêtez »."
+                },
+                {
+                  "title": "La boucle",
+                  "instruction": "Dans « toujours », mets « si … alors … sinon ». Glisse la variable rouler dans la case du si. Mets « déplace Avant à vitesse 40 » dans alors, et « arrêtez » dans sinon. Lis à voix haute : si je dois rouler, j’avance ; sinon, je m’arrête."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis une icône de départ et une icône d’arrêt, et ajoute « montrer l’icône » dans le bouton A et dans le bouton B. Le premier ordre donné aux moteurs efface l’écran : l’icône d’allumage peut disparaître tout de suite, c’est normal. Note tes icônes dans ton carnet."
+                },
+                {
+                  "title": "Essayer le bouton B",
+                  "instruction": "Robot sur OFF, envoie, débranche le câble. Pose le robot dans la zone et mets-le sur ON : il ne bouge pas. Appuie une seule fois sur A et relâche, puis recule. Avant qu’il touche un bord, appuie sur B, sur le devant de la carte (vérifie sur ton robot), les doigts loin des roues : il s’arrête."
+                },
+                {
+                  "title": "Si ça ne marche pas",
+                  "instruction": "Il ne s’arrête pas, ou il roule dès l’allumage : interrupteur sur OFF, les doigts loin des roues. Puis vérifie que B met rouler à faux, et que « définir rouler à faux » est dans « au démarrage ». Appelle l’adulte avant de rallumer le robot."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note : « bouton d’arrêt B : oui », avec tes deux icônes. Robot sur OFF, dans son garage."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. À l’allumage, le robot ne bouge pas. Après A, il roule ; après B, il s’arrête et montre ton icône d’arrêt.\n\nRaconte à l’adulte, si tu veux : pourquoi un robot a-t-il besoin d’un bouton d’arrêt ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "My stop button",
+              "summary": "Create a variable called drive so that the robot drives after A and stops when you press B. When switched on, it waits: your program always starts stopped.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: a robot that drives until you stop it, and a button B that stops it. For that, the program must remember whether it should drive. A variable is a box with a name, where the program keeps a value to remember it. Yours is called drive and is true or false.\n\nFor the adult: stay next to the child for the whole session in which the robot drives."
+                },
+                {
+                  "title": "Safety: button B and the wheels",
+                  "instruction": "The robot drives only on the floor, in the test area within its edges, away from the stairs, door closed, with no pet or small child: on a table, it could fall.\n\nHair tied back and nothing hanging: a turning wheel can catch them. Roll up wide sleeves, take off scarves and hoodie cords. Never a finger near a turning wheel; you pick up the robot when it has stopped, with both hands, away from the wheels.\n\nIf your hair, a lace or a finger gets caught in a wheel, or if you got pinched: do not pull. Set the switch to OFF if you can reach it, and call the adult. We stop there for today. It is never your fault.\n\nTo stop it, press B, on the front of the board (check on your robot), and let go, with your fingers away from the wheels. If it does not stop, set the switch to OFF, or step back and call the adult. Before lifting the robot, always press B, wait until it is still, then set the switch to OFF: otherwise, its wheels can start turning again in your hands.\n\nUSB cable: robot switch to OFF first, and cable unplugged before switching back to ON, as in the lesson “Add the robot’s blocks”.\n\nIf the robot, the board, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault."
+                },
+                {
+                  "title": "Create the variable",
+                  "instruction": "In the robot project, open Variables and click Make a Variable. Name it drive. In “on start”, put “set drive to” with false, taken from Logic: when switched on, the robot does not drive."
+                },
+                {
+                  "title": "The two buttons",
+                  "instruction": "In “on button A pressed”, keep the horn and replace the rest with “set drive to true”. Add “on button B pressed”, with “set drive to false”, then “stop”."
+                },
+                {
+                  "title": "The loop",
+                  "instruction": "In “forever”, put “if … then … else”. Drag the variable drive into the slot of the if. Put “move Forward at speed 40” in then, and “stop” in else. Read aloud: if I must drive, I go forward; otherwise, I stop."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose a start icon and a stop icon, and add “show icon” to button A and to button B. The first order given to the motors clears the screen: the start-up icon may disappear straight away, that is normal. Write your icons in your notebook."
+                },
+                {
+                  "title": "Try button B",
+                  "instruction": "Robot switch set to OFF, send, unplug the cable. Put the robot in the area and set it to ON: it does not move. Press A once and let go, then step back. Before it touches an edge, press B, on the front of the board (check on your robot), with your fingers away from the wheels: it stops."
+                },
+                {
+                  "title": "If it does not work",
+                  "instruction": "It does not stop, or it drives as soon as it is switched on: switch to OFF, with your fingers away from the wheels. Then check that B sets drive to false, and that “set drive to false” is in “on start”. Call the adult before you switch the robot on again."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Write: “stop button B: yes”, with your two icons. Robot switch set to OFF, in its garage."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. When switched on, the robot does not move. After A, it drives; after B, it stops and shows your stop icon.\n\nTell the adult, if you like: why does a robot need a stop button?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "see-obstacles",
+      "translations": {
+        "fr": {
+          "title": "Voir les obstacles"
+        },
+        "en": {
+          "title": "See obstacles"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "measure-distance",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Mesurer une distance",
+              "summary": "Affiche sur la carte la distance que mesure le capteur à ultrasons, et compare-la à ta règle à 10, 20 et 30 cm, puis pour trois objets que tu choisis.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : lire la distance que mesure le capteur à ultrasons, en centimètres, et la comparer à une vraie mesure. Le capteur envoie un son trop aigu pour tes oreilles et compte le temps que met son écho à revenir. Plus l’objet est loin, plus l’écho met de temps.\n\nPour l’adulte : ce programme ne commande pas les moteurs."
+                },
+                {
+                  "title": "Sécurité : la carte, les piles et l’écran",
+                  "instruction": "Ce programme ne contient aucun bloc moteur : les roues ne tournent pas. Le robot reste quand même par terre.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires. Jamais d’objet en métal sur la carte ni sur le circuit du robot : ça peut brûler ou mettre le feu.\n\nCâble USB : interrupteur du robot sur OFF d’abord, et câble débranché avant de remettre sur ON, comme à la leçon « Ajouter les blocs du robot ».\n\nSi le robot, la carte, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre."
+                },
+                {
+                  "title": "Le programme de mesure",
+                  "instruction": "Crée un nouveau projet, nomme-le mesure-distance et ajoute l’extension kitronik-move-motor, comme à la leçon « Ajouter les blocs du robot ». Dans « toujours », mets « montrer nombre », avec « mesurer la distance » dedans (MOVE Motor, Détecteurs)."
+                },
+                {
+                  "title": "Envoyer",
+                  "instruction": "Robot sur OFF, envoie le programme, puis débranche le câble. Pose le robot par terre et mets-le sur ON. La carte fait défiler un nombre : la distance en centimètres."
+                },
+                {
+                  "title": "Mesurer à la règle",
+                  "instruction": "Pose une boîte en carton droit devant le robot, à 10 cm de l’avant du capteur, mesurés à la règle. Lis le nombre de la carte et note-le. Recommence à 20 cm, puis à 30 cm."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis trois autres objets à poser à 20 cm, par exemple un livre, un coussin et une peluche. Note pour chacun le nombre de la carte. Lequel le capteur voit-il le moins bien ?"
+                },
+                {
+                  "title": "Si la carte montre 0",
+                  "instruction": "0 veut dire : je n’ai pas entendu d’écho. Ça arrive quand rien n’est devant le capteur, quand l’objet est très loin, à plus de 3 m environ, ou quand il est mou ou de biais. Tout près, à moins de quelques centimètres, la mesure n’est pas fiable non plus. Retiens-le pour la leçon suivante."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Ton carnet a un tableau à deux colonnes : distance à la règle, nombre de la carte. Robot sur OFF, dans son garage."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton carnet compare la règle et la carte à 10, 20 et 30 cm, et pour trois objets de ton choix. Tu sais que 0 veut dire « pas d’écho ».\n\nRaconte à l’adulte, si tu veux : quel objet a surpris le capteur ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Measure a distance",
+              "summary": "Show on the board the distance measured by the ultrasonic sensor, and compare it with your ruler at 10, 20 and 30 cm, then for three objects you choose.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: read the distance measured by the ultrasonic sensor, in centimetres, and compare it with a real measurement. The sensor sends a sound too high for your ears and counts how long its echo takes to come back. The further away the object, the longer the echo takes.\n\nFor the adult: this program does not control the motors."
+                },
+                {
+                  "title": "Safety: the board, the batteries and the screen",
+                  "instruction": "This program has no motor block: the wheels do not turn. The robot still stays on the floor.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts. Never a metal object on the board or on the robot’s circuit: it can cause a burn or a fire.\n\nUSB cable: robot switch to OFF first, and cable unplugged before switching back to ON, as in the lesson “Add the robot’s blocks”.\n\nIf the robot, the board, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window."
+                },
+                {
+                  "title": "The measuring program",
+                  "instruction": "Create a new project, name it distance-meter and add the kitronik-move-motor extension, as in the lesson “Add the robot’s blocks”. In “forever”, put “show number”, with “measure distance” inside it (MOVE Motor, Sensors)."
+                },
+                {
+                  "title": "Send",
+                  "instruction": "Robot switch set to OFF, send the program, then unplug the cable. Put the robot on the floor and set it to ON. The board scrolls a number: the distance in centimetres."
+                },
+                {
+                  "title": "Measure with the ruler",
+                  "instruction": "Put a cardboard box straight in front of the robot, 10 cm from the front of the sensor, measured with the ruler. Read the board’s number and write it down. Do it again at 20 cm, then at 30 cm."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose three other objects to put at 20 cm, for example a book, a cushion and a soft toy. For each one, write down the board’s number. Which one does the sensor see least well?"
+                },
+                {
+                  "title": "If the board shows 0",
+                  "instruction": "0 means: I did not hear an echo. It happens when nothing is in front of the sensor, when the object is very far, more than about 3 m away, or when it is soft or at an angle. Very close, under a few centimetres, the measurement is not reliable either. Remember it for the next lesson."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Your notebook has a two-column table: distance with the ruler, board’s number. Robot switch set to OFF, in its garage."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your notebook compares the ruler and the board at 10, 20 and 30 cm, and for three objects of your choice. You know that 0 means “no echo”.\n\nTell the adult, if you like: which object surprised the sensor?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "stop-at-the-wall",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "S’arrêter devant le mur",
+              "summary": "Le robot roule et s’arrête tout seul quand le capteur à ultrasons voit un mur plus près que ton seuil. Tu choisis ce seuil et tu mesures l’écart à la règle.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : un robot qui décide seul de s’arrêter devant un mur. Comme pour ta veilleuse, une condition compare une mesure à ton seuil : si la distance est plus petite que le seuil, il s’arrête.\n\nPour l’adulte : restez à côté de l’enfant pendant toute la séance où le robot roule, et rappelez la règle : on appuie sur B, on attend que le robot soit immobile, puis on met l’interrupteur sur OFF avant de le soulever."
+                },
+                {
+                  "title": "Sécurité : le bouton B avant de soulever",
+                  "instruction": "Le robot roule seulement par terre, dans la zone d’essai entourée de ses bords, loin de l’escalier, porte fermée, sans animal ni petit enfant : sur une table, il pourrait tomber.\n\nCheveux attachés et rien qui pend : une roue qui tourne peut les attraper. Remonte les manches larges, enlève écharpe et cordon de sweat. Jamais de doigt près d’une roue qui tourne ; tu prends le robot arrêté, à deux mains, loin des roues.\n\nSi tes cheveux, un lacet ou un doigt se prennent dans une roue, ou si tu t’es pincé : ne tire pas. Mets l’interrupteur sur OFF si tu l’atteins, et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour l’arrêter, appuie sur B, sur le devant de la carte (vérifie sur ton robot), et relâche, les doigts loin des roues. S’il ne s’arrête pas, mets l’interrupteur sur OFF, ou recule et appelle l’adulte. Avant de soulever le robot, appuie toujours sur B, attends qu’il soit immobile, puis mets l’interrupteur sur OFF : sinon, ses roues peuvent se remettre à tourner dans tes mains.\n\nIci, c’est important : un robot arrêté devant un mur repart dès qu’il ne le voit plus. Si tu le soulèves sans appuyer sur B, ses roues peuvent tourner dans tes mains.\n\nTa main devant le capteur à ultrasons peut aussi faire s’arrêter ou reculer le robot : c’est normal.\n\nCâble USB : interrupteur du robot sur OFF d’abord, et câble débranché avant de remettre sur ON, comme à la leçon « Ajouter les blocs du robot ».\n\nSi le robot, la carte, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Ouvrir le projet robot",
+                  "instruction": "Ouvre le projet robot dans Mes projets. Garde « au démarrage », les boutons A et B et la variable rouler."
+                },
+                {
+                  "title": "Ajouter la condition",
+                  "instruction": "Dans « toujours », dans la partie alors du « si rouler », remplace « déplace Avant » par un deuxième « si … alors … sinon ». Mets dans sa case la comparaison « < » de Logique : à gauche « mesurer la distance », à droite ton seuil. Mets « arrêtez » dans alors et « déplace Avant à vitesse 40 » dans sinon."
+                },
+                {
+                  "title": "Lire le programme",
+                  "instruction": "Lis à voix haute : si je dois rouler, alors : si le mur est plus près que mon seuil, je m’arrête, sinon j’avance. Si le capteur n’entend pas d’écho, il donne 0, plus petit que ton seuil : le robot s’arrête aussi. C’est prudent."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis ton seuil, entre 10 et 30 cm, avec ton tableau de la leçon « Mesurer une distance ». Écris-le, avec ta prédiction : à combien de centimètres du mur le robot s’arrêtera-t-il ?"
+                },
+                {
+                  "title": "Essayer",
+                  "instruction": "Robot sur OFF, envoie, débranche. Pose le robot à 1 m d’un bord en carton, nez vers lui. Mets-le sur ON, appuie une seule fois sur A et relâche, puis recule. Il roule, puis s’arrête devant le carton. Avant de le reprendre, appuie sur B, attends qu’il soit immobile, puis mets l’interrupteur sur OFF."
+                },
+                {
+                  "title": "Mesurer l’écart",
+                  "instruction": "Mesure à la règle l’écart entre le carton et l’avant du robot. Fais trois essais et note les trois écarts. À chaque essai : B, robot immobile, OFF, repose le robot à 1 m, ON, puis A. S’arrête-t-il plus près ou plus loin que ton seuil ?"
+                },
+                {
+                  "title": "Si ça ne marche pas",
+                  "instruction": "Il ne part pas : la distance est peut-être sous ton seuil, ou 0. Appuie sur B, attends qu’il soit immobile, mets l’interrupteur sur OFF, puis éloigne-le du carton, à deux mains, loin des roues. Remets sur ON et appuie de nouveau sur A. Il touche le carton : appuie sur B, puis augmente le seuil ou baisse la vitesse."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Après A, le robot roule et s’arrête seul devant le carton, sans le toucher. Ton carnet donne ton seuil et les trois écarts mesurés en centimètres.\n\nRaconte à l’adulte, si tu veux : qu’est-ce qui ressemble à ta veilleuse dans ce programme ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Stop in front of the wall",
+              "summary": "The robot drives and stops by itself when the ultrasonic sensor sees a wall closer than your threshold. You choose this threshold and measure the gap with the ruler.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: a robot that decides by itself to stop in front of a wall. As for your night light, a condition compares a measurement with your threshold: if the distance is smaller than the threshold, it stops.\n\nFor the adult: stay next to the child for the whole session in which the robot drives, and repeat the rule: press B, wait until the robot is still, then set the switch to OFF before lifting it."
+                },
+                {
+                  "title": "Safety: button B before lifting",
+                  "instruction": "The robot drives only on the floor, in the test area within its edges, away from the stairs, door closed, with no pet or small child: on a table, it could fall.\n\nHair tied back and nothing hanging: a turning wheel can catch them. Roll up wide sleeves, take off scarves and hoodie cords. Never a finger near a turning wheel; you pick up the robot when it has stopped, with both hands, away from the wheels.\n\nIf your hair, a lace or a finger gets caught in a wheel, or if you got pinched: do not pull. Set the switch to OFF if you can reach it, and call the adult. We stop there for today. It is never your fault.\n\nTo stop it, press B, on the front of the board (check on your robot), and let go, with your fingers away from the wheels. If it does not stop, set the switch to OFF, or step back and call the adult. Before lifting the robot, always press B, wait until it is still, then set the switch to OFF: otherwise, its wheels can start turning again in your hands.\n\nThis matters here: a robot stopped in front of a wall drives off again as soon as it no longer sees it. If you lift it without pressing B, its wheels can turn in your hands.\n\nYour hand in front of the ultrasonic sensor can also make the robot stop or back up: that is normal.\n\nUSB cable: robot switch to OFF first, and cable unplugged before switching back to ON, as in the lesson “Add the robot’s blocks”.\n\nIf the robot, the board, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault."
+                },
+                {
+                  "title": "Open the robot project",
+                  "instruction": "Open the robot project in My Projects. Keep “on start”, buttons A and B and the variable drive."
+                },
+                {
+                  "title": "Add the condition",
+                  "instruction": "In “forever”, in the then part of “if drive”, replace “move Forward” with a second “if … then … else”. Put the “<” comparison from Logic in its slot: “measure distance” on the left, your threshold on the right. Put “stop” in then and “move Forward at speed 40” in else."
+                },
+                {
+                  "title": "Read the program",
+                  "instruction": "Read aloud: if I must drive, then: if the wall is closer than my threshold, I stop, otherwise I go forward. If the sensor hears no echo, it gives 0, smaller than your threshold: the robot stops too. That is cautious."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose your threshold, between 10 and 30 cm, with your table from the lesson “Measure a distance”. Write it down, with your prediction: how many centimetres from the wall will the robot stop?"
+                },
+                {
+                  "title": "Try",
+                  "instruction": "Robot switch set to OFF, send, unplug. Put the robot 1 m from a cardboard edge, nose towards it. Set it to ON, press A once and let go, then step back. It drives, then stops in front of the cardboard. Before you pick it up, press B, wait until it is still, then set the switch to OFF."
+                },
+                {
+                  "title": "Measure the gap",
+                  "instruction": "Measure the gap between the cardboard and the front of the robot with the ruler. Do three tests and write down the three gaps. For each test: B, robot still, OFF, put the robot back 1 m away, ON, then A. Does it stop closer or further than your threshold?"
+                },
+                {
+                  "title": "If it does not work",
+                  "instruction": "It does not start: the distance may be below your threshold, or 0. Press B, wait until it is still, set the switch to OFF, then move it away from the cardboard, with both hands, away from the wheels. Set it to ON and press A again. It touches the cardboard: press B, then raise the threshold or lower the speed."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. After A, the robot drives and stops by itself in front of the cardboard, without touching it. Your notebook gives your threshold and the three gaps measured in centimetres.\n\nTell the adult, if you like: what in this program is like your night light?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "avoid-obstacles",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Éviter les obstacles",
+              "summary": "Au lieu de s’arrêter devant le mur, ton robot recule, tourne du côté que tu choisis et repart : il se promène seul dans la zone d’essai.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : un robot qui évite les murs tout seul. Quand la condition est vraie, il ne s’arrête plus : il fait une petite séquence, reculer puis tourner, et repart.\n\nPour l’adulte : restez à côté de l’enfant pendant toute la séance où le robot roule."
+                },
+                {
+                  "title": "Sécurité : le bouton B avant de soulever",
+                  "instruction": "Le robot roule seulement par terre, dans la zone d’essai entourée de ses bords, loin de l’escalier, porte fermée, sans animal ni petit enfant : sur une table, il pourrait tomber.\n\nCheveux attachés et rien qui pend : une roue qui tourne peut les attraper. Remonte les manches larges, enlève écharpe et cordon de sweat. Jamais de doigt près d’une roue qui tourne ; tu prends le robot arrêté, à deux mains, loin des roues.\n\nSi tes cheveux, un lacet ou un doigt se prennent dans une roue, ou si tu t’es pincé : ne tire pas. Mets l’interrupteur sur OFF si tu l’atteins, et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour l’arrêter, appuie sur B, sur le devant de la carte (vérifie sur ton robot), et relâche, les doigts loin des roues. S’il ne s’arrête pas, mets l’interrupteur sur OFF, ou recule et appelle l’adulte. Avant de soulever le robot, appuie toujours sur B, attends qu’il soit immobile, puis mets l’interrupteur sur OFF : sinon, ses roues peuvent se remettre à tourner dans tes mains.\n\nSi tu appuies sur B pendant qu’il recule, il s’arrête, et ton programme ne lance pas le quart de tour : il ne tourne que si rouler vaut encore vrai. Par prudence : appuie sur B, attends qu’il soit immobile, compte jusqu’à trois, puis mets l’interrupteur sur OFF avant de le prendre.\n\nTa main devant le capteur à ultrasons peut aussi faire s’arrêter ou reculer le robot : c’est normal.\n\nCâble USB : interrupteur du robot sur OFF d’abord, et câble débranché avant de remettre sur ON, comme à la leçon « Ajouter les blocs du robot ».\n\nSi le robot, la carte, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Remplacer l’arrêt",
+                  "instruction": "Dans le projet robot, dans la partie alors du deuxième si, remplace « arrêtez » par : « déplace Inverse à vitesse 40 », « pause (ms) 500 », puis un nouveau « si rouler alors », qui contient « spin Droite at vitesse 45 » et « pause (ms) » avec la pause de ton quart de tour. Ce si vérifie encore rouler avant de tourner : si tu as appuyé sur B pendant le recul, le robot ne tourne pas."
+                },
+                {
+                  "title": "Lire le programme",
+                  "instruction": "Lis à voix haute : si le mur est trop près, je recule une demi-seconde ; si je dois encore rouler, je tourne d’un quart de tour ; puis je regarde encore."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis : tourner toujours à droite, toujours à gauche, ou une idée à toi, comme un demi-tour. Garde ton virage dans le « si rouler ». Change aussi ton seuil si tu veux. Note ton choix."
+                },
+                {
+                  "title": "Essayer",
+                  "instruction": "Robot sur OFF, envoie, débranche. Pose le robot au milieu de la zone, mets-le sur ON, appuie une seule fois sur A et relâche, puis recule. Laisse-le se promener environ une minute, puis appuie sur B."
+                },
+                {
+                  "title": "Observer",
+                  "instruction": "Regarde où il se coince : dans un coin, devant un objet mou, devant un bord trop bas ? Note-le dans ton carnet."
+                },
+                {
+                  "title": "Si ça ne marche pas",
+                  "instruction": "Il tourne sans avancer : le capteur entend 0 ou voit un mur trop près. Appuie sur B, attends qu’il soit immobile, mets l’interrupteur sur OFF, puis éloigne-le des bords et vérifie ton seuil. Il se coince dans un coin : appuie sur B, puis essaie un demi-tour, avec une pause deux fois plus longue."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note ton choix de virage, ton seuil et les endroits où il se coince. Robot sur OFF, dans son garage."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Pendant environ une minute, le robot roule, recule et tourne devant chaque bord sans rester appuyé dessus, puis s’arrête quand tu appuies sur B.\n\nRaconte à l’adulte, si tu veux : que changerais-tu pour qu’il ne se coince plus ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Avoid obstacles",
+              "summary": "Instead of stopping in front of the wall, your robot backs up, turns to the side you choose and drives off again: it wanders on its own in the test area.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: a robot that avoids walls on its own. When the condition is true, it no longer stops: it runs a short sequence, back up then turn, and drives off again.\n\nFor the adult: stay next to the child for the whole session in which the robot drives."
+                },
+                {
+                  "title": "Safety: button B before lifting",
+                  "instruction": "The robot drives only on the floor, in the test area within its edges, away from the stairs, door closed, with no pet or small child: on a table, it could fall.\n\nHair tied back and nothing hanging: a turning wheel can catch them. Roll up wide sleeves, take off scarves and hoodie cords. Never a finger near a turning wheel; you pick up the robot when it has stopped, with both hands, away from the wheels.\n\nIf your hair, a lace or a finger gets caught in a wheel, or if you got pinched: do not pull. Set the switch to OFF if you can reach it, and call the adult. We stop there for today. It is never your fault.\n\nTo stop it, press B, on the front of the board (check on your robot), and let go, with your fingers away from the wheels. If it does not stop, set the switch to OFF, or step back and call the adult. Before lifting the robot, always press B, wait until it is still, then set the switch to OFF: otherwise, its wheels can start turning again in your hands.\n\nIf you press B while it is backing up, it stops, and your program does not start the quarter turn: it only turns if drive is still true. To be careful: press B, wait until it is still, count to three, then set the switch to OFF before you pick it up.\n\nYour hand in front of the ultrasonic sensor can also make the robot stop or back up: that is normal.\n\nUSB cable: robot switch to OFF first, and cable unplugged before switching back to ON, as in the lesson “Add the robot’s blocks”.\n\nIf the robot, the board, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault."
+                },
+                {
+                  "title": "Replace the stop",
+                  "instruction": "In the robot project, in the then part of the second if, replace “stop” with: “move Reverse at speed 40”, “pause (ms) 500”, then a new “if drive then”, which holds “spin Right at speed 45” and “pause (ms)” with the pause of your quarter turn. This if checks drive again before turning: if you pressed B during the backing up, the robot does not turn."
+                },
+                {
+                  "title": "Read the program",
+                  "instruction": "Read aloud: if the wall is too close, I back up for half a second; if I must still drive, I turn by a quarter turn; then I look again."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose: always turn right, always turn left, or an idea of your own, such as a half turn. Keep your turn inside the “if drive”. Change your threshold too if you like. Write down your choice."
+                },
+                {
+                  "title": "Try",
+                  "instruction": "Robot switch set to OFF, send, unplug. Put the robot in the middle of the area, set it to ON, press A once and let go, then step back. Let it wander for about a minute, then press B."
+                },
+                {
+                  "title": "Watch",
+                  "instruction": "Watch where it gets stuck: in a corner, in front of a soft object, in front of an edge that is too low? Write it in your notebook."
+                },
+                {
+                  "title": "If it does not work",
+                  "instruction": "It turns without moving forward: the sensor hears 0 or sees a wall too close. Press B, wait until it is still, set the switch to OFF, then move it away from the edges and check your threshold. It gets stuck in a corner: press B, then try a half turn, with a pause twice as long."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Write down your choice of turn, your threshold and the places where it gets stuck. Robot switch set to OFF, in its garage."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. For about a minute, the robot drives, backs up and turns in front of each edge without staying pressed against it, then stops when you press B.\n\nTell the adult, if you like: what would you change so that it no longer gets stuck?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "follow-a-line",
+      "translations": {
+        "fr": {
+          "title": "Suivre une ligne"
+        },
+        "en": {
+          "title": "Follow a line"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "read-the-floor",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Lire le sol",
+              "summary": "Fabrique une piste avec du ruban noir sur du papier blanc, affiche sur la carte la valeur d’un capteur de ligne et choisis un seuil entre le blanc et le noir.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : savoir ce que voit un capteur de ligne. Il mesure la lumière que renvoie le sol : beaucoup sur du blanc, peu sur du noir. Sa valeur va de 0 à 1023 : petite sur le noir, grande sur le blanc.\n\nPour l’adulte : la piste se fait sur du papier ou du carton, pas directement sur le sol, pour que le ruban ne l’abîme pas."
+                },
+                {
+                  "title": "Sécurité : les ciseaux, la piste et la carte",
+                  "instruction": "Pour couper le ruban, utilise des ciseaux à bouts ronds, la lame tournée loin de toi et de tes doigts. La piste au sol peut faire glisser : marche autour, pas dessus, et range-la à la fin.\n\nCe programme ne contient aucun bloc moteur : les roues ne tournent pas. Le robot reste quand même par terre.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires. Jamais d’objet en métal sur la carte ni sur le circuit du robot : ça peut brûler ou mettre le feu.\n\nCâble USB : interrupteur du robot sur OFF d’abord, et câble débranché avant de remettre sur ON, comme à la leçon « Ajouter les blocs du robot ».\n\nSi le robot, la carte, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Fabriquer la piste",
+                  "instruction": "Assemble par terre de grandes feuilles blanches ou un carton clair. Colle dessus une boucle de ruban isolant noir, large de 1 à 2 cm, avec des virages larges et sans angle pointu."
+                },
+                {
+                  "title": "Le programme",
+                  "instruction": "Crée un projet capteur-ligne avec l’extension kitronik-move-motor. Dans « toujours », mets « montrer nombre » avec « Gauche ligne suivant la valeur du capteur » dedans (Détecteurs). Ce nom est mal traduit : il veut dire « valeur du capteur de ligne gauche »."
+                },
+                {
+                  "title": "Mesurer le blanc et le noir",
+                  "instruction": "Robot sur OFF, envoie, débranche, puis mets-le sur ON. Pose le robot sur le blanc et note le nombre. Déplace-le pour que son capteur gauche soit au-dessus du ruban, et note encore."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis ton seuil : un nombre entre ta valeur du noir et ta valeur du blanc. Écris-le, avec la raison de ton choix. Choisis aussi la forme de ta piste, si tu veux la changer."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note : valeur du blanc, valeur du noir, ton seuil. Dessine ta piste. Robot sur OFF ; la piste peut rester à plat, hors du passage."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. La valeur du capteur est plus petite sur le ruban noir que sur le blanc, et ton seuil est entre les deux. Ta piste est une boucle fermée.\n\nRaconte à l’adulte, si tu veux : en quoi ce seuil ressemble-t-il à celui de ta veilleuse ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Read the floor",
+              "summary": "Make a track with black tape on white paper, show the value of a line sensor on the board and choose a threshold between white and black.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: find out what a line sensor sees. It measures the light sent back by the floor: a lot on white, little on black. Its value goes from 0 to 1023: small on black, large on white.\n\nFor the adult: the track is made on paper or cardboard, not straight on the floor, so that the tape does not damage it."
+                },
+                {
+                  "title": "Safety: the scissors, the track and the board",
+                  "instruction": "To cut the tape, use round-tipped scissors, with the blade pointing away from you and your fingers. The track on the floor can make you slip: walk around it, not on it, and put it away at the end.\n\nThis program has no motor block: the wheels do not turn. The robot still stays on the floor.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts. Never a metal object on the board or on the robot’s circuit: it can cause a burn or a fire.\n\nUSB cable: robot switch to OFF first, and cable unplugged before switching back to ON, as in the lesson “Add the robot’s blocks”.\n\nIf the robot, the board, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault."
+                },
+                {
+                  "title": "Make the track",
+                  "instruction": "Put large white sheets or a light-coloured piece of cardboard together on the floor. Stick a loop of black insulating tape on it, 1 to 2 cm wide, with wide bends and no sharp corner."
+                },
+                {
+                  "title": "The program",
+                  "instruction": "Create a project called line-sensor with the kitronik-move-motor extension. In “forever”, put “show number” with “Left line following sensor value” inside it (Sensors). This block gives the value of the left line sensor."
+                },
+                {
+                  "title": "Measure white and black",
+                  "instruction": "Robot switch set to OFF, send, unplug, then set it to ON. Put the robot on the white and write down the number. Move it so that its left sensor is over the tape, and write it down again."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose your threshold: a number between your black value and your white value. Write it down, with the reason for your choice. Choose the shape of your track too, if you want to change it."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Write down: white value, black value, your threshold. Draw your track. Robot switch set to OFF; the track can stay flat, out of the way."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The sensor value is smaller on the black tape than on the white, and your threshold is between the two. Your track is a closed loop.\n\nTell the adult, if you like: how is this threshold like the one of your night light?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "line-arrows",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Le robot montre le chemin",
+              "summary": "Avec ses deux capteurs de ligne, la carte montre une flèche vers la ligne quand tu déplaces le robot à la main au-dessus de la piste. Les roues ne tournent pas encore.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : décider de quel côté tourner. Quand la ligne passe sous le capteur gauche, le robot doit tourner à gauche pour la retrouver. Tu vas écrire cette décision avec « sinon si » : un si qui pose une deuxième question quand la première répond non.\n\nPour l’adulte : Kitronik propose ce test à la main avant de faire rouler le robot."
+                },
+                {
+                  "title": "Sécurité : le robot à la main",
+                  "instruction": "Ce programme ne contient aucun bloc moteur : les roues ne tournent pas. Déplace le robot doucement, à deux mains, loin des roues.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires. Jamais d’objet en métal sur la carte ni sur le circuit du robot : ça peut brûler ou mettre le feu.\n\nCâble USB : interrupteur du robot sur OFF d’abord, et câble débranché avant de remettre sur ON, comme à la leçon « Ajouter les blocs du robot ».\n\nSi le robot, la carte, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre."
+                },
+                {
+                  "title": "Créer le projet",
+                  "instruction": "Crée un projet suivre-ligne avec l’extension kitronik-move-motor. Dans « toujours », mets « si … alors … sinon », puis clique sur le + du bloc : une ligne « sinon si » apparaît."
+                },
+                {
+                  "title": "Les deux questions",
+                  "instruction": "Dans la case du si, mets la comparaison « < » de Logique : « Gauche ligne suivant la valeur du capteur » à gauche, ton seuil à droite. Dans la case du sinon si, la même chose avec Droite."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Dessine tes trois flèches avec « montrer LEDs » : vers la gauche dans le si, vers la droite dans le sinon si, tout droit dans le sinon."
+                },
+                {
+                  "title": "Tester à la main",
+                  "instruction": "Robot sur OFF, envoie, débranche, puis mets-le sur ON. Pose le robot sur la piste, la ligne entre ses deux capteurs : flèche tout droit. Glisse-le doucement vers la droite : la ligne passe sous le capteur gauche, flèche gauche. Essaie de l’autre côté."
+                },
+                {
+                  "title": "Si ça ne marche pas",
+                  "instruction": "Toujours la même flèche : vérifie ton seuil et le signe <. Les flèches sont inversées : échange Gauche et Droite."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note : « flèches : oui ». Robot sur OFF, dans son garage."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ligne entre les capteurs : flèche tout droit. Ligne sous le capteur gauche : flèche gauche ; sous le capteur droit : flèche droite. Les roues n’ont pas tourné.\n\nRaconte à l’adulte, si tu veux : pourquoi tester à la main avant de rouler ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "The robot shows the way",
+              "summary": "With its two line sensors, the board shows an arrow towards the line when you move the robot by hand over the track. The wheels do not turn yet.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: decide which way to turn. When the line passes under the left sensor, the robot must turn left to find it again. You will write this decision with “else if”: an if that asks a second question when the first one answers no.\n\nFor the adult: Kitronik suggests this test by hand before letting the robot drive."
+                },
+                {
+                  "title": "Safety: the robot by hand",
+                  "instruction": "This program has no motor block: the wheels do not turn. Move the robot gently, with both hands, away from the wheels.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts. Never a metal object on the board or on the robot’s circuit: it can cause a burn or a fire.\n\nUSB cable: robot switch to OFF first, and cable unplugged before switching back to ON, as in the lesson “Add the robot’s blocks”.\n\nIf the robot, the board, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window."
+                },
+                {
+                  "title": "Create the project",
+                  "instruction": "Create a project called line-follower with the kitronik-move-motor extension. In “forever”, put “if … then … else”, then click the + on the block: an “else if” line appears."
+                },
+                {
+                  "title": "The two questions",
+                  "instruction": "In the slot of the if, put the “<” comparison from Logic: “Left line following sensor value” on the left, your threshold on the right. In the slot of the else if, the same thing with Right."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Draw your three arrows with “show leds”: to the left in the if, to the right in the else if, straight ahead in the else."
+                },
+                {
+                  "title": "Test by hand",
+                  "instruction": "Robot switch set to OFF, send, unplug, then set it to ON. Put the robot on the track, with the line between its two sensors: straight arrow. Slide it gently to the right: the line passes under the left sensor, left arrow. Try the other side."
+                },
+                {
+                  "title": "If it does not work",
+                  "instruction": "Always the same arrow: check your threshold and the < sign. The arrows are the wrong way round: swap Left and Right."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Write: “arrows: yes”. Robot switch set to OFF, in its garage."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Line between the sensors: straight arrow. Line under the left sensor: left arrow; under the right sensor: right arrow. The wheels did not turn.\n\nTell the adult, if you like: why test by hand before driving?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "follow-the-line",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Suivre la ligne",
+              "summary": "Remplace les flèches par des ordres donnés à chaque moteur, remets ton bouton d’arrêt, et regarde ton robot suivre la piste tout seul.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : un robot qui suit la piste. Pour tourner un peu, il arrête un moteur et fait tourner l’autre : tu vas commander chaque moteur séparément.\n\nPour l’adulte : restez à côté de l’enfant pendant toute la séance où le robot roule. Kitronik compare les deux capteurs entre eux ; ce parcours utilise un seuil, comme la veilleuse."
+                },
+                {
+                  "title": "Sécurité : le bouton B avant de soulever",
+                  "instruction": "La piste est posée dans la zone d’essai, entourée de ses bords.\n\nLe robot roule seulement par terre, dans la zone d’essai entourée de ses bords, loin de l’escalier, porte fermée, sans animal ni petit enfant : sur une table, il pourrait tomber.\n\nCheveux attachés et rien qui pend : une roue qui tourne peut les attraper. Remonte les manches larges, enlève écharpe et cordon de sweat. Jamais de doigt près d’une roue qui tourne ; tu prends le robot arrêté, à deux mains, loin des roues.\n\nSi tes cheveux, un lacet ou un doigt se prennent dans une roue, ou si tu t’es pincé : ne tire pas. Mets l’interrupteur sur OFF si tu l’atteins, et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour l’arrêter, appuie sur B, sur le devant de la carte (vérifie sur ton robot), et relâche, les doigts loin des roues. S’il ne s’arrête pas, mets l’interrupteur sur OFF, ou recule et appelle l’adulte. Avant de soulever le robot, appuie toujours sur B, attends qu’il soit immobile, puis mets l’interrupteur sur OFF : sinon, ses roues peuvent se remettre à tourner dans tes mains.\n\nCâble USB : interrupteur du robot sur OFF d’abord, et câble débranché avant de remettre sur ON, comme à la leçon « Ajouter les blocs du robot ».\n\nSi le robot, la carte, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Remettre le bouton d’arrêt",
+                  "instruction": "Dans suivre-ligne, crée la variable rouler, comme dans « Mon bouton d’arrêt » : faux au démarrage, vrai avec A, faux puis « arrêtez » avec B. Dans « toujours », mets un « si rouler alors … sinon arrêtez », et glisse ton bloc des flèches dans sa partie alors."
+                },
+                {
+                  "title": "Remplacer les flèches",
+                  "instruction": "Flèche gauche : « éteignez Gauche moteur » et « allumer Droite moteur direction Avant vitesse 30 ». Flèche droite : l’inverse. Tout droit : « déplace Avant à vitesse 30 ». Retire les « montrer LEDs » : Kitronik dit qu’ils ralentissent le programme."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis ta vitesse, entre 30 et 40, la même dans les trois cas. Kitronik utilise 30. Note-la, avec ta prédiction : jusqu’où le robot suivra-t-il la piste ?"
+                },
+                {
+                  "title": "Essayer",
+                  "instruction": "Robot sur OFF, envoie, débranche. Pose le robot sur la piste, la ligne entre ses capteurs. Mets-le sur ON, appuie une seule fois sur A et relâche, puis recule. Suis-le à genoux, cheveux attachés, le visage loin du robot, et appuie sur B s’il quitte la piste."
+                },
+                {
+                  "title": "Si ça ne marche pas",
+                  "instruction": "Il sort dans les virages : appuie sur B, puis baisse la vitesse. Il tourne du mauvais côté : échange Gauche et Droite dans un des cas. Il ne suit plus la ligne alors qu’il la suivait : les piles s’usent peut-être, dit Kitronik ; l’adulte les change."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note ta vitesse et jusqu’où le robot a suivi la piste. Robot sur OFF, dans son garage."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Après A, le robot suit la ligne sans aide sur au moins la moitié de la boucle, puis s’arrête quand tu appuies sur B.\n\nRaconte à l’adulte, si tu veux : qu’est-ce qui a été le plus difficile ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Follow the line",
+              "summary": "Replace the arrows with orders given to each motor, put your stop button back, and watch your robot follow the track on its own.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: a robot that follows the track. To turn a little, it stops one motor and runs the other: you will control each motor separately.\n\nFor the adult: stay next to the child for the whole session in which the robot drives. Kitronik compares the two sensors with each other; this course uses a threshold, like the night light."
+                },
+                {
+                  "title": "Safety: button B before lifting",
+                  "instruction": "The track lies in the test area, surrounded by its edges.\n\nThe robot drives only on the floor, in the test area within its edges, away from the stairs, door closed, with no pet or small child: on a table, it could fall.\n\nHair tied back and nothing hanging: a turning wheel can catch them. Roll up wide sleeves, take off scarves and hoodie cords. Never a finger near a turning wheel; you pick up the robot when it has stopped, with both hands, away from the wheels.\n\nIf your hair, a lace or a finger gets caught in a wheel, or if you got pinched: do not pull. Set the switch to OFF if you can reach it, and call the adult. We stop there for today. It is never your fault.\n\nTo stop it, press B, on the front of the board (check on your robot), and let go, with your fingers away from the wheels. If it does not stop, set the switch to OFF, or step back and call the adult. Before lifting the robot, always press B, wait until it is still, then set the switch to OFF: otherwise, its wheels can start turning again in your hands.\n\nUSB cable: robot switch to OFF first, and cable unplugged before switching back to ON, as in the lesson “Add the robot’s blocks”.\n\nIf the robot, the board, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault."
+                },
+                {
+                  "title": "Put the stop button back",
+                  "instruction": "In line-follower, create the variable drive, as in “My stop button”: false on start, true with A, false then “stop” with B. In “forever”, put an “if drive then … else stop”, and drag your arrows block into its then part."
+                },
+                {
+                  "title": "Replace the arrows",
+                  "instruction": "Left arrow: “turn off Left motor” and “turn Right motor on direction Forward speed 30”. Right arrow: the opposite. Straight ahead: “move Forward at speed 30”. Remove the “show leds” blocks: Kitronik says they slow the program down."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose your speed, between 30 and 40, the same in all three cases. Kitronik uses 30. Write it down, with your prediction: how far will the robot follow the track?"
+                },
+                {
+                  "title": "Try",
+                  "instruction": "Robot switch set to OFF, send, unplug. Put the robot on the track, with the line between its sensors. Set it to ON, press A once and let go, then step back. Follow it on your knees, hair tied back, your face away from the robot, and press B if it leaves the track."
+                },
+                {
+                  "title": "If it does not work",
+                  "instruction": "It leaves the track in the bends: press B, then lower the speed. It turns the wrong way: swap Left and Right in one of the cases. It no longer follows the line though it used to: the batteries may be wearing out, Kitronik says; the adult changes them."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Write down your speed and how far the robot followed the track. Robot switch set to OFF, in its garage."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. After A, the robot follows the line with no help over at least half of the loop, then stops when you press B.\n\nTell the adult, if you like: what was the hardest part?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "my-robot",
+      "translations": {
+        "fr": {
+          "title": "Mon robot"
+        },
+        "en": {
+          "title": "My robot"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "my-challenge",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Mon défi",
+              "summary": "Choisis ton défi, labyrinthe en carton, robot livreur, danse de lumières et de sons ou idée à toi, prépare-le sur papier, essaie-le, puis montre ton robot à la personne de ton choix.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : te servir de ce que tu sais pour un défi que tu choisis, puis l’expliquer. Il n’y a pas de bon ou de mauvais défi.\n\nPour l’adulte : laissez l’enfant choisir son défi et le décomposer en petites étapes. Restez à côté de l’enfant pendant toute la séance où le robot roule. Un enfant plus petit qui regarde reste à côté de vous. Si l’enfant programme le soir, arrêtez l’écran au moins une heure avant le coucher."
+                },
+                {
+                  "title": "Sécurité : tout ce que tu sais",
+                  "instruction": "Le robot roule seulement par terre, dans la zone d’essai entourée de ses bords, loin de l’escalier, porte fermée, sans animal ni petit enfant : sur une table, il pourrait tomber.\n\nCheveux attachés et rien qui pend : une roue qui tourne peut les attraper. Remonte les manches larges, enlève écharpe et cordon de sweat. Jamais de doigt près d’une roue qui tourne ; tu prends le robot arrêté, à deux mains, loin des roues.\n\nSi tes cheveux, un lacet ou un doigt se prennent dans une roue, ou si tu t’es pincé : ne tire pas. Mets l’interrupteur sur OFF si tu l’atteins, et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour l’arrêter, appuie sur B, sur le devant de la carte (vérifie sur ton robot), et relâche, les doigts loin des roues. S’il ne s’arrête pas, mets l’interrupteur sur OFF, ou recule et appelle l’adulte. Avant de soulever le robot, appuie toujours sur B, attends qu’il soit immobile, puis mets l’interrupteur sur OFF : sinon, ses roues peuvent se remettre à tourner dans tes mains.\n\nCâble USB : interrupteur du robot sur OFF d’abord, et câble débranché avant de remettre sur ON, comme à la leçon « Ajouter les blocs du robot ».\n\nSi le robot, la carte, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nLe klaxon et les sons sonnent fort de près : garde le robot par terre, loin des oreilles, et fais une danse courte. Pour le labyrinthe, pose des boîtes, des cartons entiers ou des livres. Si un carton doit être coupé, c’est l’adulte qui le coupe : pas de cutter pour toi. Pour le papier, tu peux utiliser les ciseaux à bouts ronds, la lame tournée loin de toi. Ton public regarde depuis l’extérieur des bords de la zone. Tu montres ton robot en vrai, sans vidéo ni photo envoyée, et sans cliquer sur « Partager ».\n\nSi ton défi change les couleurs ou les LED, laisse au moins 1 000 ms entre deux changements : une lumière qui clignote souvent peut gêner certaines personnes."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis ton défi :\n- un labyrinthe en carton, avec des couloirs d’au moins 20 cm, plus de deux fois la largeur du robot, et des murs plus hauts que le capteur à ultrasons ;\n- un robot livreur, qui porte un objet léger, comme une gomme ou un papier plié, posé sans couvrir le capteur ni les boutons : pas de verre, pas de nourriture, rien de lourd, rien qui pend, ni ficelle ni ruban ;\n- une danse de lumières et de sons, avec Lumières et Sons de MOVE Motor : commence par « MOVE Motor avec 4 DEL ZIP » dans « au démarrage » ;\n- une idée à toi, dont tu parles d’abord avec l’adulte."
+                },
+                {
+                  "title": "Préparer sur papier",
+                  "instruction": "Écris trois phrases : ce que fait ton robot, quel capteur il utilise, comment on l’arrête."
+                },
+                {
+                  "title": "Programmer",
+                  "instruction": "Pars du projet robot ou du projet suivre-ligne. Garde toujours « définir rouler à faux » au démarrage et le bouton B d’arrêt."
+                },
+                {
+                  "title": "Essayer",
+                  "instruction": "Robot sur OFF, envoie, débranche. Pose le robot dans la zone, mets-le sur ON. Fais chaque essai avec l’adulte à côté. Appuie une seule fois sur A et relâche, puis recule. Change une seule chose à la fois, puis réessaie."
+                },
+                {
+                  "title": "Présenter",
+                  "instruction": "Montre ton robot à la personne de ton choix. Lis tes trois phrases, fais une démonstration, puis appuie sur B."
+                },
+                {
+                  "title": "Ranger",
+                  "instruction": "Robot sur OFF, dans son garage. Range la zone d’essai, la piste et le labyrinthe : rien ne reste au sol."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note ton défi, ce qui a marché et ce qui a résisté."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu as essayé ton défi au moins une fois, avec le bouton B d’arrêt dans le programme. Tu as lu tes trois phrases à quelqu’un. La zone est rangée.\n\nRaconte à l’adulte, si tu veux : quel sera ton prochain défi ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "My challenge",
+              "summary": "Choose your challenge, a cardboard maze, a delivery robot, a dance of lights and sounds or an idea of your own, prepare it on paper, try it, then show your robot to the person of your choice.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: use what you know for a challenge you choose, then explain it. There is no right or wrong challenge.\n\nFor the adult: let the child choose their challenge and break it down into small steps. Stay next to the child for the whole session in which the robot drives. A younger child watching stays next to you. If the child programs in the evening, stop the screen at least one hour before bedtime."
+                },
+                {
+                  "title": "Safety: everything you know",
+                  "instruction": "The robot drives only on the floor, in the test area within its edges, away from the stairs, door closed, with no pet or small child: on a table, it could fall.\n\nHair tied back and nothing hanging: a turning wheel can catch them. Roll up wide sleeves, take off scarves and hoodie cords. Never a finger near a turning wheel; you pick up the robot when it has stopped, with both hands, away from the wheels.\n\nIf your hair, a lace or a finger gets caught in a wheel, or if you got pinched: do not pull. Set the switch to OFF if you can reach it, and call the adult. We stop there for today. It is never your fault.\n\nTo stop it, press B, on the front of the board (check on your robot), and let go, with your fingers away from the wheels. If it does not stop, set the switch to OFF, or step back and call the adult. Before lifting the robot, always press B, wait until it is still, then set the switch to OFF: otherwise, its wheels can start turning again in your hands.\n\nUSB cable: robot switch to OFF first, and cable unplugged before switching back to ON, as in the lesson “Add the robot’s blocks”.\n\nIf the robot, the board, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nThe horn and the sounds are loud up close: keep the robot on the floor, away from ears, and make the dance short. For the maze, use boxes, whole pieces of cardboard or books. If a piece of cardboard has to be cut, the adult cuts it: no craft knife for you. For paper, you can use the round-tipped scissors, with the blade pointing away from you. Your audience watches from outside the edges of the area. You show your robot for real, with no video or photo sent, and without clicking “Share”.\n\nIf your challenge changes the colours or the LEDs, leave at least 1,000 ms between two changes: a light that blinks often can bother some people."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose your challenge:\n- a cardboard maze, with corridors at least 20 cm wide, more than twice the robot’s width, and walls higher than the ultrasonic sensor;\n- a delivery robot, which carries a light object, such as an eraser or a folded piece of paper, placed without covering the sensor or the buttons: no glass, no food, nothing heavy, nothing hanging, no string or ribbon;\n- a dance of lights and sounds, with Lights and Sounds in MOVE Motor: start with “MOVE Motor with 4 ZIP LEDs” in “on start”;\n- an idea of your own, which you talk about with the adult first."
+                },
+                {
+                  "title": "Prepare on paper",
+                  "instruction": "Write three sentences: what your robot does, which sensor it uses, how you stop it."
+                },
+                {
+                  "title": "Program",
+                  "instruction": "Start from the robot project or the line-follower project. Always keep “set drive to false” on start and the stop button B."
+                },
+                {
+                  "title": "Try",
+                  "instruction": "Robot switch set to OFF, send, unplug. Put the robot in the area, set it to ON. Do each test with the adult next to you. Press A once and let go, then step back. Change only one thing at a time, then try again."
+                },
+                {
+                  "title": "Present",
+                  "instruction": "Show your robot to the person of your choice. Read your three sentences, give a demonstration, then press B."
+                },
+                {
+                  "title": "Tidy up",
+                  "instruction": "Robot switch set to OFF, in its garage. Put away the test area, the track and the maze: nothing stays on the floor."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Write down your challenge, what worked and what resisted."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You have tried your challenge at least once, with the stop button B in the program. You have read your three sentences to someone. The area is tidied up.\n\nTell the adult, if you like: what will your next challenge be?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

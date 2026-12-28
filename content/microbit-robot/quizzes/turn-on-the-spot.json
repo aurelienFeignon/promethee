@@ -1,0 +1,69 @@
+{
+  "module": "drive",
+  "lesson": "turn-on-the-spot",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi tes cheveux sont-ils attachés quand le robot roule ?",
+        "choices": {
+          "a": "Parce qu’une roue qui tourne peut les attraper.",
+          "b": "Parce qu’ils cachent le capteur à ultrasons.",
+          "c": "Parce que le robot ne démarre pas sinon."
+        },
+        "explanation": "La leçon dit : « Cheveux attachés et rien qui pend : une roue qui tourne peut les attraper. » Le capteur et le démarrage n’ont rien à voir avec tes cheveux. Ce n’est pas grave : relis l’étape « Sécurité : la zone d’essai et les roues »."
+      },
+      "en": {
+        "prompt": "Why is your hair tied back when the robot drives?",
+        "choices": {
+          "a": "Because a turning wheel can catch it.",
+          "b": "Because it hides the ultrasonic sensor.",
+          "c": "Because otherwise the robot does not start."
+        },
+        "explanation": "The lesson says: “Hair tied back and nothing hanging: a turning wheel can catch them.” The sensor and the start have nothing to do with your hair. That’s OK: read the “Safety: the test area and the wheels” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Comment le robot tourne-t-il sur place ?",
+        "choices": {
+          "a": "Les deux roues avancent ensemble.",
+          "b": "Une roue tourne, l’autre est arrêtée.",
+          "c": "Une roue avance pendant que l’autre recule."
+        },
+        "explanation": "La leçon dit : « Pour tourner sur place, une roue avance pendant que l’autre recule. » Deux roues qui avancent, c’est aller tout droit. Avec une seule roue qui tourne, le robot tourne autour de l’autre roue, pas sur place. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "How does the robot turn on the spot?",
+        "choices": {
+          "a": "Both wheels go forward together.",
+          "b": "One wheel turns, the other is stopped.",
+          "c": "One wheel goes forward while the other goes backward."
+        },
+        "explanation": "The lesson says: “To turn on the spot, one wheel goes forward while the other goes backward.” Two wheels going forward means going straight. With only one wheel turning, the robot turns around the other wheel, not on the spot. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ton quart de tour change d’un essai à l’autre. Que dit la leçon ?",
+        "choices": {
+          "a": "La carte est cassée : il faut la changer.",
+          "b": "Le sol glisse, ou les piles s’usent : garde la pause qui marche le plus souvent.",
+          "c": "Il faut toujours une pause de 500 ms."
+        },
+        "explanation": "La leçon dit : « Le quart de tour change d’un essai à l’autre : le sol glisse, ou les piles s’usent. Garde la pause qui marche le plus souvent. » La carte n’est pas en cause, et 500 ms n’est que la pause de départ : tu la changes de 100 ms jusqu’au quart de tour. Ce n’est pas grave : relis l’étape « Si ça ne marche pas »."
+      },
+      "en": {
+        "prompt": "Your quarter turn changes from one test to the next. What does the lesson say?",
+        "choices": {
+          "a": "The board is broken: it must be replaced.",
+          "b": "The floor is slippery, or the batteries are wearing out: keep the pause that works most often.",
+          "c": "You always need a 500 ms pause."
+        },
+        "explanation": "The lesson says: “The quarter turn changes from one test to the next: the floor is slippery, or the batteries are wearing out. Keep the pause that works most often.” The board is not the problem, and 500 ms is only the starting pause: you change it by 100 ms until you get the quarter turn. That’s OK: read the “If it does not work” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "get-to-know-the-robot",
+  "lesson": "meet-the-robot",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi attaches-tu tes cheveux s’ils sont longs ?",
+        "choices": {
+          "a": "Pour mieux voir l’écran de la carte.",
+          "b": "Parce qu’une roue qui tourne peut les attraper.",
+          "c": "Pour que le capteur à ultrasons t’entende mieux."
+        },
+        "explanation": "La leçon dit : « Une roue qui tourne peut attraper des cheveux, un lacet ou un cordon, et pincer un doigt. » L’écran et le capteur n’ont rien à voir avec tes cheveux : c’est la roue qui peut les attraper. Ce n’est pas grave : relis l’étape « Sécurité : le robot sans piles »."
+      },
+      "en": {
+        "prompt": "Why do you tie your hair back if it is long?",
+        "choices": {
+          "a": "To see the board’s screen better.",
+          "b": "Because a turning wheel can catch it.",
+          "c": "So that the ultrasonic sensor hears you better."
+        },
+        "explanation": "The lesson says: “A turning wheel can catch hair, a shoelace or a cord, and pinch a finger.” The screen and the sensor have nothing to do with your hair: it is the wheel that can catch it. That’s OK: read the “Safety: the robot without batteries” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Avec quoi le robot mesure-t-il la distance d’un mur ?",
+        "choices": {
+          "a": "Avec les capteurs de ligne, sous le robot.",
+          "b": "Avec les 4 LED ZIP.",
+          "c": "Avec le capteur à ultrasons, devant."
+        },
+        "explanation": "La leçon dit : « Il envoie un son trop aigu pour tes oreilles et écoute son écho, comme une chauve-souris : il mesure ainsi la distance d’un mur. » Les capteurs de ligne regardent le sol, et les LED ZIP sont des petites lampes de couleur. Ce n’est pas grave : relis l’étape « Les yeux et le dessous »."
+      },
+      "en": {
+        "prompt": "What does the robot measure the distance to a wall with?",
+        "choices": {
+          "a": "With the line sensors, under the robot.",
+          "b": "With the 4 ZIP LEDs.",
+          "c": "With the ultrasonic sensor, at the front."
+        },
+        "explanation": "The lesson says: “It sends a sound too high for your ears and listens for its echo, like a bat: this is how it measures the distance to a wall.” The line sensors look at the floor, and the ZIP LEDs are small coloured lights. That’s OK: read the “The eyes and the underside” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Qu’est-ce qu’un robot ?",
+        "choices": {
+          "a": "Une machine qui sent ce qui l’entoure, décide avec un programme et agit.",
+          "b": "Une machine qui roule toujours tout droit, sans programme.",
+          "c": "Un jouet qui obéit à ta voix."
+        },
+        "explanation": "La leçon dit : « Un robot est une machine qui sent ce qui l’entoure, décide avec un programme et agit, ici en roulant. » Sans programme, il ne décide rien. Et ce parcours n’utilise pas le micro de la carte : ton robot n’écoute pas ta voix. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What is a robot?",
+        "choices": {
+          "a": "A machine that senses what is around it, decides with a program and acts.",
+          "b": "A machine that always drives straight ahead, with no program.",
+          "c": "A toy that obeys your voice."
+        },
+        "explanation": "The lesson says: “A robot is a machine that senses what is around it, decides with a program and acts, here by driving.” Without a program, it decides nothing. And this course does not use the board’s microphone: your robot does not listen to your voice. That’s OK: read the “Goal” step again."
+      }
+    }
+  ]
+}

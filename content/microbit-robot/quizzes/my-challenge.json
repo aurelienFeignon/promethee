@@ -1,0 +1,69 @@
+{
+  "module": "my-robot",
+  "lesson": "my-challenge",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi laisses-tu au moins 1 000 ms entre deux changements de couleur ?",
+        "choices": {
+          "a": "Parce qu’une lumière qui clignote souvent peut gêner certaines personnes.",
+          "b": "Pour que les piles durent plus longtemps.",
+          "c": "Parce que la carte ne sait pas compter plus loin."
+        },
+        "explanation": "La leçon dit : « une lumière qui clignote souvent peut gêner certaines personnes. » La raison est le confort et la santé des personnes présentes, pas les piles ni la carte. Ce n’est pas grave : relis l’étape « Sécurité : tout ce que tu sais »."
+      },
+      "en": {
+        "prompt": "Why do you leave at least 1,000 ms between two colour changes?",
+        "choices": {
+          "a": "Because a light that blinks often can bother some people.",
+          "b": "So that the batteries last longer.",
+          "c": "Because the board cannot count any further."
+        },
+        "explanation": "The lesson says: “a light that blinks often can bother some people.” The reason is the comfort and health of the people present, not the batteries or the board. That’s OK: read the “Safety: everything you know” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que gardes-tu toujours dans le programme de ton défi ?",
+        "choices": {
+          "a": "Le klaxon dans chaque virage.",
+          "b": "Le klaxon au démarrage.",
+          "c": "« définir rouler à faux » au démarrage et le bouton B d’arrêt."
+        },
+        "explanation": "La leçon dit de garder toujours deux choses : « définir rouler à faux » au démarrage, pour que le robot attende ton signal, et « le bouton B d’arrêt », pour l’arrêter. Le klaxon, au démarrage ou dans un virage, est une idée possible pour ton défi, pas une règle : il n’arrête rien. Ce n’est pas grave : relis l’étape « Programmer »."
+      },
+      "en": {
+        "prompt": "What do you always keep in the program of your challenge?",
+        "choices": {
+          "a": "The horn in every turn.",
+          "b": "The horn on start.",
+          "c": "“set drive to false” on start and the stop button B."
+        },
+        "explanation": "The lesson says to always keep two things: “set drive to false” on start, so that the robot waits for your signal, and “the stop button B”, to stop it. The horn, on start or in a turn, is a possible idea for your challenge, not a rule: it stops nothing. That’s OK: read the “Program” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pour le labyrinthe en carton, quelle largeur donnes-tu au moins aux couloirs ?",
+        "choices": {
+          "a": "10 cm, à peine plus que le robot.",
+          "b": "20 cm, plus de deux fois la largeur du robot.",
+          "c": "1 cm, la largeur du ruban."
+        },
+        "explanation": "La leçon dit : « des couloirs d’au moins 20 cm, plus de deux fois la largeur du robot ». Le robot mesure 90 mm de large avec ses roues : à 10 cm, il frotterait les murs et ne pourrait pas tourner. Le ruban de 1 à 2 cm sert à la piste, pas au labyrinthe. Ce n’est pas grave : relis l’étape « À toi de choisir »."
+      },
+      "en": {
+        "prompt": "For the cardboard maze, how wide do you make the corridors at least?",
+        "choices": {
+          "a": "10 cm, just a little more than the robot.",
+          "b": "20 cm, more than twice the robot’s width.",
+          "c": "1 cm, the width of the tape."
+        },
+        "explanation": "The lesson says: “corridors at least 20 cm wide, more than twice the robot’s width”. The robot is 90 mm wide with its wheels: at 10 cm, it would rub the walls and could not turn. The 1 to 2 cm tape is for the track, not for the maze. That’s OK: read the “Your choice” step again."
+      }
+    }
+  ]
+}

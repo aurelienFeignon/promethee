@@ -1,0 +1,69 @@
+{
+  "module": "drive",
+  "lesson": "first-move",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi le robot roule-t-il seulement par terre, jamais sur une table ?",
+        "choices": {
+          "a": "Parce que ses roues glissent sur le bois.",
+          "b": "Parce que le capteur ne voit pas la table.",
+          "c": "Parce qu’il pourrait tomber."
+        },
+        "explanation": "La leçon dit : « Le robot roule seulement par terre, dans la zone d’essai, jamais sur une table : il pourrait tomber. » La raison est la chute, pas les roues ni le capteur. Ce n’est pas grave : relis l’étape « Sécurité : la zone d’essai et les roues »."
+      },
+      "en": {
+        "prompt": "Why does the robot drive only on the floor, never on a table?",
+        "choices": {
+          "a": "Because its wheels slip on wood.",
+          "b": "Because the sensor does not see the table.",
+          "c": "Because it could fall."
+        },
+        "explanation": "The lesson says: “The robot drives only on the floor, in the test area, never on a table: it could fall.” The reason is the fall, not the wheels or the sensor. That’s OK: read the “Safety: the test area and the wheels” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Le robot roule et tu mets son interrupteur sur OFF. Pourquoi gardes-tu les doigts loin des roues ?",
+        "choices": {
+          "a": "Parce qu’une roue qui tourne peut pincer un doigt.",
+          "b": "Pour ne pas salir les roues.",
+          "c": "Pour que le robot reste bien droit."
+        },
+        "explanation": "La leçon dit : « Une roue qui tourne peut attraper des cheveux, un lacet ou un cordon, et pincer un doigt. » Et : « Pour l’arrêter avant la fin de son programme, mets son interrupteur sur OFF, les doigts loin des roues. » La raison est ton doigt, pas la propreté ni la direction du robot. Ce n’est pas grave : relis l’étape « Sécurité : la zone d’essai et les roues »."
+      },
+      "en": {
+        "prompt": "The robot is driving and you set its switch to OFF. Why do you keep your fingers away from the wheels?",
+        "choices": {
+          "a": "Because a turning wheel can pinch a finger.",
+          "b": "So as not to get the wheels dirty.",
+          "c": "So that the robot stays straight."
+        },
+        "explanation": "The lesson says: “A turning wheel can catch hair, a shoelace or a cord, and pinch a finger.” And: “To stop it before the end of its program, set its switch to OFF, with your fingers away from the wheels.” The reason is your finger, not cleanliness or the robot’s direction. That’s OK: read the “Safety: the test area and the wheels” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Qu’est-ce qu’une séquence ?",
+        "choices": {
+          "a": "Un bloc qui répète tout, toujours.",
+          "b": "Une suite d’ordres que le programme suit dans l’ordre, de haut en bas.",
+          "c": "La vitesse des moteurs."
+        },
+        "explanation": "La leçon dit : « Une séquence est une suite d’ordres que le programme suit dans l’ordre, de haut en bas. » Le bloc qui répète, c’est « toujours », et la vitesse n’est qu’un nombre dans un ordre de la séquence. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What is a sequence?",
+        "choices": {
+          "a": "A block that repeats everything, forever.",
+          "b": "A list of orders that the program follows in order, from top to bottom.",
+          "c": "The speed of the motors."
+        },
+        "explanation": "The lesson says: “A sequence is a list of orders that the program follows in order, from top to bottom.” The block that repeats is “forever”, and the speed is just a number in one order of the sequence. That’s OK: read the “Goal” step again."
+      }
+    }
+  ]
+}

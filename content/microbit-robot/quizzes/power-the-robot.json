@@ -1,0 +1,69 @@
+{
+  "module": "get-to-know-the-robot",
+  "lesson": "power-the-robot",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi n’y a-t-il aucune pile bouton dans ce projet ?",
+        "choices": {
+          "a": "Parce qu’un enfant plus jeune pourrait l’avaler.",
+          "b": "Parce qu’elle coûte trop cher.",
+          "c": "Parce qu’elle ne fait pas de lumière."
+        },
+        "explanation": "La leçon dit : « Une pile bouton est petite et brillante, et un enfant plus jeune pourrait l’avaler : c’est pour ça qu’il n’y en a aucune ici. » Le prix et la lumière ne sont pas la raison donnée. Ce n’est pas grave : relis l’étape « Sécurité : les piles AA »."
+      },
+      "en": {
+        "prompt": "Why is there no button battery in this project?",
+        "choices": {
+          "a": "Because a younger child could swallow it.",
+          "b": "Because it costs too much.",
+          "c": "Because it does not make light."
+        },
+        "explanation": "The lesson says: “A button battery is small and shiny, and a younger child could swallow it: that is why there are none here.” The price and the light are not the reason given. That’s OK: read the “Safety: AA batteries” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Dans ce parcours, qu’est-ce qui alimente la carte micro:bit ?",
+        "choices": {
+          "a": "Le boîtier à piles de la veilleuse.",
+          "b": "Rien : la carte marche sans courant.",
+          "c": "Le robot, avec ses 4 piles AA."
+        },
+        "explanation": "La leçon dit : « C’est le robot qui alimente la carte : le boîtier à piles de la veilleuse ne sert pas ici. » Ce boîtier reste rangé, débranché. Et une carte sans courant reste éteinte. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "In this course, what powers the micro:bit board?",
+        "choices": {
+          "a": "The night light’s battery holder.",
+          "b": "Nothing: the board works without power.",
+          "c": "The robot, with its 4 AA batteries."
+        },
+        "explanation": "The lesson says: “The robot powers the board: the night light’s battery holder is not used here.” That holder stays put away, unplugged. And a board without power stays switched off. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Dans le porte-piles, où va le bout plat de la pile, le – ?",
+        "choices": {
+          "a": "Contre le côté marqué +.",
+          "b": "Contre le ressort, s’il y en a un.",
+          "c": "Contre l’interrupteur."
+        },
+        "explanation": "La leçon dit : « S’il y a un ressort, c’est le bout plat, le –, qui va contre lui : vérifie sur ton porte-piles. » Tu suis les signes + et – du porte-piles, avec l’adulte à côté, puis l’adulte vérifie le sens. L’interrupteur n’est pas dans le porte-piles, et le côté + reçoit l’autre bout. Ce n’est pas grave : relis l’étape « Mettre les piles »."
+      },
+      "en": {
+        "prompt": "In the battery holder, where does the flat end of the battery, the –, go?",
+        "choices": {
+          "a": "Against the side marked +.",
+          "b": "Against the spring, if there is one.",
+          "c": "Against the switch."
+        },
+        "explanation": "The lesson says: “If there is a spring, the flat end, the –, goes against it: check on your battery holder.” You follow the + and – signs of the battery holder, with the adult next to you, then the adult checks which way round. The switch is not in the battery holder, and the + side takes the other end. That’s OK: read the “Put in the batteries” step again."
+      }
+    }
+  ]
+}

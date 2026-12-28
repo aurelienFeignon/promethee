@@ -71,6 +71,12 @@ describe('adult-operated printer courses safety frame', () => {
       minAge: 10,
     },
     {
+      folder: 'microbit-robot',
+      firstLesson: 'meet-the-robot',
+      maxMinutes: 20,
+      minAge: 11,
+    },
+    {
       folder: 'microbit-weather-station',
       firstLesson: 'read-the-temperature',
       maxMinutes: 20,

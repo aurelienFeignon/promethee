@@ -1,0 +1,69 @@
+{
+  "module": "see-obstacles",
+  "lesson": "stop-at-the-wall",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Le robot s’est arrêté devant le carton. Pourquoi appuies-tu sur B, puis mets-tu l’interrupteur sur OFF, avant de le reprendre ?",
+        "choices": {
+          "a": "Pour qu’il klaxonne.",
+          "b": "Pour mesurer l’écart.",
+          "c": "Parce qu’il repart dès qu’il ne voit plus le mur, et ses roues peuvent tourner dans tes mains."
+        },
+        "explanation": "La leçon dit : « un robot arrêté devant un mur repart dès qu’il ne le voit plus. Si tu le soulèves sans appuyer sur B, ses roues peuvent tourner dans tes mains. » B ne fait pas klaxonner le robot, et l’écart se mesure à la règle. Ce n’est pas grave : relis l’étape « Sécurité : le bouton B avant de soulever »."
+      },
+      "en": {
+        "prompt": "The robot has stopped in front of the cardboard. Why do you press B, then set the switch to OFF, before picking it up?",
+        "choices": {
+          "a": "So that it beeps.",
+          "b": "To measure the gap.",
+          "c": "Because it drives off again as soon as it no longer sees the wall, and its wheels can turn in your hands."
+        },
+        "explanation": "The lesson says: “a robot stopped in front of a wall drives off again as soon as it no longer sees it. If you lift it without pressing B, its wheels can turn in your hands.” B does not make the robot beep, and the gap is measured with the ruler. That’s OK: read the “Safety: button B before lifting” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Le capteur n’entend pas d’écho et donne 0. Que fait ton robot ?",
+        "choices": {
+          "a": "Il s’arrête, car 0 est plus petit que ton seuil.",
+          "b": "Il accélère.",
+          "c": "Il klaxonne sans s’arrêter."
+        },
+        "explanation": "La leçon dit : « Si le capteur n’entend pas d’écho, il donne 0, plus petit que ton seuil : le robot s’arrête aussi. C’est prudent. » Ton programme ne change ni la vitesse ni le klaxon selon la distance. Ce n’est pas grave : relis l’étape « Lire le programme »."
+      },
+      "en": {
+        "prompt": "The sensor hears no echo and gives 0. What does your robot do?",
+        "choices": {
+          "a": "It stops, because 0 is smaller than your threshold.",
+          "b": "It speeds up.",
+          "c": "It beeps without stopping."
+        },
+        "explanation": "The lesson says: “If the sensor hears no echo, it gives 0, smaller than your threshold: the robot stops too. That is cautious.” Your program changes neither the speed nor the horn depending on the distance. That’s OK: read the “Read the program” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ton robot touche le carton. Pourquoi appuies-tu d’abord sur B, avant de changer ton programme ?",
+        "choices": {
+          "a": "Pour enregistrer l’écart dans la carte.",
+          "b": "Parce que sinon, ses roues peuvent se remettre à tourner dans tes mains quand tu le prends.",
+          "c": "Parce que B augmente le seuil."
+        },
+        "explanation": "La leçon dit : « Il touche le carton : appuie sur B, puis augmente le seuil ou baisse la vitesse. » Et : « Avant de soulever le robot, appuie toujours sur B, attends qu’il soit immobile, puis mets l’interrupteur sur OFF : sinon, ses roues peuvent se remettre à tourner dans tes mains. » B ne garde aucune mesure et ne change pas le seuil : c’est toi qui le changes dans MakeCode. Ce n’est pas grave : relis l’étape « Si ça ne marche pas »."
+      },
+      "en": {
+        "prompt": "Your robot touches the cardboard. Why do you press B first, before changing your program?",
+        "choices": {
+          "a": "To save the gap in the board.",
+          "b": "Because otherwise its wheels can start turning again in your hands when you pick it up.",
+          "c": "Because B raises the threshold."
+        },
+        "explanation": "The lesson says: “It touches the cardboard: press B, then raise the threshold or lower the speed.” And: “Before lifting the robot, always press B, wait until it is still, then set the switch to OFF: otherwise, its wheels can start turning again in your hands.” B keeps no measurement and does not change the threshold: you change it in MakeCode. That’s OK: read the “If it does not work” step again."
+      }
+    }
+  ]
+}

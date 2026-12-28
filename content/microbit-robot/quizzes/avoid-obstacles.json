@@ -1,0 +1,69 @@
+{
+  "module": "see-obstacles",
+  "lesson": "avoid-obstacles",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu appuies sur B pendant que le robot recule. Que fait-il ?",
+        "choices": {
+          "a": "Il s’arrête, et ton programme ne lance pas le quart de tour, car rouler vaut faux.",
+          "b": "Il finit son recul, puis tourne une fois avant de s’arrêter.",
+          "c": "Il repart tout droit."
+        },
+        "explanation": "La leçon dit : « Si tu appuies sur B pendant qu’il recule, il s’arrête, et ton programme ne lance pas le quart de tour : il ne tourne que si rouler vaut encore vrai. » C’est le « si rouler alors » ajouté avant le virage qui l’empêche de tourner, et rouler à faux l’empêche de repartir. Par prudence, tu attends quand même qu’il soit immobile, tu comptes jusqu’à trois, puis tu mets l’interrupteur sur OFF avant de le prendre. Ce n’est pas grave : relis l’étape « Sécurité : le bouton B avant de soulever »."
+      },
+      "en": {
+        "prompt": "You press B while the robot is backing up. What does it do?",
+        "choices": {
+          "a": "It stops, and your program does not start the quarter turn, because drive is false.",
+          "b": "It finishes backing up, then turns once before stopping.",
+          "c": "It drives off straight ahead."
+        },
+        "explanation": "The lesson says: “If you press B while it is backing up, it stops, and your program does not start the quarter turn: it only turns if drive is still true.” It is the “if drive then” added before the turn that stops it from turning, and drive set to false stops it from driving off again. To be careful, you still wait until it is still, count to three, then set the switch to OFF before you pick it up. That’s OK: read the “Safety: button B before lifting” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Que fait ton robot quand le mur est trop près ?",
+        "choices": {
+          "a": "Il s’arrête jusqu’à la fin de la séance.",
+          "b": "Il recule une demi-seconde, tourne d’un quart de tour s’il doit encore rouler, puis regarde encore.",
+          "c": "Il klaxonne et attend que tu le déplaces."
+        },
+        "explanation": "La leçon dit : « si le mur est trop près, je recule une demi-seconde ; si je dois encore rouler, je tourne d’un quart de tour ; puis je regarde encore. » Il ne s’arrête plus, comme dans la leçon précédente : il repart. Et ce programme ne fait pas klaxonner le robot devant le mur. Ce n’est pas grave : relis l’étape « Lire le programme »."
+      },
+      "en": {
+        "prompt": "What does your robot do when the wall is too close?",
+        "choices": {
+          "a": "It stops until the end of the session.",
+          "b": "It backs up for half a second, turns by a quarter turn if it must still drive, then looks again.",
+          "c": "It beeps and waits for you to move it."
+        },
+        "explanation": "The lesson says: “if the wall is too close, I back up for half a second; if I must still drive, I turn by a quarter turn; then I look again.” It no longer stops, as in the previous lesson: it drives off again. And this program does not make the robot beep in front of the wall. That’s OK: read the “Read the program” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Ton robot tourne sans avancer. Que dit la leçon ?",
+        "choices": {
+          "a": "Les roues sont trop neuves : il faut attendre.",
+          "b": "Il faut changer de carte.",
+          "c": "Appuie sur B, attends qu’il soit immobile, mets l’interrupteur sur OFF, puis éloigne-le des bords et vérifie ton seuil."
+        },
+        "explanation": "La leçon dit : « Il tourne sans avancer : le capteur entend 0 ou voit un mur trop près. Appuie sur B, attends qu’il soit immobile, mets l’interrupteur sur OFF, puis éloigne-le des bords et vérifie ton seuil. » La cause est dans la mesure, pas dans les roues ni dans la carte. Ce n’est pas grave : relis l’étape « Si ça ne marche pas »."
+      },
+      "en": {
+        "prompt": "Your robot turns without moving forward. What does the lesson say?",
+        "choices": {
+          "a": "The wheels are too new: you have to wait.",
+          "b": "You need another board.",
+          "c": "Press B, wait until it is still, set the switch to OFF, then move it away from the edges and check your threshold."
+        },
+        "explanation": "The lesson says: “It turns without moving forward: the sensor hears 0 or sees a wall too close. Press B, wait until it is still, set the switch to OFF, then move it away from the edges and check your threshold.” The cause is in the measurement, not in the wheels or the board. That’s OK: read the “If it does not work” step again."
+      }
+    }
+  ]
+}

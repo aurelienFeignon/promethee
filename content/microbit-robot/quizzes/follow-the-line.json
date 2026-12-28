@@ -1,0 +1,69 @@
+{
+  "module": "follow-a-line",
+  "lesson": "follow-the-line",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi appuies-tu sur B, puis mets-tu l’interrupteur sur OFF, avant de soulever le robot ?",
+        "choices": {
+          "a": "Pour mettre la vitesse à 0 dans MakeCode.",
+          "b": "Pour le faire klaxonner.",
+          "c": "Parce que sinon, ses roues peuvent se remettre à tourner dans tes mains."
+        },
+        "explanation": "La leçon dit : « Avant de soulever le robot, appuie toujours sur B, attends qu’il soit immobile, puis mets l’interrupteur sur OFF : sinon, ses roues peuvent se remettre à tourner dans tes mains. » B ne change rien dans MakeCode : la vitesse ne change qu’après un nouvel envoi. Et le klaxon n’arrête rien. Ce n’est pas grave : relis l’étape « Sécurité : le bouton B avant de soulever »."
+      },
+      "en": {
+        "prompt": "Why do you press B, then set the switch to OFF, before lifting the robot?",
+        "choices": {
+          "a": "To set the speed to 0 in MakeCode.",
+          "b": "To make it beep.",
+          "c": "Because otherwise its wheels can start turning again in your hands."
+        },
+        "explanation": "The lesson says: “Before lifting the robot, always press B, wait until it is still, then set the switch to OFF: otherwise, its wheels can start turning again in your hands.” B changes nothing in MakeCode: the speed only changes after sending again. And the horn stops nothing. That’s OK: read the “Safety: button B before lifting” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi retires-tu les « montrer LEDs » de ce programme ?",
+        "choices": {
+          "a": "Parce que Kitronik dit qu’ils ralentissent le programme.",
+          "b": "Parce qu’ils usent les piles.",
+          "c": "Parce qu’ils cachent les capteurs de ligne."
+        },
+        "explanation": "La leçon dit : « Kitronik dit qu’ils ralentissent le programme. » Un programme trop lent réagit trop tard dans les virages. Les LED de la carte ne cachent pas les capteurs, qui sont sous le robot. Ce n’est pas grave : relis l’étape « Remplacer les flèches »."
+      },
+      "en": {
+        "prompt": "Why do you remove the “show leds” blocks from this program?",
+        "choices": {
+          "a": "Because Kitronik says they slow the program down.",
+          "b": "Because they wear out the batteries.",
+          "c": "Because they hide the line sensors."
+        },
+        "explanation": "The lesson says: “Kitronik says they slow the program down.” A program that is too slow reacts too late in the bends. The board’s LEDs do not hide the sensors, which are under the robot. That’s OK: read the “Replace the arrows” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Comment le robot tourne-t-il un peu pour suivre la ligne ?",
+        "choices": {
+          "a": "Il recule, puis repart.",
+          "b": "Il arrête un moteur et fait tourner l’autre.",
+          "c": "Il tourne sur place d’un quart de tour."
+        },
+        "explanation": "La leçon dit : « Pour tourner un peu, il arrête un moteur et fait tourner l’autre » : tu commandes chaque moteur séparément. Le quart de tour sur place sert à éviter un mur, pas à suivre une ligne. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "How does the robot turn a little to follow the line?",
+        "choices": {
+          "a": "It backs up, then drives off.",
+          "b": "It stops one motor and runs the other.",
+          "c": "It turns on the spot by a quarter turn."
+        },
+        "explanation": "The lesson says: “To turn a little, it stops one motor and runs the other”: you control each motor separately. The quarter turn on the spot is for avoiding a wall, not for following a line. That’s OK: read the “Goal” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "drive",
+  "lesson": "stop-button",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi appuies-tu sur B, puis mets-tu l’interrupteur sur OFF, avant de soulever le robot ?",
+        "choices": {
+          "a": "Pour effacer le programme.",
+          "b": "Parce que sinon, ses roues peuvent se remettre à tourner dans tes mains.",
+          "c": "Pour recommencer le programme depuis le début."
+        },
+        "explanation": "La leçon dit : « Avant de soulever le robot, appuie toujours sur B, attends qu’il soit immobile, puis mets l’interrupteur sur OFF : sinon, ses roues peuvent se remettre à tourner dans tes mains. » B n’efface rien : il met rouler à faux et arrête les moteurs. Et OFF ne sert pas à recommencer : il coupe le robot pendant que tu le tiens. Ce n’est pas grave : relis l’étape « Sécurité : le bouton B et les roues »."
+      },
+      "en": {
+        "prompt": "Why do you press B, then set the switch to OFF, before lifting the robot?",
+        "choices": {
+          "a": "To erase the program.",
+          "b": "Because otherwise its wheels can start turning again in your hands.",
+          "c": "To start the program again from the beginning."
+        },
+        "explanation": "The lesson says: “Before lifting the robot, always press B, wait until it is still, then set the switch to OFF: otherwise, its wheels can start turning again in your hands.” B erases nothing: it sets drive to false and stops the motors. And OFF is not for starting again: it switches the robot off while you hold it. That’s OK: read the “Safety: button B and the wheels” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi mets-tu « définir rouler à faux » dans « au démarrage » ?",
+        "choices": {
+          "a": "Pour qu’à l’allumage, le robot ne roule pas.",
+          "b": "Pour que le robot roule dès l’allumage.",
+          "c": "Pour que le klaxon sonne à l’allumage."
+        },
+        "explanation": "La leçon dit : « à l’allumage, le robot ne roule pas. » Faux veut dire : ne pas rouler. Le robot attend que tu appuies sur A, et le klaxon est dans le bouton A. Ce n’est pas grave : relis l’étape « Créer la variable »."
+      },
+      "en": {
+        "prompt": "Why do you put “set drive to false” in “on start”?",
+        "choices": {
+          "a": "So that the robot does not drive when switched on.",
+          "b": "So that the robot drives as soon as it is switched on.",
+          "c": "So that the horn sounds when it is switched on."
+        },
+        "explanation": "The lesson says: “when switched on, the robot does not drive.” False means: do not drive. The robot waits for you to press A, and the horn is in button A. That’s OK: read the “Create the variable” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Qu’est-ce qu’une variable ?",
+        "choices": {
+          "a": "Un bouton de la carte.",
+          "b": "Un moteur qui change de vitesse.",
+          "c": "Une boîte avec un nom, où le programme range une valeur pour s’en souvenir."
+        },
+        "explanation": "La leçon dit : « Une variable est une boîte avec un nom, où le programme range une valeur pour s’en souvenir. » La tienne s’appelle rouler. Les boutons A et B changent sa valeur, mais ce ne sont pas des variables. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What is a variable?",
+        "choices": {
+          "a": "A button on the board.",
+          "b": "A motor that changes speed.",
+          "c": "A box with a name, where the program keeps a value to remember it."
+        },
+        "explanation": "The lesson says: “A variable is a box with a name, where the program keeps a value to remember it.” Yours is called drive. Buttons A and B change its value, but they are not variables. That’s OK: read the “Goal” step again."
+      }
+    }
+  ]
+}
