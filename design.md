@@ -173,6 +173,14 @@ L’écran de fin affiche une flamme, « Étincelle allumée ! » et le nombre d
 
 Le mouvement repose sur des animations CSS (`@emotion/react`, déjà présent) et sur les transitions MUI. L’étape glisse de 32 px depuis le côté d’où elle arrive, en 240 ms. Le panneau de réponse monte depuis le bas en 380 ms, avec une courbe à léger dépassement proche d’un ressort. À la fin, la flamme grossit puis se stabilise pendant que dix étincelles s’en échappent, en 1,1 s au plus. Un clic ou la touche Échap arrêtent l’animation, qui ne bloque jamais l’écran. Avec `prefers-reduced-motion: reduce`, le lecteur supprime glissements, ressort et étincelles, et la flamme reste fixe. La bibliothèque `motion` n’a pas été ajoutée : ces trois effets n’ont pas besoin d’animation de sortie ni de physique de ressort, et le lecteur reste dans un fichier chargé à la demande. Les sons feront l’objet d’une tranche ultérieure.
 
+## Figures des étapes
+
+Une étape peut porter un schéma SVG (format et règles de publication dans le `README.md`, « Figures des étapes »). Il s’affiche sous le texte de l’étape, dans la page de leçon comme dans le lecteur pas à pas, par le même `LessonStepContent`. Le schéma est un `<img>` en URI `data:` avec l’alternative de l’étape : le SVG n’entre jamais dans le document et aucun script ne peut s’y exécuter.
+
+Le schéma est posé sur une feuille claire (`light.panel`, rayon d’encart de 12 px, marge intérieure de 8 à 12 px) dans les deux thèmes, comme un plan imprimé : les schémas sont dessinés en encre sombre et restent lisibles sur la toile sombre. Il prend toute la largeur de l’étape jusqu’à 560 px. Un bouton texte « Agrandir le schéma » ouvre un `Dialog` MUI, plein écran sous `sm`, titré par l’étape, qui rend le focus au bouton à sa fermeture. Son nom accessible cite l’étape (« Agrandir le schéma · Coter le rectangle »). Dans le lecteur, ce bouton s’insère entre le titre de l’étape et « Retour » dans l’ordre du clavier.
+
+Les schémas suivent la palette claire des tokens : encre `#0f172a`, cotes cyan `#005b80`, mise en garde ambre `#805400`, attention flamme `#f97316`, validation verte `#087451`, rouge réservé au geste interdit. Traits nets, texte minimal en police système, cotes avec leur unité, aucune personne réaliste. L’agent `illustrator` applique ces règles. Sur l’app Android, `react-native-svg` dessine la figure sur la même feuille claire, sans zoom (ADR 0004, amendement du 28/12).
+
 ## Thème et cadre
 
 Décisions du propriétaire, appliquées dans `apps/web/src/theme/index.ts` et `@promethee/design-tokens`.

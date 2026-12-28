@@ -71,3 +71,13 @@ Les décisions ci-dessus et l’amendement du 25/12 restent valables. Celui-ci p
 - **Écarté aussi.** Les Custom Tabs (`expo-web-browser`) ajouteraient un module natif pour un gain d’apparence seulement.
 - **À vérifier sur un vrai téléphone.** La session du site dans Chrome derrière Access, le retour par la touche Retour, TalkBack sur les boutons qui ouvrent le navigateur, le partage du bon vers une application d’impression ou de messagerie, et le rendu du porte-clés dans Chrome sur le téléphone le moins puissant de la famille, jamais mesuré hors d’un Chromium de bureau.
 - **À revoir si** Hermes livre WebAssembly en version stable, ou si un besoin hors ligne des gabarits apparaît (il faudrait alors une page embarquée et un nouvel ADR).
+
+## Amendement (28/12/2026) : illustrations des leçons
+
+Choix d’Aurélien : chaque étape d’une leçon peut porter un schéma SVG, dessiné par l’agent `illustrator` et versionné dans le dossier du parcours (ADR 0003, amendement du 28/12). Les décisions ci-dessus restent valables.
+
+- **`react-native-svg`.** L’app ajoute `react-native-svg` 15.16.0, version fixée par `npx expo install` pour le SDK 58. C’est le module SVG de référence de l’écosystème Expo, inclus dans Expo Go et autolinké sans configuration. Côté JavaScript, il tire `css-select` et `css-tree` (onze paquets en tout, JavaScript pur) pour lire le XML de `SvgXml`.
+- **Rendu.** `SvgXml` dessine la figure sous le texte de l’étape, sur le fond clair arrondi du site, dans les proportions de son `viewBox`. La vue porte `accessibilityRole="image"` et l’alternative de l’étape comme `accessibilityLabel`. `SvgXml` ne trace que des formes : le SVG a déjà passé la liste blanche de la publication, et aucun script ne peut s’y exécuter.
+- **Hors ligne.** La figure fait partie de la réponse de la leçon : elle est gardée et chiffrée avec elle (ADR 0005), sans fichier statique ni requête de plus. Le format du cache passe à la version 4.
+- **Pas à pas et zoom.** L’app n’a pas de lecteur pas à pas : les étapes sont des tuiles de l’écran de leçon, et la figure s’y affiche. Le zoom du site n’est pas repris : l’agrandissement par pincement demanderait un module de gestes.
+- **À vérifier sur un vrai téléphone.** Le rendu des polices système et des marqueurs de cotes, et la lecture de l’alternative par TalkBack.

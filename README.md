@@ -218,6 +218,38 @@ La leçon doit être publiée. Un import identique peut être rejoué. Un quiz d
 
 Chaque leçon s’ouvre aussi en mode pas à pas, à l’adresse `/paths/:course/modules/:module/lessons/:lesson/play`, depuis le bouton « Commencer la leçon » ou « Continuer la leçon ». Le lecteur reprend au repère de lecture et l’enregistre en avançant. `GET /api/v1/paths/…/bookmark` renvoie aussi `furthestStep`, l’étape la plus avancée atteinte, qui ne recule jamais. La page complète coche les étapes qui la précèdent, puis toutes les étapes une fois la leçon terminée. La migration `20261223180000_lesson_furthest_step` initialise cette valeur avec le repère existant.
 
+### Figures des étapes
+
+Une étape peut porter un schéma SVG, rangé dans le dossier `figures/` du parcours et déclaré dans l’étape traduite :
+
+```json
+{
+  "title": "Coter le rectangle",
+  "instruction": "Ajoute la cote de 40 mm puis celle de 25 mm.",
+  "figure": {
+    "file": "figures/first-sketch-dimensions.svg",
+    "alt": "Rectangle de 40 mm de long et 25 mm de haut, ses deux cotes en bleu."
+  }
+}
+```
+
+- `file` suit `figures/<slug>.svg` : pas d’autre dossier, ni `..`, ni `/` en tête. `alt` décrit ce que le schéma apprend, valeurs comprises, dans la langue de l’étape (10 à 300 caractères).
+- L’étape anglaise de même index nomme le même fichier, ou sa variante `-en.svg` (`figures/first-sketch-dimensions-en.svg`) quand le dessin contient des mots. Une figure présente d’un seul côté est refusée.
+- La publication lit chaque SVG et le refuse s’il pèse plus de 64 Kio ou n’est pas en UTF-8. Elle exige la racine `<svg xmlns="http://www.w3.org/2000/svg">` avec un `viewBox` de taille positive. Elle n’accepte que les éléments `svg`, `g`, `path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`, `text`, `tspan`, `title`, `desc`, `defs`, `marker`, `use`, `linearGradient` et `stop`, avec leurs attributs de géométrie et de présentation (liste dans `packages/contracts/src/svg-figure.ts`).
+- Elle refuse les DOCTYPE et entités, les instructions de traitement, les attributs `on*`, tout `href` qui ne vise pas un `#id` du fichier, tout `url()` autre que `url(#id)`, `@import` et les échappements CSS dans `style`.
+- Le SVG validé est gardé en base avec l’étape : le site et l’app le reçoivent dans la leçon, l’app le garde dans sa lecture hors ligne. L’empreinte de la source couvre les SVG : un schéma redessiné est un contenu différent.
+
+La migration `20261231150000_lesson_figures` ajoute la table des figures : l’appliquer (`pnpm db:migrate`) avant de publier un parcours illustré. Pour vérifier un parcours et ses figures sans base de données, exécuter `pnpm content:check-figures content/freecad/course.json`. L’agent `illustrator` dessine les schémas selon ces règles.
+
+Pour illustrer un parcours déjà publié, ajouter les fichiers et les champs `figure`, puis réviser depuis le JSON de la dernière publication, par exemple tiré de Git :
+
+```sh
+git show <commit-publié>:content/freecad/course.json > /tmp/freecad-publie.json
+pnpm content:publish content/freecad/course.json --revise-from /tmp/freecad-publie.json
+```
+
+La même commande change un schéma redessiné à la même place, ou retire une figure. La base n’a besoin que du JSON : les SVG publiés viennent de la base de données. Les titres et l’ordre des étapes restent ceux de la révision ordinaire. Rejouer la commande ne change rien.
+
 ## Veille des versions d’outils
 
 Le manifeste `content/tools.json` liste les logiciels enseignés (FreeCAD, OrcaSlicer, ElegooSlicer, SolidCraft), leur dépôt, la dernière version validée et les parcours concernés. Le workflow `tool-releases.yaml` le compare chaque lundi aux dernières versions stables publiées. Il ouvre ou met à jour une issue par logiciel à revalider. `pnpm tools:check` affiche le même rapport en local. La procédure de validation est décrite dans [`docs/veille-versions-outils.md`](docs/veille-versions-outils.md).
