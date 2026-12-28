@@ -11,7 +11,7 @@
           "b": "Aucune : la première couche ne dépend pas de l’orientation.",
           "c": "Un rectangle large à plat, et une bande étroite sur la tranche."
         },
-        "explanation": "La leçon dit : « Observe le rectangle large pour la plaque à plat et une bande plus étroite pour la plaque sur la tranche. » L’orientation change donc la première couche : posée sur la tranche, la plaque touche le plateau sur une petite surface. Si tes deux aperçus sont identiques, la pièce a sans doute été remise à plat avant le tranchage. Ce n’est pas grave : relis les étapes « Comparer les aperçus » et « Justifier le choix »."
+        "explanation": "La leçon dit : « Cherche un rectangle large pour la plaque à plat et une bande plus étroite pour la plaque sur la tranche. » L’orientation change donc la première couche : posée sur la tranche, la plaque touche le plateau sur une petite surface. Si tes deux aperçus sont identiques, la pièce a sans doute été remise à plat avant le tranchage. Ce n’est pas grave : relis les étapes « Comparer les aperçus » et « Justifier le choix »."
       },
       "en": {
         "prompt": "On the first layer, what difference do you see between the plate laid flat and the plate on its edge?",
@@ -20,7 +20,7 @@
           "b": "None: the first layer does not depend on orientation.",
           "c": "A wide rectangle when flat, and a narrow strip on its edge."
         },
-        "explanation": "The lesson says: “Look for a wide rectangle when flat and a narrower strip on its edge.” So orientation changes the first layer: on its edge, the plate touches the bed over a small area. If your two previews are identical, the part was probably laid flat again before slicing. That’s OK: read the “Compare the previews” and “Explain your choice” steps again."
+        "explanation": "The lesson says: “Look for a wide rectangle for the flat plate and a narrower strip for the plate on its edge.” So orientation changes the first layer: on its edge, the plate touches the bed over a small area. If your two previews are identical, the part was probably laid flat again before slicing. That’s OK: read the “Compare the previews” and “Explain your choice” steps again."
       }
     },
     {
@@ -32,7 +32,7 @@
           "b": "Une partie de la pièce, qu’on garde après l’impression.",
           "c": "Une structure que le logiciel ajoute à chaque pièce."
         },
-        "explanation": "La leçon dit : « Un support est une structure temporaire. Selon la géométrie et le profil, aucun support ne sera nécessaire. » Temporaire veut dire qu’il ne fait pas partie de la pièce que tu veux garder. Et il n’apparaît pas à chaque fois : cela dépend de la forme de la pièce et du profil. Ce n’est pas grave : relis l’étape « Comparer les aperçus »."
+        "explanation": "La leçon dit : « Un support est une structure temporaire. Selon la forme et le profil, il est possible qu’aucun support ne soit nécessaire. » Temporaire veut dire qu’il ne fait pas partie de la pièce que tu veux garder. Et il n’apparaît pas à chaque fois : cela dépend de la forme de la pièce et du profil. Ce n’est pas grave : relis l’étape « Comparer les aperçus »."
       },
       "en": {
         "prompt": "In the preview, what is a support?",
@@ -41,7 +41,7 @@
           "b": "A part of the object, which you keep after printing.",
           "c": "A structure the software adds to every part."
         },
-        "explanation": "The lesson says: “A support is a temporary structure. Depending on the shape and profile, no support may be needed.” Temporary means it is not part of the object you want to keep. And it does not appear every time: it depends on the part’s shape and on the profile. That’s OK: read the “Compare the previews” step again."
+        "explanation": "The lesson says: “A support is a temporary structure. Depending on the shape and profile, you may not need any support at all.” Temporary means it is not part of the object you want to keep. And it does not appear every time: it depends on the part’s shape and on the profile. That’s OK: read the “Compare the previews” step again."
       }
     },
     {
