@@ -5,22 +5,22 @@
     {
       "correct": "a",
       "fr": {
-        "prompt": "Ton esquisse a zéro degré de liberté. Qu’est-ce que cela veut dire ?",
+        "prompt": "Le panneau indique « Esquisse entièrement contrainte ». Qu’est-ce que cela veut dire ?",
         "choices": {
           "a": "La forme ne peut plus bouger.",
           "b": "La forme peut encore bouger librement.",
           "c": "L’esquisse n’a encore aucune cote."
         },
-        "explanation": "La leçon le dit : « Le panneau doit indiquer zéro degré de liberté : la forme ne peut plus bouger. » C’est le contraire d’une forme qui bouge encore : dans ce cas, « vérifie que son coin ou son centre est bien attaché à l’origine ». Et une esquisse sans aucune cote peut encore changer de taille. Ce n’est pas grave : relis l’étape « Vérifier l’esquisse »."
+        "explanation": "La leçon le dit : « Le panneau doit indiquer « Esquisse entièrement contrainte » : la forme ne peut plus bouger. » C’est le contraire d’une forme qui bouge encore : dans ce cas, « vérifie que son coin ou son centre est bien attaché à l’origine ». Et une esquisse sans aucune cote peut encore changer de taille. Ce n’est pas grave : relis l’étape « Vérifier l’esquisse »."
       },
       "en": {
-        "prompt": "Your sketch has zero degrees of freedom. What does that mean?",
+        "prompt": "The panel shows “Fully constrained”. What does that mean?",
         "choices": {
           "a": "The shape can no longer move.",
           "b": "The shape can still move freely.",
           "c": "The sketch has no dimensions yet."
         },
-        "explanation": "The lesson says: “The panel should show zero degrees of freedom: the shape can no longer move.” It is the opposite of a shape that can still move: in that case, “check that its corner or centre is attached to the origin”. And a sketch with no dimensions at all can still change size. That’s OK: read the “Check the sketch” step again."
+        "explanation": "The lesson says: “The panel should show ‘Fully constrained’: the shape can no longer move.” It is the opposite of a shape that can still move: in that case, “check that its corner or centre is attached to the origin”. And a sketch with no dimensions at all can still change size. That’s OK: read the “Check the sketch” step again."
       }
     },
     {

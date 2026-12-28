@@ -53,7 +53,7 @@
           "b": "J’ajoute une deuxième cote de diamètre de 20 mm sur le même cercle.",
           "c": "Je fais tout de suite la protrusion de 5 mm, puis j’enregistre le disque."
         },
-        "explanation": "La leçon le dit : « Le solveur doit indiquer zéro degré de liberté. Si le centre bouge, sélectionne son point et l’origine avec Ctrl, puis applique la coïncidence. » Le diamètre fixe la taille du cercle, pas sa place : une deuxième cote de diamètre ne retient pas le centre. Et la protrusion vient après cette vérification, pas avant. Ce n’est pas grave : relis l’étape « Vérifier et enregistrer »."
+        "explanation": "La leçon le dit : « Le panneau doit indiquer « Esquisse entièrement contrainte » : il ne reste aucun degré de liberté. Si le centre bouge, sélectionne son point et l’origine avec Ctrl, puis applique la coïncidence. » Le diamètre fixe la taille du cercle, pas sa place : une deuxième cote de diamètre ne retient pas le centre. Et la protrusion vient après cette vérification, pas avant. Ce n’est pas grave : relis l’étape « Vérifier et enregistrer »."
       },
       "en": {
         "prompt": "The centre of the circle still moves when you drag it. What do you do?",
@@ -62,7 +62,7 @@
           "b": "I add a second 20 mm diameter dimension to the same circle.",
           "c": "I pad it by 5 mm straight away, then save the disc."
         },
-        "explanation": "The lesson says: “The solver should show zero degrees of freedom. If the centre can move, Ctrl-select the centre point and the origin, then apply coincidence.” The diameter sets the size of the circle, not its place: a second diameter dimension does not hold the centre. And the pad comes after this check, not before. That’s OK: read the “Check and save” step again."
+        "explanation": "The lesson says: “The panel should show ‘Fully constrained’: no degree of freedom is left. If the centre can move, Ctrl-select the centre point and the origin, then apply coincidence.” The diameter sets the size of the circle, not its place: a second diameter dimension does not hold the centre. And the pad comes after this check, not before. That’s OK: read the “Check and save” step again."
       }
     }
   ]

@@ -621,7 +621,7 @@
                 },
                 {
                   "title": "Vérifier l’esquisse",
-                  "instruction": "Compare les cotes affichées avec le croquis. Le panneau doit indiquer zéro degré de liberté : la forme ne peut plus bouger. Si une forme bouge encore, vérifie que son coin ou son centre est bien attaché à l’origine. Clique sur Fermer."
+                  "instruction": "Compare les cotes affichées avec le croquis. Le panneau doit indiquer « Esquisse entièrement contrainte » : la forme ne peut plus bouger. Si une forme bouge encore, vérifie que son coin ou son centre est bien attaché à l’origine. Clique sur Fermer."
                 },
                 {
                   "title": "À toi de choisir",
@@ -633,7 +633,7 @@
                 },
                 {
                   "title": "Vérifier le résultat",
-                  "instruction": "Résultat attendu. support.FCStd s’ouvre et montre un bloc plein aux cotes du croquis, par exemple 47 × 27 × 25 mm ou Ø 37 × 25 mm. L’esquisse a zéro degré de liberté.\n\nSi une cote est fausse, double-clique sur l’esquisse dans l’arbre et corrige-la : se tromper puis corriger fait partie du métier.\n\nRaconte à l’adulte, si tu veux : quelle cote du croquis as-tu utilisée en premier, et pourquoi ?"
+                  "instruction": "Résultat attendu. support.FCStd s’ouvre et montre un bloc plein aux cotes du croquis, par exemple 47 × 27 × 25 mm ou Ø 37 × 25 mm. Si tu rouvres l’esquisse, le panneau indique « Esquisse entièrement contrainte ».\n\nSi une cote est fausse, double-clique sur l’esquisse dans l’arbre et corrige-la : se tromper puis corriger fait partie du métier.\n\nRaconte à l’adulte, si tu veux : quelle cote du croquis as-tu utilisée en premier, et pourquoi ?"
                 }
               ]
             },
@@ -663,7 +663,7 @@
                 },
                 {
                   "title": "Check the sketch",
-                  "instruction": "Compare the dimensions shown with the sketch. The panel should show zero degrees of freedom: the shape can no longer move. If a shape can still move, check that its corner or centre is attached to the origin. Click Close."
+                  "instruction": "Compare the dimensions shown with the sketch. The panel should show “Fully constrained”: the shape can no longer move. If a shape can still move, check that its corner or centre is attached to the origin. Click Close."
                 },
                 {
                   "title": "Your choice",
@@ -675,7 +675,7 @@
                 },
                 {
                   "title": "Check the result",
-                  "instruction": "Expected result. holder.FCStd opens and shows a solid block with the sketch dimensions, for example 47 × 27 × 25 mm or Ø 37 × 25 mm. The sketch has zero degrees of freedom.\n\nIf a dimension is wrong, double-click the sketch in the tree and correct it: making a mistake and fixing it is part of the job.\n\nTell the adult, if you like: which dimension from the sketch did you use first, and why?"
+                  "instruction": "Expected result. holder.FCStd opens and shows a solid block with the sketch dimensions, for example 47 × 27 × 25 mm or Ø 37 × 25 mm. If you reopen the sketch, the panel shows “Fully constrained”.\n\nIf a dimension is wrong, double-click the sketch in the tree and correct it: making a mistake and fixing it is part of the job.\n\nTell the adult, if you like: which dimension from the sketch did you use first, and why?"
                 }
               ]
             }
@@ -703,11 +703,11 @@
                 },
                 {
                   "title": "Si ton logement est rectangulaire",
-                  "instruction": "Trace un rectangle entièrement à l’intérieur du bloc. Cote sa longueur à l’horizontale et sa largeur à la verticale avec les cotes du logement, par exemple 41 × 21 mm.\n\nClique sur son coin en bas à gauche et applique la distance horizontale (L) : saisis l’épaisseur de la paroi, par exemple 3 mm. Reclique sur ce coin et applique la distance verticale (I) : 3 mm. Le panneau doit indiquer zéro degré de liberté."
+                  "instruction": "Trace un rectangle entièrement à l’intérieur du bloc. Cote sa longueur à l’horizontale et sa largeur à la verticale avec les cotes du logement, par exemple 41 × 21 mm.\n\nClique sur son coin en bas à gauche et applique la distance horizontale (L) : saisis l’épaisseur de la paroi, par exemple 3 mm. Reclique sur ce coin et applique la distance verticale (I) : 3 mm. Le panneau doit indiquer « Esquisse entièrement contrainte »."
                 },
                 {
                   "title": "Si ton logement est rond",
-                  "instruction": "Trace un cercle par centre à l’intérieur du bloc et donne-lui le diamètre du logement, par exemple 31 mm. Si ton bloc est rond, sélectionne le centre du cercle et l’origine avec Ctrl, puis applique la coïncidence : le logement est au milieu. Si ton bloc est rectangulaire, place le centre avec une distance horizontale et une distance verticale égales à paroi + rayon, par exemple 3 + 15,5 = 18,5 mm. Le panneau doit indiquer zéro degré de liberté."
+                  "instruction": "Trace un cercle par centre à l’intérieur du bloc et donne-lui le diamètre du logement, par exemple 31 mm. Si ton bloc est rond, sélectionne le centre du cercle et l’origine avec Ctrl, puis applique la coïncidence : le logement est au milieu. Si ton bloc est rectangulaire, place le centre avec une distance horizontale et une distance verticale égales à paroi + rayon, par exemple 3 + 15,5 = 18,5 mm. Le panneau doit indiquer « Esquisse entièrement contrainte »."
                 },
                 {
                   "title": "À toi de choisir",
@@ -745,11 +745,11 @@
                 },
                 {
                   "title": "If your recess is rectangular",
-                  "instruction": "Draw a rectangle fully inside the block. Set its length horizontally and its width vertically to the recess dimensions, for example 41 × 21 mm.\n\nClick its bottom-left corner and apply the horizontal distance (L): enter the wall thickness, for example 3 mm. Click that corner again and apply the vertical distance (I): 3 mm. The panel should show zero degrees of freedom."
+                  "instruction": "Draw a rectangle fully inside the block. Set its length horizontally and its width vertically to the recess dimensions, for example 41 × 21 mm.\n\nClick its bottom-left corner and apply the horizontal distance (L): enter the wall thickness, for example 3 mm. Click that corner again and apply the vertical distance (I): 3 mm. The panel should show “Fully constrained”."
                 },
                 {
                   "title": "If your recess is round",
-                  "instruction": "Draw a centre-and-rim circle inside the block and give it the recess diameter, for example 31 mm. If your block is round, Ctrl-select the circle centre and the origin, then apply coincidence: the recess is in the middle. If your block is rectangular, place the centre with a horizontal and a vertical distance equal to wall + radius, for example 3 + 15.5 = 18.5 mm. The panel should show zero degrees of freedom."
+                  "instruction": "Draw a centre-and-rim circle inside the block and give it the recess diameter, for example 31 mm. If your block is round, Ctrl-select the circle centre and the origin, then apply coincidence: the recess is in the middle. If your block is rectangular, place the centre with a horizontal and a vertical distance equal to wall + radius, for example 3 + 15.5 = 18.5 mm. The panel should show “Fully constrained”."
                 },
                 {
                   "title": "Your choice",

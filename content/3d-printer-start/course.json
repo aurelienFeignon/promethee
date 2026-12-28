@@ -423,7 +423,7 @@
                 },
                 {
                   "title": "Choose the language",
-                  "instruction": "French is one of the screen languages, along with English and others. Read the languages offered and tell the adult where yours is: they choose it on the screen.\n\nIn this course, menu names are written in English, as in Elegoo’s documentation, for example Settings. If your screen is in another language, copy its words into the notebook next to the English names.\n\nThe sidebar has five icons, from top to bottom: Home, Files, Control, Filament (or CANVAS on the Combo), Settings."
+                  "instruction": "French is one of the screen languages. Read the languages offered and tell the adult where French is: they choose it on the screen.\n\nIn this course, menu names are written in English, as in Elegoo’s documentation, for example Settings (probably Paramètres in French). Your screen may show other words in French. Copy them into the notebook next to the English name.\n\nThe sidebar has five icons, from top to bottom: Home, Files, Control, Filament (or CANVAS on the Combo), Settings."
                 },
                 {
                   "title": "Follow the start-up wizard",

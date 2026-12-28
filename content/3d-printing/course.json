@@ -93,7 +93,7 @@
                 },
                 {
                   "title": "Comparer les aperçus",
-                  "instruction": "Compare la surface de contact au plateau, le nombre de couches et les zones en surplomb. Si des supports sont prévus, repère leur couleur dans la légende de l’aperçu.\n\nFais défiler jusqu’à la première couche des deux versions. Observe le rectangle large pour la plaque à plat et une bande plus étroite pour la plaque sur la tranche. Un support est une structure temporaire. Selon la géométrie et le profil, aucun support ne sera nécessaire."
+                  "instruction": "Compare la surface de contact au plateau, le nombre de couches et les zones en surplomb. Si des supports sont prévus, repère leur couleur dans la légende de l’aperçu.\n\nFais défiler jusqu’à la première couche des deux versions. Cherche un rectangle large pour la plaque à plat et une bande plus étroite pour la plaque sur la tranche. Un support est une structure temporaire. Selon la forme et le profil, il est possible qu’aucun support ne soit nécessaire."
                 },
                 {
                   "title": "Justifier le choix",
@@ -115,7 +115,7 @@
                 },
                 {
                   "title": "Compare the previews",
-                  "instruction": "Compare the contact area, layer count and overhangs. If supports are planned, find their colour in the preview legend.\n\nScroll down to the first layer of each version. Look for a wide rectangle when flat and a narrower strip on its edge. A support is a temporary structure. Depending on the shape and profile, no support may be needed."
+                  "instruction": "Compare the contact area, layer count and overhangs. If supports are planned, find their colour in the preview legend.\n\nScroll down to the first layer of each version. Look for a wide rectangle for the flat plate and a narrower strip for the plate on its edge. A support is a temporary structure. Depending on the shape and profile, you may not need any support at all."
                 },
                 {
                   "title": "Explain your choice",

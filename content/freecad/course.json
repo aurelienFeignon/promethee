@@ -47,7 +47,7 @@
                 },
                 {
                   "title": "Vérifier et enregistrer",
-                  "instruction": "Vérifie que les valeurs 40 et 25 s’affichent et que le premier coin est au croisement des axes. Clique sur Fermer dans le panneau Tâches, puis Fichier → Enregistrer sous et nomme le fichier première-esquisse.FCStd. Reviens dans Prométhée pour répondre au QCM.\n\nVérification. Tu dois voir 40 mm sur une cote horizontale et 25 mm sur une cote verticale. Si le panneau indiquait un degré de liberté juste avant la dernière cote, la forme pouvait encore changer de hauteur. Une fois les valeurs vérifiées, sauvegarde le fichier qui servira aux prochaines leçons."
+                  "instruction": "Vérifie que les valeurs 40 et 25 s’affichent et que le premier coin est au croisement des axes. Clique sur Fermer dans le panneau Tâches, puis Fichier → Enregistrer sous et nomme le fichier première-esquisse.FCStd. Reviens dans Prométhée pour répondre au QCM.\n\nVérification. Tu dois voir 40 mm sur une cote horizontale et 25 mm sur une cote verticale. Un degré de liberté, c’est une façon dont la forme peut encore bouger ou changer de taille. Si le panneau indiquait un degré de liberté juste avant la dernière cote, la forme pouvait encore changer de hauteur. Une fois les valeurs vérifiées, sauvegarde le fichier qui servira aux prochaines leçons."
                 }
               ]
             },
@@ -69,7 +69,7 @@
                 },
                 {
                   "title": "Check and save",
-                  "instruction": "Check that you can see 40 and 25 and that the first corner is where the axes cross. Choose Close in the Tasks panel, then File → Save As and name the file first-sketch.FCStd. Return to Prométhée for the quiz.\n\nCheck your work. You should see 40 mm on a horizontal dimension and 25 mm on a vertical one. If the panel showed one degree of freedom before the last dimension, the height could still vary. Save the file for the next lessons."
+                  "instruction": "Check that you can see 40 and 25 and that the first corner is where the axes cross. Choose Close in the Tasks panel, then File → Save As and name the file first-sketch.FCStd. Return to Prométhée for the quiz.\n\nCheck your work. You should see 40 mm on a horizontal dimension and 25 mm on a vertical one. A degree of freedom is a way the shape can still move or change size. If the panel showed one degree of freedom before the last dimension, the height could still vary. Save the file for the next lessons."
                 }
               ]
             }
@@ -273,7 +273,7 @@
                 },
                 {
                   "title": "Vérifier et enregistrer",
-                  "instruction": "Le solveur doit indiquer zéro degré de liberté. Si le centre bouge, sélectionne son point et l’origine avec Ctrl, puis applique la coïncidence. Ferme, fais une protrusion de 5 mm, puis enregistre disque.FCStd."
+                  "instruction": "Le panneau doit indiquer « Esquisse entièrement contrainte » : il ne reste aucun degré de liberté. Si le centre bouge, sélectionne son point et l’origine avec Ctrl, puis applique la coïncidence. Ferme, fais une protrusion de 5 mm, puis enregistre disque.FCStd."
                 }
               ]
             },
@@ -295,7 +295,7 @@
                 },
                 {
                   "title": "Check and save",
-                  "instruction": "The solver should show zero degrees of freedom. If the centre can move, Ctrl-select the centre point and the origin, then apply coincidence. Close, pad by 5 mm, and save as disc.FCStd."
+                  "instruction": "The panel should show “Fully constrained”: no degree of freedom is left. If the centre can move, Ctrl-select the centre point and the origin, then apply coincidence. Close, pad by 5 mm, and save as disc.FCStd."
                 }
               ]
             }
@@ -369,7 +369,7 @@
                 },
                 {
                   "title": "Fixer le centre",
-                  "instruction": "Clique sur le point central du cercle. Applique la distance horizontale et saisis 12 mm. Resélectionne le centre, puis applique une distance verticale de 12 mm. Tu dois obtenir zéro degré de liberté. Si l’une des cotes est refusée, regarde si le centre est déjà attaché à un axe par une contrainte automatique."
+                  "instruction": "Clique sur le point central du cercle. Applique la distance horizontale et saisis 12 mm. Resélectionne le centre, puis applique une distance verticale de 12 mm. Le panneau doit indiquer « Esquisse entièrement contrainte » : il ne reste aucun degré de liberté. Si l’une des cotes est refusée, regarde si le centre est déjà attaché à un axe par une contrainte automatique."
                 },
                 {
                   "title": "Vérifier la position",
@@ -391,7 +391,7 @@
                 },
                 {
                   "title": "Constrain the centre",
-                  "instruction": "Select the centre point. Apply a horizontal distance of 12 mm. Reselect the centre and apply a vertical distance of 12 mm. The solver should show zero degrees of freedom. If a dimension is rejected, check whether an automatic constraint already tied the centre to an axis."
+                  "instruction": "Select the centre point. Apply a horizontal distance of 12 mm. Reselect the centre and apply a vertical distance of 12 mm. The panel should show “Fully constrained”: no degree of freedom is left. If a dimension is rejected, check whether an automatic constraint already tied the centre to an axis."
                 },
                 {
                   "title": "Check the location",
