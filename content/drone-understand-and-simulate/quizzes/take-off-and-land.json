@@ -1,0 +1,69 @@
+{
+  "module": "the-simulator",
+  "lesson": "take-off-and-land",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi arrête-t-on l’écran au moins une heure avant d’aller se coucher ?",
+        "choices": {
+          "a": "Parce que la lumière d’un écran juste avant de dormir peut retarder le sommeil.",
+          "b": "Parce que l’ordinateur doit refroidir avant la nuit.",
+          "c": "Parce que le simulateur s’arrête tout seul le soir."
+        },
+        "explanation": "La leçon dit : « arrête l’écran au moins une heure avant d’aller te coucher : la lumière d’un écran juste avant de dormir peut retarder le sommeil. » La règle protège ton sommeil : elle ne concerne pas l’ordinateur, et le simulateur ne s’arrête pas tout seul. Ce n’est pas grave : relis l’étape « Sécurité : l’écran »."
+      },
+      "en": {
+        "prompt": "Why do we stop using the screen at least one hour before going to bed?",
+        "choices": {
+          "a": "Because the light of a screen just before sleep can delay falling asleep.",
+          "b": "Because the computer has to cool down before the night.",
+          "c": "Because the simulator stops by itself in the evening."
+        },
+        "explanation": "The lesson says: “stop using the screen at least one hour before going to bed: the light of a screen just before sleep can delay falling asleep.” The rule protects your sleep: it is not about the computer, and the simulator does not stop by itself. That’s OK: read the “Safety: the screen” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Que fait le mode stabilisé ?",
+        "choices": {
+          "a": "Le drone vole tout seul, sans toi.",
+          "b": "Le drone se remet à plat quand tu lâches le manche de droite.",
+          "c": "Le drone va plus vite."
+        },
+        "explanation": "La leçon dit : « L’adulte a choisi le mode stabilisé : le drone se remet à plat quand tu lâches le manche de droite. » C’est toujours toi qui pilotes, et ce mode ne rend pas le drone plus rapide : il le rend plus facile à tenir. Ce n’est pas grave : relis l’étape « Brancher et régler »."
+      },
+      "en": {
+        "prompt": "What does self-levelling mode do?",
+        "choices": {
+          "a": "The drone flies by itself, without you.",
+          "b": "The drone levels itself when you let go of the right stick.",
+          "c": "The drone goes faster."
+        },
+        "explanation": "The lesson says: “The adult has chosen self-levelling mode: the drone levels itself when you let go of the right stick.” You are still the one flying, and this mode does not make the drone faster: it makes it easier to control. That’s OK: read the “Plug in and set up” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Qu’est-ce qu’un atterrissage doux ?",
+        "choices": {
+          "a": "Un drone qui se pose en moins d’une seconde.",
+          "b": "Un drone qui se pose le plus loin possible de toi.",
+          "c": "Un drone qui touche le sol sans rebondir ni se retourner."
+        },
+        "explanation": "La leçon dit : « Un atterrissage doux, c’est un drone qui touche le sol sans rebondir ni se retourner. » Il ne s’agit pas d’aller vite : on baisse « doucement les gaz ». Et tu poses le drone près du repère que tu as choisi, pas le plus loin possible. Ce n’est pas grave : relis l’étape « Décoller et se poser »."
+      },
+      "en": {
+        "prompt": "What is a soft landing?",
+        "choices": {
+          "a": "A drone that lands in less than a second.",
+          "b": "A drone that lands as far away from you as possible.",
+          "c": "A drone that touches the ground without bouncing or flipping over."
+        },
+        "explanation": "The lesson says: “A soft landing is a drone that touches the ground without bouncing or flipping over.” It is not about speed: you “gently lower the throttle”. And you land the drone near the marker you chose, not as far away as possible. That’s OK: read the “Take off and land” step again."
+      }
+    }
+  ]
+}

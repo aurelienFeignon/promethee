@@ -1,0 +1,69 @@
+{
+  "module": "rules-of-the-air",
+  "lesson": "where-to-fly",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi est-ce l’adulte qui cherche le lieu sur la carte, et pas toi ?",
+        "choices": {
+          "a": "Parce que ton adresse dit où tu habites, elle se garde pour la famille.",
+          "b": "Parce que le clavier est trop grand pour toi.",
+          "c": "Parce que la carte est en anglais."
+        },
+        "explanation": "La leçon dit : « Tu ne tapes pas l’adresse de ta maison sur Internet : ton adresse dit où tu habites, elle se garde pour la famille. » Le clavier et la langue de la carte n’y sont pour rien. Ce n’est pas grave : relis l’étape « Sécurité : l’écran et ton adresse »."
+      },
+      "en": {
+        "prompt": "Why is it the adult who looks up the place on the map, and not you?",
+        "choices": {
+          "a": "Because your address tells where you live, it stays within the family.",
+          "b": "Because the keyboard is too big for you.",
+          "c": "Because the map is in English."
+        },
+        "explanation": "The lesson says: “You do not type your home address on the Internet: your address tells where you live, it stays within the family.” The keyboard and the language of the map have nothing to do with it. That’s OK: read the “Safety: the screen and your address” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Où les drones sont-ils interdits ?",
+        "choices": {
+          "a": "Seulement à la montagne.",
+          "b": "Seulement au bord de la mer.",
+          "c": "Près des aéroports et des aérodromes."
+        },
+        "explanation": "La leçon dit : « les drones sont interdits près des aéroports et des aérodromes ». Un drone peut « gêner un avion ou un hélicoptère ». La montagne et la mer ne sont pas citées : c’est la carte, et sa légende, qui disent ce qui vaut pour un lieu précis. Ce n’est pas grave : relis l’étape « Pourquoi des zones interdites »."
+      },
+      "en": {
+        "prompt": "Where are drones forbidden?",
+        "choices": {
+          "a": "Only in the mountains.",
+          "b": "Only at the seaside.",
+          "c": "Near airports and airfields."
+        },
+        "explanation": "The lesson says: “drones are forbidden near airports and airfields”. A drone can “get in the way of a plane or a helicopter”. Mountains and the sea are not mentioned: the map and its legend tell what applies to a given place. That’s OK: read the “Why forbidden areas” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Dans une maison, quelles règles s’appliquent ?",
+        "choices": {
+          "a": "Les règles de l’air européennes, comme dehors.",
+          "b": "Les règles de la maison, et le respect des voisins.",
+          "c": "Seulement les règles du simulateur."
+        },
+        "explanation": "La leçon dit : « Dans une maison, les règles de l’air européennes ne s’appliquent pas. Les règles de la maison, elles, s’appliquent ». Elle ajoute : « Le respect des voisins, lui, compte partout. » Le simulateur, lui, n’a pas de règles pour la maison. Ce n’est pas grave : relis l’étape « Et dans la maison ? »."
+      },
+      "en": {
+        "prompt": "Inside a house, which rules apply?",
+        "choices": {
+          "a": "The European rules of the air, as outdoors.",
+          "b": "The house rules, and respect for the neighbours.",
+          "c": "Only the simulator’s rules."
+        },
+        "explanation": "The lesson says: “Inside a house, the European rules of the air do not apply. The house rules do”. It adds: “Respect for the neighbours counts everywhere.” The simulator has no rules for the house. That’s OK: read the “And inside the house?” step again."
+      }
+    }
+  ]
+}

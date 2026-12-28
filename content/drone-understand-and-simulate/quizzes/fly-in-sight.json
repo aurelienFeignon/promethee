@@ -1,0 +1,69 @@
+{
+  "module": "rules-of-the-air",
+  "lesson": "fly-in-sight",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Le drone passe derrière la maison et tu ne le vois plus. Quelle règle n’est plus respectée ?",
+        "choices": {
+          "a": "La règle « de jour ».",
+          "b": "La règle « à vue ».",
+          "c": "La règle « loin des gens »."
+        },
+        "explanation": "La leçon dit : « Le pilote voit toujours son drone avec ses yeux, sans jumelles ni écran. » Derrière la maison, tu ne le vois plus : c’est la règle à vue. Il peut faire jour et n’y avoir personne dessous, mais tu ne le sais plus. Ce n’est pas grave : relis l’étape « Règle 1 : à vue »."
+      },
+      "en": {
+        "prompt": "The drone goes behind the house and you cannot see it any more. Which rule is no longer followed?",
+        "choices": {
+          "a": "The “by day” rule.",
+          "b": "The “in sight” rule.",
+          "c": "The “away from people” rule."
+        },
+        "explanation": "The lesson says: “The pilot always sees their drone with their own eyes, without binoculars or a screen.” Behind the house, you cannot see it: that is the in-sight rule. It may be daytime with nobody underneath, but you no longer know. That’s OK: read the “Rule 1: in sight” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi ne vole-t-on pas la nuit ?",
+        "choices": {
+          "a": "Parce que le drone n’a pas de phares.",
+          "b": "Parce que les hélices font plus de bruit la nuit.",
+          "c": "Parce qu’on voit mal le drone, les fils, les branches et les gens."
+        },
+        "explanation": "La leçon dit : « La nuit, on voit mal le drone, les fils, les branches et les gens. » Une lumière ne suffit pas : dehors, la loi interdit le vol de nuit, « même avec une lumière sur le drone ». Et le bruit des hélices est le même de jour comme de nuit. Ce n’est pas grave : relis l’étape « Règle 2 : de jour »."
+      },
+      "en": {
+        "prompt": "Why do we not fly at night?",
+        "choices": {
+          "a": "Because the drone has no headlights.",
+          "b": "Because propellers are noisier at night.",
+          "c": "Because it is hard to see the drone, wires, branches and people."
+        },
+        "explanation": "The lesson says: “At night, it is hard to see the drone, wires, branches and people.” A light is not enough: outdoors, the law forbids flying at night, “even with a light on the drone”. And the propellers make the same noise by day and by night. That’s OK: read the “Rule 2: by day” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi le drone ne passe-t-il jamais au-dessus des gens ?",
+        "choices": {
+          "a": "Parce que, s’il tombe, il tombe sur quelqu’un.",
+          "b": "Parce qu’il volerait moins bien au-dessus d’eux.",
+          "c": "Parce que les gens voudraient le piloter."
+        },
+        "explanation": "La leçon dit : « On ne fait jamais passer le drone au-dessus des gens. Pourquoi : s’il tombe, il tombe sur quelqu’un. » Le drone vole de la même façon au-dessus de l’herbe ou des gens : c’est la chute possible qui compte. Ce n’est pas grave : relis l’étape « Règle 3 : loin des gens »."
+      },
+      "en": {
+        "prompt": "Why does the drone never fly over people?",
+        "choices": {
+          "a": "Because if it falls, it falls on someone.",
+          "b": "Because it would fly less well above them.",
+          "c": "Because people would want to fly it."
+        },
+        "explanation": "The lesson says: “We never fly the drone over people. Why: if it falls, it falls on someone.” The drone flies the same way above grass or above people: what matters is that it could fall. That’s OK: read the “Rule 3: away from people” step again."
+      }
+    }
+  ]
+}

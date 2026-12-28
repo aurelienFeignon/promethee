@@ -1,0 +1,69 @@
+{
+  "module": "the-simulator",
+  "lesson": "my-course",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "L’avant du drone est tourné vers toi et il part du mauvais côté. Pourquoi ?",
+        "choices": {
+          "a": "Quand l’avant du drone est tourné vers toi, la gauche et la droite s’inversent.",
+          "b": "La manette est cassée.",
+          "c": "Le décor penche."
+        },
+        "explanation": "La leçon dit : « Quand l’avant du drone est tourné vers toi, la gauche et la droite s’inversent : c’est normal, tout le monde s’y trompe au début. » La manette n’est pas cassée et le décor ne penche pas : tourne le drone avec le lacet pour qu’il te montre son dos. Ce n’est pas grave : relis l’étape « Voler le parcours »."
+      },
+      "en": {
+        "prompt": "The front of the drone faces you and it goes the wrong way. Why?",
+        "choices": {
+          "a": "When the front of the drone faces you, left and right are swapped.",
+          "b": "The gamepad is broken.",
+          "c": "The scenery is tilted."
+        },
+        "explanation": "The lesson says: “When the front of the drone faces you, left and right are swapped: that is normal, everyone gets it wrong at first.” The gamepad is not broken and the scenery is not tilted: turn the drone with yaw so that it shows you its back. That’s OK: read the “Fly the course” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Dans quel ordre fais-tu cette leçon ?",
+        "choices": {
+          "a": "Je vole d’abord, je dessine ensuite.",
+          "b": "Je dessine d’abord, je vole ensuite.",
+          "c": "Je dessine pendant que je vole."
+        },
+        "explanation": "La leçon dit : « Tu dessines d’abord, tu voles ensuite. » Le parcours dessiné te sert de plan pendant le vol. Dessiner en volant, c’est quitter le drone des yeux : on dessine « Loin de l’écran ». Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "In which order do you do this lesson?",
+        "choices": {
+          "a": "I fly first, I draw afterwards.",
+          "b": "I draw first, I fly afterwards.",
+          "c": "I draw while I fly."
+        },
+        "explanation": "The lesson says: “You draw first, you fly afterwards.” The drawn course is your plan during the flight. Drawing while flying means taking your eyes off the drone: you draw “Away from the screen”. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Comment choisis-tu tes trois repères ?",
+        "choices": {
+          "a": "Trois choses très loin, au bout du décor.",
+          "b": "Trois choses que je trouve dans la notice du simulateur.",
+          "c": "Trois choses faciles à reconnaître, pas trop loin de moi."
+        },
+        "explanation": "La leçon dit : « Repère trois choses faciles à reconnaître, pas trop loin de toi ». Très loin, le drone devient petit et tu le vois mal. Et la notice ne montre pas le décor que tu vois à l’écran. Ce n’est pas grave : relis l’étape « Regarder le décor »."
+      },
+      "en": {
+        "prompt": "How do you choose your three markers?",
+        "choices": {
+          "a": "Three things very far away, at the end of the scenery.",
+          "b": "Three things I find in the simulator manual.",
+          "c": "Three things that are easy to recognise, not too far from me."
+        },
+        "explanation": "The lesson says: “Spot three things that are easy to recognise, not too far from you”. Very far away, the drone gets small and hard to see. And the manual does not show the scenery you see on screen. That’s OK: read the “Look at the scenery” step again."
+      }
+    }
+  ]
+}

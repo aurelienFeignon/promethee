@@ -1,0 +1,69 @@
+{
+  "module": "the-simulator",
+  "lesson": "the-stop-reflex",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "L’adulte dit « Stop ! » pendant que tu pilotes. Que fais-tu ?",
+        "choices": {
+          "a": "Je mets le simulateur en pause avec la souris.",
+          "b": "Je baisse les gaz tout en bas, sans attendre, je les garde en bas et je lâche le manche de droite.",
+          "c": "J’éteins l’ordinateur."
+        },
+        "explanation": "La leçon dit : « au signal « Stop ! », tu baisses les gaz tout en bas, sans attendre, tu les gardes en bas et tu lâches le manche de droite. » Chercher la souris ou éteindre l’ordinateur prend du temps, et ce n’est pas le geste que tu apprends : c’est le geste des gaz qui devient un réflexe. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "The adult says “Stop!” while you are flying. What do you do?",
+        "choices": {
+          "a": "I pause the simulator with the mouse.",
+          "b": "I bring the throttle all the way down, without waiting, keep it down and let go of the right stick.",
+          "c": "I switch off the computer."
+        },
+        "explanation": "The lesson says: “at the “Stop!” signal, you bring the throttle all the way down, without waiting, keep it down and let go of the right stick.” Reaching for the mouse or switching off the computer takes time, and it is not the move you are learning: the throttle move is the one that becomes a reflex. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi garde-t-on le manche des gaz en bas avec une manette ?",
+        "choices": {
+          "a": "Parce que le manche revient seul au milieu quand on le lâche.",
+          "b": "Parce que le manche s’use moins en bas.",
+          "c": "Parce que le simulateur se met en pause."
+        },
+        "explanation": "La leçon dit : « Avec une manette, le manche revient seul au milieu quand tu le lâches : c’est pour cela que tu le gardes en bas. » L’usure du manche n’a rien à voir, et le simulateur ne se met pas en pause : si le manche revenait au milieu, les gaz remonteraient. Ce n’est pas grave : relis l’étape « Le geste, drone posé »."
+      },
+      "en": {
+        "prompt": "Why do you keep the throttle stick down on a gamepad?",
+        "choices": {
+          "a": "Because the stick goes back to the middle by itself when you let go.",
+          "b": "Because the stick wears out less when it is down.",
+          "c": "Because the simulator pauses."
+        },
+        "explanation": "The lesson says: “On a gamepad, the stick goes back to the middle by itself when you let go: that is why you keep it down.” Wear has nothing to do with it, and the simulator does not pause: if the stick went back to the middle, the throttle would go up again. That’s OK: read the “The move, drone on the ground” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Sur un vrai drone, comment coupe-t-on les moteurs ?",
+        "choices": {
+          "a": "Exactement comme dans le simulateur, sur tous les drones.",
+          "b": "On ne peut pas les couper.",
+          "c": "Avec le geste indiqué par la notice, appris plus tard avec l’adulte."
+        },
+        "explanation": "La leçon dit : « Sur un vrai drone, la notice indique comment couper les moteurs : ce sera un autre geste, appris plus tard avec vous. » Chaque drone a son geste, écrit dans sa notice : ce n’est pas forcément celui du simulateur. Et un drone a un geste pour couper ses moteurs : c’est sa notice qui le donne. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "On a real drone, how do you cut the motors?",
+        "choices": {
+          "a": "Exactly as in the simulator, on every drone.",
+          "b": "They cannot be cut.",
+          "c": "With the move given in the manual, learnt later with the adult."
+        },
+        "explanation": "The lesson says: “On a real drone, the manual tells how to cut the motors: that will be another move, learnt later with you.” Each drone has its own move, written in its manual: it is not necessarily the simulator’s. And a drone has a move to cut its motors: its manual gives it. That’s OK: read the “Goal” step again."
+      }
+    }
+  ]
+}

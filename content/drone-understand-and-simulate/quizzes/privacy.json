@@ -1,0 +1,69 @@
+{
+  "module": "rules-of-the-air",
+  "lesson": "privacy",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Qu’est-ce que la vie privée ?",
+        "choices": {
+          "a": "Le droit de piloter un drone là où on veut.",
+          "b": "Le nom du pilote écrit sur le drone.",
+          "c": "Ce que chacun a le droit de garder pour soi : sa maison, son jardin, son visage."
+        },
+        "explanation": "La leçon dit : « La vie privée, c’est ce que chacun a le droit de garder pour soi : sa maison, son jardin, son visage, ce qu’il fait chez lui. » Ce n’est pas un droit du pilote, et ce n’est pas un nom écrit sur le drone : c’est ce que les autres gardent pour eux. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What is privacy?",
+        "choices": {
+          "a": "The right to fly a drone wherever you want.",
+          "b": "The pilot’s name written on the drone.",
+          "c": "What everyone has the right to keep to themselves: their home, their garden, their face."
+        },
+        "explanation": "The lesson says: “Privacy is what everyone has the right to keep to themselves: their home, their garden, their face, what they do at home.” It is not a right of the pilot, and it is not a name written on the drone: it is what other people keep to themselves. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi un drone au-dessus d’un jardin gêne-t-il, même sans caméra ?",
+        "choices": {
+          "a": "Parce qu’on ne sait pas qui le pilote, ni s’il filme.",
+          "b": "Parce qu’il abîme les plantes.",
+          "c": "Parce qu’il cache le soleil."
+        },
+        "explanation": "La leçon dit : « Tu ne sais pas qui le pilote, ni s’il te filme. C’est désagréable, et parfois effrayant. » Un drone ne cache pas le soleil et n’abîme pas les plantes en volant : il gêne parce qu’il « entre un peu chez eux sans demander ». Ce n’est pas grave : relis l’étape « Pourquoi ça gêne »."
+      },
+      "en": {
+        "prompt": "Why does a drone over a garden bother people, even without a camera?",
+        "choices": {
+          "a": "Because you do not know who is flying it, or whether it is filming.",
+          "b": "Because it damages the plants.",
+          "c": "Because it hides the sun."
+        },
+        "explanation": "The lesson says: “You do not know who is flying it, or whether it is filming you. It is unpleasant, and sometimes frightening.” A drone does not hide the sun or damage plants by flying: it bothers people because it “enters their home a little without asking”. That’s OK: read the “Why it bothers people” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Des enfants jouent au ballon là où tu voulais voler. Que fait un bon pilote ?",
+        "choices": {
+          "a": "Il leur demande de lui laisser la place.",
+          "b": "Il vole ailleurs, ou il attend.",
+          "c": "Il leur explique les règles de l’air."
+        },
+        "explanation": "La leçon dit que le bon geste est de « voler ailleurs, attendre, ou poser le drone et laisser l’adulte répondre avec toi, sans donner ton nom ni ton adresse ». Leur demander de te laisser la place, c’est leur prendre leur jeu. Leur expliquer les règles ne change rien : ils seraient toujours sous le drone. Ce n’est pas grave : relis l’étape « Vérifier le résultat »."
+      },
+      "en": {
+        "prompt": "Children are playing football where you wanted to fly. What does a good pilot do?",
+        "choices": {
+          "a": "They ask them to make room.",
+          "b": "They fly somewhere else, or wait.",
+          "c": "They explain the rules of the air to them."
+        },
+        "explanation": "The lesson says the right move is to “fly somewhere else, wait, or land the drone and let the adult answer with you, without giving your name or address”. Asking them to make room takes their game away. Explaining the rules changes nothing: they would still be under the drone. That’s OK: read the “Check the result” step again."
+      }
+    }
+  ]
+}

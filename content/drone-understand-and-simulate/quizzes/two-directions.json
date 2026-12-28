@@ -1,0 +1,69 @@
+{
+  "module": "how-it-flies",
+  "lesson": "two-directions",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi ne touche-t-on pas une vraie hélice de drone ?",
+        "choices": {
+          "a": "Parce qu’elle est rigide et tourne très vite : elle peut couper un doigt ou blesser un œil.",
+          "b": "Parce qu’elle est en papier et se déchire facilement.",
+          "c": "Parce qu’elle chauffe beaucoup en tournant."
+        },
+        "explanation": "La leçon dit : « Elle est rigide et tourne très vite : elle peut couper un doigt ou blesser un œil. » Elle n’est pas en papier, et le danger n’est pas la chaleur : c’est la coupure. La leçon ajoute : « Si tu vois un vrai drone, chez toi ou ailleurs, tu n’y touches pas, même quand il est éteint, et tu appelles l’adulte. » Ce n’est pas grave : relis l’étape « Sécurité : ciseaux et vraies hélices »."
+      },
+      "en": {
+        "prompt": "Why do we not touch a real drone propeller?",
+        "choices": {
+          "a": "Because it is stiff and spins very fast: it can cut a finger or hurt an eye.",
+          "b": "Because it is made of paper and tears easily.",
+          "c": "Because it gets very hot as it spins."
+        },
+        "explanation": "The lesson says: “It is stiff and spins very fast: it can cut a finger or hurt an eye.” It is not made of paper, and the danger is not heat: it is cuts. The lesson adds: “If you see a real drone, at home or elsewhere, you do not touch it, even when it is switched off, and you call the adult.” That’s OK: read the “Safety: scissors and real propellers” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi un drone a-t-il deux hélices qui tournent dans chaque sens ?",
+        "choices": {
+          "a": "Pour aller plus vite.",
+          "b": "Pour faire moins de bruit.",
+          "c": "Pour rester droit au lieu de tourner sur lui-même."
+        },
+        "explanation": "La leçon dit : « Leurs effets s’annulent : le drone reste droit au lieu de tourner sur lui-même. » La vitesse et le bruit n’ont rien à voir avec le sens de rotation : avec quatre hélices dans le même sens, le drone tournerait comme une toupie. Ce n’est pas grave : relis l’étape « Comprendre »."
+      },
+      "en": {
+        "prompt": "Why does a drone have two propellers spinning each way?",
+        "choices": {
+          "a": "To go faster.",
+          "b": "To make less noise.",
+          "c": "To stay straight instead of spinning on itself."
+        },
+        "explanation": "The lesson says: “Their effects cancel out: the drone stays straight instead of spinning on itself.” Speed and noise have nothing to do with the direction of spin: with four propellers spinning the same way, the drone would turn like a spinning top. That’s OK: read the “Understand” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Comment as-tu fait tourner ton deuxième hélicoptère dans l’autre sens ?",
+        "choices": {
+          "a": "Avec deux trombones au lieu d’un.",
+          "b": "En pliant ses pales à l’inverse du premier.",
+          "c": "En le coloriant d’une autre couleur."
+        },
+        "explanation": "La leçon dit : « plie la pale de gauche vers l’arrière et celle de droite vers toi : c’est le seul changement. » Deux trombones le font tomber plus vite, sans changer le sens. La couleur ne sert qu’à voir le sens. Ce n’est pas grave : relis l’étape « Inverser le sens »."
+      },
+      "en": {
+        "prompt": "How did you make your second helicopter spin the other way?",
+        "choices": {
+          "a": "With two paper clips instead of one.",
+          "b": "By folding its blades the opposite way from the first.",
+          "c": "By colouring it a different colour."
+        },
+        "explanation": "The lesson says: “fold the left blade backwards and the right one towards you: that is the only change.” Two paper clips make it fall faster, without changing the direction. The colour only helps you see the direction. That’s OK: read the “Reverse the direction” step again."
+      }
+    }
+  ]
+}

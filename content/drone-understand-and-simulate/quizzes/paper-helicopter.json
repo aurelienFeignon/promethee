@@ -1,0 +1,69 @@
+{
+  "module": "how-it-flies",
+  "lesson": "paper-helicopter",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Où te tiens-tu pour lâcher ton hélicoptère en papier ?",
+        "choices": {
+          "a": "Assis à la table, pour ne pas bouger.",
+          "b": "Debout par terre, le bras levé.",
+          "c": "Accroupi près du sol, pour bien le voir."
+        },
+        "explanation": "La leçon dit : « Pour lâcher l’hélicoptère, reste debout par terre, le bras levé. » Assis ou accroupi, tu le lâches plus bas : il a moins de temps pour tourner. Debout, le bras levé, il a assez de hauteur, sans que tu montes sur quoi que ce soit. Ce n’est pas grave : relis l’étape « Sécurité : ciseaux, papier et hauteur »."
+      },
+      "en": {
+        "prompt": "Where do you stand to drop your paper helicopter?",
+        "choices": {
+          "a": "Sitting at the table, so as not to move.",
+          "b": "Standing on the floor, my arm raised.",
+          "c": "Crouching near the floor, to see it well."
+        },
+        "explanation": "The lesson says: “To drop the helicopter, stay standing on the floor, your arm raised.” Sitting or crouching, you drop it from lower down: it has less time to spin. Standing with your arm raised, it has enough height, without you climbing on anything. That’s OK: read the “Safety: scissors, paper and height” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Comment s’appelle la force de l’air qui pousse une pale vers le haut ?",
+        "choices": {
+          "a": "La portance.",
+          "b": "Le poids.",
+          "c": "Le vent."
+        },
+        "explanation": "La leçon dit : « Cette force de l’air qui pousse une pale ou une aile vers le haut s’appelle la portance. » Le poids, lui, tire l’hélicoptère vers le bas : c’est lui qui le fait tomber. Et il n’y a pas besoin de vent : « En tombant, l’hélicoptère pousse l’air sous ses pales. » Ce n’est pas grave : relis l’étape « Comprendre la portance »."
+      },
+      "en": {
+        "prompt": "What is the force of the air that pushes a blade upwards called?",
+        "choices": {
+          "a": "Lift.",
+          "b": "Weight.",
+          "c": "Wind."
+        },
+        "explanation": "The lesson says: “This force of the air pushing a blade or a wing upwards is called lift.” Weight pulls the helicopter down: it is what makes it fall. And no wind is needed: “As it falls, the helicopter pushes the air under its blades.” That’s OK: read the “Understand lift” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Ton hélicoptère tombe sans tourner. Que vérifies-tu ?",
+        "choices": {
+          "a": "Qu’il est fait dans un papier plus épais.",
+          "b": "Que le trombone est bien enlevé.",
+          "c": "Que les deux pales sont pliées dans des sens opposés."
+        },
+        "explanation": "La leçon dit : « S’il tombe sans tourner, vérifie que les deux pales sont pliées dans des sens opposés. » Changer de papier ne répare pas un pliage : c’est le pliage des pales qui fait tourner l’hélicoptère. Et le trombone fait partie du modèle : « Replie le bas sur 1,5 cm et pince-le avec un trombone. » Ce n’est pas grave : relis l’étape « Plier »."
+      },
+      "en": {
+        "prompt": "Your helicopter falls without spinning. What do you check?",
+        "choices": {
+          "a": "That it is made of thicker paper.",
+          "b": "That the paper clip has been removed.",
+          "c": "That the two blades are folded in opposite directions."
+        },
+        "explanation": "The lesson says: “If it falls without spinning, check that the two blades are folded in opposite directions.” Changing the paper does not fix a fold: the folding of the blades is what makes the helicopter spin. And the paper clip is part of the model: “Fold the bottom up by 1.5 cm and clip it with a paper clip.” That’s OK: read the “Fold” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "how-it-flies",
+  "lesson": "four-commands",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Avant de jouer le drone, que faites-vous dans la pièce ?",
+        "choices": {
+          "a": "On ferme la porte pour être tranquilles.",
+          "b": "On pousse les chaises et on range ce qui traîne par terre.",
+          "c": "On allume la musique pour danser."
+        },
+        "explanation": "La leçon dit : « Avant de jouer, poussez les chaises et rangez ce qui traîne par terre. » Fermer la porte ne libère pas la place, et le jeu n’a pas besoin de musique : il faut un espace dégagé pour faire un pas sans buter. Ce n’est pas grave : relis l’étape « Sécurité : la pièce dégagée »."
+      },
+      "en": {
+        "prompt": "Before playing the drone, what do you do in the room?",
+        "choices": {
+          "a": "We close the door to be left in peace.",
+          "b": "We push the chairs aside and put away anything lying on the floor.",
+          "c": "We put music on to dance."
+        },
+        "explanation": "The lesson says: “Before playing, push the chairs aside and put away anything lying on the floor.” Closing the door does not make room, and the game needs no music: you need a cleared space to take a step without tripping. That’s OK: read the “Safety: a cleared room” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Quelle commande fait tourner le drone sur lui-même, comme une toupie ?",
+        "choices": {
+          "a": "Le lacet.",
+          "b": "Le roulis.",
+          "c": "Le tangage."
+        },
+        "explanation": "La leçon dit : « Le lacet fait tourner le drone sur lui-même, comme une toupie, sans avancer. » Le roulis le fait glisser sur le côté, « sans tourner », et le tangage le penche vers l’avant ou vers l’arrière. Ce n’est pas grave : relis l’étape « Le lacet »."
+      },
+      "en": {
+        "prompt": "Which control turns the drone on itself, like a spinning top?",
+        "choices": {
+          "a": "Yaw.",
+          "b": "Roll.",
+          "c": "Pitch."
+        },
+        "explanation": "The lesson says: “Yaw turns the drone on itself, like a spinning top, without moving forward.” Roll makes it slide sideways, “without turning”, and pitch tilts it forwards or backwards. That’s OK: read the “Yaw” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que font les gaz ?",
+        "choices": {
+          "a": "Ils penchent le drone vers l’avant.",
+          "b": "Ils font glisser le drone sur le côté.",
+          "c": "Ils commandent la vitesse des quatre hélices : le drone monte ou descend."
+        },
+        "explanation": "La leçon dit : « Les gaz commandent la vitesse des quatre hélices en même temps. Plus de gaz : le drone monte. » Pencher vers l’avant, c’est le tangage. Glisser sur le côté, c’est le roulis. Ce n’est pas grave : relis l’étape « Les gaz »."
+      },
+      "en": {
+        "prompt": "What does the throttle do?",
+        "choices": {
+          "a": "It tilts the drone forwards.",
+          "b": "It makes the drone slide sideways.",
+          "c": "It controls the speed of the four propellers: the drone climbs or goes down."
+        },
+        "explanation": "The lesson says: “The throttle controls the speed of all four propellers at once. More throttle: the drone climbs.” Tilting forwards is pitch. Sliding sideways is roll. That’s OK: read the “Throttle” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,853 @@
+{
+  "slug": "drone-understand-and-simulate",
+  "translations": {
+    "fr": {
+      "title": "Drone, partie 1 : comprendre et simuler",
+      "summary": "Découvre comment vole un drone, sans en faire voler un vrai. Tu fabriques des hélicoptères en papier pour comprendre la portance et le sens des hélices, puis tu joues les quatre commandes avec ton corps. Ensuite, tu pilotes un drone dans un simulateur gratuit, avec une manette déjà à la maison : décoller, se poser, le réflexe d’arrêt et ton propre parcours. Enfin, tu apprends les règles de l’air de la famille : voler à vue, de jour, loin des gens, hors des zones interdites, en respectant la vie privée. Ce parcours ne touche aucune batterie et se fait avec un adulte. La partie 2, avec un vrai drone, n’existe pas encore."
+    },
+    "en": {
+      "title": "Drone, part 1: understand and simulate",
+      "summary": "Discover how a drone flies, without flying a real one. You make paper helicopters to understand lift and the direction of propellers, then you act out the four controls with your body. Next, you fly a drone in a free simulator, with a gamepad already at home: take off, land, the stop reflex and your own course. Finally, you learn the family’s rules of the air: fly in sight, by day, away from people, outside forbidden areas, respecting privacy. This course touches no battery and is done with an adult. Part 2, with a real drone, does not exist yet."
+    }
+  },
+  "audience": {
+    "minAge": 10
+  },
+  "modules": [
+    {
+      "slug": "how-it-flies",
+      "translations": {
+        "fr": {
+          "title": "Comment ça vole"
+        },
+        "en": {
+          "title": "How it flies"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "paper-helicopter",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Fabriquer un hélicoptère en papier",
+              "summary": "Découpe et plie un hélicoptère en papier, lâche-le à côté d’une boule de papier et découvre la portance, la force de l’air qui freine sa chute.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : fabriquer un hélicoptère en papier qui tourne en tombant, et comprendre pourquoi il tombe moins vite qu’une boule de papier.\n\nPour l’adulte : ce parcours ne fait voler aucun vrai drone et ne touche aucune batterie. Préparez deux feuilles A4, une règle, un crayon, des ciseaux à bouts ronds et deux trombones. Restez à côté pendant le découpage. Gardez à portée la fiche d’urgence de la famille, si elle existe, et les numéros 15, 18 et 112."
+                },
+                {
+                  "title": "Sécurité : ciseaux, papier et hauteur",
+                  "instruction": "Les ciseaux coupent le papier, et aussi la peau. Coupe assis à la table, la feuille posée, les doigts de l’autre main loin de la lame. Pose les ciseaux fermés quand tu as fini. Le bord d’une feuille peut couper : ne fais pas glisser ton doigt dessus. Si tu te coupes ou si tu as mal, pose les ciseaux fermés et montre ta main à l’adulte. Ce n’est jamais ta faute.\n\nPour lâcher l’hélicoptère, reste debout par terre, le bras levé. Ne monte ni sur une chaise, ni sur une table, ni dans l’escalier, et ne te penche ni à une fenêtre, ni à un balcon, ni par-dessus une rampe : une chute fait bien plus mal qu’une coupure. Si l’hélicoptère atterrit en haut d’un meuble ou tombe en bas de l’escalier, c’est l’adulte qui le récupère : tu ne montes sur rien et tu ne te penches pas.\n\nRange les trombones dans leur boîte après la séance : un enfant plus petit pourrait les mettre à la bouche."
+                },
+                {
+                  "title": "Tracer le gabarit",
+                  "instruction": "Un gabarit est un dessin qui sert de modèle pour découper. Trace une bande de 18 cm de long et 5 cm de large. Marque le haut. À 8 cm du haut, trace un trait en travers. Entre le haut et ce trait, trace un trait au milieu : il partage le haut en deux pales de 2,5 cm de large. Une pale est la partie qui tourne, comme une aile. À 10 cm du haut, trace un petit trait de 1,5 cm depuis chaque bord."
+                },
+                {
+                  "title": "Découper",
+                  "instruction": "Découpe la bande. Coupe ensuite le long du trait du milieu, du haut jusqu’au trait de 8 cm, pas plus loin. Coupe enfin les deux petits traits de 1,5 cm : ce sont les entailles."
+                },
+                {
+                  "title": "Plier",
+                  "instruction": "Plie la pale de gauche vers toi, le long du trait de 8 cm. Plie la pale de droite vers l’arrière. Sous les entailles, replie les deux côtés vers le milieu : le corps fait 2 cm de large. Replie le bas sur 1,5 cm et pince-le avec un trombone. Vu de face, ton hélicoptère a la forme d’un T."
+                },
+                {
+                  "title": "Lâcher et comparer",
+                  "instruction": "Froisse l’autre feuille en boule. Debout par terre, lève les deux bras : l’hélicoptère dans une main, tenu par le corps, la boule dans l’autre. Lâche les deux en même temps. Lequel touche le sol en premier ?"
+                },
+                {
+                  "title": "Comprendre la portance",
+                  "instruction": "En tombant, l’hélicoptère pousse l’air sous ses pales. Les pales sont penchées : l’air qui les pousse les fait tourner et freine la chute. Cette force de l’air qui pousse une pale ou une aile vers le haut s’appelle la portance. L’hélice d’un drone fait l’inverse : son moteur la fait tourner, elle pousse l’air vers le bas, et l’air pousse le drone vers le haut."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis un seul changement à faire sur ton hélicoptère : un deuxième trombone, ou des pales plus courtes, coupées à 5 cm. Dis à l’adulte ce qui va se passer, selon toi. Fais ce changement, puis lâche encore ton hélicoptère à côté de la boule. Note dans le carnet ton changement et ce que tu as vu. Garde ton hélicoptère pour la leçon suivante."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton hélicoptère tourne sur lui-même en tombant et touche le sol après la boule de papier. S’il tombe sans tourner, vérifie que les deux pales sont pliées dans des sens opposés.\n\nRaconte à l’adulte, si tu veux : ton changement a-t-il fait ce que tu avais prédit ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Make a paper helicopter",
+              "summary": "Cut out and fold a paper helicopter, drop it next to a paper ball and discover lift, the force of the air that slows its fall.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: make a paper helicopter that spins as it falls, and understand why it falls more slowly than a paper ball.\n\nFor the adult: this course flies no real drone and touches no battery. Get two A4 sheets, a ruler, a pencil, round-tipped scissors and two paper clips. Stay nearby while the child cuts. Keep within reach the family emergency sheet, if there is one, and the numbers 15, 18 and 112."
+                },
+                {
+                  "title": "Safety: scissors, paper and height",
+                  "instruction": "Scissors cut paper, and skin too. Cut sitting at the table, the sheet lying flat, the fingers of your other hand away from the blade. Put the scissors down closed when you have finished. The edge of a sheet can cut: do not slide your finger along it. If you cut yourself or it hurts, put the scissors down closed and show your hand to the adult. It is never your fault.\n\nTo drop the helicopter, stay standing on the floor, your arm raised. Do not climb on a chair, a table or the stairs, and do not lean out of a window, over a balcony or over a banister: a fall hurts much more than a cut. If the helicopter lands on top of a piece of furniture or falls down the stairs, the adult gets it back: you do not climb on anything and you do not lean over.\n\nPut the paper clips back in their box after the session: a younger child could put them in their mouth."
+                },
+                {
+                  "title": "Draw the template",
+                  "instruction": "A template is a drawing used as a model for cutting. Draw a strip 18 cm long and 5 cm wide. Mark the top. 8 cm from the top, draw a line across. Between the top and this line, draw a line down the middle: it splits the top into two blades 2.5 cm wide. A blade is the part that spins, like a wing. 10 cm from the top, draw a short 1.5 cm line from each edge."
+                },
+                {
+                  "title": "Cut out",
+                  "instruction": "Cut out the strip. Then cut along the middle line, from the top down to the 8 cm line, no further. Finally cut the two short 1.5 cm lines: these are the notches."
+                },
+                {
+                  "title": "Fold",
+                  "instruction": "Fold the left blade towards you, along the 8 cm line. Fold the right blade backwards. Below the notches, fold both sides in towards the middle: the body is 2 cm wide. Fold the bottom up by 1.5 cm and clip it with a paper clip. Seen from the front, your helicopter is shaped like a T."
+                },
+                {
+                  "title": "Drop and compare",
+                  "instruction": "Crumple the other sheet into a ball. Standing on the floor, raise both arms: the helicopter in one hand, held by its body, the ball in the other. Let go of both at the same time. Which one reaches the floor first?"
+                },
+                {
+                  "title": "Understand lift",
+                  "instruction": "As it falls, the helicopter pushes the air under its blades. The blades are tilted: the air pushing on them makes them spin and slows the fall. This force of the air pushing a blade or a wing upwards is called lift. A drone propeller does the opposite: its motor spins it, it pushes the air down, and the air pushes the drone up."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose one single change to make to your helicopter: a second paper clip, or shorter blades, cut to 5 cm. Tell the adult what you think will happen. Make this change, then drop your helicopter next to the ball again. Write your change and what you saw in the notebook. Keep your helicopter for the next lesson."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your helicopter spins as it falls and reaches the floor after the paper ball. If it falls without spinning, check that the two blades are folded in opposite directions.\n\nTell the adult, if you like: did your change do what you predicted?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "two-directions",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Deux sens de rotation",
+              "summary": "Fais tourner deux hélicoptères en papier dans des sens opposés et découvre pourquoi un drone a deux hélices qui tournent dans chaque sens.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : fabriquer un hélicoptère qui tourne dans l’autre sens, puis comprendre pourquoi un drone a quatre hélices, deux qui tournent dans un sens et deux dans l’autre.\n\nPour l’adulte : il faut l’hélicoptère de la leçon précédente, une feuille, une règle, des ciseaux à bouts ronds, un trombone et un crayon de couleur. Restez à côté pendant le découpage."
+                },
+                {
+                  "title": "Sécurité : ciseaux et vraies hélices",
+                  "instruction": "Pour couper : assis à la table, la feuille posée, les doigts loin de la lame, et les ciseaux posés fermés quand tu as fini. Si tu te coupes ou si tu as mal, pose les ciseaux fermés et montre ta main à l’adulte. Ce n’est jamais ta faute. Pour lâcher tes hélicoptères : debout par terre, jamais sur une chaise, une table ou l’escalier, ni penché à une fenêtre. S’il atterrit en haut d’un meuble, l’adulte le récupère : tu ne montes sur rien. Range le trombone dans sa boîte après la séance.\n\nUne vraie hélice de drone n’est pas en papier. Elle est rigide et tourne très vite : elle peut couper un doigt ou blesser un œil. Si tu vois un vrai drone, chez toi ou ailleurs, tu n’y touches pas, même quand il est éteint, et tu appelles l’adulte."
+                },
+                {
+                  "title": "Repérer le sens",
+                  "instruction": "Colorie le dessus de la pale de gauche de ton hélicoptère. Tiens-le bras tendu devant toi, à hauteur d’épaule, et lâche-le en le regardant d’en haut. La pale coloriée tourne-t-elle dans le sens des aiguilles d’une montre, ou dans l’autre sens ? Note-le dans le carnet."
+                },
+                {
+                  "title": "Inverser le sens",
+                  "instruction": "Fabrique un deuxième hélicoptère avec le même gabarit : bande de 18 cm sur 5 cm, pales de 8 cm. Cette fois, plie la pale de gauche vers l’arrière et celle de droite vers toi : c’est le seul changement. Colorie aussi le dessus de sa pale de gauche."
+                },
+                {
+                  "title": "Comparer",
+                  "instruction": "Tiens un hélicoptère dans chaque main, bras tendus devant toi, à hauteur d’épaule. Lâche les deux ensemble et regarde-les d’en haut. Note dans quel sens tourne chacun."
+                },
+                {
+                  "title": "Comprendre",
+                  "instruction": "Quand un moteur fait tourner une hélice, le drone, lui, a tendance à tourner dans l’autre sens. Avec quatre hélices, deux tournent dans un sens et deux dans l’autre. Leurs effets s’annulent : le drone reste droit au lieu de tourner sur lui-même. Les hélices qui tournent dans le même sens sont en diagonale."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Dessine un drone vu du dessus, de la forme et de la couleur que tu veux, avec ses quatre hélices. Choisis lesquelles tournent dans le sens des aiguilles d’une montre et dessine une flèche sur chaque hélice. Vérifie la règle : celles qui tournent dans le même sens sont en diagonale."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tes deux hélicoptères tournent dans des sens opposés, et ton dessin montre deux flèches dans chaque sens, en diagonale. Si les deux tournent dans le même sens, regarde le pliage : les pales du deuxième doivent être pliées à l’inverse du premier.\n\nRaconte à l’adulte, si tu veux : que ferait un drone dont les quatre hélices tournent dans le même sens ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Two directions of spin",
+              "summary": "Make two paper helicopters spin in opposite directions and discover why a drone has two propellers spinning each way.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: make a helicopter that spins the other way, then understand why a drone has four propellers, two spinning one way and two the other way.\n\nFor the adult: you need the helicopter from the previous lesson, a sheet, a ruler, round-tipped scissors, a paper clip and a coloured pencil. Stay nearby while the child cuts."
+                },
+                {
+                  "title": "Safety: scissors and real propellers",
+                  "instruction": "To cut: sitting at the table, the sheet lying flat, your fingers away from the blade, and the scissors put down closed when you have finished. If you cut yourself or it hurts, put the scissors down closed and show your hand to the adult. It is never your fault. To drop your helicopters: standing on the floor, never on a chair, a table or the stairs, and do not lean out of a window. If one lands on top of a piece of furniture, the adult gets it back: you do not climb on anything. Put the paper clip back in its box after the session.\n\nA real drone propeller is not made of paper. It is stiff and spins very fast: it can cut a finger or hurt an eye. If you see a real drone, at home or elsewhere, you do not touch it, even when it is switched off, and you call the adult."
+                },
+                {
+                  "title": "Find the direction",
+                  "instruction": "Colour the top of the left blade of your helicopter. Hold it at arm’s length in front of you, at shoulder height, and drop it while looking at it from above. Does the coloured blade turn clockwise, or the other way? Write it in the notebook."
+                },
+                {
+                  "title": "Reverse the direction",
+                  "instruction": "Make a second helicopter with the same template: an 18 cm by 5 cm strip, 8 cm blades. This time, fold the left blade backwards and the right one towards you: that is the only change. Colour the top of its left blade too."
+                },
+                {
+                  "title": "Compare",
+                  "instruction": "Hold one helicopter in each hand, arms stretched in front of you, at shoulder height. Drop both together and watch them from above. Write down which way each one spins."
+                },
+                {
+                  "title": "Understand",
+                  "instruction": "When a motor spins a propeller, the drone itself tends to turn the other way. With four propellers, two spin one way and two the other way. Their effects cancel out: the drone stays straight instead of spinning on itself. The propellers that spin the same way are on a diagonal."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Draw a drone seen from above, in the shape and colour you like, with its four propellers. Choose which ones spin clockwise and draw an arrow on each propeller. Check the rule: the ones spinning the same way are on a diagonal."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your two helicopters spin in opposite directions, and your drawing shows two arrows each way, on the diagonals. If both spin the same way, look at the folding: the blades of the second one must be folded the opposite way from the first.\n\nTell the adult, if you like: what would a drone do if its four propellers all spun the same way?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "four-commands",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Monter, avancer, tourner",
+              "summary": "Joue le drone avec ton corps et découvre ses quatre commandes : les gaz, le tangage, le roulis et le lacet.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : connaître les quatre commandes d’un drone en les jouant avec ton corps. D’abord, c’est toi le drone et l’adulte est le pilote. Ensuite, vous échangez.\n\nPour l’adulte : dégagez un espace d’environ 2 m sur 2 m. Dites les commandes lentement, une à la fois."
+                },
+                {
+                  "title": "Sécurité : la pièce dégagée",
+                  "instruction": "Avant de jouer, poussez les chaises et rangez ce qui traîne par terre. Une chaise lourde, c’est l’adulte qui la déplace. L’espace de jeu est loin de l’escalier, des portes vitrées et des coins de table, sans animal ni enfant plus petit au milieu. Joue pieds nus ou en chaussures, pas en chaussettes qui glissent. Tu fais un seul petit pas à la fois, sans courir. Si tu arrives au bord de l’espace, l’adulte dit « Stop ! » et tu t’arrêtes. Quand tu tournes sur toi-même, fais un quart de tour au plus à chaque fois : tourner beaucoup donne le tournis. Si la tête te tourne, assieds-toi par terre, dis-le à l’adulte et attends que ça passe. Si ça ne passe pas vite, on s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Les gaz",
+                  "instruction": "Les gaz commandent la vitesse des quatre hélices en même temps. Plus de gaz : le drone monte. Moins de gaz : il descend. Quand le pilote dit « gaz plus », mets-toi sur la pointe des pieds. « Gaz moins » : plie les genoux."
+                },
+                {
+                  "title": "Le tangage",
+                  "instruction": "Le tangage penche le drone vers l’avant ou vers l’arrière. Penché vers l’avant, il avance. Pour cela, ses hélices de derrière tournent un peu plus vite. « Tangage avant » : penche-toi un peu et fais un pas en avant. « Tangage arrière » : regarde derrière toi, puis fais un petit pas en arrière."
+                },
+                {
+                  "title": "Le roulis",
+                  "instruction": "Le roulis penche le drone sur le côté : il glisse à gauche ou à droite, sans tourner. « Roulis droite » : fais un pas de côté vers la droite, en regardant toujours devant toi. « Roulis gauche » : un pas vers la gauche."
+                },
+                {
+                  "title": "Le lacet",
+                  "instruction": "Le lacet fait tourner le drone sur lui-même, comme une toupie, sans avancer. Il se sert des deux sens de rotation de la leçon précédente. « Lacet droite » : fais un quart de tour vers la droite, sur place. « Lacet gauche » : un quart de tour vers la gauche."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Échangez les rôles : tu deviens le pilote. Choisis une suite de quatre commandes, écris-la dans le carnet, puis dis-la à l’adulte, qui la joue. Arrive-t-il à l’endroit que tu avais prévu ?"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu sais dire, sans regarder le carnet, ce que font les gaz, le tangage, le roulis et le lacet, et l’adulte a joué ta suite de quatre commandes. Si deux commandes se mélangent, rejoue-les : le roulis glisse de côté, le lacet tourne sur place.\n\nRaconte à l’adulte, si tu veux : quelle commande était la plus difficile à jouer ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Climb, move forward, turn",
+              "summary": "Play the drone with your body and discover its four controls: throttle, pitch, roll and yaw.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: learn the four controls of a drone by acting them out with your body. First, you are the drone and the adult is the pilot. Then you swap.\n\nFor the adult: clear a space of about 2 m by 2 m. Say the controls slowly, one at a time."
+                },
+                {
+                  "title": "Safety: a cleared room",
+                  "instruction": "Before playing, push the chairs aside and put away anything lying on the floor. A heavy chair is moved by the adult. The play area is away from the stairs, glass doors and table corners, with no pet or younger child in the middle. Play barefoot or in shoes, not in slippery socks. You take one small step at a time, without running. If you reach the edge of the area, the adult says “Stop!” and you stop. When you turn on the spot, make a quarter turn at most each time: turning a lot makes you dizzy. If you feel dizzy, sit down on the floor, tell the adult and wait until it passes. If it does not pass quickly, we stop there for today. It is never your fault."
+                },
+                {
+                  "title": "Throttle",
+                  "instruction": "The throttle controls the speed of all four propellers at once. More throttle: the drone climbs. Less throttle: it goes down. When the pilot says “throttle up”, stand on tiptoe. “Throttle down”: bend your knees."
+                },
+                {
+                  "title": "Pitch",
+                  "instruction": "Pitch tilts the drone forwards or backwards. Tilted forwards, it moves forward. To do this, its rear propellers spin a little faster. “Pitch forward”: lean a little and take one step forward. “Pitch back”: look behind you, then take one small step back."
+                },
+                {
+                  "title": "Roll",
+                  "instruction": "Roll tilts the drone to the side: it slides left or right, without turning. “Roll right”: take one step sideways to the right, still looking straight ahead. “Roll left”: one step to the left."
+                },
+                {
+                  "title": "Yaw",
+                  "instruction": "Yaw turns the drone on itself, like a spinning top, without moving forward. It uses the two directions of spin from the previous lesson. “Yaw right”: make a quarter turn to the right, on the spot. “Yaw left”: a quarter turn to the left."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Swap roles: you become the pilot. Choose a sequence of four controls, write it in the notebook, then say it to the adult, who acts it out. Do they end up where you planned?"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You can say, without looking at the notebook, what throttle, pitch, roll and yaw do, and the adult has acted out your sequence of four controls. If two controls get mixed up, play them again: roll slides sideways, yaw turns on the spot.\n\nTell the adult, if you like: which control was the hardest to act out?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "the-simulator",
+      "translations": {
+        "fr": {
+          "title": "Le simulateur"
+        },
+        "en": {
+          "title": "The simulator"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "take-off-and-land",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Décoller et se poser dans le simulateur",
+              "summary": "Branche la manette ou la radio, règle le simulateur en vue à vue et en mode stabilisé, puis fais décoller et poser le drone à l’écran.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : le simulateur",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nUn simulateur est un logiciel qui imite un vrai drone à l’écran. Ce parcours utilise la version d’essai gratuite de FPV Freerider, pour Windows ou macOS (sous Linux, la version est expérimentale), à télécharger sur sa page officielle fpv-freerider.itch.io. Elle n’a qu’un décor, ce qui suffit. Sa page n’indique pas de compte pour la télécharger : vérifiez-le. Ne créez aucun compte pour l’enfant.\n\nPour piloter : une manette Xbox déjà à la maison, branchée par son câble USB, sans piles ni batterie rechargeable dans son logement. Branchée, elle n’en a pas besoin : vérifiez qu’elle répond sans piles. Le câble n’est pas toujours fourni avec la manette. Autre possibilité : une radio de simulateur USB alimentée par son câble, sans batterie (vérifiez-le dans sa notice), en version mode 2. Ce parcours n’utilise aucun appareil à batterie lithium, donc pas de manette à batterie intégrée comme celles de PlayStation, qui se rechargent pendant qu’on joue branché.\n\nSi une manette, une radio ou leur câble chauffe, sent bizarre ou fume : débranchez le câble de l’ordinateur sans tirer sur le fil, posez l’appareil sur une surface dure loin des tissus, laissez refroidir et ne le réutilisez pas. Si une flamme apparaît : tout le monde sort de la pièce, fermez la porte sans la verrouiller et appelez le 18 ou le 112.\n\nAvant la séance, réglez le mode 2 (le réglage par défaut de la plupart des radios), le mode stabilisé (Self-Leveling) et la vue à vue (LOS). Lancez le calibrage par le menu Calibrate Controller (nom à vérifier à l’écran), puis faites un essai seul pour vérifier que le drone répond. Sur une manette, le manche des gaz lâché revient au milieu et donne la moitié des gaz, pas l’arrêt : regardez ce que fait alors le drone. Dans les réglages, n’activez pas l’option qui met les gaz à zéro au centre (Throttle Zero at Center) : le réflexe d’arrêt apprend à descendre le manche tout en bas.\n\nLes leçons « Décoller et se poser dans le simulateur », « Le réflexe d’arrêt » et « Mon parcours » utilisent un simulateur, un jeu vidéo qui peut montrer des éclairs ou des clignotements (à vérifier sur votre écran). Si votre enfant ou une personne présente a une épilepsie, en particulier sensible à la lumière, ou a déjà fait un malaise devant un jeu vidéo ou des lumières qui clignotent, demandez l’avis de son médecin avant ces leçons. Jouez dans une pièce éclairée. Arrêtez la séance en cas de malaise, de vision trouble, de mouvements inhabituels ou de mal au cœur. Rien n’est enregistré dans Prométhée."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : faire décoller le drone du simulateur, le garder en l’air un moment, puis le poser doucement. Le simulateur ne casse rien : tu peux te tromper autant que tu veux."
+                },
+                {
+                  "title": "Sécurité : l’écran",
+                  "instruction": "Assieds-toi le dos contre le dossier, l’écran à environ une longueur de bras, dans une pièce éclairée. La partie au simulateur dure 15 minutes au plus : c’est l’adulte qui regarde l’heure. Ensuite, lève-toi et regarde loin par la fenêtre : tes yeux se reposent. Si tu as mal à la tête, mal au cœur ou la tête qui tourne, lâche la manette et dis-le à l’adulte. On s’arrête là pour aujourd’hui, et on reprend un autre jour, quand tu te sens bien. Ce n’est jamais ta faute.\n\nSi tu pilotes le soir, arrête l’écran au moins une heure avant d’aller te coucher : la lumière d’un écran juste avant de dormir peut retarder le sommeil.\n\nTu n’as pas besoin de compte. Tu ne joues pas en ligne, tu ne discutes avec personne et tu n’achètes rien. Si une fenêtre te demande de te connecter, de discuter ou de payer, tu ne cliques pas et tu appelles l’adulte. Si la manette, la radio ou leur câble deviennent chauds, sentent bizarre ou fument : ne touche plus rien, éloigne-toi et appelle l’adulte."
+                },
+                {
+                  "title": "Brancher et régler",
+                  "instruction": "Branche la manette ou la radio, puis ouvre le simulateur avec l’adulte. Le câble ne traverse pas le passage. Les manches sont les petits leviers que tu pousses avec les pouces. L’adulte a choisi le mode stabilisé : le drone se remet à plat quand tu lâches le manche de droite. Il a aussi choisi la vue à vue : tu vois le drone de loin, comme un vrai pilote debout. Si l’adulte te le propose, choisis Calibrate Controller dans le menu principal et suis les consignes à l’écran : le calibrage apprend au logiciel jusqu’où vont tes manches."
+                },
+                {
+                  "title": "Trouver les gaz",
+                  "instruction": "En mode 2, le manche de gauche commande les gaz et le lacet, celui de droite le tangage et le roulis. Vérifie sur ton écran le mode choisi. Avec une manette, le manche de gauche revient seul au milieu quand tu le lâches, et le drone peut alors monter tout seul. Pour garder le drone posé, tiens ce manche tout en bas. Ensuite, pousse-le doucement vers le haut : les hélices accélèrent. Ramène-le tout en bas : elles ralentissent."
+                },
+                {
+                  "title": "Décoller et se poser",
+                  "instruction": "Pousse le manche des gaz très doucement, jusqu’à ce que le drone quitte le sol. Garde-le un moment à faible hauteur, puis baisse doucement les gaz pour le poser. Un atterrissage doux, c’est un drone qui touche le sol sans rebondir ni se retourner."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis ton repère d’atterrissage dans le décor : une tache, un arbre, une ligne. Essaie de poser le drone à côté, trois fois. Le nombre d’essais n’a pas d’importance."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le drone décolle quand tu pousses doucement les gaz et se pose sans se retourner, près du repère que tu as choisi. S’il ne monte pas, vérifie que tu pousses bien le manche des gaz, et pas un autre. S’il part dans tous les sens, vérifie que le mode stabilisé est choisi.\n\nRaconte à l’adulte, si tu veux : qu’est-ce qui était le plus difficile, monter ou se poser ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Take off and land in the simulator",
+              "summary": "Plug in the gamepad or the radio, set the simulator to line-of-sight view and self-levelling mode, then make the drone take off and land on screen.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the simulator",
+                  "instruction": "For the adult. Read this step on your own, before the session: it does not count in the lesson time.\n\nA simulator is software that imitates a real drone on screen. This course uses the free demo of FPV Freerider, for Windows or macOS (on Linux, the version is experimental), to download from its official page fpv-freerider.itch.io. It has only one scenery, which is enough. Its page mentions no account to download it: check this. Create no account for the child.\n\nTo fly: an Xbox gamepad already at home, plugged in with its USB cable, with no batteries or rechargeable pack in its compartment. When plugged in it does not need them: check that it responds without batteries. The cable is not always supplied with the gamepad. Another option: a USB simulator radio powered by its cable, with no battery (check its manual), in the mode 2 version. This course uses no device with a lithium battery, so no gamepad with a built-in battery such as PlayStation ones, which charge while you play plugged in.\n\nIf a gamepad, a radio or their cable gets hot, smells strange or smokes: unplug the cable from the computer without pulling on the wire, put the device on a hard surface away from fabric, let it cool and do not use it again. If a flame appears: everyone leaves the room, close the door without locking it and call 18 or 112.\n\nBefore the session, set mode 2 (the default setting of most radios), self-levelling mode (Self-Leveling) and the line-of-sight view (LOS). Start the calibration from the Calibrate Controller menu (check the name on screen), then test once on your own to check that the drone responds. On a gamepad, the throttle stick goes back to the middle when released and gives half throttle, not a stop: watch what the drone then does. In the settings, do not turn on the option that sets the throttle to zero at the centre (Throttle Zero at Center): the stop reflex teaches to bring the stick all the way down.\n\nThe lessons “Take off and land in the simulator”, “The stop reflex” and “My course” use a simulator, a video game that may show flashes or flicker (check on your screen). If your child or someone present has epilepsy, especially light-sensitive epilepsy, or has ever felt unwell in front of a video game or flashing lights, ask their doctor before these lessons. Play in a lit room. Stop the session if they feel unwell, have blurred vision, make unusual movements or feel sick. Nothing is recorded in Prométhée."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: make the simulator drone take off, keep it in the air for a while, then land it gently. The simulator breaks nothing: you can make as many mistakes as you like."
+                },
+                {
+                  "title": "Safety: the screen",
+                  "instruction": "Sit with your back against the chair, the screen about an arm’s length away, in a lit room. The simulator part lasts 15 minutes at most: the adult keeps an eye on the time. Then stand up and look far away through the window: your eyes get a rest. If you get a headache, feel sick or dizzy, let go of the gamepad and tell the adult. We stop there for today, and start again another day, when you feel well. It is never your fault.\n\nIf you fly in the evening, stop using the screen at least one hour before going to bed: the light of a screen just before sleep can delay falling asleep.\n\nYou do not need an account. You do not play online, you do not chat with anyone and you do not buy anything. If a window asks you to sign in, to chat or to pay, you do not click and you call the adult. If the gamepad, the radio or their cable get hot, smell strange or smoke: stop touching anything, move away and call the adult."
+                },
+                {
+                  "title": "Plug in and set up",
+                  "instruction": "Plug in the gamepad or the radio, then open the simulator with the adult. The cable does not cross the walkway. The sticks are the small levers you push with your thumbs. The adult has chosen self-levelling mode: the drone levels itself when you let go of the right stick. They have also chosen the line-of-sight view: you see the drone from a distance, like a real pilot standing. If the adult suggests it, choose Calibrate Controller in the main menu and follow the instructions on screen: calibration teaches the software how far your sticks go."
+                },
+                {
+                  "title": "Find the throttle",
+                  "instruction": "In mode 2, the left stick controls throttle and yaw, the right one pitch and roll. Check the chosen mode on your screen. On a gamepad, the left stick goes back to the middle by itself when you let go, and the drone may then climb on its own. To keep the drone on the ground, hold this stick all the way down. Then gently push it up: the propellers speed up. Bring it all the way down: they slow down."
+                },
+                {
+                  "title": "Take off and land",
+                  "instruction": "Push the throttle stick very gently, until the drone leaves the ground. Keep it low for a while, then gently lower the throttle to land it. A soft landing is a drone that touches the ground without bouncing or flipping over."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose your landing marker in the scenery: a patch, a tree, a line. Try to land the drone next to it, three times. The number of tries does not matter."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The drone takes off when you gently push the throttle and lands without flipping over, near the marker you chose. If it does not climb, check that you are pushing the throttle stick, and not another one. If it goes all over the place, check that self-levelling mode is chosen.\n\nTell the adult, if you like: what was harder, climbing or landing?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "the-stop-reflex",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Le réflexe d’arrêt",
+              "summary": "Apprends le geste d’arrêt dans le simulateur : au signal « Stop ! », tu baisses les gaz tout en bas, sans attendre.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : apprendre le réflexe d’arrêt. Un réflexe est un geste que l’on fait sans réfléchir, parce qu’on l’a répété souvent. Ici, au signal « Stop ! », tu baisses les gaz tout en bas, sans attendre, tu les gardes en bas et tu lâches le manche de droite. Mieux vaut un drone par terre qu’un drone qui continue vers quelqu’un.\n\nPour l’adulte : donnez le signal « Stop ! » à voix haute, à des moments que l’enfant ne connaît pas à l’avance. Sur un vrai drone, la notice indique comment couper les moteurs : ce sera un autre geste, appris plus tard avec vous."
+                },
+                {
+                  "title": "Sécurité : l’écran et le signal",
+                  "instruction": "Comme à la leçon « Décoller et se poser dans le simulateur » : le dos contre le dossier, l’écran à environ une longueur de bras, 15 minutes de simulateur au plus, puis tu regardes loin par la fenêtre. Mal à la tête, mal au cœur ou la tête qui tourne : tu lâches la manette et tu le dis à l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nSi tu pilotes le soir, arrête l’écran au moins une heure avant d’aller te coucher : la lumière d’un écran juste avant de dormir peut retarder le sommeil.\n\nPas de compte, pas de jeu en ligne, pas d’achat. Si une fenêtre te demande de te connecter, de discuter ou de payer, tu ne cliques pas et tu appelles l’adulte. Si la manette, la radio ou leur câble deviennent chauds, sentent bizarre ou fument : ne touche plus rien, éloigne-toi et appelle l’adulte.\n\nLe signal « Stop ! » est une règle de l’atelier : quand l’adulte le dit, tu arrêtes ce que tu fais, ici comme ailleurs."
+                },
+                {
+                  "title": "Le geste, drone posé",
+                  "instruction": "Le drone posé, entraîne-toi sans voler : pousse le manche des gaz tout en bas et garde-le en bas, puis lâche le manche de droite. Avec une manette, le manche revient seul au milieu quand tu le lâches : c’est pour cela que tu le gardes en bas. Fais le geste cinq fois. Vérifie sur ton écran ce que fait le drone quand le manche est au milieu, et montre-le à l’adulte. Avec une radio, le manche des gaz reste où tu le laisses : vérifie-le aussi."
+                },
+                {
+                  "title": "Le geste, en vol",
+                  "instruction": "Fais décoller le drone et garde-le en l’air. Quand l’adulte dit « Stop ! », fais le geste tout de suite, même si le drone tombe. Dans le simulateur, un drone qui tombe ne casse rien. Recommence quand l’adulte te le dit."
+                },
+                {
+                  "title": "Dire stop toi-même",
+                  "instruction": "Tu as aussi le droit de dire « Stop ! » toi-même. Dis-le et fais le geste quand le drone part là où tu ne veux pas, quand tu ne le vois plus bien, ou quand tu ne sais plus quoi faire."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Échangez les rôles : l’adulte pilote et c’est toi qui dis « Stop ! ». Choisis le moment : pendant une montée, pendant un virage ou près du sol. L’adulte fait le geste dès qu’il entend le signal."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Trois fois de suite, au signal « Stop ! », tu baisses les gaz tout en bas, sans attendre, tu les gardes en bas et tu lâches le manche de droite. Si tu cherches le manche, refais le geste drone posé, jusqu’à le faire sans regarder. Le nombre d’essais n’a pas d’importance.\n\nRaconte à l’adulte, si tu veux : pourquoi vaut-il mieux un drone par terre qu’un drone qui continue ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "The stop reflex",
+              "summary": "Learn the stop move in the simulator: at the “Stop!” signal, you bring the throttle all the way down, without waiting.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: learn the stop reflex. A reflex is a move you make without thinking, because you have repeated it often. Here, at the “Stop!” signal, you bring the throttle all the way down, without waiting, keep it down and let go of the right stick. Better a drone on the ground than a drone that keeps going towards someone.\n\nFor the adult: give the “Stop!” signal out loud, at moments the child does not know in advance. On a real drone, the manual tells how to cut the motors: that will be another move, learnt later with you."
+                },
+                {
+                  "title": "Safety: the screen and the signal",
+                  "instruction": "As in the “Take off and land in the simulator” lesson: back against the chair, the screen about an arm’s length away, 15 minutes of simulator at most, then you look far away through the window. Headache, feeling sick or dizzy: you let go of the gamepad and tell the adult. We stop there for today. It is never your fault.\n\nIf you fly in the evening, stop using the screen at least one hour before going to bed: the light of a screen just before sleep can delay falling asleep.\n\nNo account, no online play, no purchases. If a window asks you to sign in, to chat or to pay, you do not click and you call the adult. If the gamepad, the radio or their cable get hot, smell strange or smoke: stop touching anything, move away and call the adult.\n\nThe “Stop!” signal is a workshop rule: when the adult says it, you stop what you are doing, here as anywhere else."
+                },
+                {
+                  "title": "The move, drone on the ground",
+                  "instruction": "With the drone on the ground, practise without flying: push the throttle stick all the way down and keep it down, then let go of the right stick. On a gamepad, the stick goes back to the middle by itself when you let go: that is why you keep it down. Make the move five times. Check on your screen what the drone does when the stick is in the middle, and show the adult. On a radio, the throttle stick stays where you leave it: check that too."
+                },
+                {
+                  "title": "The move, in flight",
+                  "instruction": "Make the drone take off and keep it in the air. When the adult says “Stop!”, make the move straight away, even if the drone falls. In the simulator, a falling drone breaks nothing. Start again when the adult tells you."
+                },
+                {
+                  "title": "Say stop yourself",
+                  "instruction": "You are also allowed to say “Stop!” yourself. Say it and make the move when the drone goes where you do not want, when you cannot see it well any more, or when you no longer know what to do."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Swap roles: the adult flies and you are the one who says “Stop!”. Choose the moment: while climbing, while turning or near the ground. The adult makes the move as soon as they hear the signal."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Three times in a row, at the “Stop!” signal, you bring the throttle all the way down, without waiting, keep it down and let go of the right stick. If you have to look for the stick, practise the move again with the drone on the ground, until you can do it without looking. The number of tries does not matter.\n\nTell the adult, if you like: why is a drone on the ground better than a drone that keeps going?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "my-course",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Mon parcours",
+              "summary": "Dessine ton propre parcours dans le décor du simulateur, puis vole-le en vue à vue, avec trois atterrissages doux.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : diriger le drone avec le tangage, le roulis et le lacet, sur un parcours que tu inventes. Tu dessines d’abord, tu voles ensuite.\n\nPour l’adulte : restez à côté. Observez sans corriger : l’enfant cherche lui-même."
+                },
+                {
+                  "title": "Sécurité : l’écran",
+                  "instruction": "Comme à la leçon « Décoller et se poser dans le simulateur » : le dos contre le dossier, l’écran à environ une longueur de bras, 15 minutes de simulateur au plus, puis tu regardes loin par la fenêtre. Mal à la tête, mal au cœur ou la tête qui tourne : tu lâches la manette et tu le dis à l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nSi tu pilotes le soir, arrête l’écran au moins une heure avant d’aller te coucher : la lumière d’un écran juste avant de dormir peut retarder le sommeil.\n\nPas de compte, pas de jeu en ligne, pas d’achat. Si une fenêtre te demande de te connecter, de discuter ou de payer, tu ne cliques pas et tu appelles l’adulte. Si la manette, la radio ou leur câble deviennent chauds, sentent bizarre ou fument : ne touche plus rien, éloigne-toi et appelle l’adulte."
+                },
+                {
+                  "title": "Regarder le décor",
+                  "instruction": "Avant de décoller, regarde le décor à l’écran. En vue à vue, la caméra reste à ta place, comme tes yeux. Repère trois choses faciles à reconnaître, pas trop loin de toi : un arbre, un poteau, un rocher."
+                },
+                {
+                  "title": "Dessiner le parcours",
+                  "instruction": "Loin de l’écran, dessine dans le carnet le décor vu de dessus, avec tes trois repères. Trace ton parcours : le départ, le tour de chaque repère, l’arrivée. Des flèches montrent le sens."
+                },
+                {
+                  "title": "Voler le parcours",
+                  "instruction": "Vole ton parcours lentement. En vue à vue, tu restes à ta place, comme un vrai pilote, et le drone reste devant toi. Quand l’avant du drone est tourné vers toi, la gauche et la droite s’inversent : c’est normal, tout le monde s’y trompe au début. Si le drone part trop loin, pose-le et recommence. Si l’adulte dit « Stop ! », fais le réflexe d’arrêt."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Change ton parcours comme tu veux : un repère de plus, le sens inverse, ou un passage entre deux repères. Dessine la nouvelle version, puis vole-la."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu as volé un parcours que tu as dessiné toi-même, et tu as fait trois atterrissages doux, sans rebond. Si le drone part du mauvais côté quand son avant est tourné vers toi, tourne-le avec le lacet pour qu’il te montre son dos, et recommence.\n\nRaconte à l’adulte, si tu veux : quel passage du parcours as-tu changé, et pourquoi ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "My course",
+              "summary": "Draw your own course in the simulator scenery, then fly it in line-of-sight view, with three soft landings.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: steer the drone with pitch, roll and yaw, on a course you invent. You draw first, you fly afterwards.\n\nFor the adult: stay nearby. Watch without correcting: the child works it out on their own."
+                },
+                {
+                  "title": "Safety: the screen",
+                  "instruction": "As in the “Take off and land in the simulator” lesson: back against the chair, the screen about an arm’s length away, 15 minutes of simulator at most, then you look far away through the window. Headache, feeling sick or dizzy: you let go of the gamepad and tell the adult. We stop there for today. It is never your fault.\n\nIf you fly in the evening, stop using the screen at least one hour before going to bed: the light of a screen just before sleep can delay falling asleep.\n\nNo account, no online play, no purchases. If a window asks you to sign in, to chat or to pay, you do not click and you call the adult. If the gamepad, the radio or their cable get hot, smell strange or smoke: stop touching anything, move away and call the adult."
+                },
+                {
+                  "title": "Look at the scenery",
+                  "instruction": "Before taking off, look at the scenery on screen. In line-of-sight view, the camera stays in your place, like your eyes. Spot three things that are easy to recognise, not too far from you: a tree, a post, a rock."
+                },
+                {
+                  "title": "Draw the course",
+                  "instruction": "Away from the screen, draw in the notebook the scenery seen from above, with your three markers. Draw your course: the start, a loop around each marker, the finish. Arrows show the direction."
+                },
+                {
+                  "title": "Fly the course",
+                  "instruction": "Fly your course slowly. In line-of-sight view, you stay in your place, like a real pilot, and the drone stays in front of you. When the front of the drone faces you, left and right are swapped: that is normal, everyone gets it wrong at first. If the drone goes too far, land it and start again. If the adult says “Stop!”, do the stop reflex."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Change your course as you like: one more marker, the opposite direction, or a gap between two markers. Draw the new version, then fly it."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You have flown a course you drew yourself, and you have made three soft landings, without bouncing. If the drone goes the wrong way when its front faces you, turn it with yaw so that it shows you its back, and start again.\n\nTell the adult, if you like: which part of the course did you change, and why?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "rules-of-the-air",
+      "translations": {
+        "fr": {
+          "title": "Les règles de l’air"
+        },
+        "en": {
+          "title": "The rules of the air"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "fly-in-sight",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Voler à vue, de jour, loin des gens",
+              "summary": "Découvre trois règles de l’air pour la famille : on garde le drone à vue, on ne vole pas la nuit et on ne passe pas au-dessus des gens.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : connaître trois règles que suivent les pilotes de drone, et dire pourquoi elles existent. Ce n’est pas un cours de loi : ce sont les règles de la famille, qui suivent la loi.\n\nPour l’adulte : pour l’instant, la famille ne fait voler aucun vrai drone, et un futur drone volerait d’abord à l’intérieur. Ces règles résument la réglementation, sans la remplacer. Avant tout vrai vol, relisez la page officielle sur service-public.fr. Restez à côté pendant le découpage."
+                },
+                {
+                  "title": "Sécurité : ciseaux et papier",
+                  "instruction": "Aujourd’hui, pas d’écran : une feuille, un crayon et des ciseaux à bouts ronds pour découper des cartes. Coupe assis, la feuille posée, les doigts loin de la lame. Pose les ciseaux fermés quand tu as fini. Si tu te coupes ou si tu as mal, pose les ciseaux fermés et montre ta main à l’adulte. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Règle 1 : à vue",
+                  "instruction": "Le pilote voit toujours son drone avec ses yeux, sans jumelles ni écran. Voler à vue veut dire cela. Pourquoi : s’il ne le voit plus, il ne sait plus où il va, ni qui est dessous."
+                },
+                {
+                  "title": "Règle 2 : de jour",
+                  "instruction": "On vole de jour seulement. La nuit, on voit mal le drone, les fils, les branches et les gens. Dehors, la loi interdit le vol de nuit, même avec une lumière sur le drone."
+                },
+                {
+                  "title": "Règle 3 : loin des gens",
+                  "instruction": "On ne fait jamais passer le drone au-dessus des gens. Pourquoi : s’il tombe, il tombe sur quelqu’un. C’est une règle de la notice que reçoit chaque pilote avec son drone."
+                },
+                {
+                  "title": "Trier les cartes",
+                  "instruction": "Découpe six cartes dans la feuille. Écris une situation sur chacune : « le drone passe derrière la maison et je ne le vois plus », « on vole en plein après-midi, je vois le drone devant moi, personne dessous », « on vole au-dessus du pique-nique des voisins », « on vole la nuit avec une lampe sur le drone », « mon cousin court sous le drone », « de jour, le drone reste au-dessus de l’herbe, je le vois, personne autour ». Range-les en deux tas : « oui » si les trois règles sont respectées, « non » sinon. « Oui » veut seulement dire que les trois règles sont respectées. Pour un vrai vol, il faut aussi l’adulte à côté et la carte vérifiée, comme à la leçon suivante."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Invente deux cartes à toi, une « oui » et une « non ». Mélange-les avec les autres et fais trier tout le paquet à l’adulte. Range les cartes dans le carnet."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tes six cartes sont rangées : deux « oui » et quatre « non », et tu sais dire, pour chaque « non », quelle règle n’est pas respectée. Si tu hésites, pose les trois questions : est-ce que je vois le drone ? Fait-il jour ? Y a-t-il quelqu’un dessous ?\n\nRaconte à l’adulte, si tu veux : laquelle des trois règles te semble la plus importante ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Fly in sight, by day, away from people",
+              "summary": "Discover three rules of the air for the family: we keep the drone in sight, we do not fly at night and we do not fly over people.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: know three rules that drone pilots follow, and say why they exist. This is not a law lesson: these are the family’s rules, which follow the law.\n\nFor the adult: for now, the family flies no real drone, and a future drone would fly indoors first. These rules sum up the regulations, without replacing them. Before any real flight, read the official page on service-public.fr again. Stay nearby while the child cuts."
+                },
+                {
+                  "title": "Safety: scissors and paper",
+                  "instruction": "Today, no screen: a sheet, a pencil and round-tipped scissors to cut out cards. Cut sitting down, the sheet lying flat, your fingers away from the blade. Put the scissors down closed when you have finished. If you cut yourself or it hurts, put the scissors down closed and show your hand to the adult. It is never your fault."
+                },
+                {
+                  "title": "Rule 1: in sight",
+                  "instruction": "The pilot always sees their drone with their own eyes, without binoculars or a screen. That is what flying in sight means. Why: if they cannot see it any more, they no longer know where it is going, or who is underneath."
+                },
+                {
+                  "title": "Rule 2: by day",
+                  "instruction": "We fly by day only. At night, it is hard to see the drone, wires, branches and people. Outdoors, the law forbids flying at night, even with a light on the drone."
+                },
+                {
+                  "title": "Rule 3: away from people",
+                  "instruction": "We never fly the drone over people. Why: if it falls, it falls on someone. It is a rule in the manual that every pilot receives with their drone."
+                },
+                {
+                  "title": "Sort the cards",
+                  "instruction": "Cut six cards out of the sheet. Write one situation on each: “the drone goes behind the house and I cannot see it any more”, “we fly in the middle of the afternoon, I can see the drone in front of me, nobody underneath”, “we fly over the neighbours’ picnic”, “we fly at night with a light on the drone”, “my cousin runs under the drone”, “by day, the drone stays above the grass, I can see it, nobody around”. Sort them into two piles: “yes” if all three rules are followed, “no” otherwise. “Yes” only means that the three rules are followed. A real flight also needs the adult next to you and the map checked, as in the next lesson."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Invent two cards of your own, one “yes” and one “no”. Shuffle them with the others and get the adult to sort the whole pack. Keep the cards in the notebook."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your six cards are sorted: two “yes” and four “no”, and you can say, for each “no”, which rule is not followed. If you hesitate, ask the three questions: can I see the drone? Is it daytime? Is anyone underneath?\n\nTell the adult, if you like: which of the three rules seems the most important to you?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "where-to-fly",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Où a-t-on le droit de voler ?",
+              "summary": "Regarde avec l’adulte la carte officielle des zones où les drones sont interdits ou limités, et découvre pourquoi on ne vole pas partout.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : savoir que des zones sont interdites aux drones, et que l’adulte vérifie une carte officielle avant tout vol dehors.\n\nPour l’adulte : la carte « Restrictions UAS catégorie Ouverte et aéromodélisme » est sur cartes.gouv.fr, qui remplace Géoportail (nom exact de la couche à vérifier à l’écran). Vérifiez qu’elle s’ouvre sans compte, et ne créez aucun compte pour l’enfant. Si le navigateur demande votre position, refusez et tapez vous-même le lieu. La carte ne montre pas les interdictions temporaires. Lisez sa légende avec l’enfant."
+                },
+                {
+                  "title": "Sécurité : l’écran et ton adresse",
+                  "instruction": "Assieds-toi le dos contre le dossier, l’écran à environ une longueur de bras. Aujourd’hui, l’adulte tient la souris. Tu ne tapes pas l’adresse de ta maison sur Internet : ton adresse dit où tu habites, elle se garde pour la famille.\n\nSi tu regardes la carte le soir, arrête l’écran au moins une heure avant d’aller te coucher : la lumière d’un écran juste avant de dormir peut retarder le sommeil."
+                },
+                {
+                  "title": "Pourquoi des zones interdites",
+                  "instruction": "Un drone peut gêner un avion ou un hélicoptère, et il peut déranger ou blesser des gens. C’est pour cela que les drones sont interdits près des aéroports et des aérodromes, au-dessus de certains sites comme les centrales nucléaires ou les sites militaires, et au-dessus des rues et des parcs des villes et des villages."
+                },
+                {
+                  "title": "Lire la carte avec l’adulte",
+                  "instruction": "L’adulte ouvre la carte et cherche un lieu que vous connaissez : un parc, une plage, un lieu de vacances. Regardez ensemble les zones de couleur, puis lisez la légende : elle dit ce que chaque couleur veut dire."
+                },
+                {
+                  "title": "Et dans la maison ?",
+                  "instruction": "Dans une maison, les règles de l’air européennes ne s’appliquent pas. Les règles de la maison, elles, s’appliquent : une pièce dégagée, personne qui court, et l’adulte qui décide. Le respect des voisins, lui, compte partout."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis un lieu que tu aimes et demande à l’adulte de le chercher sur la carte. D’après la légende, peut-on y faire voler un drone ? Note ta réponse dans le carnet : « oui », « non » ou « à demander ». Même là où la carte dit oui, c’est la famille qui décide."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu sais nommer deux endroits où les drones sont interdits, et tu as noté la réponse de la carte pour le lieu que tu as choisi. Si la légende est difficile, demande à l’adulte de la lire avec toi, une couleur à la fois.\n\nRaconte à l’adulte, si tu veux : la réponse pour ton lieu t’a-t-elle surpris ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Where may we fly?",
+              "summary": "Look with the adult at the official map of the areas where drones are forbidden or restricted, and find out why we do not fly everywhere.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: know that some areas are forbidden to drones, and that the adult checks an official map before any flight outdoors.\n\nFor the adult: the map “Restrictions UAS catégorie Ouverte et aéromodélisme” is on cartes.gouv.fr, which replaces Géoportail (check the exact layer name on screen). Check that it opens without an account, and create no account for the child. If the browser asks for your location, refuse and type the place yourself. The map does not show temporary restrictions. Read its legend with the child."
+                },
+                {
+                  "title": "Safety: the screen and your address",
+                  "instruction": "Sit with your back against the chair, the screen about an arm’s length away. Today, the adult holds the mouse. You do not type your home address on the Internet: your address tells where you live, it stays within the family.\n\nIf you look at the map in the evening, stop using the screen at least one hour before going to bed: the light of a screen just before sleep can delay falling asleep."
+                },
+                {
+                  "title": "Why forbidden areas",
+                  "instruction": "A drone can get in the way of a plane or a helicopter, and it can disturb or hurt people. That is why drones are forbidden near airports and airfields, over some sites such as nuclear power plants or military sites, and over the streets and parks of towns and villages."
+                },
+                {
+                  "title": "Read the map with the adult",
+                  "instruction": "The adult opens the map and looks up a place you know: a park, a beach, a holiday spot. Look together at the coloured areas, then read the legend: it says what each colour means."
+                },
+                {
+                  "title": "And inside the house?",
+                  "instruction": "Inside a house, the European rules of the air do not apply. The house rules do: a cleared room, nobody running, and the adult who decides. Respect for the neighbours counts everywhere."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose a place you like and ask the adult to look it up on the map. According to the legend, can a drone fly there? Write your answer in the notebook: “yes”, “no” or “to ask”. Even where the map says yes, the family decides."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You can name two places where drones are forbidden, and you have written down the map’s answer for the place you chose. If the legend is hard, ask the adult to read it with you, one colour at a time.\n\nTell the adult, if you like: did the answer for your place surprise you?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "privacy",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Personne n’est filmé sans son accord",
+              "summary": "Découvre pourquoi un drone peut gêner la vie privée des autres, même sans caméra, et écris la règle de la famille avec tes mots.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : comprendre ce qu’est la vie privée et pourquoi un drone doit la respecter. La vie privée, c’est ce que chacun a le droit de garder pour soi : sa maison, son jardin, son visage, ce qu’il fait chez lui.\n\nPour l’adulte : la famille a décidé qu’un futur drone n’aurait pas de caméra. La règle compte quand même : un drone au-dessus d’un jardin gêne, même sans caméra."
+                },
+                {
+                  "title": "Sécurité : ton image et celle des autres",
+                  "instruction": "Aujourd’hui, pas d’écran ni de ciseaux : un crayon et le carnet suffisent. Si l’adulte prend une photo de ton travail, il photographie seulement le carnet, sans visage, ni prénom, ni adresse, ni nom d’école ou de lieu. La photo reste dans la famille : elle n’est publiée nulle part."
+                },
+                {
+                  "title": "Pourquoi ça gêne",
+                  "instruction": "Imagine un drone qui reste au-dessus de ton jardin pendant que tu joues. Tu ne sais pas qui le pilote, ni s’il te filme. C’est désagréable, et parfois effrayant. Un drone qui survole la maison ou le jardin des voisins entre un peu chez eux sans demander."
+                },
+                {
+                  "title": "Ce que dit la loi",
+                  "instruction": "Filmer ou photographier quelqu’un chez lui sans son accord est interdit, et montrer ces images aussi. Un pilote dont le drone a une caméra prévient les gens et ne filme personne sans son accord. Un drone sans caméra n’a aucune image à garder ni à montrer."
+                },
+                {
+                  "title": "Trouver le bon geste",
+                  "instruction": "Pour chaque situation, écris dans le carnet ce que fait un bon pilote. Le voisin est dans son jardin. Des enfants jouent au ballon là où tu voulais voler. Une personne s’approche et te demande ce que fait ton drone."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Écris la règle de la vie privée avec tes mots, en une phrase. Décore-la si tu veux. C’est ta règle : elle ira dans ta liste de la dernière leçon."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ta phrase dit, avec tes mots, qu’on ne vole pas au-dessus de chez les autres et qu’on ne filme personne sans son accord. Pour chaque situation, tu as trouvé un bon geste : voler ailleurs, attendre, ou poser le drone et laisser l’adulte répondre avec toi, sans donner ton nom ni ton adresse. Si une situation te bloque, demande-toi : est-ce que j’aimerais qu’on me le fasse ?\n\nRaconte à l’adulte, si tu veux : as-tu déjà vu un drone près de chez toi ? Qu’as-tu ressenti ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Nobody is filmed without their consent",
+              "summary": "Find out why a drone can intrude on other people’s privacy, even without a camera, and write the family rule in your own words.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: understand what privacy is and why a drone must respect it. Privacy is what everyone has the right to keep to themselves: their home, their garden, their face, what they do at home.\n\nFor the adult: the family has decided that any future drone will have no camera. The rule still counts: a drone over a garden is a nuisance, even without a camera."
+                },
+                {
+                  "title": "Safety: your image and other people’s",
+                  "instruction": "Today, no screen and no scissors: a pencil and the notebook are enough. If the adult takes a photo of your work, they photograph only the notebook, with no face, no first name, no address and no school or place name. The photo stays in the family: it is not posted anywhere."
+                },
+                {
+                  "title": "Why it bothers people",
+                  "instruction": "Imagine a drone that stays above your garden while you play. You do not know who is flying it, or whether it is filming you. It is unpleasant, and sometimes frightening. A drone that flies over the neighbours’ house or garden enters their home a little without asking."
+                },
+                {
+                  "title": "What the law says",
+                  "instruction": "Filming or photographing someone at home without their consent is forbidden, and so is showing those pictures. A pilot whose drone has a camera tells people and films nobody without their consent. A drone without a camera has no pictures to keep or to show."
+                },
+                {
+                  "title": "Find the right move",
+                  "instruction": "For each situation, write in the notebook what a good pilot does. The neighbour is in their garden. Children are playing football where you wanted to fly. Someone comes up and asks you what your drone is doing."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Write the privacy rule in your own words, in one sentence. Decorate it if you like. It is your rule: it will go into your list in the last lesson."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your sentence says, in your own words, that we do not fly over other people’s homes and that we film nobody without their consent. For each situation, you found a good move: fly somewhere else, wait, or land the drone and let the adult answer with you, without giving your name or address. If a situation stumps you, ask yourself: would I like someone to do that to me?\n\nTell the adult, if you like: have you ever seen a drone near your home? How did you feel?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "why-not-yet",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Pourquoi on ne vole pas encore pour de vrai",
+              "summary": "Comprends pourquoi ce parcours s’arrête au simulateur, et écris ta liste de vérifications avant vol, au cas où la famille décide un jour de voler.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : comprendre pourquoi on ne fait pas encore voler un vrai drone, et écrire ta propre liste de vérifications avant vol. C’est une liste que le pilote relit avant chaque vol, une ligne après l’autre.\n\nPour l’adulte : la partie 2, avec un vrai drone, n’existe pas encore. Elle attend une décision de la famille sur la batterie et sur le choix du drone. Ne promettez pas de date. Avant 14 ans, la personne d’au moins 16 ans qui supervise doit aussi avoir la formation requise pour le drone utilisé (règlement 2019/947, art. 9 §2 c et art. 8). Si une batterie fume ou brûle : tout le monde sort de la pièce, vous fermez la porte sans la verrouiller et vous appelez le 18 ou le 112. N’essayez pas de l’éteindre."
+                },
+                {
+                  "title": "Sécurité : ce qu’on ne touche pas",
+                  "instruction": "Un vrai drone a des hélices rigides qui tournent très vite, et une batterie qui garde beaucoup d’énergie. Une batterie abîmée peut chauffer ou prendre feu. Si tu vois un vrai drone ou une batterie de drone, chez toi ou ailleurs : tu n’y touches pas et tu appelles l’adulte. Si elle est chaude, gonflée, sent bizarre ou fume : ne touche plus rien, éloigne-toi et appelle l’adulte. Demander n’est jamais une faute."
+                },
+                {
+                  "title": "Raison 1 : l’âge",
+                  "instruction": "En France, la loi demande d’avoir 14 ans pour piloter seul un drone dehors, dans la plupart des cas. Avant 14 ans, on pilote le plus souvent avec, juste à côté, une personne d’au moins 16 ans qui surveille et qui connaît les règles. C’est pour cela que l’adulte serait toujours avec toi."
+                },
+                {
+                  "title": "Raison 2 : le drone et sa batterie",
+                  "instruction": "La famille n’a pas encore choisi de drone. La plupart des petits drones volent avec une batterie au lithium, et la charger et la ranger, c’est l’adulte qui le fait, seul et hors séance. Avant de voler, la famille doit décider comment faire, et lire ce que le fabricant demande."
+                },
+                {
+                  "title": "Raison 3 : apprendre d’abord",
+                  "instruction": "Les pilotes apprennent d’abord au simulateur, parce qu’une erreur à l’écran ne coûte rien. Tu connais déjà les quatre commandes, le réflexe d’arrêt et les règles de l’air : c’est le début du chemin."
+                },
+                {
+                  "title": "Écrire ma liste",
+                  "instruction": "Écris dans le carnet ta liste de vérifications avant vol, avec au moins cinq lignes. Aide-toi de ce que tu as appris : l’adulte est là, l’adulte a vérifié le drone, ses hélices et sa batterie, il fait jour, je vois toute la zone, personne n’est dessous, la carte a été vérifiée, je connais le signal « Stop ! »."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis tes mots, l’ordre des lignes, et ajoute une ligne qui vient de toi, par exemple ta règle de la vie privée. Relis ta liste à voix haute à l’adulte. Si l’adulte veut ajouter une ligne, vous en parlez ensemble."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Tu sais donner deux raisons pour lesquelles on ne vole pas encore pour de vrai, et ta liste de vérifications a au moins cinq lignes, dont la présence de l’adulte et le signal « Stop ! ». Si tu manques d’idées, relis les leçons « Le réflexe d’arrêt » et « Voler à vue, de jour, loin des gens ».\n\nRaconte à l’adulte, si tu veux : qu’aimerais-tu le plus essayer, si un jour c’est possible ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Why we do not fly for real yet",
+              "summary": "Understand why this course stops at the simulator, and write your pre-flight checklist, in case the family decides to fly one day.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: understand why we do not fly a real drone yet, and write your own pre-flight checklist. It is a list the pilot reads before every flight, one line after another.\n\nFor the adult: part 2, with a real drone, does not exist yet. It awaits a family decision on the battery and on the choice of drone. Do not promise a date. Before 14, the person aged at least 16 who supervises must also have the training required for the drone used (Regulation 2019/947, art. 9 §2 c and art. 8). If a battery smokes or burns: everyone leaves the room, you close the door without locking it and call 18 or 112. Do not try to put it out."
+                },
+                {
+                  "title": "Safety: what we do not touch",
+                  "instruction": "A real drone has stiff propellers that spin very fast, and a battery that holds a lot of energy. A damaged battery can heat up or catch fire. If you see a real drone or a drone battery, at home or elsewhere: you do not touch it and you call the adult. If it is hot, swollen, smells strange or smokes: stop touching anything, move away and call the adult. Asking is never a mistake."
+                },
+                {
+                  "title": "Reason 1: age",
+                  "instruction": "In France, the law requires you to be 14 to fly a drone on your own outdoors, in most cases. Before 14, you usually fly with a person aged at least 16 right next to you, who watches and knows the rules. That is why the adult would always be with you."
+                },
+                {
+                  "title": "Reason 2: the drone and its battery",
+                  "instruction": "The family has not chosen a drone yet. Most small drones fly with a lithium battery, and the adult charges and stores it, alone and outside the session. Before flying, the family must decide how to do it, and read what the manufacturer requires."
+                },
+                {
+                  "title": "Reason 3: learn first",
+                  "instruction": "Pilots learn on a simulator first, because a mistake on screen costs nothing. You already know the four controls, the stop reflex and the rules of the air: that is the start of the path."
+                },
+                {
+                  "title": "Write my list",
+                  "instruction": "Write in the notebook your pre-flight checklist, with at least five lines. Use what you have learnt: the adult is here, the adult has checked the drone, its propellers and its battery, it is daytime, I can see the whole area, nobody is underneath, the map has been checked, I know the “Stop!” signal."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose your words, the order of the lines, and add a line of your own, for example your privacy rule. Read your list out loud to the adult. If the adult wants to add a line, you talk about it together."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. You can give two reasons why we do not fly for real yet, and your checklist has at least five lines, including the adult being there and the “Stop!” signal. If you run out of ideas, read the lessons “The stop reflex” and “Fly in sight, by day, away from people” again.\n\nTell the adult, if you like: what would you most like to try, if it ever becomes possible?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

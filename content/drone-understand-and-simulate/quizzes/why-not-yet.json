@@ -1,0 +1,69 @@
+{
+  "module": "rules-of-the-air",
+  "lesson": "why-not-yet",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu vois une batterie de drone sur une table. Que fais-tu ?",
+        "choices": {
+          "a": "Je n’y touche pas et j’appelle l’adulte.",
+          "b": "Je la prends en photo pour la montrer plus tard.",
+          "c": "Je continue ce que je faisais, sans rien dire."
+        },
+        "explanation": "La leçon dit : « Si tu vois un vrai drone ou une batterie de drone, chez toi ou ailleurs : tu n’y touches pas et tu appelles l’adulte. » Prendre une photo, c’est rester près de la batterie. Et le silence laisse la batterie là, sans que l’adulte le sache. Et « Demander n’est jamais une faute. » Ce n’est pas grave : relis l’étape « Sécurité : ce qu’on ne touche pas »."
+      },
+      "en": {
+        "prompt": "You see a drone battery on a table. What do you do?",
+        "choices": {
+          "a": "I do not touch it and I call the adult.",
+          "b": "I take a photo of it to show later.",
+          "c": "I carry on with what I was doing, without saying anything."
+        },
+        "explanation": "The lesson says: “If you see a real drone or a drone battery, at home or elsewhere: you do not touch it and you call the adult.” Taking a photo means staying near the battery. And silence leaves the battery there, without the adult knowing. And “Asking is never a mistake.” That’s OK: read the “Safety: what we do not touch” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "En France, à quel âge peut-on, dans la plupart des cas, piloter seul un drone dehors ?",
+        "choices": {
+          "a": "16 ans.",
+          "b": "18 ans.",
+          "c": "14 ans."
+        },
+        "explanation": "La leçon dit : « En France, la loi demande d’avoir 14 ans pour piloter seul un drone dehors, dans la plupart des cas. » 16 ans, c’est l’âge minimal de la personne qui surveille un pilote plus jeune. 18 ans n’est pas cité. Ce n’est pas grave : relis l’étape « Raison 1 : l’âge »."
+      },
+      "en": {
+        "prompt": "In France, at what age can you, in most cases, fly a drone on your own outdoors?",
+        "choices": {
+          "a": "16.",
+          "b": "18.",
+          "c": "14."
+        },
+        "explanation": "The lesson says: “In France, the law requires you to be 14 to fly a drone on your own outdoors, in most cases.” 16 is the minimum age of the person who watches over a younger pilot. 18 is not mentioned. That’s OK: read the “Reason 1: age” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi les pilotes apprennent-ils d’abord au simulateur ?",
+        "choices": {
+          "a": "Parce que c’est obligatoire avant 14 ans.",
+          "b": "Parce qu’une erreur à l’écran ne coûte rien.",
+          "c": "Parce que le simulateur est plus difficile qu’un vrai drone."
+        },
+        "explanation": "La leçon dit : « Les pilotes apprennent d’abord au simulateur, parce qu’une erreur à l’écran ne coûte rien. » La leçon ne parle pas d’obligation, et elle ne dit pas que le simulateur est plus difficile : il permet de se tromper sans rien casser. Ce n’est pas grave : relis l’étape « Raison 3 : apprendre d’abord »."
+      },
+      "en": {
+        "prompt": "Why do pilots learn on a simulator first?",
+        "choices": {
+          "a": "Because it is compulsory before 14.",
+          "b": "Because a mistake on screen costs nothing.",
+          "c": "Because the simulator is harder than a real drone."
+        },
+        "explanation": "The lesson says: “Pilots learn on a simulator first, because a mistake on screen costs nothing.” The lesson does not mention any obligation, and it does not say the simulator is harder: it lets you make mistakes without breaking anything. That’s OK: read the “Reason 3: learn first” step again."
+      }
+    }
+  ]
+}
