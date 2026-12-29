@@ -1,12 +1,12 @@
 # Parcours Mesurer, dessiner, imprimer : mon objet sur mesure
 
-Brouillon non publié, hors du dépôt (`drafts/custom-object/`). Révision 2 du 24 décembre 2026 : elle intègre la relecture sécurité (`relecture-securite.md`, B1, B2, C1 à C9, S1 à S5, S7), la relecture pédagogique et la vérification de la fiche d’urgence (`fiche-urgence-verification.md`). Slug `custom-object` (la carte des contenus proposait `made-to-measure`).
+Parcours publié (`content/custom-object/`, empreinte de production `97245ba1…`). Révision 2 du 24 décembre 2026 : elle intègre la relecture sécurité (`relecture-securite.md`, B1, B2, C1 à C9, S1 à S5, S7), la relecture pédagogique et la vérification de la fiche d’urgence (`fiche-urgence-verification.md`). Révision du 29 décembre 2026 : douze schémas et les textes T1 à T6 (section « Schémas »), après les relectures sécurité, pédagogie et faits ; elle reste à publier. Slug `custom-object` (la carte des contenus proposait `made-to-measure`).
 
 Quatorze leçons de 10 à 15 minutes. L’enfant choisit un objet réel à lui, le mesure, dessine et cote un support, le teste en papier, le modélise dans FreeCAD, puis l’imprime avec un adulte : d’abord une éprouvette pour régler le jeu, ensuite le support entier. Le parcours ferme la boucle FreeCAD → imprimante CC2 sur un besoin réel.
 
 ## Public
 
-- Âge du profil apprenant visé : **10 ans**, donné dans la commande de rédaction. À confirmer par la valeur `age` de `GET /api/v1/me` pour le compte enfant avant toute publication.
+- Âge du profil apprenant visé : **10 ans**, confirmé.
 - `audience` retenue : `{ "minAge": 10 }`, sans `maxAge`. L’âge minimal est affiché, jamais verrouillé.
 - Lecture : phrases courtes, un verbe d’action par étape, termes définis à leur première apparition (pied à coulisse, bec, vernier, diamètre, cote, tolérance, jeu, logement, paroi, gabarit, éprouvette, cavité, congé, purge, support d’impression). En anglais, le logement se dit _recess_ ; _Pocket_ désigne seulement l’outil FreeCAD.
 
@@ -83,49 +83,54 @@ Coût neuf du parcours : le pied à coulisse, soit 10 à 20 €.
 
 ## Contrôles faits
 
-Script Python (`check_course.py`) : JSON valide (`python3 -m json.tool`) ; limites de `courseSourceSchema` (titres ≤ 160, résumés ≤ 1 000, consignes ≤ 4 000 caractères, 1 à 30 étapes, slugs uniques, clés strictes) ; parité FR/EN du nombre d’étapes et des nombres cités, étape par étape ; durée ≤ 15 min ; présence de « Objectif », « Sécurité… », « À toi de choisir », « Garder la preuve » ; dernière consigne commençant par « Résultat attendu. » ou « Expected result. » ; fiche d’urgence avec la ligne pile bouton en `steps[0]` de la première leçon (vérification de la révision 2, avant le passage au schéma de `my-first-print`) ; absence de « 50 °C », de l’ancienne conduite brûlure, de « sûr »/« safe », du vocabulaire de pression, de _pocket_ pour le logement en anglais, de l’adulte tutoyé et de la télécommande. La validation Zod de la révision 1 a été faite par le coordinateur. Il faut la refaire sur cette révision avec `promethee-pn`, que je n’ai pas lancé (consigne : ni dépôt ni Docker).
+Révision du 29/12/2026, avec `promethee-pn` depuis la racine : `pnpm content:check-figures content/custom-object/course.json` (schéma, parité FR/EN, validation de chaque SVG), `prettier --check content/custom-object`, et `vitest run` sur `apps/api/src/modules/circuit`, `templates`, `curriculum` et `print` (dont `content-sources.test.ts`, `quiz-citations.test.ts` et `print/sheet.test.ts`), tous passés. Les schémas sont rendus dans Chromium à 360 et 720 px, en français et en anglais, et relus sur capture.
+
+Avant la première publication : script Python (`check_course.py`) sur les limites de `courseSourceSchema`, la parité FR/EN des étapes et des nombres, la forme des leçons, la fiche d’urgence en `steps[0]` et l’absence des formules écartées (« 50 °C », ancienne conduite brûlure, « sûr »/« safe », vocabulaire de pression, _pocket_ pour le logement, adulte tutoyé, télécommande).
 
 ## Points à vérifier
 
-1. **Âge** : confirmer `age` = 10 dans `GET /api/v1/me`.
-2. **Origine de l’esquisse sur la face du dessus** (`dig-the-recess`) : coin inférieur gauche d’un bloc rectangulaire (affirmé par le parcours FreeCAD) ; **centre d’une face ronde, à tester sur la version installée**. La leçon prévoit un repli : fermer, supprimer l’esquisse, appeler l’adulte.
-3. **Raccourcis et libellés FreeCAD** (G puis R, L, I ; `Cavité`, `Dimension`, `À travers tout`, `Congé`, option binaire de l’export STL) : repris du parcours FreeCAD, à vérifier sur la version installée.
-4. **Jeu de départ de 0,5 mm par côté** : choix prudent. Prusa conseille au moins 0,3 mm pour des pièces mobiles ; il n’existe pas de valeur Elegoo. Le 1 mm par côté en mesure à la règle n’est pas sourcé.
-5. **Durées réelles** : celle de l’éprouvette (une ou deux) et du support, à relever au premier tranchage. Les leçons de lancement sont estimées à 15 minutes avec une première couche observée ; à vérifier en séance.
-6. **Patte d’éléphant** : la première couche écrasée est un phénomène courant en impression par dépôt de fil, non sourcé ici.
-7. **Contact alimentaire et étanchéité** : bonnes pratiques courantes, non sourcées.
-8. **Bouton de mise à zéro** « ZERO ou ORIGIN » : selon les modèles. **Vernier au 1/20** : la consigne « prends le numéro juste avant » donne une lecture au dixième ; ajouter une phrase si l’atelier en possède un.
-9. **Limite de 8 cm à la base** : choix pédagogique (volume de la machine : 256 × 256 × 256 mm).
-10. **Fiche d’urgence** : toujours à faire relire par un professionnel de santé. La ligne pile bouton figure déjà dans la fiche canonique de `my-first-print`.
-11. **Test du dépôt** : à l’entrée dans `content/`, ajouter `{ folder: 'custom-object', firstLesson: 'read-a-calliper', maxMinutes: 15 }` au test `adult-operated printer courses safety frame` de `content-sources.test.ts`. La première leçon commence par l’étape « Pour l’adulte, avant la séance : la fiche d’urgence » (EN « … the emergency sheet »).
-12. **Publication** : elle dépend de la décision 3 (cadre de l’imprimante), de la publication préalable de `my-first-print` et de la relecture par `pedagogy-reviewer`.
-13. **Schéma v2** : les champs `mode`, `adultNotes`, `reflect`, prérequis et preuves typées n’existent pas encore. Les étapes « Envoyer et lancer » et « Sortir… » sont à annoter en `adult-does` ou `adult-near` lors de la migration.
+1. **Origine de l’esquisse sur la face du dessus** (`dig-the-recess`) : coin inférieur gauche d’un bloc rectangulaire (affirmé par le parcours FreeCAD) ; **centre d’une face ronde, à tester sur la version installée**. La leçon prévoit un repli : fermer, supprimer l’esquisse, appeler l’adulte.
+2. **Raccourcis et libellés FreeCAD** (G puis R, L, I ; `Cavité`, `Dimension`, `À travers tout`, `Congé`, option binaire de l’export STL) : repris du parcours FreeCAD, à vérifier sur la version installée.
+3. **Jeu de départ de 0,5 mm par côté** : choix prudent. Prusa conseille au moins 0,3 mm pour des pièces mobiles ; il n’existe pas de valeur Elegoo. Le 1 mm par côté en mesure à la règle n’est pas sourcé.
+4. **Durées réelles** : celle de l’éprouvette (une ou deux) et du support, à relever au premier tranchage. Les leçons de lancement sont estimées à 15 minutes avec une première couche observée ; à vérifier en séance.
+5. **Patte d’éléphant** : la première couche écrasée est un phénomène courant en impression par dépôt de fil, non sourcé ici.
+6. **Contact alimentaire et étanchéité** : bonnes pratiques courantes, non sourcées.
+7. **Bouton de mise à zéro** « ZERO ou ORIGIN » : selon les modèles. **Vernier au 1/20** : la phrase « prends le numéro juste avant » couvre ce cas ; le schéma montre un vernier simplifié au 1/10, celui de l’exemple.
+8. **Limite de 8 cm à la base** : choix pédagogique (volume de la machine : 256 × 256 × 256 mm).
+9. **Fiche d’urgence** : toujours à faire relire par un professionnel de santé. La ligne pile bouton figure déjà dans la fiche canonique de `my-first-print`. La durée de la brûlure (« au moins 10 minutes » proposé par la relecture) est commune à trois parcours : notée pour Aurélien, en attente de la relecture santé.
+10. **Schéma v2** (revérifié le 29/12/2026 dans `packages/contracts`) : les champs `mode`, `adultNotes`, `reflect`, prérequis et preuves typées n’existent toujours pas pour les étapes d’un parcours. Les étapes « Envoyer et lancer » et « Sortir… » sont à annoter en `adult-does` ou `adult-near` lors de la migration.
 
 ## Schémas
 
 Douze schémas SVG dans `figures/`, chacun avec sa variante `-en.svg`, déclarés par le champ `figure` des étapes. Ils reprennent les conventions de `my-first-print` (jauges de température, décollage en courbant) ; le pied à coulisse est générique, sans marque, et aucun ne reproduit l’interface de FreeCAD, du trancheur ou de la machine.
 
-| Fichier                                    | Leçon, étape                                                  | Ce qu’il montre                                                                                            |
-| ------------------------------------------ | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `read-a-calliper-hold-by-the-ruler`        | `read-a-calliper`, « Sécurité : les becs pointus et la pile » | outil tenu par la règle, petits becs pointus, tige de la jauge qui sort ; becs fermés avant de le poser    |
-| `read-a-calliper-vernier-example`          | `read-a-calliper`, « Lire une mesure »                        | l’exemple du texte : 23 mm sur la grande règle et le trait 2 aligné, 23,2 mm                               |
-| `dimension-the-sketch-clearance-each-side` | `dimension-the-sketch`, « Le jeu »                            | 0,5 mm de jeu de chaque côté, logement = objet + 1 mm ; à la règle, 1 mm de chaque côté (écarts agrandis)  |
-| `dimension-the-sketch-holder-example`      | `dimension-the-sketch`, « Calculer le support »               | l’exemple coté : vue de face 25, 22 et 3 mm ; vue de dessus 47,0 × 27,0, 41,0 × 21,0, paroi 3 mm           |
-| `paper-test-scissors`                      | `paper-test`, « Sécurité : les ciseaux »                      | l’autre main à côté de la ligne, pas devant ; ciseaux passés fermés, lames dans la main, anneaux présentés |
-| `dig-the-recess-place-the-rectangle`       | `dig-the-recess`, « Si ton logement est rectangulaire »       | logement de 41 × 21 mm dans le bloc, coin en bas à gauche à 3 mm et 3 mm                                   |
-| `start-test-piece-flat-frame`              | `start-test-piece`, « Créer l’éprouvette »                    | le support devient un cadre plat de 3 mm, troué de part en part (protrusion 3 mm, cavité À travers tout)   |
-| `measure-test-piece-wait-for-the-cold`     | `measure-test-piece`, « Sécurité : attendre le froid »        | jauges buse sous 45 °C et plateau sous 40 °C, sinon on attend ; l’adulte ouvre la porte                    |
-| `measure-test-piece-bend-the-sheet`        | `measure-test-piece`, « Sortir l’éprouvette »                 | courber doucement, dans l’autre sens si elle résiste, puis la laisser et demander à l’adulte, sans outil   |
-| `measure-test-piece-three-cases`           | `measure-test-piece`, « À toi de choisir »                    | les trois cas du texte (garder, augmenter de 0,2 mm par côté, diminuer), sans choisir pour l’enfant        |
-| `try-my-holder-bend-the-sheet`             | `try-my-holder`, « Sortir le support »                        | même conduite de décollage, pour le support                                                                |
-| `try-my-holder-depth-gauge`                | `try-my-holder`, « Essayer et mesurer »                       | jauge de profondeur : bout de la règle sur le bord, tige descendue jusqu’au fond                           |
+| Fichier                                    | Leçon, étape                                                  | Ce qu’il montre                                                                                                                                          |
+| ------------------------------------------ | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `read-a-calliper-hold-by-the-ruler`        | `read-a-calliper`, « Sécurité : les becs pointus et la pile » | outil tenu par la règle, petits becs pointus, tige de la jauge qui sort ; becs fermés avant de le poser, pointes qui se rejoignent et piquent encore     |
+| `read-a-calliper-vernier-example`          | `read-a-calliper`, « Lire une mesure »                        | l’exemple du texte sur un vernier simplifié au 1/10 : 23 mm sur la grande règle et le trait 2 aligné, 23,2 mm                                            |
+| `dimension-the-sketch-clearance-each-side` | `dimension-the-sketch`, « Le jeu »                            | vue de dessus : 0,5 mm de jeu de chaque côté, logement = objet + 1 mm ; à la règle, 1 mm de chaque côté ; écarts agrandis                                |
+| `dimension-the-sketch-holder-example`      | `dimension-the-sketch`, « Calculer le support »               | l’exemple coté : vue de face en haut (25, 22 et 3 mm), vue de dessus en dessous (47,0 × 27,0, 41,0 × 21,0, paroi 3 mm)                                   |
+| `paper-test-scissors`                      | `paper-test`, « Sécurité : les ciseaux »                      | bouts ronds ; l’autre main, pouce replié, à côté de la ligne, pas devant ; ciseaux passés fermés, lames dans la main, anneaux présentés                  |
+| `dig-the-recess-place-the-rectangle`       | `dig-the-recess`, « Si ton logement est rectangulaire »       | axes croisés au coin du bloc ; logement de 41 × 21 mm, coin en bas à gauche à 3 mm et 3 mm                                                               |
+| `start-test-piece-flat-frame`              | `start-test-piece`, « Créer l’éprouvette »                    | le support devient un cadre plat de 3 mm, troué de part en part (protrusion 3 mm, cavité À travers tout)                                                 |
+| `measure-test-piece-wait-for-the-cold`     | `measure-test-piece`, « Sécurité : attendre le froid »        | jauges : 45 °C ou plus, on attend ; 40 °C ou plus, on attend ; l’adulte ouvre la porte                                                                   |
+| `measure-test-piece-bend-the-sheet`        | `measure-test-piece`, « Sortir l’éprouvette »                 | porte ouverte par l’adulte, tôle sur la table ; courber doucement, dans l’autre sens si elle résiste, puis la laisser et demander à l’adulte, sans outil |
+| `measure-test-piece-three-cases`           | `measure-test-piece`, « À toi de choisir »                    | les trois cas du texte, repérés par =, + et − (garder, augmenter de 0,2 mm par côté, diminuer), sans choisir pour l’enfant                               |
+| `try-my-holder-bend-the-sheet`             | `try-my-holder`, « Sortir le support »                        | même conduite de décollage, pour le support                                                                                                              |
+| `try-my-holder-depth-gauge`                | `try-my-holder`, « Essayer et mesurer »                       | outil tenu droit par la règle, bout de la règle sur le bord, tige dans son axe descendue jusqu’au fond, logement vide                                    |
 
 Textes révisés avec les schémas (titres, ordre et nombre d’étapes inchangés) :
 
 - T1, `measure-test-piece`, « Sortir l’éprouvette » : « Si elle résiste, courbe dans l’autre sens plutôt que de forcer. Si elle résiste encore, laisse-la sur la tôle et demande à l’adulte. Tu ne prends ni grattoir ni outil. » (« S’il » devient « Si elle », l’éprouvette ; EN : ajout de “If it is still stuck, leave it on the sheet and ask the adult. Do not use a scraper or any tool.”), comme dans `my-first-print` ;
-- T2, `try-my-holder`, « Sortir le support » : ajout de « S’il résiste encore, laisse-le sur la tôle et demande à l’adulte. Tu ne prends ni grattoir ni outil. » (même phrase anglaise).
+- T2, `try-my-holder`, « Sortir le support » : ajout de « S’il résiste encore, laisse-le sur la tôle et demande à l’adulte. Tu ne prends ni grattoir ni outil. » (même phrase anglaise) ;
+- T3, `read-a-calliper`, « Sécurité : les becs pointus et la pile » : « Avant de le poser, tu refermes les becs : la tige rentre et les deux pointes se rejoignent. Elles peuvent encore piquer : tu le poses à plat sur la table ou dans sa boîte. » (“Before putting it down, close the jaws: the rod slides back in and the two points come together. They can still prick: lay it flat on the table or in its case.”) ; pile : « son couvercle reste fermé, et l’outil se range hors de portée des petits », puis, après la phrase citée par le quiz et gardée mot pour mot (« …même si la pile est usée. »), « On appelle aussi si l’enfant semble bien aller. On ne lui donne rien à boire ni à manger, on ne le fait pas vomir, et on garde l’emballage de la pile. » (EN : “its cover stays closed, and the tool is stored out of reach of little ones”, puis “Call even if the child seems fine. Give nothing to drink or eat, do not make them vomit, and keep the battery packaging.”) ;
+- T4, `try-my-holder`, « Essayer et mesurer » : mesure de l’intérieur, puis de la profondeur, puis « Note les cotes réelles à côté des cotes prévues. », puis « Pose ensuite ton objet dans le logement, sans forcer. » (“Then put your object in the recess, without forcing.”) ; les deux phrases citées par le quiz ne changent pas ;
+- T5, `read-a-calliper`, « Lire une mesure » : « Sur certains pieds, des petits traits sans numéro se trouvent entre deux numéros : si c’est l’un d’eux qui est aligné, prends le numéro juste avant. » (“On some callipers, small lines without a number sit between two numbers: if one of them lines up, take the number just before.”) ; « Son numéro donne les dixièmes. », cité par le quiz, ne change pas ;
+- T6, `freehand-sketch`, « Aligner les vues » : « Dessine la vue de face en haut et la vue de dessus juste en dessous, alignées : … » (“Draw the front view at the top and the top view just below it, lined up: …”).
 
-Aucun quiz ne cite ces phrases : les quiz ne changent pas.
+Aucun quiz ne change ni n’est à republier : `quiz-citations.test.ts` passe sur le texte révisé. Le quiz `measure-three-times` garde la phrase « …les pointes se cachent, parce qu’elles piquent et rayent. », qui reste vraie dans la consigne de `measure-three-times` (non modifiée).
+
+Choix et précisions de faits : le jeu de départ de 0,5 mm par côté et la correction de 0,2 mm par côté sont des choix de l’atelier, compatibles avec Prusa (au moins 0,3 mm entre pièces) ; il n’existe pas de valeur Elegoo. « Courbe dans l’autre sens » est une pratique de l’atelier, pas une consigne d’Elegoo.
 
 Publication par révision, après les relectures et sur GO d’Aurélien, depuis la racine :
 
