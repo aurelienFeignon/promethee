@@ -9,18 +9,18 @@
         "choices": {
           "a": "Je le laisse ouvert sur la table, prêt pour la mesure suivante.",
           "b": "Je le prends par les becs pour le poser bien doucement à plat.",
-          "c": "Je referme les becs : la tige rentre et les pointes se cachent."
+          "c": "Je referme les becs : la tige rentre et les deux pointes se rejoignent."
         },
-        "explanation": "La règle de la leçon : « Avant de le poser, tu refermes les becs : la tige rentre et les pointes se cachent, parce qu’elles piquent et rayent. » Ouvert, il laisse dépasser ses pointes et sa tige. Et on ne le prend jamais par les becs : « Tu tiens l’outil par la règle, jamais par les becs. » Ce n’est pas grave : relis l’étape « Sécurité : becs fermés avant de poser »."
+        "explanation": "La règle de la leçon : « Avant de le poser, tu refermes les becs : la tige rentre et les deux pointes se rejoignent. Elles peuvent encore piquer : tu le poses à plat sur la table ou dans sa boîte. » Ouvert, il laisse dépasser ses pointes et sa tige ; fermé, il pique encore, d’où la pose à plat. Et on ne le prend jamais par les becs : « Tu tiens l’outil par la règle, jamais par les becs. » Ce n’est pas grave : relis l’étape « Sécurité : becs fermés avant de poser »."
       },
       "en": {
         "prompt": "You have finished measuring and want to put the calliper down on the table. What do you do first?",
         "choices": {
           "a": "I leave it open on the table, ready for the next measurement.",
           "b": "I hold it by the jaws to put it down very gently and flat.",
-          "c": "I close the jaws: the rod slides back in and the points are hidden."
+          "c": "I close the jaws: the rod slides back in and the two points come together."
         },
-        "explanation": "The lesson’s rule: “Before putting it down, close the jaws: the rod slides back in and the points are hidden, because they prick and scratch.” Left open, its points and its rod stick out. And you never hold it by the jaws: “Hold the tool by the ruler, never by the jaws.” That’s OK: read the “Safety: jaws closed before putting it down” step again."
+        "explanation": "The lesson’s rule: “Before putting it down, close the jaws: the rod slides back in and the two points come together. They can still prick: lay it flat on the table or in its case.” Left open, its points and its rod stick out; closed, it can still prick, hence laying it flat. And you never hold it by the jaws: “Hold the tool by the ruler, never by the jaws.” That’s OK: read the “Safety: jaws closed before putting it down” step again."
       }
     },
     {

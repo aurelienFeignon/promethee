@@ -1,6 +1,6 @@
 # Parcours Mesurer, dessiner, imprimer : mon objet sur mesure
 
-Parcours publié (`content/custom-object/`, empreinte de production `97245ba1…`). Révision 2 du 24 décembre 2026 : elle intègre la relecture sécurité (`relecture-securite.md`, B1, B2, C1 à C9, S1 à S5, S7), la relecture pédagogique et la vérification de la fiche d’urgence (`fiche-urgence-verification.md`). Révision du 29 décembre 2026 : douze schémas et les textes T1 à T6 (section « Schémas »), après les relectures sécurité, pédagogie et faits ; elle reste à publier. Slug `custom-object` (la carte des contenus proposait `made-to-measure`).
+Parcours publié (`content/custom-object/`, empreinte de production `97245ba1…`). Révision 2 du 24 décembre 2026 : elle intègre la relecture sécurité (`relecture-securite.md`, B1, B2, C1 à C9, S1 à S5, S7), la relecture pédagogique et la vérification de la fiche d’urgence (`fiche-urgence-verification.md`). Révision du 29 décembre 2026 : douze schémas et les textes T1 à T8 (section « Schémas »), après les relectures sécurité, pédagogie et faits ; elle reste à publier. Slug `custom-object` (la carte des contenus proposait `made-to-measure`).
 
 Quatorze leçons de 10 à 15 minutes. L’enfant choisit un objet réel à lui, le mesure, dessine et cote un support, le teste en papier, le modélise dans FreeCAD, puis l’imprime avec un adulte : d’abord une éprouvette pour régler le jeu, ensuite le support entier. Le parcours ferme la boucle FreeCAD → imprimante CC2 sur un besoin réel.
 
@@ -128,7 +128,10 @@ Textes révisés avec les schémas (titres, ordre et nombre d’étapes inchang�
 - T5, `read-a-calliper`, « Lire une mesure » : « Sur certains pieds, des petits traits sans numéro se trouvent entre deux numéros : si c’est l’un d’eux qui est aligné, prends le numéro juste avant. » (“On some callipers, small lines without a number sit between two numbers: if one of them lines up, take the number just before.”) ; « Son numéro donne les dixièmes. », cité par le quiz, ne change pas ;
 - T6, `freehand-sketch`, « Aligner les vues » : « Dessine la vue de face en haut et la vue de dessus juste en dessous, alignées : … » (“Draw the front view at the top and the top view just below it, lined up: …”).
 
-Aucun quiz ne change ni n’est à republier : `quiz-citations.test.ts` passe sur le texte révisé. Le quiz `measure-three-times` garde la phrase « …les pointes se cachent, parce qu’elles piquent et rayent. », qui reste vraie dans la consigne de `measure-three-times` (non modifiée).
+- T7, `measure-three-times`, « Sécurité : becs fermés avant de poser » : la formule de T3, mot pour mot, remplace l’ancienne : « Avant de le poser, tu refermes les becs : la tige rentre et les deux pointes se rejoignent. Elles peuvent encore piquer : tu le poses à plat sur la table ou dans sa boîte. » (“Before putting it down, close the jaws: the rod slides back in and the two points come together. They can still prick: lay it flat on the table or in its case.”) ;
+- T8, `tell-my-object`, « Sécurité : ranger l’atelier » : « ses becs refermés se rejoignent mais peuvent encore piquer » remplace « ses becs pointus piquent » (“its closed jaws come together but can still prick” remplace “its pointed jaws prick”).
+
+Quiz touché : `measure-three-times`, question 1 (bonne réponse inchangée, c). Le choix c devient « Je referme les becs : la tige rentre et les deux pointes se rejoignent. » (“I close the jaws: the rod slides back in and the two points come together.”) ; l’explication cite T7 et ajoute « fermé, il pique encore, d’où la pose à plat » (“closed, it can still prick, hence laying it flat”). Les autres quiz ne citent aucune phrase modifiée : `quiz-citations.test.ts` passe.
 
 Choix et précisions de faits : le jeu de départ de 0,5 mm par côté et la correction de 0,2 mm par côté sont des choix de l’atelier, compatibles avec Prusa (au moins 0,3 mm entre pièces) ; il n’existe pas de valeur Elegoo. « Courbe dans l’autre sens » est une pratique de l’atelier, pas une consigne d’Elegoo.
 
@@ -137,6 +140,7 @@ Publication par révision, après les relectures et sur GO d’Aurélien, depuis
 ```sh
 git show 17f7106:content/custom-object/course.json > data/custom-object-avant.json
 pnpm content:publish content/custom-object/course.json --revise-from data/custom-object-avant.json
+pnpm content:publish-quiz custom-object content/custom-object/quizzes/measure-three-times.json --revise
 ```
 
 La base `17f7106` a la même empreinte que la version en production (`97245ba1…`, calculée par `courseDigest` sur le parcours lu). Comme pour tout parcours illustré, la migration `20261231150000_lesson_figures` doit être appliquée et les téléphones doivent avoir l’APK qui affiche les schémas.
