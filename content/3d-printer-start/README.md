@@ -92,6 +92,8 @@ Onze schémas SVG dans `figures/` (variantes `-en`), déclarés par le champ `fi
 
 Publication par révision : `git show 8a556e6:content/3d-printer-start/course.json > data/3d-printer-start-avant.json`, puis `pnpm content:publish content/3d-printer-start/course.json --revise-from data/3d-printer-start-avant.json`, puis `pnpm content:publish-quiz 3d-printer-start content/3d-printer-start/quizzes/workshop-rules.json --revise` (l’explication cite la règle 3 corrigée, « à 45 °C ou plus »). L’empreinte de la version en production commence par `73a7cb4f`. Elle est calculée par `courseDigest` sur le parcours lu, donc l’empreinte brute du fichier diffère : c’est normal. « Sur le côté droit » pour les porte-bobines suit le wiki Elegoo (mise à niveau CC2 vers Combo, « right side panel »).
 
+Révisé le 29 décembre 2026 sur GO d’Aurélien : onze schémas d’étapes et les phrases ajoutées, par `content:publish --revise-from` sur la version de `8a556e6`, puis `content:publish-quiz … workshop-rules.json --revise`. Les téléphones doivent avoir l’APK qui affiche les schémas.
+
 ## Quiz
 
 Décision d’Aurélien : chaque leçon qui ouvre un outil de l’atelier reçoit un quiz de 3 questions à 3 choix. L’outil s’ouvre quand l’enfant a les 3 bonnes réponses dans la même tentative. Les réessais sont illimités, sans score ni compte à rebours, et l’explication s’affiche pour chaque réponse fausse.
