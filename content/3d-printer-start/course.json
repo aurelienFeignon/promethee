@@ -278,7 +278,7 @@
                   "instruction": "La machine reste débranchée. Le CANVAS et le chapeau se montent en haut de la machine : l’adulte travaille sur un escabeau stable si c’est trop haut pour lui. Toi, tu restes au sol.\n\nTon rôle : lire le manuel Combo à voix haute, passer les pièces et contrôler les numéros. Range les petites vis dans des bols pour ne pas les perdre, hors de portée des enfants de moins de 3 ans.",
                   "figure": {
                     "file": "figures/assemble-canvas-adult-up-high.svg",
-                    "alt": "L’adulte, sur une marche d’un escabeau stable si c’est trop haut pour lui, travaille face au CANVAS en haut de la machine. L’enfant reste au sol, à distance sur le côté, et lit le manuel. La machine est débranchée."
+                    "alt": "L’adulte, debout au sol devant la machine, monte le CANVAS en haut de la machine ; si c’est trop haut pour lui, il travaille sur un escabeau stable. L’enfant reste au sol, à distance sur le côté, et lit le manuel. La machine est débranchée."
                   }
                 },
                 {
@@ -340,7 +340,7 @@
                   "instruction": "The machine stays unplugged. The CANVAS and the top cover go on top of the machine: the adult works on a stable step stool if it is too high for them. You stay on the floor.\n\nYour job: read the Combo manual aloud, hand over the parts and check the numbers. Put the small screws in bowls so they do not get lost, out of reach of children under 3.",
                   "figure": {
                     "file": "figures/assemble-canvas-adult-up-high-en.svg",
-                    "alt": "The adult, on one step of a stable step stool if it is too high for them, works facing the CANVAS on top of the machine. The child stays on the floor, at a distance to the side, and reads the manual. The machine is unplugged."
+                    "alt": "The adult, standing on the floor in front of the machine, fits the CANVAS on top of it; if it is too high for them, they work on a stable step stool. The child stays on the floor, at a distance to the side, and reads the manual. The machine is unplugged."
                   }
                 },
                 {
