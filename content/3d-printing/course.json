@@ -187,7 +187,7 @@
                 },
                 {
                   "title": "Faire une prédiction",
-                  "instruction": "Explique ce que tu attends si la pièce devient deux fois plus haute. Vérifie ta prédiction : dans une copie du plateau, mets la pièce à 200 % avec Redimensionner, puis découpe à nouveau.\n\nRésultat attendu. Une pièce deux fois plus haute demande à peu près deux fois plus de couches. La version avec des couches plus fines en demande généralement davantage. Compare la tendance plutôt que d’attendre un doublement exact, car la première couche et les arrondis influencent le total. Avant la leçon suivante, fais une pause loin de l’écran."
+                  "instruction": "Explique ce que tu attends si la pièce devient deux fois plus haute. Vérifie ta prédiction : dans une copie du plateau, mets la pièce à 200 % avec Redimensionner, puis découpe à nouveau.\n\nRésultat attendu. Une pièce deux fois plus haute demande à peu près deux fois plus de couches. La version avec des couches plus fines en demande généralement davantage. Compare la tendance plutôt que d’attendre un doublement exact, car la première couche et les arrondis influencent le total. Ton atelier est fini : fais une pause loin de l’écran."
                 }
               ]
             },
@@ -217,7 +217,7 @@
                 },
                 {
                   "title": "Make a prediction",
-                  "instruction": "Explain what you expect if the part becomes twice as tall. Check your prediction: in a copy of the plate, set the part to 200% with Scale, then slice again.\n\nExpected result. A part twice as tall needs about twice as many layers. The version with finer layers generally needs more layers. Compare the trend without expecting an exact doubling, because first-layer settings and rounding affect the total. Before the next lesson, take a break away from the screen."
+                  "instruction": "Explain what you expect if the part becomes twice as tall. Check your prediction: in a copy of the plate, set the part to 200% with Scale, then slice again.\n\nExpected result. A part twice as tall needs about twice as many layers. The version with finer layers generally needs more layers. Compare the trend without expecting an exact doubling, because first-layer settings and rounding affect the total. Your workshop is done: take a break away from the screen."
                 }
               ]
             }
