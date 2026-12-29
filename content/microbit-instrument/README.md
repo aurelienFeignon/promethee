@@ -195,6 +195,23 @@ Les notes et les durées (1 1 1 1 2 2 1 1 1 1 4) sont **confirmées** par une pa
 - **Remplacer ou non « micro:bit : capteurs et jeux »** de la carte des contenus.
 - **Relectures** : `pedagogy-reviewer` repasse sur la v2 ; `safety-reviewer` confirme la levée du bloquant 3V–GND.
 
+## Schémas
+
+Révision du 29 décembre 2026. Dix schémas SVG dans `figures/` (variantes `-en`), déclarés par le champ `figure` des étapes. Ils sont génériques, sans marque ni logo, et aucun ne copie MakeCode ni un de ses blocs : le logiciel n’apparaît que par des concepts (échelle du volume, calcul de la note). Aucun ne donne une note, un tempo ou un choix que l’enfant doit trouver. Les grands anneaux sont dessinés vus de devant, de gauche à droite 0, 1, 2, 3V et GND, avec les fines languettes entre eux dans l’ordre du tableau « Pins and signals » de la [fiche du connecteur](https://tech.microbit.org/hardware/edgeconnector/) : une languette avant 0, quatre entre 0 et 1, cinq entre 1 et 2, quatre entre 2 et 3V, deux entre 3V et GND. Le dessin n’est pas à l’échelle. Aucun schéma ne place le connecteur des piles sur la carte ; la prise USB est en haut au milieu (`meet-the-board` de la veilleuse).
+
+- `make-a-sound` étape 3 (Sécurité) : un casque relié par son fil à deux pinces sur les broches de la carte, barré ; la phrase « Pas de casque ni d’écouteurs sur les broches de la carte : c’est une règle de la maison. » Étape 5 : l’échelle du volume de 0, aucun son, à 255, le plus fort, avec 60 marqué.
+- `touch-keys` étape 2 (Sécurité) : une pince par anneau, sur 1, 2 et GND, 0 pour le son et 3V pas utilisé ; vu de près, la pince GND qui touche aussi l’anneau 3V, barrée, et le court-circuit. Étape 3 : le circuit fermé par le corps, une touche reliée à 1, le carré tenu relié à GND, une silhouette sans visage. Étape 6 : les trois pinces, les carrés loin de la carte, puis les quatre points de la vérification à deux avant les piles. Étape 9 : piles débranchées, deux doigts serrent l’arrière de la pince, puis on l’enlève.
+- `fruit-keyboard` étape 2 (Sécurité) : deux fruits entiers sur l’assiette ; un fruit coupé au couteau, barré ; pas de jus sur la carte, mains et fruits secs. Étape 6 : l’ordre pour changer une note, de « débranche les piles » à « rebranche les piles », avec la vérification des pinces refaite avec l’adulte.
+- `light-theremin` étape 4 : la droite de 200 Hz, dans le noir, à 1 220 Hz, en pleine lumière, pour `200 + niveau d’intensité lumineuse × 4`.
+- `design-my-instrument` étape 4 : le carton vu de dessus, trois carrés près d’un bord, au moins une main entre eux, et la languette qui dépasse, celle que la pince mord.
+
+Aucun texte d’étape ne change : seuls les champs `figure` s’ajoutent, sans toucher aux titres, à l’ordre ni au nombre d’étapes. Aucune phrase citée par un quiz ne change : aucun quiz n’est à republier. Procédure, sur décision d’Aurélien et après relecture :
+
+1. `git show 17f7106:content/microbit-instrument/course.json > data/microbit-instrument-avant.json` ;
+2. `pnpm content:publish content/microbit-instrument/course.json --revise-from data/microbit-instrument-avant.json`.
+
+Les téléphones doivent avoir l’APK qui affiche les schémas.
+
 ## Publication
 
 Publié le 28 décembre 2026 sur GO d’Aurélien, avec un quiz par leçon : `pnpm content:publish content/microbit-instrument/course.json`, puis `pnpm content:publish-quiz microbit-instrument content/microbit-instrument/quizzes/<leçon>.json`. Toute correction passe désormais par `--revise-from` (ou `--extend` pour ajouter des leçons), après `/relire-contenu` et le GO d’Aurélien.
