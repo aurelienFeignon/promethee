@@ -30,18 +30,18 @@
         "choices": {
           "a": "Quand la buse est sous 45 °C et le plateau sous 40 °C.",
           "b": "Tout de suite, puisque la machine est arrêtée.",
-          "c": "Quand la buse est sous 45 °C, même si le plateau est encore au-dessus de 40 °C."
+          "c": "Quand la buse est sous 45 °C, même si le plateau est encore à 40 °C ou plus."
         },
-        "explanation": "La leçon dit : « Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte ». Les deux comptent : une buse sous 45 °C ne suffit pas si le plateau est encore au-dessus de 40 °C. Même machine arrêtée, on lit d’abord l’écran. Ce n’est pas grave : relis l’étape « Si la première couche se décolle ou si le fichier n’est pas prêt »."
+        "explanation": "La leçon dit : « Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte ». Les deux comptent : une buse sous 45 °C ne suffit pas si le plateau est encore à 40 °C ou plus. Même machine arrêtée, on lit d’abord l’écran. Ce n’est pas grave : relis l’étape « Si la première couche se décolle ou si le fichier n’est pas prêt »."
       },
       "en": {
         "prompt": "The adult has stopped the print. When can they open the door to remove the failed plastic?",
         "choices": {
           "a": "When the nozzle is below 45 °C and the bed below 40 °C.",
           "b": "Straight away, since the machine has stopped.",
-          "c": "When the nozzle is below 45 °C, even if the bed is still above 40 °C."
+          "c": "When the nozzle is below 45 °C, even if the bed is still at 40 °C or more."
         },
-        "explanation": "The lesson says: “Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door”. Both count: a nozzle below 45 °C is not enough if the bed is still above 40 °C. Even when the machine has stopped, we read the screen first. That’s OK: read the “If the first layer comes loose or the file is not ready” step again."
+        "explanation": "The lesson says: “Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door”. Both count: a nozzle below 45 °C is not enough if the bed is still at 40 °C or more. Even when the machine has stopped, we read the screen first. That’s OK: read the “If the first layer comes loose or the file is not ready” step again."
       }
     },
     {

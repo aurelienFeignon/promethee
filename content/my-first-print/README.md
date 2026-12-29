@@ -42,6 +42,8 @@ La plaque du porte-clés n’est pas fournie en STL : l’adulte la construit da
 
 Pour une première impression, la tôle est posée face texturée vers le haut, celle qui accroche le mieux. Dans OrcaSlicer, cette face correspond au type de plateau `Plaque PEI texturée` (`Textured PEI Plate`) et à « Plateau texturé (côté A) » dans la fenêtre d’envoi ElegooLink. La face lisse correspond à `Cool Plate/Plaque PLA` et à « Plateau lisse (côté B) ».
 
+Note pour l’adulte, dans ce README seulement et pas dans la leçon : Elegoo présente la face lisse comme celle marquée PLA. Le parcours prend quand même la face texturée, parce que c’est le type de plateau par défaut du profil CC2 d’OrcaSlicer et qu’elle accroche mieux.
+
 ## Envoi local uniquement, sans cloud
 
 Ce parcours n’utilise pas le cloud : clé USB (FAT32, 16 Go au plus, fichier `portecles.gcode` à la racine) ou réseau local en mode `LAN Only` avec code d’accès, qui relie la machine à l’ordinateur sans passer par le cloud ni par un compte. Ce que la machine transmet d’autre en `LAN Only` n’est pas vérifié. L’envoi en LAN Only depuis OrcaSlicer passe par l’hôte ElegooLink, qu’Elegoo ne documente pas : la clé USB reste le secours. Aucun compte n’est créé dans les trancheurs.
@@ -52,7 +54,7 @@ En réseau local, on envoie seulement le fichier, puis on lance depuis l’écra
 
 ## Sécurité et vie privée
 
-- **Publication** : comme pour `3d-printer-start`, le cadre « adulte opérateur, enfant copilote » est validé par Aurélien ; parcours publié le 26/12/2026. Les manuels V2.0 (CC2) et V3.0 (Combo) réservent l’appareil à des personnes qualifiées et déconseillent les lieux où des enfants sont présents. Ce cadre n’est pas encore validé.
+- **Publication** : comme pour `3d-printer-start`, le cadre « adulte opérateur, enfant copilote » est validé par Aurélien, c’est-à-dire accepté par lui comme décision de l’atelier ; parcours publié le 26/12/2026. Les manuels V2.0 (CC2) et V3.0 (Combo) réservent l’appareil à des personnes qualifiées et déconseillent les lieux où des enfants sont présents. Ce cadre n’est donc validé ni par Elegoo ni par un professionnel de la sécurité : il s’écarte des manuels.
 - Chaque leçon a une étape dont le titre commence par « Sécurité » et se termine par une étape « Résultat attendu. ». Le test `content-sources.test.ts` le vérifie.
 - Trois règles enfant, version courte des six règles du parcours complet : porte fermée et mains dehors ; lire l’écran avant de toucher (aucune impression en cours, buse sous 45 °C, plateau sous 40 °C, seuils de l’atelier et non valeurs Elegoo) ; fumée, odeur de brûlé ou bruit anormal, l’enfant sort de la pièce et l’adulte débranche la machine à la prise murale ou à la multiprise. S’y ajoutent : pas d’impression la nuit ni sans adulte à la maison, aération après chaque impression. Le métal brûle en une minute dès 51 °C (ISO 13732-1). Le seuil de la buse est passé de 50 à 45 °C pour garder une vraie marge, parce que l’écran affiche la température d’une sonde placée dans le bloc de chauffe, pas celle de la surface : une goutte de plastique sur la buse peut avoir quelques degrés d’écart. Cette explication, comme le pourquoi des autres règles (20 premières minutes, filtre et aération, petites pièces, lunettes, rien de relancé après une fumée, asthme), est dans l’étape « Pour l’adulte, avant la séance : le pourquoi des règles » de la première leçon. Pendant la séance, l’enfant lit des règles courtes (environ 160 mots) et recopie des mots-clés.
 - **Préparation avant la séance** : la première leçon commence par deux étapes pour l’adulte seul, « Pour l’adulte, avant la séance : la fiche d’urgence » et « … : le pourquoi des règles ». Elles se lisent et se préparent avant la séance et ne comptent pas dans la durée de la leçon. Pendant la séance, l’enfant ne lit pas la fiche : l’étape « Où est la fiche ? » la lui montre et fait lire seulement les lignes fumée et brûlure.
@@ -87,7 +89,7 @@ Prévoir deux anneaux de porte-clés (un pour ce parcours, un pour `print-freeca
 
 ## À vérifier à la première séance
 
-Ces points sont marqués « vérifie sur ton écran » dans les leçons. Les relevés permettront de réviser les textes avec `--revise-from` après une première publication :
+Ces points sont marqués « vérifie sur ton écran » dans les leçons. Les relevés permettront de réviser les textes avec `--revise-from` lors d’une prochaine révision :
 
 1. assistant de premier lancement d’OrcaSlicer et d’ElegooSlicer, et proposition de compte dans ElegooSlicer ;
 2. noms des profils CC2 et des types de plateau dans ElegooSlicer ;
@@ -103,37 +105,68 @@ Ces points sont marqués « vérifie sur ton écran » dans les leçons. Les rel
 
 Dix schémas SVG dans `figures/`, chacun avec sa variante `-en.svg`, déclarés par le champ `figure` des étapes. Ils reprennent l’imprimante générique et les conventions du parcours `3d-printer-start` : aucun ne reproduit la forme exacte de la CC2, ni l’écran de la machine, ni l’interface d’un trancheur.
 
-| Fichier                                       | Leçon, étape                                                  | Ce qu’il montre                                                                          |
-| --------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `hello-printer-if-it-smokes`                  | `hello-printer`, « Sécurité : les trois règles de l’atelier » | la règle 3 (fumée, odeur, bruit) recopiée mot pour mot, en quatre cases numérotées       |
-| `hello-printer-parts-and-hot-nozzle`          | `hello-printer`, « Faire le tour de la machine »              | porte vitrée, buse, tôle et plateau nommés ; buse jusqu’à 350 °C, on ne la touche jamais |
-| `hello-printer-keychain-height`               | `hello-printer`, « Calculer les couches de ton porte-clés »   | plaque de 3 mm, lettres de 1 mm, 4 mm en tout, une couche de 0,2 mm, sans la réponse     |
-| `build-my-plate-hole-position`                | `build-my-plate`, « Percer le trou »                          | trou de Ø 5 mm à 6 mm d’un petit bord, au milieu de la largeur ; cylindre de 10 mm       |
-| `design-my-keychain-letters-next-to-the-hole` | `design-my-keychain`, « Placer les lettres »                  | lettres (exemple P3D) à côté du trou, dans la plaque ; relief d’environ 1 mm             |
-| `start-and-watch-sheet-textured-side-up`      | `start-and-watch`, « Vérifier la tôle »                       | face texturée vers le haut, face lisse dessous, tôle tenue par les bords                 |
-| `start-and-watch-adult-starts-you-step-back`  | `start-and-watch`, « Lancer »                                 | l’adulte vérifie et reste devant la machine, l’enfant recule, puis l’adulte lance        |
-| `start-and-watch-purge-outline-fill`          | `start-and-watch`, « Observer la première couche »            | ligne de purge au bord, contour, puis intérieur ; critères d’une bonne première couche   |
-| `unbox-my-object-wait-for-the-cold`           | `unbox-my-object`, « Sécurité : attendre le froid »           | jauges buse 45 °C et plateau 40 °C ; l’adulte ouvre la porte, sinon on attend            |
-| `unbox-my-object-bend-the-sheet`              | `unbox-my-object`, « Décoller l’objet »                       | courber doucement, puis dans l’autre sens s’il résiste ; jamais trop fort                |
+| Fichier                                       | Leçon, étape                                                  | Ce qu’il montre                                                                                                          |
+| --------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `hello-printer-if-it-smokes`                  | `hello-printer`, « Sécurité : les trois règles de l’atelier » | la règle 3 (fumée, odeur, bruit) recopiée mot pour mot, en quatre cases numérotées                                       |
+| `hello-printer-parts-and-hot-nozzle`          | `hello-printer`, « Faire le tour de la machine »              | porte vitrée, buse, tôle et plateau nommés ; buse jusqu’à 350 °C, plateau qui chauffe aussi ; bobine et écran à chercher |
+| `hello-printer-keychain-height`               | `hello-printer`, « Calculer les couches de ton porte-clés »   | plaque de 3 mm, lettres de 1 mm, 4 mm en tout, une couche de 0,2 mm, sans la réponse                                     |
+| `build-my-plate-hole-position`                | `build-my-plate`, « Percer le trou »                          | trou de 5 mm à 6 mm d’un petit bord, au milieu de la largeur ; cylindre de 10 mm                                         |
+| `design-my-keychain-letters-next-to-the-hole` | `design-my-keychain`, « Placer les lettres »                  | lettres (exemple P3D) à côté du trou, sur le dessus de la plaque, sans dépasser du bord ; relief d’environ 1 mm          |
+| `start-and-watch-sheet-textured-side-up`      | `start-and-watch`, « Vérifier la tôle »                       | face texturée vers le haut, face lisse dessous, tôle tenue par les bords                                                 |
+| `start-and-watch-adult-starts-you-step-back`  | `start-and-watch`, « Lancer »                                 | vue de côté : l’adulte devant la façade vérifie, l’enfant recule, puis l’adulte lance (repère 3 sur sa main)             |
+| `start-and-watch-purge-outline-fill`          | `start-and-watch`, « Observer la première couche »            | ligne de purge au bord, contour, puis intérieur ; critères d’une bonne première couche                                   |
+| `unbox-my-object-wait-for-the-cold`           | `unbox-my-object`, « Sécurité : attendre le froid »           | jauges buse 45 °C et plateau 40 °C ; l’adulte ouvre la porte, sinon on attend                                            |
+| `unbox-my-object-bend-the-sheet`              | `unbox-my-object`, « Décoller l’objet »                       | courber doucement, dans l’autre sens s’il résiste, puis laisser l’objet et appeler l’adulte, sans outil                  |
 
-Publication par révision, après les relectures et sur GO d’Aurélien : `git show 17f7106:content/my-first-print/course.json > data/my-first-print-avant.json`, puis `pnpm content:publish content/my-first-print/course.json --revise-from data/my-first-print-avant.json`. Cette base a la même empreinte que la version en production. Aucun texte d’étape ni aucun quiz ne change : les quiz ne sont pas à republier pour ces schémas. Comme pour tout parcours illustré, la migration `20261231150000_lesson_figures` doit être appliquée et les téléphones doivent avoir l’APK qui affiche les schémas.
+Textes révisés avec les schémas (titres, ordre et nombre d’étapes inchangés) :
+
+- T1, `unbox-my-object`, « Lire l’écran » : « Si la buse est à 45 °C ou plus, ou le plateau à 40 °C ou plus, attends et relis-les toutes les quelques minutes. » (EN : “If the nozzle is at 45 °C or more, or the bed at 40 °C or more, wait and read them again every few minutes.”), comme dans `3d-printer-start` ;
+- T2, `unbox-my-object`, « Décoller l’objet » : ajout de « S’il résiste encore, laisse-le sur la tôle et demande à l’adulte. Tu ne prends ni grattoir ni outil. » (EN : “If it is still stuck, leave it on the sheet and ask the adult. Do not use a scraper or any tool.”) ;
+- T3, `hello-printer`, règle 3 : en français, c’est l’adulte qui appelle, « …l’adulte ferme la porte de la pièce sans la verrouiller et appelle le 18, et personne ne retourne dans la pièce avant les pompiers. » (l’anglais le disait déjà) ;
+- T4, `hello-printer`, « Faire le tour de la machine » : ajout de « Le plateau chauffe aussi : on ne le touche pas quand la machine chauffe ou imprime. » (EN : “The bed heats up too: we don’t touch it while the machine heats up or prints.”).
+
+Le quiz `start-and-watch` change aussi (question 2 : « encore à 40 °C ou plus », “still at 40 °C or more”, dans le choix et dans l’explication).
+
+Précisions de faits : 350 °C est la température maximale que la buse peut atteindre, pas celle d’une impression en PLA (environ 210 °C). « Courbe dans l’autre sens » est une pratique de l’atelier, pas une consigne d’Elegoo.
+
+Publication par révision, après les relectures et sur GO d’Aurélien, depuis la racine :
+
+```sh
+git show 17f7106:content/my-first-print/course.json > data/my-first-print-avant.json
+pnpm content:publish content/my-first-print/course.json --revise-from data/my-first-print-avant.json
+pnpm content:publish-quiz my-first-print content/my-first-print/quizzes/start-and-watch.json --revise
+```
+
+La base `17f7106` a la même empreinte que la version en production (`47360319…`, calculée par `courseDigest` sur le parcours lu). Les autres quiz ne changent pas. Comme pour tout parcours illustré, la migration `20261231150000_lesson_figures` doit être appliquée et les téléphones doivent avoir l’APK qui affiche les schémas.
 
 ## Quiz
 
-Décision d’Aurélien : chaque leçon qui ouvre un outil de l’atelier reçoit un quiz de 3 questions à 3 choix. L’outil s’ouvre quand l’enfant a les 3 bonnes réponses dans la même tentative. Les réessais sont illimités, sans score ni compte à rebours, et l’explication s’affiche pour chaque réponse fausse.
+Décision d’Aurélien : chaque leçon du parcours a un quiz de 3 questions à 3 choix, soit 6 fichiers. Sur une leçon qui ouvre un outil de l’atelier, l’outil s’ouvre quand l’enfant a les 3 bonnes réponses dans la même tentative ; sur les autres, le quiz vérifie la compréhension sans rien bloquer. Les réessais sont illimités, sans score ni compte à rebours, et l’explication s’affiche pour chaque réponse fausse.
 
-Les fichiers sont dans `quizzes/<leçon>.json` (`module`, `lesson`, `questions` : `correct`, puis `fr` et `en` avec `prompt`, `choices` a/b/c et `explanation`). Limites : 300 caractères pour l’énoncé et chaque choix, 1 200 pour l’explication. Ils ne modifient pas `course.json` : aucune extension ni révision du parcours n’est nécessaire pour eux. Ils ne sont pas encore publiés : sur décision d’Aurélien, chacun se publie après le parcours avec `pnpm content:publish-quiz my-first-print content/my-first-print/quizzes/<leçon>.json` (README racine, « Publier un parcours »).
+Les fichiers sont dans `quizzes/<leçon>.json` (`module`, `lesson`, `questions` : `correct`, puis `fr` et `en` avec `prompt`, `choices` a/b/c et `explanation`). Limites : 300 caractères pour l’énoncé et chaque choix, 1 200 pour l’explication. Ils ne modifient pas `course.json`. Ils ont été publiés les 27 et 28/12/2026 avec `pnpm content:publish-quiz my-first-print content/my-first-print/quizzes/<leçon>.json` ; un quiz modifié se republie avec `--revise` (README racine, « Publier un parcours »).
 
 Règles suivies : les questions ne portent que sur le texte publié de la leçon, d’abord les règles de sécurité et les rôles (qui fait quoi, conduite d’arrêt), puis une notion technique. Une seule bonne réponse, des distracteurs plausibles mais contredits par la leçon, pas de piège de formulation. La bonne réponse change de position. L’explication cite la règle mot pour mot, dit pourquoi les autres choix ne conviennent pas, nomme l’étape à relire et finit par « Ce n’est pas grave ». Le texte anglais suit le texte anglais publié de la leçon.
 
-| Leçon             | Question                                                                    | Bonne réponse |
-| ----------------- | --------------------------------------------------------------------------- | :-----------: |
-| `hello-printer`   | Qui appuie sur le bouton de lancement (rôles)                               |       a       |
-|                   | Odeur de brûlé pendant l’impression (conduite d’arrêt, rien relancé)        |       c       |
-|                   | Nombre de couches de 0,2 mm pour 4 mm (20)                                  |       b       |
-| `start-and-watch` | La première couche se décolle (conduite d’arrêt, écran réservé à l’adulte)  |       b       |
-|                   | Quand ouvrir la porte après l’arrêt (buse sous 45 °C et plateau sous 40 °C) |       a       |
-|                   | La ligne de purge au bord du plateau                                        |       c       |
+| Leçon                | Question                                                                    | Bonne réponse |
+| -------------------- | --------------------------------------------------------------------------- | :-----------: |
+| `hello-printer`      | Qui appuie sur le bouton de lancement (rôles)                               |       a       |
+|                      | Odeur de brûlé pendant l’impression (conduite d’arrêt, rien relancé)        |       c       |
+|                      | Nombre de couches de 0,2 mm pour 4 mm (20)                                  |       b       |
+| `build-my-plate`     | Quel texte mettre sur le porte-clés (initiales ou pseudo, jamais le prénom) |       b       |
+|                      | Le bouton Print aujourd’hui (on ne clique pas)                              |       c       |
+|                      | À quoi sert le cylindre en partie négative (le trou de l’anneau)            |       b       |
+| `design-my-keychain` | Nom du fichier ou du projet (neutre, court, sans accent)                    |       c       |
+|                      | Quand apparaissent les lettres au curseur (dernières couches)               |       a       |
+|                      | Une police aux traits très fins (en choisir une plus épaisse)               |       b       |
+| `start-and-watch`    | La première couche se décolle (conduite d’arrêt, écran réservé à l’adulte)  |       b       |
+|                      | Quand ouvrir la porte après l’arrêt (buse sous 45 °C et plateau sous 40 °C) |       a       |
+|                      | La ligne de purge au bord du plateau                                        |       c       |
+| `unbox-my-object`    | Qui coupe les fils à la pince, et avec quelle protection (adulte, lunettes) |       a       |
+|                      | Épaisseur attendue à l’endroit des lettres (environ 4 mm)                   |       b       |
+|                      | Durée réelle différente de la durée prévue (rien d’anormal)                 |       c       |
+| `whats-next`         | Où va la photo de l’objet (sur l’appareil de l’adulte seulement)            |       b       |
+|                      | Ce que fait le trancheur (découpe l’objet en couches)                       |       c       |
+|                      | Qui décide de décharger le filament (l’adulte, la buse chauffe)             |       a       |
 
 ## Sources
 
