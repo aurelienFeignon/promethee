@@ -45,8 +45,8 @@
                   "title": "Sécurité : les oreilles et la carte",
                   "instruction": "Tes oreilles se fatiguent sans prévenir : c’est pour cela qu’on règle le son avant d’écouter. Le volume se règle dans le code : le bloc « régler le volume à » 60, en haut de « au démarrage », avant le premier son. Le haut-parleur reste à volume bas : vous devez pouvoir vous parler sans crier. Pendant qu’elle joue, la carte ne va jamais contre ton oreille.\n\nPas de casque ni d’écouteurs sur les broches de la carte : c’est une règle de la maison. La carte le permettrait, mais rien dans la carte ne limite le son dans un casque.\n\nSi un son te fait mal ou si tes oreilles sifflent, fais une pause et dis-le. Si tes oreilles sifflent encore après la pause, plus de son fort aujourd’hui, ni celui de la carte.\n\nPour l’adulte : baissez le son de l’ordinateur avant d’utiliser le simulateur. Si le sifflement continue ou si l’enfant entend moins bien, demandez rapidement l’avis d’un médecin. Si l’enfant a un suivi pour ses oreilles, suivez d’abord ce suivi.\n\nTouche d’abord un objet en métal, comme dans le parcours veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre.\n\nTu n’as pas besoin de compte : ne clique ni sur « Se connecter » ni sur « Partager », qui met ton projet sur Internet.",
                   "figure": {
-                    "file": "figures/make-a-sound-no-headphones-on-the-pins.svg",
-                    "alt": "Interdit, grand cercle barré : la carte vue de devant, un casque relié par son fil à deux pinces sur les broches du bas de la carte. Légende : pas de casque ni d’écouteurs sur les broches de la carte : c’est une règle de la maison."
+                    "file": "figures/make-a-sound-board-on-the-table.svg",
+                    "alt": "Un enfant et un adulte sans visage, assis à une table. La carte à plat sur la table, reliée à ses piles, rien sur ses broches. Le casque rangé à part dans une boîte fermée, sans fil vers la carte. Légende : la carte ne va jamais contre ton oreille ; pas de casque ni d’écouteurs sur les broches."
                   }
                 },
                 {
@@ -58,7 +58,7 @@
                   "instruction": "Dans MakeCode, crée un Nouveau projet nommé premier-son, sans ton prénom.\n\nDans Musique, prends « régler le volume à » et place-le dans « au démarrage ». Écris 60. Le volume va de 0, aucun son, à 255, le plus fort.",
                   "figure": {
                     "file": "figures/make-a-sound-volume-0-to-255.svg",
-                    "alt": "Une échelle de volume qui grandit de gauche à droite, de 0, aucun son, à 255, le plus fort. Un trait marque 60, vers le quart de l’échelle, et la partie de 0 à 60 est remplie. Titre : « régler le volume à » 60, dans « au démarrage »."
+                    "alt": "Une échelle de volume qui grandit de gauche à droite, de 0, aucun son, à 255, le plus fort. Un trait marque 60, vers le quart de l’échelle, et la partie de 0 à 60 est remplie. Titre : « régler le volume à » 60, dans « au démarrage », avant le premier son."
                   }
                 },
                 {
@@ -103,8 +103,8 @@
                   "title": "Safety: ears and the board",
                   "instruction": "Your ears get tired without warning: that is why we set the sound before listening. The volume is set in the code: the “set volume” block at 60, at the top of “on start”, before the first sound. The speaker stays at a low volume: you must be able to talk to each other without shouting. While it plays, the board never goes against your ear.\n\nNo headphones or earphones on the board’s pins: it is a house rule. The board would allow it, but nothing in the board limits the sound in headphones.\n\nIf a sound hurts or your ears ring, take a break and say so. If your ears still ring after the break, no more loud sound today, not even from the board.\n\nFor the adult: turn the computer’s sound down before using the simulator. If the ringing goes on or the child hears less well, quickly ask a doctor’s advice. If the child has follow-up care for their ears, follow that first.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before plugging in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window.\n\nYou do not need an account: click neither “Sign in” nor “Share”, which puts your project on the Internet.",
                   "figure": {
-                    "file": "figures/make-a-sound-no-headphones-on-the-pins-en.svg",
-                    "alt": "Forbidden, large crossed-out circle: the board seen from the front, headphones joined by their wire to two clips on the pins at the bottom of the board. Caption: no headphones or earphones on the board’s pins: it is a house rule."
+                    "file": "figures/make-a-sound-board-on-the-table-en.svg",
+                    "alt": "A faceless child and adult, sitting at a table. The board flat on the table, joined to its batteries, nothing on its pins. The headphones put away in a closed box, with no wire to the board. Caption: the board never goes against your ear; no headphones or earphones on the pins."
                   }
                 },
                 {
@@ -116,7 +116,7 @@
                   "instruction": "In MakeCode, create a New Project called first-sound, without your first name.\n\nIn Music, take “set volume” and put it in “on start”. Type 60. The volume goes from 0, no sound, to 255, the loudest.",
                   "figure": {
                     "file": "figures/make-a-sound-volume-0-to-255-en.svg",
-                    "alt": "A volume scale that grows from left to right, from 0, no sound, to 255, the loudest. A line marks 60, near a quarter of the scale, and the part from 0 to 60 is filled in. Title: “set volume” at 60, in “on start”."
+                    "alt": "A volume scale that grows from left to right, from 0, no sound, to 255, the loudest. A line marks 60, near a quarter of the scale, and the part from 0 to 60 is filled in. Title: “set volume” at 60, in “on start”, before the first sound."
                   }
                 },
                 {
@@ -381,7 +381,7 @@
                   "instruction": "Les pinces se fixent seulement sur les grands anneaux 1, 2 et GND. L’anneau 0 sert au son, et l’anneau 3V n’est pas utilisé dans ce parcours. Chaque pince mord un seul anneau, sans toucher les fines languettes d’à côté ni une autre pince : sinon la carte se trompe. La pince GND ne touche jamais l’anneau 3V, juste à côté : ces deux anneaux reliés, c’est un court-circuit, et les piles ou les fils peuvent chauffer. Tu fixes ou tu déplaces une pince seulement carte débranchée, sans piles ni câble.\n\nLe papier aluminium est du métal : il reste au bout du fil, loin de la carte, jamais dessus.\n\nUne pince peut pincer le doigt : ouvre-la en serrant son arrière entre deux doigts, loin de ses dents.\n\nTes oreilles se fatiguent sans prévenir : le volume 60 se règle en haut de « au démarrage », avant le premier son. Pas de casque ni d’écouteurs sur les broches. Un son te fait mal ou tes oreilles sifflent : fais une pause et dis-le. Si elles sifflent encore après la pause, plus de son fort aujourd’hui, ni celui de la carte.\n\nTouche d’abord un objet en métal, comme dans le parcours veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles, une pince ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre.",
                   "figure": {
                     "file": "figures/touch-keys-clips-on-1-2-and-gnd.svg",
-                    "alt": "Oui : le bas de la carte vu de devant, les grands anneaux 0, 1, 2, 3V et GND de gauche à droite, entre de fines languettes ; une pince sur 1, sur 2 et sur GND, une par anneau ; 0 sert au son, 3V pas utilisé. Interdit, vu de près : la pince GND touche aussi l’anneau 3V, un court-circuit."
+                    "alt": "Oui : les anneaux 0, 1, 2, 3V et GND entre leurs languettes, une pince sur 1, sur 2 et sur GND. Interdit, vu de près : la pince GND, sur son anneau, glisse et touche aussi l’anneau 3V : c’est un court-circuit. Puis la conduite : ne touche plus rien, éloigne-toi et appelle l’adulte."
                   }
                 },
                 {
@@ -389,7 +389,7 @@
                   "instruction": "Un circuit est un chemin fermé pour l’électricité. Tu tiens l’aluminium relié à GND dans une main et tu touches une touche de l’autre : le chemin passe par ton corps, et la carte le sent.\n\nCe courant est minuscule : il vient des deux piles AAA de la carte. Ce jeu se fait seulement avec la carte sur piles, câble USB débranché, jamais avec une prise de courant ni un autre appareil.",
                   "figure": {
                     "file": "figures/touch-keys-circuit-through-the-body.svg",
-                    "alt": "Le bas de la carte, une pince de l’anneau 1 à une touche en aluminium, une pince de GND à un autre carré. Une silhouette sans visage touche la touche d’une main et tient le carré GND de l’autre. Des flèches font le tour : le chemin passe par ton corps, la carte le sent."
+                    "alt": "La carte reliée à 2 piles AAA, le câble USB posé à part, débranché. Une pince de 1 à une touche, une de GND à un carré. Un doigt appuie sur la touche, l’autre main tient le carré. Une boucle pointillée passe par le fil, la main, les bras et le corps, puis revient dans la carte."
                   }
                 },
                 {
@@ -405,7 +405,7 @@
                   "instruction": "Envoie le programme en USB, puis débranche le câble. Les piles restent débranchées. Carte sans courant, posée à plat sur la table, avec l’adulte à côté :\n\n- une pince sur l’anneau 1, l’autre bout sur le premier carré ;\n- une pince sur l’anneau 2, l’autre bout sur le deuxième ;\n- une pince sur l’anneau GND, l’autre bout sur le carré que tu tiendras.\n\nAvant de brancher les piles, vérifiez ensemble, l’adulte et toi : chaque pince mord un seul anneau, la pince GND ne touche pas l’anneau 3V, aucune pince ne touche une autre pince, et l’aluminium est loin de la carte. Si une pince glisse, débranche les piles, remets-la, puis refaites la vérification.",
                   "figure": {
                     "file": "figures/touch-keys-attach-and-check-together.svg",
-                    "alt": "Piles et câble débranchés, la carte à plat : une pince de l’anneau 1 au premier carré, de 2 au deuxième, de GND au carré que tu tiendras, les carrés loin de la carte. Dessous, quatre cases à vérifier ensemble avant les piles : un anneau par pince, GND pas sur 3V, pinces séparées, aluminium loin."
+                    "alt": "Piles et câble débranchés, carte à plat : une pince de 1 au premier carré, de 2 au deuxième, de GND au carré tenu ; une cote : loin de la carte. Puis les quatre cases de la vérification à deux avant les piles, et : si une pince glisse, débranche les piles, remets-la, refaites la vérification."
                   }
                 },
                 {
@@ -421,7 +421,7 @@
                   "instruction": "Piles débranchées, enlève les pinces en serrant leur arrière. Range la carte dans son sachet antistatique, et les pinces et les carrés dans la boîte. Note tes deux notes dans le carnet. Lave-toi les mains.",
                   "figure": {
                     "file": "figures/touch-keys-squeeze-the-back-end.svg",
-                    "alt": "1 : piles débranchées. 2 : une pince vue de côté ; deux doigts serrent son arrière, dans sa gaine, et ses mâchoires à dents s’ouvrent, loin des doigts. 3 : une flèche montre qu’on enlève la pince de l’anneau."
+                    "alt": "1 : piles débranchées. 2 : une pince vue de côté, l’anneau entre ses mâchoires ouvertes ; deux doigts serrent son arrière, dans sa gaine, loin des dents. 3 : une flèche vers la droite : enlève la pince, loin de l’anneau."
                   }
                 },
                 {
@@ -443,7 +443,7 @@
                   "instruction": "The clips go only on the large rings 1, 2 and GND. Ring 0 is for the sound, and ring 3V is not used in this course. Each clip bites one ring only, without touching the thin strips next to it or another clip: otherwise the board gets it wrong. The GND clip never touches the 3V ring right next to it: those two rings joined make a short circuit, and the batteries or the wires can get hot. You attach or move a clip only when the board is unplugged, with no batteries and no cable.\n\nKitchen foil is metal: it stays at the end of the wire, away from the board, never on it.\n\nA clip can pinch your finger: open it by squeezing its back end between two fingers, away from its teeth.\n\nYour ears get tired without warning: volume 60 is set at the top of “on start”, before the first sound. No headphones or earphones on the pins. A sound hurts or your ears ring: take a break and say so. If they still ring after the break, no more loud sound today, not even from the board.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before plugging in the USB cable.\n\nIf the board, the batteries, a clip or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window.",
                   "figure": {
                     "file": "figures/touch-keys-clips-on-1-2-and-gnd-en.svg",
-                    "alt": "Yes: the bottom of the board seen from the front, the large rings 0, 1, 2, 3V and GND from left to right, between thin strips; one clip on 1, on 2 and on GND, one per ring; 0 is for the sound, 3V not used. Forbidden, close up: the GND clip also touches the 3V ring, a short circuit."
+                    "alt": "Yes: rings 0, 1, 2, 3V and GND between their strips, one clip on 1, on 2 and on GND. Forbidden, close up: the GND clip, on its ring, slips and also touches the 3V ring: it is a short circuit. Then what to do: if something gets hot, stop touching anything, move away and call the adult."
                   }
                 },
                 {
@@ -451,7 +451,7 @@
                   "instruction": "A circuit is a closed path for electricity. You hold the foil connected to GND in one hand and touch a key with the other: the path goes through your body, and the board senses it.\n\nThis current is tiny: it comes from the board’s two AAA batteries. This game is played only with the board on batteries, USB cable unplugged, never with a mains socket or another device.",
                   "figure": {
                     "file": "figures/touch-keys-circuit-through-the-body-en.svg",
-                    "alt": "The bottom of the board, a clip from ring 1 to a foil key, a clip from GND to another square. A faceless figure touches the key with one hand and holds the GND square with the other. Arrows go all the way round: the path goes through your body, the board senses it."
+                    "alt": "The board joined to 2 AAA batteries, the USB cable put aside, unplugged. A clip from 1 to a key, one from GND to a square. One finger presses the key, the other hand holds the square. A dotted loop goes through the wire, the hand, the arms and the body, then back into the board."
                   }
                 },
                 {
@@ -467,7 +467,7 @@
                   "instruction": "Send the program with USB, then unplug the cable. The batteries stay unplugged. With the board unpowered, flat on the table, and the adult next to you:\n\n- one clip on ring 1, the other end on the first square;\n- one clip on ring 2, the other end on the second one;\n- one clip on ring GND, the other end on the square you will hold.\n\nBefore plugging in the batteries, check together, the adult and you: each clip bites one ring only, the GND clip does not touch the 3V ring, no clip touches another clip, and the foil is away from the board. If a clip slips, unplug the batteries, put it back, then do the check again.",
                   "figure": {
                     "file": "figures/touch-keys-attach-and-check-together-en.svg",
-                    "alt": "Batteries and cable unplugged, the board flat: a clip from ring 1 to the first square, from 2 to the second, from GND to the square you will hold, the squares away from the board. Below, four boxes to check together before the batteries: one ring per clip, GND not on 3V, clips apart, foil away."
+                    "alt": "Batteries and cable unplugged, the board flat: a clip from 1 to the first square, from 2 to the second, from GND to the square you will hold, a dimension: away from the board. Then the four boxes of the check together before the batteries, and: if a clip slips, unplug, put it back, check again."
                   }
                 },
                 {
@@ -483,7 +483,7 @@
                   "instruction": "With the batteries unplugged, take off the clips by squeezing their back end. Put the board in its anti-static bag, and the clips and the squares in the box. Write your two notes in the notebook. Wash your hands.",
                   "figure": {
                     "file": "figures/touch-keys-squeeze-the-back-end-en.svg",
-                    "alt": "1: batteries unplugged. 2: a clip seen from the side; two fingers squeeze its back end, in its sheath, and its toothed jaws open, away from the fingers. 3: an arrow shows the clip being taken off the ring."
+                    "alt": "1: batteries unplugged. 2: a clip seen from the side, the ring between its open jaws; two fingers squeeze its back end, in its sheath, away from the teeth. 3: an arrow to the right: take the clip off, away from the ring."
                   }
                 },
                 {
@@ -511,7 +511,7 @@
                   "instruction": "Les pinces, comme aux touches en aluminium : seulement sur les anneaux 1, 2 et GND, fixées ou déplacées carte débranchée, puis vérifiées à deux avant les piles. La pince GND ne touche jamais l’anneau 3V.\n\nLes fruits restent entiers, sans couteau, sur leur assiette : pas de jus sur la carte. Mains et fruits secs. Ce jeu se fait seulement avec la carte sur piles, câble USB débranché.\n\nTes oreilles se fatiguent sans prévenir : le volume 60 se règle en haut de « au démarrage », avant le premier son. Pas de casque ni d’écouteurs sur les broches. Un son te fait mal ou tes oreilles sifflent : fais une pause et dis-le. Si elles sifflent encore après la pause, plus de son fort aujourd’hui, ni celui de la carte.\n\nTouche d’abord un objet en métal, comme dans le parcours veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles, une pince ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre.",
                   "figure": {
                     "file": "figures/fruit-keyboard-whole-fruits-no-knife.svg",
-                    "alt": "Oui : deux fruits entiers sur leur assiette. Interdit, grand cercle barré : un couteau et un fruit coupé en deux, des gouttes de jus sur la table. Légende : sans couteau, pas de jus sur la carte ; mains et fruits secs."
+                    "alt": "Oui : deux fruits entiers sur leur assiette, loin de la carte. Interdit, grand cercle barré : un couteau et un fruit coupé en deux, des gouttes de jus sur la table. Légende : sans couteau, pas de jus sur la carte ; mains et fruits secs."
                   }
                 },
                 {
@@ -531,7 +531,7 @@
                   "instruction": "Choisis tes touches : deux fruits, ou un fruit et un carré. Pour changer une touche, débranche d’abord les piles.\n\nPour changer une note : débranche les piles, renvoie le programme en USB sans toucher les touches, débranche le câble, refais la vérification des pinces avec l’adulte, puis rebranche les piles.",
                   "figure": {
                     "file": "figures/fruit-keyboard-change-a-note-order.svg",
-                    "alt": "Pour changer une note, cinq étapes numérotées : 1, débranche les piles ; 2, renvoie le programme en USB, le câble sur la carte, sans toucher les touches ; 3, débranche le câble ; 4, refais la vérification des pinces avec l’adulte, une liste à cocher ; 5, rebranche les piles."
+                    "alt": "Pour changer une note, cinq étapes numérotées : 1, débranche les piles, une flèche écarte la prise ; 2, renvoie le programme en USB sans toucher les touches ; 3, débranche le câble ; 4, refais la vérification des pinces, les 4 points, l’adulte et toi ; 5, rebranche les piles."
                   }
                 },
                 {
@@ -561,7 +561,7 @@
                   "instruction": "The clips, as for the foil keys: only on rings 1, 2 and GND, attached or moved with the board unplugged, then checked together before the batteries. The GND clip never touches the 3V ring.\n\nThe fruits stay whole, with no knife, on their plate: no juice on the board. Dry hands and dry fruits. This game is played only with the board on batteries, USB cable unplugged.\n\nYour ears get tired without warning: volume 60 is set at the top of “on start”, before the first sound. No headphones or earphones on the pins. A sound hurts or your ears ring: take a break and say so. If they still ring after the break, no more loud sound today, not even from the board.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before plugging in the USB cable.\n\nIf the board, the batteries, a clip or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window.",
                   "figure": {
                     "file": "figures/fruit-keyboard-whole-fruits-no-knife-en.svg",
-                    "alt": "Yes: two whole fruits on their plate. Forbidden, large crossed-out circle: a knife and a fruit cut in two, drops of juice on the table. Caption: no knife, no juice on the board; dry hands and dry fruits."
+                    "alt": "Yes: two whole fruits on their plate, away from the board. Forbidden, large crossed-out circle: a knife and a fruit cut in two, drops of juice on the table. Caption: no knife, no juice on the board; dry hands and dry fruits."
                   }
                 },
                 {
@@ -581,7 +581,7 @@
                   "instruction": "Choose your keys: two fruits, or one fruit and one square. To change a key, unplug the batteries first.\n\nTo change a note: unplug the batteries, send the program again with USB without touching the keys, unplug the cable, do the clip check again with the adult, then plug the batteries back in.",
                   "figure": {
                     "file": "figures/fruit-keyboard-change-a-note-order-en.svg",
-                    "alt": "To change a note, five numbered steps: 1, unplug the batteries; 2, send the program again with USB, the cable on the board, without touching the keys; 3, unplug the cable; 4, do the clip check again with the adult, a checklist; 5, plug the batteries back in."
+                    "alt": "To change a note, five numbered steps: 1, unplug the batteries, an arrow pulls the plug away; 2, send the program again with USB without touching the keys; 3, unplug the cable; 4, do the clip check again, the 4 points, the adult and you; 5, plug the batteries back in."
                   }
                 },
                 {
@@ -625,7 +625,7 @@
                   "instruction": "La note se calcule avec la lumière : 200 + niveau d’intensité lumineuse × 4. Le résultat est une fréquence, en hertz (Hz) : plus le nombre est grand, plus la note est aiguë.\n\nDans Maths, prends « 0 + 0 » et dépose-le à la place de la note. Écris 200 à gauche. À droite, dépose « 0 × 0 ». Dans ce bloc, mets « niveau d’intensité lumineuse » (dans Entrée) à gauche et 4 à droite.\n\nDans le noir, la note fait 200 Hz. En pleine lumière, 200 + 255 × 4 = 1 220 Hz.",
                   "figure": {
                     "file": "figures/light-theremin-light-to-hertz.svg",
-                    "alt": "Un graphique : en bas, le niveau d’intensité lumineuse, de 0, dans le noir, à 255, en pleine lumière ; à gauche, les hertz. Une droite monte de 200 Hz à 1 220 Hz. Titre : note = 200 + niveau d’intensité lumineuse × 4. Plus le nombre est grand, plus la note est aiguë."
+                    "alt": "Un graphique : en bas, le niveau d’intensité lumineuse, de 0, dans le noir, à 255, en pleine lumière, celle de la pièce ou d’une fenêtre fermée ; à gauche, les hertz. Une droite monte de 200 Hz à 1 220 Hz. Titre : la note : 200 + niveau d’intensité lumineuse × 4."
                   }
                 },
                 {
@@ -675,7 +675,7 @@
                   "instruction": "The note is worked out from the light: 200 + light level × 4. The result is a frequency, in hertz (Hz): the bigger the number, the higher the note.\n\nIn Math, take “0 + 0” and drop it in place of the note. Type 200 on the left. On the right, drop “0 × 0”. In that block, put “light level” (in Input) on the left and 4 on the right.\n\nIn the dark, the note is 200 Hz. In full light, 200 + 255 × 4 = 1,220 Hz.",
                   "figure": {
                     "file": "figures/light-theremin-light-to-hertz-en.svg",
-                    "alt": "A graph: along the bottom, the light level, from 0, in the dark, to 255, in full light; on the left, hertz. A straight line goes up from 200 Hz to 1,220 Hz. Title: note = 200 + light level × 4. The bigger the number, the higher the note."
+                    "alt": "A graph: along the bottom, the light level, from 0, in the dark, to 255, in full light, that of the room or of a closed window; on the left, hertz. A straight line goes up from 200 Hz to 1,220 Hz. Title: the note: 200 + light level × 4."
                   }
                 },
                 {
@@ -924,7 +924,7 @@
                   "instruction": "Sur le carton, colle deux carrés d’aluminium pour les touches 1 et 2, et un troisième pour la main sur GND. Laisse au moins une main de distance entre les carrés. Colle chaque carré près d’un bord, avec une petite languette d’aluminium qui dépasse du carton : c’est elle que la pince mord. Décore le reste avec des feutres.",
                   "figure": {
                     "file": "figures/design-my-instrument-squares-near-an-edge.svg",
-                    "alt": "Le carton vu de dessus, trois carrés d’aluminium près du bord du bas : touche 1, touche 2 et main sur GND. Des cotes entre les carrés : au moins une main de distance. Sous chaque carré, une languette dépasse du carton : c’est elle que la pince mord."
+                    "alt": "Un exemple : le carton vu de dessus, trois carrés d’aluminium près du bord du bas, touche 1, touche 2 et main sur GND. Des cotes : au moins une main de distance entre les carrés. Sous chaque carré, une languette dépasse du carton : c’est elle que la pince mord."
                   }
                 },
                 {
@@ -962,7 +962,7 @@
                   "instruction": "On the cardboard, glue two squares of foil for keys 1 and 2, and a third for the hand on GND. Leave at least a hand’s width between the squares. Glue each square near an edge, with a small foil tab sticking out of the cardboard: that is what the clip bites. Decorate the rest with felt pens.",
                   "figure": {
                     "file": "figures/design-my-instrument-squares-near-an-edge-en.svg",
-                    "alt": "The cardboard seen from above, three foil squares near the bottom edge: key 1, key 2 and hand on GND. Dimensions between the squares: at least a hand’s width. Under each square, a tab sticks out of the cardboard: that is what the clip bites."
+                    "alt": "An example: the cardboard seen from above, three foil squares near the bottom edge, key 1, key 2 and hand on GND. Dimensions: at least a hand’s width between the squares. Under each square, a tab sticks out of the cardboard: that is what the clip bites."
                   }
                 },
                 {
@@ -1007,7 +1007,11 @@
                 },
                 {
                   "title": "À toi de choisir",
-                  "instruction": "Joue ton instrument. Une touche ne te plaît pas ? Change-la. Pour changer une note : débranche les piles, renvoie le programme en USB sans toucher les touches, débranche le câble, refais la vérification des pinces avec l’adulte, puis rebranche les piles.\n\nÉcris sur le plan ce que tu as changé."
+                  "instruction": "Joue ton instrument. Une touche ne te plaît pas ? Change-la. Pour changer une note : débranche les piles, renvoie le programme en USB sans toucher les touches, débranche le câble, refais la vérification des pinces avec l’adulte, puis rebranche les piles.\n\nÉcris sur le plan ce que tu as changé.",
+                  "figure": {
+                    "file": "figures/fruit-keyboard-change-a-note-order.svg",
+                    "alt": "Pour changer une note, cinq étapes numérotées : 1, débranche les piles, une flèche écarte la prise ; 2, renvoie le programme en USB sans toucher les touches ; 3, débranche le câble ; 4, refais la vérification des pinces, les 4 points, l’adulte et toi ; 5, rebranche les piles."
+                  }
                 },
                 {
                   "title": "Pause pour les oreilles",
@@ -1045,7 +1049,11 @@
                 },
                 {
                   "title": "Your choice",
-                  "instruction": "Play your instrument. You do not like a key? Change it. To change a note: unplug the batteries, send the program again with USB without touching the keys, unplug the cable, do the clip check again with the adult, then plug the batteries back in.\n\nWrite on the plan what you changed."
+                  "instruction": "Play your instrument. You do not like a key? Change it. To change a note: unplug the batteries, send the program again with USB without touching the keys, unplug the cable, do the clip check again with the adult, then plug the batteries back in.\n\nWrite on the plan what you changed.",
+                  "figure": {
+                    "file": "figures/fruit-keyboard-change-a-note-order-en.svg",
+                    "alt": "To change a note, five numbered steps: 1, unplug the batteries, an arrow pulls the plug away; 2, send the program again with USB without touching the keys; 3, unplug the cable; 4, do the clip check again, the 4 points, the adult and you; 5, plug the batteries back in."
+                  }
                 },
                 {
                   "title": "Ear break",
