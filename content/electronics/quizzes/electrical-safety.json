@@ -32,7 +32,7 @@
           "b": "Bon geste : les piles sont rangées, elles ne traînent pas.",
           "c": "Bon geste, si les piles sont neuves."
         },
-        "explanation": "La règle dit : « Jamais d’objet en métal entre les deux bouts d’une pile, et pas de pile en vrac dans une poche. Le métal fait un court-circuit, un passage direct pour le courant : la pile chauffe fort. » Une poche avec des clés, ce n’est pas un rangement, et des piles neuves chauffent aussi. Ce n’est pas grave : relis les étapes « Sécurité : les règles de l’électricité » et « Vérifier le résultat »."
+        "explanation": "La règle dit : « Jamais d’objet en métal entre les deux bouts d’une pile, et pas de pile en vrac dans une poche. Le métal fait un court-circuit, un passage direct pour le courant : la pile chauffe fort et peut brûler. » Une poche avec des clés, ce n’est pas un rangement, et des piles neuves chauffent aussi. Ce n’est pas grave : relis les étapes « Sécurité : les règles de l’électricité » et « Vérifier le résultat »."
       },
       "en": {
         "prompt": "Batteries are in a pocket, with keys. Right move or stop?",
@@ -41,7 +41,7 @@
           "b": "Right move: the batteries are put away, they are not lying around.",
           "c": "Right move, if the batteries are new."
         },
-        "explanation": "The rule says: “Never a metal object across both ends of a battery, and no loose batteries in a pocket. Metal makes a short circuit, a direct path for the current: the battery gets very hot.” A pocket with keys does not count as putting them away, and new batteries get hot too. That’s OK: read the “Safety: the electricity rules” and “Check the result” steps again."
+        "explanation": "The rule says: “Never a metal object across both ends of a battery, and no loose batteries in a pocket. Metal makes a short circuit, a direct path for the current: the battery gets very hot and can burn.” A pocket with keys does not count as putting them away, and new batteries get hot too. That’s OK: read the “Safety: the electricity rules” and “Check the result” steps again."
       }
     },
     {
