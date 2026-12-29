@@ -1,9 +1,6 @@
-import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { courseSourceSchema } from '@promethee/contracts'
-import { courseDigest } from '@promethee/database'
 import { expect, it } from 'vitest'
+import { publishRepoCourse } from '../../scripts/repo-course'
 import { createHarness, origin } from '../../test/harness'
 
 it('keeps one private realization file per profile and lesson', async () => {
@@ -16,13 +13,10 @@ it('keeps one private realization file per profile and lesson', async () => {
   }))
   const { app } = harness
   try {
-    const root = fileURLToPath(new URL('../../../../../', import.meta.url))
-    const source = courseSourceSchema.parse(
-      JSON.parse(
-        await readFile(join(root, 'content/freecad/course.json'), 'utf8'),
-      ),
+    await publishRepoCourse(
+      harness.database.curriculum,
+      'content/freecad/course.json',
     )
-    await harness.database.curriculum.publish(source, courseDigest(source))
     const learner = (await harness.signIn('CHILD')).cookie
     const admin = (await harness.signIn('PARENT')).cookie
     const stl = Buffer.alloc(134)

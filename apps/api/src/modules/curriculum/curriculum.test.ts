@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -30,6 +30,10 @@ it('publishes immutable bilingual content and requires a session to read it', as
         await readFile(join(root, 'content/freecad/course.json'), 'utf8'),
       ),
     )
+    // The copies written below name the figures of the course.
+    await cp(join(root, 'content/freecad/figures'), join(folder, 'figures'), {
+      recursive: true,
+    })
     const source = structuredClone(expanded)
     source.modules = source.modules.slice(0, 1)
     source.modules[0]!.lessons = source.modules[0]!.lessons.slice(0, 1)
