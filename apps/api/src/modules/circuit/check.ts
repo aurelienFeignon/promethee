@@ -432,7 +432,7 @@ function issuesOf(netlist: CircuitNetlist): CircuitIssue[] {
   )
 
   // A short circuit across a source, directly or once a switch is closed:
-  // more than its limit (0.5 A, 0.1 A from the 3V pin of a micro:bit) by
+  // more than its limit (0.5 A, 0.09 A from the 3V pin of a micro:bit) by
   // the least resistance between its terminals. Below, resistors alone
   // across it that take more than 0.125 W heat up.
   const amps = (volts: number, ohms: number) =>

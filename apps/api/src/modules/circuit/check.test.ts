@@ -557,7 +557,7 @@ describe('the problems and warnings of a diagram', () => {
     ])
   })
 
-  it('reads a short from the 3V pin of a micro:bit above its 100 mA', () => {
+  it('reads a short from the 3V pin of a micro:bit above its 90 mA', () => {
     const across = (ohms: number) =>
       check({
         parts: [
@@ -566,12 +566,13 @@ describe('the problems and warnings of a diagram', () => {
         ],
         nets: [{ pins: ['MB1.3V', 'R1.1'] }, { pins: ['R1.2', 'MB1.GND'] }],
       })
-    // 150 mA: under the 0.5 A of cells, over the 100 mA of the 3V pin.
+    // 150 mA: under the 0.5 A of cells, over the 90 mA of the 3V pin.
     expect(issueCodes(across(22))).toEqual(['problem:short-circuit'])
     // 70 mA: no short, but 0.23 W in the resistor.
     expect(issueCodes(across(47))).toEqual(['problem:resistor-hot'])
-    // 100 mA exactly is the limit, not above it.
-    expect(issueCodes(across(33))).toEqual(['problem:resistor-hot'])
+    // 92 mA is just above the limit, 89 mA just under it.
+    expect(issueCodes(across(36))).toEqual(['problem:short-circuit'])
+    expect(issueCodes(across(37))).toEqual(['problem:resistor-hot'])
     const pressed = check({
       parts: [
         { id: 'MB1', kind: 'microbit' },

@@ -46,9 +46,10 @@ export const ledDimCurrentMa = 1
 export const shortCircuitAmps = 0.5
 /**
  * Above this current from the 3V pin of a micro:bit, the check reads a short
- * circuit: the 100 mA its electrical safety guide gives.
+ * circuit: the about 90 mA a micro:bit V1 leaves for its edge connector
+ * (tech.microbit.org/hardware/powersupply), the lowest of its versions.
  */
-export const boardPinAmps = 0.1
+export const boardPinAmps = 0.09
 /**
  * Above this power in a path of resistors alone across a source, the
  * resistor heats: half the ¼ W of the resistors the lessons ask for.
