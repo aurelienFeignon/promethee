@@ -120,7 +120,7 @@
                   "instruction": "Compare les deux résultats. Dessine une flèche pour le courant conventionnel quand la LED est dans le sens passant.\n\nRésultat attendu. L’anode tournée vers le positif permet à la LED de s’allumer dans ce montage. Si aucun essai virtuel ne l’allume, vérifie que la source est réglée sur 5 V et que la boucle est fermée.",
                   "figure": {
                     "file": "figures/led-polarity-conventional-current.svg",
-                    "alt": "Boucle en série : source de 5 V en simulation, borne + en haut, résistance de 330 Ω, LED anode côté résistance, dans le sens passant. Pas de flèche : c’est à toi de la dessiner."
+                    "alt": "Boucle en série : source 5 V du simulateur, borne + en haut, résistance de 330 Ω, LED anode côté résistance, dans le sens passant. Pas de flèche : c’est à toi de la dessiner."
                   }
                 },
                 {
@@ -154,7 +154,7 @@
                   "instruction": "Compare the two results. Draw the direction of conventional current when the LED is forward-biased.\n\nExpected result. Pointing the anode towards positive lets the LED light in this circuit. If neither simulated circuit lights it, check for a 5 V supply and a closed loop.",
                   "figure": {
                     "file": "figures/led-polarity-conventional-current-en.svg",
-                    "alt": "Series loop: 5 V source in the simulator, positive terminal on top, 330 Ω resistor, LED with its anode towards the resistor, forward-biased. No arrow: it is your turn to draw it."
+                    "alt": "Series loop: 5 V simulator source, positive terminal on top, 330 Ω resistor, LED with its anode towards the resistor, forward-biased. No arrow: it is your turn to draw it."
                   }
                 },
                 {

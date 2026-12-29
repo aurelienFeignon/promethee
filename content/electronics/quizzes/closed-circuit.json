@@ -53,7 +53,7 @@
           "b": "Le fil qui revient de l’ampoule à la source.",
           "c": "L’ampoule, pour que la boucle s’y arrête sans revenir."
         },
-        "explanation": "La leçon dit : « Si, dans le dessin de l’interrupteur fermé, il n’arrive pas à la borne −, vérifie le fil qui revient de l’ampoule à la source. » Une boucle revient toujours à la source : « borne positive → interrupteur → ampoule → borne négative ». Un petit espace dans l’interrupteur, c’est justement ce qui ouvre la boucle. Ce n’est pas grave : relis les étapes « Dessiner la boucle » et « Prédire le résultat »."
+        "explanation": "La leçon dit : « Ton crayon ne peut pas sauter par-dessus un espace. Si, dans le dessin de l’interrupteur fermé, il n’arrive pas à la borne −, vérifie le fil qui revient de l’ampoule à la source. » Une boucle revient toujours à la source : « borne positive → interrupteur → ampoule → borne négative ». Un petit espace dans l’interrupteur, c’est justement ce qui ouvre la boucle. Ce n’est pas grave : relis les étapes « Dessiner la boucle » et « Prédire le résultat »."
       },
       "en": {
         "prompt": "In the drawing with the switch closed, your pencil does not reach the negative terminal. What do you check?",
@@ -62,7 +62,7 @@
           "b": "The wire that comes back from the bulb to the source.",
           "c": "The bulb, so that the loop stops there without coming back."
         },
-        "explanation": "The lesson says: “If, in the drawing with the switch closed, it does not reach the negative terminal, check the wire that comes back from the bulb to the source.” A loop always comes back to the source: “positive terminal → switch → bulb → negative terminal”. A small gap in the switch is exactly what opens the loop. That’s OK: read the “Draw the loop” and “Predict the result” steps again."
+        "explanation": "The lesson says: “Your pencil cannot jump over a gap. If, in the drawing with the switch closed, it does not reach the negative terminal, check the wire that comes back from the bulb to the source.” A loop always comes back to the source: “positive terminal → switch → bulb → negative terminal”. A small gap in the switch is exactly what opens the loop. That’s OK: read the “Draw the loop” and “Predict the result” steps again."
       }
     }
   ]
