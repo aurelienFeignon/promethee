@@ -30,7 +30,7 @@ it('publishes immutable bilingual content and requires a session to read it', as
         await readFile(join(root, 'content/freecad/course.json'), 'utf8'),
       ),
     )
-    // The copies written below name the figures of the course.
+    // revision.json and reordered.json, written next to it, name the figures of the course.
     await cp(join(root, 'content/freecad/figures'), join(folder, 'figures'), {
       recursive: true,
     })

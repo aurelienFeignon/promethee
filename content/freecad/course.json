@@ -709,7 +709,7 @@
                 },
                 {
                   "title": "Préparer les livrables",
-                  "instruction": "Sélectionne le corps dans l’arbre et exporte plaque-deux-trous.stl. Importe-le seulement, sans cliquer sur « Imprimer la plaque ». Si OrcaSlicer est disponible, importe le STL et contrôle les dimensions 60 × 30 × 5 mm et la présence des deux ouvertures. Tu peux aussi importer le STL dans un nouveau document FreeCAD pour inspecter le maillage et retrouver les ouvertures."
+                  "instruction": "Sélectionne le corps dans l’arbre et exporte plaque-deux-trous.stl. Si OrcaSlicer est disponible, importe le STL sans cliquer sur « Imprimer la plaque », puis contrôle les dimensions 60 × 30 × 5 mm et la présence des deux ouvertures. Tu peux aussi importer le STL dans un nouveau document FreeCAD pour inspecter le maillage et retrouver les ouvertures."
                 },
                 {
                   "title": "Expliquer le modèle",
@@ -731,7 +731,7 @@
                 },
                 {
                   "title": "Prepare the deliverables",
-                  "instruction": "Select the Body in the tree and export two-hole-plate.stl. Only import it; do not click Print plate. If OrcaSlicer is available, import the STL and check the 60 × 30 × 5 mm dimensions and both openings. You can also import the STL into a new FreeCAD document to inspect the mesh and see the openings."
+                  "instruction": "Select the Body in the tree and export two-hole-plate.stl. If OrcaSlicer is available, import the STL without clicking Print plate, then check the 60 × 30 × 5 mm dimensions and both openings. You can also import the STL into a new FreeCAD document to inspect the mesh and see the openings."
                 },
                 {
                   "title": "Explain your model",
