@@ -2,7 +2,7 @@
 
 Parcours **publié le 28 décembre 2026** sur GO d’Aurélien, dans `content/microbit-robot/`. Version 2 du 28 décembre 2026, versée dans le dépôt le même jour. Les notes de travail (relectures, `verification.md`) et les leçons reportées de la carrosserie restent hors dépôt dans `~/.cache/promethee-autonome/drafts/microbit-robot/`. Les essais réels listés plus bas restent à faire avec l’enfant. Slug `microbit-robot`.
 
-**Version 2 du 28 décembre 2026.** Elle applique les trois relectures de la v1 : `relecture-securite.md`, `relecture-pedagogie.md` et `verification.md`, rangées dans ce dossier. Elle applique aussi les décisions de l’orchestrateur du 28/12. Quand deux relectures divergeaient, la consigne la plus prudente l’a emporté. La v1 suivait `propositions-parcours.md` §2.1, corrigé par `propositions-parcours-verification.md`.
+**Version 2 du 28 décembre 2026.** Elle applique les trois relectures de la v1 : `relecture-securite.md`, `relecture-pedagogie.md` et `verification.md`, rangées hors dépôt avec les autres notes de travail, dans `~/.cache/promethee-autonome/drafts/microbit-robot/`. Elle applique aussi les décisions de l’orchestrateur du 28/12. Quand deux relectures divergeaient, la consigne la plus prudente l’a emporté. La v1 suivait `propositions-parcours.md` §2.1, corrigé par `propositions-parcours-verification.md`.
 
 Treize leçons en cinq modules, **220 min** en tout : neuf leçons de 15 minutes et quatre de 20 minutes. L’enfant glisse dans un robot Kitronik :MOVE Motor la carte micro:bit V2 qu’il a programmée pour la veilleuse. Il fait avancer, tourner, puis arrêter le robot avec un bouton d’arrêt programmé. Il mesure des distances au capteur à ultrasons, arrête le robot devant un mur, puis lui fait éviter les obstacles. Il suit une ligne de ruban noir avec les deux capteurs de ligne, et termine par un défi qu’il choisit.
 
@@ -24,11 +24,9 @@ Les leçons `draw-my-body`, `print-the-body` et `fit-the-body` sont **sorties de
 
 ## Public
 
-- **Âge du profil apprenant : 10 ans** (`decisions-aurelien.md`, décision 5). À vérifier avec la valeur `age` de `GET /api/v1/me`.
-- **`audience` : `{ "minAge": 11 }`**, sans `maxAge`. C’est l’âge donné par Kitronik (« Age 11+ », page produit, confirmé par `verification.md`), selon la décision de l’orchestrateur.
-  - **Écart à signaler** : le profil de 10 ans est en dehors de cette audience. Le catalogue ne proposera donc pas le parcours à cet enfant avant ses 11 ans.
+- **Âge : 11 ans.** `audience` vaut `{ "minAge": 11 }`, sans `maxAge`. C’est l’âge donné par Kitronik (« Age 11+ », page produit, confirmé par `verification.md`).
   - Note adulte de `meet-the-robot` : « Kitronik indique 11 ans et plus pour ce robot : ce parcours suit cet âge. Restez à côté de l’enfant à chaque séance où le robot roule. »
-- **Test du dépôt.** Le tableau « adult-operated printer courses safety frame » de `content-sources.test.ts` impose `minAge` 10. Il faudra une valeur attendue par parcours, sans assouplir les autres. L’orchestrateur fera ce changement en versant le parcours. Le parcours n’a plus de leçon d’impression : sa place dans ce tableau est aussi à rediscuter.
+- **Test du dépôt.** Le tableau « workshop courses safety frame » de `content-sources.test.ts` donne une valeur attendue par parcours : `minAge` 11 pour `microbit-robot`, 10 pour les autres parcours micro:bit.
 - **Lecture** : l’enfant est tutoyé, l’adulte vouvoyé dans les notes « Pour l’adulte ».
 - **Termes définis à leur première apparition** : robot, LED ZIP, buzzer, capteur à ultrasons, écho, capteur de ligne, extension, moteur, séquence, tourner sur place (spin), variable, vrai et faux, seuil (rappel), sinon si.
 
@@ -169,7 +167,7 @@ La consigne la plus prudente l’emporte. Chaque leçon a une étape « Sécurit
 ## Reste à essayer sur le vrai robot
 
 1. Robot sur OFF, câble USB branché, appui sur A : aucune roue ne doit tourner.
-2. Emplacement de l’interrupteur, sens de la carte (écran vers l’avant), ressort du porte-piles, accès à la prise USB, roues qui se retirent.
+2. Emplacement de l’interrupteur, ressort du porte-piles, accès à la prise USB, roues qui se retirent. Le sens de la carte (écran et boutons vers l’avant, du côté du capteur à ultrasons) est confirmé par la photo de face de Kitronik ; l’adulte le vérifie à la pose.
 3. Pause du quart de tour à partir de spin 45 pendant 500 ms, et vitesses de 30 à 60.
 4. Vitesse de ligne (30, ou plus) et largeur du ruban.
 5. Nom de la catégorie à l’écran : « MOVE Motor » ou « Kitronik_Move_Motor ». Le texte enfant demande de le vérifier.
@@ -180,7 +178,6 @@ La consigne la plus prudente l’emporte. Chaque leçon a une étape « Sécurit
 
 ## Doutes à trancher
 
-- **Profil de 10 ans et `minAge` 11** : soit le parcours attend les 11 ans, soit Aurélien choisit de revenir à 10, en le décidant avant la première publication.
 - Une deuxième micro:bit, pour garder la veilleuse montée.
 - Le moment de la carrosserie : `--extend` ou `--revise-from` (voir plus haut).
 - La conduite « cheveux pris » et la liste de reprise : prudences de l’atelier, sans source officielle, à valider par Aurélien.
@@ -209,19 +206,27 @@ Treize fichiers `quizzes/<leçon>.json`, un par leçon, de trois questions à tr
 
 ## Schémas
 
-Dix schémas SVG dans `figures/` (variantes `-en`), déclarés par le champ `figure` des étapes. Le robot y est générique, sans marque ni logo, et aucun schéma ne copie MakeCode ni un bloc de l’extension. Aucun ne place l’interrupteur, le sens de la carte dans la fente ni la position des capteurs de ligne sous le robot : ces points restent à vérifier sur le vrai robot (« Reste à essayer », point 2).
+Dix schémas SVG dans `figures/` (variantes `-en`), déclarés par le champ `figure` des étapes. Le robot y est générique, sans marque ni logo, et aucun schéma ne copie MakeCode ni un bloc de l’extension. Aucun ne place l’interrupteur. Les capteurs de ligne sont placés schématiquement, dessous, avec « vérifie sur ton robot ».
 
 - `meet-the-robot` étape 5 : le robot vu de devant, le capteur à ultrasons et ses deux ronds, les capteurs de ligne dessous, vers le sol.
-- `power-the-robot` étape 5 : une place du porte-piles, les signes + et –, le bout plat contre le ressort s’il y en a un, l’adulte à côté.
-- `robot-extension` étape 7 : l’ordre OFF, câble branché, câble débranché, ON puis A, OFF.
-- `first-move` étape 3 : la zone d’environ 1 m sur 2 m, ses bords et la ligne de départ ; étape 7 : la distance mesurée de la ligne de départ à l’avant du robot.
-- `turn-on-the-spot` étape 1 : le quart de tour de 12 h à 3 h, une roue avance, l’autre recule.
+- `power-the-robot` étape 5 : une seule place du porte-piles, ses signes + et –, le bout plat contre le ressort s’il y en a un ; chaque place a ses propres signes ; interrupteur sur OFF, l’adulte à côté.
+- `robot-extension` étape 7 : l’ordre OFF, câble branché sur la carte restée dans le robot, câble débranché, ON puis A, OFF.
+- `first-move` étape 3 : la zone d’environ 1 m sur 2 m (choix de l’atelier), ses bords, la ligne de départ, l’adulte et la porte fermée ; étape 7 : le robot au départ, l’avant contre la ligne, puis la distance mesurée jusqu’à l’avant du robot.
+- `turn-on-the-spot` étape 1 : le quart de tour de 12 h à 3 h, la roue gauche avance, la droite recule (`spin` Right de `main.ts`).
 - `measure-distance` étape 5 : la boîte à 10, 20 et 30 cm de l’avant du capteur, le long de la règle.
-- `stop-at-the-wall` étape 2 : B, robot immobile, OFF, puis le robot pris à deux mains, loin des roues.
-- `read-the-floor` étape 3 : la boucle de ruban noir de 1 à 2 cm, virages larges, sans angle pointu.
-- `line-arrows` étape 6 : la ligne entre les capteurs, puis sous le capteur gauche, puis sous le droit, et la flèche attendue.
+- `stop-at-the-wall` étape 2 : B sur le devant de la carte, robot vu de face ; robot immobile, sinon OFF ou recul et appel de l’adulte ; OFF ; le robot pris à deux mains, loin des roues.
+- `read-the-floor` étape 3 : la boucle de ruban noir de 1 à 2 cm (recommandation de Kitronik), virages larges, sans angle pointu.
+- `line-arrows` étape 6 : sans bloc moteur, la ligne entre les capteurs, puis sous le capteur gauche, puis sous le droit, et la flèche attendue.
 
-Aucun texte d’étape ne change, ni les titres, l’ordre ou le nombre d’étapes. Aucun quiz n’est à republier. Procédure, sur décision d’Aurélien et après relecture :
+Sources des schémas : `LineFollowing.md` et le PDF « Line Following » de Kitronik (ruban, capteurs de ligne, test à la main), `main.ts` de l’extension (`spin` Right), photo de face de Kitronik (sens de la carte).
+
+La même révision change trois textes, FR et EN, sans toucher aux titres, à l’ordre ni au nombre d’étapes :
+
+- `power-the-robot` étape 4 : « en principe, » retiré ; « (photo de face de Kitronik) » ajouté après « du côté du capteur à ultrasons ».
+- `first-move` étape 6 : « Pose le robot juste derrière la ligne de départ, l’avant touchant la ligne, nez vers l’autre bout de la zone. »
+- `line-arrows` étape 2 : nouveau paragraphe « Si une roue tourne : interrupteur sur OFF, les doigts loin des roues, et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. »
+
+Aucune phrase citée par un quiz ne change : aucun quiz n’est à republier. Procédure, sur décision d’Aurélien et après relecture :
 
 1. `git show 17f7106:content/microbit-robot/course.json > data/microbit-robot-avant.json` ;
 2. `pnpm content:publish content/microbit-robot/course.json --revise-from data/microbit-robot-avant.json`.

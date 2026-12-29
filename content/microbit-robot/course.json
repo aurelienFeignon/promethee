@@ -54,7 +54,7 @@
                   "instruction": "Devant, repère le capteur à ultrasons, avec ses deux ronds. Il envoie un son trop aigu pour tes oreilles et écoute son écho, comme une chauve-souris : il mesure ainsi la distance d’un mur. Retourne doucement le robot : les deux capteurs de ligne regardent le sol. Note : « ultrasons = distance, capteurs de ligne = sol ».",
                   "figure": {
                     "file": "figures/meet-the-robot-sensors-front-and-under.svg",
-                    "alt": "Le robot vu de devant : en haut, le capteur à ultrasons et ses deux ronds ; dessous, entre les roues, les deux capteurs de ligne, avec des flèches vers le sol. La note : « ultrasons = distance, capteurs de ligne = sol »."
+                    "alt": "Le robot vu de devant : devant, le capteur à ultrasons et ses deux ronds ; dessous, les deux capteurs de ligne, avec des flèches vers le sol. La note : « ultrasons = distance, capteurs de ligne = sol »."
                   }
                 },
                 {
@@ -100,7 +100,7 @@
                   "instruction": "At the front, find the ultrasonic sensor, with its two round parts. It sends a sound too high for your ears and listens for its echo, like a bat: this is how it measures the distance to a wall. Gently turn the robot over: the two line sensors look at the floor. Write: “ultrasound = distance, line sensors = floor”.",
                   "figure": {
                     "file": "figures/meet-the-robot-sensors-front-and-under-en.svg",
-                    "alt": "The robot seen from the front: at the top, the ultrasonic sensor and its two round parts; underneath, between the wheels, the two line sensors, with arrows towards the floor. The note: “ultrasound = distance, line sensors = floor”."
+                    "alt": "The robot seen from the front: at the front, the ultrasonic sensor and its two round parts; underneath, the two line sensors, with arrows towards the floor. The note: “ultrasound = distance, line sensors = floor”."
                   }
                 },
                 {
@@ -145,14 +145,14 @@
                 },
                 {
                   "title": "Glisser la carte",
-                  "instruction": "Interrupteur sur OFF. Touche un objet en métal, puis glisse la carte dans la fente du robot, dans le sens montré par le livret, sans forcer : en principe, écran et boutons tournés vers l’avant, du côté du capteur à ultrasons. L’adulte vérifie le sens."
+                  "instruction": "Interrupteur sur OFF. Touche un objet en métal, puis glisse la carte dans la fente du robot, dans le sens montré par le livret, sans forcer : écran et boutons tournés vers l’avant, du côté du capteur à ultrasons (photo de face de Kitronik). L’adulte vérifie le sens."
                 },
                 {
                   "title": "Mettre les piles",
                   "instruction": "Avec l’adulte à côté, regarde les signes + et – du porte-piles. Pose chaque pile en suivant ces signes. S’il y a un ressort, c’est le bout plat, le –, qui va contre lui : vérifie sur ton porte-piles.",
                   "figure": {
                     "file": "figures/power-the-robot-battery-signs.svg",
-                    "alt": "Une place du porte-piles : le ressort à gauche, côté –, le contact à droite, côté +. Pose chaque pile en suivant les signes + et – ; s’il y a un ressort, le bout plat, le –, va contre lui. Vérifie sur ton porte-piles, avec l’adulte à côté."
+                    "alt": "Une place du porte-piles : le ressort côté –, le contact côté +. Pose chaque pile en suivant les signes ; s’il y a un ressort, le bout plat, le –, va contre lui. Une seule place est dessinée : chaque place a ses propres signes. Interrupteur sur OFF, avec l’adulte à côté."
                   }
                 },
                 {
@@ -191,14 +191,14 @@
                 },
                 {
                   "title": "Slide in the board",
-                  "instruction": "Switch set to OFF. Touch a metal object, then slide the board into the robot’s slot, the way the booklet shows, without forcing: normally, screen and buttons facing forward, on the same side as the ultrasonic sensor. The adult checks which way round it is."
+                  "instruction": "Switch set to OFF. Touch a metal object, then slide the board into the robot’s slot, the way the booklet shows, without forcing: screen and buttons facing forward, on the same side as the ultrasonic sensor (Kitronik’s front photo). The adult checks which way round it is."
                 },
                 {
                   "title": "Put in the batteries",
                   "instruction": "With the adult next to you, look at the + and – signs of the battery holder. Put in each battery following these signs. If there is a spring, the flat end, the –, goes against it: check on your battery holder.",
                   "figure": {
                     "file": "figures/power-the-robot-battery-signs-en.svg",
-                    "alt": "One slot of the battery holder: the spring on the left, – side, the contact on the right, + side. Put in each battery following the + and – signs; if there is a spring, the flat end, the –, goes against it. Check on your holder, with the adult next to you."
+                    "alt": "One slot of the battery holder: the spring on the – side, the contact on the + side. Follow the signs; if there is a spring, the flat end, the –, goes against it. Only one slot is drawn: each slot has its own signs. Switch set to OFF, with the adult next to you."
                   }
                 },
                 {
@@ -258,7 +258,7 @@
                   "instruction": "Robot sur OFF, branche le câble USB sur la carte, sans la sortir du robot, et envoie le programme comme pour la veilleuse. Pendant que le câble est branché, le robot reste posé à plat, loin du bord de la table, et tu n’appuies ni sur A ni sur B. Débranche le câble. Pose le robot par terre, mets l’interrupteur sur ON, puis appuie une seule fois sur A et relâche : le klaxon sonne. Remets sur OFF.",
                   "figure": {
                     "file": "figures/robot-extension-usb-cable-order.svg",
-                    "alt": "Dans cet ordre : 1, interrupteur sur OFF ; 2, câble branché, tu envoies, robot à plat loin du bord, ni A ni B ; 3, tu débranches le câble ; 4, par terre, ON, puis A une seule fois et tu relâches ; 5, tu remets sur OFF."
+                    "alt": "Dans cet ordre : 1, interrupteur sur OFF ; 2, câble branché sur la carte, sans la sortir du robot, tu envoies, robot à plat loin du bord, ni A ni B ; 3, tu débranches le câble ; 4, par terre, ON, puis A une seule fois et tu relâches ; 5, tu remets sur OFF."
                   }
                 },
                 {
@@ -304,7 +304,7 @@
                   "instruction": "Robot switch set to OFF, plug the USB cable into the board, without taking it out of the robot, and send the program as for the night light. While the cable is plugged in, the robot stays flat, away from the edge of the table, and you press neither A nor B. Unplug the cable. Put the robot on the floor, set the switch to ON, then press A once and let go: the horn sounds. Set it back to OFF.",
                   "figure": {
                     "file": "figures/robot-extension-usb-cable-order-en.svg",
-                    "alt": "In this order: 1, switch set to OFF; 2, cable plugged in, you send, robot flat away from the edge, neither A nor B; 3, you unplug the cable; 4, on the floor, ON, then press A once and let go; 5, you set it back to OFF."
+                    "alt": "In this order: 1, switch set to OFF; 2, cable plugged into the board, without taking it out of the robot, you send, robot flat away from the edge, neither A nor B; 3, you unplug the cable; 4, on the floor, ON, then press A once and let go; 5, you set it back to OFF."
                   }
                 },
                 {
@@ -353,7 +353,7 @@
                   "instruction": "Avec l’adulte, dégage par terre une zone d’environ 1 m sur 2 m et entoure-la de cartons ou de livres. Ferme la porte de la pièce. Marque une ligne de départ avec un bout de papier.",
                   "figure": {
                     "file": "figures/first-move-test-area.svg",
-                    "alt": "La zone d’essai vue de dessus, par terre : environ 1 m sur 2 m, entourée de cartons ou de livres. Près d’un bout, une bande de papier marque la ligne de départ."
+                    "alt": "La zone d’essai vue de dessus, par terre : environ 1 m sur 2 m, entourée de cartons ou de livres. Près d’un bout, une bande de papier marque la ligne de départ. Avec l’adulte ; porte de la pièce fermée."
                   }
                 },
                 {
@@ -366,14 +366,14 @@
                 },
                 {
                   "title": "Envoyer et essayer",
-                  "instruction": "Robot sur OFF, envoie le programme, puis débranche le câble. Pose le robot sur la ligne de départ, nez vers l’autre bout de la zone. Mets-le sur ON, appuie une seule fois sur A et relâche, puis recule. Il klaxonne, roule et s’arrête seul. À l’arrêt, des LED peuvent s’allumer : sur les robots récents, « arrêtez » allume des feux de freinage. C’est normal."
+                  "instruction": "Robot sur OFF, envoie le programme, puis débranche le câble. Pose le robot juste derrière la ligne de départ, l’avant touchant la ligne, nez vers l’autre bout de la zone. Mets-le sur ON, appuie une seule fois sur A et relâche, puis recule. Il klaxonne, roule et s’arrête seul. À l’arrêt, des LED peuvent s’allumer : sur les robots récents, « arrêtez » allume des feux de freinage. C’est normal."
                 },
                 {
                   "title": "Mesurer",
                   "instruction": "Robot sur OFF. Mesure au mètre ruban la distance parcourue, de la ligne de départ à l’avant du robot, en centimètres. Compare à ta prédiction.",
                   "figure": {
                     "file": "figures/first-move-measure-from-start-line.svg",
-                    "alt": "Robot sur OFF, vu de dessus, arrêté après sa course. Une cote cyan, le long du mètre ruban, va de la ligne de départ à l’avant du robot : la distance parcourue, en centimètres."
+                    "alt": "Robot sur OFF, vu de dessus, arrêté après sa course. En pointillé, le robot au départ, l’avant contre la ligne. Une cote, le long du mètre ruban, va de la ligne de départ à l’avant du robot : la distance parcourue, en centimètres."
                   }
                 },
                 {
@@ -407,7 +407,7 @@
                   "instruction": "With the adult, clear an area of about 1 m by 2 m on the floor and surround it with boxes or books. Close the room door. Mark a starting line with a scrap of paper.",
                   "figure": {
                     "file": "figures/first-move-test-area-en.svg",
-                    "alt": "The test area seen from above, on the floor: about 1 m by 2 m, surrounded by boxes or books. Near one end, a strip of paper marks the starting line."
+                    "alt": "The test area seen from above, on the floor: about 1 m by 2 m, surrounded by boxes or books. Near one end, a strip of paper marks the starting line. With the adult; room door closed."
                   }
                 },
                 {
@@ -420,14 +420,14 @@
                 },
                 {
                   "title": "Send and try",
-                  "instruction": "Robot switch set to OFF, send the program, then unplug the cable. Put the robot on the starting line, nose towards the other end of the area. Set it to ON, press A once and let go, then step back. It beeps, drives and stops by itself. When it stops, some LEDs may light up: on recent robots, “stop” turns on brake lights. That is normal."
+                  "instruction": "Robot switch set to OFF, send the program, then unplug the cable. Put the robot just behind the starting line, its front touching the line, nose towards the other end of the area. Set it to ON, press A once and let go, then step back. It beeps, drives and stops by itself. When it stops, some LEDs may light up: on recent robots, “stop” turns on brake lights. That is normal."
                 },
                 {
                   "title": "Measure",
                   "instruction": "Robot switch set to OFF. Measure the distance covered with the tape measure, from the starting line to the front of the robot, in centimetres. Compare with your prediction.",
                   "figure": {
                     "file": "figures/first-move-measure-from-start-line-en.svg",
-                    "alt": "Robot switch set to OFF, seen from above, stopped after its run. A cyan dimension, along the tape measure, goes from the starting line to the front of the robot: the distance covered, in centimetres."
+                    "alt": "Robot switch set to OFF, seen from above, stopped after its run. Dotted, the robot at the start, its front against the line. A dimension, along the tape measure, goes from the starting line to the front of the robot: the distance covered, in centimetres."
                   }
                 },
                 {
@@ -770,7 +770,7 @@
                   "instruction": "Le robot roule seulement par terre, dans la zone d’essai entourée de ses bords, loin de l’escalier, porte fermée, sans animal ni petit enfant : sur une table, il pourrait tomber.\n\nCheveux attachés et rien qui pend : une roue qui tourne peut les attraper. Remonte les manches larges, enlève écharpe et cordon de sweat. Jamais de doigt près d’une roue qui tourne ; tu prends le robot arrêté, à deux mains, loin des roues.\n\nSi tes cheveux, un lacet ou un doigt se prennent dans une roue, ou si tu t’es pincé : ne tire pas. Mets l’interrupteur sur OFF si tu l’atteins, et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour l’arrêter, appuie sur B, sur le devant de la carte (vérifie sur ton robot), et relâche, les doigts loin des roues. S’il ne s’arrête pas, mets l’interrupteur sur OFF, ou recule et appelle l’adulte. Avant de soulever le robot, appuie toujours sur B, attends qu’il soit immobile, puis mets l’interrupteur sur OFF : sinon, ses roues peuvent se remettre à tourner dans tes mains.\n\nIci, c’est important : un robot arrêté devant un mur repart dès qu’il ne le voit plus. Si tu le soulèves sans appuyer sur B, ses roues peuvent tourner dans tes mains.\n\nTa main devant le capteur à ultrasons peut aussi faire s’arrêter ou reculer le robot : c’est normal.\n\nCâble USB : interrupteur du robot sur OFF d’abord, et câble débranché avant de remettre sur ON, comme à la leçon « Ajouter les blocs du robot ».\n\nSi le robot, la carte, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.",
                   "figure": {
                     "file": "figures/stop-at-the-wall-before-lifting.svg",
-                    "alt": "Avant de soulever le robot : 1, appuie sur B, sur le devant de la carte, entouré en orange ; 2, attends qu’il soit immobile ; 3, interrupteur sur OFF ; 4, deux mains schématiques le prennent à l’avant et à l’arrière, loin des roues."
+                    "alt": "Avant de soulever le robot : 1, appuie sur B, entouré, sur le devant de la carte, robot vu de face : vérifie sur ton robot ; 2, attends qu’il soit immobile ; s’il ne s’arrête pas, OFF, ou recule et appelle l’adulte ; 3, interrupteur sur OFF ; 4, deux mains, loin des roues."
                   }
                 },
                 {
@@ -820,7 +820,7 @@
                   "instruction": "The robot drives only on the floor, in the test area within its edges, away from the stairs, door closed, with no pet or small child: on a table, it could fall.\n\nHair tied back and nothing hanging: a turning wheel can catch them. Roll up wide sleeves, take off scarves and hoodie cords. Never a finger near a turning wheel; you pick up the robot when it has stopped, with both hands, away from the wheels.\n\nIf your hair, a lace or a finger gets caught in a wheel, or if you got pinched: do not pull. Set the switch to OFF if you can reach it, and call the adult. We stop there for today. It is never your fault.\n\nTo stop it, press B, on the front of the board (check on your robot), and let go, with your fingers away from the wheels. If it does not stop, set the switch to OFF, or step back and call the adult. Before lifting the robot, always press B, wait until it is still, then set the switch to OFF: otherwise, its wheels can start turning again in your hands.\n\nThis matters here: a robot stopped in front of a wall drives off again as soon as it no longer sees it. If you lift it without pressing B, its wheels can turn in your hands.\n\nYour hand in front of the ultrasonic sensor can also make the robot stop or back up: that is normal.\n\nUSB cable: robot switch to OFF first, and cable unplugged before switching back to ON, as in the lesson “Add the robot’s blocks”.\n\nIf the robot, the board, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.",
                   "figure": {
                     "file": "figures/stop-at-the-wall-before-lifting-en.svg",
-                    "alt": "Before lifting the robot: 1, press B, on the front of the board, circled in orange; 2, wait until it is still; 3, switch set to OFF; 4, two schematic hands pick it up at the front and the back, away from the wheels."
+                    "alt": "Before lifting the robot: 1, press B, circled, on the front of the board, robot seen from the front: check on your robot; 2, wait until it is still; if it does not stop, OFF, or step back and call the adult; 3, switch set to OFF; 4, both hands, away from the wheels."
                   }
                 },
                 {
@@ -991,7 +991,7 @@
                   "instruction": "Assemble par terre de grandes feuilles blanches ou un carton clair. Colle dessus une boucle de ruban isolant noir, large de 1 à 2 cm, avec des virages larges et sans angle pointu.",
                   "figure": {
                     "file": "figures/read-the-floor-tape-loop.svg",
-                    "alt": "Feuilles blanches assemblées, avec une boucle de ruban isolant noir aux virages larges. En gros plan, le ruban, large de 1 à 2 cm. À côté d’un angle pointu, une croix ambre et « angle pointu : non »."
+                    "alt": "Feuilles blanches assemblées ou carton clair, avec une boucle de ruban isolant noir aux virages larges. En gros plan, le ruban, large de 1 à 2 cm. À côté d’un angle pointu, une croix et « angle pointu : non »."
                   }
                 },
                 {
@@ -1033,7 +1033,7 @@
                   "instruction": "Put large white sheets or a light-coloured piece of cardboard together on the floor. Stick a loop of black insulating tape on it, 1 to 2 cm wide, with wide bends and no sharp corner.",
                   "figure": {
                     "file": "figures/read-the-floor-tape-loop-en.svg",
-                    "alt": "White sheets put together, with a loop of black insulating tape with wide bends. Close up, the tape, 1 to 2 cm wide. Next to a sharp corner, an amber cross and “sharp corner: no”."
+                    "alt": "White sheets put together or light cardboard, with a loop of black insulating tape with wide bends. Close up, the tape, 1 to 2 cm wide. Next to a sharp corner, a cross and “sharp corner: no”."
                   }
                 },
                 {
@@ -1074,7 +1074,7 @@
                 },
                 {
                   "title": "Sécurité : le robot à la main",
-                  "instruction": "Ce programme ne contient aucun bloc moteur : les roues ne tournent pas. Déplace le robot doucement, à deux mains, loin des roues.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires. Jamais d’objet en métal sur la carte ni sur le circuit du robot : ça peut brûler ou mettre le feu.\n\nCâble USB : interrupteur du robot sur OFF d’abord, et câble débranché avant de remettre sur ON, comme à la leçon « Ajouter les blocs du robot ».\n\nSi le robot, la carte, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre."
+                  "instruction": "Ce programme ne contient aucun bloc moteur : les roues ne tournent pas. Déplace le robot doucement, à deux mains, loin des roues.\n\nSi une roue tourne : interrupteur sur OFF, les doigts loin des roues, et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires. Jamais d’objet en métal sur la carte ni sur le circuit du robot : ça peut brûler ou mettre le feu.\n\nCâble USB : interrupteur du robot sur OFF d’abord, et câble débranché avant de remettre sur ON, comme à la leçon « Ajouter les blocs du robot ».\n\nSi le robot, la carte, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde loin par la fenêtre."
                 },
                 {
                   "title": "Créer le projet",
@@ -1093,7 +1093,7 @@
                   "instruction": "Robot sur OFF, envoie, débranche, puis mets-le sur ON. Pose le robot sur la piste, la ligne entre ses deux capteurs : flèche tout droit. Glisse-le doucement vers la droite : la ligne passe sous le capteur gauche, flèche gauche. Essaie de l’autre côté.",
                   "figure": {
                     "file": "figures/line-arrows-hand-test.svg",
-                    "alt": "Vue de dessus, robot déplacé à la main, roues immobiles, capteurs de ligne en pointillé cyan. La ligne entre les deux capteurs : flèche tout droit. Glissé vers la droite, la ligne sous le capteur gauche : flèche gauche. De l’autre côté : flèche droite."
+                    "alt": "Vu de dessus, à deux mains loin des roues, sans bloc moteur : les roues ne tournent pas. Capteurs de ligne en pointillé, dessous. Ligne entre les capteurs : flèche tout droit. Glissé vers la droite, ligne sous le capteur gauche : flèche gauche. Sous le capteur droit : flèche droite."
                   }
                 },
                 {
@@ -1120,7 +1120,7 @@
                 },
                 {
                   "title": "Safety: the robot by hand",
-                  "instruction": "This program has no motor block: the wheels do not turn. Move the robot gently, with both hands, away from the wheels.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts. Never a metal object on the board or on the robot’s circuit: it can cause a burn or a fire.\n\nUSB cable: robot switch to OFF first, and cable unplugged before switching back to ON, as in the lesson “Add the robot’s blocks”.\n\nIf the robot, the board, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window."
+                  "instruction": "This program has no motor block: the wheels do not turn. Move the robot gently, with both hands, away from the wheels.\n\nIf a wheel turns: switch to OFF, fingers away from the wheels, and call the adult. We stop there for today. It is never your fault.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts. Never a metal object on the board or on the robot’s circuit: it can cause a burn or a fire.\n\nUSB cable: robot switch to OFF first, and cable unplugged before switching back to ON, as in the lesson “Add the robot’s blocks”.\n\nIf the robot, the board, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away through the window."
                 },
                 {
                   "title": "Create the project",
@@ -1139,7 +1139,7 @@
                   "instruction": "Robot switch set to OFF, send, unplug, then set it to ON. Put the robot on the track, with the line between its two sensors: straight arrow. Slide it gently to the right: the line passes under the left sensor, left arrow. Try the other side.",
                   "figure": {
                     "file": "figures/line-arrows-hand-test-en.svg",
-                    "alt": "Seen from above, robot moved by hand, wheels still, line sensors dotted in cyan. The line between the two sensors: straight arrow. Slid to the right, the line under the left sensor: left arrow. The other side: right arrow."
+                    "alt": "Seen from above, both hands away from the wheels, no motor block: the wheels do not turn. Line sensors dotted, underneath. Line between the sensors: straight arrow. Slid to the right, line under the left sensor: left arrow. Under the right sensor: right arrow."
                   }
                 },
                 {
