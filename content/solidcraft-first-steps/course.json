@@ -43,7 +43,11 @@
                 },
                 {
                   "title": "Objectif",
-                  "instruction": "Objectif : construire une boîte de 30 × 20 × 10 mm et la regarder de tous les côtés. SolidCraft est un logiciel de CAO, de la conception assistée par ordinateur : on y dessine des objets en 3D, avec des mesures exactes en millimètres (mm). Une boîte aux faces rectangulaires s’appelle aussi un pavé.\n\nPour l’adulte : vous n’avez pas besoin de connaître SolidCraft. Lisez les étapes à voix haute si l’enfant le souhaite et laissez-lui la souris."
+                  "instruction": "Objectif : construire une boîte de 30 × 20 × 10 mm et la regarder de tous les côtés. SolidCraft est un logiciel de CAO, de la conception assistée par ordinateur : on y dessine des objets en 3D, avec des mesures exactes en millimètres (mm). Une boîte aux faces rectangulaires s’appelle aussi un pavé.\n\nPour l’adulte : vous n’avez pas besoin de connaître SolidCraft. Lisez les étapes à voix haute si l’enfant le souhaite et laissez-lui la souris.",
+                  "figure": {
+                    "file": "figures/look-around-box-dimensions.svg",
+                    "alt": "Un pavé, une boîte aux faces rectangulaires, en perspective : 30 mm de long sur le devant, 20 mm de profondeur sur le côté et 10 mm de haut."
+                  }
                 },
                 {
                   "title": "Sécurité : l’écran et Internet",
@@ -59,7 +63,11 @@
                 },
                 {
                   "title": "Tourner, déplacer, zoomer",
-                  "instruction": "Garde le bouton droit de la souris enfoncé et fais glisser : la vue tourne autour de la boîte. Fais pareil avec la molette enfoncée : la vue se déplace. Fais tourner la molette : tu zoomes. Regarde la boîte par-dessous. Pour revenir, clique sur la petite maison au-dessus des axes : c’est la vue d’accueil."
+                  "instruction": "Garde le bouton droit de la souris enfoncé et fais glisser : la vue tourne autour de la boîte. Fais pareil avec la molette enfoncée : la vue se déplace. Fais tourner la molette : tu zoomes. Regarde la boîte par-dessous. Pour revenir, clique sur la petite maison au-dessus des axes : c’est la vue d’accueil.",
+                  "figure": {
+                    "file": "figures/look-around-mouse-moves.svg",
+                    "alt": "Trois souris vues de dessus. Bouton droit enfoncé et souris glissée : la vue tourne. Molette enfoncée et souris glissée : la vue se déplace. Molette qu’on fait tourner : tu zoomes."
+                  }
                 },
                 {
                   "title": "À toi de choisir",
@@ -89,7 +97,11 @@
                 },
                 {
                   "title": "Goal",
-                  "instruction": "Goal: build a 30 × 20 × 10 mm box and look at it from every side. SolidCraft is CAD software, which means computer-aided design: you draw 3D objects in it, with exact measurements in millimetres (mm). A box with rectangular faces is also called a cuboid.\n\nFor the adult: you do not need to know SolidCraft. Read the steps aloud if the child wishes and let them hold the mouse."
+                  "instruction": "Goal: build a 30 × 20 × 10 mm box and look at it from every side. SolidCraft is CAD software, which means computer-aided design: you draw 3D objects in it, with exact measurements in millimetres (mm). A box with rectangular faces is also called a cuboid.\n\nFor the adult: you do not need to know SolidCraft. Read the steps aloud if the child wishes and let them hold the mouse.",
+                  "figure": {
+                    "file": "figures/look-around-box-dimensions-en.svg",
+                    "alt": "A cuboid, a box with rectangular faces, in perspective: 30 mm long at the front, 20 mm deep along the side and 10 mm high."
+                  }
                 },
                 {
                   "title": "Safety: the screen and the Internet",
@@ -105,7 +117,11 @@
                 },
                 {
                   "title": "Orbit, pan, zoom",
-                  "instruction": "Hold down the right mouse button and drag: the view turns around the box. Do the same with the wheel pressed down: the view moves. Roll the wheel: you zoom. Look at the box from underneath. To go back, click the small house above the axes: that is the Home view."
+                  "instruction": "Hold down the right mouse button and drag: the view turns around the box. Do the same with the wheel pressed down: the view moves. Roll the wheel: you zoom. Look at the box from underneath. To go back, click the small house above the axes: that is the Home view.",
+                  "figure": {
+                    "file": "figures/look-around-mouse-moves-en.svg",
+                    "alt": "Three mice seen from above. Right button held down and mouse dragged: the view turns. Wheel pressed down and mouse dragged: the view moves. Wheel rolled: you zoom."
+                  }
                 },
                 {
                   "title": "Your choice",
@@ -145,7 +161,11 @@
                 },
                 {
                   "title": "Dessiner le rectangle",
-                  "instruction": "Appuie sur R : c’est l’outil Rectangle. Clique sur l’origine, le point où les axes se croisent. Tape 40, appuie sur Tab, tape 30, puis appuie sur Entrée. Chaque nombre tapé devient une cote : une mesure écrite sur le dessin, qui fixe la taille."
+                  "instruction": "Appuie sur R : c’est l’outil Rectangle. Clique sur l’origine, le point où les axes se croisent. Tape 40, appuie sur Tab, tape 30, puis appuie sur Entrée. Chaque nombre tapé devient une cote : une mesure écrite sur le dessin, qui fixe la taille.",
+                  "figure": {
+                    "file": "figures/my-first-sketch-rectangle-from-origin.svg",
+                    "alt": "Les axes de l’esquisse et le rectangle, son coin en bas à gauche sur l’origine, au croisement des axes. Cote de 40 mm en largeur et de 30 mm en hauteur. Dessous, ce qu’on tape après le clic sur l’origine : 40, Tab, 30, Entrée."
+                  }
                 },
                 {
                   "title": "Une esquisse bloquée",
@@ -183,7 +203,11 @@
                 },
                 {
                   "title": "Draw the rectangle",
-                  "instruction": "Press R: this is the Rectangle tool. Click the origin, the point where the axes cross. Type 40, press Tab, type 30, then press Enter. Each number you type becomes a dimension: a measurement written on the drawing that sets the size."
+                  "instruction": "Press R: this is the Rectangle tool. Click the origin, the point where the axes cross. Type 40, press Tab, type 30, then press Enter. Each number you type becomes a dimension: a measurement written on the drawing that sets the size.",
+                  "figure": {
+                    "file": "figures/my-first-sketch-rectangle-from-origin-en.svg",
+                    "alt": "The sketch axes and the rectangle, its lower-left corner on the origin, where the axes cross. A 40 mm width dimension and a 30 mm height dimension. Below, what to type after clicking the origin: 40, Tab, 30, Enter."
+                  }
                 },
                 {
                   "title": "A locked sketch",
@@ -248,7 +272,11 @@
                 },
                 {
                   "title": "Mesurer la plaque",
-                  "instruction": "Fais tourner la vue avec le bouton droit et regarde ta plaque de côté. Appuie sur I : l’outil Mesurer s’ouvre. Clique sur une arête, c’est-à-dire un bord de la plaque : sa longueur s’affiche (affichage à vérifier à l’écran). Mesure une arête verticale : 4 mm. Mesure aussi les deux grands côtés : 40 et 30 mm. Ferme ensuite l’outil Mesurer."
+                  "instruction": "Fais tourner la vue avec le bouton droit et regarde ta plaque de côté. Appuie sur I : l’outil Mesurer s’ouvre. Clique sur une arête, c’est-à-dire un bord de la plaque : sa longueur s’affiche (affichage à vérifier à l’écran). Mesure une arête verticale : 4 mm. Mesure aussi les deux grands côtés : 40 et 30 mm. Ferme ensuite l’outil Mesurer.",
+                  "figure": {
+                    "file": "figures/add-thickness-measure-edges.svg",
+                    "alt": "La plaque en perspective. Une arête verticale, un petit bord de la plaque, est marquée : 4 mm. Les deux grands côtés sont cotés 40 mm et 30 mm."
+                  }
                 },
                 {
                   "title": "Garder la preuve",
@@ -286,7 +314,11 @@
                 },
                 {
                   "title": "Measure the plate",
-                  "instruction": "Turn the view with the right button and look at your plate from the side. Press I: the Measure tool opens. Click an edge, that is, one side of the plate: its length appears (display: check on your screen). Measure a vertical edge: 4 mm. Also measure the two long sides: 40 and 30 mm. Then close the Measure tool."
+                  "instruction": "Turn the view with the right button and look at your plate from the side. Press I: the Measure tool opens. Click an edge, that is, one side of the plate: its length appears (display: check on your screen). Measure a vertical edge: 4 mm. Also measure the two long sides: 40 and 30 mm. Then close the Measure tool.",
+                  "figure": {
+                    "file": "figures/add-thickness-measure-edges-en.svg",
+                    "alt": "The plate in perspective. A vertical edge, a short side of the plate, is marked: 4 mm. The two long sides are dimensioned 40 mm and 30 mm."
+                  }
                 },
                 {
                   "title": "Keep the proof",
@@ -322,7 +354,11 @@
                 },
                 {
                   "title": "Rouvrir l’extrusion",
-                  "instruction": "En bas de la fenêtre, dans l’Historique, double-clique sur l’étape de l’extrusion (son nom ressemble à Extrude1 : à vérifier à l’écran). La pièce revient à cette étape et la fenêtre de l’Extrusion s’ouvre."
+                  "instruction": "En bas de la fenêtre, dans l’Historique, double-clique sur l’étape de l’extrusion (son nom ressemble à Extrude1 : à vérifier à l’écran). La pièce revient à cette étape et la fenêtre de l’Extrusion s’ouvre.",
+                  "figure": {
+                    "file": "figures/change-your-mind-history-steps.svg",
+                    "alt": "L’Historique montre deux étapes dans l’ordre : 1, l’esquisse, puis 2, l’extrusion. L’étape de l’extrusion est entourée, le pointeur dessus : on la double-clique et la fenêtre de l’Extrusion s’ouvre."
+                  }
                 },
                 {
                   "title": "À toi de choisir",
@@ -360,7 +396,11 @@
                 },
                 {
                   "title": "Reopen the extrusion",
-                  "instruction": "At the bottom of the window, in the History, double-click the extrusion step (its name looks like Extrude1: check on your screen). The part goes back to that step and the Extrude window opens."
+                  "instruction": "At the bottom of the window, in the History, double-click the extrusion step (its name looks like Extrude1: check on your screen). The part goes back to that step and the Extrude window opens.",
+                  "figure": {
+                    "file": "figures/change-your-mind-history-steps-en.svg",
+                    "alt": "The History shows two steps in order: 1, the sketch, then 2, the extrusion. The extrusion step is circled, with the pointer on it: double-click it and the Extrude window opens."
+                  }
                 },
                 {
                   "title": "Your choice",
@@ -412,7 +452,11 @@
                 },
                 {
                   "title": "Placer le centre",
-                  "instruction": "Appuie sur D : c’est l’outil Cote d’esquisse. Clique sur le centre du cercle, puis sur le côté gauche du rectangle. Clique à côté pour poser la cote, tape 20 et appuie sur Entrée. Si une case s’ouvre tout de suite, tape la valeur directement. Recommence avec le centre et le côté du bas : tape 15. 20, c’est la moitié de 40, et 15 la moitié de 30 : le cercle est au milieu."
+                  "instruction": "Appuie sur D : c’est l’outil Cote d’esquisse. Clique sur le centre du cercle, puis sur le côté gauche du rectangle. Clique à côté pour poser la cote, tape 20 et appuie sur Entrée. Si une case s’ouvre tout de suite, tape la valeur directement. Recommence avec le centre et le côté du bas : tape 15. 20, c’est la moitié de 40, et 15 la moitié de 30 : le cercle est au milieu.",
+                  "figure": {
+                    "file": "figures/place-a-hole-centre-dimensions.svg",
+                    "alt": "Vue à plat du rectangle et du cercle de Ø 10 mm, son centre marqué. Une cote de 20 mm va du côté gauche au centre, une cote de 15 mm du côté du bas au centre."
+                  }
                 },
                 {
                   "title": "À toi de choisir",
@@ -424,7 +468,11 @@
                 },
                 {
                   "title": "Voir le trou",
-                  "instruction": "Clique sur Terminer l’esquisse. Le cercle est une île au milieu du rectangle : l’extrusion la laisse vide, et le trou apparaît. S’il n’apparaît pas, double-clique sur l’extrusion dans l’Historique, clique dans la plaque autour du cercle, puis appuie sur Entrée (à vérifier à l’écran)."
+                  "instruction": "Clique sur Terminer l’esquisse. Le cercle est une île au milieu du rectangle : l’extrusion la laisse vide, et le trou apparaît. S’il n’apparaît pas, double-clique sur l’extrusion dans l’Historique, clique dans la plaque autour du cercle, puis appuie sur Entrée (à vérifier à l’écran).",
+                  "figure": {
+                    "file": "figures/place-a-hole-island.svg",
+                    "alt": "À gauche, l’esquisse : le cercle est une île au milieu du rectangle. Une flèche mène à la plaque en perspective, à droite : l’extrusion a laissé l’île vide, et le trou apparaît."
+                  }
                 },
                 {
                   "title": "Mesurer le trou",
@@ -466,7 +514,11 @@
                 },
                 {
                   "title": "Place the centre",
-                  "instruction": "Press D: this is the Sketch Dimension tool. Click the centre of the circle, then the left side of the rectangle. Click next to them to place the dimension, type 20 and press Enter. If a box opens straight away, type the value directly. Do it again with the centre and the bottom side: type 15. 20 is half of 40, and 15 is half of 30: the circle is in the middle."
+                  "instruction": "Press D: this is the Sketch Dimension tool. Click the centre of the circle, then the left side of the rectangle. Click next to them to place the dimension, type 20 and press Enter. If a box opens straight away, type the value directly. Do it again with the centre and the bottom side: type 15. 20 is half of 40, and 15 is half of 30: the circle is in the middle.",
+                  "figure": {
+                    "file": "figures/place-a-hole-centre-dimensions-en.svg",
+                    "alt": "Flat view of the rectangle and the Ø 10 mm circle, its centre marked. A 20 mm dimension runs from the left side to the centre, a 15 mm dimension from the bottom side to the centre."
+                  }
                 },
                 {
                   "title": "Your choice",
@@ -478,7 +530,11 @@
                 },
                 {
                   "title": "See the hole",
-                  "instruction": "Click Finish Sketch. The circle is an island in the middle of the rectangle: the extrusion leaves it empty, and the hole appears. If it does not appear, double-click the extrusion in the History, click in the plate around the circle, then press Enter (check on your screen)."
+                  "instruction": "Click Finish Sketch. The circle is an island in the middle of the rectangle: the extrusion leaves it empty, and the hole appears. If it does not appear, double-click the extrusion in the History, click in the plate around the circle, then press Enter (check on your screen).",
+                  "figure": {
+                    "file": "figures/place-a-hole-island-en.svg",
+                    "alt": "On the left, the sketch: the circle is an island in the middle of the rectangle. An arrow leads to the plate in perspective, on the right: the extrusion left the island empty, and the hole appears."
+                  }
                 },
                 {
                   "title": "Measure the hole",
@@ -531,7 +587,11 @@
                 },
                 {
                   "title": "Choisir les arêtes",
-                  "instruction": "Appuie sur F : c’est l’outil Congé. Clique sur les quatre arêtes verticales des coins, les petits bords de 4 mm de haut. Fais tourner la vue pour atteindre le coin caché derrière."
+                  "instruction": "Appuie sur F : c’est l’outil Congé. Clique sur les quatre arêtes verticales des coins, les petits bords de 4 mm de haut. Fais tourner la vue pour atteindre le coin caché derrière.",
+                  "figure": {
+                    "file": "figures/round-the-corners-vertical-edges.svg",
+                    "alt": "La plaque en perspective. Ses quatre arêtes verticales de coin, de 4 mm de haut, sont marquées d’un trait épais. Celle du coin caché derrière est en pointillé : on tourne la vue pour l’atteindre."
+                  }
                 },
                 {
                   "title": "À toi de choisir",
@@ -569,7 +629,11 @@
                 },
                 {
                   "title": "Choose the edges",
-                  "instruction": "Press F: this is the Fillet tool. Click the four vertical corner edges, the short edges 4 mm high. Turn the view to reach the corner hidden at the back."
+                  "instruction": "Press F: this is the Fillet tool. Click the four vertical corner edges, the short edges 4 mm high. Turn the view to reach the corner hidden at the back.",
+                  "figure": {
+                    "file": "figures/round-the-corners-vertical-edges-en.svg",
+                    "alt": "The plate in perspective. Its four vertical corner edges, 4 mm high, are marked with a thick line. The one at the corner hidden at the back is dotted: turn the view to reach it."
+                  }
                 },
                 {
                   "title": "Your choice",
@@ -621,7 +685,11 @@
                 },
                 {
                   "title": "Placer le petit cercle",
-                  "instruction": "Appuie sur C. Clique dans la plaque, à un doigt du bord choisi, tape 4 pour le diamètre, puis clique. Appuie sur D, la Cote d’esquisse : place le centre à 5 mm du bord gauche, ou du bord droit si tu as choisi la droite, puis à 15 mm du bord du bas. Clique sur Terminer l’esquisse."
+                  "instruction": "Appuie sur C. Clique dans la plaque, à un doigt du bord choisi, tape 4 pour le diamètre, puis clique. Appuie sur D, la Cote d’esquisse : place le centre à 5 mm du bord gauche, ou du bord droit si tu as choisi la droite, puis à 15 mm du bord du bas. Clique sur Terminer l’esquisse.",
+                  "figure": {
+                    "file": "figures/drill-a-face-hole-side.svg",
+                    "alt": "Vue de dessus de la plaque aux coins arrondis. Le cercle de Ø 4 mm a deux places possibles en pointillé, à gauche ou à droite : il va du côté choisi. Son centre est à 5 mm du bord choisi et à 15 mm du bord du bas."
+                  }
                 },
                 {
                   "title": "Pause des yeux",
@@ -629,7 +697,11 @@
                 },
                 {
                   "title": "Couper à travers tout",
-                  "instruction": "Appuie sur E et clique dans le petit cercle. Si l’aperçu montre une tige qui monte, tire la flèche vers le bas, dans la plaque. SolidCraft choisit alors seul l’opération : vérifie que Couper est sélectionné. Choisis ensuite l’Étendue À travers tout (à vérifier à l’écran). Appuie sur Entrée."
+                  "instruction": "Appuie sur E et clique dans le petit cercle. Si l’aperçu montre une tige qui monte, tire la flèche vers le bas, dans la plaque. SolidCraft choisit alors seul l’opération : vérifie que Couper est sélectionné. Choisis ensuite l’Étendue À travers tout (à vérifier à l’écran). Appuie sur Entrée.",
+                  "figure": {
+                    "file": "figures/drill-a-face-cut-down.svg",
+                    "alt": "Vue de côté de la plaque. 1 : l’aperçu montre une tige qui monte au-dessus de la plaque. 2 : la flèche tirée vers le bas traverse la plaque, coupée de part en part. On vérifie ensuite Couper et l’Étendue À travers tout."
+                  }
                 },
                 {
                   "title": "Mesurer",
@@ -671,7 +743,11 @@
                 },
                 {
                   "title": "Place the small circle",
-                  "instruction": "Press C. Click in the plate, a finger’s width from the side you chose, type 4 for the diameter, then click. Press D, the Sketch Dimension tool: place the centre 5 mm from the left edge, or from the right edge if you chose the right, then 15 mm from the bottom edge. Click Finish Sketch."
+                  "instruction": "Press C. Click in the plate, a finger’s width from the side you chose, type 4 for the diameter, then click. Press D, the Sketch Dimension tool: place the centre 5 mm from the left edge, or from the right edge if you chose the right, then 15 mm from the bottom edge. Click Finish Sketch.",
+                  "figure": {
+                    "file": "figures/drill-a-face-hole-side-en.svg",
+                    "alt": "Top view of the plate with rounded corners. The Ø 4 mm circle has two possible places, dashed, left or right: it goes on the side you chose. Its centre is 5 mm from that edge and 15 mm from the bottom edge."
+                  }
                 },
                 {
                   "title": "Eye break",
@@ -679,7 +755,11 @@
                 },
                 {
                   "title": "Cut through all",
-                  "instruction": "Press E and click inside the small circle. If the preview shows a rod going up, drag the arrow down, into the plate. SolidCraft then picks the operation by itself: check that Cut is selected. Then choose the Extent Through all (check on your screen). Press Enter."
+                  "instruction": "Press E and click inside the small circle. If the preview shows a rod going up, drag the arrow down, into the plate. SolidCraft then picks the operation by itself: check that Cut is selected. Then choose the Extent Through all (check on your screen). Press Enter.",
+                  "figure": {
+                    "file": "figures/drill-a-face-cut-down-en.svg",
+                    "alt": "Side view of the plate. 1: the preview shows a rod going up above the plate. 2: the arrow dragged down goes through the plate, cut right through. Then check Cut and the Extent Through all."
+                  }
                 },
                 {
                   "title": "Measure",
@@ -744,7 +824,11 @@
                 },
                 {
                   "title": "Le trou de l’anneau",
-                  "instruction": "Fais une Nouvelle esquisse sur la face du dessus. Dessine un Cercle de diamètre 5. Avec la Cote d’esquisse, place son centre à 6 mm du petit côté choisi et à 10 mm du bord du bas. Clique sur Terminer l’esquisse. Avec l’Extrusion, tire la flèche vers le bas dans la plaque, vérifie que Couper est sélectionné et coupe À travers tout."
+                  "instruction": "Fais une Nouvelle esquisse sur la face du dessus. Dessine un Cercle de diamètre 5. Avec la Cote d’esquisse, place son centre à 6 mm du petit côté choisi et à 10 mm du bord du bas. Clique sur Terminer l’esquisse. Avec l’Extrusion, tire la flèche vers le bas dans la plaque, vérifie que Couper est sélectionné et coupe À travers tout.",
+                  "figure": {
+                    "file": "figures/build-the-keyring-ring-hole.svg",
+                    "alt": "Vue de dessus du porte-clés aux coins arrondis. Le trou de Ø 5 mm a deux places possibles en pointillé, à gauche ou à droite : il va du côté choisi. Son centre est à 6 mm de ce petit côté et à 10 mm du bord du bas."
+                  }
                 },
                 {
                   "title": "Mesurer",
@@ -790,7 +874,11 @@
                 },
                 {
                   "title": "The ring hole",
-                  "instruction": "Make a New Sketch on the top face. Draw a Circle with a diameter of 5. With Sketch Dimension, place its centre 6 mm from the short side you chose and 10 mm from the bottom edge. Click Finish Sketch. With Extrude, drag the arrow down into the plate, check that Cut is selected and cut Through all."
+                  "instruction": "Make a New Sketch on the top face. Draw a Circle with a diameter of 5. With Sketch Dimension, place its centre 6 mm from the short side you chose and 10 mm from the bottom edge. Click Finish Sketch. With Extrude, drag the arrow down into the plate, check that Cut is selected and cut Through all.",
+                  "figure": {
+                    "file": "figures/build-the-keyring-ring-hole-en.svg",
+                    "alt": "Top view of the keyring with rounded corners. The Ø 5 mm hole has two possible places, dashed, left or right: it goes on the side you chose. Its centre is 6 mm from that short side and 10 mm from the bottom edge."
+                  }
                 },
                 {
                   "title": "Measure",

@@ -225,6 +225,42 @@ Il faut ensuite la relecture de `pedagogy-reviewer` et la décision d’Aurélie
 11. **Préréglage des noms de plans** (Préférences › Interface › Origin plane names) : il peut changer « Dessus ».
 12. **Âge** : confirmer `age` = 10 dans `GET /api/v1/me`.
 
+## Schémas
+
+Onze schémas SVG dans `figures/`, chacun avec sa variante `-en.svg`, déclarés par le champ `figure` de onze étapes. Ils montrent des concepts génériques et cotés (pavé, souris, esquisse, extrusion, Historique, trou, congé, perçage d’une face) : aucun ne reproduit l’interface de SolidCraft (panneaux, icônes, disposition, couleurs). Les seuls noms d’outils ou de réglages sont ceux du texte : Historique, Extrusion, Couper, Étendue, À travers tout (History, Extrude, Cut, Extent, Through all). Toutes les cotes viennent de l’étape ou de sa leçon.
+
+| Fichier                                 | Leçon, étape                                 | Ce qu’il montre                                                                                                   |
+| --------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `look-around-box-dimensions`            | `look-around`, « Objectif »                  | le pavé en perspective, coté 30 mm sur le devant, 20 mm sur le côté et 10 mm de haut                              |
+| `look-around-mouse-moves`               | `look-around`, « Tourner, déplacer, zoomer » | trois souris : bouton droit enfoncé et glisser, la vue tourne ; molette enfoncée et glisser ; molette tournée     |
+| `my-first-sketch-rectangle-from-origin` | `my-first-sketch`, « Dessiner le rectangle » | rectangle de 40 × 30 mm, coin en bas à gauche sur l’origine ; ce qu’on tape : 40, Tab, 30, Entrée                 |
+| `add-thickness-measure-edges`           | `add-thickness`, « Mesurer la plaque »       | la plaque : une arête verticale marquée, 4 mm ; les deux grands côtés, 40 et 30 mm                                |
+| `change-your-mind-history-steps`        | `change-your-mind`, « Rouvrir l’extrusion »  | l’Historique dans l’ordre, 1 esquisse puis 2 extrusion ; l’extrusion entourée, à double-cliquer                   |
+| `place-a-hole-centre-dimensions`        | `place-a-hole`, « Placer le centre »         | le cercle de Ø 10 mm, son centre à 20 mm du côté gauche et à 15 mm du côté du bas                                 |
+| `place-a-hole-island`                   | `place-a-hole`, « Voir le trou »             | l’esquisse, le cercle en île au milieu du rectangle, puis la plaque où l’extrusion l’a laissée vide               |
+| `round-the-corners-vertical-edges`      | `round-the-corners`, « Choisir les arêtes »  | les quatre arêtes verticales des coins, 4 mm de haut, celle du coin caché derrière en pointillé                   |
+| `drill-a-face-hole-side`                | `drill-a-face`, « Placer le petit cercle »   | vue de dessus : deux places en pointillé, à gauche ou à droite, pour le Ø 4 mm ; 5 mm du bord, 15 mm du bas       |
+| `drill-a-face-cut-down`                 | `drill-a-face`, « Couper à travers tout »    | vue de côté : la tige qui monte, puis la flèche tirée vers le bas qui traverse la plaque ; Couper, À travers tout |
+| `build-the-keyring-ring-hole`           | `build-the-keyring`, « Le trou de l’anneau » | vue de dessus : deux places en pointillé pour le Ø 5 mm ; 6 mm du petit côté choisi, 10 mm du bord du bas         |
+
+Ce que les schémas ne donnent pas :
+
+- aucun choix de l’enfant : les étapes « À toi de choisir » n’ont pas de schéma, et les deux schémas de trou dessinent les deux côtés possibles, en pointillé, sans en préférer un ;
+- ni la taille de la deuxième boîte, ni l’épaisseur de la variante, ni le rayon du congé : les coins arrondis de `drill-a-face-hole-side` ne portent pas de valeur ;
+- ni le grand côté droit de 42 mm, ni les longueurs droites de 36, 34 ou 32 mm, ni la raison des cotes de 20 et 15 mm (le cercle au milieu), que demandent les quiz de `build-the-keyring`, `round-the-corners` et `place-a-hole` ;
+- rien pour les deux étapes « Pour l’adulte » de `look-around` (installation, verrouillage) ni pour `prepare-to-print` : l’export et l’aperçu de Prométhée n’ont pas de geste ambigu à montrer.
+
+Textes : aucun texte n’est révisé. Les titres, l’ordre et le nombre d’étapes ne changent pas. Aucun quiz n’est touché : il n’y a pas de commande `content:publish-quiz … --revise` à lancer.
+
+Publication par révision, après les relectures et sur GO d’Aurélien, depuis la racine. Comme le dit le `README.md` racine (« Figures des étapes »), un APK construit avant les figures refuse toute leçon qui en porte une : publier seulement quand le nouvel APK est installé sur les téléphones de la famille.
+
+```sh
+git show 17f7106:content/solidcraft-first-steps/course.json > data/solidcraft-first-steps-avant.json
+pnpm content:publish content/solidcraft-first-steps/course.json --revise-from data/solidcraft-first-steps-avant.json
+```
+
+La base `17f7106` a la même empreinte que la version en production (`f284a2c2…`).
+
 ## Sources
 
 **Internes**
