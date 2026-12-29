@@ -35,11 +35,11 @@
               "steps": [
                 {
                   "title": "Pour l’adulte, avant la séance : installer",
-                  "instruction": "Pour l’adulte. Lisez cette étape et la suivante seul, avant la première séance : elles ne comptent pas dans la durée de la leçon. Aucune connaissance en 3D n’est nécessaire. Tous les gestes décrits sont les vôtres, pas ceux de l’enfant.\n\nSolidCraft est un logiciel de conception 3D gratuit et libre (licence MIT ou Apache-2.0), utilisable sans compte. Il change très souvent : installez la dernière version stable, jamais une version « nightly », « rc » ou « edge ». Les leçons ne citent pas de numéro de version. Si un bouton a bougé, la touche S ouvre Rechercher des commandes : tapez le nom de l’outil.\n\nLa voie par défaut est l’application de bureau. Téléchargez-la uniquement depuis la page des versions du dépôt officiel, github.com/tangency-labs/solidcraft/releases, jamais depuis un autre site. Ces versions ne sont pas signées : l’alerte du système est attendue pour ce fichier-là, et seulement pour lui ; ne contournez jamais une alerte pour un fichier venu d’ailleurs. Avant le premier lancement, posez la politique avec au moins ces valeurs : UsageStatistics 0, CheckForUpdates 0, AiFeatures 0, AgentControl 0, ConnectAiApps 0, AllowEasyPrint 0, AllowProblemReports 0, ShowDiscordButton 0, Language \"fr\", DefaultUnits \"mm\".\n- Sous Linux, dans /etc/solidcraft/policy.json, propriétaire root et droits 644, sinon le fichier est ignoré. Il est sans effet avec Flatpak ou Snap : prenez le .deb, le .rpm ou l’AppImage.\n- Sous Windows, dans le registre, sous HKEY_LOCAL_MACHINE\\Software\\Policies\\SolidCraft, en suivant le guide officiel « Managed deployment » du dépôt, qui fournit les modèles ADMX et le type de chaque valeur.\n- Sous macOS, dans un profil de configuration, décrit dans le même guide.\n\nSi l’installateur propose de lancer SolidCraft à la fin, décochez cette case : la politique doit être en place avant le premier lancement. Sous Windows, SmartScreen bloque le lancement : vous seul cliquez sur « Informations complémentaires » puis « Exécuter quand même ». Sous macOS, une fois le profil installé, faites clic droit › Ouvrir (sur un macOS récent, le geste peut passer par Réglages Système › Confidentialité et sécurité : à vérifier à l’écran). Sur Mac, là où les leçons disent Ctrl, l’enfant appuie sur Cmd (⌘).\n\nAvec CheckForUpdates à 0, SolidCraft ne cherche plus ses mises à jour. Revenez sur la page officielle des versions pour chaque nouvelle version stable : notez dans votre agenda de la consulter une fois par mois."
+                  "instruction": "Pour l’adulte. Lisez cette étape et la suivante seul, avant la première séance : elles ne comptent pas dans la durée de la leçon. Aucune connaissance en 3D n’est nécessaire. Tous les gestes décrits sont les vôtres, pas ceux de l’enfant.\n\nSolidCraft est un logiciel de conception 3D gratuit et libre (licence MIT ou Apache-2.0), utilisable sans compte. Il change très souvent : installez la dernière version stable, jamais une version « nightly », « rc » ou « edge ». Les leçons ne citent pas de numéro de version. Si un bouton a bougé, la touche S ouvre Rechercher des commandes : tapez le nom de l’outil.\n\nLa voie par défaut est l’application de bureau. Téléchargez-la uniquement depuis la page des versions du dépôt officiel, github.com/tangency-labs/solidcraft/releases, jamais depuis un autre site. Ces versions ne sont pas signées : l’alerte du système est attendue pour ce fichier-là, et seulement pour lui ; ne contournez jamais une alerte pour un fichier venu d’ailleurs. Avant le premier lancement, posez la politique avec au moins ces valeurs : UsageStatistics 0, CheckForUpdates 0, AiFeatures 0, AgentControl 0, ConnectAiApps 0, AllowEasyPrint 0, AllowProblemReports 0, ShowDiscordButton 0, ShowDonateButton 0, AllowCrashReports 0, Language \"fr\", DefaultUnits \"mm\".\n- Sous Linux, dans /etc/solidcraft/policy.json, propriétaire root et droits 644, sinon le fichier est ignoré. Il est sans effet avec Flatpak ou Snap : prenez le .deb, le .rpm ou l’AppImage.\n- Sous Windows, dans le registre, sous HKEY_LOCAL_MACHINE\\Software\\Policies\\SolidCraft, en suivant le guide officiel « Managed deployment » du dépôt, qui fournit les modèles ADMX et le type de chaque valeur.\n- Sous macOS, dans un profil de configuration, décrit dans le même guide.\n\nSi l’installateur propose de lancer SolidCraft à la fin, décochez cette case : la politique doit être en place avant le premier lancement. Sous Windows, SmartScreen bloque le lancement : vous seul cliquez sur « Informations complémentaires » puis « Exécuter quand même ». Sous macOS, une fois le profil installé, faites clic droit › Ouvrir (sur un macOS récent, le geste peut passer par Réglages Système › Confidentialité et sécurité : à vérifier à l’écran). Sur Mac, là où les leçons disent Ctrl, l’enfant appuie sur Cmd (⌘).\n\nAvec CheckForUpdates à 0, SolidCraft ne cherche plus ses mises à jour. Revenez sur la page officielle des versions pour chaque nouvelle version stable : notez dans votre agenda de la consulter une fois par mois."
                 },
                 {
                   "title": "Pour l’adulte, avant la séance : verrouiller",
-                  "instruction": "Pour l’adulte. Ouvrez SolidCraft une première fois sans l’enfant. Sur l’application de bureau, vérifiez à l’écran que la notice des statistiques, l’assistant IA et le bouton Discord n’apparaissent pas. S’ils apparaissent, la politique n’est pas appliquée : pas de séance tant que ce n’est pas corrigé. Ne cliquez jamais sur OK dans cette notice : c’est OK qui active l’envoi. Vérifiez aussi que l’interface est en français et l’unité en millimètres. Sur un ordinateur lent, Préférences › Graphisme propose un rendu « Classic » (à vérifier à l’écran).\n\nLe navigateur est une option future, quand l’atelier aura sa propre instance SolidCraft. Si l’atelier n’en a pas encore, prenez l’application de bureau : n’utilisez pas l’instance publique solidcraft.io/app. Avec une instance de l’atelier, prenez Chrome ou Edge : ils enregistrent de vrais fichiers .sc avec Enregistrer sous… ; c’est vous qui accordez l’autorisation d’écrire, pour le dossier Prométhée-3D seulement ; elle est redemandée après un rechargement. Le navigateur ne lit aucune politique : à la notice des statistiques, cliquez sur « Paramètres » et désactivez « Partager des statistiques d’utilisation anonymes ». Ce réglage se perd si les données du site sont effacées : revérifiez-le alors. Dans le navigateur, l’assistant IA, EasyPrint, Discord et les rapports de problème ne sont pas coupés : seule la consigne de l’enfant les écarte. Restez à portée de voix pendant la séance. Évitez Firefox et Safari, qui gardent les conceptions dans le stockage du site ; si vous n’avez pas le choix, l’enfant fait Fichier › Télécharger la conception à la fin de chaque leçon.\n\nFaites un essai de cinq minutes : Nouvelle conception en millimètres, touche S, tapez « boîte » puis Entrée. Notez les noms des cases qui s’affichent : la leçon 1 les décrit sans avoir pu les voir.\n\nPréparez un dossier Prométhée-3D, une souris à trois boutons (la molette enfoncée sert de bouton du milieu) et une feuille ou le carnet d’atelier. L’enfant n’a besoin d’aucun compte en ligne. Les noms de fichiers ne portent pas son prénom. L’assistant IA, EasyPrint (qui envoie le modèle vers le site Printables), Discord et les rapports de problème ne servent pas dans ce parcours. Une leçon par séance : à la fin, l’enfant quitte l’écran pour faire autre chose."
+                  "instruction": "Pour l’adulte. Ouvrez SolidCraft une première fois sans l’enfant. Sur l’application de bureau, vérifiez à l’écran que la notice des statistiques, l’assistant IA, le bouton Discord et le bouton Faire un don n’apparaissent pas. S’ils apparaissent, la politique n’est pas appliquée : pas de séance tant que ce n’est pas corrigé. Ne cliquez jamais sur OK dans cette notice : c’est OK qui active l’envoi. Vérifiez aussi que l’interface est en français et l’unité en millimètres. Sur un ordinateur lent, Préférences › Graphisme propose un rendu « Classic » (à vérifier à l’écran).\n\nLe navigateur est une option future, quand l’atelier aura sa propre instance SolidCraft. Si l’atelier n’en a pas encore, prenez l’application de bureau : n’utilisez pas l’instance publique solidcraft.io/app. Avec une instance de l’atelier, prenez Chrome ou Edge : ils enregistrent de vrais fichiers .sc avec Enregistrer sous… ; c’est vous qui accordez l’autorisation d’écrire, pour le dossier Prométhée-3D seulement ; elle est redemandée après un rechargement. Le navigateur ne lit aucune politique : à la notice des statistiques, cliquez sur « Paramètres » et désactivez « Partager des statistiques d’utilisation anonymes ». Ce réglage se perd si les données du site sont effacées : revérifiez-le alors. Dans le navigateur, l’assistant IA, EasyPrint, Discord et les rapports de problème ne sont pas coupés : seule la consigne de l’enfant les écarte. Restez à portée de voix pendant la séance. Évitez Firefox et Safari, qui gardent les conceptions dans le stockage du site ; si vous n’avez pas le choix, l’enfant fait Fichier › Télécharger la conception à la fin de chaque leçon.\n\nFaites un essai de cinq minutes : Nouvelle conception en millimètres, touche S, tapez « boîte » puis Entrée. Notez les noms des cases qui s’affichent : la leçon 1 les décrit sans avoir pu les voir.\n\nPréparez un dossier Prométhée-3D, une souris à trois boutons (la molette enfoncée sert de bouton du milieu) et une feuille ou le carnet d’atelier. L’enfant n’a besoin d’aucun compte en ligne. Les noms de fichiers ne portent pas son prénom. L’assistant IA, EasyPrint (qui envoie le modèle vers le site Printables), Discord et les rapports de problème ne servent pas dans ce parcours. Une leçon par séance : à la fin, l’enfant quitte l’écran pour faire autre chose."
                 },
                 {
                   "title": "Objectif",
@@ -66,7 +66,7 @@
                   "instruction": "Garde le bouton droit de la souris enfoncé et fais glisser : la vue tourne autour de la boîte. Fais pareil avec la molette enfoncée : la vue se déplace. Fais tourner la molette : tu zoomes. Regarde la boîte par-dessous. Pour revenir, clique sur la petite maison au-dessus des axes : c’est la vue d’accueil.",
                   "figure": {
                     "file": "figures/look-around-mouse-moves.svg",
-                    "alt": "Trois souris vues de dessus. Bouton droit enfoncé et souris glissée : la vue tourne. Molette enfoncée et souris glissée : la vue se déplace. Molette qu’on fait tourner : tu zoomes."
+                    "alt": "Trois souris vues de dessus. Bouton droit gardé enfoncé et souris glissée : la vue tourne. Molette enfoncée et souris glissée : la vue se déplace. Une flèche courbe au-dessus de la molette qu’on fait tourner : tu zoomes."
                   }
                 },
                 {
@@ -79,7 +79,7 @@
                 },
                 {
                   "title": "Vérifier le résultat",
-                  "instruction": "Résultat attendu. Le fichier lecon1-pave.sc contient une seule boîte de 30 × 20 × 10 mm. Tu sais tourner autour, zoomer et revenir à la vue d’accueil.\n\nRaconte à l’adulte, si tu veux : quel geste de souris était le plus facile ?"
+                  "instruction": "Résultat attendu. Le fichier lecon1-pave.sc contient une seule boîte de 30 × 20 × 10 mm. Tu sais tourner autour, zoomer et revenir à la vue d’accueil.\n\nRaconte à l’adulte, si tu veux : quel geste de souris était le plus facile ?\n\nAvant la leçon suivante, fais une pause loin de l’écran."
                 }
               ]
             },
@@ -89,11 +89,11 @@
               "steps": [
                 {
                   "title": "For the adult, before the session: install",
-                  "instruction": "For the adult. Read this step and the next one alone, before the first session: they do not count in the lesson time. No 3D knowledge is needed. All the actions described are yours, not the child’s.\n\nSolidCraft is free and open 3D design software (MIT or Apache-2.0 licence) that works without an account. It changes very often: install the latest stable release, never a “nightly”, “rc” or “edge” build. The lessons do not quote a version number. If a button has moved, the S key opens Search commands: type the tool’s name.\n\nThe default route is the desktop app. Download it only from the releases page of the official repository, github.com/tangency-labs/solidcraft/releases, never from another site. These releases are not signed: the system warning is expected for that file, and only for that file; never bypass a warning for a file that came from anywhere else. Before the first launch, set the policy with at least these values: UsageStatistics 0, CheckForUpdates 0, AiFeatures 0, AgentControl 0, ConnectAiApps 0, AllowEasyPrint 0, AllowProblemReports 0, ShowDiscordButton 0, Language \"en\", DefaultUnits \"mm\".\n- On Linux, in /etc/solidcraft/policy.json, owned by root with permissions 644, otherwise the file is ignored. It has no effect with Flatpak or Snap: use the .deb, the .rpm or the AppImage.\n- On Windows, in the registry, under HKEY_LOCAL_MACHINE\\Software\\Policies\\SolidCraft, following the official “Managed deployment” guide in the repository, which provides the ADMX templates and the type of each value.\n- On macOS, in a configuration profile, described in the same guide.\n\nIf the installer offers to launch SolidCraft at the end, untick that box: the policy must be in place before the first launch. On Windows, SmartScreen blocks the launch: only you click “More info” then “Run anyway”. On macOS, once the profile is installed, right-click › Open (on a recent macOS, this may go through System Settings › Privacy & Security: check on your screen). On a Mac, where the lessons say Ctrl, the child presses Cmd (⌘).\n\nWith CheckForUpdates at 0, SolidCraft no longer looks for updates. Come back to the official releases page for each new stable release; put a monthly reminder in your calendar to check it."
+                  "instruction": "For the adult. Read this step and the next one alone, before the first session: they do not count in the lesson time. No 3D knowledge is needed. All the actions described are yours, not the child’s.\n\nSolidCraft is free and open 3D design software (MIT or Apache-2.0 licence) that works without an account. It changes very often: install the latest stable release, never a “nightly”, “rc” or “edge” build. The lessons do not quote a version number. If a button has moved, the S key opens Search commands: type the tool’s name.\n\nThe default route is the desktop app. Download it only from the releases page of the official repository, github.com/tangency-labs/solidcraft/releases, never from another site. These releases are not signed: the system warning is expected for that file, and only for that file; never bypass a warning for a file that came from anywhere else. Before the first launch, set the policy with at least these values: UsageStatistics 0, CheckForUpdates 0, AiFeatures 0, AgentControl 0, ConnectAiApps 0, AllowEasyPrint 0, AllowProblemReports 0, ShowDiscordButton 0, ShowDonateButton 0, AllowCrashReports 0, Language \"en\", DefaultUnits \"mm\".\n- On Linux, in /etc/solidcraft/policy.json, owned by root with permissions 644, otherwise the file is ignored. It has no effect with Flatpak or Snap: use the .deb, the .rpm or the AppImage.\n- On Windows, in the registry, under HKEY_LOCAL_MACHINE\\Software\\Policies\\SolidCraft, following the official “Managed deployment” guide in the repository, which provides the ADMX templates and the type of each value.\n- On macOS, in a configuration profile, described in the same guide.\n\nIf the installer offers to launch SolidCraft at the end, untick that box: the policy must be in place before the first launch. On Windows, SmartScreen blocks the launch: only you click “More info” then “Run anyway”. On macOS, once the profile is installed, right-click › Open (on a recent macOS, this may go through System Settings › Privacy & Security: check on your screen). On a Mac, where the lessons say Ctrl, the child presses Cmd (⌘).\n\nWith CheckForUpdates at 0, SolidCraft no longer looks for updates. Come back to the official releases page for each new stable release; put a monthly reminder in your calendar to check it."
                 },
                 {
                   "title": "For the adult, before the session: lock down",
-                  "instruction": "For the adult. Open SolidCraft once without the child. In the desktop app, check on screen that the statistics notice, the AI assistant and the Discord button do not appear. If they do, the policy is not applied: no session until it is fixed. Never click OK in that notice: OK is what turns sending on. Also check the interface language and that the unit is millimetres. On a slow computer, Preferences › Graphics offers a “Classic” renderer (check on your screen).\n\nThe browser is a future option, once the workshop has its own SolidCraft instance. If the workshop does not have one yet, use the desktop app: do not use the public instance solidcraft.io/app. With a workshop instance, use Chrome or Edge: they save real .sc files with Save As…; you are the one who grants write permission, for the Prométhée-3D folder only; it is asked again after a reload. The browser reads no policy: when the statistics notice appears, click “Settings” and turn off “Share anonymous usage statistics”. This setting is lost if the site’s data is cleared: check it again then. In the browser, the AI assistant, EasyPrint, Discord and problem reports are not switched off: only the child’s instructions keep them away. Stay within earshot during the session. Avoid Firefox and Safari, which keep designs in the site’s storage; if you have no choice, the child uses File › Download design at the end of every lesson.\n\nDo a five-minute trial: New design (in millimetres), S key, type “box”, then Enter. Write down the names of the fields that appear: lesson 1 describes them without having seen them.\n\nPrepare a Prométhée-3D folder, a three-button mouse (pressing the wheel acts as the middle button) and a sheet of paper or the workshop notebook. The child needs no online account. File names never include their first name. The AI assistant, EasyPrint (which sends the model to the Printables website), Discord and problem reports are not used in this course. One lesson per session: at the end, the child leaves the screen to do something else."
+                  "instruction": "For the adult. Open SolidCraft once without the child. In the desktop app, check on screen that the statistics notice, the AI assistant, the Discord button and the Donate button do not appear. If they do, the policy is not applied: no session until it is fixed. Never click OK in that notice: OK is what turns sending on. Also check the interface language and that the unit is millimetres. On a slow computer, Preferences › Graphics offers a “Classic” renderer (check on your screen).\n\nThe browser is a future option, once the workshop has its own SolidCraft instance. If the workshop does not have one yet, use the desktop app: do not use the public instance solidcraft.io/app. With a workshop instance, use Chrome or Edge: they save real .sc files with Save As…; you are the one who grants write permission, for the Prométhée-3D folder only; it is asked again after a reload. The browser reads no policy: when the statistics notice appears, click “Settings” and turn off “Share anonymous usage statistics”. This setting is lost if the site’s data is cleared: check it again then. In the browser, the AI assistant, EasyPrint, Discord and problem reports are not switched off: only the child’s instructions keep them away. Stay within earshot during the session. Avoid Firefox and Safari, which keep designs in the site’s storage; if you have no choice, the child uses File › Download design at the end of every lesson.\n\nDo a five-minute trial: New design (in millimetres), S key, type “box”, then Enter. Write down the names of the fields that appear: lesson 1 describes them without having seen them.\n\nPrepare a Prométhée-3D folder, a three-button mouse (pressing the wheel acts as the middle button) and a sheet of paper or the workshop notebook. The child needs no online account. File names never include their first name. The AI assistant, EasyPrint (which sends the model to the Printables website), Discord and problem reports are not used in this course. One lesson per session: at the end, the child leaves the screen to do something else."
                 },
                 {
                   "title": "Goal",
@@ -120,7 +120,7 @@
                   "instruction": "Hold down the right mouse button and drag: the view turns around the box. Do the same with the wheel pressed down: the view moves. Roll the wheel: you zoom. Look at the box from underneath. To go back, click the small house above the axes: that is the Home view.",
                   "figure": {
                     "file": "figures/look-around-mouse-moves-en.svg",
-                    "alt": "Three mice seen from above. Right button held down and mouse dragged: the view turns. Wheel pressed down and mouse dragged: the view moves. Wheel rolled: you zoom."
+                    "alt": "Three mice seen from above. Right button held down and mouse dragged: the view turns. Wheel pressed down and mouse dragged: the view moves. A curved arrow above the wheel being rolled: you zoom."
                   }
                 },
                 {
@@ -133,7 +133,7 @@
                 },
                 {
                   "title": "Check the result",
-                  "instruction": "Expected result. The file lesson1-box.sc contains a single 30 × 20 × 10 mm box. You can turn around it, zoom and go back to the Home view.\n\nTell the adult, if you like: which mouse gesture was the easiest?"
+                  "instruction": "Expected result. The file lesson1-box.sc contains a single 30 × 20 × 10 mm box. You can turn around it, zoom and go back to the Home view.\n\nTell the adult, if you like: which mouse gesture was the easiest?\n\nBefore the next lesson, take a break away from the screen."
                 }
               ]
             }
@@ -181,7 +181,7 @@
                 },
                 {
                   "title": "Vérifier le résultat",
-                  "instruction": "Résultat attendu. Dans le Navigateur, à gauche, ton fichier contient Esquisse1 (à vérifier à l’écran) : un rectangle de 40 × 30 mm, entièrement contraint, avec un coin sur l’origine.\n\nRaconte à l’adulte, si tu veux : à quoi pourrait servir ce rectangle ?"
+                  "instruction": "Résultat attendu. Dans le Navigateur, à gauche, ton fichier contient Esquisse1 (à vérifier à l’écran) : un rectangle de 40 × 30 mm, entièrement contraint, avec un coin sur l’origine.\n\nRaconte à l’adulte, si tu veux : à quoi pourrait servir ce rectangle ?\n\nAvant la leçon suivante, fais une pause loin de l’écran."
                 }
               ]
             },
@@ -223,7 +223,7 @@
                 },
                 {
                   "title": "Check the result",
-                  "instruction": "Expected result. In the Browser on the left, your file contains Sketch1 (check on your screen): a 40 × 30 mm rectangle, fully constrained, with one corner on the origin.\n\nTell the adult, if you like: what could this rectangle be used for?"
+                  "instruction": "Expected result. In the Browser on the left, your file contains Sketch1 (check on your screen): a 40 × 30 mm rectangle, fully constrained, with one corner on the origin.\n\nTell the adult, if you like: what could this rectangle be used for?\n\nBefore the next lesson, take a break away from the screen."
                 }
               ]
             }
@@ -284,7 +284,7 @@
                 },
                 {
                   "title": "Vérifier le résultat",
-                  "instruction": "Résultat attendu. lecon3-plaque.sc contient une plaque de 40 × 30 × 4 mm. En bas de la fenêtre, l’Historique (tu t’en serviras à la leçon suivante) montre deux étapes : l’esquisse, puis l’extrusion.\n\nRaconte à l’adulte, si tu veux : quel objet de la maison a la forme d’une plaque ?"
+                  "instruction": "Résultat attendu. lecon3-plaque.sc contient une plaque de 40 × 30 × 4 mm. En bas de la fenêtre, l’Historique (tu t’en serviras à la leçon suivante) montre deux étapes : l’esquisse, puis l’extrusion.\n\nRaconte à l’adulte, si tu veux : quel objet de la maison a la forme d’une plaque ?\n\nAvant la leçon suivante, fais une pause loin de l’écran."
                 }
               ]
             },
@@ -326,7 +326,7 @@
                 },
                 {
                   "title": "Check the result",
-                  "instruction": "Expected result. lesson3-plate.sc contains a 40 × 30 × 4 mm plate. At the bottom of the window, the History (you will use it in the next lesson) shows two steps: the sketch, then the extrusion.\n\nTell the adult, if you like: which object at home is shaped like a plate?"
+                  "instruction": "Expected result. lesson3-plate.sc contains a 40 × 30 × 4 mm plate. At the bottom of the window, the History (you will use it in the next lesson) shows two steps: the sketch, then the extrusion.\n\nTell the adult, if you like: which object at home is shaped like a plate?\n\nBefore the next lesson, take a break away from the screen."
                 }
               ]
             }
@@ -374,7 +374,7 @@
                 },
                 {
                   "title": "Vérifier le résultat",
-                  "instruction": "Résultat attendu. lecon4-plaque-variante.sc contient une plaque de 40 × 30 mm à l’épaisseur choisie. Ouvre lecon3-plaque.sc : cette plaque mesure toujours 4 mm.\n\nRaconte à l’adulte, si tu veux : pourquoi est-ce pratique de pouvoir changer d’avis ?"
+                  "instruction": "Résultat attendu. lecon4-plaque-variante.sc contient une plaque de 40 × 30 mm à l’épaisseur choisie. Ouvre lecon3-plaque.sc : cette plaque mesure toujours 4 mm.\n\nRaconte à l’adulte, si tu veux : pourquoi est-ce pratique de pouvoir changer d’avis ?\n\nAvant la leçon suivante, fais une pause loin de l’écran."
                 }
               ]
             },
@@ -416,7 +416,7 @@
                 },
                 {
                   "title": "Check the result",
-                  "instruction": "Expected result. lesson4-plate-variant.sc contains a 40 × 30 mm plate at the thickness you chose. Open lesson3-plate.sc: that plate is still 4 mm thick.\n\nTell the adult, if you like: why is it handy to be able to change your mind?"
+                  "instruction": "Expected result. lesson4-plate-variant.sc contains a 40 × 30 mm plate at the thickness you chose. Open lesson3-plate.sc: that plate is still 4 mm thick.\n\nTell the adult, if you like: why is it handy to be able to change your mind?\n\nBefore the next lesson, take a break away from the screen."
                 }
               ]
             }
@@ -455,7 +455,7 @@
                   "instruction": "Appuie sur D : c’est l’outil Cote d’esquisse. Clique sur le centre du cercle, puis sur le côté gauche du rectangle. Clique à côté pour poser la cote, tape 20 et appuie sur Entrée. Si une case s’ouvre tout de suite, tape la valeur directement. Recommence avec le centre et le côté du bas : tape 15. 20, c’est la moitié de 40, et 15 la moitié de 30 : le cercle est au milieu.",
                   "figure": {
                     "file": "figures/place-a-hole-centre-dimensions.svg",
-                    "alt": "Vue à plat du rectangle et du cercle de Ø 10 mm, son centre marqué. Une cote de 20 mm va du côté gauche au centre, une cote de 15 mm du côté du bas au centre."
+                    "alt": "Vue à plat du rectangle et d’un cercle de 10 mm de diamètre (Ø10), son centre marqué. Une cote de 20 mm va du côté gauche au centre, une cote de 15 mm du côté du bas au centre."
                   }
                 },
                 {
@@ -484,7 +484,7 @@
                 },
                 {
                   "title": "Vérifier le résultat",
-                  "instruction": "Résultat attendu. lecon5-plaque-trou.sc contient une plaque de 40 × 30 × 4 mm avec un trou traversant de Ø10 mm. Son centre est à 20 mm du bord gauche et à 15 mm du bord du bas.\n\nRaconte à l’adulte, si tu veux : à quoi pourrait servir ce trou ?"
+                  "instruction": "Résultat attendu. lecon5-plaque-trou.sc contient une plaque de 40 × 30 × 4 mm avec un trou traversant de Ø10 mm. Son centre est à 20 mm du bord gauche et à 15 mm du bord du bas.\n\nRaconte à l’adulte, si tu veux : à quoi pourrait servir ce trou ?\n\nAvant la leçon suivante, fais une pause loin de l’écran."
                 }
               ]
             },
@@ -517,7 +517,7 @@
                   "instruction": "Press D: this is the Sketch Dimension tool. Click the centre of the circle, then the left side of the rectangle. Click next to them to place the dimension, type 20 and press Enter. If a box opens straight away, type the value directly. Do it again with the centre and the bottom side: type 15. 20 is half of 40, and 15 is half of 30: the circle is in the middle.",
                   "figure": {
                     "file": "figures/place-a-hole-centre-dimensions-en.svg",
-                    "alt": "Flat view of the rectangle and the Ø 10 mm circle, its centre marked. A 20 mm dimension runs from the left side to the centre, a 15 mm dimension from the bottom side to the centre."
+                    "alt": "Flat view of the rectangle and a 10 mm diameter circle (Ø10), its centre marked. A 20 mm dimension runs from the left side to the centre, a 15 mm dimension from the bottom side to the centre."
                   }
                 },
                 {
@@ -546,7 +546,7 @@
                 },
                 {
                   "title": "Check the result",
-                  "instruction": "Expected result. lesson5-plate-hole.sc contains a 40 × 30 × 4 mm plate with a Ø10 mm through hole. Its centre is 20 mm from the left edge and 15 mm from the bottom edge.\n\nTell the adult, if you like: what could this hole be used for?"
+                  "instruction": "Expected result. lesson5-plate-hole.sc contains a 40 × 30 × 4 mm plate with a Ø10 mm through hole. Its centre is 20 mm from the left edge and 15 mm from the bottom edge.\n\nTell the adult, if you like: what could this hole be used for?\n\nBefore the next lesson, take a break away from the screen."
                 }
               ]
             }
@@ -607,7 +607,7 @@
                 },
                 {
                   "title": "Vérifier le résultat",
-                  "instruction": "Résultat attendu. lecon6-coins.sc contient une plaque de 40 × 30 mm au total, épaisse de 4 mm, avec quatre coins arrondis au rayon choisi.\n\nRaconte à l’adulte, si tu veux : quel rayon trouves-tu le plus joli, et pourquoi ?"
+                  "instruction": "Résultat attendu. lecon6-coins.sc contient une plaque de 40 × 30 mm au total, épaisse de 4 mm, avec quatre coins arrondis au rayon choisi.\n\nRaconte à l’adulte, si tu veux : quel rayon trouves-tu le plus joli, et pourquoi ?\n\nAvant la leçon suivante, fais une pause loin de l’écran."
                 }
               ]
             },
@@ -649,7 +649,7 @@
                 },
                 {
                   "title": "Check the result",
-                  "instruction": "Expected result. lesson6-corners.sc contains a plate 40 × 30 mm in total, 4 mm thick, with four corners rounded to the radius you chose.\n\nTell the adult, if you like: which radius do you find the nicest, and why?"
+                  "instruction": "Expected result. lesson6-corners.sc contains a plate 40 × 30 mm in total, 4 mm thick, with four corners rounded to the radius you chose.\n\nTell the adult, if you like: which radius do you find the nicest, and why?\n\nBefore the next lesson, take a break away from the screen."
                 }
               ]
             }
@@ -688,7 +688,7 @@
                   "instruction": "Appuie sur C. Clique dans la plaque, à un doigt du bord choisi, tape 4 pour le diamètre, puis clique. Appuie sur D, la Cote d’esquisse : place le centre à 5 mm du bord gauche, ou du bord droit si tu as choisi la droite, puis à 15 mm du bord du bas. Clique sur Terminer l’esquisse.",
                   "figure": {
                     "file": "figures/drill-a-face-hole-side.svg",
-                    "alt": "Vue de dessus de la plaque aux coins arrondis. Le cercle de Ø 4 mm a deux places possibles en pointillé, à gauche ou à droite : il va du côté choisi. Son centre est à 5 mm du bord choisi et à 15 mm du bord du bas."
+                    "alt": "Vue de dessus de la plaque aux coins arrondis. Un cercle de 4 mm de diamètre (Ø4) a deux places possibles en pointillé, à gauche ou à droite : il va du côté choisi. Son centre est à 5 mm du bord choisi et à 15 mm du bord du bas."
                   }
                 },
                 {
@@ -700,7 +700,7 @@
                   "instruction": "Appuie sur E et clique dans le petit cercle. Si l’aperçu montre une tige qui monte, tire la flèche vers le bas, dans la plaque. SolidCraft choisit alors seul l’opération : vérifie que Couper est sélectionné. Choisis ensuite l’Étendue À travers tout (à vérifier à l’écran). Appuie sur Entrée.",
                   "figure": {
                     "file": "figures/drill-a-face-cut-down.svg",
-                    "alt": "Vue de côté de la plaque. 1 : l’aperçu montre une tige qui monte au-dessus de la plaque. 2 : la flèche tirée vers le bas traverse la plaque, coupée de part en part. On vérifie ensuite Couper et l’Étendue À travers tout."
+                    "alt": "Vue de côté de la plaque. 1 : l’aperçu montre une tige qui monte au-dessus de la plaque. 2 : la flèche tirée vers le bas traverse la plaque, coupée de part en part. On vérifie ensuite Couper, et que le trou traverse toute la plaque."
                   }
                 },
                 {
@@ -713,7 +713,7 @@
                 },
                 {
                   "title": "Vérifier le résultat",
-                  "instruction": "Résultat attendu. lecon7-accroche.sc contient ta plaque arrondie de 40 × 30 × 4 mm, avec un trou traversant de Ø4 mm à 5 mm du bord choisi et à 15 mm du bord du bas.\n\nRaconte à l’adulte, si tu veux : où accrocherais-tu cette plaque ?"
+                  "instruction": "Résultat attendu. lecon7-accroche.sc contient ta plaque arrondie de 40 × 30 × 4 mm, avec un trou traversant de Ø4 mm à 5 mm du bord choisi et à 15 mm du bord du bas.\n\nRaconte à l’adulte, si tu veux : où accrocherais-tu cette plaque ?\n\nAvant la leçon suivante, fais une pause loin de l’écran."
                 }
               ]
             },
@@ -746,7 +746,7 @@
                   "instruction": "Press C. Click in the plate, a finger’s width from the side you chose, type 4 for the diameter, then click. Press D, the Sketch Dimension tool: place the centre 5 mm from the left edge, or from the right edge if you chose the right, then 15 mm from the bottom edge. Click Finish Sketch.",
                   "figure": {
                     "file": "figures/drill-a-face-hole-side-en.svg",
-                    "alt": "Top view of the plate with rounded corners. The Ø 4 mm circle has two possible places, dashed, left or right: it goes on the side you chose. Its centre is 5 mm from that edge and 15 mm from the bottom edge."
+                    "alt": "Top view of the plate with rounded corners. A 4 mm diameter circle (Ø4) has two possible places, dashed, left or right: it goes on the side you chose. Its centre is 5 mm from that edge and 15 mm from the bottom edge."
                   }
                 },
                 {
@@ -758,7 +758,7 @@
                   "instruction": "Press E and click inside the small circle. If the preview shows a rod going up, drag the arrow down, into the plate. SolidCraft then picks the operation by itself: check that Cut is selected. Then choose the Extent Through all (check on your screen). Press Enter.",
                   "figure": {
                     "file": "figures/drill-a-face-cut-down-en.svg",
-                    "alt": "Side view of the plate. 1: the preview shows a rod going up above the plate. 2: the arrow dragged down goes through the plate, cut right through. Then check Cut and the Extent Through all."
+                    "alt": "Side view of the plate. 1: the preview shows a rod going up above the plate. 2: the arrow dragged down goes through the plate, cut right through. Then check Cut, and that the hole goes through the whole plate."
                   }
                 },
                 {
@@ -771,7 +771,7 @@
                 },
                 {
                   "title": "Check the result",
-                  "instruction": "Expected result. lesson7-hanging-hole.sc contains your rounded 40 × 30 × 4 mm plate, with a Ø4 mm through hole 5 mm from the side you chose and 15 mm from the bottom edge.\n\nTell the adult, if you like: where would you hang this plate?"
+                  "instruction": "Expected result. lesson7-hanging-hole.sc contains your rounded 40 × 30 × 4 mm plate, with a Ø4 mm through hole 5 mm from the side you chose and 15 mm from the bottom edge.\n\nTell the adult, if you like: where would you hang this plate?\n\nBefore the next lesson, take a break away from the screen."
                 }
               ]
             }
@@ -824,10 +824,10 @@
                 },
                 {
                   "title": "Le trou de l’anneau",
-                  "instruction": "Fais une Nouvelle esquisse sur la face du dessus. Dessine un Cercle de diamètre 5. Avec la Cote d’esquisse, place son centre à 6 mm du petit côté choisi et à 10 mm du bord du bas. Clique sur Terminer l’esquisse. Avec l’Extrusion, tire la flèche vers le bas dans la plaque, vérifie que Couper est sélectionné et coupe À travers tout.",
+                  "instruction": "Fais une Nouvelle esquisse sur la face du dessus. Dessine un Cercle de diamètre 5. Avec la Cote d’esquisse, place son centre à 6 mm du petit côté choisi et à 10 mm du bord du bas. Clique sur Terminer l’esquisse. Avec l’Extrusion, tire la flèche vers le bas dans la plaque, vérifie que Couper est sélectionné et coupe À travers tout (libellé à vérifier à l’écran).",
                   "figure": {
                     "file": "figures/build-the-keyring-ring-hole.svg",
-                    "alt": "Vue de dessus du porte-clés aux coins arrondis. Le trou de Ø 5 mm a deux places possibles en pointillé, à gauche ou à droite : il va du côté choisi. Son centre est à 6 mm de ce petit côté et à 10 mm du bord du bas."
+                    "alt": "Vue de dessus du porte-clés aux coins arrondis. Un trou de 5 mm de diamètre (Ø5) a deux places possibles en pointillé, à gauche ou à droite : il va du côté choisi. Son centre est à 6 mm de ce petit côté et à 10 mm du bord du bas."
                   }
                 },
                 {
@@ -840,7 +840,7 @@
                 },
                 {
                   "title": "Vérifier le résultat",
-                  "instruction": "Résultat attendu. porte-cles.sc contient un porte-clés de 50 × 20 × 3 mm au total, avec quatre coins de rayon 4 mm et un trou traversant de Ø5 mm à 6 mm du petit côté choisi et à 10 mm du bord du bas.\n\nRaconte à l’adulte, si tu veux : quelle étape as-tu préférée, et pourquoi ?"
+                  "instruction": "Résultat attendu. porte-cles.sc contient un porte-clés de 50 × 20 × 3 mm au total, avec quatre coins de rayon 4 mm et un trou traversant de Ø5 mm à 6 mm du petit côté choisi et à 10 mm du bord du bas.\n\nRaconte à l’adulte, si tu veux : quelle étape as-tu préférée, et pourquoi ?\n\nAvant la leçon suivante, fais une pause loin de l’écran."
                 }
               ]
             },
@@ -874,10 +874,10 @@
                 },
                 {
                   "title": "The ring hole",
-                  "instruction": "Make a New Sketch on the top face. Draw a Circle with a diameter of 5. With Sketch Dimension, place its centre 6 mm from the short side you chose and 10 mm from the bottom edge. Click Finish Sketch. With Extrude, drag the arrow down into the plate, check that Cut is selected and cut Through all.",
+                  "instruction": "Make a New Sketch on the top face. Draw a Circle with a diameter of 5. With Sketch Dimension, place its centre 6 mm from the short side you chose and 10 mm from the bottom edge. Click Finish Sketch. With Extrude, drag the arrow down into the plate, check that Cut is selected and cut Through all (label: check on your screen).",
                   "figure": {
                     "file": "figures/build-the-keyring-ring-hole-en.svg",
-                    "alt": "Top view of the keyring with rounded corners. The Ø 5 mm hole has two possible places, dashed, left or right: it goes on the side you chose. Its centre is 6 mm from that short side and 10 mm from the bottom edge."
+                    "alt": "Top view of the keyring with rounded corners. A 5 mm diameter hole (Ø5) has two possible places, dashed, left or right: it goes on the side you chose. Its centre is 6 mm from that short side and 10 mm from the bottom edge."
                   }
                 },
                 {
@@ -890,7 +890,7 @@
                 },
                 {
                   "title": "Check the result",
-                  "instruction": "Expected result. keyring.sc contains a 50 × 20 × 3 mm keyring in total, with four corners with a 4 mm radius and a Ø5 mm through hole 6 mm from the short side you chose and 10 mm from the bottom edge.\n\nTell the adult, if you like: which step did you like best, and why?"
+                  "instruction": "Expected result. keyring.sc contains a 50 × 20 × 3 mm keyring in total, with four corners with a 4 mm radius and a Ø5 mm through hole 6 mm from the short side you chose and 10 mm from the bottom edge.\n\nTell the adult, if you like: which step did you like best, and why?\n\nBefore the next lesson, take a break away from the screen."
                 }
               ]
             }
@@ -906,7 +906,7 @@
               "steps": [
                 {
                   "title": "Objectif",
-                  "instruction": "Objectif : transformer ton porte-clés en fichier STL et vérifier ses mesures. Le STL décrit la surface de l’objet avec des milliers de petits triangles. C’est le fichier que lit le trancheur, le logiciel qui découpe l’objet en couches pour l’imprimante 3D.\n\nPour l’adulte : aucune impression dans cette leçon. Pour imprimer, suivez ensemble le parcours « Ma première impression », où l’adulte conduit la machine. Si la bibliothèque refuse le fichier, notez-le : SolidCraft a peut-être écrit un STL texte, et Prométhée n’accepte que le STL binaire. Vérifiez alors dans SolidCraft : ouvrez porte-cles.stl par la tuile de la page d’accueil qui ouvre un fichier STEP, IGES ou maillage dans une nouvelle conception, ou par Fichier › Ouvrir, puis mesurez avec l’enfant."
+                  "instruction": "Objectif : transformer ton porte-clés en fichier STL et vérifier ses mesures. Le STL décrit la surface de l’objet avec des milliers de petits triangles. C’est le fichier que lit le trancheur, le logiciel qui découpe l’objet en couches pour l’imprimante 3D.\n\nPour l’adulte : aucune impression dans cette leçon. Pour imprimer, suivez ensemble le parcours « Ma première impression », où l’adulte conduit la machine. Si la bibliothèque refuse le fichier, notez-le : SolidCraft a peut-être écrit un STL texte, et Prométhée n’accepte que le STL binaire. Vérifiez alors dans SolidCraft : ouvrez porte-cles.stl par la tuile de la page d’accueil qui ouvre un fichier STEP, IGES ou maillage dans une nouvelle conception, ou par Fichier › Ouvrir, puis mesurez avec l’enfant. Par Fichier › Envoyer au slicer (libellé à vérifier à l’écran), SolidCraft ouvre en un clic le trancheur installé sur cet ordinateur, OrcaSlicer par exemple ; aucune valeur documentée de la politique ne retire ce bouton. Si un trancheur est installé et relié à l’imprimante, restez à côté de l’enfant pendant cette leçon."
                 },
                 {
                   "title": "Sécurité : l’écran",
@@ -918,7 +918,7 @@
                 },
                 {
                   "title": "Exporter le STL",
-                  "instruction": "Clique sur le menu Fichier, puis sur Exporter STL… . S’il n’y a qu’un objet, il est déjà choisi. Nomme le fichier porte-cles.stl, sans ton prénom, puis valide. Dans un navigateur, le fichier arrive dans les téléchargements : avec l’adulte, range-le dans Prométhée-3D."
+                  "instruction": "Avant d’ouvrir le menu Fichier : n’y clique pas sur Envoyer au slicer (le slicer, c’est le trancheur ; libellé et place à vérifier à l’écran). Ce bouton ouvre le trancheur, et c’est l’adulte qui prépare et lance une impression. Si un trancheur s’ouvre quand même, ne clique sur rien dedans et appelle l’adulte. Si une impression démarre, ne touche pas la machine et préviens tout de suite l’adulte : c’est lui qui l’arrête.\n\nClique sur le menu Fichier, puis sur Exporter STL… . S’il n’y a qu’un objet, il est déjà choisi. Nomme le fichier porte-cles.stl, sans ton prénom, puis valide. Dans un navigateur, le fichier arrive dans les téléchargements : avec l’adulte, range-le dans Prométhée-3D."
                 },
                 {
                   "title": "Le déposer dans Prométhée",
@@ -930,7 +930,7 @@
                 },
                 {
                   "title": "À toi de choisir",
-                  "instruction": "Imprimer bientôt le porte-clés avec l’adulte, ou garder le fichier pour plus tard. Les deux sont bien."
+                  "instruction": "Imprimer bientôt le porte-clés avec l’adulte, dans le parcours « Ma première impression », où c’est l’adulte qui conduit la machine, ou garder le fichier pour plus tard. Les deux sont bien."
                 },
                 {
                   "title": "Garder la preuve",
@@ -938,7 +938,7 @@
                 },
                 {
                   "title": "Vérifier le résultat",
-                  "instruction": "Résultat attendu. Prométhée affiche porte-cles.stl de 50 × 20 × 3 mm, avec le trou visible de part en part. Un STL ne se modifie plus : pour changer le porte-clés, retouche porte-cles.sc puis exporte à nouveau. Dans FreeCAD, tu retrouveras l’esquisse, les cotes, le congé, et l’extrusion sous le nom de Protrusion.\n\nRaconte à l’adulte, si tu veux : qu’aimerais-tu dessiner ensuite ?"
+                  "instruction": "Résultat attendu. Prométhée affiche porte-cles.stl de 50 × 20 × 3 mm, avec le trou visible de part en part. Un STL ne se modifie plus : pour changer le porte-clés, retouche porte-cles.sc puis exporte à nouveau. Dans FreeCAD, tu retrouveras l’esquisse, les cotes, le congé, et l’extrusion sous le nom de Protrusion.\n\nRaconte à l’adulte, si tu veux : qu’aimerais-tu dessiner ensuite ?\n\nTon parcours est fini : fais une pause loin de l’écran."
                 }
               ]
             },
@@ -948,7 +948,7 @@
               "steps": [
                 {
                   "title": "Goal",
-                  "instruction": "Goal: turn your keyring into an STL file and check its measurements. An STL describes the object’s surface with thousands of small triangles. It is the file the slicer reads; the slicer is the software that cuts the object into layers for the 3D printer.\n\nFor the adult: there is no printing in this lesson. To print, follow the course “My first print” together, where the adult operates the machine. If the library refuses the file, note it down: SolidCraft may have written a text STL, and Prométhée only accepts binary STL. Then check in SolidCraft: open keyring.stl with the start-page tile that opens a STEP, IGES or mesh file in a new design, or with File › Open, and measure it with the child."
+                  "instruction": "Goal: turn your keyring into an STL file and check its measurements. An STL describes the object’s surface with thousands of small triangles. It is the file the slicer reads; the slicer is the software that cuts the object into layers for the 3D printer.\n\nFor the adult: there is no printing in this lesson. To print, follow the course “My first print” together, where the adult operates the machine. If the library refuses the file, note it down: SolidCraft may have written a text STL, and Prométhée only accepts binary STL. Then check in SolidCraft: open keyring.stl with the start-page tile that opens a STEP, IGES or mesh file in a new design, or with File › Open, and measure it with the child. With File › Send to Slicer (label: check on your screen), SolidCraft opens the slicer installed on this computer, OrcaSlicer for example, in one click; no documented policy value removes this button. If a slicer is installed and linked to the printer, stay next to the child during this lesson."
                 },
                 {
                   "title": "Safety: the screen",
@@ -960,7 +960,7 @@
                 },
                 {
                   "title": "Export the STL",
-                  "instruction": "Click the File menu, then Export STL… . If there is only one object, it is already selected. Name the file keyring.stl, without your first name, then confirm. In a browser, the file goes to your downloads: with the adult, move it to Prométhée-3D."
+                  "instruction": "Before you open the File menu: do not click Send to Slicer in it (label and position: check on your screen). This button opens the slicer, and the adult is the one who prepares and starts a print. If a slicer opens anyway, do not click anything in it and call the adult. If a print starts, do not touch the machine and tell the adult straight away: they stop it.\n\nClick the File menu, then Export STL… . If there is only one object, it is already selected. Name the file keyring.stl, without your first name, then confirm. In a browser, the file goes to your downloads: with the adult, move it to Prométhée-3D."
                 },
                 {
                   "title": "Upload it to Prométhée",
@@ -972,7 +972,7 @@
                 },
                 {
                   "title": "Your choice",
-                  "instruction": "Print the keyring soon with the adult, or keep the file for later. Both are fine."
+                  "instruction": "Print the keyring soon with the adult, in the course “My first print”, where the adult operates the machine, or keep the file for later. Both are fine."
                 },
                 {
                   "title": "Keep the proof",
@@ -980,7 +980,7 @@
                 },
                 {
                   "title": "Check the result",
-                  "instruction": "Expected result. Prométhée shows keyring.stl at 50 × 20 × 3 mm, with the hole visible right through. An STL can no longer be edited: to change the keyring, edit keyring.sc and export again. In FreeCAD, you will meet the sketch, dimensions and fillet again, and the extrusion under the name Pad.\n\nTell the adult, if you like: what would you like to design next?"
+                  "instruction": "Expected result. Prométhée shows keyring.stl at 50 × 20 × 3 mm, with the hole visible right through. An STL can no longer be edited: to change the keyring, edit keyring.sc and export again. In FreeCAD, you will meet the sketch, dimensions and fillet again, and the extrusion under the name Pad.\n\nTell the adult, if you like: what would you like to design next?\n\nYour course is done: take a break away from the screen."
                 }
               ]
             }

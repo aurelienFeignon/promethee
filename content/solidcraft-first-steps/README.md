@@ -41,8 +41,8 @@ Tout se passe dans les deux étapes adultes de `look-around` : « Pour l’adult
 - Téléchargement **uniquement** depuis github.com/tangency-labs/solidcraft/releases. Les builds ne sont pas signés : l’alerte du système est attendue pour ce fichier seulement, jamais pour un fichier venu d’ailleurs.
 - La politique est posée **avant le premier lancement**. L’adulte décoche « lancer à la fin » dans l’installateur.
 - Sous Windows, l’adulte seul clique sur « Informations complémentaires » puis « Exécuter quand même ». Sous macOS, clic droit › Ouvrir une fois le profil installé (Réglages Système › Confidentialité et sécurité, à vérifier à l’écran). Sur Mac, Ctrl devient Cmd (⌘).
-- L’adulte vérifie à l’écran que la notice des statistiques, l’assistant IA et le bouton Discord n’apparaissent pas. Sinon, pas de séance.
-- Politique minimale : `UsageStatistics 0`, `CheckForUpdates 0`, `AiFeatures 0`, `AgentControl 0`, `ConnectAiApps 0`, `AllowEasyPrint 0`, `AllowProblemReports 0`, `ShowDiscordButton 0`, `Language "fr"`, `DefaultUnits "mm"`.
+- L’adulte vérifie à l’écran que la notice des statistiques, l’assistant IA, le bouton Discord et le bouton Faire un don n’apparaissent pas. Sinon, pas de séance.
+- Politique minimale : `UsageStatistics 0`, `CheckForUpdates 0`, `AiFeatures 0`, `AgentControl 0`, `ConnectAiApps 0`, `AllowEasyPrint 0`, `AllowProblemReports 0`, `ShowDiscordButton 0`, `ShowDonateButton 0`, `AllowCrashReports 0`, `Language "fr"`, `DefaultUnits "mm"`.
 - Où la poser :
   - sous Linux, `/etc/solidcraft/policy.json`, propriétaire root et droits 644, sinon le fichier est ignoré. **Sans effet en Flatpak ou Snap** : on préfère le .deb, le .rpm ou l’AppImage ;
   - sous Windows, le registre `Software\Policies\SolidCraft` ;
@@ -67,7 +67,7 @@ L’assistant IA, EasyPrint (envoi vers Printables), Discord et les rapports de 
 ### 4. Version
 
 - Aucune version n’est figée dans les leçons, conformément à la décision d’Aurélien. L’adulte installe la dernière version **stable**, jamais nightly, rc ou edge.
-- **La v0.71.0 (24/12/2026, 04:55 UTC) est la première version à valider** par le déroulé à la main.
+- **La v0.71.0 (24/12/2026, 04:55 UTC) est la première version à valider** par le déroulé à la main. La stable est désormais la **v0.77.0** (relecture des faits du 29/12) : c’est elle que le déroulé doit viser.
 - `CheckForUpdates 0` coupe la vérification réseau vers `api.github.com`. L’adulte revient sur la page officielle des versions pour chaque nouvelle version stable ; la veille automatique de Prométhée ouvrira une issue pour le signaler.
 - Cette décision est en tension avec l’étude, qui conseillait de figer la version (condition de GO n° 2).
 
@@ -192,7 +192,8 @@ Mots lus par l’enfant : texte français des étapes, sans l’étape adulte ni
   - Devant une question à l’écran, on appelle l’adulte. La consigne demande à l’enfant de ne pas toucher à la notice des statistiques et d’appeler l’adulte.
   - Statistiques « anonymes », mais IP gardées 30 jours par l’hébergeur : raison de plus pour les couper.
   - Les fichiers ne portent pas le prénom. Seul le STL va dans la bibliothèque de Prométhée.
-- **Pas de geste physique à risque dans ce parcours.** Pas d’imprimante, de fer, de cutter ni d’alimentation. L’impression est renvoyée à « Ma première impression » (adulte opérateur, fiche d’urgence).
+- **Pas de geste physique à risque dans ce parcours.** Pas d’imprimante, de fer, de cutter ni d’alimentation. L’impression est renvoyée à « Ma première impression » (adulte opérateur, fiche d’urgence), que nomme aussi l’étape « À toi de choisir » de `prepare-to-print`.
+- **Envoyer au slicer.** Le menu Fichier de SolidCraft ouvre en un clic le trancheur installé (OrcaSlicer par exemple), et aucune valeur documentée de la politique ne retire ce bouton. « Exporter le STL » commence donc par la conduite à tenir : ne pas cliquer sur Envoyer au slicer ; si un trancheur s’ouvre, ne cliquer sur rien et appeler l’adulte ; si une impression démarre, ne pas toucher la machine et prévenir tout de suite l’adulte, qui l’arrête. La note adulte de l’Objectif demande de rester à côté de l’enfant si un trancheur est installé et relié à l’imprimante. Libellé et place du bouton sont à vérifier à l’écran.
 - **Geste de l’adulte.** Téléchargement depuis la page officielle seulement, installation, alerte SmartScreen ou macOS (pour ce fichier seulement), politique, notice et autorisation d’écriture sont réservés à l’adulte, dans les étapes adultes.
 - **Sans pression.** Ni points, ni série, ni compte à rebours, ni comparaison. Les « Raconte » sont facultatifs. Un trou qui n’apparaît pas « n’est pas une erreur de l’enfant ».
 
@@ -207,14 +208,14 @@ Il faut ensuite la relecture de `pedagogy-reviewer` et la décision d’Aurélie
 
 ## À vérifier à l’écran
 
-**Libellés.** Ceux de l’étude et de la vérification (`fr.json`) sont cités tels quels : Nouvelle conception en millimètres, Nouvelle esquisse, Dessus, Rectangle, Cercle, Cote d’esquisse, Entièrement contrainte, Terminer l’esquisse, Extrusion, Couper, À travers tout, Congé, Mesurer, Annuler, Rétablir, Enregistrer, Enregistrer sous…, Exporter STL…, Navigateur, Historique, Boîte, Accueil, Rechercher des commandes, Fichier, Ouvrir, Télécharger la conception. Le texte porte « à vérifier à l’écran » là où le comportement reste incertain.
+**Libellés.** Ceux de l’étude et de la vérification (`fr.json`) sont cités tels quels : Nouvelle conception en millimètres, Nouvelle esquisse, Dessus, Rectangle, Cercle, Cote d’esquisse, Entièrement contrainte, Terminer l’esquisse, Extrusion, Couper, À travers tout, Congé, Mesurer, Annuler, Rétablir, Enregistrer, Enregistrer sous…, Exporter STL…, Navigateur, Historique, Boîte, Accueil, Rechercher des commandes, Fichier, Ouvrir, Télécharger la conception. Exception : « Étendue » et « À travers tout » ne sont pas confirmés (voir le point 6). Le texte porte « à vérifier à l’écran » là où le comportement reste incertain.
 
 1. **Fenêtre de l’outil Boîte** : nom, ordre et validation des cases. La doc ne la décrit pas. L’adulte fait l’essai avant la leçon 1.
 2. **Mesurer (I)**, introduit en L3 : la doc demande de cocher « Quick measurement on selection », et aucun libellé français n’a été trouvé. Lecture du rayon d’un arc de congé (L6).
 3. **Couleur d’une esquisse entièrement contrainte** : la doc se contredit (« white » ou « dark »). La leçon dit seulement que les traits « changent de couleur ».
 4. **Historique** : le nom de l’étape d’extrusion n’est pas connu (Extrude1 ou Extrusion1 ?). Le double-clic sur une **esquisse** pour la rouvrir (L5) n’est pas documenté.
 5. **L5, cercle ajouté dans Esquisse1 après l’extrusion** : on ne sait pas si l’extrusion reprend seule le profil troué. La leçon donne un repli.
-6. **Extrusion sur une face (L7, L8)** : sens de la flèche par défaut, choix automatique de Couper, « Étendue » et « À travers tout ». Il faut aussi vérifier que les bords projetés de la face servent de référence à la Cote d’esquisse.
+6. **Extrusion sur une face (L7, L8)** : sens de la flèche par défaut, choix automatique de Couper, « Étendue » et « À travers tout ». La fenêtre d’Extrusion déclare « Extent Type » et « All », traduits probablement « Type de limite › Tout » : L7 et L8 portent « à vérifier à l’écran ». Il faut aussi vérifier que les bords projetés de la face servent de référence à la Cote d’esquisse.
 7. **Clavier** :
    - la doc dit « Enter places the shape », l’étude disait « puis clic » ;
    - R et C relancent la **dernière variante** de l’outil, ce qui peut différer après un autre usage ;
@@ -224,24 +225,26 @@ Il faut ensuite la relecture de `pedagogy-reviewer` et la décision d’Aurélie
 10. **Libellés SmartScreen**, « Informations complémentaires » et « Exécuter quand même », selon la version de Windows. Geste macOS récent (Réglages Système › Confidentialité et sécurité). Case « lancer à la fin » de l’installateur selon le paquet. Rendu « Classic » dans Préférences › Graphisme.
 11. **Préréglage des noms de plans** (Préférences › Interface › Origin plane names) : il peut changer « Dessus ».
 12. **Âge** : confirmer `age` = 10 dans `GET /api/v1/me`.
+13. **Sens du rectangle depuis l’origine** (L2, L8) : on suppose qu’il part vers le haut et la droite, ce que dessine `my-first-sketch-rectangle-from-origin` (L5 compte depuis le côté gauche et le côté du bas).
+14. **Envoyer au slicer** et **Faire un don** : libellés et place dans l’interface française.
 
 ## Schémas
 
-Onze schémas SVG dans `figures/`, chacun avec sa variante `-en.svg`, déclarés par le champ `figure` de onze étapes. Ils montrent des concepts génériques et cotés (pavé, souris, esquisse, extrusion, Historique, trou, congé, perçage d’une face) : aucun ne reproduit l’interface de SolidCraft (panneaux, icônes, disposition, couleurs). Les seuls noms d’outils ou de réglages sont ceux du texte : Historique, Extrusion, Couper, Étendue, À travers tout (History, Extrude, Cut, Extent, Through all). Toutes les cotes viennent de l’étape ou de sa leçon.
+Onze schémas SVG dans `figures/`, chacun avec sa variante `-en.svg`, déclarés par le champ `figure` de onze étapes. Ils montrent des concepts génériques et cotés (pavé, souris, esquisse, extrusion, Historique, trou, congé, perçage d’une face) : aucun ne reproduit l’interface de SolidCraft (panneaux, icônes, disposition, couleurs). Les seuls noms d’outils ou de réglages sont ceux du texte : Historique, Extrusion, Couper (History, Extrude, Cut). Le libellé « Étendue : À travers tout », non confirmé, n’est pas dessiné. Toutes les cotes viennent de l’étape ou de sa leçon.
 
-| Fichier                                 | Leçon, étape                                 | Ce qu’il montre                                                                                                   |
-| --------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `look-around-box-dimensions`            | `look-around`, « Objectif »                  | le pavé en perspective, coté 30 mm sur le devant, 20 mm sur le côté et 10 mm de haut                              |
-| `look-around-mouse-moves`               | `look-around`, « Tourner, déplacer, zoomer » | trois souris : bouton droit enfoncé et glisser, la vue tourne ; molette enfoncée et glisser ; molette tournée     |
-| `my-first-sketch-rectangle-from-origin` | `my-first-sketch`, « Dessiner le rectangle » | rectangle de 40 × 30 mm, coin en bas à gauche sur l’origine ; ce qu’on tape : 40, Tab, 30, Entrée                 |
-| `add-thickness-measure-edges`           | `add-thickness`, « Mesurer la plaque »       | la plaque : une arête verticale marquée, 4 mm ; les deux grands côtés, 40 et 30 mm                                |
-| `change-your-mind-history-steps`        | `change-your-mind`, « Rouvrir l’extrusion »  | l’Historique dans l’ordre, 1 esquisse puis 2 extrusion ; l’extrusion entourée, à double-cliquer                   |
-| `place-a-hole-centre-dimensions`        | `place-a-hole`, « Placer le centre »         | le cercle de Ø 10 mm, son centre à 20 mm du côté gauche et à 15 mm du côté du bas                                 |
-| `place-a-hole-island`                   | `place-a-hole`, « Voir le trou »             | l’esquisse, le cercle en île au milieu du rectangle, puis la plaque où l’extrusion l’a laissée vide               |
-| `round-the-corners-vertical-edges`      | `round-the-corners`, « Choisir les arêtes »  | les quatre arêtes verticales des coins, 4 mm de haut, celle du coin caché derrière en pointillé                   |
-| `drill-a-face-hole-side`                | `drill-a-face`, « Placer le petit cercle »   | vue de dessus : deux places en pointillé, à gauche ou à droite, pour le Ø 4 mm ; 5 mm du bord, 15 mm du bas       |
-| `drill-a-face-cut-down`                 | `drill-a-face`, « Couper à travers tout »    | vue de côté : la tige qui monte, puis la flèche tirée vers le bas qui traverse la plaque ; Couper, À travers tout |
-| `build-the-keyring-ring-hole`           | `build-the-keyring`, « Le trou de l’anneau » | vue de dessus : deux places en pointillé pour le Ø 5 mm ; 6 mm du petit côté choisi, 10 mm du bord du bas         |
+| Fichier                                 | Leçon, étape                                 | Ce qu’il montre                                                                                                                                     |
+| --------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `look-around-box-dimensions`            | `look-around`, « Objectif »                  | le pavé en perspective, coté 30 mm sur le devant, 20 mm sur le côté et 10 mm de haut                                                                |
+| `look-around-mouse-moves`               | `look-around`, « Tourner, déplacer, zoomer » | trois souris : bouton droit enfoncé et glisser, la vue tourne ; molette enfoncée et glisser ; molette tournée                                       |
+| `my-first-sketch-rectangle-from-origin` | `my-first-sketch`, « Dessiner le rectangle » | rectangle de 40 × 30 mm, coin en bas à gauche sur l’origine ; ce qu’on tape : 40, Tab, 30, Entrée                                                   |
+| `add-thickness-measure-edges`           | `add-thickness`, « Mesurer la plaque »       | la plaque : une arête verticale marquée, 4 mm ; les deux grands côtés, 40 et 30 mm                                                                  |
+| `change-your-mind-history-steps`        | `change-your-mind`, « Rouvrir l’extrusion »  | l’Historique dans l’ordre, 1 esquisse puis 2 extrusion ; l’extrusion entourée, à double-cliquer                                                     |
+| `place-a-hole-centre-dimensions`        | `place-a-hole`, « Placer le centre »         | le cercle de Ø10 mm, son centre à 20 mm du côté gauche et à 15 mm du côté du bas                                                                    |
+| `place-a-hole-island`                   | `place-a-hole`, « Voir le trou »             | l’esquisse, le cercle en île au milieu du rectangle, puis la plaque où l’extrusion l’a laissée vide                                                 |
+| `round-the-corners-vertical-edges`      | `round-the-corners`, « Choisir les arêtes »  | les quatre arêtes verticales des coins, 4 mm de haut, celle du coin caché derrière en pointillé                                                     |
+| `drill-a-face-hole-side`                | `drill-a-face`, « Placer le petit cercle »   | vue de dessus : deux places en pointillé, à gauche ou à droite, pour le Ø4 mm ; 5 mm du bord, 15 mm du bas                                          |
+| `drill-a-face-cut-down`                 | `drill-a-face`, « Couper à travers tout »    | vue de côté : la tige qui monte, puis la flèche tirée vers le bas qui traverse la plaque ; vérifier Couper, et que le trou traverse toute la plaque |
+| `build-the-keyring-ring-hole`           | `build-the-keyring`, « Le trou de l’anneau » | vue de dessus : deux places en pointillé pour le Ø5 mm ; 6 mm du petit côté choisi, 10 mm du bord du bas                                            |
 
 Ce que les schémas ne donnent pas :
 
@@ -250,7 +253,20 @@ Ce que les schémas ne donnent pas :
 - ni le grand côté droit de 42 mm, ni les longueurs droites de 36, 34 ou 32 mm, ni la raison des cotes de 20 et 15 mm (le cercle au milieu), que demandent les quiz de `build-the-keyring`, `round-the-corners` et `place-a-hole` ;
 - rien pour les deux étapes « Pour l’adulte » de `look-around` (installation, verrouillage) ni pour `prepare-to-print` : l’export et l’aperçu de Prométhée n’ont pas de geste ambigu à montrer.
 
-Textes : aucun texte n’est révisé. Les titres, l’ordre et le nombre d’étapes ne changent pas. Aucun quiz n’est touché : il n’y a pas de commande `content:publish-quiz … --revise` à lancer.
+`drill-a-face-cut-down` reprend la consigne de l’étape, que cite la question 2 du quiz de `drill-a-face` (« Si l’aperçu montre une tige qui monte, tire la flèche vers le bas, dans la plaque. ») : c’est un geste à retenir, pas un raisonnement à trouver.
+
+Textes révisés avec les relectures (titres, ordre et nombre d’étapes inchangés ; les phrases citées par les quiz restent mot pour mot) :
+
+- T1, sécurité, `prepare-to-print`, « Exporter le STL », en tête : « Avant d’ouvrir le menu Fichier : n’y clique pas sur Envoyer au slicer (le slicer, c’est le trancheur ; libellé et place à vérifier à l’écran). Ce bouton ouvre le trancheur, et c’est l’adulte qui prépare et lance une impression. Si un trancheur s’ouvre quand même, ne clique sur rien dedans et appelle l’adulte. Si une impression démarre, ne touche pas la machine et préviens tout de suite l’adulte : c’est lui qui l’arrête. » (“Before you open the File menu: do not click Send to Slicer in it (label and position: check on your screen). This button opens the slicer, and the adult is the one who prepares and starts a print. If a slicer opens anyway, do not click anything in it and call the adult. If a print starts, do not touch the machine and tell the adult straight away: they stop it.”) ;
+- T2, `prepare-to-print`, « Objectif », fin de la note pour l’adulte : « Par Fichier › Envoyer au slicer (libellé à vérifier à l’écran), SolidCraft ouvre en un clic le trancheur installé sur cet ordinateur, OrcaSlicer par exemple ; aucune valeur documentée de la politique ne retire ce bouton. Si un trancheur est installé et relié à l’imprimante, restez à côté de l’enfant pendant cette leçon. » (“With File › Send to Slicer (label: check on your screen), SolidCraft opens the slicer installed on this computer, OrcaSlicer for example, in one click; no documented policy value removes this button. If a slicer is installed and linked to the printer, stay next to the child during this lesson.”) ;
+- T3, `prepare-to-print`, « À toi de choisir » : « Imprimer bientôt le porte-clés avec l’adulte, dans le parcours « Ma première impression », où c’est l’adulte qui conduit la machine, ou garder le fichier pour plus tard. Les deux sont bien. » (“Print the keyring soon with the adult, in the course “My first print”, where the adult operates the machine, or keep the file for later. Both are fine.”) ;
+- T4, fin de « Vérifier le résultat », après « Raconte » : « Avant la leçon suivante, fais une pause loin de l’écran. » (“Before the next lesson, take a break away from the screen.”) dans les huit premières leçons ; « Ton parcours est fini : fais une pause loin de l’écran. » (“Your course is done: take a break away from the screen.”) dans `prepare-to-print` ;
+- T5, `look-around`, étapes adultes : `ShowDonateButton 0, AllowCrashReports 0` ajoutés après `ShowDiscordButton 0` ; la vérification à l’écran devient « la notice des statistiques, l’assistant IA, le bouton Discord et le bouton Faire un don n’apparaissent pas » (“the statistics notice, the AI assistant, the Discord button and the Donate button do not appear”) ;
+- T6, `build-the-keyring`, « Le trou de l’anneau » : « coupe À travers tout (libellé à vérifier à l’écran). » (“cut Through all (label: check on your screen).”) ; L7 portait déjà « (à vérifier à l’écran) ».
+
+Aucun quiz n’est touché : chaque citation des neuf quiz se retrouve mot pour mot dans le parcours, et il n’y a pas de commande `content:publish-quiz … --revise` à lancer.
+
+Écartés pour Aurélien : la mallette « Géré par votre organisation » (libellé non confirmé sur la stable) et la clé de politique du slicer quand aucun trancheur n’est installé (non vérifiée).
 
 Publication par révision, après les relectures et sur GO d’Aurélien, depuis la racine. Comme le dit le `README.md` racine (« Figures des étapes »), un APK construit avant les figures refuse toute leçon qui en porte une : publier seulement quand le nouvel APK est installé sur les téléphones de la famille.
 
