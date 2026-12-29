@@ -35,11 +35,19 @@
               "steps": [
                 {
                   "title": "Dessiner la boucle",
-                  "instruction": "Une feuille et un crayon suffisent. Dessine la borne positive et la borne négative de la source. Le trajet à suivre est borne positive → interrupteur → ampoule → borne négative.\n\nSur papier, dessine une source basse tension, un interrupteur et une ampoule. Relie-les par une seule boucle."
+                  "instruction": "Une feuille et un crayon suffisent. Dessine la borne positive et la borne négative de la source. Le trajet à suivre est borne positive → interrupteur → ampoule → borne négative.\n\nSur papier, dessine une source basse tension, un interrupteur et une ampoule. Relie-les par une seule boucle.",
+                  "figure": {
+                    "file": "figures/closed-circuit-loop-route.svg",
+                    "alt": "Une seule boucle : à gauche la source, borne + en haut (trait long), borne − en bas (trait court). En haut l’interrupteur, en bas l’ampoule (cercle barré d’une croix). Flèches et numéros : 1 borne +, 2 interrupteur, 3 ampoule, 4 borne −."
+                  }
                 },
                 {
                   "title": "Changer un seul élément",
-                  "instruction": "Fais deux dessins identiques et représente l’interrupteur fermé dans l’un, ouvert dans l’autre. Aucun montage réel n’est nécessaire.\n\nPour représenter l’interrupteur ouvert, dessine un petit espace entre ses deux contacts. Pour le fermer, relie les deux contacts par un trait. Recopie le reste sans changement entre les deux dessins."
+                  "instruction": "Fais deux dessins identiques et représente l’interrupteur fermé dans l’un, ouvert dans l’autre. Aucun montage réel n’est nécessaire.\n\nPour représenter l’interrupteur ouvert, dessine un petit espace entre ses deux contacts. Pour le fermer, relie les deux contacts par un trait. Recopie le reste sans changement entre les deux dessins.",
+                  "figure": {
+                    "file": "figures/closed-circuit-switch-open-closed.svg",
+                    "alt": "Deux dessins identiques : source, interrupteur, ampoule. Dessin 1, interrupteur fermé : un trait relie ses deux contacts. Dessin 2, interrupteur ouvert : un petit espace entre les contacts. Le reste est recopié sans changement."
+                  }
                 },
                 {
                   "title": "Prédire le résultat",
@@ -57,11 +65,19 @@
               "steps": [
                 {
                   "title": "Draw the loop",
-                  "instruction": "A pencil and paper are enough. Draw the source’s positive and negative terminals. Trace this route: positive terminal → switch → bulb → negative terminal.\n\nOn paper, draw a low-voltage source, a switch and a light bulb. Connect them in one loop."
+                  "instruction": "A pencil and paper are enough. Draw the source’s positive and negative terminals. Trace this route: positive terminal → switch → bulb → negative terminal.\n\nOn paper, draw a low-voltage source, a switch and a light bulb. Connect them in one loop.",
+                  "figure": {
+                    "file": "figures/closed-circuit-loop-route-en.svg",
+                    "alt": "One loop: on the left the source, positive terminal on top (long line), negative below (short line). The switch on top, the bulb (circle with a cross) below. Arrows and numbers: 1 positive terminal, 2 switch, 3 bulb, 4 negative terminal."
+                  }
                 },
                 {
                   "title": "Change one thing",
-                  "instruction": "Make two matching diagrams. Show the switch closed in one and open in the other. You do not need a physical circuit.\n\nTo show the switch open, draw a small gap between its two contacts. To close it, draw a line joining those contacts. Keep the rest identical in both drawings."
+                  "instruction": "Make two matching diagrams. Show the switch closed in one and open in the other. You do not need a physical circuit.\n\nTo show the switch open, draw a small gap between its two contacts. To close it, draw a line joining those contacts. Keep the rest identical in both drawings.",
+                  "figure": {
+                    "file": "figures/closed-circuit-switch-open-closed-en.svg",
+                    "alt": "Two matching drawings: source, switch, bulb. Drawing 1, switch closed: a line joins its two contacts. Drawing 2, switch open: a small gap between the contacts. The rest is kept identical."
+                  }
                 },
                 {
                   "title": "Predict the result",
@@ -85,15 +101,27 @@
               "steps": [
                 {
                   "title": "Préparer le circuit virtuel",
-                  "instruction": "Prépare le dessin de la boucle fermée. Sans simulateur, dessine les deux versions côte à côte. Dans le symbole de la LED, le côté marqué par un trait est la cathode.\n\nDans le simulateur, place une source de 5 V, une résistance de 330 Ω et une LED rouge en série. Repère les deux bornes de la LED sur son symbole.\n\nPour l’adulte : pas de vrai montage avant la leçon « Les règles de sécurité électrique » ; l’atelier utilise alors des résistances 1/4 W."
+                  "instruction": "Prépare le dessin de la boucle fermée. Sans simulateur, dessine les deux versions côte à côte. Dans le symbole de la LED, le côté marqué par un trait est la cathode.\n\nDans le simulateur, place une source de 5 V, une résistance de 330 Ω et une LED rouge en série. Repère les deux bornes de la LED sur son symbole.\n\nPour l’adulte : pas de vrai montage avant la leçon « Les règles de sécurité électrique » ; l’atelier utilise alors des résistances 1/4 W.",
+                  "figure": {
+                    "file": "figures/led-polarity-led-symbol.svg",
+                    "alt": "Symbole de la LED sur un fil : un triangle suivi d’un trait, deux petites flèches de lumière au-dessus. L’anode est du côté du triangle, à gauche ; le côté marqué par un trait, à droite, est la cathode."
+                  }
                 },
                 {
                   "title": "Tester les deux sens",
-                  "instruction": "Oriente l’anode du côté positif via la résistance, puis lance la simulation. Coupe la simulation, retourne la LED et réessaie.\n\nTrace la boucle du positif, à travers la résistance et l’anode, vers la cathode et le retour négatif. Une seule chose change dans le deuxième dessin ou essai virtuel : le sens de la LED."
+                  "instruction": "Oriente l’anode du côté positif via la résistance, puis lance la simulation. Coupe la simulation, retourne la LED et réessaie.\n\nTrace la boucle du positif, à travers la résistance et l’anode, vers la cathode et le retour négatif. Une seule chose change dans le deuxième dessin ou essai virtuel : le sens de la LED.",
+                  "figure": {
+                    "file": "figures/led-polarity-two-directions.svg",
+                    "alt": "Deux boucles en série : source de 5 V, borne + en haut, résistance de 330 Ω puis LED. Essai 1 : anode côté +, via la résistance. Essai 2 : LED retournée, cathode côté résistance. Une seule chose change : le sens de la LED."
+                  }
                 },
                 {
                   "title": "Expliquer la différence",
-                  "instruction": "Compare les deux résultats. Dessine une flèche pour le courant conventionnel quand la LED est dans le sens passant.\n\nRésultat attendu. L’anode tournée vers le positif permet à la LED de s’allumer dans ce montage. Si aucun essai virtuel ne l’allume, vérifie que la source est réglée sur 5 V et que la boucle est fermée."
+                  "instruction": "Compare les deux résultats. Dessine une flèche pour le courant conventionnel quand la LED est dans le sens passant.\n\nRésultat attendu. L’anode tournée vers le positif permet à la LED de s’allumer dans ce montage. Si aucun essai virtuel ne l’allume, vérifie que la source est réglée sur 5 V et que la boucle est fermée.",
+                  "figure": {
+                    "file": "figures/led-polarity-conventional-current.svg",
+                    "alt": "Boucle en série : source de 5 V, résistance de 330 Ω, LED avec l’anode côté résistance, dans le sens passant. Une flèche orange suit le courant conventionnel : de la borne +, par la résistance, l’anode puis la cathode, jusqu’au retour à la borne −."
+                  }
                 },
                 {
                   "title": "Retrouver le rôle de la résistance",
@@ -107,15 +135,27 @@
               "steps": [
                 {
                   "title": "Prepare a virtual circuit",
-                  "instruction": "Have the closed-loop drawing ready. Without a simulator, draw the two versions side by side. On the LED symbol, the side marked with a bar is the cathode.\n\nIn the simulator, place a 5 V source, a 330 Ω resistor and a red LED in series. Find the two terminals of the LED on its symbol.\n\nFor the adult: no real circuit before the “Electrical safety rules” lesson; the workshop then uses 1/4 W resistors."
+                  "instruction": "Have the closed-loop drawing ready. Without a simulator, draw the two versions side by side. On the LED symbol, the side marked with a bar is the cathode.\n\nIn the simulator, place a 5 V source, a 330 Ω resistor and a red LED in series. Find the two terminals of the LED on its symbol.\n\nFor the adult: no real circuit before the “Electrical safety rules” lesson; the workshop then uses 1/4 W resistors.",
+                  "figure": {
+                    "file": "figures/led-polarity-led-symbol-en.svg",
+                    "alt": "LED symbol on a wire: a triangle followed by a bar, two small light arrows above. The anode is on the triangle side, on the left; the side marked with a bar, on the right, is the cathode."
+                  }
                 },
                 {
                   "title": "Try both directions",
-                  "instruction": "Point the anode towards the positive side through the resistor, then run the simulation. Stop it, flip the LED and try again.\n\nTrace the loop from positive, through the resistor and anode, to the cathode and negative return. Change only one thing in the second drawing or simulation: the LED’s direction."
+                  "instruction": "Point the anode towards the positive side through the resistor, then run the simulation. Stop it, flip the LED and try again.\n\nTrace the loop from positive, through the resistor and anode, to the cathode and negative return. Change only one thing in the second drawing or simulation: the LED’s direction.",
+                  "figure": {
+                    "file": "figures/led-polarity-two-directions-en.svg",
+                    "alt": "Two series loops: 5 V source, positive terminal on top, 330 Ω resistor then LED. Try 1: anode towards positive, through the resistor. Try 2: LED flipped, cathode towards the resistor. Change only one thing: the LED’s direction."
+                  }
                 },
                 {
                   "title": "Explain the difference",
-                  "instruction": "Compare the two results. Draw the direction of conventional current when the LED is forward-biased.\n\nExpected result. Pointing the anode towards positive lets the LED light in this circuit. If neither simulated circuit lights it, check for a 5 V supply and a closed loop."
+                  "instruction": "Compare the two results. Draw the direction of conventional current when the LED is forward-biased.\n\nExpected result. Pointing the anode towards positive lets the LED light in this circuit. If neither simulated circuit lights it, check for a 5 V supply and a closed loop.",
+                  "figure": {
+                    "file": "figures/led-polarity-conventional-current-en.svg",
+                    "alt": "Series loop: 5 V source, 330 Ω resistor, LED with its anode towards the resistor, forward-biased. An orange arrow follows conventional current: from the positive terminal, through the resistor, the anode then the cathode, back to the negative terminal."
+                  }
                 },
                 {
                   "title": "Explain the resistor",
@@ -135,7 +175,11 @@
               "steps": [
                 {
                   "title": "Noter les hypothèses",
-                  "instruction": "Prépare le schéma de la LED, sa résistance et une calculatrice. On utilise un modèle simplifié où la LED rouge prend environ 2 V. Pour calculer le courant, travaille avec les 3 V de la résistance.\n\nPour ce calcul, prends une source de 5 V et suppose une chute de 2 V dans la LED rouge. Il reste environ 3 V aux bornes de la résistance."
+                  "instruction": "Prépare le schéma de la LED, sa résistance et une calculatrice. On utilise un modèle simplifié où la LED rouge prend environ 2 V. Pour calculer le courant, travaille avec les 3 V de la résistance.\n\nPour ce calcul, prends une source de 5 V et suppose une chute de 2 V dans la LED rouge. Il reste environ 3 V aux bornes de la résistance.",
+                  "figure": {
+                    "file": "figures/estimate-led-current-voltage-split.svg",
+                    "alt": "Modèle simplifié : boucle avec une source de 5 V, une résistance puis une LED rouge. Une cote au-dessus de la LED rouge indique environ 2 V, une autre au-dessus de la résistance environ 3 V. En bas : 5 V − 2 V = 3 V."
+                  }
                 },
                 {
                   "title": "Calculer puis convertir",
@@ -143,7 +187,11 @@
                 },
                 {
                   "title": "Mesurer en série",
-                  "instruction": "Dans le simulateur, ajoute un ampèremètre en série dans la boucle. Compare sa mesure à ton estimation. La LED simulée peut avoir une chute de tension différente de 2 V.\n\nEn simulation, ouvre la boucle à un endroit et insère le compteur à cet endroit pour que le courant le traverse. Sans simulateur, note que 9 mA est la prédiction du modèle simplifié."
+                  "instruction": "Dans le simulateur, ajoute un ampèremètre en série dans la boucle. Compare sa mesure à ton estimation. La LED simulée peut avoir une chute de tension différente de 2 V.\n\nEn simulation, ouvre la boucle à un endroit et insère le compteur à cet endroit pour que le courant le traverse. Sans simulateur, note que 9 mA est la prédiction du modèle simplifié.",
+                  "figure": {
+                    "file": "figures/estimate-led-current-ammeter-in-series.svg",
+                    "alt": "Boucle : source de 5 V, résistance de 330 Ω, LED. La boucle est ouverte sur le fil du bas et l’ampèremètre (cercle marqué A) y est inséré, en série : le courant le traverse. Prédiction du modèle simplifié : environ 9 mA."
+                  }
                 },
                 {
                   "title": "Changer la résistance",
@@ -157,7 +205,11 @@
               "steps": [
                 {
                   "title": "Write down the assumptions",
-                  "instruction": "Have the LED and resistor diagram and a calculator ready. We use a simplified model in which about 2 V is across the red LED. Use the remaining 3 V across the resistor to calculate the current.\n\nFor this estimate, use a 5 V source and assume a 2 V drop across the red LED. About 3 V remains across the resistor."
+                  "instruction": "Have the LED and resistor diagram and a calculator ready. We use a simplified model in which about 2 V is across the red LED. Use the remaining 3 V across the resistor to calculate the current.\n\nFor this estimate, use a 5 V source and assume a 2 V drop across the red LED. About 3 V remains across the resistor.",
+                  "figure": {
+                    "file": "figures/estimate-led-current-voltage-split-en.svg",
+                    "alt": "Simplified model: a loop with a 5 V source, a resistor then a red LED. A bracket above the red LED shows about 2 V, another above the resistor about 3 V. Below: 5 V − 2 V = 3 V."
+                  }
                 },
                 {
                   "title": "Calculate and convert",
@@ -165,7 +217,11 @@
                 },
                 {
                   "title": "Measure in series",
-                  "instruction": "In the simulator, put an ammeter in series with the loop. Compare the reading with your estimate. The simulated LED may have a voltage drop other than 2 V.\n\nIn a simulator, open the loop at one point and insert the meter there so current passes through it. Without a simulator, note that 9 mA is the prediction from the simplified model."
+                  "instruction": "In the simulator, put an ammeter in series with the loop. Compare the reading with your estimate. The simulated LED may have a voltage drop other than 2 V.\n\nIn a simulator, open the loop at one point and insert the meter there so current passes through it. Without a simulator, note that 9 mA is the prediction from the simplified model.",
+                  "figure": {
+                    "file": "figures/estimate-led-current-ammeter-in-series-en.svg",
+                    "alt": "Loop: 5 V source, 330 Ω resistor, LED. The loop is opened on the bottom wire and the ammeter (circle marked A) is inserted there, in series: current passes through it. Prediction from the simplified model: about 9 mA."
+                  }
                 },
                 {
                   "title": "Change the resistor",
@@ -185,7 +241,11 @@
               "steps": [
                 {
                   "title": "Sécurité : les règles de l’électricité",
-                  "instruction": "Lis ces règles à voix haute avec l’adulte. Elles valent pour toutes les leçons d’électronique, sur papier comme pour un vrai montage.\n\n- Jamais de prise murale ni de secteur : le courant vient seulement de piles ou du câble USB de la carte micro:bit.\n- Jamais d’objet en métal entre les deux bouts d’une pile, et pas de pile en vrac dans une poche. Le métal fait un court-circuit, un passage direct pour le courant : la pile chauffe fort.\n- On n’ouvre, n’écrase, ne perce et ne recharge jamais une pile. Jamais de pile près du feu.\n- Avant de toucher un fil ou une pièce du montage, on débranche les piles ou le câble. On ne laisse jamais la carte micro:bit branchée sans surveillance.\n\nPile ou fil qui chauffe, sent bizarre ou fume, ou pile qui a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                  "instruction": "Lis ces règles à voix haute avec l’adulte. Elles valent pour toutes les leçons d’électronique, sur papier comme pour un vrai montage.\n\n- Jamais de prise murale ni de secteur : le courant vient seulement de piles ou du câble USB de la carte micro:bit.\n- Jamais d’objet en métal entre les deux bouts d’une pile, et pas de pile en vrac dans une poche. Le métal fait un court-circuit, un passage direct pour le courant : la pile chauffe fort.\n- On n’ouvre, n’écrase, ne perce et ne recharge jamais une pile. Jamais de pile près du feu.\n- Avant de toucher un fil ou une pièce du montage, on débranche les piles ou le câble. On ne laisse jamais la carte micro:bit branchée sans surveillance.\n\nPile ou fil qui chauffe, sent bizarre ou fume, ou pile qui a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.",
+                  "figure": {
+                    "file": "figures/electrical-safety-short-circuit.svg",
+                    "alt": "Interdit : un objet en métal touche les deux bouts d’une pile, le − et le +. C’est un court-circuit, un passage direct pour le courant : des ondulations orange au-dessus de la pile indiquent qu’elle chauffe fort."
+                  }
                 },
                 {
                   "title": "Trier les piles",
@@ -211,7 +271,11 @@
               "steps": [
                 {
                   "title": "Safety: the electricity rules",
-                  "instruction": "Read these rules aloud with the adult. They apply to every electronics lesson, on paper as well as for a real circuit.\n\n- Never a wall socket or mains power: the current comes only from batteries or from the micro:bit board’s USB cable.\n- Never a metal object across both ends of a battery, and no loose batteries in a pocket. Metal makes a short circuit, a direct path for the current: the battery gets very hot.\n- We never open, crush, pierce or recharge a battery. Never a battery near a fire.\n- Before touching a wire or a part of the circuit, we disconnect the batteries or the cable. We never leave the micro:bit board plugged in without someone watching.\n\nA battery or wire that gets hot, smells strange or smokes, or a battery that has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns skin and eyes. We stop there for today. It is never your fault."
+                  "instruction": "Read these rules aloud with the adult. They apply to every electronics lesson, on paper as well as for a real circuit.\n\n- Never a wall socket or mains power: the current comes only from batteries or from the micro:bit board’s USB cable.\n- Never a metal object across both ends of a battery, and no loose batteries in a pocket. Metal makes a short circuit, a direct path for the current: the battery gets very hot.\n- We never open, crush, pierce or recharge a battery. Never a battery near a fire.\n- Before touching a wire or a part of the circuit, we disconnect the batteries or the cable. We never leave the micro:bit board plugged in without someone watching.\n\nA battery or wire that gets hot, smells strange or smokes, or a battery that has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns skin and eyes. We stop there for today. It is never your fault.",
+                  "figure": {
+                    "file": "figures/electrical-safety-short-circuit-en.svg",
+                    "alt": "Forbidden: a metal object touches both ends of a battery, negative and positive. This is a short circuit, a direct path for the current: orange wavy lines above the battery show that it gets very hot."
+                  }
                 },
                 {
                   "title": "Sort the batteries",

@@ -48,6 +48,12 @@ Le parcours est déjà au catalogue. `electrical-safety` est ajoutée en fin de 
 1. `--revise-from` avec un fichier qui contient les trois leçons publiées et leurs nouveaux textes, sans `electrical-safety` ;
 2. `--extend` avec ce `course.json`, qui ajoute `electrical-safety` à la fin de `first-circuits`.
 
+## Schémas
+
+Huit schémas SVG dans `figures/` (variantes `-en`), déclarés par le champ `figure` des étapes, en symboles CEI 60617 nommés en toutes lettres : la boucle et son trajet, l’interrupteur fermé puis ouvert (`closed-circuit`, étapes 1 et 2) ; le symbole de la LED, les deux sens et le courant conventionnel (`led-polarity`, étapes 1 à 3) ; 5 V − 2 V = 3 V et l’ampèremètre en série (`estimate-led-current`, étapes 1 et 3) ; le court-circuit d’une pile par un objet en métal (`electrical-safety`, étape 1). Aucun texte d’étape ne change et aucune interface de simulateur n’est reprise.
+
+Publication par révision, sur décision d’Aurélien et après relecture : `git show 17f7106:content/electronics/course.json > data/electronics-avant.json`, puis `pnpm content:publish content/electronics/course.json --revise-from data/electronics-avant.json`. Les téléphones doivent avoir l’APK qui affiche les schémas.
+
 ## Quiz
 
 Décision d’Aurélien : chaque leçon qui ouvre un outil de l’atelier reçoit un quiz de 3 questions à 3 choix. L’outil s’ouvre quand l’enfant a les 3 bonnes réponses dans la même tentative. Les réessais sont illimités, sans score ni compte à rebours, et l’explication s’affiche pour chaque réponse fausse.
