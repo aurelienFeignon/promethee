@@ -35,30 +35,30 @@
               "steps": [
                 {
                   "title": "Choisir un modèle",
-                  "instruction": "Prépare OrcaSlicer ouvert sur l’onglet Préparer. Si tu n’as pas encore exporté de pièce dans FreeCAD, télécharge la plaque d’exercice proposée au-dessus de cette leçon. Importe le fichier STL dans un projet vide.\n\nPrends le STL de la plaque FreeCAD ou un modèle simple. Dans OrcaSlicer, ouvre un plateau et garde un profil de démonstration déjà disponible."
+                  "instruction": "Cette leçon se fait sur l’ordinateur, sans toucher l’imprimante. Le bouton « Imprimer la plaque » d’OrcaSlicer peut lancer l’impression tout de suite si le logiciel est relié à la machine. Ici, on n’imprime pas : on ne clique pas sur ce bouton. Si une impression démarre quand même, ne touche pas la machine et préviens tout de suite l’adulte : c’est lui qui l’arrête.\n\nPrépare OrcaSlicer ouvert sur l’onglet Préparer. Si tu n’as pas encore exporté de pièce dans FreeCAD, télécharge la plaque d’exercice proposée au-dessus de cette leçon. Importe le fichier STL dans un projet vide.\n\nPrends le STL de la plaque FreeCAD ou un modèle simple. Dans OrcaSlicer, ouvre un plateau et garde un profil de démonstration déjà disponible."
                 },
                 {
                   "title": "Placer la pièce",
-                  "instruction": "Mets sa plus grande face à plat. Vérifie que la pièce reste à l’intérieur du plateau et que sa taille correspond à ce que tu attends.\n\nDans Préparer, clique sur la pièce. Si elle est déjà à plat, laisse-la dans cette orientation. Elle doit être entièrement dans le cadre du plateau. Vérifie les dimensions avec l’outil Échelle.",
+                  "instruction": "Mets sa plus grande face à plat. Vérifie que la pièce reste à l’intérieur du plateau et que sa taille correspond à ce que tu attends.\n\nDans Préparer, clique sur la pièce. Si elle est déjà à plat, laisse-la dans cette orientation. Elle doit être entièrement dans le cadre du plateau. Vérifie les dimensions avec l’outil Redimensionner.",
                   "figure": {
                     "file": "figures/slice-first-plate-place-the-part.svg",
-                    "alt": "La plaque d’exercice posée sur sa plus grande face : 40 mm sur 25 mm au contact, 5 mm de haut, entièrement dans le cadre du plateau. Avec l’outil Échelle, tu dois retrouver 40 × 25 × 5 mm."
+                    "alt": "La plaque d’exercice posée sur sa plus grande face : 40 mm sur 25 mm au contact, 5 mm de haut, entièrement dans le cadre du plateau. Avec l’outil Redimensionner, tu dois retrouver 40 × 25 × 5 mm."
                   }
                 },
                 {
                   "title": "Trancher pour observer",
-                  "instruction": "Lance le tranchage du plateau et ouvre Aperçu. Descends jusqu’à la première couche et repère le contour de la pièce. Garde l’exercice dans le logiciel.\n\nClique sur Trancher le plateau. Si le bouton est indisponible, vérifie qu’un profil est sélectionné et qu’un objet est bien sur le plateau. Dans Aperçu, déplace le curseur vertical en bas pour isoler les premières couches.",
+                  "instruction": "Découpe la plaque et ouvre Aperçu. Descends jusqu’à la première couche et repère le contour de la pièce. Garde l’exercice dans le logiciel.\n\nClique sur Découper la plaque. Si le bouton est indisponible, vérifie qu’un profil est sélectionné et qu’un objet est bien sur le plateau. Dans Aperçu, descends la poignée du haut du curseur vertical pour isoler les premières couches.",
                   "figure": {
                     "file": "figures/slice-first-plate-slider-down.svg",
-                    "alt": "Une pile de couches vue de côté, avec le curseur vertical à côté. Descendu en bas, le curseur isole les premières couches : seules les deux du bas restent pleines, celles du dessus ne sont plus qu’en pointillés."
+                    "alt": "Une pile de couches vue de côté, avec le curseur vertical et ses deux poignées. Descendue, la poignée du haut isole les premières couches : seules les deux du bas restent affichées, celles du dessus disparaissent."
                   }
                 },
                 {
                   "title": "Suivre une couche",
-                  "instruction": "Avance sur deux ou trois couches. Indique où la matière se dépose et où le trajet sert seulement à déplacer la tête.\n\nRésultat attendu. La première couche forme un contour rectangulaire avec des lignes à l’intérieur. Utilise la légende de l’aperçu pour identifier l’extrusion et le déplacement. Si tu ne vois aucun trajet, retranche le plateau après le dernier changement.",
+                  "instruction": "Avance sur deux ou trois couches. Indique où la matière se dépose et où le trajet sert seulement à déplacer la tête.\n\nRésultat attendu. La première couche forme un contour rectangulaire avec des lignes à l’intérieur. Utilise la légende de l’aperçu pour identifier l’extrusion et le déplacement. Dans la légende, coche Déplacement sous Options pour afficher les trajets sans matière : ils sont masqués au départ. Si tu ne vois aucun trajet, retranche le plateau après le dernier changement. Avant la leçon suivante, fais une pause loin de l’écran.",
                   "figure": {
                     "file": "figures/slice-first-plate-extrusion-and-travel.svg",
-                    "alt": "La première couche vue de dessus : un contour rectangulaire avec des lignes à l’intérieur, en trait plein, là où la matière se dépose. Les flèches en pointillés sont des déplacements : la tête bouge sans déposer. Dans l’aperçu, la légende les distingue."
+                    "alt": "Un exemple de première couche vue de dessus : un contour rectangulaire avec des lignes à l’intérieur, en trait plein, là où la matière se dépose. Les flèches en pointillés sont des déplacements, sans matière. Dans l’aperçu, coche Déplacement dans la légende pour les voir."
                   }
                 }
               ]
@@ -69,7 +69,7 @@
               "steps": [
                 {
                   "title": "Choose a model",
-                  "instruction": "Open OrcaSlicer to the Prepare tab. If you have not exported a FreeCAD part yet, download the practice plate above this lesson. Import the STL into an empty project.\n\nUse the FreeCAD plate STL or another simple model. In OrcaSlicer, open a plate and keep an available demonstration profile."
+                  "instruction": "This lesson happens on the computer, without touching the printer. OrcaSlicer’s Print plate button can start printing straight away if the software is linked to the machine. Here, we do not print: do not click this button. If a print starts anyway, do not touch the machine and tell the adult straight away: they stop it.\n\nOpen OrcaSlicer to the Prepare tab. If you have not exported a FreeCAD part yet, download the practice plate above this lesson. Import the STL into an empty project.\n\nUse the FreeCAD plate STL or another simple model. In OrcaSlicer, open a plate and keep an available demonstration profile."
                 },
                 {
                   "title": "Place the part",
@@ -81,18 +81,18 @@
                 },
                 {
                   "title": "Slice to observe",
-                  "instruction": "Slice the plate and open Preview. Go down to the first layer and locate the part outline. Keep the activity in the software.\n\nSelect Slice plate. If the button is unavailable, check that a profile is selected and an object is on the plate. In Preview, move the vertical slider down to isolate the first few layers.",
+                  "instruction": "Slice the plate and open Preview. Go down to the first layer and locate the part outline. Keep the activity in the software.\n\nSelect Slice plate. If the button is unavailable, check that a profile is selected and an object is on the plate. In Preview, move the top handle of the vertical slider down to isolate the first few layers.",
                   "figure": {
                     "file": "figures/slice-first-plate-slider-down-en.svg",
-                    "alt": "A stack of layers seen from the side, with the vertical slider next to it. Moved down, the slider isolates the first few layers: only the bottom two stay solid, the ones above are only dotted outlines."
+                    "alt": "A stack of layers seen from the side, with the vertical slider and its two handles. Moved down, the top handle isolates the first few layers: only the bottom two stay displayed, the ones above disappear."
                   }
                 },
                 {
                   "title": "Follow a layer",
-                  "instruction": "Move up two or three layers. Point out where material is deposited and where the path only moves the print head.\n\nExpected result. The first layer has a rectangular outline with lines inside it. Use the preview legend to identify extrusion and travel. If no paths appear, slice again after the last change.",
+                  "instruction": "Move up two or three layers. Point out where material is deposited and where the path only moves the print head.\n\nExpected result. The first layer has a rectangular outline with lines inside it. Use the preview legend to identify extrusion and travel. In the legend, tick Travel under Options to show the paths without material: they are hidden at first. If no paths appear, slice again after the last change. Before the next lesson, take a break away from the screen.",
                   "figure": {
                     "file": "figures/slice-first-plate-extrusion-and-travel-en.svg",
-                    "alt": "The first layer seen from above: a rectangular outline with lines inside it, drawn solid, where material is deposited. The dotted arrows are travel: the print head moves without depositing. In Preview, the legend tells them apart."
+                    "alt": "An example first layer seen from above: a rectangular outline with lines inside it, drawn solid, where material is deposited. The dotted arrows are travel, without material. In Preview, tick Travel in the legend to see them."
                   }
                 }
               ]
@@ -109,14 +109,14 @@
               "steps": [
                 {
                   "title": "Garder une référence",
-                  "instruction": "Rouvre la plaque d’exercice ou le projet précédent. Note la forme observée en première couche et l’estimation affichée dans Aperçu. Nomme cette configuration À plat.\n\nEnregistre une première configuration avec la plaque à plat. Note la silhouette de la première couche et le temps estimé."
+                  "instruction": "Cette leçon se fait sur l’ordinateur, sans toucher l’imprimante. Le bouton « Imprimer la plaque » d’OrcaSlicer peut lancer l’impression tout de suite si le logiciel est relié à la machine. Ici, on n’imprime pas : on ne clique pas sur ce bouton. Si une impression démarre quand même, ne touche pas la machine et préviens tout de suite l’adulte : c’est lui qui l’arrête.\n\nRouvre la plaque d’exercice ou le projet précédent. Note la forme observée en première couche et l’estimation affichée dans Aperçu. Nomme cette configuration À plat. Donne à tes copies un nom d’atelier, comme À plat ou Sur la tranche, jamais ton prénom.\n\nEnregistre une première configuration avec la plaque à plat. Note la silhouette de la première couche et le temps estimé."
                 },
                 {
                   "title": "Tourner la pièce",
-                  "instruction": "Dans une copie du projet, place la plaque sur un côté. Garde le même profil et tranche à nouveau.\n\nDans l’onglet Préparer de la copie, clique sur la pièce puis sur Rotation. Tourne-la de 90° autour d’un axe horizontal. Vérifie dans la vue 3D qu’elle touche le plateau par la tranche avant de trancher.",
+                  "instruction": "Dans une copie du projet, place la plaque sur un côté. Garde le même profil et tranche à nouveau.\n\nDans l’onglet Préparer de la copie, clique sur la pièce puis sur Pivoter. Tourne-la de 90° autour d’un axe horizontal qui suit sa longueur. Vérifie dans la vue 3D qu’elle touche le plateau par la tranche avant de trancher.",
                   "figure": {
                     "file": "figures/compare-orientation-on-its-edge.svg",
-                    "alt": "La plaque à plat tourne de 90° autour d’un axe horizontal qui suit sa longueur. Après la rotation, elle est debout et touche le plateau par la tranche. Vérifie-le dans la vue 3D avant de trancher."
+                    "alt": "La plaque à plat pivote de 90° autour d’un axe horizontal qui suit sa longueur. Après la rotation, elle est debout, sur la tranche, et touche le plateau par la tranche. Vérifie-le dans la vue 3D avant de trancher."
                   }
                 },
                 {
@@ -125,7 +125,7 @@
                 },
                 {
                   "title": "Justifier le choix",
-                  "instruction": "Choisis l’orientation que tu montrerais avant une vraie impression. Donne un avantage et un inconvénient, sans lancer l’imprimante.\n\nRésultat attendu. Décris le compromis entre surface de contact et nombre de couches. Si les deux aperçus semblent identiques, retourne à Préparer et contrôle que la pièce n’a pas été remise à plat avant le tranchage."
+                  "instruction": "Choisis l’orientation que tu montrerais avant une vraie impression. Donne un avantage et un inconvénient, sans lancer l’imprimante.\n\nRésultat attendu. Décris le compromis entre surface de contact et nombre de couches. Si les deux aperçus semblent identiques, retourne à Préparer et contrôle que la pièce n’a pas été remise à plat avant le tranchage. Avant la leçon suivante, fais une pause loin de l’écran."
                 }
               ]
             },
@@ -135,14 +135,14 @@
               "steps": [
                 {
                   "title": "Keep a reference",
-                  "instruction": "Reopen the practice plate or the previous project. Note the first-layer outline and the estimate in Preview. Call this setup Flat.\n\nSave a first setup with the plate laid flat. Note the first-layer outline and the estimated time."
+                  "instruction": "This lesson happens on the computer, without touching the printer. OrcaSlicer’s Print plate button can start printing straight away if the software is linked to the machine. Here, we do not print: do not click this button. If a print starts anyway, do not touch the machine and tell the adult straight away: they stop it.\n\nReopen the practice plate or the previous project. Note the first-layer outline and the estimate in Preview. Call this setup Flat. Give your copies a workshop name, such as Flat or On its edge, never your first name.\n\nSave a first setup with the plate laid flat. Note the first-layer outline and the estimated time."
                 },
                 {
                   "title": "Rotate the part",
-                  "instruction": "In a copy of the project, place the plate on one edge. Keep the same profile and slice again.\n\nIn the copy’s Prepare tab, select the part and then Rotate. Rotate it 90° about a horizontal axis. Check in 3D that it touches the plate on its edge before slicing.",
+                  "instruction": "In a copy of the project, place the plate on one edge. Keep the same profile and slice again.\n\nIn the copy’s Prepare tab, select the part and then Rotate. Rotate it 90° about a horizontal axis along its length. Check in 3D that it touches the build plate on its edge before slicing.",
                   "figure": {
                     "file": "figures/compare-orientation-on-its-edge-en.svg",
-                    "alt": "The flat plate rotates 90° about a horizontal axis along its length. After the rotation, it stands up and touches the build plate on its edge. Check it in 3D before slicing."
+                    "alt": "The flat plate rotates 90° about a horizontal axis along its length. After the rotation, it stands on its edge and touches the build plate on its edge. Check it in 3D before slicing."
                   }
                 },
                 {
@@ -151,7 +151,7 @@
                 },
                 {
                   "title": "Explain your choice",
-                  "instruction": "Choose the orientation you would show someone before a real print. Give one advantage and one drawback, without starting the printer.\n\nExpected result. Describe the trade-off between contact area and layer count. If both previews look identical, return to Prepare and check that the part was not laid flat again before slicing."
+                  "instruction": "Choose the orientation you would show someone before a real print. Give one advantage and one drawback, without starting the printer.\n\nExpected result. Describe the trade-off between contact area and layer count. If both previews look identical, return to Prepare and check that the part was not laid flat again before slicing. Before the next lesson, take a break away from the screen."
                 }
               ]
             }
@@ -167,27 +167,27 @@
               "steps": [
                 {
                   "title": "Choisir les états à comparer",
-                  "instruction": "Utilise la même plaque à plat dans deux copies du projet. La hauteur de couche, en millimètres, est l’épaisseur prévue pour chaque passage complet du matériau. Note séparément la hauteur de la première couche.\n\nGarde la même plaque, la même orientation et le même profil. Note une première hauteur de couche proposée par le profil.",
+                  "instruction": "Cette leçon se fait sur l’ordinateur, sans toucher l’imprimante. Le bouton « Imprimer la plaque » d’OrcaSlicer peut lancer l’impression tout de suite si le logiciel est relié à la machine. Ici, on n’imprime pas : on ne clique pas sur ce bouton. Si une impression démarre quand même, ne touche pas la machine et préviens tout de suite l’adulte : c’est lui qui l’arrête.\n\nUtilise la même plaque à plat dans deux copies du projet. La hauteur de couche, en millimètres, est l’épaisseur prévue pour chaque passage complet du matériau. Note séparément la Hauteur de couche initiale, celle de la première couche.\n\nGarde la même plaque, la même orientation et le même profil. Note une première hauteur de couche proposée par le profil.",
                   "figure": {
                     "file": "figures/compare-layer-height-layer-height.svg",
-                    "alt": "Une pile de couches vue de côté. La hauteur de couche, en millimètres, est l’épaisseur d’une couche, prévue pour chaque passage complet du matériau. La hauteur de la première couche, celle qui touche le plateau, se note séparément."
+                    "alt": "Une pile de couches vue de côté. La hauteur de couche, en millimètres, est l’épaisseur d’une couche, prévue pour chaque passage complet du matériau. La Hauteur de couche initiale, celle de la 1re couche qui touche le plateau, se note séparément."
                   }
                 },
                 {
                   "title": "Essayer une couche plus fine",
-                  "instruction": "Choisis une seconde hauteur de couche compatible avec le même profil. Laisse les autres réglages tels quels et tranche les deux versions séparément.\n\nCherche Hauteur de couche dans les réglages du processus. Si le changement déclenche un avertissement de profil, choisis une autre hauteur déjà proposée pour ce profil. Garde le même matériau et la même orientation."
+                  "instruction": "Choisis une seconde hauteur de couche, plus fine que la première et compatible avec le même profil. Laisse les autres réglages tels quels et tranche les deux versions séparément.\n\nCherche Hauteur de couche dans Traitement. Si le changement déclenche un avertissement, reprends plutôt la hauteur d’un autre préréglage de Traitement de la même imprimante, et tape-la dans Hauteur de couche. Garde le même matériau et la même orientation."
                 },
                 {
                   "title": "Relever les différences",
-                  "instruction": "Compare le nombre de couches et le temps estimé dans l’aperçu. Repère si la première couche utilise une hauteur particulière.\n\nLis le nombre de couches et le temps estimé dans Aperçu après chaque tranchage. Note les deux paires de valeurs côte à côte. Si le nombre ne change pas, vérifie la valeur saisie et que chaque version a bien été retranchée.",
+                  "instruction": "Compare le nombre de couches et le temps estimé dans l’aperçu. Repère si la première couche utilise une hauteur particulière.\n\nLis le nombre de couches et le temps estimé dans Aperçu après chaque tranchage. Le nombre de couches s’affiche sur la poignée du haut du curseur vertical, quand elle est tout en haut. Note les valeurs des deux versions côte à côte sur une feuille, comme dans le tableau. Si le nombre ne change pas, vérifie la valeur saisie et que chaque version a bien été retranchée.",
                   "figure": {
                     "file": "figures/compare-layer-height-record.svg",
-                    "alt": "Un tableau vide pour noter côte à côte : deux colonnes, version 1 et version 2, et quatre lignes, hauteur de couche, hauteur de la première couche, nombre de couches et temps estimé."
+                    "alt": "Un tableau vide pour noter côte à côte : deux colonnes, 1re hauteur et 2e hauteur plus fine, et quatre lignes, Hauteur de couche, Hauteur de couche initiale, nombre de couches et Temps estimé."
                   }
                 },
                 {
                   "title": "Faire une prédiction",
-                  "instruction": "Explique ce que tu attends si la pièce devient deux fois plus haute. Vérifie ta prédiction dans une copie du plateau.\n\nRésultat attendu. La version avec des couches plus fines en demande généralement davantage. Compare la tendance plutôt que d’attendre un doublement exact, car la première couche et les arrondis influencent le total."
+                  "instruction": "Explique ce que tu attends si la pièce devient deux fois plus haute. Vérifie ta prédiction : dans une copie du plateau, mets la pièce à 200 % avec Redimensionner, puis découpe à nouveau.\n\nRésultat attendu. Une pièce deux fois plus haute demande à peu près deux fois plus de couches. La version avec des couches plus fines en demande généralement davantage. Compare la tendance plutôt que d’attendre un doublement exact, car la première couche et les arrondis influencent le total. Avant la leçon suivante, fais une pause loin de l’écran."
                 }
               ]
             },
@@ -197,27 +197,27 @@
               "steps": [
                 {
                   "title": "Choose the two settings",
-                  "instruction": "Use the same flat plate in two copies of the project. Layer height, measured in millimetres, is the planned thickness of each full pass of material. Write down the first-layer height separately.\n\nKeep the same plate, orientation and profile. Note one layer height offered by the profile.",
+                  "instruction": "This lesson happens on the computer, without touching the printer. OrcaSlicer’s Print plate button can start printing straight away if the software is linked to the machine. Here, we do not print: do not click this button. If a print starts anyway, do not touch the machine and tell the adult straight away: they stop it.\n\nUse the same flat plate in two copies of the project. Layer height, measured in millimetres, is the planned thickness of each full pass of material. Write down the first-layer height separately.\n\nKeep the same plate, orientation and profile. Note one layer height offered by the profile.",
                   "figure": {
                     "file": "figures/compare-layer-height-layer-height-en.svg",
-                    "alt": "A stack of layers seen from the side. Layer height, in millimetres, is the thickness of one layer, planned for each full pass of material. The first-layer height, the layer touching the build plate, is written down separately."
+                    "alt": "A stack of layers seen from the side. Layer height, in millimetres, is the thickness of one layer, planned for each full pass of material. The first-layer height, for the 1st layer touching the build plate, is written down separately."
                   }
                 },
                 {
                   "title": "Try a finer layer",
-                  "instruction": "Choose a second compatible layer height in the same profile. Leave the other settings alone and slice the two versions separately.\n\nFind Layer height in the process settings. If a profile warning appears, choose another height already offered for that profile. Keep the same material and orientation."
+                  "instruction": "Choose a second layer height, finer than the first one and compatible with the same profile. Leave the other settings alone and slice the two versions separately.\n\nFind Layer height in the process settings. If a warning appears, use instead the height of another process preset for the same printer, and type it in Layer height. Keep the same material and orientation."
                 },
                 {
                   "title": "Record the differences",
-                  "instruction": "Compare layer count and estimated time in Preview. Look for whether the first layer has its own height setting.\n\nRead the layer count and estimated time in Preview after each slice. Write the two pairs side by side. If the count does not change, check the value you entered and reslice each version.",
+                  "instruction": "Compare layer count and estimated time in Preview. Look for whether the first layer has its own height setting.\n\nRead the layer count and estimated time in Preview after each slice. The layer count shows on the top handle of the vertical slider, when it is at the very top. Write the values for both versions side by side on paper, as in the table. If the count does not change, check the value you entered and reslice each version.",
                   "figure": {
                     "file": "figures/compare-layer-height-record-en.svg",
-                    "alt": "An empty table to write side by side: two columns, version 1 and version 2, and four rows, layer height, first-layer height, layer count and estimated time."
+                    "alt": "An empty table to write side by side: two columns, 1st height and finer 2nd height, and four rows, layer height, first-layer height, layer count and estimated time."
                   }
                 },
                 {
                   "title": "Make a prediction",
-                  "instruction": "Explain what you expect if the part becomes twice as tall. Check your prediction in a copy of the plate.\n\nExpected result. The version with finer layers generally needs more layers. Compare the trend without expecting an exact doubling, because first-layer settings and rounding affect the total."
+                  "instruction": "Explain what you expect if the part becomes twice as tall. Check your prediction: in a copy of the plate, set the part to 200% with Scale, then slice again.\n\nExpected result. A part twice as tall needs about twice as many layers. The version with finer layers generally needs more layers. Compare the trend without expecting an exact doubling, because first-layer settings and rounding affect the total. Before the next lesson, take a break away from the screen."
                 }
               ]
             }
