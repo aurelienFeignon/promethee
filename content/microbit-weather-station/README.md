@@ -53,7 +53,7 @@ Mots lus par l’enfant : texte français des étapes, sans les étapes et parag
 Celui de la veilleuse : « Objectif » (avec une note « Pour l’adulte »), « Sécurité : … », l’activité, « À toi de choisir », « Garder la preuve », puis « Vérifier le résultat ». Cette dernière consigne commence par « Résultat attendu. » / « Expected result. » et finit par une question « Raconte à l’adulte, si tu veux » non notée.
 
 - `read-the-temperature` commence par « Pour l’adulte, avant la séance : le matériel, la sortie dehors et la fiche d’urgence ». Ce titre contient « fiche d’urgence » / « emergency sheet », comme le demande `content-sources.test.ts`. Vient ensuite « Pour l’adulte, avant la séance : en cas d’incident ». La conduite d’incident est dans une étape à part, parce que l’étape unique dépassait la limite de 4 000 caractères du schéma.
-- `start-my-station` commence par « Pour l’adulte, avant la séance : la sortie dehors », pour la même raison de lisibilité : la note de l’Objectif ne garde que le choix du jour et la règle des 3 heures.
+- `start-my-station` commence par « Pour l’adulte, avant la séance : la sortie dehors », pour la même raison de lisibilité : la note de l’Objectif garde le choix du jour (vent fort et balcon compris) et la règle des 3 heures.
 
 ## Programmes de référence
 
