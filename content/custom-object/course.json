@@ -43,7 +43,11 @@
                 },
                 {
                   "title": "Sécurité : les becs pointus et la pile",
-                  "instruction": "Le pied à coulisse a des becs : ce sont les mâchoires qui serrent l’objet. Les petits becs du haut sont pointus : ils peuvent piquer la peau et rayer une table. Au bout de la règle, une fine tige sort quand tu ouvres l’outil : c’est la jauge de profondeur.\n\n- Tu tiens l’outil par la règle, jamais par les becs. Tu ne le pointes vers personne. Avant de le poser, tu refermes les becs : la tige rentre et les pointes se cachent, parce qu’elles piquent et rayent.\n- Tu ne mesures jamais une partie du corps.\n- Tu ne mesures ni une prise, ni un appareil branché, ni une machine qui chauffe ou qui bouge.\n- Un pied numérique contient une pile bouton : son couvercle reste fermé. Une pile bouton avalée, ou peut-être avalée, est une urgence : on appelle le 15 immédiatement, même si la pile est usée.\n\nLa pièce et le dé sont petits : on les range ensuite hors de portée des enfants de moins de 3 ans, qui pourraient les avaler. Par précaution, la pièce de 1 € contient du nickel : si tu es allergique au nickel, l’adulte la manipule à ta place, ou vous mesurez un autre objet. Cela ne change rien à la leçon."
+                  "instruction": "Le pied à coulisse a des becs : ce sont les mâchoires qui serrent l’objet. Les petits becs du haut sont pointus : ils peuvent piquer la peau et rayer une table. Au bout de la règle, une fine tige sort quand tu ouvres l’outil : c’est la jauge de profondeur.\n\n- Tu tiens l’outil par la règle, jamais par les becs. Tu ne le pointes vers personne. Avant de le poser, tu refermes les becs : la tige rentre et les pointes se cachent, parce qu’elles piquent et rayent.\n- Tu ne mesures jamais une partie du corps.\n- Tu ne mesures ni une prise, ni un appareil branché, ni une machine qui chauffe ou qui bouge.\n- Un pied numérique contient une pile bouton : son couvercle reste fermé. Une pile bouton avalée, ou peut-être avalée, est une urgence : on appelle le 15 immédiatement, même si la pile est usée.\n\nLa pièce et le dé sont petits : on les range ensuite hors de portée des enfants de moins de 3 ans, qui pourraient les avaler. Par précaution, la pièce de 1 € contient du nickel : si tu es allergique au nickel, l’adulte la manipule à ta place, ou vous mesurez un autre objet. Cela ne change rien à la leçon.",
+                  "figure": {
+                    "file": "figures/read-a-calliper-hold-by-the-ruler.svg",
+                    "alt": "Le pied à coulisse ouvert, tenu par la règle : les petits becs du haut sont pointus, la tige de la jauge de profondeur sort au bout. Tiens-le par la règle, jamais par les becs, et ne le pointe vers personne. Becs fermés avant de le poser : la tige rentre et les pointes se cachent."
+                  }
                 },
                 {
                   "title": "Où est la fiche ?",
@@ -55,7 +59,11 @@
                 },
                 {
                   "title": "Lire une mesure",
-                  "instruction": "Pose la pièce de 1 € à plat entre les grands becs. Fais glisser le curseur jusqu’à ce que les becs touchent la pièce, sans serrer fort. Ils doivent être droits sur la pièce, pas de travers. Tu mesures son diamètre : la largeur d’un rond, en passant par son centre.\n\n- Pied numérique : lis le nombre sur l’écran.\n- Pied à vernier : lis d’abord les millimètres entiers sur la grande règle, juste avant le trait 0 du vernier. Cherche ensuite le trait du vernier exactement aligné avec un trait de la grande règle. Son numéro donne les dixièmes. Si le trait aligné est entre deux numéros, prends le numéro juste avant. Exemple : 23 mm sur la règle et le trait 2 aligné, cela fait 23,2 mm.\n\nLa Banque centrale européenne donne 23,25 mm pour le diamètre de la pièce de 1 €. Tu dois lire entre 23,1 et 23,4 mm."
+                  "instruction": "Pose la pièce de 1 € à plat entre les grands becs. Fais glisser le curseur jusqu’à ce que les becs touchent la pièce, sans serrer fort. Ils doivent être droits sur la pièce, pas de travers. Tu mesures son diamètre : la largeur d’un rond, en passant par son centre.\n\n- Pied numérique : lis le nombre sur l’écran.\n- Pied à vernier : lis d’abord les millimètres entiers sur la grande règle, juste avant le trait 0 du vernier. Cherche ensuite le trait du vernier exactement aligné avec un trait de la grande règle. Son numéro donne les dixièmes. Si le trait aligné est entre deux numéros, prends le numéro juste avant. Exemple : 23 mm sur la règle et le trait 2 aligné, cela fait 23,2 mm.\n\nLa Banque centrale européenne donne 23,25 mm pour le diamètre de la pièce de 1 €. Tu dois lire entre 23,1 et 23,4 mm.",
+                  "figure": {
+                    "file": "figures/read-a-calliper-vernier-example.svg",
+                    "alt": "Exemple de lecture au vernier : le trait 0 du vernier tombe juste après le trait 23 de la grande règle, et le trait 2 du vernier est aligné avec un trait de la règle. 23 mm sur la règle et le trait 2 aligné, cela fait 23,2 mm."
+                  }
                 },
                 {
                   "title": "Mesurer le crayon et le dé",
@@ -93,7 +101,11 @@
                 },
                 {
                   "title": "Safety: the pointed jaws and the battery",
-                  "instruction": "The calliper has jaws: they squeeze the object. The small upper jaws are pointed: they can prick the skin and scratch a table. At the end of the ruler, a thin rod comes out when you open the tool: it is the depth gauge.\n\n- Hold the tool by the ruler, never by the jaws. Never point it at anyone. Before putting it down, close the jaws: the rod slides back in and the points are hidden, because they prick and scratch.\n- Never measure a part of the body.\n- Never measure a socket, a plugged-in device, or a machine that is hot or moving.\n- A digital calliper holds a button battery: its cover stays closed. A button battery swallowed, or maybe swallowed, is an emergency: call 15 immediately, even if the battery is used.\n\nThe coin and the die are small: put them away afterwards out of reach of children under 3, who could swallow them. As a precaution, the 1 € coin contains nickel: if you are allergic to nickel, the adult handles it for you, or you measure another object. It changes nothing in the lesson."
+                  "instruction": "The calliper has jaws: they squeeze the object. The small upper jaws are pointed: they can prick the skin and scratch a table. At the end of the ruler, a thin rod comes out when you open the tool: it is the depth gauge.\n\n- Hold the tool by the ruler, never by the jaws. Never point it at anyone. Before putting it down, close the jaws: the rod slides back in and the points are hidden, because they prick and scratch.\n- Never measure a part of the body.\n- Never measure a socket, a plugged-in device, or a machine that is hot or moving.\n- A digital calliper holds a button battery: its cover stays closed. A button battery swallowed, or maybe swallowed, is an emergency: call 15 immediately, even if the battery is used.\n\nThe coin and the die are small: put them away afterwards out of reach of children under 3, who could swallow them. As a precaution, the 1 € coin contains nickel: if you are allergic to nickel, the adult handles it for you, or you measure another object. It changes nothing in the lesson.",
+                  "figure": {
+                    "file": "figures/read-a-calliper-hold-by-the-ruler-en.svg",
+                    "alt": "The open calliper, held by the ruler: the small upper jaws are pointed, the depth gauge rod comes out at the end. Hold it by the ruler, never by the jaws, and never point it at anyone. Jaws closed before putting it down: the rod slides back in and the points are hidden."
+                  }
                 },
                 {
                   "title": "Where is the sheet?",
@@ -105,7 +117,11 @@
                 },
                 {
                   "title": "Read a measurement",
-                  "instruction": "Lay the 1 € coin flat between the large jaws. Slide the slider until the jaws touch the coin, without squeezing hard. They should sit straight on the coin, not crooked. You are measuring its diameter: the width of a circle, passing through its centre.\n\n- Digital calliper: read the number on the screen.\n- Vernier calliper: first read the whole millimetres on the large ruler, just before the 0 line of the vernier. Then find the vernier line that lines up exactly with a line of the large ruler. Its number gives the tenths. If the lined-up mark is between two numbers, take the number just before. Example: 23 mm on the ruler and line 2 lined up makes 23.2 mm.\n\nThe European Central Bank gives 23.25 mm for the diameter of the 1 € coin. You should read between 23.1 and 23.4 mm."
+                  "instruction": "Lay the 1 € coin flat between the large jaws. Slide the slider until the jaws touch the coin, without squeezing hard. They should sit straight on the coin, not crooked. You are measuring its diameter: the width of a circle, passing through its centre.\n\n- Digital calliper: read the number on the screen.\n- Vernier calliper: first read the whole millimetres on the large ruler, just before the 0 line of the vernier. Then find the vernier line that lines up exactly with a line of the large ruler. Its number gives the tenths. If the lined-up mark is between two numbers, take the number just before. Example: 23 mm on the ruler and line 2 lined up makes 23.2 mm.\n\nThe European Central Bank gives 23.25 mm for the diameter of the 1 € coin. You should read between 23.1 and 23.4 mm.",
+                  "figure": {
+                    "file": "figures/read-a-calliper-vernier-example-en.svg",
+                    "alt": "Vernier reading example: the vernier’s 0 line falls just after line 23 of the large ruler, and vernier line 2 lines up with a line of the ruler. 23 mm on the ruler and line 2 lined up makes 23.2 mm."
+                  }
                 },
                 {
                   "title": "Measure the pencil and the die",
@@ -416,7 +432,11 @@
                 },
                 {
                   "title": "Le jeu",
-                  "instruction": "Tu as vu la tolérance dans « Mesurer trois fois » : ni ta mesure ni l’imprimante ne sont parfaites. Si le logement a exactement la cote de l’objet, l’objet risque de ne pas entrer. Le jeu, c’est un petit espace qu’on laisse exprès autour de l’objet pour qu’il entre sans forcer. Comme une main dans un gant : le gant est un peu plus grand que la main.\n\nDans ce parcours, on commence avec 0,5 mm de jeu de chaque côté. Il y a deux côtés : le logement fait donc 1 mm de plus que l’objet. Si tu as mesuré à la règle, au millimètre près, prends 1 mm de chaque côté, donc 2 mm de plus. L’éprouvette, une petite pièce d’essai imprimée plus tard, dira si c’est assez."
+                  "instruction": "Tu as vu la tolérance dans « Mesurer trois fois » : ni ta mesure ni l’imprimante ne sont parfaites. Si le logement a exactement la cote de l’objet, l’objet risque de ne pas entrer. Le jeu, c’est un petit espace qu’on laisse exprès autour de l’objet pour qu’il entre sans forcer. Comme une main dans un gant : le gant est un peu plus grand que la main.\n\nDans ce parcours, on commence avec 0,5 mm de jeu de chaque côté. Il y a deux côtés : le logement fait donc 1 mm de plus que l’objet. Si tu as mesuré à la règle, au millimètre près, prends 1 mm de chaque côté, donc 2 mm de plus. L’éprouvette, une petite pièce d’essai imprimée plus tard, dira si c’est assez.",
+                  "figure": {
+                    "file": "figures/dimension-the-sketch-clearance-each-side.svg",
+                    "alt": "Vue de dessus : l’objet dans son logement, avec 0,5 mm de jeu de chaque côté ; le logement fait donc l’objet plus 1 mm. Mesuré à la règle : 1 mm de chaque côté, donc 2 mm de plus. Les écarts sont agrandis pour être visibles."
+                  }
                 },
                 {
                   "title": "Calculer le logement",
@@ -428,7 +448,11 @@
                 },
                 {
                   "title": "Calculer le support",
-                  "instruction": "Calcule :\n- longueur du support = longueur du logement + 2 × paroi ;\n- largeur du support = largeur du logement + 2 × paroi ;\n- hauteur du support = profondeur du logement + fond.\n\nExemple avec une paroi de 3 mm, un fond de 3 mm et un logement de 41,0 × 21,0 mm, profond de 22 mm : le support mesure 47,0 mm de long, 27,0 mm de large et 25 mm de haut. Pour un logement rond de 31 mm, le support rond fait 31 + 2 × 3 = 37 mm de diamètre."
+                  "instruction": "Calcule :\n- longueur du support = longueur du logement + 2 × paroi ;\n- largeur du support = largeur du logement + 2 × paroi ;\n- hauteur du support = profondeur du logement + fond.\n\nExemple avec une paroi de 3 mm, un fond de 3 mm et un logement de 41,0 × 21,0 mm, profond de 22 mm : le support mesure 47,0 mm de long, 27,0 mm de large et 25 mm de haut. Pour un logement rond de 31 mm, le support rond fait 31 + 2 × 3 = 37 mm de diamètre.",
+                  "figure": {
+                    "file": "figures/dimension-the-sketch-holder-example.svg",
+                    "alt": "L’exemple coté en deux vues. Vue de face : support de 25 mm de haut, logement en pointillés profond de 22 mm, fond de 3 mm. Vue de dessus : support de 47,0 × 27,0 mm, logement de 41,0 × 21,0 mm, paroi de 3 mm."
+                  }
                 },
                 {
                   "title": "Écrire les cotes",
@@ -458,7 +482,11 @@
                 },
                 {
                   "title": "Clearance",
-                  "instruction": "You saw tolerance in “Measure three times”: neither your measurement nor the printer is perfect. If the recess has exactly the object’s dimension, the object may not fit. Clearance is a small space left on purpose around the object so that it goes in without forcing. Like a hand in a glove: the glove is a little bigger than the hand.\n\nIn this course, start with 0.5 mm of clearance on each side. There are two sides: so the recess is 1 mm bigger than the object. If you measured with a ruler, to the nearest millimetre, take 1 mm on each side, so 2 mm more. The test piece, a small trial part printed later, will tell you if that is enough."
+                  "instruction": "You saw tolerance in “Measure three times”: neither your measurement nor the printer is perfect. If the recess has exactly the object’s dimension, the object may not fit. Clearance is a small space left on purpose around the object so that it goes in without forcing. Like a hand in a glove: the glove is a little bigger than the hand.\n\nIn this course, start with 0.5 mm of clearance on each side. There are two sides: so the recess is 1 mm bigger than the object. If you measured with a ruler, to the nearest millimetre, take 1 mm on each side, so 2 mm more. The test piece, a small trial part printed later, will tell you if that is enough.",
+                  "figure": {
+                    "file": "figures/dimension-the-sketch-clearance-each-side-en.svg",
+                    "alt": "Top view: the object in its recess, with 0.5 mm of clearance on each side; so the recess is the object plus 1 mm. Measured with a ruler: 1 mm on each side, so 2 mm more. The gaps are enlarged so you can see them."
+                  }
                 },
                 {
                   "title": "Work out the recess",
@@ -470,7 +498,11 @@
                 },
                 {
                   "title": "Work out the holder",
-                  "instruction": "Work out:\n- holder length = recess length + 2 × wall;\n- holder width = recess width + 2 × wall;\n- holder height = recess depth + floor.\n\nExample with a 3 mm wall, a 3 mm floor and a recess of 41.0 × 21.0 mm, 22 mm deep: the holder is 47.0 mm long, 27.0 mm wide and 25 mm tall. For a 31 mm round recess, the round holder has a diameter of 31 + 2 × 3 = 37 mm."
+                  "instruction": "Work out:\n- holder length = recess length + 2 × wall;\n- holder width = recess width + 2 × wall;\n- holder height = recess depth + floor.\n\nExample with a 3 mm wall, a 3 mm floor and a recess of 41.0 × 21.0 mm, 22 mm deep: the holder is 47.0 mm long, 27.0 mm wide and 25 mm tall. For a 31 mm round recess, the round holder has a diameter of 31 + 2 × 3 = 37 mm.",
+                  "figure": {
+                    "file": "figures/dimension-the-sketch-holder-example-en.svg",
+                    "alt": "The dimensioned example in two views. Front view: holder 25 mm tall, recess in dashed lines 22 mm deep, 3 mm floor. Top view: holder 47.0 × 27.0 mm, recess 41.0 × 21.0 mm, 3 mm wall."
+                  }
                 },
                 {
                   "title": "Write the dimensions",
@@ -502,7 +534,11 @@
                 },
                 {
                   "title": "Sécurité : les ciseaux",
-                  "instruction": "Utilise des ciseaux à bouts ronds. Coupe en gardant tes doigts loin de la lame : l’autre main tient la feuille à côté de la ligne, pas devant. Pour passer les ciseaux à quelqu’un, ferme-les, tiens les lames fermées dans ta main et présente les anneaux à l’autre personne.\n\nPas de cutter dans cette leçon : une lame de cutter glisse facilement sur le carton et coupe profond. Elle demande un apprentissage à part, avec un adulte à côté."
+                  "instruction": "Utilise des ciseaux à bouts ronds. Coupe en gardant tes doigts loin de la lame : l’autre main tient la feuille à côté de la ligne, pas devant. Pour passer les ciseaux à quelqu’un, ferme-les, tiens les lames fermées dans ta main et présente les anneaux à l’autre personne.\n\nPas de cutter dans cette leçon : une lame de cutter glisse facilement sur le carton et coupe profond. Elle demande un apprentissage à part, avec un adulte à côté.",
+                  "figure": {
+                    "file": "figures/paper-test-scissors.svg",
+                    "alt": "1 : ciseaux à bouts ronds qui coupent le long de la ligne ; l’autre main tient la feuille à côté de la ligne, pas devant. 2 : pour les passer, ciseaux fermés, lames tenues dans la main, anneaux présentés à l’autre personne. Pas de cutter dans cette leçon."
+                  }
                 },
                 {
                   "title": "Tracer le logement",
@@ -544,7 +580,11 @@
                 },
                 {
                   "title": "Safety: scissors",
-                  "instruction": "Use round-tipped scissors. Cut with your fingers away from the blade: your other hand holds the sheet beside the line, not in front of it. To hand the scissors to someone, close them, hold the closed blades in your hand and offer the handles to the other person.\n\nNo craft knife in this lesson: a craft knife blade slips easily on card and cuts deep. It needs separate training, with an adult beside you."
+                  "instruction": "Use round-tipped scissors. Cut with your fingers away from the blade: your other hand holds the sheet beside the line, not in front of it. To hand the scissors to someone, close them, hold the closed blades in your hand and offer the handles to the other person.\n\nNo craft knife in this lesson: a craft knife blade slips easily on card and cuts deep. It needs separate training, with an adult beside you.",
+                  "figure": {
+                    "file": "figures/paper-test-scissors-en.svg",
+                    "alt": "1: round-tipped scissors cutting along the line; the other hand holds the sheet beside the line, not in front of it. 2: to hand them over, scissors closed, blades held in the hand, handles offered to the other person. No craft knife in this lesson."
+                  }
                 },
                 {
                   "title": "Draw the recess",
@@ -703,7 +743,11 @@
                 },
                 {
                   "title": "Si ton logement est rectangulaire",
-                  "instruction": "Trace un rectangle entièrement à l’intérieur du bloc. Cote sa longueur à l’horizontale et sa largeur à la verticale avec les cotes du logement, par exemple 41 × 21 mm.\n\nClique sur son coin en bas à gauche et applique la distance horizontale (L) : saisis l’épaisseur de la paroi, par exemple 3 mm. Reclique sur ce coin et applique la distance verticale (I) : 3 mm. Le panneau doit indiquer « Esquisse entièrement contrainte »."
+                  "instruction": "Trace un rectangle entièrement à l’intérieur du bloc. Cote sa longueur à l’horizontale et sa largeur à la verticale avec les cotes du logement, par exemple 41 × 21 mm.\n\nClique sur son coin en bas à gauche et applique la distance horizontale (L) : saisis l’épaisseur de la paroi, par exemple 3 mm. Reclique sur ce coin et applique la distance verticale (I) : 3 mm. Le panneau doit indiquer « Esquisse entièrement contrainte ».",
+                  "figure": {
+                    "file": "figures/dig-the-recess-place-the-rectangle.svg",
+                    "alt": "Vue de dessus du bloc : le rectangle du logement, 41 × 21 mm, entièrement à l’intérieur. Son coin en bas à gauche est marqué, à 3 mm du bord gauche et à 3 mm du bord du bas du bloc."
+                  }
                 },
                 {
                   "title": "Si ton logement est rond",
@@ -745,7 +789,11 @@
                 },
                 {
                   "title": "If your recess is rectangular",
-                  "instruction": "Draw a rectangle fully inside the block. Set its length horizontally and its width vertically to the recess dimensions, for example 41 × 21 mm.\n\nClick its bottom-left corner and apply the horizontal distance (L): enter the wall thickness, for example 3 mm. Click that corner again and apply the vertical distance (I): 3 mm. The panel should show “Fully constrained”."
+                  "instruction": "Draw a rectangle fully inside the block. Set its length horizontally and its width vertically to the recess dimensions, for example 41 × 21 mm.\n\nClick its bottom-left corner and apply the horizontal distance (L): enter the wall thickness, for example 3 mm. Click that corner again and apply the vertical distance (I): 3 mm. The panel should show “Fully constrained”.",
+                  "figure": {
+                    "file": "figures/dig-the-recess-place-the-rectangle-en.svg",
+                    "alt": "Top view of the block: the rectangle of the recess, 41 × 21 mm, fully inside it. Its bottom-left corner is marked, 3 mm from the left edge and 3 mm from the bottom edge of the block."
+                  }
                 },
                 {
                   "title": "If your recess is round",
@@ -863,7 +911,11 @@
                 },
                 {
                   "title": "Créer l’éprouvette",
-                  "instruction": "Dans FreeCAD, ouvre support.FCStd, puis clique sur Fichier → Enregistrer sous et nomme la copie eprouvette.FCStd. Double-clique sur la protrusion et mets 3 mm. Double-clique sur la cavité et choisis le type À travers tout. Tu obtiens un cadre plat, troué à la forme du logement. Si un congé bloque, supprime-le dans cette copie.\n\nSélectionne le corps et exporte eprouvette.stl, en binaire si l’option est proposée. Dos droit, et une pause si tu es devant l’écran depuis 15 minutes."
+                  "instruction": "Dans FreeCAD, ouvre support.FCStd, puis clique sur Fichier → Enregistrer sous et nomme la copie eprouvette.FCStd. Double-clique sur la protrusion et mets 3 mm. Double-clique sur la cavité et choisis le type À travers tout. Tu obtiens un cadre plat, troué à la forme du logement. Si un congé bloque, supprime-le dans cette copie.\n\nSélectionne le corps et exporte eprouvette.stl, en binaire si l’option est proposée. Dos droit, et une pause si tu es devant l’écran depuis 15 minutes.",
+                  "figure": {
+                    "file": "figures/start-test-piece-flat-frame.svg",
+                    "alt": "Le support, un bloc avec son logement, devient l’éprouvette : protrusion de 3 mm, cavité de type À travers tout. On obtient un cadre plat de 3 mm d’épaisseur, troué de part en part à la forme du logement."
+                  }
                 },
                 {
                   "title": "À toi de choisir",
@@ -905,7 +957,11 @@
                 },
                 {
                   "title": "Make the test piece",
-                  "instruction": "In FreeCAD, open holder.FCStd, then click File → Save As and name the copy testpiece.FCStd. Double-click the pad and set 3 mm. Double-click the Pocket feature and choose the Through all type. You get a flat frame with a hole shaped like the recess. If a fillet gets in the way, delete it in this copy.\n\nSelect the body and export testpiece.stl, as binary if the option is offered. Sit up straight, and take a break if you have been at the screen for 15 minutes."
+                  "instruction": "In FreeCAD, open holder.FCStd, then click File → Save As and name the copy testpiece.FCStd. Double-click the pad and set 3 mm. Double-click the Pocket feature and choose the Through all type. You get a flat frame with a hole shaped like the recess. If a fillet gets in the way, delete it in this copy.\n\nSelect the body and export testpiece.stl, as binary if the option is offered. Sit up straight, and take a break if you have been at the screen for 15 minutes.",
+                  "figure": {
+                    "file": "figures/start-test-piece-flat-frame-en.svg",
+                    "alt": "The holder, a block with its recess, becomes the test piece: 3 mm pad, Pocket of the Through all type. You get a flat frame 3 mm thick, with a hole right through shaped like the recess."
+                  }
                 },
                 {
                   "title": "Your choice",
@@ -949,11 +1005,19 @@
                 },
                 {
                   "title": "Sécurité : attendre le froid",
-                  "instruction": "On n’ouvre la porte qu’après avoir lu l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, on attend : le métal brûle la peau en une minute dès 51 °C, et l’écran lit une sonde, pas la surface. C’est l’adulte qui ouvre la porte.\n\nAvant l’ébavurage, les bords d’un objet imprimé peuvent un peu couper. Montre les bavures à l’adulte : c’est lui qui les retire. Il porte des lunettes de protection, et toi aussi si tu es à côté ; sinon, tu gardes ton visage à distance, car un petit bout de plastique peut sauter. Le grattoir et la pince coupante restent dans ses mains. Les chutes vont à la poubelle, hors de portée des enfants de moins de 3 ans.\n\nSi quelqu’un se brûle : eau du robinet, ni glacée ni chaude, pendant 10 minutes, en gardant l’enfant au chaud. Ni glace, ni corps gras (crème, beurre, huile), ni dentifrice, et on ne perce pas les cloques. L’adulte appelle le 15 sans hésiter, et pendant l’arrosage si la brûlure est étendue : le 15 dira la suite."
+                  "instruction": "On n’ouvre la porte qu’après avoir lu l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, on attend : le métal brûle la peau en une minute dès 51 °C, et l’écran lit une sonde, pas la surface. C’est l’adulte qui ouvre la porte.\n\nAvant l’ébavurage, les bords d’un objet imprimé peuvent un peu couper. Montre les bavures à l’adulte : c’est lui qui les retire. Il porte des lunettes de protection, et toi aussi si tu es à côté ; sinon, tu gardes ton visage à distance, car un petit bout de plastique peut sauter. Le grattoir et la pince coupante restent dans ses mains. Les chutes vont à la poubelle, hors de portée des enfants de moins de 3 ans.\n\nSi quelqu’un se brûle : eau du robinet, ni glacée ni chaude, pendant 10 minutes, en gardant l’enfant au chaud. Ni glace, ni corps gras (crème, beurre, huile), ni dentifrice, et on ne perce pas les cloques. L’adulte appelle le 15 sans hésiter, et pendant l’arrosage si la brûlure est étendue : le 15 dira la suite.",
+                  "figure": {
+                    "file": "figures/measure-test-piece-wait-for-the-cold.svg",
+                    "alt": "Lis l’écran. Deux jauges : buse, sous 45 °C sous le trait, sinon on attend ; plateau, sous 40 °C sous le trait, sinon on attend. Aucune impression en cours, buse sous 45 °C et plateau sous 40 °C : c’est l’adulte qui ouvre la porte. Sinon, on attend."
+                  }
                 },
                 {
                   "title": "Sortir l’éprouvette",
-                  "instruction": "Lis l’écran avec l’adulte : impression terminée, buse sous 45 °C, plateau sous 40 °C. Sinon, attends et relis toutes les quelques minutes. Note les deux valeurs dans le carnet.\n\nL’adulte ouvre la porte. Retire la tôle en la tenant par les bords et pose-la sur la table, hors de la machine. Courbe-la doucement, comme une page qu’on plie à peine : l’éprouvette se décolle. S’il résiste, courbe dans l’autre sens plutôt que de forcer. Ne plie jamais la tôle trop fort. Remets la tôle propre et bien à plat, puis l’adulte ferme la porte. Aérez la pièce."
+                  "instruction": "Lis l’écran avec l’adulte : impression terminée, buse sous 45 °C, plateau sous 40 °C. Sinon, attends et relis toutes les quelques minutes. Note les deux valeurs dans le carnet.\n\nL’adulte ouvre la porte. Retire la tôle en la tenant par les bords et pose-la sur la table, hors de la machine. Courbe-la doucement, comme une page qu’on plie à peine : l’éprouvette se décolle. Si elle résiste, courbe dans l’autre sens plutôt que de forcer. Si elle résiste encore, laisse-la sur la tôle et demande à l’adulte. Tu ne prends ni grattoir ni outil. Ne plie jamais la tôle trop fort. Remets la tôle propre et bien à plat, puis l’adulte ferme la porte. Aérez la pièce.",
+                  "figure": {
+                    "file": "figures/measure-test-piece-bend-the-sheet.svg",
+                    "alt": "1 : la tôle courbée doucement, bords vers le bas ; l’éprouvette se décolle. 2 : si elle résiste, courbée dans l’autre sens, bords vers le haut. 3 : si elle résiste encore, laisse-la sur la tôle et demande à l’adulte, ni grattoir ni outil. Mise en garde : ne plie jamais la tôle trop fort."
+                  }
                 },
                 {
                   "title": "Mesurer",
@@ -965,7 +1029,11 @@
                 },
                 {
                   "title": "À toi de choisir",
-                  "instruction": "Trois cas possibles :\n- l’objet entre sans forcer et bouge à peine : tu gardes ton jeu ;\n- l’objet force ou n’entre pas : augmente le jeu, par exemple de 0,2 mm de chaque côté, donc 0,4 mm de plus sur la cote ;\n- l’objet flotte beaucoup : diminue le jeu de la même façon.\n\nC’est toi qui décides. Si tu changes beaucoup, tu peux refaire une éprouvette une autre fois. Un premier essai raté est normal : c’est justement à ça que sert une éprouvette."
+                  "instruction": "Trois cas possibles :\n- l’objet entre sans forcer et bouge à peine : tu gardes ton jeu ;\n- l’objet force ou n’entre pas : augmente le jeu, par exemple de 0,2 mm de chaque côté, donc 0,4 mm de plus sur la cote ;\n- l’objet flotte beaucoup : diminue le jeu de la même façon.\n\nC’est toi qui décides. Si tu changes beaucoup, tu peux refaire une éprouvette une autre fois. Un premier essai raté est normal : c’est justement à ça que sert une éprouvette.",
+                  "figure": {
+                    "file": "figures/measure-test-piece-three-cases.svg",
+                    "alt": "Trois cas, vus en coupe dans le cadre. L’objet entre sans forcer et bouge à peine : garde ton jeu. Il force ou n’entre pas : augmente le jeu, par exemple de 0,2 mm de chaque côté, donc 0,4 mm de plus sur la cote. Il flotte beaucoup : diminue-le de la même façon. C’est toi qui décides."
+                  }
                 },
                 {
                   "title": "Garder la preuve",
@@ -987,11 +1055,19 @@
                 },
                 {
                   "title": "Safety: wait for it to cool",
-                  "instruction": "The door is opened only after reading the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait: metal burns the skin in one minute from 51 °C, and the screen reads a probe, not the surface. The adult opens the door.\n\nBefore deburring, the edges of a printed object can be a little sharp. Show the burrs to the adult: they remove them. They wear safety glasses, and so do you if you are next to them; otherwise, you keep your face away, because a small bit of plastic can fly off. The scraper and the cutting pliers stay in their hands. Scraps go in the bin, out of reach of children under 3.\n\nIf someone gets burnt: tap water, neither ice-cold nor hot, for 10 minutes, keeping the child warm. No ice, no grease (cream, butter, oil), no toothpaste, and do not pop blisters. The adult calls 15 without hesitating, and during the rinsing if the burn is large: 15 will say what to do next."
+                  "instruction": "The door is opened only after reading the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait: metal burns the skin in one minute from 51 °C, and the screen reads a probe, not the surface. The adult opens the door.\n\nBefore deburring, the edges of a printed object can be a little sharp. Show the burrs to the adult: they remove them. They wear safety glasses, and so do you if you are next to them; otherwise, you keep your face away, because a small bit of plastic can fly off. The scraper and the cutting pliers stay in their hands. Scraps go in the bin, out of reach of children under 3.\n\nIf someone gets burnt: tap water, neither ice-cold nor hot, for 10 minutes, keeping the child warm. No ice, no grease (cream, butter, oil), no toothpaste, and do not pop blisters. The adult calls 15 without hesitating, and during the rinsing if the burn is large: 15 will say what to do next.",
+                  "figure": {
+                    "file": "figures/measure-test-piece-wait-for-the-cold-en.svg",
+                    "alt": "Read the screen. Two gauges: nozzle, below 45 °C under the line, otherwise wait; bed, below 40 °C under the line, otherwise wait. No print running, nozzle below 45 °C and bed below 40 °C: the adult opens the door. Otherwise, wait."
+                  }
                 },
                 {
                   "title": "Take out the test piece",
-                  "instruction": "Read the screen with the adult: print finished, nozzle below 45 °C, bed below 40 °C. Otherwise, wait and read again every few minutes. Write both values in the notebook.\n\nThe adult opens the door. Take out the sheet holding it by the edges and lay it on the table, outside the machine. Bend it gently, like a page you barely fold: the test piece comes off. If it resists, bend the other way instead of forcing. Never bend the sheet too hard. Put the sheet back clean and flat, then the adult closes the door. Air the room."
+                  "instruction": "Read the screen with the adult: print finished, nozzle below 45 °C, bed below 40 °C. Otherwise, wait and read again every few minutes. Write both values in the notebook.\n\nThe adult opens the door. Take out the sheet holding it by the edges and lay it on the table, outside the machine. Bend it gently, like a page you barely fold: the test piece comes off. If it resists, bend the other way instead of forcing. If it is still stuck, leave it on the sheet and ask the adult. Do not use a scraper or any tool. Never bend the sheet too hard. Put the sheet back clean and flat, then the adult closes the door. Air the room.",
+                  "figure": {
+                    "file": "figures/measure-test-piece-bend-the-sheet-en.svg",
+                    "alt": "1: the sheet gently bent, edges down; the test piece comes off. 2: if it resists, bent the other way, edges up. 3: if it is still stuck, leave it on the sheet and ask the adult, no scraper or tool. Warning: never bend the sheet too hard."
+                  }
                 },
                 {
                   "title": "Measure",
@@ -1003,7 +1079,11 @@
                 },
                 {
                   "title": "Your choice",
-                  "instruction": "Three possible cases:\n- the object goes in without forcing and barely moves: keep your clearance;\n- the object is tight or does not go in: increase the clearance, for example by 0.2 mm on each side, so 0.4 mm more on the dimension;\n- the object wobbles a lot: reduce the clearance the same way.\n\nYou decide. If you change a lot, you can make another test piece another time. A first try that fails is normal: that is exactly what a test piece is for."
+                  "instruction": "Three possible cases:\n- the object goes in without forcing and barely moves: keep your clearance;\n- the object is tight or does not go in: increase the clearance, for example by 0.2 mm on each side, so 0.4 mm more on the dimension;\n- the object wobbles a lot: reduce the clearance the same way.\n\nYou decide. If you change a lot, you can make another test piece another time. A first try that fails is normal: that is exactly what a test piece is for.",
+                  "figure": {
+                    "file": "figures/measure-test-piece-three-cases-en.svg",
+                    "alt": "Three cases, seen as a cut through the frame. The object goes in without forcing and barely moves: keep your clearance. Tight or not going in: increase it, for example by 0.2 mm on each side, so 0.4 mm more on the dimension. Wobbling a lot: reduce it the same way. You decide."
+                  }
                 },
                 {
                   "title": "Keep the proof",
@@ -1125,11 +1205,19 @@
                 },
                 {
                   "title": "Sortir le support",
-                  "instruction": "Lis l’écran avec l’adulte : impression terminée, buse sous 45 °C, plateau sous 40 °C. Sinon, attends et relis toutes les quelques minutes. Note les deux valeurs dans le carnet.\n\nL’adulte ouvre la porte. Retire la tôle en la tenant par les bords et pose-la sur la table, hors de la machine. Courbe-la doucement, comme une page qu’on plie à peine : le support se décolle. S’il résiste, courbe dans l’autre sens plutôt que de forcer. Ne plie jamais la tôle trop fort. Remets la tôle propre et bien à plat, puis l’adulte ferme la porte. Aérez la pièce."
+                  "instruction": "Lis l’écran avec l’adulte : impression terminée, buse sous 45 °C, plateau sous 40 °C. Sinon, attends et relis toutes les quelques minutes. Note les deux valeurs dans le carnet.\n\nL’adulte ouvre la porte. Retire la tôle en la tenant par les bords et pose-la sur la table, hors de la machine. Courbe-la doucement, comme une page qu’on plie à peine : le support se décolle. S’il résiste, courbe dans l’autre sens plutôt que de forcer. S’il résiste encore, laisse-le sur la tôle et demande à l’adulte. Tu ne prends ni grattoir ni outil. Ne plie jamais la tôle trop fort. Remets la tôle propre et bien à plat, puis l’adulte ferme la porte. Aérez la pièce.",
+                  "figure": {
+                    "file": "figures/try-my-holder-bend-the-sheet.svg",
+                    "alt": "1 : la tôle courbée doucement, bords vers le bas ; le support se décolle. 2 : s’il résiste, courbée dans l’autre sens, bords vers le haut. 3 : s’il résiste encore, laisse-le sur la tôle et demande à l’adulte, ni grattoir ni outil. Mise en garde : ne plie jamais la tôle trop fort."
+                  }
                 },
                 {
                   "title": "Essayer et mesurer",
-                  "instruction": "Pose ton objet dans le logement. Avec les petits becs du haut, mesure l’intérieur du logement. Avec la jauge de profondeur, mesure sa profondeur : pose le bout de la règle sur le bord du support et fais descendre la tige jusqu’au fond. Note les cotes réelles à côté des cotes prévues."
+                  "instruction": "Pose ton objet dans le logement. Avec les petits becs du haut, mesure l’intérieur du logement. Avec la jauge de profondeur, mesure sa profondeur : pose le bout de la règle sur le bord du support et fais descendre la tige jusqu’au fond. Note les cotes réelles à côté des cotes prévues.",
+                  "figure": {
+                    "file": "figures/try-my-holder-depth-gauge.svg",
+                    "alt": "Le support vu en coupe. Le pied à coulisse est debout : le bout de la règle est posé sur le bord du support, et la tige de la jauge descend jusqu’au fond du logement. La partie de tige sortie mesure la profondeur."
+                  }
                 },
                 {
                   "title": "Si ça ne va pas",
@@ -1163,11 +1251,19 @@
                 },
                 {
                   "title": "Take out the holder",
-                  "instruction": "Read the screen with the adult: print finished, nozzle below 45 °C, bed below 40 °C. Otherwise, wait and read again every few minutes. Write both values in the notebook.\n\nThe adult opens the door. Take out the sheet holding it by the edges and lay it on the table, outside the machine. Bend it gently, like a page you barely fold: the holder comes off. If it resists, bend the other way instead of forcing. Never bend the sheet too hard. Put the sheet back clean and flat, then the adult closes the door. Air the room."
+                  "instruction": "Read the screen with the adult: print finished, nozzle below 45 °C, bed below 40 °C. Otherwise, wait and read again every few minutes. Write both values in the notebook.\n\nThe adult opens the door. Take out the sheet holding it by the edges and lay it on the table, outside the machine. Bend it gently, like a page you barely fold: the holder comes off. If it resists, bend the other way instead of forcing. If it is still stuck, leave it on the sheet and ask the adult. Do not use a scraper or any tool. Never bend the sheet too hard. Put the sheet back clean and flat, then the adult closes the door. Air the room.",
+                  "figure": {
+                    "file": "figures/try-my-holder-bend-the-sheet-en.svg",
+                    "alt": "1: the sheet gently bent, edges down; the holder comes off. 2: if it resists, bent the other way, edges up. 3: if it is still stuck, leave it on the sheet and ask the adult, no scraper or tool. Warning: never bend the sheet too hard."
+                  }
                 },
                 {
                   "title": "Try and measure",
-                  "instruction": "Put your object in the recess. With the small upper jaws, measure the inside of the recess. With the depth gauge, measure its depth: rest the end of the ruler on the edge of the holder and lower the rod to the bottom. Write the real dimensions next to the planned ones."
+                  "instruction": "Put your object in the recess. With the small upper jaws, measure the inside of the recess. With the depth gauge, measure its depth: rest the end of the ruler on the edge of the holder and lower the rod to the bottom. Write the real dimensions next to the planned ones.",
+                  "figure": {
+                    "file": "figures/try-my-holder-depth-gauge-en.svg",
+                    "alt": "The holder seen as a cut. The calliper stands upright: the end of the ruler rests on the edge of the holder, and the depth gauge rod goes down to the bottom of the recess. The length of rod out is the depth."
+                  }
                 },
                 {
                   "title": "If it does not work",

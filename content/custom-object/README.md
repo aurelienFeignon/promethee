@@ -101,6 +101,41 @@ Script Python (`check_course.py`) : JSON valide (`python3 -m json.tool`) ; limit
 12. **Publication** : elle dépend de la décision 3 (cadre de l’imprimante), de la publication préalable de `my-first-print` et de la relecture par `pedagogy-reviewer`.
 13. **Schéma v2** : les champs `mode`, `adultNotes`, `reflect`, prérequis et preuves typées n’existent pas encore. Les étapes « Envoyer et lancer » et « Sortir… » sont à annoter en `adult-does` ou `adult-near` lors de la migration.
 
+## Schémas
+
+Douze schémas SVG dans `figures/`, chacun avec sa variante `-en.svg`, déclarés par le champ `figure` des étapes. Ils reprennent les conventions de `my-first-print` (jauges de température, décollage en courbant) ; le pied à coulisse est générique, sans marque, et aucun ne reproduit l’interface de FreeCAD, du trancheur ou de la machine.
+
+| Fichier                                    | Leçon, étape                                                  | Ce qu’il montre                                                                                            |
+| ------------------------------------------ | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `read-a-calliper-hold-by-the-ruler`        | `read-a-calliper`, « Sécurité : les becs pointus et la pile » | outil tenu par la règle, petits becs pointus, tige de la jauge qui sort ; becs fermés avant de le poser    |
+| `read-a-calliper-vernier-example`          | `read-a-calliper`, « Lire une mesure »                        | l’exemple du texte : 23 mm sur la grande règle et le trait 2 aligné, 23,2 mm                               |
+| `dimension-the-sketch-clearance-each-side` | `dimension-the-sketch`, « Le jeu »                            | 0,5 mm de jeu de chaque côté, logement = objet + 1 mm ; à la règle, 1 mm de chaque côté (écarts agrandis)  |
+| `dimension-the-sketch-holder-example`      | `dimension-the-sketch`, « Calculer le support »               | l’exemple coté : vue de face 25, 22 et 3 mm ; vue de dessus 47,0 × 27,0, 41,0 × 21,0, paroi 3 mm           |
+| `paper-test-scissors`                      | `paper-test`, « Sécurité : les ciseaux »                      | l’autre main à côté de la ligne, pas devant ; ciseaux passés fermés, lames dans la main, anneaux présentés |
+| `dig-the-recess-place-the-rectangle`       | `dig-the-recess`, « Si ton logement est rectangulaire »       | logement de 41 × 21 mm dans le bloc, coin en bas à gauche à 3 mm et 3 mm                                   |
+| `start-test-piece-flat-frame`              | `start-test-piece`, « Créer l’éprouvette »                    | le support devient un cadre plat de 3 mm, troué de part en part (protrusion 3 mm, cavité À travers tout)   |
+| `measure-test-piece-wait-for-the-cold`     | `measure-test-piece`, « Sécurité : attendre le froid »        | jauges buse sous 45 °C et plateau sous 40 °C, sinon on attend ; l’adulte ouvre la porte                    |
+| `measure-test-piece-bend-the-sheet`        | `measure-test-piece`, « Sortir l’éprouvette »                 | courber doucement, dans l’autre sens si elle résiste, puis la laisser et demander à l’adulte, sans outil   |
+| `measure-test-piece-three-cases`           | `measure-test-piece`, « À toi de choisir »                    | les trois cas du texte (garder, augmenter de 0,2 mm par côté, diminuer), sans choisir pour l’enfant        |
+| `try-my-holder-bend-the-sheet`             | `try-my-holder`, « Sortir le support »                        | même conduite de décollage, pour le support                                                                |
+| `try-my-holder-depth-gauge`                | `try-my-holder`, « Essayer et mesurer »                       | jauge de profondeur : bout de la règle sur le bord, tige descendue jusqu’au fond                           |
+
+Textes révisés avec les schémas (titres, ordre et nombre d’étapes inchangés) :
+
+- T1, `measure-test-piece`, « Sortir l’éprouvette » : « Si elle résiste, courbe dans l’autre sens plutôt que de forcer. Si elle résiste encore, laisse-la sur la tôle et demande à l’adulte. Tu ne prends ni grattoir ni outil. » (« S’il » devient « Si elle », l’éprouvette ; EN : ajout de “If it is still stuck, leave it on the sheet and ask the adult. Do not use a scraper or any tool.”), comme dans `my-first-print` ;
+- T2, `try-my-holder`, « Sortir le support » : ajout de « S’il résiste encore, laisse-le sur la tôle et demande à l’adulte. Tu ne prends ni grattoir ni outil. » (même phrase anglaise).
+
+Aucun quiz ne cite ces phrases : les quiz ne changent pas.
+
+Publication par révision, après les relectures et sur GO d’Aurélien, depuis la racine :
+
+```sh
+git show 17f7106:content/custom-object/course.json > data/custom-object-avant.json
+pnpm content:publish content/custom-object/course.json --revise-from data/custom-object-avant.json
+```
+
+La base `17f7106` a la même empreinte que la version en production (`97245ba1…`, calculée par `courseDigest` sur le parcours lu). Comme pour tout parcours illustré, la migration `20261231150000_lesson_figures` doit être appliquée et les téléphones doivent avoir l’APK qui affiche les schémas.
+
 ## Sources
 
 Internes : carte des contenus maker (section 4.4), synthèse pédagogique, vérification de sécurité, `fiche-urgence-verification.md`, `relecture-securite.md` ; parcours `content/my-first-print` et `content/freecad`.
