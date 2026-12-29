@@ -47,7 +47,11 @@
                 },
                 {
                   "title": "Sécurité : la carte, les piles et la chaleur",
-                  "instruction": "Touche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nTu mesures dans la maison, sans sortir et sans monter sur rien. Ne pose jamais la carte sur un radiateur, près du four, d’une plaque de cuisson ou d’une lampe : la carte s’abîmerait, et tu pourrais te brûler.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde au loin. Dans MakeCode, ne clique ni sur « Se connecter » ni sur « Partager »."
+                  "instruction": "Touche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nTu mesures dans la maison, sans sortir et sans monter sur rien. Ne pose jamais la carte sur un radiateur, près du four, d’une plaque de cuisson ou d’une lampe : la carte s’abîmerait, et tu pourrais te brûler.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde au loin. Dans MakeCode, ne clique ni sur « Se connecter » ni sur « Partager ».",
+                  "figure": {
+                    "file": "figures/read-the-temperature-never-on-a-radiator.svg",
+                    "alt": "En haut, oui : la carte et ses piles posées sur une table, dans la maison, sans monter sur rien. En bas, interdit, grand cercle barré : la carte posée sur un radiateur. Légende : jamais sur un radiateur, près du four, d’une plaque de cuisson ou d’une lampe."
+                  }
                 },
                 {
                   "title": "Créer le programme",
@@ -93,7 +97,11 @@
                 },
                 {
                   "title": "Safety: the board, the batteries and heat",
-                  "instruction": "Touch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nYou measure inside the house, without going out and without climbing on anything. Never put the board on a radiator, near the oven, a hob or a lamp: the board would get damaged, and you could burn yourself.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away. In MakeCode, click neither “Sign in” nor “Share”."
+                  "instruction": "Touch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nYou measure inside the house, without going out and without climbing on anything. Never put the board on a radiator, near the oven, a hob or a lamp: the board would get damaged, and you could burn yourself.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away. In MakeCode, click neither “Sign in” nor “Share”.",
+                  "figure": {
+                    "file": "figures/read-the-temperature-never-on-a-radiator-en.svg",
+                    "alt": "At the top, yes: the board and its batteries on a table, inside the house, without climbing on anything. At the bottom, forbidden, large crossed-out circle: the board on a radiator. Caption: never on a radiator, near the oven, a hob or a lamp."
+                  }
                 },
                 {
                   "title": "Create the program",
@@ -141,7 +149,11 @@
                 },
                 {
                   "title": "Poser côte à côte",
-                  "instruction": "Branche les piles : la carte affiche la température avec le programme thermometre. Pose la carte et le thermomètre côte à côte sur une table, loin du soleil et du radiateur, à environ 5 cm l’un de l’autre. Ne les touche plus pendant 5 minutes : tes mains les réchaufferaient. Pendant ce temps, prépare ton tableau dans le carnet."
+                  "instruction": "Branche les piles : la carte affiche la température avec le programme thermometre. Pose la carte et le thermomètre côte à côte sur une table, loin du soleil et du radiateur, à environ 5 cm l’un de l’autre. Ne les touche plus pendant 5 minutes : tes mains les réchaufferaient. Pendant ce temps, prépare ton tableau dans le carnet.",
+                  "figure": {
+                    "file": "figures/compare-with-a-thermometer-side-by-side.svg",
+                    "alt": "Sur une table, vue de dessus : la carte et le thermomètre côte à côte. Une cote entre les deux : environ 5 cm. Une horloge : ne les touche plus pendant 5 minutes. Légende : loin du soleil et du radiateur."
+                  }
                 },
                 {
                   "title": "Lire et calculer",
@@ -175,7 +187,11 @@
                 },
                 {
                   "title": "Put them side by side",
-                  "instruction": "Plug in the batteries: the board shows the temperature with the thermometer program. Put the board and the thermometer side by side on a table, away from the sun and the radiator, about 5 cm apart. Do not touch them for 5 minutes: your hands would warm them up. Meanwhile, prepare your table in the notebook."
+                  "instruction": "Plug in the batteries: the board shows the temperature with the thermometer program. Put the board and the thermometer side by side on a table, away from the sun and the radiator, about 5 cm apart. Do not touch them for 5 minutes: your hands would warm them up. Meanwhile, prepare your table in the notebook.",
+                  "figure": {
+                    "file": "figures/compare-with-a-thermometer-side-by-side-en.svg",
+                    "alt": "On a table, seen from above: the board and the thermometer side by side. A dimension between them: about 5 cm. A clock: do not touch them for 5 minutes. Caption: away from the sun and the radiator."
+                  }
                 },
                 {
                   "title": "Read and calculate",
@@ -318,11 +334,19 @@
                 },
                 {
                   "title": "Brancher la carte",
-                  "instruction": "Les piles sont débranchées. Branche le câble USB à la carte, puis à l’ordinateur. Avec l’adulte, ouvre le dossier des fichiers : la carte apparaît comme une clé USB nommée MICROBIT."
+                  "instruction": "Les piles sont débranchées. Branche le câble USB à la carte, puis à l’ordinateur. Avec l’adulte, ouvre le dossier des fichiers : la carte apparaît comme une clé USB nommée MICROBIT.",
+                  "figure": {
+                    "file": "figures/open-my-data-file-connect-order.svg",
+                    "alt": "1 : les piles sont débranchées, leur prise loin de la carte. 2 : le câble USB branché à la carte, en haut au milieu. 3 : puis à l’ordinateur. 4 : avec l’adulte, la carte apparaît comme une clé USB nommée MICROBIT, un dossier à l’écran."
+                  }
                 },
                 {
                   "title": "Ouvrir MY_DATA",
-                  "instruction": "Dans MICROBIT, double-clique sur MY_DATA. Il s’ouvre dans le navigateur et montre un tableau, une ligne par mesure. La première colonne donne le temps en minutes depuis l’allumage ; les autres, tes mesures. L’horodatage repart de 0 à chaque allumage : le tableau commence alors une nouvelle partie."
+                  "instruction": "Dans MICROBIT, double-clique sur MY_DATA. Il s’ouvre dans le navigateur et montre un tableau, une ligne par mesure. La première colonne donne le temps en minutes depuis l’allumage ; les autres, tes mesures. L’horodatage repart de 0 à chaque allumage : le tableau commence alors une nouvelle partie.",
+                  "figure": {
+                    "file": "figures/open-my-data-file-parts-start-at-zero.svg",
+                    "alt": "Un tableau à deux colonnes, temps en minutes et tes mesures, une ligne par mesure, les valeurs en pointillés. La première ligne commence à 0.00, entourée. Une bande : nouvel allumage, nouvelle partie ; la ligne suivante repart de 0.00, entourée."
+                  }
                 },
                 {
                   "title": "Lire le tableau",
@@ -360,11 +384,19 @@
                 },
                 {
                   "title": "Connect the board",
-                  "instruction": "The batteries are unplugged. Plug the USB cable into the board, then into the computer. With the adult, open the files folder: the board appears as a USB drive named MICROBIT."
+                  "instruction": "The batteries are unplugged. Plug the USB cable into the board, then into the computer. With the adult, open the files folder: the board appears as a USB drive named MICROBIT.",
+                  "figure": {
+                    "file": "figures/open-my-data-file-connect-order-en.svg",
+                    "alt": "1: the batteries are unplugged, their plug away from the board. 2: the USB cable plugged into the board, at the top in the middle. 3: then into the computer. 4: with the adult, the board appears as a USB drive named MICROBIT, a folder on the screen."
+                  }
                 },
                 {
                   "title": "Open MY_DATA",
-                  "instruction": "In MICROBIT, double-click MY_DATA. It opens in the browser and shows a table, one line per measurement. The first column gives the time in minutes since switching on; the others, your measurements. The timestamp starts again from 0 each time the board is switched on: the table then starts a new part."
+                  "instruction": "In MICROBIT, double-click MY_DATA. It opens in the browser and shows a table, one line per measurement. The first column gives the time in minutes since switching on; the others, your measurements. The timestamp starts again from 0 each time the board is switched on: the table then starts a new part.",
+                  "figure": {
+                    "file": "figures/open-my-data-file-parts-start-at-zero-en.svg",
+                    "alt": "A two-column table, time in minutes and measurements, one line per measurement, the values left as dots. The first line starts at 0.00, circled. A band: switched on again, a new part; the next line starts again from 0.00, circled."
+                  }
                 },
                 {
                   "title": "Read the table",
@@ -421,11 +453,19 @@
                 },
                 {
                   "title": "Mesurer la boîte",
-                  "instruction": "Pose la carte et le boîtier à piles côte à côte. Mesure-les ensemble à la règle, en mm : la carte seule mesure environ 52 × 42 mm. Mesure l’intérieur de la boîte. Note les deux mesures : la boîte doit être plus grande dans les deux sens, pour que rien ne soit écrasé."
+                  "instruction": "Pose la carte et le boîtier à piles côte à côte. Mesure-les ensemble à la règle, en mm : la carte seule mesure environ 52 × 42 mm. Mesure l’intérieur de la boîte. Note les deux mesures : la boîte doit être plus grande dans les deux sens, pour que rien ne soit écrasé.",
+                  "figure": {
+                    "file": "figures/close-the-box-measure-board-and-batteries.svg",
+                    "alt": "La carte et le boîtier à piles côte à côte, vus de dessus. Cotes de la carte : environ 52 mm sur environ 42 mm. Cotes de l’ensemble, à mesurer : … mm sur … mm. En dessous, oui : l’intérieur de la boîte, plus grand dans les deux sens que la carte et les piles."
+                  }
                 },
                 {
                   "title": "Installer",
-                  "instruction": "Piles débranchées, ouvre le programme thermometre et envoie-le sur la carte, puis débranche le câble. Pose la carte au fond de la boîte, l’écran de LED vers le couvercle, et le boîtier à piles à côté. Puis branche les piles. Le fil reste dans la boîte, sans passer sous le couvercle."
+                  "instruction": "Piles débranchées, ouvre le programme thermometre et envoie-le sur la carte, puis débranche le câble. Pose la carte au fond de la boîte, l’écran de LED vers le couvercle, et le boîtier à piles à côté. Puis branche les piles. Le fil reste dans la boîte, sans passer sous le couvercle.",
+                  "figure": {
+                    "file": "figures/close-the-box-board-at-the-bottom.svg",
+                    "alt": "La boîte vue de côté, couvercle fermé. 1 : la carte au fond, l’écran de LED vers le couvercle. 2 : le boîtier à piles à côté, puis on branche les piles. 3 : le fil reste dans la boîte. En bas, interdit, grand cercle barré : le fil qui passe sous le couvercle."
+                  }
                 },
                 {
                   "title": "Fermer et vérifier",
@@ -463,11 +503,19 @@
                 },
                 {
                   "title": "Measure the box",
-                  "instruction": "Put the board and the battery holder side by side. Measure them together with the ruler, in mm: the board alone measures about 52 × 42 mm. Measure the inside of the box. Write down both measurements: the box must be bigger both ways, so that nothing is squashed."
+                  "instruction": "Put the board and the battery holder side by side. Measure them together with the ruler, in mm: the board alone measures about 52 × 42 mm. Measure the inside of the box. Write down both measurements: the box must be bigger both ways, so that nothing is squashed.",
+                  "figure": {
+                    "file": "figures/close-the-box-measure-board-and-batteries-en.svg",
+                    "alt": "The board and the battery holder side by side, seen from above. Board dimensions: about 52 mm by about 42 mm. Dimensions of both together, to measure: … mm by … mm. Below, yes: the inside of the box, bigger both ways than the board and the batteries."
+                  }
                 },
                 {
                   "title": "Put it in",
-                  "instruction": "With the batteries unplugged, open the thermometer program and send it to the board, then unplug the cable. Put the board at the bottom of the box, LED display towards the lid, and the battery holder next to it. Then plug in the batteries. The wire stays in the box, without going under the lid."
+                  "instruction": "With the batteries unplugged, open the thermometer program and send it to the board, then unplug the cable. Put the board at the bottom of the box, LED display towards the lid, and the battery holder next to it. Then plug in the batteries. The wire stays in the box, without going under the lid.",
+                  "figure": {
+                    "file": "figures/close-the-box-board-at-the-bottom-en.svg",
+                    "alt": "The box seen from the side, lid closed. 1: the board at the bottom, LED display towards the lid. 2: the battery holder next to it, then you plug in the batteries. 3: the wire stays in the box. Below, forbidden, large crossed-out circle: the wire going under the lid."
+                  }
                 },
                 {
                   "title": "Close and check",
@@ -507,7 +555,11 @@
                 },
                 {
                   "title": "Sécurité : dehors, je reste par terre",
-                  "instruction": "Dehors, tu restes par terre, sur tes deux pieds : tu ne montes ni sur une chaise, ni sur un escabeau, ni sur un muret, et rien ne passe par une fenêtre. La station ne va ni sur un rebord de fenêtre, ni sur un toit, ni sur une rambarde de balcon : elle pourrait tomber, et toi aussi en voulant l’attraper. Tu marches, tu ne cours pas. Loin de l’eau : bassin, piscine, arrosage. S’il pleut ou s’il y a de l’orage, on reste dedans : la station attend.\n\nSur un balcon, tu restes loin de la rambarde et tu ne te penches jamais par-dessus. La station est posée par terre, près du mur de la maison, loin du bord, seulement si ce mur reste à l’ombre pendant toute la mesure.\n\nLa carte ne touche ni l’herbe mouillée ni une flaque. Ne regarde jamais le soleil.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde au loin. Dans MakeCode, ne clique ni sur « Se connecter » ni sur « Partager »."
+                  "instruction": "Dehors, tu restes par terre, sur tes deux pieds : tu ne montes ni sur une chaise, ni sur un escabeau, ni sur un muret, et rien ne passe par une fenêtre. La station ne va ni sur un rebord de fenêtre, ni sur un toit, ni sur une rambarde de balcon : elle pourrait tomber, et toi aussi en voulant l’attraper. Tu marches, tu ne cours pas. Loin de l’eau : bassin, piscine, arrosage. S’il pleut ou s’il y a de l’orage, on reste dedans : la station attend.\n\nSur un balcon, tu restes loin de la rambarde et tu ne te penches jamais par-dessus. La station est posée par terre, près du mur de la maison, loin du bord, seulement si ce mur reste à l’ombre pendant toute la mesure.\n\nLa carte ne touche ni l’herbe mouillée ni une flaque. Ne regarde jamais le soleil.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde au loin. Dans MakeCode, ne clique ni sur « Se connecter » ni sur « Partager ».",
+                  "figure": {
+                    "file": "figures/choose-the-spot-balcony-floor-not-railing.svg",
+                    "alt": "Un balcon vu de côté. Oui : la station posée par terre, près du mur de la maison, loin du bord. Interdit, grand cercle barré : la station sur la rambarde. Légende : tu restes loin de la rambarde et ne te penches jamais par-dessus ; seulement si ce mur reste à l’ombre."
+                  }
                 },
                 {
                   "title": "Préparer la mesure de lumière",
@@ -541,7 +593,11 @@
                 },
                 {
                   "title": "Safety: outside, I stay on the ground",
-                  "instruction": "Outside, you stay on the ground, on your two feet: you do not climb on a chair, a stepladder or a low wall, and nothing goes through a window. The station goes neither on a window sill, nor on a roof, nor on a balcony railing: it could fall, and so could you while trying to catch it. You walk, you do not run. Away from water: pond, swimming pool, sprinklers. If it rains or there is a thunderstorm, we stay inside: the station waits.\n\nOn a balcony, you stay away from the railing and you never lean over it. The station is put on the floor, near the wall of the house, away from the edge, only if that wall stays in the shade for the whole measurement.\n\nThe board touches neither wet grass nor a puddle. Never look at the sun.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away. In MakeCode, click neither “Sign in” nor “Share”."
+                  "instruction": "Outside, you stay on the ground, on your two feet: you do not climb on a chair, a stepladder or a low wall, and nothing goes through a window. The station goes neither on a window sill, nor on a roof, nor on a balcony railing: it could fall, and so could you while trying to catch it. You walk, you do not run. Away from water: pond, swimming pool, sprinklers. If it rains or there is a thunderstorm, we stay inside: the station waits.\n\nOn a balcony, you stay away from the railing and you never lean over it. The station is put on the floor, near the wall of the house, away from the edge, only if that wall stays in the shade for the whole measurement.\n\nThe board touches neither wet grass nor a puddle. Never look at the sun.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away. In MakeCode, click neither “Sign in” nor “Share”.",
+                  "figure": {
+                    "file": "figures/choose-the-spot-balcony-floor-not-railing-en.svg",
+                    "alt": "A balcony seen from the side. Yes: the station on the floor, near the wall of the house, away from the edge. Forbidden, large crossed-out circle: the station on the railing. Caption: you stay away from the railing and never lean over it; only if that wall stays in the shade."
+                  }
                 },
                 {
                   "title": "Get the light measurement ready",
@@ -692,7 +748,11 @@
                 },
                 {
                   "title": "Sécurité : l’eau, la buée et la boîte",
-                  "instruction": "Avant d’ouvrir, regarde à travers le couvercle : de l’eau, des gouttes ou de la buée sur la carte ou les piles ? La boîte est chaude ou sent bizarre ? Alors tu n’ouvres pas : ne touche plus rien, éloigne-toi et appelle l’adulte.\n\nSi la carte, les piles ou l’intérieur de la boîte sont mouillés : ne touche plus rien, éloigne-toi et appelle l’adulte. L’eau et l’électricité ne vont pas ensemble : l’eau peut relier des pièces qui ne doivent pas se toucher, et la carte peut chauffer ou s’abîmer. C’est l’adulte qui ouvre la boîte et débranche les piles. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde au loin.\n\nSi tu programmes le soir, arrête l’écran au moins une heure avant d’aller te coucher : la lumière d’un écran juste avant de dormir peut retarder le sommeil."
+                  "instruction": "Avant d’ouvrir, regarde à travers le couvercle : de l’eau, des gouttes ou de la buée sur la carte ou les piles ? La boîte est chaude ou sent bizarre ? Alors tu n’ouvres pas : ne touche plus rien, éloigne-toi et appelle l’adulte.\n\nSi la carte, les piles ou l’intérieur de la boîte sont mouillés : ne touche plus rien, éloigne-toi et appelle l’adulte. L’eau et l’électricité ne vont pas ensemble : l’eau peut relier des pièces qui ne doivent pas se toucher, et la carte peut chauffer ou s’abîmer. C’est l’adulte qui ouvre la boîte et débranche les piles. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible. Jamais d’objet en métal sur la carte : ça peut brûler ou mettre le feu. Piles débranchées avant de brancher le câble USB.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. À la fin de la séance, lève-toi et regarde au loin.\n\nSi tu programmes le soir, arrête l’écran au moins une heure avant d’aller te coucher : la lumière d’un écran juste avant de dormir peut retarder le sommeil.",
+                  "figure": {
+                    "file": "figures/stop-my-station-look-before-opening.svg",
+                    "alt": "1 : un œil regarde à travers le couvercle de la boîte fermée, avant d’ouvrir. 2 : de l’eau, des gouttes, de la buée, une boîte chaude ou qui sent bizarre ? Interdit, grand cercle barré : une main soulève le couvercle, des gouttes dedans. 3 : ne touche plus rien, éloigne-toi et appelle l’adulte."
+                  }
                 },
                 {
                   "title": "Arrêter les mesures",
@@ -708,7 +768,11 @@
                 },
                 {
                   "title": "Retrouver l’heure",
-                  "instruction": "Prends une ligne du tableau et ajoute ses minutes à ton heure de départ. Par exemple, avec un départ à 9 h 00, la ligne 90 minutes tombe à 10 h 30, car 90 minutes font 1 h 30. Fais-le pour la première ligne, une ligne du milieu que tu choisis et la dernière. Les lignes après l’heure de rentrée ont été mesurées dans la maison."
+                  "instruction": "Prends une ligne du tableau et ajoute ses minutes à ton heure de départ. Par exemple, avec un départ à 9 h 00, la ligne 90 minutes tombe à 10 h 30, car 90 minutes font 1 h 30. Fais-le pour la première ligne, une ligne du milieu que tu choisis et la dernière. Les lignes après l’heure de rentrée ont été mesurées dans la maison.",
+                  "figure": {
+                    "file": "figures/stop-my-station-start-time-plus-minutes.svg",
+                    "alt": "L’exemple du texte sur deux axes. En haut, les minutes du tableau : 0 et 90. En bas, l’heure : 9 h 00, le départ, et 10 h 30. Une cote relie 0 à 90 : + 90 minutes = 1 h 30. Légende : ajoute les minutes de la ligne à ton heure de départ."
+                  }
                 },
                 {
                   "title": "Garder la preuve",
@@ -730,7 +794,11 @@
                 },
                 {
                   "title": "Safety: water, condensation and the box",
-                  "instruction": "Before opening, look through the lid: water, drops or condensation on the board or the batteries? Is the box hot or does it smell strange? Then you do not open it: stop touching anything, move away and call the adult.\n\nIf the board, the batteries or the inside of the box are wet: stop touching anything, move away and call the adult. Water and electricity do not go together: water can join parts that must not touch, and the board can heat up or get damaged. The adult opens the box and unplugs the batteries. We stop there for today. It is never your fault.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away.\n\nIf you program in the evening, stop using the screen at least one hour before going to bed: the light of a screen just before sleep can delay falling asleep."
+                  "instruction": "Before opening, look through the lid: water, drops or condensation on the board or the batteries? Is the box hot or does it smell strange? Then you do not open it: stop touching anything, move away and call the adult.\n\nIf the board, the batteries or the inside of the box are wet: stop touching anything, move away and call the adult. Water and electricity do not go together: water can join parts that must not touch, and the board can heat up or get damaged. The adult opens the box and unplugs the batteries. We stop there for today. It is never your fault.\n\nTouch a metal object first, as in the night light course. Dry hands, no glass of water nearby. Hold the board by the edges, without touching the black parts; when it is on, touch it as little as possible. Never a metal object on the board: it can cause a burn or a fire. Batteries unplugged before you plug in the USB cable.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. At the end of the session, stand up and look far away.\n\nIf you program in the evening, stop using the screen at least one hour before going to bed: the light of a screen just before sleep can delay falling asleep.",
+                  "figure": {
+                    "file": "figures/stop-my-station-look-before-opening-en.svg",
+                    "alt": "1: an eye looks through the lid of the closed box, before opening. 2: water, drops, condensation, a box that is hot or smells strange? Forbidden, large crossed-out circle: a hand lifts the lid, drops inside. 3: stop touching anything, move away and call the adult."
+                  }
                 },
                 {
                   "title": "Stop the measurements",
@@ -746,7 +814,11 @@
                 },
                 {
                   "title": "Work out the time",
-                  "instruction": "Take a line of the table and add its minutes to your start time. For example, with a start at 9:00, the 90-minute line falls at 10:30, because 90 minutes make 1 hour 30. Do it for the first line, a line in the middle that you choose and the last one. The lines after the time it came in were measured inside the house."
+                  "instruction": "Take a line of the table and add its minutes to your start time. For example, with a start at 9:00, the 90-minute line falls at 10:30, because 90 minutes make 1 hour 30. Do it for the first line, a line in the middle that you choose and the last one. The lines after the time it came in were measured inside the house.",
+                  "figure": {
+                    "file": "figures/stop-my-station-start-time-plus-minutes-en.svg",
+                    "alt": "The example from the text on two axes. At the top, the minutes in the table: 0 and 90. At the bottom, the time: 9:00, the start, and 10:30. A dimension joins 0 to 90: + 90 minutes = 1 hour 30. Caption: add the minutes of the line to your start time."
+                  }
                 },
                 {
                   "title": "Keep the proof",
@@ -782,7 +854,11 @@
                 },
                 {
                   "title": "Tracer les axes",
-                  "instruction": "Sur une feuille quadrillée, trace l’axe horizontal avec 30 minutes tous les 2 carreaux. Trace l’axe vertical avec 1 °C par carreau, en partant d’un nombre un peu plus petit que ta température la plus basse. Écris « heure » et « °C » au bout des axes."
+                  "instruction": "Sur une feuille quadrillée, trace l’axe horizontal avec 30 minutes tous les 2 carreaux. Trace l’axe vertical avec 1 °C par carreau, en partant d’un nombre un peu plus petit que ta température la plus basse. Écris « heure » et « °C » au bout des axes.",
+                  "figure": {
+                    "file": "figures/draw-my-graph-axes-scale.svg",
+                    "alt": "Une feuille quadrillée, sans point ni nombre de température. L’axe horizontal, « heure », a une cote de 2 carreaux : 30 minutes. L’axe vertical, « °C », a une cote d’un carreau : 1 °C. En bas de cet axe, une étoile : un nombre un peu plus petit que ta température la plus basse."
+                  }
                 },
                 {
                   "title": "Placer les points",
@@ -820,7 +896,11 @@
                 },
                 {
                   "title": "Draw the axes",
-                  "instruction": "On squared paper, draw the horizontal axis with 30 minutes every 2 squares. Draw the vertical axis with 1 °C per square, starting from a number a little smaller than your lowest temperature. Write “time” and “°C” at the end of the axes."
+                  "instruction": "On squared paper, draw the horizontal axis with 30 minutes every 2 squares. Draw the vertical axis with 1 °C per square, starting from a number a little smaller than your lowest temperature. Write “time” and “°C” at the end of the axes.",
+                  "figure": {
+                    "file": "figures/draw-my-graph-axes-scale-en.svg",
+                    "alt": "Squared paper, with no point and no temperature number. The horizontal axis, “time”, has a dimension of 2 squares: 30 minutes. The vertical axis, “°C”, has a dimension of one square: 1 °C. At the bottom of this axis, a star: a number a little smaller than your lowest temperature."
+                  }
                 },
                 {
                   "title": "Place the points",

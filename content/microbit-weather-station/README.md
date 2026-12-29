@@ -167,6 +167,25 @@ La consigne la plus prudente l’emporte. Chaque leçon a une étape « Sécurit
 - **Version minimale** en 5 leçons proposée par `verification.md` §4 : non appliquée, faute de décision.
 - **Noms de projet différents selon la langue** (`thermometre` / `thermometer`, `station-meteo` / `weather-station`), comme dans la veilleuse.
 
+## Schémas
+
+Dix schémas SVG dans `figures/` (variantes `-en`), déclarés par le champ `figure` des étapes. Ils sont génériques, sans marque ni logo, et aucun ne copie MakeCode, la page de `MY_DATA.HTM` ni un bloc Data Logger. Aucun ne montre une valeur que l’enfant doit trouver : les mesures restent en pointillés (« … »), et seuls les exemples du texte sont chiffrés. Aucun ne place le connecteur des piles sur la carte ; la prise USB est en haut au milieu (`meet-the-board` de la veilleuse). Le boîtier à piles est un rectangle sans cote.
+
+- `read-the-temperature` étape 4 (Sécurité) : la carte et ses piles sur une table, dans la maison ; la carte sur un radiateur, barrée.
+- `compare-with-a-thermometer` étape 3 : la carte et le thermomètre vus de dessus, environ 5 cm entre les deux (à l’échelle de la carte), 5 minutes sans les toucher, loin du soleil et du radiateur.
+- `open-my-data-file` étape 3 : piles débranchées, câble USB à la carte, puis à l’ordinateur, la clé USB MICROBIT ; étape 4 : un tableau schématique dont le temps repart de 0.00 à chaque allumage, une ligne par mesure.
+- `close-the-box` étape 3 : la carte, environ 52 × 42 mm, et le boîtier à piles côte à côte, l’ensemble à mesurer, l’intérieur de la boîte plus grand dans les deux sens ; étape 4 : la boîte vue de côté, la carte au fond, écran de LED vers le couvercle, le boîtier à côté, le fil dans la boîte ; le fil sous le couvercle, barré.
+- `choose-the-spot` étape 2 (Sécurité) : un balcon vu de côté, la station par terre près du mur, loin du bord ; la station sur la rambarde, barrée ; ne jamais se pencher, mur à l’ombre.
+- `stop-my-station` étape 2 (Sécurité) : regarder à travers le couvercle avant d’ouvrir ; eau, gouttes, buée, boîte chaude ou qui sent bizarre : ouvrir est barré ; conduite d’arrêt. Étape 6 : l’exemple du texte, départ 9 h 00 + 90 minutes = 10 h 30, sur deux axes.
+- `draw-my-graph` étape 4 : une feuille quadrillée sans point, 30 minutes pour 2 carreaux, 1 °C par carreau, « heure » et « °C », l’axe vertical qui part d’un nombre un peu plus petit que la température la plus basse.
+
+Aucun texte ne change : seules les étapes ci-dessus reçoivent un champ `figure`, FR et EN. Aucune phrase citée par un quiz ne change : aucun quiz n’est à republier. Procédure, sur décision d’Aurélien et après relecture :
+
+1. `git show 17f7106:content/microbit-weather-station/course.json > data/microbit-weather-station-avant.json` ;
+2. `pnpm content:publish content/microbit-weather-station/course.json --revise-from data/microbit-weather-station-avant.json`.
+
+Les téléphones doivent avoir l’APK qui affiche les schémas.
+
 ## Publication
 
 Publié le 28 décembre 2026 sur GO d’Aurélien, avec un quiz par leçon : `pnpm content:publish content/microbit-weather-station/course.json`, puis `pnpm content:publish-quiz microbit-weather-station content/microbit-weather-station/quizzes/<leçon>.json`. Toute correction passe désormais par `--revise-from` (ou `--extend` pour ajouter des leçons), après `/relire-contenu` et le GO d’Aurélien.
