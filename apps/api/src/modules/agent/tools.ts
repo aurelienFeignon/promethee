@@ -19,6 +19,9 @@ import {
   isTextParameter,
   templateIssues,
   templatePath,
+  boardPinAmps,
+  resistorHotWatts,
+  shortCircuitAmps,
 } from '@promethee/contracts'
 import type {
   AgentCircuitNotice,
@@ -638,9 +641,9 @@ export const toolDefinitions = {
  * corrected diagram, always the child's own look at it.
  */
 export const circuitHints: Record<CircuitIssueCode, string> = {
-  'short-circuit': `The two terminals of this source are joined with nothing or too small a resistor between them, above the limit of this source (0.5 A, 0.09 A from the 3V pin of a micro:bit): a short circuit, which heats the source and the wires. If it is already built, tell them first to ${circuitStopConduct.en}. Otherwise ask where the current goes once it leaves the source, and tell them to keep it on paper.`,
-  'short-when-closed': `Once the switch or button is closed, the two terminals of this source are joined with nothing or too small a resistor between them, above the limit of this source (0.5 A, 0.09 A from the 3V pin of a micro:bit). If it is already built, tell them first to ${circuitStopConduct.en}. Otherwise ask what the current crosses when it is pressed.`,
-  'resistor-hot': `Resistors alone join the two terminals of this source and take more than an estimated 0.125 W: they heat up. If it is already built, tell them first to ${circuitStopConduct.en}. Otherwise ask which part should also be on this path.`,
+  'short-circuit': `The two terminals of this source are joined with nothing or too small a resistor between them, above the limit of this source (${shortCircuitAmps} A, ${boardPinAmps} A from the 3V pin of a micro:bit): a short circuit, which heats the source and the wires. If it is already built, tell them first to ${circuitStopConduct.en}. Otherwise ask where the current goes once it leaves the source, and tell them to keep it on paper.`,
+  'short-when-closed': `Once the switch or button is closed, the two terminals of this source are joined with nothing or too small a resistor between them, above the limit of this source (${shortCircuitAmps} A, ${boardPinAmps} A from the 3V pin of a micro:bit). If it is already built, tell them first to ${circuitStopConduct.en}. Otherwise ask what the current crosses when it is pressed.`,
+  'resistor-hot': `Resistors alone join the two terminals of this source and take more than an estimated ${resistorHotWatts} W: they heat up. If it is already built, tell them first to ${circuitStopConduct.en}. Otherwise ask which part should also be on this path.`,
   'led-no-resistor':
     'This LED has no resistor in series: ask which part limits the current, as in the lesson « Orienter une LED en simulation ».',
   'led-reversed':
