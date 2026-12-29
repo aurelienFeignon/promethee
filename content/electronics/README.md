@@ -46,7 +46,7 @@ L’activité est courte et concrète : un tri de propositions écrites et des s
 - 30/11/2026 (`52e6313`) : parcours au catalogue avec `closed-circuit`, `led-polarity` et `estimate-led-current`.
 - 26/12/2026 (décisions du 26/12, `a056223`) : `electrical-safety` ajoutée en fin de `first-circuits`, avec les résistances 1/4 W dans `led-polarity` et `estimate-led-current`.
 - 27/12/2026 : quiz de `led-polarity` et `electrical-safety` publiés (`ROADMAP.md`, `00da101`).
-- 28/12/2026 (`3edf168`) : quiz de `closed-circuit` et `estimate-led-current` ajoutés ; leur publication est à confirmer dans la base.
+- 28/12/2026 (`3edf168`) : quiz de `closed-circuit` et `estimate-led-current` ajoutés, publiés (les quatre quiz sont en base le 29/12).
 
 La version en production est le `course.json` de `17f7106`.
 
@@ -60,7 +60,7 @@ Procédure, sur décision d’Aurélien et après relecture :
 
 1. `git show 17f7106:content/electronics/course.json > data/electronics-avant.json` ;
 2. `pnpm content:publish content/electronics/course.json --revise-from data/electronics-avant.json` ;
-3. `pnpm content:publish-quiz electronics content/electronics/quizzes/closed-circuit.json --revise`, puis la même commande pour `electrical-safety.json` (si le quiz `closed-circuit` n’est pas encore publié, sans `--revise`).
+3. `pnpm content:publish-quiz electronics content/electronics/quizzes/closed-circuit.json --revise`, puis la même commande pour `electrical-safety.json`.
 
 Les téléphones doivent avoir l’APK qui affiche les schémas.
 
@@ -93,7 +93,7 @@ Les questions sont écrites pour un enfant de 10 ou 11 ans : la commande indique
 
 - [Fondation micro:bit, consignes électriques](https://microbit.org/get-started/user-guide/electrical-product-guidance) : piles zinc ou alcalines seulement, jamais rechargeables ; ne pas mélanger types ni piles neuves et usagées ; pas de chargeur portable ni de port de charge USB, seulement le boîtier à piles et le câble USB fournis ; ne pas laisser la carte branchée sans surveillance.
 - [micro:bit, alimentation de la carte (tech.microbit.org)](https://tech.microbit.org/hardware/powersupply/) : courant disponible sur la broche 3V, environ 90 mA sur une V1 et 190 mA sur une V2.
-- Santé Canada, sécurité des piles : un court-circuit fait surchauffer la pile et peut causer des brûlures.
+- Santé Canada, sécurité des piles (https://www.canada.ca/fr/sante-canada/services/securite-jouets/securite-piles.html) : un court-circuit fait surchauffer la pile et peut causer des brûlures.
 - [Energizer, Alkaline Handbook (PDF)](https://data.energizer.com/pdfs/alkaline_appman.pdf) : court-circuit et échauffement, rangement des piles, ne pas ouvrir, écraser ni brûler.
 - [Fiche de données de sécurité Duracell, piles alcalines (2025, PDF)](https://instax.com/support/pdf/mini12/2025_PSDS_Duracell_Alkaline_Battery.pdf) : contact du liquide avec la peau ou les yeux, rinçage d’au moins 15 minutes.
 - [sante.gouv.fr, piles bouton : prévention des risques d’ingestion par les jeunes enfants (16/12/2024)](https://sante.gouv.fr/piles-bouton-prevention-des-risques-dingestion-par-les-jeunes-enfants) et [HAS, pile bouton](https://has-sante.fr/jcms/p_3316737/fr/que-faire-quand-un-enfant-a-ingere-une-pile-bouton) : rangement hors de portée, appel immédiat du 15 en cas d’ingestion ou de doute.
