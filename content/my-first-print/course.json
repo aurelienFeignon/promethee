@@ -494,7 +494,7 @@
                   "instruction": "Look through the glass for a short moment, without pressing your face against it, then move away from the machine. The nozzle may first draw a line of plastic at the edge of the bed: it is a purge line, which gets the nozzle ready. It is not your object yet. Then the nozzle traces the outline of your keychain, then fills the inside.\n\nA good first layer is continuous and well stuck, with no loose strands and no corner lifting.",
                   "figure": {
                     "file": "figures/start-and-watch-purge-outline-fill-en.svg",
-                    "alt": "Look through the glass for a moment, face away from it. The bed from above: 1, a short purge line at the edge, not your object yet; 2, the outline of the keychain and its hole; 3: being filled. A good first layer: continuous, stuck, no loose strands, no corner lifting."
+                    "alt": "Look through the glass for a moment, without pressing your face against it. The bed from above: 1, a short purge line at the edge, not your object yet; 2, the outline of the keychain and its hole; 3: being filled. A good first layer: continuous, stuck, no loose strands, no corner lifting."
                   }
                 },
                 {
