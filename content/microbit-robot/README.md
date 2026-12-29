@@ -207,6 +207,27 @@ Treize fichiers `quizzes/<leçon>.json`, un par leçon, de trois questions à tr
   - avoid-obstacles q0 (comportement réel de B), q1 (nouvelle phrase du programme), q2 (B5 et texte de B2) ;
   - my-challenge q1 (b « Le klaxon au démarrage », nouvelle explication).
 
+## Schémas
+
+Dix schémas SVG dans `figures/` (variantes `-en`), déclarés par le champ `figure` des étapes. Le robot y est générique, sans marque ni logo, et aucun schéma ne copie MakeCode ni un bloc de l’extension. Aucun ne place l’interrupteur, le sens de la carte dans la fente ni la position des capteurs de ligne sous le robot : ces points restent à vérifier sur le vrai robot (« Reste à essayer », point 2).
+
+- `meet-the-robot` étape 5 : le robot vu de devant, le capteur à ultrasons et ses deux ronds, les capteurs de ligne dessous, vers le sol.
+- `power-the-robot` étape 5 : une place du porte-piles, les signes + et –, le bout plat contre le ressort s’il y en a un, l’adulte à côté.
+- `robot-extension` étape 7 : l’ordre OFF, câble branché, câble débranché, ON puis A, OFF.
+- `first-move` étape 3 : la zone d’environ 1 m sur 2 m, ses bords et la ligne de départ ; étape 7 : la distance mesurée de la ligne de départ à l’avant du robot.
+- `turn-on-the-spot` étape 1 : le quart de tour de 12 h à 3 h, une roue avance, l’autre recule.
+- `measure-distance` étape 5 : la boîte à 10, 20 et 30 cm de l’avant du capteur, le long de la règle.
+- `stop-at-the-wall` étape 2 : B, robot immobile, OFF, puis le robot pris à deux mains, loin des roues.
+- `read-the-floor` étape 3 : la boucle de ruban noir de 1 à 2 cm, virages larges, sans angle pointu.
+- `line-arrows` étape 6 : la ligne entre les capteurs, puis sous le capteur gauche, puis sous le droit, et la flèche attendue.
+
+Aucun texte d’étape ne change, ni les titres, l’ordre ou le nombre d’étapes. Aucun quiz n’est à republier. Procédure, sur décision d’Aurélien et après relecture :
+
+1. `git show 17f7106:content/microbit-robot/course.json > data/microbit-robot-avant.json` ;
+2. `pnpm content:publish content/microbit-robot/course.json --revise-from data/microbit-robot-avant.json`.
+
+Les téléphones doivent avoir l’APK qui affiche les schémas.
+
 ## Publication
 
 Publié le 28 décembre 2026 sur GO d’Aurélien, avec un quiz par leçon : `pnpm content:publish content/microbit-robot/course.json`, puis `pnpm content:publish-quiz microbit-robot content/microbit-robot/quizzes/<leçon>.json`. Toute correction passe désormais par `--revise-from` (ou `--extend` pour ajouter des leçons), après `/relire-contenu` et le GO d’Aurélien.
