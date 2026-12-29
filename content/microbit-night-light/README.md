@@ -189,6 +189,17 @@ La consigne la plus prudente l’emporte, sans assouplissement. Chaque leçon a 
 
 Brouillon seulement. Pour le publier, il faudra le copier dans `content/microbit-night-light/`, faire passer `content-sources.test.ts` et le faire relire par `pedagogy-reviewer`. La décision appartient à Aurélien, et le module 3 n’est publiable qu’après l’essai réel du boîtier. C’est un nouveau parcours : ni `--extend` ni `--revise-from`. `print-the-case` dépend de la publication préalable de `my-first-print`.
 
+## Schémas
+
+Dix schémas SVG dans `figures/` (variantes `-en`), déclarés par le champ `figure` des étapes, sans aucune copie de l’interface de MakeCode : la carte tenue par les bords et la clé posée dessus, barrée (`meet-the-board`, étape 3) ; l’écran de 5 × 5 LED entre les boutons A et B (étape 4), les LED comme capteur de lumière (étape 5) ; la prise USB tenue, le fil tiré barré (`send-to-the-board`, étape 8) ; le bout plat contre le ressort (`run-on-batteries`, étape 3) et le connecteur pincé, les fils tirés barrés (étape 5) ; un seuil sans valeur, « noir » dessous et « clair » dessus (`choose-my-threshold`, étape 1) ; la phrase du programme en schéma (`if-dark-then-light`, étape 3) ; la carte écran vers le dessus dans le boîtier, fil libre (`assemble-my-night-light`, étape 4) ; la table de nuit, et le lit barré (`make-it-mine`, étape 6). Le dos de la carte n’est pas dessiné : la place exacte du connecteur des piles reste à vérifier sur la carte.
+
+Aucun texte d’étape ne change et les quiz ne sont pas à republier. Procédure, sur décision d’Aurélien et après relecture :
+
+1. `git show 17f7106:content/microbit-night-light/course.json > data/microbit-night-light-avant.json` ;
+2. `pnpm content:publish content/microbit-night-light/course.json --revise-from data/microbit-night-light-avant.json`.
+
+Les téléphones doivent avoir l’APK qui affiche les schémas.
+
 ## Quiz
 
 Décision d’Aurélien : chaque leçon qui ouvre un outil de l’atelier reçoit un quiz de 3 questions à 3 choix. L’outil s’ouvre quand l’enfant a les 3 bonnes réponses dans la même tentative. Les réessais sont illimités, sans score ni compte à rebours, et l’explication s’affiche pour chaque réponse fausse.
