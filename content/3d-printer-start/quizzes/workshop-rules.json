@@ -53,7 +53,7 @@
           "b": "Oui, car le plateau est sous 40 °C.",
           "c": "Oui, car l’impression est terminée."
         },
-        "explanation": "La troisième règle dit : « Pas de main dans la machine si l’écran affiche une buse au-dessus de 45 °C ou un plateau au-dessus de 40 °C. » Ici, la buse est à 60 °C : c’est trop chaud, même si le plateau est sous 40 °C. Une impression terminée ne veut pas dire une machine froide : on lit d’abord l’écran. Ce n’est pas grave : relis l’étape « Écrire les règles de l’atelier »."
+        "explanation": "La troisième règle dit : « Pas de main dans la machine si l’écran affiche une buse à 45 °C ou plus, ou un plateau à 40 °C ou plus. » Ici, la buse est à 60 °C : c’est trop chaud, même si le plateau est sous 40 °C. Une impression terminée ne veut pas dire une machine froide : on lit d’abord l’écran. Ce n’est pas grave : relis l’étape « Écrire les règles de l’atelier »."
       },
       "en": {
         "prompt": "The screen shows: nozzle at 60 °C, bed at 35 °C. Can we put a hand inside the machine?",
@@ -62,7 +62,7 @@
           "b": "Yes, because the bed is below 40 °C.",
           "c": "Yes, because the print is finished."
         },
-        "explanation": "The third rule says: “No hand inside the machine if the screen shows the nozzle above 45 °C or the bed above 40 °C.” Here, the nozzle is at 60 °C: it is too hot, even if the bed is below 40 °C. A finished print does not mean a cold machine: we read the screen first. That’s OK: read the “Write the workshop rules” step again."
+        "explanation": "The third rule says: “No hand inside the machine if the screen shows the nozzle at 45 °C or more, or the bed at 40 °C or more.” Here, the nozzle is at 60 °C: it is too hot, even if the bed is below 40 °C. A finished print does not mean a cold machine: we read the screen first. That’s OK: read the “Write the workshop rules” step again."
       }
     }
   ]
