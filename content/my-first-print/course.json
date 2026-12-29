@@ -51,7 +51,11 @@
                 },
                 {
                   "title": "Sécurité : les trois règles de l’atelier",
-                  "instruction": "Lis à voix haute avec l’adulte :\n\n1. Porte fermée, mains dehors, pendant que la machine chauffe ou imprime : elle brûle et elle bouge. C’est l’adulte qui ouvre la porte.\n2. Je lis l’écran avant de toucher : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C. Une machine éteinte peut encore être chaude.\n3. Fumée, odeur de brûlé ou bruit bizarre : je sors de la pièce et j’appelle l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance.\n\nEt aussi :\n- Je me brûle ou j’ai quelque chose dans l’œil : je le dis tout de suite. Ce n’est jamais une faute.\n- 20 premières minutes : pas le nez devant, la machine rejette alors le plus de poussières. Après, on aère.\n- Pas d’impression la nuit ni sans adulte à la maison.\n- Petites pièces et chutes rangées : un petit enfant pourrait les avaler.\n\nRecopie les mots-clés : « Porte fermée », « Je lis l’écran », « Si ça fume », « Je le dis », « 20 min », « On aère », « Pas la nuit », « Petites pièces »."
+                  "instruction": "Lis à voix haute avec l’adulte :\n\n1. Porte fermée, mains dehors, pendant que la machine chauffe ou imprime : elle brûle et elle bouge. C’est l’adulte qui ouvre la porte.\n2. Je lis l’écran avant de toucher : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C. Une machine éteinte peut encore être chaude.\n3. Fumée, odeur de brûlé ou bruit bizarre : je sors de la pièce et j’appelle l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance.\n\nEt aussi :\n- Je me brûle ou j’ai quelque chose dans l’œil : je le dis tout de suite. Ce n’est jamais une faute.\n- 20 premières minutes : pas le nez devant, la machine rejette alors le plus de poussières. Après, on aère.\n- Pas d’impression la nuit ni sans adulte à la maison.\n- Petites pièces et chutes rangées : un petit enfant pourrait les avaler.\n\nRecopie les mots-clés : « Porte fermée », « Je lis l’écran », « Si ça fume », « Je le dis », « 20 min », « On aère », « Pas la nuit », « Petites pièces ».",
+                  "figure": {
+                    "file": "figures/hello-printer-if-it-smokes.svg",
+                    "alt": "Si ça fume, quatre cases numérotées. 1, une flèche sort par une porte : je sors de la pièce et j’appelle l’adulte. 2, une fiche hors de sa prise : il débranche sans ouvrir la porte de la machine. 3, un téléphone, 18 : flamme ou fumée qui continue, on sort et on appelle le 18. 4 : on ne relance rien."
+                  }
                 },
                 {
                   "title": "Où est la fiche ?",
@@ -59,7 +63,11 @@
                 },
                 {
                   "title": "Faire le tour de la machine",
-                  "instruction": "Porte fermée, montre chaque partie du doigt, sans toucher, et nomme-la avec l’adulte :\n- la bobine de filament, le fil de plastique qui sert de matière ;\n- la buse, le petit embout chaud d’où sort le plastique fondu ;\n- le plateau, sur lequel l’objet est fabriqué, et la tôle flexible posée dessus. La tôle a deux faces : une face texturée, rugueuse, et une face lisse. L’adulte te dit laquelle est tournée vers le haut ;\n- la porte vitrée et l’écran tactile.\n\nÉcris ces noms dans le carnet. La buse peut monter jusqu’à 350 °C : on ne la touche jamais."
+                  "instruction": "Porte fermée, montre chaque partie du doigt, sans toucher, et nomme-la avec l’adulte :\n- la bobine de filament, le fil de plastique qui sert de matière ;\n- la buse, le petit embout chaud d’où sort le plastique fondu ;\n- le plateau, sur lequel l’objet est fabriqué, et la tôle flexible posée dessus. La tôle a deux faces : une face texturée, rugueuse, et une face lisse. L’adulte te dit laquelle est tournée vers le haut ;\n- la porte vitrée et l’écran tactile.\n\nÉcris ces noms dans le carnet. La buse peut monter jusqu’à 350 °C : on ne la touche jamais.",
+                  "figure": {
+                    "file": "figures/hello-printer-parts-and-hot-nozzle.svg",
+                    "alt": "L’imprimante vue de face, porte vitrée fermée. Des traits nomment la porte vitrée, la buse, la tôle et le plateau. Un triangle de mise en garde à côté de la buse : elle peut monter jusqu’à 350 °C, on ne la touche jamais. Porte fermée, montre chaque partie du doigt, sans toucher."
+                  }
                 },
                 {
                   "title": "Si tu as le module CANVAS",
@@ -71,7 +79,11 @@
                 },
                 {
                   "title": "Calculer les couches de ton porte-clés",
-                  "instruction": "Ton porte-clés aura une plaque de 3 mm et des lettres de 1 mm en relief, soit 4 mm de haut. Le relief, c’est ce qui dépasse d’une surface.\n\nCalcule combien de couches de 0,2 mm il faut pour 4 mm. Écris ta réponse dans le carnet : tu la compareras au trancheur dans la leçon « Dessiner mon porte-clés »."
+                  "instruction": "Ton porte-clés aura une plaque de 3 mm et des lettres de 1 mm en relief, soit 4 mm de haut. Le relief, c’est ce qui dépasse d’une surface.\n\nCalcule combien de couches de 0,2 mm il faut pour 4 mm. Écris ta réponse dans le carnet : tu la compareras au trancheur dans la leçon « Dessiner mon porte-clés ».",
+                  "figure": {
+                    "file": "figures/hello-printer-keychain-height.svg",
+                    "alt": "Le porte-clés vu de côté : une plaque de 3 mm et des lettres en relief de 1 mm, 4 mm en tout. La couche du bas est marquée : une couche, 0,2 mm. Question : combien de couches de 0,2 mm faut-il pour 4 mm ?"
+                  }
                 },
                 {
                   "title": "Lire l’écran",
@@ -117,7 +129,11 @@
                 },
                 {
                   "title": "Safety: the three workshop rules",
-                  "instruction": "Read aloud with the adult:\n\n1. Door closed, hands out, while the machine heats up or prints: it burns and it moves. The adult opens the door.\n2. I read the screen before touching: no print running, nozzle below 45 °C, bed below 40 °C. A machine that is switched off can still be hot.\n3. Smoke, a burning smell or a strange noise: I leave the room and call the adult. They unplug the machine at the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade. After that, nothing is restarted during the session.\n\nAnd also:\n- I burn myself or something gets in my eye: I say so straight away. It is never my fault.\n- First 20 minutes: no nose in front, the machine gives off the most dust then. Afterwards, we air the room.\n- No printing at night or without an adult at home.\n- Small parts and scraps put away: a little child could swallow them.\n\nCopy the keywords: “Door closed”, “I read the screen”, “If it smokes”, “I tell”, “20 min”, “We air”, “Not at night”, “Small parts”."
+                  "instruction": "Read aloud with the adult:\n\n1. Door closed, hands out, while the machine heats up or prints: it burns and it moves. The adult opens the door.\n2. I read the screen before touching: no print running, nozzle below 45 °C, bed below 40 °C. A machine that is switched off can still be hot.\n3. Smoke, a burning smell or a strange noise: I leave the room and call the adult. They unplug the machine at the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade. After that, nothing is restarted during the session.\n\nAnd also:\n- I burn myself or something gets in my eye: I say so straight away. It is never my fault.\n- First 20 minutes: no nose in front, the machine gives off the most dust then. Afterwards, we air the room.\n- No printing at night or without an adult at home.\n- Small parts and scraps put away: a little child could swallow them.\n\nCopy the keywords: “Door closed”, “I read the screen”, “If it smokes”, “I tell”, “20 min”, “We air”, “Not at night”, “Small parts”.",
+                  "figure": {
+                    "file": "figures/hello-printer-if-it-smokes-en.svg",
+                    "alt": "What to do on smoke, in four numbered boxes. 1, a door and an arrow going out: I leave the room and call the adult. 2, a plug out of its socket: they unplug, without opening the machine’s door. 3, a phone, 18: flame or smoke going on, everyone leaves, calls 18. 4: nothing is restarted."
+                  }
                 },
                 {
                   "title": "Where is the sheet?",
@@ -125,7 +141,11 @@
                 },
                 {
                   "title": "Walk around the machine",
-                  "instruction": "With the door closed, point at each part without touching it, and name it with the adult:\n- the filament spool, the plastic thread used as material;\n- the nozzle, the small hot tip where melted plastic comes out;\n- the bed, on which the object is made, and the flexible sheet lying on it. The sheet has two sides: a textured, rough side and a smooth side. The adult tells you which one is facing up;\n- the glass door and the touch screen.\n\nWrite these names in the notebook. The nozzle can reach 350 °C: we never touch it."
+                  "instruction": "With the door closed, point at each part without touching it, and name it with the adult:\n- the filament spool, the plastic thread used as material;\n- the nozzle, the small hot tip where melted plastic comes out;\n- the bed, on which the object is made, and the flexible sheet lying on it. The sheet has two sides: a textured, rough side and a smooth side. The adult tells you which one is facing up;\n- the glass door and the touch screen.\n\nWrite these names in the notebook. The nozzle can reach 350 °C: we never touch it.",
+                  "figure": {
+                    "file": "figures/hello-printer-parts-and-hot-nozzle-en.svg",
+                    "alt": "The printer from the front, glass door closed. Lines name the glass door, the nozzle, the sheet and the bed. A warning triangle next to the nozzle: it can reach 350 °C, we never touch it. With the door closed, point at each part without touching it."
+                  }
                 },
                 {
                   "title": "If you have the CANVAS module",
@@ -137,7 +157,11 @@
                 },
                 {
                   "title": "Count the layers of your keychain",
-                  "instruction": "Your keychain will have a 3 mm plate and 1 mm raised letters, so it will be 4 mm high. Raised means sticking out from a surface.\n\nWork out how many 0.2 mm layers you need for 4 mm. Write your answer in the notebook: you will compare it with the slicer in the “Design my keychain” lesson."
+                  "instruction": "Your keychain will have a 3 mm plate and 1 mm raised letters, so it will be 4 mm high. Raised means sticking out from a surface.\n\nWork out how many 0.2 mm layers you need for 4 mm. Write your answer in the notebook: you will compare it with the slicer in the “Design my keychain” lesson.",
+                  "figure": {
+                    "file": "figures/hello-printer-keychain-height-en.svg",
+                    "alt": "The keychain from the side: a 3 mm plate and 1 mm raised letters, 4 mm in all. The bottom layer is marked: one layer, 0.2 mm. Question: how many 0.2 mm layers do you need for 4 mm?"
+                  }
                 },
                 {
                   "title": "Read the screen",
@@ -189,7 +213,11 @@
                 },
                 {
                   "title": "Percer le trou",
-                  "instruction": "Le trou sert à passer l’anneau. Une partie négative est une forme qui enlève de la matière.\n\nPour l’adulte : faites un clic droit sur la plaque, puis Ajouter une partie négative (Add Negative Part) > Cylindre (Cylinder). Réglez sa taille : 5 mm en X, 5 mm en Y, et 10 mm en Z, plus haut que la plaque pour la traverser. Avec l’outil Déplacer (Move), placez son centre à 6 mm d’un petit bord, au milieu de la largeur. Il reste ainsi au moins 3 mm de plastique autour du trou.\n\nToi, tourne la vue 3D avec la souris : le cylindre traverse la plaque de part en part. C’est là que sera le trou."
+                  "instruction": "Le trou sert à passer l’anneau. Une partie négative est une forme qui enlève de la matière.\n\nPour l’adulte : faites un clic droit sur la plaque, puis Ajouter une partie négative (Add Negative Part) > Cylindre (Cylinder). Réglez sa taille : 5 mm en X, 5 mm en Y, et 10 mm en Z, plus haut que la plaque pour la traverser. Avec l’outil Déplacer (Move), placez son centre à 6 mm d’un petit bord, au milieu de la largeur. Il reste ainsi au moins 3 mm de plastique autour du trou.\n\nToi, tourne la vue 3D avec la souris : le cylindre traverse la plaque de part en part. C’est là que sera le trou.",
+                  "figure": {
+                    "file": "figures/build-my-plate-hole-position.svg",
+                    "alt": "La plaque vue de dessus : un trou de Ø 5 mm, son centre à 6 mm d’un petit bord, sur la ligne du milieu de la largeur. Vue de côté : le cylindre de 10 mm de haut, plus haut que la plaque, la traverse de part en part."
+                  }
                 },
                 {
                   "title": "Enregistrer le projet portecles",
@@ -223,7 +251,11 @@
                 },
                 {
                   "title": "Make the hole",
-                  "instruction": "The hole is for the ring. A negative part is a shape that removes material.\n\nFor the adult: right-click on the plate, then Add Negative Part > Cylinder. Set its size: 5 mm in X, 5 mm in Y, and 10 mm in Z, taller than the plate so it goes right through. With the Move tool, put its centre 6 mm from a short edge, in the middle of the width. That leaves at least 3 mm of plastic around the hole.\n\nYou, turn the 3D view with the mouse: the cylinder goes right through the plate. That is where the hole will be."
+                  "instruction": "The hole is for the ring. A negative part is a shape that removes material.\n\nFor the adult: right-click on the plate, then Add Negative Part > Cylinder. Set its size: 5 mm in X, 5 mm in Y, and 10 mm in Z, taller than the plate so it goes right through. With the Move tool, put its centre 6 mm from a short edge, in the middle of the width. That leaves at least 3 mm of plastic around the hole.\n\nYou, turn the 3D view with the mouse: the cylinder goes right through the plate. That is where the hole will be.",
+                  "figure": {
+                    "file": "figures/build-my-plate-hole-position-en.svg",
+                    "alt": "The plate seen from above: a Ø 5 mm hole, its centre 6 mm from a short edge, on the line in the middle of the width. Seen from the side: the 10 mm tall cylinder, taller than the plate, goes right through it."
+                  }
                 },
                 {
                   "title": "Save the portecles project",
@@ -259,7 +291,11 @@
                 },
                 {
                   "title": "Placer les lettres",
-                  "instruction": "Tourne la vue 3D avec la souris. Les lettres sont posées sur le dessus de la plaque, à côté du trou, sans le toucher et sans dépasser du bord. Sinon, pour l’adulte : déplacez-les avec l’outil Déplacer (Move).\n\nRegarde de côté : elles dépassent d’environ 1 mm. Si une lettre a des traits très fins, choisis une police plus épaisse : un trait de moins de 1,2 mm s’imprime mal.\n\nDans la liste des objets, la pièce texte porte ton texte comme nom : elle reste dans le trancheur de l’atelier."
+                  "instruction": "Tourne la vue 3D avec la souris. Les lettres sont posées sur le dessus de la plaque, à côté du trou, sans le toucher et sans dépasser du bord. Sinon, pour l’adulte : déplacez-les avec l’outil Déplacer (Move).\n\nRegarde de côté : elles dépassent d’environ 1 mm. Si une lettre a des traits très fins, choisis une police plus épaisse : un trait de moins de 1,2 mm s’imprime mal.\n\nDans la liste des objets, la pièce texte porte ton texte comme nom : elle reste dans le trancheur de l’atelier.",
+                  "figure": {
+                    "file": "figures/design-my-keychain-letters-next-to-the-hole.svg",
+                    "alt": "La plaque vue de dessus, avec l’exemple P3D : les lettres sont à côté du trou, sans le toucher et sans dépasser du bord. Vue de côté : les lettres dépassent de la plaque d’environ 1 mm."
+                  }
                 },
                 {
                   "title": "Si tu as le module CANVAS",
@@ -305,7 +341,11 @@
                 },
                 {
                   "title": "Place the letters",
-                  "instruction": "Turn the 3D view with the mouse. The letters sit on top of the plate, next to the hole, without touching it and without going over the edge. If not, for the adult: move them with the Move tool.\n\nLook from the side: they stick out by about 1 mm. If a letter has very thin strokes, choose a thicker font: a stroke thinner than 1.2 mm prints badly.\n\nIn the object list, the text part has your text as its name: it stays in the workshop slicer."
+                  "instruction": "Turn the 3D view with the mouse. The letters sit on top of the plate, next to the hole, without touching it and without going over the edge. If not, for the adult: move them with the Move tool.\n\nLook from the side: they stick out by about 1 mm. If a letter has very thin strokes, choose a thicker font: a stroke thinner than 1.2 mm prints badly.\n\nIn the object list, the text part has your text as its name: it stays in the workshop slicer.",
+                  "figure": {
+                    "file": "figures/design-my-keychain-letters-next-to-the-hole-en.svg",
+                    "alt": "The plate seen from above, with the example P3D: the letters sit next to the hole, without touching it and without going over the edge. Seen from the side: the letters stick out of the plate by about 1 mm."
+                  }
                 },
                 {
                   "title": "If you have the CANVAS module",
@@ -349,7 +389,11 @@
                 },
                 {
                   "title": "Vérifier la tôle",
-                  "instruction": "L’adulte ouvre la porte. Vérifie que la tôle est propre et posée bien à plat. Si on doit la toucher, on la tient par les bords : les traces de doigts gênent l’accroche.\n\nVérifie que la face tournée vers le haut est celle choisie dans le trancheur : la face texturée. Sinon, l’adulte sort la tôle, la retourne en la tenant par les bords et la repose bien à plat. Puis l’adulte referme la porte."
+                  "instruction": "L’adulte ouvre la porte. Vérifie que la tôle est propre et posée bien à plat. Si on doit la toucher, on la tient par les bords : les traces de doigts gênent l’accroche.\n\nVérifie que la face tournée vers le haut est celle choisie dans le trancheur : la face texturée. Sinon, l’adulte sort la tôle, la retourne en la tenant par les bords et la repose bien à plat. Puis l’adulte referme la porte.",
+                  "figure": {
+                    "file": "figures/start-and-watch-sheet-textured-side-up.svg",
+                    "alt": "La tôle vue de côté, tenue par deux mains à ses bords. Sa face texturée, en dents de scie, est vers le haut ; la face lisse est en dessous. Tôle propre, posée bien à plat, tenue par les bords : les traces de doigts gênent l’accroche."
+                  }
                 },
                 {
                   "title": "Vérifier le filament",
@@ -373,11 +417,19 @@
                 },
                 {
                   "title": "Lancer",
-                  "instruction": "L’adulte vérifie que la tôle est en place, que la porte est fermée, que les mains sont dehors, et il reste devant la machine. Toi, tu recules et tu regardes à distance. Puis l’adulte appuie lui-même sur le bouton de lancement. Son nom exact est à vérifier sur ton écran. Si l’impression a démarré toute seule, suis la conduite de l’étape « Lire avant de lancer ».\n\nLa machine chauffe et se prépare d’abord : cela peut prendre quelques minutes. Patiente en restant à distance."
+                  "instruction": "L’adulte vérifie que la tôle est en place, que la porte est fermée, que les mains sont dehors, et il reste devant la machine. Toi, tu recules et tu regardes à distance. Puis l’adulte appuie lui-même sur le bouton de lancement. Son nom exact est à vérifier sur ton écran. Si l’impression a démarré toute seule, suis la conduite de l’étape « Lire avant de lancer ».\n\nLa machine chauffe et se prépare d’abord : cela peut prendre quelques minutes. Patiente en restant à distance.",
+                  "figure": {
+                    "file": "figures/start-and-watch-adult-starts-you-step-back.svg",
+                    "alt": "La machine fermée sur une table. 1 : l’adulte, debout devant, vérifie tôle en place, porte fermée, mains dehors, et reste devant la machine. 2 : l’enfant, plus loin, recule et regarde à distance. 3 : puis l’adulte appuie lui-même sur le bouton de lancement."
+                  }
                 },
                 {
                   "title": "Observer la première couche",
-                  "instruction": "Regarde à travers la vitre, un court moment et sans coller ton visage, puis éloigne-toi de la machine. La buse peut d’abord tracer une ligne de plastique au bord du plateau : c’est une ligne de purge, qui prépare la buse. Ce n’est pas encore ton objet. Ensuite, la buse trace le contour de ton porte-clés, puis remplit l’intérieur.\n\nUne bonne première couche est continue et bien collée, sans fil qui traîne et sans coin qui se soulève."
+                  "instruction": "Regarde à travers la vitre, un court moment et sans coller ton visage, puis éloigne-toi de la machine. La buse peut d’abord tracer une ligne de plastique au bord du plateau : c’est une ligne de purge, qui prépare la buse. Ce n’est pas encore ton objet. Ensuite, la buse trace le contour de ton porte-clés, puis remplit l’intérieur.\n\nUne bonne première couche est continue et bien collée, sans fil qui traîne et sans coin qui se soulève.",
+                  "figure": {
+                    "file": "figures/start-and-watch-purge-outline-fill.svg",
+                    "alt": "Le plateau vu de dessus. 1 : une ligne de purge au bord du plateau, pas encore ton objet. 2 : le contour du porte-clés et de son trou. 3 : l’intérieur en partie rempli de lignes. Une bonne première couche : continue, bien collée, sans fil qui traîne ni coin qui se soulève."
+                  }
                 },
                 {
                   "title": "Si la première couche se décolle ou si le fichier n’est pas prêt",
@@ -403,7 +455,11 @@
                 },
                 {
                   "title": "Check the sheet",
-                  "instruction": "The adult opens the door. Check that the sheet is clean and lies flat. If it must be touched, hold it by the edges: fingerprints reduce grip.\n\nCheck that the side facing up is the one chosen in the slicer: the textured side. If not, the adult takes out the sheet, turns it over holding it by the edges and puts it back flat. Then the adult closes the door."
+                  "instruction": "The adult opens the door. Check that the sheet is clean and lies flat. If it must be touched, hold it by the edges: fingerprints reduce grip.\n\nCheck that the side facing up is the one chosen in the slicer: the textured side. If not, the adult takes out the sheet, turns it over holding it by the edges and puts it back flat. Then the adult closes the door.",
+                  "figure": {
+                    "file": "figures/start-and-watch-sheet-textured-side-up-en.svg",
+                    "alt": "The sheet from the side, held by two hands at its edges. Its textured side, drawn as a zigzag, faces up; the smooth side is underneath. Sheet clean, lying flat, held by the edges: fingerprints reduce grip."
+                  }
                 },
                 {
                   "title": "Check the filament",
@@ -427,11 +483,19 @@
                 },
                 {
                   "title": "Start",
-                  "instruction": "The adult checks that the sheet is in place, the door is closed and hands are out, and stays in front of the machine. You step back and watch from a distance. Then the adult presses the start button themselves. Check its exact name on your screen. If the print started on its own, follow the steps in “Read before starting”.\n\nThe machine first heats up and gets ready: this can take a few minutes. Be patient and keep your distance."
+                  "instruction": "The adult checks that the sheet is in place, the door is closed and hands are out, and stays in front of the machine. You step back and watch from a distance. Then the adult presses the start button themselves. Check its exact name on your screen. If the print started on its own, follow the steps in “Read before starting”.\n\nThe machine first heats up and gets ready: this can take a few minutes. Be patient and keep your distance.",
+                  "figure": {
+                    "file": "figures/start-and-watch-adult-starts-you-step-back-en.svg",
+                    "alt": "The closed machine on a table. 1: the adult, standing in front, checks the sheet is in place, the door closed, hands out, and stays in front of it. 2: the child, further away, steps back and watches from a distance. 3: then the adult presses the start button themselves."
+                  }
                 },
                 {
                   "title": "Watch the first layer",
-                  "instruction": "Look through the glass for a short moment, without pressing your face against it, then move away from the machine. The nozzle may first draw a line of plastic at the edge of the bed: it is a purge line, which gets the nozzle ready. It is not your object yet. Then the nozzle traces the outline of your keychain, then fills the inside.\n\nA good first layer is continuous and well stuck, with no loose strands and no corner lifting."
+                  "instruction": "Look through the glass for a short moment, without pressing your face against it, then move away from the machine. The nozzle may first draw a line of plastic at the edge of the bed: it is a purge line, which gets the nozzle ready. It is not your object yet. Then the nozzle traces the outline of your keychain, then fills the inside.\n\nA good first layer is continuous and well stuck, with no loose strands and no corner lifting.",
+                  "figure": {
+                    "file": "figures/start-and-watch-purge-outline-fill-en.svg",
+                    "alt": "The bed seen from above. 1: a purge line at the edge of the bed, not your object yet. 2: the outline of the keychain and its hole. 3: the inside partly filled with lines. A good first layer: continuous, well stuck, no loose strands and no corner lifting."
+                  }
                 },
                 {
                   "title": "If the first layer comes loose or the file is not ready",
@@ -472,7 +536,11 @@
               "steps": [
                 {
                   "title": "Sécurité : attendre le froid",
-                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nLe grattoir et la pince coupante restent dans les mains de l’adulte. Quand on coupe à la pince, l’adulte porte des lunettes de protection, et toi aussi si tu es à côté ; sinon, tu gardes ton visage à distance : un petit bout de plastique peut sauter. Avant l’ébavurage, les bords de l’objet peuvent un peu couper.\n\nLes petits fils et les chutes vont tout de suite à la poubelle, hors de portée des enfants de moins de 3 ans."
+                  "instruction": "Avant de mettre les mains dans la machine, lis l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, attends. C’est l’adulte qui ouvre la porte.\n\nLe grattoir et la pince coupante restent dans les mains de l’adulte. Quand on coupe à la pince, l’adulte porte des lunettes de protection, et toi aussi si tu es à côté ; sinon, tu gardes ton visage à distance : un petit bout de plastique peut sauter. Avant l’ébavurage, les bords de l’objet peuvent un peu couper.\n\nLes petits fils et les chutes vont tout de suite à la poubelle, hors de portée des enfants de moins de 3 ans.",
+                  "figure": {
+                    "file": "figures/unbox-my-object-wait-for-the-cold.svg",
+                    "alt": "Deux jauges : la buse avec son seuil de 45 °C, le plateau avec son seuil de 40 °C, « attends » au-dessus, « sous » en dessous. Aucune impression en cours, buse sous 45 °C et plateau sous 40 °C : c’est l’adulte qui ouvre la porte. Sinon, attends."
+                  }
                 },
                 {
                   "title": "Lire l’écran",
@@ -484,7 +552,11 @@
                 },
                 {
                   "title": "Décoller l’objet",
-                  "instruction": "Courbe doucement la tôle, comme une page qu’on plie à peine : l’objet se décolle tout seul. S’il résiste, courbe dans l’autre sens plutôt que de forcer.\n\nNe plie jamais la tôle trop fort."
+                  "instruction": "Courbe doucement la tôle, comme une page qu’on plie à peine : l’objet se décolle tout seul. S’il résiste, courbe dans l’autre sens plutôt que de forcer.\n\nNe plie jamais la tôle trop fort.",
+                  "figure": {
+                    "file": "figures/unbox-my-object-bend-the-sheet.svg",
+                    "alt": "1 : la tôle courbée doucement, les bords vers le bas ; l’objet se décolle tout seul. 2 : s’il résiste, la tôle courbée dans l’autre sens, les bords vers le haut, plutôt que de forcer. Mise en garde : ne plie jamais la tôle trop fort."
+                  }
                 },
                 {
                   "title": "Observer les couches",
@@ -526,7 +598,11 @@
               "steps": [
                 {
                   "title": "Safety: wait for it to cool",
-                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nThe scraper and the cutting pliers stay in the adult’s hands. When cutting with the pliers, the adult wears safety glasses, and so do you if you are next to them; otherwise, you keep your face away: a small bit of plastic can fly off. Before deburring, the edges of the object can be a little sharp.\n\nSmall strands and scraps go straight into the bin, out of reach of children under 3."
+                  "instruction": "Before putting your hands in the machine, read the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait. The adult opens the door.\n\nThe scraper and the cutting pliers stay in the adult’s hands. When cutting with the pliers, the adult wears safety glasses, and so do you if you are next to them; otherwise, you keep your face away: a small bit of plastic can fly off. Before deburring, the edges of the object can be a little sharp.\n\nSmall strands and scraps go straight into the bin, out of reach of children under 3.",
+                  "figure": {
+                    "file": "figures/unbox-my-object-wait-for-the-cold-en.svg",
+                    "alt": "Two gauges: the nozzle with its 45 °C threshold, the bed with its 40 °C threshold, “wait” above, “below” underneath. No print running, nozzle below 45 °C and bed below 40 °C: the adult opens the door. Otherwise, wait."
+                  }
                 },
                 {
                   "title": "Read the screen",
@@ -538,7 +614,11 @@
                 },
                 {
                   "title": "Remove the object",
-                  "instruction": "Gently bend the sheet, like a page you barely fold: the object comes off by itself. If it resists, bend the other way rather than forcing.\n\nNever bend the sheet too hard."
+                  "instruction": "Gently bend the sheet, like a page you barely fold: the object comes off by itself. If it resists, bend the other way rather than forcing.\n\nNever bend the sheet too hard.",
+                  "figure": {
+                    "file": "figures/unbox-my-object-bend-the-sheet-en.svg",
+                    "alt": "1: the sheet gently bent, edges down; the object comes off by itself. 2: if it resists, the sheet bent the other way, edges up, rather than forcing. Warning: never bend the sheet too hard."
+                  }
                 },
                 {
                   "title": "Look at the layers",

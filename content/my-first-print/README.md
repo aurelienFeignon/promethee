@@ -99,6 +99,25 @@ Ces points sont marqués « vérifie sur ton écran » dans les leçons. Les rel
 8. emplacement des températures sur l’écran de la machine, nom du bouton de lancement, fenêtre d’association du CANVAS ;
 9. présence d’une ligne de purge au début de l’impression.
 
+## Schémas
+
+Dix schémas SVG dans `figures/`, chacun avec sa variante `-en.svg`, déclarés par le champ `figure` des étapes. Ils reprennent l’imprimante générique et les conventions du parcours `3d-printer-start` : aucun ne reproduit la forme exacte de la CC2, ni l’écran de la machine, ni l’interface d’un trancheur.
+
+| Fichier                                       | Leçon, étape                                                  | Ce qu’il montre                                                                          |
+| --------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `hello-printer-if-it-smokes`                  | `hello-printer`, « Sécurité : les trois règles de l’atelier » | la règle 3 (fumée, odeur, bruit) recopiée mot pour mot, en quatre cases numérotées       |
+| `hello-printer-parts-and-hot-nozzle`          | `hello-printer`, « Faire le tour de la machine »              | porte vitrée, buse, tôle et plateau nommés ; buse jusqu’à 350 °C, on ne la touche jamais |
+| `hello-printer-keychain-height`               | `hello-printer`, « Calculer les couches de ton porte-clés »   | plaque de 3 mm, lettres de 1 mm, 4 mm en tout, une couche de 0,2 mm, sans la réponse     |
+| `build-my-plate-hole-position`                | `build-my-plate`, « Percer le trou »                          | trou de Ø 5 mm à 6 mm d’un petit bord, au milieu de la largeur ; cylindre de 10 mm       |
+| `design-my-keychain-letters-next-to-the-hole` | `design-my-keychain`, « Placer les lettres »                  | lettres (exemple P3D) à côté du trou, dans la plaque ; relief d’environ 1 mm             |
+| `start-and-watch-sheet-textured-side-up`      | `start-and-watch`, « Vérifier la tôle »                       | face texturée vers le haut, face lisse dessous, tôle tenue par les bords                 |
+| `start-and-watch-adult-starts-you-step-back`  | `start-and-watch`, « Lancer »                                 | l’adulte vérifie et reste devant la machine, l’enfant recule, puis l’adulte lance        |
+| `start-and-watch-purge-outline-fill`          | `start-and-watch`, « Observer la première couche »            | ligne de purge au bord, contour, puis intérieur ; critères d’une bonne première couche   |
+| `unbox-my-object-wait-for-the-cold`           | `unbox-my-object`, « Sécurité : attendre le froid »           | jauges buse 45 °C et plateau 40 °C ; l’adulte ouvre la porte, sinon on attend            |
+| `unbox-my-object-bend-the-sheet`              | `unbox-my-object`, « Décoller l’objet »                       | courber doucement, puis dans l’autre sens s’il résiste ; jamais trop fort                |
+
+Publication par révision, après les relectures et sur GO d’Aurélien : `git show 17f7106:content/my-first-print/course.json > data/my-first-print-avant.json`, puis `pnpm content:publish content/my-first-print/course.json --revise-from data/my-first-print-avant.json`. Cette base a la même empreinte que la version en production. Aucun texte d’étape ni aucun quiz ne change : les quiz ne sont pas à republier pour ces schémas. Comme pour tout parcours illustré, la migration `20261231150000_lesson_figures` doit être appliquée et les téléphones doivent avoir l’APK qui affiche les schémas.
+
 ## Quiz
 
 Décision d’Aurélien : chaque leçon qui ouvre un outil de l’atelier reçoit un quiz de 3 questions à 3 choix. L’outil s’ouvre quand l’enfant a les 3 bonnes réponses dans la même tentative. Les réessais sont illimités, sans score ni compte à rebours, et l’explication s’affiche pour chaque réponse fausse.
