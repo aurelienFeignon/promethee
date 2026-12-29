@@ -145,7 +145,7 @@
                 },
                 {
                   "title": "Glisser la carte",
-                  "instruction": "Interrupteur sur OFF. Touche un objet en métal, puis glisse la carte dans la fente du robot, dans le sens montré par le livret, sans forcer : écran et boutons tournés vers l’avant, du côté du capteur à ultrasons (photo de face de Kitronik). L’adulte vérifie le sens."
+                  "instruction": "Interrupteur sur OFF. Touche un objet en métal, puis glisse la carte dans la fente du robot, dans le sens montré par le livret, sans forcer : écran et boutons tournés vers l’avant, du côté du capteur à ultrasons. L’adulte vérifie le sens."
                 },
                 {
                   "title": "Mettre les piles",
@@ -191,7 +191,7 @@
                 },
                 {
                   "title": "Slide in the board",
-                  "instruction": "Switch set to OFF. Touch a metal object, then slide the board into the robot’s slot, the way the booklet shows, without forcing: screen and buttons facing forward, on the same side as the ultrasonic sensor (Kitronik’s front photo). The adult checks which way round it is."
+                  "instruction": "Switch set to OFF. Touch a metal object, then slide the board into the robot’s slot, the way the booklet shows, without forcing: screen and buttons facing forward, on the same side as the ultrasonic sensor. The adult checks which way round it is."
                 },
                 {
                   "title": "Put in the batteries",
