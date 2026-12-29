@@ -154,6 +154,8 @@ Confirmés depuis la version 1 et retirés de cette liste :
 
 Publié le 28 décembre 2026 sur GO d’Aurélien, avec un quiz par leçon : `pnpm content:publish content/drone-understand-and-simulate/course.json`, puis `pnpm content:publish-quiz drone-understand-and-simulate content/drone-understand-and-simulate/quizzes/<leçon>.json`. Toute correction passe désormais par `--revise-from` (ou `--extend` pour ajouter des leçons), après `/relire-contenu` et le GO d’Aurélien.
 
+Révisé le 29 décembre 2026 sur GO d’Aurélien : dix schémas d’étapes (`figures/`, variantes `-en`) et quatre phrases corrigées, par `content:publish --revise-from` sur la version de `2551f4a`, puis `content:publish-quiz … my-course.json --revise`. Les téléphones doivent avoir l’APK qui affiche les schémas.
+
 Les deux essais réels ci-dessous restent à faire avant que l’enfant suive les modules 1 et 2.
 
 ## Quiz
