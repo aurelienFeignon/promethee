@@ -24,7 +24,7 @@ Les leçons `draw-my-body`, `print-the-body` et `fit-the-body` sont **sorties de
 
 ## Public
 
-- **Âge : 11 ans.** `audience` vaut `{ "minAge": 11 }`, sans `maxAge`. C’est l’âge donné par Kitronik (« Age 11+ », page produit, confirmé par `verification.md`).
+- **Audience : 11 ans et plus**, acceptée telle quelle par Aurélien le 28/12 au GO de publication. `audience` vaut `{ "minAge": 11 }`, sans `maxAge`. C’est l’âge donné par Kitronik (« Age 11+ », page produit, confirmé par `verification.md`).
   - Note adulte de `meet-the-robot` : « Kitronik indique 11 ans et plus pour ce robot : ce parcours suit cet âge. Restez à côté de l’enfant à chaque séance où le robot roule. »
 - **Test du dépôt.** Le tableau « workshop courses safety frame » de `content-sources.test.ts` donne une valeur attendue par parcours : `minAge` 11 pour `microbit-robot`, 10 pour les autres parcours micro:bit.
 - **Lecture** : l’enfant est tutoyé, l’adulte vouvoyé dans les notes « Pour l’adulte ».
@@ -206,7 +206,7 @@ Treize fichiers `quizzes/<leçon>.json`, un par leçon, de trois questions à tr
 
 ## Schémas
 
-Dix schémas SVG dans `figures/` (variantes `-en`), déclarés par le champ `figure` des étapes. Le robot y est générique, sans marque ni logo, et aucun schéma ne copie MakeCode ni un bloc de l’extension. Aucun ne place l’interrupteur. Les capteurs de ligne sont placés schématiquement, dessous, avec « vérifie sur ton robot ».
+Dix schémas SVG dans `figures/` (variantes `-en`), déclarés par le champ `figure` des étapes. Le robot y est générique, sans marque ni logo, et aucun schéma ne copie MakeCode ni un bloc de l’extension. Aucun ne place l’interrupteur. Les capteurs de ligne sont placés schématiquement, dessous ; `line-arrows` ajoute « vérifie sur ton robot ».
 
 - `meet-the-robot` étape 5 : le robot vu de devant, le capteur à ultrasons et ses deux ronds, les capteurs de ligne dessous, vers le sol.
 - `power-the-robot` étape 5 : une seule place du porte-piles, ses signes + et –, le bout plat contre le ressort s’il y en a un ; chaque place a ses propres signes ; interrupteur sur OFF, l’adulte à côté.
@@ -222,7 +222,7 @@ Sources des schémas : `LineFollowing.md` et le PDF « Line Following » de Kitr
 
 La même révision change trois textes, FR et EN, sans toucher aux titres, à l’ordre ni au nombre d’étapes :
 
-- `power-the-robot` étape 4 : « en principe, » retiré ; « (photo de face de Kitronik) » ajouté après « du côté du capteur à ultrasons ».
+- `power-the-robot` étape 4 : « en principe, » retiré (EN « normally, ») ; la leçon ne cite pas sa source.
 - `first-move` étape 6 : « Pose le robot juste derrière la ligne de départ, l’avant touchant la ligne, nez vers l’autre bout de la zone. »
 - `line-arrows` étape 2 : nouveau paragraphe « Si une roue tourne : interrupteur sur OFF, les doigts loin des roues, et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. »
 
