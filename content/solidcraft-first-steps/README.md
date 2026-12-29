@@ -67,7 +67,7 @@ L’assistant IA, EasyPrint (envoi vers Printables), Discord et les rapports de 
 ### 4. Version
 
 - Aucune version n’est figée dans les leçons, conformément à la décision d’Aurélien. L’adulte installe la dernière version **stable**, jamais nightly, rc ou edge.
-- **La v0.71.0 (24/12/2026, 04:55 UTC) est la première version à valider** par le déroulé à la main. La stable est désormais la **v0.77.0** (relecture des faits du 29/12) : c’est elle que le déroulé doit viser.
+- Le déroulé à la main vise la stable courante, v0.77.0 au 29/12 ; la v0.71.0 était la stable au 24/12.
 - `CheckForUpdates 0` coupe la vérification réseau vers `api.github.com`. L’adulte revient sur la page officielle des versions pour chaque nouvelle version stable ; la veille automatique de Prométhée ouvrira une issue pour le signaler.
 - Cette décision est en tension avec l’étude, qui conseillait de figer la version (condition de GO n° 2).
 
@@ -111,7 +111,7 @@ Mots lus par l’enfant : texte français des étapes, sans l’étape adulte ni
 
 ### Écarts avec l’étude (section 6)
 
-**Ordre congé puis trou (vérification du 24/12).** La v0.71.0 a une régression connue : le congé ou le chanfrein au pied d’une paroi percée. Par prudence, on arrondit toujours **avant** de percer.
+**Ordre congé puis trou (vérification du 24/12, constat sur la v0.71.0).** La v0.71.0 a une régression connue : le congé ou le chanfrein au pied d’une paroi percée. Par prudence, on arrondit toujours **avant** de percer.
 
 - Module 3 : `round-the-corners` (L6) arrondit `lecon3-plaque.sc`, qui n’a pas de trou. `drill-a-face` (L7) perce ensuite la plaque arrondie.
 - L’étude faisait l’inverse, et L6 et L7 n’héritent plus du trou de Ø10 de L5. Celui-ci reste la preuve de la leçon 5.
@@ -193,13 +193,13 @@ Mots lus par l’enfant : texte français des étapes, sans l’étape adulte ni
   - Statistiques « anonymes », mais IP gardées 30 jours par l’hébergeur : raison de plus pour les couper.
   - Les fichiers ne portent pas le prénom. Seul le STL va dans la bibliothèque de Prométhée.
 - **Pas de geste physique à risque dans ce parcours.** Pas d’imprimante, de fer, de cutter ni d’alimentation. L’impression est renvoyée à « Ma première impression » (adulte opérateur, fiche d’urgence), que nomme aussi l’étape « À toi de choisir » de `prepare-to-print`.
-- **Envoyer au slicer.** Le menu Fichier de SolidCraft ouvre en un clic le trancheur installé (OrcaSlicer par exemple), et aucune valeur documentée de la politique ne retire ce bouton. « Exporter le STL » commence donc par la conduite à tenir : ne pas cliquer sur Envoyer au slicer ; si un trancheur s’ouvre, ne cliquer sur rien et appeler l’adulte ; si une impression démarre, ne pas toucher la machine et prévenir tout de suite l’adulte, qui l’arrête. La note adulte de l’Objectif demande de rester à côté de l’enfant si un trancheur est installé et relié à l’imprimante. Libellé et place du bouton sont à vérifier à l’écran.
+- **Envoyer au slicer.** L’enfant ne clique pas sur Envoyer au slicer, et l’adulte reste à côté de lui si un trancheur est relié à l’imprimante : voir T1 et T2 dans « Schémas ».
 - **Geste de l’adulte.** Téléchargement depuis la page officielle seulement, installation, alerte SmartScreen ou macOS (pour ce fichier seulement), politique, notice et autorisation d’écriture sont réservés à l’adulte, dans les étapes adultes.
 - **Sans pression.** Ni points, ni série, ni compte à rebours, ni comparaison. Les « Raconte » sont facultatifs. Un trou qui n’apparaît pas « n’est pas une erreur de l’enfant ».
 
 ## Conditions de GO encore ouvertes
 
-1. **Dérouler les 9 leçons à la main sur la v0.71.0**, ou sur la version stable courante, et confirmer avec `batch`/`expect` les volumes du tableau, en particulier ceux de L6 et L7, recalculés. Ce déroulé valide aussi les libellés à l’écran. **Rien de cela n’a été fait.**
+1. **Dérouler les 9 leçons à la main sur la stable courante** et confirmer avec `batch`/`expect` les volumes du tableau, en particulier ceux de L6 et L7, recalculés. Ce déroulé valide aussi les libellés à l’écran. **Rien de cela n’a été fait.**
 2. **Rythme de publication.** Il n’y a ni LTS ni 1.0. La décision « dernière version viable » suppose une **relecture automatisée** des leçons à chaque nouvelle version, par exemple le déroulé scripté avec les valeurs ci-dessus. Elle n’existe pas encore.
 3. **Blocage de la télémétrie vérifié par un contrôle réseau**, en plus du contrôle visuel de l’étape « verrouiller ». Sur ordinateur, avec `policy.json`, le registre ou le profil. Sur le web, avec la notice désactivée et, si on la retient, la CSP. L’instance web auto-hébergée n’existe pas encore : l’ouvrir est une décision d’infrastructure soumise au GO d’Aurélien.
 4. **Procédure d’enregistrement à confirmer** : application de bureau par défaut, voir le choix prudent n° 1.
@@ -208,7 +208,7 @@ Il faut ensuite la relecture de `pedagogy-reviewer` et la décision d’Aurélie
 
 ## À vérifier à l’écran
 
-**Libellés.** Ceux de l’étude et de la vérification (`fr.json`) sont cités tels quels : Nouvelle conception en millimètres, Nouvelle esquisse, Dessus, Rectangle, Cercle, Cote d’esquisse, Entièrement contrainte, Terminer l’esquisse, Extrusion, Couper, À travers tout, Congé, Mesurer, Annuler, Rétablir, Enregistrer, Enregistrer sous…, Exporter STL…, Navigateur, Historique, Boîte, Accueil, Rechercher des commandes, Fichier, Ouvrir, Télécharger la conception. Exception : « Étendue » et « À travers tout » ne sont pas confirmés (voir le point 6). Le texte porte « à vérifier à l’écran » là où le comportement reste incertain.
+**Libellés.** Ceux de l’étude et de la vérification (`fr.json`) sont cités tels quels : Nouvelle conception en millimètres, Nouvelle esquisse, Dessus, Rectangle, Cercle, Cote d’esquisse, Entièrement contrainte, Terminer l’esquisse, Extrusion, Couper, À travers tout, Congé, Mesurer, Annuler, Rétablir, Enregistrer, Enregistrer sous…, Exporter STL…, Navigateur, Historique, Boîte, Accueil, Rechercher des commandes, Fichier, Ouvrir, Télécharger la conception. Le texte porte « à vérifier à l’écran » là où le comportement reste incertain.
 
 1. **Fenêtre de l’outil Boîte** : nom, ordre et validation des cases. La doc ne la décrit pas. L’adulte fait l’essai avant la leçon 1.
 2. **Mesurer (I)**, introduit en L3 : la doc demande de cocher « Quick measurement on selection », et aucun libellé français n’a été trouvé. Lecture du rayon d’un arc de congé (L6).
@@ -226,7 +226,7 @@ Il faut ensuite la relecture de `pedagogy-reviewer` et la décision d’Aurélie
 11. **Préréglage des noms de plans** (Préférences › Interface › Origin plane names) : il peut changer « Dessus ».
 12. **Âge** : confirmer `age` = 10 dans `GET /api/v1/me`.
 13. **Sens du rectangle depuis l’origine** (L2, L8) : on suppose qu’il part vers le haut et la droite, ce que dessine `my-first-sketch-rectangle-from-origin` (L5 compte depuis le côté gauche et le côté du bas).
-14. **Envoyer au slicer** et **Faire un don** : libellés et place dans l’interface française.
+14. **Faire un don** : libellé et place dans l’interface française.
 
 ## Schémas
 
@@ -248,12 +248,12 @@ Onze schémas SVG dans `figures/`, chacun avec sa variante `-en.svg`, déclarés
 
 Ce que les schémas ne donnent pas :
 
-- aucun choix de l’enfant : les étapes « À toi de choisir » n’ont pas de schéma, et les deux schémas de trou dessinent les deux côtés possibles, en pointillé, sans en préférer un ;
+- aucun choix de l’enfant : les deux schémas de trou dessinent les deux côtés possibles, sans en préférer un ;
 - ni la taille de la deuxième boîte, ni l’épaisseur de la variante, ni le rayon du congé : les coins arrondis de `drill-a-face-hole-side` ne portent pas de valeur ;
 - ni le grand côté droit de 42 mm, ni les longueurs droites de 36, 34 ou 32 mm, ni la raison des cotes de 20 et 15 mm (le cercle au milieu), que demandent les quiz de `build-the-keyring`, `round-the-corners` et `place-a-hole` ;
 - rien pour les deux étapes « Pour l’adulte » de `look-around` (installation, verrouillage) ni pour `prepare-to-print` : l’export et l’aperçu de Prométhée n’ont pas de geste ambigu à montrer.
 
-`drill-a-face-cut-down` reprend la consigne de l’étape, que cite la question 2 du quiz de `drill-a-face` (« Si l’aperçu montre une tige qui monte, tire la flèche vers le bas, dans la plaque. ») : c’est un geste à retenir, pas un raisonnement à trouver.
+`drill-a-face-cut-down` reprend la consigne citée par la question 2 du quiz de `drill-a-face` : un geste à retenir.
 
 Textes révisés avec les relectures (titres, ordre et nombre d’étapes inchangés ; les phrases citées par les quiz restent mot pour mot) :
 
@@ -268,14 +268,14 @@ Aucun quiz n’est touché : chaque citation des neuf quiz se retrouve mot pour 
 
 Écartés pour Aurélien : la mallette « Géré par votre organisation » (libellé non confirmé sur la stable) et la clé de politique du slicer quand aucun trancheur n’est installé (non vérifiée).
 
-Publication par révision, après les relectures et sur GO d’Aurélien, depuis la racine. Comme le dit le `README.md` racine (« Figures des étapes »), un APK construit avant les figures refuse toute leçon qui en porte une : publier seulement quand le nouvel APK est installé sur les téléphones de la famille.
+Publication par révision sur GO d’Aurélien, une fois le nouvel APK installé (voir `README.md` racine, « Figures des étapes »).
 
 ```sh
 git show 17f7106:content/solidcraft-first-steps/course.json > data/solidcraft-first-steps-avant.json
 pnpm content:publish content/solidcraft-first-steps/course.json --revise-from data/solidcraft-first-steps-avant.json
 ```
 
-La base `17f7106` a la même empreinte que la version en production (`f284a2c2…`).
+La base `17f7106` a la même empreinte que la version en production (`f284a2c2…`, calculée par `courseDigest` sur le parcours lu).
 
 ## Sources
 
@@ -292,7 +292,7 @@ La base `17f7106` a la même empreinte que la version en production (`f284a2c2�
 **Officielles SolidCraft**, consultées le 24/12/2026
 
 - Dépôt et licence : https://github.com/tangency-labs/solidcraft
-- Releases : https://github.com/tangency-labs/solidcraft/releases (v0.71.0, régressions connues, builds non signés)
+- Releases : https://github.com/tangency-labs/solidcraft/releases (constats sur la v0.71.0 : régressions connues, builds non signés)
 - Pour commencer : https://github.com/tangency-labs/solidcraft/blob/main/docs/book/src/guide/getting-started.md
 - Tour de l’interface : https://github.com/tangency-labs/solidcraft/blob/main/docs/book/src/guide/ui-tour.md
 - Esquisses : https://github.com/tangency-labs/solidcraft/blob/main/docs/book/src/guide/sketching.md
