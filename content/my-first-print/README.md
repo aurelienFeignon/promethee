@@ -122,7 +122,7 @@ Textes révisés avec les schémas (titres, ordre et nombre d’étapes inchang�
 
 - T1, `unbox-my-object`, « Lire l’écran » : « Si la buse est à 45 °C ou plus, ou le plateau à 40 °C ou plus, attends et relis-les toutes les quelques minutes. » (EN : “If the nozzle is at 45 °C or more, or the bed at 40 °C or more, wait and read them again every few minutes.”), comme dans `3d-printer-start` ;
 - T2, `unbox-my-object`, « Décoller l’objet » : ajout de « S’il résiste encore, laisse-le sur la tôle et demande à l’adulte. Tu ne prends ni grattoir ni outil. » (EN : “If it is still stuck, leave it on the sheet and ask the adult. Do not use a scraper or any tool.”) ;
-- T3, `hello-printer`, règle 3 : en français, c’est l’adulte qui appelle, « …l’adulte ferme la porte de la pièce sans la verrouiller et appelle le 18, et personne ne retourne dans la pièce avant les pompiers. » (l’anglais le disait déjà) ;
+- T3, `hello-printer`, règle 3 : inchangée. La relecture proposait « l’adulte … appelle le 18 » en français ; la phrase actuelle (« on appelle le 18 ») est citée mot pour mot par la fiche d’impression (`content/print-slip/print-slip.json`), les modèles STL et trois parcours imprimante : l’harmonisation se fera en une seule passe sur tous ces textes, sur décision d’Aurélien ;
 - T4, `hello-printer`, « Faire le tour de la machine » : ajout de « Le plateau chauffe aussi : on ne le touche pas quand la machine chauffe ou imprime. » (EN : “The bed heats up too: we don’t touch it while the machine heats up or prints.”).
 
 Le quiz `start-and-watch` change aussi (question 2 : « encore à 40 °C ou plus », “still at 40 °C or more”, dans le choix et dans l’explication).
