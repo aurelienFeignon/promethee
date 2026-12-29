@@ -109,7 +109,7 @@
               "steps": [
                 {
                   "title": "Garder une référence",
-                  "instruction": "Cette leçon se fait sur l’ordinateur, sans toucher l’imprimante. Le bouton « Imprimer la plaque » d’OrcaSlicer peut lancer l’impression tout de suite si le logiciel est relié à la machine. Ici, on n’imprime pas : on ne clique pas sur ce bouton. Si une impression démarre quand même, ne touche pas la machine et préviens tout de suite l’adulte : c’est lui qui l’arrête.\n\nRouvre la plaque d’exercice ou le projet précédent. Note la forme observée en première couche et l’estimation affichée dans Aperçu. Nomme cette configuration À plat. Donne à tes copies un nom d’atelier, comme À plat ou Sur la tranche, jamais ton prénom.\n\nEnregistre une première configuration avec la plaque à plat. Note la silhouette de la première couche et le temps estimé."
+                  "instruction": "Cette leçon se fait sur l’ordinateur, sans toucher l’imprimante. Le bouton « Imprimer la plaque » d’OrcaSlicer peut lancer l’impression tout de suite si le logiciel est relié à la machine. Ici, on n’imprime pas : on ne clique pas sur ce bouton. Si une impression démarre quand même, ne touche pas la machine et préviens tout de suite l’adulte : c’est lui qui l’arrête.\n\nRouvre la plaque d’exercice ou le projet précédent. Note la forme observée en première couche et l’estimation affichée dans Aperçu. Nomme cette configuration À plat et ta copie Sur la tranche : un nom d’atelier, jamais ton prénom.\n\nEnregistre une première configuration avec la plaque à plat. Note la silhouette de la première couche et le temps estimé."
                 },
                 {
                   "title": "Tourner la pièce",
@@ -135,7 +135,7 @@
               "steps": [
                 {
                   "title": "Keep a reference",
-                  "instruction": "This lesson happens on the computer, without touching the printer. OrcaSlicer’s Print plate button can start printing straight away if the software is linked to the machine. Here, we do not print: do not click this button. If a print starts anyway, do not touch the machine and tell the adult straight away: they stop it.\n\nReopen the practice plate or the previous project. Note the first-layer outline and the estimate in Preview. Call this setup Flat. Give your copies a workshop name, such as Flat or On its edge, never your first name.\n\nSave a first setup with the plate laid flat. Note the first-layer outline and the estimated time."
+                  "instruction": "This lesson happens on the computer, without touching the printer. OrcaSlicer’s Print plate button can start printing straight away if the software is linked to the machine. Here, we do not print: do not click this button. If a print starts anyway, do not touch the machine and tell the adult straight away: they stop it.\n\nReopen the practice plate or the previous project. Note the first-layer outline and the estimate in Preview. Call this setup Flat and your copy On its edge: a workshop name, never your first name.\n\nSave a first setup with the plate laid flat. Note the first-layer outline and the estimated time."
                 },
                 {
                   "title": "Rotate the part",
@@ -187,7 +187,7 @@
                 },
                 {
                   "title": "Faire une prédiction",
-                  "instruction": "Explique ce que tu attends si la pièce devient deux fois plus haute. Vérifie ta prédiction : dans une copie du plateau, mets la pièce à 200 % avec Redimensionner, puis découpe à nouveau.\n\nRésultat attendu. Une pièce deux fois plus haute demande à peu près deux fois plus de couches. La version avec des couches plus fines en demande généralement davantage. Compare la tendance plutôt que d’attendre un doublement exact, car la première couche et les arrondis influencent le total. Ton atelier est fini : fais une pause loin de l’écran."
+                  "instruction": "Explique ce que tu attends si la pièce devient deux fois plus haute. Vérifie ta prédiction : dans une copie du plateau, mets la pièce à 200 % avec Redimensionner, puis tranche à nouveau.\n\nRésultat attendu. Une pièce deux fois plus haute demande à peu près deux fois plus de couches. La version avec des couches plus fines en demande généralement davantage. Compare la tendance plutôt que d’attendre un doublement exact, car la première couche et les arrondis influencent le total. Ton atelier est fini : fais une pause loin de l’écran."
                 }
               ]
             },
