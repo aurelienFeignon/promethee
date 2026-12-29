@@ -90,9 +90,9 @@ Les leçons demandent de « vérifier sur ton écran » les points que la docume
 
 Onze schémas SVG dans `figures/` (variantes `-en`), déclarés par le champ `figure` des étapes. Ils sont génériques et simplifiés : aucun ne reproduit la forme exacte de la CC2.
 
-Publication par révision : `git show 8a556e6:content/3d-printer-start/course.json > data/3d-printer-start-avant.json`, puis `pnpm content:publish content/3d-printer-start/course.json --revise-from data/3d-printer-start-avant.json`, puis `pnpm content:publish-quiz 3d-printer-start content/3d-printer-start/quizzes/workshop-rules.json --revise` (l’explication cite la règle 3 corrigée, « à 45 °C ou plus »). L’empreinte de la version en production commence par `73a7cb4f`. Elle est calculée par `courseDigest` sur le parcours lu, donc l’empreinte brute du fichier diffère : c’est normal. « Sur le côté droit » pour les porte-bobines suit le wiki Elegoo (mise à niveau CC2 vers Combo, « right side panel »).
+Publication par révision : `git show 8a556e6:content/3d-printer-start/course.json > data/3d-printer-start-avant.json`, puis `pnpm content:publish content/3d-printer-start/course.json --revise-from data/3d-printer-start-avant.json`, puis `pnpm content:publish-quiz 3d-printer-start content/3d-printer-start/quizzes/workshop-rules.json --revise` (l’explication cite la règle 3 corrigée, « à 45 °C ou plus »). L’empreinte de la version en production avant cette révision commençait par `73a7cb4f`. Elle est calculée par `courseDigest` sur le parcours lu, donc l’empreinte brute du fichier diffère : c’est normal. « Sur le côté droit » pour les porte-bobines suit le wiki Elegoo (mise à niveau CC2 vers Combo, « right side panel »).
 
-Révisé le 29 décembre 2026 sur GO d’Aurélien : onze schémas d’étapes et les phrases ajoutées, par `content:publish --revise-from` sur la version de `8a556e6`, puis `content:publish-quiz … workshop-rules.json --revise`. Les téléphones doivent avoir l’APK qui affiche les schémas.
+Révisé le 29 décembre 2026 sur GO d’Aurélien par cette procédure. Les téléphones doivent avoir l’APK qui affiche les schémas.
 
 ## Quiz
 
