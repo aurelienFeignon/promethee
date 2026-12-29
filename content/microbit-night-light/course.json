@@ -46,15 +46,15 @@
                   "instruction": "Avant de prendre la carte, touche un objet en métal, comme un pied de table : tu enlèves l’électricité statique de tes mains, une petite étincelle qui peut abîmer la carte. Tiens-la par les bords, sans toucher les petites pièces noires. Quand elle est allumée, touche-la le moins possible, toujours par les bords. Jamais avec les mains mouillées, ni près d’un verre d’eau. Ne pose jamais d’objet en métal sur la carte (clé, trombone, pièce) : la Fondation micro:bit dit que ça peut brûler ou mettre le feu. Quand tu ne t’en sers pas, elle reste dans son sachet antistatique, un sachet qui la protège de l’électricité statique.\n\nPas de piles aujourd’hui : la carte reste éteinte.\n\nSi la carte, les piles ou leur fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.",
                   "figure": {
                     "file": "figures/meet-the-board-hold-by-edges.svg",
-                    "alt": "Oui, coche verte : deux mains schématiques tiennent la carte par ses bords gauche et droit, sans toucher les petites pièces noires. Interdit, grand cercle rouge barré : une clé posée sur la carte ; aucun objet en métal sur la carte (clé, trombone, pièce)."
+                    "alt": "La carte vue de dos. Oui, coche verte : deux mains schématiques la tiennent par ses bords gauche et droit, sans toucher les petites pièces noires. Interdit, grand cercle rouge barré : une clé posée sur la carte ; aucun objet en métal posé sur la carte (clé, trombone, pièce)."
                   }
                 },
                 {
                   "title": "Repérer les parties",
-                  "instruction": "Pose la carte à plat, les 25 petites lumières vers toi. Ce sont des LED, des lampes minuscules, rangées en carré de 5 sur 5 : c’est l’écran de la carte. Repère le bouton A à gauche de l’écran et le bouton B à droite.\n\nRetourne la carte. Repère la prise USB en haut et le petit connecteur des piles à côté.\n\nNote dans ton carnet : « boutons A et B, 25 LED, prise USB, connecteur des piles ».",
+                  "instruction": "Pose la carte à plat, les 25 petites lumières vers toi. Ce sont des LED, des lampes minuscules, rangées en carré de 5 sur 5 : c’est l’écran de la carte. Repère le bouton A à gauche de l’écran et le bouton B à droite.\n\nRetourne la carte. Au dos, en haut au milieu, repère la prise USB ; plus loin sur le même bord, après un petit bouton, le connecteur des piles.\n\nNote dans ton carnet : « boutons A et B, 25 LED, prise USB, connecteur des piles ».",
                   "figure": {
                     "file": "figures/meet-the-board-front-parts.svg",
-                    "alt": "La carte vue de face, posée à plat : au centre, l’écran, 25 LED rangées en carré de 5 × 5 ; le bouton A à gauche de l’écran, le bouton B à droite."
+                    "alt": "La carte vue de face, posée à plat : au centre, l’écran, 25 LED rangées en carré de 5 sur 5 ; le bouton A à gauche de l’écran, le bouton B à droite."
                   }
                 },
                 {
@@ -96,12 +96,12 @@
                   "instruction": "Before you pick up the board, touch a metal object, such as a table leg: this removes the static electricity from your hands, a tiny spark that can damage the board. Hold it by the edges, without touching the small black parts. When it is switched on, touch it as little as possible, always by the edges. Never with wet hands, and never near a glass of water. Never put a metal object on the board (key, paper clip, coin): the Micro:bit Foundation says it can cause a burn or a fire. When you are not using it, it stays in its anti-static bag, a bag that protects it from static electricity.\n\nNo batteries today: the board stays switched off.\n\nIf the board, the batteries or their wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.",
                   "figure": {
                     "file": "figures/meet-the-board-hold-by-edges-en.svg",
-                    "alt": "Yes, green tick: two schematic hands hold the board by its left and right edges, without touching the small black parts. Forbidden, large red crossed-out circle: a key lying on the board; no metal object on the board (key, paper clip, coin)."
+                    "alt": "The board seen from the back. Yes, green tick: two schematic hands hold it by its left and right edges, without touching the small black parts. Forbidden, large red crossed-out circle: a key on the board; no metal object lying on the board (key, paper clip, coin)."
                   }
                 },
                 {
                   "title": "Find the parts",
-                  "instruction": "Lay the board flat, with the 25 small lights facing you. These are LEDs, tiny lamps, arranged in a square of 5 by 5: this is the board’s display. Find button A on the left of the display and button B on the right.\n\nTurn the board over. Find the USB socket at the top and the small battery connector next to it.\n\nWrite in your notebook: “buttons A and B, 25 LEDs, USB socket, battery connector”.",
+                  "instruction": "Lay the board flat, with the 25 small lights facing you. These are LEDs, tiny lamps, arranged in a square of 5 by 5: this is the board’s display. Find button A on the left of the display and button B on the right.\n\nTurn the board over. On the back, at the top in the middle, find the USB socket; further along the same edge, after a small button, the battery connector.\n\nWrite in your notebook: “buttons A and B, 25 LEDs, USB socket, battery connector”.",
                   "figure": {
                     "file": "figures/meet-the-board-front-parts-en.svg",
                     "alt": "The board seen from the front, lying flat: in the middle, the display, 25 LEDs in a 5 by 5 square; button A on the left of the display, button B on the right."
@@ -336,7 +336,7 @@
                   "instruction": "Demande à l’adulte d’éjecter le lecteur MICROBIT. Débranche le câble en tenant la prise, pas le fil. Ton programme reste dans la carte, même sans courant.",
                   "figure": {
                     "file": "figures/send-to-the-board-unplug-by-the-plug.svg",
-                    "alt": "Oui, coche verte : une main schématique tient la prise du câble USB et la tire pour la sortir de la carte. Interdit, grand cercle rouge barré : la main tire sur le fil, la prise encore branchée."
+                    "alt": "1 : l’adulte éjecte MICROBIT. 2, oui, coche verte : une main schématique tient la prise du câble USB et la tire pour la sortir de la carte. Interdit, grand cercle rouge barré : la main tire sur le fil, la prise encore branchée."
                   }
                 },
                 {
@@ -386,7 +386,7 @@
                   "instruction": "Ask the adult to eject the MICROBIT drive. Unplug the cable by holding the plug, not the wire. Your program stays in the board, even without power.",
                   "figure": {
                     "file": "figures/send-to-the-board-unplug-by-the-plug-en.svg",
-                    "alt": "Yes, green tick: a schematic hand holds the plug of the USB cable and pulls it out of the board. Forbidden, large red crossed-out circle: the hand pulls on the wire, the plug still plugged in."
+                    "alt": "1: the adult ejects MICROBIT. 2, yes, green tick: a schematic hand holds the plug of the USB cable and pulls it out of the board. Forbidden, large red crossed-out circle: the hand pulls on the wire, the plug still plugged in."
                   }
                 },
                 {
@@ -422,7 +422,7 @@
                   "instruction": "Avec l’adulte à côté, regarde les signes + et – dans le boîtier à piles. Pose chaque pile en suivant ces signes : le bout plat, le –, va contre le ressort.",
                   "figure": {
                     "file": "figures/run-on-batteries-flat-end-on-spring.svg",
-                    "alt": "Une place du boîtier à piles : le ressort à gauche, marqué –, le contact à droite, marqué +. La pile suit ces signes : son bout plat, le –, va contre le ressort. Légende : suis les signes + et – du boîtier, avec l’adulte à côté."
+                    "alt": "Une place du boîtier à piles : le ressort à gauche, marqué –, le contact à droite, marqué +. Son bout plat, le –, va contre le ressort. Légende : pour chaque pile, suis les signes + et – de sa place, avec l’adulte à côté. Chaque place a ses propres signes."
                   }
                 },
                 {
@@ -431,10 +431,10 @@
                 },
                 {
                   "title": "Débrancher les piles",
-                  "instruction": "Pince le connecteur entre tes doigts et tire doucement, comme le demande la Fondation micro:bit. Ne tire jamais sur les fils : tu pourrais les abîmer. Avec un interrupteur, tu peux aussi le mettre sur OFF.\n\nRetiens : avant de brancher le câble USB, on débranche toujours les piles.",
+                  "instruction": "Pince le connecteur entre tes doigts et tire doucement, comme le demande la Fondation micro:bit. S’il résiste, remue-le doucement, sans forcer. Ne tire jamais sur les fils : tu pourrais les abîmer. Avec un interrupteur, tu peux aussi le mettre sur OFF.\n\nRetiens : avant de brancher le câble USB, on débranche toujours les piles.",
                   "figure": {
                     "file": "figures/run-on-batteries-pinch-the-connector.svg",
-                    "alt": "Oui, coche verte : une main schématique pince le connecteur des piles et tire doucement pour le sortir de la carte. Interdit, grand cercle rouge barré : la main tire sur les fils, le connecteur encore branché."
+                    "alt": "Oui, coche verte : le pouce dessus et l’index dessous pincent le connecteur des piles, qui dépasse entre eux, et on tire doucement. Interdit, grand cercle rouge barré : une main schématique tire sur les fils, le connecteur encore branché."
                   }
                 },
                 {
@@ -468,7 +468,7 @@
                   "instruction": "With the adult next to you, look at the + and – signs in the battery holder. Put each battery in following these signs: the flat end, the –, goes against the spring.",
                   "figure": {
                     "file": "figures/run-on-batteries-flat-end-on-spring-en.svg",
-                    "alt": "One slot of the battery holder: the spring on the left, marked –, the contact on the right, marked +. The battery follows these signs: its flat end, the –, goes against the spring. Caption: follow the holder’s + and – signs, with the adult next to you."
+                    "alt": "One slot of the battery holder: the spring on the left, marked –, the contact on the right, marked +. The flat end, the –, goes against the spring. Caption: for each battery, follow the + and – signs of its slot, with the adult next to you. Each slot has its own signs."
                   }
                 },
                 {
@@ -477,10 +477,10 @@
                 },
                 {
                   "title": "Unplug the batteries",
-                  "instruction": "Pinch the connector between your fingers and pull gently, as the Micro:bit Foundation asks. Never pull on the wires: you could damage them. With a switch, you can also set it to OFF.\n\nRemember: before plugging in the USB cable, always unplug the batteries.",
+                  "instruction": "Pinch the connector between your fingers and pull gently, as the Micro:bit Foundation asks. If it resists, wiggle it gently, without forcing it. Never pull on the wires: you could damage them. With a switch, you can also set it to OFF.\n\nRemember: before plugging in the USB cable, always unplug the batteries.",
                   "figure": {
                     "file": "figures/run-on-batteries-pinch-the-connector-en.svg",
-                    "alt": "Yes, green tick: a schematic hand pinches the battery connector and pulls gently to take it out of the board. Forbidden, large red crossed-out circle: the hand pulls on the wires, the connector still plugged in."
+                    "alt": "Yes, green tick: the thumb on top and the index finger below pinch the battery connector, which shows between them, and you pull gently. Forbidden, large red crossed-out circle: a schematic hand pulls on the wires, the connector still plugged in."
                   }
                 },
                 {
@@ -615,7 +615,7 @@
                   "instruction": "Objectif : choisir ton seuil à partir de tes mesures. Un seuil est une limite : en dessous, il fait « noir » pour ta veilleuse ; au-dessus, il fait « clair ». Une mesure de jour, une mesure le soir, sans ordinateur.\n\nPour l’adulte : accompagnez la mesure du soir, environ 2 minutes. Ne proposez pas de nombre : demandez « Pourquoi celui-là ? »",
                   "figure": {
                     "file": "figures/choose-my-threshold-below-above.svg",
-                    "alt": "Une barre de mesure coupée par un trait, le seuil, sans valeur. En dessous du seuil, partie sombre : « noir » pour la veilleuse. Au-dessus, partie claire : « clair »."
+                    "alt": "Une jauge verticale de mesure coupée par un trait, le seuil, sans valeur, plus près du bas. En dessous du seuil, partie sombre : « noir » pour la veilleuse. Au-dessus, partie claire : « clair »."
                   }
                 },
                 {
@@ -653,7 +653,7 @@
                   "instruction": "Goal: choose your threshold from your measurements. A threshold is a limit: below it, it is “dark” for your night light; above it, it is “light”. One measurement by day, one in the evening, without a computer.\n\nFor the adult: be there for the evening measurement, about 2 minutes. Do not suggest a number: ask “Why that one?”",
                   "figure": {
                     "file": "figures/choose-my-threshold-below-above-en.svg",
-                    "alt": "A measurement bar cut by a line, the threshold, with no value. Below the threshold, dark part: “dark” for the night light. Above it, light part: “light”."
+                    "alt": "A vertical measurement gauge cut by a line, the threshold, with no value, nearer the bottom. Below the threshold, dark part: “dark” for the night light. Above it, light part: “light”."
                   }
                 },
                 {
@@ -705,7 +705,7 @@
                   "instruction": "Dis : « Toujours : si la lumière est plus petite que mon seuil, alors j’allume toutes les LED, sinon j’efface l’écran. Puis j’attends une seconde. » Le signe < veut dire « plus petit que » : 3 < 10 est vrai, 50 < 10 est faux.",
                   "figure": {
                     "file": "figures/if-dark-then-light-program-diagram.svg",
-                    "alt": "Le programme en schéma, dans une boucle « toujours » : la question « la lumière < mon seuil ? ». Oui : allumer toutes les LED. Non : effacer l’écran. Puis attendre une seconde, et on recommence. Le signe < veut dire « plus petit que »."
+                    "alt": "Le programme en schéma, dans une boucle « toujours » : la question « la lumière < mon seuil ? ». Oui : allumer toutes les LED. Non : effacer l’écran. Puis attendre une seconde ; la flèche de retour dit « toujours : on recommence ». Le signe < veut dire « plus petit que »."
                   }
                 },
                 {
@@ -755,7 +755,7 @@
                   "instruction": "Say: “Forever: if the light is smaller than my threshold, then I switch on all the LEDs, else I clear the screen. Then I wait one second.” The sign < means “smaller than”: 3 < 10 is true, 50 < 10 is false.",
                   "figure": {
                     "file": "figures/if-dark-then-light-program-diagram-en.svg",
-                    "alt": "The program as a diagram, inside a “forever” loop: the question “the light < my threshold?”. Yes: switch on all the LEDs. No: clear the screen. Then wait one second, and start again. The sign < means “smaller than”."
+                    "alt": "The program as a diagram, inside a “forever” loop: the question “the light < my threshold?”. Yes: switch on all the LEDs. No: clear the screen. Then wait one second; the return arrow says “forever: start again”. The sign < means “smaller than”."
                   }
                 },
                 {
@@ -918,7 +918,7 @@
                   "instruction": "La carte contient ton programme veilleuse. Pose la carte dans le boîtier, l’écran de LED tourné vers le dessus, puis branche les piles. Range le boîtier à piles à sa place, fil libre, sans le plier fort.",
                   "figure": {
                     "file": "figures/assemble-my-night-light-board-in-case.svg",
-                    "alt": "Le boîtier vu de côté. 1 : la carte, l’écran de LED tourné vers le dessus. 2 : on branche les piles, au connecteur sous la carte. 3 : le boîtier à piles à sa place, son fil libre, sans pli fort."
+                    "alt": "Le boîtier imprimé vu de côté. 1 : la carte, l’écran de LED vers le haut. 2 : on branche les piles au connecteur, au dos de la carte ; le fil sort sur le côté. 3 : le boîtier à piles à sa place, son fil libre, sans pli fort."
                   }
                 },
                 {
@@ -927,7 +927,7 @@
                 },
                 {
                   "title": "À toi de choisir",
-                  "instruction": "Choisis où ta veilleuse vivra le soir : une table de nuit ou une étagère, sur une surface dure, loin des rideaux et du verre d’eau. Montre l’endroit à l’adulte."
+                  "instruction": "Choisis où ta veilleuse vivra le soir : une table de nuit ou une étagère, sur une surface dure, loin des rideaux, du radiateur, de la fenêtre au soleil et du verre d’eau, jamais dans le lit. Montre l’endroit à l’adulte."
                 },
                 {
                   "title": "Garder la preuve",
@@ -960,7 +960,7 @@
                   "instruction": "The board holds your nightlight program. Put the board in the case, LED display facing the top, then plug in the batteries. Put the battery holder in its place, wire free, without bending it sharply.",
                   "figure": {
                     "file": "figures/assemble-my-night-light-board-in-case-en.svg",
-                    "alt": "The case seen from the side. 1: the board, LED display facing the top. 2: plug in the batteries, at the connector under the board. 3: the battery holder in its place, its wire free, not bent sharply."
+                    "alt": "The printed case seen from the side. 1: the board, LED display facing up. 2: plug the batteries into the connector on the back of the board; the wire comes out at the side. 3: the battery holder in its place, its wire free, not bent sharply."
                   }
                 },
                 {
@@ -969,7 +969,7 @@
                 },
                 {
                   "title": "Your choice",
-                  "instruction": "Choose where your night light will live in the evening: a bedside table or a shelf, on a hard surface, away from curtains and from the glass of water. Show the place to the adult."
+                  "instruction": "Choose where your night light will live in the evening: a bedside table or a shelf, on a hard surface, away from curtains, the radiator, the sunny window and the glass of water, never in the bed. Show the place to the adult."
                 },
                 {
                   "title": "Keep the proof",
@@ -1090,7 +1090,7 @@
                   "instruction": "Ta veilleuse sert le soir, avec l’adulte. Au coucher, on l’éteint : l’adulte et toi débranchez les piles, ou mettez l’interrupteur sur OFF. Pose-la sur une table de nuit ou une étagère, sur une surface dure, loin des rideaux, du radiateur, de la fenêtre au soleil et de ton verre d’eau, jamais dans le lit ni sous la couette. Elle reste sur piles, jamais sur une prise de courant.",
                   "figure": {
                     "file": "figures/make-it-mine-where-it-lives.svg",
-                    "alt": "Oui, coche verte : la veilleuse sur une table de nuit, surface dure, loin des rideaux, du radiateur, de la fenêtre au soleil et du verre d’eau. Interdit, grand cercle rouge barré : la veilleuse dans le lit, sous la couette."
+                    "alt": "Oui, coche verte : table de nuit ou étagère, le soir avec l’adulte ; au coucher, piles débranchées ou OFF. Surface dure, loin des rideaux, du radiateur, de la fenêtre au soleil et du verre d’eau. Interdit, cercle rouge barré : dans le lit, sous la couette. Sur piles, jamais sur une prise."
                   }
                 },
                 {
@@ -1132,7 +1132,7 @@
                   "instruction": "Your night light is for the evening, with the adult. At bedtime, it is switched off: you and the adult unplug the batteries, or set the switch to OFF. Put it on a bedside table or a shelf, on a hard surface, away from curtains, the radiator, the sunny window and your glass of water, never in the bed or under the duvet. It stays on batteries, never on a mains socket.",
                   "figure": {
                     "file": "figures/make-it-mine-where-it-lives-en.svg",
-                    "alt": "Yes, green tick: the night light on a bedside table, a hard surface, away from curtains, the radiator, the sunny window and the glass of water. Forbidden, large red crossed-out circle: the night light in the bed, under the duvet."
+                    "alt": "Yes, green tick: bedside table or shelf, in the evening with the adult; at bedtime, batteries unplugged or OFF. Hard surface, away from curtains, radiator, sunny window, glass of water. Forbidden, red crossed-out circle: in the bed, under the duvet. On batteries, never on a mains socket."
                   }
                 },
                 {
