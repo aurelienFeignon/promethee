@@ -82,6 +82,29 @@ Les leçons demandent de « vérifier sur ton écran » les points que la docume
 16. menu qui ouvre l’assistant de configuration d’OrcaSlicer, et présence de `Ajouter une primitive > Cube` dans ElegooSlicer ;
 17. essuie-buse à visser ou non selon la version du manuel Combo ;
 18. emplacement du filtre HEPA et charbon, date de sa mise en place, et intervalle de remplacement à demander à Elegoo.
+19. **À confirmer** : position des 3 vis de transport (le texte dit deux à l’avant, une à l’arrière au centre) et leur couleur ; le schéma prévu a été retiré faute de source ;
+20. **À confirmer** : sens de la nappe de l’écran (« contacts dorés tournés vers le haut ») ;
+21. **À confirmer** : présence dans la boîte Combo d’un support de hub fixé par 2 vis PM3×14 et de 8 vis PM3×12, cités par le kit de mise à niveau du wiki.
+
+## Schémas des étapes
+
+Onze schémas SVG dans `figures/`, chacun avec sa variante `-en.svg`. Ils sont génériques et simplifiés : aucun ne reproduit la forme exacte de la CC2.
+
+| Leçon                    | Étape                                                   | Fichier                                   |
+| ------------------------ | ------------------------------------------------------- | ----------------------------------------- |
+| `workshop-rules`         | Sécurité : repérer les trois zones à risque             | `workshop-rules-risk-zones.svg`           |
+| `unbox-and-assemble`     | Sécurité : machine débranchée, deux adultes pour porter | `unbox-and-assemble-two-adults-lift.svg`  |
+| `assemble-canvas`        | Sécurité : l’adulte en hauteur, toi au sol              | `assemble-canvas-adult-up-high.svg`       |
+| `assemble-canvas`        | Trier les vis                                           | `assemble-canvas-screw-code.svg`          |
+| `assemble-canvas`        | Poser les porte-bobines à leur numéro                   | `assemble-canvas-spool-numbers.svg`       |
+| `load-filament`          | Dire le trajet du filament                              | `load-filament-filament-path.svg`         |
+| `print-preloaded-model`  | Observer la première couche                             | `print-preloaded-model-first-layer.svg`   |
+| `remove-and-clean`       | Lire les températures                                   | `remove-and-clean-temperatures.svg`       |
+| `remove-and-clean`       | Décoller la pièce                                       | `remove-and-clean-bend-sheet.svg`         |
+| `print-and-measure-cube` | Mesurer X, Y et Z                                       | `print-and-measure-cube-xyz.svg`          |
+| `diagnose-and-maintain`  | Associer défaut, cause et correction                    | `diagnose-and-maintain-three-defects.svg` |
+
+Publication par révision : `git show 8a556e6:content/3d-printer-start/course.json > data/3d-printer-start-avant.json`, puis `pnpm content:publish content/3d-printer-start/course.json --revise-from data/3d-printer-start-avant.json`. L’empreinte de la version en production commence par `73a7cb4f`. Elle est calculée par `courseDigest` sur le parcours lu, donc l’empreinte brute du fichier diffère : c’est normal.
 
 ## Quiz
 

@@ -47,10 +47,10 @@
                 },
                 {
                   "title": "Sécurité : repérer les trois zones à risque",
-                  "instruction": "Montre avec ton doigt, sans toucher, les trois zones à risque.\n\n1. La zone chaude : la buse peut monter jusqu’à 350 °C et le plateau jusqu’à 110 °C.\n2. La zone qui bouge : la tête et le plateau se déplacent vite. Ils peuvent pincer les doigts.\n3. La zone électrique : le cordon secteur, la prise et l’interrupteur.\n\nRègle à retenir : « porte fermée, mains dehors ».",
+                  "instruction": "Montre avec ton doigt, sans toucher, les trois zones à risque.\n\n1. La zone chaude : la buse peut monter jusqu’à 350 °C et le plateau jusqu’à 110 °C.\n2. La zone qui bouge : la tête se déplace vite, et le plateau monte et descend. Ils peuvent pincer les doigts.\n3. La zone électrique : le cordon secteur, la prise et l’interrupteur.\n\nRègle à retenir : « porte fermée, mains dehors ».",
                   "figure": {
                     "file": "figures/workshop-rules-risk-zones.svg",
-                    "alt": "Machine vue de face, trois zones numérotées. 1, zone chaude : buse jusqu’à 350 °C et plateau jusqu’à 110 °C. 2, zone qui bouge : la tête et le plateau, qui peuvent pincer les doigts. 3, zone électrique : cordon secteur, prise et interrupteur. Règle : porte fermée, mains dehors."
+                    "alt": "Machine vue de face, porte vitrée fermée. 1, chaud : buse jusqu’à 350 °C, plateau jusqu’à 110 °C. 2, bouge : la tête se déplace vite, le plateau monte et descend, ils peuvent pincer. 3, électrique : cordon, prise et interrupteur à l’arrière, fiche débranchée. Porte fermée, mains dehors."
                   }
                 },
                 {
@@ -63,7 +63,7 @@
                 },
                 {
                   "title": "Si tu as le module CANVAS",
-                  "instruction": "Le module CANVAS charge jusqu’à 4 bobines. Il se pose en haut de la machine et les 4 porte-bobines se fixent sur les côtés.\n\nLa version Combo mesure 500 × 480 × 743 mm. Avec un mètre, vérifie que l’emplacement laisse cette place, sur les côtés et en hauteur. Note les mesures dans le carnet."
+                  "instruction": "Le module CANVAS charge jusqu’à 4 bobines. Il se pose en haut de la machine et les 4 porte-bobines se fixent sur le côté droit.\n\nLa version Combo mesure 500 × 480 × 743 mm. Avec un mètre, vérifie que l’emplacement laisse cette place, sur les côtés et en hauteur. Note les mesures dans le carnet."
                 },
                 {
                   "title": "Écrire les règles de l’atelier",
@@ -117,10 +117,10 @@
                 },
                 {
                   "title": "Safety: find the three risk zones",
-                  "instruction": "Point at the three risk zones without touching them.\n\n1. The hot zone: the nozzle can reach 350 °C and the bed 110 °C.\n2. The moving zone: the print head and the bed move fast. They can pinch fingers.\n3. The electrical zone: the power cord, the socket and the switch.\n\nRule to remember: “door closed, hands out”.",
+                  "instruction": "Point at the three risk zones without touching them.\n\n1. The hot zone: the nozzle can reach 350 °C and the bed 110 °C.\n2. The moving zone: the print head moves fast, and the bed moves up and down. They can pinch fingers.\n3. The electrical zone: the power cord, the socket and the switch.\n\nRule to remember: “door closed, hands out”.",
                   "figure": {
                     "file": "figures/workshop-rules-risk-zones-en.svg",
-                    "alt": "Machine seen from the front, three numbered zones. 1, hot zone: nozzle up to 350 °C and bed up to 110 °C. 2, moving zone: the head and the bed, which can pinch fingers. 3, electrical zone: power cord, socket and switch. Rule: door closed, hands out."
+                    "alt": "Machine seen from the front, glass door closed. 1, hot: nozzle up to 350 °C, bed up to 110 °C. 2, moving: the head moves fast, the bed goes up and down, they can pinch. 3, electrical: power cord, plug and switch at the back, plug pulled out. Door closed, hands out."
                   }
                 },
                 {
@@ -133,7 +133,7 @@
                 },
                 {
                   "title": "If you have the CANVAS module",
-                  "instruction": "The CANVAS module feeds up to 4 spools. It sits on top of the machine, and the 4 spool holders attach to the sides.\n\nThe Combo measures 500 × 480 × 743 mm. With a tape measure, check that the location leaves this much room, on the sides and above. Write the measurements in the notebook."
+                  "instruction": "The CANVAS module feeds up to 4 spools. It sits on top of the machine, and the 4 spool holders attach to the right side.\n\nThe Combo measures 500 × 480 × 743 mm. With a tape measure, check that the location leaves this much room, on the sides and above. Write the measurements in the notebook."
                 },
                 {
                   "title": "Write the workshop rules",
@@ -184,7 +184,7 @@
                   "instruction": "La machine reste débranchée pendant tout le montage. Elle pèse 17,5 kg, et environ 19,4 kg en version Combo : deux adultes la sortent du carton et la posent sur la table. Toi, tu ne la portes pas.\n\nLes outils pointus de la trousse (aiguille de débouchage, lame de grattoir) restent dans les mains de l’adulte. Les vis de transport et les petites pièces sont rangées hors de portée des enfants de moins de 3 ans.",
                   "figure": {
                     "file": "figures/unbox-and-assemble-two-adults-lift.svg",
-                    "alt": "Deux adultes portent la machine, un de chaque côté : 17,5 kg, environ 19,4 kg pour le Combo. L’enfant reste à côté et ne la porte pas. La machine est débranchée, la fiche sortie de la prise."
+                    "alt": "Deux adultes, genoux fléchis et dos droit, portent la machine par le bas, un de chaque côté : 17,5 kg, environ 19,4 kg pour le Combo. L’enfant, en retrait, ne la porte pas. La machine est débranchée."
                   }
                 },
                 {
@@ -197,11 +197,7 @@
                 },
                 {
                   "title": "Retirer les vis de transport",
-                  "instruction": "Trois vis marquées en bleu bloquent le plateau pendant le transport : deux à l’avant et une à l’arrière, au centre.\n\nL’adulte les retire avec la clé Allen de 2,5 mm. Tu les ranges dans un sachet sur lequel tu écris « vis de transport ». Elles serviront si la machine doit voyager. Compte-les : il doit y en avoir 3.",
-                  "figure": {
-                    "file": "figures/unbox-and-assemble-shipping-screws.svg",
-                    "alt": "Plateau vu du dessus : trois vis de transport marquées en bleu, deux à l’avant et une à l’arrière, au centre. L’adulte les retire avec la clé Allen de 2,5 mm. Compte-les : il y en a 3."
-                  }
+                  "instruction": "Trois vis marquées en bleu bloquent le plateau pendant le transport : deux à l’avant et une à l’arrière, au centre.\n\nL’adulte les retire avec la clé Allen de 2,5 mm. Tu les ranges dans un sachet sur lequel tu écris « vis de transport ». Elles serviront si la machine doit voyager. Compte-les : il doit y en avoir 3."
                 },
                 {
                   "title": "Brancher l’écran",
@@ -230,7 +226,7 @@
                   "instruction": "The machine stays unplugged for the whole assembly. It weighs 17.5 kg, and about 19.4 kg for the Combo: two adults take it out of the box and put it on the table. You do not carry it.\n\nThe pointed tools in the kit (unclogging needle, scraper blade) stay in the adult’s hands. Transport screws and small parts are stored out of reach of children under 3.",
                   "figure": {
                     "file": "figures/unbox-and-assemble-two-adults-lift-en.svg",
-                    "alt": "Two adults lift the machine, one on each side: 17.5 kg, about 19.4 kg for the Combo. The child stays nearby and does not carry it. The machine is unplugged, the plug out of the socket."
+                    "alt": "Two adults, knees bent and back straight, lift the machine from underneath, one on each side: 17.5 kg, about 19.4 kg for the Combo. The child, standing back, does not carry it. The machine is unplugged."
                   }
                 },
                 {
@@ -243,11 +239,7 @@
                 },
                 {
                   "title": "Remove the shipping screws",
-                  "instruction": "Three screws marked in blue lock the bed during shipping: two at the front and one at the back, in the middle.\n\nThe adult removes them with the 2.5 mm Allen key. You put them in a bag labelled “shipping screws”. They will be needed if the machine travels. Count them: there must be 3.",
-                  "figure": {
-                    "file": "figures/unbox-and-assemble-shipping-screws-en.svg",
-                    "alt": "Bed seen from above: three shipping screws marked in blue, two at the front and one at the back, in the middle. The adult removes them with the 2.5 mm Allen key. Count them: there are 3."
-                  }
+                  "instruction": "Three screws marked in blue lock the bed during shipping: two at the front and one at the back, in the middle.\n\nThe adult removes them with the 2.5 mm Allen key. You put them in a bag labelled “shipping screws”. They will be needed if the machine travels. Count them: there must be 3."
                 },
                 {
                   "title": "Connect the screen",
@@ -286,7 +278,7 @@
                   "instruction": "La machine reste débranchée. Le CANVAS et le chapeau se montent en haut de la machine : l’adulte travaille sur un escabeau stable si c’est trop haut pour lui. Toi, tu restes au sol.\n\nTon rôle : lire le manuel Combo à voix haute, passer les pièces et contrôler les numéros. Range les petites vis dans des bols pour ne pas les perdre, hors de portée des enfants de moins de 3 ans.",
                   "figure": {
                     "file": "figures/assemble-canvas-adult-up-high.svg",
-                    "alt": "L’adulte, sur un escabeau stable si c’est trop haut pour lui, travaille sur le CANVAS en haut de la machine. L’enfant reste au sol et lit le manuel à voix haute. La machine est débranchée."
+                    "alt": "L’adulte, sur une marche d’un escabeau stable si c’est trop haut pour lui, travaille face au CANVAS en haut de la machine. L’enfant reste au sol, à distance sur le côté, et lit le manuel. La machine est débranchée."
                   }
                 },
                 {
@@ -318,7 +310,7 @@
                   "instruction": "L’adulte fixe le support des porte-bobines avec ses 8 vis. Ensuite, chaque porte-bobine porte un numéro, et le châssis aussi.\n\nAvant chaque fixation, lis à voix haute le numéro du porte-bobine et celui de sa place : ils doivent être identiques. Le wiki d’Elegoo explique pourquoi : si les numéros sont inversés, le rembobinage du filament échoue et le filament se bloque.",
                   "figure": {
                     "file": "figures/assemble-canvas-spool-numbers.svg",
-                    "alt": "Le numéro du porte-bobine et celui de sa place doivent être identiques : 2 sur la place 2, on fixe. Un porte-bobine 3 sur la place 2, les numéros sont inversés et le filament se bloque."
+                    "alt": "Le numéro du porte-bobine et celui de sa place doivent être identiques : 2 sur la place 2, l’adulte fixe. Un porte-bobine 3 sur la place 2 : les numéros sont inversés et le filament se bloque."
                   }
                 },
                 {
@@ -348,7 +340,7 @@
                   "instruction": "The machine stays unplugged. The CANVAS and the top cover go on top of the machine: the adult works on a stable step stool if it is too high for them. You stay on the floor.\n\nYour job: read the Combo manual aloud, hand over the parts and check the numbers. Put the small screws in bowls so they do not get lost, out of reach of children under 3.",
                   "figure": {
                     "file": "figures/assemble-canvas-adult-up-high-en.svg",
-                    "alt": "The adult, on a stable step stool if it is too high for them, works on the CANVAS on top of the machine. The child stays on the floor and reads the manual aloud. The machine is unplugged."
+                    "alt": "The adult, on one step of a stable step stool if it is too high for them, works facing the CANVAS on top of the machine. The child stays on the floor, at a distance to the side, and reads the manual. The machine is unplugged."
                   }
                 },
                 {
@@ -380,7 +372,7 @@
                   "instruction": "The adult fixes the spool holder bracket with its 8 screws. Each spool holder has a number, and so does the frame.\n\nBefore each one is fixed, read aloud the spool holder’s number and its place’s number: they must match. Elegoo’s wiki explains why: if the numbers are swapped, filament rewinding fails and the filament jams.",
                   "figure": {
                     "file": "figures/assemble-canvas-spool-numbers-en.svg",
-                    "alt": "The spool holder’s number and its place’s number must match: 2 on place 2, fix it. Spool holder 3 on place 2, the numbers are swapped and the filament jams."
+                    "alt": "The spool holder’s number and its place’s number must match: 2 on place 2, the adult fixes it. Spool holder 3 on place 2: the numbers are swapped and the filament jams."
                   }
                 },
                 {
@@ -576,10 +568,10 @@
                 },
                 {
                   "title": "Dire le trajet du filament",
-                  "instruction": "Explique à l’adulte le chemin du filament, en le montrant du doigt sans toucher la tête :\n\n- CC2 simple : bobine, capteur, tube, tête, buse ;\n- Combo : bobine, CANVAS, tube, hub, tête, buse.",
+                  "instruction": "Explique à l’adulte le chemin du filament, sans toucher la tête :\n\n- CC2 simple : bobine, capteur, tube, tête, buse ;\n- Combo : bobine, CANVAS, tube, hub, tête, buse.\n\nMontre-le du doigt à travers la vitre, porte fermée : la buse est encore chaude.",
                   "figure": {
                     "file": "figures/load-filament-filament-path.svg",
-                    "alt": "Trajet du filament. CC2 simple : bobine, capteur, tube, tête, buse. Combo : bobine, CANVAS, tube, hub, tête, buse. Montre le trajet du doigt, sans toucher la tête."
+                    "alt": "Trajet du filament. CC2 simple : bobine, capteur, tube, tête, buse chaude. Combo : bobine, CANVAS, tube, hub, tête, buse chaude. Porte fermée, montre le trajet sans toucher : la buse est chaude."
                   }
                 },
                 {
@@ -634,10 +626,10 @@
                 },
                 {
                   "title": "Describe the filament path",
-                  "instruction": "Explain the filament’s path to the adult, pointing without touching the head:\n\n- standard CC2: spool, sensor, tube, head, nozzle;\n- Combo: spool, CANVAS, tube, hub, head, nozzle.",
+                  "instruction": "Explain the filament’s path to the adult, without touching the head:\n\n- standard CC2: spool, sensor, tube, head, nozzle;\n- Combo: spool, CANVAS, tube, hub, head, nozzle.\n\nPoint along it through the glass with the door closed: the nozzle is still hot.",
                   "figure": {
                     "file": "figures/load-filament-filament-path-en.svg",
-                    "alt": "Filament path. Standard CC2: spool, sensor, tube, head, nozzle. Combo: spool, CANVAS, tube, hub, head, nozzle. Point along the path without touching the head."
+                    "alt": "Filament path. Standard CC2: spool, sensor, tube, head, hot nozzle. Combo: spool, CANVAS, tube, hub, head, hot nozzle. Door closed, point along the path without touching: the nozzle is hot."
                   }
                 },
                 {
@@ -686,10 +678,10 @@
                 },
                 {
                   "title": "Observer la première couche",
-                  "instruction": "Regarde à travers la vitre, un court moment, puis éloigne-toi de la machine. La buse trace d’abord le contour de la pièce, puis remplit l’intérieur. Si tu as fait le parcours « Impression 3D — OrcaSlicer », compare avec l’aperçu de la première couche.\n\nUne bonne première couche est continue, bien collée, sans fil qui traîne.",
+                  "instruction": "Regarde à travers la vitre, un court moment, puis éloigne-toi de la machine. La buse trace d’abord le contour de la pièce, puis remplit l’intérieur. Si tu as fait le parcours « Impression 3D — OrcaSlicer », compare avec l’aperçu de la première couche.\n\nUne bonne première couche est continue, bien collée, sans fil qui traîne. Si tu vois un de ces défauts (des trous, un bord qui se soulève, un fil qui traîne), tu n’ouvres pas la porte : préviens l’adulte.",
                   "figure": {
                     "file": "figures/print-preloaded-model-first-layer.svg",
-                    "alt": "Première couche vue du dessus. Bonne : continue, bien collée, sans fil. Pas bonne : des lignes coupées par des trous, un bord qui se soulève du plateau (vu de côté), ou un fil qui traîne."
+                    "alt": "Première couche vue du dessus. Bonne : continue, bien collée, sans fil. Pas bonne : des lignes coupées par des trous, un bord qui se soulève du plateau (vu de côté), ou un fil qui traîne. Un défaut ? Porte fermée, préviens l’adulte."
                   }
                 },
                 {
@@ -740,10 +732,10 @@
                 },
                 {
                   "title": "Watch the first layer",
-                  "instruction": "Look through the glass for a short moment, then move away from the machine. The nozzle first traces the part’s outline, then fills the inside. If you have done the “3D Printing — OrcaSlicer” course, compare with the first-layer preview.\n\nA good first layer is continuous, well stuck, with no loose strands.",
+                  "instruction": "Look through the glass for a short moment, then move away from the machine. The nozzle first traces the part’s outline, then fills the inside. If you have done the “3D Printing — OrcaSlicer” course, compare with the first-layer preview.\n\nA good first layer is continuous, well stuck, with no loose strands. If you see one of these defects (gaps, an edge lifting, a loose strand), do not open the door: tell the adult.",
                   "figure": {
                     "file": "figures/print-preloaded-model-first-layer-en.svg",
-                    "alt": "First layer seen from above. Good: continuous, well stuck, no strands. Not good: lines broken by gaps, an edge lifting off the bed (side view), or a loose strand."
+                    "alt": "First layer seen from above. Good: continuous, well stuck, no strands. Not good: lines broken by gaps, an edge lifting off the bed (side view), or a loose strand. A defect? Door closed, tell the adult."
                   }
                 },
                 {
@@ -776,10 +768,10 @@
                 },
                 {
                   "title": "Lire les températures",
-                  "instruction": "Lis à l’écran la température de la buse et celle du plateau, et note-les. Si la buse dépasse 45 °C ou le plateau 40 °C, attends et relis-les toutes les quelques minutes.",
+                  "instruction": "Lis à l’écran la température de la buse et celle du plateau, et note-les. Si la buse est à 45 °C ou plus, ou le plateau à 40 °C ou plus, attends et relis-les toutes les quelques minutes.",
                   "figure": {
                     "file": "figures/remove-and-clean-temperatures.svg",
-                    "alt": "Deux jauges : la buse avec son seuil de 45 °C, le plateau avec son seuil de 40 °C. Buse sous 45 °C et plateau sous 40 °C : c’est bon. Si l’une est au-dessus, attends et relis-les toutes les quelques minutes."
+                    "alt": "Deux jauges : la buse avec son seuil de 45 °C, le plateau avec son seuil de 40 °C. Buse sous 45 °C et plateau sous 40 °C : l’adulte peut ouvrir la porte. Sinon, attends et relis-les toutes les quelques minutes."
                   }
                 },
                 {
@@ -788,10 +780,10 @@
                 },
                 {
                   "title": "Décoller la pièce",
-                  "instruction": "Courbe légèrement la tôle, comme une page qu’on plie à peine : la pièce se décolle d’elle-même. Si elle résiste, courbe dans l’autre sens plutôt que de forcer.\n\nPose la pièce sur ton carnet.",
+                  "instruction": "Courbe légèrement la tôle, comme une page qu’on plie à peine : la pièce se décolle d’elle-même. Si elle résiste, courbe dans l’autre sens plutôt que de forcer. Si elle résiste encore, laisse-la sur la tôle et demande à l’adulte. Tu ne prends ni grattoir ni outil.\n\nPose la pièce sur ton carnet.",
                   "figure": {
                     "file": "figures/remove-and-clean-bend-sheet.svg",
-                    "alt": "1 : courbe légèrement la tôle, les bords vers le bas, et la pièce se décolle d’elle-même. 2 : si elle résiste, courbe dans l’autre sens, les bords vers le haut. Sans forcer et sans plier trop fort."
+                    "alt": "1 : courbe légèrement la tôle, les bords vers le bas, et la pièce se décolle d’elle-même. 2 : si elle résiste, courbe dans l’autre sens, les bords vers le haut. 3 : si elle résiste encore, laisse-la et demande à l’adulte. Sans forcer."
                   }
                 },
                 {
@@ -830,10 +822,10 @@
                 },
                 {
                   "title": "Read the temperatures",
-                  "instruction": "Read the nozzle and bed temperatures on the screen and write them down. If the nozzle is above 45 °C or the bed above 40 °C, wait and read them again every few minutes.",
+                  "instruction": "Read the nozzle and bed temperatures on the screen and write them down. If the nozzle is at 45 °C or more, or the bed at 40 °C or more, wait and read them again every few minutes.",
                   "figure": {
                     "file": "figures/remove-and-clean-temperatures-en.svg",
-                    "alt": "Two gauges: the nozzle with its 45 °C threshold, the bed with its 40 °C threshold. Nozzle below 45 °C and bed below 40 °C: all good. If one is above, wait and read them again every few minutes."
+                    "alt": "Two gauges: the nozzle with its 45 °C threshold, the bed with its 40 °C threshold. Nozzle below 45 °C and bed below 40 °C: the adult may open the door. Otherwise, wait and read them again every few minutes."
                   }
                 },
                 {
@@ -842,10 +834,10 @@
                 },
                 {
                   "title": "Remove the part",
-                  "instruction": "Bend the sheet slightly, like a page you barely fold: the part pops off by itself. If it resists, bend the other way rather than forcing it.\n\nPut the part on your notebook.",
+                  "instruction": "Bend the sheet slightly, like a page you barely fold: the part pops off by itself. If it resists, bend the other way rather than forcing it. If it is still stuck, leave it on the sheet and ask the adult. Do not use a scraper or any tool.\n\nPut the part on your notebook.",
                   "figure": {
                     "file": "figures/remove-and-clean-bend-sheet-en.svg",
-                    "alt": "1: bend the sheet slightly, edges down, and the part pops off by itself. 2: if it resists, bend the other way, edges up. Do not force it or bend it too hard."
+                    "alt": "1: bend the sheet slightly, edges down, and the part pops off by itself. 2: if it resists, bend the other way, edges up. 3: if it is still stuck, leave it and ask the adult. Do not force it."
                   }
                 },
                 {
@@ -1261,7 +1253,7 @@
                   "instruction": "Pour chaque pièce ratée, écris dans le carnet : le défaut, sa cause la plus probable et la correction à essayer. Explique ton choix à l’adulte.",
                   "figure": {
                     "file": "figures/diagnose-and-maintain-three-defects.svg",
-                    "alt": "Les trois défauts : 1, la pièce se décolle et se soulève du plateau ; 2, des fils fins relient deux parties, comme une toile d’araignée ; 3, des couches incomplètes, avec des trous et des lignes trop fines."
+                    "alt": "Les trois défauts : 1, la pièce penchée, un côté soulevé au-dessus du plateau ; 2, des fils fins tendus entre deux parties ; 3, une pile de couches horizontales, certaines nettement plus fines, d’autres interrompues par un trou."
                   }
                 },
                 {
@@ -1319,7 +1311,7 @@
                   "instruction": "For each failed part, write in the notebook: the defect, its most likely cause and the fix to try. Explain your choice to the adult.",
                   "figure": {
                     "file": "figures/diagnose-and-maintain-three-defects-en.svg",
-                    "alt": "The three defects: 1, the part comes loose and lifts off the bed; 2, thin strings link two parts, like a spider’s web; 3, incomplete layers, with gaps and lines that are too thin."
+                    "alt": "The three defects: 1, the part tilted, one side lifted above the bed; 2, thin strings stretched between two parts; 3, a stack of horizontal layers, some much thinner, others broken by a gap."
                   }
                 },
                 {
