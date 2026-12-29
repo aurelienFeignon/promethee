@@ -50,7 +50,7 @@
                   "instruction": "Montre avec ton doigt, sans toucher, les trois zones à risque.\n\n1. La zone chaude : la buse peut monter jusqu’à 350 °C et le plateau jusqu’à 110 °C.\n2. La zone qui bouge : la tête se déplace vite, et le plateau monte et descend. Ils peuvent pincer les doigts.\n3. La zone électrique : le cordon secteur, la prise et l’interrupteur.\n\nRègle à retenir : « porte fermée, mains dehors ».",
                   "figure": {
                     "file": "figures/workshop-rules-risk-zones.svg",
-                    "alt": "Machine vue de face, porte vitrée fermée. 1, chaud : buse jusqu’à 350 °C, plateau jusqu’à 110 °C. 2, bouge : la tête se déplace vite, le plateau monte et descend, ils peuvent pincer. 3, électrique : cordon, prise et interrupteur à l’arrière, fiche débranchée. Porte fermée, mains dehors."
+                    "alt": "Machine de face, porte vitrée fermée. 1, chaud : buse jusqu’à 350 °C, plateau jusqu’à 110 °C. 2, bouge : la tête se déplace vite, le plateau monte et descend, ils peuvent pincer. 3, électrique : prise et interrupteur à l’arrière (à vérifier), fiche débranchée. Porte fermée, mains dehors."
                   }
                 },
                 {
@@ -120,7 +120,7 @@
                   "instruction": "Point at the three risk zones without touching them.\n\n1. The hot zone: the nozzle can reach 350 °C and the bed 110 °C.\n2. The moving zone: the print head moves fast, and the bed moves up and down. They can pinch fingers.\n3. The electrical zone: the power cord, the socket and the switch.\n\nRule to remember: “door closed, hands out”.",
                   "figure": {
                     "file": "figures/workshop-rules-risk-zones-en.svg",
-                    "alt": "Machine seen from the front, glass door closed. 1, hot: nozzle up to 350 °C, bed up to 110 °C. 2, moving: the head moves fast, the bed goes up and down, they can pinch. 3, electrical: power cord, plug and switch at the back, plug pulled out. Door closed, hands out."
+                    "alt": "Machine seen from the front, glass door closed. 1, hot: nozzle up to 350 °C, bed up to 110 °C. 2, moving: the head moves fast, the bed goes up and down, they can pinch. 3, electrical: plug and switch at the back (to be checked), plug pulled out. Door closed, hands out."
                   }
                 },
                 {

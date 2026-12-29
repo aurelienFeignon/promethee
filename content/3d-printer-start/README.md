@@ -88,23 +88,9 @@ Les leçons demandent de « vérifier sur ton écran » les points que la docume
 
 ## Schémas des étapes
 
-Onze schémas SVG dans `figures/`, chacun avec sa variante `-en.svg`. Ils sont génériques et simplifiés : aucun ne reproduit la forme exacte de la CC2.
+Onze schémas SVG dans `figures/` (variantes `-en`), déclarés par le champ `figure` des étapes. Ils sont génériques et simplifiés : aucun ne reproduit la forme exacte de la CC2.
 
-| Leçon                    | Étape                                                   | Fichier                                   |
-| ------------------------ | ------------------------------------------------------- | ----------------------------------------- |
-| `workshop-rules`         | Sécurité : repérer les trois zones à risque             | `workshop-rules-risk-zones.svg`           |
-| `unbox-and-assemble`     | Sécurité : machine débranchée, deux adultes pour porter | `unbox-and-assemble-two-adults-lift.svg`  |
-| `assemble-canvas`        | Sécurité : l’adulte en hauteur, toi au sol              | `assemble-canvas-adult-up-high.svg`       |
-| `assemble-canvas`        | Trier les vis                                           | `assemble-canvas-screw-code.svg`          |
-| `assemble-canvas`        | Poser les porte-bobines à leur numéro                   | `assemble-canvas-spool-numbers.svg`       |
-| `load-filament`          | Dire le trajet du filament                              | `load-filament-filament-path.svg`         |
-| `print-preloaded-model`  | Observer la première couche                             | `print-preloaded-model-first-layer.svg`   |
-| `remove-and-clean`       | Lire les températures                                   | `remove-and-clean-temperatures.svg`       |
-| `remove-and-clean`       | Décoller la pièce                                       | `remove-and-clean-bend-sheet.svg`         |
-| `print-and-measure-cube` | Mesurer X, Y et Z                                       | `print-and-measure-cube-xyz.svg`          |
-| `diagnose-and-maintain`  | Associer défaut, cause et correction                    | `diagnose-and-maintain-three-defects.svg` |
-
-Publication par révision : `git show 8a556e6:content/3d-printer-start/course.json > data/3d-printer-start-avant.json`, puis `pnpm content:publish content/3d-printer-start/course.json --revise-from data/3d-printer-start-avant.json`. L’empreinte de la version en production commence par `73a7cb4f`. Elle est calculée par `courseDigest` sur le parcours lu, donc l’empreinte brute du fichier diffère : c’est normal.
+Publication par révision : `git show 8a556e6:content/3d-printer-start/course.json > data/3d-printer-start-avant.json`, puis `pnpm content:publish content/3d-printer-start/course.json --revise-from data/3d-printer-start-avant.json`, puis `pnpm content:publish-quiz 3d-printer-start content/3d-printer-start/quizzes/workshop-rules.json --revise` (l’explication cite la règle 3 corrigée, « à 45 °C ou plus »). L’empreinte de la version en production commence par `73a7cb4f`. Elle est calculée par `courseDigest` sur le parcours lu, donc l’empreinte brute du fichier diffère : c’est normal. « Sur le côté droit » pour les porte-bobines suit le wiki Elegoo (mise à niveau CC2 vers Combo, « right side panel »).
 
 ## Quiz
 
