@@ -1,0 +1,69 @@
+{
+  "module": "build-the-generator",
+  "lesson": "assemble-pi-and-screen",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Qui branche le bloc officiel du Pi et allume la multiprise ?",
+        "choices": {
+          "a": "L’adulte : il le branche, l’allume et le coupe.",
+          "b": "Toi, puisque le bloc officiel du Pi est l’exception à la règle.",
+          "c": "Toi, une fois l’écran vissé et l’adulte à côté."
+        },
+        "explanation": "La leçon dit : « L’adulte le branche, l’allume et le coupe. » L’exception, c’est le bloc lui-même, pas la personne qui le touche : « Toi, tu restes du côté 5 V : l’écran, le Pi, le clavier, la souris. » Même avec l’écran vissé et l’adulte à côté, tu ne touches ni la prise, ni la multiprise, ni le bloc. Ce n’est pas grave : relis l’étape « Sécurité : le Pi, son bloc et l’écran en verre »."
+      },
+      "en": {
+        "prompt": "Who plugs in the Pi’s official power supply and switches on the power strip?",
+        "choices": {
+          "a": "The adult: they plug it in, switch it on and off.",
+          "b": "You, since the Pi’s official power supply is the exception to the rule.",
+          "c": "You, once the screen is screwed on and the adult is beside you."
+        },
+        "explanation": "The lesson says: “The adult plugs it in, switches it on and off.” The exception is the power supply itself, not the person who touches it: “You stay on the 5 V side: the screen, the Pi, the keyboard, the mouse.” Even with the screen screwed on and the adult beside you, you touch neither the socket, nor the power strip, nor the power supply. That’s OK: read the “Safety: the Pi, its power supply and the glass screen” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ton chargeur de téléphone a aussi une prise micro-USB. Peut-il alimenter le Pi ?",
+        "choices": {
+          "a": "Oui, s’il donne bien 5 volts.",
+          "b": "Non : seul le bloc officiel de ce Pi est l’exception.",
+          "c": "Oui, si c’est l’adulte qui le branche."
+        },
+        "explanation": "La leçon dit : « Un autre bloc ou un chargeur de téléphone n’est pas l’exception. » La règle « jamais de chargeur ni de batterie externe » reste vraie : la seule exception est « le bloc officiel de ce Pi ». Que le chargeur donne 5 volts ou que l’adulte le branche ne change rien. Ce n’est pas grave : relis l’étape « Sécurité : le Pi, son bloc et l’écran en verre »."
+      },
+      "en": {
+        "prompt": "Your phone charger also has a micro USB plug. Can it power the Pi?",
+        "choices": {
+          "a": "Yes, if it really gives 5 volts.",
+          "b": "No: only the official power supply of this Pi is the exception.",
+          "c": "Yes, if the adult is the one who plugs it in."
+        },
+        "explanation": "The lesson says: “Another power supply or a phone charger is not the exception.” The rule “never a charger or a power bank” stays true: the only exception is “the official power supply of this Pi”. Whether the charger gives 5 volts or the adult plugs it in changes nothing. That’s OK: read the “Safety: the Pi, its power supply and the glass screen” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Le Pi vient de s’éteindre par le menu. Peux-tu toucher la carte au dos de l’écran ?",
+        "choices": {
+          "a": "Oui, dès que l’écran est noir : le Pi est éteint.",
+          "b": "Oui, si tu la tiens par les bords.",
+          "c": "Non : elle peut encore être chaude."
+        },
+        "explanation": "La leçon dit : « tu ne touches pas la carte au dos de l’écran : elle peut être chaude, même juste après l’arrêt. » Un écran noir ne veut pas dire une carte froide, et la tenir par les bords sert au montage, Pi débranché, pas juste après l’arrêt. Ce n’est pas grave : relis l’étape « Sécurité : le Pi, son bloc et l’écran en verre »."
+      },
+      "en": {
+        "prompt": "The Pi has just shut down from the menu. Can you touch the board on the back of the screen?",
+        "choices": {
+          "a": "Yes, as soon as the screen is black: the Pi is off.",
+          "b": "Yes, if you hold it by the edges.",
+          "c": "No: it can still be hot."
+        },
+        "explanation": "The lesson says: “you do not touch the board on the back of the screen: it can be hot, even just after shutdown.” A black screen does not mean a cold board, and holding it by the edges is for assembly, with the Pi unplugged, not just after shutdown. That’s OK: read the “Safety: the Pi, its power supply and the glass screen” step again."
+      }
+    }
+  ]
+}

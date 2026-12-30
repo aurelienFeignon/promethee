@@ -1,0 +1,69 @@
+{
+  "module": "program-the-generator",
+  "lesson": "first-button",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi écrit-on command=nouvelle_tenue, sans parenthèses ?",
+        "choices": {
+          "a": "Parce que Python interdit les parenthèses dans un bouton.",
+          "b": "Parce que le bouton appellera la fonction lui-même.",
+          "c": "Pour que la fonction s’exécute tout de suite, au démarrage."
+        },
+        "explanation": "La leçon dit : « command=nouvelle_tenue relie le bouton à ta fonction, sans parenthèses : le bouton l’appellera lui-même. » Avec des parenthèses, la fonction s’exécuterait une fois au démarrage, et le bouton ne ferait plus rien : c’est le contraire de ce qu’on veut. Python n’interdit pas les parenthèses. Ce n’est pas grave : relis l’étape « La fenêtre et le bouton »."
+      },
+      "en": {
+        "prompt": "Why do we write command=new_outfit, without brackets?",
+        "choices": {
+          "a": "Because Python forbids brackets in a button.",
+          "b": "Because the button will call the function itself.",
+          "c": "So that the function runs straight away, at start-up."
+        },
+        "explanation": "The lesson says: “command=new_outfit links the button to your function, without brackets: the button will call it itself.” With brackets, the function would run once at start-up, and the button would then do nothing: the opposite of what we want. Python does not forbid brackets. That’s OK: read the “The window and the button” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu as recopié ····photos = … avec les points, et Thonny affiche une erreur. Que corriges-tu ?",
+        "choices": {
+          "a": "Je remplace les points par des espaces : les points ne se tapent jamais.",
+          "b": "Je remplace les · par des points ordinaires.",
+          "c": "Je garde les points et j’ajoute des espaces après eux."
+        },
+        "explanation": "La leçon dit : « Les points ne se tapent jamais, ni ·, ni point ordinaire ». Ils montrent seulement les espaces du début de la ligne : « tape des espaces, ou laisse Thonny les mettre ». Des points ordinaires, ou des points suivis d’espaces, restent des caractères en trop, et Python refuse la ligne. Ce n’est pas grave : relis l’étape « Lire une fonction »."
+      },
+      "en": {
+        "prompt": "You copied ····photos = … with the dots, and Thonny shows an error. What do you fix?",
+        "choices": {
+          "a": "I replace the dots with spaces: the dots are never typed.",
+          "b": "I replace the · with ordinary full stops.",
+          "c": "I keep the dots and add spaces after them."
+        },
+        "explanation": "The lesson says: “The dots are never typed, neither · nor an ordinary full stop”. They only show the spaces at the start of the line: “type spaces, or let Thonny put them in”. Ordinary full stops, or dots followed by spaces, are still extra characters, and Python rejects the line. That’s OK: read the “Read a function” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "À la fin de cette leçon, tu vides la liste chaussures et tu lances. Que se passe-t-il ?",
+        "choices": {
+          "a": "Un message « Pas de photo » s’affiche.",
+          "b": "Le bouton tire seulement un haut et un bas.",
+          "c": "IndexError revient : le programme n’est pas encore protégé."
+        },
+        "explanation": "La leçon dit : « Une liste vide donne encore IndexError. » Le message « Pas de photo » viendra à la prochaine leçon, avec un « si … sinon ». Et sans protection, le programme s’arrête, il ne saute pas la liste vide. Ce n’est pas grave : relis l’étape « Tester »."
+      },
+      "en": {
+        "prompt": "At the end of this lesson, you empty the shoes list and run. What happens?",
+        "choices": {
+          "a": "A “No photo” message shows.",
+          "b": "The button draws only a top and a bottom.",
+          "c": "IndexError comes back: the program is not protected yet."
+        },
+        "explanation": "The lesson says: “An empty list still gives IndexError.” The “No photo” message will come in the next lesson, with an “if … else”. And without protection, the program stops; it does not skip the empty list. That’s OK: read the “Test” step again."
+      }
+    }
+  ]
+}

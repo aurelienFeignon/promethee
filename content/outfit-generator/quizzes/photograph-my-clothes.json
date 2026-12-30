@@ -1,0 +1,69 @@
+{
+  "module": "my-clothes-lists",
+  "lesson": "photograph-my-clothes",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Ton sweat porte le logo de ton club. Que fais-tu pour la photo ?",
+        "choices": {
+          "a": "Je le retourne, ou je ne le photographie pas.",
+          "b": "Je le photographie : un logo ne dit rien de moi.",
+          "c": "Je le photographie, puis je cache le logo avec le doigt."
+        },
+        "explanation": "La leçon dit : « Un vêtement avec le nom ou le logo de ton école ou de ton club : tu le retournes, ou tu ne le photographies pas. » Un logo peut dire où tu vas chaque semaine. Et un doigt sur la photo, c’est un bout de personne : « Jamais de personne sur la photo ». Ce n’est pas grave : relis l’étape « Sécurité : ce que je photographie »."
+      },
+      "en": {
+        "prompt": "Your sweatshirt has your club’s logo. What do you do for the photo?",
+        "choices": {
+          "a": "I turn it over, or I do not photograph it.",
+          "b": "I photograph it: a logo says nothing about me.",
+          "c": "I photograph it, then hide the logo with my finger."
+        },
+        "explanation": "The lesson says: “A piece of clothing with the name or logo of your school or club: you turn it over, or you do not photograph it.” A logo can say where you go every week. And a finger in the photo is a bit of a person: “Never a person in the photo”. That’s OK: read the “Safety: what I photograph” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ton pull tombe mieux quand tu le portes. Peux-tu le mettre pour la photo ?",
+        "choices": {
+          "a": "Oui, si on ne voit pas ton visage.",
+          "b": "Non : on ne porte pas le vêtement pour la photo.",
+          "c": "Oui, si c’est l’adulte qui le porte."
+        },
+        "explanation": "La leçon dit : « Jamais de personne sur la photo, ni toi ni quelqu’un d’autre, même un bout de bras : on ne porte pas le vêtement pour la photo. » Ni toi sans visage, ni l’adulte : le vêtement est posé à plat sur le drap. Ce n’est pas grave : relis l’étape « Sécurité : ce que je photographie »."
+      },
+      "en": {
+        "prompt": "Your jumper looks better when you wear it. Can you put it on for the photo?",
+        "choices": {
+          "a": "Yes, if your face is not seen.",
+          "b": "No: we do not wear the clothes for the photo.",
+          "c": "Yes, if the adult is the one wearing it."
+        },
+        "explanation": "The lesson says: “Never a person in the photo, neither you nor anyone else, not even a bit of an arm: we do not wear the clothes for the photo.” Neither you without your face, nor the adult: the piece of clothing is laid flat on the sheet. That’s OK: read the “Safety: what I photograph” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pour photographier de plus haut, que faites-vous ?",
+        "choices": {
+          "a": "L’adulte monte sur une chaise, et tu la tiens.",
+          "b": "Tu montes sur le lit avec le téléphone.",
+          "c": "Personne ne monte : le drap est par terre."
+        },
+        "explanation": "La leçon dit : « Le drap est étalé par terre : personne ne monte sur une chaise ni sur le lit pour photographier. » L’adulte tient « son téléphone bien à plat au-dessus du carré ». Tenir la chaise n’empêche pas une chute, et le lit n’est pas un escabeau. Ce n’est pas grave : relis l’étape « Sécurité : ce que je photographie »."
+      },
+      "en": {
+        "prompt": "To photograph from higher up, what do you do?",
+        "choices": {
+          "a": "The adult climbs on a chair, and you hold it.",
+          "b": "You climb on the bed with the phone.",
+          "c": "Nobody climbs: the sheet is on the floor."
+        },
+        "explanation": "The lesson says: “The sheet is spread on the floor: nobody climbs on a chair or on the bed to take photos.” The adult holds “their phone flat above the square”. Holding the chair does not prevent a fall, and the bed is not a step-ladder. That’s OK: read the “Safety: what I photograph” step again."
+      }
+    }
+  ]
+}

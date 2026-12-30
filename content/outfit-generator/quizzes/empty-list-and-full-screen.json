@@ -1,0 +1,69 @@
+{
+  "module": "program-the-generator",
+  "lesson": "empty-list-and-full-screen",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Avec ton nouveau programme, une liste est vide. Que se passe-t-il ?",
+        "choices": {
+          "a": "Un message s’affiche, l’image se cache et les boutons restent visibles.",
+          "b": "Le programme s’arrête avec IndexError.",
+          "c": "L’image vide reste grande et pousse les boutons hors de l’écran."
+        },
+        "explanation": "La leçon dit : « Si la liste est vide, un message s’affiche et l’image se cache, pour que les boutons restent dans l’écran. » C’est le rôle du « si … sinon » : plus d’IndexError. Et l’image est cachée exprès, pour qu’elle ne pousse pas les boutons. Ce n’est pas grave : relis l’étape « Écrire changer »."
+      },
+      "en": {
+        "prompt": "With your new program, a list is empty. What happens?",
+        "choices": {
+          "a": "A message shows, the picture hides and the buttons stay visible.",
+          "b": "The program stops with IndexError.",
+          "c": "The empty picture stays big and pushes the buttons off the screen."
+        },
+        "explanation": "The lesson says: “If the list is empty, a message shows and the picture hides, so that the buttons stay on the screen.” That is the job of the “if … else”: no more IndexError. And the picture is hidden on purpose, so that it does not push the buttons. That’s OK: read the “Write change” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi écrit-on le bouton Quitter en même temps que le plein écran ?",
+        "choices": {
+          "a": "Pour penser à éteindre le Pi après le tirage.",
+          "b": "Parce qu’un écran tactile n’a pas de touche Échap.",
+          "c": "Parce que le plein écran ne marche pas sans lui."
+        },
+        "explanation": "La leçon dit : « Un écran tactile n’a pas de touche Échap : c’est pourquoi le bouton Quitter s’écrit en même temps, jamais plus tard. » Sans lui, on ne pourrait plus sortir au doigt. Le plein écran marche sans ce bouton. Et Quitter ferme seulement le programme : il n’éteint pas le Pi, qui s’éteint par le menu. Ce n’est pas grave : relis l’étape « La fenêtre en plein écran »."
+      },
+      "en": {
+        "prompt": "Why do we write the Quit button at the same time as the full screen?",
+        "choices": {
+          "a": "To remember to shut the Pi down after the draw.",
+          "b": "Because a touch screen has no Escape key.",
+          "c": "Because full screen does not work without it."
+        },
+        "explanation": "The lesson says: “A touch screen has no Escape key: that is why the Quit button is written at the same time, never later.” Without it, there would be no way out with a finger. Full screen works without this button. And Quit only closes the program: it does not shut the Pi down, which is done from the menu. That’s OK: read the “The full-screen window” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que renvoie au_hasard quand la liste est vide ?",
+        "choices": {
+          "a": "Une photo au hasard d’une autre liste.",
+          "b": "Le texte « Pas de photo ».",
+          "c": "None, qui veut dire « rien »."
+        },
+        "explanation": "La leçon dit : « elle renvoie None, qui veut dire « rien », au lieu de s’arrêter ». C’est changer qui affiche ensuite le message, et au_hasard ne va jamais chercher dans une autre liste. Ce n’est pas grave : relis l’étape « Protéger au_hasard »."
+      },
+      "en": {
+        "prompt": "What does pick_random return when the list is empty?",
+        "choices": {
+          "a": "A photo picked at random from another list.",
+          "b": "The text “No photo”.",
+          "c": "None, which means “nothing”."
+        },
+        "explanation": "The lesson says: “it returns None, which means “nothing”, instead of stopping”. It is change that then shows the message, and pick_random never looks in another list. That’s OK: read the “Protect pick_random” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "my-clothes-lists",
+  "lesson": "one-list-per-folder",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Dans le dossier hauts, une photo s’appelle pull-rouge.JPG. Ton programme la trouvera-t-il ?",
+        "choices": {
+          "a": "Oui : majuscules et minuscules, c’est pareil pour l’ordinateur.",
+          "b": "Oui, si le dossier hauts est bien écrit.",
+          "c": "Non : il cherche .jpg en minuscules."
+        },
+        "explanation": "La leçon dit : « ton programme cherchera « .jpg », et il ne trouvera pas « .JPG » ». Pour lui, une majuscule est une autre lettre : un dossier bien écrit ne suffit pas si l’extension ne l’est pas. Renomme-la pull-rouge.jpg. Ce n’est pas grave : relis l’étape « Renommer et ranger mes photos »."
+      },
+      "en": {
+        "prompt": "In the tops folder, a photo is called red-jumper.JPG. Will your program find it?",
+        "choices": {
+          "a": "Yes: capital and small letters are the same to the computer.",
+          "b": "Yes, if the tops folder is spelt right.",
+          "c": "No: it looks for .jpg in lower case."
+        },
+        "explanation": "The lesson says: “your program will look for “.jpg”, and it will not find “.JPG””. To it, a capital is a different letter: a well-written folder is not enough if the extension is not. Rename it red-jumper.jpg. That’s OK: read the “Rename and sort my photos” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu as nommé ton dossier « Hauts », avec une majuscule, et ton programme écrit « hauts ». Que se passe-t-il ?",
+        "choices": {
+          "a": "Le programme ne trouve rien dans le dossier.",
+          "b": "Le programme trouve le dossier : seule la première lettre change.",
+          "c": "Le programme corrige le nom tout seul."
+        },
+        "explanation": "La leçon dit : « une seule lettre différente suffit pour qu’il ne trouve rien ». Le programme écrit les noms lettre par lettre et ne corrige rien : c’est pour ça que les noms s’écrivent « en minuscules, sans accent ni espace ». Ce n’est pas grave : relis l’étape « Créer mes dossiers »."
+      },
+      "en": {
+        "prompt": "You named your folder “Tops”, with a capital, and your program writes “tops”. What happens?",
+        "choices": {
+          "a": "The program finds nothing in the folder.",
+          "b": "The program finds the folder: only the first letter changes.",
+          "c": "The program corrects the name by itself."
+        },
+        "explanation": "The lesson says: “a single different letter is enough for it to find nothing”. The program writes names letter by letter and corrects nothing: that is why names are written “in lower case, with no accent and no space”. That’s OK: read the “Create my folders” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Une fenêtre te propose de connecter le Pi au Wi-Fi. Que fais-tu ?",
+        "choices": {
+          "a": "Je choisis le réseau de la maison : c’est celui de ma famille.",
+          "b": "Je ferme la fenêtre et j’appelle l’adulte.",
+          "c": "Je la laisse ouverte et je continue."
+        },
+        "explanation": "La leçon dit : « L’icône du réseau, c’est l’adulte : tu ne connectes jamais le Pi au Wi-Fi. » Et pour une fenêtre qui propose de te connecter : « Tu fermes et tu appelles l’adulte. » Même le réseau de la maison, c’est l’adulte qui décide. Ce n’est pas grave : relis l’étape « Sécurité : le Pi allumé »."
+      },
+      "en": {
+        "prompt": "A window offers to connect the Pi to Wi-Fi. What do you do?",
+        "choices": {
+          "a": "I choose the home network: it is my family’s.",
+          "b": "I close the window and call the adult.",
+          "c": "I leave it open and carry on."
+        },
+        "explanation": "The lesson says: “The network icon is the adult’s job: you never connect the Pi to Wi-Fi.” And for a window that offers to sign you in: “You close it and call the adult.” Even for the home network, the adult decides. That’s OK: read the “Safety: the Pi switched on” step again."
+      }
+    }
+  ]
+}

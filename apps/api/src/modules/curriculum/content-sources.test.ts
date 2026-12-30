@@ -91,6 +91,12 @@ describe('workshop courses safety frame', () => {
       maxMinutes: 20,
       minAge: 10,
     },
+    {
+      folder: 'outfit-generator',
+      firstLesson: 'assemble-pi-and-screen',
+      maxMinutes: 20,
+      minAge: 11,
+    },
   ])(
     'keeps a safety step and a checkable result in every short lesson of $folder',
     async ({ folder, firstLesson, maxMinutes, minAge }) => {
@@ -126,6 +132,35 @@ describe('workshop courses safety frame', () => {
       }
     },
   )
+})
+
+describe('outfit generator on a Raspberry Pi', () => {
+  // Every lesson where the Pi is switched on gives the conduct whole; the
+  // stand and the photo session never power it.
+  const unpowered = [
+    'measure-and-print-stand',
+    'fix-screen-on-stand',
+    'photograph-my-clothes',
+  ]
+
+  it('gives the conduct whole in every lesson where the Pi is on', async () => {
+    const source = await readRepoJson(
+      'content/outfit-generator/course.json',
+      courseSourceSchema,
+    )
+    const powered = source.modules
+      .flatMap(({ lessons }) => lessons)
+      .filter(({ slug }) => !unpowered.includes(slug))
+
+    expect(powered).toHaveLength(6)
+    for (const { slug, translations } of powered)
+      for (const locale of ['fr', 'en'] as const) {
+        const text = translations[locale]!.steps.map(
+          ({ instruction }) => instruction,
+        ).join('\n')
+        expect(text, `${slug} ${locale}`).toContain(circuitStopConduct[locale])
+      }
+  })
 })
 
 describe('taught tools manifest', () => {

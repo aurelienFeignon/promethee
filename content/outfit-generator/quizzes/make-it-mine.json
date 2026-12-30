@@ -1,0 +1,69 @@
+{
+  "module": "program-the-generator",
+  "lesson": "make-it-mine",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Un matin, l’adulte tarde à allumer le générateur. Que fais-tu ?",
+        "choices": {
+          "a": "Je choisis ma tenue moi-même, ce jour-là.",
+          "b": "J’allume la multiprise : je sais où elle est.",
+          "c": "Je branche le câble micro-USB du Pi."
+        },
+        "explanation": "La leçon dit : « Tu ne touches jamais la multiprise, même si l’adulte tarde : ce jour-là, tu choisis ta tenue toi-même. » Le câble micro-USB, c’est aussi l’adulte : « Tu ne branches et tu ne débranches rien. » Ce n’est pas grave : relis l’étape « Sécurité : où vit mon générateur »."
+      },
+      "en": {
+        "prompt": "One morning, the adult is late switching the generator on. What do you do?",
+        "choices": {
+          "a": "I choose my outfit myself, that day.",
+          "b": "I switch the power strip on: I know where it is.",
+          "c": "I plug in the Pi’s micro USB cable."
+        },
+        "explanation": "The lesson says: “You never touch the power strip, even if the adult is late: that day, you choose your outfit yourself.” The micro USB cable is the adult’s job too: “You plug in nothing and unplug nothing.” That’s OK: read the “Safety: where my generator lives” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu as tiré ta tenue du matin. Et ensuite ?",
+        "choices": {
+          "a": "Je le laisse allumé pour le soir.",
+          "b": "Je touche Quitter, puis j’éteins par le menu.",
+          "c": "Je débranche le câble pour gagner du temps."
+        },
+        "explanation": "La leçon dit : « après ton tirage, tu touches Quitter, puis tu éteins par le menu » ; l’adulte coupe ensuite la multiprise. Le soir, la multiprise reste coupée, et débrancher un câble, c’est l’adulte. Ce n’est pas grave : relis l’étape « Sécurité : où vit mon générateur »."
+      },
+      "en": {
+        "prompt": "You have drawn your morning outfit. What next?",
+        "choices": {
+          "a": "I leave it on for the evening.",
+          "b": "I touch Quit, then shut down from the menu.",
+          "c": "I unplug the cable to save time."
+        },
+        "explanation": "The lesson says: “after your draw, you touch Quit, then shut down from the menu”; the adult then switches off the power strip. In the evening the power strip stays off, and unplugging a cable is the adult’s job. That’s OK: read the “Safety: where my generator lives” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Option D avec une limite de 3 : combien de nouvelles tenues obtiens-tu en touchant « Nouvelle tenue », après le tirage de départ ?",
+        "choices": {
+          "a": "3 nouvelles tenues.",
+          "b": "4 nouvelles tenues.",
+          "c": "2 nouvelles tenues."
+        },
+        "explanation": "La leçon dit : « Le tirage du démarrage compte aussi : avec 3, tu as le tirage de départ et 2 nouvelles tenues, puis le message. » Le tirage du démarrage est le premier des 3 : il en reste 2 ; au toucher suivant, le message s’affiche. Ce n’est pas grave : relis l’étape « Option D : une limite de tirages »."
+      },
+      "en": {
+        "prompt": "Option D with a limit of 3: how many new outfits do you get by touching “New outfit”, after the starting draw?",
+        "choices": {
+          "a": "3 new outfits.",
+          "b": "4 new outfits.",
+          "c": "2 new outfits."
+        },
+        "explanation": "The lesson says: “The draw at start-up counts too: with 3, you get the starting draw and 2 new outfits, then the message.” The start-up draw is the first of the 3: 2 remain; at the next touch, the message shows. That’s OK: read the “Option D: a limit on draws” step again."
+      }
+    }
+  ]
+}

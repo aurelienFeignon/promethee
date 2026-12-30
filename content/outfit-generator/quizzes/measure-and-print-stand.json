@@ -1,0 +1,69 @@
+{
+  "module": "build-the-generator",
+  "lesson": "measure-and-print-stand",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Becs écartés jusqu’aux bords les plus éloignés de deux trous, tu lis 72,7 mm. Le trou fait 2,0 mm. Quel est l’entraxe ?",
+        "choices": {
+          "a": "74,7 mm.",
+          "b": "70,7 mm.",
+          "c": "72,7 mm."
+        },
+        "explanation": "La leçon dit : « Entraxe = valeur moins diamètre. » Donc 72,7 mm − 2,0 mm = 70,7 mm, la cote du fabricant sur la largeur. 74,7 mm ajoute le diamètre au lieu de l’enlever, et 72,7 mm est la valeur lue, qui va jusqu’aux bords des trous et non jusqu’à leurs centres. Ce n’est pas grave : relis l’étape « Mesurer l’entraxe »."
+      },
+      "en": {
+        "prompt": "Jaws opened to the farthest edges of two holes, you read 72.7 mm. The hole is 2.0 mm. What is the hole spacing?",
+        "choices": {
+          "a": "74.7 mm.",
+          "b": "70.7 mm.",
+          "c": "72.7 mm."
+        },
+        "explanation": "The lesson says: “Spacing = value minus diameter.” So 72.7 mm − 2.0 mm = 70.7 mm, the maker’s dimension across the width. 74.7 mm adds the diameter instead of taking it away, and 72.7 mm is the value read, which reaches the edges of the holes and not their centres. That’s OK: read the “Measure the hole spacing” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Avant de mesurer l’écran, que fait l’adulte ?",
+        "choices": {
+          "a": "Il débranche le câble micro-USB et le vérifie avec toi.",
+          "b": "Il coupe la multiprise et laisse le câble dans le Pi.",
+          "c": "Rien : éteindre le Pi par le menu suffit."
+        },
+        "explanation": "La leçon dit : « L’adulte débranche le câble micro-USB et le vérifie avec toi : on ne mesure et on ne visse jamais un appareil branché. » Couper la multiprise ou éteindre par le menu ne suffit pas : tant que le câble est dans le Pi, l’appareil reste branché. Ce n’est pas grave : relis l’étape « Sécurité : mesurer l’écran débranché »."
+      },
+      "en": {
+        "prompt": "Before you measure the screen, what does the adult do?",
+        "choices": {
+          "a": "They unplug the micro USB cable and check it with you.",
+          "b": "They switch off the power strip and leave the cable in the Pi.",
+          "c": "Nothing: shutting the Pi down from the menu is enough."
+        },
+        "explanation": "The lesson says: “The adult unplugs the micro USB cable and checks it with you: we never measure or screw an appliance that is plugged in.” Switching off the power strip or shutting down from the menu is not enough: while the cable is in the Pi, the appliance is still plugged in. That’s OK: read the “Safety: measure the unplugged screen” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Le pied est tranché. Qui clique sur « Imprimer » ?",
+        "choices": {
+          "a": "Toi, puisque tu as choisi la couleur.",
+          "b": "Celui de vous deux qui tient la souris.",
+          "c": "L’adulte : c’est lui qui envoie."
+        },
+        "explanation": "La leçon dit : « Tu ne cliques pas sur « Imprimer » : c’est l’adulte qui envoie. » Choisir la couleur ou tenir la souris ne change rien : l’adulte est l’opérateur et toi le copilote. Ce n’est pas grave : relis l’étape « Regarder et trancher »."
+      },
+      "en": {
+        "prompt": "The stand is sliced. Who clicks “Print”?",
+        "choices": {
+          "a": "You, since you chose the colour.",
+          "b": "Whichever of you two holds the mouse.",
+          "c": "The adult: they send it."
+        },
+        "explanation": "The lesson says: “You do not click “Print”: the adult sends it.” Choosing the colour or holding the mouse changes nothing: the adult is the operator and you are the co-pilot. That’s OK: read the “Look and slice” step again."
+      }
+    }
+  ]
+}

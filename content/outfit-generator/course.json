@@ -1,0 +1,1051 @@
+{
+  "slug": "outfit-generator",
+  "translations": {
+    "fr": {
+      "title": "Mon générateur de tenues",
+      "summary": "Fabrique un générateur de tenues : un Raspberry Pi 3 vissé derrière un écran tactile de 7 pouces, posé sur un pied imprimé en PLA, qui te propose un haut, un bas et des chaussures tirés au hasard parmi tes propres vêtements. Tu montes l’ordinateur débranché, tu vérifies une cote au pied à coulisse, tu ranges tes photos dans des dossiers, puis tu écris ton premier programme en Python et tes boutons tactiles. Le générateur sert le matin, une minute, pour t’aider à décider : c’est toujours toi qui choisis. L’adulte s’occupe de la prise, de l’imprimante et des photos, prises avec son téléphone ; il allume le matin, et il coupe tout après l’usage et le soir. Tes photos restent dans le Pi, hors d’Internet. Conseillé avant : « Lire un pied à coulisse », « Mesurer trois fois », « Ma première impression » et « Les règles de sécurité électrique »."
+    },
+    "en": {
+      "title": "My outfit generator",
+      "summary": "Build an outfit generator: a Raspberry Pi 3 screwed behind a 7-inch touch screen, standing on a PLA printed stand, which suggests a top, a bottom and shoes drawn at random from your own clothes. You assemble the computer unplugged, check a dimension with a calliper, sort your photos into folders, then write your first program in Python and your touch buttons. The generator is used in the morning, for one minute, to help you decide: you always choose. The adult takes care of the socket, the printer and the photos, taken with their phone; they switch on in the morning, and they switch everything off after use and in the evening. Your photos stay in the Pi, off the Internet. Recommended first: “Read a calliper”, “Measure three times”, “My first print” and “Electrical safety rules”."
+    }
+  },
+  "audience": {
+    "minAge": 11
+  },
+  "modules": [
+    {
+      "slug": "build-the-generator",
+      "translations": {
+        "fr": {
+          "title": "Fabriquer le générateur"
+        },
+        "en": {
+          "title": "Build the generator"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "assemble-pi-and-screen",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Monter mon Pi derrière l’écran",
+              "summary": "Branche l’écran tactile au Raspberry Pi 3 débranché, avec sa nappe et son câble rouge et noir, puis visse le Pi au dos de l’écran. L’adulte l’allume : tu touches le menu, puis tu éteins proprement.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : la carte microSD",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nMatériel : Raspberry Pi 3 (B ou B+) ; Touch Display 2 officiel de 7 pouces (deux nappes, câble rouge et noir, 8 vis M2.5) ; alimentation officielle micro-USB 5,1 V 2,5 A ; carte microSD de 32 Go ; multiprise à interrupteur ; tournevis cruciforme pour M2.5 ; clavier et souris USB ; chiffon ; bol à couvercle ; pile de livres ; carnet. Raspberry Pi déclare l’écran compatible avec « Raspberry Pi B+ and later ».\n\nAvec Raspberry Pi Imager, écrivez Raspberry Pi OS avec bureau, en 64 bits. Personnalisation : nom d’hôte neutre (atelier-pi), utilisateur neutre (atelier), jamais le prénom de l’enfant, mot de passe gardé pour vous, fuseau horaire et clavier. Imager préremplit souvent le Wi-Fi de votre ordinateur et le garde pour les gravures suivantes : effacez le nom et le mot de passe du réseau (vérifiez les libellés). SSH reste désactivé.\n\nPuis, sur l’ordinateur, ouvrez la partition bootfs de la carte et ajoutez à la fin du fichier config.txt :\ndtoverlay=disable-wifi\ndtoverlay=disable-bt\nCes réglages officiels coupent le Wi-Fi et le Bluetooth. Sans eux, n’importe qui pourrait rejoindre un réseau depuis l’icône réseau, sans mot de passe d’administration. L’Ethernet reste possible pour les mises à jour. Glissez la carte dans le Pi débranché."
+                },
+                {
+                  "title": "Pour l’adulte, avant la séance : la prise, la liste et la fiche d’urgence",
+                  "instruction": "Pour l’adulte. Le secteur reste votre geste. Branchez la multiprise à interrupteur dans une prise murale, hors de portée des pieds, puis le bloc officiel dans la multiprise, interrupteur sur arrêt. Le Pi 3 n’a pas de bouton : il démarre quand le courant arrive et, après l’arrêt par le menu, ne redémarre qu’en coupant puis en rétablissant le courant. Table plate, dure, non conductrice et sèche, loin de l’eau.\n\nListe d’avant la mise sous tension, à refaire à chaque allumage, même le matin. Vous vérifiez :\n- que l’écran n’est ni fêlé ni cassé ;\n- que la nappe et le câble rouge et noir sont en place ;\n- que rien ne touche la carte ;\n- que le pied est stable et que rien ne couvre le Pi ;\n- que la surface est sèche ;\n- qu’un adulte est à la maison.\nAprès un arrêt pour chaleur, odeur, fumée, verre cassé ou liquide renversé, on ne rallume pas le jour même : cherchez la cause, Pi refroidi et débranché, puis refaites toute la liste avec l’enfant.\n\nIncident : coupez l’interrupteur de la multiprise, puis retirez du mur la fiche de la multiprise en la tenant, jamais par le câble. Ne saisissez pas le bloc s’il est très chaud ou s’il fume, et ne touchez pas la carte. Fumée qui continue ou flamme : ligne « Flammes » de la fiche d’urgence. N’ouvrez jamais le bloc.\n\nVerre cassé : multiprise coupée, gants de ménage, morceaux et écran dans un carton. Coupure par le verre : n’enlevez pas un éclat planté et n’appuyez pas dessus ; appelez le 15 (ou le 112). Sans éclat, appuyez fort sur la plaie avec un linge propre, sans relâcher, 10 minutes. Appelez le 15 ou le 112 si ça saigne encore, si ça saigne beaucoup ou en jet. Plaie profonde, à la main ou près de l’œil : consultez tout de suite (médecin ou urgences). Ajoutez cette ligne à la main sur la fiche d’urgence, avec l’endroit de la multiprise du générateur.\n\nLa fiche d’urgence des parcours imprimante sert ici : vérifiez qu’elle est à jour et affichée, sinon préparez-la avec l’étape « Pour l’adulte, avant la séance : la fiche d’urgence » de la leçon « Faire connaissance avec l’imprimante ». Rangez les vis hors de portée des enfants de moins de 3 ans."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : brancher l’écran tactile à ton Raspberry Pi 3, visser le Pi au dos de l’écran, puis le voir démarrer. Un Raspberry Pi est un petit ordinateur complet, sur une carte de 85 × 56 mm. À la fin du parcours, ce sera ton générateur de tenues.\n\nPour l’adulte : restez à côté pendant tout le montage. Laissez l’enfant brancher lui-même, Pi débranché. Une question à poser : « Pourquoi, à ton avis, branche-t-on tout avant d’allumer ? »"
+                },
+                {
+                  "title": "Sécurité : le Pi, son bloc et l’écran en verre",
+                  "instruction": "Lis ces règles à voix haute avec l’adulte.\n- Dans « Les règles de sécurité électrique », tu as appris : « Jamais de prise murale ni de secteur » et « jamais de chargeur ni de batterie externe ». Ces règles restent vraies pour tous tes montages.\n- Une seule exception : le bloc officiel de ce Pi. Il transforme le courant dangereux de la prise en 5 volts. L’adulte le branche, l’allume et le coupe. Un autre bloc ou un chargeur de téléphone n’est pas l’exception.\n- Toi, tu restes du côté 5 V : l’écran, le Pi, le clavier, la souris. Tu ne touches ni la prise, ni la multiprise, ni le bloc, ni son câble. Le Pi n’est jamais allumé sans surveillance.\n- Tu branches la nappe et le câble de l’écran seulement Pi débranché, l’adulte à côté, en tenant les cartes par les bords.\n- Quand le Pi est allumé, tu ne touches pas la carte au dos de l’écran : elle peut être chaude, même juste après l’arrêt. Tu ne branches et tu ne débranches rien.\n- Les vis vont dans le bol fermé.\n- Dos contre le dossier, écran à une longueur de bras. Mal aux yeux, à la tête ou au dos : on s’arrête.\nL’écran est en verre : fêlé ou cassé, tu n’y touches plus et tu appelles l’adulte, car le verre cassé coupe. Tu t’es coupé, même un peu : tu le dis tout de suite. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. Un éclair ou un thermomètre en haut de l’écran (vérifie sur ton écran), une image noire ou bizarre : tu ne touches ni la nappe ni les fils et tu appelles l’adulte.\n\nSi le Pi, l’écran ou le bloc chauffe fort, sent le brûlé ou fume, si un liquide se renverse dessus, si ça crépite ou si tu vois une étincelle : ne touche plus rien, éloigne-toi et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. Si la fumée continue ou si tu vois une flamme, tu sors de la pièce sans rien emporter et tu appelles l’adulte : il suit la fiche d’urgence.\n\nMontre du doigt la fiche d’urgence."
+                },
+                {
+                  "title": "Préparer la table",
+                  "instruction": "Pose le chiffon à plat et l’écran dessus, côté verre contre le chiffon : tu vois son dos. Mets les vis dans le bol et ferme-le. Avec l’adulte, vérifiez que le câble micro-USB n’est pas dans le Pi."
+                },
+                {
+                  "title": "Brancher la nappe",
+                  "instruction": "Une nappe est un ruban plat et souple qui porte des fils très fins. Prends celle dont les deux bouts ont la même largeur : c’est la nappe 15 vers 15 broches. L’autre ne sert pas au Pi 3 : range-la.\n\nSur l’écran, ouvre doucement le petit loquet. Glisse la nappe bien droite, contacts métalliques vers le haut, à l’opposé de l’écran, et referme. Sur le Pi, cherche le connecteur marqué DISPLAY, pas celui marqué CAMERA. Soulève son loquet, glisse l’autre bout, contacts tournés vers les prises USB et Ethernet, et referme. Si ça résiste, arrête-toi et appelle l’adulte. La nappe fait une boucle souple : jamais pliée, jamais pincée."
+                },
+                {
+                  "title": "Brancher le câble rouge et noir",
+                  "instruction": "Ce câble apporte le 5 V du Pi à l’écran. Branche son petit bout dans la prise J1 de l’écran.\n\nTourne le Pi, prises USB et Ethernet vers le bas. Le connecteur GPIO est la double rangée de 40 broches dorées. Le gros bout du câble va en haut à droite, sur la rangée du bord : fil rouge sur la broche 2, fil noir sur la broche 6. Avant que tu enfonces quoi que ce soit, l’adulte vérifie avec toi sur le guide officiel de l’écran : un câble mal branché peut l’abîmer."
+                },
+                {
+                  "title": "Visser le Pi",
+                  "instruction": "Tiens le Pi par les bords. Pose-le sur les quatre plots du dos de l’écran, prises USB et Ethernet vers le bas, sans pincer la nappe ni le câble. Visse une vis M2.5 dans chaque trou, à la main, sans forcer : arrête-toi dès qu’elle tient. Une vis qui résiste dès le début entre de travers : dévisse-la et recommence bien droit. Puis branche le clavier et la souris dans deux prises USB."
+                },
+                {
+                  "title": "Allumer, avec l’adulte",
+                  "instruction": "Avec l’adulte, redresse l’écran debout contre la pile de livres, côté verre vers toi, sans que rien ne touche le Pi. Écarte les mains.\n\nPour l’adulte : multiprise coupée, branchez le câble micro-USB dans le Pi. Refaites la liste d’avant la mise sous tension, puis allumez la multiprise.\n\nL’image peut mettre jusqu’à une minute à venir. La toute première fois, le Pi prépare sa carte : il peut redémarrer tout seul une fois et mettre quelques minutes. Attends sans rien débrancher."
+                },
+                {
+                  "title": "Toucher le menu, puis éteindre",
+                  "instruction": "Quand le bureau apparaît, touche du doigt l’icône du menu, en haut à gauche (vérifie sur ton écran). Le menu s’ouvre. Un doigt suffit : on n’appuie pas fort sur le verre.\n\nPuis éteins le Pi par le menu, avec « Éteindre » (vérifie le nom sur ton écran). L’adulte coupe la multiprise quand l’écran est noir et que le voyant vert du Pi ne clignote plus. On éteint par le menu pour protéger la carte microSD."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Invente un nom pour ton générateur, sans ton prénom, et écris-le en haut d’une page du carnet."
+                },
+                {
+                  "title": "Pause d’écran",
+                  "instruction": "Lève-toi et regarde loin par la fenêtre pendant une minute. Range le tournevis et le bol de vis hors de portée des petits."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le Pi est vissé au dos de l’écran par 4 vis. La nappe n’est ni pliée ni pincée. Le fil rouge est sur la broche 2 et le noir sur la broche 6. Le bureau s’est affiché en hauteur, en portrait, et un toucher a ouvert le menu. Après l’arrêt, l’écran est noir et la multiprise est coupée.\n\nRaconte à l’adulte, si tu veux : quel branchement t’a demandé le plus d’attention, et pourquoi ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Mount my Pi behind the screen",
+              "summary": "Connect the touch screen to the unplugged Raspberry Pi 3, with its ribbon cable and its red and black cable, then screw the Pi onto the back of the screen. The adult switches it on: you touch the menu, then shut it down properly.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the microSD card",
+                  "instruction": "For the adult. Read this step on your own, before the session: it does not count in the lesson time.\n\nEquipment: Raspberry Pi 3 (B or B+); official 7-inch Touch Display 2 (two ribbon cables, red and black cable, 8 M2.5 screws); official micro USB power supply, 5.1 V 2.5 A; 32 GB microSD card; switched power strip; cross-head screwdriver for M2.5; USB keyboard and mouse; cloth; bowl with a lid; pile of books; notebook. Raspberry Pi states that the screen works with “Raspberry Pi B+ and later”.\n\nWith Raspberry Pi Imager, write Raspberry Pi OS with desktop, 64-bit. Customisation: neutral host name (workshop-pi), neutral user (workshop), never the child’s first name, a password you keep to yourself, time zone and keyboard. Imager often pre-fills your computer’s Wi-Fi and keeps it for later writes: delete the network name and password (check the labels). SSH stays disabled.\n\nThen, on the computer, open the card’s bootfs partition and add at the end of the config.txt file:\ndtoverlay=disable-wifi\ndtoverlay=disable-bt\nThese official settings switch off Wi-Fi and Bluetooth. Without them, anyone could join a network from the network icon, with no administrator password. Ethernet is still possible for updates. Slide the card into the unplugged Pi."
+                },
+                {
+                  "title": "For the adult, before the session: the socket, the list and the emergency sheet",
+                  "instruction": "For the adult. Mains power stays your task. Plug the switched power strip into a wall socket, out of reach of feet, then the official power supply into the power strip, switch off. The Pi 3 has no button: it starts when power arrives and, after shutting down from the menu, only restarts when you switch the power off and on again. Flat, hard, non-conductive and dry table, away from water.\n\nBefore-power-on list, to go through at every switch-on, even in the morning. You check:\n- that the screen is neither cracked nor broken;\n- that the ribbon cable and the red and black cable are in place;\n- that nothing touches the board;\n- that the stand is stable and nothing covers the Pi;\n- that the surface is dry;\n- that an adult is at home.\nAfter a stop for heat, a smell, smoke, broken glass or a spilt liquid, we do not switch on again the same day: look for the cause, with the Pi cooled down and unplugged, then go through the whole list again with the child.\n\nIncident: switch off the power strip, then pull the power strip’s plug out of the wall, holding the plug, never by the cable. Do not grab the power supply if it is very hot or smoking, and do not touch the board. Smoke that goes on or a flame: “Flames” line of the emergency sheet. Never open the power supply.\n\nBroken glass: power strip off, household gloves, pieces and screen in a cardboard box. Cut from the glass: do not remove a shard stuck in the wound and do not press on it; call 15 (or 112). With no shard, press hard on the wound with a clean cloth, without letting go, for 10 minutes. Call 15 or 112 if it is still bleeding, if it bleeds a lot or spurts. Deep wound, on the hand or near the eye: see a doctor straight away (doctor or emergency department). Add this line by hand to the emergency sheet, with the place of the generator’s power strip.\n\nThe emergency sheet from the printer courses is used here: check that it is up to date and posted, otherwise prepare it with the step “For the adult, before the session: the emergency sheet” in the lesson “Say hello to the printer”. Keep the screws out of reach of children under 3."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: connect the touch screen to your Raspberry Pi 3, screw the Pi onto the back of the screen, then watch it start. A Raspberry Pi is a small complete computer, on a board of 85 × 56 mm. At the end of the course, it will be your outfit generator.\n\nFor the adult: stay beside the child during the whole assembly. Let them do the connecting themselves, with the Pi unplugged. A question to ask: “Why do you think we connect everything before switching on?”"
+                },
+                {
+                  "title": "Safety: the Pi, its power supply and the glass screen",
+                  "instruction": "Read these rules aloud with the adult.\n- In “Electrical safety rules”, you learned: “Never a wall socket or mains power” and “never a charger or a power bank”. These rules stay true for all your circuits.\n- A single exception: the official power supply of this Pi. It turns the socket’s dangerous current into 5 volts. The adult plugs it in, switches it on and off. Another power supply or a phone charger is not the exception.\n- You stay on the 5 V side: the screen, the Pi, the keyboard, the mouse. You touch neither the socket, nor the power strip, nor the power supply, nor its cable. The Pi is never switched on unsupervised.\n- You connect the ribbon cable and the screen’s cable only with the Pi unplugged, the adult beside you, holding the boards by the edges.\n- When the Pi is on, you do not touch the board on the back of the screen: it can be hot, even just after shutdown. You plug in nothing and unplug nothing.\n- The screws go in the closed bowl.\n- Back against the chair, screen at arm’s length. Sore eyes, head or back: we stop.\nThe screen is made of glass: if it is cracked or broken, you do not touch it any more and you call the adult, because broken glass cuts. You cut yourself, even a little: you say so straight away. We stop there for today. It is never your fault. A lightning bolt or a thermometer at the top of the screen (check on your screen), a black or strange picture: you touch neither the ribbon cable nor the wires and you call the adult.\n\nIf the Pi, the screen or the power supply gets very hot, smells of burning or smokes, if a liquid spills on it, if it crackles or if you see a spark: stop touching anything, move away and call the adult. We stop there for today. It is never your fault. If the smoke goes on or if you see a flame, you leave the room without taking anything and you call the adult: they follow the emergency sheet.\n\nPoint to the emergency sheet."
+                },
+                {
+                  "title": "Prepare the table",
+                  "instruction": "Lay the cloth flat and the screen on it, glass side against the cloth: you see its back. Put the screws in the bowl and close it. With the adult, check that the micro USB cable is not in the Pi."
+                },
+                {
+                  "title": "Connect the ribbon cable",
+                  "instruction": "A ribbon cable is a flat, flexible strip that carries very thin wires. Take the one whose two ends have the same width: it is the 15-way to 15-way cable. The other one is not for the Pi 3: put it away.\n\nOn the screen, gently open the small latch. Slide the cable in straight, metal contacts facing up, away from the screen, and close it. On the Pi, find the connector marked DISPLAY, not the one marked CAMERA. Lift its latch, slide the other end in, contacts facing the USB and Ethernet ports, and close it. If it resists, stop and call the adult. The ribbon cable makes a soft loop: never folded, never pinched."
+                },
+                {
+                  "title": "Connect the red and black cable",
+                  "instruction": "This cable brings the Pi’s 5 V to the screen. Plug its small end into the screen’s J1 socket.\n\nTurn the Pi, USB and Ethernet ports facing down. The GPIO header is the double row of 40 gold pins. The big end of the cable goes at the top right, on the row along the edge: red wire on pin 2, black wire on pin 6. Before you push anything on, the adult checks with you on the screen’s official guide: a cable connected the wrong way can damage it."
+                },
+                {
+                  "title": "Screw the Pi on",
+                  "instruction": "Hold the Pi by the edges. Put it on the four posts on the back of the screen, USB and Ethernet ports facing down, without pinching the ribbon cable or the wire. Drive one M2.5 screw into each hole, by hand, without forcing: stop as soon as it holds. A screw that resists from the start is going in crooked: unscrew it and start again straight. Then plug the keyboard and the mouse into two USB ports."
+                },
+                {
+                  "title": "Switch on, with the adult",
+                  "instruction": "With the adult, stand the screen up against the pile of books, glass side towards you, with nothing touching the Pi. Move your hands away.\n\nFor the adult: with the power strip off, plug the micro USB cable into the Pi. Go through the before-power-on list again, then switch the power strip on.\n\nThe picture can take up to one minute to appear. The very first time, the Pi prepares its card: it may restart by itself once and take a few minutes. Wait without unplugging anything."
+                },
+                {
+                  "title": "Touch the menu, then shut down",
+                  "instruction": "When the desktop appears, touch the menu icon with your finger, at the top left (check on your screen). The menu opens. One finger is enough: we do not press hard on the glass.\n\nThen shut the Pi down from the menu, with “Shutdown” (check the name on your screen). The adult switches off the power strip when the screen is black and the Pi’s green light has stopped blinking. We shut down from the menu to protect the microSD card."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Make up a name for your generator, without your first name, and write it at the top of a notebook page."
+                },
+                {
+                  "title": "Screen break",
+                  "instruction": "Stand up and look far away through the window for one minute. Put the screwdriver and the bowl of screws out of reach of little ones."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The Pi is screwed onto the back of the screen with 4 screws. The ribbon cable is neither folded nor pinched. The red wire is on pin 2 and the black one on pin 6. The desktop appeared upright, in portrait, and a touch opened the menu. After shutdown, the screen is black and the power strip is off.\n\nTell the adult, if you like: which connection needed the most attention, and why?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "measure-and-print-stand",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Mesurer et imprimer mon pied",
+              "summary": "Mesure au pied à coulisse l’entraxe des pattes d’angle du dos de l’écran et compare-le à la cote du fabricant. Puis sois copilote de l’impression du pied en PLA, lancée par l’adulte.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : le fichier du pied",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nChoisissez un pied existant pour le Touch Display 2 de 7 pouces, à imprimer en PLA, et lisez sa licence dans votre navigateur : elle doit permettre l’usage personnel. Le pied :\n- se visse sur les quatre pattes d’angle du dos de l’écran ;\n- laisse le dos ouvert : rien ne touche la carte du Pi (« ne le couvrez pas », demande Raspberry Pi) ;\n- laisse entrer la fiche micro-USB sans la plier ni la faire forcer contre une jambe : il n’y a que quelques millimètres de marge ;\n- a une jambe arrière qui dépasse l’aplomb du haut de l’écran.\nLa nappe ne passe jamais dans le pied. Essayez une vis fournie dans une patte d’angle : aucune source officielle ne dit si elles sont taraudées pour du M2.5. Si la vis ne prend pas, ne forcez pas et changez de pied ou de vis.\n\nL’impression suit « Ma première impression » : PLA uniquement, Centauri Carbon 2, plaque PEI texturée ; vous êtes l’opérateur et l’enfant est copilote. Vérifiez que la fiche d’urgence est affichée. Si l’enfant est asthmatique, demandez l’avis de son médecin ; pendant l’impression et l’aération, il attend dans une autre pièce."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : vérifier par la mesure que le pied ira sur ton écran, puis regarder l’adulte lancer son impression. Une cote est une dimension écrite avec son unité, comme 140 mm. L’entraxe est la distance entre les centres de deux trous.\n\nPour l’adulte : avant la mesure, demandez à l’enfant quel nombre il prévoit. Reprenez « Mesurer trois fois » si besoin."
+                },
+                {
+                  "title": "Sécurité : mesurer l’écran débranché",
+                  "instruction": "Le Pi est éteint et la multiprise coupée. L’adulte débranche le câble micro-USB et le vérifie avec toi : on ne mesure et on ne visse jamais un appareil branché. Tu poses l’écran côté verre sur le chiffon. Tu tiens le pied à coulisse par la règle, jamais par les becs. Les becs pointus rayent : tu ne les frottes ni sur la carte du Pi ni sur le verre. Avant de poser l’outil, tu refermes les becs. Petites pièces et chutes rangées : un petit enfant pourrait les avaler."
+                },
+                {
+                  "title": "Mesurer l’entraxe",
+                  "instruction": "Au dos de l’écran, repère les quatre pattes d’angle, près des coins, avec un trou chacune. Écris d’abord le nombre que tu prévois.\n\nEntre les deux pattes du haut, glisse les petits becs du haut dans les deux trous, la règle tournée vers l’extérieur de l’écran, et écarte-les jusqu’aux bords les plus éloignés. Note la valeur. Le trou fait 2,0 mm de diamètre : mesure-le si les becs y entrent, sinon prends 2,0 mm. Entraxe = valeur moins diamètre. Fais-le trois fois.\n\nMesure une fois la hauteur de la même façon, entre une patte du haut et celle du dessous, la règle toujours vers l’extérieur : elle ne touche pas le Pi."
+                },
+                {
+                  "title": "Comparer à la cote",
+                  "instruction": "Compare avec la cote du fabricant : environ 70,7 mm sur la largeur et 140 mm sur la hauteur. Raspberry Pi donne ses dessins « à titre indicatif » et demande de mesurer le vrai produit : c’est ce que tu viens de faire. Écris l’écart. Quelques dixièmes de millimètre, c’est normal."
+                },
+                {
+                  "title": "Sécurité : l’imprimante, l’adulte aux commandes",
+                  "instruction": "Tu ne touches pas l’écran ni les boutons de l’imprimante : c’est l’adulte qui le fait. Toi, tu lis l’écran et tu lui dis ce que tu vois. Lis à voix haute avec lui les règles de l’atelier :\n1. Porte fermée, mains dehors, pendant que la machine chauffe ou imprime : elle brûle et elle bouge. C’est l’adulte qui ouvre la porte.\n2. Je lis l’écran avant de toucher : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C. Une machine éteinte peut encore être chaude.\n3. Fumée, odeur de brûlé ou bruit bizarre : je sors de la pièce et j’appelle l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance.\n\nEt aussi :\n- Je me brûle ou j’ai quelque chose dans l’œil : je le dis tout de suite. Ce n’est jamais une faute.\n- 20 premières minutes : pas le nez devant, la machine rejette alors le plus de poussières. Après, on aère.\n- Pas d’impression la nuit ni sans adulte à la maison.\n\nMontre du doigt la fiche d’urgence."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis la couleur de ton pied parmi les bobines de PLA que l’adulte te propose. Le changement de bobine est un geste d’adulte. Écris ta couleur dans le carnet."
+                },
+                {
+                  "title": "Regarder et trancher",
+                  "instruction": "Dos contre le dossier, écran à une longueur de bras. Mal aux yeux, à la tête ou au dos : on s’arrête. L’adulte ouvre le fichier du pied dans le trancheur. Fais tourner le modèle avec lui : où ira l’écran, où passera la fiche micro-USB ? Vérifiez les réglages de « Ma première impression » : Centauri Carbon 2, PLA, plaque PEI texturée. Tranchez et note la durée prévue. Tu ne cliques pas sur « Imprimer » : c’est l’adulte qui envoie."
+                },
+                {
+                  "title": "Envoyer et lancer",
+                  "instruction": "Avant de lancer, vérifiez ensemble : buse sous 45 °C, plateau sous 40 °C, tôle propre, face texturée vers le haut et bien à plat, porte fermée, mains dehors, et un adulte devant la machine. Lis le nom du fichier à voix haute, sans toucher l’écran de la machine. Puis tu recules, et l’adulte lance lui-même l’impression.\n\nPour l’adulte : envoyez et lancez comme dans « Lancer et regarder la première couche ». Si la première couche se décolle, arrêtez et suivez cette leçon ; avant toute relance, refaites toute la liste."
+                },
+                {
+                  "title": "Pendant l’impression",
+                  "instruction": "Regarde la première couche un court moment à travers la vitre, sans coller ton visage, puis éloigne-toi. Une bonne première couche est continue et bien collée. Un adulte reste à la maison jusqu’à la fin, et on aère. Tu poseras l’écran sur son pied à la prochaine leçon, pied froid."
+                },
+                {
+                  "title": "Pause d’écran",
+                  "instruction": "Lève-toi et regarde loin par la fenêtre pendant une minute. Range le pied à coulisse, becs fermés."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le carnet contient tes trois mesures sur la largeur et ta mesure sur la hauteur, environ 70,7 mm et 140 mm, avec l’écart à la cote du fabricant. L’impression du pied a été lancée par l’adulte après la liste complète, et sa première couche est continue. Si elle a raté, le carnet dit pourquoi : ça arrive à tout le monde.\n\nRaconte à l’adulte, si tu veux : pourquoi le fabricant demande-t-il de mesurer le vrai produit ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Measure and print my stand",
+              "summary": "Measure with a calliper the spacing of the corner lugs on the back of the screen and compare it with the maker’s dimension. Then be the co-pilot of the PLA stand’s print, started by the adult.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the stand file",
+                  "instruction": "For the adult. Read this step on your own, before the session: it does not count in the lesson time.\n\nChoose an existing stand for the 7-inch Touch Display 2, to print in PLA, and read its licence in your browser: it must allow personal use. The stand:\n- screws onto the four corner lugs on the back of the screen;\n- leaves the back open: nothing touches the Pi’s board (“do not cover it”, Raspberry Pi asks);\n- lets the micro USB plug in without bending it or forcing it against a leg: there are only a few millimetres to spare;\n- has a rear leg that reaches beyond the top of the screen.\nThe ribbon cable never goes through the stand. Try one supplied screw in a corner lug: no official source says whether they are threaded for M2.5. If the screw does not bite, do not force it, and change the stand or the screws.\n\nThe print follows “My first print”: PLA only, Centauri Carbon 2, textured PEI plate; you are the operator and the child is the co-pilot. Check that the emergency sheet is posted. If the child has asthma, ask their doctor; during the print and the airing, they wait in another room."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: check by measuring that the stand will fit your screen, then watch the adult start its print. A dimension is a size written with its unit, like 140 mm. The hole spacing is the distance between the centres of two holes.\n\nFor the adult: before measuring, ask the child which number they expect. Go over “Measure three times” if needed."
+                },
+                {
+                  "title": "Safety: measure the unplugged screen",
+                  "instruction": "The Pi is shut down and the power strip off. The adult unplugs the micro USB cable and checks it with you: we never measure or screw an appliance that is plugged in. You lay the screen glass side on the cloth. You hold the calliper by the beam, never by the jaws. The pointed jaws scratch: you rub them neither on the Pi’s board nor on the glass. Before putting the tool down, you close the jaws. Small parts and offcuts put away: a little child could swallow them."
+                },
+                {
+                  "title": "Measure the hole spacing",
+                  "instruction": "On the back of the screen, find the four corner lugs, near the corners, each with a hole. First write the number you expect.\n\nBetween the two top lugs, slide the small upper jaws into the two holes, the beam turned towards the outside of the screen, and open them to the farthest edges. Write the value down. The hole is 2.0 mm in diameter: measure it if the jaws fit in, otherwise take 2.0 mm. Spacing = value minus diameter. Do it three times.\n\nMeasure the height once in the same way, between a top lug and the one below it, the beam still turned outwards: it does not touch the Pi."
+                },
+                {
+                  "title": "Compare with the dimension",
+                  "instruction": "Compare with the maker’s dimension: about 70.7 mm across the width and 140 mm along the height. Raspberry Pi gives its drawings “for guidance only” and asks you to measure the real product: that is what you have just done. Write the difference. A few tenths of a millimetre is normal."
+                },
+                {
+                  "title": "Safety: the printer, the adult at the controls",
+                  "instruction": "You do not touch the printer’s screen or buttons: the adult does. You read the screen and tell them what you see. Read the workshop rules aloud with them:\n1. Door closed, hands out, while the machine heats up or prints: it burns and it moves. The adult opens the door.\n2. I read the screen before touching: no print running, nozzle below 45 °C, bed below 40 °C. A machine that is switched off can still be hot.\n3. Smoke, a burning smell or a strange noise: I leave the room and call the adult. They unplug the machine at the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade. After that, nothing is restarted during the session.\n\nAnd also:\n- I burn myself or something gets in my eye: I say so straight away. It is never my fault.\n- First 20 minutes: no nose in front, the machine gives off the most dust then. Afterwards, we air the room.\n- No printing at night or without an adult at home.\n\nPoint to the emergency sheet."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose the colour of your stand from the PLA spools the adult offers you. Changing the spool is an adult task. Write your colour in the notebook."
+                },
+                {
+                  "title": "Look and slice",
+                  "instruction": "Back against the chair, screen at arm’s length. Sore eyes, head or back: we stop. The adult opens the stand file in the slicer. Rotate the model with them: where will the screen go, where will the micro USB plug pass? Check the settings from “My first print”: Centauri Carbon 2, PLA, textured PEI plate. Slice and write down the planned time. You do not click “Print”: the adult sends it."
+                },
+                {
+                  "title": "Send and start",
+                  "instruction": "Before starting, check together: nozzle below 45 °C, bed below 40 °C, clean sheet, textured side up and lying flat, door closed, hands out, and an adult in front of the machine. Read the file name aloud, without touching the machine’s screen. Then you step back, and the adult starts the print themselves.\n\nFor the adult: send and start as in “Start and watch the first layer”. If the first layer comes loose, stop and follow that lesson; before any restart, go through the whole list again."
+                },
+                {
+                  "title": "During the print",
+                  "instruction": "Watch the first layer for a short moment through the glass, without pressing your face against it, then move away. A good first layer is continuous and well stuck down. An adult stays at home until the end, and the room is aired. You will put the screen on its stand in the next lesson, with the stand cold."
+                },
+                {
+                  "title": "Screen break",
+                  "instruction": "Stand up and look far away through the window for one minute. Put the calliper away, jaws closed."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The notebook has your three measurements across the width and your measurement along the height, about 70.7 mm and 140 mm, with the difference from the maker’s dimension. The stand’s print was started by the adult after the whole list, and its first layer is continuous. If it failed, the notebook says why: it happens to everyone.\n\nTell the adult, if you like: why does the maker ask you to measure the real product?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "fix-screen-on-stand",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Poser l’écran sur son pied",
+              "summary": "Mesure l’entraxe des trous du pied imprimé et compare-le à celui de l’écran. Puis visse l’écran sur son pied, Pi débranché, et vérifie qu’il tient debout sans basculer.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : visser l’écran sur son pied et vérifier qu’il tient debout. La réussite : les quatre vis entrent à la main, sans forcer.\n\nPour l’adulte : avant la séance, décollez le pied quand le plateau est sous 40 °C et ébavurez-le vous-même, lunettes de protection sur le nez ; jetez les chutes."
+                },
+                {
+                  "title": "Sécurité : poser l’écran sur son pied",
+                  "instruction": "Le Pi est éteint et la multiprise coupée. L’adulte débranche le câble micro-USB et le vérifie avec toi : on ne mesure et on ne visse jamais un appareil branché. Tu poses l’écran côté verre sur le chiffon. La nappe ne passe jamais dans le pied et n’est jamais pliée. Les vis vont dans le bol fermé. Une vis qui résiste : tu t’arrêtes et tu appelles l’adulte. Petites pièces et chutes rangées : un petit enfant pourrait les avaler.\n\nOn ne porte jamais l’écran par son pied : on le porte à deux mains, par les bords de l’écran, Pi éteint et débranché. On n’essuie l’écran qu’éteint et débranché, avec un chiffon sec.\n\nL’écran est en verre : il peut se briser. S’il est fêlé ou cassé, tu n’y touches plus et tu appelles l’adulte : le verre cassé coupe. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. Tu t’es coupé, même un peu : tu le dis tout de suite. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute."
+                },
+                {
+                  "title": "Mesurer le pied",
+                  "instruction": "Mesure l’entraxe des trous du pied comme sur l’écran : petits becs dans deux trous, valeur moins le diamètre d’un trou, que tu mesures. Compare avec ton entraxe de l’écran, noté dans le carnet. Un écart de plus de 0,5 mm est une alerte : montre-le à l’adulte avant de visser."
+                },
+                {
+                  "title": "Visser l’écran sur son pied",
+                  "instruction": "Pose le pied sur le dos de l’écran, trous en face des quatre pattes d’angle, sans toucher la carte du Pi. Visse à la main, sans forcer, en croix : un coin, puis le coin opposé. Arrête-toi dès que chaque vis tient. Vérifie : rien ne touche la carte, et la nappe n’est ni pincée ni pliée."
+                },
+                {
+                  "title": "Essayer la stabilité et la fiche",
+                  "instruction": "Avec l’adulte, pose l’ensemble debout. Appuie doucement du bout du doigt en haut de l’écran : il ne doit pas basculer.\n\nPour l’adulte : branchez le câble micro-USB dans le Pi, multiprise toujours coupée. La fiche entre sans frotter contre une jambe ni plier son câble. Si elle force, retirez-la : on change de pied, ou vous choisissez une fiche coudée."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Montre du doigt à l’adulte où le câble micro-USB devrait passer pour ne pas tirer sur le Pi : c’est lui qui le pose. Écris dans le carnet le nombre de vis et ton écart d’entraxe."
+                },
+                {
+                  "title": "Pause d’écran",
+                  "instruction": "Pas d’écran allumé aujourd’hui : lève-toi et étire-toi. Range le pied à coulisse, becs fermés, et le bol de vis hors de portée des petits."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Les quatre vis sont entrées à la main, sans forcer. L’écran tient debout sur son pied et ne bascule pas quand on appuie doucement en haut. La fiche micro-USB entre sans toucher une jambe. Le carnet contient l’entraxe du pied et son écart avec celui de l’écran.\n\nRaconte à l’adulte, si tu veux : qu’aurais-tu fait si une vis avait résisté ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Put the screen on its stand",
+              "summary": "Measure the hole spacing of the printed stand and compare it with the screen’s. Then screw the screen onto its stand, with the Pi unplugged, and check that it stands up without tipping over.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: screw the screen onto its stand and check that it stands up. Success: the four screws go in by hand, without forcing.\n\nFor the adult: before the session, remove the stand when the bed is below 40 °C and deburr it yourself, wearing safety glasses; throw the offcuts away."
+                },
+                {
+                  "title": "Safety: put the screen on its stand",
+                  "instruction": "The Pi is shut down and the power strip off. The adult unplugs the micro USB cable and checks it with you: we never measure or screw an appliance that is plugged in. You lay the screen glass side on the cloth. The ribbon cable never goes through the stand and is never folded. The screws go in the closed bowl. A screw that resists: you stop and call the adult. Small parts and offcuts put away: a little child could swallow them.\n\nWe never carry the screen by its stand: we carry it with two hands, by the edges of the screen, with the Pi shut down and unplugged. We only wipe the screen when it is shut down and unplugged, with a dry cloth.\n\nThe screen is made of glass: it can shatter. If it is cracked or broken, you do not touch it any more and you call the adult: broken glass cuts. We stop there for today. It is never your fault. You cut yourself, even a little: you say so straight away. We stop there for today. It is never your fault."
+                },
+                {
+                  "title": "Measure the stand",
+                  "instruction": "Measure the spacing of the stand’s holes as on the screen: small jaws in two holes, value minus the diameter of one hole, which you measure. Compare with your screen spacing, written in the notebook. A difference of more than 0.5 mm is a warning: show it to the adult before screwing."
+                },
+                {
+                  "title": "Screw the screen onto its stand",
+                  "instruction": "Put the stand on the back of the screen, holes facing the four corner lugs, without touching the Pi’s board. Screw by hand, without forcing, crosswise: one corner, then the opposite corner. Stop as soon as each screw holds. Check: nothing touches the board, and the ribbon cable is neither pinched nor folded."
+                },
+                {
+                  "title": "Try the stability and the plug",
+                  "instruction": "With the adult, stand the whole thing up. Press gently with a fingertip at the top of the screen: it must not tip over.\n\nFor the adult: plug the micro USB cable into the Pi, with the power strip still off. The plug goes in without rubbing against a leg or bending its cable. If it forces, take it out: change the stand, or choose an angled plug."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Point out to the adult where the micro USB cable should go so that it does not pull on the Pi: they are the one who lays it. Write in the notebook the number of screws and your spacing difference."
+                },
+                {
+                  "title": "Screen break",
+                  "instruction": "No screen switched on today: stand up and stretch. Put the calliper away, jaws closed, and the bowl of screws out of reach of little ones."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The four screws went in by hand, without forcing. The screen stands on its stand and does not tip over when you press gently at the top. The micro USB plug goes in without touching a leg. The notebook has the stand’s hole spacing and its difference from the screen’s.\n\nTell the adult, if you like: what would you have done if a screw had resisted?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "my-clothes-lists",
+      "translations": {
+        "fr": {
+          "title": "Mes listes de vêtements"
+        },
+        "en": {
+          "title": "My clothes lists"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "photograph-my-clothes",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Mes vêtements en photos",
+              "summary": "Une séance sans écran pour toi : choisis tes listes, pose tes vêtements à plat sur un drap uni et cadre-les avec l’adulte, qui prend les photos avec son téléphone.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : le téléphone",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nLes photos se prennent avec votre téléphone seulement : ni celui de l’enfant, ni une caméra.\n- Coupez la localisation de l’appareil photo : sinon chaque photo garde le lieu où elle a été prise.\n- Coupez la sauvegarde automatique des photos dans votre cloud avant la séance. Si c’est impossible, mettez le téléphone en mode avion de la première photo jusqu’à leur effacement.\n- Copiez les photos sur le Pi et effacez-les du téléphone le jour même, juste après la séance, corbeille comprise : faites avant la séance l’étape « Pour l’adulte, avant la séance : mettre le Pi à jour » de « Une liste par dossier », pour que tout soit prêt.\n- Sur un iPhone, choisissez le format JPEG, « Le plus compatible » (vérifiez sur votre téléphone) : le Pi ne lit pas le HEIC.\n- Le format carré est facultatif : le Pi recadrera les photos.\nGardez une clé USB réservée au générateur.\n\nPréparez un drap ou un grand papier uni et clair, du ruban adhésif de masquage, et laissez l’enfant choisir ses vêtements."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : photographier au moins trois vêtements pour chacune de tes listes. Aujourd’hui, c’est une séance sans écran pour toi : seul le téléphone de l’adulte sert.\n\nPour l’adulte : l’enfant choisit ses vêtements et ses listes ; vous tenez le téléphone. Demandez-lui : « À ton avis, pourquoi ne photographie-t-on que le vêtement ? »"
+                },
+                {
+                  "title": "Sécurité : ce que je photographie",
+                  "instruction": "Tu photographies tes vêtements, pas toi. Une photo peut en dire beaucoup sur une personne et sur sa maison : alors on ne montre que le vêtement.\n- Jamais de personne sur la photo, ni toi ni quelqu’un d’autre, même un bout de bras : on ne porte pas le vêtement pour la photo.\n- Pas de miroir ni de vitre dans l’image : un reflet peut montrer quelqu’un.\n- Pas de fenêtre, d’affiche, de photo de famille ni de pièce qu’on reconnaît : le vêtement, posé à plat sur le drap uni, remplit l’image.\n- Une étiquette avec ton nom ? Tu la retournes avant la photo.\n- Un vêtement avec le nom ou le logo de ton école ou de ton club : tu le retournes, ou tu ne le photographies pas.\n- Pas de prénom dans les noms de fichiers.\n\nLe drap est étalé par terre : personne ne monte sur une chaise ni sur le lit pour photographier. Tes photos iront seulement dans le Pi : ni sur Internet, ni dans Prométhée, ni dans une messagerie."
+                },
+                {
+                  "title": "À toi de choisir : mes listes",
+                  "instruction": "Je te propose trois listes : hauts, bas, chaussures. Tu peux changer un nom ou en ajouter une. Si tu changes un nom, tu l’écriras aussi dans ton programme. Écris tes listes dans le carnet et, sous chacune, au moins trois vêtements, avec un nom court sans accent ni espace : pull-bleu, jean-noir, baskets-blanches."
+                },
+                {
+                  "title": "Préparer le fond",
+                  "instruction": "Étale le drap uni par terre. Avec le ruban adhésif, trace un grand carré : ce sera le cadre de chaque photo. Pose le premier vêtement à plat dans le carré, bien étalé, étiquette retournée."
+                },
+                {
+                  "title": "Photographier mes vêtements",
+                  "instruction": "L’adulte tient son téléphone bien à plat au-dessus du carré. Regarde l’écran du téléphone avec lui : le vêtement remplit le carré, et il n’y a rien d’autre que le drap autour. Si l’adulte te le propose, appuie toi-même sur le bouton de la photo. Change de vêtement et recommence. Coche chaque vêtement photographié dans le carnet."
+                },
+                {
+                  "title": "Vérifier la série avec l’adulte",
+                  "instruction": "Regarde chaque photo avec l’adulte : aucune personne, aucun reflet, aucun nom ni logo d’école ou de club. Celles qui ne vont pas sont effacées, puis refaites.\n\nPour l’adulte : gardez la sauvegarde coupée, ou le mode avion, jusqu’à la copie sur le Pi et l’effacement, le jour même, juste après la séance, corbeille comprise. Suivez l’étape « Pour l’adulte, avant la séance : copier et préparer les photos » de « Une liste par dossier »."
+                },
+                {
+                  "title": "Pause d’écran",
+                  "instruction": "Tu n’as pas utilisé d’écran aujourd’hui : lève-toi, étire-toi et range tes vêtements avec l’adulte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le carnet contient au moins trois listes, avec au moins trois vêtements cochés dans chacune. Chaque photo ne montre qu’un vêtement posé à plat, sans personne, sans reflet, sans nom ni logo.\n\nRaconte à l’adulte, si tu veux : quel vêtement a été le plus difficile à bien cadrer, et pourquoi ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "My clothes in photos",
+              "summary": "A session with no screen for you: choose your lists, lay your clothes flat on a plain sheet and frame them with the adult, who takes the photos with their phone.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the phone",
+                  "instruction": "For the adult. Read this step on your own, before the session: it does not count in the lesson time.\n\nThe photos are taken with your phone only: not the child’s, and not a camera.\n- Switch off location for the camera: otherwise each photo keeps the place where it was taken.\n- Switch off the automatic backup of photos to your cloud before the session. If that is impossible, put the phone in airplane mode from the first photo until they are deleted.\n- Copy the photos onto the Pi and delete them from the phone the same day, just after the session, bin included: do the step “For the adult, before the session: update the Pi” of “One list per folder” before the session, so that everything is ready.\n- On an iPhone, choose the JPEG format, “Most Compatible” (check on your phone): the Pi cannot read HEIC.\n- The square format is optional: the Pi will crop the photos.\nKeep a USB stick reserved for the generator.\n\nPrepare a plain, light-coloured sheet or large paper and masking tape, and let the child choose their clothes."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: photograph at least three pieces of clothing for each of your lists. Today is a session with no screen for you: only the adult’s phone is used.\n\nFor the adult: the child chooses their clothes and their lists; you hold the phone. Ask them: “Why do you think we photograph only the piece of clothing?”"
+                },
+                {
+                  "title": "Safety: what I photograph",
+                  "instruction": "You photograph your clothes, not yourself. A photo can say a lot about a person and their home: so we show only the piece of clothing.\n- Never a person in the photo, neither you nor anyone else, not even a bit of an arm: we do not wear the clothes for the photo.\n- No mirror or window glass in the picture: a reflection can show someone.\n- No window, poster, family photo or recognisable room: the piece of clothing, laid flat on the plain sheet, fills the picture.\n- A label with your name? You turn it over before the photo.\n- A piece of clothing with the name or logo of your school or club: you turn it over, or you do not photograph it.\n- No first name in file names.\n\nThe sheet is spread on the floor: nobody climbs on a chair or on the bed to take photos. Your photos will go only into the Pi: neither on the Internet, nor into Prométhée, nor into a messaging app."
+                },
+                {
+                  "title": "Your choice: my lists",
+                  "instruction": "I suggest three lists: tops, bottoms, shoes. You can change a name or add one. If you change a name, you will also write it in your program. Write your lists in the notebook and, under each one, at least three pieces of clothing, with a short name with no accent and no space: blue-jumper, black-jeans, white-trainers."
+                },
+                {
+                  "title": "Prepare the background",
+                  "instruction": "Spread the plain sheet on the floor. With the tape, mark out a large square: it will be the frame of each photo. Lay the first piece of clothing flat in the square, well spread out, label turned over."
+                },
+                {
+                  "title": "Photograph my clothes",
+                  "instruction": "The adult holds their phone flat above the square. Look at the phone’s screen with them: the piece of clothing fills the square, and there is nothing else but the sheet around it. If the adult offers, press the photo button yourself. Change the piece of clothing and start again. Tick each photographed piece of clothing in the notebook."
+                },
+                {
+                  "title": "Check the batch with the adult",
+                  "instruction": "Look at each photo with the adult: no person, no reflection, no name or school or club logo. The ones that are not right are deleted, then taken again.\n\nFor the adult: keep the backup off, or airplane mode on, until the copy onto the Pi and the deletion, the same day, just after the session, bin included. Follow the step “For the adult, before the session: copy and prepare the photos” of “One list per folder”."
+                },
+                {
+                  "title": "Screen break",
+                  "instruction": "You have not used a screen today: stand up, stretch and put your clothes away with the adult."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The notebook has at least three lists, with at least three pieces of clothing ticked in each. Each photo shows only one piece of clothing laid flat, with no person, no reflection, no name and no logo.\n\nTell the adult, if you like: which piece of clothing was the hardest to frame well, and why?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "one-list-per-folder",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Une liste par dossier",
+              "summary": "L’adulte copie et prépare tes photos sur le Pi. Toi, tu crées un dossier par liste, puis tu renommes et ranges chaque photo dans le dossier de sa liste.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : mettre le Pi à jour",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nMultiprise coupée, branchez le Pi à votre box par un câble Ethernet. Refaites la liste d’avant la mise sous tension, puis allumez la multiprise. Dans le Terminal :\nsudo apt update\nsudo apt full-upgrade\nsudo apt install python3-guizero libimage-exiftool-perl imagemagick\nguizero dessine des fenêtres et des boutons, exiftool lit les informations cachées des photos, imagemagick les prépare. Vérifiez que python3 -c \"import guizero\" n’affiche aucune erreur, puis que sudo -k; sudo true; sudo -k demande le mot de passe. Terminez par sudo -k : une saisie reste valable un moment dans tous les terminaux du compte. Retirez le câble Ethernet et fermez le Terminal avant de rendre le Pi.\n\nRaspberry Pi recommande des mises à jour chaque jour, ou au moins chaque semaine. Ce Pi reste hors réseau : rebranchez le câble au rythme que vous choisissez, par exemple avant chaque séance. C’est un écart assumé."
+                },
+                {
+                  "title": "Pour l’adulte, avant la séance : copier et préparer les photos",
+                  "instruction": "Pour l’adulte. Branchez la clé sur le Pi, puis, dans le Terminal :\nmkdir -p ~/tenues/a-trier\nCopiez les photos de la clé dans ce dossier. Redressez-les, recadrez-les en carré de 600 px et retirez leurs métadonnées :\nmogrify -auto-orient -strip -resize 600x600^ -gravity center -extent 600x600 ~/tenues/a-trier/*\nVérifiez qu’aucune position ne reste :\nexiftool -a -G1 ~/tenues/a-trier | grep -i gps\nRien ne doit s’afficher. La visionneuse d’images redresse les photos toute seule, mais guizero et Pillow ne le font pas : d’où -auto-orient. Éjectez la clé avant de la retirer, puis videz-la. Effacez les photos du téléphone, de sa corbeille, de votre cloud et de sa corbeille : Google Photos et iCloud les gardent 30 jours. Fermez le Terminal. Puis éteignez par le menu et coupez la multiprise."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : ranger tes photos, une liste par dossier. Un fichier est un document rangé dans l’ordinateur, comme une photo. Un dossier est une boîte qui range des fichiers. Le dossier hauts contiendra les photos de tes hauts.\n\nPour l’adulte : demandez à l’enfant : « Pourquoi un nom de dossier sans accent ni espace ? »"
+                },
+                {
+                  "title": "Sécurité : le Pi allumé",
+                  "instruction": "Dos contre le dossier, écran à une longueur de bras. Mal aux yeux, à la tête ou au dos : on s’arrête. Pas d’écran dans l’heure avant le coucher. L’icône du réseau, c’est l’adulte : tu ne connectes jamais le Pi au Wi-Fi. Une fenêtre te propose de « Partager » ou de te connecter ? Tu fermes et tu appelles l’adulte.\n\nQuand le Pi est allumé, tu ne touches pas la carte au dos de l’écran : elle peut être chaude, même juste après l’arrêt. Tu ne branches et tu ne débranches rien. Un éclair ou un thermomètre en haut de l’écran (vérifie sur ton écran), une image noire ou bizarre, un écran fêlé : tu n’y touches plus et tu appelles l’adulte, car le verre cassé coupe. Tu t’es coupé, même un peu : tu le dis tout de suite. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nSi le Pi, l’écran ou le bloc chauffe fort, sent le brûlé ou fume, si un liquide se renverse dessus, si ça crépite ou si tu vois une étincelle : ne touche plus rien, éloigne-toi et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. Si la fumée continue ou si tu vois une flamme, tu sors de la pièce sans rien emporter et tu appelles l’adulte : il suit la fiche d’urgence."
+                },
+                {
+                  "title": "Allumer",
+                  "instruction": "Pour l’adulte : multiprise coupée, vérifiez que le câble micro-USB est branché dans le Pi. Refaites la liste d’avant la mise sous tension, puis allumez la multiprise.\n\nQuand le bureau est là, ouvre le gestionnaire de fichiers : l’icône en forme de dossier, dans la barre du haut (vérifie sur ton écran). Ouvre le dossier tenues : l’adulte l’a créé, avec a-trier dedans."
+                },
+                {
+                  "title": "Créer mes dossiers",
+                  "instruction": "Dans tenues, crée un dossier par liste : menu Fichier, puis « Créer un nouveau », puis « Dossier » (vérifie les noms sur ton écran). Nomme-les comme dans ton carnet : hauts, bas, chaussures, et les tiens. Les noms s’écrivent en minuscules, sans accent ni espace : ton programme les écrira lettre par lettre, et une seule lettre différente suffit pour qu’il ne trouve rien."
+                },
+                {
+                  "title": "Renommer et ranger mes photos",
+                  "instruction": "Ouvre a-trier. Renomme chaque photo avec son nom du carnet, suivi de .jpg en minuscules : pull-bleu.jpg. Pour renommer : clic droit, ou appui long du doigt, puis « Renommer ». Fais-la glisser dans le dossier de sa liste. Quand a-trier est vide, supprime-le.\n\nLe .jpg s’appelle l’extension : il dit quelle sorte de fichier c’est. Écris-le toujours en minuscules : ton programme cherchera « .jpg », et il ne trouvera pas « .JPG »."
+                },
+                {
+                  "title": "Regarder mes photos",
+                  "instruction": "Ouvre chaque photo d’un double-clic, dans la visionneuse d’images : elle doit montrer un seul vêtement. La vraie vérification viendra dans ton programme : si une image y est couchée, montre-la à l’adulte."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis dans chaque liste le vêtement que tu préfères et écris son nom de fichier dans le carnet."
+                },
+                {
+                  "title": "Pause d’écran",
+                  "instruction": "Lève-toi et regarde loin par la fenêtre pendant une minute. Puis éteins le Pi par le menu, avec « Éteindre » (vérifie le nom sur ton écran). L’adulte coupe la multiprise quand l’écran est noir et que le voyant vert du Pi ne clignote plus."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le dossier tenues contient au moins 3 dossiers, hauts, bas et chaussures, ou les noms que tu as choisis, avec au moins 3 photos dans chacun. Chaque photo finit par .jpg en minuscules et ne montre qu’un vêtement. Les photos ont été effacées du téléphone et du cloud.\n\nRaconte à l’adulte, si tu veux : pourquoi est-ce pratique qu’une liste soit un dossier ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "One list per folder",
+              "summary": "The adult copies and prepares your photos on the Pi. You create one folder per list, then rename and sort each photo into its list’s folder.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: update the Pi",
+                  "instruction": "For the adult. Read this step on your own, before the session: it does not count in the lesson time.\n\nWith the power strip off, connect the Pi to your router with an Ethernet cable. Go through the before-power-on list again, then switch the power strip on. In the Terminal:\nsudo apt update\nsudo apt full-upgrade\nsudo apt install python3-guizero libimage-exiftool-perl imagemagick\nguizero draws windows and buttons, exiftool reads the hidden information of photos, imagemagick prepares them. Check that python3 -c \"import guizero\" shows no error, then that sudo -k; sudo true; sudo -k asks for the password. Finish with sudo -k: an entry stays valid for a while in all the account’s terminals. Remove the Ethernet cable and close the Terminal before handing the Pi back.\n\nRaspberry Pi recommends updates every day, or at least every week. This Pi stays off the network: plug the cable back in at the pace you choose, for example before each session. This is a deliberate departure."
+                },
+                {
+                  "title": "For the adult, before the session: copy and prepare the photos",
+                  "instruction": "For the adult. Plug the stick into the Pi, then, in the Terminal:\nmkdir -p ~/outfits/to-sort\nCopy the photos from the stick into this folder. Turn them upright, crop them to a 600 px square and remove their metadata:\nmogrify -auto-orient -strip -resize 600x600^ -gravity center -extent 600x600 ~/outfits/to-sort/*\nCheck that no location is left:\nexiftool -a -G1 ~/outfits/to-sort | grep -i gps\nNothing must be shown. The image viewer turns photos upright by itself, but guizero and Pillow do not: hence -auto-orient. Eject the stick before removing it, then empty it. Delete the photos from the phone, from its bin, from your cloud and from its bin: Google Photos and iCloud keep them for 30 days. Close the Terminal. Then shut down from the menu and switch off the power strip."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: sort your photos, one list per folder. A file is a document stored in the computer, like a photo. A folder is a box that holds files. The tops folder will hold the photos of your tops.\n\nFor the adult: ask the child: “Why a folder name with no accent and no space?”"
+                },
+                {
+                  "title": "Safety: the Pi switched on",
+                  "instruction": "Back against the chair, screen at arm’s length. Sore eyes, head or back: we stop. No screen in the hour before bedtime. The network icon is the adult’s job: you never connect the Pi to Wi-Fi. A window offers to “Share” or to sign in? You close it and call the adult.\n\nWhen the Pi is on, you do not touch the board on the back of the screen: it can be hot, even just after shutdown. You plug in nothing and unplug nothing. A lightning bolt or a thermometer at the top of the screen (check on your screen), a black or strange picture, a cracked screen: you do not touch it any more and you call the adult, because broken glass cuts. You cut yourself, even a little: you say so straight away. We stop there for today. It is never your fault.\n\nIf the Pi, the screen or the power supply gets very hot, smells of burning or smokes, if a liquid spills on it, if it crackles or if you see a spark: stop touching anything, move away and call the adult. We stop there for today. It is never your fault. If the smoke goes on or if you see a flame, you leave the room without taking anything and you call the adult: they follow the emergency sheet."
+                },
+                {
+                  "title": "Switch on",
+                  "instruction": "For the adult: with the power strip off, check that the micro USB cable is plugged into the Pi. Go through the before-power-on list again, then switch the power strip on.\n\nWhen the desktop is there, open the file manager: the folder-shaped icon, in the top bar (check on your screen). Open the outfits folder: the adult created it, with to-sort inside."
+                },
+                {
+                  "title": "Create my folders",
+                  "instruction": "In outfits, create one folder per list: File menu, then “Create New”, then “Folder” (check the names on your screen). Name them as in your notebook: tops, bottoms, shoes, and your own. Names are written in lower case, with no accent and no space: your program will write them letter by letter, and a single different letter is enough for it to find nothing."
+                },
+                {
+                  "title": "Rename and sort my photos",
+                  "instruction": "Open to-sort. Rename each photo with its name from the notebook, followed by .jpg in lower case: blue-jumper.jpg. To rename: right-click, or a long press with your finger, then “Rename”. Drag it into the folder of its list. When to-sort is empty, delete it.\n\nThe .jpg is called the extension: it says what kind of file it is. Always write it in lower case: your program will look for “.jpg”, and it will not find “.JPG”."
+                },
+                {
+                  "title": "Look at my photos",
+                  "instruction": "Open each photo with a double-click, in the image viewer: it must show a single piece of clothing. The real check will come in your program: if a picture is lying on its side there, show it to the adult."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose in each list the piece of clothing you like best and write its file name in the notebook."
+                },
+                {
+                  "title": "Screen break",
+                  "instruction": "Stand up and look far away through the window for one minute. Then shut the Pi down from the menu, with “Shutdown” (check the name on your screen). The adult switches off the power strip when the screen is black and the Pi’s green light has stopped blinking."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The outfits folder holds at least 3 folders, tops, bottoms and shoes, or the names you chose, with at least 3 photos in each. Each photo ends in .jpg in lower case and shows only a piece of clothing. The photos have been deleted from the phone and the cloud.\n\nTell the adult, if you like: why is it handy for a list to be a folder?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "program-the-generator",
+      "translations": {
+        "fr": {
+          "title": "Programmer le générateur"
+        },
+        "en": {
+          "title": "Program the generator"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "random-outfit",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Une tenue au hasard en Python",
+              "summary": "Écris ton premier programme en texte, en Python, dans Thonny : il affiche un haut, un bas et des chaussures tirés au hasard dans tes dossiers. Tu provoques aussi une erreur exprès, pour apprendre à la lire.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : écrire ton premier programme en texte. Un programme est une suite d’instructions pour l’ordinateur. Tu les tapes en Python, un langage de programmation, dans Thonny, un éditeur fait pour débuter. Si tu as déjà programmé avec des blocs, tu vas retrouver les mêmes idées.\n\nPour l’adulte : restez à portée de voix. S’il bloque, demandez-lui de lire à voix haute la dernière ligne du message d’erreur."
+                },
+                {
+                  "title": "Sécurité : mes yeux et le Pi allumé",
+                  "instruction": "Dos contre le dossier, écran à une longueur de bras ; agrandis le texte de Thonny avec Ctrl et + si tu dois te pencher. Mal aux yeux, à la tête ou au dos : on s’arrête. Pas d’écran dans l’heure avant le coucher.\n\nQuand le Pi est allumé, tu ne touches pas la carte au dos de l’écran : elle peut être chaude, même juste après l’arrêt. Tu ne branches et tu ne débranches rien. Un éclair ou un thermomètre en haut de l’écran (vérifie sur ton écran), une image noire ou bizarre, un écran fêlé : tu n’y touches plus et tu appelles l’adulte, car le verre cassé coupe. Tu t’es coupé, même un peu : tu le dis tout de suite. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nSi le Pi, l’écran ou le bloc chauffe fort, sent le brûlé ou fume, si un liquide se renverse dessus, si ça crépite ou si tu vois une étincelle : ne touche plus rien, éloigne-toi et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. Si la fumée continue ou si tu vois une flamme, tu sors de la pièce sans rien emporter et tu appelles l’adulte : il suit la fiche d’urgence."
+                },
+                {
+                  "title": "Ouvrir Thonny et enregistrer",
+                  "instruction": "Pour l’adulte : multiprise coupée, vérifiez que le câble micro-USB est branché dans le Pi. Refaites la liste d’avant la mise sous tension, puis allumez la multiprise.\n\nDans le menu, ouvre Programmation, puis Thonny (vérifie sur ton écran). Clique sur Enregistrer et range le fichier dans tenues, sous le nom tenue.py, à côté des dossiers de tes listes : c’est là qu’il les cherchera."
+                },
+                {
+                  "title": "Ouvrir les boîtes à outils",
+                  "instruction": "Un programme commence par ouvrir ses boîtes à outils : glob liste les fichiers d’un dossier, os parle aux dossiers, random tire au hasard, guizero dessine des fenêtres et des images. Tape tout en haut, en minuscules :\nimport glob\nimport os\nimport random\nfrom guizero import App, Picture\n\nLaisse une ligne vide, puis tape :\nos.chdir(os.path.dirname(os.path.abspath(__file__)))\n\nCette ligne place le programme dans son dossier, pour qu’il trouve tes listes même s’il se lance un jour tout seul. __file__ s’écrit avec deux tirets bas de chaque côté."
+                },
+                {
+                  "title": "Faire mes listes",
+                  "instruction": "Une variable est une boîte qui porte un nom et garde une valeur. Laisse une ligne vide, puis tape :\nphotos_hauts = glob.glob(\"hauts/*.jpg\")\nphotos_bas = glob.glob(\"bas/*.jpg\")\nphotos_chaussures = glob.glob(\"chaussures/*.jpg\")\n\nglob.glob(\"hauts/*.jpg\") veut dire : « tous les fichiers du dossier hauts qui finissent par .jpg ». L’étoile remplace n’importe quel nom. Si tu as changé un nom de liste, écris le tien."
+                },
+                {
+                  "title": "Afficher la tenue",
+                  "instruction": "Laisse une ligne vide, puis tape :\napp = App(title=\"Ma tenue\", width=600, height=1000)\nhaut = Picture(app, image=random.choice(photos_hauts), width=300, height=300)\nbas = Picture(app, image=random.choice(photos_bas), width=300, height=300)\nchaussures = Picture(app, image=random.choice(photos_chaussures), width=300, height=300)\napp.display()\n\nrandom.choice(photos_hauts) choisit une photo au hasard dans la liste. La liste s’appelle photos_bas et l’image bas : deux noms pour deux choses. Chaque image fait 300 × 300 pixels, les petits points de l’écran. Tape une ligne Picture, puis copie-la et change seulement les noms."
+                },
+                {
+                  "title": "Lancer",
+                  "instruction": "Enregistre, puis clique sur le bouton vert ▶. Une fenêtre « Ma tenue » s’ouvre avec un haut, un bas et des chaussures. Ferme-la avec sa croix et relance : la tenue change, au moins quand une liste a deux photos ou plus."
+                },
+                {
+                  "title": "Une erreur exprès",
+                  "instruction": "Une erreur est une information, pas une faute. Dans le gestionnaire de fichiers, fais glisser toutes les photos de chaussures dans tenues, juste au-dessus. Relance : la fenêtre ne s’ouvre pas, et un message s’affiche en bas de Thonny. Lis sa dernière ligne :\nIndexError: Cannot choose from an empty sequence\nEn français : « impossible de choisir dans une liste vide ». Remets les photos dans chaussures et relance."
+                },
+                {
+                  "title": "Si ça ne marche pas",
+                  "instruction": "- NameError ou SyntaxError : une faute de frappe. Compare la ligne indiquée lettre par lettre avec la consigne, guillemets et parenthèses compris.\n- ModuleNotFoundError: No module named 'guizero' : appelle l’adulte.\n- IndexError alors que tes dossiers sont pleins : vérifie le nom du dossier, que tenue.py est dans tenues, et que tes photos finissent par .jpg en minuscules.\n- Une image couchée : montre-la à l’adulte.\n- La fenêtre est coupée en bas : mets 250 au lieu de 300."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Écris le nom de ton générateur à la place de Ma tenue, sans ton prénom, en 20 lettres environ. Tu peux aussi choisir la taille des images, entre 200 et 300. Relance pour voir."
+                },
+                {
+                  "title": "Pause d’écran",
+                  "instruction": "Ferme la fenêtre et enregistre. Lève-toi et regarde loin pendant une minute. Puis éteins le Pi par le menu, avec « Éteindre » (vérifie le nom sur ton écran). L’adulte coupe la multiprise quand l’écran est noir et que le voyant vert du Pi ne clignote plus."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le fichier tenue.py est enregistré dans tenues. Quand tu le lances, trois images carrées s’empilent dans la fenêtre. À chaque lancement, au moins une image change quand une liste a deux photos ou plus. Tu as lu la dernière ligne d’une erreur et tu sais dire ce qu’elle veut dire.\n\nRaconte à l’adulte, si tu veux : quelle ligne fait le tirage au hasard, et comment le sais-tu ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "A random outfit in Python",
+              "summary": "Write your first program in text, in Python, in Thonny: it shows a top, a bottom and shoes drawn at random from your folders. You also cause an error on purpose, to learn how to read it.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: write your first program in text. A program is a series of instructions for the computer. You type them in Python, a programming language, in Thonny, an editor made for beginners. If you have already programmed with blocks, you will find the same ideas.\n\nFor the adult: stay within earshot. If they get stuck, ask them to read the last line of the error message aloud."
+                },
+                {
+                  "title": "Safety: my eyes and the Pi switched on",
+                  "instruction": "Back against the chair, screen at arm’s length; make Thonny’s text bigger with Ctrl and + if you have to lean in. Sore eyes, head or back: we stop. No screen in the hour before bedtime.\n\nWhen the Pi is on, you do not touch the board on the back of the screen: it can be hot, even just after shutdown. You plug in nothing and unplug nothing. A lightning bolt or a thermometer at the top of the screen (check on your screen), a black or strange picture, a cracked screen: you do not touch it any more and you call the adult, because broken glass cuts. You cut yourself, even a little: you say so straight away. We stop there for today. It is never your fault.\n\nIf the Pi, the screen or the power supply gets very hot, smells of burning or smokes, if a liquid spills on it, if it crackles or if you see a spark: stop touching anything, move away and call the adult. We stop there for today. It is never your fault. If the smoke goes on or if you see a flame, you leave the room without taking anything and you call the adult: they follow the emergency sheet."
+                },
+                {
+                  "title": "Open Thonny and save",
+                  "instruction": "For the adult: with the power strip off, check that the micro USB cable is plugged into the Pi. Go through the before-power-on list again, then switch the power strip on.\n\nIn the menu, open Programming, then Thonny (check on your screen). Click Save and store the file in outfits, with the name outfit.py, next to the folders of your lists: that is where it will look for them."
+                },
+                {
+                  "title": "Open the toolboxes",
+                  "instruction": "A program starts by opening its toolboxes: glob lists the files in a folder, os talks to the folders, random draws at random, guizero draws windows and pictures. Type at the very top, in lower case:\nimport glob\nimport os\nimport random\nfrom guizero import App, Picture\n\nLeave an empty line, then type:\nos.chdir(os.path.dirname(os.path.abspath(__file__)))\n\nThis line puts the program in its own folder, so that it finds your lists even if it one day starts by itself. __file__ is written with two underscores on each side."
+                },
+                {
+                  "title": "Make my lists",
+                  "instruction": "A variable is a box that has a name and keeps a value. Leave an empty line, then type:\nphotos_tops = glob.glob(\"tops/*.jpg\")\nphotos_bottoms = glob.glob(\"bottoms/*.jpg\")\nphotos_shoes = glob.glob(\"shoes/*.jpg\")\n\nglob.glob(\"tops/*.jpg\") means: “all the files in the tops folder that end in .jpg”. The star stands for any name. If you changed a list name, write yours."
+                },
+                {
+                  "title": "Show the outfit",
+                  "instruction": "Leave an empty line, then type:\napp = App(title=\"My outfit\", width=600, height=1000)\ntop = Picture(app, image=random.choice(photos_tops), width=300, height=300)\nbottom = Picture(app, image=random.choice(photos_bottoms), width=300, height=300)\nshoes = Picture(app, image=random.choice(photos_shoes), width=300, height=300)\napp.display()\n\nrandom.choice(photos_tops) picks a photo at random from the list. The list is called photos_bottoms and the picture bottom: two names for two things. Each picture is 300 × 300 pixels, the tiny dots of the screen. Type one Picture line, then copy it and change only the names."
+                },
+                {
+                  "title": "Run",
+                  "instruction": "Save, then click the green ▶ button. A “My outfit” window opens with a top, a bottom and shoes. Close it with its cross and run again: the outfit changes, at least when a list has two photos or more."
+                },
+                {
+                  "title": "A mistake on purpose",
+                  "instruction": "An error is information, not a fault. In the file manager, drag all the shoes photos into outfits, just above. Run again: the window does not open, and a message shows at the bottom of Thonny. Read its last line:\nIndexError: Cannot choose from an empty sequence\nIn plain words: “cannot choose from an empty list”. Put the photos back in shoes and run again."
+                },
+                {
+                  "title": "If it does not work",
+                  "instruction": "- NameError or SyntaxError: a typing mistake. Compare the line shown letter by letter with the instruction, quotes and brackets included.\n- ModuleNotFoundError: No module named 'guizero': call the adult.\n- IndexError although your folders are full: check the folder name, that outfit.py is in outfits, and that your photos end in .jpg in lower case.\n- A picture lying on its side: show it to the adult.\n- The window is cut off at the bottom: put 250 instead of 300."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Write your generator’s name in place of My outfit, without your first name, in about 20 letters. You can also choose the size of the pictures, between 200 and 300. Run again to see."
+                },
+                {
+                  "title": "Screen break",
+                  "instruction": "Close the window and save. Stand up and look far away for one minute. Then shut the Pi down from the menu, with “Shutdown” (check the name on your screen). The adult switches off the power strip when the screen is black and the Pi’s green light has stopped blinking."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The file outfit.py is saved in outfits. When you run it, three square pictures are stacked in the window. Each time you run it, at least one picture changes when a list has two photos or more. You have read the last line of an error and you can say what it means.\n\nTell the adult, if you like: which line does the random draw, and how do you know?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "first-button",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Mon premier bouton",
+              "summary": "Range le tirage dans des fonctions, puis ajoute un bouton « Nouvelle tenue » qui tire une autre tenue sans relancer le programme.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : un bouton « Nouvelle tenue » qui change la tenue. Pour cela, tu écris des fonctions. Une fonction est un petit programme qui porte un nom et qui s’exécute quand on l’appelle, comme un bloc « lorsque le bouton A est pressé » : elle attend, puis elle agit.\n\nPour l’adulte : l’enfant programme seul. Laissez-le chercher avant d’aider."
+                },
+                {
+                  "title": "Sécurité : mes yeux et le Pi allumé",
+                  "instruction": "Dos contre le dossier, écran à une longueur de bras ; agrandis le texte de Thonny avec Ctrl et + si tu dois te pencher. Mal aux yeux, à la tête ou au dos : on s’arrête. Pas d’écran dans l’heure avant le coucher.\n\nQuand le Pi est allumé, tu ne touches pas la carte au dos de l’écran : elle peut être chaude, même juste après l’arrêt. Tu ne branches et tu ne débranches rien. Un éclair ou un thermomètre en haut de l’écran (vérifie sur ton écran), une image noire ou bizarre, un écran fêlé : tu n’y touches plus et tu appelles l’adulte, car le verre cassé coupe. Tu t’es coupé, même un peu : tu le dis tout de suite. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nSi le Pi, l’écran ou le bloc chauffe fort, sent le brûlé ou fume, si un liquide se renverse dessus, si ça crépite ou si tu vois une étincelle : ne touche plus rien, éloigne-toi et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. Si la fumée continue ou si tu vois une flamme, tu sors de la pièce sans rien emporter et tu appelles l’adulte : il suit la fiche d’urgence."
+                },
+                {
+                  "title": "Garder une copie",
+                  "instruction": "Pour l’adulte : multiprise coupée, vérifiez que le câble micro-USB est branché dans le Pi. Refaites la liste d’avant la mise sous tension, puis allumez la multiprise.\n\nOuvre tenue.py dans Thonny. Dans Thonny, menu Fichier, « Enregistrer sous… » : nomme la copie tenue-1.py, dans tenues. Puis rouvre tenue.py (Fichier, « Ouvrir… ») : c’est lui que tu modifies. Vérifie les libellés sur ton écran."
+                },
+                {
+                  "title": "Lire une fonction",
+                  "instruction": "Une fonction commence par def, son nom, des parenthèses et deux-points. Les lignes qui suivent sont décalées de 4 espaces : c’est l’indentation, elle dit ce qui fait partie de la fonction. Thonny ajoute ces espaces tout seul après une ligne qui finit par deux-points.\n\nDans les consignes, chaque espace du début d’une ligne est montré par un point ·. Les points ne se tapent jamais, ni ·, ni point ordinaire : tape des espaces, ou laisse Thonny les mettre. Exemple :\ndef bonjour():\n····print(\"Bonjour\")"
+                },
+                {
+                  "title": "Écrire au_hasard",
+                  "instruction": "Ajoute PushButton à la ligne de guizero :\nfrom guizero import App, Picture, PushButton\n\nEfface les trois lignes photos_. À leur place, tape :\ndef au_hasard(dossier):\n····photos = glob.glob(dossier + \"/*.jpg\")\n····return random.choice(photos)\n\ndossier est un paramètre : la valeur qu’on donne à la fonction, ici le nom d’une liste. return renvoie une photo au hasard."
+                },
+                {
+                  "title": "Écrire nouvelle_tenue",
+                  "instruction": "Laisse une ligne vide, puis tape :\ndef nouvelle_tenue():\n····haut.image = au_hasard(\"hauts\")\n····bas.image = au_hasard(\"bas\")\n····chaussures.image = au_hasard(\"chaussures\")\n\nElle change les trois images. Si tu as changé un nom de liste, écris le tien."
+                },
+                {
+                  "title": "La fenêtre et le bouton",
+                  "instruction": "Remplace la fin du programme par ces lignes, au bord gauche :\napp = App(title=\"Ma tenue\", width=600, height=1000)\nhaut = Picture(app, image=au_hasard(\"hauts\"), width=300, height=300)\nbas = Picture(app, image=au_hasard(\"bas\"), width=300, height=300)\nchaussures = Picture(app, image=au_hasard(\"chaussures\"), width=300, height=300)\nPushButton(app, text=\"Nouvelle tenue\", command=nouvelle_tenue)\napp.display()\n\ncommand=nouvelle_tenue relie le bouton à ta fonction, sans parenthèses : le bouton l’appellera lui-même."
+                },
+                {
+                  "title": "Tester",
+                  "instruction": "Enregistre et lance avec ▶. Touche « Nouvelle tenue » du bout du doigt : les images changent. Ferme la fenêtre avec sa croix.\n\nVide la liste chaussures comme à la leçon précédente, puis lance : la même IndexError revient. Ton programme n’est pas encore protégé : ce sera la prochaine leçon. Remets les photos."
+                },
+                {
+                  "title": "Si ça ne marche pas",
+                  "instruction": "- IndentationError : une ligne n’est pas décalée comme il faut, ou tu as tapé des points. Les lignes d’une fonction sont décalées de 4 espaces, celles de la fenêtre sont au bord gauche.\n- Le bouton ne fait rien : vérifie command=nouvelle_tenue, sans parenthèses.\n- NameError : un nom écrit de deux façons, par exemple au_hazard. Compare lettre par lettre."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis le texte du bouton, par exemple « Une autre ! ». Garde un texte court, 20 lettres environ. Relance pour vérifier."
+                },
+                {
+                  "title": "Pause d’écran",
+                  "instruction": "Ferme la fenêtre et enregistre. Lève-toi et regarde loin pendant une minute. Puis éteins le Pi par le menu, avec « Éteindre » (vérifie le nom sur ton écran). L’adulte coupe la multiprise quand l’écran est noir et que le voyant vert du Pi ne clignote plus."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le programme s’ouvre dans une fenêtre avec trois images et un bouton. Un toucher sur le bouton change au moins une image quand une liste a deux photos ou plus. Une liste vide donne encore IndexError. La copie tenue-1.py est gardée.\n\nRaconte à l’adulte, si tu veux : pourquoi écrit-on command=nouvelle_tenue sans parenthèses ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "My first button",
+              "summary": "Put the draw into functions, then add a “New outfit” button that draws another outfit without running the program again.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: a “New outfit” button that changes the outfit. To do this, you write functions. A function is a small program that has a name and runs when it is called, like an “on button A pressed” block: it waits, then it acts.\n\nFor the adult: the child programs on their own. Let them search before helping."
+                },
+                {
+                  "title": "Safety: my eyes and the Pi switched on",
+                  "instruction": "Back against the chair, screen at arm’s length; make Thonny’s text bigger with Ctrl and + if you have to lean in. Sore eyes, head or back: we stop. No screen in the hour before bedtime.\n\nWhen the Pi is on, you do not touch the board on the back of the screen: it can be hot, even just after shutdown. You plug in nothing and unplug nothing. A lightning bolt or a thermometer at the top of the screen (check on your screen), a black or strange picture, a cracked screen: you do not touch it any more and you call the adult, because broken glass cuts. You cut yourself, even a little: you say so straight away. We stop there for today. It is never your fault.\n\nIf the Pi, the screen or the power supply gets very hot, smells of burning or smokes, if a liquid spills on it, if it crackles or if you see a spark: stop touching anything, move away and call the adult. We stop there for today. It is never your fault. If the smoke goes on or if you see a flame, you leave the room without taking anything and you call the adult: they follow the emergency sheet."
+                },
+                {
+                  "title": "Keep a copy",
+                  "instruction": "For the adult: with the power strip off, check that the micro USB cable is plugged into the Pi. Go through the before-power-on list again, then switch the power strip on.\n\nOpen outfit.py in Thonny. In Thonny, File menu, “Save as…”: name the copy outfit-1.py, in outfits. Then open outfit.py again (File, “Open…”): that is the one you change. Check the labels on your screen."
+                },
+                {
+                  "title": "Read a function",
+                  "instruction": "A function starts with def, its name, brackets and a colon. The lines that follow are shifted by 4 spaces: this is the indentation, it says what belongs to the function. Thonny adds these spaces by itself after a line that ends with a colon.\n\nIn the instructions, each space at the start of a line is shown by a dot ·. The dots are never typed, neither · nor an ordinary full stop: type spaces, or let Thonny put them in. Example:\ndef hello():\n····print(\"Hello\")"
+                },
+                {
+                  "title": "Write pick_random",
+                  "instruction": "Add PushButton to the guizero line:\nfrom guizero import App, Picture, PushButton\n\nDelete the three photos_ lines. In their place, type:\ndef pick_random(list_name):\n····photos = glob.glob(list_name + \"/*.jpg\")\n····return random.choice(photos)\n\nlist_name is a parameter: the value given to the function, here the name of a list. return gives back a photo picked at random."
+                },
+                {
+                  "title": "Write new_outfit",
+                  "instruction": "Leave an empty line, then type:\ndef new_outfit():\n····top.image = pick_random(\"tops\")\n····bottom.image = pick_random(\"bottoms\")\n····shoes.image = pick_random(\"shoes\")\n\nIt changes the three pictures. If you changed a list name, write yours."
+                },
+                {
+                  "title": "The window and the button",
+                  "instruction": "Replace the end of the program with these lines, at the left edge:\napp = App(title=\"My outfit\", width=600, height=1000)\ntop = Picture(app, image=pick_random(\"tops\"), width=300, height=300)\nbottom = Picture(app, image=pick_random(\"bottoms\"), width=300, height=300)\nshoes = Picture(app, image=pick_random(\"shoes\"), width=300, height=300)\nPushButton(app, text=\"New outfit\", command=new_outfit)\napp.display()\n\ncommand=new_outfit links the button to your function, without brackets: the button will call it itself."
+                },
+                {
+                  "title": "Test",
+                  "instruction": "Save and run with ▶. Touch “New outfit” with your fingertip: the pictures change. Close the window with its cross.\n\nEmpty the shoes list as in the previous lesson, then run: the same IndexError comes back. Your program is not protected yet: that will be the next lesson. Put the photos back."
+                },
+                {
+                  "title": "If it does not work",
+                  "instruction": "- IndentationError: a line is not shifted as it should be, or you typed dots. The lines of a function are shifted by 4 spaces, the window’s lines are at the left edge.\n- The button does nothing: check command=new_outfit, without brackets.\n- NameError: a name written two ways, for example pick_randon. Compare letter by letter."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose the button’s text, for example “Another one!”. Keep a short text, about 20 letters. Run again to check."
+                },
+                {
+                  "title": "Screen break",
+                  "instruction": "Close the window and save. Stand up and look far away for one minute. Then shut the Pi down from the menu, with “Shutdown” (check the name on your screen). The adult switches off the power strip when the screen is black and the Pi’s green light has stopped blinking."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The program opens in a window with three pictures and a button. A touch on the button changes at least one picture when a list has two photos or more. An empty list still gives IndexError. The copy outfit-1.py is kept.\n\nTell the adult, if you like: why do we write command=new_outfit without brackets?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "empty-list-and-full-screen",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Plein écran et liste vide",
+              "summary": "Protège ton générateur avec un « si … sinon » : une liste vide affiche un message au lieu de tout arrêter. Puis passe en plein écran, avec un bouton « Quitter » et un bouton « Je choisis moi-même » que tu écris seul.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : un générateur en plein écran qui ne s’arrête plus sur une liste vide. Il affiche un message et continue. Il a aussi un bouton « Quitter » et un bouton « Je choisis moi-même » : le générateur propose, c’est toujours toi qui décides.\n\nPour l’adulte : faites le premier essai au doigt avec l’enfant."
+                },
+                {
+                  "title": "Sécurité : mes yeux et le Pi allumé",
+                  "instruction": "Dos contre le dossier, écran à une longueur de bras ; agrandis le texte de Thonny avec Ctrl et + si tu dois te pencher. Mal aux yeux, à la tête ou au dos : on s’arrête. Pas d’écran dans l’heure avant le coucher.\n\nQuand le Pi est allumé, tu ne touches pas la carte au dos de l’écran : elle peut être chaude, même juste après l’arrêt. Tu ne branches et tu ne débranches rien. Un éclair ou un thermomètre en haut de l’écran (vérifie sur ton écran), une image noire ou bizarre, un écran fêlé : tu n’y touches plus et tu appelles l’adulte, car le verre cassé coupe. Tu t’es coupé, même un peu : tu le dis tout de suite. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nSi le Pi, l’écran ou le bloc chauffe fort, sent le brûlé ou fume, si un liquide se renverse dessus, si ça crépite ou si tu vois une étincelle : ne touche plus rien, éloigne-toi et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. Si la fumée continue ou si tu vois une flamme, tu sors de la pièce sans rien emporter et tu appelles l’adulte : il suit la fiche d’urgence.\n\nTu touches le verre du bout du doigt, sans appuyer fort et sans objet dur."
+                },
+                {
+                  "title": "Garder une copie",
+                  "instruction": "Pour l’adulte : multiprise coupée, vérifiez que le câble micro-USB est branché dans le Pi. Refaites la liste d’avant la mise sous tension, puis allumez la multiprise.\n\nOuvre tenue.py. Dans Thonny, menu Fichier, « Enregistrer sous… » : nomme la copie tenue-2.py, dans tenues. Puis rouvre tenue.py (Fichier, « Ouvrir… ») : c’est lui que tu modifies. Vérifie les libellés sur ton écran.\n\nAjoute Text à la ligne de guizero :\nfrom guizero import App, Picture, PushButton, Text"
+                },
+                {
+                  "title": "Protéger au_hasard",
+                  "instruction": "Remplace au_hasard par :\ndef au_hasard(dossier):\n····photos = glob.glob(dossier + \"/*.jpg\")\n····if not photos:\n········return None\n····return random.choice(photos)\n\nSi la liste est vide, elle renvoie None, qui veut dire « rien », au lieu de s’arrêter. Dans les consignes, chaque espace du début d’une ligne est montré par un point ·. Les points ne se tapent jamais, ni ·, ni point ordinaire : tape des espaces, ou laisse Thonny les mettre."
+                },
+                {
+                  "title": "Écrire changer",
+                  "instruction": "Laisse une ligne vide, puis tape :\ndef changer(cadre, dossier):\n····photo = au_hasard(dossier)\n····if photo is None:\n········message.value = \"Pas de photo dans \" + dossier\n········cadre.hide()\n····else:\n········cadre.image = photo\n········cadre.show()\n\nC’est un « si … sinon ». Si la liste est vide, un message s’affiche et l’image se cache, pour que les boutons restent dans l’écran. Sinon, l’image change et se montre."
+                },
+                {
+                  "title": "Réécrire nouvelle_tenue",
+                  "instruction": "Remplace nouvelle_tenue par :\ndef nouvelle_tenue():\n····message.value = \"\"\n····changer(haut, \"hauts\")\n····changer(bas, \"bas\")\n····changer(chaussures, \"chaussures\")"
+                },
+                {
+                  "title": "À toi : la fonction moi_meme",
+                  "instruction": "Écris seul une fonction nommée moi_meme, sans paramètre. Elle met dans message.value le texte \"Tu choisis toi-même !\". Regarde nouvelle_tenue pour la forme : def, le nom, (), deux-points, puis une ligne décalée de 4 espaces."
+                },
+                {
+                  "title": "La fenêtre en plein écran",
+                  "instruction": "Remplace la fin du programme par ces lignes, au bord gauche :\napp = App(title=\"Ma tenue\", bg=\"white\")\napp.text_size = 28\napp.set_full_screen()\nmessage = Text(app, text=\"\")\nhaut = Picture(app, width=300, height=300)\nbas = Picture(app, width=300, height=300)\nchaussures = Picture(app, width=300, height=300)\nPushButton(app, text=\"Nouvelle tenue\", command=nouvelle_tenue, width=\"fill\")\nPushButton(app, text=\"Je choisis moi-même\", command=moi_meme)\nPushButton(app, text=\"Quitter\", command=app.destroy)\nnouvelle_tenue()\napp.display()\n\nset_full_screen() met la fenêtre en plein écran. Un écran tactile n’a pas de touche Échap : c’est pourquoi le bouton Quitter s’écrit en même temps, jamais plus tard. text_size = 28 grossit les textes. Garde des textes courts, 20 lettres environ : en grand, un texte plus long dépasse l’écran."
+                },
+                {
+                  "title": "Tester au doigt",
+                  "instruction": "Enregistre et lance. Touche « Nouvelle tenue » : les images changent. Touche « Je choisis moi-même » : ton message s’affiche. Touche « Quitter » : tu reviens à Thonny.\n\nPuis vide la liste chaussures et lance : le message « Pas de photo dans chaussures » s’affiche, l’image des chaussures disparaît, et les trois boutons restent visibles et marchent. Remets les photos."
+                },
+                {
+                  "title": "Si ça ne marche pas",
+                  "instruction": "- IndentationError : une ligne mal décalée, ou des points tapés. Lignes d’une fonction : 4 espaces ; sous if ou else : 8 ; fenêtre : bord gauche.\n- NameError: name 'message' is not defined : la ligne nouvelle_tenue() du bas est avant message = Text(...). Elle doit être l’avant-dernière.\n- Plein écran sans bouton Quitter : touche Échap du clavier, puis ajoute la ligne Quitter.\n- Ta fonction moi_meme ressemble à :\ndef moi_meme():\n····message.value = \"Tu choisis toi-même !\""
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis les textes de tes boutons et de ton message, courts. Garde un bouton qui dit clairement qu’on quitte. Relance pour vérifier."
+                },
+                {
+                  "title": "Pause d’écran",
+                  "instruction": "Touche Quitter, enregistre, puis lève-toi et regarde loin pendant une minute. Puis éteins le Pi par le menu, avec « Éteindre » (vérifie le nom sur ton écran). L’adulte coupe la multiprise quand l’écran est noir et que le voyant vert du Pi ne clignote plus."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le générateur s’ouvre en plein écran avec trois images et trois boutons. « Nouvelle tenue » change les images, « Je choisis moi-même » affiche ton message, « Quitter » ramène à Thonny. Avec une liste vidée, le message s’affiche, l’image se cache et les trois boutons restent visibles.\n\nRaconte à l’adulte, si tu veux : pourquoi as-tu écrit le bouton Quitter en même temps que le plein écran ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Full screen and empty list",
+              "summary": "Protect your generator with an “if … else”: an empty list shows a message instead of stopping everything. Then go full screen, with a “Quit” button and an “I choose myself” button that you write on your own.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: a full-screen generator that no longer stops on an empty list. It shows a message and carries on. It also has a “Quit” button and an “I choose myself” button: the generator suggests, you always decide.\n\nFor the adult: do the first finger test with the child."
+                },
+                {
+                  "title": "Safety: my eyes and the Pi switched on",
+                  "instruction": "Back against the chair, screen at arm’s length; make Thonny’s text bigger with Ctrl and + if you have to lean in. Sore eyes, head or back: we stop. No screen in the hour before bedtime.\n\nWhen the Pi is on, you do not touch the board on the back of the screen: it can be hot, even just after shutdown. You plug in nothing and unplug nothing. A lightning bolt or a thermometer at the top of the screen (check on your screen), a black or strange picture, a cracked screen: you do not touch it any more and you call the adult, because broken glass cuts. You cut yourself, even a little: you say so straight away. We stop there for today. It is never your fault.\n\nIf the Pi, the screen or the power supply gets very hot, smells of burning or smokes, if a liquid spills on it, if it crackles or if you see a spark: stop touching anything, move away and call the adult. We stop there for today. It is never your fault. If the smoke goes on or if you see a flame, you leave the room without taking anything and you call the adult: they follow the emergency sheet.\n\nYou touch the glass with your fingertip, without pressing hard and without a hard object."
+                },
+                {
+                  "title": "Keep a copy",
+                  "instruction": "For the adult: with the power strip off, check that the micro USB cable is plugged into the Pi. Go through the before-power-on list again, then switch the power strip on.\n\nOpen outfit.py. In Thonny, File menu, “Save as…”: name the copy outfit-2.py, in outfits. Then open outfit.py again (File, “Open…”): that is the one you change. Check the labels on your screen.\n\nAdd Text to the guizero line:\nfrom guizero import App, Picture, PushButton, Text"
+                },
+                {
+                  "title": "Protect pick_random",
+                  "instruction": "Replace pick_random with:\ndef pick_random(list_name):\n····photos = glob.glob(list_name + \"/*.jpg\")\n····if not photos:\n········return None\n····return random.choice(photos)\n\nIf the list is empty, it returns None, which means “nothing”, instead of stopping. In the instructions, each space at the start of a line is shown by a dot ·. The dots are never typed, neither · nor an ordinary full stop: type spaces, or let Thonny put them in."
+                },
+                {
+                  "title": "Write change",
+                  "instruction": "Leave an empty line, then type:\ndef change(frame, list_name):\n····photo = pick_random(list_name)\n····if photo is None:\n········message.value = \"No photo in \" + list_name\n········frame.hide()\n····else:\n········frame.image = photo\n········frame.show()\n\nThis is an “if … else”. If the list is empty, a message shows and the picture hides, so that the buttons stay on the screen. Otherwise, the picture changes and shows."
+                },
+                {
+                  "title": "Rewrite new_outfit",
+                  "instruction": "Replace new_outfit with:\ndef new_outfit():\n····message.value = \"\"\n····change(top, \"tops\")\n····change(bottom, \"bottoms\")\n····change(shoes, \"shoes\")"
+                },
+                {
+                  "title": "Your turn: the my_choice function",
+                  "instruction": "Write on your own a function named my_choice, with no parameter. It puts the text \"You choose yourself!\" into message.value. Look at new_outfit for the shape: def, the name, (), a colon, then one line shifted by 4 spaces."
+                },
+                {
+                  "title": "The full-screen window",
+                  "instruction": "Replace the end of the program with these lines, at the left edge:\napp = App(title=\"My outfit\", bg=\"white\")\napp.text_size = 28\napp.set_full_screen()\nmessage = Text(app, text=\"\")\ntop = Picture(app, width=300, height=300)\nbottom = Picture(app, width=300, height=300)\nshoes = Picture(app, width=300, height=300)\nPushButton(app, text=\"New outfit\", command=new_outfit, width=\"fill\")\nPushButton(app, text=\"I choose myself\", command=my_choice)\nPushButton(app, text=\"Quit\", command=app.destroy)\nnew_outfit()\napp.display()\n\nset_full_screen() puts the window in full screen. A touch screen has no Escape key: that is why the Quit button is written at the same time, never later. text_size = 28 makes the texts bigger. Keep texts short, about 20 letters: in big letters, a longer text goes off the screen."
+                },
+                {
+                  "title": "Test with a finger",
+                  "instruction": "Save and run. Touch “New outfit”: the pictures change. Touch “I choose myself”: your message shows. Touch “Quit”: you are back in Thonny.\n\nThen empty the shoes list and run: the message “No photo in shoes” shows, the shoes picture disappears, and the three buttons stay visible and work. Put the photos back."
+                },
+                {
+                  "title": "If it does not work",
+                  "instruction": "- IndentationError: a badly shifted line, or typed dots. Lines of a function: 4 spaces; under if or else: 8; window: left edge.\n- NameError: name 'message' is not defined: the new_outfit() line at the bottom is before message = Text(...). It must be the second-to-last line.\n- Full screen without a Quit button: the keyboard’s Escape key, then add the Quit line.\n- Your my_choice function looks like:\ndef my_choice():\n····message.value = \"You choose yourself!\""
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose the texts of your buttons and of your message, short ones. Keep a button that clearly says you are quitting. Run again to check."
+                },
+                {
+                  "title": "Screen break",
+                  "instruction": "Touch Quit, save, then stand up and look far away for one minute. Then shut the Pi down from the menu, with “Shutdown” (check the name on your screen). The adult switches off the power strip when the screen is black and the Pi’s green light has stopped blinking."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The generator opens in full screen with three pictures and three buttons. “New outfit” changes the pictures, “I choose myself” shows your message, “Quit” takes you back to Thonny. With an emptied list, the message shows, the picture hides and the three buttons stay visible.\n\nTell the adult, if you like: why did you write the Quit button at the same time as the full screen?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "make-it-mine",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Mon option, et où vit mon générateur",
+              "summary": "Installe ton générateur dans ta chambre avec ses quatre règles, puis ajoute une règle de ton choix : pas deux fois la même, toucher une image pour la changer, une liste de plus ou une limite de tirages. Décide aussi de ce que deviennent tes photos.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : l’essai d’une heure et la chambre",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nAvant l’installation dans la chambre, faites tourner le générateur une heure en votre présence, puis tapez dans le Terminal vcgencmd measure_temp et vcgencmd get_throttled. 0x0 veut dire ni sous-tension ni ralentissement. Tous les modèles ralentissent entre 80 et 85 °C. Une sous-tension (bit 0x1, ou 0x10000 pour une sous-tension passée), un ralentissement (0x4) ou 80 °C : n’installez pas le générateur avant d’avoir trouvé la cause. Le seul bit 0x8 (limite douce de 60 °C du 3B+) est normal. Un éclair à l’écran signale aussi une sous-tension. Le pied ne doit être ni tiède ni mou près du Pi.\n\nDans la chambre : un détecteur de fumée testé dans la chambre ou le couloir ; une copie de la fiche d’urgence près du générateur, visible sans monter sur rien, avec l’endroit de la multiprise ; si les réglages d’affichage le proposent, l’extinction automatique de l’écran (vérifiez sur l’écran).\n\nLe Haut Conseil de la santé publique écrit que « la présence d’écran(s) dans la chambre est à interdire » et qu’« aucun écran ne doit être allumé et/ou utilisé 1h avant l’endormissement ». Placer le générateur dans la chambre est un choix de votre famille, qui s’écarte de cette recommandation ; les quatre règles de la leçon l’atténuent. Le matin, c’est vous qui allumez, après la liste d’avant la mise sous tension."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : installer ton générateur à sa place, puis le rendre vraiment le tien avec une règle que tu choisis. C’est toi qui le programmes, donc c’est toi qui décides de ses règles.\n\nPour l’adulte : le parcours n’impose aucune limite de tirages : c’est une option. Le générateur n’a ni série, ni points, ni son, ni notification, ni animation de rouleaux, ni clignotement : gardez ces règles s’il vous demande d’en ajouter."
+                },
+                {
+                  "title": "Sécurité : où vit mon générateur",
+                  "instruction": "Ton générateur va dans ta chambre. Un écran dans une chambre peut gêner le sommeil, alors on suit quatre règles :\n- tu tires ta tenue le matin seulement ;\n- après ton tirage, tu touches Quitter, puis tu éteins par le menu ; l’adulte coupe la multiprise quand le voyant vert ne clignote plus ;\n- jamais dans l’heure avant le coucher ;\n- le soir et quand personne n’est à la maison, la multiprise reste coupée.\nLe matin, c’est l’adulte qui allume. Tu ne touches jamais la multiprise, même si l’adulte tarde : ce jour-là, tu choisis ta tenue toi-même.\n\nLe générateur va sur un bureau ou une étagère basse, à hauteur de tes mains, sans monter sur rien : surface plate, dure et sèche, loin de l’eau, du radiateur et de la fenêtre au soleil, jamais sur le lit ni sous un tissu, car le Pi a besoin d’air. Ne pose pas l’écran près d’une fenêtre ouverte en hiver ni juste après l’avoir rentré du froid.\n\nDos contre le dossier, écran à une longueur de bras ; agrandis le texte de Thonny avec Ctrl et + si tu dois te pencher. Mal aux yeux, à la tête ou au dos : on s’arrête. Pas d’écran dans l’heure avant le coucher.\n\nQuand le Pi est allumé, tu ne touches pas la carte au dos de l’écran : elle peut être chaude, même juste après l’arrêt. Tu ne branches et tu ne débranches rien. Un éclair ou un thermomètre en haut de l’écran (vérifie sur ton écran), une image noire ou bizarre, un écran fêlé : tu n’y touches plus et tu appelles l’adulte, car le verre cassé coupe. Tu t’es coupé, même un peu : tu le dis tout de suite. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nSi le Pi, l’écran ou le bloc chauffe fort, sent le brûlé ou fume, si un liquide se renverse dessus, si ça crépite ou si tu vois une étincelle : ne touche plus rien, éloigne-toi et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. Si la fumée continue ou si tu vois une flamme, tu sors de la pièce sans rien emporter et tu appelles l’adulte : il suit la fiche d’urgence."
+                },
+                {
+                  "title": "Installer le générateur à sa place",
+                  "instruction": "Le Pi est éteint. L’adulte débranche le câble micro-USB. Toi, tu dégages la place. L’adulte porte l’ensemble à deux mains, par les bords de l’écran, jamais par le pied. Il rebranche le câble, multiprise coupée. Le câble ne traverse pas un passage, et l’adulte atteint la multiprise sans rien déplacer.\n\nPour l’adulte : multiprise coupée, vérifiez que le câble micro-USB est branché dans le Pi. Refaites la liste d’avant la mise sous tension, puis allumez la multiprise."
+                },
+                {
+                  "title": "À toi de choisir : ton option",
+                  "instruction": "Lis les quatre options, puis choisis-en une, ou aucune si ton générateur te plaît déjà :\nA. Pas deux fois la même : une nouvelle tenue ne remontre pas l’image d’avant.\nB. Toucher une image pour ne changer qu’elle.\nC. Une liste de plus, par exemple vestes.\nD. Une limite de tirages, avec le nombre que tu choisis.\nÉcris ton choix dans le carnet. Puis ouvre tenue.py. Dans Thonny, menu Fichier, « Enregistrer sous… » : nomme la copie tenue-copie.py, dans tenues. Puis rouvre tenue.py (Fichier, « Ouvrir… ») : c’est lui que tu modifies. Vérifie les libellés sur ton écran."
+                },
+                {
+                  "title": "Option A : pas deux fois la même",
+                  "instruction": "Remplace au_hasard par celle-ci, avec un deuxième paramètre, sauf :\ndef au_hasard(dossier, sauf=None):\n····photos = glob.glob(dossier + \"/*.jpg\")\n····if sauf in photos and len(photos) > 1:\n········photos.remove(sauf)\n····if not photos:\n········return None\n····return random.choice(photos)\n\nDans changer, la première ligne décalée devient :\n····photo = au_hasard(dossier, cadre.image)\n\ncadre.image est la photo affichée maintenant : on la retire des choix, sauf s’il n’y en a qu’une. len(photos) compte les photos."
+                },
+                {
+                  "title": "Option B : toucher une image",
+                  "instruction": "Juste avant la ligne nouvelle_tenue() du bas, tape :\ndef changer_haut():\n····changer(haut, \"hauts\")\ndef changer_bas():\n····changer(bas, \"bas\")\ndef changer_chaussures():\n····changer(chaussures, \"chaussures\")\nhaut.when_clicked = changer_haut\nbas.when_clicked = changer_bas\nchaussures.when_clicked = changer_chaussures\n\nwhen_clicked veut dire « quand on touche ». Le nom de la fonction s’écrit sans parenthèses, comme pour les boutons."
+                },
+                {
+                  "title": "Option C : une liste de plus",
+                  "instruction": "Une liste de plus demande une nouvelle séance photo, avec toutes les règles de « Mes vêtements en photos » : téléphone de l’adulte, ni personne, ni reflet, ni nom ni logo. L’adulte refait ensuite toute l’étape « Pour l’adulte, avant la séance : copier et préparer les photos » de « Une liste par dossier », commandes comprises : préparation, contrôle de la position, effacement du téléphone et du cloud. Si la séance photo ne tient pas aujourd’hui, choisis une autre option.\n\nAvec au moins 3 photos dans le dossier vestes :\n- sous la ligne chaussures = Picture(...), ajoute :\nveste = Picture(app, width=230, height=230)\n- à la fin de nouvelle_tenue, ajoute :\n····changer(veste, \"vestes\")\n- mets 230 au lieu de 300 pour les trois autres images."
+                },
+                {
+                  "title": "Option D : une limite de tirages",
+                  "instruction": "Choisis ton nombre, par exemple 3. Sous la ligne os.chdir, laisse une ligne vide, puis tape, avec ton nombre :\nlimite = 3\ntirages = 0\n\nPuis, dans nouvelle_tenue, juste sous la ligne def, ajoute :\n····global tirages\n····if tirages >= limite:\n········message.value = \"À toi de choisir !\"\n········return\n····tirages = tirages + 1\n\nglobal dit à la fonction que tirages est le compteur du haut. >= veut dire « plus grand ou égal ». Le tirage du démarrage compte aussi : avec 3, tu as le tirage de départ et 2 nouvelles tenues, puis le message. Tu peux changer le nombre quand tu veux."
+                },
+                {
+                  "title": "Tester mon option",
+                  "instruction": "Enregistre et lance. Fais au moins 3 tirages devant l’adulte, et explique-lui en une phrase ce que fait ton option. Si quelque chose ne marche pas, relis l’option lettre par lettre et lis la dernière ligne de l’erreur. Tu peux toujours repartir de tenue-copie.py."
+                },
+                {
+                  "title": "Pour l’adulte : le lancement automatique, si vous le voulez",
+                  "instruction": "Pour l’adulte. Cette étape est facultative. Sans elle, l’enfant ouvre Thonny chaque matin et lance tenue.py avec ▶. Par défaut, labwc, le bureau, ne lit que le premier fichier de démarrage trouvé : un fichier ~/.config/labwc/autostart remplace celui du système. Copiez donc d’abord celui du système, puis ajoutez la ligne. Dans le Terminal :\nmkdir -p ~/.config/labwc\ncp -n /etc/xdg/labwc/autostart ~/.config/labwc/autostart\necho 'cd ~/tenues && python3 tenue.py &' >> ~/.config/labwc/autostart\n\nLe cd place le programme dans son dossier ; la ligne os.chdir fait la même chose, par prudence. Redémarrez et vérifiez : le générateur s’ouvre, et après « Quitter », la barre des tâches est là, une seule fois. Sinon, supprimez ~/.config/labwc/autostart. Fermez le Terminal."
+                },
+                {
+                  "title": "À toi de choisir : tes photos",
+                  "instruction": "Tes photos sont à toi, et c’est toi qui décides de ce qu’elles deviennent :\n- tu les gardes dans le Pi pour te servir du générateur ;\n- ou tu les effaces, maintenant ou plus tard : avec l’adulte, supprime les dossiers de tes listes, puis vide la corbeille du gestionnaire de fichiers.\nLes photos ne sont jamais allées sur Internet par le Pi. L’adulte vérifie qu’elles ne sont plus sur son téléphone, dans sa corbeille, son cloud et sa corbeille, ni sur la clé. Écris ton choix dans le carnet.\n\nPour l’adulte : supprimez aussi ~/.cache/thumbnails (vignettes, qui restent après l’effacement). Si le Pi change d’usage ou de main, réécrivez la carte microSD avec Raspberry Pi Imager."
+                },
+                {
+                  "title": "Pause d’écran",
+                  "instruction": "Touche Quitter, puis éteins le Pi par le menu, avec « Éteindre » (vérifie le nom sur ton écran). L’adulte coupe la multiprise quand l’écran est noir et que le voyant vert du Pi ne clignote plus. Lève-toi et regarde loin par la fenêtre pendant une minute."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton option marche sur au moins 3 tirages devant l’adulte, et tu expliques en une phrase ce qu’elle fait ; ou bien tu as gardé ton générateur tel quel, et tu sais dire pourquoi. Le générateur est à sa place, et tu sais dire ses quatre règles. Ton choix pour tes photos est écrit dans le carnet.\n\nRaconte à l’adulte, si tu veux : un matin, fais tirer une tenue à quelqu’un de la maison, puis explique-lui comment ton générateur choisit."
+                }
+              ]
+            },
+            "en": {
+              "title": "My option, and where my generator lives",
+              "summary": "Set up your generator in your bedroom with its four rules, then add a rule of your choice: never the same twice, touch a picture to change it, one more list or a limit on draws. Also decide what happens to your photos.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the one-hour test and the bedroom",
+                  "instruction": "For the adult. Read this step on your own, before the session: it does not count in the lesson time.\n\nBefore setting it up in the bedroom, run the generator for one hour while you are there, then type in the Terminal vcgencmd measure_temp and vcgencmd get_throttled. 0x0 means neither under-voltage nor slowing down. All models slow down between 80 and 85 °C. Under-voltage (bit 0x1, or 0x10000 for past under-voltage), throttling (0x4) or 80 °C: do not set the generator up before you have found the cause. Bit 0x8 on its own (the 3B+ soft limit of 60 °C) is normal. A lightning bolt on the screen also signals under-voltage. The stand must be neither warm nor soft near the Pi.\n\nIn the bedroom: a smoke detector tested in the bedroom or the corridor; a copy of the emergency sheet near the generator, visible without climbing on anything, with the place of the power strip; if the display settings offer it, automatic screen blanking (check on the screen).\n\nThe French High Council for Public Health (HCSP) writes that “the presence of screen(s) in the bedroom should be forbidden” and that “no screen should be switched on and/or used 1 hour before falling asleep”. Placing the generator in the bedroom is your family’s choice, which departs from this recommendation; the lesson’s four rules lessen it. In the morning, you switch on, after the before-power-on list."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: set your generator up in its place, then make it truly yours with a rule you choose. You program it, so you decide its rules.\n\nFor the adult: the course imposes no limit on draws: it is an option. The generator has no streak, no points, no sound, no notification, no spinning-reel animation and no flashing: keep these rules if they ask you to add some."
+                },
+                {
+                  "title": "Safety: where my generator lives",
+                  "instruction": "Your generator goes in your bedroom. A screen in a bedroom can disturb sleep, so we follow four rules:\n- you draw your outfit in the morning only;\n- after your draw, you touch Quit, then shut down from the menu; the adult switches off the power strip when the green light has stopped blinking;\n- never in the hour before bedtime;\n- in the evening and when nobody is at home, the power strip stays off.\nIn the morning, the adult switches on. You never touch the power strip, even if the adult is late: that day, you choose your outfit yourself.\n\nThe generator goes on a desk or a low shelf, at the height of your hands, without climbing on anything: a flat, hard and dry surface, away from water, the radiator and a sunny window, never on the bed or under fabric, because the Pi needs air. Do not put the screen near an open window in winter or just after bringing it in from the cold.\n\nBack against the chair, screen at arm’s length; make Thonny’s text bigger with Ctrl and + if you have to lean in. Sore eyes, head or back: we stop. No screen in the hour before bedtime.\n\nWhen the Pi is on, you do not touch the board on the back of the screen: it can be hot, even just after shutdown. You plug in nothing and unplug nothing. A lightning bolt or a thermometer at the top of the screen (check on your screen), a black or strange picture, a cracked screen: you do not touch it any more and you call the adult, because broken glass cuts. You cut yourself, even a little: you say so straight away. We stop there for today. It is never your fault.\n\nIf the Pi, the screen or the power supply gets very hot, smells of burning or smokes, if a liquid spills on it, if it crackles or if you see a spark: stop touching anything, move away and call the adult. We stop there for today. It is never your fault. If the smoke goes on or if you see a flame, you leave the room without taking anything and you call the adult: they follow the emergency sheet."
+                },
+                {
+                  "title": "Set the generator up in its place",
+                  "instruction": "The Pi is shut down. The adult unplugs the micro USB cable. You clear the place. The adult carries the whole thing with two hands, by the edges of the screen, never by the stand. They plug the cable back in, with the power strip off. The cable does not cross a walkway, and the adult reaches the power strip without moving anything.\n\nFor the adult: with the power strip off, check that the micro USB cable is plugged into the Pi. Go through the before-power-on list again, then switch the power strip on."
+                },
+                {
+                  "title": "Your choice: your option",
+                  "instruction": "Read the four options, then choose one, or none if you already like your generator:\nA. Never the same twice: a new outfit does not show the previous picture again.\nB. Touch a picture to change only that one.\nC. One more list, for example jackets.\nD. A limit on draws, with the number you choose.\nWrite your choice in the notebook. Then open outfit.py. In Thonny, File menu, “Save as…”: name the copy outfit-copy.py, in outfits. Then open outfit.py again (File, “Open…”): that is the one you change. Check the labels on your screen."
+                },
+                {
+                  "title": "Option A: never the same twice",
+                  "instruction": "Replace pick_random with this one, with a second parameter, skip:\ndef pick_random(list_name, skip=None):\n····photos = glob.glob(list_name + \"/*.jpg\")\n····if skip in photos and len(photos) > 1:\n········photos.remove(skip)\n····if not photos:\n········return None\n····return random.choice(photos)\n\nIn change, the first shifted line becomes:\n····photo = pick_random(list_name, frame.image)\n\nframe.image is the photo shown right now: we remove it from the choices, unless there is only one. len(photos) counts the photos."
+                },
+                {
+                  "title": "Option B: touch a picture",
+                  "instruction": "Just before the new_outfit() line at the bottom, type:\ndef change_top():\n····change(top, \"tops\")\ndef change_bottom():\n····change(bottom, \"bottoms\")\ndef change_shoes():\n····change(shoes, \"shoes\")\ntop.when_clicked = change_top\nbottom.when_clicked = change_bottom\nshoes.when_clicked = change_shoes\n\nwhen_clicked means “when it is touched”. The function’s name is written without brackets, as for the buttons."
+                },
+                {
+                  "title": "Option C: one more list",
+                  "instruction": "One more list needs a new photo session, with all the rules of “My clothes in photos”: the adult’s phone, no person, no reflection, no name and no logo. The adult then goes through the whole step “For the adult, before the session: copy and prepare the photos” of “One list per folder” again, commands included: preparation, location check, deletion from the phone and the cloud. If the photo session does not fit today, choose another option.\n\nWith at least 3 photos in the jackets folder:\n- under the shoes = Picture(...) line, add:\njacket = Picture(app, width=230, height=230)\n- at the end of new_outfit, add:\n····change(jacket, \"jackets\")\n- put 230 instead of 300 for the three other pictures."
+                },
+                {
+                  "title": "Option D: a limit on draws",
+                  "instruction": "Choose your number, for example 3. Under the os.chdir line, leave an empty line, then type, with your number:\nlimit = 3\ndraws = 0\n\nThen, in new_outfit, just under the def line, add:\n····global draws\n····if draws >= limit:\n········message.value = \"Your turn to choose!\"\n········return\n····draws = draws + 1\n\nglobal tells the function that draws is the counter at the top. >= means “greater than or equal to”. The draw at start-up counts too: with 3, you get the starting draw and 2 new outfits, then the message. You can change the number whenever you like."
+                },
+                {
+                  "title": "Test my option",
+                  "instruction": "Save and run. Make at least 3 draws in front of the adult, and explain to them in one sentence what your option does. If something does not work, read the option again letter by letter and read the last line of the error. You can always start again from outfit-copy.py."
+                },
+                {
+                  "title": "For the adult: automatic start, if you want it",
+                  "instruction": "For the adult. This step is optional. Without it, the child opens Thonny every morning and runs outfit.py with ▶. By default, labwc, the desktop, reads only the first start-up file it finds: a ~/.config/labwc/autostart file replaces the system one. So first copy the system one, then add the line. In the Terminal:\nmkdir -p ~/.config/labwc\ncp -n /etc/xdg/labwc/autostart ~/.config/labwc/autostart\necho 'cd ~/outfits && python3 outfit.py &' >> ~/.config/labwc/autostart\n\nThe cd puts the program in its own folder; the os.chdir line does the same, as a precaution. Restart and check: the generator opens, and after “Quit”, the taskbar is there, only once. Otherwise, delete ~/.config/labwc/autostart. Close the Terminal."
+                },
+                {
+                  "title": "Your choice: your photos",
+                  "instruction": "Your photos are yours, and you decide what happens to them:\n- you keep them in the Pi to use the generator;\n- or you delete them, now or later: with the adult, delete the folders of your lists, then empty the file manager’s bin.\nThe photos never went on the Internet through the Pi. The adult checks that they are no longer on their phone, in its bin, their cloud and its bin, or on the stick. Write your choice in the notebook.\n\nFor the adult: also delete ~/.cache/thumbnails (thumbnails, which stay after deletion). If the Pi changes use or hands, write the microSD card again with Raspberry Pi Imager."
+                },
+                {
+                  "title": "Screen break",
+                  "instruction": "Touch Quit, then shut the Pi down from the menu, with “Shutdown” (check the name on your screen). The adult switches off the power strip when the screen is black and the Pi’s green light has stopped blinking. Stand up and look far away through the window for one minute."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your option works on at least 3 draws in front of the adult, and you explain in one sentence what it does; or else you kept your generator as it is, and you can say why. The generator is in its place, and you can say its four rules. Your choice for your photos is written in the notebook.\n\nTell the adult, if you like: one morning, let someone at home draw an outfit, then explain to them how your generator chooses."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

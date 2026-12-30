@@ -1,0 +1,69 @@
+{
+  "module": "build-the-generator",
+  "lesson": "fix-screen-on-stand",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Comment sais-tu que l’écran est bien posé sur son pied ?",
+        "choices": {
+          "a": "Les quatre vis sont entrées à la main, sans forcer.",
+          "b": "L’écart d’entraxe est de moins de 0,5 mm.",
+          "c": "Les vis sont serrées le plus fort possible."
+        },
+        "explanation": "La leçon dit : « La réussite : les quatre vis entrent à la main, sans forcer. » Un écart de 0,5 mm n’est pas la réussite : c’est un seuil d’alerte, pour prévenir l’adulte. Et serrer fort peut abîmer le plastique : on s’arrête dès que chaque vis tient. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "How do you know the screen is properly on its stand?",
+        "choices": {
+          "a": "The four screws went in by hand, without forcing.",
+          "b": "The spacing difference is less than 0.5 mm.",
+          "c": "The screws are tightened as hard as possible."
+        },
+        "explanation": "The lesson says: “Success: the four screws go in by hand, without forcing.” A 0.5 mm difference is not success: it is a warning threshold, to tell the adult. And tightening hard can damage the plastic: we stop as soon as each screw holds. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "L’entraxe du pied et celui de l’écran diffèrent de 0,8 mm. Que fais-tu ?",
+        "choices": {
+          "a": "Je visse en forçant un peu : le plastique se déforme.",
+          "b": "Je le montre à l’adulte avant de visser.",
+          "c": "Je visse seulement deux vis."
+        },
+        "explanation": "La leçon dit : « Un écart de plus de 0,5 mm est une alerte : montre-le à l’adulte avant de visser. » 0,8 mm dépasse ce seuil. Forcer peut casser une patte ou le verre, et deux vis ne tiendraient pas l’écran debout. Ce n’est pas grave : relis l’étape « Mesurer le pied »."
+      },
+      "en": {
+        "prompt": "The stand’s hole spacing and the screen’s differ by 0.8 mm. What do you do?",
+        "choices": {
+          "a": "I screw while forcing a little: the plastic bends.",
+          "b": "I show it to the adult before screwing.",
+          "c": "I put in only two screws."
+        },
+        "explanation": "The lesson says: “A difference of more than 0.5 mm is a warning: show it to the adult before screwing.” 0.8 mm is over this threshold. Forcing can break a lug or the glass, and two screws would not hold the screen upright. That’s OK: read the “Measure the stand” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Il faut déplacer l’écran sur son pied. Comment le porte-t-on ?",
+        "choices": {
+          "a": "Par le pied : il est fait pour ça.",
+          "b": "D’une main, par le Pi au dos de l’écran.",
+          "c": "À deux mains, par les bords de l’écran, Pi éteint et débranché."
+        },
+        "explanation": "La leçon dit : « On ne porte jamais l’écran par son pied : on le porte à deux mains, par les bords de l’écran, Pi éteint et débranché. » Le pied n’est pas une poignée, et le Pi ne se touche pas pour porter l’ensemble. Ce n’est pas grave : relis l’étape « Sécurité : poser l’écran sur son pied »."
+      },
+      "en": {
+        "prompt": "The screen on its stand has to be moved. How do we carry it?",
+        "choices": {
+          "a": "By the stand: that is what it is made for.",
+          "b": "With one hand, by the Pi on the back of the screen.",
+          "c": "With two hands, by the edges of the screen, with the Pi shut down and unplugged."
+        },
+        "explanation": "The lesson says: “We never carry the screen by its stand: we carry it with two hands, by the edges of the screen, with the Pi shut down and unplugged.” The stand is not a handle, and the Pi is not touched to carry the whole thing. That’s OK: read the “Safety: put the screen on its stand” step again."
+      }
+    }
+  ]
+}

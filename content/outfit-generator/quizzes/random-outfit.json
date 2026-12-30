@@ -1,0 +1,69 @@
+{
+  "module": "program-the-generator",
+  "lesson": "random-outfit",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Thonny affiche IndexError: Cannot choose from an empty sequence. Quelle est la cause la plus probable ?",
+        "choices": {
+          "a": "Une faute de frappe dans un nom.",
+          "b": "Un dossier de liste vide.",
+          "c": "Une photo trop grande."
+        },
+        "explanation": "La leçon traduit ce message : « impossible de choisir dans une liste vide ». Le dossier d’une liste n’a donc aucune photo .jpg, comme dans l’erreur provoquée exprès. Une faute de frappe donne plutôt NameError ou SyntaxError, et une photo trop grande n’arrête pas le programme. Ce n’est pas grave : relis l’étape « Une erreur exprès »."
+      },
+      "en": {
+        "prompt": "Thonny shows IndexError: Cannot choose from an empty sequence. What is the most likely cause?",
+        "choices": {
+          "a": "A typing mistake in a name.",
+          "b": "An empty list folder.",
+          "c": "A photo that is too big."
+        },
+        "explanation": "The lesson translates this message: “cannot choose from an empty list”. So a list’s folder has no .jpg photo, as in the error caused on purpose. A typing mistake gives NameError or SyntaxError instead, and a photo that is too big does not stop the program. That’s OK: read the “A mistake on purpose” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que fait glob.glob(\"hauts/*.jpg\") ?",
+        "choices": {
+          "a": "Il liste tous les fichiers du dossier hauts qui finissent par .jpg.",
+          "b": "Il choisit une photo au hasard dans le dossier hauts.",
+          "c": "Il affiche la première photo du dossier hauts."
+        },
+        "explanation": "La leçon dit que cela veut dire « tous les fichiers du dossier hauts qui finissent par .jpg ». Le tirage au hasard, c’est random.choice, et l’affichage, c’est Picture. Ce n’est pas grave : relis l’étape « Faire mes listes »."
+      },
+      "en": {
+        "prompt": "What does glob.glob(\"tops/*.jpg\") do?",
+        "choices": {
+          "a": "It lists all the files in the tops folder that end in .jpg.",
+          "b": "It picks a photo at random from the tops folder.",
+          "c": "It shows the first photo of the tops folder."
+        },
+        "explanation": "The lesson says it means “all the files in the tops folder that end in .jpg”. The random draw is random.choice, and showing the picture is Picture. That’s OK: read the “Make my lists” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "À quoi sert la ligne os.chdir(...) au début du programme ?",
+        "choices": {
+          "a": "À ouvrir la fenêtre en plein écran.",
+          "b": "À créer les dossiers des listes.",
+          "c": "À placer le programme dans son dossier, pour qu’il trouve tes listes."
+        },
+        "explanation": "La leçon dit : « Cette ligne place le programme dans son dossier, pour qu’il trouve tes listes même s’il se lance un jour tout seul. » Elle ne crée aucun dossier : c’est toi qui les as créés. Et le plein écran viendra plus tard, avec set_full_screen(). Ce n’est pas grave : relis l’étape « Ouvrir les boîtes à outils »."
+      },
+      "en": {
+        "prompt": "What is the os.chdir(...) line at the start of the program for?",
+        "choices": {
+          "a": "To open the window in full screen.",
+          "b": "To create the list folders.",
+          "c": "To put the program in its own folder, so that it finds your lists."
+        },
+        "explanation": "The lesson says: “This line puts the program in its own folder, so that it finds your lists even if it one day starts by itself.” It creates no folder: you created them. And full screen will come later, with set_full_screen(). That’s OK: read the “Open the toolboxes” step again."
+      }
+    }
+  ]
+}
