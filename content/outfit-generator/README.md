@@ -1,6 +1,6 @@
 # Parcours Mon générateur de tenues
 
-**Statut : non publié.** Slug `outfit-generator`, 9 leçons et 9 quiz dans `quizzes/`. La publication attend l’essai sur le Raspberry Pi 3 réel et le GO d’Aurélien.
+**Statut : publié le 30/12/2026** sur GO d’Aurélien. Slug `outfit-generator`, 9 leçons et 9 quiz dans `quizzes/`. L’essai sur le Raspberry Pi 3 réel reste à faire (voir « À vérifier sur le Pi réel »).
 
 Neuf leçons de 15 à 20 minutes (2 h 55 au total, hors impression). L’enfant monte un **Raspberry Pi 3** derrière un **Touch Display 2 de 7 pouces**, pose l’ensemble sur un pied existant imprimé en PLA, range les photos de ses vêtements dans des dossiers (une liste = un dossier), puis écrit en Python, avec guizero dans Thonny, un générateur plein écran qui tire un haut, un bas et des chaussures, en trois leçons de programmation progressives. Il finit par une option de son choix. Le générateur sert le matin, une minute, et c’est toujours l’enfant qui décide.
 
@@ -225,7 +225,7 @@ Restent ouverts :
 
 ## Publication
 
-Non publié ; publication après l’essai réel et le GO d’Aurélien, selon le README racine (parcours, puis quiz du dossier `quizzes/`).
+Publié le 30/12/2026 (empreinte `33cb3e5d0b76…`, calculée par `courseDigest` sur le parcours lu), avec ses 9 quiz. Toute correction après l’essai réel passe par `--revise-from` (base : le `course.json` du commit 0ffdee1), selon le README racine.
 
 ## Sources
 
