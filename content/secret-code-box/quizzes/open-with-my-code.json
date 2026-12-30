@@ -32,7 +32,7 @@
           "b": "Un point s’allume.",
           "c": "Le palonnier tourne vers ton angle ouvert."
         },
-        "explanation": "La leçon dit : « Pendant la croix ou quand le coffre est ouvert, les appuis ne comptent pas. » Pendant la croix, etat vaut \"erreur\", et A n’agit que si etat vaut \"ferme\". Seul ton code, validé par le logo, fait tourner le servo vers ton angle ouvert. Ce n’est pas grave : relis l’étape « A et B seulement quand c’est fermé »."
+        "explanation": "La leçon dit : « Pendant la croix ou quand le coffre est ouvert, les appuis ne comptent pas. » Pendant la croix, etat vaut \"erreur\", et A n’agit que si etat vaut \"ferme\". Et : « Pendant que le servo bouge, etat vaut \"bouge\" : rien ne compte. » Seul ton code, validé par le logo, fait tourner le servo vers ton angle ouvert. Ce n’est pas grave : relis l’étape « A et B seulement quand c’est fermé »."
       },
       "en": {
         "prompt": "You press A during the cross. What happens?",
@@ -41,7 +41,7 @@
           "b": "A dot lights up.",
           "c": "The horn turns to your open angle."
         },
-        "explanation": "The lesson says: “During the cross or when the box is open, presses do not count.” During the cross, state is \"error\", and A only acts if state is \"closed\". Only your code, confirmed with the logo, turns the servo to your open angle. That’s OK: read the “A and B only when it is closed” step again."
+        "explanation": "The lesson says: “During the cross or when the box is open, presses do not count.” During the cross, state is \"error\", and A only acts if state is \"closed\". And: “While the servo moves, state is \"moving\": nothing counts.” Only your code, confirmed with the logo, turns the servo to your open angle. That’s OK: read the “A and B only when it is closed” step again."
       }
     },
     {

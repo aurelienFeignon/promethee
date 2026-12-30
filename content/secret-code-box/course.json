@@ -173,7 +173,7 @@
                 },
                 {
                   "title": "Essayer le secours",
-                  "instruction": "Pêne dans la gâche, couvercle fermé : l’adulte referme les pattes des deux attaches sur le dessus du couvercle et les retire par-dessous ; toi, tu tiens la boîte. Le couvercle s’ouvre, et la gâche reste prise sur le pêne. C’est l’ouverture de secours : dans le vrai coffre, deux vis remplaceront les attaches."
+                  "instruction": "Pêne dans la gâche, couvercle fermé : l’adulte referme les pattes des deux attaches et les pousse à travers le couvercle : elles tombent dans la boîte, on les récupère après. Toi, tu tiens la boîte. Le couvercle s’ouvre, et la gâche reste prise sur le pêne. C’est l’ouverture de secours : dans le vrai coffre, deux vis remplaceront les attaches."
                 },
                 {
                   "title": "Garder la preuve",
@@ -223,7 +223,7 @@
                 },
                 {
                   "title": "Try the emergency opening",
-                  "instruction": "Bolt in the strike plate, lid closed: the adult closes the legs of the two fasteners on top of the lid and pulls them out from below; you hold the box. The lid opens, and the strike plate stays caught on the bolt. This is the emergency opening: in the real box, two screws will replace the fasteners."
+                  "instruction": "Bolt in the strike plate, lid closed: the adult closes the legs of the two fasteners and pushes them through the lid: they drop into the box and are picked up afterwards. You hold the box. The lid opens, and the strike plate stays caught on the bolt. This is the emergency opening: in the real box, two screws will replace the fasteners."
                 },
                 {
                   "title": "Keep the evidence",
@@ -575,7 +575,7 @@
                 },
                 {
                   "title": "Comparer avec le logo",
-                  "instruction": "Ouvre ton projet coffre. Dans Entrée, prends « sur le logo appuyé » et range dedans :\nsur le logo appuyé\n··si saisie = code alors\n····montrer l’icône oui\n··sinon\n····montrer l’icône non\n··pause (ms) 1000\n··définir saisie à \"\"\n··montrer l’icône (ton icône ou ton dessin)\n\nPrends dans Logique « si vrai alors … sinon », puis mets « \"\" = \"\" » à la place de vrai, avec saisie et code dedans. Tu valides avec le logo : la carte n’ouvre pas toute seule au dernier appui, et quelqu’un qui essaie des codes ne devine pas combien de symboles il faut."
+                  "instruction": "Ouvre ton projet coffre. Dans Entrée, prends « sur le logo appuyé » et range dedans :\nsur le logo appuyé\n··si saisie = code alors\n····montrer l’icône oui\n··sinon\n····montrer l’icône non\n··pause (ms) 400\n··définir saisie à \"\"\n··montrer l’icône (ton icône ou ton dessin)\n\nPrends dans Logique « si vrai alors … sinon », puis mets « \"\" = \"\" » à la place de vrai, avec saisie et code dedans. « montrer l’icône » prend déjà environ 600 ms : avec la pause de 400 ms, la croix reste environ une seconde. Tu valides avec le logo : la carte n’ouvre pas toute seule au dernier appui, et quelqu’un qui essaie des codes ne devine pas combien de symboles il faut."
                 },
                 {
                   "title": "Tester dans le simulateur",
@@ -609,7 +609,7 @@
                 },
                 {
                   "title": "Compare with the logo",
-                  "instruction": "Open your box project. In Input, take “on logo pressed” and put inside it:\non logo pressed\n··if entry = code then\n····show icon Yes\n··else\n····show icon No\n··pause (ms) 1000\n··set entry to \"\"\n··show icon (your icon or your drawing)\n\nIn Logic, take “if true then … else”, then put “\"\" = \"\"” in place of true, with entry and code inside. You confirm with the logo: the board does not open by itself at the last press, and someone trying codes cannot guess how many symbols are needed."
+                  "instruction": "Open your box project. In Input, take “on logo pressed” and put inside it:\non logo pressed\n··if entry = code then\n····show icon Yes\n··else\n····show icon No\n··pause (ms) 400\n··set entry to \"\"\n··show icon (your icon or your drawing)\n\nIn Logic, take “if true then … else”, then put “\"\" = \"\"” in place of true, with entry and code inside. “show icon” already takes about 600 ms: with the 400 ms pause, the cross stays for about one second. You confirm with the logo: the board does not open by itself at the last press, and someone trying codes cannot guess how many symbols are needed."
                 },
                 {
                   "title": "Test in the simulator",
@@ -641,7 +641,7 @@
               "steps": [
                 {
                   "title": "Objectif",
-                  "instruction": "Objectif : ton code fait tourner le servo. Pour cela, le programme a un état : une variable qui se souvient où en est le coffre. Ici, etat vaut \"ferme\", \"erreur\" ou \"ouvert\". Le bon code ouvre, A+B ferme. Allumer, éteindre ou changer les piles ne donne jamais d’ordre au servo. Le servo peut quand même tressaillir un peu à l’allumage : doigts loin.\n\nPour l’adulte : restez à côté pour le premier essai. Ne laissez pas la micro:bit branchée en USB sans surveillance. Aujourd’hui, le servo reste posé sur la table, palonnier libre."
+                  "instruction": "Objectif : ton code fait tourner le servo. Pour cela, le programme a un état : une variable qui se souvient où en est le coffre. Ici, etat vaut \"ferme\", \"erreur\", \"bouge\" ou \"ouvert\". Le bon code ouvre, A+B ferme. Allumer, éteindre ou changer les piles ne donne jamais d’ordre au servo. Le servo peut quand même tressaillir un peu à l’allumage : doigts loin.\n\nPour l’adulte : restez à côté pour le premier essai. Ne laissez pas la micro:bit branchée en USB sans surveillance. Aujourd’hui, le servo reste posé sur la table, palonnier libre."
                 },
                 {
                   "title": "Sécurité : le servo qui bouge",
@@ -657,11 +657,11 @@
                 },
                 {
                   "title": "Le logo ouvre",
-                  "instruction": "Pour transformer ton bloc de la leçon précédente : 1. Prends un « si … alors » de Logique, mets-y etat = \"ferme\", et range dedans tout le contenu de « sur le logo appuyé ». 2. Glisse « pause (ms) 1000 », « définir saisie à \"\" » et « montrer l’icône (ton icône) » dans « sinon », sous « montrer l’icône non ». 3. Dans « sinon », ajoute « définir etat à \"erreur\" » en haut et « définir etat à \"ferme\" » après la pause. 4. Dans la branche « alors », ajoute « définir etat à \"ouvert\" », « définir saisie à \"\" » et les trois blocs du servo. Compare avec le modèle ci-dessous :\nsur le logo appuyé\n··si etat = \"ferme\" alors\n····si saisie = code alors\n······définir etat à \"ouvert\"\n······définir saisie à \"\"\n······montrer l’icône oui\n······set servo 1 angle to (ton angle ouvert, par exemple 60) degrees\n······pause (ms) 700\n······stop servo 1\n····sinon\n······définir etat à \"erreur\"\n······définir saisie à \"\"\n······montrer l’icône non\n······pause (ms) 1000\n······définir etat à \"ferme\"\n······montrer l’icône (ton icône ou ton dessin)\n\nMets ton angle ouvert, noté dans ton carnet à la leçon « Faire tourner le servo »."
+                  "instruction": "Pour transformer ton bloc de la leçon précédente : 1. Prends un « si … alors » de Logique, mets-y etat = \"ferme\", et range dedans tout le contenu de « sur le logo appuyé ». 2. Glisse « définir saisie à \"\" » en haut de « sinon », puis la pause et ton icône sous « montrer l’icône non », et mets la pause à 400. 3. Dans « sinon », ajoute « définir etat à \"erreur\" » tout en haut et « définir etat à \"ferme\" » après la pause. 4. Dans la branche « alors », ajoute « définir etat à \"bouge\" » en haut, « définir saisie à \"\" », les trois blocs du servo, puis « définir etat à \"ouvert\" » après « stop servo 1 ». Compare avec le modèle ci-dessous :\nsur le logo appuyé\n··si etat = \"ferme\" alors\n····si saisie = code alors\n······définir etat à \"bouge\"\n······définir saisie à \"\"\n······montrer l’icône oui\n······set servo 1 angle to (ton angle ouvert, par exemple 60) degrees\n······pause (ms) 700\n······stop servo 1\n······définir etat à \"ouvert\"\n····sinon\n······définir etat à \"erreur\"\n······définir saisie à \"\"\n······montrer l’icône non\n······pause (ms) 400\n······définir etat à \"ferme\"\n······montrer l’icône (ton icône ou ton dessin)\n\nMets ton angle ouvert, noté dans ton carnet à la leçon « Faire tourner le servo ». Pendant que le servo bouge, etat vaut \"bouge\" : rien ne compte."
                 },
                 {
                   "title": "A+B ferme",
-                  "instruction": "Dans Entrée, prends un autre « lorsque le bouton A est pressé » et choisis A + B dans sa liste :\nlorsque le bouton A + B est pressé\n··si etat = \"ouvert\" alors\n····set servo 1 angle to (ton angle fermé, par exemple 120) degrees\n····pause (ms) 700\n····stop servo 1\n····définir etat à \"ferme\"\n····montrer l’icône (ton icône ou ton dessin)\n\nLe deuxième bloc reste grisé tant que tu n’as pas choisi A + B : c’est normal, un seul bloc par bouton. Pour fermer, appuie sur A et B ensemble, puis relâche en moins d’une seconde et demie : sinon, rien ne se passe."
+                  "instruction": "Dans Entrée, prends un autre « lorsque le bouton A est pressé » et choisis A + B dans sa liste :\nlorsque le bouton A + B est pressé\n··si etat = \"ouvert\" alors\n····définir etat à \"bouge\"\n····set servo 1 angle to (ton angle fermé, par exemple 120) degrees\n····pause (ms) 700\n····stop servo 1\n····définir etat à \"ferme\"\n····montrer l’icône (ton icône ou ton dessin)\n\nLe deuxième bloc reste grisé tant que tu n’as pas choisi A + B : c’est normal, un seul bloc par bouton. Pour fermer, appuie sur A et B ensemble, puis relâche en moins d’une seconde et demie : sinon, rien ne se passe."
                 },
                 {
                   "title": "Envoyer et essayer sur la table",
@@ -683,7 +683,7 @@
               "steps": [
                 {
                   "title": "Goal",
-                  "instruction": "Goal: your code turns the servo. For this, the program has a state: a variable that remembers where the box is. Here, state is \"closed\", \"error\" or \"open\". The right code opens, A+B closes. Switching on, switching off or changing the batteries never gives the servo an order. The servo may still twitch a little at switch-on: fingers away.\n\nFor the adult: stay next to the child for the first test. Do not leave the micro:bit plugged in by USB unsupervised. Today, the servo stays lying on the table, horn free."
+                  "instruction": "Goal: your code turns the servo. For this, the program has a state: a variable that remembers where the box is. Here, state is \"closed\", \"error\", \"moving\" or \"open\". The right code opens, A+B closes. Switching on, switching off or changing the batteries never gives the servo an order. The servo may still twitch a little at switch-on: fingers away.\n\nFor the adult: stay next to the child for the first test. Do not leave the micro:bit plugged in by USB unsupervised. Today, the servo stays lying on the table, horn free."
                 },
                 {
                   "title": "Safety: the moving servo",
@@ -699,11 +699,11 @@
                 },
                 {
                   "title": "The logo opens",
-                  "instruction": "To change your block from the previous lesson: 1. Take an “if … then” from Logic, put state = \"closed\" in it, and put the whole content of “on logo pressed” inside. 2. Drag “pause (ms) 1000”, “set entry to \"\"” and “show icon (your icon)” into “else”, under “show icon No”. 3. In “else”, add “set state to \"error\"” at the top and “set state to \"closed\"” after the pause. 4. In the “then” branch, add “set state to \"open\"”, “set entry to \"\"” and the three servo blocks. Compare with the model below:\non logo pressed\n··if state = \"closed\" then\n····if entry = code then\n······set state to \"open\"\n······set entry to \"\"\n······show icon Yes\n······set servo 1 angle to (your open angle, for example 60) degrees\n······pause (ms) 700\n······stop servo 1\n····else\n······set state to \"error\"\n······set entry to \"\"\n······show icon No\n······pause (ms) 1000\n······set state to \"closed\"\n······show icon (your icon or your drawing)\n\nPut your open angle, written in your notebook in the “Turn the servo” lesson."
+                  "instruction": "To change your block from the previous lesson: 1. Take an “if … then” from Logic, put state = \"closed\" in it, and put the whole content of “on logo pressed” inside. 2. Drag “set entry to \"\"” to the top of “else”, then the pause and your icon under “show icon No”, and set the pause to 400. 3. In “else”, add “set state to \"error\"” at the very top and “set state to \"closed\"” after the pause. 4. In the “then” branch, add “set state to \"moving\"” at the top, “set entry to \"\"”, the three servo blocks, then “set state to \"open\"” after “stop servo 1”. Compare with the model below:\non logo pressed\n··if state = \"closed\" then\n····if entry = code then\n······set state to \"moving\"\n······set entry to \"\"\n······show icon Yes\n······set servo 1 angle to (your open angle, for example 60) degrees\n······pause (ms) 700\n······stop servo 1\n······set state to \"open\"\n····else\n······set state to \"error\"\n······set entry to \"\"\n······show icon No\n······pause (ms) 400\n······set state to \"closed\"\n······show icon (your icon or your drawing)\n\nPut your open angle, written in your notebook in the “Turn the servo” lesson. While the servo moves, state is \"moving\": nothing counts."
                 },
                 {
                   "title": "A+B closes",
-                  "instruction": "In Input, take another “on button A pressed” and choose A+B in its list:\non button A+B pressed\n··if state = \"open\" then\n····set servo 1 angle to (your closed angle, for example 120) degrees\n····pause (ms) 700\n····stop servo 1\n····set state to \"closed\"\n····show icon (your icon or your drawing)\n\nThe second block stays greyed out until you choose A + B: that is normal, one block per button. To close, press A and B together, then let go in less than one and a half seconds: otherwise, nothing happens."
+                  "instruction": "In Input, take another “on button A pressed” and choose A+B in its list:\non button A+B pressed\n··if state = \"open\" then\n····set state to \"moving\"\n····set servo 1 angle to (your closed angle, for example 120) degrees\n····pause (ms) 700\n····stop servo 1\n····set state to \"closed\"\n····show icon (your icon or your drawing)\n\nThe second block stays greyed out until you choose A + B: that is normal, one block per button. To close, press A and B together, then let go in less than one and a half seconds: otherwise, nothing happens."
                 },
                 {
                   "title": "Send and try on the table",
@@ -751,7 +751,7 @@
                 },
                 {
                   "title": "Régler mes angles",
-                  "instruction": "Si le pêne ne va pas jusqu’à la gâche, change tes angles de 5 en 5 : interrupteur sur OFF, micro:bit sortie, programme renvoyé, câble débranché, micro:bit remise. Refais l’essai à chaque changement. Si le servo grogne ou force, c’est la consigne de l’étape Sécurité : interrupteur sur OFF si tu l’atteins sans approcher les doigts, tu appelles l’adulte, et on s’arrête là pour aujourd’hui."
+                  "instruction": "Si le pêne ne va pas jusqu’à la gâche, éloigne ton angle fermé de ton angle ouvert, de 5 en 5 : interrupteur sur OFF, micro:bit sortie, programme renvoyé, câble débranché, micro:bit remise. Refais l’essai à chaque changement. Si le servo grogne ou force, c’est la consigne de l’étape Sécurité : interrupteur sur OFF si tu l’atteins sans approcher les doigts, tu appelles l’adulte, et on s’arrête là pour aujourd’hui."
                 },
                 {
                   "title": "Garder la preuve",
@@ -789,7 +789,7 @@
                 },
                 {
                   "title": "Adjust my angles",
-                  "instruction": "If the bolt does not reach the strike plate, change your angles 5 by 5: switch set to OFF, micro:bit taken out, program sent again, cable unplugged, micro:bit put back. Do the test again after each change. If the servo growls or forces, follow the Safety step: switch to OFF if you can reach it without bringing your fingers near, call the adult, and we stop there for today."
+                  "instruction": "If the bolt does not reach the strike plate, move your closed angle further from your open angle, 5 by 5: switch set to OFF, micro:bit taken out, program sent again, cable unplugged, micro:bit put back. Do the test again after each change. If the servo growls or forces, follow the Safety step: switch to OFF if you can reach it without bringing your fingers near, call the adult, and we stop there for today."
                 },
                 {
                   "title": "Keep the evidence",
@@ -928,11 +928,11 @@
                 },
                 {
                   "title": "Mesurer",
-                  "instruction": "Pose la carte servo à plat, la fente vers toi, micro:bit dedans. Mesure, en mm, depuis le coin en bas à gauche de la carte servo :\n- la longueur et la largeur de la carte servo ;\n- le bord gauche du bouton A et le bord droit du bouton B ;\n- le point le plus bas des boutons et de l’écran, et le haut du logo ;\n- le bas et le haut de l’interrupteur ON/OFF, sur le bord gauche, et les bords gauche et droit du voyant, en haut : ta façade doit laisser l’interrupteur facile à atteindre du bout du doigt, et le voyant visible. C’est ton arrêt.\nNote chaque mesure. Regarde aussi où sont les petits ronds dorés : ils doivent rester hors de ta fenêtre."
+                  "instruction": "Pose la carte servo à plat, la fente vers toi, micro:bit dedans. Mesure, en mm, depuis le coin en bas à gauche de la carte servo :\n- la longueur et la largeur de la carte servo ;\n- le bord gauche du bouton A et le bord droit du bouton B ;\n- le point le plus bas des boutons et de l’écran, et le haut du logo ;\n- le bas et le haut de l’interrupteur ON/OFF, sur le bord gauche, et jusqu’où il entre dans la carte depuis son bord gauche ; les bords gauche et droit du voyant, en haut, et son bas : ta façade doit laisser l’interrupteur facile à atteindre du bout du doigt, et le voyant visible. C’est ton arrêt.\nNote chaque mesure. Regarde aussi où sont les petits ronds dorés : ils doivent rester hors de ta fenêtre."
                 },
                 {
                   "title": "Calculer la fenêtre",
-                  "instruction": "Ajoute 1 mm de jeu de chaque côté : un bouton ne doit jamais frotter sur la façade. Bord gauche de la fenêtre = bord de A moins 1 mm ; bord droit = bord de B plus 1 mm ; bas = point le plus bas moins 1 mm ; haut = haut du logo plus 1 mm. Ta plaque dépasse la carte de 3 mm de chaque côté : ajoute 3 mm à chaque position. Écris tes calculs dans ton carnet.\n\nTa façade ne couvre jamais l’interrupteur ni le voyant : ajoute une encoche dans le bord gauche pour l’interrupteur, et une encoche ou un trou en haut pour le voyant, avec 1 mm de jeu autour. Encoche de l’interrupteur : du bas de l’interrupteur moins 1 mm jusqu’à son haut plus 1 mm, plus 3 mm de bord, depuis le bord gauche de la plaque. Fais pareil pour le voyant, depuis le bord du haut."
+                  "instruction": "Ajoute 1 mm de jeu de chaque côté : un bouton ne doit jamais frotter sur la façade. Bord gauche de la fenêtre = bord de A moins 1 mm ; bord droit = bord de B plus 1 mm ; bas = point le plus bas moins 1 mm ; haut = haut du logo plus 1 mm. Ta plaque dépasse la carte de 3 mm de chaque côté : ajoute 3 mm à chaque position. Écris tes calculs dans ton carnet.\n\nTa façade ne couvre jamais l’interrupteur ni le voyant : ajoute une encoche dans le bord gauche pour l’interrupteur, et une encoche ou un trou en haut pour le voyant, avec 1 mm de jeu autour. Encoche de l’interrupteur : du bas de l’interrupteur moins 1 mm jusqu’à son haut plus 1 mm, plus 3 mm de bord. Profondeur de l’encoche de l’interrupteur : 3 mm de bord, plus ce qu’il entre dans la carte, plus 1 mm. Encoche du voyant : entre ses bords gauche et droit, avec 1 mm de jeu et 3 mm de bord, et depuis le bord du haut de la plaque jusqu’au bas du voyant moins 1 mm, plus 3 mm de bord."
                 },
                 {
                   "title": "À toi de choisir : ta décoration",
@@ -966,11 +966,11 @@
                 },
                 {
                   "title": "Measure",
-                  "instruction": "Lay the servo board flat, slot towards you, micro:bit in it. Measure, in mm, from the bottom left corner of the servo board:\n- the length and the width of the servo board;\n- the left edge of button A and the right edge of button B;\n- the lowest point of the buttons and the screen, and the top of the logo;\n- the bottom and the top of the ON/OFF switch, on the left edge, and the left and right edges of the power light, at the top: your front plate must leave the switch easy to reach with a fingertip, and the power light visible. It is your stop.\nWrite down each measurement. Also look where the little gold circles are: they must stay outside your window."
+                  "instruction": "Lay the servo board flat, slot towards you, micro:bit in it. Measure, in mm, from the bottom left corner of the servo board:\n- the length and the width of the servo board;\n- the left edge of button A and the right edge of button B;\n- the lowest point of the buttons and the screen, and the top of the logo;\n- the bottom and the top of the ON/OFF switch, on the left edge, and how far it reaches into the board from its left edge; the left and right edges of the power light, at the top, and its bottom: your front plate must leave the switch easy to reach with a fingertip, and the power light visible. It is your stop.\nWrite down each measurement. Also look where the little gold circles are: they must stay outside your window."
                 },
                 {
                   "title": "Work out the window",
-                  "instruction": "Add 1 mm of clearance on each side: a button must never rub on the front plate. Left edge of the window = edge of A minus 1 mm; right edge = edge of B plus 1 mm; bottom = lowest point minus 1 mm; top = top of the logo plus 1 mm. Your plate sticks out 3 mm beyond the board on each side: add 3 mm to each position. Write your working in your notebook.\n\nYour front plate never covers the switch or the power light: add a notch in the left edge for the switch, and a notch or a hole at the top for the power light, with 1 mm of clearance around it. Switch notch: from the bottom of the switch minus 1 mm to its top plus 1 mm, plus the 3 mm border, from the left edge of the plate. Do the same for the power light, from the top edge."
+                  "instruction": "Add 1 mm of clearance on each side: a button must never rub on the front plate. Left edge of the window = edge of A minus 1 mm; right edge = edge of B plus 1 mm; bottom = lowest point minus 1 mm; top = top of the logo plus 1 mm. Your plate sticks out 3 mm beyond the board on each side: add 3 mm to each position. Write your working in your notebook.\n\nYour front plate never covers the switch or the power light: add a notch in the left edge for the switch, and a notch or a hole at the top for the power light, with 1 mm of clearance around it. Switch notch: from the bottom of the switch minus 1 mm to its top plus 1 mm, plus the 3 mm border. Switch notch depth: the 3 mm border, plus how far the switch reaches into the board, plus 1 mm. Power light notch: between its left and right edges, with 1 mm of clearance and the 3 mm border, and from the top edge of the plate down to the bottom of the light minus 1 mm, plus the 3 mm border."
                 },
                 {
                   "title": "Your choice: your decoration",
@@ -1006,7 +1006,7 @@
                 },
                 {
                   "title": "La plaque",
-                  "instruction": "Dans FreeCAD, crée un nouveau document, facade.FCStd. Sur le plan XY, dessine un rectangle depuis le croisement des axes : la longueur et la largeur de ta carte servo, plus 6 mm chacune, par exemple 66 × 76 mm. Fais une Protrusion de 3 mm."
+                  "instruction": "Dans FreeCAD, crée un nouveau document, facade.FCStd. Sur le plan XY, dessine un rectangle depuis le croisement des axes. Distance horizontale : largeur de la carte, fente vers toi (environ 60 mm) + 6 ; distance verticale : sa hauteur (environ 70 mm) + 6, soit 66 × 76 mm. Fais une Protrusion de 3 mm."
                 },
                 {
                   "title": "La fenêtre, les encoches et les trous",
@@ -1040,7 +1040,7 @@
                 },
                 {
                   "title": "The plate",
-                  "instruction": "In FreeCAD, create a new document, front.FCStd. On the XY plane, draw a rectangle from where the axes cross: the length and the width of your servo board, plus 6 mm each, for example 66 × 76 mm. Make a 3 mm Pad."
+                  "instruction": "In FreeCAD, create a new document, front.FCStd. On the XY plane, draw a rectangle from where the axes cross. Horizontal distance: the width of the board, slot towards you (about 60 mm) + 6; vertical distance: its height (about 70 mm) + 6, so 66 × 76 mm. Make a 3 mm Pad."
                 },
                 {
                   "title": "The window, the notches and the holes",
@@ -1100,7 +1100,7 @@
                 },
                 {
                   "title": "Poser la carte servo et la façade",
-                  "instruction": "Interrupteur sur OFF, toujours sans piles. Glisse la carte servo dans son berceau, micro:bit dedans. Branche la prise du servo sur la prise servo 1 : fil marron du côté G, fil orange du côté S ; l’adulte vérifie. Pose ta façade et visse-la. Vérifie : l’écran, A, B et le logo se voient, l’interrupteur se manœuvre du bout du doigt sans rien dévisser, le voyant se voit, et les petits ronds dorés sont cachés. Sinon, pas de piles : l’adulte reprend la façade. L’adulte colle l’étiquette sous la boîte."
+                  "instruction": "Interrupteur sur OFF, toujours sans piles. Glisse la carte servo dans son berceau, micro:bit dedans. Branche la prise du servo sur la prise servo 1 : fil marron du côté G, fil orange du côté S ; l’adulte vérifie. Pose ta façade et visse-la. Vérifie : l’écran, A, B et le logo se voient, l’interrupteur se manœuvre du bout du doigt sans rien dévisser, le voyant se voit, et les petits ronds dorés sont cachés. Sinon, pas de piles : l’adulte reprend la façade. L’adulte colle l’étiquette sous la boîte, et un autocollant sur les 2 vis du couvercle."
                 },
                 {
                   "title": "À toi de choisir",
@@ -1146,7 +1146,7 @@
                 },
                 {
                   "title": "Fit the servo board and the front plate",
-                  "instruction": "Set the switch to OFF, still without batteries. Slide the servo board into its cradle, micro:bit in it. Plug the servo’s plug into the servo 1 socket: brown wire on the G side, orange wire on the S side; the adult checks. Put on your front plate and screw it on. Check: the screen, A, B and the logo can be seen, the switch can be moved with a fingertip without unscrewing anything, the power light can be seen, and the little gold circles are hidden. Otherwise, no batteries: the adult redoes the front plate. The adult sticks the label under the box."
+                  "instruction": "Set the switch to OFF, still without batteries. Slide the servo board into its cradle, micro:bit in it. Plug the servo’s plug into the servo 1 socket: brown wire on the G side, orange wire on the S side; the adult checks. Put on your front plate and screw it on. Check: the screen, A, B and the logo can be seen, the switch can be moved with a fingertip without unscrewing anything, the power light can be seen, and the little gold circles are hidden. Otherwise, no batteries: the adult redoes the front plate. The adult sticks the label under the box, and a sticker over the 2 screws of the lid."
                 },
                 {
                   "title": "Your choice",
@@ -1195,11 +1195,11 @@
                 },
                 {
                   "title": "Le pêne tient-il seul ?",
-                  "instruction": "Mets l’interrupteur sur ON. Ton programme repart fermé : entre ton code et touche le logo, le pêne reste reculé. Puis ferme le couvercle et appuie sur A+B : le pêne avance, et le servo s’arrête 700 ms plus tard. Un servo arrêté ne retient rien : c’est la forme du pêne qui tient le couvercle. Tiens la boîte d’une main, et de l’autre tire franchement le couvercle vers le haut par le dessus, comme un curieux qui voudrait l’ouvrir : il doit tenir. S’il s’ouvre ou si le pêne recule, tu ne ranges rien : montre-le à l’adulte, qui revoit le pêne avec toi. Si le pêne a reculé, le servo a pu être forcé : interrupteur sur OFF, et l’adulte vérifie qu’il ne grogne pas et ne tressaille pas avant de continuer. Ce n’est pas ta faute : c’est un réglage. Si le couvercle tient, entre ton code : il s’ouvre.\n\nPuis, avec l’adulte : A+B, interrupteur sur OFF, l’adulte dévisse les 2 vis et le couvercle s’ouvre. Remets sur ON et entre ton code : le pêne recule et libère la gâche, que l’adulte revisse. Gâche revissée, refais l’essai : A+B, puis tire franchement le couvercle par le dessus. S’il tient, seulement alors, tu peux ranger quelque chose."
+                  "instruction": "Mets l’interrupteur sur ON. Ton programme repart fermé : entre ton code et touche le logo, le pêne reste reculé. Puis ferme le couvercle et appuie sur A+B : le pêne avance, et le servo s’arrête 700 ms plus tard. Un servo arrêté ne retient rien : c’est la forme du pêne qui tient le couvercle. Tiens la boîte d’une main, et de l’autre tire franchement le couvercle vers le haut par le dessus, comme un curieux qui voudrait l’ouvrir : il doit tenir. S’il s’ouvre ou si le pêne recule, tu ne ranges rien : montre-le à l’adulte, qui revoit le pêne avec toi. Si le pêne a reculé, le servo a pu être forcé : interrupteur sur OFF, et l’adulte vérifie qu’il ne grogne pas et ne tressaille pas avant de continuer. Ce n’est pas ta faute : c’est un réglage. Si le servo grogne, suis d’abord la consigne de l’étape Sécurité. Si le pêne n’entre pas dans la gâche, ou s’il force au bout, règle tes angles de 5 en 5 comme dans « Mon code ouvre le prototype », coffre vide. Si le couvercle tient, entre ton code : il s’ouvre.\n\nPuis, avec l’adulte, couvercle refermé : A+B, interrupteur sur OFF, l’adulte dévisse les 2 vis et le couvercle s’ouvre. Remets sur ON et entre ton code : le pêne recule et libère la gâche, que l’adulte revisse. Gâche revissée, ferme le couvercle et refais l’essai : A+B, puis tire franchement le couvercle par le dessus. S’il tient, entre ton code et touche le logo. Seulement alors, tu peux ranger quelque chose."
                 },
                 {
                   "title": "À toi de choisir : ce que tu ranges",
-                  "instruction": "Relis d’abord le contrat avec l’adulte. Un secret de jeu se garde. Un secret qui fait peur ou qui fait mal se dit toujours à un adulte de confiance.\n\nChoisis ce que tu ranges dans ton coffre et montre-le à l’adulte : il dit oui ou non, avec le contrat du coffre. Range-le, ferme le couvercle et appuie sur A+B."
+                  "instruction": "Relis d’abord le contrat avec l’adulte. Un secret de jeu se garde. Un secret qui fait peur ou qui fait mal se dit toujours à un adulte de confiance.\n\nChoisis ce que tu ranges dans ton coffre et montre-le à l’adulte : il dit oui ou non, avec le contrat du coffre. Ton code vient d’ouvrir le coffre ; sinon, entre ton code et touche le logo. Puis range ton objet, ferme le couvercle en le tenant par le dessus, et appuie sur A+B."
                 },
                 {
                   "title": "Garder la preuve",
@@ -1229,11 +1229,11 @@
                 },
                 {
                   "title": "Does the bolt hold on its own?",
-                  "instruction": "Set the switch to ON. Your program starts again closed: enter your code and touch the logo, the bolt stays back. Then close the lid and press A+B: the bolt moves forward, and the servo stops 700 ms later. A stopped servo holds nothing: it is the shape of the bolt that holds the lid. Hold the box with one hand, and with the other pull the lid firmly upwards by the top, like someone curious trying to open it: it must hold. If it opens or if the bolt moves back, you keep nothing in it: show it to the adult, who looks at the bolt again with you. If the bolt moved back, the servo may have been forced: switch to OFF, and the adult checks that it does not growl or twitch before going on. It is not your fault: it is a setting. If the lid holds, enter your code: it opens.\n\nThen, with the adult: A+B, switch set to OFF, the adult unscrews the 2 screws and the lid opens. Set the switch back to ON and enter your code: the bolt moves back and frees the strike plate, which the adult screws back on. With the strike plate screwed back on, do the test again: A+B, then pull the lid firmly by the top. If it holds, only then can you keep something inside."
+                  "instruction": "Set the switch to ON. Your program starts again closed: enter your code and touch the logo, the bolt stays back. Then close the lid and press A+B: the bolt moves forward, and the servo stops 700 ms later. A stopped servo holds nothing: it is the shape of the bolt that holds the lid. Hold the box with one hand, and with the other pull the lid firmly upwards by the top, like someone curious trying to open it: it must hold. If it opens or if the bolt moves back, you keep nothing in it: show it to the adult, who looks at the bolt again with you. If the bolt moved back, the servo may have been forced: switch to OFF, and the adult checks that it does not growl or twitch before going on. It is not your fault: it is a setting. If the servo growls, follow the Safety step first. If the bolt does not go into the strike plate, or forces at the end, adjust your angles 5 by 5 as in “My code opens the prototype”, with the box empty. If the lid holds, enter your code: it opens.\n\nThen, with the adult, lid closed again: A+B, switch set to OFF, the adult unscrews the 2 screws and the lid opens. Set the switch back to ON and enter your code: the bolt moves back and frees the strike plate, which the adult screws back on. With the strike plate screwed back on, close the lid and do the test again: A+B, then pull the lid firmly by the top. If it holds, enter your code and touch the logo. Only then can you keep something inside."
                 },
                 {
                   "title": "Your choice: what you keep inside",
-                  "instruction": "First read the contract again with the adult. A game secret is kept. A secret that frightens or hurts is always told to a trusted adult.\n\nChoose what you keep in your box and show it to the adult: they say yes or no, with the box contract. Put it in, close the lid and press A+B."
+                  "instruction": "First read the contract again with the adult. A game secret is kept. A secret that frightens or hurts is always told to a trusted adult.\n\nChoose what you keep in your box and show it to the adult: they say yes or no, with the box contract. Your code has just opened the box; otherwise, enter your code and touch the logo. Then put your object in, close the lid holding it by the top, and press A+B."
                 },
                 {
                   "title": "Keep the evidence",
@@ -1265,7 +1265,7 @@
                 },
                 {
                   "title": "Sortir la micro:bit",
-                  "instruction": "Interrupteur sur OFF. Avec l’adulte, sors la carte servo de son berceau par le haut. Tire la carte servo bien droit, doucement, sans tirer sur le câble du servo. Si le câble se tend, arrête-toi : l’adulte débranche d’abord la prise du servo. Puis sors la micro:bit de la carte servo et branche-la en USB."
+                  "instruction": "Interrupteur sur OFF. Avec l’adulte, sors la carte servo de son berceau par le haut. Tire la carte servo bien droit, doucement, sans tirer sur le câble du servo. Si le câble se tend, arrête-toi : l’adulte débranche d’abord la prise du servo. Si l’adulte a retiré les piles, pose-les comme dans « Je ferme mon coffre », interrupteur sur OFF. Puis sors la micro:bit de la carte servo et branche-la en USB."
                 },
                 {
                   "title": "Ajouter les gestes",
@@ -1285,7 +1285,7 @@
                 },
                 {
                   "title": "Garder la preuve",
-                  "instruction": "Note le nombre de codes que tu as calculé, et si ton code utilise des gestes. Ferme ton coffre avec A+B, puis interrupteur sur OFF."
+                  "instruction": "Note le nombre de codes que tu as calculé, et si ton code utilise des gestes. Couvercle fermé, ferme ton coffre avec A+B, puis interrupteur sur OFF."
                 },
                 {
                   "title": "Vérifier le résultat",
@@ -1307,7 +1307,7 @@
                 },
                 {
                   "title": "Take out the micro:bit",
-                  "instruction": "Set the switch to OFF. With the adult, take the servo board out of its cradle through the top. Pull the servo board out straight, gently, without pulling the servo cable. If the cable gets tight, stop: the adult unplugs the servo plug first. Then take the micro:bit out of the servo board and plug it in by USB."
+                  "instruction": "Set the switch to OFF. With the adult, take the servo board out of its cradle through the top. Pull the servo board out straight, gently, without pulling the servo cable. If the cable gets tight, stop: the adult unplugs the servo plug first. If the adult took the batteries out, put them in as in “I close my box”, switch set to OFF. Then take the micro:bit out of the servo board and plug it in by USB."
                 },
                 {
                   "title": "Add the gestures",
@@ -1327,7 +1327,7 @@
                 },
                 {
                   "title": "Keep the evidence",
-                  "instruction": "Write the number of codes you worked out, and whether your code uses gestures. Close your box with A+B, then set the switch to OFF."
+                  "instruction": "Write the number of codes you worked out, and whether your code uses gestures. Lid closed, close your box with A+B, then set the switch to OFF."
                 },
                 {
                   "title": "Check the result",

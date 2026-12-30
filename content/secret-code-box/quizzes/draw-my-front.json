@@ -11,7 +11,7 @@
           "b": "63 × 73 mm",
           "c": "60 × 70 mm"
         },
-        "explanation": "La leçon dit : « la longueur et la largeur de ta carte servo, plus 6 mm chacune, par exemple 66 × 76 mm ». La plaque dépasse de 3 mm de chaque côté, donc de 6 mm en tout. 63 × 73 mm ne compte qu’un seul côté, et 60 × 70 mm ne laisse aucun bord. Ce n’est pas grave : relis l’étape « La plaque »."
+        "explanation": "La leçon dit : « Distance horizontale : largeur de la carte, fente vers toi (environ 60 mm) + 6 ; distance verticale : sa hauteur (environ 70 mm) + 6, soit 66 × 76 mm ». La plaque dépasse de 3 mm de chaque côté, donc de 6 mm en tout. 63 × 73 mm ne compte qu’un seul côté, et 60 × 70 mm ne laisse aucun bord. Ce n’est pas grave : relis l’étape « La plaque »."
       },
       "en": {
         "prompt": "Your servo board is 60 × 70 mm. What size do you give the plate?",
@@ -20,7 +20,7 @@
           "b": "63 × 73 mm",
           "c": "60 × 70 mm"
         },
-        "explanation": "The lesson says: “the length and the width of your servo board, plus 6 mm each, for example 66 × 76 mm”. The plate sticks out 3 mm on each side, so 6 mm in all. 63 × 73 mm counts only one side, and 60 × 70 mm leaves no border. That’s OK: read the “The plate” step again."
+        "explanation": "The lesson says: “Horizontal distance: the width of the board, slot towards you (about 60 mm) + 6; vertical distance: its height (about 70 mm) + 6, so 66 × 76 mm”. The plate sticks out 3 mm on each side, so 6 mm in all. 63 × 73 mm counts only one side, and 60 × 70 mm leaves no border. That’s OK: read the “The plate” step again."
       }
     },
     {

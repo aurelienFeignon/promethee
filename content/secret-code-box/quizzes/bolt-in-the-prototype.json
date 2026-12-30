@@ -51,18 +51,18 @@
         "choices": {
           "a": "Je change mon code secret.",
           "b": "J’ajoute une deuxième pause de 700 ms.",
-          "c": "Je change mes angles de 5 en 5 et je renvoie le programme."
+          "c": "J’éloigne mon angle fermé de mon angle ouvert, de 5 en 5, et je renvoie le programme."
         },
-        "explanation": "La leçon dit : « Si le pêne ne va pas jusqu’à la gâche, change tes angles de 5 en 5 ». C’est l’angle qui règle le trajet du pêne. Le code n’y change rien, et une pause plus longue ne fait pas aller le servo plus loin. Ce n’est pas grave : relis l’étape « Régler mes angles »."
+        "explanation": "La leçon dit : « Si le pêne ne va pas jusqu’à la gâche, éloigne ton angle fermé de ton angle ouvert, de 5 en 5 ». C’est l’angle qui règle le trajet du pêne. Le code n’y change rien, et une pause plus longue ne fait pas aller le servo plus loin. Ce n’est pas grave : relis l’étape « Régler mes angles »."
       },
       "en": {
         "prompt": "The bolt does not reach the strike plate. What do you do?",
         "choices": {
           "a": "I change my secret code.",
           "b": "I add a second 700 ms pause.",
-          "c": "I change my angles 5 by 5 and send the program again."
+          "c": "I move my closed angle further from my open angle, 5 by 5, and send the program again."
         },
-        "explanation": "The lesson says: “If the bolt does not reach the strike plate, change your angles 5 by 5”. The angle sets how far the bolt moves. The code changes nothing, and a longer pause does not make the servo go further. That’s OK: read the “Adjust my angles” step again."
+        "explanation": "The lesson says: “If the bolt does not reach the strike plate, move your closed angle further from your open angle, 5 by 5”. The angle sets how far the bolt moves. The code changes nothing, and a longer pause does not make the servo go further. That’s OK: read the “Adjust my angles” step again."
       }
     }
   ]
