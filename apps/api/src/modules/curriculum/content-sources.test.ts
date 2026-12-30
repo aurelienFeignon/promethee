@@ -96,10 +96,29 @@ describe('workshop courses safety frame', () => {
       firstLesson: 'assemble-pi-and-screen',
       maxMinutes: 20,
       minAge: 11,
+      // The Pi is switched on everywhere but in the stand and the photo
+      // session: there, the conduct is given whole.
+      conductExcept: [
+        'measure-and-print-stand',
+        'fix-screen-on-stand',
+        'photograph-my-clothes',
+      ],
     },
   ])(
     'keeps a safety step and a checkable result in every short lesson of $folder',
-    async ({ folder, firstLesson, maxMinutes, minAge }) => {
+    async ({
+      folder,
+      firstLesson,
+      maxMinutes,
+      minAge,
+      conductExcept,
+    }: {
+      folder: string
+      firstLesson: string
+      maxMinutes: number
+      minAge: number
+      conductExcept?: string[]
+    }) => {
       const source = await readRepoJson(
         `content/${folder}/course.json`,
         courseSourceSchema,
@@ -130,37 +149,24 @@ describe('workshop courses safety frame', () => {
         ).toBe(true)
         expect(steps.at(-1)?.instruction, slug).toMatch(/^Résultat attendu\./)
       }
+      if (!conductExcept) return
+      expect(lessons.map(({ slug }) => slug)).toEqual(
+        expect.arrayContaining(conductExcept),
+      )
+      for (const { slug, translations } of lessons) {
+        if (conductExcept.includes(slug)) continue
+        for (const locale of ['fr', 'en'] as const)
+          expect(
+            translations[locale]!.steps.map(({ instruction }) => instruction),
+            `${slug} ${locale}`,
+          ).toEqual(
+            expect.arrayContaining([
+              expect.stringContaining(circuitStopConduct[locale]),
+            ]),
+          )
+      }
     },
   )
-})
-
-describe('outfit generator on a Raspberry Pi', () => {
-  // Every lesson where the Pi is switched on gives the conduct whole; the
-  // stand and the photo session never power it.
-  const unpowered = [
-    'measure-and-print-stand',
-    'fix-screen-on-stand',
-    'photograph-my-clothes',
-  ]
-
-  it('gives the conduct whole in every lesson where the Pi is on', async () => {
-    const source = await readRepoJson(
-      'content/outfit-generator/course.json',
-      courseSourceSchema,
-    )
-    const powered = source.modules
-      .flatMap(({ lessons }) => lessons)
-      .filter(({ slug }) => !unpowered.includes(slug))
-
-    expect(powered).toHaveLength(6)
-    for (const { slug, translations } of powered)
-      for (const locale of ['fr', 'en'] as const) {
-        const text = translations[locale]!.steps.map(
-          ({ instruction }) => instruction,
-        ).join('\n')
-        expect(text, `${slug} ${locale}`).toContain(circuitStopConduct[locale])
-      }
-  })
 })
 
 describe('taught tools manifest', () => {
