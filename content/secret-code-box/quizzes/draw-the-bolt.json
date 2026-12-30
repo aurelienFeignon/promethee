@@ -1,0 +1,69 @@
+{
+  "module": "draw-and-build",
+  "lesson": "draw-the-bolt",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Le pêne mesure 6 × 4 mm, et son tunnel 6,6 × 4,6 mm. Combien de jeu reste-t-il de chaque côté ?",
+        "choices": {
+          "a": "0,3 mm",
+          "b": "0,6 mm",
+          "c": "6,6 mm"
+        },
+        "explanation": "La leçon dit : « Ton pêne mesure 6 × 4 mm, son tunnel 6,6 × 4,6 mm : il reste 0,3 mm de chaque côté. » 0,6 mm, c’est l’écart total, partagé entre les deux côtés ; 6,6 mm, c’est la taille du tunnel. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "The bolt is 6 × 4 mm, and its tunnel 6.6 × 4.6 mm. How much clearance is left on each side?",
+        "choices": {
+          "a": "0.3 mm",
+          "b": "0.6 mm",
+          "c": "6.6 mm"
+        },
+        "explanation": "The lesson says: “Your bolt is 6 × 4 mm, its tunnel 6.6 × 4.6 mm: there is 0.3 mm left on each side.” 0.6 mm is the total gap, shared between the two sides; 6.6 mm is the size of the tunnel. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Que doit indiquer le panneau avant que tu fermes l’esquisse de la fente ?",
+        "choices": {
+          "a": "Une cote de 35 mm.",
+          "b": "Esquisse entièrement contrainte.",
+          "c": "Protrusion terminée."
+        },
+        "explanation": "La leçon dit : « Le panneau doit indiquer « Esquisse entièrement contrainte ». » La cote de 35 mm est celle du barreau, dans la première esquisse, et la protrusion vient avant la fente. Ce n’est pas grave : relis l’étape « La fente »."
+      },
+      "en": {
+        "prompt": "What must the panel show before you close the slot’s sketch?",
+        "choices": {
+          "a": "A 35 mm dimension.",
+          "b": "Fully constrained.",
+          "c": "Pad finished."
+        },
+        "explanation": "The lesson says: “The panel must show “Fully constrained”.” The 35 mm dimension is the bar’s, in the first sketch, and the pad comes before the slot. That’s OK: read the “The slot” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Qui lance l’impression du pêne ?",
+        "choices": {
+          "a": "La machine, toute seule à l’heure prévue.",
+          "b": "Personne : le trancheur l’envoie tout seul.",
+          "c": "L’adulte, pendant que tu regardes à distance."
+        },
+        "explanation": "La leçon dit : « Tu recules et tu regardes à distance : l’adulte lance lui-même depuis l’écran. » Ni la machine ni le trancheur ne lancent rien tout seuls. Tu es le copilote : « Tu ne touches ni l’écran ni les boutons de la machine. » Ce n’est pas grave : relis l’étape « Trancher et lancer »."
+      },
+      "en": {
+        "prompt": "Who starts the bolt’s print?",
+        "choices": {
+          "a": "The machine, on its own at a set time.",
+          "b": "Nobody: the slicer sends it on its own.",
+          "c": "The adult, while you watch from a distance."
+        },
+        "explanation": "The lesson says: “You step back and watch from a distance: the adult starts it themselves from the screen.” Neither the machine nor the slicer starts anything on its own. You are the co-pilot: “You touch neither the screen nor the buttons of the machine.” That’s OK: read the “Slice and start” step again."
+      }
+    }
+  ]
+}

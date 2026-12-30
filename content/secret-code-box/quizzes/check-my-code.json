@@ -1,0 +1,69 @@
+{
+  "module": "program-my-code",
+  "lesson": "check-my-code",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu entres un faux code et tu touches le logo. Que se passe-t-il ?",
+        "choices": {
+          "a": "La carte se bloque pendant 30 secondes.",
+          "b": "La carte compte tes erreurs et s’arrête à la troisième.",
+          "c": "Une croix s’affiche pendant une seconde, puis ton icône revient."
+        },
+        "explanation": "La leçon dit : « Une erreur ne bloque jamais plus d’une seconde. » Il n’y a ni attente longue, ni compteur d’erreurs : tu peux réessayer tout de suite. Ce n’est pas grave : relis l’étape « Tester dans le simulateur »."
+      },
+      "en": {
+        "prompt": "You enter a wrong code and touch the logo. What happens?",
+        "choices": {
+          "a": "The board locks for 30 seconds.",
+          "b": "The board counts your mistakes and stops at the third.",
+          "c": "A cross shows for one second, then your icon comes back."
+        },
+        "explanation": "The lesson says: “A mistake never blocks for more than one second.” There is no long wait and no mistake counter: you can try again straight away. That’s OK: read the “Test in the simulator” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi valides-tu ton code en touchant le logo ?",
+        "choices": {
+          "a": "Pour que la carte n’ouvre pas toute seule au dernier appui, et que personne ne devine combien de symboles il faut.",
+          "b": "Parce que les boutons A et B ne peuvent pas comparer des textes.",
+          "c": "Parce que le logo répond plus vite que les boutons."
+        },
+        "explanation": "La leçon dit : « Tu valides avec le logo : la carte n’ouvre pas toute seule au dernier appui, et quelqu’un qui essaie des codes ne devine pas combien de symboles il faut. » La comparaison est faite par le programme, quel que soit le bouton, et la vitesse n’est pas la raison donnée. Ce n’est pas grave : relis l’étape « Comparer avec le logo »."
+      },
+      "en": {
+        "prompt": "Why do you confirm your code by touching the logo?",
+        "choices": {
+          "a": "So that the board does not open by itself at the last press, and nobody can guess how many symbols are needed.",
+          "b": "Because buttons A and B cannot compare texts.",
+          "c": "Because the logo responds faster than the buttons."
+        },
+        "explanation": "The lesson says: “You confirm with the logo: the board does not open by itself at the last press, and someone trying codes cannot guess how many symbols are needed.” The comparison is made by the program, whatever the button, and speed is not the reason given. That’s OK: read the “Compare with the logo” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Quel bloc mets-tu à la place de vrai pour comparer saisie et code ?",
+        "choices": {
+          "a": "Le bloc 0 = 0 de Logique.",
+          "b": "Le bloc « \"\" = \"\" » de Logique.",
+          "c": "Le bloc concaténation de Texte."
+        },
+        "explanation": "La leçon dit : « mets « \"\" = \"\" » à la place de vrai, avec saisie et code dedans ». Le bloc 0 = 0 sert aux nombres, et concaténation colle deux textes au lieu de les comparer. Ce n’est pas grave : relis l’étape « Comparer avec le logo »."
+      },
+      "en": {
+        "prompt": "Which block do you put in place of true to compare entry and code?",
+        "choices": {
+          "a": "The 0 = 0 block from Logic.",
+          "b": "The “\"\" = \"\"” block from Logic.",
+          "c": "The join block from Text."
+        },
+        "explanation": "The lesson says: “put “\"\" = \"\"” in place of true, with entry and code inside”. The 0 = 0 block is for numbers, and join sticks two texts together instead of comparing them. That’s OK: read the “Compare with the logo” step again."
+      }
+    }
+  ]
+}

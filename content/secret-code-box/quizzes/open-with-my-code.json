@@ -1,0 +1,69 @@
+{
+  "module": "program-my-code",
+  "lesson": "open-with-my-code",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu viens d’allumer la carte servo, pêne reculé. Tu appuies sur A+B, et rien ne se passe. Pourquoi ?",
+        "choices": {
+          "a": "Le programme repart fermé : il faut d’abord entrer ton code et toucher le logo.",
+          "b": "Les piles sont trop faibles pour faire tourner le servo.",
+          "c": "A+B ne marche qu’une seule fois par jour."
+        },
+        "explanation": "La leçon dit : « À chaque allumage, le programme repart de « au démarrage » : etat vaut \"ferme\", même si le pêne est reculé. » Or A+B n’agit que si etat vaut \"ouvert\". Entre ton code et touche le logo, puis appuie sur A+B. Ce ne sont ni les piles, ni une limite par jour. Ce n’est pas grave : relis l’étape « La variable etat »."
+      },
+      "en": {
+        "prompt": "You have just switched on the servo board, bolt back. You press A+B, and nothing happens. Why?",
+        "choices": {
+          "a": "The program starts again closed: you must first enter your code and touch the logo.",
+          "b": "The batteries are too weak to turn the servo.",
+          "c": "A+B only works once a day."
+        },
+        "explanation": "The lesson says: “Each time you switch on, the program starts again from “on start”: state is \"closed\", even if the bolt is back.” But A+B only acts if state is \"open\". Enter your code and touch the logo, then press A+B. It is neither the batteries nor a daily limit. That’s OK: read the “The state variable” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu appuies sur A pendant la croix. Que se passe-t-il ?",
+        "choices": {
+          "a": "Rien : pendant la croix, les appuis ne comptent pas.",
+          "b": "Un point s’allume.",
+          "c": "Le palonnier tourne vers ton angle ouvert."
+        },
+        "explanation": "La leçon dit : « Pendant la croix ou quand le coffre est ouvert, les appuis ne comptent pas. » Pendant la croix, etat vaut \"erreur\", et A n’agit que si etat vaut \"ferme\". Seul ton code, validé par le logo, fait tourner le servo vers ton angle ouvert. Ce n’est pas grave : relis l’étape « A et B seulement quand c’est fermé »."
+      },
+      "en": {
+        "prompt": "You press A during the cross. What happens?",
+        "choices": {
+          "a": "Nothing: during the cross, presses do not count.",
+          "b": "A dot lights up.",
+          "c": "The horn turns to your open angle."
+        },
+        "explanation": "The lesson says: “During the cross or when the box is open, presses do not count.” During the cross, state is \"error\", and A only acts if state is \"closed\". Only your code, confirmed with the logo, turns the servo to your open angle. That’s OK: read the “A and B only when it is closed” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Le coffre est ouvert. Tu appuies sur A et B ensemble, et rien ne se passe. Quelle peut en être la raison ?",
+        "choices": {
+          "a": "Il faut appuyer trois fois de suite.",
+          "b": "A+B ne marche qu’avec le câble USB branché.",
+          "c": "Tu as relâché après plus d’une seconde et demie."
+        },
+        "explanation": "La leçon dit : « Pour fermer, appuie sur A et B ensemble, puis relâche en moins d’une seconde et demie : sinon, rien ne se passe. » Un seul appui suffit, et le coffre marche sans câble, sur ses piles. Ce n’est pas grave : relis l’étape « A+B ferme »."
+      },
+      "en": {
+        "prompt": "The box is open. You press A and B together, and nothing happens. What could be the reason?",
+        "choices": {
+          "a": "You have to press three times in a row.",
+          "b": "A+B only works with the USB cable plugged in.",
+          "c": "You let go after more than one and a half seconds."
+        },
+        "explanation": "The lesson says: “To close, press A and B together, then let go in less than one and a half seconds: otherwise, nothing happens.” One press is enough, and the box works without a cable, on its batteries. That’s OK: read the “A+B closes” step again."
+      }
+    }
+  ]
+}

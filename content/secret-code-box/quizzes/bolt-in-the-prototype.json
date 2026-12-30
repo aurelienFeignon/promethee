@@ -1,0 +1,69 @@
+{
+  "module": "program-my-code",
+  "lesson": "bolt-in-the-prototype",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Où doit tomber l’ergot quand l’adulte l’enfonce dans le palonnier ?",
+        "choices": {
+          "a": "Dans la fenêtre de la gâche.",
+          "b": "Entre les deux petits morceaux de carton du pêne.",
+          "c": "Dans le tunnel, devant le bout du pêne."
+        },
+        "explanation": "La leçon dit : « l’ergot doit tomber entre les deux petits morceaux de carton du pêne ». C’est ainsi que le servo pousse ou tire le pêne. La fenêtre de la gâche reçoit le bout du pêne, et un ergot dans le tunnel bloquerait le pêne. Ce n’est pas grave : relis l’étape « Mettre en place »."
+      },
+      "en": {
+        "prompt": "Where must the pin fall when the adult pushes it into the horn?",
+        "choices": {
+          "a": "Into the window of the strike plate.",
+          "b": "Between the two small pieces of cardboard on the bolt.",
+          "c": "In the tunnel, in front of the end of the bolt."
+        },
+        "explanation": "The lesson says: “the pin must fall between the two small pieces of cardboard on the bolt”. This is how the servo pushes or pulls the bolt. The window of the strike plate takes the end of the bolt, and a pin in the tunnel would block the bolt. That’s OK: read the “Set up” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Couvercle ouvert, tu as appuyé sur A+B : le pêne est sorti et le couvercle ne ferme plus. Que fais-tu ?",
+        "choices": {
+          "a": "J’entre mon code pour rentrer le pêne.",
+          "b": "J’attends : le pêne rentre tout seul après une seconde.",
+          "c": "J’appuie encore sur A+B."
+        },
+        "explanation": "La leçon dit : « Si tu appuies sur A+B couvercle ouvert, le pêne sort et empêche de fermer : entre ton code pour le rentrer. » Le pêne ne rentre jamais tout seul, et A+B ne fait que fermer. Et : « Ne pousse jamais le couvercle contre le pêne sorti : tu forcerais le servo. » Ce n’est pas grave : relis l’étape « Essayer avec le pêne »."
+      },
+      "en": {
+        "prompt": "Lid open, you pressed A+B: the bolt came out and the lid no longer closes. What do you do?",
+        "choices": {
+          "a": "I enter my code to bring the bolt back.",
+          "b": "I wait: the bolt comes back by itself after one second.",
+          "c": "I press A+B again."
+        },
+        "explanation": "The lesson says: “If you press A+B with the lid open, the bolt comes out and stops the lid from closing: enter your code to bring it back.” The bolt never comes back by itself, and A+B only closes. And: “Never push the lid down against the bolt when it is out: you would force the servo.” That’s OK: read the “Try with the bolt” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Le pêne ne va pas jusqu’à la gâche. Que fais-tu ?",
+        "choices": {
+          "a": "Je change mon code secret.",
+          "b": "J’ajoute une deuxième pause de 700 ms.",
+          "c": "Je change mes angles de 5 en 5 et je renvoie le programme."
+        },
+        "explanation": "La leçon dit : « Si le pêne ne va pas jusqu’à la gâche, change tes angles de 5 en 5 ». C’est l’angle qui règle le trajet du pêne. Le code n’y change rien, et une pause plus longue ne fait pas aller le servo plus loin. Ce n’est pas grave : relis l’étape « Régler mes angles »."
+      },
+      "en": {
+        "prompt": "The bolt does not reach the strike plate. What do you do?",
+        "choices": {
+          "a": "I change my secret code.",
+          "b": "I add a second 700 ms pause.",
+          "c": "I change my angles 5 by 5 and send the program again."
+        },
+        "explanation": "The lesson says: “If the bolt does not reach the strike plate, change your angles 5 by 5”. The angle sets how far the bolt moves. The code changes nothing, and a longer pause does not make the servo go further. That’s OK: read the “Adjust my angles” step again."
+      }
+    }
+  ]
+}

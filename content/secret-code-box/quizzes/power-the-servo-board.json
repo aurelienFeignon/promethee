@@ -1,0 +1,69 @@
+{
+  "module": "move-the-bolt",
+  "lesson": "power-the-servo-board",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Les petits ronds dorés de la carte servo sont-ils pour toi ?",
+        "choices": {
+          "a": "Oui, pour brancher le câble USB.",
+          "b": "Oui, pour poser les piles.",
+          "c": "Non : ni pince, ni fil, ni trombone."
+        },
+        "explanation": "La leçon dit : « Les petits ronds dorés de la carte servo ne sont pas pour toi : ni pince, ni fil, ni trombone. Un fil qui relie 3V et GND fait un court-circuit : la carte et les piles peuvent chauffer. » Le câble USB se branche sur la micro:bit seule, et les piles vont dans le boîtier, sous la carte. Ce n’est pas grave : relis l’étape « Sécurité : les piles AA et la carte servo »."
+      },
+      "en": {
+        "prompt": "Are the little gold circles of the servo board for you?",
+        "choices": {
+          "a": "Yes, to plug in the USB cable.",
+          "b": "Yes, to put the batteries on.",
+          "c": "No: no clip, no wire, no paper clip."
+        },
+        "explanation": "The lesson says: “The little gold circles of the servo board are not for you: no clip, no wire, no paper clip. A wire joining 3V and GND makes a short circuit: the board and the batteries can heat up.” The USB cable goes into the micro:bit on its own, and the batteries go in the holder, under the board. That’s OK: read the “Safety: the AA batteries and the servo board” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu veux brancher le câble USB pour envoyer un programme. Que fais-tu d’abord ?",
+        "choices": {
+          "a": "Je mets l’interrupteur sur OFF et je sors la micro:bit de la carte servo.",
+          "b": "Je débranche la prise du servo et je laisse la micro:bit dans la carte servo.",
+          "c": "Je retire une seule des trois piles."
+        },
+        "explanation": "La leçon dit : « Pour brancher le câble USB, tu sors d’abord la micro:bit de la carte servo, interrupteur sur OFF. » C’est une règle de prudence de l’atelier : Kitronik ne dit pas ce qui se passe avec le câble et les piles en même temps. Débrancher le servo ou retirer une pile laisse la micro:bit dans la carte servo. Ce n’est pas grave : relis l’étape « Sécurité : les piles AA et la carte servo »."
+      },
+      "en": {
+        "prompt": "You want to plug in the USB cable to send a program. What do you do first?",
+        "choices": {
+          "a": "I set the switch to OFF and take the micro:bit out of the servo board.",
+          "b": "I unplug the servo plug and leave the micro:bit in the servo board.",
+          "c": "I take out just one of the three batteries."
+        },
+        "explanation": "The lesson says: “To plug in the USB cable, you first take the micro:bit out of the servo board, switch set to OFF.” It is a precautionary rule of the workshop: Kitronik does not say what happens with the cable and the batteries at the same time. Unplugging the servo or taking out a battery leaves the micro:bit in the servo board. That’s OK: read the “Safety: the AA batteries and the servo board” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Dans ce coffre, qu’est-ce qui alimente la micro:bit ?",
+        "choices": {
+          "a": "Le boîtier à piles de la veilleuse.",
+          "b": "Les 3 piles AA de la carte servo.",
+          "c": "Le câble USB, branché tout le temps."
+        },
+        "explanation": "La leçon dit : « C’est la seule source de ton coffre : le boîtier à piles de la veilleuse ne sert pas ici. » La carte servo tire de ses piles une tension plus petite pour la micro:bit. Le câble USB sert seulement à envoyer un programme, micro:bit sortie de la carte servo. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "In this box, what powers the micro:bit?",
+        "choices": {
+          "a": "The night light’s battery holder.",
+          "b": "The 3 AA batteries of the servo board.",
+          "c": "The USB cable, plugged in all the time."
+        },
+        "explanation": "The lesson says: “It is the only power source of your box: the night light’s battery holder is not used here.” The servo board takes a smaller voltage from its batteries for the micro:bit. The USB cable is only used to send a program, with the micro:bit out of the servo board. That’s OK: read the “Goal” step again."
+      }
+    }
+  ]
+}

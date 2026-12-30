@@ -1,0 +1,69 @@
+{
+  "module": "imagine-my-box",
+  "lesson": "cardboard-prototype",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Dans un loquet, qu’est-ce que la gâche ?",
+        "choices": {
+          "a": "La barre qui coulisse dans un tunnel.",
+          "b": "La languette fixée sous le couvercle, avec la fenêtre où entre le pêne.",
+          "c": "Le petit moteur qui pousse la barre."
+        },
+        "explanation": "La leçon dit : « Quand il avance, il entre dans la fenêtre de la gâche, une languette fixée sous le couvercle : le couvercle est tenu. » La barre qui coulisse, c’est le pêne, et le petit moteur, c’est le servo. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "In a latch, what is the strike plate?",
+        "choices": {
+          "a": "The bar that slides in a tunnel.",
+          "b": "The tab fixed under the lid, with the window the bolt goes into.",
+          "c": "The small motor that pushes the bar."
+        },
+        "explanation": "The lesson says: “When it moves forward, it goes into the window of the strike plate, a tab fixed under the lid: the lid is held.” The sliding bar is the bolt, and the small motor is the servo. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pêne dans la gâche, l’adulte retire les deux attaches parisiennes. Que se passe-t-il ?",
+        "choices": {
+          "a": "Rien : le couvercle reste fermé.",
+          "b": "Le pêne recule tout seul.",
+          "c": "Le couvercle s’ouvre, et la gâche reste prise sur le pêne."
+        },
+        "explanation": "La leçon dit : « Le couvercle s’ouvre, et la gâche reste prise sur le pêne. » Le pêne ne bouge pas : c’est la gâche qui se détache du couvercle. C’est l’ouverture de secours, et dans le vrai coffre, deux vis remplaceront les attaches. Ce n’est pas grave : relis l’étape « Essayer le secours »."
+      },
+      "en": {
+        "prompt": "Bolt in the strike plate, the adult removes the two paper fasteners. What happens?",
+        "choices": {
+          "a": "Nothing: the lid stays closed.",
+          "b": "The bolt moves back by itself.",
+          "c": "The lid opens, and the strike plate stays caught on the bolt."
+        },
+        "explanation": "The lesson says: “The lid opens, and the strike plate stays caught on the bolt.” The bolt does not move: the strike plate comes off the lid. This is the emergency opening, and in the real box, two screws will replace the fasteners. That’s OK: read the “Try the emergency opening” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Quand choisis-tu le côté où sort le pêne ?",
+        "choices": {
+          "a": "Avant de construire, pour dessiner ton coffre vu de dessus.",
+          "b": "Après avoir fixé la gâche sous le couvercle.",
+          "c": "À la fin du parcours, quand le coffre est imprimé."
+        },
+        "explanation": "La leçon dit : « À toi de choisir, avant de construire : de quel côté le pêne sort, à gauche ou à droite, et la face où ta carte sera visible. » Ton dessin sert à placer la maquette du servo, puis à l’adulte pour dessiner la vraie boîte : après, ce serait trop tard. Ce n’est pas grave : relis l’étape « À toi de choisir, avant de construire »."
+      },
+      "en": {
+        "prompt": "When do you choose which side the bolt comes out on?",
+        "choices": {
+          "a": "Before you build, to draw your box seen from above.",
+          "b": "After fixing the strike plate under the lid.",
+          "c": "At the end of the course, when the box is printed."
+        },
+        "explanation": "The lesson says: “Your choice, before you build: which side the bolt comes out on, left or right, and the side where your board will be seen.” Your drawing is used to place the servo mock-up, then by the adult to draw the real box: afterwards, it would be too late. That’s OK: read the “Your choice, before you build” step again."
+      }
+    }
+  ]
+}

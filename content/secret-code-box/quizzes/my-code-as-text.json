@@ -1,0 +1,69 @@
+{
+  "module": "program-my-code",
+  "lesson": "my-code-as-text",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que fait le bloc concaténation ?",
+        "choices": {
+          "a": "Il colle deux textes bout à bout.",
+          "b": "Il compte les lettres d’un texte.",
+          "c": "Il compare deux textes."
+        },
+        "explanation": "La leçon dit que le bloc concaténation « colle deux textes bout à bout » : \"AB\" et \"A\" donnent \"ABA\". Compter les lettres, c’est « longeur de », et comparer, c’est le « \"\" = \"\" » de Logique. Ce n’est pas grave : relis l’étape « Coller un appui au bout »."
+      },
+      "en": {
+        "prompt": "What does the join block do?",
+        "choices": {
+          "a": "It sticks two texts end to end.",
+          "b": "It counts the letters of a text.",
+          "c": "It compares two texts."
+        },
+        "explanation": "The lesson says that the join block “sticks two texts end to end”: \"AB\" and \"A\" give \"ABA\". Counting the letters is “length of”, and comparing is the “\"\" = \"\"” of Logic. That’s OK: read the “Stick a press at the end” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi la carte allume-t-elle un point à chaque appui, plutôt que la lettre ?",
+        "choices": {
+          "a": "Parce que l’écran ne sait pas afficher de lettres.",
+          "b": "Pour que celui qui regarde ne voie pas ton code.",
+          "c": "Pour économiser les piles."
+        },
+        "explanation": "La leçon dit : « un seul point s’allume, une case plus loin, sans montrer la lettre : qui regarde ne voit pas ton code. » L’écran sait afficher des lettres, et aujourd’hui la carte marche sur USB, pas sur piles. Ce n’est pas grave : relis l’étape « Coller un appui au bout »."
+      },
+      "en": {
+        "prompt": "Why does the board light up a dot at each press, rather than the letter?",
+        "choices": {
+          "a": "Because the screen cannot show letters.",
+          "b": "So that whoever is watching does not see your code.",
+          "c": "To save the batteries."
+        },
+        "explanation": "The lesson says: “a single dot lights up, one square further on, without showing the letter: whoever is watching does not see your code.” The screen can show letters, and today the board runs on USB, not on batteries. That’s OK: read the “Stick a press at the end” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu restes appuyé deux secondes sur A. Que se passe-t-il ?",
+        "choices": {
+          "a": "L’appui compte deux fois.",
+          "b": "Un point s’allume, comme d’habitude.",
+          "c": "L’appui ne compte pas."
+        },
+        "explanation": "La leçon dit : « Appuie brièvement : si tu restes plus d’une seconde sur un bouton, l’appui ne compte pas. » Un appui long ne compte ni deux fois ni une fois : aucun point ne s’allume. Ce n’est pas une erreur, recommence en appuyant brièvement. Ce n’est pas grave : relis l’étape « Sur la vraie carte »."
+      },
+      "en": {
+        "prompt": "You hold A down for two seconds. What happens?",
+        "choices": {
+          "a": "The press counts twice.",
+          "b": "A dot lights up, as usual.",
+          "c": "The press does not count."
+        },
+        "explanation": "The lesson says: “Press briefly: if you hold a button for more than one second, the press does not count.” A long press counts neither twice nor once: no dot lights up. It is not a mistake, start again with a brief press. That’s OK: read the “On the real board” step again."
+      }
+    }
+  ]
+}

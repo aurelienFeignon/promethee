@@ -1,0 +1,69 @@
+{
+  "module": "draw-and-build",
+  "lesson": "assemble-and-rescue",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi essaie-t-on le secours avant de poser l’ergot ?",
+        "choices": {
+          "a": "Parce que l’ergot empêcherait de visser la gâche.",
+          "b": "Pour que le couvercle soit plus léger.",
+          "c": "Parce que le servo n’est pas encore relié au pêne : rien ne tourne."
+        },
+        "explanation": "La leçon dit : « pousse le pêne à la main dans la fenêtre de la gâche : le servo n’est pas encore relié au pêne, rien ne tourne. » Ainsi, on ne fait jamais tourner le servo à la main. L’ergot ne gêne pas les vis, et le poids du couvercle ne change rien. Ce n’est pas grave : relis l’étape « Essayer le secours »."
+      },
+      "en": {
+        "prompt": "Why do we try the emergency opening before fitting the pin?",
+        "choices": {
+          "a": "Because the pin would stop the strike plate from being screwed on.",
+          "b": "So that the lid is lighter.",
+          "c": "Because the servo is not linked to the bolt yet: nothing turns."
+        },
+        "explanation": "The lesson says: “push the bolt by hand into the window of the strike plate: the servo is not linked to the bolt yet, nothing turns.” This way, the servo is never turned by hand. The pin does not get in the way of the screws, and the lid’s weight changes nothing. That’s OK: read the “Try the emergency opening” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Comment l’adulte ouvre-t-il le coffre sans le code, par la voie normale ?",
+        "choices": {
+          "a": "Il dévisse les 2 vis de la gâche.",
+          "b": "Il retire l’axe de la charnière.",
+          "c": "Il pousse le pêne par le trou de la paroi."
+        },
+        "explanation": "La leçon dit : « Puis l’adulte dévisse les 2 vis : le couvercle s’ouvre, et la gâche reste prise sur le pêne. » Le trou de la paroi est son dernier recours, parce qu’il fait tourner le servo. Et : « Retirer l’axe de la charnière ne suffit pas : le pêne tient le couvercle à l’avant. » Ce n’est pas grave : relis l’étape « Essayer le secours »."
+      },
+      "en": {
+        "prompt": "How does the adult open the box without the code, the normal way?",
+        "choices": {
+          "a": "They unscrew the 2 screws of the strike plate.",
+          "b": "They remove the hinge pin.",
+          "c": "They push the bolt through the hole in the wall."
+        },
+        "explanation": "The lesson says: “Then the adult unscrews the 2 screws: the lid opens, and the strike plate stays caught on the bolt.” The hole in the wall is their last resort, because it turns the servo. And: “Removing the hinge pin is not enough: the bolt holds the lid at the front.” That’s OK: read the “Try the emergency opening” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pendant cette leçon, où sont les piles ?",
+        "choices": {
+          "a": "Dans la carte servo, interrupteur sur OFF.",
+          "b": "Hors de la carte servo, du début à la fin.",
+          "c": "Dans le coffre, prêtes à servir."
+        },
+        "explanation": "La leçon dit : « Aujourd’hui, les piles restent hors de la carte servo, du début à la fin : le servo ne peut pas bouger. » Même sur OFF, on les sort pour le montage. Et des piles en vrac dans le coffre, le contrat l’interdit. Ce n’est pas grave : relis l’étape « Sécurité : sans piles, et les petites pièces »."
+      },
+      "en": {
+        "prompt": "During this lesson, where are the batteries?",
+        "choices": {
+          "a": "In the servo board, switch set to OFF.",
+          "b": "Out of the servo board, from start to finish.",
+          "c": "In the box, ready to use."
+        },
+        "explanation": "The lesson says: “Today, the batteries stay out of the servo board, from start to finish: the servo cannot move.” Even on OFF, they are taken out for the assembly. And loose batteries in the box are forbidden by the contract. That’s OK: read the “Safety: without batteries, and the small parts” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "draw-and-build",
+  "lesson": "measure-my-front",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi ta façade doit-elle couvrir les petits ronds dorés de la carte servo ?",
+        "choices": {
+          "a": "Pour éviter qu’une pince ou un trombone les touche.",
+          "b": "Pour que l’écran se voie mieux.",
+          "c": "Pour que les boutons soient plus faciles à presser."
+        },
+        "explanation": "La leçon dit : « elle cache le dessus des petits ronds dorés de la carte servo, que le berceau ferme par-dessous : c’est pour éviter qu’une pince ou un trombone les touche. » Un fil entre 3V et GND ferait un court-circuit. Les ronds dorés n’ont rien à voir avec l’écran ni avec les boutons. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "Why must your front plate cover the little gold circles of the servo board?",
+        "choices": {
+          "a": "To avoid a clip or a paper clip touching them.",
+          "b": "So that the screen can be seen better.",
+          "c": "So that the buttons are easier to press."
+        },
+        "explanation": "The lesson says: “it hides the top of the little gold circles of the servo board, which the cradle closes from below: it is to avoid a clip or a paper clip touching them.” A wire between 3V and GND would make a short circuit. The gold circles have nothing to do with the screen or the buttons. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Le bord gauche du bouton A est à 10 mm du coin de la carte servo. Où places-tu le bord gauche de la fenêtre sur ta plaque ?",
+        "choices": {
+          "a": "À 9 mm",
+          "b": "À 14 mm",
+          "c": "À 12 mm"
+        },
+        "explanation": "La leçon dit : « Bord gauche de la fenêtre = bord de A moins 1 mm » et « ajoute 3 mm à chaque position ». Donc 10 − 1 + 3 = 12 mm. 9 mm oublie les 3 mm de bord de la plaque, et 14 mm ajoute le jeu au lieu de l’enlever. Ce n’est pas grave : relis l’étape « Calculer la fenêtre »."
+      },
+      "en": {
+        "prompt": "The left edge of button A is 10 mm from the corner of the servo board. Where do you put the left edge of the window on your plate?",
+        "choices": {
+          "a": "At 9 mm",
+          "b": "At 14 mm",
+          "c": "At 12 mm"
+        },
+        "explanation": "The lesson says: “Left edge of the window = edge of A minus 1 mm” and “add 3 mm to each position”. So 10 − 1 + 3 = 12 mm. 9 mm forgets the plate’s 3 mm border, and 14 mm adds the clearance instead of taking it away. That’s OK: read the “Work out the window” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Sur ton dessin, la plaque couvre l’interrupteur ON/OFF. Que fais-tu ?",
+        "choices": {
+          "a": "Rien : l’adulte dévissera la façade pour éteindre.",
+          "b": "J’ajoute une encoche, avec 1 mm de jeu autour.",
+          "c": "Je fais la plaque plus petite que la carte."
+        },
+        "explanation": "La leçon dit : « Ta façade ne couvre jamais l’interrupteur ni le voyant ». L’interrupteur, c’est ton arrêt : il doit rester facile à atteindre du bout du doigt, sans rien dévisser. Une encoche avec 1 mm de jeu le laisse libre, alors qu’une plaque plus petite que la carte laisserait voir les petits ronds dorés. Ce n’est pas grave : relis l’étape « Calculer la fenêtre »."
+      },
+      "en": {
+        "prompt": "On your drawing, the plate covers the ON/OFF switch. What do you do?",
+        "choices": {
+          "a": "Nothing: the adult will unscrew the front plate to switch off.",
+          "b": "I add a notch, with 1 mm of clearance around it.",
+          "c": "I make the plate smaller than the board."
+        },
+        "explanation": "The lesson says: “Your front plate never covers the switch or the power light”. The switch is your stop: it must stay easy to reach with a fingertip, without unscrewing anything. A notch with 1 mm of clearance leaves it free, whereas a plate smaller than the board would leave the little gold circles showing. That’s OK: read the “Work out the window” step again."
+      }
+    }
+  ]
+}

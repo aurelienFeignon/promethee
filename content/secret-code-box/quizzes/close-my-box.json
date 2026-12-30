@@ -1,0 +1,69 @@
+{
+  "module": "finish-my-box",
+  "lesson": "close-my-box",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Couvercle fermé, servo arrêté, tu tires franchement le couvercle et il s’ouvre. Que fais-tu ?",
+        "choices": {
+          "a": "Je range quand même mon objet : le code le protège.",
+          "b": "Je ne range rien et je montre le pêne à l’adulte.",
+          "c": "J’appuie encore sur A+B pour que le pêne tienne mieux."
+        },
+        "explanation": "La leçon dit : « S’il s’ouvre ou si le pêne recule, tu ne ranges rien : montre-le à l’adulte, qui revoit le pêne avec toi. » Le code ne tient pas le couvercle, et appuyer encore ne change rien : c’est la forme du pêne qui tient. Ce n’est pas ta faute : c’est un réglage. Ce n’est pas grave : relis l’étape « Le pêne tient-il seul ? »."
+      },
+      "en": {
+        "prompt": "Lid closed, servo stopped, you pull the lid firmly and it opens. What do you do?",
+        "choices": {
+          "a": "I put my object in anyway: the code protects it.",
+          "b": "I keep nothing in it and show the bolt to the adult.",
+          "c": "I press A+B again so that the bolt holds better."
+        },
+        "explanation": "The lesson says: “If it opens or if the bolt moves back, you keep nothing in it: show it to the adult, who looks at the bolt again with you.” The code does not hold the lid, and pressing again changes nothing: it is the shape of the bolt that holds. It is not your fault: it is a setting. That’s OK: read the “Does the bolt hold on its own?” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Une fois arrêté, le servo retient-il le pêne ?",
+        "choices": {
+          "a": "Non : c’est la forme du pêne qui tient le couvercle.",
+          "b": "Oui, tant que l’interrupteur est sur ON.",
+          "c": "Oui, pendant 700 ms après A+B."
+        },
+        "explanation": "La leçon dit : « Un servo arrêté ne retient rien : c’est la forme du pêne qui tient le couvercle. » Les 700 ms servent au servo à arriver ; ensuite, il ne force plus, même sur ON. D’où l’essai en tirant franchement le couvercle. Ce n’est pas grave : relis l’étape « Le pêne tient-il seul ? »."
+      },
+      "en": {
+        "prompt": "Once it has stopped, does the servo hold the bolt?",
+        "choices": {
+          "a": "No: it is the shape of the bolt that holds the lid.",
+          "b": "Yes, as long as the switch is set to ON.",
+          "c": "Yes, for 700 ms after A+B."
+        },
+        "explanation": "The lesson says: “A stopped servo holds nothing: it is the shape of the bolt that holds the lid.” The 700 ms give the servo time to get there; after that, it no longer pushes, even on ON. Hence the test with a firm pull on the lid. That’s OK: read the “Does the bolt hold on its own?” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Quand peux-tu ranger quelque chose dans ton coffre ?",
+        "choices": {
+          "a": "Dès que le couvercle est fermé.",
+          "b": "Dès que ton code marche.",
+          "c": "Après les deux essais : le pêne a tenu seul, et l’adulte a ouvert par le secours."
+        },
+        "explanation": "La leçon dit : « Seulement alors, tu peux ranger quelque chose. » Avant, il faut que le pêne tienne seul, servo arrêté, que l’adulte ait ouvert par les 2 vis, et que le pêne tienne encore une fois la gâche revissée. Un code qui marche ne prouve ni l’un ni l’autre. Ce n’est pas grave : relis l’étape « Le pêne tient-il seul ? »."
+      },
+      "en": {
+        "prompt": "When can you keep something in your box?",
+        "choices": {
+          "a": "As soon as the lid is closed.",
+          "b": "As soon as your code works.",
+          "c": "After both tests: the bolt held on its own, and the adult opened through the emergency opening."
+        },
+        "explanation": "The lesson says: “Only then can you keep something inside.” Before that, the bolt must hold on its own, servo stopped, the adult must have opened through the 2 screws, and the bolt must hold again once the strike plate is screwed back on. A working code proves neither. That’s OK: read the “Does the bolt hold on its own?” step again."
+      }
+    }
+  ]
+}

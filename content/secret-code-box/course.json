@@ -1,0 +1,1343 @@
+{
+  "slug": "secret-code-box",
+  "translations": {
+    "fr": {
+      "title": "Mon coffre secret à code",
+      "summary": "Fabrique un coffre à secrets qui s’ouvre avec ton code. Tu entres le code sur ta carte micro:bit avec les boutons A et B, puis avec des gestes si tu veux. Un petit moteur, le servo, pousse alors un pêne qui libère le couvercle. Tu commences en carton, tu programmes ton code dans MakeCode, puis tu dessines dans FreeCAD ton pêne et ta façade, que l’adulte imprime en PLA avec la boîte. Le coffre marche sur trois piles AA, sans pile bouton. C’est un jeu de programmation, pas un coffre-fort : l’adulte peut toujours l’ouvrir sans le code, et il valide ce que tu y ranges. Conseillé avant : « micro:bit : ma veilleuse », la leçon « Une note par bouton » de « Mon instrument micro:bit », « Conception 3D — FreeCAD » jusqu’à « Lire le plan avant de modéliser », « Mesurer, dessiner, imprimer : mon objet sur mesure » jusqu’à « Mesurer l’éprouvette et décider », et « Ma première impression »."
+    },
+    "en": {
+      "title": "My secret code box",
+      "summary": "Build a secret box that opens with your code. You enter the code on your micro:bit board with buttons A and B, then with gestures if you like. A small motor, the servo, then pushes a bolt that frees the lid. You start in cardboard, you program your code in MakeCode, then you draw your bolt and your front plate in FreeCAD, which the adult prints in PLA with the box. The box runs on three AA batteries, with no button battery. It is a programming game, not a safe: the adult can always open it without the code, and they approve what you keep inside. Recommended first: “micro:bit: my night light”, the “One note per button” lesson of “My micro:bit instrument”, “3D Design — FreeCAD” up to “Read the plan before modelling”, “Measure, draw, print: my made-to-measure object” up to “Measure the test piece and decide”, and “My first print”."
+    }
+  },
+  "audience": {
+    "minAge": 11
+  },
+  "modules": [
+    {
+      "slug": "imagine-my-box",
+      "translations": {
+        "fr": {
+          "title": "Imaginer mon coffre"
+        },
+        "en": {
+          "title": "Imagine my box"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "meet-the-secret-box",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Découvrir mon coffre et signer son contrat",
+              "summary": "Découvre ton projet et ses pièces, mesure le servo et la carte servo, comprends pourquoi l’adulte peut toujours ouvrir le coffre, puis signe avec lui le contrat du coffre : ce qu’on n’y met jamais, et pourquoi.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : le matériel et l’ouverture de secours",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nMatériel : la carte micro:bit V2 du parcours « micro:bit : ma veilleuse » et son câble USB ; la carte servo Kitronik Simple Servo Control Board (référence 5673), avec son boîtier de 3 piles AA ; un micro-servo 180° à pignons en plastique (SG90 ou FS90) et ses vis ; 3 piles AA alcalines neuves de la même sorte et de la même marque, et 3 de rechange ; 2 vis M3 et 2 écrous pour la gâche ; un petit tournevis ; le pied à coulisse ; un ordinateur avec Chrome ou Edge ; le carnet d’atelier ; des bols fermés pour les petites pièces. Pour le prototype : une boîte en carton, du carton épais, 2 attaches parisiennes, des ciseaux à bouts ronds, du ruban adhésif ou de la pâte adhésive. Imprimez le contrat de l’étape « Le contrat du coffre » avant la séance.\n\nLa carte servo reçoit la micro:bit. Ses 3 piles AA alimentent le servo et la micro:bit : c’est la seule source du projet. Le servo ne se branche jamais sur la broche 3V de la micro:bit : elle ne donne pas assez de courant (environ 190 mA sur la V2) pour un servo qui peut en demander plusieurs centaines.\n\nKitronik indique 8 ans et plus pour la carte servo. Ce parcours vise 11 ans et plus, avec vous à côté à chaque premier allumage et à chaque premier mouvement du servo, parce qu’il ajoute un moteur qui peut pincer et une boîte qui se ferme sur un objet. La carte micro:bit n’est pas un jouet : la Fondation micro:bit demande de la garder hors de portée des enfants de moins de 8 ans et de ne pas la laisser branchée à un ordinateur sans surveillance. Quand personne ne s’en sert, l’interrupteur de la carte servo est sur OFF. MakeCode s’utilise sans compte : l’enfant ne clique ni sur « Se connecter » ni sur « Partager ».\n\nL’ouverture de secours : un adulte doit toujours pouvoir ouvrir le coffre sans le code, sans piles et sans rien casser, en moins d’une minute. La voie normale : deux vis M3 tiennent la gâche sous le couvercle ; on les dévisse, et le couvercle s’ouvre sans faire tourner le servo. Après une vraie ouverture de secours, la gâche reste prise sur le pêne, relié au servo par l’ergot : ne tirez pas sur la gâche et ne repoussez pas le pêne à la main. Soit vous posez des piles neuves et l’enfant entre son code : le pêne recule et libère la gâche. Si le code est oublié, renvoyez le programme avec un nouveau code (interrupteur sur OFF, micro:bit sortie). Soit vous dévissez le capot, sortez l’ergot du palonnier, puis faites glisser le pêne. Revissez la gâche, puis refaites l’essai « Le pêne tient-il seul ? » avant de ranger quoi que ce soit.\n\nLe dernier recours : un trou dans la paroi, dans l’axe du pêne, où une clé six pans de 2,5 mm repousse le pêne. Cette voie fait tourner le servo et peut casser ses pignons : on ne l’essaie pas pour voir. Avant d’utiliser le trou : interrupteur sur OFF et piles retirées. C’est votre geste, jamais celui de l’enfant. Ensuite, remplacez le servo s’il grogne, tressaille ou ne tient plus. Vous gardez le tournevis, et une étiquette sous la boîte dit où il est rangé, jamais le code. Le servo ne se tourne jamais à la main, même sans piles : ses pignons en plastique peuvent casser.\n\nCe que l’enfant range dans le coffre, c’est vous qui le validez. Le parcours lui dit : « Un secret de jeu se garde. Un secret qui fait peur ou qui fait mal se dit toujours à un adulte de confiance. » Relisez cette phrase avant la séance ; dites-la avec vos mots si vous préférez."
+                },
+                {
+                  "title": "Pour l’adulte, avant la séance : les incidents et la fiche d’urgence",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nSi un incident arrive :\n- Coffre, carte, servo, pile ou fil qui chauffe, sent bizarre ou fume : mettez l’interrupteur sur OFF, sans vous brûler. Posez le coffre sur une surface dure, loin du lit et des tissus, et laissez refroidir. Une fois le coffre froid, retirez les piles, avec des gants si l’une a coulé. Si la fumée continue ou si une flamme apparaît, suivez la ligne « Flammes » de la fiche d’urgence. Ne réutilisez ni la carte, ni le servo, ni les piles.\n- Servo qui grogne ou chauffe : interrupteur sur OFF, piles retirées, laissez refroidir ; avant une autre séance, regardez sans rien tourner ce qui coince le pêne ou la gâche.\n- Pile qui a coulé : mettez des gants de ménage (sans latex en cas d’allergie), glissez la pile dans un sachet fermé pour la collecte, puis lavez-vous les mains. Peau touchée : retirez les vêtements touchés et rincez à l’eau tiède courante au moins 15 minutes, puis lavez au savon ; consultez si la peau reste rouge ou douloureuse. Œil touché : retirez les lentilles s’il y en a, rincez tout de suite au moins 15 minutes, paupières ouvertes, comme le dit la ligne « Produit dans l’œil » de la fiche d’urgence, et appelez pendant le rinçage, sans attendre la fin (centre antipoison ou 15), même sans douleur.\n- Pile avalée, ou peut-être avalée, quelle qu’elle soit : appelez le 15 immédiatement, rien à boire ni à manger, ne faites pas vomir, gardez l’emballage.\n- Doigt pincé par le pêne ou le palonnier : interrupteur sur OFF d’abord, puis dégagez doucement. Si le doigt reste pris, retirez le palonnier ou le capot plutôt que de forcer.\nAprès un incident, la séance s’arrête ; on reprend à une autre séance, avec du matériel en bon état. Avant de reprendre, vérifiez ensemble : coffre froid au toucher, piles sans fuite ni gonflement, fils ni pincés ni écrasés, interrupteur sur OFF, câble débranché, ouverture de secours essayée, et vous à côté.\n\nLa fiche d’urgence des parcours imprimante sert aussi ici, pour ses lignes « Flammes » et « Produit dans l’œil ». Si elle existe grâce à « Ma première impression », vérifiez qu’elle est à jour et affichée. Sinon, préparez-la avec le texte de l’étape « Pour l’adulte, avant la séance : la fiche d’urgence » de la leçon « Faire connaissance avec l’imprimante ». On ne la recopie pas ici. Gardez-la à portée de vue de la table de travail."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : découvrir ton projet et signer le contrat du coffre. Tu vas fabriquer un coffre à secrets qui s’ouvre avec un code. Tu entres ce code sur la carte micro:bit, avec les boutons A et B. Si le code est bon, un petit moteur pousse une barre, le pêne, qui libère le couvercle.\n\nPour l’adulte : lisez le contrat avec l’enfant, ligne par ligne, et laissez-le redire chaque pourquoi avec ses mots."
+                },
+                {
+                  "title": "Sécurité : aujourd’hui, rien n’est branché",
+                  "instruction": "Aujourd’hui, pas de piles : elles restent dans leur emballage. La carte micro:bit reste dans son sachet antistatique, et rien n’est branché.\n\nLes vis, les écrous et le palonnier sont petits : ils vont dans un bol fermé, loin des plus petits, qui pourraient les avaler. À la fin, on les compte.\n\nLe servo a de petits engrenages en plastique, les pignons. Ne tourne jamais son axe ni son palonnier à la main : les pignons peuvent casser. Tu le prends par son corps.\n\nLe pied à coulisse se tient par sa règle, jamais par ses becs. Tu ne mesures que des pièces sans piles."
+                },
+                {
+                  "title": "Découvrir les pièces",
+                  "instruction": "Pose les pièces sur la table. Repère :\n- la carte micro:bit : ton clavier et ton écran ;\n- la carte servo, qui reçoit la micro:bit et 3 piles AA ;\n- le servo, un petit moteur qui tourne jusqu’à un angle choisi, puis s’arrête ;\n- son palonnier, le petit bras en plastique qui se fixe sur son axe.\nNote leurs noms dans ton carnet."
+                },
+                {
+                  "title": "Mesurer le servo et la carte servo",
+                  "instruction": "Avec le pied à coulisse, mesure le corps du servo, sans ses pattes : sa longueur et sa largeur, au dixième de millimètre. Tu dois trouver environ 23 × 12 mm. Mesure aussi la carte servo : sa longueur, sa largeur, et son épaisseur avec le boîtier de piles. Tu dois trouver environ 60 × 70 mm, et 29 mm d’épaisseur. Note tout dans ton carnet : l’adulte en a besoin pour dessiner la vraie boîte."
+                },
+                {
+                  "title": "Un coffre de jeu, pas un coffre-fort",
+                  "instruction": "Ton coffre protège un secret de jeu, pas un trésor. Ton code se lit dans ton programme. Et l’adulte peut toujours ouvrir le coffre sans le code, sans piles et sans rien casser : c’est l’ouverture de secours. Elle existe exprès, si les piles sont vides, si le code est oublié ou si le servo casse. L’adulte garde l’outil."
+                },
+                {
+                  "title": "Le contrat du coffre",
+                  "instruction": "Lis chaque ligne à voix haute avec l’adulte, avec son pourquoi.\n- Jamais de médicament : un adulte doit pouvoir le trouver tout de suite, et il ne se cache jamais d’un adulte.\n- Jamais d’animal, même un insecte : il serait enfermé dans le noir, sans air ni eau.\n- Jamais de piles en vrac, de pile bouton, d’aimant, d’objet coupant ou pointu, d’allumettes, de briquet ni de produit ménager : ce sont des objets dangereux pour toi ou pour un plus petit qui trouverait le coffre ouvert. Une pile et un trombone ensemble peuvent chauffer.\n- Jamais de nourriture : elle moisit et attire les insectes.\n- Jamais un vrai code, celui d’un téléphone, d’une porte ou d’une carte bancaire : ton coffre n’est pas un coffre-fort, le code peut se deviner ou se lire dans le programme.\n- Jamais de programme qui empêche l’adulte d’ouvrir ou qui ferme tout seul, et on ne bouche jamais le secours : l’adulte doit toujours pouvoir ouvrir, c’est la règle de l’atelier.\n- Ce que tu ranges dans le coffre, tu le montres d’abord à l’adulte, qui dit oui ou non.\n- Tu ne caches jamais à l’adulte quelque chose de dangereux, ou qu’on t’a demandé de cacher.\n\nUn secret de jeu se garde. Un secret qui fait peur ou qui fait mal se dit toujours à un adulte de confiance."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Invente un nom pour ton coffre, sans ton prénom. Puis écris une idée de ce que tu aimerais y ranger : l’adulte te dira oui ou non à la fin du parcours."
+                },
+                {
+                  "title": "Signer le contrat",
+                  "instruction": "Fixe le contrat imprimé dans ton carnet avec du ruban adhésif, et signez-le tous les deux, l’adulte et toi. Range les pièces dans leur boîte, et compte les petites pièces du bol."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton carnet nomme la carte micro:bit, la carte servo, le servo et son palonnier, et donne leurs mesures. Le contrat du coffre est signé par l’adulte et par toi. Les piles sont encore dans leur emballage.\n\nRaconte à l’adulte, si tu veux : pourquoi l’adulte doit-il toujours pouvoir ouvrir ton coffre ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Discover my box and sign its contract",
+              "summary": "Discover your project and its parts, measure the servo and the servo board, understand why the adult can always open the box, then sign the box contract with them: what never goes inside, and why.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the equipment and the emergency opening",
+                  "instruction": "For the adult. Read this step alone, before the session: it does not count in the lesson’s time.\n\nEquipment: the micro:bit V2 board from the “micro:bit: my night light” course and its USB cable; the Kitronik Simple Servo Control Board (part number 5673), with its holder for 3 AA batteries; a 180° micro servo with plastic gears (SG90 or FS90) and its screws; 3 new alkaline AA batteries of the same kind and the same brand, and 3 spare ones; 2 M3 screws and 2 nuts for the strike plate; a small screwdriver; the calliper; a computer with Chrome or Edge; the workshop notebook; bowls with lids for the small parts. For the prototype: a cardboard box, thick cardboard, 2 paper fasteners, round-tipped scissors, sticky tape or sticky tack. Print the contract from the “The box contract” step before the session.\n\nThe servo board takes the micro:bit. Its 3 AA batteries power the servo and the micro:bit: it is the only power source of the project. The servo is never connected to the micro:bit’s 3V pin: it does not give enough current (about 190 mA on the V2) for a servo that can draw several hundred.\n\nKitronik gives 8 years and over for the servo board. This course targets 11 and over, with you next to the child at every first switch-on and every first movement of the servo, because it adds a motor that can pinch and a box that closes on an object. The micro:bit board is not a toy: the micro:bit Foundation asks to keep it out of reach of children under 8 and not to leave it plugged into a computer unsupervised. When nobody is using it, the servo board’s switch is set to OFF. MakeCode works without an account: the child clicks neither “Sign in” nor “Share”.\n\nThe emergency opening: an adult must always be able to open the box without the code, without batteries and without breaking anything, in less than a minute. The normal way: two M3 screws hold the strike plate under the lid; you unscrew them, and the lid opens without turning the servo. After a real emergency opening, the strike plate stays caught on the bolt, which the pin links to the servo: do not pull the strike plate and do not push the bolt back by hand. Either you put in new batteries and the child enters their code: the bolt moves back and frees the strike plate. If the code is forgotten, send the program again with a new code (switch set to OFF, micro:bit taken out). Or you unscrew the cover, take the pin out of the horn, then slide the bolt. Screw the strike plate back on, then do the “Does the bolt hold on its own?” test again before keeping anything inside.\n\nThe last resort: a hole in the wall, in line with the bolt, where a 2.5 mm hex key pushes the bolt back. This way turns the servo and can break its gears: you do not try it just to see. Before using the hole: switch set to OFF and batteries out. It is your job, never the child’s. Afterwards, replace the servo if it growls, twitches or no longer holds. You keep the screwdriver, and a label under the box says where it is kept, never the code. The servo is never turned by hand, even without batteries: its plastic gears can break.\n\nWhat the child keeps in the box is yours to approve. The course tells them: “A game secret is kept. A secret that frightens or hurts is always told to a trusted adult.” Read this sentence again before the session; say it in your own words if you prefer."
+                },
+                {
+                  "title": "For the adult, before the session: incidents and the emergency sheet",
+                  "instruction": "For the adult. Read this step alone, before the session: it does not count in the lesson’s time.\n\nIf an incident happens:\n- Box, board, servo, battery or wire that heats up, smells strange or smokes: switch to OFF, without burning yourself. Put the box on a hard surface, away from the bed and fabrics, and let it cool down. Once the box is cold, take the batteries out, with gloves if one has leaked. If the smoke goes on or a flame appears, follow the “Flames” line of the emergency sheet. Do not reuse the board, the servo or the batteries.\n- Servo that growls or heats up: switch to OFF, batteries out, let it cool down; before another session, look, without turning anything, at what jams the bolt or the strike plate.\n- Leaking battery: put on household gloves (latex-free in case of allergy), slip the battery into a closed bag for collection, then wash your hands. Skin touched: remove the affected clothing and rinse with running lukewarm water for at least 15 minutes, then wash with soap; see a doctor if the skin stays red or painful. Eye touched: take out contact lenses if any, rinse straight away for at least 15 minutes, eyelids open, as the “Product in the eye” line of the emergency sheet says, and call while rinsing, without waiting for the end (poison centre or 15), even without pain.\n- Battery swallowed, or perhaps swallowed, of any kind: call 15 immediately, nothing to drink or eat, do not make the child vomit, keep the packaging.\n- Finger pinched by the bolt or the horn: switch to OFF first, then free it gently. If the finger stays caught, remove the horn or the cover rather than force.\nAfter an incident, the session stops; you start again at another session, with equipment in good condition. Before starting again, check together: box cold to the touch, batteries without leaks or swelling, wires neither pinched nor crushed, switch set to OFF, cable unplugged, emergency opening tried, and you next to the child.\n\nThe emergency sheet of the printer courses is used here too, for its “Flames” and “Product in the eye” lines. If it exists thanks to “My first print”, check that it is up to date and on display. Otherwise, prepare it with the text of the “For the adult, before the session: the emergency sheet” step of the “Say hello to the printer” lesson. It is not copied here. Keep it in sight of the work table."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: discover your project and sign the box contract. You are going to build a secret box that opens with a code. You enter this code on the micro:bit board, with buttons A and B. If the code is right, a small motor pushes a bar, the bolt, which frees the lid.\n\nFor the adult: read the contract with the child, line by line, and let them say each reason again in their own words."
+                },
+                {
+                  "title": "Safety: today, nothing is plugged in",
+                  "instruction": "Today, no batteries: they stay in their packaging. The micro:bit board stays in its antistatic bag, and nothing is plugged in.\n\nThe screws, the nuts and the horn are small: they go in a bowl with a lid, away from younger children, who could swallow them. At the end, we count them.\n\nThe servo has small plastic gear wheels, the gears. Never turn its shaft or its horn by hand: the gears can break. You hold it by its body.\n\nThe calliper is held by its ruler, never by its jaws. You only measure parts without batteries."
+                },
+                {
+                  "title": "Discover the parts",
+                  "instruction": "Put the parts on the table. Find:\n- the micro:bit board: your keypad and your screen;\n- the servo board, which takes the micro:bit and 3 AA batteries;\n- the servo, a small motor that turns to a chosen angle, then stops;\n- its horn, the small plastic arm that fits on its shaft.\nWrite their names in your notebook."
+                },
+                {
+                  "title": "Measure the servo and the servo board",
+                  "instruction": "With the calliper, measure the servo’s body, without its mounting tabs: its length and its width, to a tenth of a millimetre. You should find about 23 × 12 mm. Also measure the servo board: its length, its width, and its thickness with the battery holder. You should find about 60 × 70 mm, and 29 mm thick. Write everything in your notebook: the adult needs it to draw the real box."
+                },
+                {
+                  "title": "A game box, not a safe",
+                  "instruction": "Your box protects a game secret, not a treasure. Your code can be read in your program. And the adult can always open the box without the code, without batteries and without breaking anything: this is the emergency opening. It exists on purpose, in case the batteries are flat, the code is forgotten or the servo breaks. The adult keeps the tool."
+                },
+                {
+                  "title": "The box contract",
+                  "instruction": "Read each line aloud with the adult, with its reason.\n- Never medicine: an adult must be able to find it straight away, and it is never hidden from an adult.\n- Never an animal, not even an insect: it would be shut in the dark, without air or water.\n- Never loose batteries, a button battery, a magnet, a sharp or pointed object, matches, a lighter or a cleaning product: these are dangerous objects for you or for a younger child who might find the box open. A battery and a paper clip together can heat up.\n- Never food: it goes mouldy and attracts insects.\n- Never a real code, the one of a phone, a door or a bank card: your box is not a safe, the code can be guessed or read in the program.\n- Never a program that stops the adult from opening or that locks by itself, and the emergency opening is never blocked: the adult must always be able to open, it is the workshop rule.\n- What you keep in the box, you first show to the adult, who says yes or no.\n- You never hide from the adult something dangerous, or something someone asked you to hide.\n\nA game secret is kept. A secret that frightens or hurts is always told to a trusted adult."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Make up a name for your box, without your first name. Then write an idea of what you would like to keep in it: the adult will say yes or no at the end of the course."
+                },
+                {
+                  "title": "Sign the contract",
+                  "instruction": "Fix the printed contract into your notebook with sticky tape, and sign it together, the adult and you. Put the parts back in their box, and count the small parts in the bowl."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your notebook names the micro:bit board, the servo board, the servo and its horn, and gives their measurements. The box contract is signed by the adult and by you. The batteries are still in their packaging.\n\nTell the adult, if you like: why must the adult always be able to open your box?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "cardboard-prototype",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Mon coffre en carton",
+              "summary": "Construis un coffre en carton avec un pêne qui coulisse dans une gâche, mesure le trajet du pêne, puis essaie l’ouverture de secours en retirant deux attaches.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : le carton",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nPréparez une petite boîte en carton à couvercle (une boîte à chaussures convient), deux bandes de carton épais d’environ 1 × 7 cm, une bande de carton d’environ 2 × 5 cm pour le tunnel, deux petits morceaux de carton d’environ 1 × 1 cm, un rectangle de carton d’environ 3 × 4 cm pour la gâche, deux attaches parisiennes, des ciseaux à bouts ronds, du ruban adhésif ou de la pâte adhésive, une règle, un crayon, et les mesures du servo notées à la leçon précédente.\n\nLe cutter et la colle chaude ne servent pas à l’enfant. Si une découpe demande un cutter, faites-la vous-même, sur une planche, lame rentrée entre deux coupes. Percez vous-même, sur une planche, les deux trous des attaches parisiennes dans la gâche et dans le couvercle. Passez les attaches par-dessous : tête sous la gâche, pattes ouvertes sur le dessus du couvercle."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : fabriquer en carton le loquet de ton coffre. Un loquet ferme une porte ou un couvercle. Le pêne est une barre qui coulisse dans un tunnel. Quand il avance, il entre dans la fenêtre de la gâche, une languette fixée sous le couvercle : le couvercle est tenu. Quand il recule, le couvercle s’ouvre.\n\nPour l’adulte : laissez l’enfant chercher la place du pêne. Le carton sert à se tromper sans rien imprimer."
+                },
+                {
+                  "title": "Sécurité : ciseaux et attaches",
+                  "instruction": "Tu coupes avec des ciseaux à bouts ronds, les doigts loin de la lame. Le cutter et la colle chaude, c’est seulement l’adulte. Les attaches parisiennes ont des pattes pointues : c’est l’adulte qui perce les trous.\n\nLe servo reste dans sa boîte aujourd’hui : tu travailles avec ses mesures. Petites pièces dans le bol fermé."
+                },
+                {
+                  "title": "À toi de choisir, avant de construire",
+                  "instruction": "À toi de choisir, avant de construire : de quel côté le pêne sort, à gauche ou à droite, et la face où ta carte sera visible. Dessine ton coffre vu de dessus dans ton carnet, avec ces choix. L’adulte s’en sert pour dessiner la vraie boîte."
+                },
+                {
+                  "title": "La maquette du servo",
+                  "instruction": "Découpe un rectangle de carton aux mesures du corps du servo. Marque d’un point la place de son axe, près d’un bout. Fixe-le avec du ruban adhésif ou de la pâte adhésive dans la boîte, contre la paroi avant, près du coin que tu as choisi : il marque la place du vrai servo."
+                },
+                {
+                  "title": "Le pêne et son tunnel",
+                  "instruction": "Fixe les deux bandes épaisses l’une sur l’autre avec du ruban adhésif : c’est ton pêne. En travers de son bout arrière, fixe avec du ruban adhésif les deux petits morceaux de carton, à 3 mm l’un de l’autre : plus tard, l’ergot du servo, un petit bout de plastique, passera entre eux.\n\nPose le pêne à plat contre la paroi avant, à l’intérieur, juste sous le bord, à côté de la maquette du servo. Fixe la bande du tunnel par-dessus, en pont, avec du ruban adhésif à ses deux bouts. Le pêne doit glisser dans le tunnel sans tomber."
+                },
+                {
+                  "title": "La gâche",
+                  "instruction": "Plie le rectangle de la gâche en deux et coupe une encoche au milieu du pli : déplié, c’est une fenêtre. Elle doit être un peu plus grande que le bout du pêne. Avec l’adulte, fixe la gâche sous le couvercle par les deux attaches parisiennes, languette vers le bas. Couvercle fermé, la fenêtre doit se trouver juste devant le bout du pêne."
+                },
+                {
+                  "title": "Fermer et mesurer le trajet du pêne",
+                  "instruction": "Ferme le couvercle. Pousse le pêne à la main dans la fenêtre de la gâche, puis tire doucement le couvercle : il tient. Recule le pêne : le couvercle s’ouvre. Mesure à la règle de combien le pêne avance entre ouvert et fermé : c’est le trajet du pêne (on dit la course). Vise environ 9 mm, assez pour bien tenir le couvercle. Trace sur le carton les deux positions du bout du pêne."
+                },
+                {
+                  "title": "Essayer le secours",
+                  "instruction": "Pêne dans la gâche, couvercle fermé : l’adulte referme les pattes des deux attaches sur le dessus du couvercle et les retire par-dessous ; toi, tu tiens la boîte. Le couvercle s’ouvre, et la gâche reste prise sur le pêne. C’est l’ouverture de secours : dans le vrai coffre, deux vis remplaceront les attaches."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Avec l’adulte, remets la gâche sous le couvercle avec les deux attaches, comme avant : c’est lui qui les passe. Note ta course dans ton carnet. Garde ton prototype : il servira encore. Les petites pièces retournent dans le bol."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Dans le prototype, le pêne glisse dans son tunnel et tient le couvercle fermé quand tu tires doucement. Ta course, environ 9 mm, et ton dessin vu de dessus sont dans ton carnet. Sans les attaches, le couvercle s’ouvre.\n\nRaconte à l’adulte, si tu veux : pourquoi faut-il que le coffre s’ouvre sans le code ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "My cardboard box",
+              "summary": "Build a cardboard box with a bolt that slides into a strike plate, measure how far the bolt moves, then try the emergency opening by removing two fasteners.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the cardboard",
+                  "instruction": "For the adult. Read this step alone, before the session: it does not count in the lesson’s time.\n\nPrepare a small cardboard box with a lid (a shoebox will do), two strips of thick cardboard of about 1 × 7 cm, a strip of cardboard of about 2 × 5 cm for the tunnel, two small pieces of cardboard of about 1 × 1 cm, a rectangle of cardboard of about 3 × 4 cm for the strike plate, two paper fasteners, round-tipped scissors, sticky tape or sticky tack, a ruler, a pencil, and the servo measurements written down in the previous lesson.\n\nThe craft knife and the hot glue are not for the child. If a cut needs a craft knife, do it yourself, on a board, with the blade retracted between two cuts. Pierce the two holes for the paper fasteners in the strike plate and in the lid yourself, on a board. Push the fasteners through from below: head under the strike plate, legs opened on top of the lid."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: build your box’s latch in cardboard. A latch keeps a door or a lid shut. The bolt is a bar that slides in a tunnel. When it moves forward, it goes into the window of the strike plate, a tab fixed under the lid: the lid is held. When it moves back, the lid opens.\n\nFor the adult: let the child look for the bolt’s place. Cardboard is for making mistakes without printing anything."
+                },
+                {
+                  "title": "Safety: scissors and fasteners",
+                  "instruction": "You cut with round-tipped scissors, fingers away from the blade. The craft knife and the hot glue are for the adult only. Paper fasteners have pointed legs: the adult pierces the holes.\n\nThe servo stays in its box today: you work with its measurements. Small parts in the bowl with a lid."
+                },
+                {
+                  "title": "Your choice, before you build",
+                  "instruction": "Your choice, before you build: which side the bolt comes out on, left or right, and the side where your board will be seen. Draw your box seen from above in your notebook, with these choices. The adult uses it to draw the real box."
+                },
+                {
+                  "title": "The servo mock-up",
+                  "instruction": "Cut out a cardboard rectangle the size of the servo’s body. Mark the place of its shaft with a dot, near one end. Fix it with sticky tape or sticky tack in the box, against the front wall, near the corner you chose: it marks the place of the real servo."
+                },
+                {
+                  "title": "The bolt and its tunnel",
+                  "instruction": "Fix the two thick strips one on top of the other with sticky tape: this is your bolt. Across its back end, fix the two small pieces of cardboard with sticky tape, 3 mm apart: later, the servo’s pin, a small piece of plastic, will go between them.\n\nLay the bolt flat against the front wall, on the inside, just below the edge, next to the servo mock-up. Fix the tunnel strip over it, like a bridge, with sticky tape at both ends. The bolt must slide in the tunnel without falling out."
+                },
+                {
+                  "title": "The strike plate",
+                  "instruction": "Fold the strike plate rectangle in half and cut a notch in the middle of the fold: unfolded, it is a window. It must be a little bigger than the end of the bolt. With the adult, fix the strike plate under the lid with the two paper fasteners, tab pointing down. With the lid closed, the window must be just in front of the end of the bolt."
+                },
+                {
+                  "title": "Close and measure how far the bolt moves",
+                  "instruction": "Close the lid. Push the bolt by hand into the window of the strike plate, then gently pull the lid: it holds. Move the bolt back: the lid opens. With the ruler, measure how far the bolt moves between open and closed: this is the bolt’s travel. Aim for about 9 mm, enough to hold the lid well. Draw the two positions of the end of the bolt on the cardboard."
+                },
+                {
+                  "title": "Try the emergency opening",
+                  "instruction": "Bolt in the strike plate, lid closed: the adult closes the legs of the two fasteners on top of the lid and pulls them out from below; you hold the box. The lid opens, and the strike plate stays caught on the bolt. This is the emergency opening: in the real box, two screws will replace the fasteners."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "With the adult, put the strike plate back under the lid with the two fasteners, as before: the adult pushes them through. Write your travel in your notebook. Keep your prototype: it will be used again. The small parts go back in the bowl."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. In the prototype, the bolt slides in its tunnel and holds the lid shut when you pull gently. Your travel, about 9 mm, and your drawing seen from above are in your notebook. Without the fasteners, the lid opens.\n\nTell the adult, if you like: why must the box open without the code?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "move-the-bolt",
+      "translations": {
+        "fr": {
+          "title": "Faire bouger le pêne"
+        },
+        "en": {
+          "title": "Move the bolt"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "power-the-servo-board",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Brancher la carte servo",
+              "summary": "Avec l’adulte à côté, envoie une icône à ta micro:bit, glisse-la dans la carte servo, pose trois piles AA dans le bon sens et allume : la micro:bit marche sur les piles de la carte servo, la seule source du coffre.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : les piles",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nVous changez les trois piles ensemble, avec des piles neuves de la même sorte et de la même marque, comme le demande le fabricant Duracell : mélanger des marques peut faire couler les piles. Les piles usées vont dans un magasin qui vend des piles, qui les reprend gratuitement, même sans achat, ou à la déchèterie, jamais à la poubelle. Interrupteur sur OFF dès qu’on ne s’en sert pas ; si le coffre ne sert pas pendant plusieurs jours, retirez les piles.\n\nTrois gestes résument les règles d’alimentation, sans en retirer aucune : OFF pour toute manipulation, micro:bit seule pour l’USB, OFF quand on a fini. Ne laissez pas la micro:bit branchée en USB sans surveillance.\n\nRestez à côté pendant la pose des piles et le premier allumage. Vérifiez le sens des piles et celui de la micro:bit avec le guide de démarrage de Kitronik. Relisez la conduite en cas d’incident de la leçon « Découvrir mon coffre et signer son contrat »."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : allumer ta micro:bit avec la carte servo. Cette carte reçoit la micro:bit et 3 piles AA. Les piles font tourner le servo, et la carte en tire une tension plus petite pour la micro:bit. C’est la seule source de ton coffre : le boîtier à piles de la veilleuse ne sert pas ici."
+                },
+                {
+                  "title": "Sécurité : les piles AA et la carte servo",
+                  "instruction": "Ce coffre utilise seulement 3 piles AA alcalines, et aucune pile bouton. Une pile bouton est petite et brillante, et un enfant plus jeune pourrait l’avaler : c’est pour ça qu’il n’y en a aucune ici.\n\n- Jamais une pile à la bouche, même une seconde : une pile avalée peut brûler à l’intérieur du corps.\n- Jamais une pile au feu : la chaleur peut la faire éclater ou couler.\n- Ici, trois piles alcalines, jamais de piles rechargeables. On ne recharge jamais une pile normale.\n- Jamais une pile neuve avec une usée : la plus faible est forcée par les autres et risque de couler.\n- Pas d’objet en métal sur les deux bouts d’une pile : elle peut chauffer.\n\nLes petits ronds dorés de la carte servo ne sont pas pour toi : ni pince, ni fil, ni trombone. Un fil qui relie 3V et GND fait un court-circuit : la carte et les piles peuvent chauffer. Jamais d’autre source : ni chargeur, ni batterie de téléphone, ni pile 9 V, ni piles en plus. Jamais de prise de courant : l’électricité du secteur est dangereuse. Jamais d’objet en métal sur les cartes : ça peut chauffer.\n\nL’interrupteur reste sur OFF pendant que tu poses les piles ou que tu glisses la micro:bit. Pour brancher le câble USB, tu sors d’abord la micro:bit de la carte servo, interrupteur sur OFF. C’est une règle de prudence de l’atelier : Kitronik ne dit pas ce qui se passe avec le câble et les piles en même temps.\n\nTouche d’abord un objet en métal, comme dans le parcours de la veilleuse. Mains sèches, pas de verre d’eau à côté. Tiens les cartes par les bords, sans toucher les pièces noires. Dos contre le dossier, écran à une longueur de bras. Après 15 minutes d’écran, fais une pause.\n\nSi le coffre, la carte, le servo, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour l’adulte : après un incident, avant de reprendre à une autre séance, refaites la liste de la leçon « Découvrir mon coffre et signer son contrat » : coffre froid, piles sans fuite ni gonflement, fils ni pincés ni écrasés, interrupteur sur OFF, câble débranché, ouverture de secours essayée, et vous à côté."
+                },
+                {
+                  "title": "Préparer la preuve",
+                  "instruction": "La micro:bit seule, hors de la carte servo : branche le câble USB sur la micro:bit, puis sur l’ordinateur. Dans MakeCode, crée un Nouveau projet nommé coffre, sans ton prénom. Dans Base, mets « montrer l’icône » ou « montrer LEDs » dans « au démarrage », et choisis ou dessine ton icône. Envoie le programme comme pour la veilleuse, puis débranche le câble en tenant la prise."
+                },
+                {
+                  "title": "Repérer la carte servo",
+                  "instruction": "Pose la carte servo à plat sur la table, la fente vers toi. Avec le guide de Kitronik, repère : l’interrupteur ON/OFF, sur le bord gauche : c’est ton arrêt ; le voyant, une petite lampe en haut de la carte, qui montre qu’elle est allumée ; le boîtier de piles, sous la carte ; la fente où entre la micro:bit ; les trois prises du servo, marquées G, V et S ; les six petits ronds dorés, en bas, qui ne sont pas pour toi. Mets l’interrupteur sur OFF."
+                },
+                {
+                  "title": "Mettre les piles",
+                  "instruction": "Avec l’adulte à côté, regarde les signes + et – du boîtier. Pose chaque pile en suivant ces signes. S’il y a un ressort, c’est le bout plat, le –, qui va contre lui : vérifie sur ton boîtier. L’adulte vérifie le sens."
+                },
+                {
+                  "title": "Glisser la micro:bit",
+                  "instruction": "Interrupteur sur OFF. Touche un objet en métal, puis glisse la micro:bit dans la fente, dans le sens montré par le guide de Kitronik, sans forcer. L’adulte vérifie le sens. Le boîtier à piles de la veilleuse reste rangé, débranché."
+                },
+                {
+                  "title": "Allumer, puis éteindre",
+                  "instruction": "Mets l’interrupteur sur ON : le voyant s’allume, et ta micro:bit montre ton icône ou ton dessin. Elle marche sur les piles de la carte servo, sans câble. Remets l’interrupteur sur OFF : tout s’éteint."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis où ta carte servo dort, éteinte, entre deux séances : dans sa boîte ou sur une étagère que tu atteins debout, sans monter sur rien. Montre l’endroit à l’adulte : il vérifie que les petits ne l’atteignent pas. Note-le dans ton carnet."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note : « micro:bit allumée par la carte servo : oui ». Interrupteur sur OFF, range la carte servo à sa place."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Interrupteur sur ON, la micro:bit montre ton icône ou ton dessin grâce aux 3 piles AA posées selon les signes + et –, sans câble USB. Sur OFF, tout s’éteint. Rien n’a touché les petits ronds dorés.\n\nRaconte à l’adulte, si tu veux : pourquoi une seule source de piles pour tout le coffre ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Connect the servo board",
+              "summary": "With the adult next to you, send an icon to your micro:bit, slide it into the servo board, put in three AA batteries the right way round and switch on: the micro:bit runs on the servo board’s batteries, the only power source of the box.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the batteries",
+                  "instruction": "For the adult. Read this step alone, before the session: it does not count in the lesson’s time.\n\nYou change the three batteries together, with new batteries of the same kind and the same brand, as the manufacturer Duracell asks: mixing brands can make the batteries leak. Used batteries go to a shop that sells batteries, which takes them back for free, even without a purchase, or to the recycling centre, never in the bin. Set the switch to OFF as soon as it is not in use; if the box will not be used for several days, take the batteries out.\n\nThree actions sum up the power rules, without removing any of them: OFF for any handling, micro:bit on its own for USB, OFF when you have finished. Do not leave the micro:bit plugged in by USB unsupervised.\n\nStay next to the child while the batteries go in and for the first switch-on. Check which way round the batteries and the micro:bit go with Kitronik’s getting started guide. Read again what to do in case of an incident in the “Discover my box and sign its contract” lesson."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: switch on your micro:bit with the servo board. This board takes the micro:bit and 3 AA batteries. The batteries turn the servo, and the board takes a smaller voltage from them for the micro:bit. It is the only power source of your box: the night light’s battery holder is not used here."
+                },
+                {
+                  "title": "Safety: the AA batteries and the servo board",
+                  "instruction": "This box uses only 3 alkaline AA batteries, and no button battery. A button battery is small and shiny, and a younger child could swallow it: that is why there are none here.\n\n- Never a battery in your mouth, not even for a second: a swallowed battery can burn inside the body.\n- Never a battery in a fire: heat can make it burst or leak.\n- Here, three alkaline batteries, never rechargeable ones. A normal battery is never recharged.\n- Never a new battery with a used one: the weakest is forced by the others and may leak.\n- No metal object across both ends of a battery: it can heat up.\n\nThe little gold circles of the servo board are not for you: no clip, no wire, no paper clip. A wire joining 3V and GND makes a short circuit: the board and the batteries can heat up. Never another power source: no charger, no phone battery, no 9 V battery, no extra batteries. Never a wall socket: mains electricity is dangerous. Never a metal object on the boards: it can heat up.\n\nThe switch stays set to OFF while you put in the batteries or slide in the micro:bit. To plug in the USB cable, you first take the micro:bit out of the servo board, switch set to OFF. This is a precautionary rule of the workshop: Kitronik does not say what happens with the cable and the batteries at the same time.\n\nFirst touch a metal object, as in the night light course. Dry hands, no glass of water nearby. Hold the boards by their edges, without touching the black parts. Back against the chair, screen at arm’s length. After 15 minutes of screen, take a break.\n\nIf the box, the board, the servo, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nFor the adult: after an incident, before starting again at another session, go through the list in the “Discover my box and sign its contract” lesson again: box cold, batteries without leaks or swelling, wires neither pinched nor crushed, switch set to OFF, cable unplugged, emergency opening tried, and you next to the child."
+                },
+                {
+                  "title": "Prepare the evidence",
+                  "instruction": "The micro:bit on its own, out of the servo board: plug the USB cable into the micro:bit, then into the computer. In MakeCode, create a New Project called box, without your first name. In Basic, put “show icon” or “show leds” into “on start”, and choose or draw your icon. Send the program as for the night light, then unplug the cable by holding the plug."
+                },
+                {
+                  "title": "Find your way around the servo board",
+                  "instruction": "Lay the servo board flat on the table, slot towards you. With the Kitronik guide, find: the ON/OFF switch, on the left edge: it is your stop; the power light, a small lamp at the top of the board that shows it is on; the battery holder, under the board; the slot where the micro:bit goes; the three servo sockets, marked G, V and S; the six little gold circles at the bottom, which are not for you. Set the switch to OFF."
+                },
+                {
+                  "title": "Put in the batteries",
+                  "instruction": "With the adult next to you, look at the + and – signs in the holder. Put in each battery following these signs. If there is a spring, the flat end, the –, goes against it: check on your holder. The adult checks which way round."
+                },
+                {
+                  "title": "Slide in the micro:bit",
+                  "instruction": "Set the switch to OFF. Touch a metal object, then slide the micro:bit into the slot, the way shown in Kitronik’s guide, without forcing. The adult checks which way round. The night light’s battery holder stays put away, unplugged."
+                },
+                {
+                  "title": "Switch on, then off",
+                  "instruction": "Set the switch to ON: the power light comes on, and your micro:bit shows your icon or your drawing. It runs on the servo board’s batteries, without a cable. Set the switch back to OFF: everything goes off."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose where your servo board sleeps, switched off, between two sessions: in its box or on a shelf you can reach standing up, without climbing on anything. Show the place to the adult: they check that younger children cannot reach it. Write it in your notebook."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Write: “micro:bit switched on by the servo board: yes”. Set the switch to OFF, put the servo board in its place."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Switch set to ON, the micro:bit shows your icon or your drawing thanks to the 3 AA batteries put in following the + and – signs, without a USB cable. On OFF, everything goes off. Nothing touched the little gold circles.\n\nTell the adult, if you like: why only one set of batteries for the whole box?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "move-the-servo",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Faire tourner le servo",
+              "summary": "Ajoute les blocs de Kitronik dans MakeCode, puis fais tourner le servo jusqu’à un angle, attends et arrête-le. Tu notes un premier choix de ses deux angles, ouvert et fermé.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : faire tourner le servo jusqu’à un angle, puis l’arrêter. Un servo tourne son axe jusqu’à l’angle qu’on lui donne, entre 0 et 180 degrés, puis il force pour garder cet angle. Le bloc « stop servo » arrête ses ordres : il ne force plus. Un servo qui force longtemps chauffe et s’use.\n\nPour l’adulte : restez à côté pour le premier mouvement du servo, et vérifiez sa prise avant le premier ON. Ajouter l’extension demande Internet, mais aucun compte. Ne laissez pas la micro:bit branchée en USB sans surveillance. Choisissez l’extension pxt-kitronik-simple-servo, pas pxt-kitronik-servo-lite, qui pilote une autre carte."
+                },
+                {
+                  "title": "Sécurité : le servo qui bouge",
+                  "instruction": "Le servo bouge vite et peut pincer un doigt. Pendant les essais, il est posé sur la table, et tes doigts restent loin du palonnier quand l’interrupteur est sur ON. Ne tourne jamais le palonnier à la main : les pignons peuvent casser.\n\nSi le servo grogne, vibre sans s’arrêter ou n’arrive pas à bouger : mets l’interrupteur sur OFF si tu l’atteins sans approcher les doigts du palonnier ni du pêne, puis appelle l’adulte. Un servo bloqué chauffe et s’abîme. Ne le touche pas : il peut être chaud. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nSi ton doigt est pris par le palonnier, le pêne ou le couvercle : ne tire pas. Mets l’interrupteur sur OFF si tu l’atteins, et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour envoyer un programme : interrupteur sur OFF, sors la micro:bit de la carte servo, puis branche le câble USB. Débranche le câble avant de remettre la micro:bit dans la carte servo.\n\nTouche d’abord un objet en métal. Mains sèches, pas de verre d’eau à côté. Tiens les cartes par les bords, sans toucher les pièces noires. Rien sur les petits ronds dorés de la carte servo : ni pince, ni fil, ni trombone. Dos contre le dossier, écran à une longueur de bras. Après 15 minutes d’écran, fais une pause.\n\nSi le coffre, la carte, le servo, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour l’adulte : après un incident, avant de reprendre à une autre séance, refaites la liste de la leçon « Découvrir mon coffre et signer son contrat » : coffre froid, piles sans fuite ni gonflement, fils ni pincés ni écrasés, interrupteur sur OFF, câble débranché, ouverture de secours essayée, et vous à côté."
+                },
+                {
+                  "title": "Ajouter l’extension",
+                  "instruction": "Ouvre ton projet coffre. Une extension est un paquet de blocs en plus. En bas de la liste des catégories de blocs, clique sur Extensions. Dans la recherche, tape simple servo, puis clique sur l’extension de Kitronik nommée pxt-kitronik-simple-servo. Ne prends pas servo-lite : elle sert à une autre carte. Une nouvelle catégorie apparaît : Servo. Ses blocs sont en anglais : c’est normal, Kitronik ne les a pas traduits."
+                },
+                {
+                  "title": "Écrire le mouvement",
+                  "instruction": "Dans Entrée, prends « lorsque le bouton A est pressé ». Range dedans, dans cet ordre, « set servo 1 angle to … degrees » (Servo), « pause (ms) » (Base) et « stop servo 1 » (Servo) :\nlorsque le bouton A est pressé\n··set servo 1 angle to 60 degrees\n··pause (ms) 700\n··stop servo 1\n\nLes points montrent seulement qu’un bloc est rangé dans un autre : ils ne se tapent jamais. La pause de 700 ms laisse au servo le temps d’arriver, puis « stop servo 1 » l’arrête. Fais un clic droit sur « lorsque le bouton A est pressé », choisis Dupliquer, choisis B dans la copie et mets 120. Dans « au démarrage », garde seulement ton icône : au démarrage, le servo ne reçoit aucun ordre."
+                },
+                {
+                  "title": "Envoyer",
+                  "instruction": "Interrupteur sur OFF, sors la micro:bit de la carte servo. Branche le câble USB et envoie le programme. Débranche le câble, puis remets la micro:bit dans la carte servo, interrupteur toujours sur OFF."
+                },
+                {
+                  "title": "Brancher le servo",
+                  "instruction": "Interrupteur sur OFF. Branche la prise du servo sur la prise servo 1 : le fil marron du côté G, le fil orange du côté S, comme sur le guide de Kitronik. L’adulte vérifie. Pousse le palonnier bien droit sur l’axe, sans tourner l’axe. Si le palonnier n’est pas où tu veux, l’adulte le retire et le repose sur un autre cran, sans tourner l’axe. Pose le servo à plat sur la table, tenu par un morceau de ruban adhésif."
+                },
+                {
+                  "title": "Essayer",
+                  "instruction": "Doigts loin du palonnier, mets l’interrupteur sur ON. Le servo peut tressaillir un peu à l’allumage : c’est pour ça que tes doigts restent loin. Appuie sur A : le palonnier tourne, puis s’arrête. Appuie sur B : il tourne dans l’autre sens, puis s’arrête."
+                },
+                {
+                  "title": "À toi de choisir : tes deux angles",
+                  "instruction": "Interrupteur sur OFF. Choisis avec l’adulte le trou du palonnier qui recevra l’ergot : celui qui est à environ 9 mm de l’axe, mesuré à la règle sans toucher le palonnier. Entre 60 et 120 degrés, ce trou bouge d’environ 9 mm, ta course. Regarde de quel côté le pêne doit reculer, d’après ton choix de la leçon « Mon coffre en carton », et note lequel de 60 ou 120 sera ouvert. Tu régleras tes angles sur le prototype."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note tes deux angles, « ouvert = … degrés, fermé = … degrés », et le trou choisi. Interrupteur sur OFF. Range le servo avec la carte servo."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Après A puis B, le palonnier tourne d’un angle à l’autre et s’arrête à chaque fois. Le trou choisi et ton angle ouvert, 60 ou 120, sont notés dans ton carnet.\n\nRaconte à l’adulte, si tu veux : pourquoi arrêter le servo après chaque mouvement ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Turn the servo",
+              "summary": "Add Kitronik’s blocks in MakeCode, then make the servo turn to an angle, wait and stop it. You write down a first choice of its two angles, open and closed.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: make the servo turn to an angle, then stop it. A servo turns its shaft to the angle it is given, between 0 and 180 degrees, then it pushes to hold that angle. The “stop servo” block stops its orders: it no longer pushes. A servo that pushes for a long time heats up and wears out.\n\nFor the adult: stay next to the child for the servo’s first movement, and check its plug before the first ON. Adding the extension needs the Internet, but no account. Do not leave the micro:bit plugged in by USB unsupervised. Choose the pxt-kitronik-simple-servo extension, not pxt-kitronik-servo-lite, which drives another board."
+                },
+                {
+                  "title": "Safety: the moving servo",
+                  "instruction": "The servo moves fast and can pinch a finger. During the tests, it lies on the table, and your fingers stay away from the horn when the switch is set to ON. Never turn the horn by hand: the gears can break.\n\nIf the servo growls, keeps vibrating or cannot move: switch to OFF if you can reach the switch without bringing your fingers near the horn or the bolt, then call the adult. A stuck servo heats up and gets damaged. Do not touch it: it may be hot. We stop there for today. It is never your fault.\n\nIf your finger is caught by the horn, the bolt or the lid: do not pull. Switch to OFF if you can reach it, and call the adult. We stop there for today. It is never your fault.\n\nTo send a program: switch to OFF, take the micro:bit out of the servo board, then plug in the USB cable. Unplug the cable before putting the micro:bit back into the servo board.\n\nFirst touch a metal object. Dry hands, no glass of water nearby. Hold the boards by their edges, without touching the black parts. Nothing on the little gold circles of the servo board: no clip, no wire, no paper clip. Back against the chair, screen at arm’s length. After 15 minutes of screen, take a break.\n\nIf the box, the board, the servo, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nFor the adult: after an incident, before starting again at another session, go through the list in the “Discover my box and sign its contract” lesson again: box cold, batteries without leaks or swelling, wires neither pinched nor crushed, switch set to OFF, cable unplugged, emergency opening tried, and you next to the child."
+                },
+                {
+                  "title": "Add the extension",
+                  "instruction": "Open your box project. An extension is a pack of extra blocks. At the bottom of the list of block categories, click Extensions. In the search, type simple servo, then click Kitronik’s extension called pxt-kitronik-simple-servo. Do not take servo-lite: it is for another board. A new category appears: Servo. Its blocks are in English: this is normal, Kitronik did not translate them."
+                },
+                {
+                  "title": "Write the movement",
+                  "instruction": "In Input, take “on button A pressed”. Put inside it, in this order, “set servo 1 angle to … degrees” (Servo), “pause (ms)” (Basic) and “stop servo 1” (Servo):\non button A pressed\n··set servo 1 angle to 60 degrees\n··pause (ms) 700\n··stop servo 1\n\nThe dots only show that a block is placed inside another one: they are never typed. The 700 ms pause gives the servo time to get there, then “stop servo 1” stops it. Right-click “on button A pressed”, choose Duplicate, choose B in the copy and put 120. In “on start”, keep only your icon: at start-up, the servo gets no order."
+                },
+                {
+                  "title": "Send",
+                  "instruction": "Set the switch to OFF, take the micro:bit out of the servo board. Plug in the USB cable and send the program. Unplug the cable, then put the micro:bit back into the servo board, switch still set to OFF."
+                },
+                {
+                  "title": "Connect the servo",
+                  "instruction": "Set the switch to OFF. Plug the servo’s plug into the servo 1 socket: the brown wire on the G side, the orange wire on the S side, as in Kitronik’s guide. The adult checks. Push the horn straight onto the shaft, without turning the shaft. If the horn is not where you want it, the adult takes it off and puts it back on another notch, without turning the shaft. Lay the servo flat on the table, held by a piece of sticky tape."
+                },
+                {
+                  "title": "Try",
+                  "instruction": "Fingers away from the horn, set the switch to ON. The servo may twitch a little at switch-on: that is why your fingers stay away. Press A: the horn turns, then stops. Press B: it turns the other way, then stops."
+                },
+                {
+                  "title": "Your choice: your two angles",
+                  "instruction": "Switch set to OFF. With the adult, choose the hole of the horn that will take the pin: the one about 9 mm from the shaft, measured with a ruler without touching the horn. Between 60 and 120 degrees, this hole moves by about 9 mm, your travel. Look at which way the bolt must move back, from your choice in the “My cardboard box” lesson, and write down which of 60 or 120 will be open. You will adjust your angles on the prototype."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Write your two angles, “open = … degrees, closed = … degrees”, and the chosen hole. Set the switch to OFF. Put the servo away with the servo board."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. After A then B, the horn turns from one angle to the other and stops each time. The chosen hole and your open angle, 60 or 120, are written in your notebook.\n\nTell the adult, if you like: why stop the servo after each movement?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "program-my-code",
+      "translations": {
+        "fr": {
+          "title": "Programmer mon code"
+        },
+        "en": {
+          "title": "Program my code"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "my-code-as-text",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Mon code secret en texte",
+              "summary": "Choisis ton code de quatre ou cinq appuis sur A ou B, puis apprends à ta micro:bit à coller chaque appui au bout d’un texte, en faisant avancer un point d’une case à chaque appui, sans montrer la lettre.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : chaque appui sur A ou B s’ajoute à ta saisie. En programmation, un texte est une suite de lettres entre guillemets, comme \"ABBA\". Chaque appui ajoute une lettre au bout de ta saisie, le texte que tu tapes. À la leçon suivante, la carte comparera ta saisie à ton code.\n\nPour l’adulte : aujourd’hui, la micro:bit est seule, branchée en USB, sans la carte servo ni le servo. Ne laissez pas la micro:bit branchée en USB sans surveillance. Laissez l’enfant choisir son code sans regarder. Les variables sont nouvelles pour lui si l’enfant n’a pas suivi le robot."
+                },
+                {
+                  "title": "Sécurité : la carte branchée",
+                  "instruction": "Aujourd’hui, la micro:bit est seule, sortie de la carte servo, et le câble USB l’alimente. La carte servo et le servo restent rangés, interrupteur sur OFF.\n\nTouche d’abord un objet en métal. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible, sauf ses boutons et son logo. Jamais d’objet en métal sur la carte. À la fin, débranche le câble : la carte ne reste pas branchée sans surveillance.\n\nSi la carte ou son câble deviennent chauds, sentent bizarre ou fument : ne touche plus rien, éloigne-toi et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. Après 15 minutes d’écran, fais une pause.\n\nPour l’adulte : après un incident, avant de reprendre à une autre séance, refaites la liste de la leçon « Découvrir mon coffre et signer son contrat » : coffre froid, piles sans fuite ni gonflement, fils ni pincés ni écrasés, interrupteur sur OFF, câble débranché, ouverture de secours essayée, et vous à côté."
+                },
+                {
+                  "title": "À toi de choisir : ton code",
+                  "instruction": "Choisis ton code : 4 ou 5 appuis, chacun sur A ou sur B, par exemple ABBA. Jamais un vrai code, comme celui d’un téléphone. Écris-le dans ton carnet, que tu ranges ailleurs que près du coffre ; l’adulte sait où est ton carnet. Tu ne l’écris jamais sur le coffre."
+                },
+                {
+                  "title": "Créer deux variables",
+                  "instruction": "Ouvre ton projet coffre. Une variable est une boîte qui porte un nom et garde une valeur. Dans Variables, clique sur « Créer une variable... » et crée code, puis saisie. Complète « au démarrage » :\nau démarrage\n··montrer l’icône (ton icône ou ton dessin)\n··définir code à \"ABBA\"\n··définir saisie à \"\"\n\nLe texte entre guillemets vient du premier bloc de Texte. Tape ton code à la place de ABBA. Pour saisie, laisse le texte vide. Les points ne se tapent jamais."
+                },
+                {
+                  "title": "Coller un appui au bout",
+                  "instruction": "Dans « lorsque le bouton A est pressé », retire les trois blocs du servo de la leçon précédente et jette-les dans la corbeille : tes angles sont dans ton carnet. Fais pareil pour B. Puis range dans A :\nlorsque le bouton A est pressé\n··effacer l’écran\n··allumer x longeur de saisie y 2\n··définir saisie à concaténation saisie \"A\"\n\n« concaténation », dans Texte, colle deux textes bout à bout : \"AB\" et \"A\" donnent \"ABA\". « longeur de », dans Texte, compte les lettres : MakeCode l’écrit peut-être sans u, vérifie sur ton écran. « effacer l’écran » est dans Base, « allumer x … y … » dans LED. Les cases se comptent à partir de 0 : avant ton premier appui, saisie a 0 lettre, donc le point s’allume dans la case 0. À chaque appui, l’écran s’efface et un seul point s’allume, une case plus loin, sans montrer la lettre : qui regarde ne voit pas ton code. Fais pareil pour le bouton B, avec \"B\"."
+                },
+                {
+                  "title": "Tester dans le simulateur",
+                  "instruction": "Dans le simulateur, clique sur A et sur B pour entrer ton code. Résultat attendu. À chaque appui sur A ou B, le point avance d’une case, sans montrer la lettre."
+                },
+                {
+                  "title": "Sur la vraie carte",
+                  "instruction": "Envoie le programme en USB, comme pour la veilleuse. Refais l’essai avec les vrais boutons. Appuie brièvement : si tu restes plus d’une seconde sur un bouton, l’appui ne compte pas. Puis débranche le câble en tenant la prise."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note : « le point avance à chaque appui : oui ». Ton code reste dans ton carnet, rangé ailleurs. Range la carte dans son sachet antistatique."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. À chaque appui sur A ou B, le point avance d’une case, sans montrer la lettre.\n\nRaconte à l’adulte, si tu veux : pourquoi un point plutôt que la lettre ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "My secret code as text",
+              "summary": "Choose your code of four or five presses on A or B, then teach your micro:bit to stick each press at the end of a text, moving a dot one square further at each press, without showing the letter.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: each press on A or B is added to your entry. In programming, a text is a series of letters between quotation marks, like \"ABBA\". Each press adds a letter at the end of your entry, the text you type. In the next lesson, the board will compare your entry with your code.\n\nFor the adult: today, the micro:bit is on its own, plugged in by USB, without the servo board or the servo. Do not leave the micro:bit plugged in by USB unsupervised. Let the child choose their code without looking. Variables are new to the child if they have not done the robot."
+                },
+                {
+                  "title": "Safety: the plugged-in board",
+                  "instruction": "Today, the micro:bit is on its own, out of the servo board, and the USB cable powers it. The servo board and the servo stay put away, switch set to OFF.\n\nFirst touch a metal object. Dry hands, no glass of water nearby. Hold the board by its edges, without touching the black parts; when it is on, touch it as little as possible, except its buttons and its logo. Never a metal object on the board. At the end, unplug the cable: the board does not stay plugged in unsupervised.\n\nIf the board or its cable get hot, smell strange or smoke: stop touching anything, move away and call the adult. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. After 15 minutes of screen, take a break.\n\nFor the adult: after an incident, before starting again at another session, go through the list in the “Discover my box and sign its contract” lesson again: box cold, batteries without leaks or swelling, wires neither pinched nor crushed, switch set to OFF, cable unplugged, emergency opening tried, and you next to the child."
+                },
+                {
+                  "title": "Your choice: your code",
+                  "instruction": "Choose your code: 4 or 5 presses, each one on A or on B, for example ABBA. Never a real code, like the one of a phone. Write it in your notebook, which you keep somewhere other than near the box; the adult knows where your notebook is. You never write it on the box."
+                },
+                {
+                  "title": "Create two variables",
+                  "instruction": "Open your box project. A variable is a box that has a name and keeps a value. In Variables, click “Make a Variable...” and create code, then entry. Complete “on start”:\non start\n··show icon (your icon or your drawing)\n··set code to \"ABBA\"\n··set entry to \"\"\n\nThe text between quotation marks comes from the first block of Text. Type your code instead of ABBA. For entry, leave the text empty. The dots are never typed."
+                },
+                {
+                  "title": "Stick a press at the end",
+                  "instruction": "In “on button A pressed”, remove the three servo blocks of the previous lesson and drop them in the bin: your angles are in your notebook. Do the same for B. Then put in A:\non button A pressed\n··clear screen\n··plot x length of entry y 2\n··set entry to join entry \"A\"\n\n“join”, in Text, sticks two texts end to end: \"AB\" and \"A\" give \"ABA\". “length of”, in Text, counts the letters. “clear screen” is in Basic, “plot x … y …” in Led. The squares are counted from 0: before your first press, entry has 0 letters, so the dot lights up in square 0. At each press, the screen clears and a single dot lights up, one square further on, without showing the letter: whoever is watching does not see your code. Do the same for button B, with \"B\"."
+                },
+                {
+                  "title": "Test in the simulator",
+                  "instruction": "In the simulator, click A and B to enter your code. Expected result. At each press on A or B, the dot moves one square further, without showing the letter."
+                },
+                {
+                  "title": "On the real board",
+                  "instruction": "Send the program by USB, as for the night light. Do the test again with the real buttons. Press briefly: if you hold a button for more than one second, the press does not count. Then unplug the cable by holding the plug."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Write: “the dot moves at each press: yes”. Your code stays in your notebook, kept somewhere else. Put the board in its antistatic bag."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. At each press on A or B, the dot moves one square further, without showing the letter.\n\nTell the adult, if you like: why a dot rather than the letter?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "check-my-code",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Le logo vérifie mon code",
+              "summary": "Quand tu touches le logo, ta micro:bit compare ta saisie à ton code : une coche s’il est bon, une croix pendant une seconde sinon. Une erreur ne bloque jamais.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : quand tu touches le logo, la carte compare ta saisie à ton code.\n\nPour l’adulte : la micro:bit est encore seule, branchée en USB. Ne laissez pas la micro:bit branchée en USB sans surveillance. Ne regardez pas l’enfant entrer son code."
+                },
+                {
+                  "title": "Sécurité : la carte branchée",
+                  "instruction": "Aujourd’hui, la micro:bit est seule, sortie de la carte servo, et le câble USB l’alimente. La carte servo et le servo restent rangés, interrupteur sur OFF.\n\nTouche d’abord un objet en métal. Mains sèches, pas de verre d’eau à côté. Tiens la carte par les bords, sans toucher les pièces noires ; allumée, touche-la le moins possible, sauf ses boutons et son logo. Jamais d’objet en métal sur la carte. À la fin, débranche le câble : la carte ne reste pas branchée sans surveillance.\n\nSi la carte ou son câble deviennent chauds, sentent bizarre ou fument : ne touche plus rien, éloigne-toi et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nDos contre le dossier, écran à une longueur de bras. Après 15 minutes d’écran, fais une pause.\n\nPour l’adulte : après un incident, avant de reprendre à une autre séance, refaites la liste de la leçon « Découvrir mon coffre et signer son contrat » : coffre froid, piles sans fuite ni gonflement, fils ni pincés ni écrasés, interrupteur sur OFF, câble débranché, ouverture de secours essayée, et vous à côté."
+                },
+                {
+                  "title": "Comparer avec le logo",
+                  "instruction": "Ouvre ton projet coffre. Dans Entrée, prends « sur le logo appuyé » et range dedans :\nsur le logo appuyé\n··si saisie = code alors\n····montrer l’icône oui\n··sinon\n····montrer l’icône non\n··pause (ms) 1000\n··définir saisie à \"\"\n··montrer l’icône (ton icône ou ton dessin)\n\nPrends dans Logique « si vrai alors … sinon », puis mets « \"\" = \"\" » à la place de vrai, avec saisie et code dedans. Tu valides avec le logo : la carte n’ouvre pas toute seule au dernier appui, et quelqu’un qui essaie des codes ne devine pas combien de symboles il faut."
+                },
+                {
+                  "title": "Tester dans le simulateur",
+                  "instruction": "Dans le simulateur, entre ton code avec A et B, puis touche le logo : une coche. Entre un autre code, puis touche le logo : une croix pendant une seconde, puis ton icône. Une erreur ne bloque jamais plus d’une seconde."
+                },
+                {
+                  "title": "Sur la vraie carte",
+                  "instruction": "Envoie le programme en USB. Refais les deux essais avec les vrais boutons et le logo doré : il suffit de le toucher du bout du doigt. Appuie brièvement : si tu restes plus d’une seconde sur un bouton, l’appui ne compte pas. Puis débranche le câble en tenant la prise."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note : « code reconnu : oui ; erreur : une seconde ». Range la carte dans son sachet antistatique."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Sur la vraie carte, ton code suivi du logo montre la coche. Un autre code montre la croix pendant une seconde, puis ton icône revient.\n\nRaconte à l’adulte, si tu veux : pourquoi valider avec le logo ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "The logo checks my code",
+              "summary": "When you touch the logo, your micro:bit compares your entry with your code: a tick if it is right, a cross for one second otherwise. A mistake never blocks.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: when you touch the logo, the board compares your entry with your code.\n\nFor the adult: the micro:bit is still on its own, plugged in by USB. Do not leave the micro:bit plugged in by USB unsupervised. Do not watch the child enter their code."
+                },
+                {
+                  "title": "Safety: the plugged-in board",
+                  "instruction": "Today, the micro:bit is on its own, out of the servo board, and the USB cable powers it. The servo board and the servo stay put away, switch set to OFF.\n\nFirst touch a metal object. Dry hands, no glass of water nearby. Hold the board by its edges, without touching the black parts; when it is on, touch it as little as possible, except its buttons and its logo. Never a metal object on the board. At the end, unplug the cable: the board does not stay plugged in unsupervised.\n\nIf the board or its cable get hot, smell strange or smoke: stop touching anything, move away and call the adult. We stop there for today. It is never your fault.\n\nBack against the chair, screen at arm’s length. After 15 minutes of screen, take a break.\n\nFor the adult: after an incident, before starting again at another session, go through the list in the “Discover my box and sign its contract” lesson again: box cold, batteries without leaks or swelling, wires neither pinched nor crushed, switch set to OFF, cable unplugged, emergency opening tried, and you next to the child."
+                },
+                {
+                  "title": "Compare with the logo",
+                  "instruction": "Open your box project. In Input, take “on logo pressed” and put inside it:\non logo pressed\n··if entry = code then\n····show icon Yes\n··else\n····show icon No\n··pause (ms) 1000\n··set entry to \"\"\n··show icon (your icon or your drawing)\n\nIn Logic, take “if true then … else”, then put “\"\" = \"\"” in place of true, with entry and code inside. You confirm with the logo: the board does not open by itself at the last press, and someone trying codes cannot guess how many symbols are needed."
+                },
+                {
+                  "title": "Test in the simulator",
+                  "instruction": "In the simulator, enter your code with A and B, then touch the logo: a tick. Enter another code, then touch the logo: a cross for one second, then your icon. A mistake never blocks for more than one second."
+                },
+                {
+                  "title": "On the real board",
+                  "instruction": "Send the program by USB. Do both tests again with the real buttons and the gold logo: you only need to touch it with your fingertip. Press briefly: if you hold a button for more than one second, the press does not count. Then unplug the cable by holding the plug."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Write: “code recognised: yes; mistake: one second”. Put the board in its antistatic bag."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. On the real board, your code followed by the logo shows the tick. Another code shows the cross for one second, then your icon comes back.\n\nTell the adult, if you like: why confirm with the logo?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "open-with-my-code",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Mon code ouvre le pêne",
+              "summary": "Ton programme se souvient si le coffre est fermé ou ouvert. Servo posé sur la table, ton code le fait tourner vers ton angle ouvert, A+B vers ton angle fermé, et une erreur ne fait rien bouger.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : ton code fait tourner le servo. Pour cela, le programme a un état : une variable qui se souvient où en est le coffre. Ici, etat vaut \"ferme\", \"erreur\" ou \"ouvert\". Le bon code ouvre, A+B ferme. Allumer, éteindre ou changer les piles ne donne jamais d’ordre au servo. Le servo peut quand même tressaillir un peu à l’allumage : doigts loin.\n\nPour l’adulte : restez à côté pour le premier essai. Ne laissez pas la micro:bit branchée en USB sans surveillance. Aujourd’hui, le servo reste posé sur la table, palonnier libre."
+                },
+                {
+                  "title": "Sécurité : le servo qui bouge",
+                  "instruction": "Quand l’interrupteur est sur ON, le servo peut bouger : tes doigts restent loin du palonnier. Ne tourne jamais le palonnier à la main.\n\nSi le servo grogne, vibre sans s’arrêter ou n’arrive pas à bouger : mets l’interrupteur sur OFF si tu l’atteins sans approcher les doigts du palonnier ni du pêne, puis appelle l’adulte. Un servo bloqué chauffe et s’abîme. Ne le touche pas : il peut être chaud. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nSi ton doigt est pris par le palonnier, le pêne ou le couvercle : ne tire pas. Mets l’interrupteur sur OFF si tu l’atteins, et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour envoyer un programme : interrupteur sur OFF, sors la micro:bit de la carte servo, puis branche le câble USB. Débranche le câble avant de remettre la micro:bit dans la carte servo.\n\nTouche d’abord un objet en métal. Mains sèches, pas de verre d’eau à côté. Tiens les cartes par les bords, sans toucher les pièces noires. Rien sur les petits ronds dorés de la carte servo : ni pince, ni fil, ni trombone. Dos contre le dossier, écran à une longueur de bras. Après 15 minutes d’écran, fais une pause.\n\nSi le coffre, la carte, le servo, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour l’adulte : après un incident, avant de reprendre à une autre séance, refaites la liste de la leçon « Découvrir mon coffre et signer son contrat » : coffre froid, piles sans fuite ni gonflement, fils ni pincés ni écrasés, interrupteur sur OFF, câble débranché, ouverture de secours essayée, et vous à côté."
+                },
+                {
+                  "title": "La variable etat",
+                  "instruction": "Ouvre ton projet coffre. Dans Variables, crée etat. Dans « au démarrage », ajoute à la fin « définir etat à \"ferme\" ». Écris les noms et les textes sans accent, exactement comme ici. À chaque allumage, le programme repart de « au démarrage » : etat vaut \"ferme\", même si le pêne est reculé. Après un allumage, entre donc ton code avant d’appuyer sur A+B."
+                },
+                {
+                  "title": "A et B seulement quand c’est fermé",
+                  "instruction": "Dans « lorsque le bouton A est pressé », range tout ce qu’il contient dans un « si … alors » :\nlorsque le bouton A est pressé\n··si etat = \"ferme\" alors\n····effacer l’écran\n····allumer x longeur de saisie y 2\n····définir saisie à concaténation saisie \"A\"\n\nPour etat = \"ferme\", prends le bloc « \"\" = \"\" » de Logique. Fais pareil pour B. Pendant la croix ou quand le coffre est ouvert, les appuis ne comptent pas."
+                },
+                {
+                  "title": "Le logo ouvre",
+                  "instruction": "Pour transformer ton bloc de la leçon précédente : 1. Prends un « si … alors » de Logique, mets-y etat = \"ferme\", et range dedans tout le contenu de « sur le logo appuyé ». 2. Glisse « pause (ms) 1000 », « définir saisie à \"\" » et « montrer l’icône (ton icône) » dans « sinon », sous « montrer l’icône non ». 3. Dans « sinon », ajoute « définir etat à \"erreur\" » en haut et « définir etat à \"ferme\" » après la pause. 4. Dans la branche « alors », ajoute « définir etat à \"ouvert\" », « définir saisie à \"\" » et les trois blocs du servo. Compare avec le modèle ci-dessous :\nsur le logo appuyé\n··si etat = \"ferme\" alors\n····si saisie = code alors\n······définir etat à \"ouvert\"\n······définir saisie à \"\"\n······montrer l’icône oui\n······set servo 1 angle to (ton angle ouvert, par exemple 60) degrees\n······pause (ms) 700\n······stop servo 1\n····sinon\n······définir etat à \"erreur\"\n······définir saisie à \"\"\n······montrer l’icône non\n······pause (ms) 1000\n······définir etat à \"ferme\"\n······montrer l’icône (ton icône ou ton dessin)\n\nMets ton angle ouvert, noté dans ton carnet à la leçon « Faire tourner le servo »."
+                },
+                {
+                  "title": "A+B ferme",
+                  "instruction": "Dans Entrée, prends un autre « lorsque le bouton A est pressé » et choisis A + B dans sa liste :\nlorsque le bouton A + B est pressé\n··si etat = \"ouvert\" alors\n····set servo 1 angle to (ton angle fermé, par exemple 120) degrees\n····pause (ms) 700\n····stop servo 1\n····définir etat à \"ferme\"\n····montrer l’icône (ton icône ou ton dessin)\n\nLe deuxième bloc reste grisé tant que tu n’as pas choisi A + B : c’est normal, un seul bloc par bouton. Pour fermer, appuie sur A et B ensemble, puis relâche en moins d’une seconde et demie : sinon, rien ne se passe."
+                },
+                {
+                  "title": "Envoyer et essayer sur la table",
+                  "instruction": "Interrupteur sur OFF, micro:bit sortie : envoie le programme, débranche le câble, remets la micro:bit. Piles en place et servo branché sur la prise servo 1 : l’adulte vérifie. Servo posé sur la table, palonnier libre, doigts loin : mets sur ON. Entre ton code et touche le logo : le palonnier tourne vers ton angle ouvert. Appuie sur A+B : il tourne vers ton angle fermé. Entre un faux code : la croix, une seconde, et rien ne bouge."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note : « code = ouvert, A+B = fermé, faux code = rien ne bouge ». Interrupteur sur OFF."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Servo posé sur la table : ton code fait tourner le palonnier vers ton angle ouvert, A+B vers ton angle fermé, et un faux code montre la croix une seconde sans rien faire bouger.\n\nRaconte à l’adulte, si tu veux : que se passe-t-il si tu appuies sur A pendant la croix ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "My code opens the bolt",
+              "summary": "Your program remembers whether the box is closed or open. Servo lying on the table, your code turns it to your open angle, A+B to your closed angle, and a mistake moves nothing.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: your code turns the servo. For this, the program has a state: a variable that remembers where the box is. Here, state is \"closed\", \"error\" or \"open\". The right code opens, A+B closes. Switching on, switching off or changing the batteries never gives the servo an order. The servo may still twitch a little at switch-on: fingers away.\n\nFor the adult: stay next to the child for the first test. Do not leave the micro:bit plugged in by USB unsupervised. Today, the servo stays lying on the table, horn free."
+                },
+                {
+                  "title": "Safety: the moving servo",
+                  "instruction": "When the switch is set to ON, the servo can move: your fingers stay away from the horn. Never turn the horn by hand.\n\nIf the servo growls, keeps vibrating or cannot move: switch to OFF if you can reach the switch without bringing your fingers near the horn or the bolt, then call the adult. A stuck servo heats up and gets damaged. Do not touch it: it may be hot. We stop there for today. It is never your fault.\n\nIf your finger is caught by the horn, the bolt or the lid: do not pull. Switch to OFF if you can reach it, and call the adult. We stop there for today. It is never your fault.\n\nTo send a program: switch to OFF, take the micro:bit out of the servo board, then plug in the USB cable. Unplug the cable before putting the micro:bit back into the servo board.\n\nFirst touch a metal object. Dry hands, no glass of water nearby. Hold the boards by their edges, without touching the black parts. Nothing on the little gold circles of the servo board: no clip, no wire, no paper clip. Back against the chair, screen at arm’s length. After 15 minutes of screen, take a break.\n\nIf the box, the board, the servo, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nFor the adult: after an incident, before starting again at another session, go through the list in the “Discover my box and sign its contract” lesson again: box cold, batteries without leaks or swelling, wires neither pinched nor crushed, switch set to OFF, cable unplugged, emergency opening tried, and you next to the child."
+                },
+                {
+                  "title": "The state variable",
+                  "instruction": "Open your box project. In Variables, create state. In “on start”, add at the end “set state to \"closed\"”. Write the names and the texts exactly as here. Each time you switch on, the program starts again from “on start”: state is \"closed\", even if the bolt is back. So after switching on, enter your code before pressing A+B."
+                },
+                {
+                  "title": "A and B only when it is closed",
+                  "instruction": "In “on button A pressed”, put everything it contains into an “if … then”:\non button A pressed\n··if state = \"closed\" then\n····clear screen\n····plot x length of entry y 2\n····set entry to join entry \"A\"\n\nFor state = \"closed\", take the “\"\" = \"\"” block from Logic. Do the same for B. During the cross or when the box is open, presses do not count."
+                },
+                {
+                  "title": "The logo opens",
+                  "instruction": "To change your block from the previous lesson: 1. Take an “if … then” from Logic, put state = \"closed\" in it, and put the whole content of “on logo pressed” inside. 2. Drag “pause (ms) 1000”, “set entry to \"\"” and “show icon (your icon)” into “else”, under “show icon No”. 3. In “else”, add “set state to \"error\"” at the top and “set state to \"closed\"” after the pause. 4. In the “then” branch, add “set state to \"open\"”, “set entry to \"\"” and the three servo blocks. Compare with the model below:\non logo pressed\n··if state = \"closed\" then\n····if entry = code then\n······set state to \"open\"\n······set entry to \"\"\n······show icon Yes\n······set servo 1 angle to (your open angle, for example 60) degrees\n······pause (ms) 700\n······stop servo 1\n····else\n······set state to \"error\"\n······set entry to \"\"\n······show icon No\n······pause (ms) 1000\n······set state to \"closed\"\n······show icon (your icon or your drawing)\n\nPut your open angle, written in your notebook in the “Turn the servo” lesson."
+                },
+                {
+                  "title": "A+B closes",
+                  "instruction": "In Input, take another “on button A pressed” and choose A+B in its list:\non button A+B pressed\n··if state = \"open\" then\n····set servo 1 angle to (your closed angle, for example 120) degrees\n····pause (ms) 700\n····stop servo 1\n····set state to \"closed\"\n····show icon (your icon or your drawing)\n\nThe second block stays greyed out until you choose A + B: that is normal, one block per button. To close, press A and B together, then let go in less than one and a half seconds: otherwise, nothing happens."
+                },
+                {
+                  "title": "Send and try on the table",
+                  "instruction": "Set the switch to OFF, micro:bit taken out: send the program, unplug the cable, put the micro:bit back. Batteries in and servo plugged into the servo 1 socket: the adult checks. Servo lying on the table, horn free, fingers away: switch to ON. Enter your code and touch the logo: the horn turns to your open angle. Press A+B: it turns to your closed angle. Enter a wrong code: the cross, one second, and nothing moves."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Write: “code = open, A+B = closed, wrong code = nothing moves”. Set the switch to OFF."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Servo lying on the table: your code turns the horn to your open angle, A+B to your closed angle, and a wrong code shows the cross for one second without moving anything.\n\nTell the adult, if you like: what happens if you press A during the cross?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "bolt-in-the-prototype",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Mon code ouvre le prototype",
+              "summary": "Fixe le servo dans ton prototype en carton, relie-le au pêne par son ergot, puis règle tes angles : A+B ferme le couvercle, et ton code l’ouvre.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : l’ergot",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nCoupez un bout de filament de 1,75 mm d’environ 2 cm, avec la pince coupante et des lunettes : c’est l’ergot. Vérifiez que le filament entre dans le trou choisi du palonnier. Sinon, agrandissez ce trou vous-même à 1,8 mm, palonnier retiré du servo et tenu dans un étau ou une pince, avec des lunettes, jamais sur le servo. Restez à côté pour le premier essai avec le pêne. Ne laissez pas la micro:bit branchée en USB sans surveillance."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : ton code ouvre le prototype en carton. L’ergot relie le palonnier au pêne : quand le servo tourne, il pousse ou tire le pêne."
+                },
+                {
+                  "title": "Sécurité : le pêne qui bouge",
+                  "instruction": "Quand l’interrupteur est sur ON, le servo peut bouger : tes doigts restent hors du coffre et loin du palonnier. Ne tourne jamais le palonnier à la main. Ferme le couvercle en le tenant par le dessus, doigts hors du bord. Ne pousse jamais le couvercle contre le pêne sorti : tu forcerais le servo.\n\nSi le servo grogne, vibre sans s’arrêter ou n’arrive pas à bouger : mets l’interrupteur sur OFF si tu l’atteins sans approcher les doigts du palonnier ni du pêne, puis appelle l’adulte. Un servo bloqué chauffe et s’abîme. Ne le touche pas : il peut être chaud. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nSi ton doigt est pris par le palonnier, le pêne ou le couvercle : ne tire pas. Mets l’interrupteur sur OFF si tu l’atteins, et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour envoyer un programme : interrupteur sur OFF, sors la micro:bit de la carte servo, puis branche le câble USB. Débranche le câble avant de remettre la micro:bit dans la carte servo.\n\nTouche d’abord un objet en métal. Mains sèches, pas de verre d’eau à côté. Tiens les cartes par les bords, sans toucher les pièces noires. Rien sur les petits ronds dorés de la carte servo : ni pince, ni fil, ni trombone. Dos contre le dossier, écran à une longueur de bras. Après 15 minutes d’écran, fais une pause.\n\nSi le coffre, la carte, le servo, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour l’adulte : après un incident, avant de reprendre à une autre séance, refaites la liste de la leçon « Découvrir mon coffre et signer son contrat » : coffre froid, piles sans fuite ni gonflement, fils ni pincés ni écrasés, interrupteur sur OFF, câble débranché, ouverture de secours essayée, et vous à côté."
+                },
+                {
+                  "title": "Mettre en place",
+                  "instruction": "Palonnier encore libre sur la table, doigts loin : mets sur ON, entre ton code et touche le logo. Le servo va sur ton angle ouvert. Remets sur OFF.\n\nFixe le servo à sa place dans le prototype, sur sa maquette en carton, avec du ruban adhésif, pêne reculé. L’adulte enfonce l’ergot dans le trou choisi du palonnier : l’ergot doit tomber entre les deux petits morceaux de carton du pêne. Sinon, l’adulte retire le palonnier et le repose sur un autre cran, sans tourner l’axe."
+                },
+                {
+                  "title": "Essayer avec le pêne",
+                  "instruction": "Couvercle ouvert, doigts hors du coffre, mets sur ON. Ton programme repart fermé : entre d’abord ton code et touche le logo, le pêne reste reculé. Appuie sur A+B : le pêne avance. Entre ton code et touche le logo : il recule. Si tu appuies sur A+B couvercle ouvert, le pêne sort et empêche de fermer : entre ton code pour le rentrer.\n\nFerme le couvercle, puis appuie sur A+B : le pêne entre dans la gâche. Tire doucement le couvercle : il tient. Entre un faux code : la croix, une seconde, et rien ne bloque. Entre ton code : le couvercle s’ouvre."
+                },
+                {
+                  "title": "Régler mes angles",
+                  "instruction": "Si le pêne ne va pas jusqu’à la gâche, change tes angles de 5 en 5 : interrupteur sur OFF, micro:bit sortie, programme renvoyé, câble débranché, micro:bit remise. Refais l’essai à chaque changement. Si le servo grogne ou force, c’est la consigne de l’étape Sécurité : interrupteur sur OFF si tu l’atteins sans approcher les doigts, tu appelles l’adulte, et on s’arrête là pour aujourd’hui."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note tes angles finaux. Termine coffre ouvert : ton code, puis le logo. Le servo reste sur ton angle ouvert pour le montage. Interrupteur sur OFF."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Couvercle fermé, A+B fait avancer le pêne dans la gâche, et le couvercle tient. Un faux code montre la croix pendant une seconde et ne bloque rien. Ton code suivi du logo fait reculer le pêne, et le couvercle s’ouvre.\n\nRaconte à l’adulte, si tu veux : pourquoi le servo ne doit-il jamais forcer contre le couvercle ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "My code opens the prototype",
+              "summary": "Fix the servo in your cardboard prototype, link it to the bolt with its pin, then adjust your angles: A+B closes the lid, and your code opens it.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the pin",
+                  "instruction": "For the adult. Read this step alone, before the session: it does not count in the lesson’s time.\n\nCut a piece of 1.75 mm filament of about 2 cm, with the side cutters and safety glasses: this is the pin. Check that the filament fits in the chosen hole of the horn. If not, enlarge this hole yourself to 1.8 mm, with the horn off the servo and held in a vice or pliers, wearing safety glasses, never on the servo. Stay next to the child for the first test with the bolt. Do not leave the micro:bit plugged in by USB unsupervised."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: your code opens the cardboard prototype. The pin links the horn to the bolt: when the servo turns, it pushes or pulls the bolt."
+                },
+                {
+                  "title": "Safety: the moving bolt",
+                  "instruction": "When the switch is set to ON, the servo can move: your fingers stay out of the box and away from the horn. Never turn the horn by hand. Close the lid holding it by the top, fingers away from the edge. Never push the lid down against the bolt when it is out: you would force the servo.\n\nIf the servo growls, keeps vibrating or cannot move: switch to OFF if you can reach the switch without bringing your fingers near the horn or the bolt, then call the adult. A stuck servo heats up and gets damaged. Do not touch it: it may be hot. We stop there for today. It is never your fault.\n\nIf your finger is caught by the horn, the bolt or the lid: do not pull. Switch to OFF if you can reach it, and call the adult. We stop there for today. It is never your fault.\n\nTo send a program: switch to OFF, take the micro:bit out of the servo board, then plug in the USB cable. Unplug the cable before putting the micro:bit back into the servo board.\n\nFirst touch a metal object. Dry hands, no glass of water nearby. Hold the boards by their edges, without touching the black parts. Nothing on the little gold circles of the servo board: no clip, no wire, no paper clip. Back against the chair, screen at arm’s length. After 15 minutes of screen, take a break.\n\nIf the box, the board, the servo, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nFor the adult: after an incident, before starting again at another session, go through the list in the “Discover my box and sign its contract” lesson again: box cold, batteries without leaks or swelling, wires neither pinched nor crushed, switch set to OFF, cable unplugged, emergency opening tried, and you next to the child."
+                },
+                {
+                  "title": "Set up",
+                  "instruction": "Horn still free on the table, fingers away: switch to ON, enter your code and touch the logo. The servo goes to your open angle. Switch back to OFF.\n\nFix the servo in its place in the prototype, on its cardboard mock-up, with sticky tape, bolt moved back. The adult pushes the pin into the chosen hole of the horn: the pin must fall between the two small pieces of cardboard on the bolt. Otherwise, the adult takes the horn off and puts it back on another notch, without turning the shaft."
+                },
+                {
+                  "title": "Try with the bolt",
+                  "instruction": "Lid open, fingers out of the box, switch to ON. Your program starts again closed: first enter your code and touch the logo, the bolt stays back. Press A+B: the bolt moves forward. Enter your code and touch the logo: it moves back. If you press A+B with the lid open, the bolt comes out and stops the lid from closing: enter your code to bring it back.\n\nClose the lid, then press A+B: the bolt goes into the strike plate. Gently pull the lid: it holds. Enter a wrong code: the cross, one second, and nothing blocks. Enter your code: the lid opens."
+                },
+                {
+                  "title": "Adjust my angles",
+                  "instruction": "If the bolt does not reach the strike plate, change your angles 5 by 5: switch set to OFF, micro:bit taken out, program sent again, cable unplugged, micro:bit put back. Do the test again after each change. If the servo growls or forces, follow the Safety step: switch to OFF if you can reach it without bringing your fingers near, call the adult, and we stop there for today."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Write your final angles. Finish with the box open: your code, then the logo. The servo stays at your open angle for the assembly. Set the switch to OFF."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Lid closed, A+B moves the bolt forward into the strike plate, and the lid holds. A wrong code shows the cross for one second and blocks nothing. Your code followed by the logo moves the bolt back, and the lid opens.\n\nTell the adult, if you like: why must the servo never force against the lid?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "draw-and-build",
+      "translations": {
+        "fr": {
+          "title": "Dessiner et monter mon coffre"
+        },
+        "en": {
+          "title": "Draw and build my box"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "draw-the-bolt",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Dessiner mon pêne",
+              "summary": "Dessine dans FreeCAD le pêne de ton coffre, un barreau de 35 × 6 × 4 mm percé d’une fente, prédis s’il glissera dans son tunnel de 6,6 × 4,6 mm, puis regarde l’adulte lancer son impression.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : la boîte, l’éprouvette et l’imprimante",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nProméthée ne fournit pas les fichiers de la boîte. Dessinez-les une fois, dans FreeCAD ou OpenSCAD, avec les mesures prises par l’enfant dans « Découvrir mon coffre et signer son contrat », son dessin de « Mon coffre en carton », et votre propre servo et votre carte servo :\n- la boîte, intérieur d’environ 80 × 60 × 45 mm, paroi de 2,4 mm, avec le tunnel du pêne de 6,6 × 4,6 mm, le berceau du servo debout (partez de 23,2 × 12,8 mm, puis calez), le berceau extérieur de la carte servo ouvert en haut (un bloc d’environ 60 × 70 × 29 mm), une fente pour le câble du servo, le trou de secours dans l’axe du pêne et deux points de fixation pour la façade ;\n- le berceau de la carte servo laisse l’interrupteur ON/OFF accessible du bout du doigt, sans approcher la main du couvercle ni du palonnier, et laisse voir le voyant ; il ferme le dessous et le bas de la carte, car ses petits ronds dorés le sont sur les deux faces ;\n- le couvercle, avec sa charnière à l’arrière et son axe (un brin de filament de 1,75 mm) ;\n- la gâche, avec sa fenêtre de 6,6 × 4,6 mm et deux logements d’écrous M3 ; l’effort du couvercle doit porter sur la gâche et le tunnel, en travers du pêne, jamais dans son axe : un servo arrêté ne retient rien ;\n- le capot du servo et du pêne, contre les pincements ;\n- l’éprouvette, un tunnel court, pour régler le jeu avant la boîte.\nPLA seulement, sans supports : ponts de 20 mm au plus, renforts à 45°. Déposez les STL dans la bibliothèque de l’atelier, puis imprimez l’éprouvette, le couvercle et la boîte avant les leçons de montage, en temps masqué. Sans ces fichiers vérifiés, ne faites pas « Monter mon coffre et essayer le secours ».\n\nDonnez à l’enfant la position de la fente d’après votre boîte, en mm depuis le coin du pêne. Sinon, il prend celle de la leçon.\n\nCette leçon suppose « Ma première impression » : trancheur réglé (Centauri Carbon 2, PLA, plaque PEI texturée) et cadre « adulte opérateur, enfant copilote ». Vérifiez que la fiche d’urgence est affichée près de la machine. Par précaution, si l’enfant est asthmatique, demandez l’avis de son médecin avant d’imprimer ; pendant l’impression et l’aération, il attend dans une autre pièce."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : dessiner ton pêne pour qu’il coulisse. Une pièce qui glisse dans une autre a besoin de jeu : un petit vide autour d’elle. Ton pêne mesure 6 × 4 mm, son tunnel 6,6 × 4,6 mm : il reste 0,3 mm de chaque côté. La fente (son vrai nom est la lumière) est un trou allongé dans le pêne, où entrera l’ergot du servo.\n\nPour l’adulte : laissez l’enfant dessiner seul, puis vérifiez avec lui les trois cotes et la position de la fente."
+                },
+                {
+                  "title": "Sécurité : l’écran, puis l’imprimante",
+                  "instruction": "Dos contre le dossier, écran à une longueur de bras. Après 15 minutes d’écran, fais une pause.\n\nPour l’imprimante, l’adulte est l’opérateur et toi le copilote. Tu ne touches ni l’écran ni les boutons de la machine. Lis à voix haute avec l’adulte les règles de l’atelier :\n1. Porte fermée, mains dehors, pendant que la machine chauffe ou imprime : elle brûle et elle bouge. C’est l’adulte qui ouvre la porte.\n2. Je lis l’écran avant de toucher : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C. Une machine éteinte peut encore être chaude.\n3. Fumée, odeur de brûlé ou bruit bizarre : je sors de la pièce et j’appelle l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Après une fumée, une odeur ou une flamme, on n’imprime plus aujourd’hui ; avant de relancer, l’adulte vérifie la machine froide (buse sous 45 °C, plateau sous 40 °C), son état, la fiche d’urgence affichée, et il reste devant la machine.\n\nPas d’impression la nuit ni sans adulte à la maison. Pendant les 20 premières minutes d’une impression, pas le nez devant la machine ; après l’impression, on aère. Montre du doigt la fiche d’urgence."
+                },
+                {
+                  "title": "Le barreau",
+                  "instruction": "Dans FreeCAD, crée un nouveau document et enregistre-le sous pene.FCStd. Sur le plan XY, dessine un rectangle dont un coin est au croisement des axes. Avec la contrainte de distance horizontale, mets 35 mm ; avec la contrainte de distance verticale, mets 6 mm (vérifie les noms sur ton écran). Ferme l’esquisse et fais une Protrusion de 4 mm."
+                },
+                {
+                  "title": "La fente",
+                  "instruction": "Sur la face du dessus, crée une esquisse. Dessine un petit rectangle à l’intérieur du pêne et cote-le à 2,4 mm en horizontal et 4 mm en vertical. Clique sur son coin en bas à gauche : mets une distance horizontale de 4 mm et une distance verticale de 1 mm, ou les valeurs de l’adulte. Le panneau doit indiquer « Esquisse entièrement contrainte ». Ferme l’esquisse et fais une Cavité À travers tout."
+                },
+                {
+                  "title": "Exporter",
+                  "instruction": "En vue isométrique, vérifie que la fente traverse le pêne et qu’elle est entourée de matière. Enregistre. Sélectionne le corps dans l’arbre, puis Fichier → Exporter : choisis STL, en binaire si l’option est proposée, et nomme le fichier pene.stl. Dépose-le dans la bibliothèque."
+                },
+                {
+                  "title": "À toi de choisir : ta prédiction",
+                  "instruction": "Avec 0,3 mm de chaque côté, ton pêne va-t-il glisser, serrer ou flotter dans son tunnel ? Écris ta prédiction dans ton carnet. Choisis aussi la couleur du pêne, parmi les bobines que l’adulte peut charger."
+                },
+                {
+                  "title": "Trancher et lancer",
+                  "instruction": "L’adulte importe pene.stl dans le trancheur. Vérifiez ensemble les réglages du porte-clés : Centauri Carbon 2, PLA, plaque PEI texturée, pêne posé à plat. Tranchez, et note la durée prévue.\n\nAvant le lancement : buse sous 45 °C, plateau sous 40 °C, tôle propre, face texturée vers le haut et bien à plat, porte fermée, mains dehors, et un adulte devant la machine. Tu recules et tu regardes à distance : l’adulte lance lui-même depuis l’écran. Le pêne refroidit porte fermée, et on aère. C’est l’adulte qui retire la pièce du plateau, quand l’écran montre buse sous 45 °C et plateau sous 40 °C, et qui l’ébavure avec des lunettes. Tu ne la touches pas avant qu’il te la donne.\n\nPour l’adulte : envoyez le fichier comme dans « Lancer et regarder la première couche ». En réseau local, décochez Envoyer & Imprimer (Upload and Print) et Timelapse à chaque envoi."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. pene.FCStd et pene.stl existent : un barreau de 35 × 6 × 4 mm, percé d’une fente de 2,4 × 4 mm entourée de matière. Ta prédiction est notée, et l’adulte a lancé l’impression du pêne avec toi.\n\nRaconte à l’adulte, si tu veux : pourquoi un tunnel un peu plus grand que le pêne ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Draw my bolt",
+              "summary": "Draw your box’s bolt in FreeCAD, a 35 × 6 × 4 mm bar with a slot through it, predict whether it will slide in its 6.6 × 4.6 mm tunnel, then watch the adult start its print.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the box, the test piece and the printer",
+                  "instruction": "For the adult. Read this step alone, before the session: it does not count in the lesson’s time.\n\nProméthée does not provide the box files. Draw them once, in FreeCAD or OpenSCAD, with the measurements taken by the child in “Discover my box and sign its contract”, their drawing from “My cardboard box”, and your own servo and servo board:\n- the box, inside about 80 × 60 × 45 mm, 2.4 mm wall, with the bolt’s 6.6 × 4.6 mm tunnel, the upright servo cradle (start from 23.2 × 12.8 mm, then shim), the servo board’s outside cradle open at the top (a block of about 60 × 70 × 29 mm), a slit for the servo cable, the emergency hole in line with the bolt and two fixing points for the front plate;\n- the servo board’s cradle leaves the ON/OFF switch reachable with a fingertip, without bringing the hand near the lid or the horn, and leaves the power light visible; it closes off the underside and the bottom of the board, because its little gold circles are gold on both sides;\n- the lid, with its hinge at the back and its pin (a piece of 1.75 mm filament);\n- the strike plate, with its 6.6 × 4.6 mm window and two M3 nut pockets; the force of the lid must bear on the strike plate and the tunnel, across the bolt, never along it: a stopped servo holds nothing;\n- the cover over the servo and the bolt, against pinching;\n- the test piece, a short tunnel, to set the clearance before the box.\nPLA only, no supports: bridges of 20 mm at most, 45° gussets. Put the STL files in the workshop library, then print the test piece, the lid and the box before the assembly lessons, while the child does something else. Without these checked files, do not do “Build my box and try the emergency opening”.\n\nGive the child the position of the slot from your box, in mm from the corner of the bolt. Otherwise, they use the one in the lesson.\n\nThis lesson assumes “My first print”: slicer set up (Centauri Carbon 2, PLA, textured PEI plate) and the “adult operator, child co-pilot” frame. Check that the emergency sheet is on display near the machine. As a precaution, if the child has asthma, ask their doctor before printing; during the print and the airing, they wait in another room."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: draw your bolt so that it slides. A part that slides inside another needs clearance: a small gap around it. Your bolt is 6 × 4 mm, its tunnel 6.6 × 4.6 mm: there is 0.3 mm left on each side. The slot is a long hole in the bolt, where the servo’s pin will go.\n\nFor the adult: let the child draw alone, then check the three dimensions and the position of the slot with them."
+                },
+                {
+                  "title": "Safety: the screen, then the printer",
+                  "instruction": "Back against the chair, screen at arm’s length. After 15 minutes of screen, take a break.\n\nFor the printer, the adult is the operator and you are the co-pilot. You touch neither the screen nor the buttons of the machine. Read the workshop rules aloud with the adult:\n1. Door closed, hands out, while the machine heats or prints: it burns and it moves. The adult opens the door.\n2. I read the screen before touching: no print running, nozzle below 45 °C, bed below 40 °C. A machine that is switched off can still be hot.\n3. Smoke, a burning smell or a strange noise: I leave the room and call the adult. They unplug the wall socket or the power strip, without opening the machine’s door. If a flame appears or if the smoke goes on, we leave, the adult closes the room’s door without locking it and we call 18, and nobody goes back into the room before the fire brigade. After smoke, a smell or a flame, no more printing today; before starting again, the adult checks that the machine is cold (nozzle below 45 °C, bed below 40 °C), its condition and that the emergency sheet is on display, and stays in front of the machine.\n\nNo printing at night or without an adult at home. During the first 20 minutes of a print, keep your nose away from the machine; after the print, air the room. Point at the emergency sheet."
+                },
+                {
+                  "title": "The bar",
+                  "instruction": "In FreeCAD, create a new document and save it as bolt.FCStd. On the XY plane, draw a rectangle with one corner where the axes cross. With Constrain horizontal distance, set 35 mm; with Constrain vertical distance, set 6 mm (check the names on your screen). Close the sketch and make a 4 mm Pad."
+                },
+                {
+                  "title": "The slot",
+                  "instruction": "On the top face, create a sketch. Draw a small rectangle inside the bolt and dimension it to 2.4 mm horizontally and 4 mm vertically. Click its bottom left corner: set a horizontal distance of 4 mm and a vertical distance of 1 mm, or the adult’s values. The panel must show “Fully constrained”. Close the sketch and make a Through all Pocket."
+                },
+                {
+                  "title": "Export",
+                  "instruction": "In isometric view, check that the slot goes through the bolt and that it is surrounded by material. Save. Select the body in the tree, then File → Export: choose STL, binary if the option is offered, and name the file bolt.stl. Put it in the library."
+                },
+                {
+                  "title": "Your choice: your prediction",
+                  "instruction": "With 0.3 mm on each side, will your bolt slide, stick or wobble in its tunnel? Write your prediction in your notebook. Also choose the bolt’s colour, among the spools the adult can load."
+                },
+                {
+                  "title": "Slice and start",
+                  "instruction": "The adult imports bolt.stl into the slicer. Check the keychain settings together: Centauri Carbon 2, PLA, textured PEI plate, bolt lying flat. Slice, and write down the expected time.\n\nBefore starting: nozzle below 45 °C, bed below 40 °C, clean plate, textured side up and flat, door closed, hands out, and an adult in front of the machine. You step back and watch from a distance: the adult starts it themselves from the screen. The bolt cools down with the door closed, and the room is aired. The adult takes the part off the bed, when the screen shows nozzle below 45 °C and bed below 40 °C, and deburrs it with safety glasses. You do not touch it before they give it to you.\n\nFor the adult: send the file as in “Start and watch the first layer”. On the local network, untick Upload and Print and Timelapse at each sending."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. bolt.FCStd and bolt.stl exist: a 35 × 6 × 4 mm bar, with a 2.4 × 4 mm slot surrounded by material. Your prediction is written down, and the adult started the bolt’s print with you.\n\nTell the adult, if you like: why a tunnel a little bigger than the bolt?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "measure-my-front",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Mesurer ma façade",
+              "summary": "Sur papier, mesure ta carte et ses boutons au pied à coulisse, repère l’interrupteur et le voyant, puis calcule la fenêtre de ta façade et choisis sa décoration.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : les piles et les trous",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nRetirez les 3 piles de la carte servo, interrupteur sur OFF, et rangez-les hors de portée des plus petits. Préparez pour l’enfant le diamètre et les coordonnées des deux trous de fixation, d’après le berceau de votre boîte. Vérifiez aussi que l’interrupteur ON/OFF se manœuvre sans outil, façade vissée, et que le voyant se voit : c’est par lui que l’enfant et vous arrêtez le coffre. Si la façade le couvre, vérifiez que les encoches de l’enfant dégagent l’interrupteur et le voyant. Sur la carte 5673, l’interrupteur sort du bord gauche, vers 41 à 51 mm du bas, et le voyant est en haut : une plaque pleine de 66 × 76 mm les couvrirait."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : préparer ta façade d’après tes propres mesures. La façade est la plaque qui habille l’avant de ton coffre. Elle laisse voir l’écran, les boutons A et B et le logo, et elle cache le dessus des petits ronds dorés de la carte servo, que le berceau ferme par-dessous : c’est pour éviter qu’une pince ou un trombone les touche. Sa fenêtre est cotée d’après ce que tu mesures toi-même, car il n’existe pas de cote officielle des boutons.\n\nPour l’adulte : donnez à l’enfant le diamètre et les coordonnées des deux trous de fixation."
+                },
+                {
+                  "title": "Sécurité : mesurer la carte sans piles",
+                  "instruction": "La carte servo est sur OFF, sans piles, et la micro:bit est dedans : tu mesures des cartes qui n’ont aucun courant. Touche d’abord un objet en métal, et tiens les cartes par les bords. Le pied à coulisse se tient par sa règle, jamais par ses becs. Tu ne mesures que des pièces sans piles. Ses becs ne frottent pas les pièces des cartes."
+                },
+                {
+                  "title": "Mesurer",
+                  "instruction": "Pose la carte servo à plat, la fente vers toi, micro:bit dedans. Mesure, en mm, depuis le coin en bas à gauche de la carte servo :\n- la longueur et la largeur de la carte servo ;\n- le bord gauche du bouton A et le bord droit du bouton B ;\n- le point le plus bas des boutons et de l’écran, et le haut du logo ;\n- le bas et le haut de l’interrupteur ON/OFF, sur le bord gauche, et les bords gauche et droit du voyant, en haut : ta façade doit laisser l’interrupteur facile à atteindre du bout du doigt, et le voyant visible. C’est ton arrêt.\nNote chaque mesure. Regarde aussi où sont les petits ronds dorés : ils doivent rester hors de ta fenêtre."
+                },
+                {
+                  "title": "Calculer la fenêtre",
+                  "instruction": "Ajoute 1 mm de jeu de chaque côté : un bouton ne doit jamais frotter sur la façade. Bord gauche de la fenêtre = bord de A moins 1 mm ; bord droit = bord de B plus 1 mm ; bas = point le plus bas moins 1 mm ; haut = haut du logo plus 1 mm. Ta plaque dépasse la carte de 3 mm de chaque côté : ajoute 3 mm à chaque position. Écris tes calculs dans ton carnet.\n\nTa façade ne couvre jamais l’interrupteur ni le voyant : ajoute une encoche dans le bord gauche pour l’interrupteur, et une encoche ou un trou en haut pour le voyant, avec 1 mm de jeu autour. Encoche de l’interrupteur : du bas de l’interrupteur moins 1 mm jusqu’à son haut plus 1 mm, plus 3 mm de bord, depuis le bord gauche de la plaque. Fais pareil pour le voyant, depuis le bord du haut."
+                },
+                {
+                  "title": "À toi de choisir : ta décoration",
+                  "instruction": "Dessine ta façade sur papier, avec sa fenêtre et ses encoches. Choisis ta décoration : la couleur du filament ; un congé de 1 mm sur les arêtes du dessus, comme dans « Adoucir une arête ». Après l’impression, tu pourras ajouter des motifs en autocollants. Jamais ton prénom ni ton code sur le coffre."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Ton carnet garde tes mesures, tes calculs et ton dessin. Range la carte servo, sans piles, et le pied à coulisse fermé."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton carnet donne la taille de la plaque, les quatre bords de la fenêtre avec 1 mm de jeu et 3 mm de bord, et la place des encoches de l’interrupteur et du voyant. L’interrupteur et le voyant restent hors de la plaque. Ta décoration est choisie.\n\nRaconte à l’adulte, si tu veux : pourquoi mesurer ta carte plutôt que copier une cote ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Measure my front plate",
+              "summary": "On paper, measure your board and its buttons with the calliper, find the switch and the power light, then work out your front plate’s window and choose its decoration.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the batteries and the holes",
+                  "instruction": "For the adult. Read this step alone, before the session: it does not count in the lesson’s time.\n\nTake the 3 batteries out of the servo board, switch set to OFF, and keep them out of reach of younger children. Prepare for the child the diameter and the coordinates of the two fixing holes, from your box’s cradle. Also check that the ON/OFF switch can be operated without a tool, with the front plate screwed on, and that the power light can be seen: this is how the child and you stop the box. If the plate covers it, check that the child’s notches leave the switch and the power light clear. On the 5673 board, the switch comes out of the left edge, about 41 to 51 mm from the bottom, and the power light is at the top: a solid 66 × 76 mm plate would cover them."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: prepare your front plate from your own measurements. The front plate is the plate that dresses the front of your box. It shows the screen, buttons A and B and the logo, and it hides the top of the little gold circles of the servo board, which the cradle closes from below: it is to avoid a clip or a paper clip touching them. Its window is dimensioned from what you measure yourself, because there is no official dimension for the buttons.\n\nFor the adult: give the child the diameter and the coordinates of the two fixing holes."
+                },
+                {
+                  "title": "Safety: measure the board without batteries",
+                  "instruction": "The servo board is set to OFF, without batteries, and the micro:bit is in it: you measure boards that have no power. First touch a metal object, and hold the boards by their edges. The calliper is held by its ruler, never by its jaws. You only measure parts without batteries. Its jaws do not rub the parts of the boards."
+                },
+                {
+                  "title": "Measure",
+                  "instruction": "Lay the servo board flat, slot towards you, micro:bit in it. Measure, in mm, from the bottom left corner of the servo board:\n- the length and the width of the servo board;\n- the left edge of button A and the right edge of button B;\n- the lowest point of the buttons and the screen, and the top of the logo;\n- the bottom and the top of the ON/OFF switch, on the left edge, and the left and right edges of the power light, at the top: your front plate must leave the switch easy to reach with a fingertip, and the power light visible. It is your stop.\nWrite down each measurement. Also look where the little gold circles are: they must stay outside your window."
+                },
+                {
+                  "title": "Work out the window",
+                  "instruction": "Add 1 mm of clearance on each side: a button must never rub on the front plate. Left edge of the window = edge of A minus 1 mm; right edge = edge of B plus 1 mm; bottom = lowest point minus 1 mm; top = top of the logo plus 1 mm. Your plate sticks out 3 mm beyond the board on each side: add 3 mm to each position. Write your working in your notebook.\n\nYour front plate never covers the switch or the power light: add a notch in the left edge for the switch, and a notch or a hole at the top for the power light, with 1 mm of clearance around it. Switch notch: from the bottom of the switch minus 1 mm to its top plus 1 mm, plus the 3 mm border, from the left edge of the plate. Do the same for the power light, from the top edge."
+                },
+                {
+                  "title": "Your choice: your decoration",
+                  "instruction": "Draw your front plate on paper, with its window and its notches. Choose your decoration: the filament colour; a 1 mm fillet on the top edges, as in “Round an edge”. After printing, you can add patterns with stickers. Never your first name or your code on the box."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Your notebook keeps your measurements, your working and your drawing. Put the servo board away, without batteries, and the calliper closed."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your notebook gives the size of the plate, the four edges of the window with 1 mm of clearance and a 3 mm border, and the place of the notches for the switch and the power light. The switch and the power light stay clear of the plate. Your decoration is chosen.\n\nTell the adult, if you like: why measure your board rather than copy a dimension?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "draw-my-front",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Dessiner ma façade",
+              "summary": "Dessine dans FreeCAD ta façade d’après tes calculs : une plaque avec sa fenêtre, les encoches de l’interrupteur et du voyant, deux trous de fixation et ta décoration, puis regarde l’adulte lancer son impression.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : dessiner ta façade d’après tes calculs de la leçon « Mesurer ma façade ».\n\nPour l’adulte : vérifiez avec l’enfant, sur le dessin, que la plaque couvre bien les petits ronds dorés, surtout 3V et GND. Vérifiez aussi que l’interrupteur ON/OFF se manœuvre sans outil, façade vissée, et que le voyant se voit : c’est par lui que l’enfant et vous arrêtez le coffre. Si la façade le couvre, vérifiez que les encoches de l’enfant dégagent l’interrupteur et le voyant. Sur la carte 5673, l’interrupteur sort du bord gauche, vers 41 à 51 mm du bas, et le voyant est en haut : une plaque pleine de 66 × 76 mm les couvrirait. Vérifiez que la fiche d’urgence est affichée près de la machine. Par précaution, si l’enfant est asthmatique, demandez l’avis de son médecin avant d’imprimer ; pendant l’impression et l’aération, il attend dans une autre pièce."
+                },
+                {
+                  "title": "Sécurité : l’écran, puis l’imprimante",
+                  "instruction": "Dos contre le dossier, écran à une longueur de bras. Après 15 minutes d’écran, fais une pause.\n\nPour l’imprimante, l’adulte est l’opérateur et toi le copilote. Tu ne touches ni l’écran ni les boutons de la machine. Lis à voix haute avec l’adulte les règles de l’atelier :\n1. Porte fermée, mains dehors, pendant que la machine chauffe ou imprime : elle brûle et elle bouge. C’est l’adulte qui ouvre la porte.\n2. Je lis l’écran avant de toucher : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C. Une machine éteinte peut encore être chaude.\n3. Fumée, odeur de brûlé ou bruit bizarre : je sors de la pièce et j’appelle l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Après une fumée, une odeur ou une flamme, on n’imprime plus aujourd’hui ; avant de relancer, l’adulte vérifie la machine froide (buse sous 45 °C, plateau sous 40 °C), son état, la fiche d’urgence affichée, et il reste devant la machine.\n\nPas d’impression la nuit ni sans adulte à la maison. Pendant les 20 premières minutes d’une impression, pas le nez devant la machine ; après l’impression, on aère. Montre du doigt la fiche d’urgence. C’est l’adulte qui retire la pièce du plateau, quand l’écran montre buse sous 45 °C et plateau sous 40 °C, et qui l’ébavure avec des lunettes. Tu ne la touches pas avant qu’il te la donne."
+                },
+                {
+                  "title": "La plaque",
+                  "instruction": "Dans FreeCAD, crée un nouveau document, facade.FCStd. Sur le plan XY, dessine un rectangle depuis le croisement des axes : la longueur et la largeur de ta carte servo, plus 6 mm chacune, par exemple 66 × 76 mm. Fais une Protrusion de 3 mm."
+                },
+                {
+                  "title": "La fenêtre, les encoches et les trous",
+                  "instruction": "Sur la face du dessus, dessine un rectangle pour la fenêtre. Cote sa largeur et sa hauteur, puis place son coin en bas à gauche par une distance horizontale et une distance verticale, avec tes calculs. Dessine de la même façon l’encoche de l’interrupteur et celle du voyant. Dans la même esquisse, dessine deux cercles du diamètre donné par l’adulte et place leurs centres à ses coordonnées. Le panneau doit indiquer « Esquisse entièrement contrainte ». Fais une Cavité À travers tout."
+                },
+                {
+                  "title": "Ma décoration",
+                  "instruction": "Ajoute le congé de 1 mm sur les arêtes du dessus, comme dans « Adoucir une arête ». Les motifs, tu les ajouteras en autocollants."
+                },
+                {
+                  "title": "Exporter et lancer",
+                  "instruction": "En vue isométrique, vérifie la fenêtre, les deux encoches et les deux trous, puis enregistre. Exporte facade.stl en binaire et dépose-le dans la bibliothèque. Avec l’adulte, tranche comme pour le pêne, façade à plat, et note la durée prévue. Avant le lancement : buse sous 45 °C, plateau sous 40 °C, tôle propre et bien à plat, porte fermée, mains dehors, un adulte devant la machine. Tu recules : l’adulte lance lui-même."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. facade.stl est dans la bibliothèque : une plaque de 3 mm d’épaisseur, avec une fenêtre cotée d’après tes mesures, deux encoches et deux trous aux coordonnées de l’adulte. Sur ton dessin, la fenêtre laisse voir l’écran, A, B et le logo, et la plaque couvre les petits ronds dorés. L’interrupteur et le voyant restent hors de la plaque. L’adulte a lancé l’impression avec toi.\n\nRaconte à l’adulte, si tu veux : qu’as-tu choisi pour décorer ta façade ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Draw my front plate",
+              "summary": "Draw your front plate in FreeCAD from your working: a plate with its window, the notches for the switch and the power light, two fixing holes and your decoration, then watch the adult start its print.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: draw your front plate from your working in the “Measure my front plate” lesson.\n\nFor the adult: check with the child, on the drawing, that the plate really covers the little gold circles, especially 3V and GND. Also check that the ON/OFF switch can be operated without a tool, with the front plate screwed on, and that the power light can be seen: this is how the child and you stop the box. If the plate covers it, check that the child’s notches leave the switch and the power light clear. On the 5673 board, the switch comes out of the left edge, about 41 to 51 mm from the bottom, and the power light is at the top: a solid 66 × 76 mm plate would cover them. Check that the emergency sheet is on display near the machine. As a precaution, if the child has asthma, ask their doctor before printing; during the print and the airing, they wait in another room."
+                },
+                {
+                  "title": "Safety: the screen, then the printer",
+                  "instruction": "Back against the chair, screen at arm’s length. After 15 minutes of screen, take a break.\n\nFor the printer, the adult is the operator and you are the co-pilot. You touch neither the screen nor the buttons of the machine. Read the workshop rules aloud with the adult:\n1. Door closed, hands out, while the machine heats or prints: it burns and it moves. The adult opens the door.\n2. I read the screen before touching: no print running, nozzle below 45 °C, bed below 40 °C. A machine that is switched off can still be hot.\n3. Smoke, a burning smell or a strange noise: I leave the room and call the adult. They unplug the wall socket or the power strip, without opening the machine’s door. If a flame appears or if the smoke goes on, we leave, the adult closes the room’s door without locking it and we call 18, and nobody goes back into the room before the fire brigade. After smoke, a smell or a flame, no more printing today; before starting again, the adult checks that the machine is cold (nozzle below 45 °C, bed below 40 °C), its condition and that the emergency sheet is on display, and stays in front of the machine.\n\nNo printing at night or without an adult at home. During the first 20 minutes of a print, keep your nose away from the machine; after the print, air the room. Point at the emergency sheet. The adult takes the part off the bed, when the screen shows nozzle below 45 °C and bed below 40 °C, and deburrs it with safety glasses. You do not touch it before they give it to you."
+                },
+                {
+                  "title": "The plate",
+                  "instruction": "In FreeCAD, create a new document, front.FCStd. On the XY plane, draw a rectangle from where the axes cross: the length and the width of your servo board, plus 6 mm each, for example 66 × 76 mm. Make a 3 mm Pad."
+                },
+                {
+                  "title": "The window, the notches and the holes",
+                  "instruction": "On the top face, draw a rectangle for the window. Dimension its width and its height, then place its bottom left corner with a horizontal distance and a vertical distance, using your working. Draw the notch for the switch and the one for the power light in the same way. In the same sketch, draw two circles of the diameter given by the adult and place their centres at their coordinates. The panel must show “Fully constrained”. Make a Through all Pocket."
+                },
+                {
+                  "title": "My decoration",
+                  "instruction": "Add the 1 mm fillet on the top edges, as in “Round an edge”. You will add patterns with stickers."
+                },
+                {
+                  "title": "Export and start",
+                  "instruction": "In isometric view, check the window, the two notches and the two holes, then save. Export front.stl in binary and put it in the library. With the adult, slice as for the bolt, front plate lying flat, and write down the expected time. Before starting: nozzle below 45 °C, bed below 40 °C, clean and flat plate, door closed, hands out, an adult in front of the machine. You step back: the adult starts it themselves."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. front.stl is in the library: a 3 mm thick plate, with a window dimensioned from your measurements, two notches and two holes at the adult’s coordinates. On your drawing, the window shows the screen, A, B and the logo, and the plate covers the little gold circles. The switch and the power light stay clear of the plate. The adult started the print with you.\n\nTell the adult, if you like: what did you choose to decorate your front plate?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "assemble-and-rescue",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Monter mon coffre et essayer le secours",
+              "summary": "Sans piles, essaie d’abord l’ouverture de secours avec l’adulte : le pêne poussé à la main tient le couvercle, puis deux vis dévissées le libèrent. Ensuite, monte le servo, son ergot, le capot et ta façade.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : les pièces et l’outil",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon.\n\nLes pièces imprimées sont froides et ébavurées : l’ébavurage est votre geste, avec des lunettes, grattoir et pince coupante gardés en main. Préparez la boîte, le couvercle et son axe, la gâche, le capot, le pêne et la façade ; 2 vis M3 et 2 écrous ; les vis du servo et de la façade ; le tournevis de secours ; l’ergot en filament ; un bol fermé. Avant la séance, glissez les 2 écrous M3 dans leurs logements de la gâche, puis vissez la gâche sous le couvercle avec les 2 vis M3.\n\nAvant la séance, retirez vous-même le servo du prototype : piles retirées, sortez l’ergot, puis le palonnier en le tirant bien droit, sans tourner l’axe. Vérifiez que l’ergot entre dans le trou choisi du palonnier. Sinon, agrandissez ce trou vous-même à 1,8 mm, palonnier retiré du servo et tenu dans un étau ou une pince, avec des lunettes, jamais sur le servo.\n\nRetirez les 3 piles de la carte servo : elles restent dehors pendant toute la leçon.\n\nPréparez l’étiquette du dessous de la boîte : « Ouverture de secours : 2 vis sous l’autocollant du couvercle. Outil : … », avec l’endroit où vous rangez l’outil, jamais le code. Retirer l’axe de la charnière ne suffit pas : le pêne tient le couvercle à l’avant. Le dernier recours : un trou dans la paroi, dans l’axe du pêne, où une clé six pans de 2,5 mm repousse le pêne. Cette voie fait tourner le servo et peut casser ses pignons : on ne l’essaie pas pour voir. Avant d’utiliser le trou : interrupteur sur OFF et piles retirées. C’est votre geste, jamais celui de l’enfant. Ensuite, remplacez le servo s’il grogne, tressaille ou ne tient plus.\n\nAprès une vraie ouverture de secours, la gâche reste prise sur le pêne, relié au servo par l’ergot : ne tirez pas sur la gâche et ne repoussez pas le pêne à la main. Soit vous posez des piles neuves et l’enfant entre son code : le pêne recule et libère la gâche. Si le code est oublié, renvoyez le programme avec un nouveau code (interrupteur sur OFF, micro:bit sortie). Soit vous dévissez le capot, sortez l’ergot du palonnier, puis faites glisser le pêne. Revissez la gâche, puis refaites l’essai « Le pêne tient-il seul ? » avant de ranger quoi que ce soit."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : monter ton coffre et essayer son ouverture de secours. Avant de ranger quoi que ce soit dedans, on vérifie que l’adulte peut l’ouvrir sans le code, sans piles et sans rien casser.\n\nPour l’adulte : vous gardez le tournevis. Le secours doit prendre moins d’une minute : c’est votre critère, pas une course pour l’enfant."
+                },
+                {
+                  "title": "Sécurité : sans piles, et les petites pièces",
+                  "instruction": "Aujourd’hui, les piles restent hors de la carte servo, du début à la fin : le servo ne peut pas bouger. L’interrupteur est sur OFF.\n\nVis, écrous et ergot vont dans le bol fermé : un petit enfant pourrait les avaler. À la fin, on les compte. Tu visses avec le petit tournevis, sans forcer, la pièce posée à plat sur la table.\n\nNe tourne jamais l’axe du servo ni son palonnier à la main : les pignons peuvent casser. Les bords d’une pièce imprimée peuvent un peu couper : montre une bavure à l’adulte, c’est lui qui la retire.\n\nLe petit trou de la paroi est réservé à l’adulte : tu n’y mets rien, ni crayon, ni trombone, ni tige."
+                },
+                {
+                  "title": "Essayer mon pêne",
+                  "instruction": "Glisse ton pêne dans son tunnel. Glisse-t-il, serre-t-il ou flotte-t-il ? Compare avec ta prédiction. S’il serre, ne force pas : avec l’adulte, enlève 0,2 mm à sa largeur et à son épaisseur dans pene.FCStd, soit 0,1 mm de plus de chaque côté, et réimprime-le ; le montage reprend à la séance suivante. S’il flotte beaucoup, montre-le à l’adulte. S’il glisse, continue."
+                },
+                {
+                  "title": "Regarder la gâche",
+                  "instruction": "Ferme le couvercle : la fenêtre de la gâche, vissée par l’adulte, est devant le bout du pêne."
+                },
+                {
+                  "title": "Essayer le secours",
+                  "instruction": "Couvercle fermé, pousse le pêne à la main dans la fenêtre de la gâche : le servo n’est pas encore relié au pêne, rien ne tourne. Tire doucement le couvercle : il tient. Puis l’adulte dévisse les 2 vis : le couvercle s’ouvre, et la gâche reste prise sur le pêne. Recule le pêne à la main pour la récupérer, puis revissez-la sous le couvercle."
+                },
+                {
+                  "title": "Visser le servo et poser l’ergot",
+                  "instruction": "Pêne reculé. Pose le servo dans son berceau, câble dans sa fente, et visse ses deux pattes avec ses vis. Le servo est resté sur ton angle ouvert depuis la leçon « Mon code ouvre le prototype ». Pose le palonnier bien droit sur l’axe, sans tourner l’axe, sur le cran où le trou choisi tombe au-dessus de la fente du pêne. Si aucun cran ne tombe juste, ne tourne pas l’axe : montre-le à l’adulte. L’adulte enfonce l’ergot dans ce trou, jusque dans la fente, puis visse le capot par-dessus."
+                },
+                {
+                  "title": "Poser la carte servo et la façade",
+                  "instruction": "Interrupteur sur OFF, toujours sans piles. Glisse la carte servo dans son berceau, micro:bit dedans. Branche la prise du servo sur la prise servo 1 : fil marron du côté G, fil orange du côté S ; l’adulte vérifie. Pose ta façade et visse-la. Vérifie : l’écran, A, B et le logo se voient, l’interrupteur se manœuvre du bout du doigt sans rien dévisser, le voyant se voit, et les petits ronds dorés sont cachés. Sinon, pas de piles : l’adulte reprend la façade. L’adulte colle l’étiquette sous la boîte."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis où vit ton coffre : sur une étagère ou un bureau que tu atteins debout, sans monter sur rien, loin des plus petits. Montre l’endroit à l’adulte."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Sans piles, le pêne poussé à la main a tenu le couvercle, et l’adulte l’a ouvert en moins d’une minute en dévissant les 2 vis de la gâche, sans rien casser. Le pêne glisse dans son tunnel. Le servo, l’ergot, le capot, la gâche et la façade sont en place, et l’étiquette est sous la boîte. L’interrupteur se manœuvre du bout du doigt sans rien dévisser, et le voyant se voit. Les petites pièces sont comptées.\n\nRaconte à l’adulte, si tu veux : par où l’adulte ouvre-t-il ton coffre sans le code ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Build my box and try the emergency opening",
+              "summary": "Without batteries, first try the emergency opening with the adult: the bolt pushed by hand holds the lid, then two unscrewed screws free it. Then fit the servo, its pin, the cover and your front plate.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the parts and the tool",
+                  "instruction": "For the adult. Read this step alone, before the session: it does not count in the lesson’s time.\n\nThe printed parts are cold and deburred: deburring is your job, with safety glasses, scraper and side cutters kept in your hands. Prepare the box, the lid and its pin, the strike plate, the cover, the bolt and the front plate; 2 M3 screws and 2 nuts; the screws for the servo and the front plate; the emergency screwdriver; the filament pin; a bowl with a lid. Before the session, slip the 2 M3 nuts into their pockets in the strike plate, then screw the strike plate under the lid with the 2 M3 screws.\n\nBefore the session, take the servo out of the prototype yourself: batteries out, take out the pin, then the horn by pulling it straight, without turning the shaft. Check that the pin fits in the chosen hole of the horn. If not, enlarge this hole yourself to 1.8 mm, with the horn off the servo and held in a vice or pliers, wearing safety glasses, never on the servo.\n\nTake the 3 batteries out of the servo board: they stay out for the whole lesson.\n\nPrepare the label for the bottom of the box: “Emergency opening: 2 screws under the sticker on the lid. Tool: …”, with the place where you keep the tool, never the code. Removing the hinge pin is not enough: the bolt holds the lid at the front. The last resort: a hole in the wall, in line with the bolt, where a 2.5 mm hex key pushes the bolt back. This way turns the servo and can break its gears: you do not try it just to see. Before using the hole: switch set to OFF and batteries out. It is your job, never the child’s. Afterwards, replace the servo if it growls, twitches or no longer holds.\n\nAfter a real emergency opening, the strike plate stays caught on the bolt, which the pin links to the servo: do not pull the strike plate and do not push the bolt back by hand. Either you put in new batteries and the child enters their code: the bolt moves back and frees the strike plate. If the code is forgotten, send the program again with a new code (switch set to OFF, micro:bit taken out). Or you unscrew the cover, take the pin out of the horn, then slide the bolt. Screw the strike plate back on, then do the “Does the bolt hold on its own?” test again before keeping anything inside."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: build your box and try its emergency opening. Before putting anything inside, we check that the adult can open it without the code, without batteries and without breaking anything.\n\nFor the adult: you keep the screwdriver. The emergency opening must take less than a minute: it is your criterion, not a race for the child."
+                },
+                {
+                  "title": "Safety: without batteries, and the small parts",
+                  "instruction": "Today, the batteries stay out of the servo board, from start to finish: the servo cannot move. The switch is set to OFF.\n\nScrews, nuts and pin go in the bowl with a lid: a small child could swallow them. At the end, we count them. You screw with the small screwdriver, without forcing, with the part lying flat on the table.\n\nNever turn the servo’s shaft or its horn by hand: the gears can break. The edges of a printed part can cut a little: show a burr to the adult, they remove it.\n\nThe little hole in the wall is for the adult only: you put nothing in it, no pencil, no paper clip, no rod."
+                },
+                {
+                  "title": "Try my bolt",
+                  "instruction": "Slide your bolt into its tunnel. Does it slide, stick or wobble? Compare with your prediction. If it sticks, do not force it: with the adult, take 0.2 mm off its width and its thickness in bolt.FCStd, that is 0.1 mm more on each side, and print it again; the assembly starts again at the next session. If it wobbles a lot, show it to the adult. If it slides, carry on."
+                },
+                {
+                  "title": "Look at the strike plate",
+                  "instruction": "Close the lid: the window of the strike plate, screwed on by the adult, is in front of the end of the bolt."
+                },
+                {
+                  "title": "Try the emergency opening",
+                  "instruction": "Lid closed, push the bolt by hand into the window of the strike plate: the servo is not linked to the bolt yet, nothing turns. Gently pull the lid: it holds. Then the adult unscrews the 2 screws: the lid opens, and the strike plate stays caught on the bolt. Move the bolt back by hand to get it back, then screw it under the lid again together."
+                },
+                {
+                  "title": "Screw in the servo and fit the pin",
+                  "instruction": "Bolt moved back. Put the servo in its cradle, cable in its slit, and screw its two tabs with its screws. The servo has stayed at your open angle since the “My code opens the prototype” lesson. Push the horn straight onto the shaft, without turning the shaft, on the notch where the chosen hole falls above the bolt’s slot. If no notch lines up, do not turn the shaft: show it to the adult. The adult pushes the pin into this hole, down into the slot, then screws the cover on top."
+                },
+                {
+                  "title": "Fit the servo board and the front plate",
+                  "instruction": "Set the switch to OFF, still without batteries. Slide the servo board into its cradle, micro:bit in it. Plug the servo’s plug into the servo 1 socket: brown wire on the G side, orange wire on the S side; the adult checks. Put on your front plate and screw it on. Check: the screen, A, B and the logo can be seen, the switch can be moved with a fingertip without unscrewing anything, the power light can be seen, and the little gold circles are hidden. Otherwise, no batteries: the adult redoes the front plate. The adult sticks the label under the box."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose where your box lives: on a shelf or a desk you can reach standing up, without climbing on anything, away from younger children. Show the place to the adult."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Without batteries, the bolt pushed by hand held the lid, and the adult opened it in less than a minute by unscrewing the 2 screws of the strike plate, without breaking anything. The bolt slides in its tunnel. The servo, the pin, the cover, the strike plate and the front plate are in place, and the label is under the box. The switch can be moved with a fingertip without unscrewing anything, and the power light can be seen. The small parts are counted.\n\nTell the adult, if you like: how does the adult open your box without the code?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "finish-my-box",
+      "translations": {
+        "fr": {
+          "title": "Finir mon coffre"
+        },
+        "en": {
+          "title": "Finish my box"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "close-my-box",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Je ferme mon coffre",
+              "summary": "Remets les piles, vérifie que le pêne tient seul quand on tire franchement le couvercle, servo arrêté, essaie encore le secours avec l’adulte, puis choisis avec lui ce que tu ranges dans ton coffre.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : fermer ton coffre pour de vrai. Avant de ranger quoi que ce soit, deux essais : le pêne tient seul, servo arrêté, et l’adulte ouvre encore par le secours.\n\nPour l’adulte : restez à côté pour les deux essais, et validez ce que l’enfant range dans le coffre. Un servo arrêté ne retient rien : c’est la forme du pêne, du tunnel et de la gâche qui tient le couvercle. D’où l’essai en tirant franchement."
+                },
+                {
+                  "title": "Sécurité : le coffre sous tension",
+                  "instruction": "Quand l’interrupteur est sur ON, le servo peut bouger : tes doigts restent hors du coffre et loin de la gâche. Ferme le couvercle en le tenant par le dessus, doigts hors du bord. Ne pousse jamais le couvercle contre le pêne sorti : tu forcerais le servo.\n\nSi le servo grogne, vibre sans s’arrêter ou n’arrive pas à bouger : mets l’interrupteur sur OFF si tu l’atteins sans approcher les doigts du palonnier ni du pêne, puis appelle l’adulte. Un servo bloqué chauffe et s’abîme. Ne le touche pas : il peut être chaud. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nSi ton doigt est pris par le palonnier, le pêne ou le couvercle : ne tire pas. Mets l’interrupteur sur OFF si tu l’atteins, et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour envoyer un programme : interrupteur sur OFF, sors la micro:bit de la carte servo, puis branche le câble USB. Débranche le câble avant de remettre la micro:bit dans la carte servo.\n\nTouche d’abord un objet en métal. Mains sèches, pas de verre d’eau à côté. Tiens les cartes par les bords, sans toucher les pièces noires. Rien sur les petits ronds dorés de la carte servo : ni pince, ni fil, ni trombone. Dos contre le dossier, écran à une longueur de bras. Après 15 minutes d’écran, fais une pause.\n\nSi le coffre, la carte, le servo, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour l’adulte : après un incident, avant de reprendre à une autre séance, refaites la liste de la leçon « Découvrir mon coffre et signer son contrat » : coffre froid, piles sans fuite ni gonflement, fils ni pincés ni écrasés, interrupteur sur OFF, câble débranché, ouverture de secours essayée, et vous à côté."
+                },
+                {
+                  "title": "Remettre les piles",
+                  "instruction": "Interrupteur sur OFF. Avec l’adulte, sors la carte servo de son berceau, par le haut. Tire la carte servo bien droit, doucement, sans tirer sur le câble du servo. Si le câble se tend, arrête-toi : l’adulte débranche d’abord la prise du servo. Pose les 3 piles en suivant les signes + et –, puis remets la carte servo à sa place. L’adulte vérifie le sens des piles. Si l’adulte a débranché la prise du servo, il la rebranche sur la prise servo 1, interrupteur sur OFF : fil marron du côté G, fil orange du côté S, et il vérifie avant le ON."
+                },
+                {
+                  "title": "Le pêne tient-il seul ?",
+                  "instruction": "Mets l’interrupteur sur ON. Ton programme repart fermé : entre ton code et touche le logo, le pêne reste reculé. Puis ferme le couvercle et appuie sur A+B : le pêne avance, et le servo s’arrête 700 ms plus tard. Un servo arrêté ne retient rien : c’est la forme du pêne qui tient le couvercle. Tiens la boîte d’une main, et de l’autre tire franchement le couvercle vers le haut par le dessus, comme un curieux qui voudrait l’ouvrir : il doit tenir. S’il s’ouvre ou si le pêne recule, tu ne ranges rien : montre-le à l’adulte, qui revoit le pêne avec toi. Si le pêne a reculé, le servo a pu être forcé : interrupteur sur OFF, et l’adulte vérifie qu’il ne grogne pas et ne tressaille pas avant de continuer. Ce n’est pas ta faute : c’est un réglage. Si le couvercle tient, entre ton code : il s’ouvre.\n\nPuis, avec l’adulte : A+B, interrupteur sur OFF, l’adulte dévisse les 2 vis et le couvercle s’ouvre. Remets sur ON et entre ton code : le pêne recule et libère la gâche, que l’adulte revisse. Gâche revissée, refais l’essai : A+B, puis tire franchement le couvercle par le dessus. S’il tient, seulement alors, tu peux ranger quelque chose."
+                },
+                {
+                  "title": "À toi de choisir : ce que tu ranges",
+                  "instruction": "Relis d’abord le contrat avec l’adulte. Un secret de jeu se garde. Un secret qui fait peur ou qui fait mal se dit toujours à un adulte de confiance.\n\nChoisis ce que tu ranges dans ton coffre et montre-le à l’adulte : il dit oui ou non, avec le contrat du coffre. Range-le, ferme le couvercle et appuie sur A+B."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note : « pêne tenu seul : oui ; secours essayé : oui ». Quand tu ne t’en sers pas, l’interrupteur est sur OFF. Si le coffre doit dormir plusieurs jours, l’adulte retire les piles."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Servo arrêté, le pêne a tenu le couvercle quand tu l’as tiré franchement. L’adulte a ouvert par les 2 vis, puis ton code a libéré la gâche, revissée. L’adulte a validé ce que tu as rangé, et le coffre est fermé.\n\nRaconte à l’adulte, si tu veux : présente ton coffre à quelqu’un de la maison, sans donner ton code, et montre-lui que l’adulte peut l’ouvrir."
+                }
+              ]
+            },
+            "en": {
+              "title": "I close my box",
+              "summary": "Put the batteries back, check that the bolt holds on its own when the lid is pulled firmly, servo stopped, try the emergency opening again with the adult, then choose with them what you keep in your box.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: close your box for real. Before keeping anything inside, two tests: the bolt holds on its own, servo stopped, and the adult can still open through the emergency opening.\n\nFor the adult: stay next to the child for both tests, and approve what the child keeps in the box. A stopped servo holds nothing: it is the shape of the bolt, the tunnel and the strike plate that holds the lid. Hence the test with a firm pull."
+                },
+                {
+                  "title": "Safety: the box switched on",
+                  "instruction": "When the switch is set to ON, the servo can move: your fingers stay out of the box and away from the strike plate. Close the lid holding it by the top, fingers away from the edge. Never push the lid down against the bolt when it is out: you would force the servo.\n\nIf the servo growls, keeps vibrating or cannot move: switch to OFF if you can reach the switch without bringing your fingers near the horn or the bolt, then call the adult. A stuck servo heats up and gets damaged. Do not touch it: it may be hot. We stop there for today. It is never your fault.\n\nIf your finger is caught by the horn, the bolt or the lid: do not pull. Switch to OFF if you can reach it, and call the adult. We stop there for today. It is never your fault.\n\nTo send a program: switch to OFF, take the micro:bit out of the servo board, then plug in the USB cable. Unplug the cable before putting the micro:bit back into the servo board.\n\nFirst touch a metal object. Dry hands, no glass of water nearby. Hold the boards by their edges, without touching the black parts. Nothing on the little gold circles of the servo board: no clip, no wire, no paper clip. Back against the chair, screen at arm’s length. After 15 minutes of screen, take a break.\n\nIf the box, the board, the servo, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nFor the adult: after an incident, before starting again at another session, go through the list in the “Discover my box and sign its contract” lesson again: box cold, batteries without leaks or swelling, wires neither pinched nor crushed, switch set to OFF, cable unplugged, emergency opening tried, and you next to the child."
+                },
+                {
+                  "title": "Put the batteries back",
+                  "instruction": "Set the switch to OFF. With the adult, take the servo board out of its cradle, through the top. Pull the servo board out straight, gently, without pulling the servo cable. If the cable gets tight, stop: the adult unplugs the servo plug first. Put in the 3 batteries following the + and – signs, then put the servo board back in its place. The adult checks which way round the batteries go. If the adult unplugged the servo plug, they plug it back into the servo 1 socket, switch set to OFF: brown wire on the G side, orange wire on the S side, and they check before switching ON."
+                },
+                {
+                  "title": "Does the bolt hold on its own?",
+                  "instruction": "Set the switch to ON. Your program starts again closed: enter your code and touch the logo, the bolt stays back. Then close the lid and press A+B: the bolt moves forward, and the servo stops 700 ms later. A stopped servo holds nothing: it is the shape of the bolt that holds the lid. Hold the box with one hand, and with the other pull the lid firmly upwards by the top, like someone curious trying to open it: it must hold. If it opens or if the bolt moves back, you keep nothing in it: show it to the adult, who looks at the bolt again with you. If the bolt moved back, the servo may have been forced: switch to OFF, and the adult checks that it does not growl or twitch before going on. It is not your fault: it is a setting. If the lid holds, enter your code: it opens.\n\nThen, with the adult: A+B, switch set to OFF, the adult unscrews the 2 screws and the lid opens. Set the switch back to ON and enter your code: the bolt moves back and frees the strike plate, which the adult screws back on. With the strike plate screwed back on, do the test again: A+B, then pull the lid firmly by the top. If it holds, only then can you keep something inside."
+                },
+                {
+                  "title": "Your choice: what you keep inside",
+                  "instruction": "First read the contract again with the adult. A game secret is kept. A secret that frightens or hurts is always told to a trusted adult.\n\nChoose what you keep in your box and show it to the adult: they say yes or no, with the box contract. Put it in, close the lid and press A+B."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Write: “bolt held on its own: yes; emergency opening tried: yes”. When you are not using it, the switch is set to OFF. If the box is going to sleep for several days, the adult takes the batteries out."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. With the servo stopped, the bolt held the lid when you pulled it firmly. The adult opened it through the 2 screws, then your code freed the strike plate, screwed back on. The adult approved what you put inside, and the box is closed.\n\nTell the adult, if you like: show your box to someone at home, without giving your code, and show them that the adult can open it."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "my-gestures",
+          "minutes": 20,
+          "translations": {
+            "fr": {
+              "title": "Mes gestes",
+              "summary": "Défi si tu veux : ajoute deux gestes à ton code, incliner à gauche et incliner à droite, et compte combien de codes existent. Ton coffre reste un coffre de jeu, pas un coffre-fort.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : défi si tu veux. Tu peux ajouter des gestes à ton code. La micro:bit sent quand tu la penches : incliner à gauche donnera la lettre G, incliner à droite la lettre D. Tu comptes aussi combien de codes existent. Si tu gardes ton code avec A et B, c’est très bien aussi.\n\nPour l’adulte : restez à côté pour sortir la carte du coffre et pour le premier essai. Ne laissez pas la micro:bit branchée en USB sans surveillance."
+                },
+                {
+                  "title": "Sécurité : le coffre sous tension",
+                  "instruction": "Quand l’interrupteur est sur ON, le servo peut bouger : tes doigts restent hors du coffre et loin de la gâche. Tu penches la boîte à deux mains, au-dessus de la table, couvercle fermé. On ne lance jamais le coffre. Ferme le couvercle en le tenant par le dessus, doigts hors du bord. Ne pousse jamais le couvercle contre le pêne sorti : tu forcerais le servo.\n\nSi le servo grogne, vibre sans s’arrêter ou n’arrive pas à bouger : mets l’interrupteur sur OFF si tu l’atteins sans approcher les doigts du palonnier ni du pêne, puis appelle l’adulte. Un servo bloqué chauffe et s’abîme. Ne le touche pas : il peut être chaud. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nSi ton doigt est pris par le palonnier, le pêne ou le couvercle : ne tire pas. Mets l’interrupteur sur OFF si tu l’atteins, et appelle l’adulte. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour envoyer un programme : interrupteur sur OFF, sors la micro:bit de la carte servo, puis branche le câble USB. Débranche le câble avant de remettre la micro:bit dans la carte servo.\n\nTouche d’abord un objet en métal. Mains sèches, pas de verre d’eau à côté. Tiens les cartes par les bords, sans toucher les pièces noires. Rien sur les petits ronds dorés de la carte servo : ni pince, ni fil, ni trombone. Dos contre le dossier, écran à une longueur de bras. Après 15 minutes d’écran, fais une pause.\n\nSi le coffre, la carte, le servo, les piles ou un fil deviennent chauds, sentent bizarre ou fument, ou si une pile a coulé (poudre blanche, liquide, pile gonflée) : ne touche plus rien, éloigne-toi et appelle l’adulte. Le liquide d’une pile qui coule brûle la peau et les yeux. On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute.\n\nPour l’adulte : après un incident, avant de reprendre à une autre séance, refaites la liste de la leçon « Découvrir mon coffre et signer son contrat » : coffre froid, piles sans fuite ni gonflement, fils ni pincés ni écrasés, interrupteur sur OFF, câble débranché, ouverture de secours essayée, et vous à côté."
+                },
+                {
+                  "title": "Sortir la micro:bit",
+                  "instruction": "Interrupteur sur OFF. Avec l’adulte, sors la carte servo de son berceau par le haut. Tire la carte servo bien droit, doucement, sans tirer sur le câble du servo. Si le câble se tend, arrête-toi : l’adulte débranche d’abord la prise du servo. Puis sors la micro:bit de la carte servo et branche-la en USB."
+                },
+                {
+                  "title": "Ajouter les gestes",
+                  "instruction": "Dans Entrée, prends « lorsque secouer » et choisis incliner à gauche dans sa liste. Fais un clic droit sur le « si » de « lorsque le bouton A est pressé », choisis Dupliquer, et range la copie dans « lorsque incliner à gauche ». Change \"A\" en \"G\". Fais pareil avec « lorsque incliner à droite » et \"D\"."
+                },
+                {
+                  "title": "À toi de choisir : ton code",
+                  "instruction": "Garde ton code ou change-le, avec A, B, G ou D, par exemple AGDB. Jamais un vrai code, comme celui d’un téléphone. Change le texte de « définir code à » et note ton code dans ton carnet, rangé ailleurs. Secouer est un défi libre : une secousse compte souvent plusieurs fois."
+                },
+                {
+                  "title": "Compter les codes",
+                  "instruction": "Pour un code de 4 symboles avec A et B seulement, chaque symbole a 2 choix : 2 × 2 × 2 × 2 = 16 codes. Avec A, B, G et D, combien ? Calcule-le dans ton carnet. Même avec beaucoup de codes, ton coffre n’est pas un coffre-fort : le code se lit dans ton programme, et le secours existe exprès. Il garde un secret de jeu contre un curieux pressé."
+                },
+                {
+                  "title": "Envoyer et essayer",
+                  "instruction": "Envoie le programme, débranche le câble, remets la micro:bit dans la carte servo et la carte servo dans son berceau. Si l’adulte a débranché la prise du servo, il la rebranche sur la prise servo 1, interrupteur sur OFF : fil marron du côté G, fil orange du côté S, et il vérifie avant le ON. Puis mets l’interrupteur sur ON. Couvercle fermé, entre ton code : pour G et D, penche franchement la boîte à deux mains, comme un volant, jusqu’à ce qu’un point s’allume, puis redresse-la. Puis touche le logo. Si G et D sont inversés, c’est la façon dont ta carte est montée : échange-les dans ton programme."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note le nombre de codes que tu as calculé, et si ton code utilise des gestes. Ferme ton coffre avec A+B, puis interrupteur sur OFF."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ton carnet donne 16 codes avec A et B et 256 avec A, B, G et D. Si tu as ajouté les gestes, ton code avec G et D ouvre le coffre ; sinon, ton code avec A et B l’ouvre toujours.\n\nRaconte à l’adulte, si tu veux : pourquoi ton coffre n’est-il pas un coffre-fort, même avec 256 codes ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "My gestures",
+              "summary": "A challenge if you like: add two gestures to your code, tilt left and tilt right, and count how many codes exist. Your box stays a game box, not a safe.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: a challenge if you like. You can add gestures to your code. The micro:bit senses when you tilt it: tilt left will give the letter L, tilt right the letter R. You also count how many codes exist. If you keep your code with A and B, that is very good too.\n\nFor the adult: stay next to the child to take the board out of the box and for the first test. Do not leave the micro:bit plugged in by USB unsupervised."
+                },
+                {
+                  "title": "Safety: the box switched on",
+                  "instruction": "When the switch is set to ON, the servo can move: your fingers stay out of the box and away from the strike plate. You tilt the box with both hands, above the table, lid closed. The box is never thrown. Close the lid holding it by the top, fingers away from the edge. Never push the lid down against the bolt when it is out: you would force the servo.\n\nIf the servo growls, keeps vibrating or cannot move: switch to OFF if you can reach the switch without bringing your fingers near the horn or the bolt, then call the adult. A stuck servo heats up and gets damaged. Do not touch it: it may be hot. We stop there for today. It is never your fault.\n\nIf your finger is caught by the horn, the bolt or the lid: do not pull. Switch to OFF if you can reach it, and call the adult. We stop there for today. It is never your fault.\n\nTo send a program: switch to OFF, take the micro:bit out of the servo board, then plug in the USB cable. Unplug the cable before putting the micro:bit back into the servo board.\n\nFirst touch a metal object. Dry hands, no glass of water nearby. Hold the boards by their edges, without touching the black parts. Nothing on the little gold circles of the servo board: no clip, no wire, no paper clip. Back against the chair, screen at arm’s length. After 15 minutes of screen, take a break.\n\nIf the box, the board, the servo, the batteries or a wire get hot, smell strange or smoke, or if a battery has leaked (white powder, liquid, swollen battery): stop touching anything, move away and call the adult. The liquid from a leaking battery burns the skin and the eyes. We stop there for today. It is never your fault.\n\nFor the adult: after an incident, before starting again at another session, go through the list in the “Discover my box and sign its contract” lesson again: box cold, batteries without leaks or swelling, wires neither pinched nor crushed, switch set to OFF, cable unplugged, emergency opening tried, and you next to the child."
+                },
+                {
+                  "title": "Take out the micro:bit",
+                  "instruction": "Set the switch to OFF. With the adult, take the servo board out of its cradle through the top. Pull the servo board out straight, gently, without pulling the servo cable. If the cable gets tight, stop: the adult unplugs the servo plug first. Then take the micro:bit out of the servo board and plug it in by USB."
+                },
+                {
+                  "title": "Add the gestures",
+                  "instruction": "In Input, take “on shake” and choose tilt left in its list. Right-click the “if” of “on button A pressed”, choose Duplicate, and put the copy into “on tilt left”. Change \"A\" to \"L\". Do the same with “on tilt right” and \"R\"."
+                },
+                {
+                  "title": "Your choice: your code",
+                  "instruction": "Keep your code or change it, with A, B, L or R, for example ALRB. Never a real code, like the one of a phone. Change the text of “set code to” and write your code in your notebook, kept somewhere else. Shake is a free challenge: one shake often counts several times."
+                },
+                {
+                  "title": "Count the codes",
+                  "instruction": "For a code of 4 symbols with A and B only, each symbol has 2 choices: 2 × 2 × 2 × 2 = 16 codes. With A, B, L and R, how many? Work it out in your notebook. Even with many codes, your box is not a safe: the code can be read in your program, and the emergency opening exists on purpose. It keeps a game secret from someone curious in a hurry."
+                },
+                {
+                  "title": "Send and try",
+                  "instruction": "Send the program, unplug the cable, put the micro:bit back into the servo board and the servo board into its cradle. If the adult unplugged the servo plug, they plug it back into the servo 1 socket, switch set to OFF: brown wire on the G side, orange wire on the S side, and they check before switching ON. Then set the switch to ON. Lid closed, enter your code: for L and R, tilt the box firmly with both hands, like a steering wheel, until a dot lights up, then straighten it. Then touch the logo. If L and R are swapped, it is the way your board is mounted: swap them in your program."
+                },
+                {
+                  "title": "Keep the evidence",
+                  "instruction": "Write the number of codes you worked out, and whether your code uses gestures. Close your box with A+B, then set the switch to OFF."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your notebook gives 16 codes with A and B and 256 with A, B, L and R. If you added the gestures, your code with L and R opens the box; otherwise, your code with A and B still opens it.\n\nTell the adult, if you like: why is your box not a safe, even with 256 codes?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

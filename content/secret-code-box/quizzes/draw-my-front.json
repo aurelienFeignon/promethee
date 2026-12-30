@@ -1,0 +1,69 @@
+{
+  "module": "draw-and-build",
+  "lesson": "draw-my-front",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Ta carte servo mesure 60 × 70 mm. Quelle taille donnes-tu à la plaque ?",
+        "choices": {
+          "a": "66 × 76 mm",
+          "b": "63 × 73 mm",
+          "c": "60 × 70 mm"
+        },
+        "explanation": "La leçon dit : « la longueur et la largeur de ta carte servo, plus 6 mm chacune, par exemple 66 × 76 mm ». La plaque dépasse de 3 mm de chaque côté, donc de 6 mm en tout. 63 × 73 mm ne compte qu’un seul côté, et 60 × 70 mm ne laisse aucun bord. Ce n’est pas grave : relis l’étape « La plaque »."
+      },
+      "en": {
+        "prompt": "Your servo board is 60 × 70 mm. What size do you give the plate?",
+        "choices": {
+          "a": "66 × 76 mm",
+          "b": "63 × 73 mm",
+          "c": "60 × 70 mm"
+        },
+        "explanation": "The lesson says: “the length and the width of your servo board, plus 6 mm each, for example 66 × 76 mm”. The plate sticks out 3 mm on each side, so 6 mm in all. 63 × 73 mm counts only one side, and 60 × 70 mm leaves no border. That’s OK: read the “The plate” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que dessines-tu dans l’esquisse, en plus de la fenêtre ?",
+        "choices": {
+          "a": "Ton prénom en relief.",
+          "b": "Une fenêtre au-dessus des petits ronds dorés.",
+          "c": "Les encoches de l’interrupteur et du voyant, et deux trous de fixation."
+        },
+        "explanation": "La leçon dit : « Dessine de la même façon l’encoche de l’interrupteur et celle du voyant. » Puis deux cercles pour les trous de fixation. Jamais ton prénom sur le coffre, et les petits ronds dorés restent cachés. Ce n’est pas grave : relis l’étape « La fenêtre, les encoches et les trous »."
+      },
+      "en": {
+        "prompt": "What do you draw in the sketch, as well as the window?",
+        "choices": {
+          "a": "Your first name, raised.",
+          "b": "A window above the little gold circles.",
+          "c": "The notches for the switch and the power light, and two fixing holes."
+        },
+        "explanation": "The lesson says: “Draw the notch for the switch and the one for the power light in the same way.” Then two circles for the fixing holes. Never your first name on the box, and the little gold circles stay hidden. That’s OK: read the “The window, the notches and the holes” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "L’impression de la façade est finie. Qui la retire du plateau ?",
+        "choices": {
+          "a": "Personne : elle reste sur le plateau jusqu’au lendemain.",
+          "b": "L’adulte, quand l’écran montre buse sous 45 °C et plateau sous 40 °C.",
+          "c": "La machine, qui la pousse toute seule hors du plateau."
+        },
+        "explanation": "La leçon dit : « C’est l’adulte qui retire la pièce du plateau, quand l’écran montre buse sous 45 °C et plateau sous 40 °C, et qui l’ébavure avec des lunettes. » La machine ne retire rien toute seule, et on n’a pas besoin d’attendre le lendemain : il suffit que l’écran montre ces deux valeurs. Ce n’est pas grave : relis l’étape « Sécurité : l’écran, puis l’imprimante »."
+      },
+      "en": {
+        "prompt": "The front plate’s print is finished. Who takes it off the bed?",
+        "choices": {
+          "a": "Nobody: it stays on the bed until the next day.",
+          "b": "The adult, when the screen shows nozzle below 45 °C and bed below 40 °C.",
+          "c": "The machine, which pushes it off the bed by itself."
+        },
+        "explanation": "The lesson says: “The adult takes the part off the bed, when the screen shows nozzle below 45 °C and bed below 40 °C, and deburrs it with safety glasses.” The machine removes nothing by itself, and there is no need to wait until the next day: the screen only has to show these two values. That’s OK: read the “Safety: the screen, then the printer” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "move-the-bolt",
+  "lesson": "move-the-servo",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi met-on stop servo 1 après la pause de 700 ms ?",
+        "choices": {
+          "a": "Pour que le servo tourne plus vite.",
+          "b": "Pour que le servo arrête de forcer une fois arrivé.",
+          "c": "Pour que le servo revienne à 0 degré."
+        },
+        "explanation": "La leçon dit : « La pause de 700 ms laisse au servo le temps d’arriver, puis « stop servo 1 » l’arrête. » Et : « Un servo qui force longtemps chauffe et s’use. » L’arrêt ne le fait ni aller plus vite ni revenir à 0. Ce n’est pas grave : relis l’étape « Écrire le mouvement »."
+      },
+      "en": {
+        "prompt": "Why do we put stop servo 1 after the 700 ms pause?",
+        "choices": {
+          "a": "So that the servo turns faster.",
+          "b": "So that the servo stops pushing once it has arrived.",
+          "c": "So that the servo goes back to 0 degrees."
+        },
+        "explanation": "The lesson says: “The 700 ms pause gives the servo time to get there, then “stop servo 1” stops it.” And: “A servo that pushes for a long time heats up and wears out.” Stopping neither makes it faster nor sends it back to 0. That’s OK: read the “Write the movement” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Le palonnier n’est pas dans la bonne position. Que fait-on ?",
+        "choices": {
+          "a": "L’adulte retire le palonnier et le repose sur un autre cran, sans tourner l’axe.",
+          "b": "On le repeint pour mieux le voir.",
+          "c": "On attend qu’il revienne tout seul à 0 degré."
+        },
+        "explanation": "La leçon dit : « Ne tourne jamais le palonnier à la main : les pignons peuvent casser. » Et : « Si le palonnier n’est pas où tu veux, l’adulte le retire et le repose sur un autre cran, sans tourner l’axe. » Le repeindre ne change pas sa position, et il ne revient jamais tout seul à 0. Ce n’est pas grave : relis l’étape « Brancher le servo »."
+      },
+      "en": {
+        "prompt": "The horn is not in the right position. What do we do?",
+        "choices": {
+          "a": "The adult takes the horn off and puts it back on another notch, without turning the shaft.",
+          "b": "We paint it so it can be seen better.",
+          "c": "We wait for it to go back to 0 degrees by itself."
+        },
+        "explanation": "The lesson says: “Never turn the horn by hand: the gears can break.” And: “If the horn is not where you want it, the adult takes it off and puts it back on another notch, without turning the shaft.” Painting it does not change its position, and it never goes back to 0 by itself. That’s OK: read the “Connect the servo” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Le servo grogne et vibre sans s’arrêter. Que fais-tu ?",
+        "choices": {
+          "a": "Je note l’heure dans mon carnet.",
+          "b": "Je change la couleur de mon icône.",
+          "c": "Je mets l’interrupteur sur OFF si je l’atteins sans approcher les doigts, puis j’appelle l’adulte."
+        },
+        "explanation": "La leçon dit : « mets l’interrupteur sur OFF si tu l’atteins sans approcher les doigts du palonnier ni du pêne, puis appelle l’adulte. Un servo bloqué chauffe et s’abîme. Ne le touche pas : il peut être chaud. » Noter l’heure ou changer l’icône n’arrête pas le servo. On s’arrête là pour aujourd’hui, et ce n’est jamais ta faute. Ce n’est pas grave : relis l’étape « Sécurité : le servo qui bouge »."
+      },
+      "en": {
+        "prompt": "The servo growls and keeps vibrating. What do you do?",
+        "choices": {
+          "a": "I write the time in my notebook.",
+          "b": "I change the colour of my icon.",
+          "c": "I switch to OFF if I can reach it without bringing my fingers near, then I call the adult."
+        },
+        "explanation": "The lesson says: “switch to OFF if you can reach the switch without bringing your fingers near the horn or the bolt, then call the adult. A stuck servo heats up and gets damaged. Do not touch it: it may be hot.” Writing the time or changing the icon does not stop the servo. We stop there for today, and it is never your fault. That’s OK: read the “Safety: the moving servo” step again."
+      }
+    }
+  ]
+}

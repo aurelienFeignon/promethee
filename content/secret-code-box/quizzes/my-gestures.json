@@ -1,0 +1,69 @@
+{
+  "module": "finish-my-box",
+  "lesson": "my-gestures",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Ton code a 4 symboles, chacun A, B, G ou D. Combien de codes existe-t-il ?",
+        "choices": {
+          "a": "16",
+          "b": "64",
+          "c": "256"
+        },
+        "explanation": "4 × 4 × 4 × 4 = 256. La leçon dit : « Ton carnet donne 16 codes avec A et B et 256 avec A, B, G et D ». 16, c’est avec A et B seulement, et 64, c’est avec 3 symboles de 4 choix. Ce n’est pas grave : relis l’étape « Compter les codes »."
+      },
+      "en": {
+        "prompt": "Your code has 4 symbols, each one A, B, L or R. How many codes are there?",
+        "choices": {
+          "a": "16",
+          "b": "64",
+          "c": "256"
+        },
+        "explanation": "4 × 4 × 4 × 4 = 256. The lesson says: “Your notebook gives 16 codes with A and B and 256 with A, B, L and R”. 16 is with A and B only, and 64 is with 3 symbols of 4 choices. That’s OK: read the “Count the codes” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Avec 256 codes, ton coffre devient-il un coffre-fort ?",
+        "choices": {
+          "a": "Non : le code se lit dans ton programme, et le secours existe exprès.",
+          "b": "Oui : personne ne peut essayer 256 codes.",
+          "c": "Oui, si le code n’est écrit que dans le carnet."
+        },
+        "explanation": "La leçon dit : « Même avec beaucoup de codes, ton coffre n’est pas un coffre-fort : le code se lit dans ton programme, et le secours existe exprès. » Il garde un secret de jeu, pas un trésor, même si le carnet est bien rangé. Ce n’est pas grave : relis l’étape « Compter les codes »."
+      },
+      "en": {
+        "prompt": "With 256 codes, does your box become a safe?",
+        "choices": {
+          "a": "No: the code can be read in your program, and the emergency opening exists on purpose.",
+          "b": "Yes: nobody can try 256 codes.",
+          "c": "Yes, if the code is written only in the notebook."
+        },
+        "explanation": "The lesson says: “Even with many codes, your box is not a safe: the code can be read in your program, and the emergency opening exists on purpose.” It keeps a game secret, not a treasure, even if the notebook is well hidden. That’s OK: read the “Count the codes” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Comment entres-tu un G dans ton code ?",
+        "choices": {
+          "a": "Je secoue la boîte une fois.",
+          "b": "Je penche franchement la boîte à deux mains, jusqu’à ce qu’un point s’allume, puis je la redresse.",
+          "c": "Je penche la boîte tout doucement, d’un doigt."
+        },
+        "explanation": "La leçon dit : « penche franchement la boîte à deux mains, comme un volant, jusqu’à ce qu’un point s’allume, puis redresse-la ». La carte ne reconnaît qu’une forte inclinaison : un petit geste ne suffit pas. Secouer est un autre geste, qui compte souvent plusieurs fois. Ce n’est pas grave : relis l’étape « Envoyer et essayer »."
+      },
+      "en": {
+        "prompt": "How do you enter an L in your code?",
+        "choices": {
+          "a": "I shake the box once.",
+          "b": "I tilt the box firmly with both hands, until a dot lights up, then I straighten it.",
+          "c": "I tilt the box very gently, with one finger."
+        },
+        "explanation": "The lesson says: “tilt the box firmly with both hands, like a steering wheel, until a dot lights up, then straighten it”. The board only recognises a strong tilt: a small movement is not enough. Shaking is another gesture, which often counts several times. That’s OK: read the “Send and try” step again."
+      }
+    }
+  ]
+}

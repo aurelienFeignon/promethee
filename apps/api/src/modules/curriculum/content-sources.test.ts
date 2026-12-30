@@ -104,6 +104,22 @@ describe('workshop courses safety frame', () => {
         'photograph-my-clothes',
       ],
     },
+    {
+      folder: 'secret-code-box',
+      firstLesson: 'meet-the-secret-box',
+      maxMinutes: 20,
+      minAge: 11,
+      // The servo board is unpowered while the box is imagined, drawn and
+      // assembled: there, no conduct is needed.
+      conductExcept: [
+        'meet-the-secret-box',
+        'cardboard-prototype',
+        'draw-the-bolt',
+        'measure-my-front',
+        'draw-my-front',
+        'assemble-and-rescue',
+      ],
+    },
   ])(
     'keeps a safety step and a checkable result in every short lesson of $folder',
     async ({
