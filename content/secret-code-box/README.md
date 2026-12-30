@@ -1,6 +1,6 @@
 # Parcours Mon coffre secret à code
 
-**Statut : non publié.** Slug `secret-code-box`, 14 leçons et 14 quiz dans `quizzes/`. Rien n’a encore été acheté ni essayé (voir « À vérifier en séance réelle »).
+**Statut : publié le 30/12/2026** sur GO d’Aurélien (empreinte `6129d4d8f88c…`, calculée par `courseDigest` sur le parcours lu), avec ses 14 quiz. Slug `secret-code-box`. Rien n’a encore été acheté ni essayé (voir « À vérifier en séance réelle ») : toute correction après l’essai réel passe par `--revise-from` (base : le `course.json` du commit 0488df7), selon le README racine.
 
 Quatorze leçons de 15 à 20 minutes, soit 4 h 35 au total, hors impressions. L’enfant fabrique un coffre à secrets qui s’ouvre avec un code entré sur la micro:bit V2 : boutons A et B, puis deux gestes s’il le veut. Un micro-servo, alimenté par la carte Kitronik Simple Servo Control Board et ses 3 piles AA, pousse un pêne qui libère le couvercle. L’enfant passe par un prototype en carton, programme son code dans MakeCode, puis dessine dans FreeCAD son pêne et sa façade. L’adulte dessine et imprime la boîte, le couvercle, la gâche et le capot. C’est un jouet de programmation, pas un coffre-fort : l’adulte l’ouvre toujours sans le code, sans piles et sans rien casser.
 
