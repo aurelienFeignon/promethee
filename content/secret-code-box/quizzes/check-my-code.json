@@ -11,7 +11,7 @@
           "b": "La carte compte tes erreurs et s’arrête à la troisième.",
           "c": "Une croix s’affiche pendant une seconde, puis ton icône revient."
         },
-        "explanation": "La leçon dit : « Une erreur ne bloque jamais plus d’une seconde. » Il n’y a ni attente longue, ni compteur d’erreurs : tu peux réessayer tout de suite. Ce n’est pas grave : relis l’étape « Tester dans le simulateur »."
+        "explanation": "La leçon dit : « Une erreur ne bloque qu’environ une seconde. » Il n’y a ni attente longue, ni compteur d’erreurs : tu peux réessayer tout de suite. Ce n’est pas grave : relis l’étape « Tester dans le simulateur »."
       },
       "en": {
         "prompt": "You enter a wrong code and touch the logo. What happens?",
@@ -20,7 +20,7 @@
           "b": "The board counts your mistakes and stops at the third.",
           "c": "A cross shows for one second, then your icon comes back."
         },
-        "explanation": "The lesson says: “A mistake never blocks for more than one second.” There is no long wait and no mistake counter: you can try again straight away. That’s OK: read the “Test in the simulator” step again."
+        "explanation": "The lesson says: “A mistake only blocks for about one second.” There is no long wait and no mistake counter: you can try again straight away. That’s OK: read the “Test in the simulator” step again."
       }
     },
     {
