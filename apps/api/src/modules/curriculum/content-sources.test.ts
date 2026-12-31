@@ -165,7 +165,18 @@ describe('workshop courses safety frame', () => {
       firstLesson: 'my-game-idea',
       maxMinutes: 20,
       minAge: 11,
-      // Every lesson carries the conduct, even with the Pi unplugged.
+      // Every lesson carries the conduct, even with the Pi unplugged: an
+      // empty list makes the test check all of them.
+      conductExcept: [],
+    },
+    {
+      folder: 'bird-feeder-camera',
+      firstLesson: 'my-window-feeder',
+      maxMinutes: 20,
+      minAge: 11,
+      // Every lesson carries the conduct, the camera-free tier included: an
+      // empty list makes the test check all of them.
+      conductExcept: [],
     },
   ])(
     'keeps a safety step and a checkable result in every short lesson of $folder',

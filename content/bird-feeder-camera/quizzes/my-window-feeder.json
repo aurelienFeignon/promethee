@@ -1,0 +1,69 @@
+{
+  "module": "my-feeder",
+  "lesson": "my-window-feeder",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Quand nourrit-on les oiseaux de la fenêtre ?",
+        "choices": {
+          "a": "Toute l’année, sans s’arrêter.",
+          "b": "De la première gelée jusqu’en mars, puis on arrête petit à petit.",
+          "c": "Seulement en été, quand il fait chaud."
+        },
+        "explanation": "L’hiver, quand il gèle, la nourriture manque : on nourrit de la première gelée jusqu’en mars, puis on arrête petit à petit. Au printemps et en été, les oiseaux trouvent des insectes, des graines et des fruits : ni toute l’année, ni l’été."
+      },
+      "en": {
+        "prompt": "When do we feed the birds at the window?",
+        "choices": {
+          "a": "All year round, without stopping.",
+          "b": "From the first frost until March, then we stop little by little.",
+          "c": "Only in summer, when it is warm."
+        },
+        "explanation": "In winter, when it freezes, food runs short: we feed from the first frost until March, then stop little by little. In spring and summer, birds find insects, seeds and fruit: neither all year round, nor in summer."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que met-on dans la mangeoire ?",
+        "choices": {
+          "a": "Des cacahuètes, car les oiseaux les aiment.",
+          "b": "Du pain et des restes du repas.",
+          "c": "Des graines de tournesol noir, et rien d’autre."
+        },
+        "explanation": "La mangeoire ne contient que des graines de tournesol noir, que la LPO conseille. Jamais de cacahuètes : certains enfants y sont gravement allergiques. Jamais de pain ni de restes : ils ne conviennent pas aux oiseaux."
+      },
+      "en": {
+        "prompt": "What goes in the feeder?",
+        "choices": {
+          "a": "Peanuts, because birds like them.",
+          "b": "Bread and leftovers from meals.",
+          "c": "Black sunflower seeds, and nothing else."
+        },
+        "explanation": "The feeder holds only black sunflower seeds, which the LPO recommends. Never peanuts: some children are severely allergic to them. Never bread or leftovers: they do not suit birds."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "L’adulte ouvre la fenêtre pour remplir la mangeoire. Que fais-tu ?",
+        "choices": {
+          "a": "Je reste loin de la fenêtre ouverte.",
+          "b": "Je tiens la boîte de graines près de la fenêtre.",
+          "c": "Je monte sur une chaise pour mieux voir."
+        },
+        "explanation": "L’adulte ouvre la fenêtre, pose, remplit et lave la mangeoire : pendant ce temps, tu restes loin. Tu ne touches pas les graines, et tu ne montes jamais sur une chaise."
+      },
+      "en": {
+        "prompt": "The adult opens the window to fill the feeder. What do you do?",
+        "choices": {
+          "a": "I stay away from the open window.",
+          "b": "I hold the box of seeds near the window.",
+          "c": "I climb on a chair to see better."
+        },
+        "explanation": "The adult opens the window, puts up, fills and washes the feeder: meanwhile, you stay away. You do not touch the seeds, and you never climb on a chair."
+      }
+    }
+  ]
+}

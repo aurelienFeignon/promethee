@@ -1,0 +1,69 @@
+{
+  "module": "photo-program",
+  "lesson": "photo-in-python",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "À quoi sert time.sleep(2) dans ton programme ?",
+        "choices": {
+          "a": "À attendre 2 minutes avant de fermer.",
+          "b": "À prendre 2 photos.",
+          "c": "À laisser 2 secondes à la caméra pour régler sa lumière."
+        },
+        "explanation": "time.sleep(2) laisse 2 secondes à la caméra pour régler sa lumière, avant la photo. Ce sont des secondes, pas des minutes, et la ligne ne prend aucune photo."
+      },
+      "en": {
+        "prompt": "What is time.sleep(2) for in your program?",
+        "choices": {
+          "a": "To wait 2 minutes before closing.",
+          "b": "To take 2 photos.",
+          "c": "To give the camera 2 seconds to adjust its light."
+        },
+        "explanation": "time.sleep(2) gives the camera 2 seconds to adjust its light, before the photo. They are seconds, not minutes, and the line takes no photo."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Où tapes-tu les quatre lignes de la photo ?",
+        "choices": {
+          "a": "Tout en haut, au-dessus de import time.",
+          "b": "Sous la ligne camera.close().",
+          "c": "Sous la ligne camera = Picamera2()."
+        },
+        "explanation": "Tu les tapes sous la ligne camera = Picamera2() : la caméra doit être ouverte avant d’être réglée. camera.close() reste la dernière ligne, pour libérer la caméra après la photo. Au-dessus de import time, camera n’existerait pas encore."
+      },
+      "en": {
+        "prompt": "Where do you type the four photo lines?",
+        "choices": {
+          "a": "At the very top, above import time.",
+          "b": "Under the line camera.close().",
+          "c": "Under the line camera = Picamera2()."
+        },
+        "explanation": "You type them under the line camera = Picamera2(): the camera must be open before it is set up. camera.close() stays the last line, to free the camera after the photo. Above import time, camera would not exist yet."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Qui regarde ta photo d’essai, et qu’en fait-on ?",
+        "choices": {
+          "a": "Toi et l’adulte, en entier ; puis il l’efface, corbeille comprise.",
+          "b": "Personne : elle reste dans feeder.",
+          "c": "Toi, et tu l’envoies à un ami."
+        },
+        "explanation": "Tu l’ouvres avec l’adulte et vous la regardez en entier ; puis il l’efface, corbeille comprise. Une photo d’essai ne reste pas dans feeder, et rien n’est envoyé à d’autres."
+      },
+      "en": {
+        "prompt": "Who looks at your trial photo, and what is done with it?",
+        "choices": {
+          "a": "You and the adult, all of it; then they delete it, wastebasket included.",
+          "b": "Nobody: it stays in feeder.",
+          "c": "You, and you send it to a friend."
+        },
+        "explanation": "You open it with the adult and you look at all of it; then they delete it, wastebasket included. A trial photo does not stay in feeder, and nothing is sent to anyone else."
+      }
+    }
+  ]
+}

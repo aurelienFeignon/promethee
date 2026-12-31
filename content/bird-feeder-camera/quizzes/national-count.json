@@ -1,0 +1,69 @@
+{
+  "module": "watch-and-count",
+  "lesson": "national-count",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Combien de temps dure l’observation du comptage national ?",
+        "choices": {
+          "a": "10 minutes.",
+          "b": "Une heure.",
+          "c": "Toute la journée."
+        },
+        "explanation": "Le protocole demande une heure d’observation, un seul jour. 10 minutes, c’était ton premier comptage, et toute la journée n’est pas demandée."
+      },
+      "en": {
+        "prompt": "How long does the national count’s watching last?",
+        "choices": {
+          "a": "10 minutes.",
+          "b": "One hour.",
+          "c": "The whole day."
+        },
+        "explanation": "The protocol asks for one hour of watching, on one day only. 10 minutes was your first count, and the whole day is not asked for."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pour chaque espèce, que note-t-on ?",
+        "choices": {
+          "a": "Le plus grand nombre vu en même temps.",
+          "b": "Le total de tous les passages.",
+          "c": "Seulement le premier oiseau vu."
+        },
+        "explanation": "Pour chaque espèce, on note le plus grand nombre vu en même temps : tout le monde suit la même règle, et les comptages se comparent. Le total des passages compte plusieurs fois le même oiseau, et le premier oiseau ne dit pas combien il y en avait."
+      },
+      "en": {
+        "prompt": "For each species, what do we write down?",
+        "choices": {
+          "a": "The largest number seen at the same time.",
+          "b": "The total of all visits.",
+          "c": "Only the first bird seen."
+        },
+        "explanation": "For each species, we write the largest number seen at the same time: everyone follows the same rule, and counts can be compared. The total of visits counts the same bird several times, and the first bird does not say how many there were."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Dans ce parcours, où va ton comptage ?",
+        "choices": {
+          "a": "Je le tape moi-même sur un site.",
+          "b": "Je l’envoie par message à un ami.",
+          "c": "Il reste dans mon carnet."
+        },
+        "explanation": "Dans ce parcours, le comptage reste dans ton carnet : rien n’est saisi en ligne. Tu ne vas pas sur un site, et tu ne l’envoies à personne."
+      },
+      "en": {
+        "prompt": "In this course, where does your count go?",
+        "choices": {
+          "a": "I type it into a website myself.",
+          "b": "I send it by message to a friend.",
+          "c": "It stays in my notebook."
+        },
+        "explanation": "In this course, the count stays in your notebook: nothing is entered online. You do not go to a website, and you send it to nobody."
+      }
+    }
+  ]
+}

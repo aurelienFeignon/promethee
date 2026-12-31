@@ -1,0 +1,69 @@
+{
+  "module": "my-camera",
+  "lesson": "camera-answers",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que fait la commande rpicam-hello --list-cameras ?",
+        "choices": {
+          "a": "Elle dit quelles caméras le Pi voit, sans prendre de photo.",
+          "b": "Elle prend une photo de la mangeoire.",
+          "c": "Elle allume la caméra pour toute la journée."
+        },
+        "explanation": "La leçon le dit : elle ne prend aucune photo, elle dit seulement quelles caméras le Pi voit. Tu y cherches imx708, le nom de la puce de ta caméra. Elle ne prend pas de photo et n’allume rien pour la journée."
+      },
+      "en": {
+        "prompt": "What does the command rpicam-hello --list-cameras do?",
+        "choices": {
+          "a": "It says which cameras the Pi sees, without taking a photo.",
+          "b": "It takes a photo of the feeder.",
+          "c": "It turns the camera on for the whole day."
+        },
+        "explanation": "The lesson says so: it takes no photo, it only says which cameras the Pi sees. You look for imx708 in it, the name of your camera’s chip. It takes no photo and turns nothing on for the day."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Quel nom peux-tu choisir pour ta première photo ?",
+        "choices": {
+          "a": "Ton prénom, pour la reconnaître.",
+          "b": "Ma Mangeoire, avec des majuscules et un espace.",
+          "c": "Un mot en minuscules, sans accent, sans espace, comme mangeoire."
+        },
+        "explanation": "Le nom s’écrit en minuscules, sans accent, sans espace et sans ton prénom, par exemple mangeoire. Ton prénom, jamais, et Ma Mangeoire a des majuscules et un espace."
+      },
+      "en": {
+        "prompt": "Which name can you choose for your first photo?",
+        "choices": {
+          "a": "Your first name, to recognise it.",
+          "b": "My Feeder, with capitals and a space.",
+          "c": "A word in lower case, with no accent or space, like birds."
+        },
+        "explanation": "The name is written in lower case, with no accent, no space and no first name, for example birds. Your first name, never, and My Feeder has capitals and a space."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Le Pi est allumé et quelque chose sent le brûlé. Que fais-tu ?",
+        "choices": {
+          "a": "Je débranche vite le bloc du Pi.",
+          "b": "Je ne touche plus rien, je m’éloigne et j’appelle l’adulte.",
+          "c": "J’éteins par le menu, puis je continue."
+        },
+        "explanation": "La leçon le dit : « ne touche plus rien, éloigne-toi et appelle l’adulte ». C’est l’adulte qui coupe : débrancher le bloc, c’est toucher le secteur. Continuer, non : « On s’arrête là pour aujourd’hui. »"
+      },
+      "en": {
+        "prompt": "The Pi is on and something smells of burning. What do you do?",
+        "choices": {
+          "a": "I quickly unplug the Pi’s power supply.",
+          "b": "I stop touching anything, move away and call the adult.",
+          "c": "I shut down from the menu, then carry on."
+        },
+        "explanation": "The lesson says: “stop touching anything, move away and call the adult”. The adult switches off: unplugging the power supply means touching mains power. Carrying on, no: “We stop there for today.”"
+      }
+    }
+  ]
+}

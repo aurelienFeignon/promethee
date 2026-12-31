@@ -1,0 +1,69 @@
+{
+  "module": "session-program",
+  "lesson": "gap-limits",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu écris GAP_SECONDS = 5. Que vaut gap ?",
+        "choices": {
+          "a": "30",
+          "b": "5",
+          "c": "35"
+        },
+        "explanation": "max() garde le plus grand de deux nombres : entre 5 et le minimum de 30, il garde 30. Puis min() garde 30, sous le plafond de 60. Il ne garde pas 5, et il n’additionne pas les deux."
+      },
+      "en": {
+        "prompt": "You write GAP_SECONDS = 5. What is gap worth?",
+        "choices": {
+          "a": "30",
+          "b": "5",
+          "c": "35"
+        },
+        "explanation": "max() keeps the larger of two numbers: between 5 and the minimum of 30, it keeps 30. Then min() keeps 30, under the limit of 60. It does not keep 5, and it does not add the two up."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Si l’on écrivait GAP_SECONDS = 600, que vaudrait gap ?",
+        "choices": {
+          "a": "600",
+          "b": "60",
+          "c": "30"
+        },
+        "explanation": "max() garde d’abord 600, plus grand que 30. Puis la ligne gap = min(gap, MAX_GAP_SECONDS) garde le plus petit entre 600 et 60 : 60. Ce n’est pas 600, au-dessus du plafond, ni 30, le minimum."
+      },
+      "en": {
+        "prompt": "If someone wrote GAP_SECONDS = 600, what would gap be worth?",
+        "choices": {
+          "a": "600",
+          "b": "60",
+          "c": "30"
+        },
+        "explanation": "max() first keeps 600, larger than 30. Then the line gap = min(gap, MAX_GAP_SECONDS) keeps the smaller of 600 and 60: 60. It is not 600, above the limit, nor 30, the minimum."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Ton essai dure 1 minute, avec ton écart trop court. Combien de photos prend-il ?",
+        "choices": {
+          "a": "2, à 30 secondes d’écart.",
+          "b": "12, à 5 secondes d’écart.",
+          "c": "Aucune."
+        },
+        "explanation": "Avec la limite, l’écart remonte à 30 secondes : en 1 minute, l’essai prend 2 photos, à 30 secondes d’écart. Sans limite, 5 secondes en auraient donné 12. Il en prend bien : la limite change l’écart, pas la prise de photos."
+      },
+      "en": {
+        "prompt": "Your trial lasts 1 minute, with your gap that is too short. How many photos does it take?",
+        "choices": {
+          "a": "2, 30 seconds apart.",
+          "b": "12, 5 seconds apart.",
+          "c": "None."
+        },
+        "explanation": "With the limit, the gap goes back up to 30 seconds: in 1 minute, the trial takes 2 photos, 30 seconds apart. Without a limit, 5 seconds would have given 12. It does take some: the limit changes the gap, not the photo taking."
+      }
+    }
+  ]
+}

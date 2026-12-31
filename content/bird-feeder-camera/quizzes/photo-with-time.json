@@ -1,0 +1,69 @@
+{
+  "module": "photo-program",
+  "lesson": "photo-with-time",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi le nom de la photo porte-t-il la date et l’heure ?",
+        "choices": {
+          "a": "Deux photos n’ont jamais le même nom, et elles se rangent dans l’ordre où elles ont été prises.",
+          "b": "La photo est plus nette.",
+          "c": "Le Pi refuse un nom sans date."
+        },
+        "explanation": "Avec la date et l’heure, deux photos n’ont jamais le même nom, et elles se rangent dans l’ordre où elles ont été prises. Le nom ne change rien à la netteté, et le Pi accepte un nom sans date : test.jpg marchait."
+      },
+      "en": {
+        "prompt": "Why does the photo’s name carry the date and time?",
+        "choices": {
+          "a": "Two photos never have the same name, and they are sorted in the order they were taken.",
+          "b": "The photo is sharper.",
+          "c": "The Pi refuses a name without a date."
+        },
+        "explanation": "With the date and time, two photos never have the same name, and they are sorted in the order they were taken. The name changes nothing about sharpness, and the Pi accepts a name without a date: test.jpg worked."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Dans la ligne name = …, que fait le + entre les morceaux de texte ?",
+        "choices": {
+          "a": "Il additionne des nombres.",
+          "b": "Il ajoute un espace.",
+          "c": "Il colle les morceaux de texte."
+        },
+        "explanation": "Le + colle les morceaux de texte : bird-2027-01-30_10-14-05.jpg. Entre des textes, il n’additionne pas, et il n’ajoute pas d’espace : le tiret vient du texte \"-\"."
+      },
+      "en": {
+        "prompt": "In the line name = …, what does the + between pieces of text do?",
+        "choices": {
+          "a": "It adds up numbers.",
+          "b": "It adds a space.",
+          "c": "It glues the pieces of text together."
+        },
+        "explanation": "The + glues the pieces of text together: bird-2027-01-30_10-14-05.jpg. Between texts, it does not add up, and it adds no space: the hyphen comes from the text \"-\"."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "D’où vient l’heure écrite dans le nom de la photo ?",
+        "choices": {
+          "a": "D’Internet, à chaque photo.",
+          "b": "De la caméra, qui a une montre.",
+          "c": "De l’horloge du Pi, que l’adulte a vérifiée."
+        },
+        "explanation": "L’heure vient de l’horloge du Pi, que l’adulte a vérifiée avant la séance. Le Pi n’est pas relié à Internet pendant la séance, et la caméra n’a pas de montre."
+      },
+      "en": {
+        "prompt": "Where does the time written in the photo’s name come from?",
+        "choices": {
+          "a": "From the Internet, for each photo.",
+          "b": "From the camera, which has a watch.",
+          "c": "From the Pi’s clock, which the adult has checked."
+        },
+        "explanation": "The time comes from the Pi’s clock, which the adult checked before the session. The Pi is not connected to the Internet during the session, and the camera has no watch."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "session-program",
+  "lesson": "stop-on-time",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Qu’est-ce qui arrête ta boucle ?",
+        "choices": {
+          "a": "Le bouton Stop, à chaque fois.",
+          "b": "L’heure de fin : while tourne tant qu’elle n’est pas arrivée.",
+          "c": "La carte du Pi, quand elle est pleine."
+        },
+        "explanation": "while veut dire tant que : ta boucle tourne tant que l’heure de fin n’est pas arrivée, puis le programme s’arrête de lui-même. Stop ne sert que si quelque chose ne va pas, et la carte pleine n’arrête pas la boucle."
+      },
+      "en": {
+        "prompt": "What stops your loop?",
+        "choices": {
+          "a": "The Stop button, every time.",
+          "b": "The end time: while runs as long as it has not come.",
+          "c": "The Pi’s card, when it is full."
+        },
+        "explanation": "while means as long as: your loop runs as long as the end time has not come, then the program stops by itself. Stop is only for when something goes wrong, and a full card does not stop the loop."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi camera.close() reste-t-elle au bord gauche ?",
+        "choices": {
+          "a": "Hors de la boucle, elle vient une seule fois, à la fin.",
+          "b": "Pour qu’on la voie mieux.",
+          "c": "Parce que Thonny refuse les espaces devant close()."
+        },
+        "explanation": "camera.close() reste au bord gauche : hors de la boucle, elle vient une seule fois, à la fin. Avec 4 espaces, elle serait dans la boucle et fermerait la caméra après la première photo. Ce n’est ni pour la voir mieux, ni une règle de Thonny."
+      },
+      "en": {
+        "prompt": "Why does camera.close() stay at the left edge?",
+        "choices": {
+          "a": "Outside the loop, it comes once, at the end.",
+          "b": "So that we see it better.",
+          "c": "Because Thonny refuses spaces before close()."
+        },
+        "explanation": "camera.close() stays at the left edge: outside the loop, it comes once, at the end. With 4 spaces, it would be inside the loop and close the camera after the first photo. It is neither to see it better, nor a Thonny rule."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pendant la minute d’essai, que fais-tu ?",
+        "choices": {
+          "a": "Je regarde l’écran pour voir arriver les photos.",
+          "b": "Je colle mon nez contre la vitre pour voir les oiseaux.",
+          "c": "Je regarde la mangeoire, chaise reculée, ou je note la météo."
+        },
+        "explanation": "Pendant l’essai, pas d’écran : tu regardes la mangeoire, chaise reculée par l’adulte, ou tu notes la météo. Regarder l’écran n’est pas le but, et tu ne te penches pas vers la vitre : la table est contre la fenêtre."
+      },
+      "en": {
+        "prompt": "During the trial minute, what do you do?",
+        "choices": {
+          "a": "I watch the screen to see the photos arrive.",
+          "b": "I press my nose to the pane to see the birds.",
+          "c": "I watch the feeder, chair moved back, or I write down the weather."
+        },
+        "explanation": "During the trial, no screen: you watch the feeder, chair moved back by the adult, or you write down the weather. Watching the screen is not the point, and you do not lean towards the pane: the table is against the window."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "watch-and-count",
+  "lesson": "who-visits",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu vois 2 moineaux, puis 3, puis 1. Qu’écris-tu ?",
+        "choices": {
+          "a": "6",
+          "b": "3",
+          "c": "1"
+        },
+        "explanation": "Tu notes le plus grand nombre vu en même temps : 3. Additionner donnerait 6, mais un moineau peut repartir et revenir. 1 est le dernier nombre vu, pas le plus grand."
+      },
+      "en": {
+        "prompt": "You see 2 sparrows, then 3, then 1. What do you write?",
+        "choices": {
+          "a": "6",
+          "b": "3",
+          "c": "1"
+        },
+        "explanation": "You write the largest number seen at the same time: 3. Adding up would give 6, but a sparrow may leave and come back. 1 is the last number seen, not the largest."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi ne pas additionner tous les oiseaux qui passent ?",
+        "choices": {
+          "a": "Parce qu’un oiseau peut repartir et revenir : on le compterait plusieurs fois.",
+          "b": "Parce que c’est trop long à écrire.",
+          "c": "Parce que les gros oiseaux comptent double."
+        },
+        "explanation": "Une mésange arrive, repart, revient : c’est peut-être la même. En additionnant, on la compterait trois fois. Ce n’est pas une question de longueur, et aucun oiseau ne compte double."
+      },
+      "en": {
+        "prompt": "Why not add up all the birds that come by?",
+        "choices": {
+          "a": "Because a bird may leave and come back: we would count it several times.",
+          "b": "Because it takes too long to write.",
+          "c": "Because big birds count double."
+        },
+        "explanation": "A tit arrives, leaves, comes back: it may be the same one. Adding up, we would count it three times. It is not about length, and no bird counts double."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu ne connais pas le nom d’un oiseau. Que fais-tu ?",
+        "choices": {
+          "a": "Je n’écris rien.",
+          "b": "J’invente un nom.",
+          "c": "Je le dessine en deux traits et j’écris : oiseau non identifié."
+        },
+        "explanation": "Dessiner l’oiseau et écrire oiseau non identifié, c’est une bonne réponse. Ne rien écrire perd l’observation, et un nom inventé serait faux."
+      },
+      "en": {
+        "prompt": "You do not know a bird’s name. What do you do?",
+        "choices": {
+          "a": "I write nothing.",
+          "b": "I make up a name.",
+          "c": "I draw it in two strokes and write: unidentified bird."
+        },
+        "explanation": "Drawing the bird and writing unidentified bird is a good answer. Writing nothing loses the observation, and a made-up name would be wrong."
+      }
+    }
+  ]
+}

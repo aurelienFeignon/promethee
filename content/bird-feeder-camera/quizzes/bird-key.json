@@ -1,0 +1,69 @@
+{
+  "module": "watch-and-count",
+  "lesson": "bird-key",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Comment se sert-on d’une clé de détermination ?",
+        "choices": {
+          "a": "On regarde toutes les images et on choisit la plus jolie.",
+          "b": "On répond à une question, qui envoie à la suivante, jusqu’au nom.",
+          "c": "On commence par la dernière page."
+        },
+        "explanation": "Une clé de détermination est une suite de questions : chaque réponse t’envoie à la question suivante, jusqu’au nom. Choisir l’image la plus jolie ne dit pas quel oiseau tu as vu, et la clé commence par la première question, à la page 4."
+      },
+      "en": {
+        "prompt": "How do we use an identification key?",
+        "choices": {
+          "a": "We look at all the pictures and pick the nicest.",
+          "b": "We answer one question, which sends us to the next, up to the name.",
+          "c": "We start with the last page."
+        },
+        "explanation": "An identification key is a series of questions: each answer sends you to the next question, up to the name. Picking the nicest picture does not say which bird you saw, and the key starts with the first question, on page 4."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu hésites entre deux oiseaux. Qu’écris-tu ?",
+        "choices": {
+          "a": "Je crois que c’est…, et les deux noms.",
+          "b": "Un des deux noms, au hasard.",
+          "c": "Rien : j’efface l’essai."
+        },
+        "explanation": "Quand tu hésites, tu écris je crois que c’est…, et les deux noms : c’est une vraie réponse de scientifique. Un nom au hasard pourrait être faux, et effacer perd ton observation."
+      },
+      "en": {
+        "prompt": "You are torn between two birds. What do you write?",
+        "choices": {
+          "a": "I think it is…, and both names.",
+          "b": "One of the two names, at random.",
+          "c": "Nothing: I rub out the try."
+        },
+        "explanation": "When you are not sure, you write I think it is…, and both names: it is a real scientist’s answer. A random name could be wrong, and rubbing out loses your observation."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Dans la clé, que montrent les flèches ?",
+        "choices": {
+          "a": "La direction où l’oiseau vole.",
+          "b": "La partie de l’oiseau à bien regarder.",
+          "c": "La page suivante."
+        },
+        "explanation": "La page 3 de la clé l’explique : ses flèches montrent la partie de l’oiseau à bien regarder. Elles ne montrent ni la direction du vol, ni la page suivante : c’est ta réponse à la question qui t’envoie à une page."
+      },
+      "en": {
+        "prompt": "In the key, what do the arrows show?",
+        "choices": {
+          "a": "The direction the bird flies.",
+          "b": "The part of the bird to look at closely.",
+          "c": "The next page."
+        },
+        "explanation": "Page 3 of the key explains it: its arrows show the part of the bird to look at closely. They show neither the direction of flight nor the next page: your answer to the question sends you to a page."
+      }
+    }
+  ]
+}

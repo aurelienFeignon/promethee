@@ -1,0 +1,69 @@
+{
+  "module": "my-feeder",
+  "lesson": "clean-feeder",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi lave-t-on la mangeoire chaque semaine ?",
+        "choices": {
+          "a": "Pour qu’elle brille au soleil.",
+          "b": "Parce que les fientes salissent les graines et que des microbes passent d’un oiseau à l’autre.",
+          "c": "Pour que les oiseaux viennent plus nombreux."
+        },
+        "explanation": "Les oiseaux mangent et font leurs fientes au même endroit : les fientes salissent les graines, et des microbes passent d’un oiseau à l’autre. Le lavage ne sert ni à faire briller la mangeoire, ni à attirer plus d’oiseaux."
+      },
+      "en": {
+        "prompt": "Why do we wash the feeder every week?",
+        "choices": {
+          "a": "So that it shines in the sun.",
+          "b": "Because droppings soil the seeds and germs pass from one bird to another.",
+          "c": "So that more birds come."
+        },
+        "explanation": "Birds eat and leave their droppings in the same place: the droppings soil the seeds, and germs pass from one bird to another. Washing is neither to make the feeder shine, nor to attract more birds."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Un oiseau reste gonflé et immobile sur la mangeoire. Que fais-tu ?",
+        "choices": {
+          "a": "Je tape à la vitre pour le faire partir.",
+          "b": "Je ne m’approche pas et je le dis à l’adulte.",
+          "c": "Je sors le prendre pour le soigner."
+        },
+        "explanation": "Un oiseau gonflé et immobile est peut-être malade : tu ne t’approches pas, tu ne tapes pas à la vitre et tu le dis à l’adulte. Tu ne touches jamais un oiseau : c’est l’adulte qui retire la mangeoire et arrête de nourrir pendant 4 semaines."
+      },
+      "en": {
+        "prompt": "A bird stays fluffed up and still on the feeder. What do you do?",
+        "choices": {
+          "a": "I knock on the window to make it leave.",
+          "b": "I do not go near it and I tell the adult.",
+          "c": "I go out and pick it up to care for it."
+        },
+        "explanation": "A fluffed-up, still bird may be sick: you do not go near it, you do not knock on the window and you tell the adult. You never touch a bird: the adult takes the feeder down and stops feeding for 4 weeks."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Où l’adulte lave-t-il la mangeoire ?",
+        "choices": {
+          "a": "Dans l’évier de la cuisine, avec la vaisselle.",
+          "b": "Dans le lavabo de la salle de bains.",
+          "c": "Dehors, jamais dans la maison."
+        },
+        "explanation": "L’adulte lave la mangeoire dehors, jamais dans la maison : les microbes des fientes ne doivent aller ni près des repas, ni là où l’on se lave les mains ou les dents. L’évier de la cuisine sert aux aliments, et le lavabo sert aux mains et aux dents."
+      },
+      "en": {
+        "prompt": "Where does the adult wash the feeder?",
+        "choices": {
+          "a": "In the kitchen sink, with the dishes.",
+          "b": "In the bathroom washbasin.",
+          "c": "Outdoors, never in the home."
+        },
+        "explanation": "The adult washes the feeder outdoors, never in the home: germs from the droppings must go neither near meals nor where we wash our hands or teeth. The kitchen sink is for food, and the washbasin is for hands and teeth."
+      }
+    }
+  ]
+}

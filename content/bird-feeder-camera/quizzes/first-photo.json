@@ -1,0 +1,69 @@
+{
+  "module": "my-camera",
+  "lesson": "first-photo",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Dans rpicam-still -n -o feeder/photos/mangeoire.jpg, que veut dire -n ?",
+        "choices": {
+          "a": "Nouvelle photo.",
+          "b": "Sans aperçu à l’écran.",
+          "c": "Photo de nuit."
+        },
+        "explanation": "rpicam-still prend une photo ; -n veut dire sans aperçu à l’écran ; -o donne le nom du fichier. Ce n’est ni une nouvelle photo, ni une photo de nuit."
+      },
+      "en": {
+        "prompt": "In rpicam-still -n -o feeder/photos/birds.jpg, what does -n mean?",
+        "choices": {
+          "a": "New photo.",
+          "b": "No preview on the screen.",
+          "c": "Night photo."
+        },
+        "explanation": "rpicam-still takes a photo; -n means no preview on the screen; -o gives the file’s name. It is neither a new photo nor a night photo."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Ta photo montre le reflet d’un membre de la famille dans la vitre. Que se passe-t-il ?",
+        "choices": {
+          "a": "L’adulte l’efface tout de suite, corbeille comprise.",
+          "b": "Je la garde en souvenir.",
+          "c": "Je la recadre moi-même pour enlever le reflet."
+        },
+        "explanation": "S’il y a autre chose que la mangeoire, ses oiseaux et un fond permis, l’adulte l’efface tout de suite, corbeille comprise. Le reflet d’un membre de la famille compte aussi. On ne la garde pas, et ce n’est pas à toi de la modifier : l’adulte l’efface en entier."
+      },
+      "en": {
+        "prompt": "Your photo shows the reflection of a family member in the pane. What happens?",
+        "choices": {
+          "a": "The adult deletes it straight away, wastebasket included.",
+          "b": "I keep it as a souvenir.",
+          "c": "I crop it myself to remove the reflection."
+        },
+        "explanation": "If there is anything other than the feeder, its birds and an allowed background, the adult deletes it straight away, wastebasket included. A family member’s reflection counts too. We do not keep it, and it is not yours to change: the adult deletes all of it."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Le Terminal écrit ERROR: *** no cameras available ***. Que fais-tu ?",
+        "choices": {
+          "a": "J’appelle l’adulte.",
+          "b": "Je vérifie moi-même la nappe de la caméra.",
+          "c": "Je relance la commande dix fois."
+        },
+        "explanation": "La leçon le dit : avec ce message, tu appelles l’adulte. Tu ne touches ni la nappe ni la caméra : c’est l’adulte qui les vérifie, Pi éteint et débranché. Relancer dix fois ne répare rien."
+      },
+      "en": {
+        "prompt": "The Terminal writes ERROR: *** no cameras available ***. What do you do?",
+        "choices": {
+          "a": "I call the adult.",
+          "b": "I check the camera’s ribbon cable myself.",
+          "c": "I run the command again ten times."
+        },
+        "explanation": "The lesson says so: with this message, you call the adult. You touch neither the ribbon cable nor the camera: the adult checks them, with the Pi off and unplugged. Running it ten times repairs nothing."
+      }
+    }
+  ]
+}

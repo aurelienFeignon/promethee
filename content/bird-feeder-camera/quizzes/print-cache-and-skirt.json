@@ -1,0 +1,69 @@
+{
+  "module": "my-camera",
+  "lesson": "print-cache-and-skirt",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu regardes par un tube de papier long, puis court. Avec le tube long, que vois-tu ?",
+        "choices": {
+          "a": "Plus large.",
+          "b": "Moins large.",
+          "c": "Exactement pareil."
+        },
+        "explanation": "Avec le tube long, tu vois moins large. Le cache fait pareil pour la caméra : il l’aide à ne pas voir autour de la mangeoire, et les photos d’essai le vérifient. Un tube plus long ne montre jamais plus large."
+      },
+      "en": {
+        "prompt": "You look through a long paper tube, then a short one. With the long tube, what do you see?",
+        "choices": {
+          "a": "Wider.",
+          "b": "Less wide.",
+          "c": "Exactly the same."
+        },
+        "explanation": "With the long tube, you see less wide. The hood does the same for the camera: it helps it not to see around the feeder, and the test photos check it. A longer tube never shows wider."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "La machine imprime. Que fais-tu ?",
+        "choices": {
+          "a": "Porte fermée, mains dehors : je regarde sans toucher.",
+          "b": "J’ouvre la porte pour mieux voir la buse.",
+          "c": "J’appuie sur l’écran pour voir le temps qui reste."
+        },
+        "explanation": "Porte fermée, mains dehors, pendant que la machine chauffe ou imprime : elle brûle et elle bouge. C’est l’adulte qui ouvre la porte et qui touche l’écran."
+      },
+      "en": {
+        "prompt": "The machine is printing. What do you do?",
+        "choices": {
+          "a": "Door closed, hands outside: I watch without touching.",
+          "b": "I open the door to see the nozzle better.",
+          "c": "I press the screen to see the time left."
+        },
+        "explanation": "Door closed, hands outside, while the machine heats or prints: it burns and it moves. The adult opens the door and touches the screen."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi le cache et la jupe sont-ils noirs et mats ?",
+        "choices": {
+          "a": "Parce que le noir imprime plus vite.",
+          "b": "Parce que c’est la couleur que tu as choisie.",
+          "c": "Parce qu’ils absorbent la lumière et ne font pas de reflet."
+        },
+        "explanation": "Le cache et la jupe sont noirs et mats : ils absorbent la lumière et ne font pas de reflet. Le noir n’imprime pas plus vite, et ta couleur, tu la choisis pour le socle, qui ne touche pas la vue."
+      },
+      "en": {
+        "prompt": "Why are the hood and the skirt matt black?",
+        "choices": {
+          "a": "Because black prints faster.",
+          "b": "Because it is the colour you chose.",
+          "c": "Because they absorb light and make no reflection."
+        },
+        "explanation": "The hood and the skirt are matt black: they absorb light and make no reflection. Black does not print faster, and your colour is for the base, which does not touch the view."
+      }
+    }
+  ]
+}

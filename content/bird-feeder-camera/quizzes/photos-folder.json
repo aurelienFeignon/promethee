@@ -1,0 +1,69 @@
+{
+  "module": "photo-program",
+  "lesson": "photos-folder",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "À quoi sert la ligne os.chdir(…) ?",
+        "choices": {
+          "a": "À créer le dossier photos.",
+          "b": "À faire travailler le programme dans son dossier, feeder.",
+          "c": "À effacer les anciennes photos."
+        },
+        "explanation": "os.chdir fait travailler le programme dans son dossier, feeder : où qu’on le lance, photos/ veut dire le dossier photos de feeder. Elle ne crée pas photos, tu l’as créé toi-même, et elle n’efface rien."
+      },
+      "en": {
+        "prompt": "What is the line os.chdir(…) for?",
+        "choices": {
+          "a": "To create the photos folder.",
+          "b": "To make the program work in its folder, feeder.",
+          "c": "To delete the old photos."
+        },
+        "explanation": "os.chdir makes the program work in its folder, feeder: wherever it is run, photos/ means feeder’s photos folder. It does not create photos, you created it yourself, and it deletes nothing."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Quel début de nom peux-tu choisir ?",
+        "choices": {
+          "a": "Ton prénom, pour reconnaître tes photos.",
+          "b": "Un mot en minuscules, sans accent ni espace, comme bird.",
+          "c": "Oiseau Bleu, avec une majuscule et un espace."
+        },
+        "explanation": "Le début des noms s’écrit en minuscules, sans accent, sans espace, sans prénom, par exemple bird, oiseau ou mangeoire. Ton prénom, jamais, et Oiseau Bleu a une majuscule et un espace."
+      },
+      "en": {
+        "prompt": "Which name start can you choose?",
+        "choices": {
+          "a": "Your first name, to recognise your photos.",
+          "b": "A word in lower case, with no accent or space, like bird.",
+          "c": "Blue Bird, with capitals and a space."
+        },
+        "explanation": "The names’ start is written in lower case, with no accent, no space, no first name, for example bird, robin or feeder. Your first name, never, and Blue Bird has capitals and a space."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Ton programme écrit FileNotFoundError. Que vérifies-tu ?",
+        "choices": {
+          "a": "Que le dossier photos est bien dans feeder.",
+          "b": "Que la caméra est bien branchée.",
+          "c": "Que le Pi a la bonne heure."
+        },
+        "explanation": "La leçon le dit : avec FileNotFoundError, vérifie que photos est dans feeder. Le programme ne trouve pas le dossier où ranger la photo. Une caméra débranchée donne une erreur de caméra, et l’heure ne change pas le nom du dossier."
+      },
+      "en": {
+        "prompt": "Your program writes FileNotFoundError. What do you check?",
+        "choices": {
+          "a": "That the photos folder is in feeder.",
+          "b": "That the camera is plugged in.",
+          "c": "That the Pi has the right time."
+        },
+        "explanation": "The lesson says so: with FileNotFoundError, check that photos is in feeder. The program cannot find the folder to put the photo in. An unplugged camera gives a camera error, and the time does not change the folder’s name."
+      }
+    }
+  ]
+}

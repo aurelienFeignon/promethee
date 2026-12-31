@@ -1,0 +1,69 @@
+{
+  "module": "my-camera",
+  "lesson": "what-the-camera-sees",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Qu’est-ce que la caméra a le droit de voir ?",
+        "choices": {
+          "a": "La mangeoire, les oiseaux, et derrière eux un mur, une haie de chez toi ou le ciel.",
+          "b": "La rue, si elle est jolie.",
+          "c": "La fenêtre d’en face, si elle est loin."
+        },
+        "explanation": "La caméra a le droit de voir la mangeoire, les oiseaux, et derrière eux un mur, une haie de chez toi ou le ciel. La rue et la fenêtre d’un voisin, jamais, même jolies ou loin : les gens qui passent n’ont pas dit oui."
+      },
+      "en": {
+        "prompt": "What is the camera allowed to see?",
+        "choices": {
+          "a": "The feeder, the birds, and behind them a wall, a hedge of your home or the sky.",
+          "b": "The street, if it is pretty.",
+          "c": "The window opposite, if it is far away."
+        },
+        "explanation": "The camera is allowed to see the feeder, the birds, and behind them a wall, a hedge of your home or the sky. The street and a neighbour’s window, never, even pretty or far away: people walking by have not said yes."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Qui place et règle la caméra ?",
+        "choices": {
+          "a": "Toi, comme tu veux.",
+          "b": "L’adulte : c’est la règle principale.",
+          "c": "Celui qui a le meilleur dessin."
+        },
+        "explanation": "C’est l’adulte qui place et règle la caméra : c’est la règle principale. Toi, tu regardes les photos d’essai avec lui et tu dis ce que tu vois, et tu ne tournes jamais la caméra."
+      },
+      "en": {
+        "prompt": "Who places and sets the camera?",
+        "choices": {
+          "a": "You, as you like.",
+          "b": "The adult: it is the main rule.",
+          "c": "Whoever has the best drawing."
+        },
+        "explanation": "The adult places and sets the camera: that is the main rule. You look at the test photos with them and say what you see, and you never turn the camera."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Une photo ne montre qu’un bel oiseau. Que peut-on en faire ?",
+        "choices": {
+          "a": "La publier sur Internet.",
+          "b": "L’envoyer à un ami.",
+          "c": "La garder sur le Pi, sans la publier ni l’envoyer."
+        },
+        "explanation": "Les photos restent sur le Pi : rien n’est publié ni envoyé, pas même un oiseau. Ni Internet, ni message à un ami."
+      },
+      "en": {
+        "prompt": "A photo shows only a beautiful bird. What can we do with it?",
+        "choices": {
+          "a": "Publish it on the internet.",
+          "b": "Send it to a friend.",
+          "c": "Keep it on the Pi, without publishing or sending it."
+        },
+        "explanation": "The photos stay on the Pi: nothing is published or sent, not even a bird. No internet, no message to a friend."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "session-program",
+  "lesson": "my-photo-session",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ta séance dure 10 minutes, avec 30 secondes d’écart. Combien de photos au plus ?",
+        "choices": {
+          "a": "10",
+          "b": "20",
+          "c": "300"
+        },
+        "explanation": "minutes × 60 ÷ écart : 10 × 60 ÷ 30 = 20 photos au plus. 10 est le nombre de minutes, et 300 oublie de diviser par l’écart."
+      },
+      "en": {
+        "prompt": "Your session lasts 10 minutes, with a 30-second gap. How many photos at most?",
+        "choices": {
+          "a": "10",
+          "b": "20",
+          "c": "300"
+        },
+        "explanation": "minutes × 60 ÷ gap: 10 × 60 ÷ 30 = 20 photos at most. 10 is the number of minutes, and 300 forgets to divide by the gap."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pendant la séance, que fais-tu ?",
+        "choices": {
+          "a": "J’observe par la vitre avec mon carnet, sans regarder l’écran.",
+          "b": "Je regarde l’écran pour voir chaque photo.",
+          "c": "Je laisse le programme tourner et je vais jouer dans ma chambre."
+        },
+        "explanation": "Pendant la séance, c’est toi qui observes : tu regardes la mangeoire par la vitre, avec ton carnet, sans regarder l’écran. Le programme n’affiche pas les photos, et la séance se fait avec l’adulte à côté de toi, pas pendant que tu joues ailleurs."
+      },
+      "en": {
+        "prompt": "During the session, what do you do?",
+        "choices": {
+          "a": "I watch through the window with my notebook, without looking at the screen.",
+          "b": "I watch the screen to see each photo.",
+          "c": "I let the program run and go and play in my bedroom."
+        },
+        "explanation": "During the session, you are the one watching: you look at the feeder through the window, with your notebook, without looking at the screen. The program does not show the photos, and the session takes place with the adult next to you, not while you play elsewhere."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pendant ta séance, tu vois quelqu’un dehors près de la mangeoire. Que fais-tu ?",
+        "choices": {
+          "a": "Je continue : il partira.",
+          "b": "Je cache la caméra avec ma main.",
+          "c": "Je le dis à l’adulte, qui arrête le programme."
+        },
+        "explanation": "La leçon le dit : tu le dis à l’adulte, il arrête le programme. La caméra ne doit pas photographier une personne. Continuer, non, et tu ne touches pas la caméra."
+      },
+      "en": {
+        "prompt": "During your session, you see someone outside near the feeder. What do you do?",
+        "choices": {
+          "a": "I carry on: they will leave.",
+          "b": "I cover the camera with my hand.",
+          "c": "I tell the adult, who stops the program."
+        },
+        "explanation": "The lesson says so: you tell the adult, they stop the program. The camera must not photograph a person. Carrying on, no, and you do not touch the camera."
+      }
+    }
+  ]
+}

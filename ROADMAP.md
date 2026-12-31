@@ -209,6 +209,8 @@ Le 31/12, le parcours « Ma micro:bit arrose ma plante » (`content/plant-wateri
 
 Le 31/12, le parcours « Ma mini-borne d’arcade » (`content/pi-arcade/`, 23 leçons, Raspberry Pi 3 et Pygame Zero) suit le même chemin : étudié, relu (pédagogie, sécurité, faits) puis contre-relu après chaque redécoupage, versé sans publication ni figure ; ses décisions par défaut (âge, nombre de leçons, retrait de l’attente de 2 s) attendent Aurélien, ses essais réels et ses relectures santé sont listés dans son README.
 
+Le 31/12 aussi, le parcours « Les oiseaux de ma fenêtre » (`content/bird-feeder-camera/`, 20 leçons) suit le même chemin, sans publication ni figure. Ses cinq premières leçons se font sans caméra : mangeoire de fenêtre, hygiène, clé d’identification, comptage national. Les quinze suivantes ajoutent la caméra du Pi 3 derrière la vitre fermée, sans réseau ni son, avec un tri des photos fait avec l’adulte. Cette partie caméra est retirée en entier si la règle « pas de caméra » du 28/12 est maintenue. Ses décisions par défaut (caméra, âge, nombre de leçons), ses essais réels et ses relectures santé sont listés dans son README.
+
 | Tranche                                      | État                                           |
 | -------------------------------------------- | ---------------------------------------------- |
 | T0                                           | Rédigée, à relire par Aurélien                 |

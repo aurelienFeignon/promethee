@@ -1,0 +1,69 @@
+{
+  "module": "session-program",
+  "lesson": "my-sentences",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi ta phrase de fin vient-elle sous camera.close() ?",
+        "choices": {
+          "a": "Elle s’écrit quand la séance est finie et la caméra libérée.",
+          "b": "Elle ferme la caméra.",
+          "c": "Python refuse un print avant close()."
+        },
+        "explanation": "Placée sous camera.close(), la phrase de fin s’écrit une seule fois, quand les photos sont finies et la caméra libérée. print écrit une phrase ; il ne ferme pas la caméra, et Python accepte un print n’importe où."
+      },
+      "en": {
+        "prompt": "Why does your closing sentence come under camera.close()?",
+        "choices": {
+          "a": "It is written when the session is over and the camera freed.",
+          "b": "It closes the camera.",
+          "c": "Python refuses a print before close()."
+        },
+        "explanation": "Placed under camera.close(), the closing sentence is written once, when the photos are over and the camera is freed. print writes a sentence; it does not close the camera, and Python accepts a print anywhere."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Dans ta phrase de début, que peux-tu changer ?",
+        "choices": {
+          "a": "Le mot SESSION_MINUTES.",
+          "b": "Les mots entre guillemets.",
+          "c": "Rien du tout."
+        },
+        "explanation": "Tu peux changer les mots entre guillemets, sans toucher à SESSION_MINUTES : c’est lui qui écrit ta durée. Changer SESSION_MINUTES casserait la ligne, et les mots entre guillemets sont à toi."
+      },
+      "en": {
+        "prompt": "In your starting sentence, what can you change?",
+        "choices": {
+          "a": "The word SESSION_MINUTES.",
+          "b": "The words in quotation marks.",
+          "c": "Nothing at all."
+        },
+        "explanation": "You may change the words in quotation marks, without touching SESSION_MINUTES: it is what writes your length. Changing SESSION_MINUTES would break the line, and the words in quotation marks are yours."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Le programme compte-t-il tes photos ?",
+        "choices": {
+          "a": "Oui, il affiche leur nombre à la fin.",
+          "b": "Oui, il fait un bruit à chaque oiseau.",
+          "c": "Non : il n’écrit que mes deux phrases, au début et à la fin."
+        },
+        "explanation": "Ton programme n’écrit que tes deux phrases ; la caméra peut ajouter des lignes techniques au démarrage, mais aucune ne compte tes photos. Il n’affiche aucun nombre et ne fait aucun bruit : pas d’alerte, pas de compteur."
+      },
+      "en": {
+        "prompt": "Does the program count your photos?",
+        "choices": {
+          "a": "Yes, it shows their number at the end.",
+          "b": "Yes, it makes a sound for each bird.",
+          "c": "No: it only writes my two sentences, at the start and at the end."
+        },
+        "explanation": "Your program writes only your two sentences; the camera may add technical lines at start-up, but none counts your photos. It shows no number and makes no sound: no alert, no counter."
+      }
+    }
+  ]
+}

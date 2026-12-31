@@ -1,0 +1,69 @@
+{
+  "module": "my-camera",
+  "lesson": "connect-camera",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Quand branche-t-on la nappe de la caméra ?",
+        "choices": {
+          "a": "Toujours Pi débranché.",
+          "b": "Pi allumé, pour voir tout de suite si ça marche.",
+          "c": "Quand l’écran est en veille."
+        },
+        "explanation": "On branche toujours la caméra Pi débranché : l’adulte te montre le câble micro-USB, débranché, dans sa main. Pi allumé ou en veille, le Pi est sous tension."
+      },
+      "en": {
+        "prompt": "When do we plug in the camera’s ribbon cable?",
+        "choices": {
+          "a": "Always with the Pi unplugged.",
+          "b": "With the Pi on, to see straight away if it works.",
+          "c": "When the screen is asleep."
+        },
+        "explanation": "We always connect the camera with the Pi unplugged: the adult shows you the micro USB cable, unplugged, in their hand. On or asleep, the Pi is powered."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Comment reconnais-tu le bon connecteur ?",
+        "choices": {
+          "a": "C’est le plus proche de l’écran.",
+          "b": "Je lis CAMERA, imprimé à côté.",
+          "c": "Je prends le premier libre."
+        },
+        "explanation": "Les deux prises plates se ressemblent : tu lis les lettres imprimées à côté, CAMERA pour la caméra, DISPLAY pour l’écran. La place ou le premier libre ne suffisent pas."
+      },
+      "en": {
+        "prompt": "How do you recognise the right connector?",
+        "choices": {
+          "a": "It is the one nearest the screen.",
+          "b": "I read CAMERA, printed next to it.",
+          "c": "I take the first free one."
+        },
+        "explanation": "The two flat sockets look alike: you read the letters printed next to them, CAMERA for the camera, DISPLAY for the screen. The position or the first free one is not enough."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Côté Pi, où regardent les contacts de métal de la nappe ?",
+        "choices": {
+          "a": "Vers le loquet.",
+          "b": "N’importe où, la nappe marche dans les deux sens.",
+          "c": "À l’opposé du loquet."
+        },
+        "explanation": "Côté Pi, les contacts de métal regardent à l’opposé du loquet, et l’adulte vérifie avant tout allumage. La nappe ne marche pas dans les deux sens."
+      },
+      "en": {
+        "prompt": "On the Pi side, which way do the ribbon cable’s metal contacts face?",
+        "choices": {
+          "a": "Towards the flap.",
+          "b": "Anywhere, the ribbon works both ways.",
+          "c": "Away from the flap."
+        },
+        "explanation": "On the Pi side, the metal contacts face away from the flap, and the adult checks before any switch-on. The ribbon cable does not work both ways."
+      }
+    }
+  ]
+}

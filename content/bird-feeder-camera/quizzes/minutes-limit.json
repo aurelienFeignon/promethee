@@ -1,0 +1,69 @@
+{
+  "module": "session-program",
+  "lesson": "minutes-limit",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu écris SESSION_MINUTES = 1000. Que vaut minutes ?",
+        "choices": {
+          "a": "1000",
+          "b": "15",
+          "c": "0"
+        },
+        "explanation": "min() garde le plus petit de deux nombres : entre 1000 et le plafond de 15, il garde 15. La console écrit ta phrase avec 15 minutes. Ce n’est ni 1000, ni 0."
+      },
+      "en": {
+        "prompt": "You write SESSION_MINUTES = 1000. What is minutes worth?",
+        "choices": {
+          "a": "1000",
+          "b": "15",
+          "c": "0"
+        },
+        "explanation": "min() keeps the smaller of two numbers: between 1000 and the limit of 15, it keeps 15. The Shell writes your sentence with 15 minutes. It is neither 1000 nor 0."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que fait Python d’une ligne qui commence par # ?",
+        "choices": {
+          "a": "Il l’exécute en premier.",
+          "b": "Il affiche une erreur.",
+          "c": "Il ne la lit pas : c’est un commentaire pour les humains."
+        },
+        "explanation": "Une ligne qui commence par # est un commentaire : Python ne la lit pas, elle parle aux humains. Elle n’est pas exécutée, ni en premier ni après, et elle ne cause pas d’erreur."
+      },
+      "en": {
+        "prompt": "What does Python do with a line that starts with #?",
+        "choices": {
+          "a": "It runs it first.",
+          "b": "It shows an error.",
+          "c": "It skips it: it is a comment for humans."
+        },
+        "explanation": "A line that starts with # is a comment: Python skips it, it speaks to humans. It is not run, first or later, and it causes no error."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Qui change MAX_SESSION_MINUTES, MIN_GAP_SECONDS et MAX_GAP_SECONDS ?",
+        "choices": {
+          "a": "Toi, si tu veux plus de photos.",
+          "b": "Le programme, de lui-même.",
+          "c": "Seulement avec l’adulte : ce sont ses réglages."
+        },
+        "explanation": "MAX_SESSION_MINUTES, MIN_GAP_SECONDS et MAX_GAP_SECONDS sont les réglages de l’adulte : on ne les change qu’avec lui, comme le dit le commentaire de l’adulte. Toi, tu choisis tes réglages sous ses plafonds, et le programme ne les change jamais."
+      },
+      "en": {
+        "prompt": "Who changes MAX_SESSION_MINUTES, MIN_GAP_SECONDS and MAX_GAP_SECONDS?",
+        "choices": {
+          "a": "You, if you want more photos.",
+          "b": "The program, by itself.",
+          "c": "Only with the adult: they are their settings."
+        },
+        "explanation": "MAX_SESSION_MINUTES, MIN_GAP_SECONDS and MAX_GAP_SECONDS are the adult’s settings: they are changed only with them, as the adult’s comment says. You choose your settings under their limits, and the program never changes them."
+      }
+    }
+  ]
+}

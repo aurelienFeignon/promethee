@@ -1,0 +1,69 @@
+{
+  "module": "after-the-session",
+  "lesson": "sort-with-the-adult",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Une photo montre un bout de bras. Que se passe-t-il ?",
+        "choices": {
+          "a": "L’adulte l’efface tout de suite.",
+          "b": "Je la garde si l’oiseau est beau.",
+          "c": "Je la mets de côté pour plus tard."
+        },
+        "explanation": "Une personne, même un bout de bras ou un reflet : l’adulte l’efface tout de suite. Ce n’est pas un choix, même si l’oiseau est beau, et on ne la garde pas pour plus tard."
+      },
+      "en": {
+        "prompt": "A photo shows a bit of an arm. What happens?",
+        "choices": {
+          "a": "The adult deletes it straight away.",
+          "b": "I keep it if the bird is beautiful.",
+          "c": "I put it aside for later."
+        },
+        "explanation": "A person, even a bit of an arm or a reflection: the adult deletes it straight away. It is not a choice, even if the bird is beautiful, and we do not keep it for later."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi faut-il aussi vider la corbeille ?",
+        "choices": {
+          "a": "Pour que l’écran soit plus clair.",
+          "b": "Sans cela, les photos effacées sont encore là.",
+          "c": "Ce n’est pas utile, Mettre à la corbeille suffit."
+        },
+        "explanation": "Effacer une photo veut dire : la supprimer, puis vider la corbeille, où elle attendait encore. Sans cela, les photos effacées sont encore dans la corbeille. L’écran n’y change rien, et Mettre à la corbeille ne suffit pas."
+      },
+      "en": {
+        "prompt": "Why must the wastebasket be emptied too?",
+        "choices": {
+          "a": "So that the screen is clearer.",
+          "b": "Without that, the deleted photos are still there.",
+          "c": "It is not needed, Move to Wastebasket is enough."
+        },
+        "explanation": "Deleting a photo means: delete it, then empty the wastebasket, where it was still waiting. Without that, the deleted photos are still in the wastebasket. The screen has nothing to do with it, and Move to Wastebasket is not enough."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Quand le tri a-t-il lieu ?",
+        "choices": {
+          "a": "Le lendemain, quand j’ai le temps.",
+          "b": "Le soir, dans ma chambre.",
+          "c": "Juste après la séance, avec l’adulte."
+        },
+        "explanation": "Tu tries tes photos tout de suite après la séance, avec l’adulte. Pas le lendemain : une photo à effacer ne doit pas attendre. Et jamais dans la chambre, ni le soir avant le coucher."
+      },
+      "en": {
+        "prompt": "When does the sorting take place?",
+        "choices": {
+          "a": "The next day, when I have time.",
+          "b": "In the evening, in my bedroom.",
+          "c": "Straight after the session, with the adult."
+        },
+        "explanation": "You sort your photos straight after the session, with the adult. Not the next day: a photo to delete must not wait. And never in the bedroom, nor in the evening before bedtime."
+      }
+    }
+  ]
+}

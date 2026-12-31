@@ -1,0 +1,69 @@
+{
+  "module": "photo-program",
+  "lesson": "open-the-camera",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "À quoi sert camera.close() ?",
+        "choices": {
+          "a": "À libérer la caméra.",
+          "b": "À fermer Thonny.",
+          "c": "À effacer la photo."
+        },
+        "explanation": "close() libère la caméra, pour qu’un autre lancement puisse s’en servir. Thonny reste ouvert, et close() n’efface rien."
+      },
+      "en": {
+        "prompt": "What is camera.close() for?",
+        "choices": {
+          "a": "To free the camera.",
+          "b": "To close Thonny.",
+          "c": "To delete the photo."
+        },
+        "explanation": "close() frees the camera, so that another run can use it. Thonny stays open, and close() deletes nothing."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Que veut dire PHOTO_SIZE = (2304, 1296) ?",
+        "choices": {
+          "a": "Le programme prend 2304 photos.",
+          "b": "La photo fait 2304 pixels de large et 1296 de haut.",
+          "c": "La photo fait 2304 mm sur 1296 mm."
+        },
+        "explanation": "PHOTO_SIZE est la taille de la photo, en pixels : 2304 de large et 1296 de haut. Ce n’est pas un nombre de photos, et ce ne sont pas des millimètres."
+      },
+      "en": {
+        "prompt": "What does PHOTO_SIZE = (2304, 1296) mean?",
+        "choices": {
+          "a": "The program takes 2304 photos.",
+          "b": "The photo is 2304 pixels wide and 1296 high.",
+          "c": "The photo is 2304 mm by 1296 mm."
+        },
+        "explanation": "PHOTO_SIZE is the photo’s size, in pixels: 2304 wide and 1296 high. It is not a number of photos, and they are not millimetres."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "En bas de Thonny, des lignes rouges avec INFO ou WARN s’affichent. Qu’est-ce que c’est ?",
+        "choices": {
+          "a": "Une erreur : le programme est cassé.",
+          "b": "La caméra qui se présente, pas une erreur.",
+          "c": "Une photo prise en secret."
+        },
+        "explanation": "La leçon le dit : « c’est la caméra qui se présente, pas une erreur ». Le programme n’est pas cassé, et ces lignes ne prennent aucune photo : ton programme d’aujourd’hui n’en prend pas."
+      },
+      "en": {
+        "prompt": "At the bottom of Thonny, red lines with INFO or WARN show up. What are they?",
+        "choices": {
+          "a": "An error: the program is broken.",
+          "b": "The camera introducing itself, not an error.",
+          "c": "A photo taken in secret."
+        },
+        "explanation": "The lesson says so: “that is the camera introducing itself, not an error”. The program is not broken, and these lines take no photo: today’s program takes none."
+      }
+    }
+  ]
+}
