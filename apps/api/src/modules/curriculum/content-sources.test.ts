@@ -229,10 +229,11 @@ describe('workshop courses safety frame', () => {
 
       expect(source.audience).toEqual({ minAge })
       expect(lessons[0]?.slug).toBe(firstLesson)
+      const text = JSON.stringify(source)
       // The nozzle limit is 45 °C: the screen reads a probe, not the surface.
-      expect(JSON.stringify(source)).not.toMatch(/(?<!\d)50 °C/)
+      expect(text).not.toMatch(/(?<!\d)50 °C/)
       // 01 45 42 59 59 is the national poison control number since 2023.
-      expect(JSON.stringify(source)).not.toMatch(
+      expect(text).not.toMatch(
         /pas de numéro national unique|no single national number/,
       )
       for (const [locale, sheet] of [
@@ -271,6 +272,25 @@ describe('workshop courses safety frame', () => {
             ]),
           )
       }
+    },
+  )
+})
+
+describe('printer emergency sheet', () => {
+  it.each(['3d-printer-start', 'my-first-print', 'custom-object'])(
+    'gives the national poison control number in content/%s',
+    async (folder) => {
+      const source = await readRepoJson(
+        `content/${folder}/course.json`,
+        courseSourceSchema,
+      )
+      const [sheet] =
+        source.modules[0]?.lessons[0]?.translations.fr?.steps ?? []
+      const [sheetEn] =
+        source.modules[0]?.lessons[0]?.translations.en?.steps ?? []
+
+      expect(sheet?.instruction).toContain('01 45 42 59 59')
+      expect(sheetEn?.instruction).toContain('01 45 42 59 59')
     },
   )
 })

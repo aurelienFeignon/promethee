@@ -309,7 +309,7 @@ Les leçons 3 et 4 se font sur ordinateur ; les leçons 5 et 6 se font devant la
 
 La leçon 1 reprend la fiche de `my-first-print` dans l’étape « Pour l’adulte, avant la séance : la fiche d’urgence », avec trois différences :
 
-1. **Le numéro national.** La phrase « car il n’existe pas de numéro national unique » n’est pas recopiée, parce qu’elle est inexacte (décision 7). Le numéro national n’est pas encore ajouté (décision 7).
+1. **Le numéro national.** La phrase « car il n’existe pas de numéro national unique » n’est pas recopiée, parce qu’elle est inexacte. Le numéro national n’est pas encore ajouté (décision 7).
 2. **L’introduction.** Elle cite « Ma première impression » à côté de « Premiers pas avec l’imprimante 3D ».
 3. **La fin.** Elle renvoie aux trois lignes encre, placées dans une seconde étape, « Pour l’adulte, avant la séance : les lignes encre de la fiche d’urgence ». Cette coupure est nécessaire, car la fiche et les lignes encre dépassent ensemble 4000 caractères. Cette seconde étape contient :
    - les lignes **encre avalée**, **encre dans l’œil** et **encre sur la peau** (texte exact : voir « Relectures santé à faire », points 1 à 3) ;
@@ -317,7 +317,7 @@ La leçon 1 reprend la fiche de `my-first-print` dans l’étape « Pour l’adu
 
 Le résultat attendu de la leçon 1 vérifie que la fiche est affichée « avec ses lignes encre et la case du centre antipoison remplie », et l’étape allergie de la leçon 7 le revérifie avant d’ouvrir l’encreur.
 
-Le rinçage de 15 minutes et l’appel au centre antipoison ne valent que pour l’œil : ils ne sont pas prescrits pour une trace d’encre sur la peau. Une famille qui a déjà sa fiche papier y ajoute les trois lignes encre à la main. Sur cette fiche existante, la phrase sur le numéro national reste en place tant que la décision 7 n’est pas prise.
+Le rinçage de 15 minutes et l’appel au centre antipoison ne valent que pour l’œil : ils ne sont pas prescrits pour une trace d’encre sur la peau. Une famille qui a déjà sa fiche papier y ajoute les trois lignes encre à la main. Sur une fiche existante qui porte encore la phrase « il n’existe pas de numéro national unique », l’adulte la barre et écrit à côté le 01 45 42 59 59.
 
 ## Vie privée
 
@@ -363,7 +363,7 @@ Ligne appliquée par défaut, la plus prudente et la plus réversible : **1A 2A 
 6. **Lignes encre (6A)** : elles sont écrites dans ce parcours seulement (étape adulte de la leçon 1, ajout à la main sur la fiche papier). La fiche commune des autres parcours ne change pas. Leur publication suppose l’accord d’Aurélien sur leur texte (ADR 0003, « Gouvernance de la sécurité »).
 7. **Numéro national dans les parcours publiés (7B appliquée le 31/12, GO d’Aurélien)** :
    - La phrase « il n’existe pas de numéro national unique » était inexacte : le 01 45 42 59 59 est le numéro national des centres antipoison, qui transfère vers le centre le plus proche depuis le 12/10/2023.
-   - `my-first-print`, `3d-printer-start` et `custom-object` gardent la case du centre de la région et ajoutent « ou le 01 45 42 59 59, numéro national qui transfère vers le centre le plus proche ».
+   - `my-first-print`, `3d-printer-start` et `custom-object` gardent la case du centre de la région et demandent d’écrire à côté le 01 45 42 59 59, numéro national qui transfère vers le centre le plus proche, avec « le 15 d’abord » si la personne ne respire pas ou n’est pas consciente.
    - **À confirmer** : ajouter la même phrase à la fiche de ce parcours, qui ne recopie pas la phrase inexacte mais ne donne pas encore le numéro national.
 8. **Bibliothèque et photos (8A)** :
    - rien dans la bibliothèque, « Ma réalisation » reste vide, `tampon.gcode` et l’historique sont vérifiés après l’impression ;
