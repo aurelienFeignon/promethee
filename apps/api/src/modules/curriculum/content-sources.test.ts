@@ -231,6 +231,10 @@ describe('workshop courses safety frame', () => {
       expect(lessons[0]?.slug).toBe(firstLesson)
       // The nozzle limit is 45 °C: the screen reads a probe, not the surface.
       expect(JSON.stringify(source)).not.toMatch(/(?<!\d)50 °C/)
+      // 01 45 42 59 59 is the national poison control number since 2023.
+      expect(JSON.stringify(source)).not.toMatch(
+        /pas de numéro national unique|no single national number/,
+      )
       for (const [locale, sheet] of [
         ['fr', 'fiche d’urgence'],
         ['en', 'emergency sheet'],

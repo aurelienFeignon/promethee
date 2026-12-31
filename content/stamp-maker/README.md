@@ -309,7 +309,7 @@ Les leçons 3 et 4 se font sur ordinateur ; les leçons 5 et 6 se font devant la
 
 La leçon 1 reprend la fiche de `my-first-print` dans l’étape « Pour l’adulte, avant la séance : la fiche d’urgence », avec trois différences :
 
-1. **Le numéro national.** La phrase « car il n’existe pas de numéro national unique » n’est pas recopiée, parce qu’elle est inexacte (décision 7). Le numéro national n’est pas ajouté.
+1. **Le numéro national.** La phrase « car il n’existe pas de numéro national unique » n’est pas recopiée, parce qu’elle est inexacte (décision 7). Le numéro national n’est pas encore ajouté (décision 7).
 2. **L’introduction.** Elle cite « Ma première impression » à côté de « Premiers pas avec l’imprimante 3D ».
 3. **La fin.** Elle renvoie aux trois lignes encre, placées dans une seconde étape, « Pour l’adulte, avant la séance : les lignes encre de la fiche d’urgence ». Cette coupure est nécessaire, car la fiche et les lignes encre dépassent ensemble 4000 caractères. Cette seconde étape contient :
    - les lignes **encre avalée**, **encre dans l’œil** et **encre sur la peau** (texte exact : voir « Relectures santé à faire », points 1 à 3) ;
@@ -361,11 +361,10 @@ Ligne appliquée par défaut, la plus prudente et la plus réversible : **1A 2A 
    - Les `minutes` vont de 15 à 18, avec `maxMinutes: 18` dans le test.
    - Le repli « leçons de 20 minutes » sans découpe est **écarté** : il aurait laissé l’impression et la mousse au-delà de l’attention d’un enfant de 10 ans, et le texte de sécurité ne se raccourcit jamais pour gagner du temps.
 6. **Lignes encre (6A)** : elles sont écrites dans ce parcours seulement (étape adulte de la leçon 1, ajout à la main sur la fiche papier). La fiche commune des autres parcours ne change pas. Leur publication suppose l’accord d’Aurélien sur leur texte (ADR 0003, « Gouvernance de la sécurité »).
-7. **Numéro national dans les parcours publiés (7A appliquée, 7B recommandée)** :
-   - La phrase « il n’existe pas de numéro national unique » est inexacte. Le 01 45 42 59 59 est présenté par les centres antipoison comme leur numéro national. Depuis le 12/10/2023, ils le gèrent eux-mêmes, et il transfère l’appel vers le centre le plus proche.
-   - La phrase reste dans les JSON publiés de `my-first-print`, `3d-printer-start` et `custom-object`. Ce brouillon ne la recopie pas et n’ajoute pas le numéro.
-   - **7B, recommandée avant la publication de `stamp-maker`** : une tranche de correction relue de ces parcours. Elle garde la case du centre de la région et ajoute « ou 01 45 42 59 59, numéro national qui transfère vers le centre le plus proche ». Ce brouillon serait aligné dans la même tranche.
-   - 7C (le seul numéro national) ferait perdre le numéro direct du centre régional.
+7. **Numéro national dans les parcours publiés (7B appliquée le 31/12, GO d’Aurélien)** :
+   - La phrase « il n’existe pas de numéro national unique » était inexacte : le 01 45 42 59 59 est le numéro national des centres antipoison, qui transfère vers le centre le plus proche depuis le 12/10/2023.
+   - `my-first-print`, `3d-printer-start` et `custom-object` gardent la case du centre de la région et ajoutent « ou le 01 45 42 59 59, numéro national qui transfère vers le centre le plus proche ».
+   - **À confirmer** : ajouter la même phrase à la fiche de ce parcours, qui ne recopie pas la phrase inexacte mais ne donne pas encore le numéro national.
 8. **Bibliothèque et photos (8A)** :
    - rien dans la bibliothèque, « Ma réalisation » reste vide, `tampon.gcode` et l’historique sont vérifiés après l’impression ;
    - les photos sont facultatives, de l’objet seul, sur l’appareil de l’adulte.
