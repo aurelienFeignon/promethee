@@ -317,7 +317,7 @@ La leçon 1 reprend la fiche de `my-first-print` dans l’étape « Pour l’adu
 
 Le résultat attendu de la leçon 1 vérifie que la fiche est affichée « avec ses lignes encre et la case du centre antipoison remplie », et l’étape allergie de la leçon 7 le revérifie avant d’ouvrir l’encreur.
 
-Le rinçage de 15 minutes et l’appel au centre antipoison ne valent que pour l’œil : ils ne sont pas prescrits pour une trace d’encre sur la peau. Une famille qui a déjà sa fiche papier y ajoute les trois lignes encre à la main. Sur une fiche existante qui porte encore la phrase « il n’existe pas de numéro national unique », l’adulte la barre et écrit à côté le 01 45 42 59 59.
+Le rinçage de 15 minutes et l’appel au centre antipoison ne valent que pour l’œil : ils ne sont pas prescrits pour une trace d’encre sur la peau. Une famille qui a déjà sa fiche papier y ajoute les trois lignes encre à la main. Sur une fiche existante, le numéro national se complète selon la décision 7 de ce parcours.
 
 ## Vie privée
 

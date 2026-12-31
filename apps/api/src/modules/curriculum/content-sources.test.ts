@@ -284,13 +284,14 @@ describe('printer emergency sheet', () => {
         `content/${folder}/course.json`,
         courseSourceSchema,
       )
-      const [sheet] =
-        source.modules[0]?.lessons[0]?.translations.fr?.steps ?? []
-      const [sheetEn] =
-        source.modules[0]?.lessons[0]?.translations.en?.steps ?? []
+      const lesson = source.modules[0]?.lessons[0]
 
-      expect(sheet?.instruction).toContain('01 45 42 59 59')
-      expect(sheetEn?.instruction).toContain('01 45 42 59 59')
+      for (const locale of ['fr', 'en'] as const) {
+        expect(
+          lesson?.translations[locale]?.steps[0]?.instruction,
+          locale,
+        ).toContain('01 45 42 59 59')
+      }
     },
   )
 })
