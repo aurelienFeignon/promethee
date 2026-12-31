@@ -1,11 +1,6 @@
 # Mon tampon (`stamp-maker`)
 
-Statut : **brouillon, non publié**. Avant toute publication, il faut :
-
-- les relectures `pedagogy-reviewer`, `safety-reviewer` et `fact-checker` ;
-- la relecture santé des lignes encre ;
-- des essais sur la Centauri Carbon 2 avec l’encreur réel ;
-- le GO d’Aurélien.
+Statut : **brouillon, non publié**, après relectures pédagogie et sécurité, contre-relectures et contrôles ciblés ; l’étude et les lignes encre ont été vérifiées par fact-checker. Avant toute publication : relecture santé (voir plus bas), essais sur la CC2 avec l’encreur réel et GO d’Aurélien.
 
 Les notes de travail (études, vérification, synthèse) sont hors dépôt, dans `~/.cache/promethee-autonome/` (dossier `stamp-maker/` et fichier `stamp-maker-etude.md`).
 
@@ -57,15 +52,11 @@ Chaque leçon suit la forme de `custom-object` :
 5. « Garder la preuve » ;
 6. « Vérifier le résultat », qui commence par « Résultat attendu. » et finit par une question « Raconte » non notée.
 
-Quelques leçons ont en plus des étapes adultes :
-
-- la leçon 1 commence par quatre étapes « Pour l’adulte, avant la séance » : la fiche d’urgence, ses lignes encre, le matériel et l’atelier ;
-- les leçons 6, 7 et 11 ont chacune une étape adulte avant la séance : l’asthme (6), décoller les blocs (7), préparer le papier et son rôle (11) ;
-- les leçons 7, 9 et 11 ont, juste avant « Objectif », l’étape « Pour l’adulte, avant d’ouvrir l’encreur : la question allergie » ; la leçon 10 a la variante « Pour l’adulte, avant de toucher les tampons encrés : la question allergie ». Ces étapes comptent dans la durée.
+Les leçons 7, 9, 10 et 11 ouvrent sur la question allergie (voir « Sécurité › Encre »).
 
 Dans la leçon 6, deux étapes portent sur la sécurité :
 
-- « Sécurité : avant de lancer », courte, vient en 2ᵉ position, juste après « Objectif » et avant le lancement : écran, tôle, porte, mains, adulte devant la machine, pas d’écran ni de bouton pour l’enfant, conduite fumée et flamme ;
+- « Sécurité : avant de lancer », courte, juste après « Objectif » ;
 - « Sécurité : porte fermée, l’adulte aux commandes », le cadre complet lu en leçon 5, est relu pendant la chauffe. L’« Objectif » de la leçon 6 annonce cet ordre.
 
 Les leçons 5 et 6 se suivent le même jour, avec une courte pause possible entre les deux. L’écran est revenu à l’accueil, et personne ne touche la machine pendant la pause. Au retour, si l’écran montre une impression en cours, l’adulte l’arrête et suit l’étape « Si la première couche se décolle » de la leçon 6 : cela compte comme la seule relance du jour. Si elles sont faites à des jours différents, la leçon 6 demande de refaire d’abord la leçon 5.
@@ -128,21 +119,7 @@ Aucune leçon de ce parcours n’ouvre un outil (`printLessonPaths`, `circuitLes
 
 ### Entrée du test
 
-À ajouter par le développeur à la livraison, dans le bloc « workshop courses safety frame » de `apps/api/src/modules/curriculum/content-sources.test.ts` :
-
-```ts
-{
-  folder: 'stamp-maker',
-  firstLesson: 'my-stamp-idea',
-  maxMinutes: 18,
-  minAge: 10,
-  // No circuit in this course: the conduct is not checked.
-  conductExcept: null,
-},
-```
-
-- `maxMinutes: 18` : c’est le plafond retenu pour ce parcours. Les `minutes` du parcours vont de 15 à 18.
-- `conductExcept: null` : sans circuit, la conduite électrique n’est pas vérifiée. Les conduites d’arrêt de l’imprimante et les conduites encre ne sont donc pas contrôlées par le test : elles reposent sur les relectures, comme pour `my-first-print`.
+Le bloc « workshop courses safety frame » de `apps/api/src/modules/curriculum/content-sources.test.ts` vérifie le parcours avec `maxMinutes: 18` et `conductExcept: null` : sans circuit, les conduites d’arrêt de l’imprimante et les conduites encre reposent sur les relectures, comme pour `my-first-print`.
 
 ## Durées
 
@@ -172,37 +149,34 @@ En leçon 5, le cadre de l’imprimante est compté à 90 mots par minute (envir
 
 En leçon 6, trois étapes se lisent pendant la chauffe : le cadre complet, « La première couche » et « Si la première couche se décolle ». On les compte à 90 mots par minute (environ 6,5 min en FR, 6,6 en EN), et on retient le plus long de deux temps : cette lecture ou la chauffe (5 min). La Sécurité courte, lue avant le lancement, est comptée à 100 mots par minute avec le reste de la leçon.
 
-Pour garder la leçon 6 sous 17,5 minutes sans toucher au texte de sécurité, deux contenus sont passés en leçon 5, qui avait de la marge :
-
-- trouver `tampon.gcode` dans `Fichiers › USB`, avec la conduite « fichier absent » ;
-- noter la durée prévue et la comparer à la prédiction, y compris la question « Raconte » sur la prédiction.
+Deux contenus qui ne sont pas de la sécurité sont passés de la leçon 6 à la leçon 5, pour garder la leçon 6 sous 17,5 minutes (décision 18).
 
 Détail des gestes :
 
-1. **`my-stamp-idea`, 7,5 min** : la fiche 0,5, deux carrés 1, deux croquis 4, choix 0,5, date 0,5, Raconte 1.
-2. **`mirror-my-stamp`, 8,5 min** : vitre et recopie 2,5, report 1,5, lettres à l’envers 2, lavage du crayon gras 0,5, preuve 0,5, choix 0,5, Raconte 1.
-3. **`model-my-stamp`, 9 min** :
+1. `my-stamp-idea` : la fiche 0,5, deux carrés 1, deux croquis 4, choix 0,5, date 0,5, Raconte 1.
+2. `mirror-my-stamp` : vitre et recopie 2,5, report 1,5, lettres à l’envers 2, lavage du crayon gras 0,5, preuve 0,5, choix 0,5, Raconte 1.
+3. `model-my-stamp` :
    - frottage 1,5, cube (adulte) 1, texte 2, placer 1 ;
    - enregistrer et coller le frottage 1,5, choix 0,5, marge 0,5, Raconte 1.
-4. **`mirror-in-the-slicer`, 9,5 min** :
+4. `mirror-in-the-slicer` :
    - ouvrir 0,5, symétrie 0,5, vue de dessus 1, second cube et `Organiser` 1,5 ;
    - retrouver la durée du porte-clés et prédire 1, trancher et vérifier le profil 1,5, lire et noter la durée 0,5, exporter 1,5 ;
    - preuve 0,5, Raconte 1.
-5. **`prepare-the-print`, 7,75 min** : check-list 2,5, écran, porte et tôle 1,5, fichier 1, durée notée 0,5, retour à l’accueil 0,25, choix 0,5, preuve 0,5, Raconte 1.
-6. **`print-my-stamp`, 7 min, plus la chauffe ou la lecture** :
+5. `prepare-the-print` : check-list 2,5, écran, porte et tôle 1,5, fichier 1, durée notée 0,5, retour à l’accueil 0,25, choix 0,5, preuve 0,5, Raconte 1.
+6. `print-my-stamp` :
    - choix 0,5, vérifications de la Sécurité courte 0,5, fichier et CANVAS 1, lancer 0,5, heure de début 0,25 ;
    - première couche 3, preuve 0,25, Raconte 1.
-7. **`ink-my-stamp`, 8,5 min** :
+7. `ink-my-stamp` :
    - allergie 0,5, table 1, gommette 0,5, trois empreintes 3 ;
    - choix 0,5, preuve et rangement 1, lavage des mains 1, Raconte 1.
-8. **`foam-face`, 10,5 min** : tracé 2, découpe 5, décoller et coller 1, gommette 0,5, choix 0,5, preuve 0,5, Raconte 1.
-9. **`hard-or-soft`, 8,5 min** :
+8. `foam-face` : tracé 2, découpe 5, décoller et coller 1, gommette 0,5, choix 0,5, preuve 0,5, Raconte 1.
+9. `hard-or-soft` :
    - allergie 0,5, table 1, deux empreintes 1,5, seconde paire facultative 1, tableau 1,5 ;
    - choix 0,5, rangement 0,5, lavage des mains 1, Raconte 1.
-10. **`clean-my-stamp`, 9,5 min** :
+10. `clean-my-stamp` :
     - allergie 0,5, table 1, vider l’encre 1, lavages 2,5, séchage 0,5 ;
     - bassine et rangement 1,5, choix 0,5, lavage des mains 1, Raconte 1.
-11. **`my-stamp-card`, 11,5 min** :
+11. `my-stamp-card` :
     - allergie 0,5, table 1, essai sur brouillon 2, tamponnage 3,5, séchage 0,5, note 1 ;
     - choix 0,5, rangement 0,5, lavage des mains 1, Raconte 1.
 
@@ -224,12 +198,9 @@ Pour la leçon 5, les mots comprennent les 313 mots en FR et les 310 en EN du ca
 
 Total des estimations hautes : environ 2 h 48 en FR et 2 h 46 en EN, en onze séances.
 
-Aucune leçon ne dépasse 17,5 minutes. Quand l’estimation dépasse 15, `minutes` vaut l’estimation arrondie au-dessus, sans dépasser 18. Six leçons sont dans ce cas : 4, 5, 6, 8, 10 et 11. La leçon 8 dépasse à peine (15,1 en FR, 15,0 en EN). Les plus proches du plafond sont la leçon 11 (17,3 en FR) et la leçon 6 (17,1 en EN). La note asthme et la note de rôle de la leçon 11 sont passées dans des étapes « avant la séance », ce qui leur a rendu de la marge sans couper de texte.
+Quand l’estimation dépasse 15, `minutes` vaut l’estimation arrondie au-dessus, sans dépasser 18.
 
-Deux autres points pour la leçon 6 :
-
-- une relance demande d’attendre le refroidissement puis une nouvelle chauffe : la leçon dit que l’enfant peut arrêter la séance pendant le refroidissement, et l’adulte lui racontera la suite ;
-- l’enfant peut aussi s’arrêter avant la première couche, que l’adulte lui décrit ensuite.
+Pour la relance et les arrêts possibles en leçon 6, voir « Sécurité › Impression ».
 
 L’impression tourne en temps masqué entre les leçons 6 et 7.
 
@@ -248,8 +219,9 @@ L’impression tourne en temps masqué entre les leçons 6 et 7.
   - il ne corrige ni les dessins ni la composition, et dit seulement si un trait est trop fin.
 - **Préparation hors séance par l’adulte** :
   - la fiche d’urgence et ses lignes encre, le matériel, la check-list de l’atelier (leçon 1) ;
+  - l’avis du médecin si quelqu’un de la maison a de l’asthme (leçon 6) ;
   - le décollage des blocs, la vérification des bords des deux blocs et l’effacement de `tampon.gcode` (leçon 7) ;
-  - le papier de la carte (leçon 11).
+  - le papier de la carte et son rôle pendant la séance (leçon 11).
 
 ## Sécurité
 
@@ -266,7 +238,7 @@ Aucune de ces trois étapes n’est copiée telle quelle : la mise en forme chan
 - « Sécurité : les règles de l’imprimante » (leçon 5) ;
 - « Sécurité : porte fermée, l’adulte aux commandes » (leçon 6).
 
-Aucun test du dépôt ne contrôle encore cette égalité : elle a été vérifiée par script avant la livraison. La check-list d’ouverture de `my-first-print` passe par deux endroits :
+Aucun test du dépôt ne contrôle encore cette égalité. La check-list d’ouverture de `my-first-print` passe par deux endroits :
 
 - l’étape adulte « Pour l’adulte, avant la séance : l’atelier » de la leçon 1 : machine montée et calibrée, PLA, trancheur et profil, lunettes, détecteurs de fumée, rien qui brûle autour, prise accessible ;
 - la check-list de la leçon 5, cochée avec l’enfant : fiche, lunettes, détecteurs de fumée testés ce mois-ci, rien qui brûle autour, prise accessible.
@@ -276,9 +248,9 @@ Les ajouts autour du cadre sont les suivants :
 - **seuils** : la note adulte de la leçon 5 précise que 45 °C et 40 °C sont des seuils de l’atelier, pas des valeurs Elegoo, et que la sonde demande une marge ;
 - **ouverture de la porte** : l’écran est lu avant que l’adulte ouvre la porte (leçon 5, « Lire l’écran, puis vérifier la tôle ») ;
 - **fichier** : il est trouvé en leçon 5 sans que personne appuie sur le bouton de lancement. S’il n’apparaît pas, on ne lance rien d’autre et l’adulte refait l’export. L’enfant montre le fichier sans toucher l’écran ni les boutons. L’adulte revient ensuite à l’écran d’accueil, sans rien lancer. La clé reste branchée et personne ne touche la machine jusqu’au lancement ;
-- **retour de pause** : si l’écran montre une impression en cours, l’adulte l’arrête depuis l’écran et suit « Si la première couche se décolle » de la leçon 6. Cela compte comme la seule relance du jour, et ce n’est la faute de personne ;
+- **retour de pause** : voir « Plan » ;
 - **Sécurité courte avant le lancement** (leçon 6) : écran, tôle, porte, mains, un adulte devant la machine, ni écran ni bouton pour l’enfant, fumée et flamme. Le cadre complet est relu pendant la chauffe ;
-- **présence et nuit** : un adulte reste à la maison jusqu’à la fin, jamais la nuit. Les blocs refroidissent porte fermée, puis on aère (leçon 6) ;
+- **présence et nuit** : un adulte reste à la maison jusqu’à la fin, jamais la nuit. L’enfant peut s’arrêter avant la première couche, que l’adulte lui décrit ensuite. Les blocs refroidissent porte fermée, puis on aère (leçon 6) ;
 - **asthme** : si quelqu’un de la maison a de l’asthme ou respire mal, on demande l’avis de son médecin avant que cette personne participe. Elle attend dans une autre pièce pendant l’impression et l’aération. C’est une précaution, pas une règle médicale officielle. La note est dans l’étape « Pour l’adulte, avant la séance : l’asthme » de la leçon 6, pour que l’avis du médecin se demande avant la séance ;
 - **première couche décollée** :
   1. l’adulte arrête l’impression ;
@@ -340,9 +312,7 @@ La leçon 1 reprend la fiche de `my-first-print` dans l’étape « Pour l’adu
 1. **Le numéro national.** La phrase « car il n’existe pas de numéro national unique » n’est pas recopiée, parce qu’elle est inexacte (décision 7). Le numéro national n’est pas ajouté.
 2. **L’introduction.** Elle cite « Ma première impression » à côté de « Premiers pas avec l’imprimante 3D ».
 3. **La fin.** Elle renvoie aux trois lignes encre, placées dans une seconde étape, « Pour l’adulte, avant la séance : les lignes encre de la fiche d’urgence ». Cette coupure est nécessaire, car la fiche et les lignes encre dépassent ensemble 4000 caractères. Cette seconde étape contient :
-   - **encre avalée** : « ne rien donner à boire ni à manger, pas même du lait, et ne pas faire vomir. Appeler sans attendre le centre antipoison, même si l’enfant va bien, avec le coussin d’encre ou son emballage. Le 15 tout de suite si l’enfant ne répond plus, s’endort, respire mal ou s’étouffe » ;
-   - **encre dans l’œil** : « suivre la ligne « Produit dans l’œil » ci-dessus » ;
-   - **encre sur la peau** : « laver à l’eau tiède et au savon doux. Si une rougeur (ou une zone plus foncée sur une peau foncée), une démangeaison ou des petites cloques apparaissent, même le lendemain ou les jours suivants, arrêter l’encre et demander l’avis du médecin » ;
+   - les lignes **encre avalée**, **encre dans l’œil** et **encre sur la peau** (texte exact : voir « Relectures santé à faire », points 1 à 3) ;
    - la phrase d’affichage, qui fait lire à l’enfant **trois** lignes (fumée, brûlure, encre avalée) au lieu de deux.
 
 Le résultat attendu de la leçon 1 vérifie que la fiche est affichée « avec ses lignes encre et la case du centre antipoison remplie », et l’étape allergie de la leçon 7 le revérifie avant d’ouvrir l’encreur.
@@ -478,28 +448,9 @@ Avant la publication, par l’adulte sur la CC2 et avec l’encreur réel :
 
 ## Contrôles faits
 
-Par script Python sur l’hôte, sans Docker ni Node :
+Le schéma, le cadre de sécurité des ateliers et les citations des quiz sont vérifiés par `content-sources.test.ts` et `quiz-citations.test.ts`.
 
-- **schémas** : structure stricte de `courseSourceSchema` et de `quizSourceSchema` (clés, slugs, longueurs, 30 étapes au plus, consignes de 4000 caractères au plus, aucun champ `figure`) ;
-- **parité FR/EN** : mêmes étapes, et position identique des étapes « Sécurité » et « Pour l’adulte » ;
-- **règles du bloc « workshop courses safety frame »** :
-  - `audience` égal à `{"minAge": 10}` et première leçon `my-stamp-idea` ;
-  - titre « fiche d’urgence » / « emergency sheet » ;
-  - aucune température refusée par la regex du test ;
-  - `minutes` ≤ 18 ;
-  - une étape « Sécurité » et « Safety » par leçon ;
-  - dernière consigne « Résultat attendu. » / « Expected result. » ;
-- **citations des quiz** : le même algorithme que `quiz-citations.test.ts` (guillemets de premier niveau, normalisation, mots entiers) ;
-- **sécurité** :
-  - le cadre de l’imprimante est identique dans les leçons 5 et 6 ;
-  - en leçon 6, une étape « Sécurité » précède le lancement ;
-  - la question allergie est identique et a sa propre étape adulte avant « Objectif » dans les leçons 7, 9, 10 et 11, avec le texte exact de chaque variante ;
-  - les règles d’encre, la phrase « l’adulte sort l’encreur et les tampons » et le lavage des mains sont présents dans les leçons d’encre ;
-- **quiz** : chaque « relis l’étape » renvoie à une étape de la même leçon, et chaque citation se trouve dans la leçon du quiz ;
-- **durées** : une estimation haute par leçon, au plus 17,5 minutes ;
-- **test négatif** : une citation altérée, une citation prise dans une autre leçon, un renvoi vers une étape inexistante, une température refusée par la regex, une question allergie modifiée et une Sécurité de leçon 6 déplacée après le lancement sont bien détectés.
-
-Schémas (`courseSourceSchema`, `quizSourceSchema` de `packages/contracts`) et citations des quiz validés dans le conteneur (`promethee-pn`, `tsx`) le 31/12/2026. Vitest reste à lancer à la livraison.
+Vérifiés par script avant le versement, sans test dans le dépôt : cadre de l’imprimante identique en leçons 5 et 6, Sécurité de la leçon 6 avant le lancement, texte et place de la question allergie (leçons 7, 9, 10, 11), renvois « relis l’étape » des quiz.
 
 ## Sources
 

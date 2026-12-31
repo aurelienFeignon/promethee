@@ -202,7 +202,7 @@ describe('workshop courses safety frame', () => {
       firstLesson: 'my-stamp-idea',
       maxMinutes: 18,
       minAge: 10,
-      // No circuit: the printer frame and the ink lines carry the safety.
+      // No circuit in this course: the conduct is not checked.
       conductExcept: null,
     },
   ])(
