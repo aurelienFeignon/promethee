@@ -1,0 +1,69 @@
+{
+  "module": "my-pattern",
+  "lesson": "mirror-my-stamp",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi choisir F, R ou G comme lettre test ?",
+        "choices": {
+          "a": "Ce sont les lettres les plus faciles à repasser au crayon gras.",
+          "b": "Elles changent quand on les retourne.",
+          "c": "Elles sont dans presque tous les pseudos."
+        },
+        "explanation": "La leçon le dit : « Ces lettres changent quand on les retourne. A, O ou H restent pareilles : on ne verrait rien. » Ce n’est ni une question de facilité ni de pseudo : on veut voir le miroir. Ce n’est pas grave : relis l’étape « À toi de choisir »."
+      },
+      "en": {
+        "prompt": "Why choose F, R or G as a test letter?",
+        "choices": {
+          "a": "They are the easiest letters to go over with a wax crayon.",
+          "b": "They change when they are flipped.",
+          "c": "They are in almost every nickname."
+        },
+        "explanation": "The lesson says: “These letters change when they are flipped. A, O or H stay the same: we would see nothing.” It is not about being easy or about nicknames: we want to see the mirror. That’s OK: read the “Your choice” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Comment poses-tu ta feuille sur la vitre ?",
+        "choices": {
+          "a": "Tu montes sur une chaise pour la poser en haut de la vitre.",
+          "b": "Tu ouvres la fenêtre pour avoir plus de lumière.",
+          "c": "Debout par terre, en posant la feuille du plat de la main."
+        },
+        "explanation": "La règle dit : « La fenêtre reste fermée. Tu restes debout par terre : tu ne montes sur rien. » Et : « Tu ne t’appuies pas sur la vitre : tu poses seulement la feuille du plat de la main. » C’est l’adulte qui choisit une vitre que tu atteins debout. Ce n’est pas grave : relis l’étape « Sécurité : la vitre et le crayon gras »."
+      },
+      "en": {
+        "prompt": "How do you lay your sheet on the window?",
+        "choices": {
+          "a": "You climb on a chair to put it at the top of the window.",
+          "b": "You open the window to get more light.",
+          "c": "Standing on the floor, laying the sheet with the flat of your hand."
+        },
+        "explanation": "The rule says: “The window stays closed. You stay standing on the floor: you do not climb on anything.” And: “You do not lean on the glass: you just lay the sheet on it with the flat of your hand.” The adult chooses a window you can reach standing up. That’s OK: read the “Safety: the window and the wax crayon” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Comment tes lettres seront-elles sur ton tampon ?",
+        "choices": {
+          "a": "À l’envers sur la face, à l’endroit sur le papier.",
+          "b": "À l’endroit sur la face, à l’envers sur le papier.",
+          "c": "À l’endroit sur la face et sur le papier."
+        },
+        "explanation": "La leçon le dit : « C’est ainsi qu’elles seront sur ton tampon : à l’envers sur la face, à l’endroit sur le papier. » Le report l’a montré : « la lettre reportée est retournée ». Un tampon retourne son dessin : pour tes lettres, la face et le papier ne sont pas dans le même sens. Ce n’est pas grave : relis l’étape « Tes lettres à l’envers »."
+      },
+      "en": {
+        "prompt": "How will your letters be on your stamp?",
+        "choices": {
+          "a": "The wrong way round on the face, the right way round on the paper.",
+          "b": "The right way round on the face, the wrong way round on the paper.",
+          "c": "The right way round on the face and on the paper."
+        },
+        "explanation": "The lesson says: “This is how they will be on your stamp: the wrong way round on the face, the right way round on the paper.” The transfer showed it: “the transferred letter is flipped”. A stamp flips its drawing: for your letters, the face and the paper do not face the same way. That’s OK: read the “Your letters the wrong way round” step again."
+      }
+    }
+  ]
+}

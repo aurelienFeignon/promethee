@@ -1,0 +1,69 @@
+{
+  "module": "ink-and-stamp",
+  "lesson": "hard-or-soft",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pendant que tu tamponnes, tes doigts se mettent à gratter. Que fais-tu ?",
+        "choices": {
+          "a": "Tu le dis : on arrête l’encre pour aujourd’hui et tu te laves.",
+          "b": "Tu finis vite tes deux empreintes, puis tu en parles.",
+          "c": "Tu essuies tes doigts sur le vieux tee-shirt et tu continues."
+        },
+        "explanation": "La leçon le dit : « Si ça pique ou ça gratte : on arrête l’encre pour aujourd’hui. Tu te laves à l’eau tiède et au savon doux ». Et : « dis-le tout de suite. Ce n’est jamais une faute. » Finir ou essuyer laisse l’encre sur la peau. Ce n’est pas grave : relis l’étape « Sécurité : l’encre »."
+      },
+      "en": {
+        "prompt": "While you are stamping, your fingers start to itch. What do you do?",
+        "choices": {
+          "a": "You say so: we stop the ink for today and you wash.",
+          "b": "You quickly finish your two prints, then talk about it.",
+          "c": "You wipe your fingers on the old T-shirt and carry on."
+        },
+        "explanation": "The lesson says: “If it stings or itches: we stop the ink for today. You wash with lukewarm water and mild soap”. And: “say so straight away. It is never your fault.” Finishing or wiping leaves the ink on the skin. That’s OK: read the “Safety: the ink” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "En général, quelle empreinte est la plus pleine ?",
+        "choices": {
+          "a": "Celle du PLA, parce qu’il est dur.",
+          "b": "Les deux, parce que tu appuies avec le même geste.",
+          "c": "Celle de la mousse, parce qu’elle est souple."
+        },
+        "explanation": "La leçon le dit : « En général, la mousse, souple, touche le papier partout, et le PLA, dur, laisse des blancs. » C’est « en général » : « Regarde si c’est pareil chez toi. » Ton tableau dur et souple garde ce que tu as vu. Le même geste rend la comparaison juste, pas les empreintes pareilles. Ce n’est pas grave : relis l’étape « Dur contre souple »."
+      },
+      "en": {
+        "prompt": "Usually, which print is the most solid?",
+        "choices": {
+          "a": "The PLA one, because it is hard.",
+          "b": "Both, because you press with the same gesture.",
+          "c": "The foam one, because it is soft."
+        },
+        "explanation": "The lesson says: “Usually, the soft foam touches the paper everywhere, and the hard PLA leaves blank spots.” It is “usually”: “See if it is the same for you.” Your hard and soft table keeps what you saw. The same gesture makes the comparison fair, not the prints the same. That’s OK: read the “Hard against soft” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi tamponner les deux tampons avec le même geste ?",
+        "choices": {
+          "a": "Pour finir plus vite la séance.",
+          "b": "Pour que la comparaison soit juste.",
+          "c": "Pour utiliser moins d’encre."
+        },
+        "explanation": "La leçon le dit : « avec le même geste : c’est ce qui rend la comparaison juste ». Si tu appuies plus fort sur un tampon, tu ne sais plus si la différence vient du tampon ou de ton geste. Le temps et l’encre n’y sont pour rien. Ce n’est pas grave : relis l’étape « Dur contre souple »."
+      },
+      "en": {
+        "prompt": "Why stamp both stamps with the same gesture?",
+        "choices": {
+          "a": "To finish the session faster.",
+          "b": "So that the comparison is fair.",
+          "c": "To use less ink."
+        },
+        "explanation": "The lesson says: “with the same gesture: that is what makes the comparison fair”. If you press harder on one stamp, you no longer know whether the difference comes from the stamp or from your gesture. Time and ink have nothing to do with it. That’s OK: read the “Hard against soft” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "from-screen-to-stamp",
+  "lesson": "prepare-the-print",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "De la fumée sort de la machine. Que fais-tu ?",
+        "choices": {
+          "a": "Tu ouvres la porte de la machine pour faire sortir la fumée.",
+          "b": "Tu sors de la pièce et tu appelles l’adulte.",
+          "c": "Tu attends la fin de l’impression pour prévenir l’adulte."
+        },
+        "explanation": "La règle dit : « Fumée, odeur de brûlé ou bruit bizarre : je sors de la pièce et j’appelle l’adulte. » Puis : « Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. » On n’ouvre pas la machine et on n’attend pas : on sort tout de suite. Ce n’est pas grave : relis l’étape « Sécurité : les règles de l’imprimante »."
+      },
+      "en": {
+        "prompt": "Smoke comes out of the machine. What do you do?",
+        "choices": {
+          "a": "You open the machine’s door to let the smoke out.",
+          "b": "You leave the room and call the adult.",
+          "c": "You wait for the end of the print to tell the adult."
+        },
+        "explanation": "The rule says: “Smoke, a burning smell or a strange noise: I leave the room and call the adult.” Then: “They unplug the wall socket or power strip, without opening the machine’s door.” We do not open the machine and we do not wait: we leave straight away. That’s OK: read the “Safety: the printer rules” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Une case de la check-list de l’atelier manque. Que se passe-t-il ?",
+        "choices": {
+          "a": "On n’imprime pas : l’adulte s’en occupe d’abord.",
+          "b": "On imprime quand même, mais on reste plus près de la machine.",
+          "c": "On imprime, et on cochera la case à la fin."
+        },
+        "explanation": "La leçon le dit : « Si une case manque, on n’imprime pas : l’adulte s’en occupe d’abord. » Rester plus près ne remplace pas une case : la règle est « Porte fermée, mains dehors ». Et cocher à la fin ne sert à rien : la check-list se fait avant. Ce n’est pas grave : relis l’étape « La check-list de l’atelier »."
+      },
+      "en": {
+        "prompt": "A box of the workshop checklist is missing. What happens?",
+        "choices": {
+          "a": "We do not print: the adult sorts it out first.",
+          "b": "We print anyway, but stay closer to the machine.",
+          "c": "We print, and tick the box at the end."
+        },
+        "explanation": "The lesson says: “If a box is missing, we do not print: the adult sorts it out first.” Staying closer does not replace a box: the rule is “Door closed, hands out”. And ticking at the end is no use: the checklist is done before. That’s OK: read the “The workshop checklist” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "L’imprimante vient d’être éteinte. Quand l’adulte ouvre-t-il la porte ?",
+        "choices": {
+          "a": "Tout de suite : une machine éteinte ne chauffe plus.",
+          "b": "Quand tu as fini de lire la check-list.",
+          "c": "Après avoir lu l’écran : buse sous 45 °C et plateau sous 40 °C."
+        },
+        "explanation": "La leçon le dit : « Lis l’écran avec l’adulte : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, on attend. Alors seulement, l’adulte ouvre la porte. » Et la règle 2 : « Une machine éteinte peut encore être chaude. » La check-list ne dit pas si la machine a refroidi : l’écran, oui. Ce n’est pas grave : relis l’étape « Lire l’écran, puis vérifier la tôle »."
+      },
+      "en": {
+        "prompt": "The printer has just been switched off. When does the adult open the door?",
+        "choices": {
+          "a": "Straight away: a machine that is switched off is no longer hot.",
+          "b": "When you have finished reading the checklist.",
+          "c": "After reading the screen: nozzle below 45 °C and bed below 40 °C."
+        },
+        "explanation": "The lesson says: “Read the screen with the adult: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, we wait. Only then does the adult open the door.” And rule 2: “A machine that is switched off can still be hot.” The checklist does not tell you whether the machine has cooled: the screen does. That’s OK: read the “Read the screen, then check the sheet” step again."
+      }
+    }
+  ]
+}

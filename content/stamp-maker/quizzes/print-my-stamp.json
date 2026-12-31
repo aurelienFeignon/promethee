@@ -1,0 +1,69 @@
+{
+  "module": "from-screen-to-stamp",
+  "lesson": "print-my-stamp",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Qui appuie sur le bouton de lancement de l’impression ?",
+        "choices": {
+          "a": "Toi, dès que tu as montré le fichier du doigt.",
+          "b": "Celui de vous deux qui est le plus près de l’écran.",
+          "c": "Seul l’adulte, pendant que tu recules."
+        },
+        "explanation": "La règle dit : « Seul l’adulte appuie sur le bouton de lancement de l’impression. » Et au moment de lancer : « Toi, tu recules et tu regardes à distance. » Montrer le fichier ne change pas les rôles : tu le montres « sans toucher l’écran ». Ce n’est pas grave : relis l’étape « Sécurité : porte fermée, l’adulte aux commandes »."
+      },
+      "en": {
+        "prompt": "Who presses the print start button?",
+        "choices": {
+          "a": "You, as soon as you have pointed to the file.",
+          "b": "Whichever of you is closest to the screen.",
+          "c": "Only the adult, while you step back."
+        },
+        "explanation": "The rule says: “Only the adult presses the print start button.” And when starting: “You step back and watch from a distance.” Pointing to the file does not change the roles: you point to it “without touching the screen”. That’s OK: read the “Safety: door closed, the adult at the controls” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "L’adulte a relancé une fois, et la première couche se décolle encore. Que se passe-t-il ?",
+        "choices": {
+          "a": "L’adulte relance encore, en surveillant de plus près.",
+          "b": "On ne relance plus aujourd’hui : l’adulte cherche la cause.",
+          "c": "L’adulte ouvre la porte et appuie sur la couche pour la recoller."
+        },
+        "explanation": "La leçon le dit : « Si la première couche se décolle encore, on ne relance plus aujourd’hui : l’adulte en cherche la cause avec la leçon « Lire un défaut et entretenir sa machine ». » Il n’y a qu’une relance. Et on ne met pas les mains dans une machine qui tourne : « Porte fermée, mains dehors, pendant que la machine chauffe ou imprime : elle brûle et elle bouge. » « On ne retire jamais une pièce pendant que la machine tourne. » Ce n’est pas grave : relis l’étape « Si la première couche se décolle »."
+      },
+      "en": {
+        "prompt": "The adult restarted once, and the first layer comes loose again. What happens?",
+        "choices": {
+          "a": "The adult restarts again, watching more closely.",
+          "b": "We do not restart today: the adult looks for the cause.",
+          "c": "The adult opens the door and presses the layer to stick it back."
+        },
+        "explanation": "The lesson says: “If the first layer comes loose again, we do not restart today: the adult looks for the cause with the “Read a defect and maintain the machine” lesson.” There is only one restart. And nobody puts their hands in a running machine: “Door closed, hands out, while the machine heats up or prints: it burns and it moves.” “We never take a part out while the machine is running.” That’s OK: read the “If the first layer comes loose” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "À quoi reconnais-tu une bonne première couche ?",
+        "choices": {
+          "a": "Elle est continue et bien collée, sans coin qui se soulève.",
+          "b": "Elle a de petits fils qui dépassent sur les bords.",
+          "c": "Elle a des trous entre les lignes, mais elle tient."
+        },
+        "explanation": "La leçon le dit : « Une bonne première couche est continue et bien collée, sans fil qui traîne et sans coin qui se soulève. » Des fils qui dépassent sont le signe d’un défaut. Avec des trous, elle n’est pas continue. Ce n’est pas grave : relis l’étape « La première couche »."
+      },
+      "en": {
+        "prompt": "How do you recognise a good first layer?",
+        "choices": {
+          "a": "It is continuous and well stuck, with no corner lifting.",
+          "b": "It has small strands sticking out at the edges.",
+          "c": "It has gaps between the lines, but it holds."
+        },
+        "explanation": "The lesson says: “A good first layer is continuous and well stuck, with no loose strands and no corner lifting.” Strands sticking out are a sign of a defect. With gaps, it is not continuous. That’s OK: read the “The first layer” step again."
+      }
+    }
+  ]
+}

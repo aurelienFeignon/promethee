@@ -1,0 +1,69 @@
+{
+  "module": "my-project",
+  "lesson": "my-stamp-card",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Sur quoi peux-tu tamponner ?",
+        "choices": {
+          "a": "Sur ton carnet de correspondance, pour le décorer.",
+          "b": "Sur un formulaire de l’adulte, pour l’aider.",
+          "c": "Sur tes cartes, tes marque-pages et ton carnet."
+        },
+        "explanation": "La règle dit : « On tamponne seulement ses cartes, ses marque-pages et son carnet, jamais un vrai document : ni carnet de correspondance, ni cahier, ni livre, ni papier d’adulte. » Un carnet de correspondance ou un formulaire sont de vrais documents. Ce n’est pas grave : relis l’étape « Sécurité : l’encre et le papier »."
+      },
+      "en": {
+        "prompt": "What can you stamp on?",
+        "choices": {
+          "a": "Your school contact book, to decorate it.",
+          "b": "An adult’s form, to help them.",
+          "c": "Your cards, your bookmarks and your notebook."
+        },
+        "explanation": "The rule says: “We stamp only our own cards, bookmarks and notebook, never a real document: no school contact book, no exercise book, no book, no adults’ papers.” A school contact book or a form are real documents. That’s OK: read the “Safety: ink and paper” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que veut dire composer ?",
+        "choices": {
+          "a": "Choisir où vont les empreintes.",
+          "b": "Mettre le plus d’empreintes possible sur le papier.",
+          "c": "Repasser les empreintes au feutre."
+        },
+        "explanation": "La leçon le dit : « Composer, c’est choisir où vont les empreintes. » Remplir tout le papier n’est pas le but : une des idées est de « laisser de l’espace vide, pour que chaque empreinte se voie ». Le feutre ne fait pas partie de la composition. Ce n’est pas grave : relis l’étape « Composer »."
+      },
+      "en": {
+        "prompt": "What does arranging mean?",
+        "choices": {
+          "a": "Choosing where the prints go.",
+          "b": "Putting as many prints as possible on the paper.",
+          "c": "Going over the prints with a felt-tip."
+        },
+        "explanation": "The lesson says: “Arranging means choosing where the prints go.” Filling the whole paper is not the aim: one idea is to “leave empty space, so that every print can be seen”. The felt-tip is not part of the arrangement. That’s OK: read the “Arrange” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu es fier de ta carte. Que fais-tu dans Prométhée ?",
+        "choices": {
+          "a": "Tu déposes sa photo dans la bibliothèque de l’atelier.",
+          "b": "Rien : l’encart « Ma réalisation » reste vide.",
+          "c": "Tu la photographies avec ta main pour montrer la taille."
+        },
+        "explanation": "La leçon le dit : « Dans Prométhée, l’encart « Ma réalisation » reste vide : ton tampon porte tes initiales. » Une photo reste possible, mais « l’objet seul, sans main ni visage, sur l’appareil de l’adulte, ni dans Prométhée, ni en ligne, ni envoyée par message ». Et une photo avec ta main montrerait ta main. Ce n’est pas grave : relis l’étape « Garder la preuve »."
+      },
+      "en": {
+        "prompt": "You are proud of your card. What do you do in Prométhée?",
+        "choices": {
+          "a": "You put its photo in the workshop library.",
+          "b": "Nothing: the “My creation” box stays empty.",
+          "c": "You photograph it with your hand to show its size."
+        },
+        "explanation": "The lesson says: “In Prométhée, the “My creation” box stays empty: your stamp shows your initials.” A photo is still possible, but “the object alone, without hands or face, on the adult’s device, never in Prométhée, online or sent by message”. And a photo with your hand would show your hand. That’s OK: read the “Keep the proof” step again."
+      }
+    }
+  ]
+}

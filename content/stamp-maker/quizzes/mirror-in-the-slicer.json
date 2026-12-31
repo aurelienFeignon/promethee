@@ -1,0 +1,69 @@
+{
+  "module": "from-screen-to-stamp",
+  "lesson": "mirror-in-the-slicer",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Après la symétrie, comment tes lettres doivent-elles se lire vue de dessus ?",
+        "choices": {
+          "a": "À l’envers, comme dans ton carnet.",
+          "b": "À l’endroit, comme sur ton porte-clés.",
+          "c": "De bas en haut, tournées d’un quart de tour."
+        },
+        "explanation": "La leçon le dit : « Lis tes lettres : elles doivent être à l’envers, comme dans ton carnet. » Puis : « Tamponnées, elles se liront à l’endroit sur le papier. » La symétrie retourne de gauche à droite : elle ne fait pas tourner les lettres. Ce n’est pas grave : relis l’étape « Vérifier vue de dessus »."
+      },
+      "en": {
+        "prompt": "After the mirror, how must your letters read from the top view?",
+        "choices": {
+          "a": "The wrong way round, as in your notebook.",
+          "b": "The right way round, as on your keychain.",
+          "c": "From bottom to top, turned a quarter turn."
+        },
+        "explanation": "The lesson says: “Read your letters: they must be the wrong way round, as in your notebook.” Then: “Once stamped, they will read the right way round on the paper.” The mirror flips from left to right: it does not turn the letters. That’s OK: read the “Check from the top view” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Après la symétrie, tes lettres se lisent encore à l’endroit. Que fais-tu ?",
+        "choices": {
+          "a": "Tu exportes quand même : on verra bien sur le papier.",
+          "b": "Tu retapes tes lettres à l’envers dans la fenêtre du texte.",
+          "c": "Tu appelles l’adulte : il annule et vous refaites la symétrie."
+        },
+        "explanation": "La leçon le dit : « Si elles se lisent à l’endroit, appelle l’adulte : il annule (Annuler, en anglais Undo) et vous refaites la symétrie. » Exporter tel quel donnerait des lettres à l’envers sur le papier. Retaper le texte ne le retourne pas, et la leçon dit : « Après la symétrie, ne modifie plus le texte ». Ce n’est pas grave : relis l’étape « Vérifier vue de dessus »."
+      },
+      "en": {
+        "prompt": "After the mirror, your letters still read the right way round. What do you do?",
+        "choices": {
+          "a": "You export anyway: we will see on the paper.",
+          "b": "You type your letters again backwards in the text window.",
+          "c": "You call the adult: they undo it and you do the mirror again."
+        },
+        "explanation": "The lesson says: “If they read the right way round, call the adult: they undo it (Undo) and you do the mirror again.” Exporting as it is would give letters the wrong way round on the paper. Typing the text again does not flip it, and the lesson says: “After the mirror, do not edit the text any more”. That’s OK: read the “Check from the top view” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Où enregistres-tu le fichier tampon.gcode ?",
+        "choices": {
+          "a": "Dans un dossier à ton prénom, sur la clé.",
+          "b": "À la racine de la clé, pas dans un dossier.",
+          "c": "Nulle part : tu cliques sur Imprimer la plaque."
+        },
+        "explanation": "La consigne est : « Enregistre-le à la racine de la clé, c’est-à-dire pas dans un dossier, sous le nom tampon.gcode. » Pas de prénom : « Le fichier s’appelle tampon.gcode, sans prénom. » Et ce bouton, « aujourd’hui, on n’y touche pas ». Ce n’est pas grave : relis l’étape « Trancher et exporter »."
+      },
+      "en": {
+        "prompt": "Where do you save the tampon.gcode file?",
+        "choices": {
+          "a": "In a folder with your first name, on the stick.",
+          "b": "At the root of the stick, not in a folder.",
+          "c": "Nowhere: you click Print plate."
+        },
+        "explanation": "The instruction is: “Save it at the root of the stick, which means not in a folder, under the name tampon.gcode.” No first name: “The file is called tampon.gcode, without a first name.” And that button: “today, we do not touch it”. That’s OK: read the “Slice and export” step again."
+      }
+    }
+  ]
+}

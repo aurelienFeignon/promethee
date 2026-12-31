@@ -1,0 +1,1084 @@
+{
+  "slug": "stamp-maker",
+  "translations": {
+    "fr": {
+      "title": "Mon tampon",
+      "summary": "Avec un adulte, fabrique ton propre tampon et comprends pourquoi le dessin d’un tampon est à l’envers. Tu dessines tes motifs sur papier, tu découvres le miroir, tu modélises un tampon de lettres dans le trancheur, puis l’adulte l’imprime en PLA. Tu fabriques aussi une face en mousse aux ciseaux à bouts ronds et tu compares les deux empreintes. Pour finir, tu tamponnes une carte ou un marque-page à offrir. Il est conseillé d’avoir suivi « Ma première impression ». Pour l’imprimante, l’adulte est l’opérateur et tu es le copilote."
+    },
+    "en": {
+      "title": "My stamp",
+      "summary": "With an adult, make your own stamp and understand why a stamp’s drawing is the wrong way round. You draw your patterns on paper, discover the mirror, model a letter stamp in the slicer, then the adult prints it in PLA. You also make a foam face with round-tipped scissors and compare the two prints. To finish, you stamp a card or a bookmark to give. It is a good idea to have done “My first print”. For the printer, the adult is the operator and you are the co-pilot."
+    }
+  },
+  "audience": {
+    "minAge": 10
+  },
+  "modules": [
+    {
+      "slug": "my-pattern",
+      "translations": {
+        "fr": {
+          "title": "Mon motif"
+        },
+        "en": {
+          "title": "My pattern"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "my-stamp-idea",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Dessiner mes motifs",
+              "summary": "Découvre ce qui fait un bon motif de tampon, dessine deux croquis dans des carrés de 30 mm et choisis tes lettres et ta forme.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : la fiche d’urgence",
+                  "instruction": "Pour l’adulte. Lisez et préparez cette fiche seul, avant la séance : sa préparation ne compte pas dans la durée de la leçon. Si vous l’avez déjà préparée avec « Ma première impression » ou « Premiers pas avec l’imprimante 3D », vérifiez qu’elle est à jour et affichée. Écrivez-la à la main, sur papier : on ne l’écrit pas dans Prométhée. Recopiez-y :\n- en haut : 18 pompiers, 15 SAMU, 112 tous secours, 114 par SMS pour les personnes sourdes ou malentendantes. Une case à remplir avec le numéro du centre antipoison de votre région. L’adresse du logement, l’endroit de l’interrupteur de la machine et celui de la prise murale ou de la multiprise à débrancher ;\n- flammes : tout le monde sort de la pièce. L’adulte ferme la porte de la pièce sans la verrouiller et appelle le 18 ou le 112. Pas d’eau sur la machine. Ne revenez rien chercher et ne rouvrez pas la pièce avant l’arrivée des pompiers. Débranchez la prise murale ou la multiprise seulement si vous pouvez le faire sans approcher du feu ;\n- fumée ou odeur de brûlé, sans flamme : l’enfant sort de la pièce. L’adulte débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue : on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18 ; on ne rouvre pas la pièce avant l’arrivée des pompiers. Sinon, une fois la fumée arrêtée, aérez la pièce et attendez que la machine ait refroidi avant de l’ouvrir. Ensuite, on ne relance rien pendant la séance : l’adulte cherche d’abord la cause avec la leçon « Lire un défaut et entretenir sa machine ». Au rallumage, si l’écran propose de reprendre l’impression coupée, il refuse ;\n- quelque chose dans l’œil : ne pas frotter. Se laver les mains, retirer les lentilles, puis faire couler doucement de l’eau tiède sur l’œil. Ni coton-tige, ni pince, aucun objet rigide. Si ça ne sort pas, si ça fait mal, si l’enfant voit flou ou en cas de doute : urgences ophtalmologiques. Objet planté dans l’œil : ne rien retirer, ne pas rincer, appeler le 15. Produit dans l’œil : rincer à l’eau tout de suite, l’œil ouvert, au moins 15 minutes ; retirer les lentilles seulement si ça vient facilement, sans retarder le rinçage. Puis consulter : appeler le centre antipoison ou le 15, avec l’emballage du produit ;\n- brûlure : tout de suite sous l’eau du robinet, ni glacée ni chaude, pendant 10 minutes, en gardant l’enfant au chaud. Ni glace, ni corps gras (crème, beurre, huile), ni dentifrice, et on ne perce pas les cloques. Appelez le 15 sans hésiter, et toujours s’il y a une cloque, une brûlure au visage, à la bouche ou aux mains, une brûlure électrique ou en cas de doute. Si la brûlure est étendue, appelez pendant l’arrosage : le 15 dira la suite ;\n- pile bouton avalée, ou peut-être avalée : appeler le 15 immédiatement, même si la pile est usée et même si l’enfant va bien. Ne rien donner à boire ni à manger, ne pas faire vomir, garder l’emballage ;\n- gêne pour respirer ou toux qui ne passe pas : sortir de la pièce, à l’air frais. Une personne asthmatique prend son traitement de secours habituel. Si ça ne passe pas vite : appeler le 15.\n\nAjoutez-y à la main les trois lignes encre de l’étape suivante."
+                },
+                {
+                  "title": "Pour l’adulte, avant la séance : les lignes encre de la fiche d’urgence",
+                  "instruction": "Pour l’adulte. Préparez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon. Ajoutez à la main ces trois lignes à la fin de la fiche d’urgence :\n- encre avalée : ne rien donner à boire ni à manger, pas même du lait, et ne pas faire vomir. Appeler sans attendre le centre antipoison, même si l’enfant va bien, avec le coussin d’encre ou son emballage. Le 15 tout de suite si l’enfant ne répond plus, s’endort, respire mal ou s’étouffe ;\n- encre dans l’œil : suivre la ligne « Produit dans l’œil » ci-dessus ;\n- encre sur la peau : laver à l’eau tiède et au savon doux. Si une rougeur (ou une zone plus foncée sur une peau foncée), une démangeaison ou des petites cloques apparaissent, même le lendemain ou les jours suivants, arrêter l’encre et demander l’avis du médecin.\n\nAffichez la fiche près de la machine, à un endroit que l’enfant voit sans monter sur rien. Pendant la séance, vous lui en lirez seulement trois lignes : fumée, brûlure et encre avalée."
+                },
+                {
+                  "title": "Pour l’adulte, avant la séance : le matériel",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon. Avant la leçon « Encrer et tamponner », réunissez :\n- un encreur (un coussin d’encre) à l’eau, lavable, vendu comme jouet : marquage CE et âge indiqué sur l’emballage. Jamais une encre de bureau, permanente, à solvant, « toutes surfaces », pour textile ou à embosser. « Lavable » et « jouet » ne veulent pas dire sans allergène. Gardez l’emballage jusqu’à la fin du parcours : il sert si vous appelez le centre antipoison. Entre les séances, rangez l’encreur fermé et les tampons hors de portée des petits enfants ;\n- de la mousse autocollante vendue pour les loisirs créatifs des enfants, marquée CE ;\n- des ciseaux à bouts ronds, une règle, un crayon gras, un bâton de colle, des gommettes, du papier fin, du papier brouillon, du papier cartonné, un vieux magazine ;\n- deux paires de lunettes de protection ;\n- du journal ou une nappe, un vieux tee-shirt, une vieille brosse à dents et une éponge réservées à l’atelier ;\n- une bassine et un torchon réservés à l’atelier, du savon doux.\n\nAvant chaque séance d’encre, une question vous sera posée : l’enfant, ou une autre personne qui tamponne avec lui, a-t-il une allergie de peau connue, ou une rougeur, une démangeaison ou des petites cloques apparues depuis la dernière séance d’encre ? Si oui, pas d’encre ce jour-là : demandez d’abord l’avis du médecin. Ne l’écrivez pas dans Prométhée.\n\nDans ce parcours, l’enfant n’a aucune lame : ni cutter, ni gouge, ni couteau. Seuls des ciseaux à bouts ronds coupent la mousse. Ne donnez à l’assistant ni le texte du tampon ni une photo du motif."
+                },
+                {
+                  "title": "Pour l’adulte, avant la séance : l’atelier",
+                  "instruction": "Pour l’adulte. Vérifiez seul, avant la séance : cette étape ne compte pas dans la durée de la leçon.\n- la machine est montée et calibrée, et du PLA est chargé ;\n- le trancheur (OrcaSlicer ou ElegooSlicer) est installé sur l’ordinateur de l’atelier, avec le profil de la machine ;\n- deux paires de lunettes de protection sont prêtes ;\n- un détecteur de fumée dans le logement, testé chaque mois, et un autre près de l’atelier ;\n- rien qui brûle facilement sur la machine ni autour (papier, tissu, rideaux) ;\n- vous atteignez la prise murale de la machine sans passer le bras au-dessus.\n\nSi une case manque, il n’y a pas d’impression : la leçon « L’adulte lance l’impression » attend. Si vous n’avez pas suivi « Ma première impression », préparez d’abord la machine avec le module « Préparer l’atelier » du parcours « Premiers pas avec l’imprimante 3D »."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : inventer tes motifs de tampon et choisir ceux que tu fabriqueras. Prépare ton carnet d’atelier, un crayon, une gomme et une règle.\n\nPour l’adulte : ce parcours suit de préférence « Ma première impression », où l’enfant a appris le texte en relief du trancheur. Sinon, prévoyez un peu plus de temps aux leçons « Modéliser mon tampon » et « Retourner et exporter ». Aujourd’hui, ni imprimante ni encre."
+                },
+                {
+                  "title": "Sécurité : les règles du tampon",
+                  "instruction": "Lis à voix haute avec l’adulte :\n1. L’imprimante, c’est l’adulte : il lance, il ouvre la porte, il décolle. Tu ne touches ni la buse ni le plateau, et tu regardes à distance.\n2. On tamponne seulement sur le papier, jamais sur la peau ni sur un animal. Rien à la bouche, rien dans les yeux. Je me lave les mains à la fin de chaque séance d’encre.\n3. Je coupe seulement avec des ciseaux à bouts ronds. Pas de cutter ni de lame.\n4. Ça pique, ça gratte, j’ai avalé de l’encre ou j’en ai dans l’œil : je le dis tout de suite. Ce n’est jamais une faute."
+                },
+                {
+                  "title": "Où est la fiche ?",
+                  "instruction": "L’adulte te montre la fiche d’urgence, affichée près de la machine. Lisez ensemble trois lignes : la fumée (tu sors de la pièce, l’adulte débranche), la brûlure (tout de suite sous l’eau du robinet, et tu le dis) et l’encre avalée (tu le dis tout de suite, l’adulte appelle). Le reste de la fiche est pour l’adulte."
+                },
+                {
+                  "title": "Ce que ton tampon peut montrer",
+                  "instruction": "Ton tampon, c’est toi qui l’inventes : pas le tampon ou le logo d’une vraie mairie, d’une école, d’un club ou d’une marque. On tamponne seulement ses cartes et son carnet, jamais un vrai document.\n\nPas de visage, de signature, de prénom, de nom complet, d’adresse, d’école ni de code QR, ni le mot « Vu ». Oui à tes initiales, à un pseudo inventé, à une forme ou à un animal inventé.\n\nPour l’adulte : imiter le sceau, le timbre ou le cachet d’une autorité publique, ou s’en servir, est un délit (Code pénal, art. 444-3 et 444-4). La règle ne vise pas à faire peur à l’enfant : elle explique pourquoi il invente son tampon."
+                },
+                {
+                  "title": "Un bon motif de tampon",
+                  "instruction": "Un motif, c’est le dessin que le tampon imprime. Un bon motif a des formes pleines et des traits épais, d’au moins 1,5 mm : comme un trait de gros feutre. Les traits fins et les petits détails disparaissent.\n\nTu fabriqueras deux tampons : un tampon de lettres, imprimé par l’adulte, et un tampon de forme, en mousse découpée."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Avant de dessiner, choisis tes lettres pour le tampon imprimé : tes initiales ou un pseudo inventé, jamais ton prénom. Choisis aussi ta forme pour le tampon en mousse : un animal inventé, une étoile, un cœur… Tu peux encore changer d’avis jusqu’à la leçon « Modéliser mon tampon »."
+                },
+                {
+                  "title": "Deux croquis",
+                  "instruction": "Un croquis est un dessin rapide. Avec la règle, trace deux carrés de 30 mm de côté dans le carnet. Dans chacun, dessine le motif que tu as choisi :\n- un croquis de lettres : tes initiales ou un pseudo inventé, jamais ton prénom, de 1 à 3 caractères, en lettres grasses ;\n- un croquis de forme pleine : un animal inventé, une étoile, un cœur… sans trou au milieu.\n\nNoircis les parties pleines. Une forme sans trou se découpe aux ciseaux ; un trou au milieu demanderait un cutter."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Écris la date à côté des croquis. Ton dessin reste sur le papier : on ne le photographie pas et on ne l’écrit pas dans Prométhée."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Deux croquis dans des carrés de 30 mm sont dans le carnet : tes lettres et ta forme. Chaque trait est au moins aussi large qu’un trait de gros feutre, et ta forme n’a pas de trou au milieu. La fiche d’urgence est affichée, avec ses lignes encre et la case du centre antipoison remplie.\n\nRaconte à l’adulte, si tu veux : pourquoi as-tu choisi cette forme ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Draw my patterns",
+              "summary": "Discover what makes a good stamp pattern, draw two sketches in 30 mm squares and choose your letters and your shape.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the emergency sheet",
+                  "instruction": "For the adult. Read and prepare this sheet on your own, before the session: preparing it does not count in the lesson time. If you already prepared it with “My first print” or “First steps with the 3D printer”, check that it is up to date and put up. Write it by hand, on paper: it is not written in Prométhée. Copy onto it:\n- at the top: 18 fire brigade, 15 SAMU (emergency medical service), 112 all emergencies, 114 by text message for deaf or hard-of-hearing people. A box to fill in with your regional poison control centre’s number. The home address, where the machine’s power switch is and where the wall socket or power strip to unplug is;\n- flames: everyone leaves the room. The adult closes the room door without locking it and calls 18 or 112. No water on the machine. Do not go back for anything, and nobody reopens the room before the fire brigade arrives. Unplug the wall socket or power strip only if you can do it without going near the fire;\n- smoke or a burning smell, without flames: the child leaves the room. The adult unplugs the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on: everyone leaves, the adult closes the room door without locking it and calls 18; nobody reopens the room before the fire brigade arrives. Otherwise, once the smoke has stopped, air the room and wait until the machine has cooled before opening it. After that, nothing is restarted during the session: the adult first looks for the cause with the “Read a defect and maintain the machine” lesson. When switching back on, if the screen offers to resume the interrupted print, they refuse;\n- something in the eye: do not rub. Wash your hands, remove contact lenses, then gently run lukewarm water over the eye. No cotton bud, no tweezers, no rigid object. If it does not come out, if it hurts, if the child’s sight is blurred or if in doubt: eye emergency department. Object stuck in the eye: remove nothing, do not rinse, call 15. Product in the eye: rinse with water straight away, eye open, for at least 15 minutes; remove contact lenses only if they come out easily, without delaying the rinsing. Then get medical advice: call the poison control centre or 15, with the product’s packaging;\n- burn: straight under tap water, neither ice-cold nor hot, for 10 minutes, keeping the child warm. No ice, no grease (cream, butter, oil), no toothpaste, and do not pop blisters. Call 15 without hesitating, and always if there is a blister, a burn on the face, mouth or hands, an electrical burn or if in doubt. If the burn is large, call while rinsing: 15 will tell you what to do next;\n- button battery swallowed, or maybe swallowed: call 15 immediately, even if the battery is used and even if the child seems fine. Give nothing to drink or eat, do not make the child vomit, keep the packaging;\n- difficulty breathing or a cough that does not stop: leave the room, into fresh air. A person with asthma takes their usual reliever treatment. If it does not pass quickly: call 15.\n\nAdd by hand the three ink lines of the next step."
+                },
+                {
+                  "title": "For the adult, before the session: the ink lines of the emergency sheet",
+                  "instruction": "For the adult. Prepare this step on your own, before the session: it does not count in the lesson time. Add these three lines by hand at the end of the emergency sheet:\n- ink swallowed: give nothing to drink or eat, not even milk, and do not make the child vomit. Call the poison control centre straight away, even if the child seems fine, with the ink pad or its packaging. Call 15 straight away if the child does not respond, is falling asleep, is struggling to breathe or is choking;\n- ink in the eye: follow the “Product in the eye” line above;\n- ink on the skin: wash with lukewarm water and mild soap. If redness (or a darker patch on dark skin), itching or small blisters appear, even the next day or in the following days, stop using the ink and ask a doctor.\n\nPut the sheet up near the machine, somewhere the child can see it without climbing on anything. During the session, you will read only three lines of it with them: smoke, burns and swallowed ink."
+                },
+                {
+                  "title": "For the adult, before the session: the materials",
+                  "instruction": "For the adult. Read this step on your own, before the session: it does not count in the lesson time. Before the “Ink up and stamp” lesson, gather:\n- a water-based, washable ink pad sold as a toy: CE marking and age shown on the packaging. Never an office ink, a permanent, solvent, “all surfaces”, textile or embossing ink. “Washable” and “toy” do not mean allergen-free. Keep the packaging until the end of the course: you need it if you call the poison control centre. Between sessions, keep the closed ink pad and the stamps out of reach of little children;\n- self-adhesive foam sold for children’s crafts, CE marked;\n- round-tipped scissors, a ruler, a wax crayon, a glue stick, small stickers, thin paper, scrap paper, card stock, an old magazine;\n- two pairs of safety glasses;\n- newspaper or a tablecloth, an old T-shirt, an old toothbrush and a sponge kept for the workshop;\n- a bowl and a tea towel kept for the workshop, mild soap.\n\nBefore every ink session, you will be asked: does the child, or anyone else stamping with them, have a known skin allergy, or redness, itching or small blisters that appeared since the last ink session? If so, no ink that day: ask the doctor first. Do not write it in Prométhée.\n\nIn this course, the child has no blade: no craft knife, no gouge, no knife. Only round-tipped scissors cut the foam. Do not give the assistant the stamp’s text or a photo of the pattern."
+                },
+                {
+                  "title": "For the adult, before the session: the workshop",
+                  "instruction": "For the adult. Check on your own, before the session: this step does not count in the lesson time.\n- the machine is assembled and calibrated, and PLA is loaded;\n- the slicer (OrcaSlicer or ElegooSlicer) is installed on the workshop computer, with the machine’s profile;\n- two pairs of safety glasses are ready;\n- a smoke alarm in the home, tested every month, and another one near the workshop;\n- nothing that burns easily on or around the machine (paper, fabric, curtains);\n- you can reach the machine’s wall socket without reaching over it.\n\nIf a box is missing, there is no printing: the “The adult starts the print” lesson waits. If you have not done “My first print”, first prepare the machine with the “Prepare the workshop” module of the “First steps with the 3D printer” course."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: invent your stamp patterns and choose the ones you will make. Get your workshop notebook, a pencil, an eraser and a ruler.\n\nFor the adult: this course ideally follows “My first print”, where the child learned the slicer’s embossed text. Otherwise, allow a little more time for the “Model my stamp” and “Flip and export” lessons. Today, no printer and no ink."
+                },
+                {
+                  "title": "Safety: the stamp rules",
+                  "instruction": "Read aloud with the adult:\n1. The printer is the adult’s job: they start it, open the door, take the parts off. You touch neither the nozzle nor the bed, and you watch from a distance.\n2. We stamp only on paper, never on skin or on an animal. Nothing in the mouth, nothing in the eyes. I wash my hands at the end of every ink session.\n3. I cut only with round-tipped scissors. No craft knife, no blade.\n4. It stings, it itches, I swallowed ink or I have some in my eye: I say so straight away. It is never my fault."
+                },
+                {
+                  "title": "Where is the sheet?",
+                  "instruction": "The adult shows you the emergency sheet, put up near the machine. Read three lines together: smoke (you leave the room, the adult unplugs), burns (straight under the tap, and you say so) and swallowed ink (you say so straight away, the adult calls). The rest of the sheet is for the adult."
+                },
+                {
+                  "title": "What your stamp can show",
+                  "instruction": "Your stamp is yours to invent: not the stamp or logo of a real town hall, school, club or brand. We stamp only our own cards and notebook, never a real document.\n\nNo face, signature, first name, full name, address, school or QR code, nor the word “Seen”. Yes to your initials, a made-up nickname, a shape or a made-up animal.\n\nFor the adult: imitating or using the seal, stamp or official mark of a public authority is an offence (French Penal Code, art. 444-3 and 444-4). The rule is not meant to frighten the child: it explains why they invent their own stamp."
+                },
+                {
+                  "title": "A good stamp pattern",
+                  "instruction": "A pattern is the drawing the stamp prints. A good pattern has solid shapes and thick lines, at least 1.5 mm: like a line of thick felt-tip pen. Thin lines and small details disappear.\n\nYou will make two stamps: a letter stamp, printed by the adult, and a shape stamp, made of cut foam."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Before drawing, choose your letters for the printed stamp: your initials or a made-up nickname, never your first name. Also choose your shape for the foam stamp: a made-up animal, a star, a heart… You can still change your mind until the “Model my stamp” lesson."
+                },
+                {
+                  "title": "Two sketches",
+                  "instruction": "A sketch is a quick drawing. With the ruler, draw two 30 mm squares in the notebook. In each one, draw the pattern you chose:\n- one letter sketch: your initials or a made-up nickname, never your first name, 1 to 3 characters, in bold letters;\n- one sketch of a solid shape: a made-up animal, a star, a heart… with no hole in the middle.\n\nFill in the solid parts. A shape without a hole can be cut with scissors; a hole in the middle would need a craft knife."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write the date next to the sketches. Your drawing stays on paper: we do not photograph it and we do not write it in Prométhée."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Two sketches in 30 mm squares are in the notebook: your letters and your shape. Every line is at least as wide as a thick felt-tip line, and your shape has no hole in the middle. The emergency sheet is put up, with its ink lines and the poison control centre box filled in.\n\nTell the adult, if you like: why did you choose this shape?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "mirror-my-stamp",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Le miroir du tampon",
+              "summary": "Découvre pourquoi le dessin d’un tampon est à l’envers : retourne une lettre contre une vitre, puis vérifie-la par un report au crayon gras.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : comprendre qu’un tampon imprime son dessin retourné, comme dans un miroir. Prépare ton carnet, tes croquis, deux feuilles de papier fin, une feuille de brouillon, un crayon gras et une cuillère de l’atelier, ou lavée après.\n\nPour l’adulte : faites cette leçon de jour. Choisissez une fenêtre fermée, ou une porte vitrée fermée, que l’enfant atteint debout sans monter sur rien."
+                },
+                {
+                  "title": "Sécurité : la vitre et le crayon gras",
+                  "instruction": "La fenêtre reste fermée. Tu restes debout par terre : tu ne montes sur rien. Tu ne t’appuies pas sur la vitre : tu poses seulement la feuille du plat de la main. Le crayon gras ne va pas à la bouche. Si tes doigts sont gras, lave-les à l’eau et au savon."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis une lettre test : F, R ou G. Ces lettres changent quand on les retourne. A, O ou H restent pareilles : on ne verrait rien."
+                },
+                {
+                  "title": "La lettre contre la vitre",
+                  "instruction": "Sur une feuille fine, écris ta lettre test en grand, environ 5 cm, et repasse-la au crayon gras pour faire un trait épais. Pose la feuille contre la vitre, le dessin contre le verre. Regarde le dos de la feuille : la lumière traverse, et tu vois ta lettre retournée, comme dans un miroir. Recopie-la au crayon, telle que tu la vois, au dos de la feuille."
+                },
+                {
+                  "title": "Le report au crayon gras",
+                  "instruction": "Un tampon touche le papier par sa face dessinée. Fais pareil : pose ta feuille sur la feuille de brouillon, la lettre au crayon gras vers le bas. Frotte fort le dos avec le dos de la cuillère. Soulève : la lettre reportée est retournée, comme celle de la vitre. Le crayon gras a fait comme un tampon."
+                },
+                {
+                  "title": "Tes lettres à l’envers",
+                  "instruction": "Écris maintenant tes lettres choisies sur l’autre feuille fine, en gras. Retourne-la contre la vitre et recopie-les au dos, telles que tu les vois. Glisse la feuille dans le carnet, sous le titre « Ma face de tampon ». C’est ainsi qu’elles seront sur ton tampon : à l’envers sur la face, à l’endroit sur le papier."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Glisse dans le carnet la feuille de ta lettre test et son report. Écris à côté : « Un tampon retourne son dessin : à l’envers sur la face, à l’endroit sur le papier. »"
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ta lettre test est retournée au dos de la feuille, et le report au crayon gras la montre aussi retournée. Tes lettres sont recopiées à l’envers au dos de la feuille « Ma face de tampon ». Si le report est trop pâle, repasse le crayon gras et frotte plus fort : ce n’est pas grave.\n\nRaconte à l’adulte, si tu veux : quelle lettre a le plus changé, à ton avis ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "The stamp’s mirror",
+              "summary": "Discover why a stamp’s drawing is the wrong way round: flip a letter against a window, then check it with a wax crayon transfer.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: understand that a stamp prints its drawing flipped, as in a mirror. Get your notebook, your sketches, two sheets of thin paper, a sheet of scrap paper, a wax crayon and a workshop spoon, or one washed afterwards.\n\nFor the adult: do this lesson in daylight. Choose a closed window, or a closed glass door, that the child reaches standing up without climbing on anything."
+                },
+                {
+                  "title": "Safety: the window and the wax crayon",
+                  "instruction": "The window stays closed. You stay standing on the floor: you do not climb on anything. You do not lean on the glass: you just lay the sheet on it with the flat of your hand. The wax crayon does not go in your mouth. If your fingers are greasy, wash them with soap and water."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose a test letter: F, R or G. These letters change when they are flipped. A, O or H stay the same: we would see nothing."
+                },
+                {
+                  "title": "The letter against the window",
+                  "instruction": "On a thin sheet, write your test letter big, about 5 cm, and go over it with the wax crayon to make a thick line. Lay the sheet against the window, the drawing against the glass. Look at the back of the sheet: the light shines through, and you see your letter flipped, as in a mirror. Copy it in pencil, as you see it, on the back of the sheet."
+                },
+                {
+                  "title": "The wax crayon transfer",
+                  "instruction": "A stamp touches the paper with its drawn face. Do the same: lay your sheet on the scrap sheet, the wax crayon letter facing down. Rub the back hard with the back of the spoon. Lift it: the transferred letter is flipped, like the one on the window. The wax crayon acted like a stamp."
+                },
+                {
+                  "title": "Your letters the wrong way round",
+                  "instruction": "Now write your chosen letters on the other thin sheet, in bold. Turn it against the window and copy them on the back, as you see them. Slip the sheet into the notebook, under the title “My stamp face”. This is how they will be on your stamp: the wrong way round on the face, the right way round on the paper."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Slip the sheet with your test letter and its transfer into the notebook. Write next to it: “A stamp flips its drawing: the wrong way round on the face, the right way round on the paper.”"
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your test letter is flipped on the back of the sheet, and the wax crayon transfer shows it flipped too. Your letters are copied the wrong way round on the back of the “My stamp face” sheet. If the transfer is too pale, go over the wax crayon again and rub harder: that’s OK.\n\nTell the adult, if you like: which letter changed the most, do you think?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "from-screen-to-stamp",
+      "translations": {
+        "fr": {
+          "title": "De l’écran au tampon"
+        },
+        "en": {
+          "title": "From screen to stamp"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "model-my-stamp",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Modéliser mon tampon",
+              "summary": "Découvre le relief d’un tampon, puis construis dans le trancheur un bloc de 40 × 40 × 15 mm avec tes lettres en relief.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : construire ton tampon de lettres dans le trancheur. Prépare ton carnet, ton porte-clés (ou une pièce de monnaie), une feuille fine, un crayon gras et le bâton de colle.\n\nPour l’adulte : pas cette leçon dans l’heure qui précède le coucher."
+                },
+                {
+                  "title": "Sécurité : l’ordinateur seulement",
+                  "instruction": "L’imprimante reste éteinte : on ne la touche pas. Ton texte reste dans le carnet et dans le trancheur de l’atelier : jamais sur un site, ni dans l’assistant. Le projet s’appelle tampon, jamais ton prénom. Le bouton « Imprimer la plaque » (Print plate) peut lancer une impression : on ne clique pas dessus. Écran à une longueur de bras."
+                },
+                {
+                  "title": "Le relief touche l’encre",
+                  "instruction": "Le relief, c’est ce qui dépasse d’une surface. Pose la feuille fine sur ton porte-clés et frotte-la avec le crayon gras couché. Seules les lettres apparaissent : le reste de la plaque est plus bas, il ne touche pas la feuille. Sur un tampon, c’est pareil : seul le dessus des lettres touche l’encre, puis le papier."
+                },
+                {
+                  "title": "Construire le bloc",
+                  "instruction": "Pour l’adulte : ouvrez un nouveau projet. Faites un clic droit sur le plateau vide, puis Ajouter une primitive (Add Primitive) › Cube. Ouvrez l’outil Redimensionner (Scale), décochez Échelle uniforme (Uniform scale) et réglez la Taille (Size) : 40 mm en X, 40 mm en Y, 15 mm en Z.\n\nToi, lis les cotes à voix haute. Un bloc de 15 mm se tient par les bords : pas besoin de poignée."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis une police grasse et simple, et la place de tes lettres : sur une ligne, ou sur deux lignes si tu en as trois."
+                },
+                {
+                  "title": "Si tu utilises OrcaSlicer",
+                  "instruction": "Pour l’adulte : faites un clic droit sur le dessus du bloc, puis Ajouter une pièce (Add Part) › Texte (Text). La fenêtre Texte en relief (Embossed text) s’ouvre.\n\nToi, tape tes lettres, à l’endroit. Choisis ta Police (Font). Règle la Hauteur (Height) à 10 mm au moins et la Profondeur (Depth) à 1,5 mm."
+                },
+                {
+                  "title": "Si tu utilises ElegooSlicer",
+                  "instruction": "Pour l’adulte : sélectionnez le bloc et cliquez sur l’icône Embosser (Emboss). Vérifiez ce nom sur votre écran.\n\nToi, tape tes lettres, à l’endroit. Choisis ta Police (Font). Règle la Hauteur (Height) à 10 mm au moins et la Profondeur (Depth) à 1,5 mm. Garde le mode Joindre (Join), qui ajoute les lettres en relief."
+                },
+                {
+                  "title": "Placer les lettres",
+                  "instruction": "Tourne la vue 3D avec la souris. Les lettres sont sur le dessus du bloc, à 3 mm au moins des bords. Sinon, l’adulte les déplace avec l’outil Déplacer (Move). De côté, elles dépassent d’environ 1,5 mm. Si un trait paraît plus fin que ton trait de gros feutre, augmente la Hauteur ou prends une police plus épaisse. Tes lettres se lisent encore à l’endroit : tu les retourneras à la leçon suivante."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Pour l’adulte : enregistrez le projet (Enregistrer le projet, Save Project) sous le nom tampon.\n\nToi, colle le frottage dans le carnet et note la Hauteur de tes lettres."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Le projet tampon est enregistré. Il montre un bloc de 40 × 40 × 15 mm et, sur le dessus, tes lettres en relief de 1,5 mm, avec une Hauteur réglée à 10 mm au moins. Le frottage est dans le carnet. Rien n’a été imprimé.\n\nRaconte à l’adulte, si tu veux : pourquoi le fond du tampon ne touchera-t-il pas l’encre ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Model my stamp",
+              "summary": "Discover the raised part of a stamp, then build in the slicer a 40 × 40 × 15 mm block with your raised letters.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: build your letter stamp in the slicer. Get your notebook, your keychain (or a coin), a thin sheet, a wax crayon and the glue stick.\n\nFor the adult: not this lesson in the hour before bedtime."
+                },
+                {
+                  "title": "Safety: the computer only",
+                  "instruction": "The printer stays switched off: we do not touch it. Your text stays in the notebook and in the workshop slicer: never on a website, nor in the assistant. The project is called tampon, never your first name. The “Print plate” button can start a print: we do not click it. Screen at arm’s length."
+                },
+                {
+                  "title": "The raised part touches the ink",
+                  "instruction": "Raised means sticking out from a surface. Lay the thin sheet on your keychain and rub it with the wax crayon lying flat. Only the letters appear: the rest of the plate is lower, it does not touch the sheet. A stamp works the same way: only the top of the letters touches the ink, then the paper."
+                },
+                {
+                  "title": "Build the block",
+                  "instruction": "For the adult: open a new project. Right-click on the empty bed, then Add Primitive › Cube. Open the Scale tool, untick Uniform scale and set the Size: 40 mm in X, 40 mm in Y, 15 mm in Z.\n\nYou read the dimensions aloud. A 15 mm block is held by its edges: no handle needed."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose a bold, simple font, and where your letters go: on one line, or on two lines if you have three."
+                },
+                {
+                  "title": "If you use OrcaSlicer",
+                  "instruction": "For the adult: right-click on the top of the block, then Add Part › Text. The Embossed text window opens.\n\nYou type your letters, the right way round. Choose your Font. Set the Height to at least 10 mm and the Depth to 1.5 mm."
+                },
+                {
+                  "title": "If you use ElegooSlicer",
+                  "instruction": "For the adult: select the block and click the Emboss icon. Check this name on your screen.\n\nYou type your letters, the right way round. Choose your Font. Set the Height to at least 10 mm and the Depth to 1.5 mm. Keep the Join mode, which adds raised letters."
+                },
+                {
+                  "title": "Place the letters",
+                  "instruction": "Turn the 3D view with the mouse. The letters are on the top of the block, at least 3 mm from the edges. If not, the adult moves them with the Move tool. From the side, they stick out by about 1.5 mm. If a line looks thinner than your thick felt-tip line, increase the Height or pick a thicker font. Your letters still read the right way round: you will flip them in the next lesson."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "For the adult: save the project (Save Project) under the name tampon.\n\nYou stick the rubbing in the notebook and write down the Height of your letters."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The tampon project is saved. It shows a 40 × 40 × 15 mm block and, on top, your letters raised by 1.5 mm, with the Height set to at least 10 mm. The rubbing is in the notebook. Nothing has been printed.\n\nTell the adult, if you like: why will the bottom of the stamp not touch the ink?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "mirror-in-the-slicer",
+          "minutes": 16,
+          "translations": {
+            "fr": {
+              "title": "Retourner et exporter",
+              "summary": "Retourne tes lettres avec la symétrie du trancheur, ajoute un second bloc, prédis la durée de l’impression et exporte tampon.gcode sur la clé.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : mettre tes lettres en miroir et préparer le fichier de l’imprimante. Prépare ton carnet, avec « Ma face de tampon ».\n\nPour l’adulte : l’imprimante reste éteinte. Préparez la clé USB de « Ma première impression » (FAT32, 16 Go au plus). Pas cette leçon dans l’heure qui précède le coucher."
+                },
+                {
+                  "title": "Sécurité : on n’imprime pas",
+                  "instruction": "L’imprimante reste éteinte. Le bouton « Imprimer la plaque » (Print plate) peut lancer l’impression : aujourd’hui, on n’y touche pas. Le fichier s’appelle tampon.gcode, sans prénom. C’est l’adulte qui branchera la clé sur la machine. À la fin, regarde au loin pour reposer tes yeux."
+                },
+                {
+                  "title": "La symétrie",
+                  "instruction": "Pour l’adulte : ouvrez le projet tampon.\n\nToi, fais un clic droit sur un côté de ton bloc, pas sur les lettres, puis Symétrie (Mirror) › Le long de l’axe X (Along X axis). La symétrie retourne l’objet de gauche à droite, comme un miroir. C’est le geste de la vitre, fait par le trancheur. Vérifie ces noms sur ton écran."
+                },
+                {
+                  "title": "Vérifier vue de dessus",
+                  "instruction": "Ouvre le menu Voir (View) › Vue du Dessus (Top View). Lis tes lettres : elles doivent être à l’envers, comme dans ton carnet. Tamponnées, elles se liront à l’endroit sur le papier. Après la symétrie, ne modifie plus le texte : le trancheur pourrait le remettre à l’endroit.\n\nSi elles se lisent à l’endroit, appelle l’adulte : il annule (Annuler, en anglais Undo) et vous refaites la symétrie. Si elles restent à l’endroit, ce n’est pas grave : l’adulte cherchera une autre façon, et ton tampon attendra."
+                },
+                {
+                  "title": "Le second bloc",
+                  "instruction": "Ce bloc recevra ta forme en mousse. Pour l’adulte : ajoutez un deuxième Cube de 40 × 40 × 15 mm, sans texte, comme à la leçon précédente. Puis cliquez sur Organiser (Arrange) : les deux blocs se placent sans se toucher."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Avant de trancher, prédis la durée de l’impression. Retrouve dans ton carnet la durée de ton porte-clés. Ton porte-clés mesurait 50 × 22 × 4 mm ; chacun de tes deux blocs mesure 40 × 40 × 15 mm. Les deux blocs ensemble prendront-ils de 2 à 5 fois plus de temps que le porte-clés, ou plus de 5 fois plus ? Si tu n’as pas fait de porte-clés, prédis seulement : moins d’une heure, ou plus d’une heure ? Écris ta prédiction dans le carnet."
+                },
+                {
+                  "title": "Trancher et exporter",
+                  "instruction": "Vérifie avec l’adulte le filament Elegoo PLA @ECC2 et le type de plateau Plaque PEI texturée (Textured PEI Plate). Clique sur Découper la plaque (Slice plate). Vue de dessus, les lettres sont toujours à l’envers. Lis la durée estimée et compare-la à ta prédiction : proche ou loin, ce n’est pas grave. Note-la dans le carnet.\n\nClique sur Exporter le fichier G-code (Export G-code file). Enregistre-le à la racine de la clé, c’est-à-dire pas dans un dossier, sous le nom tampon.gcode. Pour l’adulte : enregistrez aussi le projet, puis retirez la clé."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note dans le carnet : « tampon.gcode est sur la clé »."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Vue de dessus, tes lettres se lisent à l’envers. Le trancheur montre deux blocs de 40 × 40 × 15 mm qui ne se touchent pas, dont un sans texte. Ta prédiction et la durée estimée sont dans le carnet. Le fichier tampon.gcode est sur la clé. Rien n’a été envoyé ni imprimé.\n\nRaconte à l’adulte, si tu veux : pourquoi faut-il des lettres à l’envers sur le tampon ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Flip and export",
+              "summary": "Flip your letters with the slicer’s mirror, add a second block, predict how long the print will take and export tampon.gcode to the stick.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: mirror your letters and prepare the printer’s file. Get your notebook, with “My stamp face”.\n\nFor the adult: the printer stays switched off. Get the USB stick from “My first print” (FAT32, 16 GB at most). Not this lesson in the hour before bedtime."
+                },
+                {
+                  "title": "Safety: we do not print",
+                  "instruction": "The printer stays switched off. The “Print plate” button can start the print: today, we do not touch it. The file is called tampon.gcode, without a first name. The adult will plug the stick into the machine. At the end, look into the distance to rest your eyes."
+                },
+                {
+                  "title": "The mirror",
+                  "instruction": "For the adult: open the tampon project.\n\nYou right-click on a side of your block, not on the letters, then Mirror › Along X axis. Mirroring flips the object from left to right, as in a mirror. It is the window trick, done by the slicer. Check these names on your screen."
+                },
+                {
+                  "title": "Check from the top view",
+                  "instruction": "Open the View menu › Top View. Read your letters: they must be the wrong way round, as in your notebook. Once stamped, they will read the right way round on the paper. After the mirror, do not edit the text any more: the slicer could turn it back the right way round.\n\nIf they read the right way round, call the adult: they undo it (Undo) and you do the mirror again. If they stay the right way round, that’s OK: the adult will look for another way, and your stamp will wait."
+                },
+                {
+                  "title": "The second block",
+                  "instruction": "This block will receive your foam shape. For the adult: add a second 40 × 40 × 15 mm Cube, without text, as in the previous lesson. Then click Arrange: the two blocks are placed without touching."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Before slicing, predict how long the print will take. Find your keychain’s time in your notebook. Your keychain measured 50 × 22 × 4 mm; each of your two blocks measures 40 × 40 × 15 mm. Will the two blocks together take 2 to 5 times longer than the keychain, or more than 5 times longer? If you have not made a keychain, just predict: less than an hour, or more than an hour? Write your prediction in the notebook."
+                },
+                {
+                  "title": "Slice and export",
+                  "instruction": "Check with the adult the Elegoo PLA @ECC2 filament and the Textured PEI Plate bed type. Click Slice plate. From the top, the letters are still the wrong way round. Read the estimated time and compare it with your prediction: close or far, that’s OK. Write it in the notebook.\n\nClick Export G-code file. Save it at the root of the stick, which means not in a folder, under the name tampon.gcode. For the adult: save the project too, then remove the stick."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write in the notebook: “tampon.gcode is on the stick”."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. From the top view, your letters read the wrong way round. The slicer shows two 40 × 40 × 15 mm blocks that do not touch, one of them without text. Your prediction and the estimated time are in the notebook. The tampon.gcode file is on the stick. Nothing has been sent or printed.\n\nTell the adult, if you like: why must the letters be the wrong way round on the stamp?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "prepare-the-print",
+          "minutes": 17,
+          "translations": {
+            "fr": {
+              "title": "Préparer l’impression",
+              "summary": "Lis les règles de l’imprimante avec l’adulte, coche la check-list de l’atelier, vérifie la tôle et le filament, machine froide, et trouve ton fichier.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : préparer la machine avec l’adulte, sans rien lancer. Prépare ton carnet et la clé avec tampon.gcode. L’adulte allume, ouvre la porte, lance et arrête la machine. Le manuel d’Elegoo réserve la machine à des personnes expérimentées : c’est pour cela que l’adulte garde les commandes.\n\nPour l’adulte : 45 °C pour la buse et 40 °C pour le plateau sont les seuils de l’atelier, pas des valeurs Elegoo. L’écran affiche la température d’une sonde, pas celle de la surface : on garde une marge."
+                },
+                {
+                  "title": "Sécurité : les règles de l’imprimante",
+                  "instruction": "Pour l’imprimante, l’adulte est l’opérateur et toi le copilote, comme dans « Ma première impression ». Tu ne touches ni l’écran, ni les boutons, ni la buse, ni le plateau. Seul l’adulte appuie sur le bouton de lancement de l’impression. Lis à voix haute avec l’adulte :\n1. Porte fermée, mains dehors, pendant que la machine chauffe ou imprime : elle brûle et elle bouge. C’est l’adulte qui ouvre la porte. On ne retire jamais une pièce pendant que la machine tourne.\n2. Je lis l’écran avant de toucher : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C. Une machine éteinte peut encore être chaude.\n3. Fumée, odeur de brûlé ou bruit bizarre : je sors de la pièce et j’appelle l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance : l’adulte cherche d’abord la cause avec la leçon « Lire un défaut et entretenir sa machine ». Quand il rallume la machine, l’écran peut proposer de reprendre l’impression coupée : il refuse. Vérifie sur ton écran ce qu’il affiche.\n\nEt aussi : je me brûle ou j’ai quelque chose dans l’œil, je le dis tout de suite. Ce n’est jamais une faute. Pendant les 20 premières minutes, pas le nez devant : la machine rejette alors le plus de poussières. Une caméra est dans la machine : ne colle pas ton visage à la vitre. Après l’impression, on aère. Pas d’impression la nuit ni sans adulte à la maison. Petites pièces et chutes rangées : un petit enfant pourrait les avaler."
+                },
+                {
+                  "title": "La check-list de l’atelier",
+                  "instruction": "Coche avec l’adulte dans ton carnet :\n- la fiche d’urgence est affichée près de la machine ;\n- deux paires de lunettes de protection sont prêtes ;\n- un détecteur de fumée est dans le logement, testé ce mois-ci, et un autre près de l’atelier ;\n- rien qui brûle facilement n’est sur la machine ni autour ;\n- l’adulte atteint la prise murale sans passer le bras au-dessus de la machine.\n\nSi une case manque, on n’imprime pas : l’adulte s’en occupe d’abord."
+                },
+                {
+                  "title": "Lire l’écran, puis vérifier la tôle",
+                  "instruction": "Lis l’écran avec l’adulte : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, on attend. Alors seulement, l’adulte ouvre la porte. Vérifie avec lui, sans toucher : la tôle est propre, bien à plat, face texturée vers le haut, comme dans le trancheur ; du PLA est chargé. Puis l’adulte ferme la porte."
+                },
+                {
+                  "title": "Trouver le fichier",
+                  "instruction": "L’adulte branche la clé sur la machine, puis ouvre l’icône Fichiers, onglet USB. Montre-lui tampon.gcode du doigt, sans toucher l’écran ni les boutons : c’est l’adulte qui touche l’écran. Si l’écran affiche la durée prévue, lis-la avec lui et note-la dans le carnet, à côté de ta prédiction. Personne n’appuie sur le bouton de lancement. Puis l’adulte revient à l’écran d’accueil, sans rien lancer : vérifie sur ton écran comment y revenir. Si tampon.gcode n’apparaît pas, on ne lance rien d’autre : l’adulte refait l’export de la leçon « Retourner et exporter »."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Si plusieurs bobines de PLA sont chargées, choisis ta couleur. Sinon, choisis la couleur de la gommette qui marquera le haut de ton tampon."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note dans le carnet ta couleur et les cases cochées. La clé reste branchée jusqu’au lancement, et personne ne touche la machine d’ici là."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Les règles de l’imprimante sont lues à voix haute. La check-list de l’atelier est cochée. L’écran a été lu avant l’ouverture de la porte, la tôle et le PLA sont vérifiés, et la porte est fermée. La clé est branchée et tampon.gcode est trouvé. L’écran est revenu à l’accueil. Rien n’a été lancé. Tu peux faire une courte pause avant la leçon suivante. Au retour, si l’écran montre une impression en cours, l’adulte l’arrête depuis l’écran et suit l’étape « Si la première couche se décolle » de la leçon suivante : elle compte comme la seule relance du jour. Ce n’est la faute de personne.\n\nRaconte à l’adulte, si tu veux : la durée de l’écran ou celle du trancheur, laquelle était la plus proche de ta prédiction ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Prepare the print",
+              "summary": "Read the printer rules with the adult, tick the workshop checklist, check the sheet and the filament, with the machine cold, and find your file.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: prepare the machine with the adult, without starting anything. Get your notebook and the stick with tampon.gcode. The adult switches on, opens the door, starts and stops the machine. Elegoo’s manual reserves the machine for experienced people: that is why the adult keeps the controls.\n\nFor the adult: 45 °C for the nozzle and 40 °C for the bed are the workshop limits, not Elegoo values. The screen shows the temperature of a probe, not of the surface: we keep a margin."
+                },
+                {
+                  "title": "Safety: the printer rules",
+                  "instruction": "For the printer, the adult is the operator and you are the co-pilot, as in “My first print”. You touch neither the screen, nor the buttons, nor the nozzle, nor the bed. Only the adult presses the print start button. Read aloud with the adult:\n1. Door closed, hands out, while the machine heats up or prints: it burns and it moves. The adult opens the door. We never take a part out while the machine is running.\n2. I read the screen before touching: no print running, nozzle below 45 °C, bed below 40 °C. A machine that is switched off can still be hot.\n3. Smoke, a burning smell or a strange noise: I leave the room and call the adult. They unplug the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade. After that, nothing is restarted during the session: the adult first looks for the cause with the “Read a defect and maintain the machine” lesson. When they switch the machine back on, the screen may offer to resume the interrupted print: they refuse. Check on your screen what it shows.\n\nAlso: I burn myself or have something in my eye, I say so straight away. It is never my fault. During the first 20 minutes, no nose in front of it: that is when the machine gives off the most dust. There is a camera in the machine: do not press your face against the glass. After the print, we air the room. No printing at night or without an adult at home. Small parts and offcuts are put away: a little child could swallow them."
+                },
+                {
+                  "title": "The workshop checklist",
+                  "instruction": "Tick these with the adult in your notebook:\n- the emergency sheet is put up near the machine;\n- two pairs of safety glasses are ready;\n- there is a smoke alarm in the home, tested this month, and another one near the workshop;\n- nothing that burns easily is on or around the machine;\n- the adult can reach the wall socket without reaching over the machine.\n\nIf a box is missing, we do not print: the adult sorts it out first."
+                },
+                {
+                  "title": "Read the screen, then check the sheet",
+                  "instruction": "Read the screen with the adult: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, we wait. Only then does the adult open the door. Check with them, without touching: the sheet is clean, lying flat, textured side up, as in the slicer; PLA is loaded. Then the adult closes the door."
+                },
+                {
+                  "title": "Find the file",
+                  "instruction": "The adult plugs the stick into the machine, then opens the Files icon, USB tab. Point to tampon.gcode, without touching the screen or the buttons: the adult is the one who touches the screen. If the screen shows the estimated time, read it with them and write it in the notebook, next to your prediction. Nobody presses the start button. Then the adult goes back to the home screen, without starting anything: check on your screen how to get back to it. If tampon.gcode does not appear, nothing else is started: the adult exports it again as in the “Flip and export” lesson."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "If several PLA spools are loaded, choose your colour. Otherwise, choose the colour of the sticker that will mark the top of your stamp."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write your colour and the ticked boxes in the notebook. The stick stays plugged in until the start, and nobody touches the machine until then."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The printer rules have been read aloud. The workshop checklist is ticked. The screen was read before the door was opened, the sheet and the PLA are checked, and the door is closed. The stick is plugged in and tampon.gcode has been found. The screen is back on the home screen. Nothing has been started. You can take a short break before the next lesson. When you come back, if the screen shows a print running, the adult stops it from the screen and follows the “If the first layer comes loose” step of the next lesson: it counts as the only restart of the day. It is nobody’s fault.\n\nTell the adult, if you like: the screen’s time or the slicer’s time, which was closer to your prediction?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "print-my-stamp",
+          "minutes": 18,
+          "translations": {
+            "fr": {
+              "title": "L’adulte lance l’impression",
+              "summary": "Regarde l’adulte lancer l’impression, relis les règles pendant la chauffe et reconnais une bonne première couche, à distance.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : l’asthme",
+                  "instruction": "Pour l’adulte. Lisez cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon. Si quelqu’un de la maison a de l’asthme ou respire mal, demandez l’avis de son médecin avant que cette personne participe. Par prudence, elle attend dans une autre pièce pendant l’impression et l’aération. C’est une précaution, pas une règle médicale officielle."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : regarder l’adulte lancer l’impression de tes deux blocs. Fais cette leçon juste après « Préparer l’impression », le même jour ; sinon, refais-la d’abord. Les règles de la leçon d’avant valent dès maintenant : l’essentiel avant de lancer, tout pendant la chauffe.\n\nPour l’adulte : lancez quand un adulte reste à la maison jusqu’à la fin, jamais la nuit."
+                },
+                {
+                  "title": "Sécurité : avant de lancer",
+                  "instruction": "Avant de lancer, lis l’écran avec l’adulte : aucune impression en cours. Vérifiez ensemble : tôle en place, porte fermée, mains dehors, et un adulte devant la machine. Tu ne touches ni l’écran ni les boutons. Fumée, odeur de brûlé ou bruit bizarre : tu sors de la pièce et tu appelles l’adulte ; une flamme : tout le monde sort et l’adulte appelle le 18. Toutes les règles se relisent pendant la chauffe."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis le bloc que tu surveilleras pendant la première couche : celui des lettres ou celui sans texte."
+                },
+                {
+                  "title": "Choisir le fichier",
+                  "instruction": "L’adulte rouvre tampon.gcode dans Fichiers, onglet USB : lis son nom à voix haute et montre-le du doigt, sans toucher l’écran. Si l’écran demande d’associer la couleur du fichier à un emplacement du CANVAS, montre à l’adulte celui de ta couleur, sans toucher l’écran : c’est lui qui le choisit."
+                },
+                {
+                  "title": "Lancer",
+                  "instruction": "Toi, tu recules et tu regardes à distance. L’adulte appuie lui-même sur le bouton de lancement. Pendant que la machine chauffe, écris l’heure de début, puis lis à voix haute avec l’adulte les trois étapes suivantes."
+                },
+                {
+                  "title": "Sécurité : porte fermée, l’adulte aux commandes",
+                  "instruction": "Pour l’imprimante, l’adulte est l’opérateur et toi le copilote, comme dans « Ma première impression ». Tu ne touches ni l’écran, ni les boutons, ni la buse, ni le plateau. Seul l’adulte appuie sur le bouton de lancement de l’impression. Lis à voix haute avec l’adulte :\n1. Porte fermée, mains dehors, pendant que la machine chauffe ou imprime : elle brûle et elle bouge. C’est l’adulte qui ouvre la porte. On ne retire jamais une pièce pendant que la machine tourne.\n2. Je lis l’écran avant de toucher : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C. Une machine éteinte peut encore être chaude.\n3. Fumée, odeur de brûlé ou bruit bizarre : je sors de la pièce et j’appelle l’adulte. Il débranche la prise murale ou la multiprise, sans ouvrir la porte de la machine. Si une flamme apparaît ou si la fumée continue, on sort, l’adulte ferme la porte de la pièce sans la verrouiller et on appelle le 18, et personne ne retourne dans la pièce avant les pompiers. Ensuite, on ne relance rien pendant la séance : l’adulte cherche d’abord la cause avec la leçon « Lire un défaut et entretenir sa machine ». Quand il rallume la machine, l’écran peut proposer de reprendre l’impression coupée : il refuse. Vérifie sur ton écran ce qu’il affiche.\n\nEt aussi : je me brûle ou j’ai quelque chose dans l’œil, je le dis tout de suite. Ce n’est jamais une faute. Pendant les 20 premières minutes, pas le nez devant : la machine rejette alors le plus de poussières. Une caméra est dans la machine : ne colle pas ton visage à la vitre. Après l’impression, on aère. Pas d’impression la nuit ni sans adulte à la maison. Petites pièces et chutes rangées : un petit enfant pourrait les avaler."
+                },
+                {
+                  "title": "La première couche",
+                  "instruction": "Regarde le bloc que tu as choisi à travers la vitre un court moment, sans coller ton visage, puis éloigne-toi. Une bonne première couche est continue et bien collée, sans fil qui traîne et sans coin qui se soulève.\n\nSi la machine chauffe encore quand la séance a assez duré, tu peux t’arrêter là : l’adulte regarde la première couche et te dira comment elle était. Un adulte reste dans la maison jusqu’à la fin et passe voir la machine de temps en temps. À la fin, les blocs refroidissent sur le plateau, porte fermée, et on aère la pièce."
+                },
+                {
+                  "title": "Si la première couche se décolle",
+                  "instruction": "Préviens l’adulte : il arrête l’impression depuis l’écran. Le refroidissement peut être long : tu peux arrêter la séance ici, et l’adulte te racontera la suite. Attendez que la buse soit sous 45 °C et le plateau sous 40 °C. Alors seulement, l’adulte ouvre la porte, sort la tôle et retire le plastique raté, hors de la machine. S’il voit du plastique collé autour de la buse, on ne relance rien aujourd’hui. Sinon, il remet la tôle propre, face texturée vers le haut et bien à plat. Avant de relancer : écran relu (buse sous 45 °C, plateau sous 40 °C), tôle vérifiée, PLA chargé, porte fermée, mains dehors, et un adulte devant la machine. Toi, tu recules et tu regardes à distance. Puis l’adulte relance lui-même. Si la première couche se décolle encore, on ne relance plus aujourd’hui : l’adulte en cherche la cause avec la leçon « Lire un défaut et entretenir sa machine ». Une impression ratée se refait."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Vérifie que l’heure de début est dans le carnet."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. L’adulte a lancé l’impression après les vérifications. La première couche est continue et collée : tu l’as vue, ou l’adulte te l’a décrite. Le carnet donne l’heure de début. Si l’impression a raté, le carnet dit pourquoi et ce que l’adulte a vérifié.\n\nRaconte à l’adulte, si tu veux : à quoi ressemblait la première couche ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "The adult starts the print",
+              "summary": "Watch the adult start the print, reread the rules while it heats up and spot a good first layer, from a distance.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: asthma",
+                  "instruction": "For the adult. Read this step on your own, before the session: it does not count in the lesson time. If someone in the household has asthma or breathing problems, ask their doctor before that person takes part. As a precaution, they wait in another room during the print and the airing. This is a precaution, not an official medical rule."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: watch the adult start printing your two blocks. Do this lesson straight after “Prepare the print”, on the same day; otherwise, do that one again first. The rules from the last lesson apply from now on: the key ones before starting, all of them while it heats up.\n\nFor the adult: start when an adult stays at home until the end, never at night."
+                },
+                {
+                  "title": "Safety: before starting",
+                  "instruction": "Before starting, read the screen with the adult: no print running. Check together: sheet in place, door closed, hands out, and an adult in front of the machine. You touch neither the screen nor the buttons. Smoke, a burning smell or a strange noise: you leave the room and call the adult; a flame: everyone leaves and the adult calls 18. All the rules are read again while it heats up."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose the block you will watch during the first layer: the letter block or the plain one."
+                },
+                {
+                  "title": "Choose the file",
+                  "instruction": "The adult opens tampon.gcode again in Files, USB tab: read its name aloud and point to it, without touching the screen. If the screen asks to match the file’s colour to a CANVAS slot, show the adult the one with your colour, without touching the screen: they choose it."
+                },
+                {
+                  "title": "Start",
+                  "instruction": "You step back and watch from a distance. The adult presses the start button themselves. While the machine heats up, write down the start time, then read the next three steps aloud with the adult."
+                },
+                {
+                  "title": "Safety: door closed, the adult at the controls",
+                  "instruction": "For the printer, the adult is the operator and you are the co-pilot, as in “My first print”. You touch neither the screen, nor the buttons, nor the nozzle, nor the bed. Only the adult presses the print start button. Read aloud with the adult:\n1. Door closed, hands out, while the machine heats up or prints: it burns and it moves. The adult opens the door. We never take a part out while the machine is running.\n2. I read the screen before touching: no print running, nozzle below 45 °C, bed below 40 °C. A machine that is switched off can still be hot.\n3. Smoke, a burning smell or a strange noise: I leave the room and call the adult. They unplug the wall socket or power strip, without opening the machine’s door. If a flame appears or the smoke goes on, everyone leaves, the adult closes the room door without locking it and calls 18, and nobody goes back into the room before the fire brigade. After that, nothing is restarted during the session: the adult first looks for the cause with the “Read a defect and maintain the machine” lesson. When they switch the machine back on, the screen may offer to resume the interrupted print: they refuse. Check on your screen what it shows.\n\nAlso: I burn myself or have something in my eye, I say so straight away. It is never my fault. During the first 20 minutes, no nose in front of it: that is when the machine gives off the most dust. There is a camera in the machine: do not press your face against the glass. After the print, we air the room. No printing at night or without an adult at home. Small parts and offcuts are put away: a little child could swallow them."
+                },
+                {
+                  "title": "The first layer",
+                  "instruction": "Look at the block you chose through the glass for a short moment, without pressing your face against it, then move away. A good first layer is continuous and well stuck, with no loose strands and no corner lifting.\n\nIf the machine is still heating when the session has lasted long enough, you can stop there: the adult watches the first layer and tells you what it looked like. An adult stays in the house until the end and checks on the machine from time to time. At the end, the blocks cool on the bed, door closed, and the room is aired."
+                },
+                {
+                  "title": "If the first layer comes loose",
+                  "instruction": "Tell the adult: they stop the print from the screen. Cooling down can take a while: you can stop the session here, and the adult will tell you what happened next. Wait until the nozzle is below 45 °C and the bed below 40 °C. Only then does the adult open the door, take out the sheet and remove the failed plastic, outside the machine. If they see plastic stuck around the nozzle, we do not start anything else today. Otherwise, they put the clean sheet back, textured side up and lying flat. Before restarting: screen read again (nozzle below 45 °C, bed below 40 °C), sheet checked, PLA loaded, door closed, hands out, and an adult in front of the machine. You step back and watch from a distance. Then the adult restarts it themselves. If the first layer comes loose again, we do not restart today: the adult looks for the cause with the “Read a defect and maintain the machine” lesson. A failed print can be done again."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Check that the start time is in the notebook."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. The adult started the print after the checks. The first layer is continuous and stuck: you saw it, or the adult described it to you. The notebook gives the start time. If the print failed, the notebook says why and what the adult checked.\n\nTell the adult, if you like: what did the first layer look like?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ink-and-stamp",
+      "translations": {
+        "fr": {
+          "title": "Encre et tampon"
+        },
+        "en": {
+          "title": "Ink and stamp"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "ink-my-stamp",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Encrer et tamponner",
+              "summary": "Apprends le geste du tampon avec tes lettres : tapoter l’encre, poser droit, appuyer sans bouger, soulever d’un coup.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : décoller les blocs",
+                  "instruction": "Pour l’adulte. Faites cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon. Si l’impression a échoué, refaites d’abord « Préparer l’impression », puis « L’adulte lance l’impression », le même jour.\n\nLisez l’écran : aucune impression en cours, buse sous 45 °C et plateau sous 40 °C. Sinon, attendez. Sortez la tôle et courbez-la doucement : les blocs se décollent. S’ils résistent, attendez, sans forcer et sans outil. Si vous retirez une bavure, portez des lunettes de protection, et l’enfant aussi s’il est à côté ; sinon, il garde son visage à distance : un petit bout de plastique peut sauter. Les outils coupants restent dans vos mains. Avant l’ébavurage, les bords des blocs peuvent un peu couper : vérifiez ceux des deux blocs avant de les donner. Les petits fils vont tout de suite à la poubelle, hors de portée des enfants de moins de 3 ans. Remettez la tôle propre, bien à plat, et fermez la porte. Si du plastique est resté collé autour de la buse, suivez la leçon « Lire un défaut et entretenir sa machine » avant toute nouvelle impression.\n\nEffacez tampon.gcode de la clé, et de la machine s’il y a été copié. Regardez aussi l’historique des impressions de la machine, qui peut garder une image du fichier : vérifiez sur votre écran."
+                },
+                {
+                  "title": "Pour l’adulte, avant d’ouvrir l’encreur : la question allergie",
+                  "instruction": "Pour l’adulte. Avant d’ouvrir l’encreur, répondez à cette question : l’enfant, ou une autre personne qui tamponne avec lui, a-t-il une allergie de peau connue, ou une rougeur, une démangeaison ou des petites cloques apparues depuis la dernière séance d’encre ? Si oui, pas d’encre aujourd’hui : demandez d’abord l’avis du médecin. La leçon attend : ce n’est la faute de personne. Ne l’écrivez pas dans Prométhée. La case du centre antipoison de la fiche est remplie ; sinon, remplissez-la avant d’ouvrir l’encreur."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : faire tes premières empreintes. Une empreinte, c’est la marque du tampon sur le papier. Prépare ton carnet, un crayon, du brouillon, le magazine, une gommette, du journal et un vieux tee-shirt. L’adulte sort l’encreur et les tampons de leur boîte : tu ne montes sur rien pour les attraper."
+                },
+                {
+                  "title": "Sécurité : l’encre",
+                  "instruction": "L’adulte a vérifié les bords du bloc avant de te le donner ; sinon, il le fait maintenant. Journal sur la table, vieux tee-shirt, manches relevées. On tamponne seulement sur le papier, jamais sur la peau ni sur un animal. Rien à la bouche, ni à manger ni à boire à la table d’encre, et on ne se frotte pas les yeux. Ça pique, ça gratte, tu as avalé de l’encre ou tu en as dans l’œil : dis-le tout de suite. Ce n’est jamais une faute.\n\nSi ça pique ou ça gratte : on arrête l’encre pour aujourd’hui. Tu te laves à l’eau tiède et au savon doux, et l’adulte suit la ligne encre de la fiche d’urgence."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis la couleur d’encre, si tu en as deux, et ton papier brouillon : blanc ou de couleur."
+                },
+                {
+                  "title": "Préparer la table",
+                  "instruction": "Pose le journal sur la table et enfile le vieux tee-shirt. Tes lettres sont à l’envers sur le bloc, comme prévu. Colle une gommette, de la couleur notée dans ton carnet, sur le côté du bloc, vers le haut de tes lettres."
+                },
+                {
+                  "title": "Le geste du tampon",
+                  "instruction": "Pose le brouillon sur le magazine : il rend le dessous un peu souple. Tiens le bloc par les bords, gommette vers le haut. Puis :\n1. tapote le tampon sur l’encreur, deux ou trois fois, sans écraser ;\n2. pose-le bien droit sur le papier ;\n3. appuie fort, sans bouger, en comptant jusqu’à trois ;\n4. soulève-le d’un coup, tout droit."
+                },
+                {
+                  "title": "Trois empreintes",
+                  "instruction": "Fais trois empreintes, en changeant une chose à chaque fois : peu d’encre, beaucoup d’encre, ou plus d’appui. Sous chacune, écris : trop, pas assez ou bien.\n\nDes blancs dans les lettres, c’est normal : le PLA est dur, il ne touche pas le papier partout. La leçon « Dur ou souple » te montrera une solution. Lettres à l’envers sur le papier ? Ce n’est pas grave : on corrige la symétrie et on refait l’impression."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Glisse ta feuille d’empreintes dans le carnet. Ferme l’encreur. L’adulte range l’encreur et les tampons, face en l’air dans une boîte, hors de portée des petits enfants, jusqu’à la prochaine séance. Lave-toi les mains 30 secondes, à l’eau et au savon."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Trois empreintes de tes lettres sont dans le carnet, chacune annotée : trop, pas assez ou bien. Les lettres se lisent à l’endroit sur le papier. L’encreur est fermé et rangé, et tes mains sont lavées.\n\nRaconte à l’adulte, si tu veux : quel geste a le plus changé ton empreinte ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Ink up and stamp",
+              "summary": "Learn the stamp gesture with your letters: dab the ink, place it straight, press without moving, lift it in one go.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: take the blocks off",
+                  "instruction": "For the adult. Do this step on your own, before the session: it does not count in the lesson time. If the print failed, first do “Prepare the print” again, then “The adult starts the print”, on the same day.\n\nRead the screen: no print running, nozzle below 45 °C and bed below 40 °C. Otherwise, wait. Take out the sheet and bend it gently: the blocks come off. If they resist, wait, without forcing and without a tool. If you remove a rough bit, wear safety glasses, and so does the child if they are next to you; otherwise, they keep their face at a distance: a small bit of plastic can fly off. Cutting tools stay in your hands. Before deburring, the blocks’ edges can be a little sharp: check the edges of both blocks before giving them. Small strands go straight in the bin, out of reach of children under 3. Put the clean sheet back, lying flat, and close the door. If plastic stayed stuck around the nozzle, follow the “Read a defect and maintain the machine” lesson before any new print.\n\nDelete tampon.gcode from the stick, and from the machine if it was copied there. Also check the machine’s print history, which may keep a picture of the file: check on your screen."
+                },
+                {
+                  "title": "For the adult, before opening the ink pad: the allergy question",
+                  "instruction": "For the adult. Before opening the ink pad, answer this question: does the child, or anyone else stamping with them, have a known skin allergy, or redness, itching or small blisters that appeared since the last ink session? If so, no ink today: ask the doctor first. The lesson waits: it is nobody’s fault. Do not write it in Prométhée. The poison control centre box on the sheet is filled in; otherwise, fill it in before opening the ink pad."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: make your first prints. A print is the stamp’s mark on the paper. Get your notebook, a pencil, scrap paper, the magazine, a sticker, newspaper and an old T-shirt. The adult takes the ink pad and the stamps out of their box: you do not climb on anything to reach them."
+                },
+                {
+                  "title": "Safety: the ink",
+                  "instruction": "The adult checked the block’s edges before giving it to you; otherwise, they do it now. Newspaper on the table, old T-shirt, sleeves rolled up. We stamp only on paper, never on skin or on an animal. Nothing in the mouth, no eating or drinking at the ink table, and no rubbing your eyes. It stings, it itches, you swallowed ink or you have some in your eye: say so straight away. It is never your fault.\n\nIf it stings or itches: we stop the ink for today. You wash with lukewarm water and mild soap, and the adult follows the ink line of the emergency sheet."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose the ink colour, if you have two, and your scrap paper: white or coloured."
+                },
+                {
+                  "title": "Prepare the table",
+                  "instruction": "Lay the newspaper on the table and put on the old T-shirt. Your letters are the wrong way round on the block, as planned. Stick a sticker, in the colour written in your notebook, on the side of the block, towards the top of your letters."
+                },
+                {
+                  "title": "The stamp gesture",
+                  "instruction": "Lay the scrap paper on the magazine: it makes the surface underneath a little soft. Hold the block by its edges, sticker at the top. Then:\n1. dab the stamp on the ink pad, two or three times, without squashing;\n2. place it straight on the paper;\n3. press hard, without moving, counting to three;\n4. lift it in one go, straight up."
+                },
+                {
+                  "title": "Three prints",
+                  "instruction": "Make three prints, changing one thing each time: little ink, lots of ink, or more pressure. Under each one, write: too much, not enough or good.\n\nBlank spots in the letters are normal: PLA is hard, it does not touch the paper everywhere. The “Hard or soft” lesson will show you a solution. Letters the wrong way round on the paper? That’s OK: we fix the mirror and print again."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Slip your sheet of prints into the notebook. Close the ink pad. The adult puts the ink pad and the stamps away, face up in a box, out of reach of little children, until the next session. Wash your hands for 30 seconds, with soap and water."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Three prints of your letters are in the notebook, each one labelled: too much, not enough or good. The letters read the right way round on the paper. The ink pad is closed and put away, and your hands are washed.\n\nTell the adult, if you like: which gesture changed your print the most?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "foam-face",
+          "minutes": 16,
+          "translations": {
+            "fr": {
+              "title": "Une face en mousse",
+              "summary": "Trace ta forme au dos de la mousse, découpe-la aux ciseaux à bouts ronds et colle-la sur le second bloc.",
+              "steps": [
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : fabriquer un tampon souple, sans encre aujourd’hui. Prépare ta forme de la leçon « Dessiner mes motifs », la mousse, les ciseaux à bouts ronds, une règle, un crayon et une gommette. L’adulte sort les deux blocs de leur boîte : tu ne montes sur rien pour les attraper.\n\nPour l’adulte : si le second bloc manque ou est raté, un carré de carton épais de 40 mm, découpé par vous aux ciseaux, le remplace."
+                },
+                {
+                  "title": "Sécurité : les ciseaux",
+                  "instruction": "Tu coupes seulement avec des ciseaux à bouts ronds, doigts loin des lames. Pour les passer, ferme-les et tends-les par les anneaux, lames dans ta main. Pas de cutter : c’est pour ça que ta forme n’a pas de trou au milieu. Les chutes de mousse et le papier du dos vont tout de suite à la poubelle, hors de portée des enfants de moins de 3 ans. Les bords du second bloc ont été vérifiés par l’adulte.\n\nTu te coupes, tu te pinces ou tu as mal à la main : tu poses les ciseaux, fermés, et tu le dis tout de suite à l’adulte. La découpe attend. Ce n’est jamais une faute."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Garde ta forme, ou choisis-en une plus simple si elle a des parties très fines."
+                },
+                {
+                  "title": "Tracer au dos",
+                  "instruction": "Le dos de la mousse est le papier qui protège la colle. Traces-y un carré de 30 mm, puis dessine ta forme dedans, à l’endroit. Collée, elle sera à l’envers sur la face, comme à la vitre : l’empreinte sortira à l’endroit. Si ta forme est pareille dans un miroir, comme un cœur, tu ne verras pas de différence : c’est normal."
+                },
+                {
+                  "title": "Découper et coller",
+                  "instruction": "Découpe ta forme en tournant la mousse plutôt que les ciseaux. Décolle le papier du dos. Pose la forme au centre du second bloc, sans dépasser du bord, et appuie dix secondes. Colle une gommette sur le côté du bloc, vers le haut de ta forme."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Écris dans le carnet le nom de ta forme et si elle a été facile à découper. L’adulte range les deux tampons dans leur boîte, hors de portée des petits enfants."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ta forme en mousse est collée sur le second bloc, sans dépasser du bord. Vue de face, elle est à l’envers par rapport à ton dessin, sauf si elle est pareille dans un miroir. Si elle est à l’endroit, ce n’est pas grave : tu sais pourquoi, et tu peux en découper une autre.\n\nRaconte à l’adulte, si tu veux : quelle partie a été la plus difficile à découper ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "A foam face",
+              "summary": "Draw your shape on the back of the foam, cut it out with round-tipped scissors and stick it on the second block.",
+              "steps": [
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: make a soft stamp, with no ink today. Get your shape from the “Draw my patterns” lesson, the foam, the round-tipped scissors, a ruler, a pencil and a sticker. The adult takes the two blocks out of their box: you do not climb on anything to reach them.\n\nFor the adult: if the second block is missing or failed, a 40 mm square of thick cardboard, cut by you with scissors, replaces it."
+                },
+                {
+                  "title": "Safety: the scissors",
+                  "instruction": "You cut only with round-tipped scissors, fingers away from the blades. To pass them, close them and hold them out by the handles, blades in your hand. No craft knife: that is why your shape has no hole in the middle. Foam offcuts and backing paper go straight in the bin, out of reach of children under 3. The adult has checked the second block’s edges.\n\nYou cut yourself, pinch yourself or your hand hurts: you put the scissors down, closed, and tell the adult straight away. The cutting waits. It is never your fault."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Keep your shape, or choose a simpler one if it has very thin parts."
+                },
+                {
+                  "title": "Draw on the back",
+                  "instruction": "The back of the foam is the paper that protects the glue. Draw a 30 mm square on it, then draw your shape inside, the right way round. Once stuck, it will be the wrong way round on the face, as on the window: the print will come out the right way round. If your shape looks the same in a mirror, like a heart, you will see no difference: that’s normal."
+                },
+                {
+                  "title": "Cut and stick",
+                  "instruction": "Cut out your shape by turning the foam rather than the scissors. Peel the paper off the back. Place the shape in the middle of the second block, without going over the edge, and press for ten seconds. Stick a sticker on the side of the block, towards the top of your shape."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write in the notebook the name of your shape and whether it was easy to cut out. The adult puts both stamps away in their box, out of reach of little children."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your foam shape is stuck on the second block, without going over the edge. Seen from the front, it is the wrong way round compared with your drawing, unless it looks the same in a mirror. If it is the right way round, that’s OK: you know why, and you can cut another one.\n\nTell the adult, if you like: which part was the hardest to cut out?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "hard-or-soft",
+          "minutes": 15,
+          "translations": {
+            "fr": {
+              "title": "Dur ou souple",
+              "summary": "Encre tes deux tampons avec le même geste et compare l’empreinte dure du PLA et l’empreinte souple de la mousse.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant d’ouvrir l’encreur : la question allergie",
+                  "instruction": "Pour l’adulte. Avant d’ouvrir l’encreur, répondez à cette question : l’enfant, ou une autre personne qui tamponne avec lui, a-t-il une allergie de peau connue, ou une rougeur, une démangeaison ou des petites cloques apparues depuis la dernière séance d’encre ? Si oui, pas d’encre aujourd’hui : demandez d’abord l’avis du médecin. La leçon attend : ce n’est la faute de personne. Ne l’écrivez pas dans Prométhée."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : comparer le tampon dur et le tampon souple. Prépare ton carnet, un crayon, du brouillon, le magazine, du journal et un vieux tee-shirt. L’adulte sort l’encreur et les tampons de leur boîte : tu ne montes sur rien pour les attraper."
+                },
+                {
+                  "title": "Sécurité : l’encre",
+                  "instruction": "Journal sur la table, vieux tee-shirt, manches relevées. On tamponne seulement sur le papier, jamais sur la peau ni sur un animal. Rien à la bouche, ni à manger ni à boire à la table d’encre, et on ne se frotte pas les yeux. Ça pique, ça gratte, tu as avalé de l’encre ou tu en as dans l’œil : dis-le tout de suite. Ce n’est jamais une faute.\n\nSi ça pique ou ça gratte : on arrête l’encre pour aujourd’hui. Tu te laves à l’eau tiède et au savon doux, et l’adulte suit la ligne encre de la fiche d’urgence."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis le tampon que tu essaies en premier, et la couleur d’encre si tu en as deux."
+                },
+                {
+                  "title": "Dur contre souple",
+                  "instruction": "Pose le journal sur la table et le brouillon sur le magazine. Fais une empreinte de chaque tampon, côte à côte sur le même brouillon, avec le même geste : c’est ce qui rend la comparaison juste. En général, la mousse, souple, touche le papier partout, et le PLA, dur, laisse des blancs. Regarde si c’est pareil chez toi. Si tu veux, refais une paire en appuyant moins fort : la mousse reste-t-elle plus pleine ?"
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Dans le carnet, fais un tableau à deux colonnes : dur et souple. Pour chaque tampon, note : plein ou avec des blancs, bords nets ou baveux. Ferme l’encreur. L’adulte range l’encreur et les tampons, face en l’air dans une boîte, hors de portée des petits enfants, jusqu’à la prochaine séance. Lave-toi les mains 30 secondes, à l’eau et au savon."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Deux empreintes, dure et souple, sont côte à côte, et le tableau du carnet les compare. L’encreur est fermé et rangé, et tes mains sont lavées.\n\nRaconte à l’adulte, si tu veux : quel tampon préfères-tu, et pourquoi ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Hard or soft",
+              "summary": "Ink both your stamps with the same gesture and compare the hard PLA print and the soft foam print.",
+              "steps": [
+                {
+                  "title": "For the adult, before opening the ink pad: the allergy question",
+                  "instruction": "For the adult. Before opening the ink pad, answer this question: does the child, or anyone else stamping with them, have a known skin allergy, or redness, itching or small blisters that appeared since the last ink session? If so, no ink today: ask the doctor first. The lesson waits: it is nobody’s fault. Do not write it in Prométhée."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: compare the hard stamp and the soft stamp. Get your notebook, a pencil, scrap paper, the magazine, newspaper and an old T-shirt. The adult takes the ink pad and the stamps out of their box: you do not climb on anything to reach them."
+                },
+                {
+                  "title": "Safety: the ink",
+                  "instruction": "Newspaper on the table, old T-shirt, sleeves rolled up. We stamp only on paper, never on skin or on an animal. Nothing in the mouth, no eating or drinking at the ink table, and no rubbing your eyes. It stings, it itches, you swallowed ink or you have some in your eye: say so straight away. It is never your fault.\n\nIf it stings or itches: we stop the ink for today. You wash with lukewarm water and mild soap, and the adult follows the ink line of the emergency sheet."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose which stamp you try first, and the ink colour if you have two."
+                },
+                {
+                  "title": "Hard against soft",
+                  "instruction": "Lay the newspaper on the table and the scrap paper on the magazine. Make a print of each stamp, side by side on the same scrap paper, with the same gesture: that is what makes the comparison fair. Usually, the soft foam touches the paper everywhere, and the hard PLA leaves blank spots. See if it is the same for you. If you like, make another pair pressing less hard: is the foam still more solid?"
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "In the notebook, draw a table with two columns: hard and soft. For each stamp, write: solid or with blank spots, sharp or smudged edges. Close the ink pad. The adult puts the ink pad and the stamps away, face up in a box, out of reach of little children, until the next session. Wash your hands for 30 seconds, with soap and water."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Two prints, hard and soft, are side by side, and the table in the notebook compares them. The ink pad is closed and put away, and your hands are washed.\n\nTell the adult, if you like: which stamp do you prefer, and why?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "clean-my-stamp",
+          "minutes": 16,
+          "translations": {
+            "fr": {
+              "title": "Nettoyer et ranger",
+              "summary": "Nettoie tes tampons à l’eau froide ou tiède avec un peu de savon, fais-les sécher à l’air et choisis où les ranger.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant de toucher les tampons encrés : la question allergie",
+                  "instruction": "Pour l’adulte. Avant de toucher les tampons encrés, répondez à cette question : l’enfant, ou une autre personne qui tamponne avec lui, a-t-il une allergie de peau connue, ou une rougeur, une démangeaison ou des petites cloques apparues depuis la dernière séance d’encre ? Si oui, l’enfant ne lave pas les tampons aujourd’hui : ils restent dans leur boîte fermée, hors de portée des petits enfants, et demandez d’abord l’avis du médecin. La leçon attend : ce n’est la faute de personne. Ne l’écrivez pas dans Prométhée."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : laver tes tampons sans les abîmer, puis les ranger. Prépare ton carnet, un crayon, du brouillon, du journal, un vieux tee-shirt, une bassine, un peu de savon, la brosse à dents et l’éponge de l’atelier, et un torchon. L’adulte sort l’encreur et les tampons de leur boîte : tu ne montes sur rien pour les attraper.\n\nPour l’adulte : vous remplissez la bassine d’eau froide ou tiède, jamais chaude."
+                },
+                {
+                  "title": "Sécurité : l’eau froide ou tiède, rien d’autre",
+                  "instruction": "Jamais d’eau chaude ni de lave-vaisselle : le PLA commence à se déformer vers 55 °C, et ton tampon pourrait se tordre. Pas d’alcool ni de produit ménager : seulement de l’eau et un peu de savon. L’eau d’encre ne se boit pas. La brosse et l’éponge restent à l’atelier, jamais à la cuisine.\n\nJournal sur la table, vieux tee-shirt, manches relevées. On tamponne seulement sur le papier, jamais sur la peau ni sur un animal. Rien à la bouche, ni à manger ni à boire à la table d’encre, et on ne se frotte pas les yeux. Ça pique, ça gratte, tu as avalé de l’encre ou tu en as dans l’œil : dis-le tout de suite. Ce n’est jamais une faute.\n\nSi ça pique ou ça gratte : on arrête l’encre pour aujourd’hui. Tu te laves à l’eau tiède et au savon doux, et l’adulte suit la ligne encre de la fiche d’urgence."
+                },
+                {
+                  "title": "Vider l’encre",
+                  "instruction": "Tamponne chaque tampon sur le brouillon, encore et encore, jusqu’à ce qu’il ne laisse presque plus de marque. Il restera moins d’encre à laver."
+                },
+                {
+                  "title": "Laver le tampon de lettres",
+                  "instruction": "Trempe la face dans l’eau. Frotte doucement entre les lettres avec la brosse à dents et un peu de savon. Rince."
+                },
+                {
+                  "title": "Laver le tampon en mousse",
+                  "instruction": "Trempe la mousse et tapote-la avec l’éponge, sans frotter fort : sinon elle se décolle. Si un bord se soulève, appuie dessus quand elle est sèche, ou découpe une nouvelle forme."
+                },
+                {
+                  "title": "Sécher",
+                  "instruction": "Pose les deux tampons sur le torchon, face en l’air, et laisse-les sécher à l’air. Pas de sèche-cheveux ni de radiateur : la chaleur aussi déforme le PLA."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis avec l’adulte où ranger tes tampons et l’encreur : une boîte ou un tiroir de l’atelier, hors de portée des petits enfants. C’est l’adulte qui les y range : tu ne montes sur rien. L’encreur se range fermé. Les tampons restent à la maison : ils ne vont pas à l’école. Ils portent tes initiales."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Écris dans le carnet où sont rangés les tampons. Vide l’eau, rince la bassine, et range la brosse et l’éponge à l’atelier, à part de la cuisine. Lave-toi les mains 30 secondes, à l’eau et au savon."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Les deux tampons sont propres et sèchent à l’air, sans être tordus. L’encreur est fermé et rangé à l’endroit choisi. La brosse et l’éponge de l’atelier sont rangées à part de la cuisine, et tes mains sont lavées.\n\nRaconte à l’adulte, si tu veux : quel tampon a été le plus facile à laver ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "Clean and put away",
+              "summary": "Clean your stamps with cold or lukewarm water and a little soap, let them dry in the air and choose where to keep them.",
+              "steps": [
+                {
+                  "title": "For the adult, before touching the inked stamps: the allergy question",
+                  "instruction": "For the adult. Before touching the inked stamps, answer this question: does the child, or anyone else stamping with them, have a known skin allergy, or redness, itching or small blisters that appeared since the last ink session? If so, the child does not wash the stamps today: they stay in their closed box, out of reach of little children; ask the doctor first. The lesson waits: it is nobody’s fault. Do not write it in Prométhée."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: wash your stamps without damaging them, then put them away. Get your notebook, a pencil, scrap paper, newspaper, an old T-shirt, a bowl, a little soap, the workshop toothbrush and sponge, and a tea towel. The adult takes the ink pad and the stamps out of their box: you do not climb on anything to reach them.\n\nFor the adult: you fill the bowl with cold or lukewarm water, never hot."
+                },
+                {
+                  "title": "Safety: cold or lukewarm water, nothing else",
+                  "instruction": "Never hot water or the dishwasher: PLA starts to deform at about 55 °C, and your stamp could bend. No alcohol or household cleaner: only water and a little soap. Inky water is not for drinking. The brush and the sponge stay in the workshop, never in the kitchen.\n\nNewspaper on the table, old T-shirt, sleeves rolled up. We stamp only on paper, never on skin or on an animal. Nothing in the mouth, no eating or drinking at the ink table, and no rubbing your eyes. It stings, it itches, you swallowed ink or you have some in your eye: say so straight away. It is never your fault.\n\nIf it stings or itches: we stop the ink for today. You wash with lukewarm water and mild soap, and the adult follows the ink line of the emergency sheet."
+                },
+                {
+                  "title": "Use up the ink",
+                  "instruction": "Stamp each stamp on the scrap paper, again and again, until it leaves almost no mark. There will be less ink to wash."
+                },
+                {
+                  "title": "Wash the letter stamp",
+                  "instruction": "Dip the face in the water. Gently scrub between the letters with the toothbrush and a little soap. Rinse."
+                },
+                {
+                  "title": "Wash the foam stamp",
+                  "instruction": "Dip the foam and dab it with the sponge, without rubbing hard: otherwise it comes unstuck. If an edge lifts, press on it once it is dry, or cut out a new shape."
+                },
+                {
+                  "title": "Dry",
+                  "instruction": "Put both stamps on the tea towel, face up, and let them dry in the air. No hairdryer and no radiator: heat deforms PLA too."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose with the adult where to keep your stamps and the ink pad: a box or a drawer in the workshop, out of reach of little children. The adult puts them there: you do not climb on anything. The ink pad is put away closed. The stamps stay at home: they do not go to school. They carry your initials."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write in the notebook where the stamps are kept. Empty the water, rinse the bowl, and put the brush and the sponge away in the workshop, kept separate from the kitchen things. Wash your hands for 30 seconds, with soap and water."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Both stamps are clean and drying in the air, without bending. The ink pad is closed and put away in the chosen place. The workshop brush and sponge are kept separate from the kitchen things, and your hands are washed.\n\nTell the adult, if you like: which stamp was the easiest to wash?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "my-project",
+      "translations": {
+        "fr": {
+          "title": "Mon projet"
+        },
+        "en": {
+          "title": "My project"
+        }
+      },
+      "lessons": [
+        {
+          "slug": "my-stamp-card",
+          "minutes": 18,
+          "translations": {
+            "fr": {
+              "title": "Mon projet : carte ou marque-page",
+              "summary": "Compose une carte ou un marque-page avec tes tampons : répète, alterne, laisse de l’espace. Puis offre-le à la main.",
+              "steps": [
+                {
+                  "title": "Pour l’adulte, avant la séance : le papier et votre rôle",
+                  "instruction": "Pour l’adulte. Faites cette étape seul, avant la séance : elle ne compte pas dans la durée de la leçon. Préparez dans le papier cartonné une carte pliée en deux et une bande de 5 × 18 cm pour un marque-page, découpées par vous aux ciseaux. Pendant la séance, aidez seulement si l’enfant le demande, et ne corrigez pas sa composition. À la fin du parcours, vous pouvez effacer le projet tampon de l’ordinateur."
+                },
+                {
+                  "title": "Pour l’adulte, avant d’ouvrir l’encreur : la question allergie",
+                  "instruction": "Pour l’adulte. Avant d’ouvrir l’encreur, répondez à cette question : l’enfant, ou une autre personne qui tamponne avec lui, a-t-il une allergie de peau connue, ou une rougeur, une démangeaison ou des petites cloques apparues depuis la dernière séance d’encre ? Si oui, pas d’encre aujourd’hui : demandez d’abord l’avis du médecin. La leçon attend : ce n’est la faute de personne. Ne l’écrivez pas dans Prométhée."
+                },
+                {
+                  "title": "Objectif",
+                  "instruction": "Objectif : fabriquer un objet tamponné à offrir. Prépare ton carnet, un crayon, la carte et la bande de marque-page, du brouillon, le magazine, du journal et un vieux tee-shirt. L’adulte sort l’encreur et les tampons de leur boîte : tu ne montes sur rien pour les attraper."
+                },
+                {
+                  "title": "Sécurité : l’encre et le papier",
+                  "instruction": "Journal sur la table, vieux tee-shirt, manches relevées. On tamponne seulement sur le papier, jamais sur la peau ni sur un animal. Rien à la bouche, ni à manger ni à boire à la table d’encre, et on ne se frotte pas les yeux. Ça pique, ça gratte, tu as avalé de l’encre ou tu en as dans l’œil : dis-le tout de suite. Ce n’est jamais une faute.\n\nSi ça pique ou ça gratte : on arrête l’encre pour aujourd’hui. Tu te laves à l’eau tiède et au savon doux, et l’adulte suit la ligne encre de la fiche d’urgence.\n\nOn tamponne seulement ses cartes, ses marque-pages et son carnet, jamais un vrai document : ni carnet de correspondance, ni cahier, ni livre, ni papier d’adulte. Sur ta carte, pas de prénom, de nom complet, d’adresse ni d’école : tes initiales suffisent."
+                },
+                {
+                  "title": "À toi de choisir",
+                  "instruction": "Choisis la carte ou le marque-page, et la personne à qui tu l’offriras."
+                },
+                {
+                  "title": "Composer",
+                  "instruction": "Composer, c’est choisir où vont les empreintes. Trois idées :\n- répéter le même tampon, en ligne ;\n- alterner les deux tampons ;\n- laisser de l’espace vide, pour que chaque empreinte se voie.\n\nEssaie ta composition sur le brouillon d’abord."
+                },
+                {
+                  "title": "Tamponner",
+                  "instruction": "Tamponne ta composition avec le geste appris : tapoter, poser droit, appuyer sans bouger, soulever d’un coup. Une empreinte ratée ? Ce n’est pas grave : fais-en un motif, ou recommence sur le brouillon. Laisse sécher à plat."
+                },
+                {
+                  "title": "Garder la preuve",
+                  "instruction": "Note dans le carnet ta composition et à qui tu offres ton objet. Dans Prométhée, l’encart « Ma réalisation » reste vide : ton tampon porte tes initiales. Une photo est possible si l’adulte est d’accord : l’objet seul, sans main ni visage, sur l’appareil de l’adulte, ni dans Prométhée, ni en ligne, ni envoyée par message. Tu offres ton objet à la main. Ferme l’encreur. L’adulte range l’encreur et les tampons, face en l’air dans une boîte, hors de portée des petits enfants, jusqu’à la prochaine séance. Lave-toi les mains 30 secondes, à l’eau et au savon. Plus tard, tu peux laver tes tampons comme à la leçon « Nettoyer et ranger »."
+                },
+                {
+                  "title": "Vérifier le résultat",
+                  "instruction": "Résultat attendu. Ta carte ou ton marque-page est tamponné et sec, sans prénom, nom complet, adresse ni école. On y voit au moins une idée : répéter, alterner ou laisser de l’espace. L’encreur est fermé et rangé, et tes mains sont lavées.\n\nRaconte à l’adulte, si tu veux : que changerais-tu à ton tampon, si tu en refaisais un ?"
+                }
+              ]
+            },
+            "en": {
+              "title": "My project: card or bookmark",
+              "summary": "Arrange a card or a bookmark with your stamps: repeat, alternate, leave space. Then give it by hand.",
+              "steps": [
+                {
+                  "title": "For the adult, before the session: the paper and your role",
+                  "instruction": "For the adult. Do this step on your own, before the session: it does not count in the lesson time. From the card stock, prepare a card folded in half and a 5 × 18 cm strip for a bookmark, cut by you with scissors. During the session, help only if the child asks, and do not correct their arrangement. At the end of the course, you can delete the tampon project from the computer."
+                },
+                {
+                  "title": "For the adult, before opening the ink pad: the allergy question",
+                  "instruction": "For the adult. Before opening the ink pad, answer this question: does the child, or anyone else stamping with them, have a known skin allergy, or redness, itching or small blisters that appeared since the last ink session? If so, no ink today: ask the doctor first. The lesson waits: it is nobody’s fault. Do not write it in Prométhée."
+                },
+                {
+                  "title": "Goal",
+                  "instruction": "Goal: make a stamped object to give. Get your notebook, a pencil, the card and the bookmark strip, scrap paper, the magazine, newspaper and an old T-shirt. The adult takes the ink pad and the stamps out of their box: you do not climb on anything to reach them."
+                },
+                {
+                  "title": "Safety: ink and paper",
+                  "instruction": "Newspaper on the table, old T-shirt, sleeves rolled up. We stamp only on paper, never on skin or on an animal. Nothing in the mouth, no eating or drinking at the ink table, and no rubbing your eyes. It stings, it itches, you swallowed ink or you have some in your eye: say so straight away. It is never your fault.\n\nIf it stings or itches: we stop the ink for today. You wash with lukewarm water and mild soap, and the adult follows the ink line of the emergency sheet.\n\nWe stamp only our own cards, bookmarks and notebook, never a real document: no school contact book, no exercise book, no book, no adults’ papers. On your card, no first name, full name, address or school: your initials are enough."
+                },
+                {
+                  "title": "Your choice",
+                  "instruction": "Choose the card or the bookmark, and the person you will give it to."
+                },
+                {
+                  "title": "Arrange",
+                  "instruction": "Arranging means choosing where the prints go. Three ideas:\n- repeat the same stamp, in a line;\n- alternate the two stamps;\n- leave empty space, so that every print can be seen.\n\nTry your arrangement on the scrap paper first."
+                },
+                {
+                  "title": "Stamp",
+                  "instruction": "Stamp your arrangement with the gesture you learned: dab, place straight, press without moving, lift in one go. A failed print? That’s OK: turn it into a pattern, or start again on the scrap paper. Let it dry flat."
+                },
+                {
+                  "title": "Keep the proof",
+                  "instruction": "Write your arrangement in the notebook, and who you are giving your object to. In Prométhée, the “My creation” box stays empty: your stamp shows your initials. A photo is possible if the adult agrees: the object alone, without hands or face, on the adult’s device, never in Prométhée, online or sent by message. You give your object by hand. Close the ink pad. The adult puts the ink pad and the stamps away, face up in a box, out of reach of little children, until the next session. Wash your hands for 30 seconds, with soap and water. Later, you can wash your stamps as in the “Clean and put away” lesson."
+                },
+                {
+                  "title": "Check the result",
+                  "instruction": "Expected result. Your card or bookmark is stamped and dry, without a first name, full name, address or school. It shows at least one idea: repeat, alternate or leave space. The ink pad is closed and put away, and your hands are washed.\n\nTell the adult, if you like: what would you change about your stamp, if you made another one?"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

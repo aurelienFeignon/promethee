@@ -1,0 +1,69 @@
+{
+  "module": "my-pattern",
+  "lesson": "my-stamp-idea",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Dans ce parcours, où va l’encre ?",
+        "choices": {
+          "a": "Seulement sur le papier, jamais sur la peau.",
+          "b": "Sur le papier, et sur le dos de la main pour essayer.",
+          "c": "Sur le papier, et sur la table pour essayer."
+        },
+        "explanation": "La règle dit : « On tamponne seulement sur le papier, jamais sur la peau ni sur un animal. » Le dos de la main, c’est de la peau. La table n’est pas du papier. Ce n’est pas grave : relis l’étape « Sécurité : les règles du tampon »."
+      },
+      "en": {
+        "prompt": "In this course, where does the ink go?",
+        "choices": {
+          "a": "Only on paper, never on skin.",
+          "b": "On paper, and on the back of the hand to try it.",
+          "c": "On paper, and on the table to try it."
+        },
+        "explanation": "The rule says: “We stamp only on paper, never on skin or on an animal.” The back of the hand is skin. The table is not paper. That’s OK: read the “Safety: the stamp rules” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Lequel de ces motifs peut aller sur ton tampon ?",
+        "choices": {
+          "a": "Ton prénom, en grosses lettres bien épaisses.",
+          "b": "Tes initiales, ou un animal que tu as inventé.",
+          "c": "Le logo de ton club de sport, recopié en traits épais."
+        },
+        "explanation": "La leçon le dit : « Oui à tes initiales, à un pseudo inventé, à une forme ou à un animal inventé. » Le prénom est exclu, même en lettres épaisses : « Pas de visage, de signature, de prénom, de nom complet, d’adresse, d’école ni de code QR ». Le logo d’un club n’est pas à toi : « Ton tampon, c’est toi qui l’inventes ». Ce n’est pas grave : relis l’étape « Ce que ton tampon peut montrer »."
+      },
+      "en": {
+        "prompt": "Which of these patterns can go on your stamp?",
+        "choices": {
+          "a": "Your first name, in big, thick letters.",
+          "b": "Your initials, or an animal you made up.",
+          "c": "The logo of your sports club, copied with thick lines."
+        },
+        "explanation": "The lesson says: “Yes to your initials, a made-up nickname, a shape or a made-up animal.” A first name is ruled out, even in thick letters: “No face, signature, first name, full name, address, school or QR code”. A club’s logo is not yours: “Your stamp is yours to invent”. That’s OK: read the “What your stamp can show” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi ta forme pour la mousse n’a-t-elle pas de trou au milieu ?",
+        "choices": {
+          "a": "Parce que l’encre ne tiendrait pas sur une forme trouée.",
+          "b": "Parce que l’imprimante ne sait pas imprimer un trou.",
+          "c": "Parce qu’un trou au milieu demanderait un cutter."
+        },
+        "explanation": "La leçon l’explique : « Une forme sans trou se découpe aux ciseaux ; un trou au milieu demanderait un cutter. » Et la règle est : « Je coupe seulement avec des ciseaux à bouts ronds. » L’encre n’y est pour rien, et la forme en mousse n’est pas imprimée : tu la découpes. Ce n’est pas grave : relis l’étape « Deux croquis »."
+      },
+      "en": {
+        "prompt": "Why does your foam shape have no hole in the middle?",
+        "choices": {
+          "a": "Because the ink would not hold on a shape with a hole.",
+          "b": "Because the printer cannot print a hole.",
+          "c": "Because a hole in the middle would need a craft knife."
+        },
+        "explanation": "The lesson explains: “A shape without a hole can be cut with scissors; a hole in the middle would need a craft knife.” And the rule is: “I cut only with round-tipped scissors.” The ink has nothing to do with it, and the foam shape is not printed: you cut it out. That’s OK: read the “Two sketches” step again."
+      }
+    }
+  ]
+}

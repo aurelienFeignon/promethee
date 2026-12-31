@@ -213,6 +213,8 @@ Le 31/12 aussi, le parcours « Les oiseaux de ma fenêtre » (`content/bird-feed
 
 Le 31/12 encore, le parcours « Mon bras robot » (`content/robot-arm/`, 21 leçons, micro:bit, carte Kitronik 5693, bras imprimé à quatre servos) est versé sans publication ni figure, après relectures pédagogie et sécurité et contre-relectures. À partir du bras monté (leçon 14), seul l’adulte pose les piles. La vérification des faits sur ses conduites santé, ses relectures santé, ses essais réels et ses décisions par défaut (âge, nombre de leçons, licence du modèle) sont listés dans son README.
 
+Le 31/12 enfin, le parcours « Mon tampon » (`content/stamp-maker/`, 11 leçons, dès 10 ans) est versé sans publication ni figure, après relectures pédagogie et sécurité, contre-relectures et contrôles ciblés. L’enfant dessine ses initiales et une forme, les modélise en miroir dans le trancheur ; l’adulte imprime deux blocs en PLA ; l’enfant colle une face en mousse découpée aux ciseaux, compare les empreintes et compose une carte. Aucune lame pour l’enfant, un encreur vendu comme jouet et la question allergie avant chaque séance d’encre. L’étude a montré que la phrase « pas de numéro national antipoison unique » des fiches d’urgence publiées est inexacte : sa correction attend la décision d’Aurélien, comme la publication, les relectures santé et les essais réels listés dans le README du parcours.
+
 | Tranche                                      | État                                           |
 | -------------------------------------------- | ---------------------------------------------- |
 | T0                                           | Rédigée, à relire par Aurélien                 |

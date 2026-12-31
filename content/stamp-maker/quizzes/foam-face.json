@@ -1,0 +1,69 @@
+{
+  "module": "ink-and-stamp",
+  "lesson": "foam-face",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Comment passes-tu les ciseaux à l’adulte ?",
+        "choices": {
+          "a": "Ouverts, pour qu’il puisse couper tout de suite.",
+          "b": "Fermés, tendus par les anneaux, lames dans ta main.",
+          "c": "Pointes vers lui, pour qu’il les attrape facilement."
+        },
+        "explanation": "La règle dit : « Pour les passer, ferme-les et tends-les par les anneaux, lames dans ta main. » Ouverts ou pointes vers l’autre, les lames sont tournées vers quelqu’un. Ce n’est pas grave : relis l’étape « Sécurité : les ciseaux »."
+      },
+      "en": {
+        "prompt": "How do you pass the scissors to the adult?",
+        "choices": {
+          "a": "Open, so they can cut straight away.",
+          "b": "Closed, held out by the handles, blades in your hand.",
+          "c": "Tips towards them, so they can catch them easily."
+        },
+        "explanation": "The rule says: “To pass them, close them and hold them out by the handles, blades in your hand.” Open or tips first, the blades point at someone. That’s OK: read the “Safety: the scissors” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu dessines ta forme à l’endroit, au dos de la mousse. Comment sortira l’empreinte ?",
+        "choices": {
+          "a": "À l’endroit, car la forme collée est à l’envers sur la face.",
+          "b": "À l’envers, comme ton dessin vu dans un miroir.",
+          "c": "On ne peut pas le savoir avant d’essayer."
+        },
+        "explanation": "La leçon l’explique : « Collée, elle sera à l’envers sur la face, comme à la vitre : l’empreinte sortira à l’endroit. » Le tampon retourne la face : une face à l’envers donne une empreinte à l’endroit. La leçon permet de le savoir avant d’essayer. Ce n’est pas grave : relis l’étape « Tracer au dos »."
+      },
+      "en": {
+        "prompt": "You draw your shape the right way round, on the back of the foam. How will the print come out?",
+        "choices": {
+          "a": "The right way round, because the stuck shape is the wrong way round on the face.",
+          "b": "The wrong way round, like your drawing seen in a mirror.",
+          "c": "You cannot know before trying."
+        },
+        "explanation": "The lesson explains: “Once stuck, it will be the wrong way round on the face, as on the window: the print will come out the right way round.” The stamp flips the face: a face the wrong way round gives a print the right way round. The lesson lets you know before trying. That’s OK: read the “Draw on the back” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Où vont les chutes de mousse et le papier du dos ?",
+        "choices": {
+          "a": "Dans une boîte, pour un prochain bricolage.",
+          "b": "Sur la table, jusqu’à la fin de la séance.",
+          "c": "Tout de suite à la poubelle."
+        },
+        "explanation": "La règle dit : « Les chutes de mousse et le papier du dos vont tout de suite à la poubelle, hors de portée des enfants de moins de 3 ans. » Un petit enfant pourrait les avaler : sur la table ou dans une boîte, elles restent à sa portée. Ce n’est pas grave : relis l’étape « Sécurité : les ciseaux »."
+      },
+      "en": {
+        "prompt": "Where do the foam offcuts and the backing paper go?",
+        "choices": {
+          "a": "In a box, for another craft.",
+          "b": "On the table, until the end of the session.",
+          "c": "Straight in the bin."
+        },
+        "explanation": "The rule says: “Foam offcuts and backing paper go straight in the bin, out of reach of children under 3.” A little child could swallow them: on the table or in a box, they stay within reach. That’s OK: read the “Safety: the scissors” step again."
+      }
+    }
+  ]
+}

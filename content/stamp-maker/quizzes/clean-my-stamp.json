@@ -1,0 +1,69 @@
+{
+  "module": "ink-and-stamp",
+  "lesson": "clean-my-stamp",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi jamais d’eau chaude ni de lave-vaisselle pour tes tampons ?",
+        "choices": {
+          "a": "Parce que l’encre deviendrait permanente.",
+          "b": "Parce que le PLA commence à se déformer vers 55 °C.",
+          "c": "Parce que l’eau chaude mouille trop la mousse."
+        },
+        "explanation": "La leçon le dit : « Jamais d’eau chaude ni de lave-vaisselle : le PLA commence à se déformer vers 55 °C, et ton tampon pourrait se tordre. » Le souci, c’est la chaleur sur le PLA, pas l’encre ni l’eau. Ce n’est pas grave : relis l’étape « Sécurité : l’eau froide ou tiède, rien d’autre »."
+      },
+      "en": {
+        "prompt": "Why never hot water or the dishwasher for your stamps?",
+        "choices": {
+          "a": "Because the ink would become permanent.",
+          "b": "Because PLA starts to deform at about 55 °C.",
+          "c": "Because hot water makes the foam too wet."
+        },
+        "explanation": "The lesson says: “Never hot water or the dishwasher: PLA starts to deform at about 55 °C, and your stamp could bend.” The problem is heat on the PLA, not the ink or the water. That’s OK: read the “Safety: cold or lukewarm water, nothing else” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Comment laves-tu le tampon en mousse ?",
+        "choices": {
+          "a": "Tu le brosses fort avec la brosse à dents.",
+          "b": "Tu le laisses tremper toute la nuit.",
+          "c": "Tu le tapotes avec l’éponge, sans frotter fort."
+        },
+        "explanation": "La leçon le dit : « Trempe la mousse et tapote-la avec l’éponge, sans frotter fort : sinon elle se décolle. » La brosse à dents sert au tampon de lettres, et la leçon ne demande pas de tremper toute une nuit. Ce n’est pas grave : relis l’étape « Laver le tampon en mousse »."
+      },
+      "en": {
+        "prompt": "How do you wash the foam stamp?",
+        "choices": {
+          "a": "You scrub it hard with the toothbrush.",
+          "b": "You leave it to soak all night.",
+          "c": "You dab it with the sponge, without rubbing hard."
+        },
+        "explanation": "The lesson says: “Dip the foam and dab it with the sponge, without rubbing hard: otherwise it comes unstuck.” The toothbrush is for the letter stamp, and the lesson does not ask for soaking all night. That’s OK: read the “Wash the foam stamp” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tes tampons sont mouillés. Comment les fais-tu sécher ?",
+        "choices": {
+          "a": "À l’air, sur le torchon, face en l’air.",
+          "b": "Au sèche-cheveux, pour aller plus vite.",
+          "c": "Posés sur le radiateur."
+        },
+        "explanation": "La leçon le dit : « Pose les deux tampons sur le torchon, face en l’air, et laisse-les sécher à l’air. » Et : « Pas de sèche-cheveux ni de radiateur : la chaleur aussi déforme le PLA. » Ce n’est pas grave : relis l’étape « Sécher »."
+      },
+      "en": {
+        "prompt": "Your stamps are wet. How do you dry them?",
+        "choices": {
+          "a": "In the air, on the tea towel, face up.",
+          "b": "With a hairdryer, to be quicker.",
+          "c": "Lying on the radiator."
+        },
+        "explanation": "The lesson says: “Put both stamps on the tea towel, face up, and let them dry in the air.” And: “No hairdryer and no radiator: heat deforms PLA too.” That’s OK: read the “Dry” step again."
+      }
+    }
+  ]
+}

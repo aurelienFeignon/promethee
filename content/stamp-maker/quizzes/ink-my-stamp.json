@@ -1,0 +1,69 @@
+{
+  "module": "ink-and-stamp",
+  "lesson": "ink-my-stamp",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu as de l’encre sur les doigts et ton œil te gratte. Que fais-tu ?",
+        "choices": {
+          "a": "Tu ne te frottes pas les yeux et tu le dis tout de suite.",
+          "b": "Tu te frottes vite l’œil avec le dos de la main.",
+          "c": "Tu attends la fin de la séance pour en parler."
+        },
+        "explanation": "La règle dit : « on ne se frotte pas les yeux ». Et : « Ça pique, ça gratte, tu as avalé de l’encre ou tu en as dans l’œil : dis-le tout de suite. Ce n’est jamais une faute. » Le dos de la main encrée est de la peau qui peut porter de l’encre, et attendre retarde l’aide de l’adulte. Ce n’est pas grave : relis l’étape « Sécurité : l’encre »."
+      },
+      "en": {
+        "prompt": "You have ink on your fingers and your eye itches. What do you do?",
+        "choices": {
+          "a": "You do not rub your eyes and you say so straight away.",
+          "b": "You quickly rub your eye with the back of your hand.",
+          "c": "You wait for the end of the session to talk about it."
+        },
+        "explanation": "The rule says: “no rubbing your eyes”. And: “It stings, it itches, you swallowed ink or you have some in your eye: say so straight away. It is never your fault.” The back of an inky hand is skin that can carry ink, and waiting delays the adult’s help. That’s OK: read the “Safety: the ink” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Quel est le geste du tampon ?",
+        "choices": {
+          "a": "Frotter le tampon sur l’encreur, puis le faire glisser sur le papier.",
+          "b": "Appuyer en tournant le tampon, pour bien étaler l’encre.",
+          "c": "Tapoter l’encre, poser droit, appuyer sans bouger, soulever d’un coup."
+        },
+        "explanation": "La leçon donne quatre gestes, dont : « appuie fort, sans bouger, en comptant jusqu’à trois » et « soulève-le d’un coup, tout droit ». Frotter, glisser ou tourner font bouger le tampon : l’empreinte bave. Ce n’est pas grave : relis l’étape « Le geste du tampon »."
+      },
+      "en": {
+        "prompt": "What is the stamp gesture?",
+        "choices": {
+          "a": "Rub the stamp on the ink pad, then slide it on the paper.",
+          "b": "Press while turning the stamp, to spread the ink well.",
+          "c": "Dab the ink, place it straight, press without moving, lift it in one go."
+        },
+        "explanation": "The lesson gives four gestures, including: “press hard, without moving, counting to three” and “lift it in one go, straight up”. Rubbing, sliding or turning move the stamp: the print smudges. That’s OK: read the “The stamp gesture” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ton empreinte de lettres a des blancs. Pourquoi ?",
+        "choices": {
+          "a": "Ton tampon est raté : il faut le refaire tout de suite.",
+          "b": "Le PLA est dur : il ne touche pas le papier partout.",
+          "c": "L’encreur est déjà vide."
+        },
+        "explanation": "La leçon le dit : « Des blancs dans les lettres, c’est normal : le PLA est dur, il ne touche pas le papier partout. » Ton tampon n’est pas raté, et l’encreur n’est pas vide : « La leçon « Dur ou souple » te montrera une solution. » Ce n’est pas grave : relis l’étape « Trois empreintes »."
+      },
+      "en": {
+        "prompt": "Your letter print has blank spots. Why?",
+        "choices": {
+          "a": "Your stamp has failed: it must be made again straight away.",
+          "b": "PLA is hard: it does not touch the paper everywhere.",
+          "c": "The ink pad is already empty."
+        },
+        "explanation": "The lesson says: “Blank spots in the letters are normal: PLA is hard, it does not touch the paper everywhere.” Your stamp has not failed, and the ink pad is not empty: “The “Hard or soft” lesson will show you a solution.” That’s OK: read the “Three prints” step again."
+      }
+    }
+  ]
+}

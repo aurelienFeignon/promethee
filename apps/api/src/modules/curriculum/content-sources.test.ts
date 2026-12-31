@@ -197,6 +197,14 @@ describe('workshop courses safety frame', () => {
       // the conduct.
       conductExcept: [],
     },
+    {
+      folder: 'stamp-maker',
+      firstLesson: 'my-stamp-idea',
+      maxMinutes: 18,
+      minAge: 10,
+      // No circuit: the printer frame and the ink lines carry the safety.
+      conductExcept: null,
+    },
   ])(
     'keeps a safety step and a checkable result in every short lesson of $folder',
     async ({

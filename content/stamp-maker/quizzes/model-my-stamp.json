@@ -1,0 +1,69 @@
+{
+  "module": "from-screen-to-stamp",
+  "lesson": "model-my-stamp",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Aujourd’hui, tu modélises ton tampon. Que fais-tu du bouton « Imprimer la plaque » ?",
+        "choices": {
+          "a": "Tu cliques dessus pour voir ce que donne ton tampon.",
+          "b": "Tu le laisses à l’adulte, qui clique dessus à la fin.",
+          "c": "Personne ne clique dessus : on n’imprime pas aujourd’hui."
+        },
+        "explanation": "La leçon le dit : « Le bouton « Imprimer la plaque » (Print plate) peut lancer une impression : on ne clique pas dessus. » Et : « L’imprimante reste éteinte : on ne la touche pas. » Ce n’est donc ni toi ni l’adulte aujourd’hui. Ce n’est pas grave : relis l’étape « Sécurité : l’ordinateur seulement »."
+      },
+      "en": {
+        "prompt": "Today, you model your stamp. What do you do with the “Print plate” button?",
+        "choices": {
+          "a": "You click it to see what your stamp looks like.",
+          "b": "You leave it to the adult, who clicks it at the end.",
+          "c": "Nobody clicks it: we do not print today."
+        },
+        "explanation": "The lesson says: “The “Print plate” button can start a print: we do not click it.” And: “The printer stays switched off: we do not touch it.” So it is neither you nor the adult today. That’s OK: read the “Safety: the computer only” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi le fond du tampon ne touchera-t-il pas l’encre ?",
+        "choices": {
+          "a": "Il est plus bas que les lettres en relief.",
+          "b": "L’adulte le recouvre de ruban adhésif.",
+          "c": "L’encre ne tient pas sur le PLA."
+        },
+        "explanation": "Le frottage le montre : « Seules les lettres apparaissent : le reste de la plaque est plus bas, il ne touche pas la feuille. » Et : « Sur un tampon, c’est pareil : seul le dessus des lettres touche l’encre, puis le papier. » Il n’y a pas de ruban. Et si l’encre ne tenait pas sur le PLA, les lettres non plus ne marqueraient pas. Ce n’est pas grave : relis l’étape « Le relief touche l’encre »."
+      },
+      "en": {
+        "prompt": "Why will the bottom of the stamp not touch the ink?",
+        "choices": {
+          "a": "It is lower than the raised letters.",
+          "b": "The adult covers it with sticky tape.",
+          "c": "Ink does not stay on PLA."
+        },
+        "explanation": "The rubbing shows it: “Only the letters appear: the rest of the plate is lower, it does not touch the sheet.” And: “A stamp works the same way: only the top of the letters touches the ink, then the paper.” There is no tape. And if ink did not stay on PLA, the letters would not print either. That’s OK: read the “The raised part touches the ink” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Quelle Profondeur règles-tu pour tes lettres ?",
+        "choices": {
+          "a": "1 mm, comme pour le porte-clés.",
+          "b": "1,5 mm.",
+          "c": "15 mm, comme la hauteur du bloc."
+        },
+        "explanation": "La consigne est : « Règle la Hauteur (Height) à 10 mm au moins et la Profondeur (Depth) à 1,5 mm. » 1 mm, c’était le porte-clés. 15 mm, c’est la cote du bloc en Z, pas celle des lettres. Ce n’est pas grave : relis l’étape « Si tu utilises OrcaSlicer »."
+      },
+      "en": {
+        "prompt": "Which Depth do you set for your letters?",
+        "choices": {
+          "a": "1 mm, as for the keychain.",
+          "b": "1.5 mm.",
+          "c": "15 mm, like the height of the block."
+        },
+        "explanation": "The instruction is: “Set the Height to at least 10 mm and the Depth to 1.5 mm.” 1 mm was the keychain. 15 mm is the block’s dimension in Z, not the letters’. That’s OK: read the “If you use OrcaSlicer” step again."
+      }
+    }
+  ]
+}
