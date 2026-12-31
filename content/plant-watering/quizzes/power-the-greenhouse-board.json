@@ -1,0 +1,69 @@
+{
+  "module": "my-plant",
+  "lesson": "power-the-greenhouse-board",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Combien de sources d’énergie a ton projet ?",
+        "choices": {
+          "a": "Deux : les piles pour la pompe, et le câble USB pour la micro:bit.",
+          "b": "Une seule : les 3 piles AA de la carte.",
+          "c": "Trois : les piles, le câble USB et l’entrée solaire."
+        },
+        "explanation": "La leçon dit : « Une seule source : les 3 piles AA de la carte ». La carte alimente la micro:bit et la pompe. Le câble USB ne sert que pour envoyer, micro:bit sortie de la carte, et on ne branche jamais rien sur l’entrée solaire."
+      },
+      "en": {
+        "prompt": "How many power sources does your project have?",
+        "choices": {
+          "a": "Two: the batteries for the pump, and the USB cable for the micro:bit.",
+          "b": "Only one: the board’s 3 AA batteries.",
+          "c": "Three: the batteries, the USB cable and the solar input."
+        },
+        "explanation": "The lesson says: “One single source: the board’s 3 AA batteries”. The board powers the micro:bit and the pump. The USB cable is only for sending, micro:bit out of the board, and nothing is ever plugged into the solar input."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Où se branche le câble USB pour envoyer ton programme ?",
+        "choices": {
+          "a": "Sur la micro:bit sortie de la carte, interrupteur sur OFF.",
+          "b": "Sur la micro:bit dans la carte, interrupteur sur ON, pour voir le résultat tout de suite.",
+          "c": "Sur le jack de la carte, pour aller plus vite."
+        },
+        "explanation": "C’est la règle : « le câble USB ne se branche que sur la micro:bit sortie de la carte, interrupteur sur OFF ». Ainsi, il n’y a qu’une source à la fois. Brancher le câble sur la micro:bit dans la carte allumée ferait deux sources, et on ne branche jamais rien sur le jack."
+      },
+      "en": {
+        "prompt": "Where does the USB cable go to send your program?",
+        "choices": {
+          "a": "Into the micro:bit out of the board, switch set to OFF.",
+          "b": "Into the micro:bit in the board, switch set to ON, to see the result straight away.",
+          "c": "Into the board’s jack, to go faster."
+        },
+        "explanation": "This is the rule: “the USB cable only goes into the micro:bit once it is out of the board, switch set to OFF”. This way, there is only one source at a time. Plugging the cable into the micro:bit in the switched-on board would make two sources, and nothing is ever plugged into the jack."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi ne branche-t-on jamais rien sur l’entrée solaire ?",
+        "choices": {
+          "a": "Parce qu’elle ferait tourner la pompe trop vite.",
+          "b": "Parce qu’elle effacerait le programme de la micro:bit.",
+          "c": "Parce qu’elle chargerait les piles, et des piles alcalines ne se rechargent jamais."
+        },
+        "explanation": "La leçon dit : « L’entrée solaire chargerait les piles, et des piles alcalines ne se rechargent jamais : elles peuvent couler ». La pompe et le programme n’ont rien à voir avec cette entrée : le risque, ce sont les piles."
+      },
+      "en": {
+        "prompt": "Why is nothing ever plugged into the solar input?",
+        "choices": {
+          "a": "Because it would make the pump run too fast.",
+          "b": "Because it would erase the micro:bit’s program.",
+          "c": "Because it would charge the batteries, and alkaline batteries are never recharged."
+        },
+        "explanation": "The lesson says: “The solar input would charge the batteries, and alkaline batteries are never recharged: they can leak”. The pump and the program have nothing to do with this input: the risk is the batteries."
+      }
+    }
+  ]
+}

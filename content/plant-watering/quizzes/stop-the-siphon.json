@@ -1,0 +1,69 @@
+{
+  "module": "the-pump",
+  "lesson": "stop-the-siphon",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "La sortie du tuyau plein d’eau est plus basse que la surface de l’eau. Que fait l’eau ?",
+        "choices": {
+          "a": "Elle s’arrête tout de suite.",
+          "b": "Elle continue de couler toute seule, même pompe arrêtée.",
+          "c": "Elle remonte dans le réservoir."
+        },
+        "explanation": "C’est le siphon : un tuyau plein d’eau dont la sortie est plus basse « continue de couler tout seul, même pompe arrêtée ». C’est ce que tu as vu avec le gobelet au fond de l’évier. L’eau ne s’arrête que si la sortie remonte plus haut que la surface."
+      },
+      "en": {
+        "prompt": "The outlet of the hose full of water is lower than the surface of the water. What does the water do?",
+        "choices": {
+          "a": "It stops straight away.",
+          "b": "It keeps running on its own, even with the pump stopped.",
+          "c": "It goes back up into the reservoir."
+        },
+        "explanation": "This is the siphon: a hose full of water whose outlet is lower “keeps running on its own, even with the pump stopped”. This is what you saw with the cup at the bottom of the sink. The water only stops if the outlet goes back up higher than the surface."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Où doit toujours rester la sortie du tuyau ?",
+        "choices": {
+          "a": "Plus haute que le niveau d’eau le plus haut du réservoir.",
+          "b": "Au fond du pot, près des racines.",
+          "c": "Au niveau du fond du réservoir."
+        },
+        "explanation": "La parade au siphon : « la sortie du tuyau reste toujours plus haute que le niveau d’eau le plus haut du réservoir ». Au fond du pot ou au niveau du fond du réservoir, la sortie serait plus basse que l’eau, et le réservoir se viderait tout seul."
+      },
+      "en": {
+        "prompt": "Where must the hose outlet always stay?",
+        "choices": {
+          "a": "Higher than the highest water level of the reservoir.",
+          "b": "At the bottom of the pot, near the roots.",
+          "c": "Level with the bottom of the reservoir."
+        },
+        "explanation": "The answer to the siphon: “the hose outlet always stays higher than the highest water level of the reservoir”. At the bottom of the pot or level with the bottom of the reservoir, the outlet would be lower than the water, and the reservoir would empty on its own."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Comment remplis-tu le tuyau d’essai ?",
+        "choices": {
+          "a": "J’aspire l’eau avec la bouche, comme avec une paille.",
+          "b": "Je souffle dedans pour chasser l’air.",
+          "c": "Je le plonge tout entier dans le bol."
+        },
+        "explanation": "La leçon dit : « on le remplit en le plongeant dans le bol ». On ne met jamais le tuyau à la bouche, ni pour aspirer ni pour souffler, et on ne boit pas cette eau."
+      },
+      "en": {
+        "prompt": "How do you fill the test hose?",
+        "choices": {
+          "a": "I suck the water up with my mouth, like with a straw.",
+          "b": "I blow into it to push the air out.",
+          "c": "I dip the whole of it into the bowl."
+        },
+        "explanation": "The lesson says: “it is filled by dipping it into the bowl”. The hose never goes in your mouth, neither to suck nor to blow, and this water is not for drinking."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "water-with-limits",
+  "lesson": "three-sips-then-stop",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Sur la terre sèche, combien de gorgées tombent avant la croix ?",
+        "choices": {
+          "a": "2.",
+          "b": "3.",
+          "c": "4."
+        },
+        "explanation": "La leçon dit : « la carte a donné 3 gorgées, puis a montré la croix et n’a plus arrosé ». Le compte s’arrête à 3, la limite de l’atelier : ni 2, ni 4."
+      },
+      "en": {
+        "prompt": "On the dry soil, how many sips fall before the cross?",
+        "choices": {
+          "a": "2.",
+          "b": "3.",
+          "c": "4."
+        },
+        "explanation": "The lesson says: “the board gave 3 sips, then showed the cross and did not water any more”. The count stops at 3, the workshop limit: neither 2 nor 4."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Après OFF puis ON, que devient le compte de gorgées ?",
+        "choices": {
+          "a": "Il repart à zéro : la carte peut donner de nouvelles gorgées.",
+          "b": "Il reste à 3 : la croix revient tout de suite.",
+          "c": "Il passe à 4."
+        },
+        "explanation": "La leçon dit : « le compte repart à zéro ». C’est pour ça que c’est l’adulte qui allume, une fois par jour : en rallumant souvent, la carte donnerait 3 gorgées de plus à chaque fois. Le compte ne reste pas à 3 et ne passe pas à 4."
+      },
+      "en": {
+        "prompt": "After OFF then ON, what happens to the sip count?",
+        "choices": {
+          "a": "It starts again from zero: the board can give new sips.",
+          "b": "It stays at 3: the cross comes back straight away.",
+          "c": "It goes up to 4."
+        },
+        "explanation": "The lesson says: “the count starts again from zero”. That is why the adult is the one who switches on, once a day: switching on often, the board would give 3 more sips each time. The count does not stay at 3 and does not go up to 4."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "De l’eau coule à côté du verre doseur, sans toucher la carte, et tes mains sont sèches. Que fais-tu ?",
+        "choices": {
+          "a": "J’éponge l’eau tout de suite, carte allumée.",
+          "b": "Je sors la pompe du bol pour l’arrêter.",
+          "c": "J’appuie sur B, puis j’appelle l’adulte, qui met l’interrupteur sur OFF."
+        },
+        "explanation": "La règle dit : appuie sur B, puis appelle l’adulte : « c’est l’adulte qui met l’interrupteur sur OFF ». Sur ON, tu ne touches ni la pompe ni l’eau : ni éponge, ni main dans le bol."
+      },
+      "en": {
+        "prompt": "Water runs beside the measuring jug, without touching the board, and your hands are dry. What do you do?",
+        "choices": {
+          "a": "I mop up the water straight away, board switched on.",
+          "b": "I take the pump out of the bowl to stop it.",
+          "c": "I press B, then call the adult, who sets the switch to OFF."
+        },
+        "explanation": "The rule says: press B, then call the adult: “the adult sets the switch to OFF”. On ON, you touch neither the pump nor the water: no sponge, no hand in the bowl."
+      }
+    }
+  ]
+}

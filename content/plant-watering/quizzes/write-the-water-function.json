@@ -1,0 +1,69 @@
+{
+  "module": "water-with-limits",
+  "lesson": "write-the-water-function",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Qu’est-ce qu’une fonction ?",
+        "choices": {
+          "a": "Une variable qui retient un nombre.",
+          "b": "Une boucle qui recommence sans arrêt.",
+          "c": "Un morceau de programme avec un nom, qu’on lance en l’appelant."
+        },
+        "explanation": "La leçon dit : « Une fonction est un morceau de programme avec un nom, qu’on lance en l’appelant ». Une variable retient une valeur, et une boucle recommence : une fonction ne fait son travail que quand on l’appelle."
+      },
+      "en": {
+        "prompt": "What is a function?",
+        "choices": {
+          "a": "A variable that remembers a number.",
+          "b": "A loop that starts again without stopping.",
+          "c": "A piece of program with a name, which you run by calling it."
+        },
+        "explanation": "The lesson says: “A function is a piece of program with a name, which you run by calling it”. A variable remembers a value, and a loop starts again: a function only does its job when it is called."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi supprimes-tu le bloc d’essai du logo ou de A+B ?",
+        "choices": {
+          "a": "Pour que la pompe ne s’allume qu’à un seul endroit, dans water.",
+          "b": "Parce que MakeCode refuse deux blocs qui allument la pompe.",
+          "c": "Pour garder le logo pour une autre icône."
+        },
+        "explanation": "La leçon dit : « la pompe ne s’allume que dans water ». Un seul endroit, qui fait toujours ON, pause, OFF : c’est plus facile à relire et à vérifier. MakeCode accepterait deux blocs, mais il y aurait alors deux endroits à relire, et ce n’est pas une question d’icône."
+      },
+      "en": {
+        "prompt": "Why do you delete the test block of the logo or A+B?",
+        "choices": {
+          "a": "So that the pump only switches on in one place, in water.",
+          "b": "Because MakeCode does not accept two blocks that switch the pump on.",
+          "c": "To keep the logo for another icon."
+        },
+        "explanation": "The lesson says: “the pump only switches on in water”. One single place, which always does ON, pause, OFF: it is easier to read and to check. MakeCode would accept two blocks, but there would then be two places to check, and it is not about an icon."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Que mets-tu dans la pause de water ?",
+        "choices": {
+          "a": "1 minute, pour bien arroser.",
+          "b": "Ta gorgée : 500 ou 1000.",
+          "c": "Rien : la pompe s’arrête seule."
+        },
+        "explanation": "La leçon dit : « mets ta gorgée, 500 ou 1000, dans la pause ». Ce sont les deux choix de l’atelier, notés dans ton carnet quand tu as mesuré ta gorgée. Une minute pourrait vider tout le réservoir, puis la pompe tournerait à sec. Et sans pause ni OFF, la pompe ne s’arrêterait pas : c’est ton programme qui l’arrête."
+      },
+      "en": {
+        "prompt": "What do you put in the pause of water?",
+        "choices": {
+          "a": "1 minute, to water well.",
+          "b": "Your sip: 500 or 1000.",
+          "c": "Nothing: the pump stops on its own."
+        },
+        "explanation": "The lesson says: “put your sip, 500 or 1000, in the pause”. These are the workshop’s two choices, written in your notebook when you measured your sip. One minute could empty the whole reservoir, and then the pump would run dry. And without a pause and OFF, the pump would not stop: your program stops it."
+      }
+    }
+  ]
+}

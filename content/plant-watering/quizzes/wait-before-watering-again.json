@@ -1,0 +1,69 @@
+{
+  "module": "water-with-limits",
+  "lesson": "wait-before-watering-again",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Dans la vraie installation, rien ne coule pendant la première demi-heure après ON. Que se passe-t-il ?",
+        "choices": {
+          "a": "La pompe est en panne : il faut la changer.",
+          "b": "Le réservoir est vide : il faut le remplir sur ON.",
+          "c": "La carte attend la fin de l’attente choisie : ce n’est pas une panne."
+        },
+        "explanation": "La dernière gorgée est notée à 0 au démarrage : la première n’arrive qu’après l’attente choisie, et la leçon dit : « ce n’est pas une panne ». Rien n’indique que la pompe est cassée. Et on ne remplit jamais le réservoir sur ON : on le remplit à l’évier, interrupteur sur OFF."
+      },
+      "en": {
+        "prompt": "In the real set-up, nothing runs for the first half hour after ON. What is happening?",
+        "choices": {
+          "a": "The pump has broken down: it must be changed.",
+          "b": "The reservoir is empty: it must be filled on ON.",
+          "c": "The board is waiting for the end of the chosen wait: it is not a breakdown."
+        },
+        "explanation": "The last sip is set to 0 at the start: the first one only comes after the chosen wait, and the lesson says: “it is not a breakdown”. Nothing shows that the pump is broken. And the reservoir is never filled on ON: it is filled at the sink, switch set to OFF."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pendant l’essai, comment mesure-t-on le temps entre les gorgées ?",
+        "choices": {
+          "a": "Je regarde l’horloge de la cuisine.",
+          "b": "L’adulte lance le chronomètre de son téléphone au ON, et je note les gorgées.",
+          "c": "La micro:bit l’affiche sur son écran."
+        },
+        "explanation": "La leçon dit : « l’adulte lance le chronomètre de son téléphone » au moment du ON. Une horloge ne montre pas bien les secondes, et ton programme n’affiche pas le temps sur l’écran de la micro:bit."
+      },
+      "en": {
+        "prompt": "During the test, how is the time between sips measured?",
+        "choices": {
+          "a": "I look at the kitchen clock.",
+          "b": "The adult starts the stopwatch on their phone at ON, and I write down the sips.",
+          "c": "The micro:bit shows it on its screen."
+        },
+        "explanation": "The lesson says: “the adult starts the stopwatch on their phone” at ON. A clock does not show the seconds well, and your program does not show the time on the micro:bit’s screen."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "À l’essai, quand tombe la deuxième gorgée ?",
+        "choices": {
+          "a": "10 secondes après la première, à la mesure suivante.",
+          "b": "Jamais : la carte s’arrête après une gorgée.",
+          "c": "Au moins 30 secondes après la première."
+        },
+        "explanation": "La leçon dit : « la deuxième au moins 30 secondes plus tard ». La carte mesure toutes les 10 secondes, mais elle n’appelle water que si l’attente est passée. Elle ne s’arrête pas après une gorgée : la croix ne vient qu’après 3."
+      },
+      "en": {
+        "prompt": "In the test, when does the second sip fall?",
+        "choices": {
+          "a": "10 seconds after the first one, at the next measurement.",
+          "b": "Never: the board stops after one sip.",
+          "c": "At least 30 seconds after the first one."
+        },
+        "explanation": "The lesson says: “the second at least 30 seconds later”. The board measures every 10 seconds, but it only calls water if the wait is over. It does not stop after one sip: the cross only comes after 3."
+      }
+    }
+  ]
+}

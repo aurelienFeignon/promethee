@@ -1,0 +1,69 @@
+{
+  "module": "read-the-soil",
+  "lesson": "measure-every-ten-minutes",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Combien de millisecondes font 10 minutes ?",
+        "choices": {
+          "a": "600000.",
+          "b": "10000.",
+          "c": "60000."
+        },
+        "explanation": "Une minute fait 60000 ms, donc 10 minutes font 600000 ms : c’est « une mesure toutes les 10 minutes (600000 ms) ». 10000 ms font 10 secondes, la durée de l’essai, et 60000 ms une seule minute."
+      },
+      "en": {
+        "prompt": "How many milliseconds are there in 10 minutes?",
+        "choices": {
+          "a": "600000.",
+          "b": "10000.",
+          "c": "60000."
+        },
+        "explanation": "One minute is 60000 ms, so 10 minutes are 600000 ms: this is “one measurement every 10 minutes (600000 ms)”. 10000 ms are 10 seconds, the test time, and 60000 ms a single minute."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi ta carte mesure-t-elle de temps en temps, et pas chaque seconde ?",
+        "choices": {
+          "a": "Parce que la pompe ne peut pas tourner si la carte mesure souvent.",
+          "b": "Parce que la micro:bit efface son programme si elle mesure trop.",
+          "c": "Parce que la terre sèche en plusieurs jours : mesurer chaque seconde ne sert à rien."
+        },
+        "explanation": "La leçon dit : « La terre d’un pot sèche en plusieurs jours, pas en quelques secondes ». En décidant plus souvent, la carte pourrait aussi se tromper plus souvent. La pompe et le programme ne dépendent pas de la fréquence des mesures."
+      },
+      "en": {
+        "prompt": "Why does your board measure from time to time, and not every second?",
+        "choices": {
+          "a": "Because the pump cannot run if the board measures often.",
+          "b": "Because the micro:bit erases its program if it measures too much.",
+          "c": "Because soil dries over several days: measuring every second is no use."
+        },
+        "explanation": "The lesson says: “The soil in a pot dries over several days, not in a few seconds”. By deciding more often, the board could also make mistakes more often. The pump and the program do not depend on how often it measures."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Avec « chaque 10000 ms », tu passes le réglage de P1 de l’autre côté du seuil. Quand l’icône change-t-elle ?",
+        "choices": {
+          "a": "Tout de suite.",
+          "b": "À la mesure suivante, jusqu’à 10 secondes plus tard.",
+          "c": "Jamais, il faut renvoyer le programme."
+        },
+        "explanation": "La leçon dit : « l’icône ne change qu’à la mesure suivante ». Le bloc « chaque … ms » ne travaille qu’une fois par période. Elle ne change donc pas tout de suite, mais il n’est pas nécessaire de renvoyer le programme."
+      },
+      "en": {
+        "prompt": "With “every 10000 ms”, you move the P1 slider to the other side of the threshold. When does the icon change?",
+        "choices": {
+          "a": "Straight away.",
+          "b": "At the next measurement, up to 10 seconds later.",
+          "c": "Never, you have to send the program again."
+        },
+        "explanation": "The lesson says: “the icon only changes at the next measurement”. The “every … ms” block only works once per period. So it does not change straight away, but there is no need to send the program again."
+      }
+    }
+  ]
+}

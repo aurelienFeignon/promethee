@@ -1,0 +1,69 @@
+{
+  "module": "water-with-limits",
+  "lesson": "write-the-wait",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Que donne « temps d’exécution (ms) » ?",
+        "choices": {
+          "a": "L’heure qu’il est dans la maison.",
+          "b": "Le temps écoulé depuis le démarrage du programme.",
+          "c": "La durée de la dernière gorgée."
+        },
+        "explanation": "La leçon dit : il « donne le temps écoulé depuis le démarrage du programme », en millisecondes. Ce n’est pas une horloge de la maison : il repart de zéro à chaque allumage. La durée de la gorgée, c’est la pause de water."
+      },
+      "en": {
+        "prompt": "What does “running time (ms)” give?",
+        "choices": {
+          "a": "The time of day in the home.",
+          "b": "The time since the program started.",
+          "c": "How long the last sip lasted."
+        },
+        "explanation": "The lesson says: it “gives the time since the program started”, in milliseconds. It is not a clock of the home: it starts again from zero at each switch-on. How long the sip lasts is the pause of water."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi la carte attend-elle avant d’arroser encore ?",
+        "choices": {
+          "a": "Parce que l’eau met du temps à descendre jusqu’à la sonde.",
+          "b": "Parce que les piles doivent se recharger entre deux gorgées.",
+          "c": "Pour que le réservoir ait le temps de se remplir."
+        },
+        "explanation": "La leçon dit : « l’eau met du temps à descendre jusqu’à la sonde ». Sans attente, la carte croirait la terre encore sèche et arroserait encore. Les piles alcalines ne se rechargent jamais, et le réservoir ne se remplit qu’à l’évier, sur OFF."
+      },
+      "en": {
+        "prompt": "Why does the board wait before watering again?",
+        "choices": {
+          "a": "Because the water takes time to go down to the probe.",
+          "b": "Because the batteries must recharge between two sips.",
+          "c": "So that the reservoir has time to fill up."
+        },
+        "explanation": "The lesson says: “the water takes time to go down to the probe”. Without a wait, the board would think the soil was still dry and would water again. Alkaline batteries are never recharged, and the reservoir is only filled at the sink, on OFF."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pour l’essai, tu tapes 30000. Combien de temps la carte attendra-t-elle entre deux gorgées ?",
+        "choices": {
+          "a": "30 secondes.",
+          "b": "3 secondes.",
+          "c": "30 minutes."
+        },
+        "explanation": "La leçon dit : « Pour l’essai, la carte attendra 30 secondes entre deux gorgées ». 1000 ms font 1 seconde, donc 30000 ms font 30 secondes. 3 secondes feraient 3000, et 30 minutes 1800000."
+      },
+      "en": {
+        "prompt": "For the test, you type 30000. How long will the board wait between two sips?",
+        "choices": {
+          "a": "30 seconds.",
+          "b": "3 seconds.",
+          "c": "30 minutes."
+        },
+        "explanation": "The lesson says: “For the test, the board will wait 30 seconds between two sips”. 1000 ms are 1 second, so 30000 ms are 30 seconds. 3 seconds would be 3000, and 30 minutes 1800000."
+      }
+    }
+  ]
+}

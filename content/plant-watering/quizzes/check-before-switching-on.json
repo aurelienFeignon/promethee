@@ -1,0 +1,69 @@
+{
+  "module": "my-installation",
+  "lesson": "check-before-switching-on",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Au contrôle du jour, tu vois de l’eau dans le plateau. Que faites-vous ?",
+        "choices": {
+          "a": "On l’éponge, puis l’adulte allume comme d’habitude.",
+          "b": "On n’allume pas, et on cherche pourquoi avec l’adulte.",
+          "c": "On allume : le plateau est fait pour retenir l’eau."
+        },
+        "explanation": "La leçon dit : « De l’eau dans le plateau : on n’allume pas, on cherche pourquoi avec l’adulte ». Cette eau vient d’un problème : tuyau sorti du clip, réservoir fissuré, débordement. Le plateau retient l’eau, mais il ne dit pas d’où elle vient."
+      },
+      "en": {
+        "prompt": "At the daily check, you see water in the tray. What do you do?",
+        "choices": {
+          "a": "We mop it up, then the adult switches on as usual.",
+          "b": "We do not switch on, and we look for why with the adult.",
+          "c": "We switch on: the tray is made to hold water."
+        },
+        "explanation": "The lesson says: “Water in the tray: we do not switch on, we look for why with the adult”. This water comes from a problem: hose out of the clip, cracked reservoir, overflow. The tray holds the water, but it does not tell where it comes from."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Le niveau du réservoir a baissé. Comment le remplit-on ?",
+        "choices": {
+          "a": "Avec un verre d’eau versé par le trou du couvercle, carte allumée.",
+          "b": "Avec un verre d’eau, interrupteur sur OFF, sans bouger le réservoir.",
+          "c": "Interrupteur sur OFF, piles retirées par l’adulte, pompe sortie, réservoir rempli à l’évier jusqu’au trait, avec l’adulte."
+        },
+        "explanation": "La règle dit : « s’il manque de l’eau : interrupteur sur OFF, piles retirées par l’adulte, pompe sortie, réservoir rempli à l’évier jusqu’au trait, avec l’adulte ». On ne verse jamais d’eau près de la carte, même sur OFF : l’eau se remplit à l’évier."
+      },
+      "en": {
+        "prompt": "The reservoir level has dropped. How is it filled?",
+        "choices": {
+          "a": "With a glass of water poured through the hole in the lid, board switched on.",
+          "b": "With a glass of water, switch set to OFF, without moving the reservoir.",
+          "c": "Switch set to OFF, batteries removed by the adult, pump taken out, reservoir filled at the sink up to the line, with the adult."
+        },
+        "explanation": "The rule says: “if water is missing: switch set to OFF, batteries removed by the adult, pump taken out, reservoir filled at the sink up to the line, with the adult”. Water is never poured near the board, even on OFF: it is filled at the sink."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Chaque semaine, avant de vider la soucoupe et de changer l’eau, que fait-on d’abord ?",
+        "choices": {
+          "a": "On met l’interrupteur sur OFF, avec l’adulte.",
+          "b": "On appuie sur B, et on laisse la carte allumée.",
+          "c": "Rien : la pompe est arrêtée entre deux gorgées."
+        },
+        "explanation": "La règle dit : « chaque semaine, interrupteur sur OFF, avec l’adulte ». B arrête la pompe, mais la carte reste sous tension. Entre deux gorgées, la pompe peut repartir : on ne touche pas l’eau sur ON."
+      },
+      "en": {
+        "prompt": "Every week, before emptying the saucer and changing the water, what do you do first?",
+        "choices": {
+          "a": "Set the switch to OFF, with the adult.",
+          "b": "Press B, and leave the board on.",
+          "c": "Nothing: the pump is stopped between two sips."
+        },
+        "explanation": "The rule says: “every week, switch set to OFF, with the adult”. B stops the pump, but the board stays switched on. Between two sips, the pump can start again: the water is not touched on ON."
+      }
+    }
+  ]
+}

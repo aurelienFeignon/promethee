@@ -1,0 +1,69 @@
+{
+  "module": "the-pump",
+  "lesson": "one-sip",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Qu’est-ce que le débit ?",
+        "choices": {
+          "a": "La quantité d’eau qui sort en un temps donné.",
+          "b": "La hauteur à laquelle monte l’eau.",
+          "c": "La vitesse à laquelle tourne la pompe."
+        },
+        "explanation": "La leçon dit : le débit, c’est « la quantité d’eau qui sort en un temps donné », par exemple des millilitres par seconde. La hauteur change le débit, mais ce n’est pas le débit. La vitesse du moteur le change aussi, mais ce n’est pas non plus le débit : on le mesure en millilitres, pas en tours."
+      },
+      "en": {
+        "prompt": "What is the flow rate?",
+        "choices": {
+          "a": "The amount of water that comes out in a given time.",
+          "b": "The height the water rises to.",
+          "c": "How fast the pump turns."
+        },
+        "explanation": "The lesson says: the flow rate is “the amount of water that comes out in a given time”, for example millilitres per second. Height changes the flow rate, but it is not the flow rate. The motor speed changes it too, but it is not the flow rate either: it is measured in millilitres, not in turns."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Kitronik annonce 100 litres par heure. Ta pompe, dans l’essai, donne sans doute…",
+        "choices": {
+          "a": "Plus de 28 mL par seconde, parce que les piles sont neuves.",
+          "b": "Moins de 28 mL par seconde, parce que l’eau monte dans le tuyau.",
+          "c": "100 litres pendant ta gorgée."
+        },
+        "explanation": "100 litres par heure font « au plus environ 28 mL par seconde » quand l’eau sort sans monter. Ici, elle monte jusqu’à la hauteur du bord du pot : la pompe donne sans doute moins. 100 litres, c’est pour une heure entière, pas pour une gorgée."
+      },
+      "en": {
+        "prompt": "Kitronik rates the pump at 100 litres per hour. In the test, your pump probably gives…",
+        "choices": {
+          "a": "More than 28 mL per second, because the batteries are new.",
+          "b": "Less than 28 mL per second, because the water rises in the hose.",
+          "c": "100 litres during your sip."
+        },
+        "explanation": "100 litres per hour make “at most about 28 mL per second” when the water comes out without rising. Here, it rises up to the height of the pot rim: the pump probably gives less. 100 litres is for a whole hour, not for a sip."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Après 3 gorgées de 1 seconde, le verre doseur montre 60 mL. Combien donne une gorgée ?",
+        "choices": {
+          "a": "60 mL.",
+          "b": "180 mL.",
+          "c": "20 mL."
+        },
+        "explanation": "La leçon dit : « divise ton dernier total par 3 ». 60 divisé par 3 font 20 mL. 60 mL est le total des trois gorgées, et 180 mL serait trois fois trop."
+      },
+      "en": {
+        "prompt": "After 3 sips of 1 second, the measuring jug shows 60 mL. How much does one sip give?",
+        "choices": {
+          "a": "60 mL.",
+          "b": "180 mL.",
+          "c": "20 mL."
+        },
+        "explanation": "The lesson says: “divide your last total by 3”. 60 divided by 3 is 20 mL. 60 mL is the total of the three sips, and 180 mL would be three times too much."
+      }
+    }
+  ]
+}

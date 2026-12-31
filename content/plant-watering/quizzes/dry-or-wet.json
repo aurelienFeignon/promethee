@@ -1,0 +1,69 @@
+{
+  "module": "read-the-soil",
+  "lesson": "dry-or-wet",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Qu’est-ce qu’étalonner ta sonde ?",
+        "choices": {
+          "a": "Changer les nombres pour qu’ils soient ronds.",
+          "b": "Mesurer des références connues pour savoir ce que veut dire un nombre.",
+          "c": "Nettoyer les pointes de la sonde."
+        },
+        "explanation": "La leçon dit : « Étalonner, c’est mesurer des références connues pour savoir ce que veut dire un nombre ». Tes références sont la terre sèche et la terre mouillée. On ne change pas les nombres, et nettoyer la sonde ne dit pas ce qu’ils veulent dire."
+      },
+      "en": {
+        "prompt": "What does calibrating your probe mean?",
+        "choices": {
+          "a": "Changing the numbers so that they are round.",
+          "b": "Measuring known references so that you know what a number means.",
+          "c": "Cleaning the probe’s prongs."
+        },
+        "explanation": "The lesson says: “To calibrate is to measure known references so that you know what a number means”. Your references are dry soil and wet soil. You do not change the numbers, and cleaning the probe does not tell what they mean."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pour la sonde Mini Prong, que dit Kitronik ?",
+        "choices": {
+          "a": "Plus le nombre est haut, plus la terre est sèche.",
+          "b": "Le nombre ne change pas avec l’eau.",
+          "c": "Plus le nombre est bas, plus la terre est sèche."
+        },
+        "explanation": "Kitronik dit : « plus le nombre est bas, plus la terre est sèche ». Tes trois mesures dans chaque gobelet servent à le vérifier toi-même. Le nombre change bien avec l’eau : c’est tout l’intérêt de la sonde."
+      },
+      "en": {
+        "prompt": "For the Mini Prong probe, what does Kitronik say?",
+        "choices": {
+          "a": "The higher the number, the drier the soil.",
+          "b": "The number does not change with water.",
+          "c": "The lower the number, the drier the soil."
+        },
+        "explanation": "Kitronik says: “the lower the number, the drier the soil”. Your three measurements in each cup let you check it yourself. The number does change with water: that is the whole point of the probe."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Qui déplace la sonde d’un gobelet à l’autre ?",
+        "choices": {
+          "a": "L’adulte, avec des gants, interrupteur sur OFF.",
+          "b": "Toi, interrupteur sur ON, pour aller plus vite.",
+          "c": "Toi, en tirant sur les câbles à pinces."
+        },
+        "explanation": "La leçon dit : « Mets l’interrupteur sur OFF : l’adulte change la sonde de gobelet ». Tu ne touches pas la terre, et on ne tire jamais sur les câbles : une pince peut sauter et toucher une autre pastille."
+      },
+      "en": {
+        "prompt": "Who moves the probe from one cup to the other?",
+        "choices": {
+          "a": "The adult, with gloves, switch set to OFF.",
+          "b": "You, switch set to ON, to go faster.",
+          "c": "You, by pulling on the clip leads."
+        },
+        "explanation": "The lesson says: “Set the switch to OFF: the adult moves the probe to the other cup”. You do not touch the soil, and you never pull on the leads: a clip can come off and touch another pad."
+      }
+    }
+  ]
+}

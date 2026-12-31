@@ -1,0 +1,69 @@
+{
+  "module": "read-the-soil",
+  "lesson": "read-the-soil-probe",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Quels nombres peut donner « lire la broche analogique P1 » ?",
+        "choices": {
+          "a": "De 0 à 1023.",
+          "b": "De 0 à 100.",
+          "c": "De 0 à 255."
+        },
+        "explanation": "La micro:bit lit la sonde sur sa broche P1 et en fait « un nombre de 0 à 1023 ». De 0 à 255, c’est la lumière de la veilleuse, un autre bloc. De 0 à 100 serait un pourcentage, que ce bloc ne donne pas."
+      },
+      "en": {
+        "prompt": "Which numbers can “analog read pin P1” give?",
+        "choices": {
+          "a": "From 0 to 1023.",
+          "b": "From 0 to 100.",
+          "c": "From 0 to 255."
+        },
+        "explanation": "The micro:bit reads the probe on its P1 pin and turns it into “a number from 0 to 1023”. From 0 to 255 is the light of the night light, another block. From 0 to 100 would be a percentage, which this block does not give."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Sur quelle pastille de la carte se pince la pastille 0 de la sonde ?",
+        "choices": {
+          "a": "Sur P13, la sortie de la pompe.",
+          "b": "Sur P1.",
+          "c": "Sur une pastille 3V."
+        },
+        "explanation": "On relie « la pastille 0 de la sonde à la pastille P1 », comme sur le guide de Kitronik, parce que le programme lit P1. La pastille 3V de la sonde va sur une pastille 3V, et P13 est la sortie de la pompe : la sonde n’y va jamais."
+      },
+      "en": {
+        "prompt": "Which pad of the board does the probe’s 0 pad clip onto?",
+        "choices": {
+          "a": "P13, the pump output.",
+          "b": "P1.",
+          "c": "A 3V pad."
+        },
+        "explanation": "You connect “the probe’s 0 pad to the P1 pad”, as in Kitronik’s guide, because the program reads P1. The probe’s 3V pad goes onto a 3V pad, and P13 is the pump output: the probe never goes there."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Qui touche la terre du pot ?",
+        "choices": {
+          "a": "Toi, à mains nues, pour sentir si elle est sèche.",
+          "b": "Toi, avec des gants, pour planter la sonde.",
+          "c": "L’adulte seul, avec des gants et un masque."
+        },
+        "explanation": "La règle de sécurité dit : « Tu ne touches pas la terre ». C’est l’adulte qui plante la sonde, avec des gants et un masque, puis il se lave les mains au savon. Le terreau peut porter des bactéries : même avec des gants, ce n’est pas ton geste."
+      },
+      "en": {
+        "prompt": "Who touches the soil in the pot?",
+        "choices": {
+          "a": "You, bare-handed, to feel whether it is dry.",
+          "b": "You, with gloves, to plant the probe.",
+          "c": "Only the adult, with gloves and a mask."
+        },
+        "explanation": "The lesson rule says: “You do not touch the soil”. The adult plants the probe, with gloves and a mask, then washes their hands with soap. Potting soil can carry bacteria: even with gloves, it is not your task."
+      }
+    }
+  ]
+}

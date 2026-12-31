@@ -1,0 +1,69 @@
+{
+  "module": "the-pump",
+  "lesson": "meet-the-pump",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi la pompe doit-elle être sous l’eau avant ON ?",
+        "choices": {
+          "a": "Pour que le tuyau se remplisse plus vite.",
+          "b": "Pour que l’eau monte plus haut dans le tuyau.",
+          "c": "Parce que l’eau la refroidit : à sec, elle s’use vite et peut se bloquer."
+        },
+        "explanation": "La leçon dit : « À sec, elle s’use vite et peut se bloquer ». L’eau la refroidit et l’aide à tourner. La vitesse de remplissage du tuyau et la hauteur du jet ne sont pas la raison de la règle."
+      },
+      "en": {
+        "prompt": "Why must the pump be under water before ON?",
+        "choices": {
+          "a": "So that the hose fills up faster.",
+          "b": "So that the water rises higher in the hose.",
+          "c": "Because the water cools it: dry, it wears out fast and can jam."
+        },
+        "explanation": "The lesson says: “Dry, it wears out fast and can jam”. The water cools it and helps it turn. How fast the hose fills and the height of the jet are not the reason for the rule."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "L’interrupteur est sur ON et la pompe penche dans le bol. Que fais-tu ?",
+        "choices": {
+          "a": "Je ne touche ni la pompe ni l’eau : mains sèches, j’appuie sur B et j’appelle l’adulte.",
+          "b": "Je la redresse vite, avec des mains sèches.",
+          "c": "Je la redresse avec le bout du tuyau."
+        },
+        "explanation": "La règle dit : « Tant que l’interrupteur est sur ON, tu ne touches ni la pompe ni l’eau ». Le bouton B arrête la pompe, et « c’est l’adulte qui met l’interrupteur sur OFF », puis qui la redresse. Des mains sèches ou le tuyau ne changent rien : sur ON, on ne touche pas."
+      },
+      "en": {
+        "prompt": "The switch is set to ON and the pump leans over in the bowl. What do you do?",
+        "choices": {
+          "a": "I touch neither the pump nor the water: dry hands, I press B and call the adult.",
+          "b": "I quickly straighten it, with dry hands.",
+          "c": "I straighten it with the end of the hose."
+        },
+        "explanation": "The rule says: “While the switch is set to ON, you touch neither the pump nor the water”. Button B stops the pump, and “the adult sets the switch to OFF”, then straightens it. Dry hands or the hose change nothing: on ON, you do not touch."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "De l’eau éclabousse la carte. Que fais-tu ?",
+        "choices": {
+          "a": "Je l’essuie vite avec le chiffon.",
+          "b": "Je ne touche plus rien, je m’éloigne et j’appelle l’adulte.",
+          "c": "Je mets moi-même l’interrupteur sur OFF, puis je l’essuie."
+        },
+        "explanation": "La conduite dit : « ne touche plus rien, éloigne-toi et appelle l’adulte ». Puis « C’est l’adulte qui éteint ». Essuyer la carte ou chercher l’interrupteur, c’est la toucher alors qu’elle est mouillée."
+      },
+      "en": {
+        "prompt": "Water splashes onto the board. What do you do?",
+        "choices": {
+          "a": "I quickly wipe it with the cloth.",
+          "b": "I stop touching anything, move away and call the adult.",
+          "c": "I set the switch to OFF myself, then I wipe it."
+        },
+        "explanation": "The conduct says: “stop touching anything, move away and call the adult”. Then “The adult switches it off”. Wiping the board or reaching for the switch means touching it while it is wet."
+      }
+    }
+  ]
+}

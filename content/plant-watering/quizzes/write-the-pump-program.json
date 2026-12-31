@@ -1,0 +1,69 @@
+{
+  "module": "the-pump",
+  "lesson": "write-the-pump-program",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi « turn high power P13 OFF » est-il tout en haut de « au démarrage » ?",
+        "choices": {
+          "a": "Pour allumer l’écran de la micro:bit.",
+          "b": "Pour que la pompe soit arrêtée dès que le programme commence.",
+          "c": "Pour remplir le tuyau avant la première gorgée."
+        },
+        "explanation": "La leçon dit : « la pompe est arrêtée dès que le programme commence ». Ce bloc ne touche ni à l’écran ni au tuyau : il éteint la sortie P13 de la pompe avant tout le reste."
+      },
+      "en": {
+        "prompt": "Why is “turn high power P13 OFF” at the very top of “on start”?",
+        "choices": {
+          "a": "To switch on the micro:bit’s screen.",
+          "b": "So that the pump is off as soon as the program starts.",
+          "c": "To fill the hose before the first sip."
+        },
+        "explanation": "The lesson says: “the pump is off as soon as the program starts”. This block touches neither the screen nor the hose: it switches off the pump’s P13 output before anything else."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Dans quel ordre ranges-tu les blocs d’une gorgée ?",
+        "choices": {
+          "a": "ON, pause (ms) 1000, OFF.",
+          "b": "ON, OFF, pause (ms) 1000.",
+          "c": "ON seulement : la pompe s’arrête quand le réservoir est vide."
+        },
+        "explanation": "La leçon dit : « Rien entre ON et OFF, sauf la pause ». Ton programme arrête donc la pompe après 1000 ms. Avec OFF avant la pause, l’eau ne sortirait presque pas. Sans OFF, la pompe tournerait jusqu’à vider le réservoir, puis à sec."
+      },
+      "en": {
+        "prompt": "In which order do you put the blocks of a sip?",
+        "choices": {
+          "a": "ON, pause (ms) 1000, OFF.",
+          "b": "ON, OFF, pause (ms) 1000.",
+          "c": "ON only: the pump stops when the reservoir is empty."
+        },
+        "explanation": "The lesson says: “Nothing between ON and OFF, except the pause”. So your program stops the pump after 1000 ms. With OFF before the pause, almost no water would come out. Without OFF, the pump would run until the reservoir was empty, then dry."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Qui visse les fils de la pompe sur la carte ?",
+        "choices": {
+          "a": "Toi, carte allumée, pour vérifier tout de suite.",
+          "b": "Personne : on les pince avec des câbles crocodile.",
+          "c": "L’adulte, carte sans piles, pendant que tu regardes et nommes les fils."
+        },
+        "explanation": "La pompe va sur un bornier à vis, et « Le tournevis reste dans les mains de l’adulte ». La carte est sans piles pendant le vissage. Les câbles crocodile servent à la sonde, pas à la pompe."
+      },
+      "en": {
+        "prompt": "Who screws the pump wires onto the board?",
+        "choices": {
+          "a": "You, board switched on, to check straight away.",
+          "b": "Nobody: they are clipped on with crocodile leads.",
+          "c": "The adult, board without batteries, while you watch and name the wires."
+        },
+        "explanation": "The pump goes onto a screw terminal, and “The screwdriver stays in the adult’s hands”. The board has no batteries during the screwing. The crocodile leads are for the probe, not for the pump."
+      }
+    }
+  ]
+}

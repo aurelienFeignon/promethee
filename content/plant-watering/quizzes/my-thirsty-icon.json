@@ -1,0 +1,69 @@
+{
+  "module": "read-the-soil",
+  "lesson": "my-thirsty-icon",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Avant l’envoi, que montres-tu à l’adulte ?",
+        "choices": {
+          "a": "Rien : le simulateur a déjà tout vérifié.",
+          "b": "Ton seuil et tes nombres sec et mouillé du carnet.",
+          "c": "Seulement ton icône de départ."
+        },
+        "explanation": "La leçon dit : « Montre à l’adulte ton seuil », avec tes nombres sec et mouillé du carnet. L’adulte vérifie que le seuil est entre les deux, plus près du sec. Le simulateur ne connaît pas la terre de ton pot, et l’icône de départ ne dit rien du seuil."
+      },
+      "en": {
+        "prompt": "Before the sending, what do you show the adult?",
+        "choices": {
+          "a": "Nothing: the simulator has already checked everything.",
+          "b": "Your threshold and your dry and wet numbers from the notebook.",
+          "c": "Only your start icon."
+        },
+        "explanation": "The lesson says: “Show the adult your threshold”, with your dry and wet numbers from the notebook. The adult checks that the threshold is between the two, closer to dry. The simulator does not know the soil in your pot, and the start icon says nothing about the threshold."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "La carte montre « ça va », mais tu avais prédit « j’ai soif ». Que fais-tu ?",
+        "choices": {
+          "a": "J’appuie sur A et je regarde si le nombre est sous mon seuil ou au-dessus.",
+          "b": "Je change mon seuil tout de suite.",
+          "c": "Je recommence l’envoi."
+        },
+        "explanation": "La leçon dit : « Appuie sur A pour voir le nombre ». Tu compares ce nombre à ton seuil : s’il est au-dessus, la carte a raison et la terre a assez d’eau. Changer le seuil tout de suite ferait oublier ce que tu as choisi avec tes mesures, et renvoyer le même programme ne changerait rien."
+      },
+      "en": {
+        "prompt": "The board shows “all good”, but you predicted “I am thirsty”. What do you do?",
+        "choices": {
+          "a": "I press A and check whether the number is below my threshold or above it.",
+          "b": "I change my threshold straight away.",
+          "c": "I send the program again."
+        },
+        "explanation": "The lesson says: “Press A to see the number”. You compare this number with your threshold: if it is above, the board is right and the soil has enough water. Changing the threshold straight away would forget what you chose with your measurements, and sending the same program again would change nothing."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu veux toucher aux piles ou à la micro:bit. Que fais-tu d’abord ?",
+        "choices": {
+          "a": "J’appuie sur A pour arrêter la carte.",
+          "b": "Je décroche les pinces de la sonde.",
+          "c": "Je mets l’interrupteur sur OFF."
+        },
+        "explanation": "La leçon dit : « Interrupteur sur OFF pour toucher aux piles ou à la micro:bit ». Le bouton A montre seulement le nombre de la sonde, il n’éteint rien. Décrocher les pinces ne coupe pas les piles, et une pince peut sauter et toucher une autre pastille."
+      },
+      "en": {
+        "prompt": "You want to touch the batteries or the micro:bit. What do you do first?",
+        "choices": {
+          "a": "I press A to stop the board.",
+          "b": "I unclip the probe clips.",
+          "c": "I set the switch to OFF."
+        },
+        "explanation": "The lesson says: “Switch set to OFF to touch the batteries or the micro:bit”. Button A only shows the probe number, it switches nothing off. Unclipping does not cut the batteries, and a clip can jump and touch another pad."
+      }
+    }
+  ]
+}

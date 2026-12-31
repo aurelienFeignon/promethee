@@ -1,0 +1,69 @@
+{
+  "module": "my-installation",
+  "lesson": "prepare-the-tray",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Si le programme se trompait, qu’est-ce qui garde l’eau du réservoir ?",
+        "choices": {
+          "a": "Le plateau, tant que le tuyau reste dans son clip.",
+          "b": "Le programme, avec ses 3 gorgées.",
+          "c": "La soucoupe du pot."
+        },
+        "explanation": "La leçon dit : « Le plateau doit donc retenir plus que tout le réservoir ». Le plateau retient l’eau du réservoir même si le programme se trompe, tant que le tuyau reste dans son clip. Le programme, lui, peut se tromper, et la soucoupe est trop petite."
+      },
+      "en": {
+        "prompt": "If the program went wrong, what keeps the reservoir water?",
+        "choices": {
+          "a": "The tray, as long as the hose stays in its clip.",
+          "b": "The program, with its 3 sips.",
+          "c": "The pot’s saucer."
+        },
+        "explanation": "The lesson says: “So the tray must hold more than the whole reservoir”. The tray holds the reservoir water even if the program goes wrong, as long as the hose stays in its clip. The program can make mistakes, and the saucer is too small."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "L’intérieur du plateau mesure 30 cm, 20 cm, et son rebord 3 cm. Combien retient-il ?",
+        "choices": {
+          "a": "53 mL.",
+          "b": "1800 mL.",
+          "c": "180 mL."
+        },
+        "explanation": "On multiplie les trois mesures, comme dans l’exemple : « 30 × 20 × 3 = 1800 mL ». 53 serait leur addition, pas un volume, et 180 mL oublie un zéro."
+      },
+      "en": {
+        "prompt": "The inside of the tray measures 30 cm, 20 cm, and its rim 3 cm. How much does it hold?",
+        "choices": {
+          "a": "53 mL.",
+          "b": "1800 mL.",
+          "c": "180 mL."
+        },
+        "explanation": "You multiply the three measurements, as in the example: “30 × 20 × 3 = 1800 mL”. 53 would be their sum, not a volume, and 180 mL leaves out a zero."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Ton réservoir fait 500 mL et ton plateau 800 mL. Que fais-tu ?",
+        "choices": {
+          "a": "Rien : 800 est plus grand que 500.",
+          "b": "Je remplis le réservoir à moitié seulement.",
+          "c": "L’adulte prend un plateau plus grand : la moitié de 800, 400, est plus petite que 500."
+        },
+        "explanation": "La leçon garde seulement la moitié du plateau, parce que le pot et le réservoir prennent de la place. 400 est plus petit que 500 : « Sinon, l’adulte prend un plateau plus grand ». Remplir à moitié ne change pas la règle, car un jour, on remplira le réservoir jusqu’au trait."
+      },
+      "en": {
+        "prompt": "Your reservoir holds 500 mL and your tray 800 mL. What do you do?",
+        "choices": {
+          "a": "Nothing: 800 is bigger than 500.",
+          "b": "I only fill the reservoir halfway.",
+          "c": "The adult gets a bigger tray: half of 800, 400, is smaller than 500."
+        },
+        "explanation": "The lesson only keeps half of the tray, because the pot and the reservoir take up room. 400 is smaller than 500: “Otherwise, the adult gets a bigger tray”. Filling halfway does not change the rule, because one day, the reservoir will be filled up to the line."
+      }
+    }
+  ]
+}

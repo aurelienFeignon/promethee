@@ -1,0 +1,69 @@
+{
+  "module": "water-with-limits",
+  "lesson": "count-the-sips",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que fait la carte après 3 gorgées ?",
+        "choices": {
+          "a": "Elle montre une croix et n’arrose plus, jusqu’au OFF.",
+          "b": "Elle attend une heure, puis recommence.",
+          "c": "Elle arrose plus longtemps pour finir le travail."
+        },
+        "explanation": "La leçon dit : « la carte montre une croix et n’arrose plus, jusqu’au OFF ». Elle ne recommence pas seule et n’arrose pas plus longtemps : la croix demande à l’adulte de mettre sur OFF et de chercher pourquoi."
+      },
+      "en": {
+        "prompt": "What does the board do after 3 sips?",
+        "choices": {
+          "a": "It shows a cross and does not water any more, until OFF.",
+          "b": "It waits an hour, then starts again.",
+          "c": "It waters for longer to finish the job."
+        },
+        "explanation": "The lesson says: “the board shows a cross and does not water any more, until OFF”. It does not start again on its own and does not water for longer: the cross asks the adult to set it to OFF and look for why."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi B met-il le compte à 3 ?",
+        "choices": {
+          "a": "Pour que la carte donne 3 gorgées de plus.",
+          "b": "Pour remettre le compte à zéro.",
+          "c": "Pour faire comme si les 3 gorgées étaient déjà données : la carte n’arrose plus."
+        },
+        "explanation": "La leçon dit : « Mettre le compte à 3, c’est faire comme si les 3 gorgées étaient déjà données ». La carte se croit au bout, montre la croix et n’arrose plus. Elle ne donne pas de gorgée de plus, et c’est OFF puis ON qui remet le compte à zéro, pas B."
+      },
+      "en": {
+        "prompt": "Why does B set the count to 3?",
+        "choices": {
+          "a": "So that the board gives 3 more sips.",
+          "b": "To reset the count to zero.",
+          "c": "To pretend the 3 sips are already given: the board does not water any more."
+        },
+        "explanation": "The lesson says: “Setting the count to 3 is like pretending the 3 sips are already given”. The board thinks it has reached the end, shows the cross and does not water any more. It does not give any more sips, and it is OFF then ON that resets the count to zero, not B."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Après la 3ᵉ gorgée, quand la croix s’affiche-t-elle ?",
+        "choices": {
+          "a": "À la mesure suivante.",
+          "b": "Pendant la 3ᵉ gorgée.",
+          "c": "Tout de suite, à la fin de la 3ᵉ gorgée."
+        },
+        "explanation": "La leçon dit : « après la 3ᵉ gorgée, la croix arrive donc à la mesure suivante », car la carte regarde son compte au début de chaque mesure. Ni pendant ni à la fin de la gorgée : la carte ne regarde son compte qu’au début d’une mesure."
+      },
+      "en": {
+        "prompt": "After the 3rd sip, when does the cross appear?",
+        "choices": {
+          "a": "At the next measurement.",
+          "b": "During the 3rd sip.",
+          "c": "Straight away, at the end of the 3rd sip."
+        },
+        "explanation": "The lesson says: “after the 3rd sip, the cross comes at the next measurement”, because the board looks at its count at the start of each measurement. Neither during nor at the end of the sip: the board only looks at its count at the start of a measurement."
+      }
+    }
+  ]
+}

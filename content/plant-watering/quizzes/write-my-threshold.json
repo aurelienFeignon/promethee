@@ -1,0 +1,69 @@
+{
+  "module": "read-the-soil",
+  "lesson": "write-my-threshold",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tes mesures : sec 200, mouillé 700. Quel seuil choisir ?",
+        "choices": {
+          "a": "300.",
+          "b": "650.",
+          "c": "800."
+        },
+        "explanation": "Le seuil se choisit entre les deux, « plus près du sec que du mouillé » : 300 convient. À 650, la carte montrerait « j’ai soif » dès que la terre n’est plus trempée. À 800, elle le montrerait même sur une terre mouillée."
+      },
+      "en": {
+        "prompt": "Your measurements: dry 200, wet 700. Which threshold should you choose?",
+        "choices": {
+          "a": "300.",
+          "b": "650.",
+          "c": "800."
+        },
+        "explanation": "The threshold is chosen between the two, “closer to dry than to wet”: 300 works. At 650, the board would show “I am thirsty” as soon as the soil is no longer soaked. At 800, it would show it even on wet soil."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Si « lire la broche analogique P1 » < threshold, que montre la carte ?",
+        "choices": {
+          "a": "Ton icône « ça va ».",
+          "b": "Ton icône « j’ai soif ».",
+          "c": "Ton icône de départ."
+        },
+        "explanation": "La leçon dit : « Sous ton seuil, la terre a soif ». La condition vraie mène donc à « alors », où tu as mis l’icône « j’ai soif ». L’icône « ça va » est sous « sinon », pour une terre au-dessus du seuil. L’icône de départ ne s’affiche qu’au démarrage."
+      },
+      "en": {
+        "prompt": "If “analog read pin P1” < threshold, what does the board show?",
+        "choices": {
+          "a": "Your “all good” icon.",
+          "b": "Your “I am thirsty” icon.",
+          "c": "Your start icon."
+        },
+        "explanation": "The lesson says: “Below your threshold, the soil is thirsty”. So the true condition leads to “then”, where you put the “I am thirsty” icon. The “all good” icon is under “else”, for soil above the threshold. The start icon only shows at the start."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi choisir un seuil plus près du sec que du mouillé ?",
+        "choices": {
+          "a": "Pour que la carte arrose plus souvent.",
+          "b": "Pour que la pile dure plus longtemps.",
+          "c": "Pour ne pas arroser dès que la terre n’est plus trempée."
+        },
+        "explanation": "La leçon dit : « on n’arrose pas dès que la terre n’est plus trempée ». Trop d’eau abîme une plante autant que pas assez. Arroser plus souvent est justement ce qu’on veut éviter, et le seuil ne change pas la durée des piles."
+      },
+      "en": {
+        "prompt": "Why choose a threshold closer to dry than to wet?",
+        "choices": {
+          "a": "So that the board waters more often.",
+          "b": "So that the battery lasts longer.",
+          "c": "So as not to water as soon as the soil is no longer soaked."
+        },
+        "explanation": "The lesson says: “you do not water as soon as the soil is no longer soaked”. Too much water harms a plant, just like not enough. Watering more often is exactly what we want to avoid, and the threshold does not change how long the batteries last."
+      }
+    }
+  ]
+}

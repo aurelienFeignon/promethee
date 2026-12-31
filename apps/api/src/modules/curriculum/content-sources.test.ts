@@ -140,6 +140,26 @@ describe('workshop courses safety frame', () => {
         'print-my-plate',
       ],
     },
+    {
+      folder: 'plant-watering',
+      firstLesson: 'meet-my-plant',
+      maxMinutes: 20,
+      minAge: 11,
+      // No battery in the board and no USB in these lessons: there, no
+      // conduct is needed.
+      conductExcept: [
+        'meet-my-plant',
+        'write-my-threshold',
+        'write-the-pump-program',
+        'stop-the-siphon',
+        'print-my-clip',
+        'write-the-water-function',
+        'count-the-sips',
+        'write-the-wait',
+        'prepare-the-tray',
+        'check-before-switching-on',
+      ],
+    },
   ])(
     'keeps a safety step and a checkable result in every short lesson of $folder',
     async ({

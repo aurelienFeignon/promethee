@@ -1,0 +1,69 @@
+{
+  "module": "my-plant",
+  "lesson": "meet-my-plant",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi trop d’eau abîme-t-il une plante ?",
+        "choices": {
+          "a": "Ses racines ont aussi besoin d’air : dans une terre toujours trempée, elles étouffent et pourrissent.",
+          "b": "L’eau rend les feuilles trop lourdes, et elles cassent.",
+          "c": "L’eau lave la terre, et la plante n’a plus rien à manger."
+        },
+        "explanation": "La leçon dit : « les racines ont aussi besoin d’air ». Dans une terre toujours trempée, elles étouffent et pourrissent, et les feuilles jaunissent. Les feuilles ne cassent pas sous le poids de l’eau, et ce n’est pas la nourriture de la terre qui manque d’abord : c’est le manque d’air des racines qui l’abîme."
+      },
+      "en": {
+        "prompt": "Why does too much water harm a plant?",
+        "choices": {
+          "a": "Its roots need air too: in soil that is always soaked, they suffocate and rot.",
+          "b": "The water makes the leaves too heavy, and they break.",
+          "c": "The water washes the soil, and the plant has nothing left to feed on."
+        },
+        "explanation": "The lesson says: “roots need air too”. In soil that is always soaked, they suffocate and rot, and the leaves turn yellow. The leaves do not break under the weight of the water, and it is not the food in the soil that runs out first: it is the lack of air for the roots that harms it."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Le kit est vendu pour faire pousser du cresson qu’on mange. Que fait-on ici ?",
+        "choices": {
+          "a": "On fait pousser du cresson, et on le goûte à la fin du parcours.",
+          "b": "On fait pousser un chlorophytum, et on ne mange jamais la plante.",
+          "c": "On mange seulement les feuilles du chlorophytum, bien lavées."
+        },
+        "explanation": "Ici, on ne fait pas de cresson, et la règle du projet dit : « on ne mange jamais la plante ». Le tuyau, la pompe et la sonde ne sont pas faits pour un aliment. Goûter le cresson ou laver les feuilles ne change rien à cette règle."
+      },
+      "en": {
+        "prompt": "The kit is sold to grow cress that you eat. What do we do here?",
+        "choices": {
+          "a": "We grow cress, and we taste it at the end of the course.",
+          "b": "We grow a chlorophytum, and the plant is never eaten.",
+          "c": "We only eat the chlorophytum leaves, well washed."
+        },
+        "explanation": "Here, we do not grow cress, and the project rule says: “the plant is never eaten”. The hose, the pump and the probe are not made for food. Tasting the cress or washing the leaves changes nothing to this rule."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Quand l’arrosage est-il allumé ?",
+        "choices": {
+          "a": "Toute la nuit, pour que la plante ne manque jamais d’eau.",
+          "b": "Quand toute la famille est sortie, puisqu’il arrose tout seul.",
+          "c": "Seulement quand un adulte est à la maison et réveillé."
+        },
+        "explanation": "La règle du projet dit : « l’arrosage ne s’allume que quand un adulte est à la maison et réveillé ». C’est l’adulte qui l’allume, et qui l’éteint au coucher. La nuit et quand aucun adulte réveillé n’est à la maison, il est éteint : si quelque chose se passe mal, un adulte réveillé doit pouvoir le voir et l’éteindre."
+      },
+      "en": {
+        "prompt": "When is the watering switched on?",
+        "choices": {
+          "a": "All night, so that the plant never runs out of water.",
+          "b": "When the whole family is out, since it waters on its own.",
+          "c": "Only when an adult is at home and awake."
+        },
+        "explanation": "The project rule says: “the watering is only switched on when an adult is at home and awake”. The adult switches it on, and switches it off at bedtime. At night and when no awake adult is at home, it is off: if something goes wrong, an awake adult must be able to see it and switch it off."
+      }
+    }
+  ]
+}

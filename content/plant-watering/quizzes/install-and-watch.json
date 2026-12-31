@@ -1,0 +1,69 @@
+{
+  "module": "my-installation",
+  "lesson": "install-and-watch",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Qui allume ton arrosage, et quand ?",
+        "choices": {
+          "a": "Toi, chaque fois que la plante a l’air d’avoir soif.",
+          "b": "L’adulte, une fois par jour, quand un adulte est à la maison et réveillé.",
+          "c": "L’adulte, le soir, pour que la plante boive la nuit."
+        },
+        "explanation": "La règle dit : « c’est l’adulte qui allume, une fois par jour, seulement quand un adulte est à la maison et réveillé ». Au coucher, c’est OFF. Allumer plus souvent remettrait le compte de gorgées à zéro, et la nuit aucun adulte réveillé ne pourrait voir un problème."
+      },
+      "en": {
+        "prompt": "Who switches on your watering system, and when?",
+        "choices": {
+          "a": "You, whenever the plant looks thirsty.",
+          "b": "The adult, once a day, when an adult is at home and awake.",
+          "c": "The adult, in the evening, so that the plant drinks at night."
+        },
+        "explanation": "The rule says: “the adult switches it on, once a day, only when an adult is at home and awake”. At bedtime, it is OFF. Switching on more often would reset the sip count to zero, and at night no awake adult could see a problem."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "La famille sort faire une course d’une heure. Que fait l’adulte ?",
+        "choices": {
+          "a": "Il retire les piles avant de sortir.",
+          "b": "Il laisse l’arrosage allumé : le plateau retient l’eau.",
+          "c": "Il appuie sur B, et il laisse les piles."
+        },
+        "explanation": "La règle dit : « avant toute sortie de la maison, même courte, l’adulte retire les piles ». Le plateau ne remplace pas un adulte réveillé à la maison, et B arrête la pompe, mais la carte reste sous tension avec ses piles."
+      },
+      "en": {
+        "prompt": "The family goes out shopping for an hour. What does the adult do?",
+        "choices": {
+          "a": "They remove the batteries before going out.",
+          "b": "They leave the watering on: the tray holds the water.",
+          "c": "They press B, and leave the batteries in."
+        },
+        "explanation": "The rule says: “before any trip out of the home, even a short one, the adult removes the batteries”. The tray does not replace an awake adult at home, and B stops the pump, but the board stays switched on with its batteries."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Ta carte montre la croix. Que faites-vous ?",
+        "choices": {
+          "a": "On éteint et on rallume tout de suite pour relancer l’arrosage.",
+          "b": "On remplit le réservoir, carte allumée.",
+          "c": "OFF, et on ne rallume pas avant le lendemain, ni avant d’avoir trouvé la cause."
+        },
+        "explanation": "La règle dit : « croix affichée : OFF, et on ne rallume pas avant le lendemain, ni avant d’avoir trouvé la cause avec l’adulte ». Rallumer tout de suite redonnerait 3 gorgées sans connaître la cause, et on ne remplit jamais le réservoir carte allumée."
+      },
+      "en": {
+        "prompt": "Your board shows the cross. What do you do?",
+        "choices": {
+          "a": "Switch off and on again straight away to restart the watering.",
+          "b": "Fill the reservoir, board switched on.",
+          "c": "OFF, and do not switch on again before the next day, nor before finding the cause."
+        },
+        "explanation": "The rule says: “cross shown: OFF, and do not switch on again before the next day, nor before finding the cause with the adult”. Switching on again straight away would give 3 more sips without knowing the cause, and the reservoir is never filled with the board switched on."
+      }
+    }
+  ]
+}

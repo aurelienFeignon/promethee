@@ -1,0 +1,69 @@
+{
+  "module": "water-with-limits",
+  "lesson": "water-when-thirsty",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Dans l’essai de cette leçon, qui arrête l’arrosage après deux gorgées ?",
+        "choices": {
+          "a": "La carte, toute seule, après deux gorgées.",
+          "b": "Toi, en mettant l’interrupteur sur OFF quand l’eau ne coule plus : la carte n’a pas encore de limite.",
+          "c": "La carte, parce que la terre du gobelet devient mouillée."
+        },
+        "explanation": "La leçon dit : « la carte n’a pas encore de limite ». Sur la terre sèche, elle arroserait toutes les 10 secondes : c’est toi qui mets l’interrupteur sur OFF, et l’adulte éteint s’il le faut. L’eau tombe dans le verre doseur, pas dans le gobelet : sa terre reste sèche, donc la carte continuerait."
+      },
+      "en": {
+        "prompt": "In this lesson’s test, who stops the watering after two sips?",
+        "choices": {
+          "a": "The board, on its own, after two sips.",
+          "b": "You, by setting the switch to OFF once the water has stopped: the board has no limit yet.",
+          "c": "The board, because the soil in the cup gets wet."
+        },
+        "explanation": "The lesson says: “the board has no limit yet”. On the dry soil, it would water every 10 seconds: you are the one who sets the switch to OFF, and the adult switches it off if needed. The water falls into the measuring jug, not into the cup: its soil stays dry, so the board would go on."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Aujourd’hui, tu appuies sur B pendant une gorgée. Que se passe-t-il ensuite ?",
+        "choices": {
+          "a": "La carte arrose de nouveau : c’est l’adulte qui met l’interrupteur sur OFF.",
+          "b": "Rien : B a tout arrêté jusqu’au lendemain.",
+          "c": "La croix reste affichée et la carte n’arrose plus."
+        },
+        "explanation": "La leçon dit : « Aujourd’hui, B coupe seulement la gorgée en cours : moins de 10 secondes plus tard, la carte arrosera de nouveau, même si la croix s’affiche ». Il n’y a pas encore de compteur : la croix n’empêche rien. C’est donc l’adulte qui met l’interrupteur sur OFF."
+      },
+      "en": {
+        "prompt": "Today, you press B during a sip. What happens next?",
+        "choices": {
+          "a": "The board waters again: the adult sets the switch to OFF.",
+          "b": "Nothing: B stopped everything until the next day.",
+          "c": "The cross stays on and the board does not water any more."
+        },
+        "explanation": "The lesson says: “Today, B only cuts the sip in progress: less than 10 seconds later, the board will water again, even if the cross is shown”. There is no counter yet: the cross prevents nothing. So the adult sets the switch to OFF."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Après le ON, quand tombe la première gorgée ?",
+        "choices": {
+          "a": "Après une minute.",
+          "b": "Seulement quand tu touches le logo ou appuies sur A+B.",
+          "c": "Tout de suite, puis une autre environ 10 secondes plus tard."
+        },
+        "explanation": "La leçon dit : « La carte mesure tout de suite la terre sèche et donne une gorgée dans le verre doseur, puis une autre environ 10 secondes plus tard ». La carte mesure dès le démarrage. Il n’y a pas encore d’attente d’une minute, et le bloc d’essai du logo ou de A+B a été supprimé : c’est la carte qui appelle water."
+      },
+      "en": {
+        "prompt": "After ON, when does the first sip fall?",
+        "choices": {
+          "a": "After one minute.",
+          "b": "Only when you touch the logo or press A+B.",
+          "c": "Straight away, then another one about 10 seconds later."
+        },
+        "explanation": "The lesson says: “The board measures the dry soil straight away and gives a sip into the measuring jug, then another one about 10 seconds later”. The board measures from the start. There is no one-minute wait yet, and the test block of the logo or A+B has been deleted: the board calls water itself."
+      }
+    }
+  ]
+}

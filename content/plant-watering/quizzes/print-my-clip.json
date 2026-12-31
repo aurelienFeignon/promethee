@@ -1,0 +1,69 @@
+{
+  "module": "the-pump",
+  "lesson": "print-my-clip",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Qui lance l’impression de ton clip ?",
+        "choices": {
+          "a": "L’adulte, depuis l’écran de la machine.",
+          "b": "Toi, depuis l’écran de la machine, puisque c’est ton clip.",
+          "c": "Le trancheur, tout seul, dès l’envoi."
+        },
+        "explanation": "La leçon dit : « l’adulte lance depuis l’écran ». Tu es le copilote : tu ne touches ni l’écran ni les boutons. Si la machine démarrait seule à l’envoi, l’adulte l’arrêterait depuis l’écran."
+      },
+      "en": {
+        "prompt": "Who starts the print of your clip?",
+        "choices": {
+          "a": "The adult, from the machine’s screen.",
+          "b": "You, from the machine’s screen, since it is your clip.",
+          "c": "The slicer, on its own, as soon as the file is sent."
+        },
+        "explanation": "The lesson says: “the adult starts the print from the screen”. You are the co-pilot: you touch neither the screen nor the buttons. If the machine started on its own when the file arrived, the adult would stop it from the screen."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Que lit-on sur l’écran avant de toucher la machine ?",
+        "choices": {
+          "a": "Seulement que l’impression est finie.",
+          "b": "Aucune impression en cours, buse sous 45 °C, plateau sous 40 °C.",
+          "c": "Buse sous 60 °C, puisque le PLA fond plus haut."
+        },
+        "explanation": "La règle 2 dit : « aucune impression en cours, buse sous 45 °C, plateau sous 40 °C ». Une machine finie ou éteinte peut encore être chaude. Ce n’est pas la température de fusion du PLA qui compte, mais celle qui brûle la peau."
+      },
+      "en": {
+        "prompt": "What do you read on the screen before touching the machine?",
+        "choices": {
+          "a": "Only that the print is finished.",
+          "b": "No print running, nozzle below 45 °C, bed below 40 °C.",
+          "c": "Nozzle below 60 °C, since PLA melts higher."
+        },
+        "explanation": "Rule 2 says: “no print running, nozzle below 45 °C, bed below 40 °C”. A finished or switched-off machine can still be hot. What counts is not the melting temperature of PLA, but the one that burns the skin."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Comment le fichier du clip va-t-il à la machine ?",
+        "choices": {
+          "a": "Par le cloud, pour aller plus vite.",
+          "b": "Par l’application du téléphone, depuis n’importe où.",
+          "c": "Par la clé USB ou le réseau local, cases Envoyer & Imprimer et Timelapse décochées."
+        },
+        "explanation": "Le fichier passe par la clé USB ou par le réseau local, « jamais par le cloud ». L’adulte décoche Envoyer & Imprimer et Timelapse, puis lance depuis l’écran de la machine. L’application du téléphone passe par le cloud : elle ne sert pas dans l’atelier."
+      },
+      "en": {
+        "prompt": "How does the clip file get to the machine?",
+        "choices": {
+          "a": "Through the cloud, to go faster.",
+          "b": "Through the phone app, from anywhere.",
+          "c": "By USB stick or local network, Upload and Print and Time-lapse boxes unticked."
+        },
+        "explanation": "The file goes by USB stick or local network, “never through the cloud”. The adult unticks Upload and Print and Time-lapse, then starts the print from the machine’s screen. The phone app goes through the cloud: it is not used in the workshop."
+      }
+    }
+  ]
+}
