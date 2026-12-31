@@ -1,0 +1,69 @@
+{
+  "module": "my-lamp",
+  "lesson": "light-my-lithophane",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Au coucher, que fait-on avec ta lampe ?",
+        "choices": {
+          "a": "L’adulte et toi mettez l’interrupteur sur OFF, même si elle dort.",
+          "b": "Rien : elle s’endort toute seule, grâce à ton délai.",
+          "c": "On la laisse allumée toute la nuit, dans une couleur chaude."
+        },
+        "explanation": "Les règles de vie de ta lampe le disent : « Au coucher, l’adulte et toi mettez l’interrupteur sur OFF, même si elle dort ». Quand elle dort, l’anneau est noir, mais la carte reste allumée : seul OFF l’éteint. Et ta lampe sert le soir, « avec l’adulte à côté de toi, jamais toute la nuit »."
+      },
+      "en": {
+        "prompt": "At bedtime, what do you do with your lamp?",
+        "choices": {
+          "a": "You and the adult switch it to OFF, even if it is asleep.",
+          "b": "Nothing: it falls asleep on its own, thanks to your delay.",
+          "c": "You leave it on all night, in a warm colour."
+        },
+        "explanation": "The life rules of your lamp say: “At bedtime, you and the adult switch it to OFF, even if it is asleep”. When it is asleep, the ring is black, but the board stays on: only OFF switches it off. And your lamp is for the evening, “with the adult next to you, never all night”."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi les zones blanches de ton dessin brillent-elles le plus ?",
+        "choices": {
+          "a": "Parce que le PLA y est d’une autre couleur.",
+          "b": "Parce que la plaque y est la plus fine.",
+          "c": "Parce que les LED sont plus fortes à cet endroit."
+        },
+        "explanation": "Sur ta lampe, « Les zones blanches de ton dessin brillent le plus » : le blanc est devenu la partie la plus fine, celle qui laisse passer le plus de lumière. Le PLA est le même partout, et toutes les LED ont la même luminosité."
+      },
+      "en": {
+        "prompt": "Why do the white areas of your drawing shine the most?",
+        "choices": {
+          "a": "Because the PLA is a different colour there.",
+          "b": "Because the plate is thinnest there.",
+          "c": "Because the LEDs are stronger in that place."
+        },
+        "explanation": "On your lamp, “The white areas of your drawing shine the most”: the white has become the thinnest part, the one that lets the most light through. The PLA is the same everywhere, and all the LEDs have the same brightness."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que montre la photo de ta lampe ?",
+        "choices": {
+          "a": "Toi à côté de ta lampe, pour montrer qu’elle est à toi.",
+          "b": "Ta chambre, pour montrer où vit la lampe.",
+          "c": "La lampe seule, sur un fond uni."
+        },
+        "explanation": "La leçon le dit : « l’adulte la photographie seule, sur un fond uni : sans toi, sans visage, sans rien de la pièce ». Ton visage et ta chambre sont des informations sur toi : la lampe suffit à montrer ton travail."
+      },
+      "en": {
+        "prompt": "What does the photo of your lamp show?",
+        "choices": {
+          "a": "You next to your lamp, to show it is yours.",
+          "b": "Your bedroom, to show where the lamp lives.",
+          "c": "The lamp on its own, on a plain background."
+        },
+        "explanation": "The lesson says so: “the adult photographs it on its own, on a plain background: without you, without a face, without anything from the room”. Your face and your bedroom are information about you: the lamp is enough to show your work."
+      }
+    }
+  ]
+}

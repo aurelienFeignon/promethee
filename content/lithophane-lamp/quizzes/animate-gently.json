@@ -1,0 +1,69 @@
+{
+  "module": "my-lamp",
+  "lesson": "animate-gently",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Qu’est-ce qu’animer ta lampe ?",
+        "choices": {
+          "a": "Faire changer sa lumière toute seule.",
+          "b": "Faire un dessin sur l’écran de la micro:bit.",
+          "c": "Faire jouer un son à la lampe."
+        },
+        "explanation": "L’objectif le dit : animer ta lampe, c’est « faire changer sa lumière toute seule », avec « au moins 500 ms, une demi-seconde » entre deux changements. L’écran de la micro:bit reste vide, et la lampe ne joue pas de son dans ce parcours."
+      },
+      "en": {
+        "prompt": "What is animating your lamp?",
+        "choices": {
+          "a": "Making its light change on its own.",
+          "b": "Making a drawing on the micro:bit’s screen.",
+          "c": "Making the lamp play a sound."
+        },
+        "explanation": "The goal says so: animating your lamp is “making its light change on its own”, with “at least 500 ms, half a second” between two changes. The micro:bit’s screen stays blank, and the lamp plays no sound in this course."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi choisir deux couleurs proches ?",
+        "choices": {
+          "a": "Elles usent moins les piles.",
+          "b": "Elles font une animation plus douce.",
+          "c": "MakeCode refuse deux couleurs très différentes."
+        },
+        "explanation": "La leçon le dit : « Deux couleurs proches font une animation plus douce » : le changement se voit moins. Ce n’est pas l’écart entre les deux couleurs qui use les piles, et MakeCode accepte toutes les couleurs."
+      },
+      "en": {
+        "prompt": "Why choose two close colours?",
+        "choices": {
+          "a": "They use the batteries less.",
+          "b": "They make a gentler animation.",
+          "c": "MakeCode refuses two very different colours."
+        },
+        "explanation": "The lesson says so: “Two close colours make a gentler animation”: the change shows less. The gap between the two colours is not what wears the batteries, and MakeCode accepts every colour."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi pas de black dans ton animation ?",
+        "choices": {
+          "a": "Le black n’est pas dans la liste des couleurs.",
+          "b": "Le black use plus vite les piles.",
+          "c": "Un anneau qui s’éteint et se rallume fait des flashs."
+        },
+        "explanation": "La leçon le dit : « un anneau qui s’éteint et se rallume fait des flashs », et « Les clignotements rapides peuvent fatiguer les yeux ou donner mal à la tête, et ils peuvent être dangereux pour certaines personnes ». Le black est bien dans la liste : c’est lui qui éteint. Et il use moins les piles, pas plus."
+      },
+      "en": {
+        "prompt": "Why no black in your animation?",
+        "choices": {
+          "a": "Black is not in the list of colours.",
+          "b": "Black wears the batteries out faster.",
+          "c": "A ring that switches off and on again makes flashes."
+        },
+        "explanation": "The lesson says so: “a ring that switches off and on again makes flashes”, and “Fast flashing can tire your eyes or give you a headache, and it can be dangerous for some people”. Black is in the list: it is the one that switches off. And it uses the batteries less, not more."
+      }
+    }
+  ]
+}

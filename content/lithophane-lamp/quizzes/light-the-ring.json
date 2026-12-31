@@ -1,0 +1,69 @@
+{
+  "module": "ring-and-colour",
+  "lesson": "light-the-ring",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi sors-tu la micro:bit du Halo pour l’envoi ?",
+        "choices": {
+          "a": "Pour que l’envoi aille plus vite.",
+          "b": "Pour une seule source à la fois : pendant l’envoi, c’est le câble USB.",
+          "c": "Parce que le câble USB est trop court."
+        },
+        "explanation": "La leçon le dit : « pendant l’envoi, sa seule source est le câble USB ». La règle de sécurité ajoute : « Le câble USB ne se branche que sur la micro:bit sortie du Halo, interrupteur sur OFF : une seule source à la fois ». Ce n’est une question ni de vitesse ni de longueur de câble."
+      },
+      "en": {
+        "prompt": "Why do you take the micro:bit out of the Halo for the sending?",
+        "choices": {
+          "a": "So that the sending goes faster.",
+          "b": "For one source at a time: during the sending, it is the USB cable.",
+          "c": "Because the USB cable is too short."
+        },
+        "explanation": "The lesson says so: “during the sending, its only source is the USB cable”. The safety rule adds: “The USB cable only goes into the micro:bit once it is out of the Halo, switch set to OFF: one source at a time”. It is a matter neither of speed nor of cable length."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que fais-tu en premier pour envoyer ?",
+        "choices": {
+          "a": "Interrupteur sur OFF, par la trappe.",
+          "b": "Interrupteur sur ON, pour voir la couleur.",
+          "c": "Rien : la carte s’éteint toute seule."
+        },
+        "explanation": "La première ligne de l’envoi dit : « Interrupteur sur OFF, par la trappe ». Sur ON, l’anneau serait allumé pendant que tu manipules les cartes. Et la carte ne s’éteint pas toute seule : c’est l’interrupteur qui l’éteint."
+      },
+      "en": {
+        "prompt": "What do you do first to send?",
+        "choices": {
+          "a": "Switch set to OFF, through the flap.",
+          "b": "Switch set to ON, to see the colour.",
+          "c": "Nothing: the board switches off on its own."
+        },
+        "explanation": "The first line of the sending says: “Switch set to OFF, through the flap”. On ON, the ring would be lit while you handle the boards. And the board does not switch off on its own: the switch is what turns it off."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "À la fin de la leçon, où est la micro:bit ?",
+        "choices": {
+          "a": "Dans le Halo, câble débranché.",
+          "b": "Posée à côté du Halo, sur la table.",
+          "c": "Dans le boîtier de la veilleuse."
+        },
+        "explanation": "Le résultat attendu le dit : « La micro:bit est dans le Halo, câble débranché ». Posée à côté, elle n’allumerait pas l’anneau. Et le boîtier de la veilleuse reste rangé : la lampe n’a qu’une source, les piles du Halo."
+      },
+      "en": {
+        "prompt": "At the end of the lesson, where is the micro:bit?",
+        "choices": {
+          "a": "In the Halo, cable unplugged.",
+          "b": "Lying next to the Halo, on the table.",
+          "c": "In the night light’s case."
+        },
+        "explanation": "The expected result says so: “The micro:bit is in the Halo, cable unplugged”. Lying next to it, it would not light the ring. And the night light’s case stays put away: the lamp has only one source, the Halo’s batteries."
+      }
+    }
+  ]
+}

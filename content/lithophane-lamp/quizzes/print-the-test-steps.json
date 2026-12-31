@@ -1,0 +1,69 @@
+{
+  "module": "test-the-thickness",
+  "lesson": "print-the-test-steps",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Qui touche l’écran et les boutons de l’imprimante ?",
+        "choices": {
+          "a": "Personne : la machine démarre seule quand le fichier arrive.",
+          "b": "Le trancheur, quand on clique sur Trancher.",
+          "c": "L’adulte, l’opérateur de l’imprimante."
+        },
+        "explanation": "La règle dit : « L’adulte est l’opérateur de l’imprimante, toi le copilote : tu ne touches ni son écran ni ses boutons ». Trancher prépare seulement le fichier. Et la machine ne doit pas démarrer seule à l’envoi : l’adulte décoche les cases qui le feraient, puis lance depuis l’écran."
+      },
+      "en": {
+        "prompt": "Who touches the printer’s screen and buttons?",
+        "choices": {
+          "a": "Nobody: the machine starts on its own when the file arrives.",
+          "b": "The slicer, when you click Slice.",
+          "c": "The adult, the printer’s operator."
+        },
+        "explanation": "The rule says: “The adult is the printer’s operator, you are the co-pilot: you touch neither its screen nor its buttons”. Slicing only prepares the file. And the machine must not start on its own when the file arrives: the adult unticks the boxes that would do that, then starts the print from the screen."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Que lis-tu sur l’écran de la machine avant de toucher ?",
+        "choices": {
+          "a": "Le nom du fichier et la durée prévue.",
+          "b": "Aucune impression en cours, buse sous 45 °C, plateau sous 40 °C.",
+          "c": "La couleur du filament chargé."
+        },
+        "explanation": "La deuxième règle dit : « Je lis l’écran avant de toucher : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C ». Le nom du fichier, la durée et la couleur sont utiles, mais ils ne disent pas si la machine est encore chaude ou en marche."
+      },
+      "en": {
+        "prompt": "What do you read on the machine’s screen before touching?",
+        "choices": {
+          "a": "The file name and the planned time.",
+          "b": "No print running, nozzle below 45 °C, bed below 40 °C.",
+          "c": "The colour of the loaded filament."
+        },
+        "explanation": "The second rule says: “I read the screen before touching: no print running, nozzle below 45 °C, bed below 40 °C”. The file name, the time and the colour are useful, but they do not tell you whether the machine is still hot or running."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi regarder la première couche à un pas de la vitre ?",
+        "choices": {
+          "a": "Parce qu’une caméra est dans la machine.",
+          "b": "Parce que de près, on ne voit pas la couche.",
+          "c": "Pour laisser la place à l’adulte qui ouvre la porte."
+        },
+        "explanation": "La leçon le dit : « une caméra est dans la machine, ne colle pas ton visage à la vitre ». Ton visage n’a pas à être filmé. La couche se voit très bien de là. Et la porte reste fermée pendant l’impression : l’adulte ne l’ouvre pas."
+      },
+      "en": {
+        "prompt": "Why watch the first layer one step back from the glass?",
+        "choices": {
+          "a": "Because there is a camera in the machine.",
+          "b": "Because up close, you cannot see the layer.",
+          "c": "To leave room for the adult who opens the door."
+        },
+        "explanation": "The lesson says so: “there is a camera in the machine, do not press your face to the glass”. Your face does not need to be filmed. The layer shows very well from there. And the door stays closed during the print: the adult does not open it."
+      }
+    }
+  ]
+}

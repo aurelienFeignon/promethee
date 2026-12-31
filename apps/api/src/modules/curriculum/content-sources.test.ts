@@ -120,6 +120,26 @@ describe('workshop courses safety frame', () => {
         'assemble-and-rescue',
       ],
     },
+    {
+      folder: 'lithophane-lamp',
+      firstLesson: 'meet-the-lithophane',
+      maxMinutes: 20,
+      minAge: 11,
+      // The Halo HD has no batteries and no USB while the chamber is built,
+      // the program prepared, and the plates sliced, printed and drawn.
+      conductExcept: [
+        'meet-the-lithophane',
+        'measure-the-light-chamber',
+        'build-the-light-chamber',
+        'prepare-the-ring-program',
+        'slice-the-test-steps',
+        'print-the-test-steps',
+        'try-the-greys',
+        'draw-for-the-light',
+        'from-drawing-to-relief',
+        'print-my-plate',
+      ],
+    },
   ])(
     'keeps a safety step and a checkable result in every short lesson of $folder',
     async ({

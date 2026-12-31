@@ -1,0 +1,69 @@
+{
+  "module": "my-picture",
+  "lesson": "draw-for-the-light",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi faire des traits d’au moins 2 mm ?",
+        "choices": {
+          "a": "Parce que le crayon tendre ne fait pas de traits plus fins.",
+          "b": "Parce que, sur la plaque, tout sera deux fois plus petit.",
+          "c": "Pour finir le dessin plus vite."
+        },
+        "explanation": "La leçon l’explique : « sur la plaque, tout sera deux fois plus petit ». Un trait de 2 mm deviendra 1 mm, encore visible. Le crayon tendre peut faire des traits fins, et la vitesse n’a rien à voir : c’est la taille sur la plaque qui compte."
+      },
+      "en": {
+        "prompt": "Why make lines at least 2 mm wide?",
+        "choices": {
+          "a": "Because the soft pencil cannot make thinner lines.",
+          "b": "Because, on the plate, everything will be half the size.",
+          "c": "To finish the drawing faster."
+        },
+        "explanation": "The lesson explains it: “on the plate, everything will be half the size”. A 2 mm line will become 1 mm, still visible. The soft pencil can make thin lines, and speed has nothing to do with it: the size on the plate is what counts."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu as signé ton dessin. Où va ta signature ?",
+        "choices": {
+          "a": "Au centre du cercle, en tout petit.",
+          "b": "Au dos du dessin, dans le cercle.",
+          "c": "Hors du cercle."
+        },
+        "explanation": "La leçon le dit : « Si tu as signé, ta signature reste hors du cercle ». Tout ce qui est dans le cercle passe sur la plaque, même en petit, et le dos du papier peut se voir par transparence sur la photo. Hors du cercle, la signature disparaît au recadrage."
+      },
+      "en": {
+        "prompt": "You signed your drawing. Where does your signature go?",
+        "choices": {
+          "a": "In the centre of the circle, very small.",
+          "b": "On the back of the drawing, inside the circle.",
+          "c": "Outside the circle."
+        },
+        "explanation": "The lesson says so: “If you have signed, your signature stays outside the circle”. Everything inside the circle goes onto the plate, even small, and the back of the paper can show through on the photo. Outside the circle, the signature disappears when the picture is cropped."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Ton dessin n’est pas fini à la fin de la séance. Que fais-tu ?",
+        "choices": {
+          "a": "Tu le gardes et tu le termines à la prochaine séance.",
+          "b": "Tu le finis très vite, avec des traits fins.",
+          "c": "L’adulte le photographie tel quel."
+        },
+        "explanation": "La leçon le dit : « si ton dessin n’est pas fini, garde-le et termine-le à la prochaine séance ». Des traits fins et rapides disparaîtraient sur la plaque. Et « L’adulte ne le photographie qu’une fois fini »."
+      },
+      "en": {
+        "prompt": "Your drawing is not finished at the end of the session. What do you do?",
+        "choices": {
+          "a": "You keep it and finish it at the next session.",
+          "b": "You finish it very quickly, with thin lines.",
+          "c": "The adult photographs it as it is."
+        },
+        "explanation": "The lesson says so: “if your drawing is not finished, keep it and finish it at the next session”. Quick, thin lines would disappear on the plate. And “The adult only photographs it once it is finished”."
+      }
+    }
+  ]
+}

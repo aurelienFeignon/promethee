@@ -1,0 +1,69 @@
+{
+  "module": "test-the-thickness",
+  "lesson": "judge-the-test-steps",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Quelle marche devient l’épaisseur la plus forte de ta plaque ?",
+        "choices": {
+          "a": "La plus épaisse qui laisse encore voir la lumière.",
+          "b": "La plus épaisse de toutes, 3,0 mm, même si elle reste noire.",
+          "c": "La plus fine."
+        },
+        "explanation": "La leçon le demande : « Choisis la marche la plus épaisse qui laisse encore voir la lumière ». Elle fera les zones les plus sombres de ta plaque, sans qu’elles deviennent noires. Une marche qui reste noire ferait des taches noires ; la plus fine ferait une plaque pâle, sans zones sombres."
+      },
+      "en": {
+        "prompt": "Which step becomes the greatest thickness of your plate?",
+        "choices": {
+          "a": "The thickest one that still lets the light show.",
+          "b": "The thickest of all, 3.0 mm, even if it stays black.",
+          "c": "The thinnest one."
+        },
+        "explanation": "The lesson asks: “Choose the thickest step that still lets the light show”. It will make the darkest areas of your plate, without them turning black. A step that stays black would make black patches; the thinnest one would make a pale plate, with no dark areas."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi juger l’éprouvette en orangé, à 40 ?",
+        "choices": {
+          "a": "Parce que l’orangé chauffe moins l’éprouvette.",
+          "b": "Parce que c’est une lumière du soir, à la luminosité la plus forte de ta lampe.",
+          "c": "Parce que le trancheur demande cette couleur."
+        },
+        "explanation": "L’objectif le dit : tu choisis ton épaisseur « dans la lumière du soir : orangé, luminosité 40 ». 40 est le plafond de ta lampe : c’est la lumière la plus forte qu’elle aura. L’orangé n’est pas choisi pour l’éprouvette, et le trancheur ne connaît pas la couleur de l’anneau."
+      },
+      "en": {
+        "prompt": "Why judge the test piece in orange, at 40?",
+        "choices": {
+          "a": "Because orange warms the test piece less.",
+          "b": "Because it is an evening light, at your lamp’s strongest brightness.",
+          "c": "Because the slicer asks for this colour."
+        },
+        "explanation": "The goal says so: you choose your thickness “in the evening light: orange, brightness 40”. 40 is your lamp’s ceiling: it is the strongest light it will have. Orange is not chosen for the test piece, and the slicer does not know the ring’s colour."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi regarder le milieu du calque ?",
+        "choices": {
+          "a": "C’est là que la plaque sera la plus fine.",
+          "b": "C’est là que les LED sont les plus fortes.",
+          "c": "La micro:bit y fait peut-être une ombre."
+        },
+        "explanation": "La leçon le dit : « la micro:bit y fait peut-être une ombre », et tu y penseras pour ton dessin. L’épaisseur ne dépend pas du milieu, mais de ton dessin. Et il n’y a pas de LED au milieu : elles sont toutes sur l’anneau, avec la même luminosité."
+      },
+      "en": {
+        "prompt": "Why look at the middle of the tracing paper?",
+        "choices": {
+          "a": "That is where the plate will be the thinnest.",
+          "b": "That is where the LEDs are strongest.",
+          "c": "The micro:bit may cast a shadow there."
+        },
+        "explanation": "The lesson says so: “the micro:bit may cast a shadow there”, and you will think of it for your drawing. The thickness does not depend on the middle, but on your drawing. And there are no LEDs in the middle: they are all on the ring, at the same brightness."
+      }
+    }
+  ]
+}

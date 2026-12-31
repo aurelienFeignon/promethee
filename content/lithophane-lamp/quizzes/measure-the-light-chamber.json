@@ -1,0 +1,69 @@
+{
+  "module": "light-chamber",
+  "lesson": "measure-the-light-chamber",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Comment trouves-tu la hauteur de la bande de bristol ?",
+        "choices": {
+          "a": "C’est le diamètre de la carte, 87 mm.",
+          "b": "C’est la longueur de la bande divisée par 3.",
+          "c": "C’est la hauteur des LED plus 30 mm."
+        },
+        "explanation": "La leçon le dit : « Sa hauteur : la hauteur des LED plus 30 mm », pour que ta plaque soit à environ 30 mm des LED. Le diamètre de 87 mm sert à choisir la largeur du tube, et la longueur de 300 mm sert à en faire le tour."
+      },
+      "en": {
+        "prompt": "How do you find the height of the card strip?",
+        "choices": {
+          "a": "It is the diameter of the board, 87 mm.",
+          "b": "It is the length of the strip divided by 3.",
+          "c": "It is the height of the LEDs plus 30 mm."
+        },
+        "explanation": "The lesson says so: “Its height: the height of the LEDs plus 30 mm”, so that your plate is about 30 mm from the LEDs. The 87 mm diameter is used to choose the width of the tube, and the 300 mm length to go around it."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi une bande de 300 mm, alors que le tour du tube fait environ 283 mm ?",
+        "choices": {
+          "a": "Pour coller les deux bouts l’un sur l’autre.",
+          "b": "Pour que le tube serre fort la carte.",
+          "c": "Pour faire deux tours autour de la carte."
+        },
+        "explanation": "La leçon le dit : une bande de 300 mm de long, « pour coller les deux bouts ». Le tube ne serre pas la carte : il l’entoure sans toucher les LED. Et 300 mm ne suffisent pas pour deux tours : il en faudrait plus de 560."
+      },
+      "en": {
+        "prompt": "Why a 300 mm strip, when the tube’s circumference is about 283 mm?",
+        "choices": {
+          "a": "To stick the two ends over each other.",
+          "b": "So that the tube grips the board tightly.",
+          "c": "To go around the board twice."
+        },
+        "explanation": "The lesson says so: a strip 300 mm long, “so you can stick the two ends together”. The tube does not grip the board: it goes around it without touching the LEDs. And 300 mm is not enough for two turns: it would take more than 560."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Qui découpe la trappe dans la bande ?",
+        "choices": {
+          "a": "Toi, avec tes ciseaux à bouts ronds.",
+          "b": "L’adulte, au cutter, après la séance.",
+          "c": "Personne : on la déchire à la main."
+        },
+        "explanation": "La leçon le dit : « L’adulte y découpera la trappe au cutter, après la séance ». Le cutter est à l’adulte. Tes ciseaux servent à découper la bande, et une trappe déchirée à la main n’aurait pas de bords nets."
+      },
+      "en": {
+        "prompt": "Who cuts the flap in the strip?",
+        "choices": {
+          "a": "You, with your round-tipped scissors.",
+          "b": "The adult, with the craft knife, after the session.",
+          "c": "Nobody: it is torn by hand."
+        },
+        "explanation": "The lesson says so: “The adult will cut the flap there with the craft knife, after the session”. The craft knife belongs to the adult. Your scissors are for cutting out the strip, and a flap torn by hand would not have clean edges."
+      }
+    }
+  ]
+}

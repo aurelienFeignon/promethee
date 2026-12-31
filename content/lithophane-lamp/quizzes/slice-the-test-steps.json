@@ -1,0 +1,69 @@
+{
+  "module": "test-the-thickness",
+  "lesson": "slice-the-test-steps",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi imprimera-t-on l’éprouvette debout ?",
+        "choices": {
+          "a": "Debout, chaque marche est dessinée par le côté : les épaisseurs sont plus précises.",
+          "b": "Debout, l’impression va beaucoup plus vite.",
+          "c": "Debout, la pièce colle mieux au plateau."
+        },
+        "explanation": "La leçon compare : « À plat, l’épaisseur change par sauts d’une couche, 0,12 mm », alors que « Debout, chaque marche est dessinée par le côté : les épaisseurs sont plus précises ». La vitesse n’est pas la raison, et une pièce debout colle moins bien : elle peut même basculer."
+      },
+      "en": {
+        "prompt": "Why will we print the test piece standing up?",
+        "choices": {
+          "a": "Standing up, each step is drawn from the side: the thicknesses are more precise.",
+          "b": "Standing up, the print is much faster.",
+          "c": "Standing up, the part sticks better to the bed."
+        },
+        "explanation": "The lesson compares: “Lying flat, the thickness changes in jumps of one layer, 0.12 mm”, while “Standing up, each step is drawn from the side: the thicknesses are more precise”. Speed is not the reason, and a standing part sticks less well: it can even tip over."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Que vérifiez-vous avant de trancher ?",
+        "choices": {
+          "a": "La couleur de l’anneau et la luminosité.",
+          "b": "PLA blanc, couches de 0,12 mm, remplissage à 100 %, aucun support.",
+          "c": "Le nom de l’ordinateur et l’heure."
+        },
+        "explanation": "La leçon le dit : « PLA blanc, couches de 0,12 mm, remplissage à 100 %, aucun support ». Ces réglages donnent des épaisseurs précises. La couleur de l’anneau compte pour juger l’éprouvette, pas pour la trancher, et le trancheur ne dépend ni du nom de l’ordinateur ni de l’heure."
+      },
+      "en": {
+        "prompt": "What do you check before slicing?",
+        "choices": {
+          "a": "The ring’s colour and the brightness.",
+          "b": "White PLA, 0.12 mm layers, 100 % infill, no supports.",
+          "c": "The computer’s name and the time."
+        },
+        "explanation": "The lesson says so: “white PLA, 0.12 mm layers, 100 % infill, no supports”. These settings give precise thicknesses. The ring’s colour matters for judging the test piece, not for slicing it, and the slicer depends neither on the computer’s name nor on the time."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que fait l’adulte une fois l’éprouvette tranchée ?",
+        "choices": {
+          "a": "Il lance l’impression tout de suite.",
+          "b": "Il efface le fichier pour faire de la place.",
+          "c": "Il enregistre le projet, sans l’envoyer à la machine."
+        },
+        "explanation": "La leçon le dit : « L’adulte enregistre le projet, sans l’envoyer à la machine ». Aujourd’hui, l’imprimante reste éteinte : l’impression se fait à la leçon suivante. Effacer le fichier obligerait à tout refaire."
+      },
+      "en": {
+        "prompt": "What does the adult do once the test piece is sliced?",
+        "choices": {
+          "a": "They start the print straight away.",
+          "b": "They delete the file to make room.",
+          "c": "They save the project, without sending it to the machine."
+        },
+        "explanation": "The lesson says so: “The adult saves the project, without sending it to the machine”. Today, the printer stays off: the print happens in the next lesson. Deleting the file would mean doing everything again."
+      }
+    }
+  ]
+}

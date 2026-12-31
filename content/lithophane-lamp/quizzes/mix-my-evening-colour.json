@@ -1,0 +1,69 @@
+{
+  "module": "ring-and-colour",
+  "lesson": "mix-my-evening-colour",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Que contient chaque LED de l’anneau ?",
+        "choices": {
+          "a": "Une seule lumière, qui change de couleur.",
+          "b": "Trois lumières minuscules : rouge, verte et bleue.",
+          "c": "Deux lumières : une chaude et une froide."
+        },
+        "explanation": "La leçon le dit : « Chaque LED contient trois lumières minuscules, rouge, verte et bleue », réglées chacune de 0 à 255. C’est leur mélange qui fait la couleur, pas une lumière unique ni un couple chaud et froid."
+      },
+      "en": {
+        "prompt": "What does each LED of the ring hold?",
+        "choices": {
+          "a": "A single light, which changes colour.",
+          "b": "Three tiny lights: red, green and blue.",
+          "c": "Two lights: a warm one and a cold one."
+        },
+        "explanation": "The lesson says so: “Each LED holds three tiny lights, red, green and blue”, each set from 0 to 255. Their mix is what makes the colour, not a single light or a warm and cold pair."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que donnent le rouge et le vert mélangés ?",
+        "choices": {
+          "a": "Du violet.",
+          "b": "Du marron.",
+          "c": "Du jaune."
+        },
+        "explanation": "La leçon l’écrit : « rouge et vert donnent du jaune ». Avec la lumière, les couleurs s’additionnent : ce n’est pas comme la peinture, où rouge et vert donnent plutôt du marron. Le violet vient du rouge et du bleu."
+      },
+      "en": {
+        "prompt": "What do red and green make when mixed?",
+        "choices": {
+          "a": "Violet.",
+          "b": "Brown.",
+          "c": "Yellow."
+        },
+        "explanation": "The lesson writes it: “red and green make yellow”. With light, colours add up: it is not like paint, where red and green make something more like brown. Violet comes from red and blue."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi une couleur chaude le soir ?",
+        "choices": {
+          "a": "Parce que, le soir, la lumière bleue peut gêner ton sommeil.",
+          "b": "Parce que l’orange use l’anneau moins vite.",
+          "c": "Parce que MakeCode n’affiche le bleu que la journée."
+        },
+        "explanation": "La leçon l’explique : « Le soir, la lumière bleue peut gêner ton sommeil. Les yeux des enfants y sont plus sensibles. » C’est pour ton sommeil : la leçon ne parle pas d’usure de l’anneau. Et MakeCode affiche toutes les couleurs à toute heure : c’est toi qui choisis."
+      },
+      "en": {
+        "prompt": "Why a warm colour in the evening?",
+        "choices": {
+          "a": "Because, in the evening, blue light can disturb your sleep.",
+          "b": "Because orange wears the ring out more slowly.",
+          "c": "Because MakeCode only shows blue in the daytime."
+        },
+        "explanation": "The lesson explains it: “In the evening, blue light can disturb your sleep, and children’s eyes are more sensitive to it.” It is for your sleep: the lesson says nothing about the ring wearing out. And MakeCode shows every colour at any time: you are the one who chooses."
+      }
+    }
+  ]
+}

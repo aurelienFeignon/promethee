@@ -1,0 +1,69 @@
+{
+  "module": "my-picture",
+  "lesson": "from-drawing-to-relief",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que devient chaque pixel de ton image ?",
+        "choices": {
+          "a": "Une hauteur.",
+          "b": "Une couleur de filament.",
+          "c": "Une couche d’impression."
+        },
+        "explanation": "L’objectif le dit : « Chaque pixel devient une hauteur » : blanc = 0,8 mm, noir = ton épaisseur choisie. La plaque est imprimée dans un seul PLA blanc, et les couches sont faites par l’imprimante, pas par les pixels."
+      },
+      "en": {
+        "prompt": "What does each pixel of your picture become?",
+        "choices": {
+          "a": "A height.",
+          "b": "A filament colour.",
+          "c": "A print layer."
+        },
+        "explanation": "The goal says so: “Each pixel becomes a height”: white = 0.8 mm, black = your chosen thickness. The plate is printed in a single white PLA, and the layers are made by the printer, not by the pixels."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Dans l’aperçu, que fait le blanc de ton dessin ?",
+        "choices": {
+          "a": "Des bosses.",
+          "b": "Rien : il disparaît.",
+          "c": "Des creux."
+        },
+        "explanation": "La leçon le dit : « Le blanc de ton dessin fait des creux, le noir des bosses ». Un creux est une partie fine, qui laisse passer la lumière. Le blanc ne disparaît pas : il reste 0,8 mm de plastique."
+      },
+      "en": {
+        "prompt": "In the preview, what does the white of your drawing make?",
+        "choices": {
+          "a": "Bumps.",
+          "b": "Nothing: it disappears.",
+          "c": "Hollows."
+        },
+        "explanation": "The lesson says so: “The white of your drawing makes hollows, the black makes bumps”. A hollow is a thin part, which lets the light through. The white does not disappear: 0.8 mm of plastic remains."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Quelle épaisseur aura le noir de ton dessin ?",
+        "choices": {
+          "a": "0,8 mm.",
+          "b": "Ton épaisseur choisie sur l’éprouvette.",
+          "c": "4 mm, comme le cadre."
+        },
+        "explanation": "L’objectif le dit : « noir = ton épaisseur choisie ». Tu l’as choisie devant l’anneau, entre 2,0 et 3,0 mm. 0,8 mm, c’est le blanc, le plus fin. Le cadre est plus épais que l’image, pour tenir la plaque."
+      },
+      "en": {
+        "prompt": "How thick will the black of your drawing be?",
+        "choices": {
+          "a": "0.8 mm.",
+          "b": "Your thickness chosen on the test piece.",
+          "c": "4 mm, like the frame."
+        },
+        "explanation": "The goal says so: “black = your chosen thickness”. You chose it in front of the ring, between 2.0 and 3.0 mm. 0.8 mm is the white, the thinnest. The frame is thicker than the picture, to hold the plate."
+      }
+    }
+  ]
+}

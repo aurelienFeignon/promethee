@@ -1,0 +1,69 @@
+{
+  "module": "ring-and-colour",
+  "lesson": "prepare-the-ring-program",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Qu’est-ce qu’une extension dans MakeCode ?",
+        "choices": {
+          "a": "Un câble qui rallonge le câble USB.",
+          "b": "Une mise à jour de la micro:bit.",
+          "c": "Un paquet de blocs en plus."
+        },
+        "explanation": "La leçon le définit : « Une extension est un paquet de blocs en plus », écrit ici par Kitronik. Ce n’est pas un câble, et elle ne met pas à jour la carte : elle ajoute une catégorie de blocs, HaloHD."
+      },
+      "en": {
+        "prompt": "What is an extension in MakeCode?",
+        "choices": {
+          "a": "A cable that lengthens the USB cable.",
+          "b": "An update of the micro:bit.",
+          "c": "A pack of extra blocks."
+        },
+        "explanation": "The lesson defines it: “An extension is a pack of extra blocks”, written here by Kitronik. It is not a cable, and it does not update the board: it adds a category of blocks, HaloHD."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi « haloDisplay set brightness » vient-il juste sous la création de l’anneau ?",
+        "choices": {
+          "a": "Parce que la création remet la luminosité à 128.",
+          "b": "Parce que MakeCode lit les blocs de bas en haut.",
+          "c": "Parce que ce bloc ne marche qu’en dernière ligne."
+        },
+        "explanation": "La leçon le dit : « Il vient après la création, qui remet la luminosité à 128 ». La luminosité ne compte qu’au prochain affichage : le bloc vient donc après la création et avant « show color ». Placé plus bas, l’anneau s’allumerait à 128. MakeCode lit « au démarrage » de haut en bas."
+      },
+      "en": {
+        "prompt": "Why does “haloDisplay set brightness” come just under the creation of the ring?",
+        "choices": {
+          "a": "Because the creation sets the brightness back to 128.",
+          "b": "Because MakeCode reads the blocks from bottom to top.",
+          "c": "Because this block only works on the last line."
+        },
+        "explanation": "The lesson says so: “It comes after the creation, which sets the brightness back to 128”. Brightness only counts at the next display: so the block comes after the creation and before “show color”. Placed lower, the ring would light up at 128. MakeCode reads “on start” from top to bottom."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Sur 255, jusqu’à combien la luminosité de ta lampe peut-elle monter ?",
+        "choices": {
+          "a": "255 : le bloc arrive réglé à 255.",
+          "b": "40 : c’est une règle de l’atelier.",
+          "c": "128 : c’est la valeur de la création de l’anneau."
+        },
+        "explanation": "La leçon le dit : « Ta lampe ne dépasse jamais 40 : c’est une règle de l’atelier ». Le bloc « set brightness » arrive bien réglé à 255, mais tu tapes 40. Et 128 est la luminosité que la création de l’anneau remet : c’est pour cela que le réglage à 40 vient juste après elle."
+      },
+      "en": {
+        "prompt": "Out of 255, how high can your lamp’s brightness go?",
+        "choices": {
+          "a": "255: the block arrives set to 255.",
+          "b": "40: it is a workshop rule.",
+          "c": "128: it is the value from the creation of the ring."
+        },
+        "explanation": "The lesson says so: “Your lamp never goes above 40: it is a workshop rule”. The “set brightness” block does arrive set to 255, but you type 40. And 128 is the brightness that the creation of the ring sets back: that is why the setting to 40 comes just after it."
+      }
+    }
+  ]
+}

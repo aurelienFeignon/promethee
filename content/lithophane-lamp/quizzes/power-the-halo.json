@@ -1,0 +1,69 @@
+{
+  "module": "discover-the-light",
+  "lesson": "power-the-halo",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Dans ta lampe, qui alimente la micro:bit ?",
+        "choices": {
+          "a": "Le Halo HD, avec ses 3 piles AA.",
+          "b": "Une petite pile cachée dans la micro:bit.",
+          "c": "L’anneau de LED, qui fabrique son courant avec la lumière."
+        },
+        "explanation": "La leçon le dit : le Halo HD reçoit la micro:bit et 3 piles AA, et « c’est elle qui alimente la micro:bit : une seule source pour toute la lampe ». La micro:bit n’a pas de pile cachée, et les LED ne fabriquent pas de courant : elles en consomment."
+      },
+      "en": {
+        "prompt": "In your lamp, what powers the micro:bit?",
+        "choices": {
+          "a": "The Halo HD, with its 3 AA batteries.",
+          "b": "A small battery hidden in the micro:bit.",
+          "c": "The LED ring, which makes its power from light."
+        },
+        "explanation": "The lesson says so: the Halo HD takes the micro:bit and 3 AA batteries, and “it is the one that powers the micro:bit: one single source for the whole lamp”. The micro:bit has no hidden battery, and the LEDs do not make power: they use it."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi mettre l’interrupteur sur OFF avant d’enficher la micro:bit ?",
+        "choices": {
+          "a": "Pour que l’icône s’affiche plus vite ensuite.",
+          "b": "Pour que la carte soit éteinte pendant que tu manipules les cartes.",
+          "c": "Pour que l’écran de la micro:bit s’use moins."
+        },
+        "explanation": "La règle de sécurité dit : « Interrupteur sur OFF avant de toucher aux piles, à la micro:bit ou au câble USB ». Sur OFF, tout s’éteint : tu l’as vu à la leçon. L’interrupteur ne change ni la vitesse de l’icône ni l’usure de l’écran."
+      },
+      "en": {
+        "prompt": "Why set the switch to OFF before plugging in the micro:bit?",
+        "choices": {
+          "a": "So that the icon shows up faster afterwards.",
+          "b": "So that the board is off while you handle the boards.",
+          "c": "So that the micro:bit’s screen wears out less."
+        },
+        "explanation": "The safety rule says: “Switch set to OFF before touching the batteries, the micro:bit or the USB cable”. On OFF, everything goes off: you saw it in the lesson. The switch changes neither the icon’s speed nor the screen’s wear."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Sur ON, la micro:bit montre l’icône, mais l’anneau ne fait rien. Pourquoi ?",
+        "choices": {
+          "a": "L’anneau n’a pas encore de programme.",
+          "b": "L’anneau ne marche que le soir.",
+          "c": "La micro:bit est enfichée à l’envers."
+        },
+        "explanation": "La leçon l’explique : « L’anneau ne fait encore rien : il n’a pas de programme ». Tu l’allumeras dans la leçon « Allumer l’anneau ». L’anneau marche à toute heure. Et le sens de la micro:bit, c’est l’adulte qui le vérifie avec le guide de Kitronik, avant d’allumer."
+      },
+      "en": {
+        "prompt": "On ON, the micro:bit shows the icon, but the ring does nothing. Why?",
+        "choices": {
+          "a": "The ring has no program yet.",
+          "b": "The ring only works in the evening.",
+          "c": "The micro:bit is plugged in the wrong way round."
+        },
+        "explanation": "The lesson explains it: “The ring does nothing yet: it has no program”. You will light it in the lesson “Light the ring”. The ring works at any time. And the direction of the micro:bit is checked by the adult with Kitronik’s guide, before switching on."
+      }
+    }
+  ]
+}

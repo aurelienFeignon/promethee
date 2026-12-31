@@ -1,0 +1,69 @@
+{
+  "module": "my-picture",
+  "lesson": "try-the-greys",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Sur ta plaque, que deviendra le blanc du papier ?",
+        "choices": {
+          "a": "La partie la plus fine, donc la plus claire.",
+          "b": "La partie la plus épaisse, donc la plus sombre.",
+          "c": "Un trou dans la plaque."
+        },
+        "explanation": "L’objectif le dit : « le blanc du papier deviendra la partie la plus fine, donc la plus claire ». C’est le noir qui deviendra la partie la plus épaisse. Et il n’y a jamais de trou : la plaque garde au moins 0,8 mm."
+      },
+      "en": {
+        "prompt": "On your plate, what will the white of the paper become?",
+        "choices": {
+          "a": "The thinnest part, so the brightest.",
+          "b": "The thickest part, so the darkest.",
+          "c": "A hole in the plate."
+        },
+        "explanation": "The goal says so: “the white of the paper will become the thinnest part, so the brightest”. Black is what will become the thickest part. And there is never a hole: the plate keeps at least 0.8 mm."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Où fais-tu tes essais de gris ?",
+        "choices": {
+          "a": "Dans le cercle de ta feuille de dessin.",
+          "b": "Sur la feuille de brouillon.",
+          "c": "Sur le calque de ta lampe."
+        },
+        "explanation": "La leçon le dit : « Sur la feuille de brouillon, fais un dégradé ». Dans le cercle, l’essai passerait sur ta plaque. Et rien ne va sur le calque : il étale la lumière."
+      },
+      "en": {
+        "prompt": "Where do you try your greys?",
+        "choices": {
+          "a": "Inside the circle of your drawing sheet.",
+          "b": "On the scrap sheet.",
+          "c": "On your lamp’s tracing paper."
+        },
+        "explanation": "The lesson says so: “On the scrap sheet, make a gradient”. Inside the circle, the trial would end up on your plate. And nothing goes on the tracing paper: it spreads the light."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Lequel de ces sujets suit les règles ?",
+        "choices": {
+          "a": "Le chat de la famille, bien ressemblant.",
+          "b": "Ta maison, vue de la rue.",
+          "c": "Un arbre sous un ciel étoilé."
+        },
+        "explanation": "Les règles disent : « ni d’animal de ta famille qu’on reconnaîtrait » et « Rien qui montre où tu habites ». Un chat ressemblant et ta maison disent des choses sur toi. Un arbre sous un ciel est un sujet sans personnage, comme la leçon le propose."
+      },
+      "en": {
+        "prompt": "Which of these subjects follows the rules?",
+        "choices": {
+          "a": "The family cat, a good likeness.",
+          "b": "Your house, seen from the street.",
+          "c": "A tree under a starry sky."
+        },
+        "explanation": "The rules say: “nor a pet from your family that someone would recognise” and “Nothing that shows where you live”. A cat that looks like yours and your house say things about you. A tree under a sky is a subject without characters, as the lesson suggests."
+      }
+    }
+  ]
+}

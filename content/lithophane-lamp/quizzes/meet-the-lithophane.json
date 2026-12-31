@@ -1,0 +1,69 @@
+{
+  "module": "discover-the-light",
+  "lesson": "meet-the-lithophane",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que montre une lithophanie éclairée par-derrière ?",
+        "choices": {
+          "a": "Une image : claire là où la plaque est fine, foncée là où elle est épaisse.",
+          "b": "Une image : claire là où la plaque est épaisse, foncée là où elle est fine.",
+          "c": "La même chose qu’éteinte : la lumière la traverse partout pareil."
+        },
+        "explanation": "La leçon le dit : « là où elle est fine, la lumière passe, c’est clair ; là où elle est épaisse, c’est foncé ». L’inverse est faux : plus il y a de plastique, plus il arrête la lumière. Et ce n’est pas partout pareil : l’épaisseur change, donc la lumière aussi."
+      },
+      "en": {
+        "prompt": "What does a lithophane show when lit from behind?",
+        "choices": {
+          "a": "A picture: bright where the plate is thin, dark where it is thick.",
+          "b": "A picture: bright where the plate is thick, dark where it is thin.",
+          "c": "The same as when it is off: the light goes through everywhere the same way."
+        },
+        "explanation": "The lesson says so: “where it is thin, the light goes through, it is bright; where it is thick, it is dark”. The opposite is wrong: the more plastic there is, the more it stops the light. And it is not the same everywhere: the thickness changes, so the light does too."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Contre la vitre, quelle feuille paraît la plus sombre ?",
+        "choices": {
+          "a": "Celle à 1 épaisseur.",
+          "b": "Celle à 8 épaisseurs.",
+          "c": "Elles paraissent toutes pareilles."
+        },
+        "explanation": "Tu l’as écrit dans ton carnet : « fin = clair, épais = foncé ». La feuille pliée trois fois a 8 épaisseurs : c’est la plus épaisse, donc la plus sombre. Celle à 1 épaisseur est la plus claire. Elles ne sont pas pareilles : chaque pli double l’épaisseur."
+      },
+      "en": {
+        "prompt": "Against the glass, which sheet looks the darkest?",
+        "choices": {
+          "a": "The one with 1 layer.",
+          "b": "The one with 8 layers.",
+          "c": "They all look the same."
+        },
+        "explanation": "You wrote it in your notebook: “thin = bright, thick = dark”. The sheet folded three times has 8 layers: it is the thickest, so the darkest. The one with 1 layer is the brightest. They are not the same: each fold doubles the thickness."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Quelle image peut aller sur ta plaque ?",
+        "choices": {
+          "a": "Un visage inventé, puisqu’il ne ressemble à personne.",
+          "b": "Ton dessin, signé de ton prénom dans le cercle.",
+          "c": "Un ciel et une plante, sans personnage."
+        },
+        "explanation": "Les règles de ton image disent : « jamais de visage, même inventé, ni ton prénom, ni ta signature ». Un visage inventé peut ressembler à quelqu’un, et ta lampe sera vue, peut-être photographiée. Un prénom dit qui tu es. La leçon propose : « Dessine plutôt un objet, une plante, un ciel ou une scène sans personnage »."
+      },
+      "en": {
+        "prompt": "Which picture can go on your plate?",
+        "choices": {
+          "a": "An invented face, since it looks like nobody.",
+          "b": "Your drawing, signed with your first name inside the circle.",
+          "c": "A sky and a plant, with no characters."
+        },
+        "explanation": "The rules of your picture say: “never a face, even an invented one, nor your first name, nor your signature”. An invented face can look like someone, and your lamp will be seen, maybe photographed. A first name says who you are. The lesson suggests: “Draw an object, a plant, a sky or a scene without characters instead”."
+      }
+    }
+  ]
+}

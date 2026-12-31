@@ -1,0 +1,69 @@
+{
+  "module": "my-lamp",
+  "lesson": "restore-my-evening-colour",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi remets-tu ta couleur du soir dans « au démarrage » ?",
+        "choices": {
+          "a": "Parce que, sans piles, la micro:bit a perdu son programme.",
+          "b": "Pour que ta lampe montre ta couleur, à la place de l’orangé de l’essai.",
+          "c": "Parce que MakeCode vide « au démarrage » à chaque envoi."
+        },
+        "explanation": "Depuis l’essai de l’éprouvette, « ton programme montre encore l’orangé de l’essai ». La leçon te fait remettre ta couleur du soir et ta luminosité « à la place de l’orangé de l’essai ». Sans piles, la micro:bit n’a rien perdu : elle garde le dernier programme envoyé, celui de l’orangé. Et MakeCode garde tes blocs d’un envoi à l’autre : c’est pour cela que l’orangé était encore là."
+      },
+      "en": {
+        "prompt": "Why do you put your evening colour back in “on start”?",
+        "choices": {
+          "a": "Because, without batteries, the micro:bit lost its program.",
+          "b": "So that your lamp shows your colour, in place of the test orange.",
+          "c": "Because MakeCode empties “on start” at every sending."
+        },
+        "explanation": "Since the test piece trial, “your program still shows the test orange”. The lesson has you set your evening colour and your brightness back “in place of the test orange”. Without batteries, the micro:bit lost nothing: it keeps the last program sent, the orange one. And MakeCode keeps your blocks from one sending to the next: that is why the orange was still there."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Quelle luminosité peux-tu choisir pour ta lampe ?",
+        "choices": {
+          "a": "De 5 à 40, jamais plus.",
+          "b": "De 5 à 255, puisque le bloc va jusqu’à 255.",
+          "c": "128, la valeur de la création de l’anneau."
+        },
+        "explanation": "La leçon le dit : « luminosité de 5 à 40, jamais plus ». Le bloc accepte jusqu’à 255, mais 40 est le plafond de l’atelier. Et 128 est la valeur que la création remet : c’est pour cela que « set brightness » vient juste après elle."
+      },
+      "en": {
+        "prompt": "Which brightness can you choose for your lamp?",
+        "choices": {
+          "a": "From 5 to 40, never more.",
+          "b": "From 5 to 255, since the block goes up to 255.",
+          "c": "128, the value from the creation of the ring."
+        },
+        "explanation": "The lesson says so: “brightness from 5 to 40, never more”. The block accepts up to 255, but 40 is the workshop’s ceiling. And 128 is the value the creation sets back: that is why “set brightness” comes just after it."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu avais noté une retouche à la leçon « Mélanger ma couleur du soir ». Quand arrive-t-elle sur ta lampe ?",
+        "choices": {
+          "a": "À la leçon « Choisir mon épaisseur devant l’anneau », avec l’orangé.",
+          "b": "Jamais : une retouche reste seulement dans le carnet.",
+          "c": "Aujourd’hui, avec ta couleur du soir."
+        },
+        "explanation": "La leçon te fait remettre ta couleur du soir « avec ta retouche si tu en as noté une ». Elle arrive donc aujourd’hui, avec la liste d’envoi. À la leçon de l’éprouvette, l’envoi met l’orangé de l’essai : ta retouche y aurait été remplacée. Et elle ne reste pas dans le carnet : c’est le carnet qui te la garde jusqu’à aujourd’hui."
+      },
+      "en": {
+        "prompt": "You wrote down an adjustment in the lesson “Mix my evening colour”. When does it reach your lamp?",
+        "choices": {
+          "a": "In the lesson “Choose my thickness in front of the ring”, with the orange.",
+          "b": "Never: an adjustment only stays in the notebook.",
+          "c": "Today, with your evening colour."
+        },
+        "explanation": "The lesson has you set your evening colour back “with your adjustment if you wrote one down”. So it arrives today, with the sending list. In the test piece lesson, the sending puts the test orange: your adjustment would have been replaced there. And it does not just stay in the notebook: the notebook keeps it for you until today."
+      }
+    }
+  ]
+}

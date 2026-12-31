@@ -1,0 +1,69 @@
+{
+  "module": "light-chamber",
+  "lesson": "build-the-light-chamber",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "À quoi sert le calque en haut du tube ?",
+        "choices": {
+          "a": "À protéger la plaque de la poussière.",
+          "b": "À étaler la lumière des LED.",
+          "c": "À rendre la lumière plus forte."
+        },
+        "explanation": "La leçon le dit : le calque laisse passer la lumière en l’étalant, et « il fond les 60 points lumineux en une seule lueur ». Il ne sert pas contre la poussière, et il ne rend pas la lumière plus forte : il en arrête même un peu."
+      },
+      "en": {
+        "prompt": "What is the tracing paper at the top of the tube for?",
+        "choices": {
+          "a": "To protect the plate from dust.",
+          "b": "To spread the light of the LEDs.",
+          "c": "To make the light stronger."
+        },
+        "explanation": "The lesson says so: tracing paper lets light through while spreading it, and “it blends the 60 points of light into a single glow”. It is not against dust, and it does not make the light stronger: it even stops a little of it."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "À quoi sert la trappe du tube ?",
+        "choices": {
+          "a": "À atteindre l’interrupteur sans soulever le tube.",
+          "b": "À laisser sortir la chaleur.",
+          "c": "À regarder si les piles sont neuves."
+        },
+        "explanation": "La leçon le dit : « Une trappe, une petite porte dans le tube, atteint l’interrupteur ». L’air passe par les fentes d’aération, pas par la trappe. Et les piles sont sous la carte : on ne les voit pas par la trappe."
+      },
+      "en": {
+        "prompt": "What is the tube’s flap for?",
+        "choices": {
+          "a": "To reach the switch without lifting the tube.",
+          "b": "To let the heat out.",
+          "c": "To check whether the batteries are new."
+        },
+        "explanation": "The lesson says so: “A flap, a small door in the tube, reaches the switch”. Air goes through the air slots, not through the flap. And the batteries are under the board: you cannot see them through the flap."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi ne rien dessiner à l’intérieur du tube ?",
+        "choices": {
+          "a": "Parce que le dessin se verrait à travers la plaque.",
+          "b": "Parce que les crayons ne tiennent pas sur le bristol.",
+          "c": "Parce que le blanc renvoie la lumière."
+        },
+        "explanation": "La leçon le dit : « Rien à l’intérieur ni sur le calque : le blanc renvoie la lumière ». Un intérieur dessiné renverrait moins de lumière vers ta plaque. Les crayons tiennent bien sur le bristol : tu peux décorer l’extérieur. Et un dessin sur la paroi ne se verrait pas sur l’image de la plaque."
+      },
+      "en": {
+        "prompt": "Why draw nothing inside the tube?",
+        "choices": {
+          "a": "Because the drawing would show through the plate.",
+          "b": "Because pencils do not stay on card.",
+          "c": "Because the white sends the light back."
+        },
+        "explanation": "The lesson says so: “Nothing inside and nothing on the tracing paper: the white sends the light back”. A drawn inside would send less light towards your plate. Pencils stay well on card: you can decorate the outside. And a drawing on the wall would not show in the plate’s picture."
+      }
+    }
+  ]
+}

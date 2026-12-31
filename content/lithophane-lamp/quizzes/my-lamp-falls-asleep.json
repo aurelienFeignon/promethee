@@ -1,0 +1,69 @@
+{
+  "module": "my-lamp",
+  "lesson": "my-lamp-falls-asleep",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Combien de millisecondes dans une minute ?",
+        "choices": {
+          "a": "60000.",
+          "b": "1000.",
+          "c": "600."
+        },
+        "explanation": "L’objectif le dit : « 1 minute = 60000 ms ». 1000 ms, c’est une seconde. 600 viendrait d’une erreur de calcul : une minute fait 60 secondes de 1000 ms chacune."
+      },
+      "en": {
+        "prompt": "How many milliseconds in a minute?",
+        "choices": {
+          "a": "60000.",
+          "b": "1000.",
+          "c": "600."
+        },
+        "explanation": "The goal says so: “1 minute = 60000 ms”. 1000 ms is one second. 600 would come from a calculation mistake: a minute is 60 seconds of 1000 ms each."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ta lampe s’est endormie. Pourquoi n’est-elle pas coupée ?",
+        "choices": {
+          "a": "Parce que les piles se rechargent pendant qu’elle dort.",
+          "b": "Parce que le programme éteint l’anneau, mais la carte reste allumée.",
+          "c": "Parce que l’anneau garde sa couleur en mémoire."
+        },
+        "explanation": "La leçon le dit : « Ce n’est pas une coupure : la carte reste allumée ». Le programme éteint seulement les LED. Des piles alcalines ne se rechargent pas toutes seules, et l’anneau ne garde rien : c’est la micro:bit qui compte le temps."
+      },
+      "en": {
+        "prompt": "Your lamp has fallen asleep. Why is it not cut off?",
+        "choices": {
+          "a": "Because the batteries recharge while it sleeps.",
+          "b": "Because the program switches the ring off, but the board stays on.",
+          "c": "Because the ring keeps its colour in memory."
+        },
+        "explanation": "The lesson says so: “It is not a power cut: the board stays on”. The program only switches off the LEDs. Alkaline batteries do not recharge on their own, and the ring keeps nothing: the micro:bit is the one counting the time."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Sous « alors », pourquoi le black ne fait-il pas de flash ?",
+        "choices": {
+          "a": "Il éteint l’anneau et le laisse éteint.",
+          "b": "Le black clignote plus lentement que les autres couleurs.",
+          "c": "Le black n’éteint pas vraiment l’anneau."
+        },
+        "explanation": "La leçon le dit : « Ici, black éteint l’anneau et le laisse éteint : ce n’est pas un clignotement ». Un flash, c’est s’éteindre et se rallumer : c’est pour cela que le black reste interdit dans ton animation. Le black ne clignote pas tout seul, et il éteint bien les LED."
+      },
+      "en": {
+        "prompt": "Under “then”, why does black not make a flash?",
+        "choices": {
+          "a": "It switches the ring off and keeps it off.",
+          "b": "Black flashes more slowly than the other colours.",
+          "c": "Black does not really switch the ring off."
+        },
+        "explanation": "The lesson says so: “Here, black switches the ring off and keeps it off: it is not a flash”. A flash is going off and on again: that is why black stays forbidden in your animation. Black does not flash on its own, and it does switch the LEDs off."
+      }
+    }
+  ]
+}

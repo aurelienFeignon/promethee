@@ -1,0 +1,69 @@
+{
+  "module": "my-picture",
+  "lesson": "print-my-plate",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "À quoi sert la bordure de la plaque ?",
+        "choices": {
+          "a": "À l’aider à tenir debout pendant l’impression.",
+          "b": "À décorer le cadre de la plaque.",
+          "c": "À rendre l’image plus claire."
+        },
+        "explanation": "La leçon le dit : « une bordure, un bord plat imprimé autour de son pied, l’aide à tenir debout ». L’adulte la retire ensuite, pièce froide : elle ne décore rien. Et elle est autour du pied, pas dans la fenêtre : elle ne change pas l’image."
+      },
+      "en": {
+        "prompt": "What is the plate’s brim for?",
+        "choices": {
+          "a": "To help it stand during the print.",
+          "b": "To decorate the plate’s frame.",
+          "c": "To make the picture brighter."
+        },
+        "explanation": "The lesson says so: “a brim, a flat edge printed around its foot, helps it stand”. The adult removes it afterwards, part cold: it decorates nothing. And it is around the foot, not in the window: it does not change the picture."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi l’adulte décoche-t-il les cases Envoyer & Imprimer et Timelapse ?",
+        "choices": {
+          "a": "Pour que l’impression aille plus vite.",
+          "b": "Pour envoyer le fichier sans lancer l’impression.",
+          "c": "Pour garder le fichier dans le cloud."
+        },
+        "explanation": "La leçon le dit : « Le bouton « Imprimer » du trancheur peut lancer l’impression tout de suite ». Cases décochées, l’adulte envoie le fichier sans le lancer, puis lance depuis l’écran après la liste. La vitesse ne change pas, et le fichier ne passe jamais par le cloud."
+      },
+      "en": {
+        "prompt": "Why does the adult untick the Upload and Print and Time-lapse boxes?",
+        "choices": {
+          "a": "So that the print goes faster.",
+          "b": "To send the file without starting the print.",
+          "c": "To keep the file in the cloud."
+        },
+        "explanation": "The lesson says so: “The slicer’s “Print” button can start the print straight away”. With the boxes unticked, the adult sends the file without starting it, then starts the print from the screen after the list. The speed does not change, and the file never goes through the cloud."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Quand ta plaque finit-elle de s’imprimer ?",
+        "choices": {
+          "a": "Pendant la leçon, en quelques minutes.",
+          "b": "Seulement quand tu restes devant la machine.",
+          "c": "Entre deux leçons, un adulte à la maison."
+        },
+        "explanation": "La leçon le dit : « Elle finira entre deux leçons, un adulte à la maison ». Elle dure bien plus que quelques minutes : lis la durée prévue dans le trancheur. Et tu n’as pas à rester devant : c’est l’adulte, à la maison, qui veille."
+      },
+      "en": {
+        "prompt": "When does your plate finish printing?",
+        "choices": {
+          "a": "During the lesson, in a few minutes.",
+          "b": "Only when you stay in front of the machine.",
+          "c": "Between two lessons, with an adult at home."
+        },
+        "explanation": "The lesson says so: “It will finish between two lessons, with an adult at home”. It lasts much longer than a few minutes: read the planned time in the slicer. And you do not have to stay in front of it: the adult, at home, keeps watch."
+      }
+    }
+  ]
+}
