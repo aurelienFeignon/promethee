@@ -125,8 +125,8 @@ describe('workshop courses safety frame', () => {
       firstLesson: 'meet-the-lithophane',
       maxMinutes: 20,
       minAge: 11,
-      // The Halo HD has no batteries and no USB while the chamber is built,
-      // the program prepared, and the plates sliced, printed and drawn.
+      // The Halo HD has no batteries and no USB in these lessons: there, no
+      // conduct is needed.
       conductExcept: [
         'meet-the-lithophane',
         'measure-the-light-chamber',

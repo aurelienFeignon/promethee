@@ -53,7 +53,7 @@
           "b": "C’est là que les LED sont les plus fortes.",
           "c": "La micro:bit y fait peut-être une ombre."
         },
-        "explanation": "La leçon le dit : « la micro:bit y fait peut-être une ombre », et tu y penseras pour ton dessin. L’épaisseur ne dépend pas du milieu, mais de ton dessin. Et il n’y a pas de LED au milieu : elles sont toutes sur l’anneau, avec la même luminosité."
+        "explanation": "La leçon le dit : « la micro:bit y fait peut-être une ombre », et tu y penseras pour ton dessin. L’épaisseur ne dépend pas du milieu, mais de ton dessin. Et aucune LED n’est allumée au milieu : celles de l’anneau sont toutes sur le bord, à la même luminosité."
       },
       "en": {
         "prompt": "Why look at the middle of the tracing paper?",
@@ -62,7 +62,7 @@
           "b": "That is where the LEDs are strongest.",
           "c": "The micro:bit may cast a shadow there."
         },
-        "explanation": "The lesson says so: “the micro:bit may cast a shadow there”, and you will think of it for your drawing. The thickness does not depend on the middle, but on your drawing. And there are no LEDs in the middle: they are all on the ring, at the same brightness."
+        "explanation": "The lesson says so: “the micro:bit may cast a shadow there”, and you will think of it for your drawing. The thickness does not depend on the middle, but on your drawing. And no LED is lit in the middle: the ring’s LEDs are all around the edge, at the same brightness."
       }
     }
   ]

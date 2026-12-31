@@ -26,22 +26,22 @@
     {
       "correct": "a",
       "fr": {
-        "prompt": "Que fais-tu en premier pour envoyer ?",
+        "prompt": "Après avoir montré « set brightness » à l’adulte, quel est ton premier geste ?",
         "choices": {
           "a": "Interrupteur sur OFF, par la trappe.",
           "b": "Interrupteur sur ON, pour voir la couleur.",
           "c": "Rien : la carte s’éteint toute seule."
         },
-        "explanation": "La première ligne de l’envoi dit : « Interrupteur sur OFF, par la trappe ». Sur ON, l’anneau serait allumé pendant que tu manipules les cartes. Et la carte ne s’éteint pas toute seule : c’est l’interrupteur qui l’éteint."
+        "explanation": "La ligne 1 de l’envoi dit : « Interrupteur sur OFF, par la trappe ». Sur ON, l’anneau serait allumé pendant que tu manipules les cartes. Et la carte ne s’éteint pas toute seule : c’est l’interrupteur qui l’éteint."
       },
       "en": {
-        "prompt": "What do you do first to send?",
+        "prompt": "After showing “set brightness” to the adult, what is your first move?",
         "choices": {
           "a": "Switch set to OFF, through the flap.",
           "b": "Switch set to ON, to see the colour.",
           "c": "Nothing: the board switches off on its own."
         },
-        "explanation": "The first line of the sending says: “Switch set to OFF, through the flap”. On ON, the ring would be lit while you handle the boards. And the board does not switch off on its own: the switch is what turns it off."
+        "explanation": "Line 1 of the sending says: “Switch set to OFF, through the flap”. On ON, the ring would be lit while you handle the boards. And the board does not switch off on its own: the switch is what turns it off."
       }
     },
     {
