@@ -1,0 +1,69 @@
+{
+  "module": "servo-on-the-table",
+  "lesson": "one-limit",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Où mets-tu la ligne « limiter » ?",
+        "choices": {
+          "a": "Dans B seulement.",
+          "b": "En haut de « toujours », à un seul endroit.",
+          "c": "Dans A et dans B."
+        },
+        "explanation": "La leçon dit : « On le met à un seul endroit, en haut de « toujours ». Ainsi, A et B passent tous les deux par lui. » Dans B seulement, A ne serait pas protégé ; dans A et B, il y aurait deux endroits à garder justes. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "Where do you put the “constrain” line?",
+        "choices": {
+          "a": "In B only.",
+          "b": "At the top of “forever”, in a single place.",
+          "c": "In A and in B."
+        },
+        "explanation": "The lesson says: “We put it in a single place, at the top of “forever”. That way, A and B both go through it.” In B only, A would not be protected; in A and B, there would be two places to keep right. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que protège la limite ?",
+        "choices": {
+          "a": "Tes doigts.",
+          "b": "La carte et ses piles.",
+          "c": "Le servo."
+        },
+        "explanation": "La leçon dit : « La limite protège le servo, pas tes doigts. » Ce qui protège tes doigts, ce sont tes gestes : doigts loin du palonnier, et l’interrupteur. La limite ne touche ni à la carte ni aux piles : elle garde la cible entre deux nombres. Ce n’est pas grave : relis l’étape « Sécurité : aujourd’hui, le simulateur seul »."
+      },
+      "en": {
+        "prompt": "What does the limit protect?",
+        "choices": {
+          "a": "Your fingers.",
+          "b": "The board and its batteries.",
+          "c": "The servo."
+        },
+        "explanation": "The lesson says: “The limit protects the servo, not your fingers.” What protects your fingers is your gestures: fingers away from the horn, and the switch. The limit does not touch the board or the batteries: it keeps the target between two numbers. That’s OK: read the “Safety: today, the simulator only” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Après les clics sur A, A + B montre moins de 20. Que vérifies-tu ?",
+        "choices": {
+          "a": "Que la ligne « limiter » est en haut de « toujours », et pas dans B.",
+          "b": "Que la pause vaut 40 ms.",
+          "c": "Que l’épaule est branchée."
+        },
+        "explanation": "La leçon dit : « Si tu lis moins de 20, ta ligne « limiter » est sans doute dans B : là, elle ne protège pas A. » La pause ne change pas la cible, et rien n’est branché aujourd’hui. Ce n’est pas grave : relis l’étape « Essayer dans le simulateur »."
+      },
+      "en": {
+        "prompt": "After the clicks on A, A + B shows less than 20. What do you check?",
+        "choices": {
+          "a": "That the “constrain” line is at the top of “forever”, and not in B.",
+          "b": "That the pause is 40 ms.",
+          "c": "That the shoulder is connected."
+        },
+        "explanation": "The lesson says: “If you read less than 20, your “constrain” line is probably in B: there, it does not protect A.” The pause does not change the target, and nothing is connected today. That’s OK: read the “Try it in the simulator” step again."
+      }
+    }
+  ]
+}

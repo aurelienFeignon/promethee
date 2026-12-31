@@ -1,0 +1,69 @@
+{
+  "module": "my-arm-and-its-board",
+  "lesson": "power-the-robotics-board",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Quelle source fait marcher le bras ?",
+        "choices": {
+          "a": "4 piles AA, et aucune autre source.",
+          "b": "4 piles AA, plus une pile 9 V si le bras est lent.",
+          "c": "3 piles AA et un chargeur de téléphone."
+        },
+        "explanation": "La leçon dit : « Le bras utilise seulement 4 piles AA alcalines, et aucune pile bouton. » Et : « Jamais d’autre source : ni chargeur, ni batterie, ni pile 9 V, ni cinquième pile, ni prise de courant. » Une pile 9 V ou un chargeur ne s’ajoutent jamais. Ce n’est pas grave : relis l’étape « Sécurité : les piles AA et la carte »."
+      },
+      "en": {
+        "prompt": "Which source powers the arm?",
+        "choices": {
+          "a": "4 AA batteries, and no other source.",
+          "b": "4 AA batteries, plus a 9 V battery if the arm is slow.",
+          "c": "3 AA batteries and a phone charger."
+        },
+        "explanation": "The lesson says: “The arm only uses 4 alkaline AA batteries, and no button battery.” And: “Never another source: no charger, no power bank, no 9 V battery, no fifth battery, no mains socket.” A 9 V battery or a charger is never added. That’s OK: read the “Safety: the AA batteries and the board” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu veux envoyer un programme. Que fais-tu d’abord ?",
+        "choices": {
+          "a": "Je branche le câble USB, la carte sur ON.",
+          "b": "Interrupteur sur OFF, je sors la micro:bit de la carte, puis je branche le câble USB.",
+          "c": "Je laisse la micro:bit dans la carte et je retire les piles."
+        },
+        "explanation": "La leçon dit : « Pour envoyer un programme : interrupteur sur OFF, sors la micro:bit de la carte, puis branche le câble USB. Débranche le câble avant de remettre la micro:bit dans la carte. » Le câble ne se branche jamais carte sur ON, ni micro:bit dans la carte. Ce n’est pas grave : relis l’étape « Sécurité : les piles AA et la carte »."
+      },
+      "en": {
+        "prompt": "You want to send a program. What do you do first?",
+        "choices": {
+          "a": "I plug in the USB cable, with the board on ON.",
+          "b": "Switch to OFF, I take the micro:bit out of the board, then I plug in the USB cable.",
+          "c": "I leave the micro:bit in the board and I take the batteries out."
+        },
+        "explanation": "The lesson says: “To send a program: switch to OFF, take the micro:bit out of the board, then plug in the USB cable. Unplug the cable before putting the micro:bit back into the board.” The cable is never plugged in with the board on ON, nor with the micro:bit in the board. That’s OK: read the “Safety: the AA batteries and the board” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Un fil du bornier te semble mal serré. Que fais-tu ?",
+        "choices": {
+          "a": "Je le resserre moi-même avec le tournevis.",
+          "b": "Je tire dessus pour voir s’il tient.",
+          "c": "Je n’y touche pas et je le montre à l’adulte."
+        },
+        "explanation": "La leçon dit : « Le bornier, ce sont deux petites vis qui serrent les fils des piles. L’adulte l’a câblé : tu n’y touches pas. » Ni tournevis ni traction : c’est l’adulte qui a câblé et vérifié le bornier. Ce n’est pas grave : relis l’étape « Sécurité : les piles AA et la carte »."
+      },
+      "en": {
+        "prompt": "A terminal block lead looks loose to you. What do you do?",
+        "choices": {
+          "a": "I tighten it myself with the screwdriver.",
+          "b": "I pull on it to see if it holds.",
+          "c": "I do not touch it and I show it to the adult."
+        },
+        "explanation": "The lesson says: “The terminal block is two small screws that hold the battery leads. The adult has wired it: you do not touch it.” No screwdriver and no pulling: the adult wired and checked the terminal block. That’s OK: read the “Safety: the AA batteries and the board” step again."
+      }
+    }
+  ]
+}

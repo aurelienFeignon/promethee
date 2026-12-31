@@ -1,0 +1,69 @@
+{
+  "module": "my-arm-moves",
+  "lesson": "my-shoulder-limits",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Quelle butée de l’épaule entoures-tu dans ton tableau ?",
+        "choices": {
+          "a": "Celle du côté où l’épaule est tombée quand tu as coupé.",
+          "b": "La plus grande, toujours.",
+          "c": "Celle qui est la plus proche de 90."
+        },
+        "explanation": "La leçon dit : « Regarde de quel côté l’épaule est tombée : entoure, dans ton tableau, la butée de ce côté-là. » Ce côté dépend de ton bras : ce n’est pas toujours la plus grande, ni la plus proche de 90. Ce n’est pas grave : relis l’étape « Le côté de chute »."
+      },
+      "en": {
+        "prompt": "Which of the shoulder’s end stops do you circle in your table?",
+        "choices": {
+          "a": "The one on the side the shoulder dropped to when you switched off.",
+          "b": "The largest, always.",
+          "c": "The one closest to 90."
+        },
+        "explanation": "The lesson says: “Look at which side the shoulder has dropped to: circle, in your table, the end stop on that side.” This side depends on your arm: it is not always the largest, nor the closest to 90. That’s OK: read the “The fall side” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Aujourd’hui, quelle articulation peut aller de 20 à 160 ?",
+        "choices": {
+          "a": "Toutes les articulations.",
+          "b": "Seulement l’épaule.",
+          "c": "La base et l’épaule."
+        },
+        "explanation": "La leçon dit : « Aujourd’hui, seule l’épaule peut aller de 20 à 160. » La base, déjà mesurée, est revenue à des bornes étroites, comme le coude et la pince : si tu te trompes de numéro au logo, il ne va pas loin. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "Today, which axis can go from 20 to 160?",
+        "choices": {
+          "a": "All the axes.",
+          "b": "Only the shoulder.",
+          "c": "The base and the shoulder."
+        },
+        "explanation": "The lesson says: “Today, only the shoulder can go from 20 to 160.” The base, already measured, is back on narrow bounds, like the elbow and the gripper: if you pick the wrong number with the logo, it does not go far. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "L’épaule ne bouge plus et ne fait aucun bruit. Où en es-tu ?",
+        "choices": {
+          "a": "Le servo est cassé.",
+          "b": "Il faut appuyer plus vite.",
+          "c": "À 20 ou à 160 : la limite du programme l’arrête."
+        },
+        "explanation": "La leçon dit : « S’il ne bouge plus et ne fait aucun bruit, tu es à 20 ou à 160. » Et : « S’il grogne, c’est la consigne de l’étape Sécurité : OFF, puis l’adulte. » Un servo silencieux n’est pas cassé, et appuyer plus vite n’y change rien. Ce n’est pas grave : relis l’étape « Mesurer l’épaule »."
+      },
+      "en": {
+        "prompt": "The shoulder no longer moves and makes no noise. Where are you?",
+        "choices": {
+          "a": "The servo is broken.",
+          "b": "You have to press faster.",
+          "c": "At 20 or 160: the program’s limit stops it."
+        },
+        "explanation": "The lesson says: “If it no longer moves and makes no noise, you are at 20 or 160.” And: “If it growls, it is the Safety step rule: OFF, then the adult.” A silent servo is not broken, and pressing faster changes nothing. That’s OK: read the “Measure the shoulder” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "build-my-arm",
+  "lesson": "my-arm-zone",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "L’interrupteur est sur ON. Où sont tes mains ?",
+        "choices": {
+          "a": "Hors du cercle.",
+          "b": "Près de la pince, pour l’aider.",
+          "c": "Sur le socle, pour le tenir."
+        },
+        "explanation": "La leçon dit : « Quand l’interrupteur est sur ON, personne ne met la main dedans. » Près de la pince ou sur le socle, les mains sont dans le cercle. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "The switch is set to ON. Where are your hands?",
+        "choices": {
+          "a": "Out of the circle.",
+          "b": "Near the gripper, to help it.",
+          "c": "On the stand, to hold it."
+        },
+        "explanation": "The lesson says: “When the switch is set to ON, nobody puts a hand inside.” Near the gripper or on the stand, the hands are in the circle. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi rien ne doit-il être sous le bras ?",
+        "choices": {
+          "a": "Parce que le bras attrape tout ce qui est sous lui.",
+          "b": "Parce que, quand on coupe, le bras retombe.",
+          "c": "Parce que la limite du programme ne marche pas sous le bras."
+        },
+        "explanation": "La leçon dit : « Quand on coupe, le bras retombe : la zone de chute, sous le bras, reste vide. » Le bras n’attrape que ce que tu pilotes avec la pince, et la limite du programme ne dépend pas de l’endroit : elle protège le servo. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "Why must nothing be under the arm?",
+        "choices": {
+          "a": "Because the arm grabs everything under it.",
+          "b": "Because, when you switch off, the arm drops.",
+          "c": "Because the program’s limit does not work under the arm."
+        },
+        "explanation": "The lesson says: “When you switch off, the arm drops: the fall zone, under the arm, stays empty.” The arm only grabs what you drive with the gripper, and the program’s limit does not depend on the place: it protects the servo. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Quels sont les trois gestes avant chaque ON, dans l’ordre ?",
+        "choices": {
+          "a": "ON, mains dehors, zone vide.",
+          "b": "Câble USB, ON, A + B.",
+          "c": "Zone vide, mains dehors, ON."
+        },
+        "explanation": "La leçon dit : « zone vide, mains dehors, ON. » ON en premier, ce serait allumer avant d’avoir vidé la zone, et le câble USB ne se branche que sur OFF, micro:bit sortie. Ce n’est pas grave : relis l’étape « Les trois gestes »."
+      },
+      "en": {
+        "prompt": "What are the three gestures before each ON, in order?",
+        "choices": {
+          "a": "ON, hands out, zone empty.",
+          "b": "USB cable, ON, A + B.",
+          "c": "Zone empty, hands out, ON."
+        },
+        "explanation": "The lesson says: “zone empty, hands out, ON.” ON first would mean switching on before clearing the zone, and the USB cable is only plugged in on OFF, micro:bit out. That’s OK: read the “The three gestures” step again."
+      }
+    }
+  ]
+}

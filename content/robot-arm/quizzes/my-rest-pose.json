@@ -1,0 +1,69 @@
+{
+  "module": "my-arm-moves",
+  "lesson": "my-rest-pose",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi le réveil ne saute-t-il presque plus ?",
+        "choices": {
+          "a": "Le programme démarre de la pose de repos, tout près de l’endroit où le bras est posé.",
+          "b": "La pause du réveil est plus longue.",
+          "c": "Le réveil ne sert plus à rien."
+        },
+        "explanation": "La leçon dit : « Si le programme démarre de cette pose, le réveil ne fait presque plus de saut : garde quand même les mains dehors. » La pause ne change rien au saut, et A + B réveille toujours le bras. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "Why does the wake-up hardly jump any more?",
+        "choices": {
+          "a": "The program starts from the rest pose, very close to where the arm is resting.",
+          "b": "The wake-up pause is longer.",
+          "c": "The wake-up is no longer used."
+        },
+        "explanation": "The lesson says: “If the program starts from this pose, the wake-up hardly jumps any more: still keep your hands out.” The pause changes nothing about the jump, and A + B still wakes the arm up. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Quel est le rituel de fin ?",
+        "choices": {
+          "a": "OFF d’abord, puis le repos.",
+          "b": "Repos, attendre, OFF.",
+          "c": "Débrancher les servos sur ON."
+        },
+        "explanation": "La leçon dit : « C’est le rituel de fin : repos, attendre, OFF. » Sur OFF, les servos ne bougent plus : le repos vient donc avant. Le rituel sert à finir une séance calme. Mais « En cas de problème, OFF tout de suite, même bras levé : l’interrupteur reste ton arrêt. » Et on ne débranche rien sur ON. Ce n’est pas grave : relis l’étape « Le rituel de fin »."
+      },
+      "en": {
+        "prompt": "What is the end ritual?",
+        "choices": {
+          "a": "OFF first, then the rest.",
+          "b": "Rest, wait, OFF.",
+          "c": "Unplug the servos on ON."
+        },
+        "explanation": "The lesson says: “It is the end ritual: rest, wait, OFF.” On OFF, the servos no longer move: so the rest comes first. The ritual is for ending a calm session. But “If there is a problem, OFF straight away, even with the arm up: the switch is still your stop.” And nothing is unplugged on ON. That’s OK: read the “The end ritual” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pour la pince, quel bouton notes-tu à côté de « ouverte » ?",
+        "choices": {
+          "a": "Toujours A.",
+          "b": "Le logo.",
+          "c": "A si c’est sa plus petite borne, B sinon."
+        },
+        "explanation": "La leçon dit : « Pour la pince, prends « ouverte », et note A si c’est sa plus petite borne, B sinon. » A fait baisser la cible et B la fait grandir : le bouton te ramène vers la borne de repos. « Ouverte » n’est pas toujours la plus petite borne, et le logo, lui, choisit l’articulation. Ce n’est pas grave : relis l’étape « Lire ta pose de repos »."
+      },
+      "en": {
+        "prompt": "For the gripper, which button do you write next to “open”?",
+        "choices": {
+          "a": "Always A.",
+          "b": "The logo.",
+          "c": "A if it is its smallest bound, B otherwise."
+        },
+        "explanation": "The lesson says: “For the gripper, take “open”, and write A if it is its smallest bound, B otherwise.” A lowers the target and B raises it: the button takes you towards the rest bound. “Open” is not always the smallest bound, and the logo chooses the joint. That’s OK: read the “Read your rest pose” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "servo-on-the-table",
+  "lesson": "centre-the-servos",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Un servo est au milieu et marqué. Que fais-tu de son axe ?",
+        "choices": {
+          "a": "Je le tourne un peu pour vérifier qu’il bouge.",
+          "b": "Je n’y touche plus : je débranche le servo sans toucher l’axe.",
+          "c": "Je le règle à la main au montage."
+        },
+        "explanation": "La leçon dit : « Débranche sans toucher l’axe. » Et : « Ne tourne jamais un axe ni un palonnier à la main : les pignons peuvent casser. » Tourner l’axe ferait perdre le milieu et pourrait casser les pignons. Ce n’est pas grave : relis l’étape « Mettre au milieu, deux servos à la fois »."
+      },
+      "en": {
+        "prompt": "A servo is in the middle and marked. What do you do with its shaft?",
+        "choices": {
+          "a": "I turn it a little to check that it moves.",
+          "b": "I no longer touch it: I unplug the servo without touching the shaft.",
+          "c": "I set it by hand when building."
+        },
+        "explanation": "The lesson says: “Unplug without touching the shaft.” And: “Never turn a shaft or a horn by hand: the gears can break.” Turning the shaft would lose the middle and could break the gears. That’s OK: read the “Centre them, two servos at a time” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Sur ON, avant A + B, tu appuies sur B. Que se passe-t-il ?",
+        "choices": {
+          "a": "Rien ne bouge.",
+          "b": "Le servo de l’articulation choisie va au milieu.",
+          "c": "Les deux servos sautent vers 90."
+        },
+        "explanation": "La leçon dit : « Appuie sur B : rien ne bouge. Puis A + B : tu les entends tourner jusqu’au milieu. » Tant que le programme dort, B ne change rien, et c’est le réveil qui envoie 90. Ce n’est pas grave : relis l’étape « Mettre au milieu, deux servos à la fois »."
+      },
+      "en": {
+        "prompt": "On ON, before A + B, you press B. What happens?",
+        "choices": {
+          "a": "Nothing moves.",
+          "b": "The servo of the chosen axis goes to the middle.",
+          "c": "Both servos jump towards 90."
+        },
+        "explanation": "The lesson says: “Press B: nothing moves. Then A + B: you hear them turn to the middle.” While the program sleeps, B changes nothing, and it is the wake-up that sends 90. That’s OK: read the “Centre them, two servos at a time” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "À quoi sert le trait de feutre ?",
+        "choices": {
+          "a": "À savoir sur quelle prise va le servo.",
+          "b": "À décorer le servo.",
+          "c": "À garder la trace du milieu."
+        },
+        "explanation": "La leçon dit : « Un trait de feutre garde la trace du milieu. » C’est l’étiquette de couleur qui dit quelle articulation et quelle prise, et le décor viendra sur le socle. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What is the pen line for?",
+        "choices": {
+          "a": "To know which socket the servo goes on.",
+          "b": "To decorate the servo.",
+          "c": "To keep track of the middle."
+        },
+        "explanation": "The lesson says: “A pen line keeps track of the middle.” It is the colour label that says which joint and which socket, and the decoration will go on the stand. That’s OK: read the “Goal” step again."
+      }
+    }
+  ]
+}

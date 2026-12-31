@@ -188,6 +188,14 @@ describe('workshop courses safety frame', () => {
       // Every lesson carries the conduct, the camera-free tier included.
       conductExcept: [],
     },
+    {
+      folder: 'robot-arm',
+      firstLesson: 'meet-my-arm',
+      maxMinutes: 20,
+      minAge: 11,
+      // Every lesson carries the conduct, unpowered lessons included.
+      conductExcept: [],
+    },
   ])(
     'keeps a safety step and a checkable result in every short lesson of $folder',
     async ({

@@ -1,0 +1,69 @@
+{
+  "module": "servo-on-the-table",
+  "lesson": "chase-the-target",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Quelle est la différence entre la cible et la position ?",
+        "choices": {
+          "a": "La cible est l’angle où le servo doit aller ; la position, l’angle où il est.",
+          "b": "Ce sont deux noms pour le même nombre.",
+          "c": "La position vaut toujours 90."
+        },
+        "explanation": "La leçon dit : « La cible, c’est l’angle où le servo doit aller. La position, c’est l’angle où il est. » Ce sont deux nombres différents, et la position change à chaque tour. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What is the difference between the target and the position?",
+        "choices": {
+          "a": "The target is the angle where the servo must go; the position, the angle where it is.",
+          "b": "They are two names for the same number.",
+          "c": "The position is always 90."
+        },
+        "explanation": "The lesson says: “The target is the angle where the servo must go. The position is the angle where it is.” They are two different numbers, and the position changes at each turn. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu choisis une pause de 40 ms au lieu de 20. Que se passe-t-il ?",
+        "choices": {
+          "a": "Le servo va plus vite.",
+          "b": "Le servo va plus loin.",
+          "c": "Le servo est plus lent."
+        },
+        "explanation": "La leçon dit : « Choisis 20, 30 ou 40 ms : plus elle est longue, plus le servo est lent. » La pause ne change pas où il va, seulement sa vitesse. Ce n’est pas grave : relis l’étape « À toi de choisir : la vitesse »."
+      },
+      "en": {
+        "prompt": "You choose a 40 ms pause instead of 20. What happens?",
+        "choices": {
+          "a": "The servo goes faster.",
+          "b": "The servo goes further.",
+          "c": "The servo is slower."
+        },
+        "explanation": "The lesson says: “Choose 20, 30 or 40 ms: the longer it is, the slower the servo.” The pause does not change where it goes, only its speed. That’s OK: read the “Your choice: the speed” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Au premier appui, le servo saute d’abord vers 90. Pourquoi ?",
+        "choices": {
+          "a": "Le programme est cassé.",
+          "b": "Le programme ne savait pas où il était : il part de 90.",
+          "c": "La pause est trop courte."
+        },
+        "explanation": "La leçon dit : « Au premier appui, il peut d’abord sauter vers 90 : le programme ne savait pas où il était, il part de 90. » Ce n’est pas une panne, et la pause ne change que la vitesse. Ce n’est pas grave : relis l’étape « Essayer »."
+      },
+      "en": {
+        "prompt": "At the first press, the servo first jumps towards 90. Why?",
+        "choices": {
+          "a": "The program is broken.",
+          "b": "The program did not know where it was: it starts from 90.",
+          "c": "The pause is too short."
+        },
+        "explanation": "The lesson says: “At the first press, it may first jump towards 90: the program did not know where it was, it starts from 90.” It is not a fault, and the pause only changes the speed. That’s OK: read the “Try it” step again."
+      }
+    }
+  ]
+}

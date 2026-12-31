@@ -1,0 +1,69 @@
+{
+  "module": "my-arm-moves",
+  "lesson": "elbow-and-my-bounds",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Comment calcules-tu les bornes d’une articulation ?",
+        "choices": {
+          "a": "Je retire ma marge à « plus grand », et je l’ajoute à « plus petit ».",
+          "b": "J’ajoute ma marge aux deux nombres.",
+          "c": "Je garde les butées telles quelles."
+        },
+        "explanation": "La leçon dit : « Retire ta marge à « plus grand », et ajoute-la à « plus petit ». » Et : « Avec une marge de 5, 35 devient 40, et 140 devient 135. » Ajouter aux deux pousserait la borne haute au-delà de la butée, et garder les butées enlèverait ta marge. Ce n’est pas grave : relis l’étape « Calculer les bornes du coude »."
+      },
+      "en": {
+        "prompt": "How do you work out an axis’s bounds?",
+        "choices": {
+          "a": "I take my margin away from “largest”, and add it to “smallest”.",
+          "b": "I add my margin to both numbers.",
+          "c": "I keep the end stops as they are."
+        },
+        "explanation": "The lesson says: “Take your margin away from “largest”, and add it to “smallest”.” And: “With a margin of 5, 35 becomes 40, and 140 becomes 135.” Adding to both would push the high bound past the end stop, and keeping the end stops would remove your margin. That’s OK: read the “Work out the bounds of the elbow” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Dans une ligne « limiter », quelle borne mets-tu en premier ?",
+        "choices": {
+          "a": "La plus grande.",
+          "b": "La plus petite.",
+          "c": "Peu importe l’ordre."
+        },
+        "explanation": "La leçon dit : « mets tes bornes du carnet, la plus petite en premier ». Et : « Si, plus tard, le bras ne répond plus aux boutons ou qu’un servo tremble sans avancer : OFF, puis vérifie que le plus petit nombre est en premier dans chaque ligne « limiter ». » À l’envers, la cible saute d’une borne à l’autre : le servo tremble, et les articulations suivantes ne répondent plus. Ce n’est pas grave : relis l’étape « Mettre tes bornes »."
+      },
+      "en": {
+        "prompt": "In a “constrain” line, which bound do you put first?",
+        "choices": {
+          "a": "The largest.",
+          "b": "The smallest.",
+          "c": "The order does not matter."
+        },
+        "explanation": "The lesson says: “put your bounds from the notebook, the smallest first”. And: “If, later, the arm no longer responds to the buttons or a servo trembles without moving on: OFF, then check that the smallest number comes first in every “constrain” line.” The wrong way round, the target jumps from one bound to the other: the servo trembles, and the next joints no longer respond. That’s OK: read the “Put in your bounds” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ta marge est de 10. La butée « plus grand » du coude est 150. Quelle borne écris-tu ?",
+        "choices": {
+          "a": "160",
+          "b": "140",
+          "c": "150"
+        },
+        "explanation": "La leçon dit : « Retire ta marge, notée à la leçon « Mesurer mes butées », à « plus grand » ». 150 moins 10 donne 140. 160 dépasserait la butée : le servo forcerait. 150 ne garderait aucune marge : le coude irait jusqu’à la butée. Ce n’est pas grave : relis l’étape « Calculer les bornes du coude »."
+      },
+      "en": {
+        "prompt": "Your margin is 10. The elbow’s “largest” end stop is 150. Which bound do you write?",
+        "choices": {
+          "a": "160",
+          "b": "140",
+          "c": "150"
+        },
+        "explanation": "The lesson says: “Take your margin, written down in the “Measure my end stops” lesson, away from “largest””. 150 minus 10 gives 140. 160 would go past the end stop: the servo would push. 150 would keep no margin: the elbow would go right up to the end stop. That’s OK: read the “Work out the bounds of the elbow” step again."
+      }
+    }
+  ]
+}

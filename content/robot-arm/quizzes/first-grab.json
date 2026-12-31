@@ -1,0 +1,69 @@
+{
+  "module": "my-arm-moves",
+  "lesson": "first-grab",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu fermes la pince sur ton objet. Où s’arrête-t-elle ?",
+        "choices": {
+          "a": "Quand elle a serré l’objet le plus fort possible.",
+          "b": "À « fermée », l’angle que tu as mesuré.",
+          "c": "Quand son servo grogne."
+        },
+        "explanation": "La leçon dit : « ferme la pince : elle s’arrête à « fermée » ». C’est la borne que tu as mesurée de loin, la largeur de ton objet : elle ne serre pas plus loin. Serrer le plus fort possible ferait forcer son servo. La limite protège le servo, pas tes doigts. Et « Si la pince grogne sur l’objet, c’est la consigne de l’étape Sécurité : OFF, puis l’adulte. » Ce n’est pas grave : relis l’étape « Ma première prise »."
+      },
+      "en": {
+        "prompt": "You close the gripper on your object. Where does it stop?",
+        "choices": {
+          "a": "When it has squeezed the object as hard as it can.",
+          "b": "At “closed”, the angle you measured.",
+          "c": "When its servo growls."
+        },
+        "explanation": "The lesson says: “close the gripper: it stops at “closed””. It is the bound you measured from a distance, the width of your object: it does not squeeze any further. Squeezing as hard as it can would make its servo push. The limit protects the servo, not your fingers. And “If the gripper growls on the object, it is the Safety step rule: OFF, then the adult.” That’s OK: read the “My first grab” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Au réveil, le bras saute. Que fais-tu ?",
+        "choices": {
+          "a": "J’appuie vite sur A pour le ramener.",
+          "b": "Je le tiens pour qu’il s’arrête.",
+          "c": "Je mets sur OFF si je l’atteins sans entrer dans le cercle, j’attends que le bras soit posé et j’appelle l’adulte."
+        },
+        "explanation": "La leçon dit : « S’il saute, mets sur OFF si tu l’atteins sans entrer dans le cercle, attends que le bras soit posé et appelle l’adulte. » Un appui peut le faire bouger encore, et une main dans le cercle peut être pincée. Puis : « On s’arrête là pour aujourd’hui. Ce n’est jamais ta faute. » L’adulte relit la pose avec toi avant la prochaine séance. Ce n’est pas grave : relis l’étape « Réveiller »."
+      },
+      "en": {
+        "prompt": "At the wake-up, the arm jumps. What do you do?",
+        "choices": {
+          "a": "I quickly press A to bring it back.",
+          "b": "I hold it so that it stops.",
+          "c": "I switch to OFF if I can reach the switch without entering the circle, I wait until the arm is resting and I call the adult."
+        },
+        "explanation": "The lesson says: “If it jumps, switch to OFF if you can reach the switch without entering the circle, wait until the arm is resting and call the adult.” A press can make it move again, and a hand in the circle can get pinched. Then: “We stop there for today. It is never your fault.” The adult goes through the pose again with you before the next session. That’s OK: read the “Wake up” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Le bras est levé, et un problème arrive. Que fais-tu ?",
+        "choices": {
+          "a": "OFF tout de suite, même bras levé : l’interrupteur reste mon arrêt.",
+          "b": "Je fais d’abord le rituel de fin, puis OFF.",
+          "c": "J’attends que le bras se pose tout seul, puis je coupe."
+        },
+        "explanation": "La leçon dit : « En cas de problème, OFF tout de suite, même bras levé : l’interrupteur reste ton arrêt. » Le rituel sert à finir une séance calme, pas à régler un problème, et le bras ne se pose pas tout seul sur ON. Ce n’est pas grave : relis l’étape « Le rituel de fin »."
+      },
+      "en": {
+        "prompt": "The arm is raised, and a problem happens. What do you do?",
+        "choices": {
+          "a": "OFF straight away, even with the arm up: the switch is still my stop.",
+          "b": "I do the end ritual first, then OFF.",
+          "c": "I wait until the arm comes to rest by itself, then I switch off."
+        },
+        "explanation": "The lesson says: “If there is a problem, OFF straight away, even with the arm up: the switch is still your stop.” The ritual is for ending a calm session, not for dealing with a problem, and the arm does not come to rest by itself on ON. That’s OK: read the “The end ritual” step again."
+      }
+    }
+  ]
+}

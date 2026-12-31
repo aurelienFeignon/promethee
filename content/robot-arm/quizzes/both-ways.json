@@ -1,0 +1,69 @@
+{
+  "module": "servo-on-the-table",
+  "lesson": "both-ways",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "À quoi sert la ligne « sinon si » ?",
+        "choices": {
+          "a": "À ajouter un cas : quand la position est plus grande que la cible, elle recule d’un degré.",
+          "b": "À faire aller le servo deux fois plus vite.",
+          "c": "À arrêter le servo quand on appuie sur A."
+        },
+        "explanation": "La leçon dit : « Une ligne « sinon si » ajoute un cas au « si » : quand la position est plus grande que la cible, elle recule d’un degré. » La vitesse, c’est ta pause, et rien n’arrête le servo sur A : il va vers ton angle A. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What is the “else if” line for?",
+        "choices": {
+          "a": "To add a case: when the position is bigger than the target, it goes back one degree.",
+          "b": "To make the servo go twice as fast.",
+          "c": "To stop the servo when you press A."
+        },
+        "explanation": "The lesson says: “An “else if” line adds a case to the “if”: when the position is bigger than the target, it goes back one degree.” The speed is your pause, and nothing stops the servo on A: it goes towards your angle A. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Avant la ligne « sinon si », que fait le servo sur A ?",
+        "choices": {
+          "a": "Il recule doucement.",
+          "b": "Il ne bouge pas.",
+          "c": "Il saute d’un coup vers ton angle A."
+        },
+        "explanation": "La leçon dit : « ton « si » ne sait que faire grandir la position ». Ton angle A est plus petit que la position : aucun cas ne la fait reculer, et aucun bloc n’envoie l’angle d’un coup. Tu l’as vu à l’essai. Si tu avais prédit autre chose, ce n’est pas grave : une prédiction n’a pas à être juste. Ce n’est pas grave : relis l’étape « À toi de choisir : ta prédiction »."
+      },
+      "en": {
+        "prompt": "Before the “else if” line, what does the servo do on A?",
+        "choices": {
+          "a": "It goes back gently.",
+          "b": "It does not move.",
+          "c": "It jumps in one go to your angle A."
+        },
+        "explanation": "The lesson says: “your “if” can only make the position bigger”. Your angle A is smaller than the position: no case makes it go back, and no block sends the angle in one go. You saw it in the test. If you predicted something else, that’s fine: a prediction does not have to be right. That’s OK: read the “Your choice: your prediction” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Avec A puis B, comment va le palonnier ?",
+        "choices": {
+          "a": "D’un coup, comme dans « Mon premier angle ».",
+          "b": "Seulement vers ton angle B.",
+          "c": "Doucement, d’un de tes angles à l’autre."
+        },
+        "explanation": "La leçon dit : « Avec A, puis B, le palonnier va doucement d’un de tes angles à l’autre, à ta vitesse. » Il avance d’un degré à chaque tour : il ne saute plus, et il va dans les deux sens. Ce n’est pas grave : relis l’étape « Vérifier le résultat »."
+      },
+      "en": {
+        "prompt": "With A then B, how does the horn move?",
+        "choices": {
+          "a": "In one go, as in “My first angle”.",
+          "b": "Only towards your angle B.",
+          "c": "Gently, from one of your angles to the other."
+        },
+        "explanation": "The lesson says: “With A, then B, the horn goes gently from one of your angles to the other, at your speed.” It moves one degree at each turn: it no longer jumps, and it goes both ways. That’s OK: read the “Check the result” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "build-my-arm",
+  "lesson": "build-the-gripper",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Qu’est-ce qu’un point de pincement ?",
+        "choices": {
+          "a": "Un endroit où deux pièces se rapprochent et peuvent serrer un doigt.",
+          "b": "Un endroit où le servo chauffe quand il force.",
+          "c": "Un endroit où une vis tient deux pièces ensemble."
+        },
+        "explanation": "La leçon dit : « Un point de pincement est un endroit où deux pièces se rapprochent et peuvent serrer un doigt. » Un servo qui force chauffe, mais ce n’est pas un pincement ; et une vis tient deux pièces sans qu’elles se rapprochent. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What is a pinch point?",
+        "choices": {
+          "a": "A place where two parts come together and can squeeze a finger.",
+          "b": "A place where the servo heats up when it pushes.",
+          "c": "A place where a screw holds two parts together."
+        },
+        "explanation": "The lesson says: “A pinch point is a place where two parts come together and can squeeze a finger.” A servo that pushes heats up, but it is not a pinch; and a screw holds two parts without them coming together. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Où colles-tu les pastilles rouges ?",
+        "choices": {
+          "a": "Sur les mâchoires de la pince.",
+          "b": "Sur le socle, en face de chaque point de pincement.",
+          "c": "Sur les servos."
+        },
+        "explanation": "La leçon dit : « Colle une pastille rouge sur le socle, en face de chaque point de pincement. » Et : « Pas de pastille sur les mâchoires ni sur une pièce qui bouge. » Un servo est une pièce qui bouge. Ce n’est pas grave : relis l’étape « Poser les pastilles »."
+      },
+      "en": {
+        "prompt": "Where do you stick the red dots?",
+        "choices": {
+          "a": "On the gripper’s jaws.",
+          "b": "On the stand, facing each pinch point.",
+          "c": "On the servos."
+        },
+        "explanation": "The lesson says: “Stick a red dot on the stand, facing each pinch point.” And: “No dot on the jaws or on a moving part.” A servo is a moving part. That’s OK: read the “Put on the dots” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Quel objet de jeu peux-tu choisir ?",
+        "choices": {
+          "a": "Une bille aimantée.",
+          "b": "Un bonbon.",
+          "c": "Un cube en mousse."
+        },
+        "explanation": "La leçon dit : « Choisis l’objet que ton bras attrapera : un cube imprimé creux, un cube en mousse ou une boule de papier. » Et : « Jamais de nourriture, d’objet pointu, de pile, d’aimant ni de petit objet qu’un plus jeune pourrait avaler. » La bille aimantée et le bonbon sont donc exclus. Ce n’est pas grave : relis l’étape « À toi de choisir : ton objet de jeu »."
+      },
+      "en": {
+        "prompt": "Which play object may you choose?",
+        "choices": {
+          "a": "A magnetic marble.",
+          "b": "A sweet.",
+          "c": "A foam cube."
+        },
+        "explanation": "The lesson says: “Choose the object your arm will grab: a hollow printed cube, a foam cube or a ball of paper.” And: “Never food, a pointed object, a battery, a magnet or a small object that a younger child could swallow.” The magnetic marble and the sweet are therefore out. That’s OK: read the “Your choice: your play object” step again."
+      }
+    }
+  ]
+}

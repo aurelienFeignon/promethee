@@ -1,0 +1,69 @@
+{
+  "module": "my-arm-and-its-board",
+  "lesson": "meet-my-arm",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Combien d’articulations a ton bras robot, et qu’a chacune ?",
+        "choices": {
+          "a": "Quatre, chacune avec son servo.",
+          "b": "Quatre, avec un seul servo pour tout le bras.",
+          "c": "Quatre, sans moteur : on les tourne à la main."
+        },
+        "explanation": "La leçon dit : « Ton bras a quatre articulations, comme le tien : la base tourne, l’épaule lève, le coude plie, la pince attrape. » Et : « Chacune a son servo ». Un seul servo ne ferait pas bouger quatre articulations, et « On ne tourne jamais une articulation à la main ». Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "How many joints does your robot arm have, and what does each one have?",
+        "choices": {
+          "a": "Four, each one with its servo.",
+          "b": "Four, with a single servo for the whole arm.",
+          "c": "Four, with no motor: you turn them by hand."
+        },
+        "explanation": "The lesson says: “Your arm has four joints, like yours: the base turns, the shoulder lifts, the elbow bends, the gripper grabs.” And: “Each one has its servo”. A single servo could not move four joints, and “A joint is never turned by hand”. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Quel est ton arrêt ?",
+        "choices": {
+          "a": "Un bouton du programme.",
+          "b": "Le câble USB.",
+          "c": "L’interrupteur."
+        },
+        "explanation": "La leçon dit : « Ton arrêt, c’est l’interrupteur. Quand tu coupes, le bras retombe : rien sous le bras. » Un bouton du programme n’est pas un arrêt, et le câble USB sert seulement à envoyer un programme. Ce n’est pas grave : relis l’étape « Les règles du bras »."
+      },
+      "en": {
+        "prompt": "What is your stop?",
+        "choices": {
+          "a": "A button of the program.",
+          "b": "The USB cable.",
+          "c": "The switch."
+        },
+        "explanation": "The lesson says: “Your stop is the switch. When you switch off, the arm drops: nothing under the arm.” A button of the program is not a stop, and the USB cable is only used to send a program. That’s OK: read the “The arm’s rules” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Que peut attraper ton bras ?",
+        "choices": {
+          "a": "Le doigt d’un copain, pour jouer.",
+          "b": "Un objet de jeu léger.",
+          "c": "Une pile ou un aimant, parce qu’ils sont petits."
+        },
+        "explanation": "La leçon dit : « Le bras attrape seulement des objets de jeu légers. Jamais une partie du corps, ni nourriture, ni pile, ni aimant, ni objet pointu. » Un doigt est une partie du corps, et une pile ou un aimant sont dangereux pour un plus petit. Ce n’est pas grave : relis l’étape « Les règles du bras »."
+      },
+      "en": {
+        "prompt": "What may your arm grab?",
+        "choices": {
+          "a": "A friend’s finger, for fun.",
+          "b": "A light play object.",
+          "c": "A battery or a magnet, because they are small."
+        },
+        "explanation": "The lesson says: “The arm only grabs light play objects. Never a part of the body, no food, no battery, no magnet, no pointed object.” A finger is a part of the body, and a battery or a magnet is dangerous for a younger child. That’s OK: read the “The arm’s rules” step again."
+      }
+    }
+  ]
+}

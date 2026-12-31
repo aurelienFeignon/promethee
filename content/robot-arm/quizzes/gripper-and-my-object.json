@@ -1,0 +1,69 @@
+{
+  "module": "my-arm-moves",
+  "lesson": "gripper-and-my-object",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Quel angle notes-tu pour « fermée » ?",
+        "choices": {
+          "a": "Celui où l’écart a la largeur de ton objet.",
+          "b": "Le plus fermé possible, pour bien tenir.",
+          "c": "Celui où la pince grogne."
+        },
+        "explanation": "La leçon dit : « arrête-toi quand l’écart a la largeur de ton objet, et note « fermée ». » Plus fermé, la pince écraserait l’objet ; et si elle grogne, on met sur OFF. Ce n’est pas grave : relis l’étape « Mesurer la pince »."
+      },
+      "en": {
+        "prompt": "Which angle do you write down for “closed”?",
+        "choices": {
+          "a": "The one where the gap is as wide as your object.",
+          "b": "The most closed possible, to hold well.",
+          "c": "The one where the gripper growls."
+        },
+        "explanation": "The lesson says: “stop when the gap is as wide as your object, and write “closed”.” More closed, the gripper would crush the object; and if it growls, we switch to OFF. That’s OK: read the “Measure the gripper” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi tes deux angles deviennent-ils les bornes de la pince ?",
+        "choices": {
+          "a": "Pour qu’elle aille plus vite.",
+          "b": "Pour qu’elle ne se ferme pas plus loin que « fermée ».",
+          "c": "Pour qu’elle puisse attraper un doigt sans mal."
+        },
+        "explanation": "La leçon dit : « Avec tes deux angles pour bornes, elle ne se ferme pas plus loin que « fermée ». » Et : « La limite protège le servo, pas tes doigts : sur un doigt, la pince serrerait encore fort. » Les bornes ne changent pas la vitesse, et la pince n’attrape jamais un doigt. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "Why do your two angles become the gripper’s bounds?",
+        "choices": {
+          "a": "So that it goes faster.",
+          "b": "So that it does not close further than “closed”.",
+          "c": "So that it can grab a finger without hurting."
+        },
+        "explanation": "The lesson says: “With your two angles as bounds, it does not close further than “closed”.” And: “The limit protects the servo, not your fingers: on a finger, the gripper would still squeeze hard.” The bounds do not change the speed, and the gripper never grabs a finger. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pendant la mesure de la pince, où est ton objet ?",
+        "choices": {
+          "a": "Posé à côté de moi, hors du cercle : je compare de loin.",
+          "b": "Entre les mâchoires, pour bien mesurer.",
+          "c": "Dans ma main, au-dessus du cercle."
+        },
+        "explanation": "La leçon dit : « Ton objet reste posé à côté de toi, hors du cercle : tu compares de loin. » Et : « Sur ON, ni ta main ni l’objet entre les mâchoires. » Tenir l’objet au-dessus du cercle ferait entrer ta main dans la zone. Ce n’est pas grave : relis l’étape « Mesurer la pince »."
+      },
+      "en": {
+        "prompt": "While measuring the gripper, where is your object?",
+        "choices": {
+          "a": "Lying next to me, outside the circle: I compare from a distance.",
+          "b": "Between the jaws, to measure well.",
+          "c": "In my hand, above the circle."
+        },
+        "explanation": "The lesson says: “Your object stays next to you, outside the circle: you compare from a distance.” And: “On ON, neither your hand nor the object between the jaws.” Holding the object above the circle would put your hand in the zone. That’s OK: read the “Measure the gripper” step again."
+      }
+    }
+  ]
+}

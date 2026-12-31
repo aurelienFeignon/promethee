@@ -1,0 +1,69 @@
+{
+  "module": "servo-on-the-table",
+  "lesson": "wake-up",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que fait ton programme au démarrage ?",
+        "choices": {
+          "a": "Il dort : rien ne bouge avant A + B.",
+          "b": "Il envoie tous les servos à 0.",
+          "c": "Il envoie chaque servo à sa position de départ."
+        },
+        "explanation": "La leçon dit : « Au démarrage, ton programme dort. » Et : « Avant A + B, rien ne bouge. » C’est A + B qui envoie la position de départ, pas le démarrage, et rien n’envoie 0. Ce n’est pas grave : relis l’étape « Vérifier le résultat »."
+      },
+      "en": {
+        "prompt": "What does your program do at start-up?",
+        "choices": {
+          "a": "It sleeps: nothing moves before A + B.",
+          "b": "It sends all the servos to 0.",
+          "c": "It sends each servo to its start position."
+        },
+        "explanation": "The lesson says: “At start-up, your program sleeps.” And: “Before A + B, nothing moves.” It is A + B that sends the start position, not the start-up, and nothing sends 0. That’s OK: read the “Check the result” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Au réveil, pourquoi une pause entre deux servos ?",
+        "choices": {
+          "a": "Pour laisser à l’écran le temps de montrer le numéro.",
+          "b": "Pour que tous les servos bougent ensemble.",
+          "c": "Pour laisser finir chaque servo, l’un après l’autre."
+        },
+        "explanation": "La leçon dit : « La pause laisse finir chaque servo. » Et le réveil envoie la position de départ « à chaque servo, l’un après l’autre ». L’écran montre le numéro à la fin, après les servos, et avec la pause, ils ne bougent justement pas ensemble. Ce n’est pas grave : relis l’étape « Écrire le réveil »."
+      },
+      "en": {
+        "prompt": "At the wake-up, why a pause between two servos?",
+        "choices": {
+          "a": "To give the screen time to show the number.",
+          "b": "So that all the servos move together.",
+          "c": "To let each servo finish, one after the other."
+        },
+        "explanation": "The lesson says: “The pause lets each servo finish.” And the wake-up sends the start position “to each servo, one after the other”. The screen shows the number at the end, after the servos, and with the pause, they precisely do not move together. That’s OK: read the “Write the wake-up” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Où mets-tu un « si awake alors » ?",
+        "choices": {
+          "a": "Seulement dans le bloc A + B.",
+          "b": "Dans « toujours », dans A et dans B.",
+          "c": "Seulement dans « au démarrage »."
+        },
+        "explanation": "La leçon dit : « Mets un « si awake alors » (Logique) en haut de « toujours ». » Et : « Mets aussi un « si awake alors » autour du contenu de A, et un autre autour de celui de B. » Le bloc A + B, lui, a son « si non awake », et « au démarrage » met awake à faux. Ce n’est pas grave : relis l’étape « Rien ne bouge avant le réveil »."
+      },
+      "en": {
+        "prompt": "Where do you put an “if awake then”?",
+        "choices": {
+          "a": "Only in the A + B block.",
+          "b": "In “forever”, in A and in B.",
+          "c": "Only in “on start”."
+        },
+        "explanation": "The lesson says: “Put an “if awake then” (Logic) at the top of “forever”.” And: “Also put an “if awake then” around what is in A, and another one around what is in B.” The A + B block has its own “if not awake”, and “on start” sets awake to false. That’s OK: read the “Nothing moves before the wake-up” step again."
+      }
+    }
+  ]
+}

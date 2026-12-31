@@ -1,0 +1,69 @@
+{
+  "module": "servo-on-the-table",
+  "lesson": "prepare-the-shoulder",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "À quoi sert la variable axis ?",
+        "choices": {
+          "a": "Elle garde le numéro de l’articulation que A et B commandent : 1 la base, 2 l’épaule.",
+          "b": "Elle compte les appuis sur le logo.",
+          "c": "Elle règle la vitesse des servos."
+        },
+        "explanation": "La leçon dit : « La variable axis (en anglais, « axe ») garde le numéro de l’articulation que A et B commandent : 1 pour la base, 2 pour l’épaule. » Elle ne compte pas les appuis : après 2, elle revient à 1. Et la vitesse, c’est la pause. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "What is the axis variable for?",
+        "choices": {
+          "a": "It keeps the number of the joint that A and B control: 1 the base, 2 the shoulder.",
+          "b": "It counts the presses on the logo.",
+          "c": "It sets the servos’ speed."
+        },
+        "explanation": "The lesson says: “The axis variable keeps the number of the joint that A and B control: 1 for the base, 2 for the shoulder.” It does not count the presses: after 2, it goes back to 1. And the speed is the pause. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "L’écran montre 1. Tu touches le logo trois fois. Que montre l’écran ?",
+        "choices": {
+          "a": "3",
+          "b": "2",
+          "c": "4"
+        },
+        "explanation": "La leçon dit : « l’écran montre 1 ou 2, chacun son tour, et jamais 3 ». Après 1 vient 2, et après 2, le logo revient à 1 : trois appuis donnent 2, puis 1, puis 2. Il ne montre jamais 3 ni 4. Ce n’est pas grave : relis l’étape « Essayer dans le simulateur »."
+      },
+      "en": {
+        "prompt": "The screen shows 1. You touch the logo three times. What does the screen show?",
+        "choices": {
+          "a": "3",
+          "b": "2",
+          "c": "4"
+        },
+        "explanation": "The lesson says: “the screen shows 1 or 2, in turn, and never 3”. After 1 comes 2, and after 2, the logo goes back to 1: three touches give 2, then 1, then 2. It never shows 3 or 4. That’s OK: read the “Try it in the simulator” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu as dupliqué les blocs de la base pour l’épaule. Que changes-tu ?",
+        "choices": {
+          "a": "Rien : les copies sont déjà justes.",
+          "b": "Seulement le numéro du servo.",
+          "c": "Les menus : shoulderPos, shoulderTarget et Servo 2."
+        },
+        "explanation": "La leçon dit : « Puis change les menus : shoulderPos, shoulderTarget et Servo 2 ». Une copie garde les noms de la base : sans les changer, A et B pour l’épaule feraient bouger la base, ou le servo 1. Ce n’est pas grave : relis l’étape « Les branches de l’épaule »."
+      },
+      "en": {
+        "prompt": "You have duplicated the base’s blocks for the shoulder. What do you change?",
+        "choices": {
+          "a": "Nothing: the copies are already right.",
+          "b": "Only the servo number.",
+          "c": "The menus: shoulderPos, shoulderTarget and Servo 2."
+        },
+        "explanation": "The lesson says: “Then change the menus: shoulderPos, shoulderTarget and Servo 2”. A copy keeps the base’s names: without changing them, the shoulder’s branches would move the base, or servo 1. That’s OK: read the “The shoulder’s branches” step again."
+      }
+    }
+  ]
+}

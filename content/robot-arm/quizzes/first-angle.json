@@ -1,0 +1,69 @@
+{
+  "module": "servo-on-the-table",
+  "lesson": "first-angle",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Pourquoi reste-t-on entre 40 et 140 degrés ?",
+        "choices": {
+          "a": "À 0 et à 180, le servo peut forcer contre sa butée intérieure.",
+          "b": "Au-delà de 140, le servo tourne trop vite.",
+          "c": "Au-delà, le palonnier tombe."
+        },
+        "explanation": "La leçon dit : « On reste loin des bouts : à 0 et à 180, il peut forcer contre sa butée intérieure. » La vitesse ne dépend pas de l’angle, et le palonnier ne tombe pas : c’est le servo qui force. Ce n’est pas grave : relis l’étape « Objectif »."
+      },
+      "en": {
+        "prompt": "Why do we stay between 40 and 140 degrees?",
+        "choices": {
+          "a": "At 0 and at 180, the servo can push against its inner stop.",
+          "b": "Beyond 140, the servo turns too fast.",
+          "c": "Beyond that, the horn falls off."
+        },
+        "explanation": "The lesson says: “We stay away from the ends: at 0 and at 180, it can push against its inner stop.” The speed does not depend on the angle, and the horn does not fall off: it is the servo that pushes. That’s OK: read the “Goal” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Que fait le servo au démarrage, avant ton premier appui ?",
+        "choices": {
+          "a": "Il va à 180 degrés.",
+          "b": "Il ne reçoit aucun ordre.",
+          "c": "Il va à ton angle A."
+        },
+        "explanation": "La leçon dit : « au démarrage, le servo ne reçoit aucun ordre. » Ton angle A n’est envoyé que quand tu appuies sur A, et rien n’envoie 180. Ce n’est pas grave : relis l’étape « Écrire les deux angles »."
+      },
+      "en": {
+        "prompt": "What does the servo do at start-up, before your first press?",
+        "choices": {
+          "a": "It goes to 180 degrees.",
+          "b": "It gets no order.",
+          "c": "It goes to your angle A."
+        },
+        "explanation": "The lesson says: “at start-up, the servo gets no order.” Your angle A is only sent when you press A, and nothing sends 180. That’s OK: read the “Write the two angles” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Le servo grogne et vibre sans s’arrêter. Que fais-tu ?",
+        "choices": {
+          "a": "Je tiens le palonnier pour l’aider.",
+          "b": "J’appuie encore sur A.",
+          "c": "Je mets l’interrupteur sur OFF si je l’atteins sans approcher les doigts du palonnier, puis j’appelle l’adulte."
+        },
+        "explanation": "La leçon dit : « mets l’interrupteur sur OFF si tu l’atteins sans approcher les doigts du palonnier, puis appelle l’adulte. Sinon, recule et appelle l’adulte. » Et : « Ne le touche pas : il peut être chaud. » Tenir le palonnier ou appuyer encore le laisse forcer. On s’arrête là pour aujourd’hui, et ce n’est jamais ta faute. Ce n’est pas grave : relis l’étape « Sécurité : le servo qui bouge »."
+      },
+      "en": {
+        "prompt": "The servo growls and keeps vibrating. What do you do?",
+        "choices": {
+          "a": "I hold the horn to help it.",
+          "b": "I press A again.",
+          "c": "I switch to OFF if I can reach the switch without bringing my fingers near the horn, then I call the adult."
+        },
+        "explanation": "The lesson says: “switch to OFF if you can reach the switch without bringing your fingers near the horn, then call the adult. Otherwise, step back and call the adult.” And: “Do not touch it: it may be hot.” Holding the horn or pressing again lets it keep pushing. We stop there for today, and it is never your fault. That’s OK: read the “Safety: the moving servo” step again."
+      }
+    }
+  ]
+}

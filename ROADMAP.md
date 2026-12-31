@@ -211,6 +211,8 @@ Le 31/12, le parcours « Ma mini-borne d’arcade » (`content/pi-arcade/`, 23 l
 
 Le 31/12 aussi, le parcours « Les oiseaux de ma fenêtre » (`content/bird-feeder-camera/`, 20 leçons) suit le même chemin, sans publication ni figure. Ses cinq premières leçons se font sans caméra : mangeoire de fenêtre, hygiène, observation, clé d’identification, comptage national. Les quinze suivantes ajoutent la caméra du Pi 3 derrière la vitre fermée, sans réseau ni son, avec un tri des photos fait avec l’adulte. Cette partie caméra est retirée en entier si la règle « pas de caméra » du 28/12 est maintenue. Ses décisions par défaut (caméra, âge, nombre de leçons), ses essais réels et ses relectures santé sont listés dans son README.
 
+Le 31/12 encore, le parcours « Mon bras robot » (`content/robot-arm/`, 21 leçons) suit le même chemin, sans publication ni figure. L’enfant programme d’abord un servo nu en MakeCode (cible, pas de 1°, limite unique, réveil par A + B), puis monte un bras imprimé à quatre servos sur la carte Kitronik 5693 et 4 piles AA, trace la zone du bras, mesure ses butées et choisit son défi. L’interrupteur, hors du cercle, est le seul arrêt ; l’adulte pose les piles. Ses décisions par défaut (âge, 21 leçons, carte, modèle sous licence à lire), ses essais réels et ses relectures santé sont listés dans son README.
+
 | Tranche                                      | État                                           |
 | -------------------------------------------- | ---------------------------------------------- |
 | T0                                           | Rédigée, à relire par Aurélien                 |

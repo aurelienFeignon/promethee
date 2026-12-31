@@ -1,0 +1,69 @@
+{
+  "module": "build-my-arm",
+  "lesson": "build-base-and-arm",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Comment poses-tu le palonnier sur l’axe du servo ?",
+        "choices": {
+          "a": "Au cran le plus proche, sans tourner l’axe.",
+          "b": "Je tourne l’axe jusqu’à ce qu’il tombe bien.",
+          "c": "Je le colle pour qu’il tienne mieux."
+        },
+        "explanation": "La leçon dit : « enfonce l’axe dans son palonnier, au cran le plus proche, sans tourner l’axe. » Et : « Pas de cutter, de grattoir, de pince coupante, de perceuse ni de colle pour toi. » Tourner l’axe ferait perdre le milieu. Ce n’est pas grave : relis l’étape « Le servo de la base »."
+      },
+      "en": {
+        "prompt": "How do you fit the horn on the servo’s shaft?",
+        "choices": {
+          "a": "On the nearest notch, without turning the shaft.",
+          "b": "I turn the shaft until it fits nicely.",
+          "c": "I glue it so it holds better."
+        },
+        "explanation": "The lesson says: “push the shaft into its horn, on the nearest notch, without turning the shaft.” And: “No craft knife, scraper, side cutters, drill or glue for you.” Turning the shaft would lose the middle. That’s OK: read the “The base servo” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pendant le montage, où sont les piles ?",
+        "choices": {
+          "a": "Dans le boîtier, la carte sur ON.",
+          "b": "Retirées du boîtier, l’interrupteur sur OFF.",
+          "c": "Dans le boîtier, la carte sur OFF."
+        },
+        "explanation": "La leçon dit : « Aujourd’hui, les piles sont retirées du boîtier, et l’interrupteur est sur OFF. On ne visse jamais un palonnier sur un servo alimenté. » Même sur OFF, les piles restent hors du boîtier pendant le montage. Ce n’est pas grave : relis l’étape « Sécurité : sans piles, rien ne se tourne à la main »."
+      },
+      "en": {
+        "prompt": "While building, where are the batteries?",
+        "choices": {
+          "a": "In the holder, with the board on ON.",
+          "b": "Out of the holder, with the switch on OFF.",
+          "c": "In the holder, with the board on OFF."
+        },
+        "explanation": "The lesson says: “Today, the batteries are out of the holder, and the switch is set to OFF. A horn is never screwed onto a powered servo.” Even on OFF, the batteries stay out of the holder while building. That’s OK: read the “Safety: no batteries, nothing is turned by hand” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "À la fin, une vis manque dans le bol. Que fais-tu ?",
+        "choices": {
+          "a": "Rien : une vis de moins ne change rien.",
+          "b": "J’en prends une dans une autre boîte.",
+          "c": "Je la cherche avec l’adulte avant de ranger."
+        },
+        "explanation": "La leçon dit : « S’il en manque une, cherchez-la ensemble avant de ranger. » Une vis perdue peut être avalée par un plus petit : c’est pour ça qu’on compte. Ce n’est pas grave : relis l’étape « Ranger et se laver les mains »."
+      },
+      "en": {
+        "prompt": "At the end, a screw is missing from the bowl. What do you do?",
+        "choices": {
+          "a": "Nothing: one screw less changes nothing.",
+          "b": "I take one from another box.",
+          "c": "I look for it with the adult before tidying up."
+        },
+        "explanation": "The lesson says: “If one is missing, look for it together before tidying up.” A lost screw can be swallowed by a younger child: that is why we count. That’s OK: read the “Tidy up and wash your hands” step again."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "servo-on-the-table",
+  "lesson": "two-axes",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Le logo montre 1. Tu appuies sur B, et les deux servos bougent. Que fais-tu ?",
+        "choices": {
+          "a": "OFF, je le montre à l’adulte, et nous relisons la ligne « limiter » de l’épaule.",
+          "b": "J’appuie plus fort sur B.",
+          "c": "Je tiens le servo 2 avec la main pour qu’il reste en place."
+        },
+        "explanation": "La leçon dit : « Si le servo 2 bouge aussi, OFF, et montre-le à l’adulte : relisez ensemble la ligne « limiter » de l’épaule. » Si cette ligne garde un baseTarget, l’épaule suit la base. Appuyer plus fort ne change rien, et on ne tient jamais un servo qui bouge. Ce n’est pas grave : relis l’étape « Essayer »."
+      },
+      "en": {
+        "prompt": "The logo shows 1. You press B, and both servos move. What do you do?",
+        "choices": {
+          "a": "OFF, I show the adult, and we read the shoulder’s “constrain” line again.",
+          "b": "I press B harder.",
+          "c": "I hold servo 2 with my hand so that it stays in place."
+        },
+        "explanation": "The lesson says: “If servo 2 moves too, OFF, and show the adult: read the shoulder’s “constrain” line again together.” If this line keeps a baseTarget, the shoulder follows the base. Pressing harder changes nothing, and a moving servo is never held. That’s OK: read the “Try it” step again."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Combien de servos bougent en même temps ?",
+        "choices": {
+          "a": "Les deux, pour aller plus vite.",
+          "b": "Un seul à la fois.",
+          "c": "Aucun tant que le logo est touché."
+        },
+        "explanation": "La leçon dit : « Un seul servo bouge à la fois. » Et : « Jamais les deux ensemble. » Le logo choisit le numéro ; il n’arrête pas les servos. Ce n’est pas grave : relis l’étape « Vérifier le résultat »."
+      },
+      "en": {
+        "prompt": "How many servos move at the same time?",
+        "choices": {
+          "a": "Both, to go faster.",
+          "b": "Only one at a time.",
+          "c": "None while the logo is touched."
+        },
+        "explanation": "The lesson says: “Only one servo moves at a time.” And: “Never both together.” The logo chooses the axis; it does not stop the servos. That’s OK: read the “Check the result” step again."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Ton doigt est pris par un palonnier. Que fais-tu ?",
+        "choices": {
+          "a": "Je tire fort pour le sortir.",
+          "b": "J’appuie sur A pour faire reculer le servo.",
+          "c": "Je ne tire pas, je mets sur OFF si je l’atteins, et j’appelle l’adulte tout de suite."
+        },
+        "explanation": "La leçon dit : « Si ton doigt ou une mèche est pris par un palonnier : ne tire pas. Mets l’interrupteur sur OFF si tu l’atteins, et appelle l’adulte tout de suite. » Tirer peut blesser, et un bouton peut faire bouger le servo du mauvais côté. On s’arrête là pour aujourd’hui, et ce n’est jamais ta faute. Ce n’est pas grave : relis l’étape « Sécurité : les servos qui bougent »."
+      },
+      "en": {
+        "prompt": "Your finger is caught by a horn. What do you do?",
+        "choices": {
+          "a": "I pull hard to get it out.",
+          "b": "I press A to make the servo go back.",
+          "c": "I do not pull, I switch to OFF if I can reach it, and I call the adult straight away."
+        },
+        "explanation": "The lesson says: “If your finger or a lock of hair is caught by a horn: do not pull. Switch to OFF if you can reach the switch, and call the adult straight away.” Pulling can hurt, and a button can move the servo the wrong way. We stop there for today, and it is never your fault. That’s OK: read the “Safety: the moving servos” step again."
+      }
+    }
+  ]
+}
