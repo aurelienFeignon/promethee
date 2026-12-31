@@ -304,7 +304,7 @@ Chaque leçon porte son cadre complet, sans renvoi à une autre leçon : une ét
 - Eau de Javel diluée à 1 volume pour 9 volumes d’eau, par l’adulte seul, l’enfant dans une autre pièce, dans son flacon d’origine, sans la mélanger à un autre produit, puis rangée.
 - Une personne enceinte ou immunodéprimée ne lave pas la mangeoire.
 - Oiseau malade : 4 semaines sans nourrir, et les points d’eau retirés.
-- Oiseau mort : personne ne le touche ; l’adulte le signale au service départemental de l’OFB ou à la fédération départementale des chasseurs, qui disent s’il faut le ramasser et quoi faire du corps. Photo avec le téléphone, jamais avec le Pi, sans se pencher.
+- Oiseau mort : personne ne le touche ; l’adulte le signale au service départemental de l’OFB ou à la fédération départementale des chasseurs, qui disent s’il faut le ramasser et quoi faire du corps. Photo avec le téléphone, jamais avec le Pi, sans se pencher ; l’oiseau seul, sans personne ni numéro de rue.
 - Oiseau qui heurte la vitre : personne ne sort le toucher ; un centre de soins de la faune sauvage est appelé avant de lui apporter quoi que ce soit.
 
 **Nourriture.**
@@ -338,7 +338,7 @@ Chaque leçon porte son cadre complet, sans renvoi à une autre leçon : une ét
 
 **Le Pi n’est jamais allumé sans l’adulte.** Si la nappe n’est pas branchée au moment d’allumer, l’adulte débranche d’abord le câble micro-USB et la branche. En L20, si le tri suit la séance, le Pi reste allumé sur la table, sans rien déplacer ; sinon, il est posé loin de la fenêtre, caméra débranchée, Pi débranché, dans sa boîte.
 
-**Incidents du palier 1.** Ils sont écrits en deux étapes adultes, « les incidents du Pi » et « les incidents à la fenêtre », pour rester sous 4000 caractères. Comme au palier 0, ils couvrent la mangeoire tombée, l’oiseau qui heurte la vitre, les graines avalées, la chute, la Javel et l’allergie. La reprise vérifie aussi la porte du balcon fermée et verrouillée, les graines dans leur boîte fermée et la Javel rangée.
+**Incidents du palier 1.** À partir de L9, ils sont écrits en deux étapes adultes, « les incidents du Pi » et « les incidents à la fenêtre », pour rester sous 4000 caractères ; L7 a « les incidents » puis « les incidents à la fenêtre ». Comme au palier 0, ils couvrent la mangeoire tombée, l’oiseau qui heurte la vitre, les graines avalées, la chute, la Javel et l’allergie. La reprise vérifie aussi la porte du balcon fermée et verrouillée, les graines dans leur boîte fermée et la Javel rangée.
 
 **Électricité et Pi.**
 
@@ -377,7 +377,7 @@ Le bloc « Sécurité : la fenêtre, le Pi allumé et mes yeux » de l’enfant 
 
 ## Décisions à confirmer
 
-Ligne appliquée par défaut : 1A (palier 1 rédigé mais retiré si la règle « pas de caméra » est maintenue), 2A (`minAge` 11), 3A (Pi porté en pièce commune), 4A (mangeoire du commerce, seuls le cache et la jupe imprimés en PLA), 5A (pas de détection de mouvement), 6B (séance photo de 15 minutes au plus), 7A (comptage gardé dans le carnet), 8A (nombre de leçons), 9A (photos gardées jusqu’à fin mars), 10A (cache physique et test du cadre par l’adulte), 11A (`circuit.check` inchangé). C’est chaque fois l’option la plus prudente et réversible.
+Ligne appliquée par défaut : 1A (palier 1 rédigé mais retiré si la règle « pas de caméra » est maintenue), 2A (`minAge` 11), 3A (Pi porté en pièce commune), 4A (mangeoire du commerce, seuls le cache, la jupe et leur socle imprimés en PLA), 5A (pas de détection de mouvement), 6B (séance photo de 15 minutes au plus), 7A (comptage gardé dans le carnet), 8A (14 leçons visées, 20 après découpage : voir le point 2), 9A (photos gardées jusqu’à fin mars), 10A (cache physique et test du cadre par l’adulte), 11A (`circuit.check` inchangé). C’est chaque fois l’option la plus prudente et réversible.
 
 1. **Caméra (1A).** Le palier 1 reste non publié tant que la règle « pas de caméra » du 28/12 n’est pas levée par écrit.
 2. **20 leçons au lieu des 14 de la décision 8A.** La v1 en avait 15 ; quatre ont ensuite été découpées (voir « Leçons découpées »). Le palier 1 passe à environ 4 heures pour l’enfant, plus le temps de l’adulte (contrôle du cadre, transport, lavage).
