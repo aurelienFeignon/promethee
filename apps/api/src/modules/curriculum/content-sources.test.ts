@@ -193,7 +193,8 @@ describe('workshop courses safety frame', () => {
       firstLesson: 'meet-my-arm',
       maxMinutes: 20,
       minAge: 11,
-      // Every lesson carries the conduct, unpowered lessons included.
+      // The board and its batteries stay on the table: every lesson carries
+      // the conduct.
       conductExcept: [],
     },
   ])(
