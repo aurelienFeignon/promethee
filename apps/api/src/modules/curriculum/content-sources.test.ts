@@ -165,15 +165,7 @@ describe('workshop courses safety frame', () => {
       firstLesson: 'my-game-idea',
       maxMinutes: 20,
       minAge: 11,
-      // The Pi stays unplugged in these lessons (paper, printer, wiring):
-      // there, no conduct is needed.
-      conductExcept: [
-        'my-game-idea',
-        'squares-to-pixels',
-        'print-my-console',
-        'mount-my-buttons',
-        'wire-my-buttons',
-      ],
+      // Every lesson carries the conduct, even with the Pi unplugged.
     },
   ])(
     'keeps a safety step and a checkable result in every short lesson of $folder',

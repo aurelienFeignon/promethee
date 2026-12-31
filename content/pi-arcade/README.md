@@ -1,6 +1,6 @@
 # Ma mini-borne d’arcade (`pi-arcade`)
 
-Statut : **non publié**. Brouillon à relire par `pedagogy-reviewer`, `safety-reviewer` et `fact-checker` avant toute publication, et dont deux conduites d’urgence attendent une relecture santé (voir plus bas). La publication reste une décision d’Aurélien.
+Statut : **non publié, après relectures croisées (pédagogie, sécurité, faits).** Deux conduites d’urgence attendent une relecture santé (voir plus bas). La publication reste une décision d’Aurélien.
 
 L’enfant invente un petit jeu d’arcade original, le programme en Python avec Pygame Zero dans Thonny, sur le Raspberry Pi 3 et le Touch Display 2 du parcours « Mon générateur de tenues », puis le joue avec deux boutons d’arcade montés dans un pupitre imprimé en PLA. Le jeu n’a ni points, ni record, ni hasard, ni son, ni clignotement. Une manche dure un temps fixe, puis l’écran propose Jouer ou Arrêter, deux choix de même poids. Un minuteur de séance, présenté comme un rituel, rappelle la pause. C’est l’adulte qui tient la limite de 15 minutes.
 
@@ -87,13 +87,11 @@ Nouveauté et choix de chaque leçon :
 | 22  | Début de séance `session_start`, écran de pause                                                                            | Texte de pause                                             |
 | 23  | Pause de fin de séance, `>=`                                                                                               | Durée de séance (5, 10 ou 15 min) avec l’adulte            |
 
-### `conductExcept`
+### Conduite d’arrêt
 
-Dans les leçons où le Pi n’est pas branché, la conduite d’arrêt n’est pas exigée mot pour mot : `my-game-idea`, `squares-to-pixels`, `print-my-console`, `mount-my-buttons` et `wire-my-buttons`. Les 18 autres la contiennent, en français (« ne touche plus rien, éloigne-toi et appelle l’adulte ») et en anglais (« stop touching anything, move away and call the adult »).
+Les 23 leçons contiennent la conduite d’arrêt, même Pi débranché, en français (« ne touche plus rien, éloigne-toi et appelle l’adulte ») et en anglais (« stop touching anything, move away and call the adult »).
 
-Si le test « workshop courses safety frame » de `content-sources.test.ts` doit couvrir ce parcours, la ligne à ajouter est la suivante. La nouvelle leçon `gentle-end` est branchée : `conductExcept` ne change pas.
-
-`{ folder: 'pi-arcade', firstLesson: 'my-game-idea', maxMinutes: 20, minAge: 11, conductExcept: ['my-game-idea', 'squares-to-pixels', 'print-my-console', 'mount-my-buttons', 'wire-my-buttons'] }`
+Le test « workshop courses safety frame » de `apps/api/src/modules/curriculum/content-sources.test.ts` couvre ce parcours sans exception (`conductExcept` absent).
 
 ## Programme de référence
 
@@ -353,7 +351,6 @@ La conduite pour une pile bouton avalée reprend `my-first-print`.
 - Le test séparé des boutons (`buttons.py`, avec `when_pressed`) est retiré. Le premier allumage avec les fils se fait directement dans le jeu (leçon 9), avec la même conduite si rien ne bouge. Cela retire une leçon et la notion d’événement.
 - Il n’y a pas de `bounce_time` : les rebonds ne gênent pas `is_pressed`.
 - Pas de vérification par `circuit.check` : le montage de deux boutons ne correspond à aucun circuit connu du contrat.
-- L’adulte transporte le Pi hors de la chambre à chaque séance, fils retirés.
 - Les incidents tiennent en deux étapes adultes : les incidents, puis la reprise et la fiche d’urgence. Une seule étape dépassait les 4 000 caractères du schéma.
 - Le nom du jeu s’affiche dans la barre de titre (`TITLE`), plus dans la fenêtre : une ligne de moins à taper en leçon 2.
 - La règle « au moins une seconde entre deux changements d’écran ou de couleur » est tenue par le programme grâce à une leçon ajoutée, `gentle-end` (leçon 17). Elle ne tenait pas dans `one-round`, qui serait passée à environ 20,5 minutes : environ 140 caractères à taper. `import time` y arrive, et la leçon 22 ne le fait plus taper.
@@ -364,16 +361,12 @@ La conduite pour une pile bouton avalée reprend `my-first-print`.
 - **Réduire le parcours à 8 leçons** (vérification des faits) : écarté par l’arbitrage. La décision revient à Aurélien.
 - **Boîtier Dupont 2 × 3 ou 2 × 6** : non vérifié, noté seulement comme option dans les décisions à confirmer.
 - **S3 et pédagogie 8** (500 ms) : remplacés par la valeur unique de l’arbitrage, une seconde.
-- **Pédagogie 4** (pause d’écran « Arrête le programme avec Stop ») : sans objet, la leçon `test-my-buttons` n’existe plus.
 - **Pédagogie 6** (mot pour rejouer dans la leçon Jouer) : le choix du mot est dans `equal-choices`. `play-again` fait choisir entre Jouer et Arrêter à l’essai.
 - **Pédagogie suggestion 1** (retirer `elif`) : appliquée en leçon 14 et étendue à la leçon Jouer, où deux `if` suffisent puisque `exit()` ferme le jeu avant.
 - **C8** (essai de chauffe) : placé dans l’étape adulte de reprise et non dans la première étape, qui aurait dépassé 4 000 caractères. En v3, seuils compris, dans `one-round`, `gentle-end` et `time-for-a-break`.
 - **Contre-relecture sécurité B1** : appliquée avec `last_change` et un report d’`end_round` d’une seconde, dans une leçon ajoutée et non dans `one-round` (voir « Écarts »). Le contrôle d’`end_round` se place avant celui de la séance, pour que l’écran de pause respecte aussi la seconde.
 - **Contre-relecture sécurité S5** : la coupure est ajoutée à la phrase existante de `print-my-console` (« Brûlure, coupure même petite, ou quelque chose dans l’œil : je le dis tout de suite. ») plutôt qu’en phrase séparée, pour la durée.
 - **Contre-relecture sécurité S6** : en leçon 10, les réglages de l’adulte n’existent pas encore ; la consigne dit « Avec l’adulte, sous la ligne right_button = Button(13), écris les réglages de l’adulte et les tiens ».
-- **Contre-relecture sécurité S7** : le nombre exact de versions est 18 par langue (une par leçon qui modifie le programme), et non 22.
-- **Contre-relecture pédagogie B2** : en anglais, « by itself » remplace « alone ».
-- **Contre-relecture pédagogie C3** : les coupes de `print-my-console` en anglais sont celles proposées, plus trois petites (résumé, choix du PLA, objectif), pour tenir sous 18 minutes avec l’ajout de S5.
 - **Contre-relecture pédagogie, suggestion 7** (varier les questions de sécurité des quiz) : non appliquée. Les questions répétées gardent la même réponse et servent de rappel ; seuls les distracteurs sur la manche sont changés (C4).
 - **Contre-relecture sécurité v3, S2** (compter jusqu’à 2 avant Arrêter) : écartée par l’arbitrage, sur l’avis du relecteur. C’est une action de l’enfant, pas un changement fait par le programme.
 - **Contre-relecture sécurité v3, B1, choix « moment de l’essai »** : remplacé par le nom de la règle (pédagogie C2), selon l’arbitrage. Le moment de l’essai est fixe : le premier objet, à la vitesse 2 (v5).
@@ -405,8 +398,7 @@ La conduite pour une pile bouton avalée reprend `my-first-print`.
 8. **`TOUCH_COLOUR`** (120, 170, 230) : distincte, sans contraste violent (écart de luminance d’environ 0,06 d’après la relecture de sécurité).
 9. **Fermeture automatique** 30 secondes après la pause.
 10. **Une séance de jeu le jour d’une leçon** : autorisée si l’on refait la pause d’écran entre les deux. C’est la règle écrite ; à confirmer.
-11. **Ajout du parcours au test** « workshop courses safety frame », avec la ligne ci-dessus.
-12. **Transport à chaque séance** et recâblage : c’est un coût pour le parent et une source de fragilité, puisqu’`outfit-generator` installe le Pi dans la chambre.
+11. **Transport à chaque séance** et recâblage : c’est un coût pour le parent et une source de fragilité, puisqu’`outfit-generator` installe le Pi dans la chambre.
 
 ## À vérifier en séance réelle
 
