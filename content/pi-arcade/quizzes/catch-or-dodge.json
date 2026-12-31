@@ -1,0 +1,69 @@
+{
+  "module": "game-rules",
+  "lesson": "catch-or-dodge",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que se passe-t-il quand ton héros touche l’objet ?",
+        "choices": {
+          "a": "Un point s’ajoute en haut de l’écran.",
+          "b": "L’écran clignote pour fêter ça.",
+          "c": "L’objet repart en haut et ton héros change de couleur."
+        },
+        "explanation": "La leçon dit : « Touche l’objet : il repart en haut et ton héros change de couleur. » et « Aucun point : le jeu réagit, c’est tout. » Rien ne clignote : la couleur ne change jamais vite."
+      },
+      "en": {
+        "prompt": "What happens when your hero touches the thing?",
+        "choices": {
+          "a": "A point is added at the top of the screen.",
+          "b": "The screen flashes to celebrate.",
+          "c": "The thing goes back to the top and your hero changes colour."
+        },
+        "explanation": "The lesson says: “Touch the thing: it goes back to the top and your hero changes colour.” and “No points: the game reacts, that is all.” Nothing flashes: the colour never changes quickly."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Comment le jeu sait-il que le héros touche l’objet ?",
+        "choices": {
+          "a": "colliderect dit si les deux rectangles se touchent.",
+          "b": "Il compare la couleur du héros et celle de l’objet.",
+          "c": "Tu appuies sur un bouton quand ils se touchent."
+        },
+        "explanation": "La leçon dit : « colliderect dit si les rectangles se touchent. » Ton rond est dessiné dans son rectangle, thing. Les couleurs changent après la collision, elles ne la détectent pas, et tes boutons servent à bouger le héros."
+      },
+      "en": {
+        "prompt": "How does the game know that the hero touches the thing?",
+        "choices": {
+          "a": "colliderect says whether the two rectangles touch.",
+          "b": "It compares the hero’s colour and the thing’s colour.",
+          "c": "You press a button when they touch."
+        },
+        "explanation": "The lesson says: “colliderect says whether the rectangles touch.” Your circle is drawn inside its rectangle, thing. The colours change after the collision, they do not detect it, and your buttons are for moving the hero."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Le Pi est allumé et quelque chose sent bizarre. Que fais-tu ?",
+        "choices": {
+          "a": "Je débranche vite le bloc du Pi.",
+          "b": "Je ne touche plus rien, je m’éloigne et j’appelle l’adulte.",
+          "c": "J’éteins le Pi par le menu, puis je continue."
+        },
+        "explanation": "La leçon le dit : « ne touche plus rien, éloigne-toi et appelle l’adulte ». C’est l’adulte qui coupe. Débrancher le bloc, c’est toucher le secteur, et c’est toujours le geste de l’adulte. Continuer après une odeur bizarre, non : « On s’arrête là pour aujourd’hui. »"
+      },
+      "en": {
+        "prompt": "The Pi is on and something smells strange. What do you do?",
+        "choices": {
+          "a": "I quickly unplug the Pi’s power supply.",
+          "b": "I stop touching anything, move away and call the adult.",
+          "c": "I shut the Pi down from the menu, then I carry on."
+        },
+        "explanation": "The lesson says: “stop touching anything, move away and call the adult”. The adult switches off. Unplugging the power supply means touching mains power, and that is always the adult’s job. Carrying on after a strange smell, no: “We stop there for today.”"
+      }
+    }
+  ]
+}

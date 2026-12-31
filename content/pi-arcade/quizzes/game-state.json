@@ -1,0 +1,69 @@
+{
+  "module": "my-rounds",
+  "lesson": "game-state",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "À quoi sert la variable state ?",
+        "choices": {
+          "a": "Elle compte le temps qui reste.",
+          "b": "Elle dit l’état du jeu : il joue, ou la manche est finie.",
+          "c": "Elle garde le nombre de manches jouées."
+        },
+        "explanation": "La leçon dit : « La variable state dit l’état du jeu : il joue, ou la manche est finie. » Rien n’affiche ni ne compte le temps qui reste : c’est clock qui finit la manche. Et ton jeu ne compte pas les manches."
+      },
+      "en": {
+        "prompt": "What is the state variable for?",
+        "choices": {
+          "a": "It counts the time left.",
+          "b": "It says the game’s state: it is playing, or the round is over.",
+          "c": "It keeps the number of rounds played."
+        },
+        "explanation": "The lesson says: “The state variable says the game’s state: it is playing, or the round is over.” Nothing shows or counts the time left: clock ends the round. And your game does not count rounds."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que fait return dans if state != \"playing\": return ?",
+        "choices": {
+          "a": "Il relance la manche.",
+          "b": "Il ferme le jeu.",
+          "c": "Il arrête update() ici : plus rien ne bouge."
+        },
+        "explanation": "La leçon dit : « return arrête update() ici : plus rien ne bouge. » draw() continue de dessiner l’écran de fin. C’est exit() qui ferme le jeu, et rien ne relance la manche ici."
+      },
+      "en": {
+        "prompt": "What does return do in if state != \"playing\": return?",
+        "choices": {
+          "a": "It starts the round again.",
+          "b": "It closes the game.",
+          "c": "It stops update() here: nothing moves any more."
+        },
+        "explanation": "The lesson says: “return stops update() here: nothing moves any more.” draw() keeps drawing the end screen. It is exit() that closes the game, and nothing starts the round again here."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Un fil d’un bouton semble sorti de sa broche, Pi allumé. Que fais-tu ?",
+        "choices": {
+          "a": "Je le remets bien droit, sans forcer.",
+          "b": "Je finis d’abord mon essai, puis je le remets.",
+          "c": "Je ne touche plus rien, je m’éloigne et j’appelle l’adulte."
+        },
+        "explanation": "Pi allumé, tu ne touches pas les fils : « ne touche plus rien, éloigne-toi et appelle l’adulte ». L’adulte coupe, puis un fil ne se remet que Pi débranché. Le remettre toi-même, même doucement, ou après ton essai, c’est toucher un fil Pi branché : il pourrait toucher une autre broche."
+      },
+      "en": {
+        "prompt": "A button wire seems to have come off its pin, Pi on. What do you do?",
+        "choices": {
+          "a": "I put it back nice and straight, without forcing.",
+          "b": "I finish my try first, then I put it back.",
+          "c": "I stop touching anything, move away and call the adult."
+        },
+        "explanation": "With the Pi on, you do not touch the wires: “stop touching anything, move away and call the adult”. The adult switches off, then a wire only goes back with the Pi unplugged. Putting it back yourself, even gently, or after your try, means touching a wire with the Pi plugged in: it could touch another pin."
+      }
+    }
+  ]
+}

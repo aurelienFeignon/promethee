@@ -1,0 +1,69 @@
+{
+  "module": "my-console",
+  "lesson": "mount-my-buttons",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que se passe-t-il dans le microswitch quand tu appuies sur le bouton ?",
+        "choices": {
+          "a": "Il relie ses deux cosses.",
+          "b": "Il envoie du courant au Pi.",
+          "c": "Il allume une petite lumière."
+        },
+        "explanation": "La leçon dit : le microswitch « relie ses deux cosses quand tu appuies, et les sépare quand tu relâches ». Un bouton n’est qu’un contact : il n’envoie pas de courant, et tes boutons sont sans LED."
+      },
+      "en": {
+        "prompt": "What happens in the microswitch when you press the button?",
+        "choices": {
+          "a": "It joins its two terminals.",
+          "b": "It sends current to the Pi.",
+          "c": "It switches on a small light."
+        },
+        "explanation": "The lesson says: the microswitch “joins its two terminals when you press, and separates them when you let go”. A button is only a contact: it sends no current, and your buttons have no LED."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Sur quelles cosses enfiches-tu les deux fils d’un bouton ?",
+        "choices": {
+          "a": "COM et NC.",
+          "b": "NO et NC.",
+          "c": "COM et NO."
+        },
+        "explanation": "La leçon dit : « enfiche un fil sur COM et l’autre sur NO ». NO, normalement ouvert, se ferme quand on appuie. NC fait l’inverse : « S’il y a une troisième cosse, NC, elle ne sert pas. »"
+      },
+      "en": {
+        "prompt": "On which terminals do you push a button’s two wires?",
+        "choices": {
+          "a": "COM and NC.",
+          "b": "NO and NC.",
+          "c": "COM and NO."
+        },
+        "explanation": "The lesson says: “push one wire onto COM and the other onto NO”. NO, normally open, closes when you press. NC does the opposite: “If there is a third terminal, NC, it is not used.”"
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi tes fils de boutons ne sont-ils jamais rouges ?",
+        "choices": {
+          "a": "Parce que le rouge fatigue les yeux.",
+          "b": "Parce que le rouge est réservé au 5 V, que tes boutons ne touchent jamais.",
+          "c": "Parce que les fils rouges sont plus fragiles."
+        },
+        "explanation": "La leçon dit : « Le rouge est réservé au 5 V, que tes boutons ne touchent jamais. » Un fil rouge ferait croire qu’il va sur le 5 V. La couleur ne change ni la solidité du fil, ni rien pour les yeux : c’est un repère."
+      },
+      "en": {
+        "prompt": "Why are your button wires never red?",
+        "choices": {
+          "a": "Because red tires the eyes.",
+          "b": "Because red is kept for the 5 V, which your buttons never touch.",
+          "c": "Because red wires are more fragile."
+        },
+        "explanation": "The lesson says: “Red is kept for 5 V, which your buttons never touch.” A red wire would make people think it goes to the 5 V. The colour changes neither the wire’s strength, nor anything for the eyes: it is a marker."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "my-rounds",
+  "lesson": "stop-button",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que veut dire and dans if state == \"round_over\" and stop_button.is_pressed: ?",
+        "choices": {
+          "a": "Il faut la manche finie et ton bouton enfoncé.",
+          "b": "L’un des deux suffit.",
+          "c": "D’abord la manche finie, plus tard le bouton."
+        },
+        "explanation": "La leçon dit : « and veut dire et : il faut la manche finie et ton bouton enfoncé. » Les deux en même temps. Si l’un suffisait (or), un appui pendant la manche fermerait le jeu."
+      },
+      "en": {
+        "prompt": "What does and mean in if state == \"round_over\" and stop_button.is_pressed:?",
+        "choices": {
+          "a": "The round must be over and your button held down.",
+          "b": "One of the two is enough.",
+          "c": "First the round over, later the button."
+        },
+        "explanation": "The lesson says: “and means both must be true: the round must be over and your button held down.” Both at the same time. If one were enough (or), a press during the round would close the game."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Ton bouton Arrêter est à droite. Où écris-tu le mot Arrêter ?",
+        "choices": {
+          "a": "Toujours à 120 : c’est sa place.",
+          "b": "Au milieu, à 300.",
+          "c": "À 480, au-dessus du bouton droit."
+        },
+        "explanation": "La leçon dit : « Bouton Arrêter à droite : écris 480 au lieu de 120. » Le mot doit être au-dessus de son bouton. 120 est au-dessus du bouton gauche ; 300 est le milieu, où est le texte de fin."
+      },
+      "en": {
+        "prompt": "Your Stop button is on the right. Where do you write the word Stop?",
+        "choices": {
+          "a": "Always at 120: that is its place.",
+          "b": "In the middle, at 300.",
+          "c": "At 480, above the right button."
+        },
+        "explanation": "The lesson says: “Stop button on the right: write 480 instead of 120.” The word must be above its button. 120 is above the left button; 300 is the middle, where the end text is."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Le Pi est allumé et quelque chose sent bizarre. Que fais-tu ?",
+        "choices": {
+          "a": "Je débranche vite le bloc du Pi.",
+          "b": "Je ne touche plus rien, je m’éloigne et j’appelle l’adulte.",
+          "c": "J’éteins le Pi par le menu, puis je continue."
+        },
+        "explanation": "La leçon le dit : « ne touche plus rien, éloigne-toi et appelle l’adulte ». C’est l’adulte qui coupe. Débrancher le bloc, c’est toucher le secteur, et c’est toujours le geste de l’adulte. Continuer après une odeur bizarre, non : « On s’arrête là pour aujourd’hui. »"
+      },
+      "en": {
+        "prompt": "The Pi is on and something smells strange. What do you do?",
+        "choices": {
+          "a": "I quickly unplug the Pi’s power supply.",
+          "b": "I stop touching anything, move away and call the adult.",
+          "c": "I shut the Pi down from the menu, then I carry on."
+        },
+        "explanation": "The lesson says: “stop touching anything, move away and call the adult”. The adult switches off. Unplugging the power supply means touching mains power, and that is always the adult’s job. Carrying on after a strange smell, no: “We stop there for today.”"
+      }
+    }
+  ]
+}

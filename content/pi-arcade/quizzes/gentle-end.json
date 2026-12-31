@@ -1,0 +1,69 @@
+{
+  "module": "my-rounds",
+  "lesson": "gentle-end",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que donne time.monotonic() ?",
+        "choices": {
+          "a": "Des secondes qui avancent toujours.",
+          "b": "L’heure qu’il est, en heures et minutes.",
+          "c": "Le temps qui reste avant la pause."
+        },
+        "explanation": "La leçon dit : « time.monotonic() compte des secondes qui avancent toujours. » last_change garde celles du dernier changement de couleur. Ce n’est pas l’heure de la pendule, et rien ne compte le temps qui reste."
+      },
+      "en": {
+        "prompt": "What does time.monotonic() give?",
+        "choices": {
+          "a": "Seconds that always go forward.",
+          "b": "The time of day, in hours and minutes.",
+          "c": "The time left before the break."
+        },
+        "explanation": "The lesson says: “time.monotonic() counts seconds that always go forward.” last_change keeps the ones of the last colour change. It is not the clock time, and nothing counts the time left."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Ton héros change de couleur une demi-seconde avant la fin de la manche. Que fait end_round ?",
+        "choices": {
+          "a": "Elle montre tout de suite l’écran de fin.",
+          "b": "Elle remet la couleur d’avant, puis montre l’écran de fin.",
+          "c": "Elle attend une seconde de plus avant l’écran de fin."
+        },
+        "explanation": "La leçon dit : « Si la couleur a changé il y a moins d’une seconde, end_round attend une seconde de plus ». Montrer l’écran de fin tout de suite ferait deux changements en une demi-seconde. Remettre l’ancienne couleur serait un changement de plus, juste avant l’écran de fin."
+      },
+      "en": {
+        "prompt": "Your hero changes colour half a second before the end of the round. What does end_round do?",
+        "choices": {
+          "a": "It shows the end screen straight away.",
+          "b": "It puts the old colour back, then shows the end screen.",
+          "c": "It waits one more second before the end screen."
+        },
+        "explanation": "The lesson says: “If the colour changed less than one second ago, end_round waits one more second”. Showing the end screen straight away would make two changes in half a second. Putting the old colour back would be one more change, just before the end screen."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Un fil d’un bouton semble sorti de sa broche, Pi allumé. Que fais-tu ?",
+        "choices": {
+          "a": "Je le remets bien droit, sans forcer.",
+          "b": "Je finis d’abord mon essai, puis je le remets.",
+          "c": "Je ne touche plus rien, je m’éloigne et j’appelle l’adulte."
+        },
+        "explanation": "Pi allumé, tu ne touches pas les fils : « ne touche plus rien, éloigne-toi et appelle l’adulte ». L’adulte coupe, puis un fil ne se remet que Pi débranché. Le remettre toi-même, même doucement, ou après ton essai, c’est toucher un fil Pi branché : il pourrait toucher une autre broche."
+      },
+      "en": {
+        "prompt": "A button wire seems to have come off its pin, Pi on. What do you do?",
+        "choices": {
+          "a": "I put it back nice and straight, without forcing.",
+          "b": "I finish my try first, then I put it back.",
+          "c": "I stop touching anything, move away and call the adult."
+        },
+        "explanation": "With the Pi on, you do not touch the wires: “stop touching anything, move away and call the adult”. The adult switches off, then a wire only goes back with the Pi unplugged. Putting it back yourself, even gently, or after your try, means touching a wire with the Pi plugged in: it could touch another pin."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "replay-and-break",
+  "lesson": "play-again",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Que fait start_round() ?",
+        "choices": {
+          "a": "Elle ferme le jeu.",
+          "b": "Elle remet le jeu en état playing, fait tomber un objet et relance le minuteur de la manche.",
+          "c": "Elle affiche Manche finie."
+        },
+        "explanation": "start_round() contient « state = \"playing\" », drop_thing() et clock.schedule(end_round, ROUND_SECONDS) : une nouvelle manche. C’est exit() qui ferme le jeu, et end_round qui fait passer à Manche finie."
+      },
+      "en": {
+        "prompt": "What does start_round() do?",
+        "choices": {
+          "a": "It closes the game.",
+          "b": "It puts the game back in the playing state, drops a thing and starts the round’s timer again.",
+          "c": "It shows Round over."
+        },
+        "explanation": "start_round() holds “state = \"playing\"”, drop_thing() and clock.schedule(end_round, ROUND_SECONDS): a new round. It is exit() that closes the game, and end_round that switches to Round over."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Un fil d’un bouton semble sorti de sa broche, Pi allumé. Que fais-tu ?",
+        "choices": {
+          "a": "Je le remets bien droit, sans forcer.",
+          "b": "Je finis d’abord mon essai, puis je le remets.",
+          "c": "Je ne touche plus rien, je m’éloigne et j’appelle l’adulte."
+        },
+        "explanation": "Pi allumé, tu ne touches pas les fils : « ne touche plus rien, éloigne-toi et appelle l’adulte ». L’adulte coupe, puis un fil ne se remet que Pi débranché. Le remettre toi-même, même doucement, ou après ton essai, c’est toucher un fil Pi branché : il pourrait toucher une autre broche."
+      },
+      "en": {
+        "prompt": "A button wire seems to have come off its pin, Pi on. What do you do?",
+        "choices": {
+          "a": "I put it back nice and straight, without forcing.",
+          "b": "I finish my try first, then I put it back.",
+          "c": "I stop touching anything, move away and call the adult."
+        },
+        "explanation": "With the Pi on, you do not touch the wires: “stop touching anything, move away and call the adult”. The adult switches off, then a wire only goes back with the Pi unplugged. Putting it back yourself, even gently, or after your try, means touching a wire with the Pi plugged in: it could touch another pin."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Tu appuies sur Arrêter et sur Jouer en même temps. Que se passe-t-il ?",
+        "choices": {
+          "a": "Le jeu se ferme : exit() passe avant la ligne de Jouer.",
+          "b": "Une nouvelle manche commence.",
+          "c": "Le jeu attend que tu choisisses un seul bouton."
+        },
+        "explanation": "La leçon dit : « Si tu appuies sur Arrêter, exit() ferme le jeu avant cette ligne. » La ligne d’Arrêter est au-dessus de celle de Jouer, donc la manche ne recommence pas. Le jeu n’attend pas : exit() agit tout de suite."
+      },
+      "en": {
+        "prompt": "You press Stop and Play at the same time. What happens?",
+        "choices": {
+          "a": "The game closes: exit() comes before the Play line.",
+          "b": "A new round starts.",
+          "c": "The game waits for you to choose a single button."
+        },
+        "explanation": "The lesson says: “If you press Stop, exit() closes the game before this line.” The Stop line is above the Play line, so the round does not start again. The game does not wait: exit() acts straight away."
+      }
+    }
+  ]
+}

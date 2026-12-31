@@ -1,0 +1,69 @@
+{
+  "module": "replay-and-break",
+  "lesson": "time-for-a-break",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi ce minuteur est-il un rituel, et pas un verrou ?",
+        "choices": {
+          "a": "Parce qu’il ne marche que si l’adulte appuie sur un bouton.",
+          "b": "Parce qu’il compte à rebours à l’écran.",
+          "c": "Parce que relancer le programme le contournerait : ce qui compte, c’est la règle avec l’adulte."
+        },
+        "explanation": "La leçon dit : « C’est un rituel, pas un verrou : relancer le programme le contournerait. » La durée se choisit avec l’adulte. Il n’y a aucun compte à rebours (« Pas de compte à rebours : l’écran reste calme. »), et la pause arrive sans bouton."
+      },
+      "en": {
+        "prompt": "Why is this timer a ritual, and not a lock?",
+        "choices": {
+          "a": "Because it only works if the adult presses a button.",
+          "b": "Because it counts down on the screen.",
+          "c": "Because running the program again would get round it: what counts is the rule with the adult."
+        },
+        "explanation": "The lesson says: “It is a ritual, not a lock: running the program again would get round it.” The length is chosen with the adult. There is no countdown (“No countdown: the screen stays calm.”), and the break comes without a button."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Quelle durée de séance peux-tu choisir avec l’adulte ?",
+        "choices": {
+          "a": "5, 10 ou 15 minutes, jamais plus.",
+          "b": "30 minutes, si la séance est bien partie.",
+          "c": "Autant de minutes que de manches gagnées."
+        },
+        "explanation": "La leçon dit : « Choisis avec l’adulte la durée de ta séance : 5, 10 ou 15 minutes, jamais plus. » 30 minutes, c’est plus que 15, et ton jeu ne compte ni victoires ni points. La pause attend la fin de la manche en cours : c’est l’adulte qui regarde l’heure."
+      },
+      "en": {
+        "prompt": "Which session length can you choose with the adult?",
+        "choices": {
+          "a": "5, 10 or 15 minutes, never more.",
+          "b": "30 minutes, if the session is going well.",
+          "c": "As many minutes as rounds won."
+        },
+        "explanation": "The lesson says: “Choose your session length with the adult: 5, 10 or 15 minutes, never more.” 30 minutes is more than 15, and your game counts neither wins nor points. The break waits for the end of the current round: the adult is the one who watches the time."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Un fil d’un bouton semble sorti de sa broche, Pi allumé. Que fais-tu ?",
+        "choices": {
+          "a": "Je le remets bien droit, sans forcer.",
+          "b": "Je finis d’abord mon essai, puis je le remets.",
+          "c": "Je ne touche plus rien, je m’éloigne et j’appelle l’adulte."
+        },
+        "explanation": "Pi allumé, tu ne touches pas les fils : « ne touche plus rien, éloigne-toi et appelle l’adulte ». L’adulte coupe, puis un fil ne se remet que Pi débranché. Le remettre toi-même, même doucement, ou après ton essai, c’est toucher un fil Pi branché : il pourrait toucher une autre broche."
+      },
+      "en": {
+        "prompt": "A button wire seems to have come off its pin, Pi on. What do you do?",
+        "choices": {
+          "a": "I put it back nice and straight, without forcing.",
+          "b": "I finish my try first, then I put it back.",
+          "c": "I stop touching anything, move away and call the adult."
+        },
+        "explanation": "With the Pi on, you do not touch the wires: “stop touching anything, move away and call the adult”. The adult switches off, then a wire only goes back with the Pi unplugged. Putting it back yourself, even gently, or after your try, means touching a wire with the Pi plugged in: it could touch another pin."
+      }
+    }
+  ]
+}

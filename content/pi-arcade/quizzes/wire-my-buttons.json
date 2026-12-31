@@ -1,0 +1,69 @@
+{
+  "module": "my-console",
+  "lesson": "wire-my-buttons",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Quand poses-tu les fils sur le connecteur du Pi ?",
+        "choices": {
+          "a": "Pi allumé, pour voir tout de suite si ça marche.",
+          "b": "Pi éteint et son câble micro-USB débranché.",
+          "c": "Pi éteint par le menu, câble encore branché."
+        },
+        "explanation": "La règle est : « On ne pose et on ne retire jamais un fil Pi branché. » Éteint par le menu ne suffit pas : le câble micro-USB doit être débranché, l’adulte te le montre. Pi allumé, un fil mal posé pourrait le détruire."
+      },
+      "en": {
+        "prompt": "When do you place the wires on the Pi’s header?",
+        "choices": {
+          "a": "Pi on, to see straight away if it works.",
+          "b": "Pi off and its micro-USB cable unplugged.",
+          "c": "Pi shut down from the menu, cable still plugged in."
+        },
+        "explanation": "The rule is: “We never place or remove a wire with the Pi plugged in.” Shut down from the menu is not enough: the micro-USB cable must be unplugged, the adult shows it to you. With the Pi on, a badly placed wire could destroy it."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi ne pose-t-on jamais un fil ailleurs que sur les broches 29, 30, 33 et 34 ?",
+        "choices": {
+          "a": "Parce que les autres broches sont trop petites pour une prise Dupont.",
+          "b": "Parce que les autres broches sont réservées à l’écran tactile.",
+          "c": "Parce que plus haut, des broches portent le 3,3 V et le 5 V."
+        },
+        "explanation": "La leçon dit : « Plus haut sur le connecteur, des broches portent le 3,3 V (1 et 17) et le 5 V (2 et 4). Un fil entre le 5 V et le 3,3 V, ou entre le 5 V et une broche GPIO, détruit le Pi pour de bon. » Toutes les broches ont la même taille, et l’écran n’utilise que les broches 2 et 6."
+      },
+      "en": {
+        "prompt": "Why do we never place a wire anywhere but pins 29, 30, 33 and 34?",
+        "choices": {
+          "a": "Because the other pins are too small for a Dupont plug.",
+          "b": "Because the other pins are kept for the touch screen.",
+          "c": "Because higher up, some pins carry 3.3 V and 5 V."
+        },
+        "explanation": "The lesson says: “Higher up the header, some pins carry 3.3 V (1 and 17) and 5 V (2 and 4). A wire between 5 V and 3.3 V, or between 5 V and a GPIO pin, destroys the Pi for good.” All the pins are the same size, and the screen only uses pins 2 and 6."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Sur quelles broches va le bouton gauche ?",
+        "choices": {
+          "a": "29 (GPIO 5) et 30 (GND).",
+          "b": "5 et 6, comme GPIO 5.",
+          "c": "33 (GPIO 13) et 34 (GND)."
+        },
+        "explanation": "Ton plan dit : « bouton gauche, 29 et 30 ; bouton droit, 33 et 34 » et « 29 = GPIO 5 ». 33 et 34, c’est le bouton droit. Les broches 5 et 6 sont en haut : le numéro GPIO n’est pas le numéro de broche."
+      },
+      "en": {
+        "prompt": "Which pins does the left button go on?",
+        "choices": {
+          "a": "29 (GPIO 5) and 30 (GND).",
+          "b": "5 and 6, like GPIO 5.",
+          "c": "33 (GPIO 13) and 34 (GND)."
+        },
+        "explanation": "Your plan says: “left button, 29 and 30; right button, 33 and 34” and “29 = GPIO 5”. 33 and 34 are the right button. Pins 5 and 6 are at the top: the GPIO number is not the pin number."
+      }
+    }
+  ]
+}

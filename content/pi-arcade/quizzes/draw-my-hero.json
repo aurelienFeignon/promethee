@@ -1,0 +1,69 @@
+{
+  "module": "first-screen",
+  "lesson": "draw-my-hero",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que disent les quatre nombres de Rect(240, 840, 120, 60) ?",
+        "choices": {
+          "a": "x, y, largeur, hauteur.",
+          "b": "Les coins gauche, droit, haut et bas.",
+          "c": "La couleur et la taille du héros."
+        },
+        "explanation": "La leçon dit : « Un Rect est un rectangle : x, y, largeur, hauteur. » Le héros a donc son coin en haut à gauche en (240, 840) et mesure 120 × 60 pixels. La couleur est donnée à part, dans draw()."
+      },
+      "en": {
+        "prompt": "What do the four numbers of Rect(240, 840, 120, 60) say?",
+        "choices": {
+          "a": "x, y, width, height.",
+          "b": "The left, right, top and bottom corners.",
+          "c": "The hero’s colour and size."
+        },
+        "explanation": "The lesson says: “A Rect is a rectangle: x, y, width, height.” So the hero has its top left corner at (240, 840) and is 120 × 60 pixels. The colour is given separately, in draw()."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Quelle taille a le rond de ton objet ?",
+        "choices": {
+          "a": "Un rayon de 60 pixels, comme un carreau.",
+          "b": "Un rayon de 120 pixels, comme le héros.",
+          "c": "Un rayon de 30 pixels, au centre de thing."
+        },
+        "explanation": "La leçon dit : « Le rond a pour centre celui de thing et un rayon de 30 pixels. » Un rayon de 30 donne un rond de 60 pixels de large : il tient dans son carreau. Avec 60 de rayon, il déborderait."
+      },
+      "en": {
+        "prompt": "How big is your thing’s circle?",
+        "choices": {
+          "a": "A radius of 60 pixels, like a square.",
+          "b": "A radius of 120 pixels, like the hero.",
+          "c": "A radius of 30 pixels, at the centre of thing."
+        },
+        "explanation": "The lesson says: “The circle has thing’s centre as its centre and a radius of 30 pixels.” A radius of 30 gives a circle 60 pixels wide: it fits in its square. With a radius of 60, it would spill over."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pendant la leçon, tu as mal aux yeux ou à la tête. Que fais-tu ?",
+        "choices": {
+          "a": "Je rapproche l’écran pour mieux voir.",
+          "b": "Je finis d’abord ma ligne de code.",
+          "c": "On s’arrête."
+        },
+        "explanation": "La leçon dit : « Mal aux yeux, à la tête ou au dos : on s’arrête. » Rapprocher l’écran fatigue plus les yeux : il reste à une longueur de bras. Finir ta ligne peut attendre."
+      },
+      "en": {
+        "prompt": "During the lesson, your eyes or your head hurt. What do you do?",
+        "choices": {
+          "a": "I bring the screen closer to see better.",
+          "b": "I finish my line of code first.",
+          "c": "We stop."
+        },
+        "explanation": "The lesson says: “Sore eyes, head or back: we stop.” Bringing the screen closer tires your eyes more: it stays at arm’s length. Your line can wait."
+      }
+    }
+  ]
+}

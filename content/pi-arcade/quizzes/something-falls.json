@@ -1,0 +1,69 @@
+{
+  "module": "game-rules",
+  "lesson": "something-falls",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Tu écris THING_SPEED = 20. À quelle vitesse tombe l’objet ?",
+        "choices": {
+          "a": "20 pixels par image.",
+          "b": "8 pixels par image, la limite de l’adulte.",
+          "c": "Il ne tombe plus : le programme s’arrête."
+        },
+        "explanation": "La leçon dit : « min() garde le plus petit des deux nombres : jamais plus de 8 pixels par image. » Le plus petit de 20 et 8 est 8. Le programme ne s’arrête pas : il garde la limite."
+      },
+      "en": {
+        "prompt": "You write THING_SPEED = 20. How fast does the thing fall?",
+        "choices": {
+          "a": "20 pixels per picture.",
+          "b": "8 pixels per picture, the adult’s limit.",
+          "c": "It no longer falls: the program stops."
+        },
+        "explanation": "The lesson says: “min() keeps the smaller of the two numbers: never more than 8 pixels per picture.” The smaller of 20 and 8 is 8. The program does not stop: it keeps the limit."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que fait Python d’une ligne qui commence par # ?",
+        "choices": {
+          "a": "Il l’affiche à l’écran du jeu.",
+          "b": "Il la lit comme un réglage de l’adulte.",
+          "c": "Il ne la lit pas : c’est un commentaire."
+        },
+        "explanation": "La leçon dit : « Une ligne qui commence par # est un commentaire : Python ne la lit pas. » # Adult settings sert aux personnes qui lisent le programme ; le réglage lui-même est la ligne MAX_THING_SPEED = 8. Rien ne s’affiche dans le jeu."
+      },
+      "en": {
+        "prompt": "What does Python do with a line that starts with #?",
+        "choices": {
+          "a": "It shows it on the game screen.",
+          "b": "It reads it as an adult setting.",
+          "c": "It does not read it: it is a comment."
+        },
+        "explanation": "The lesson says: “A line that starts with # is a comment: Python does not read it.” # Adult settings is for the people who read the program; the setting itself is the MAX_THING_SPEED = 8 line. Nothing is shown in the game."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "À la fin de la leçon, que fais-tu avant d’éteindre ?",
+        "choices": {
+          "a": "Je me lève et je regarde au loin, à 6 mètres ou plus, pendant 20 secondes.",
+          "b": "Je relance le jeu une dernière fois.",
+          "c": "Je ferme les yeux devant l’écran pendant 20 secondes."
+        },
+        "explanation": "La pause d’écran dit : « Lève-toi et regarde au loin, à 6 mètres ou plus, pendant 20 secondes. » Regarder loin repose les yeux, qui ont regardé de près. Les fermer devant l’écran, assis, ne fait ni se lever ni regarder loin. Relancer le jeu, c’est encore de l’écran."
+      },
+      "en": {
+        "prompt": "At the end of the lesson, what do you do before shutting down?",
+        "choices": {
+          "a": "I stand up and look far away, 6 metres or more, for 20 seconds.",
+          "b": "I run the game one last time.",
+          "c": "I close my eyes in front of the screen for 20 seconds."
+        },
+        "explanation": "The screen break says: “Stand up and look far away, 6 metres or more, for 20 seconds.” Looking far rests the eyes, which have been looking close up. Closing them in front of the screen, sitting down, is neither standing up nor looking far. Running the game again is still screen time."
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "module": "replay-and-break",
+  "lesson": "break-screen",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Ton écran de pause montre-t-il le temps qui reste ?",
+        "choices": {
+          "a": "Oui, un compte à rebours de 30 secondes.",
+          "b": "Oui, les minutes de séance qui restent.",
+          "c": "Non : c’est un écran de pause calme, sans compte à rebours."
+        },
+        "explanation": "L’objectif de la leçon : « un écran de pause calme, sans compte à rebours ». Un compte à rebours presse et pousse à regarder l’écran. Ton écran dit seulement ton texte de pause."
+      },
+      "en": {
+        "prompt": "Does your break screen show the time left?",
+        "choices": {
+          "a": "Yes, a 30-second countdown.",
+          "b": "Yes, the session minutes left.",
+          "c": "No: it is a calm break screen, with no countdown."
+        },
+        "explanation": "The lesson’s goal: “a calm break screen, with no countdown”. A countdown hurries you and pushes you to watch the screen. Your screen only says your break text."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pour essayer ton écran de pause, où écris-tu state = \"pause\" ?",
+        "choices": {
+          "a": "Tout en haut, dans la ligne state = \"playing\" au bord gauche.",
+          "b": "Dans start_round(), à la place de state = \"playing\".",
+          "c": "Dans draw(), sous la ligne screen.fill."
+        },
+        "explanation": "La leçon dit : « Pour essayer, dans start_round(), change state = \"playing\" en state = \"pause\" ». Tout en bas, start_round() remet state = \"playing\" juste avant le lancement : changer la ligne du haut ne changerait rien. Dans draw(), on lit state, on ne le change pas."
+      },
+      "en": {
+        "prompt": "To try your break screen, where do you write state = \"pause\"?",
+        "choices": {
+          "a": "At the top, in the state = \"playing\" line at the left edge.",
+          "b": "In start_round(), instead of state = \"playing\".",
+          "c": "In draw(), under the screen.fill line."
+        },
+        "explanation": "The lesson says: “To try, in start_round(), change state = \"playing\" into state = \"pause\"”. At the very bottom, start_round() sets state = \"playing\" again just before the game starts: changing the top line would change nothing. draw() reads state, it does not change it."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Un fil d’un bouton semble sorti de sa broche, Pi allumé. Que fais-tu ?",
+        "choices": {
+          "a": "Je le remets bien droit, sans forcer.",
+          "b": "Je finis d’abord mon essai, puis je le remets.",
+          "c": "Je ne touche plus rien, je m’éloigne et j’appelle l’adulte."
+        },
+        "explanation": "Pi allumé, tu ne touches pas les fils : « ne touche plus rien, éloigne-toi et appelle l’adulte ». L’adulte coupe, puis un fil ne se remet que Pi débranché. Le remettre toi-même, même doucement, ou après ton essai, c’est toucher un fil Pi branché : il pourrait toucher une autre broche."
+      },
+      "en": {
+        "prompt": "A button wire seems to have come off its pin, Pi on. What do you do?",
+        "choices": {
+          "a": "I put it back nice and straight, without forcing.",
+          "b": "I finish my try first, then I put it back.",
+          "c": "I stop touching anything, move away and call the adult."
+        },
+        "explanation": "With the Pi on, you do not touch the wires: “stop touching anything, move away and call the adult”. The adult switches off, then a wire only goes back with the Pi unplugged. Putting it back yourself, even gently, or after your try, means touching a wire with the Pi plugged in: it could touch another pin."
+      }
+    }
+  ]
+}

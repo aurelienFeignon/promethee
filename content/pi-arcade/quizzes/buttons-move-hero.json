@@ -1,0 +1,69 @@
+{
+  "module": "my-buttons",
+  "lesson": "buttons-move-hero",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi écrit-on Button(5) et pas Button(29) ?",
+        "choices": {
+          "a": "Parce que la broche 29 est la masse.",
+          "b": "Parce que gpiozero compte en numéros GPIO, et la broche 29 est GPIO 5.",
+          "c": "Parce que Button() n’accepte que des nombres plus petits que 10."
+        },
+        "explanation": "La leçon dit : « Button(5) veut dire GPIO 5, pas la broche 5 : gpiozero compte en numéros GPIO. » La broche 29 est GPIO 5 ; la masse est la broche 30. Le bouton droit est Button(13) : le nombre peut dépasser 10."
+      },
+      "en": {
+        "prompt": "Why do we write Button(5) and not Button(29)?",
+        "choices": {
+          "a": "Because pin 29 is ground.",
+          "b": "Because gpiozero counts in GPIO numbers, and pin 29 is GPIO 5.",
+          "c": "Because Button() only takes numbers smaller than 10."
+        },
+        "explanation": "The lesson says: “Button(5) means GPIO 5, not pin 5: gpiozero counts in GPIO numbers.” Pin 29 is GPIO 5; ground is pin 30. The right button is Button(13): the number can be above 10."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Que vaut left_button.is_pressed ?",
+        "choices": {
+          "a": "Le nombre d’appuis depuis le début.",
+          "b": "True une seule fois, au moment de l’appui.",
+          "c": "True tant que tu appuies."
+        },
+        "explanation": "La leçon dit : « left_button.is_pressed vaut True tant que tu appuies : c’est un état. » update() le lit 60 fois par seconde : le héros glisse tant que tu tiens le bouton. Il ne vaut pas True une seule fois, et ton jeu ne compte pas les appuis."
+      },
+      "en": {
+        "prompt": "What is left_button.is_pressed?",
+        "choices": {
+          "a": "The number of presses since the start.",
+          "b": "True only once, at the moment of the press.",
+          "c": "True as long as you press."
+        },
+        "explanation": "The lesson says: “left_button.is_pressed is True as long as you press: it is a state.” update() reads it 60 times a second: the hero slides as long as you hold the button. It is not True only once, and your game does not count presses."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Un fil d’un bouton semble sorti de sa broche, Pi allumé. Que fais-tu ?",
+        "choices": {
+          "a": "Je le remets bien droit, sans forcer.",
+          "b": "Je finis d’abord mon essai, puis je le remets.",
+          "c": "Je ne touche plus rien, je m’éloigne et j’appelle l’adulte."
+        },
+        "explanation": "Pi allumé, tu ne touches pas les fils : « ne touche plus rien, éloigne-toi et appelle l’adulte ». L’adulte coupe, puis un fil ne se remet que Pi débranché. Le remettre toi-même, même doucement, ou après ton essai, c’est toucher un fil Pi branché : il pourrait toucher une autre broche."
+      },
+      "en": {
+        "prompt": "A button wire seems to have come off its pin, Pi on. What do you do?",
+        "choices": {
+          "a": "I put it back nice and straight, without forcing.",
+          "b": "I finish my try first, then I put it back.",
+          "c": "I stop touching anything, move away and call the adult."
+        },
+        "explanation": "With the Pi on, you do not touch the wires: “stop touching anything, move away and call the adult”. The adult switches off, then a wire only goes back with the Pi unplugged. Putting it back yourself, even gently, or after your try, means touching a wire with the Pi plugged in: it could touch another pin."
+      }
+    }
+  ]
+}

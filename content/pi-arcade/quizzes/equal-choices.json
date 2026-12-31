@@ -1,0 +1,69 @@
+{
+  "module": "replay-and-break",
+  "lesson": "equal-choices",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Un jeu dessine Rejouer en gros et en couleur, et Arrêter en petit et en gris. Que fait-il ?",
+        "choices": {
+          "a": "Il pousse à continuer.",
+          "b": "Il aide à choisir plus vite.",
+          "c": "Il laisse vraiment choisir."
+        },
+        "explanation": "La leçon dit : de tels jeux « poussent à continuer ». Un écran qui laisse vraiment choisir donne aux deux choix le même poids. Choisir plus vite n’est pas le but : il n’y a aucune urgence à la fin d’une manche."
+      },
+      "en": {
+        "prompt": "A game draws Play again big and in colour, and Stop small and grey. What does it do?",
+        "choices": {
+          "a": "It pushes you to go on.",
+          "b": "It helps you choose faster.",
+          "c": "It really lets you choose."
+        },
+        "explanation": "The lesson says: such games “push you to go on”. A screen that really lets you choose gives both choices the same weight. Choosing faster is not the goal: there is no hurry at the end of a round."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Combien mesure chaque cadre de ton écran de fin ?",
+        "choices": {
+          "a": "120 × 240 pixels, plus grand pour Jouer.",
+          "b": "240 × 120 pixels, les deux pareils.",
+          "c": "600 × 960 pixels, toute la fenêtre."
+        },
+        "explanation": "La leçon dit : « Chaque cadre fait 240 × 120 pixels, soit 4 carreaux sur 2 » et « Même taille, même couleur. » Aucun cadre n’est plus grand que l’autre. 600 × 960, c’est la fenêtre entière."
+      },
+      "en": {
+        "prompt": "How big is each frame on your end screen?",
+        "choices": {
+          "a": "120 × 240 pixels, bigger for Play.",
+          "b": "240 × 120 pixels, both the same.",
+          "c": "600 × 960 pixels, the whole window."
+        },
+        "explanation": "The lesson says: “Each frame is 240 × 120 pixels, 4 squares by 2” and “Same size, same colour.” Neither frame is bigger than the other. 600 × 960 is the whole window."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Le Pi est allumé et quelque chose sent bizarre. Que fais-tu ?",
+        "choices": {
+          "a": "Je débranche vite le bloc du Pi.",
+          "b": "Je ne touche plus rien, je m’éloigne et j’appelle l’adulte.",
+          "c": "J’éteins le Pi par le menu, puis je continue."
+        },
+        "explanation": "La leçon le dit : « ne touche plus rien, éloigne-toi et appelle l’adulte ». C’est l’adulte qui coupe. Débrancher le bloc, c’est toucher le secteur, et c’est toujours le geste de l’adulte. Continuer après une odeur bizarre, non : « On s’arrête là pour aujourd’hui. »"
+      },
+      "en": {
+        "prompt": "The Pi is on and something smells strange. What do you do?",
+        "choices": {
+          "a": "I quickly unplug the Pi’s power supply.",
+          "b": "I stop touching anything, move away and call the adult.",
+          "c": "I shut the Pi down from the menu, then I carry on."
+        },
+        "explanation": "The lesson says: “stop touching anything, move away and call the adult”. The adult switches off. Unplugging the power supply means touching mains power, and that is always the adult’s job. Carrying on after a strange smell, no: “We stop there for today.”"
+      }
+    }
+  ]
+}

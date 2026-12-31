@@ -1,0 +1,69 @@
+{
+  "module": "game-rules",
+  "lesson": "my-two-colours",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "À quoi sert hero_colour, à côté de HERO_COLOUR et TOUCH_COLOUR ?",
+        "choices": {
+          "a": "À rien : c’est la même variable écrite en petit.",
+          "b": "Elle dit la couleur du moment.",
+          "c": "Elle garde la couleur du fond."
+        },
+        "explanation": "La leçon dit : « HERO_COLOUR et TOUCH_COLOUR ne changent jamais ; hero_colour dit la couleur du moment. » Python distingue les majuscules : ce sont deux variables différentes. Le fond est dans screen.fill."
+      },
+      "en": {
+        "prompt": "What is hero_colour for, next to HERO_COLOUR and TOUCH_COLOUR?",
+        "choices": {
+          "a": "Nothing: it is the same variable written in small letters.",
+          "b": "It says the colour of the moment.",
+          "c": "It keeps the background colour."
+        },
+        "explanation": "The lesson says: “HERO_COLOUR and TOUCH_COLOUR never change; hero_colour says the colour of the moment.” Python tells capitals apart: they are two different variables. The background is in screen.fill."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Quelle deuxième couleur peux-tu choisir ?",
+        "choices": {
+          "a": "Une couleur aussi claire que l’autre, jamais de rouge vif.",
+          "b": "Un rouge vif, pour bien voir la touche.",
+          "c": "Le noir, pour que le héros disparaisse."
+        },
+        "explanation": "La leçon dit : « Choisis TOUCH_COLOUR, aussi claire que l’autre, jamais de rouge vif. » Deux couleurs aussi claires évitent un éclat quand le héros change. Le rouge vif est exclu, et un héros noir sur un fond sombre ne se verrait plus."
+      },
+      "en": {
+        "prompt": "Which second colour can you choose?",
+        "choices": {
+          "a": "A colour as light as the other one, never bright red.",
+          "b": "A bright red, to see the touch clearly.",
+          "c": "Black, so that the hero disappears."
+        },
+        "explanation": "The lesson says: “Choose TOUCH_COLOUR, as light as the other one, never bright red.” Two colours equally light avoid a flash when the hero changes. Bright red is ruled out, and a black hero on a dark background could no longer be seen."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "À la fin de la leçon, que fais-tu avant d’éteindre ?",
+        "choices": {
+          "a": "Je me lève et je regarde au loin, à 6 mètres ou plus, pendant 20 secondes.",
+          "b": "Je relance le jeu une dernière fois.",
+          "c": "Je ferme les yeux devant l’écran pendant 20 secondes."
+        },
+        "explanation": "La pause d’écran dit : « Lève-toi et regarde au loin, à 6 mètres ou plus, pendant 20 secondes. » Regarder loin repose les yeux, qui ont regardé de près. Les fermer devant l’écran, assis, ne fait ni se lever ni regarder loin. Relancer le jeu, c’est encore de l’écran."
+      },
+      "en": {
+        "prompt": "At the end of the lesson, what do you do before shutting down?",
+        "choices": {
+          "a": "I stand up and look far away, 6 metres or more, for 20 seconds.",
+          "b": "I run the game one last time.",
+          "c": "I close my eyes in front of the screen for 20 seconds."
+        },
+        "explanation": "The screen break says: “Stand up and look far away, 6 metres or more, for 20 seconds.” Looking far rests the eyes, which have been looking close up. Closing them in front of the screen, sitting down, is neither standing up nor looking far. Running the game again is still screen time."
+      }
+    }
+  ]
+}

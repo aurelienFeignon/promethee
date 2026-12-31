@@ -1,0 +1,69 @@
+{
+  "module": "my-rounds",
+  "lesson": "one-round",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que fait clock.schedule(end_round, ROUND_SECONDS) ?",
+        "choices": {
+          "a": "Il appellera end_round dans ROUND_SECONDS secondes.",
+          "b": "Il affiche les secondes qui restent.",
+          "c": "Il appelle end_round tout de suite."
+        },
+        "explanation": "La leçon dit : « clock.schedule appellera end_round dans ROUND_SECONDS secondes ». C’est pour ça qu’on écrit end_round sans parenthèses : avec, la fonction serait appelée tout de suite. Rien n’affiche le temps qui reste."
+      },
+      "en": {
+        "prompt": "What does clock.schedule(end_round, ROUND_SECONDS) do?",
+        "choices": {
+          "a": "It will call end_round in ROUND_SECONDS seconds.",
+          "b": "It shows the seconds left.",
+          "c": "It calls end_round straight away."
+        },
+        "explanation": "The lesson says: “clock.schedule will call end_round in ROUND_SECONDS seconds”. That is why end_round is written without brackets: with them, the function would be called straight away. Nothing shows the time left."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Après la prochaine leçon, où pourras-tu jouer, même hors des leçons ?",
+        "choices": {
+          "a": "Dans ta chambre, le soir, si la séance est courte.",
+          "b": "Jamais dans la chambre : l’adulte porte le Pi et reste là.",
+          "c": "Où tu veux, si tu lances le jeu depuis Thonny."
+        },
+        "explanation": "Les règles de ta borne disent : « jamais dans la chambre » et « l’adulte porte le Pi et reste là ». Une séance courte n’y change rien, et le soir il n’y a « pas d’écran dans l’heure avant le coucher ». Lancer depuis Thonny est une autre règle, qui ne remplace pas celle du lieu."
+      },
+      "en": {
+        "prompt": "After the next lesson, where will you be able to play, even outside the lessons?",
+        "choices": {
+          "a": "In your bedroom, in the evening, if the session is short.",
+          "b": "Never in the bedroom: the adult carries the Pi and stays there.",
+          "c": "Wherever you like, if you start the game from Thonny."
+        },
+        "explanation": "Your arcade’s rules say: “never in the bedroom” and “the adult carries the Pi and stays there”. A short session changes nothing, and in the evening there is “no screen in the hour before bedtime”. Starting from Thonny is another rule, which does not replace the one about the place."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "À la fin de la leçon, que fais-tu avant d’éteindre ?",
+        "choices": {
+          "a": "Je me lève et je regarde au loin, à 6 mètres ou plus, pendant 20 secondes.",
+          "b": "Je relance le jeu une dernière fois.",
+          "c": "Je ferme les yeux devant l’écran pendant 20 secondes."
+        },
+        "explanation": "La pause d’écran dit : « Lève-toi et regarde au loin, à 6 mètres ou plus, pendant 20 secondes. » Regarder loin repose les yeux, qui ont regardé de près. Les fermer devant l’écran, assis, ne fait ni se lever ni regarder loin. Relancer le jeu, c’est encore de l’écran."
+      },
+      "en": {
+        "prompt": "At the end of the lesson, what do you do before shutting down?",
+        "choices": {
+          "a": "I stand up and look far away, 6 metres or more, for 20 seconds.",
+          "b": "I run the game one last time.",
+          "c": "I close my eyes in front of the screen for 20 seconds."
+        },
+        "explanation": "The screen break says: “Stand up and look far away, 6 metres or more, for 20 seconds.” Looking far rests the eyes, which have been looking close up. Closing them in front of the screen, sitting down, is neither standing up nor looking far. Running the game again is still screen time."
+      }
+    }
+  ]
+}

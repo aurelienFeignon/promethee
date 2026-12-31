@@ -207,6 +207,8 @@ Le 30/12, sur la demande d’Aurélien, un nouveau parcours « Mon générateur 
 
 Le 31/12, le parcours « Ma micro:bit arrose ma plante » (`content/plant-watering/`, 21 leçons) suit le même chemin : étudié, relu (pédagogie, sécurité, faits) puis contre-relu après chaque redécoupage, versé sans publication ni figure ; ses plafonds d’arrosage et ses décisions par défaut attendent Aurélien, ses essais réels sont listés dans son README.
 
+Le 31/12, le parcours « Ma mini-borne d’arcade » (`content/pi-arcade/`, 23 leçons, Raspberry Pi 3 du générateur de tenues, deux boutons sur GPIO, Pygame Zero, pupitre imprimé) suit le même chemin : étudié, relu (pédagogie, sécurité, faits) puis contre-relu après chaque redécoupage, versé sans publication ni figure. Le jeu est sans points, sans son ni hasard, avec un minuteur de séance qui reste un rappel ; on ne joue jamais dans la chambre. Ses décisions par défaut (âge, nombre de leçons, retrait de l’attente de 2 s) attendent Aurélien, ses essais réels et ses relectures santé sont listés dans son README.
+
 | Tranche                                      | État                                           |
 | -------------------------------------------- | ---------------------------------------------- |
 | T0                                           | Rédigée, à relire par Aurélien                 |

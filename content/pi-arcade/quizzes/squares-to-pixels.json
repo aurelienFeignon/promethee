@@ -1,0 +1,69 @@
+{
+  "module": "first-screen",
+  "lesson": "squares-to-pixels",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Où est le point (0, 0) de l’écran ?",
+        "choices": {
+          "a": "Dans le coin en haut à gauche.",
+          "b": "Dans le coin en bas à gauche.",
+          "c": "Au milieu de l’écran."
+        },
+        "explanation": "La leçon dit : x compte vers la droite et y vers le bas, « depuis le coin en haut à gauche, (0, 0) ». En bas à gauche, c’est le repère des cahiers de maths, où y monte : à l’écran, y descend. Le milieu de cette fenêtre est (300, 480)."
+      },
+      "en": {
+        "prompt": "Where is the point (0, 0) of the screen?",
+        "choices": {
+          "a": "In the top left corner.",
+          "b": "In the bottom left corner.",
+          "c": "In the middle of the screen."
+        },
+        "explanation": "The lesson says: x counts to the right and y downwards, “from the top left corner, (0, 0)”. Bottom left is the maths notebook way, where y goes up: on screen, y goes down. The middle of this window is (300, 480)."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Ton héros a son coin en haut à gauche colonne 4, ligne 14. Quel est son x ?",
+        "choices": {
+          "a": "4, comme la colonne.",
+          "b": "240, car 4 × 60 = 240.",
+          "c": "840, car 14 × 60 = 840."
+        },
+        "explanation": "Un carreau vaut 60 pixels, et la leçon calcule : « x = 4 × 60 = 240, y = 14 × 60 = 840 ». 4 est le numéro de colonne, pas des pixels. 840 est le y, calculé avec la ligne."
+      },
+      "en": {
+        "prompt": "Your hero has its top left corner in column 4, row 14. What is its x?",
+        "choices": {
+          "a": "4, like the column.",
+          "b": "240, because 4 × 60 = 240.",
+          "c": "840, because 14 × 60 = 840."
+        },
+        "explanation": "One square is 60 pixels, and the lesson works it out: “x = 4 × 60 = 240, y = 14 × 60 = 840”. 4 is the column number, not pixels. 840 is the y, worked out with the row."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi écris-tu toi-même tes 5 colonnes de chute dans le carnet ?",
+        "choices": {
+          "a": "Pour que le Pi les tire au hasard parmi elles.",
+          "b": "Parce que ton jeu n’a pas de hasard : il suivra cette liste.",
+          "c": "Pour gagner plus de points dans ces colonnes."
+        },
+        "explanation": "La leçon dit : « Ton jeu n’a pas de hasard : il suivra cette liste. » Le Pi ne tire rien au hasard, il suit ton ordre. Et ton jeu ne compte aucun point."
+      },
+      "en": {
+        "prompt": "Why do you write your 5 falling columns in the notebook yourself?",
+        "choices": {
+          "a": "So that the Pi picks among them at random.",
+          "b": "Because your game has no chance: it will follow this list.",
+          "c": "To win more points in those columns."
+        },
+        "explanation": "The lesson says: “Your game has no chance: it will follow this list.” The Pi picks nothing at random, it follows your order. And your game counts no points."
+      }
+    }
+  ]
+}

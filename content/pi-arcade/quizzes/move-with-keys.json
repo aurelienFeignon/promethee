@@ -1,0 +1,69 @@
+{
+  "module": "first-screen",
+  "lesson": "move-with-keys",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Combien de fois par seconde Pygame Zero appelle-t-il update() ?",
+        "choices": {
+          "a": "Une fois, au lancement du jeu.",
+          "b": "Une fois par appui sur une flèche.",
+          "c": "60 fois par seconde."
+        },
+        "explanation": "La leçon dit : « Pygame Zero appelle ta fonction update() 60 fois par seconde, avant de redessiner ». C’est la boucle de jeu. Si elle n’était appelée qu’une fois, ou à chaque appui, le héros ne glisserait pas tant que tu tiens la flèche."
+      },
+      "en": {
+        "prompt": "How many times a second does Pygame Zero call update()?",
+        "choices": {
+          "a": "Once, when the game starts.",
+          "b": "Once per press of an arrow.",
+          "c": "60 times a second."
+        },
+        "explanation": "The lesson says: “Pygame Zero calls your update() function 60 times a second, before redrawing”. It is the game loop. If it were called only once, or at each press, the hero would not slide as long as you hold the arrow."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "À quoi servent les lignes avec hero.left et hero.right ?",
+        "choices": {
+          "a": "À garder le héros dans la fenêtre.",
+          "b": "À faire aller le héros à gauche et à droite.",
+          "c": "À choisir la vitesse du héros."
+        },
+        "explanation": "La leçon dit : « hero.left est le bord gauche du héros : il ne sort plus de la fenêtre ». Ce sont keyboard.left et keyboard.right qui le font bouger, et HERO_SPEED qui donne sa vitesse."
+      },
+      "en": {
+        "prompt": "What are the lines with hero.left and hero.right for?",
+        "choices": {
+          "a": "To keep the hero in the window.",
+          "b": "To make the hero go left and right.",
+          "c": "To choose the hero’s speed."
+        },
+        "explanation": "The lesson says: “hero.left is the hero’s left edge: the hero stays in the window”. It is keyboard.left and keyboard.right that make it move, and HERO_SPEED that gives its speed."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "À la fin de la leçon, que fais-tu avant d’éteindre ?",
+        "choices": {
+          "a": "Je me lève et je regarde au loin, à 6 mètres ou plus, pendant 20 secondes.",
+          "b": "Je relance le jeu une dernière fois.",
+          "c": "Je ferme les yeux devant l’écran pendant 20 secondes."
+        },
+        "explanation": "La pause d’écran dit : « Lève-toi et regarde au loin, à 6 mètres ou plus, pendant 20 secondes. » Regarder loin repose les yeux, qui ont regardé de près. Les fermer devant l’écran, assis, ne fait ni se lever ni regarder loin. Relancer le jeu, c’est encore de l’écran."
+      },
+      "en": {
+        "prompt": "At the end of the lesson, what do you do before shutting down?",
+        "choices": {
+          "a": "I stand up and look far away, 6 metres or more, for 20 seconds.",
+          "b": "I run the game one last time.",
+          "c": "I close my eyes in front of the screen for 20 seconds."
+        },
+        "explanation": "The screen break says: “Stand up and look far away, 6 metres or more, for 20 seconds.” Looking far rests the eyes, which have been looking close up. Closing them in front of the screen, sitting down, is neither standing up nor looking far. Running the game again is still screen time."
+      }
+    }
+  ]
+}

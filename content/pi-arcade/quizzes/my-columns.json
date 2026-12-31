@@ -1,0 +1,69 @@
+{
+  "module": "game-rules",
+  "lesson": "my-columns",
+  "questions": [
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Ton jeu fait-il tomber les objets au même endroit à chaque partie ?",
+        "choices": {
+          "a": "Oui : il suit ta liste fixe, dans l’ordre, puis recommence.",
+          "b": "Non : il tire une colonne au hasard.",
+          "c": "Oui, mais seulement pour le premier objet."
+        },
+        "explanation": "La leçon dit : « que chaque chute prenne la colonne suivante de ta liste », et le résultat dit qu’il « recommence ». Il n’y a pas de hasard. Et ce n’est pas seulement le premier : toutes les chutes suivent ta liste."
+      },
+      "en": {
+        "prompt": "Does your game drop the things in the same place at every game?",
+        "choices": {
+          "a": "Yes: it follows your fixed list, in order, then starts again.",
+          "b": "No: it picks a column at random.",
+          "c": "Yes, but only for the first thing."
+        },
+        "explanation": "The lesson says: “make each fall take the next column of your list”, and the result says it “starts again”. There is no chance. And it is not only the first one: every fall follows your list."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Tu ajoutes une sixième colonne à ta liste. Que changes-tu dans drop_thing() ?",
+        "choices": {
+          "a": "Je remplace len(COLUMNS) par 6.",
+          "b": "J’ajoute une ligne if pour la sixième.",
+          "c": "Rien : len(COLUMNS) la compte de lui-même."
+        },
+        "explanation": "La leçon dit : « len(COLUMNS) la compte de lui-même ». len donne le nombre de colonnes de la liste, quelle que soit sa longueur. Écrire 6 à la main obligerait à le changer à chaque fois, et une ligne if de plus ne sert à rien."
+      },
+      "en": {
+        "prompt": "You add a sixth column to your list. What do you change in drop_thing()?",
+        "choices": {
+          "a": "I replace len(COLUMNS) with 6.",
+          "b": "I add an if line for the sixth.",
+          "c": "Nothing: len(COLUMNS) counts it by itself."
+        },
+        "explanation": "The lesson says: “len(COLUMNS) counts it by itself”. len gives the number of columns in the list, whatever its length. Writing 6 by hand would mean changing it every time, and one more if line is useless."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Un fil d’un bouton semble sorti de sa broche, Pi allumé. Que fais-tu ?",
+        "choices": {
+          "a": "Je le remets bien droit, sans forcer.",
+          "b": "Je finis d’abord mon essai, puis je le remets.",
+          "c": "Je ne touche plus rien, je m’éloigne et j’appelle l’adulte."
+        },
+        "explanation": "Pi allumé, tu ne touches pas les fils : « ne touche plus rien, éloigne-toi et appelle l’adulte ». L’adulte coupe, puis un fil ne se remet que Pi débranché. Le remettre toi-même, même doucement, ou après ton essai, c’est toucher un fil Pi branché : il pourrait toucher une autre broche."
+      },
+      "en": {
+        "prompt": "A button wire seems to have come off its pin, Pi on. What do you do?",
+        "choices": {
+          "a": "I put it back nice and straight, without forcing.",
+          "b": "I finish my try first, then I put it back.",
+          "c": "I stop touching anything, move away and call the adult."
+        },
+        "explanation": "With the Pi on, you do not touch the wires: “stop touching anything, move away and call the adult”. The adult switches off, then a wire only goes back with the Pi unplugged. Putting it back yourself, even gently, or after your try, means touching a wire with the Pi plugged in: it could touch another pin."
+      }
+    }
+  ]
+}

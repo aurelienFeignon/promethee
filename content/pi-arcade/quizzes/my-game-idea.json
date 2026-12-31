@@ -1,0 +1,69 @@
+{
+  "module": "invent-my-game",
+  "lesson": "my-game-idea",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Où joue-t-on avec la borne ?",
+        "choices": {
+          "a": "Dans la chambre, si la porte reste ouverte.",
+          "b": "Là où l’enfant préfère, si l’adulte est d’accord.",
+          "c": "Dans une pièce commune, où l’adulte porte le Pi à chaque séance."
+        },
+        "explanation": "La règle est : « On ne joue jamais dans la chambre : l’adulte porte le Pi dans une pièce commune à chaque séance. » Une porte ouverte ne change rien à la règle, et ce n’est pas un choix au cas par cas : c’est toujours une pièce commune."
+      },
+      "en": {
+        "prompt": "Where do we play with the arcade machine?",
+        "choices": {
+          "a": "In the bedroom, if the door stays open.",
+          "b": "Wherever the child prefers, if the adult agrees.",
+          "c": "In a shared room, where the adult carries the Pi at each session."
+        },
+        "explanation": "The rule is: “We never play in the bedroom: the adult carries the Pi to a shared room at every session.” An open door changes nothing in the rule, and it is not a case-by-case choice: it is always a shared room."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Qui décide où tombent les objets de ton jeu ?",
+        "choices": {
+          "a": "Toi : il n’y a pas de hasard dans ton jeu.",
+          "b": "Le hasard, pour que ce soit une surprise.",
+          "c": "Le Pi, qui choisit un endroit différent à chaque fois."
+        },
+        "explanation": "La leçon dit : « pas de hasard : c’est toi qui écris où tombent les objets ». Le hasard et un choix du Pi, ce serait la même chose : une surprise que tu ne décides pas, et ton jeu n’en a pas."
+      },
+      "en": {
+        "prompt": "Who decides where your game’s things fall?",
+        "choices": {
+          "a": "You: there is no chance in your game.",
+          "b": "Chance, so that it is a surprise.",
+          "c": "The Pi, which picks a different place each time."
+        },
+        "explanation": "The lesson says: “no chance: you write where the things fall”. Chance and a choice made by the Pi would be the same thing: a surprise you do not decide, and your game has none."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Quel nom peux-tu donner à ton jeu ?",
+        "choices": {
+          "a": "Ton prénom, pour qu’on sache que c’est le tien.",
+          "b": "Un nom inventé, ni celui d’un jeu qui existe, ni ton prénom.",
+          "c": "Le nom de ton jeu préféré, un peu changé."
+        },
+        "explanation": "La leçon dit : « Invente le nom de ton jeu : jamais un nom de jeu qui existe, jamais ton prénom. » Un nom de jeu un peu changé reste celui d’un jeu qui existe. Ton prénom n’a pas besoin d’être écrit : le jeu est à toi quand même."
+      },
+      "en": {
+        "prompt": "What name can you give your game?",
+        "choices": {
+          "a": "Your first name, so people know it is yours.",
+          "b": "An invented name, neither that of a game that exists nor your first name.",
+          "c": "The name of your favourite game, a bit changed."
+        },
+        "explanation": "The lesson says: “Invent your game’s name: never the name of a game that exists, never your first name.” A game name a bit changed is still that of a game that exists. Your first name does not need to be written: the game is yours all the same."
+      }
+    }
+  ]
+}

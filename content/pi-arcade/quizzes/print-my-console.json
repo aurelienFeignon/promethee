@@ -1,0 +1,69 @@
+{
+  "module": "my-console",
+  "lesson": "print-my-console",
+  "questions": [
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Pourquoi essaie-t-on le bouton dans l’éprouvette avant d’imprimer la plaque ?",
+        "choices": {
+          "a": "Pour vérifier la couleur du PLA.",
+          "b": "Parce qu’un trou imprimé n’a jamais tout à fait la cote demandée.",
+          "c": "Pour que l’imprimante chauffe avant la plaque."
+        },
+        "explanation": "La leçon dit : « Un trou imprimé n’a jamais tout à fait la cote demandée : on essaie d’abord le vrai bouton dans une éprouvette ». La couleur se choisit à part, et l’éprouvette n’a rien à voir avec la chauffe : elle est imprimée avant la séance."
+      },
+      "en": {
+        "prompt": "Why do we try the button in the test piece before printing the plate?",
+        "choices": {
+          "a": "To check the PLA colour.",
+          "b": "Because a printed hole is never quite the size asked for.",
+          "c": "So that the printer warms up before the plate."
+        },
+        "explanation": "The lesson says: “A printed hole is never quite the size asked for: we first try the real button in a test piece”. The colour is chosen separately, and the test piece has nothing to do with warming up: it is printed before the session."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "Que doit montrer l’écran de la machine avant qu’on touche la buse, le plateau ou la pièce ?",
+        "choices": {
+          "a": "Aucune impression en cours, buse sous 45 °C, plateau sous 40 °C.",
+          "b": "Que la machine est éteinte, c’est assez.",
+          "c": "Que la porte est ouverte depuis une minute."
+        },
+        "explanation": "La règle est : « Je lis l’écran avant de toucher : aucune impression en cours, buse sous 45 °C, plateau sous 40 °C. » Une machine éteinte n’est pas forcément froide : « Une machine éteinte peut encore être chaude. » Et la porte, c’est l’adulte qui l’ouvre ; ouverte, elle ne dit rien de la température."
+      },
+      "en": {
+        "prompt": "What must the machine’s screen show before anyone touches the nozzle, the bed or the part?",
+        "choices": {
+          "a": "No print running, nozzle below 45 °C, bed below 40 °C.",
+          "b": "That the machine is off, that is enough.",
+          "c": "That the door has been open for a minute."
+        },
+        "explanation": "The rule is: “I read the screen before touching: no print running, nozzle below 45 °C, bed below 40 °C.” A machine that is off is not always cold: “A machine that is off can still be hot.” And the door is opened by the adult; open, it says nothing about the temperature."
+      }
+    },
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pendant l’impression, une fumée apparaît. Que fais-tu ?",
+        "choices": {
+          "a": "J’ouvre la porte de la machine pour regarder.",
+          "b": "Je débranche la prise de l’imprimante.",
+          "c": "Je sors de la pièce et j’appelle l’adulte."
+        },
+        "explanation": "La règle est : « Fumée, odeur de brûlé ou bruit bizarre : je sors de la pièce et j’appelle l’adulte. » C’est l’adulte qui débranche, « sans ouvrir la porte de la machine » : ouvrir donnerait de l’air au feu, et la prise reste son geste."
+      },
+      "en": {
+        "prompt": "During the print, smoke appears. What do you do?",
+        "choices": {
+          "a": "I open the machine’s door to look.",
+          "b": "I unplug the printer’s plug.",
+          "c": "I leave the room and call the adult."
+        },
+        "explanation": "The rule is: “Smoke, a burning smell or a strange noise: I leave the room and call the adult.” The adult unplugs, “without opening the machine’s door”: opening would give air to a fire, and the plug stays their job."
+      }
+    }
+  ]
+}

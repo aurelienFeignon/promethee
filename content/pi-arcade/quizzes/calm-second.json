@@ -1,0 +1,69 @@
+{
+  "module": "my-rounds",
+  "lesson": "calm-second",
+  "questions": [
+    {
+      "correct": "c",
+      "fr": {
+        "prompt": "Pourquoi le jeu attend-il que tu relâches les boutons après la manche ?",
+        "choices": {
+          "a": "Pour que tu joues plus longtemps.",
+          "b": "Pour que le Pi refroidisse.",
+          "c": "Pour qu’un bouton tenu ne choisisse rien à ta place."
+        },
+        "explanation": "La leçon dit : « un bouton tenu ne choisit rien à ta place ». Si tu tiens un bouton à la fin, ce n’est pas un choix : tu jouais encore. L’attente est d’une seconde, sans rapport avec la chaleur, et le jeu ne cherche pas à te faire jouer plus."
+      },
+      "en": {
+        "prompt": "Why does the game wait for you to release the buttons after the round?",
+        "choices": {
+          "a": "So that you play longer.",
+          "b": "So that the Pi cools down.",
+          "c": "So that a held button chooses nothing for you."
+        },
+        "explanation": "The lesson says: “a held button chooses nothing for you”. If you hold a button at the end, it is not a choice: you were still playing. The wait is one second, with nothing to do with heat, and the game does not try to make you play more."
+      }
+    },
+    {
+      "correct": "b",
+      "fr": {
+        "prompt": "Quelle attente peux-tu choisir avant que le jeu écoute les boutons ?",
+        "choices": {
+          "a": "0 seconde, pour aller plus vite.",
+          "b": "1 ou 2 secondes, jamais moins de 1.",
+          "c": "Une demi-seconde."
+        },
+        "explanation": "La leçon dit : « Garde 1 seconde, ou choisis 2 » et « Jamais moins de 1. » C’est la règle de l’atelier : au moins une seconde entre deux changements d’écran ou de couleur. 0 ou une demi-seconde, c’est moins."
+      },
+      "en": {
+        "prompt": "Which wait can you choose before the game listens to the buttons?",
+        "choices": {
+          "a": "0 seconds, to go faster.",
+          "b": "1 or 2 seconds, never less than 1.",
+          "c": "Half a second."
+        },
+        "explanation": "The lesson says: “Keep 1 second, or choose 2” and “Never less than 1.” It is the workshop rule: at least one second between two changes of screen or colour. 0 or half a second is less."
+      }
+    },
+    {
+      "correct": "a",
+      "fr": {
+        "prompt": "À la fin de la leçon, que fais-tu avant d’éteindre ?",
+        "choices": {
+          "a": "Je me lève et je regarde au loin, à 6 mètres ou plus, pendant 20 secondes.",
+          "b": "Je relance le jeu une dernière fois.",
+          "c": "Je ferme les yeux devant l’écran pendant 20 secondes."
+        },
+        "explanation": "La pause d’écran dit : « Lève-toi et regarde au loin, à 6 mètres ou plus, pendant 20 secondes. » Regarder loin repose les yeux, qui ont regardé de près. Les fermer devant l’écran, assis, ne fait ni se lever ni regarder loin. Relancer le jeu, c’est encore de l’écran."
+      },
+      "en": {
+        "prompt": "At the end of the lesson, what do you do before shutting down?",
+        "choices": {
+          "a": "I stand up and look far away, 6 metres or more, for 20 seconds.",
+          "b": "I run the game one last time.",
+          "c": "I close my eyes in front of the screen for 20 seconds."
+        },
+        "explanation": "The screen break says: “Stand up and look far away, 6 metres or more, for 20 seconds.” Looking far rests the eyes, which have been looking close up. Closing them in front of the screen, sitting down, is neither standing up nor looking far. Running the game again is still screen time."
+      }
+    }
+  ]
+}
