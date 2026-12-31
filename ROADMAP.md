@@ -215,6 +215,8 @@ Le 31/12 encore, le parcours « Mon bras robot » (`content/robot-arm/`, 21 leç
 
 Le 31/12 enfin, le parcours « Mon tampon » (`content/stamp-maker/`, 11 leçons, dès 10 ans, PLA imprimé par l’adulte et face en mousse) est versé sans publication ni figure, après relectures pédagogie et sécurité et contre-relectures. Aucune lame pour l’enfant ; la question allergie bloque chaque séance d’encre. L’étude a montré que la phrase « il n’existe pas de numéro national unique » des fiches d’urgence publiées (`my-first-print`, `custom-object`, `3d-printer-start`) était inexacte : elle est corrigée et republiée le 31/12, avec le 01 45 42 59 59 à côté du centre de la région (décision 7 du README du parcours). Les relectures santé et les essais réels restent listés dans le README du parcours.
 
+Le 31/12, avec l’accord d’Aurélien, les six parcours d’atelier versés depuis le 30/12 sont publiés : lithophanie, arrosage, mini-borne d’arcade, oiseaux de ma fenêtre, bras robot et tampon (115 quiz). Les essais réels et les relectures santé restent listés dans le README de chaque parcours.
+
 | Tranche                                      | État                                           |
 | -------------------------------------------- | ---------------------------------------------- |
 | T0                                           | Rédigée, à relire par Aurélien                 |

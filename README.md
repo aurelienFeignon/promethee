@@ -189,8 +189,14 @@ Parcours publiés en production :
 | Mon instrument micro:bit                | `content/microbit-instrument/`           | 28/12/2026 |
 | Mon générateur de tenues                | `content/outfit-generator/`              | 30/12/2026 |
 | Mon coffre secret à code                | `content/secret-code-box/`               | 30/12/2026 |
+| Ma lampe lithophanie                    | `content/lithophane-lamp/`               | 31/12/2026 |
+| Ma micro:bit arrose ma plante           | `content/plant-watering/`                | 31/12/2026 |
+| Ma mini-borne d’arcade                  | `content/pi-arcade/`                     | 31/12/2026 |
+| Les oiseaux de ma fenêtre               | `content/bird-feeder-camera/`            | 31/12/2026 |
+| Mon bras robot                          | `content/robot-arm/`                     | 31/12/2026 |
+| Mon tampon                              | `content/stamp-maker/`                   | 31/12/2026 |
 
-Publier chaque fichier avec `pnpm content:publish chemin/vers/course.json`. `content/music-first-steps/`, `content/ukulele-first-chords/`, `content/lithophane-lamp/`, `content/plant-watering/`, `content/pi-arcade/`, `content/bird-feeder-camera/`, `content/robot-arm/` et `content/stamp-maker/` sont rédigés mais pas publiés : la publication reste une décision d’Aurélien. Le `README.md` de chaque parcours d’atelier liste les essais réels à faire avec l’enfant et les relectures santé en attente.
+Publier chaque fichier avec `pnpm content:publish chemin/vers/course.json`. `content/music-first-steps/` et `content/ukulele-first-chords/` sont rédigés mais pas publiés : la publication reste une décision d’Aurélien. Le `README.md` de chaque parcours d’atelier liste les essais réels à faire avec l’enfant et les relectures santé en attente.
 
 Le champ facultatif `audience` indique l’âge visé, par exemple `{ "minAge": 9, "maxAge": 12 }`. Les âges vont de 3 à 18 ans. Sans `maxAge`, le parcours s’adresse aux apprenants de `minAge` ans et plus. Le catalogue affiche cette tranche et signale « Adapté à ton âge » lorsque l’âge du profil connecté s’y trouve, sans masquer les autres parcours. L’extension refuse un changement d’`audience`. La révision peut l’ajouter, le modifier ou le retirer en même temps que les textes. Pour un parcours publié avant l’ajout de son `audience`, réviser depuis la version précédente du fichier, par exemple `git show <commit>:content/freecad/course.json > data/freecad-avant.json` puis `pnpm content:publish content/freecad/course.json --revise-from data/freecad-avant.json`.
 
