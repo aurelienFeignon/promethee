@@ -38,7 +38,7 @@ Le parcours réutilise le Pi et l’écran du générateur sans rien y démonter
 Si le palier 1 est retiré :
 
 - les quatre modules du palier 1 sont supprimés du `course.json`, ainsi que les quiz des leçons 6 à 20 ;
-- le résumé du parcours perd ses phrases sur la caméra et les prérequis, et le slug est à revoir avant la première publication ;
+- le résumé du parcours perd ses phrases sur la caméra et les prérequis, et le slug est à revoir avant la première publication, avec le `folder` de sa ligne dans le test de contenu ;
 - l’étape adulte de la leçon 1 qui parle de la caméra perd cette mention.
 
 ## Plan
@@ -47,7 +47,7 @@ Si le palier 1 est retiré :
 
 - **Mots.** Ils comptent le titre, le résumé, les titres d’étapes et les consignes, lignes de code comprises. Ils excluent les étapes et les paragraphes « Pour l’adulte » (« For the adult »).
 - **Frappe.** Elle compte les caractères tapés, plus un pour chaque Entrée.
-- **Gestes.** Ils sont recomptés en v3 puis en v4 avec la méthode des relectures pédagogiques : gestes réels, attentes comprises, une correction d’erreur de 0,5 minute, en estimation haute. Les durées du tableau sont donc des estimations hautes. Chaque leçon compte 0,5 minute de lavage des mains. Les leçons branchées comptent 2 minutes de démarrage du Pi (par prudence, même si l’adulte allume avant d’appeler l’enfant), 0,5 minute pour Thonny (sauf L20, qui n’ouvre pas Thonny), 1 minute de pause d’écran et d’arrêt, 0,5 minute de « Raconte », puis les gestes propres à la leçon. Les valeurs retenues :
+- **Gestes.** Ils sont comptés avec la méthode des relectures pédagogiques : gestes réels, attentes comprises, une correction d’erreur de 0,5 minute, en estimation haute. Les durées du tableau sont donc des estimations hautes. Chaque leçon compte 0,5 minute de lavage des mains. Les leçons branchées comptent 2 minutes de démarrage du Pi (par prudence, même si l’adulte allume avant d’appeler l’enfant), 0,5 minute pour Thonny (sauf L20, qui n’ouvre pas Thonny), 1 minute de pause d’écran et d’arrêt, 0,5 minute de « Raconte », puis les gestes propres à la leçon. Les valeurs retenues :
   - L7 : 8,5 (tube 1, mesure 1, couleur 0,5, hauteur entrée et découpage 2, envoi et lancement 2, pause, lavage et « Raconte » 1,5 ; les pièces sont construites avant la séance) ;
   - L9 : 9 ; L10 : 7,8 (1 minute d’attente au plus comprise) ; L11 : 7 ; L12 : 7,5 (1 minute d’attente au plus) ; L13 et L14 : 7 ;
   - L15 : 7,4 (programme jusqu’au nouveau `>>>`, 1,1 ; photos ouvertes par l’adulte) ; L16 : 8,5 (essai jusqu’au Stop à 2 minutes) ; L17 : 7,5 ; L18 : 9 ; L19 : 7,5 ;
@@ -55,7 +55,7 @@ Si le palier 1 est retiré :
 - **Contrôle du cadre.** L’adulte le fait avant d’appeler l’enfant (au moins 1 minute, plus les photos d’essai). Il compte pour l’adulte, pas dans le temps de l’enfant. S’il se fait pendant la leçon, la leçon s’allonge d’autant : voir « Décisions à confirmer ».
 - **Quiz.** Il n’est pas compté.
 - **`minutes`.** Il vaut l’arrondi supérieur du plus grand des deux estimés.
-- **Seuil.** Toute leçon au-dessus de 17,5 minutes, en français ou en anglais, a été découpée ou allégée : il reste au moins 0,5 minute de marge sous 18. Les plus proches du seuil, en estimation haute, sont `who-visits` et `sort-with-the-adult` (17,46), `gap-limits` (17,44), `my-sentences` (17,43), `stop-on-time` (17,28) et `photo-in-python` (17,26).
+- **Seuil.** Toute leçon au-dessus de 17,5 minutes, en français ou en anglais, a été découpée ou allégée : il reste au moins 0,5 minute de marge sous 18.
 
 | Palier                   | Durée FR                   | Durée EN                   |
 | ------------------------ | -------------------------- | -------------------------- |
@@ -122,9 +122,9 @@ Nouveauté et choix de chaque leçon :
 | 19  | `my-photo-session`      | Calculer le plus grand nombre de photos                                    | 5, 10 ou 15 minutes ; 30 ou 60 secondes                                                 |
 | 20  | `sort-with-the-adult`   | Trier, supprimer puis vider la corbeille                                   | Ses 3 photos d’oiseaux au plus, gardées jusqu’à fin mars                                |
 
-### Leçons découpées en v2
+### Leçons découpées
 
-Les ajouts de la v2 (bloc « Pi allumé » complet, table de séance, horloge, mise au point, plafond haut de l’écart, lavage des mains) faisaient dépasser 17,5 minutes à plusieurs leçons. Quatre leçons de la v1 ont été découpées ; elles demandent une contre-relecture :
+Les ajouts de la v2 (bloc « Pi allumé » complet, table de séance, horloge, mise au point, plafond haut de l’écart, lavage des mains) faisaient dépasser 17,5 minutes à plusieurs leçons. Quatre leçons de la v1 ont été découpées, puis contre-relues :
 
 | Leçon v1          | Leçons v2                                                                                                                       |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -135,30 +135,16 @@ Les ajouts de la v2 (bloc « Pi allumé » complet, table de séance, horloge, m
 
 Les autres leçons ont été allégées sans retirer de consigne de sécurité : `who-visits`, `print-cache-and-skirt`, `stop-on-time` et `sort-with-the-adult`.
 
-**En v3 et en v4, aucune leçon n’est découpée.** En v4 : L10 passe à 1 minute d’attente au plus ; en L15, l’adulte ouvre les 2 photos ; en L20, l’adulte finit seul le tri après la leçon, et quelques phrases de l’enfant sans consigne de sécurité sont raccourcies (résumé, ouverture du dossier, menu de la corbeille, doublon sur la fin du tri). En v3 : Les durées tiennent après ces changements :
+Allègements en vigueur, sans consigne de sécurité retirée :
 
 - L7 : les pièces sont construites avant la séance ;
-- L12 : 1 minute d’attente au plus ;
-- L20 : 4 minutes de tri au plus avec l’enfant, choix compris, et 3 photos gardées au plus ;
-- L15 et L20 : quelques phrases de l’enfant raccourcies, sans toucher au cadre de sécurité.
+- L10 et L12 : 1 minute d’attente au plus ;
+- L15 : l’adulte ouvre les 2 photos d’essai ;
+- L20 : 4 minutes de tri au plus avec l’enfant, choix compris, 3 photos gardées au plus ; l’adulte finit seul le tri après la leçon.
 
-### Ligne du test
+### Test de contenu
 
-Ligne du bloc « workshop courses safety frame » de `apps/api/src/modules/curriculum/content-sources.test.ts` :
-
-```ts
-{
-  folder: 'bird-feeder-camera',
-  firstLesson: 'my-window-feeder',
-  maxMinutes: 20,
-  minAge: 11,
-  // Every lesson carries the conduct, the camera-free tier included: an
-  // empty list makes the test check all of them.
-  conductExcept: [],
-},
-```
-
-**`conductExcept` vaut `[]`.** La conduite « ne touche plus rien, éloigne-toi et appelle l’adulte » (« stop touching anything, move away and call the adult ») figure dans les 20 leçons, en français et en anglais. Le test saute la vérification quand `conductExcept` est absent : il faut écrire `[]` pour qu’elle s’applique à toutes les leçons. Si le palier 1 est retiré, la ligne reste la même.
+Les 20 leçons portent la conduite « ne touche plus rien, éloigne-toi et appelle l’adulte » (« stop touching anything, move away and call the adult »), en français et en anglais. Le bloc « workshop courses safety frame » de `apps/api/src/modules/curriculum/content-sources.test.ts` les vérifie toutes (`conductExcept: []`).
 
 ## Programme de référence
 
@@ -200,7 +186,7 @@ Les deux commentaires veulent dire : « Réglages de l’adulte : ne les change 
 
 ### Construction leçon par leçon
 
-Chaque ancre vise une seule ligne au moment où elle sert, et aucune ancre de l’enfant ne touche une ligne de l’adulte. La plupart sont de la forme « la ligne qui commence par … ». Six visent une ligne entière, toutes uniques dans le fichier au moment où elles servent : `camera = Picamera2()` (L12), `import time` (L13), `time.sleep(2)` et `camera.capture_file(name)` (L15), `camera.close()` (L16) et `····time.sleep(GAP_SECONDS)` (L18).
+Chaque ancre vise une seule ligne au moment où elle sert, et aucune ancre de l’enfant ne touche une ligne de l’adulte. La plupart sont de la forme « la ligne qui commence par … ». Les autres visent une ligne entière, unique dans le fichier au moment où elle sert (voir le tableau).
 
 | Leçon        | Ce qui est tapé                                                                                                         | Ancre                                                                              |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -229,7 +215,7 @@ Chaque ancre vise une seule ligne au moment où elle sert, et aucune ancre de l�
 
 ### Vérification par script
 
-Un script de reconstruction a été passé hors du dépôt, en français et en anglais :
+Un script de reconstruction, non conservé dans le dépôt, a été passé en français et en anglais :
 
 - il applique chaque consigne à la lettre et refuse toute ancre qui vise zéro ou plusieurs lignes ;
 - les 12 états successifs, des leçons 11 à 19 et leurs essais, compilent avec `py_compile` ;
@@ -391,12 +377,14 @@ Le bloc « Sécurité : la fenêtre, le Pi allumé et mes yeux » de l’enfant 
 
 ## Décisions à confirmer
 
+Ligne appliquée par défaut : 1A (palier 1 rédigé mais retiré si la règle « pas de caméra » est maintenue), 2A (`minAge` 11), 3A (Pi porté en pièce commune), 4A (mangeoire du commerce, seuls le cache et la jupe imprimés en PLA), 5A (pas de détection de mouvement), 6B (séance photo de 15 minutes au plus), 7A (comptage gardé dans le carnet), 8A (nombre de leçons), 9A (photos gardées jusqu’à fin mars), 10A (cache physique et test du cadre par l’adulte), 11A (`circuit.check` inchangé). C’est chaque fois l’option la plus prudente et réversible.
+
 1. **Caméra (1A).** Le palier 1 reste non publié tant que la règle « pas de caméra » du 28/12 n’est pas levée par écrit.
-2. **20 leçons au lieu des 14 de la décision 8A.** La v1 en avait 15 ; la v2 en découpe quatre (voir « Leçons découpées en v2 ») ; la v3 n’en découpe aucune. Le palier 1 passe à environ 4 heures pour l’enfant, plus le temps de l’adulte (contrôle du cadre, transport, lavage).
-3. **Temps du contrôle du cadre.** Il est compté pour l’adulte, avant d’appeler l’enfant, et pas dans le temps de l’enfant (arbitrage v2). S’il se fait pendant la leçon, les leçons branchées les plus longues dépasseraient 18 minutes : à confirmer. Les 2 minutes de démarrage du Pi restent comptées dans chaque leçon branchée, par prudence, même si l’adulte allume avant d’appeler l’enfant (étape « Le Pi allumé par l’adulte »).
+2. **20 leçons au lieu des 14 de la décision 8A.** La v1 en avait 15 ; quatre ont ensuite été découpées (voir « Leçons découpées »). Le palier 1 passe à environ 4 heures pour l’enfant, plus le temps de l’adulte (contrôle du cadre, transport, lavage).
+3. **Temps du contrôle du cadre.** Il est compté pour l’adulte, avant d’appeler l’enfant, et pas dans le temps de l’enfant. S’il se fait pendant la leçon, les leçons branchées les plus longues dépasseraient 18 minutes : à confirmer. Les 2 minutes de démarrage du Pi restent comptées dans chaque leçon branchée, par prudence, même si l’adulte allume avant d’appeler l’enfant (étape « Le Pi allumé par l’adulte »).
 4. **Fenêtre verrouillable.** Sans verrou, ou sans table de séance où l’enfant peut s’asseoir sur le côté, il n’y a pas de partie caméra.
 5. **Durée réelle d’une séance.** Le programme photographie 15 minutes au plus, plus un dernier écart de 60 secondes au plus. L’adulte arrête avec Stop au-delà de la durée choisie plus 2 minutes. Le plafond haut `MAX_GAP_SECONDS = 60` est ajouté.
-6. **Comptage national (7A).** Rien n’est envoyé en ligne : le comptage reste dans le carnet. Le relevé des décisions indique pourtant « L’adulte saisit en ligne s’il le veut ». Si l’adulte peut l’envoyer, la phrase de la leçon 5 finit par « …sauf si l’adulte choisit de l’envoyer ».
+6. **Comptage national (7A).** Rien n’est envoyé en ligne : le comptage reste dans le carnet. Si l’adulte peut l’envoyer, la phrase de la leçon 5 finit par « …sauf si l’adulte choisit de l’envoyer ».
 7. **Cotes de départ des pièces**, à essayer sur la vraie caméra et la vraie fenêtre :
    - le cache : 36 × 36 × 30 mm, logement de 27 × 26 × 12 mm, trou de vue de 20 mm ; le cache coupe aussi les côtés de l’image, pas seulement les coins ;
    - la jupe : 80 × 60 mm, à la hauteur mesurée plus 3 mm ; elle entre dans l’image si l’objectif est à plus d’environ 6 cm de la vitre ;
@@ -408,17 +396,14 @@ Le bloc « Sécurité : la fenêtre, le Pi allumé et mes yeux » de l’enfant 
 
 ## Points écartés ou adaptés
 
-- **Raccourcir le bloc « Sécurité : la fenêtre, le Pi allumé et mes yeux » (relecture pédagogie, B1, correction 2) : écarté** par l’arbitrage. La relecture sécurité (C5) demandait au contraire de le compléter. Le bloc est complet ; seules les redites ont été retirées et la phrase de 44 mots coupée.
-- **Commentaires en français dans le programme (suggestion 4 de la relecture pédagogie) : écarté** par l’arbitrage. Ils restent en anglais, comme les identifiants, et le texte français les traduit.
-- **Texte du choix (1536, 864) (suggestion 3 de la relecture pédagogie) : sans objet**, ce choix étant retiré (vérification des faits, correction 3).
+- **Raccourcir le bloc « Sécurité : la fenêtre, le Pi allumé et mes yeux » (relecture pédagogie, B1, correction 2) : écarté** : la relecture sécurité demandait au contraire de le compléter. Le bloc est complet ; seules les redites ont été retirées et la phrase de 44 mots coupée.
+- **Commentaires en français dans le programme (suggestion 4 de la relecture pédagogie) : écarté**. Ils restent en anglais, comme les identifiants, et le texte français les traduit.
 - **`gap = min(max(GAP_SECONDS, MIN_GAP_SECONDS), MAX_GAP_SECONDS)` (suggestion 1 de la relecture sécurité) : adapté** en deux lignes équivalentes, `gap = max(…)` puis `gap = min(gap, MAX_GAP_SECONDS)`. Une seule idée par ligne pour l’enfant ; la simulation confirme que l’écart reste entre 30 et 60.
 - **Le plafond de 30 minutes et le choix de 15 à 30 minutes (6A)** restent remplacés par 6B : 15 minutes au plus.
 - **L’aperçu de 5 secondes (`-t 5000`) n’est pas utilisé** : `rpicam-still -n`, conformément à la règle « pas d’aperçu en direct ».
 - **Tab sur une sélection** reste remplacé par la frappe des 4 espaces.
-- **Contre-relecture pédagogique v2, suggestions 1 et 2 (choix faibles ou en double ; lignes tapées pour plus tard) : écartées** par l’arbitrage v3. Ce sont des choix pédagogiques acceptables, déjà annoncés dans les leçons.
-- **Contre-relecture sécurité v2, suggestion 5 (marge de durée) :** traitée par les recomptages en estimation haute de la v3 et de la v4 ; aucune leçon ne dépasse 17,5 minutes.
-- **Contrôles finaux de la v3 (sécurité et pédagogie) :** tout est appliqué (arbitrage v4) ; aucun point écarté.
-- **Ancienne suggestion « Tournez l’écran vers le mur » :** remplacée par « baissez la luminosité » (arbitrage v3, C3).
+- **Contre-relecture pédagogique v2, suggestions 1 et 2 (choix faibles ou en double ; lignes tapées pour plus tard) : écartées**. Ce sont des choix pédagogiques acceptables, déjà annoncés dans les leçons.
+- **Ancienne suggestion « Tournez l’écran vers le mur » :** remplacée par « baissez la luminosité » : tourner l’écran Pi allumé tirerait la nappe et déplacerait le cadre.
 
 ## À vérifier en séance réelle
 

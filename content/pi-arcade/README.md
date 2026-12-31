@@ -91,7 +91,7 @@ Nouveauté et choix de chaque leçon :
 
 Les 23 leçons contiennent la conduite d’arrêt, même Pi débranché, en français (« ne touche plus rien, éloigne-toi et appelle l’adulte ») et en anglais (« stop touching anything, move away and call the adult »).
 
-Le test « workshop courses safety frame » de `apps/api/src/modules/curriculum/content-sources.test.ts` couvre ce parcours sans exception (`conductExcept` absent).
+Le test « workshop courses safety frame » de `apps/api/src/modules/curriculum/content-sources.test.ts` couvre ce parcours sans exception (`conductExcept: []`).
 
 ## Programme de référence
 

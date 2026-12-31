@@ -54,42 +54,54 @@ describe('workshop courses safety frame', () => {
       firstLesson: 'workshop-rules',
       maxMinutes: 20,
       minAge: 10,
+      // No circuit in this course: the conduct is not checked.
+      conductExcept: null,
     },
     {
       folder: 'my-first-print',
       firstLesson: 'hello-printer',
       maxMinutes: 15,
       minAge: 10,
+      // No circuit in this course: the conduct is not checked.
+      conductExcept: null,
     },
     {
       folder: 'custom-object',
       firstLesson: 'read-a-calliper',
       maxMinutes: 15,
       minAge: 10,
+      // No circuit in this course: the conduct is not checked.
+      conductExcept: null,
     },
     {
       folder: 'microbit-night-light',
       firstLesson: 'meet-the-board',
       maxMinutes: 15,
       minAge: 10,
+      // These lessons carry no stop conduct.
+      conductExcept: ['open-makecode', 'draw-with-leds', 'print-the-case'],
     },
     {
       folder: 'microbit-instrument',
       firstLesson: 'make-a-sound',
       maxMinutes: 20,
       minAge: 10,
+      // This lesson carries no stop conduct.
+      conductExcept: ['design-my-instrument'],
     },
     {
       folder: 'microbit-robot',
       firstLesson: 'meet-the-robot',
       maxMinutes: 20,
       minAge: 11,
+      conductExcept: [],
     },
     {
       folder: 'microbit-weather-station',
       firstLesson: 'read-the-temperature',
       maxMinutes: 20,
       minAge: 10,
+      conductExcept: [],
     },
     {
       folder: 'outfit-generator',
@@ -165,8 +177,7 @@ describe('workshop courses safety frame', () => {
       firstLesson: 'my-game-idea',
       maxMinutes: 20,
       minAge: 11,
-      // Every lesson carries the conduct, even with the Pi unplugged: an
-      // empty list makes the test check all of them.
+      // Every lesson carries the conduct, even with the Pi unplugged.
       conductExcept: [],
     },
     {
@@ -174,8 +185,7 @@ describe('workshop courses safety frame', () => {
       firstLesson: 'my-window-feeder',
       maxMinutes: 20,
       minAge: 11,
-      // Every lesson carries the conduct, the camera-free tier included: an
-      // empty list makes the test check all of them.
+      // Every lesson carries the conduct, the camera-free tier included.
       conductExcept: [],
     },
   ])(
@@ -191,7 +201,8 @@ describe('workshop courses safety frame', () => {
       firstLesson: string
       maxMinutes: number
       minAge: number
-      conductExcept?: string[]
+      // null: no circuit, the conduct is not checked; []: every lesson.
+      conductExcept: string[] | null
     }) => {
       const source = await readRepoJson(
         `content/${folder}/course.json`,
@@ -223,7 +234,7 @@ describe('workshop courses safety frame', () => {
         ).toBe(true)
         expect(steps.at(-1)?.instruction, slug).toMatch(/^Résultat attendu\./)
       }
-      if (!conductExcept) return
+      if (conductExcept === null) return
       expect(lessons.map(({ slug }) => slug)).toEqual(
         expect.arrayContaining(conductExcept),
       )
